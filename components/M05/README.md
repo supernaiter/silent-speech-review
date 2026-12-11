@@ -1453,3 +1453,66 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | 2022 |  |
 | Force-induced ion generation in zwitterionic hydrogels for a sensitive silent-speech sensor | 2023 |  |
 | Efficient Sensor Configuration for Accelerometer-based Silent Speech Interfaces | 2026 |  |
+
+## whisper-conversion-visual-input
+
+- Table: [`whisper-conversion-visual-input.csv`](whisper-conversion-visual-input.csv) (7345 slot-filled, 79 pattern match, usual design in 5, 5 read in full)
+- Inclusion rule: Systems that generate audible speech from unvoiced or silent speech signals: non-audible murmur, whispered or other unvoiced body-conducted speech, or articulatory measurements (ultrasound, lip or face video or motion capture, EMA, EMG, neural recordings), by frame mapping or by recognition followed by synthesis. Excluded: recognizers and speaker-identification systems without speech output, input that carries an artificial voiced source (electrolarynx, small sound-source devices), enhancement of noisy voiced speech, talking-head synthesis, acoustic-to-articulatory inversion, analyses, corpora and reviews. Versions merged by title. Dated against the target's first public month 2008-09 (Interspeech 2008 version): prior = first public before 2008-03, [concurrent] = 2008-03 to 2009-03, [later] after; the authors' own Speech Prosody paper (2008-05) is [concurrent] and is not counted as prior. Design compared: whether the converter takes an unvoiced acoustic channel (NAM or whisper) together with face or lip motion as input. Boundary: a visual channel without any acoustic input (Ouisper, segmental vocoder) or with a voiced, measured pitch (Engwall 2005) is not the target design.
+- Used in: [Improvement to a NAM-captured whisper-to-speech system](../../reviews/improvement-to-a-nam-captured-whisper-to-speech-system/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Acoustic Compensation Method for Accepting Different Recording Devices in Body-Conducted Voice Conversion | 2010 |  |
+| Whispered-to-voiced Alaryngeal Speech Conversion with Generative Adversarial Networks |  |  |
+| End-to-End Whisper to Natural Speech Conversion using Modified Transformer Network |  |  |
+| Attention-Guided Generative Adversarial Network for Whisper to Normal Speech Conversion (AGAN-W2SC) |  |  |
+| Generative Models for Improved Naturalness, Intelligibility, and Voicing of Whispered Speech |  |  |
+| WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions |  |  |
+| Vocoder-Free Non-Parallel Conversion of Whispered Speech With Masked Cycle-Consistent Generative Adversarial Networks |  |  |
+| Towards Improving NAM-to-Speech Synthesis Intelligibility using Self-Supervised Speech Models | 2024 |  |
+| MaskCycleGAN-based Whisper to Normal Speech Conversion | 2024 |  |
+| Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset | 2025 |  |
+| WhisperVC: Decoupled Cross-Domain Alignment and Speech Generation for Low-Resource Whisper-to-Normal Conversion |  |  |
+| FlowW2N: Whispered-to-Normal Speech Conversion via Flow-Matching | 2026 |  |
+| WhispEar: A Bi-directional Framework for Scaling Whispered Speech Conversion via Pseudo-Parallel Whisper Generation | 2026 |  |
+| Voice conversion for various types of body transmitted speech | 2009 |  |
+| Voice conversion for enhancing various types of body-conducted speech detected with non-audible murmur microphone | 2010 |  |
+| doi-10.1145-3544548.3580706 |  |  |
+| Conversion of body conducted unvoiced speech (murmur) to normal speech using hidden Markov model (HMM) | 2018 |  |
+| Integrating Gray Wolf Optimization with Deep Learning for Enhancing NAM-to-Speech Conversion | 2024 |  |
+| Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone | 2009 |  |
+| Multimodal HMM-based speech-to-speech conversion system for silent speech interfaces | 2009 |  |
+| Non-audible murmur enhancement based on statistical conversion using air- and body-conductive microphones in noisy environments | 2015 |  |
+| Predicting F0 and voicing from NAM-captured whispered speech | 2008 |  |
+| VocalHUM: real-time whisper-to-speech enhancement for patients with vocal frailty | 2023 |  |
+| Voicing decision based on phonemes classification and spectral moments for whisper-to-speech conversion | 2022 |  |
+| Voicing decision based on phonemes classification and spectral moments for whisper-to-speech conversion |  |  |
+| Improvement Speaker Similarity for Zero-Shot Any-to-Any Voice Conversion of Whispered and Regular Speech |  |  |
+| Whispered speech to neutral speech conversion using bidirectional LSTMs | 2018 |  |
+| Whispered speech to neutral speech conversion using bidirectional LSTMs |  |  |
+| A Digital Signal Processor Implementation of Silent/Electrolaryngeal Speech Enhancement based on Real-Time Statistical Voice Conversion |  |  |
+| Effectiveness of Generative Adversarial Network for Non-Audible Murmur-to-Whisper Speech Conversion | 2018 |  |
+| Effectiveness of Generative Adversarial Network for Non-Audible Murmur-to-Whisper Speech Conversion |  |  |
+| Towards Improving NAM-to-Speech Synthesis Intelligibility using Self-Supervised Speech Models | 2024 |  |
+| NAM-to-Speech Conversion with Multitask-Enhanced Autoregressive Models | 2025 |  |
+| NAM-to-Speech Conversion with Multitask-Enhanced Autoregressive Models |  |  |
+| Non-Audible Murmur Enhancement based on Statistical Conversion using Air- and Body-Conductive Microphones in Noisy Environments |  |  |
+| Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone | 2009 |  |
+| Improving Intelligibility of Enhanced Non-Audible Murmur Speech in Noisy Environments | 2015 |  |
+| Improving intelligibility of Nonaudible Murmur Enhancement in Noisy Environments / 非可聴つぶやき強調音声の雑音環境下における明瞭性改善 | 2015 |  |
+| Real-time statistical voice conversion implementation on DSP | 2013 |  |
+| Silent Communication: whispered speech-to-clear speech conversion | 2010 |  |
+| Acoustic compensation method for accepting different recording devices in body-conducted voice conversion | 2010 |  |
+| Determination of the vocal tract spectrum from the articulatory movements based on the search of an articulatory-acoustic database | 1998 |  |
+| Articulatory synthesis using corpus-based estimation of line spectrum pairs | 2005 |  |
+| NAM-to-Speech Conversion with Gaussian Mixture Models | 2005 |  |
+| Improving Body Transmitted Unvoiced Speech with Statistical Voice Conversion | 2006 |  |
+| Ouisper: Corpus Based Synthesis Driven by Articulatory Data | 2007 |  |
+| Speech synthesis from real time ultrasound images of the tongue | 2004 |  |
+| Statistical mapping between articulatory movements and acoustic spectrum using a Gaussian mixture model | 2008 |  |
+| Towards a Segmental Vocoder Driven by Ultrasound and Optical Images of the Tongue and Lips | 2008 |  |
+| Towards a Segmental Vocoder Driven by Ultrasound and Optical Images of the Tongue and Lips | 2008 |  |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Artificial speech synthesizer control by brain-computer interface | 2009 |  |
