@@ -3770,6 +3770,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Video-to-speech studies (the 165-study population of the M06 video-to-speech-synthesis table), classified by whether the waveform generator is trained together with the visual-to-acoustic path (joint end-to-end waveform training) or is a pre-trained or separately trained vocoder, and whether a DDSP or harmonic-plus-noise signal model is used. Boundary: a study counts under every design its full text names (related-work mentions included, upper bound); end-to-end training that stops at mel or units with a separate vocoder is not joint waveform training; versions count once.
 - Used in: [End-to-End Video-to-Speech Synthesis Using Generative Adversarial Networks](../../reviews/end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks/), [NaturalL2S: End-to-End High-quality Multispeaker Lip-to-Speech Synthesis with Differential Digital Signal Processing](../../reviews/naturall2s-end-to-end-high-quality-multispeaker-lip-to-speech-synthesis-with-differential-digita/), [SVTS: Scalable Video-to-Speech Synthesis](../../reviews/svts-scalable-video-to-speech-synthesis/)
 
+## kumar-envisioned-speech-eeg-decoder
+
+- Table: [`kumar-envisioned-speech-eeg-decoder.csv`](kumar-envisioned-speech-eeg-decoder.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders evaluated on the Kumar et al. (2018) envisioned-speech EEG recordings (Emotiv EPOC+, 14 channels, 128 Hz, 23 participants, 10 characters, 10 digits and 10 objects, one 10 s imagination period per class per participant), first public before 2025-10 (prior); 2025-10 to 2026-09 is [concurrent]. Versions of one study count once. Boundary: works that only cite the dataset, other Emotiv or Arabic envisioned-speech recordings, reviews, and subject-identification studies are excluded; decoders on these recordings that the target cites are included even without source text in the collection, with their design taken from the target's description. Design compared: decoder family and preprocessing (band filtering, ICA artifact removal) on 10-class and 30-class accuracy.
+- Used in: [EEG imagined speech neuro-signal preprocessing and deep learning classification](../../reviews/eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Analysis of EEG frequency bands for Envisioned Speech Recognition | 2022 |  |
+| A Transparent Baseline for Subject-Independent Imagined Speech EEG Decoding | 2026 |  |
+| Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG |  |  |
+| Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG | 2026 |  |
+| Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG | 2026 |  |
+| EEG imagined speech neuro-signal preprocessing and deep learning classification | 2026 |  |
+| Speech Decoding from EEG Signals | 2025 |  |
+| EEG imagined speech neuro-signal preprocessing and deep learning classification | 2026 |  |
+| EEG imagined speech neuro-signal preprocessing and deep learning classification | 2025 |  |
+| Envisioned speech recognition using EEG sensors (Kumar et al., Pers. Ubiquit. Comput. 2018) | 2018 |  |
+| ThoughtViz (Tirupattur et al., ACM Multimedia 2018) | 2018 |  |
+| Deep spatio-temporal model for EEG-based imagined speech recognition (Kumar and Scheme, ICASSP 2021) | 2021 |  |
+| Thinking is like processing a sequence of spatial and temporal words (Gallo and Corchs, IJCNN 2024; NetTraST) | 2024 |  |
+
 ## kumar-envisioned-speech-eeg-features
 
 - Table: [`kumar-envisioned-speech-eeg-features.csv`](kumar-envisioned-speech-eeg-features.csv) (7345 slot-filled, 4 pattern match, usual design in 2, 5 read in full)

@@ -1000,6 +1000,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 | EEG imagined speech neuro-signal preprocessing and deep learning classification | 2026 |  |
 | EEG imagined speech neuro-signal preprocessing and deep learning classification | 2025 |  |
 
+## kumar-envisioned-speech-eeg-test-partition
+
+- Table: [`kumar-envisioned-speech-eeg-test-partition.csv`](kumar-envisioned-speech-eeg-test-partition.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Same population as the M06 topic (decoders on the Kumar et al. 2018 envisioned-speech EEG recordings, prior before 2025-10). Design compared: the unit that separates test from training data: windows of the same 10 s recording on both sides; whole recordings held out; or held-out subjects with no data of the test subject in training or calibration. Boundary: a split stated only as a percentage of "the data" after windowing, with no unit, is counted as unit not stated.
+- Used in: [EEG imagined speech neuro-signal preprocessing and deep learning classification](../../reviews/eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Analysis of EEG frequency bands for Envisioned Speech Recognition | 2022 |  |
+| A Transparent Baseline for Subject-Independent Imagined Speech EEG Decoding | 2026 |  |
+| Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG |  |  |
+| Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG | 2026 |  |
+| Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG | 2026 |  |
+| EEG imagined speech neuro-signal preprocessing and deep learning classification | 2026 |  |
+| Speech Decoding from EEG Signals | 2025 |  |
+| EEG imagined speech neuro-signal preprocessing and deep learning classification | 2026 |  |
+| EEG imagined speech neuro-signal preprocessing and deep learning classification | 2025 |  |
+| Envisioned speech recognition using EEG sensors (Kumar et al., Pers. Ubiquit. Comput. 2018) | 2018 |  |
+| ThoughtViz (Tirupattur et al., ACM Multimedia 2018) | 2018 |  |
+| Deep spatio-temporal model for EEG-based imagined speech recognition (Kumar and Scheme, ICASSP 2021) | 2021 |  |
+| Thinking is like processing a sequence of spatial and temporal words (Gallo and Corchs, IJCNN 2024; NetTraST) | 2024 |  |
+
 ## laryngectomy-participant-silent-speech-evaluation
 
 - Table: [`laryngectomy-participant-silent-speech-evaluation.csv`](laryngectomy-participant-silent-speech-evaluation.csv) (6960 slot-filled, 49 pattern match, usual design in 35, 38 read in full)

@@ -1,0 +1,41 @@
+{
+ "target": "doi-10.1038-s41598-026-39395-6",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Kumar et al. 2018 protocol: picture cue, then 10 s imagination with eyes closed",
+  "M02": "class labels only",
+  "M03": "pooled-subject training; LOSO with fine-tuning on 20% of the held-out subject's windows",
+  "M04": "imagined (envisioned) characters, digits and object names",
+  "M05": "Emotiv EPOC+ 14 channels, 128 Hz, from the public dataset",
+  "M07": "none",
+  "M08": "one of 10, 20 or 30 class labels",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "cue identity as label",
+  "M13": "offline; cloud GPUs"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "kumar-envisioned-speech-eeg-decoder",
+   "inclusion_rule": "Decoders evaluated on the Kumar et al. (2018) envisioned-speech EEG recordings (Emotiv EPOC+, 14 channels, 128 Hz, 23 participants, 10 characters, 10 digits and 10 objects, one 10 s imagination period per class per participant), first public before 2025-10 (prior); 2025-10 to 2026-09 is [concurrent]. Versions of one study count once. Boundary: works that only cite the dataset, other Emotiv or Arabic envisioned-speech recordings, reviews, and subject-identification studies are excluded; decoders on these recordings that the target cites are included even without source text in the collection, with their design taken from the target's description. Design compared: decoder family and preprocessing (band filtering, ICA artifact removal) on 10-class and 30-class accuracy.",
+   "pattern": "(?i)envisioned speech|kumar.{0,40}(eeg|dataset|imagined)|emotiv.{0,200}(imagined|envisioned|covert|inner) speech|(imagined|envisioned) speech.{0,200}emotiv|thoughtviz",
+   "fulltext_pattern": "(?i)envisioned speech|kumar.{0,40}(EEG|dataset)|ThoughtViz|NetTraST",
+   "design_field": "model_family|architecture|preprocess|filter",
+   "metric": "10-class and 30-class accuracy, higher better"
+  },
+  {
+   "slot": "M12",
+   "topic": "kumar-envisioned-speech-eeg-test-partition",
+   "inclusion_rule": "Same population as the M06 topic (decoders on the Kumar et al. 2018 envisioned-speech EEG recordings, prior before 2025-10). Design compared: the unit that separates test from training data: windows of the same 10 s recording on both sides; whole recordings held out; or held-out subjects with no data of the test subject in training or calibration. Boundary: a split stated only as a percentage of \"the data\" after windowing, with no unit, is counted as unit not stated.",
+   "pattern": "same population as the M06 topic",
+   "design_field": "split unit",
+   "metric": "accuracy under a split that keeps test recordings out of training"
+  }
+ ]
+}
