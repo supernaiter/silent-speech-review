@@ -1,0 +1,12 @@
+{
+ "short": "Best one-model, four-rate LLM AVSR at publication (2.9% against 3.5% LRS3 WER at the coarsest rate); at full resolution only level (0.9%), and memory savings are claimed but not measured.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 AVSR with one LLM recogniser serving four audio-video token-rate pairs; Whisper-small, Llama 3.2-1B, 433 h labelled; WER at (16,5)",
+  "paper": "2.9% (MoME-23/4-MHSA, Table 1)",
+  "prior_best": "3.5% Llama-MTSK MSS [@cappellazzo2025mtsk]",
+  "today": "2.9% (this paper); [concurrent] Omni-AVSR 1.9% at (16,5) uses Whisper-medium and Llama 3.2-1B [@cappellazzo2025omni], not matched",
+  "basis": "Same encoders, LLM, rates, labelled data and 10-epoch recipe as Llama-MTSK; at full resolution with Whisper-medium and Llama 3.1-8B the target reaches 0.9%, level with MMS-LLaMA at 433 h [@yeo2025mmsllama]."
+ },
+ "position": "At publication MoME [@cappellazzo2025mome] set the best result for one LLM recogniser serving four audio-video token rates, 2.9% LRS3 WER at the coarsest pair (16,5) against 3.5% for the best prior such model, Llama-MTSK MSS [@cappellazzo2025mtsk] (same encoders, LLM and 433 h; Table 1), still the lowest under that condition (Appendix); at full resolution (Whisper-medium, Llama 3.1-8B) it is only level, 0.9% at (4,2), as MMS-LLaMA [@yeo2025mmsllama] with the same 433 h. The gain is carried by M03, sparse experts beside the frozen LLM with one router for all rates in place of per-scale LoRA: ahead, lower than the best Llama-MTSK variant in 15 of 16 matched cells over two datasets and two model sizes, while neither earlier mixture-of-experts AVSR model [@wu2024eva; @kim2025mohave] uses an LLM or several rates (Appendix). M06, one model for four rate pairs, is standard, Llama-MTSK's design. With the 8B LLM on LRS3 the lead is 0.0 to 0.2 points with no repeated runs, and the abstract's \"state-of-the-art performance across AVSR, ASR, and VSR tasks\" holds only against the Matryoshka baselines. Reduced memory, the first stated design goal, is not measured (App. E)."
+}
