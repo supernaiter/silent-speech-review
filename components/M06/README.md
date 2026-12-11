@@ -3460,6 +3460,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | BrainECHO: Semantic Brain Signal Decoding through Vector-Quantized Spectrogram Reconstruction for Whisper-Enhanced Text Generation | 2024 |  |
 | A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals | 2025 |  |
 
+## llm-avsr-modality-projector
+
+- Table: [`llm-avsr-modality-projector.csv`](llm-avsr-modality-projector.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: VSR and AVSR systems with a WER, CER or accuracy result (740 unique studies, 739 without the target), classified by how the main text maps encoder features into a language-model decoder: one linear or MLP layer, adapters, an attention-based connector, or routed expert projectors. Boundary: a study counts as a design only after the passage describing its mapping is read; related-work mentions, audio-only recognisers, recognisers with a Whisper or other non-language-model decoder, and synthesis work are excluded; versions count once; dated against 2025-05 (prior before 2024-11).
+- Used in: [Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach](../../reviews/scaling-and-enhancing-llm-based-avsr-a-sparse-mixture-of-projectors-approach/)
+
 ## llm-avsr-token-rate-elasticity
 
 - Table: [`llm-avsr-token-rate-elasticity.csv`](llm-avsr-token-rate-elasticity.csv) (7345 slot-filled, 740 pattern match, usual design in 2, 6 read in full)
