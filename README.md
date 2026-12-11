@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **672 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **673 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (52) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (279) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (255) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (23) · [Other sensors](#other-sensors) (19)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (52) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (279) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (255) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (23) · [Other sensors](#other-sensors) (20)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 650; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 651; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms](reviews/a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio/) (2026). 3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.
@@ -781,6 +781,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2018 | [Articulatory-to-Speech Conversion Using Bi-directional Long Short-term Memory](reviews/articulatory-to-speech-conversion-using-bi-directional-long-short-term-memory/) | Speech synthesis from EMA with spectrum, F0 and voicing predicted (mngu0, one male speaker) | Open-vocabulary read sentences (mngu0, 65 test sentences) | Single speaker (speaker-dependent) | One corpus; distributed train/validation/test split | Voiced (overt) speech | F0 RMSE 10.49 Hz, voicing error 10.32%, MCD 4.801 dB; listener WER 30.1% vs 14.3% analysis-synthesis |
 | 2014 | [Conversion from Facial Myoelectric Signals to Speech: A Unit Selection Approach](reviews/conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach/) | EMG-to-speech conversion (spectral MCD) |  | 2 male speakers | session-dependent, 4 sessions | audible | 5.75/5.19 dB MCD vs 5.92/5.6 frame-wise Gaussian mapping on two shared sessions |
 | 2012 | [Structured neuronal encoding and decoding of human speech features](reviews/structured-neuronal-encoding-and-decoding-of-human-speech-features/) | Overt production of five isolated vowels and CV syllables | 5 vowels | 11 patients, units pooled across patients | 14 sessions, pooled | Overt speech, offline | 93% five-vowel accuracy (chance 20%), sixfold cross-validation on a population pooled across patients |
+| 2012 | [Toward a Silent Speech Interface Based on Unspoken Speech](reviews/toward-a-silent-speech-interface-based-on-unspoken-speech/) | Within-subject classification of five imagined Spanish words (arriba, abajo, izquierda, derecha, seleccionar) | 5 words | Speaker-dependent, 21 subjects | One recording per subject, 10-fold cross-validation | Imagined (unspoken) speech | About 40% mean accuracy for bagged random forests (chance 20%), read from Fig. 2 |
 | 2011 | [Multimodal Deep Learning](reviews/multimodal-deep-learning/) |  |  | Not stated | Not stated | Not stated |  |
 
 ## Data
