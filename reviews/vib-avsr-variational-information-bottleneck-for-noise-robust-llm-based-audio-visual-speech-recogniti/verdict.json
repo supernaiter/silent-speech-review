@@ -1,0 +1,12 @@
+{
+ "short": "Below the best on clean LRS2 (2.38% against 2.1% earlier); a new noise protocol with gains only over its own baseline. The bottleneck is borrowed, and two tables disagree on the chosen model.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRS2 audio-visual WER on the clean test set with LRS2-only training (about 223 labelled hours); the paper's noise protocol (MUSAN babble and speech, -10 to 5 dB) has no earlier counterpart",
+  "paper": "2.38% clean (noisy training); 17.39% babble average against 18.85% for the re-trained Llama-AVSR",
+  "prior_best": "2.1% [@cappellazzo2025mtsk]",
+  "today": "2.1% [@cappellazzo2025mtsk]",
+  "basis": "Llama-MTSK with an 8B LLM and the same LRS2 training data reports 2.1%; VIB-AVSR uses a 1B LLM and reports 2.38%, and its noisy numbers are compared only with its own baseline."
+ },
+ "position": "On clean LRS2 with LRS2-only training, VIB-AVSR [@arora2026vibavsr] reaches 2.38% WER, above the 2.1% Llama-MTSK reported fifteen months earlier with the same 223 labelled hours and an 8B LLM [@cappellazzo2025mtsk], still the reference for that condition; its noisy results (17.39% averaged over MUSAN babble from −10 to 5 dB) have no earlier LLM-based counterpart and are measured only against the authors' re-trained Llama-AVSR at 18.85%. The changed component, a variational bottleneck on audio tokens inside the LLM (M06), is standard: bottlenecks regularised lip-reading representations before [@sheng2023iblip; @li2025mviblip], the in-LLM design follows a cited vision-language method [@oh2025vittle], and in Table 2 a bottleneck at the audio-encoder output, as in [@bai2025adaptive], reaches 15.03% against 14.86% for the chosen layers. Evaluation (M12) is weakest: the configuration was chosen on the babble conditions it is reported on, and Tables 1 and 2 give its per-SNR values differing by 0.40 to 1.02 points at four of five SNRs. A babble disagreement of that size exceeds the 0.13 to 0.24-point speech-noise gains at three of the four SNRs behind lower WER \"across all SNR conditions except 5 dB\" (Sec. 4.2), so that claim is supported only at −5 dB. The babble averages, 1.46 points lower with noisy training and 1.98 with clean training, exceed it and stand as a lead over a baseline with no repeated runs."
+}

@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-2606-29632-vibavsr",
+ "first_public": "2026-06",
+ "window": "prior before 2025-12; [concurrent] 2025-12 to 2026-12; [later] after 2026-12",
+ "setting": "sentence-level audio-visual speech recognition with text output; one population for all slots",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "voiced LRS2 speech (Llama-AVSR lineage)",
+  "M02": "transcripts",
+  "M03": "LoRA recipe of Llama-AVSR plus the KL term",
+  "M04": "voiced speech with MUSAN noise",
+  "M05": "Whisper-medium and AV-HuBERT encoders",
+  "M07": "no external LM",
+  "M08": "text",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS2",
+  "M13": "not measured"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-information-bottleneck-regularisation",
+   "inclusion_rule": "AVSR systems (earlier AVSR topic-table population, versions merged, non-recognisers excluded, cited AVSR systems added), labelled for a variational or information-bottleneck regulariser on a stream representation by reading every keyword match; LLM-decoder subset labelled for noise tests and regularisers on LLM hidden states; any-signal counterexamples searched with the same wording. Boundary: Bayesian weights, KL distillation or consistency losses do not count.",
+   "pattern": "audio[- ]visual speech recognition|audiovisual speech recognition|\\bavsr\\b",
+   "design_field": "full-text wording: information bottleneck, variational, KL, reparameterisation, LLM",
+   "metric": "WER (%) on LRS2, clean and under babble/speech noise; lower is better"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "earlier rule, dated against 2026-06; the 10 prior LLM-decoder systems labelled by reading for noise protocol, run spread and selection split",
+   "metric": "spread and selection reporting"
+  }
+ ]
+}
