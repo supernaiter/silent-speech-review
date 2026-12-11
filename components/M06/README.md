@@ -6343,6 +6343,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies whose ledger records a recognition-to-text decoder for a speech-related signal (any modality: EMG, ECoG, intracortical, EEG, video, ultrasound, NAM) and names phones, a lexicon/dictionary, an n-gram/language model, an HMM or CTC; the design compared is how sub-word units become words: HMM/GMM phone models with a pronunciation dictionary and n-gram LM, CTC-trained neural networks, or LLM rescoring. Boundary: a study counts under every design its full text names (upper bound); closed-set word classifiers without a recognition-to-text route are outside; versions once.
 - Used in: [Brain-to-text: decoding spoken phrases from phone representations in the brain](../../reviews/brain-to-text-decoding-spoken-phrases-from-phone-representations-in-the-brain/)
 
+## ten-phrase-lipreading-temporal-model-and-test-split
+
+- Table: [`ten-phrase-lipreading-temporal-model-and-test-split.csv`](ten-phrase-lipreading-temporal-model-and-test-split.csv) (7345 slot-filled, 90 pattern match, usual design in 12, 4 read in full)
+- Inclusion rule: Recognizers that report a visual-only classification accuracy of their own for the ten OuluVS2 phrases, recorded in OuluVS2 itself or in the iBUG normal/whispered/silent corpus that reuses them, merged by real title; each labelled by how the decision uses the frames of an utterance (temporal back end, multi-frame or concatenated-frame input, or independent single frames) and by how the test set is separated. Boundary: digit, sentence or viseme tasks, audio-visual recognition, speech synthesis, frontalization studies without a phrase accuracy, comparison-table and related-work mentions, and surveys are excluded. Dated against the target first public month 2025-09: prior before 2025-03, [concurrent] 2025-03 to 2026-03, [later] after. The same population carries the M12 split labels.
+- Used in: [Lip Reading to Distinguish Phrases Using Squeezenet](../../reviews/lip-reading-to-distinguish-phrases-using-squeezenet/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| End-To-End Visual Speech Recognition With LSTMs |  |  |
+| End-to-End Multi-View Lipreading |  |  |
+| End-to-End Audiovisual Fusion with LSTMs |  |  |
+| Visual Speech Recognition Using PCA Networks and LSTMs in a Tandem GMM-HMM System |  |  |
+| Combining Multiple Views for Visual Speech Recognition |  |  |
+| Visual-Only Recognition of Normal, Whispered and Silent Speech |  |  |
+| Harnessing GANs for Zero-shot Learning of New Classes in Visual Speech Recognition |  |  |
+| End-to-End Visual Speech Recognition for Small-Scale Datasets |  |  |
+| Multi-Perspective LSTM for Joint Visual Representation Learning |  |  |
+| Lip Reading in the Wild |  |  |
+| Lip Reading Using Committee Networks With Two Different Types of Concatenated Frame Images |  |  |
+| Multi-Angle Lipreading with Angle Classification-Based Feature Extraction and Its Application to Audio-Visual Speech Recognition |  |  |
+
 ## text-and-video-to-speech-decoder
 
 - Table: [`text-and-video-to-speech-decoder.csv`](text-and-video-to-speech-decoder.csv) (7345 slot-filled, 9 pattern match, usual design in 5, 4 read in full)
