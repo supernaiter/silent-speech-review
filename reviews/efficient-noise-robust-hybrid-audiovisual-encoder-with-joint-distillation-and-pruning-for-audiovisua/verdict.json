@@ -1,0 +1,12 @@
+{
+ "short": "Best LRS3 result for a compressed ~31M-parameter audio-visual encoder (3.1% vs 4.6% word error); the gain mixes pruning with other recipe changes, and noise and size claims are partial.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 test, clean audio-visual WER, encoder of about 31-32M parameters compressed from AV-HuBERT base, 433 h labelled fine-tuning, same 57M decoder",
+  "paper": "3.1% [@li2025hybrid]",
+  "prior_best": "4.6% [@li2023efficient]",
+  "today": "3.1% [@li2025hybrid]; no later matched result",
+  "basis": "Same labels, decoder and fine-tuning recipe on both sides; the comparator row is copied from the 2023 paper; whole-system compact recognisers trained on 818 h reached 1.99% to 2.1% at about 60M parameters."
+ },
+ "position": "Among audio-visual encoders of about 31M parameters compressed from AV-HuBERT base and fine-tuned on LRS3's 433 h with the same decoder, the paper's 3.1% clean test WER [@li2025hybrid] was the best at publication against 4.6% for the same group's distillation-only student [@li2023efficient], and none of the later studies in the population reports a matched result (Appendix), so it still stands. The one changed component, the encoder compression stage (M06), is ahead: none of the 266 earlier lip-reading and audio-visual recognisers combines distillation with structured pruning (Appendix), and the 1.5-point lead is well outside the 0.4-point bootstrap interval reported on LRS3 near this error level [@gimeno2025branchformer]. Credit is split: transformer-only pruning already reaches 3.8%, and the student's initialisation and teacher also change without a distillation-only control (Table 2, Sec. 2). The noise-robustness claim overreaches: the earlier student is reported in 2 of the 9 noisy test cells, and at 0 dB babble the new student loses 11.3 points from clean where its teacher loses 4.6 (Table 2). The efficiency claim counts the encoder alone; with the decoder the system has about 88M parameters, where compact recognisers designed from scratch already reached 1.99% to 2.1% [@burchi2023avec; @gimeno2025branchformer], though on 818 h of labelled data rather than 433 h."
+}
