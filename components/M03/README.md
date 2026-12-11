@@ -686,6 +686,41 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Extracting the Auditory Attention in a Dual-Speaker Scenario From EEG | 2021 |  |
 | Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2022 |  |
 
+## noninvasive-sentence-decoder-training-recordings
+
+- Table: [`noninvasive-sentence-decoder-training-recordings.csv`](noninvasive-sentence-decoder-training-recordings.csv) (1526 slot-filled, 111 pattern match, usual design in 15, 5 read in full)
+- Inclusion rule: Sentence or word-sequence text decoders from scalp EEG or MEG, first public before 2026-02, any task (perception, reading, speaking, imagined speech, typing). Boundary: closed-set word or character classifiers, speech or waveform synthesis scored only through an ASR, intracranial recordings, reviews, datasets without a decoder and non-neural signals are excluded; versions of one study count once; works dated within 2026 without a month are date unresolved and not counted as prior. Design compared: where the training recordings come from (public listening or reading corpora versus recordings of the decoded production task made for the study) and how many hours each participant contributes.
+- Used in: [Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings](../../reviews/accurate-decoding-of-natural-sentences-from-non-invasive-brain-recordings/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| Improving EEG based Continuous Speech Recognition | 2019 |  |
+| Continuous Speech Recognition using EEG and Video |  |  |
+| EEG based Continuous Speech Recognition using Transformers | 2020 |  |
+| Continuous Silent Speech Recognition using EEG |  |  |
+| Improving EEG based continuous speech recognition using GAN | 2020 |  |
+| Understanding effect of speech perception in EEG based speech recognition systems | 2020 |  |
+| Constrained Variational Autoencoder for improving EEG based Speech Recognition Systems | 2020 |  |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| NeuSpeech: Decode Neural signal as Speech |  |  |
+| EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer |  |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024 |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation |  |  |
+| On Creating A Brain-To-Text Decoder |  |  |
+| Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding |  |  |
+| Brain-to-Text Decoding: A Non-invasive Approach via Typing |  |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG |  |  |
+| DELTA: Language Diffusion-based EEG-to-Text Architecture | 2025 |  |
+| Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding | 2026 |  |
+| Towards Sentence Level Imagined Speech Generation from EEG signals |  |  |
+| Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model | 2025 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+
 ## normal-speech-model-transfer-to-unvoiced-or-body-conducted-input
 
 - Table: [`normal-speech-model-transfer-to-unvoiced-or-body-conducted-input.csv`](normal-speech-model-transfer-to-unvoiced-or-body-conducted-input.csv) (1526 slot-filled, 155 pattern match, usual design in 2, 6 read in full)
