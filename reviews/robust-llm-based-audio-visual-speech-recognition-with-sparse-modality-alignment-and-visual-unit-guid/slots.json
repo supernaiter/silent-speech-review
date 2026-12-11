@@ -63,25 +63,25 @@
   "choice": [
    "Upper-encoder cross-attention; entropy-gated visual injection"
   ],
-  "field": "No reliability signal; of 244 prior (44 name one)",
-  "n": 244,
-  "matched": 44,
+  "field": "Fusion without a reliability signal; at most 44 of 244 prior mention one",
+  "n": null,
+  "matched": null,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
-  "note": "Token-wise reliability gate times tanh scalar per decoder layer in [@lim2025routergated]; entropy as reliability since [@lee2008adaptive].",
-  "sota": "[@yang2025avwhisper] 0.56% clean, 433 h"
+  "note": "Token-wise reliability gate times tanh scalar per decoder layer in [@lim2025routergated]; entropy as reliability since at least [@lee2008adaptive].",
+  "sota": "– (paper lowest at 433 h; [@su2026m2savsr] 0.82% [concurrent])"
  },
  "M07": {
   "choice": [
    "LLaMA2-7B LoRA rescoring of N-best with visual unit tokens"
   ],
-  "field": "External or n-gram LM; of 244 prior (32); LLM N-best correction in 3",
+  "field": "One-pass decoding; LLM N-best correction in 3 of 244 prior",
   "n": 244,
-  "matched": 32,
+  "matched": 3,
   "matched_tier": "pattern match (unique studies)",
-  "verdict": "standard",
-  "note": "Follows [@ghosh2024lipger] and [@liu2025avger]; no text-only control, N or oracle WER.",
-  "sota": "[@liu2025avger] 1.10% clean after LLM correction"
+  "verdict": "ahead",
+  "note": "Ahead by result: 0.75% vs earlier 0.90% at 433 h; design follows [@ghosh2024lipger] and [@liu2025avger]; no text-only control, N or oracle WER.",
+  "sota": "Paper 0.75% at 433 h; earlier [@liu2025avger] 1.10% (270 h re-split)"
  },
  "M08": {
   "choice": [
@@ -135,13 +135,13 @@
   "choice": [
    "Babble 10 to -10 dB; comparator rows from other noise files"
   ],
-  "field": "Babble test, source varies; of 244 prior (93)",
-  "n": 244,
-  "matched": 93,
+  "field": "Babble test, source varies by paper",
+  "n": null,
+  "matched": null,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
   "note": "Whisper-Flamingo row is its LRS3-babble column; MMS-LLaMA row is a NOISEX ablation row.",
-  "sota": "[@rouditchenko2024whisperflamingo] per-source babble, 5.8% MUSAN at 0 dB"
+  "sota": "–"
  },
  "M13": {
   "choice": [

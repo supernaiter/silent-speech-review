@@ -40,6 +40,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Reconstitution de la parole par imagerie ultrasonore et video de l appareil vocal (doctoral thesis, Hueber) |  |  |
 | Decoding spoken words using local field potentials recorded from the cortical surface |  |  |
 
+## avsr-llm-nbest-rescoring
+
+- Table: [`avsr-llm-nbest-rescoring.csv`](avsr-llm-nbest-rescoring.csv) (119 slot-filled, 349 pattern match, usual design in 32, 3 read in full)
+- Inclusion rule: AVSR systems (347 unique studies whose ledger names audio-visual speech recognition, both target folders excluded), classified by the use-time second pass their full text names: an external or n-gram language model, N-best or lattice rescoring, an LLM that corrects or rescores N-best hypotheses (generative error correction), and visual units (discrete visual tokens or viseme posteriors). Boundary: a study counts under every design its text names (related-work mentions included, upper bound); prior and [concurrent] LLM-correction matches count as designs only after their passage is read; acoustic-only LLM correction outside the population counts only when the study applies it to AVSR (UADF).
+- Used in: [Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment and Visual Unit-Guided Refinement](../../reviews/robust-llm-based-audio-visual-speech-recognition-with-sparse-modality-alignment-and-visual-unit-guid/)
+
 ## avsr-rover-system-combination
 
 - Table: [`avsr-rover-system-combination.csv`](avsr-rover-system-combination.csv) (119 slot-filled, 5 pattern match, 2 read in full)
