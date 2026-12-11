@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced speech (LRS2, LRS3, MuAViC)"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts; corruption masks label segment reliability"
+     ],
+     "field": "Transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Reliability labels from the corruption generator."
+    },
+    "M03": {
+     "choice": [
+      "Frozen Whisper and BRAVEn heads; LoRA-tuned LLM"
+     ],
+     "field": "Frozen recognisers, LoRA-tuned LLM",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Baselines trained on SNR ≥ 0 dB only."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; synthetic corruption at test"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Mouth video plus single microphone"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Clean/Noisy/Mixed token per 0.4 s per stream, as prompt text"
+     ],
+     "field": "No time-resolved reliability estimate (217); 12 weight fusion by it",
+     "n": 237,
+     "matched": 217,
+     "verdict": "standard",
+     "note": "About 1 point WER; no effect on one stream alone."
+    },
+    "M07": {
+     "choice": [
+      "LLM composes separate ASR and VSR 5-best lists"
+     ],
+     "field": "No LLM second pass (234); LLM correction of one list in 3",
+     "n": 237,
+     "matched": 234,
+     "verdict": "ahead",
+     "note": "24.6% to 14.2% against the audio-only corrector (trained on SNR ≥ 0 dB only)."
+    },
+    "M08": {
+     "choice": [
+      "Word sequence"
+     ],
+     "field": "Word sequence",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Dataset transcripts"
+     ],
+     "field": "Dataset transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "WER per noise type, no run spread, no end-to-end AVSR baseline"
+     ],
+     "field": "WER on LRS2 or LRS3 with added noise",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Main multilingual table shows 4 of 8 languages."
+    },
+    "M13": {
+     "choice": [
+      "Two beam searches plus LLM; latency not measured"
+     ],
+     "field": "Often not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Slower than one end-to-end model (authors)."
+    }
+   }
+  }
+ ]
+}
