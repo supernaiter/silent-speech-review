@@ -1,0 +1,34 @@
+{
+ "target": "doi-10.5220-0002814100220031",
+ "pids": [
+  "doi-10.5220-0002814100220031"
+ ],
+ "changed": [
+  "M03"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Prompted reading of 50 English sentences per session in audible, whispered and silent modes, fixed order.",
+  "M02": "Silent-EMG time alignment from an audible- or whisper-trained recognizer of the same session (cross-modal labeling, Wand et al. 2009).",
+  "M04": "Silently mouthed speech.",
+  "M05": "Five facial surface EMG channels from a six-channel system, 600 Hz, layout of Maier-Hein et al. 2005.",
+  "M06": "TD15 time-domain features, LDA to 32 dimensions, phonetic-feature HMMs (Schultz and Wand).",
+  "M07": "Trigram Broadcast News language model, test perplexity 24.24, 108-word test-restricted vocabulary.",
+  "M08": "Word sequence.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Prompt text of parallel BASE/SPEC sentence sets.",
+  "M12": "Session-dependent 40/10 split, one mean WER per system.",
+  "M13": "Wired laboratory recording, quiet room."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "emg-speaking-mode-compensation",
+   "inclusion_rule": "Include EMG speech recognizers that record silent (mouthed, non-audible, subvocal) speech together with audible or whispered speech from the same speakers and report a recognition measure on the silent EMG; classify each by how the silent recognizer uses the other mode: (A) mode-specific training only, (B) models, alignments or pooled training data from audible or whispered EMG (cross-modal testing, cross-modal labeling, mixed training), (C) signal-level mapping of silent EMG toward the other mode. Boundary: silent-only corpora, audible-only recognizers, EMG-to-speech synthesis without a recognition measure, speaking-mode classification, reviews and neuroscience studies are excluded; versions merged by title; every work the target cites is decided.",
+   "pattern": "(\\bEMG\\b|electromyog|sEMG|surface_emg).{0,600}(speaking[ _-]?mode|whisper|mouthed|non-audible|subvocal|silently articulated|silent (EMG|speech|mode)|vocalized)|(speaking[ _-]?mode|whisper|mouthed|non-audible|subvocal|silent (EMG|speech|mode)|vocalized).{0,600}(\\bEMG\\b|electromyog|sEMG|surface_emg)",
+   "design_field": "supervision_kind / adaptation",
+   "metric": "silent-EMG word error rate, session-dependent"
+  }
+ ]
+}
