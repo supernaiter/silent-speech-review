@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced TED and VoxCeleb2 speech"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts; closest N-best candidate as rescoring target"
+     ],
+     "field": "Text labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Second-stage label follows N-best correction practice [@liu2025avger]."
+    },
+    "M03": {
+     "choice": [
+      "Frozen encoders; trained fusion blocks; LoRA LLM; two stages"
+     ],
+     "field": "Frozen encoders with adapters or LoRA",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Noise augmentation in training not stated."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; babble at test"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Mouth video plus audio"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Upper-encoder cross-attention; entropy-gated visual injection"
+     ],
+     "field": "Fusion without a reliability signal; at most 44 of 244 prior mention one",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Token-wise reliability gate times tanh scalar per decoder layer in [@lim2025routergated]; entropy as reliability since at least [@lee2008adaptive]."
+    },
+    "M07": {
+     "choice": [
+      "LLaMA2-7B LoRA rescoring of N-best with visual unit tokens"
+     ],
+     "field": "One-pass decoding; LLM N-best correction in 3 of 244 prior",
+     "n": 244,
+     "matched": 3,
+     "verdict": "ahead",
+     "note": "Ahead by result: 0.75% vs earlier 0.90% at 433 h; design follows [@ghosh2024lipger] and [@liu2025avger]; no text-only control, N or oracle WER."
+    },
+    "M08": {
+     "choice": [
+      "Text"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 original test set"
+     ],
+     "field": "Public split",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "Babble 10 to -10 dB; comparator rows from other noise files"
+     ],
+     "field": "Babble test, source varies by paper",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Whisper-Flamingo row is its LRS3-babble column; MMS-LLaMA row is a NOISEX ablation row."
+    },
+    "M13": {
+     "choice": [
+      "No FLOPs, latency or memory"
+     ],
+     "field": "Rarely reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Efficiency is a stated motivation (Abstract; Sec. 4) but is not measured."
+    }
+   }
+  }
+ ]
+}

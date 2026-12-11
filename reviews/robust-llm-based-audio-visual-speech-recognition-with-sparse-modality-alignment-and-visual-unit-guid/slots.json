@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced TED and VoxCeleb2 speech"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Transcripts; closest N-best candidate as rescoring target"
+  ],
+  "field": "Text labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Second-stage label follows N-best correction practice [@liu2025avger].",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Frozen encoders; trained fusion blocks; LoRA LLM; two stages"
+  ],
+  "field": "Frozen encoders with adapters or LoRA",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Noise augmentation in training not stated.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech; babble at test"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Mouth video plus audio"
+  ],
+  "field": "Camera plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Upper-encoder cross-attention; entropy-gated visual injection"
+  ],
+  "field": "Fusion without a reliability signal; at most 44 of 244 prior mention one",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "Token-wise reliability gate times tanh scalar per decoder layer in [@lim2025routergated]; entropy as reliability since at least [@lee2008adaptive].",
+  "sota": "– (paper lowest at 433 h; [@su2026m2savsr] 0.82% [concurrent])"
+ },
+ "M07": {
+  "choice": [
+   "LLaMA2-7B LoRA rescoring of N-best with visual unit tokens"
+  ],
+  "field": "One-pass decoding; LLM N-best correction in 3 of 244 prior",
+  "n": 244,
+  "matched": 3,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "ahead",
+  "note": "Ahead by result: 0.75% vs earlier 0.90% at 433 h; design follows [@ghosh2024lipger] and [@liu2025avger]; no text-only control, N or oracle WER.",
+  "sota": "Paper 0.75% at 433 h; earlier [@liu2025avger] 1.10% (270 h re-split)"
+ },
+ "M08": {
+  "choice": [
+   "Text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 original test set"
+  ],
+  "field": "Public split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Babble 10 to -10 dB; comparator rows from other noise files"
+  ],
+  "field": "Babble test, source varies by paper",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "Whisper-Flamingo row is its LRS3-babble column; MMS-LLaMA row is a NOISEX ablation row.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "No FLOPs, latency or memory"
+  ],
+  "field": "Rarely reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Efficiency is a stated motivation (Abstract; Sec. 4) but is not measured.",
+  "sota": "–"
+ }
+}
