@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced speech video (LRS2 BBC broadcasts) summed into two-talker overlaps"
+  ],
+  "field": "Voiced audio-visual corpora",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Simulated overlaps of single-talker recordings.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Transcripts of both talkers; visual front end from a lip-reading model trained on LRW words"
+  ],
+  "field": "Paired transcripts; pretrained lip front end",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Word-labelled front end the baseline lacks.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Joint CTC/attention; permutation-invariant training only for audio-only encoders"
+  ],
+  "field": "Permutation-invariant training for multi-talker output",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Dropping it follows from the fusion design (M06).",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Overt speech, two fully overlapping talkers, offline"
+  ],
+  "field": "Overt speech, offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Single-channel audio; one mouth crop per talker at 25 fps"
+  ],
+  "field": "Per-talker lip video with single- or multi-channel audio",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "All talkers' lip features queried by the audio inside one encoder (cross-attention); dual-attention or dual-decoder variants"
+  ],
+  "field": "One target face per pass, with or without a separation stage",
+  "n": 3,
+  "matched": 3,
+  "matched_tier": "pattern",
+  "verdict": "ahead",
+  "note": "All faces in one encoder: 0 of 3 prior; concurrent Rose et al. [@rose2021overlapping].",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "RNN language model trained on the training transcripts"
+  ],
+  "field": "External language model in decoding",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "One transcript per talker, output order fixed by the face streams"
+  ],
+  "field": "One transcript per queried target face",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "–",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "–",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Two LRS2 utterances summed at -10 to 10 dB; no noise or reverberation"
+  ],
+  "field": "Simulated mixtures of benchmark recordings",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "CER and WER, fixed and minimum permutation, own mixtures, one run each"
+  ],
+  "field": "WER on simulated mixtures",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "No released mixture list.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "No parameter counts; Concat at 768 dimensions against 256"
+  ],
+  "field": "Model size stated where architectures are compared",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_reported",
+  "note": "–",
+  "sota": "–"
+ }
+}
