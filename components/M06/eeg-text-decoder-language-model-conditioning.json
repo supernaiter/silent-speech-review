@@ -11326,6 +11326,339 @@
   "unclassified": 0
  },
  "used_by": [
+  "bridging-brain-signals-and-language-a-deep-learning-approach-to-eeg-to-text-decoding",
   "escaping-the-bleu-trap-a-signal-grounded-framework-with-decoupled-semantic-guidance-for-eeg-to-text-decoding"
- ]
+ ],
+ "screen_bridging-brain-signals-and-language-a-deep-learning-approach-to-eeg-to-text-decoding": {
+  "window": "prior = first public before 2024-08; [concurrent] 2024-08 to 2025-08 (target first public 2025-02, arXiv v1); [later] after 2025-08",
+  "population_note": "Scalp EEG or MEG decoders with open-vocabulary multi-word text output, as in this topic's inclusion rule; the same population and decisions serve the M06 and M12 topics of this review. Versions merged by title.",
+  "folder_decisions": {
+   "include": 58,
+   "exclude": 805
+  },
+  "unclassified": 0,
+  "target_citations_included": [
+   {
+    "study": "feng-cscl",
+    "first_public": "2023-01",
+    "locator": "arXiv:2301.09237",
+    "source": "cited by the target; outside the collection"
+   },
+   {
+    "study": "amrani",
+    "first_public": "2023-11",
+    "locator": "arXiv:2312.09430; doi:10.1109/JBHI.2024.3416066",
+    "source": "cited by the target; outside the collection"
+   },
+   {
+    "study": "wangji",
+    "pids": [
+     "arxiv-2112.02690"
+    ]
+   },
+   {
+    "study": "dewave",
+    "locator": "arXiv:2309.14030"
+   }
+  ],
+  "added_without_source_text": [
+   {
+    "study": "unicorn",
+    "first_public": "2023-07",
+    "locator": "arXiv:2307.05355"
+   },
+   {
+    "study": "belt",
+    "first_public": "2023-09",
+    "locator": "arXiv:2309.12056"
+   },
+   {
+    "study": "e2tptr",
+    "first_public": "2024-02",
+    "locator": "arXiv:2402.17433"
+   }
+  ],
+  "target_citations_excluded": {
+   "Makin et al. 2020; Moses et al. 2021; Anumanchipalli et al. 2019; Willett et al. 2021 and 2023; Pandarinath et al. 2017; Jarosiewicz et al. 2015": "not scalp EEG or MEG (ECoG or intracortical)",
+   "Tang et al. 2023": "fMRI",
+   "Defossez et al. 2023": "segment retrieval without generated text",
+   "Nieto et al. 2022": "dataset without an open-vocabulary text decoder",
+   "Brigham and Kumar 2010": "isolated-unit classification",
+   "Lee et al. 2018": "selection-based speller",
+   "Jayalath et al. 2024": "phoneme and speech detection, no text generation"
+  }
+ },
+ "design_labels_bridging-brain-signals-and-language-a-deep-learning-approach-to-eeg-to-text-decoding": {
+  "population": "13 prior studies (first public before 2024-08)",
+  "studies": [
+   {
+    "study": "wangji",
+    "first_public": "2021-12",
+    "timing": "prior",
+    "pids": [
+     "arxiv-2112.02690"
+    ],
+    "m06_backbone": "BART",
+    "m12_design": "teacher-forced test output (authors later report an evaluation bug)"
+   },
+   {
+    "study": "feng-cscl",
+    "first_public": "2023-01",
+    "timing": "prior",
+    "pids": [],
+    "m06_backbone": "BART-based seq2seq; the abstract reports the method 'combined with diverse models and architectures' (several backbones)",
+    "m12_design": "generation mode not determined (abstract only)"
+   },
+   {
+    "study": "megsemrecon",
+    "first_public": "2023-09",
+    "timing": "prior",
+    "pids": [
+     "arxiv-2309.07701"
+    ],
+    "m06_backbone": "other (language-model candidate search)",
+    "m12_design": "free-running beam search"
+   },
+   {
+    "study": "dewave",
+    "first_public": "2023-09",
+    "timing": "prior",
+    "pids": [],
+    "m06_backbone": "BART",
+    "m12_design": "teacher-forced test output (stated by its authors)"
+   },
+   {
+    "study": "amrani",
+    "first_public": "2023-11",
+    "timing": "prior",
+    "pids": [],
+    "m06_backbone": "BART, then GPT-4 rewriting",
+    "m12_design": "generation mode unstated (values reprinted in the target, Table V)"
+   },
+   {
+    "study": "unicorn",
+    "first_public": "2023-07",
+    "timing": "prior",
+    "pids": [],
+    "m06_backbone": "pretrained language-model decoder (backbone not named in the abstract)",
+    "m12_design": "generation mode not determined (abstract only)"
+   },
+   {
+    "study": "belt",
+    "first_public": "2023-09",
+    "timing": "prior",
+    "pids": [],
+    "m06_backbone": "pretrained language-model decoder (backbone not named in the abstract)",
+    "m12_design": "generation mode not determined (abstract only)"
+   },
+   {
+    "study": "resplit",
+    "first_public": "2023-12",
+    "timing": "prior",
+    "pids": [
+     "arxiv-2312.10987"
+    ],
+    "m06_backbone": "BART-based decoders re-evaluated",
+    "m12_design": "generation mode unstated in v1 (the shuffled-input test and teacher-forcing reruns first appear in v4, 2025-08, [later])"
+   },
+   {
+    "study": "e2tptr",
+    "first_public": "2024-02",
+    "timing": "prior",
+    "pids": [],
+    "m06_backbone": "BART (abstract)",
+    "m12_design": "generation mode not determined (abstract only)"
+   },
+   {
+    "study": "neuspeech",
+    "first_public": "2024-03",
+    "timing": "prior",
+    "pids": [
+     "arxiv-2403.01748"
+    ],
+    "m06_backbone": "other (Whisper-type decoder)",
+    "m12_design": "free-running generation"
+   },
+   {
+    "study": "eeg2text",
+    "first_public": "2024-05",
+    "timing": "prior",
+    "pids": [
+     "arxiv-2405.02165"
+    ],
+    "m06_backbone": "BART",
+    "m12_design": "generation mode unstated"
+   },
+   {
+    "study": "jo",
+    "first_public": "2024-05",
+    "timing": "prior",
+    "pids": [
+     "pmc-12770527-eegtotext",
+     "pmc-12770527-eegnoise",
+     "doi-10.1038-s41598-025-29587-x"
+    ],
+    "m06_backbone": "BART, Pegasus and T5 compared",
+    "m12_design": "free-running and teacher-forced reruns; random-input control"
+   },
+   {
+    "study": "mad",
+    "first_public": "2024-06",
+    "timing": "prior",
+    "pids": [
+     "arxiv-2406.01512"
+    ],
+    "m06_backbone": "other (Whisper-type decoder)",
+    "m12_design": "free-running generation; Gaussian-input bound"
+   }
+  ],
+  "concurrent_unique": 10,
+  "concurrent": [
+   "neugpt 2024-10",
+   "see 2024-09",
+   "augvae 2025-01",
+   "creating 2025-01",
+   "brain2qwerty 2025-02",
+   "glim 2025-05",
+   "multimodalmind 2025-05",
+   "unlocking 2025-05",
+   "eeg2textcn 2025-06",
+   "rastogi 2025-08"
+  ],
+  "design_compared": "which pretrained language model decodes the brain features, and whether several backbones are compared"
+ },
+ "usual_approach_bridging-brain-signals-and-language-a-deep-learning-approach-to-eeg-to-text-decoding": {
+  "design": "BART as the decoder language model",
+  "n": 8,
+  "tier": "confirmed",
+  "population_unique": 13,
+  "pids": [
+   "arxiv-2112.02690",
+   "arxiv-2312.10987",
+   "arxiv-2405.02165",
+   "pmc-12770527-eegtotext"
+  ],
+  "basis": "design labels per prior study from the passages read and the earlier labels of this topic table; Feng (C-SCL), DeWave and Amrani are cited by the target and labelled from their abstracts or the target's description"
+ },
+ "prior_time_tally_bridging-brain-signals-and-language-a-deep-learning-approach-to-eeg-to-text-decoding": {
+  "window": "prior = first public before 2024-08; [concurrent] 2024-08 to 2025-08 (target first public 2025-02, arXiv v1); [later] after 2025-08",
+  "population_prior_unique": 13,
+  "design_counts": [
+   {
+    "design": "BART as the decoder language model",
+    "n": 8,
+    "of": 13,
+    "studies": [
+     "wangji",
+     "feng-cscl",
+     "dewave",
+     "amrani",
+     "resplit",
+     "e2tptr",
+     "eeg2text",
+     "jo"
+    ]
+   },
+   {
+    "design": "pretrained decoder, backbone not named in the abstract",
+    "n": 2,
+    "of": 13,
+    "studies": [
+     "unicorn",
+     "belt"
+    ]
+   },
+   {
+    "design": "two or more pretrained language-model backbones compared",
+    "n": 2,
+    "of": 13,
+    "studies": [
+     "jo",
+     "feng-cscl"
+    ]
+   },
+   {
+    "design": "other decoder (Whisper-type or LM candidate search)",
+    "n": 3,
+    "of": 13,
+    "studies": [
+     "megsemrecon",
+     "neuspeech",
+     "mad"
+    ]
+   }
+  ],
+  "unclassified": 0
+ },
+ "state_of_the_art_bridging-brain-signals-and-language-a-deep-learning-approach-to-eeg-to-text-decoding": {
+  "pid": "arxiv-2603.03312",
+  "year": 2026,
+  "timing": "later",
+  "metric": "4-way retrieval of generated text, ZuCo, sentence-disjoint split, no teacher forcing, seven seeds (chance 25%), frozen Flan-T5-Large decoder; GLIM rerun 42.4%",
+  "value": 50.4,
+  "unit": "%"
+ },
+ "read_fulltext_bridging-brain-signals-and-language-a-deep-learning-approach-to-eeg-to-text-decoding": [
+  {
+   "pid": "pmc-12770527-eegtotext",
+   "role": "prior",
+   "loc": "Introduction",
+   "quote": "noise-baseline testing across multiple architectures (BART, Pegasus, T5)"
+  },
+  {
+   "pid": "pmc-12770527-eegtotext",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "T5 consistently achieved BLEU-1 scores approximately 3 higher than other models across both EEG and noise conditions"
+  },
+  {
+   "pid": "pmc-12770527-eegtotext",
+   "role": "prior",
+   "loc": "Table 2, BART w/tf rows",
+   "quote": "Random Random 41.6 ± 1.1 24.7 ± 0.8 14.4 ± 0.6 8.4 ± 0.4 29.6 ± 1.3 35.8 ± 1.6 32.3 ± 1.5"
+  },
+  {
+   "pid": "arxiv-2603.03312",
+   "role": "sota",
+   "loc": "Implementation details",
+   "quote": "employingFlan-T5-Large(via HuggingFace Transformers) as the pre-trained language model"
+  }
+ ],
+ "tally_bridging-brain-signals-and-language-a-deep-learning-approach-to-eeg-to-text-decoding": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 688,
+  "usual_approach": {
+   "design": "BART as the decoder language model",
+   "n": 8,
+   "tier": "confirmed",
+   "population_unique": 13
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2603.03312",
+   "year": 2026,
+   "timing": "later",
+   "metric": "4-way retrieval of generated text, ZuCo, sentence-disjoint split, no teacher forcing, seven seeds (chance 25%), frozen Flan-T5-Large decoder; GLIM rerun 42.4%",
+   "value": 50.4,
+   "unit": "%"
+  },
+  "read_prior": [
+   "pmc-12770527-eegtotext"
+  ],
+  "unclassified": 0
+ },
+ "known_item_recall_bridging-brain-signals-and-language-a-deep-learning-approach-to-eeg-to-text-decoding": {
+  "known_items": [
+   "wangji",
+   "feng-cscl",
+   "dewave",
+   "amrani",
+   "unicorn",
+   "belt",
+   "e2tptr"
+  ],
+  "basis": "the four decoders the target cites plus three ZuCo BART-era decoders cited by Jo et al. and Yin et al.",
+  "in_collection": 1,
+  "recall": 0.14,
+  "in_population": 7
+ }
 }
