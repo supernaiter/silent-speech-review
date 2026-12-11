@@ -361,7 +361,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`lipreading-compute-cost-reporting.csv`](lipreading-compute-cost-reporting.csv) (6075 slot-filled, 238 pattern match, usual design in 3, 5 read in full)
 - Inclusion rule: Lip-reading decoders of the shared population classified by what their full text reports about inference cost: FLOPs or multiply-adds, parameter counts, latency or run time, and a timing measured on a named device (phone, embedded board, CPU). Boundary: pattern counts include mentions; the prior and concurrent device-timing hits were read and only measurements of a lip-reading model count.
-- Used in: [Deformation Flow Based Two-Stream Network for Lip Reading](../../reviews/deformation-flow-based-two-stream-network-for-lip-reading/), [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/)
+- Used in: [Deformation Flow Based Two-Stream Network for Lip Reading](../../reviews/deformation-flow-based-two-stream-network-for-lip-reading/), [Lightweight Operations for Visual Speech Recognition](../../reviews/lightweight-operations-for-visual-speech-recognition/), [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/)
 
 ## long-term-home-use
 

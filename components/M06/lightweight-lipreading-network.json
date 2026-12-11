@@ -843,6 +843,50 @@
    "quote": "MobileNetV4 + TCN (Star-V block) 2.0 14.0 88.1",
    "by": "towards-practical-lipreading-with-distilled-and-efficient-models",
    "timing": "later"
+  },
+  {
+   "pid": "arxiv-2502.04834",
+   "role": "target",
+   "loc": "Tables II, III, VI; Sec. IV-C",
+   "quote": "both of our proposed temporal convolution networks with Ghost modules outperform the ResNet-18 and MS-TCN architecture [10] by 1.3% and 2.1% accuracy at 74.3% and 47.7% fewer FLOPS, respectively.",
+   "by": "lightweight-operations-for-visual-speech-recognition"
+  },
+  {
+   "pid": "doi-10.3390-electronics12051151",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "this paper adopts GhostNet as the backbone network for spatial",
+   "by": "lightweight-operations-for-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "role": "prior",
+   "loc": "Table 3",
+   "quote": "84.4 9.3 1.26",
+   "by": "lightweight-operations-for-visual-speech-recognition"
+  },
+  {
+   "pid": "cvf-xu20-aemsr",
+   "role": "prior",
+   "loc": "Fig. 3",
+   "quote": "ers are all depthwise separable",
+   "by": "lightweight-operations-for-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2508.17894",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "MobileNetV4 + TCN (Star-V block) 2.0 14.0 88.1",
+   "by": "lightweight-operations-for-visual-speech-recognition",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "role": "sota",
+   "loc": "Table 7",
+   "quote": "SwinLip (Ours) 1.92 (3.40) 12.46 (53.84) 90.67",
+   "by": "lightweight-operations-for-visual-speech-recognition",
+   "timing": "concurrent"
   }
  ],
  "known_item_recall": {
@@ -1535,6 +1579,7 @@
   "timing": "later"
  },
  "used_by": [
+  "lightweight-operations-for-visual-speech-recognition",
   "towards-practical-lipreading-with-distilled-and-efficient-models"
  ],
  "tally": {
@@ -1565,5 +1610,287 @@
   "unread": 60,
   "confirmed_unique": 0,
   "known_item_recall": 0.5
+ },
+ "inclusion_rule_lightweight-operations-for-visual-speech-recognition": "Lip-reading decoders (video at test) whose recogniser uses an efficient-operation design to cut cost: depthwise-separable convolution, a mobile image backbone (MobileNet, ShuffleNet, SqueezeNet, EfficientNet, GhostNet), Ghost modules or a channel-split (partial) block; Ghost modules or other cheap operations inside the temporal back end, and channel-split temporal blocks, are labelled separately. Boundary: mentions in related work, a borrowed lip reader used only as a guidance module, Conformer depthwise convolutions, and compression by pruning, quantisation, distillation or hypercomplex layers alone are out.",
+ "dated_pattern_counts_lightweight-operations-for-visual-speech-recognition": {
+  "cutoffs": "first public relative to the target (2025-02): prior before 2024-08, [concurrent] 2024-08 to 2025-08, [later] after 2025-08; month from the arXiv id or the venue, else year (2024 or 2025 year-only = date unresolved); one filtered lip-reading decoder population of 521 unique studies (video at test, model named, surveys, datasets, perception and synthesis titles removed, perception and non-decoder rows removed on reading, versions merged by normalised title, key and arXiv number; one camera-input lip reader with a mislabelled modality added); target excluded; reference lists cut before matching; counts are keyword matches in the main text, design labels assigned per study below",
+  "population": 521,
+  "status": {
+   "unresolved": 61,
+   "concurrent": 54,
+   "later": 68,
+   "prior": 338
+  },
+  "design_regex": {
+   "ghost": "ghost ?(net|module|conv|bottleneck|v2)",
+   "partial": "partial (temporal|convolution|conv\\b)|fasternet|\\bpconv\\b",
+   "mobile": "mobilenet|shufflenet|squeezenet|efficientnet|ghostnet|mobilevit|fasternet",
+   "dsconv": "depth[- ]?wise[- ]separable|depthwise convolution|separable convolution",
+   "dstemporal": "(depth[- ]?wise|separable)[^.]{0,60}(temporal|1d|tcn)|(temporal|tcn)[^.]{0,60}depth[- ]?wise"
+  },
+  "keyword_counts_main_text": {
+   "unresolved": {
+    "mobile": 9,
+    "dstemporal": 2,
+    "dsconv": 1
+   },
+   "prior": {
+    "dsconv": 9,
+    "mobile": 14,
+    "dstemporal": 8,
+    "ghost": 1
+   },
+   "concurrent": {
+    "mobile": 6,
+    "dsconv": 1
+   },
+   "later": {
+    "dsconv": 4,
+    "mobile": 7,
+    "dstemporal": 1
+   }
+  },
+  "pids": {
+   "unresolved": {
+    "mobile": [
+     "acisc-6479124-inlip",
+     "cmes-2025-063186",
+     "cseij-15110-hybatten",
+     "doi-10.1038-s41598-025-26303-7",
+     "doi-10.28991-esj-2024-08-06-024",
+     "doi-10.3390-s25082366",
+     "ijai-2024-turkish",
+     "irjmets-83126-lipdecoder",
+     "irjmets-86256-lipmodel"
+    ],
+    "dstemporal": [
+     "doi-10.28991-esj-2024-08-06-024",
+     "doi-10.3390-s25082366"
+    ],
+    "dsconv": [
+     "doi-10.3390-s25082366"
+    ]
+   },
+   "prior": {
+    "dsconv": [
+     "arxiv-1806.06053",
+     "arxiv-1905.03968",
+     "arxiv-2007.06504",
+     "arxiv-2211.10883",
+     "arxiv-2402.11520",
+     "cvf-xu20-aemsr",
+     "doi-10.3390-electronics12051151",
+     "isca-koumparoulis19-mobilipnet",
+     "isca-koumparoulis20-resource"
+    ],
+    "mobile": [
+     "arxiv-1905.03968",
+     "arxiv-2007.06504",
+     "arxiv-2306.03258",
+     "arxiv-2307.04552",
+     "arxiv-2312.10088",
+     "arxiv-2402.11520",
+     "doi-10.1109-cvprw59228.2023.00609",
+     "doi-10.3390-electronics12051151",
+     "doi-10.3390-s23042053",
+     "isca-koumparoulis19-mobilipnet",
+     "isca-koumparoulis20-resource",
+     "isca-li23k_interspeech",
+     "mdpi-math11071733",
+     "pmc-9963439-lipnoise"
+    ],
+    "dstemporal": [
+     "arxiv-1905.03968",
+     "arxiv-2007.06504",
+     "arxiv-2102.06657",
+     "arxiv-2310.05058",
+     "arxiv-2402.11520",
+     "arxiv-2402.13004",
+     "isca-koumparoulis19-mobilipnet",
+     "isca-koumparoulis20-resource"
+    ],
+    "ghost": [
+     "doi-10.3390-electronics12051151"
+    ]
+   },
+   "concurrent": {
+    "mobile": [
+     "arxiv-2501.13996",
+     "arxiv-2505.04394",
+     "arxiv-2506.16073",
+     "arxiv-2508.07233",
+     "arxiv-2508.17894",
+     "in24-lipger"
+    ],
+    "dsconv": [
+     "arxiv-2501.13996"
+    ]
+   },
+   "later": {
+    "dsconv": [
+     "arxiv-2606-31225-otcfm",
+     "doi-10.1038-s41598-026-62988-0",
+     "isca-makishima25b_interspeech",
+     "isca-makishima26b_interspeech"
+    ],
+    "mobile": [
+     "arxiv-2609-24391-navir",
+     "doi-10.1038-s41598-026-53299-5",
+     "doi-10.21203-rs.3.rs-10510743-v1",
+     "isca-li25q-hybridav",
+     "isca-makishima25b_interspeech",
+     "isca-makishima26b_interspeech",
+     "zenodo-22978645-tagalogvsr"
+    ],
+    "dstemporal": [
+     "doi-10.1038-s41598-026-62988-0"
+    ]
+   }
+  }
+ },
+ "design_labels_lightweight-operations-for-visual-speech-recognition": {
+  "prior_population": 338,
+  "efficient_operation_recogniser": {
+   "n": 7,
+   "pids": [
+    "arxiv-1905.03968",
+    "isca-koumparoulis19-mobilipnet",
+    "isca-koumparoulis20-resource",
+    "arxiv-2007.06504",
+    "cvf-xu20-aemsr",
+    "doi-10.3390-electronics12051151",
+    "isca-li23k_interspeech"
+   ]
+  },
+  "ghost_module": {
+   "n": 1,
+   "pids": [
+    "doi-10.3390-electronics12051151"
+   ],
+   "note": "GhostNet front end with a GRU back end, homemade digit set"
+  },
+  "cheap_operations_in_temporal_back_end": {
+   "n": 2,
+   "pids": [
+    "arxiv-2007.06504",
+    "cvf-xu20-aemsr"
+   ],
+   "note": "depthwise-separable temporal convolutions"
+  },
+  "ghost_or_channel_split_temporal_block": {
+   "n": 0,
+   "pids": []
+  },
+  "keyword_hits_labelled_no": {
+   "pids": [
+    "arxiv-1806.06053",
+    "arxiv-2102.06657",
+    "arxiv-2211.10883",
+    "arxiv-2306.03258",
+    "arxiv-2307.04552",
+    "arxiv-2310.05058",
+    "arxiv-2312.10088",
+    "arxiv-2402.11520",
+    "arxiv-2402.13004",
+    "doi-10.1109-cvprw59228.2023.00609",
+    "doi-10.3390-s23042053",
+    "mdpi-math11071733"
+   ],
+   "reason": "mention in related work or references, Conformer depthwise convolution, pruning, speaker adaptation, a borrowed lip reader used for guidance, or face reconstruction rather than recognition"
+  },
+  "concurrent": {
+   "population": 54,
+   "efficient_operation_recogniser": {
+    "n": 3,
+    "pids": [
+     "arxiv-2508.17894",
+     "arxiv-2501.13996",
+     "in24-lipger"
+    ]
+   },
+   "ghost_module": 0,
+   "channel_split_temporal_block": 0,
+   "labelled_no": [
+    "arxiv-2505.04394",
+    "arxiv-2506.16073",
+    "arxiv-2508.07233"
+   ],
+   "note": "arxiv-2505.04394 (SwinLip) is a low-FLOP Swin encoder outside the listed operations"
+  },
+  "unresolved": {
+   "population": 61,
+   "efficient_operation_recogniser": {
+    "n": 1,
+    "pids": [
+     "doi-10.28991-esj-2024-08-06-024"
+    ]
+   },
+   "ghost_module": 0
+  },
+  "outside_population_prior": [
+   {
+    "ref": "doi:10.3778/j.issn.1673-9418.2208032",
+    "design": "i-Ghost Bottleneck lip reader with self-distillation, LRW 87.3% at 2.564 GFLOPs (abstract)"
+   },
+   {
+    "ref": "doi:10.3390/a16060269",
+    "design": "EfficientNet-b0 front end among benchmarked LRW models; cited by the target"
+   },
+   {
+    "ref": "doi:10.1109/ICASSP43922.2022.9747729",
+    "design": "EfficientNetV2 front end; LRW 89.5% without word boundaries as tabulated in SyncVSR Table 1"
+   }
+  ],
+  "recall_sample": "all 51 keyword passages of prior, [concurrent] and date-unresolved hits read; a channel-split keyword search (channel split, split channels, partial convolution) gave 1 prior and 1 date-unresolved hit, neither a temporal block",
+  "no_efficient_operation": 331,
+  "with_known_outside": {
+   "population": 341,
+   "efficient_operation_recogniser": 10,
+   "ghost_module": 2,
+   "cheap_operations_in_temporal_back_end": 2,
+   "ghost_or_channel_split_temporal_block": 0
+  },
+  "same_author_priors_excluded": [
+   {
+    "ref": "doi:10.1145/3549737.3549785",
+    "reason": "hypercomplex-layer compression, outside the inclusion rule"
+   },
+   {
+    "ref": "doi:10.1016/j.patrec.2024.09.002",
+    "reason": "hypercomplex-layer compression, outside the inclusion rule"
+   }
+  ]
+ },
+ "usual_approach_lightweight-operations-for-visual-speech-recognition": {
+  "design": "full-size 3D conv + ResNet front end with a temporal-convolution or recurrent back end; an efficient-operation recogniser in 10 of 341 prior lip-reading studies (7 of 338 in the population plus 3 known outside it), Ghost modules in 2, cheap operations in the temporal back end in 2, a Ghost or channel-split temporal block in 0",
+  "n": 10,
+  "tier": "pattern match",
+  "population_unique": 341,
+  "pids": [
+   "arxiv-1905.03968",
+   "isca-koumparoulis19-mobilipnet",
+   "isca-koumparoulis20-resource",
+   "arxiv-2007.06504",
+   "cvf-xu20-aemsr",
+   "doi-10.3390-electronics12051151",
+   "isca-li23k_interspeech"
+  ]
+ },
+ "state_of_the_art_lightweight-operations-for-visual-speech-recognition": {
+  "pid": "arxiv-2505.04394",
+  "year": 2025,
+  "metric": "LRW top-1 of SwinLip + DC-TCN without word boundaries, 3.40 GFLOPs whole model, 53.84 M parameters; video only",
+  "value": 90.67,
+  "unit": "%",
+  "timing": "concurrent"
+ },
+ "known_item_recall_lightweight-operations-for-visual-speech-recognition": {
+  "seeds_in_wiki": 5,
+  "found": 4,
+  "recall": 0.8,
+  "missed": [
+   "doi-10.3390-electronics12051151"
+  ],
+  "note": "missed by the population filter (modality mislabelled), then added"
  }
 }

@@ -1,0 +1,18 @@
+# Triage: lightweight-operations-for-visual-speech-recognition (2026-12-11)
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept in part | MTLAM 91.7% (arxiv-2305.04542 Table 2; SyncVSR Table 1, no-word-boundary column) uses LRW audio in training. The review's condition was meant to exclude audio in training, but it did not say so. The condition is now stated as "video only in training and test", 90.4% stays as the matched prior best, and MTLAM is named as the stronger result once audio in training is allowed. | Verdict s1; standing (task, prior_best); short; Appendix standing line; refs |
+| 2 | accept in part | SwinLip (arxiv-2505.04394, 2025-05, [concurrent]) gives 90.67% without word boundaries at 3.40 GFLOPs (Tables 2, 7), video only (Sec. 5). Accepted: "still does" is removed, today = SwinLip, and SwinLip is added to the Verdict and the M06 state of the art. Rejected for InfoSyncNet: its 90.73% row in Table 4 has word boundaries on (the row without TM); the no-boundary row is 89.74%. | Verdict s1-s2; standing.today; M06 SotA; slots M06 sota; audit state_of_the_art_<slug> |
+| 3 | reject | The pipeline's [concurrent] window is counted in months (build_refs.py: abs(month difference) <= 6), as in every published review. 2025-08 against 2025-02 is 6 months, so 2508.17894 stays [concurrent]. The label is applied consistently in the text, the references and the audit. | none |
+| 4 | accept in part | The target's per-component counts in Table VI exclude a constant 0.88-GFLOPs stem: 2.13+0.59+0.88=3.60, 8.29+0.59+0.88=9.76 and 2.13+1.47+0.88=4.48, all matching Table II. With the stem, its own count for ResNet-18 + MS-TCN is 10.29 against the quoted 10.31, so the counts do not conflict and 65.1% stands. "so the FLOPs compare" is replaced with this arithmetic. The HSKDLR ratio is now worded "about 1.75 times", with its counting convention marked as unstated. | M06 paragraph; Verdict s2 |
+| 5 | accept | Saitoh 2011: "15fps and recognition time was less than 1s". The wording now gives frame extraction at 15.4 fps and recognition under 1 s, and "1 of the 7 earlier efficient-design" lip readers (MobiVSR) is added. | M13 usual approach and SotA; audit efficient_design_priors_timed |
+| 6 | accept | SwinLip Fig. 3: inference times measured on an NVIDIA RTX 3090Ti GPU. The [concurrent] timing count is now 1 of 54. | M13 SotA; Appendix; M13 audit |
+| 7 | accept | HSKDLR, Arakane and Saitoh 2023, and Koumparoulis and Potamianos 2022 (89.5% per SyncVSR Table 1) are now counted as priors: 10 of 341, Ghost modules 2. Koumparoulis 2022 is added to the state of the art. | M06 usual approach and SotA; slots M06; Appendix; audit with_known_outside |
+| 8 | accept | SyncVSR uses outside-pretrained audio tokens, so the M12 cell is now "–". | slots M12 |
+| 9 | accept | The mixup effect now carries its condition: the recipe study's word-boundary DC-TCN setting. | Claims outrun item 1; notes p14 condition |
+| 10 | accept | Panagos et al. 2022 (SETN, doi 10.1145/3549737.3549785) and 2024 (PRL 186, doi 10.1016/j.patrec.2024.09.002) are listed in the Appendix as same-author priors excluded by the compression boundary. | Appendix M06; refs; audit same_author_priors_excluded |
+| 11 | accept in part | "in this run" and the remarks about earlier table values are removed. The topic table's stored recall is kept as a plain figure ("0.5 at the topic's 2020 cut"), because the gate reads it from the shared topic table. | Appendix M06, M13 |
+| 12 | accept | Kolossa et al. 2010: pages 2698-2701 added. | refs |
+
+Counts: 12 findings. 7 accepted, 4 accepted in part, 1 rejected. The M06 (standard) and M13 (behind) verdicts are unchanged. The standing is still "below the best".

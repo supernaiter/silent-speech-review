@@ -1,4 +1,4 @@
-% Entry order = reference numbers [1]-[16] in lightweight-operations-for-visual-speech-recognition.md. UTF-8.
+% Entry order = reference numbers [1]-[21] in lightweight-operations-for-visual-speech-recognition.md. UTF-8.
 
 @article{panagos2025lightweight,
   author = {Panagos, Iason Ioannis and Sfikas, Giorgos and Nikou, Christophoros},
@@ -23,16 +23,27 @@
   note = {LRW recipe study; 90.4% without word boundaries or outside data.}
 }
 
-@inproceedings{ahn2024syncvsr,
-  author = {Ahn, Young Jin and Park, Jungwoo and Park, Sangha and Choi, Jonghyun and Kim, Kee-Eung},
-  title = {{SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization}},
-  booktitle = {Interspeech 2024},
-  year = {2024},
-  pages = {867-871},
-  doi = {10.21437/Interspeech.2024-432},
-  eprint = {2406.12233},
+@inproceedings{yeo2023mtlam,
+  author = {Yeo, Jeong Hun and Kim, Minsu and Ro, Yong Man},
+  title = {{Multi-Temporal Lip-Audio Memory for Visual Speech Recognition}},
+  booktitle = {IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  year = {2023},
+  pages = {1-5},
+  doi = {10.1109/ICASSP49357.2023.10094693},
+  eprint = {2305.04542},
   archivePrefix = {arXiv},
-  note = {Audio-token targets from a model pretrained on outside audio; mean of three seeds.}
+  note = {Audio memory trained with LRW audio; video only at test.}
+}
+
+@article{park2025swinlip,
+  author = {Park, Young-Hu and Park, Rae-Hong and Park, Hyung-Min},
+  title = {{SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer}},
+  journal = {arXiv preprint},
+  year = {2025},
+  eprint = {2505.04394},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2505.04394},
+  note = {Low-FLOP Swin encoder with DC-TCN; inference timed on a named GPU.}
 }
 
 @article{ma2023hskdlr,
@@ -45,17 +56,6 @@
   pages = {2689-2702},
   doi = {10.3778/j.issn.1673-9418.2208032},
   note = {i-Ghost Bottleneck lip reader with self-distillation; LRW (abstract).}
-}
-
-@article{panagos2025designing,
-  author = {Panagos, Iason Ioannis and Sfikas, Giorgos and Nikou, Christophoros},
-  title = {{Designing Practical Models for Isolated Word Visual Speech Recognition}},
-  journal = {arXiv preprint},
-  year = {2025},
-  eprint = {2508.17894},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2508.17894},
-  note = {Same authors; MobileNetV4 front end with Star-V temporal blocks on LRW.}
 }
 
 @article{zhang2023efficientghostnet,
@@ -118,6 +118,39 @@
   note = {Depthwise-separable 1D temporal blocks.}
 }
 
+@inproceedings{koumparoulis2022accurate,
+  author = {Koumparoulis, Alexandros and Potamianos, Gerasimos},
+  title = {{Accurate and Resource-Efficient Lipreading with EfficientNetV2 and Transformers}},
+  booktitle = {IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  year = {2022},
+  pages = {8467-8471},
+  doi = {10.1109/ICASSP43922.2022.9747729},
+  note = {EfficientNetV2 front end; 89.5% on LRW as tabulated by SyncVSR.}
+}
+
+@inproceedings{ahn2024syncvsr,
+  author = {Ahn, Young Jin and Park, Jungwoo and Park, Sangha and Choi, Jonghyun and Kim, Kee-Eung},
+  title = {{SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization}},
+  booktitle = {Interspeech 2024},
+  year = {2024},
+  pages = {867-871},
+  doi = {10.21437/Interspeech.2024-432},
+  eprint = {2406.12233},
+  archivePrefix = {arXiv},
+  note = {Audio-token targets from a model pretrained on outside audio; mean of three seeds.}
+}
+
+@article{panagos2025designing,
+  author = {Panagos, Iason Ioannis and Sfikas, Giorgos and Nikou, Christophoros},
+  title = {{Designing Practical Models for Isolated Word Visual Speech Recognition}},
+  journal = {arXiv preprint},
+  year = {2025},
+  eprint = {2508.17894},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2508.17894},
+  note = {Same authors; MobileNetV4 front end with Star-V temporal blocks on LRW.}
+}
+
 @article{ryumin2023audio,
   author = {Ryumin, Dmitry and Ivanko, Denis and Ryumina, Elena},
   title = {{Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devices}},
@@ -145,6 +178,7 @@
   title = {{Efficient Manycore CHMM Speech Recognition for Audiovisual and Multistream Data}},
   booktitle = {Interspeech 2010},
   year = {2010},
+  pages = {2698-2701},
   doi = {10.21437/Interspeech.2010-715},
   note = {Audio-visual recogniser timed on CPU and GPU.}
 }
@@ -159,6 +193,27 @@
   pages = {269},
   doi = {10.3390/a16060269},
   note = {EfficientNet-b0 among benchmarked LRW front ends; cited by the target.}
+}
+
+@inproceedings{panagos2022compressing,
+  author = {Panagos, Iason Ioannis and Sfikas, Giorgos and Nikou, Christophoros},
+  title = {{Compressing Audio Visual Speech Recognition Models With Parameterized Hypercomplex Layers}},
+  booktitle = {Proceedings of the 12th Hellenic Conference on Artificial Intelligence (SETN)},
+  year = {2022},
+  pages = {1-7},
+  doi = {10.1145/3549737.3549785},
+  note = {Same authors; hypercomplex-layer compression.}
+}
+
+@article{panagos2024hypercomplex,
+  author = {Panagos, Iason Ioannis and Sfikas, Giorgos and Nikou, Christophoros},
+  title = {{Visual speech recognition using compact hypercomplex neural networks}},
+  journal = {Pattern Recognition Letters},
+  year = {2024},
+  volume = {186},
+  pages = {1-7},
+  doi = {10.1016/j.patrec.2024.09.002},
+  note = {Same authors; hypercomplex-layer compression.}
 }
 
 @inproceedings{koumparoulis2019mobilipnet,

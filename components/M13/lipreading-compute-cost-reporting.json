@@ -2839,6 +2839,35 @@
    "quote": "FLOPs ( ×109) Params ( ×106) Accuracy ↑ (%)",
    "by": "deformation-flow-based-two-stream-network-for-lip-reading",
    "timing": "later"
+  },
+  {
+   "pid": "arxiv-1905.03968",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "We calculate inference speeds on an Intel i3 processor and average over 5000 runs.",
+   "by": "lightweight-operations-for-visual-speech-recognition"
+  },
+  {
+   "pid": "doi-10.3390-s23042284",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the proposed AVSR NN model can process a 1.2-s video recording in 0.7 s on mobile devices equipped with an Intel i7 processor",
+   "by": "lightweight-operations-for-visual-speech-recognition"
+  },
+  {
+   "pid": "isca-saitoh11_avsp",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "time is 15.4 fps with a laptop",
+   "by": "lightweight-operations-for-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "role": "prior",
+   "loc": "Fig. 3 caption",
+   "quote": "including a GPU of NVIDIA RTX 3090Ti",
+   "by": "lightweight-operations-for-visual-speech-recognition",
+   "timing": "concurrent"
   }
  ],
  "known_item_recall": {
@@ -3937,6 +3966,7 @@
  },
  "used_by": [
   "deformation-flow-based-two-stream-network-for-lip-reading",
+  "lightweight-operations-for-visual-speech-recognition",
   "towards-practical-lipreading-with-distilled-and-efficient-models"
  ],
  "tally": {
@@ -4499,5 +4529,195 @@
   "unit": "GFLOPs",
   "timing": "later"
  },
- "inclusion_rule_deformation-flow-based-two-stream-network-for-lip-reading": "The shared lip-reading population re-dated against 2020-03 and its LRW / LRW-1000 subset, classified by FLOPs or multiply-adds, parameter counts, and latency or real-time wording; prior FLOPs hits read."
+ "inclusion_rule_deformation-flow-based-two-stream-network-for-lip-reading": "The shared lip-reading population re-dated against 2020-03 and its LRW / LRW-1000 subset, classified by FLOPs or multiply-adds, parameter counts, and latency or real-time wording; prior FLOPs hits read.",
+ "inclusion_rule_lightweight-operations-for-visual-speech-recognition": "Lip-reading or audio-visual recognisers (video at test) that time inference on named hardware (processor, phone, board), labelled per study; FLOPs and parameter mentions are counted as keyword matches only. Boundary: durations of speech units, training time, and claims of real-time use without a measurement are out.",
+ "dated_pattern_counts_lightweight-operations-for-visual-speech-recognition": {
+  "cutoffs": "first public relative to the target (2025-02): prior before 2024-08, [concurrent] 2024-08 to 2025-08, [later] after 2025-08; month from the arXiv id or the venue, else year (2024 or 2025 year-only = date unresolved); one filtered lip-reading decoder population of 521 unique studies (video at test, model named, surveys, datasets, perception and synthesis titles removed, perception and non-decoder rows removed on reading, versions merged by normalised title, key and arXiv number; one camera-input lip reader with a mislabelled modality added); target excluded; reference lists cut before matching; counts are keyword matches in the main text, design labels assigned per study below",
+  "population": 521,
+  "status": {
+   "unresolved": 61,
+   "concurrent": 54,
+   "later": 68,
+   "prior": 338
+  },
+  "design_regex": {
+   "flops": "\\bg?flops\\b|\\bmacs\\b|multiply[- ]add|multiply[- ]accumulate|mult-adds",
+   "devtime": "(latency|inference time|inference speed|run[- ]?time|\\d ?ms\\b|fps|frames per second)[^.]{0,100}(smartphone|raspberry|jetson|android|iphone|mobile (phone|device)|\\bcpu\\b|edge device|embedded)|(smartphone|raspberry|jetson|android|iphone|mobile (phone|device)|\\bcpu\\b|edge device|embedded)[^.]{0,100}(latency|inference time|inference speed|run[- ]?time|\\d ?ms\\b|fps\\b|frames per second)",
+   "split": "(channel[- ]split|split[^.]{0,40}channels?|partial convolution)"
+  },
+  "keyword_counts_main_text": {
+   "concurrent": {
+    "flops": 6,
+    "devtime": 1
+   },
+   "prior": {
+    "flops": 14,
+    "devtime": 5,
+    "split": 1
+   },
+   "later": {
+    "flops": 10,
+    "devtime": 4
+   },
+   "unresolved": {
+    "devtime": 5,
+    "flops": 1,
+    "split": 1
+   }
+  },
+  "pids": {
+   "concurrent": {
+    "flops": [
+     "acl-2025-mms-llama",
+     "arxiv-2502.10447",
+     "arxiv-2505.04394",
+     "arxiv-2506.16073",
+     "arxiv-2508.07233",
+     "arxiv-2508.17894"
+    ],
+    "devtime": [
+     "arxiv-2508.13576"
+    ]
+   },
+   "prior": {
+    "flops": [
+     "acl-emnlp24-vspll",
+     "arxiv-1905.03968",
+     "arxiv-2003.05709",
+     "arxiv-2007.06504",
+     "arxiv-2109.09536",
+     "arxiv-2301.01456",
+     "arxiv-2311.14063",
+     "arxiv-2312.08850",
+     "arxiv-2401.17604",
+     "doi-10.1109-access.2019.2927166",
+     "doi-10.3390-electronics12051151",
+     "isca-koumparoulis19-mobilipnet",
+     "isca-koumparoulis20-resource",
+     "isca-li23k_interspeech"
+    ],
+    "devtime": [
+     "arxiv-1609.01932",
+     "doi-10.3390-s23042284",
+     "hal-4183135-neurolip",
+     "isca-kolossa10-manychmm",
+     "isca-saitoh11_avsp"
+    ],
+    "split": [
+     "doi-10.21203-rs.3.rs-177220-v1"
+    ]
+   },
+   "later": {
+    "flops": [
+     "arxiv-2512.14083",
+     "arxiv-2603.21664",
+     "arxiv-2605-01673-dpcnet",
+     "arxiv-2607-29112-doublehelix",
+     "arxiv-2609-24391-navir",
+     "cmc-nestlipgnn",
+     "doi-10.21437-interspeech.2026-266",
+     "ijraset-77475-deeplip",
+     "isca-li25q-hybridav",
+     "zenodo-22978645-tagalogvsr"
+    ],
+    "devtime": [
+     "arxiv-2512.14083",
+     "doi-10.1038-s41598-026-53299-5",
+     "doi-10.1038-s41598-026-62988-0",
+     "ijraset-77475-deeplip"
+    ]
+   },
+   "unresolved": {
+    "devtime": [
+     "doi-10.1038-s41598-025-26303-7",
+     "doi-10.22452-mjcs.vol38no4.4",
+     "doi-10.64388-irev9i6-1713196",
+     "irjmets-83126-lipdecoder",
+     "pmc-11328033-mask-tracking"
+    ],
+    "flops": [
+     "doi-10.22452-mjcs.vol38no4.4"
+    ],
+    "split": [
+     "doi-10.28991-esj-2024-08-06-024"
+    ]
+   }
+  }
+ },
+ "design_labels_lightweight-operations-for-visual-speech-recognition": {
+  "prior_population": 338,
+  "timed_on_named_hardware": {
+   "n": 4,
+   "pids": [
+    "arxiv-1905.03968",
+    "isca-kolossa10-manychmm",
+    "isca-saitoh11_avsp",
+    "doi-10.3390-s23042284"
+   ],
+   "note": "MobiVSR (Intel i3 timing) not matched by the keyword expression; labelled from its Sec. 5"
+  },
+  "keyword_hits_labelled_no": {
+   "pids": [
+    "arxiv-1609.01932",
+    "hal-4183135-neurolip"
+   ],
+   "reason": "phoneme duration in ms; latency named as a property without a measurement"
+  },
+  "concurrent": {
+   "population": 54,
+   "timed_on_named_hardware": {
+    "n": 1,
+    "pids": [
+     "arxiv-2505.04394"
+    ],
+    "note": "inference time on an NVIDIA RTX 3090Ti GPU"
+   },
+   "labelled_no": [
+    "arxiv-2508.13576"
+   ]
+  },
+  "unresolved": {
+   "population": 61,
+   "timed_on_named_hardware": {
+    "n": 3,
+    "pids": [
+     "doi-10.1038-s41598-025-26303-7",
+     "doi-10.22452-mjcs.vol38no4.4",
+     "doi-10.64388-irev9i6-1713196"
+    ]
+   }
+  },
+  "flops_keyword_matches_main_text": {
+   "prior": 14,
+   "concurrent": 6,
+   "note": "mentions, not labelled"
+  },
+  "efficient_design_priors_timed": {
+   "n": 1,
+   "of": 7,
+   "pids": [
+    "arxiv-1905.03968"
+   ]
+  }
+ },
+ "usual_approach_lightweight-operations-for-visual-speech-recognition": {
+  "design": "no inference timing on named hardware: 334 of 338 prior lip-reading decoders; 4 time a recogniser on a named processor or device, 1 of the 7 efficient-design ones",
+  "n": 334,
+  "tier": "pattern match",
+  "population_unique": 338,
+  "pids": [
+   "arxiv-1905.03968",
+   "isca-kolossa10-manychmm",
+   "isca-saitoh11_avsp",
+   "doi-10.3390-s23042284"
+  ]
+ },
+ "known_item_recall_lightweight-operations-for-visual-speech-recognition": {
+  "seeds_in_wiki": 2,
+  "found": 1,
+  "recall": 0.5,
+  "missed": [
+   "arxiv-1905.03968"
+  ]
+ }
 }
