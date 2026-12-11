@@ -14,6 +14,53 @@ Topics searched for this component across the whole field, and the confirmed pap
 | M2SILENT: Enabling Multi-user Silent Speech Interactions via Multi-directional Speakers in Shared Spaces |  | Sec. 5 |
 | Multimodal Speech Recognition with Ultrasonic Sensors |  | Sec. 5.1 |
 
+## appearance-vs-shape-feature-comparison-protocol
+
+- Table: [`appearance-vs-shape-feature-comparison-protocol.csv`](appearance-vs-shape-feature-comparison-protocol.csv) (7345 slot-filled, 975 pattern match, usual design in 4, 4 read in full)
+- Inclusion rule: The same population and prior set, each classified decoder labelled by whether it compares appearance (pixel-based) features with shape or contour features on the same speakers and recordings. Boundary: comparisons only cited in related work do not count; a comparison of two appearance front ends (for example DCT against an appearance model) does not count; a comparison across different speakers or corpora does not count.
+- Used in: [DCT-based video features for audio-visual speech recognition](../../reviews/dct-based-video-features-for-audio-visual-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Diffusion Network Approach to Visual Speech Recognition | 1999 |  |
+| Stream weight optimization of speech and lip image sequence for audio-visual speech recognition |  |  |
+| Audio visual speech recognition and segmental master slave HMM |  |  |
+| A multiple deformable template approach for visual speech recognition |  |  |
+| Evaluation of an Automatically Obtained Shape and Appearance Model For Automatic Audio Visual Speech Recognition |  |  |
+| Lip-reading based on a fully automatic statistical model |  |  |
+| See me, hear me: integrating automatic speech recognition and lip-reading |  |  |
+| Using the multi-stream approach for continuous audio-visual speech recognition: experiments on the M2VTS database | 1998 |  |
+| Towards robust lipreading |  |  |
+| Lip-Reading from Parametric Lip Contours for Audio-Visual Speech Recognition |  |  |
+| Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system |  |  |
+| A hybrid ANN/HMM audio-visual speech recognition system | 2001 |  |
+| Comparing Audio- and A-Posteriori-Probability-Based Stream Confidence Measures for Audio-Visual Speech Recognition |  |  |
+| An Efficient Lipreading Method Using the Symmetry of Lip |  |  |
+| An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition |  |  |
+| A link between cepstral shrinking and the weighted product rule in audio-visual speech recognition |  |  |
+| Audiovisual speech recognition using multiscale nonlinear image decomposition |  |  |
+| isca-matthews98_avsp |  |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | 1997 |  |
+| Audio-visual speech recognition using MCE-based HMMs and model-dependent stream weights |  |  |
+| Stream confidence estimation for audio-visual speech recognition |  |  |
+| Automatic speechreading of impaired speech | 2001 |  |
+| Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans |  |  |
+| INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION | 1997 |  |
+| Lip-reading of Japanese Vowels Using Neural Networks |  |  |
+| Medium vocabulary continuous audio-visual speech recognition |  |  |
+| Using Aerial and Geometric Features in Automatic Lip-reading |  |  |
+| Audio-visual speech recognition (JSALT 2000 summer workshop final report) | 2000 |  |
+| AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES | 1999 |  |
+| Lip Location Normalized Training for Visual Speech Recognition | 2000 |  |
+| Adaptive determination of audio and visual weights for automatic speech recognition |  |  |
+| An image transform approach for HMM based automatic lipreading |  |  |
+| On the integration of auditory and visual parameters in an HMM-based ASR |  |  |
+| Adaptive fusion of acoustic and visual sources for automatic speech recognition |  |  |
+| Optimal weighting of posteriors for audio-visual speech recognition |  |  |
+| Speechreading using shape and intensity information |  |  |
+| isca-baldwin99_avsp |  |  |
+| isca-niyogi99_avsp |  |  |
+
 ## arabic-ssdc-inner-speech-eeg-evaluation
 
 - Table: [`arabic-ssdc-inner-speech-eeg-evaluation.csv`](arabic-ssdc-inner-speech-eeg-evaluation.csv) (6960 slot-filled, 4 pattern match, usual design in 2, 5 read in full)
