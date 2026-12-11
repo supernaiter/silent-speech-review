@@ -1,0 +1,12 @@
+{
+ "short": "Best reported unseen-speaker GRID speech at publication (ESTOI 0.363 vs 0.289) after 2,442 h of audio-visual pre-training, but no run without it; its lip-reading records were already beaten.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "video-to-speech on GRID, 33 speakers, unseen-speaker split of Vougioukas et al. (15, 8 and 10 subjects); ESTOI and PESQ of the synthesized speech, video-only input",
+  "paper": "ESTOI 0.363, PESQ 1.72 (Table IV); 10 unseen test speakers, one run",
+  "prior_best": "ESTOI 0.289, PESQ 1.37 for [@mira2023endtoend] as re-scored in [@kefalas2024largescale] (self-reported PESQ 1.47, no ESTOI); best listed comparator ESTOI 0.227 [@michelsanti2020vocoder]",
+  "today": "From video alone: ESTOI 0.342, PESQ 1.45 [@kefalas2023audiovisual]; with reference speech of the test speaker: ESTOI 0.373, PESQ 1.437 [@sheng2023zeroshot]. LipSound2's PESQ 1.72 remains the highest reported and its ESTOI the highest without reference audio",
+  "basis": "Same 33-speaker unseen split on all sides; ESTOI reproduces exactly across papers for copied rows, whereas PESQ shifts (1.47 to 1.37 when one system is re-scored) and the target's PESQ variant is unstated."
+ },
+ "position": "On the 33-speaker unseen-speaker GRID split, LipSound2's ESTOI of 0.363 and PESQ of 1.72 (Table IV) [@qu2022lipsound2] were the best reported at publication, above 0.289 and 1.37 for an uncited April 2021 system as re-scored later [@mira2023endtoend; @kefalas2024largescale] [later]; today the best later figures from video alone are ESTOI 0.342 and PESQ 1.45 [@kefalas2023audiovisual] [later], and ESTOI 0.373 needs reference speech of the test speaker [@sheng2023zeroshot] [later]. The component that carries this is the training regime (M03), ahead of the 15 earlier video-to-speech systems, none of which pre-trained on external audio-visual data, let alone 2,442 h of VoxCeleb2 (Appendix). The paper never trains LipSound2 without it, so the gain cannot be separated from the new front end, attention and vocoder (Tables III-VII). The lip-reading cascade (M06) is standard: the same group's LipSound already fine-tuned a LibriSpeech-pretrained recognizer on generated spectrograms [@qu2019lipsound]. Its state-of-the-art lip-reading claim fails against earlier results absent from Tables VI and VII: 1.3% WER on GRID [@zhang2019stfc] against 1.9% (1.5% with a language model), and 22.0% CER on CMLR, tabulated by a [concurrent] study [@ma2022visual], against 25.03% (22.93%)."
+}

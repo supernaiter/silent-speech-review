@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced audio-visual speech video"
+  ],
+  "field": "Voiced speech video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Interviews and read speech.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Video's own audio as mel target"
+  ],
+  "field": "Paired audio of the same video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No text for synthesis.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "2,442 h VoxCeleb2 pre-training, then fine-tuning per corpus"
+  ],
+  "field": "Trained from scratch on the evaluation corpus, of 15 prior",
+  "n": 15,
+  "matched": 15,
+  "matched_tier": "confirmed (unique studies)",
+  "verdict": "ahead",
+  "note": "No run without pre-training.",
+  "sota": "GRID unseen, video only: ESTOI 0.342, PESQ 1.45, 2023 [@kefalas2023audiovisual]"
+ },
+ "M04": {
+  "choice": [
+   "Ordinary speech, audio muted at test"
+  ],
+  "field": "Voiced speech, audio muted",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Not silent articulation.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "RGB face crop, 112 x 112"
+  ],
+  "field": "Lip or face video crop",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Whole face, as Lip2Wav.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Generated speech decoded by a fine-tuned pretrained recognizer"
+  ],
+  "field": "Text decoder trained from video-text pairs, of 290 prior",
+  "n": 290,
+  "matched": 289,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "Cascade repeats LipSound 2019.",
+  "sota": "CMLR, CMLR-only training: 9.1% CER, 2022 [@ma2022visual]; 8.1% with external data"
+ },
+ "M07": {
+  "choice": [
+   "6-gram language model in beam search"
+  ],
+  "field": "n-gram or no language model",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Gain 0.4 points on GRID.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Waveform (WaveGlow, one-voice training); text"
+  ],
+  "field": "Spectrogram plus vocoder",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No voice-similarity measure.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Original audio track and transcripts"
+  ],
+  "field": "Original audio and transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Gold-standard recognizer rows.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "PESQ, ESTOI, WER, CER; seen and unseen speakers"
+  ],
+  "field": "Objective scores, seen-speaker splits",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Copied comparator rows; no repeated runs.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "About 25 days on 4 GPUs; 100M or 8.5M parameters"
+  ],
+  "field": "Model size and compute",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Two parameter counts given.",
+  "sota": "–"
+ }
+}

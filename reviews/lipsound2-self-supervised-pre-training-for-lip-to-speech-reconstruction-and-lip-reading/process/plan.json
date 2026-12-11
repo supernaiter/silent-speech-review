@@ -1,0 +1,82 @@
+{
+ "target": "arxiv-2112.04748",
+ "all_pids": [
+  "arxiv-2112.04748",
+  "doi-10.1109-tnnls.2022.3191677"
+ ],
+ "first_public": "2021-12",
+ "window": {
+  "prior_before": "2021-06",
+  "concurrent": "2021-06 to 2022-06"
+ },
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "voiced audio-visual speech video (GRID, TCD-TIMIT, VoxCeleb2, CMLR)"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "the video's own audio track as mel-spectrogram target (LipSound 2019)"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "training-data-scale-video-to-speech",
+     "inclusion_rule": "Video-to-speech synthesizers (speech from lip or face video alone at test) among the keyword-matched studies of this topic, first public before 2021-06, classified by training corpus and by whether the video-to-speech network is pre-trained on an external audio-visual corpus; boundary: ImageNet image classifiers, audio-only autoencoders, speaker embeddings and pretrained audio losses do not count; tongue-ultrasound-plus-lip systems excluded; versions once.",
+     "pattern": "published topic table (ledger pattern on lip/face video and speech reconstruction)",
+     "design_field": "training corpus; external audio-visual pre-training",
+     "metric": "PESQ and ESTOI on the GRID 33-speaker unseen split"
+    }
+   ]
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "ordinary voiced speech, audio muted at test"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "RGB face crop (Lip2Wav, LipSound)"
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "pretrained-speech-recognizer-decoding-visual-features",
+     "inclusion_rule": "Lip readers and audio-visual recognizers with text output, first public before 2021-06, classified by whether a pretrained audio speech recognizer decodes video-derived input (here generated speech); boundary as in the topic table; LipSound 2019 checked in its text.",
+     "pattern": "published topic table",
+     "design_field": "decoder origin",
+     "metric": "GRID WER (LipNet split), CMLR CER"
+    }
+   ]
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "n-gram language model in beam search (LipNet+LM, LipSound)"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "WaveGlow neural vocoder output (Tacotron 2 lineage)"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "offline study"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "offline study"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "original audio track and transcripts as reference"
+  },
+  "M12": {
+   "class": "inherited",
+   "lineage": "PESQ/ESTOI and WER/CER with seen and unseen speaker splits (Vougioukas 2019, LipNet)"
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "GPU training cost and parameter count"
+  }
+ }
+}
