@@ -1,0 +1,86 @@
+{
+ "target": "arxiv-2506.04635",
+ "all_pids": [
+  "arxiv-2506.04635",
+  "arxiv-2506.04635-vicocktail",
+  "isca-nguyen25d-vicocktail",
+  "isca-nguyen25d_interspeech"
+ ],
+ "first_public": "2025-06",
+ "window": "prior before 2024-12; [concurrent] 2024-12 to 2025-12; [later] after 2025-12",
+ "setting": "lip-reading, VSR and AVSR decoders with text output whose own experiments share or transfer a model across two or more languages (inclusion rule of components/M02/romanized-and-automatic-label-supervision-multilingual-avsr), re-dated to 2025-06, merged by real title; for M01 also every decoder in the collection trained or tested on Vietnamese",
+ "slots": {
+  "M01": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "vietnamese-audio-visual-speech-recognition",
+     "inclusion_rule": "Lip-reading, VSR and AVSR decoders with text output trained or tested on Vietnamese speech, found by the ledger term 'vietnam' and the source-text term 'Vietnamese' over the whole collection, plus the language coverage of the cross-lingual decoder population of the M02 entry; boundary: datasets without a decoder, perception, prosody and articulatory studies, and sign language are excluded; versions merged by real title.",
+     "metric": "WER on Vietnamese audio-visual test data"
+    }
+   ]
+  },
+  "M02": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "romanized-and-automatic-label-supervision-multilingual-avsr",
+     "reuse": "components/M02/romanized-and-automatic-label-supervision-multilingual-avsr.json",
+     "inclusion_rule": "The table's cross-lingual decoder population re-dated to 2025-06, each prior study classified by the source of its target-language training transcripts: automatic ASR transcripts of unlabelled video against human transcripts, word classes or synthetic data.",
+     "metric": "WER with automatic against human training labels"
+    }
+   ]
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "cross-lingual-encoder-transfer-to-video-speech",
+     "reuse": "components/M03/cross-lingual-encoder-transfer-to-video-speech.json",
+     "inclusion_rule": "The same population, classified by how the target-language model is initialised: an encoder trained on another language or external multilingual video and fine-tuned, against other designs; studies that compare English-only with multilingual initialisation are named.",
+     "metric": "WER/CER after English-only against multilingual initialisation"
+    }
+   ]
+  },
+  "M11": {
+   "class": "incidental",
+   "note": "manually transcribed speaker-disjoint test set; no audit"
+  },
+  "M12": {
+   "class": "incidental",
+   "note": "noise-matched training against unadapted ASR baselines; one run each; no audit"
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "overt speech, offline"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "16 kHz audio and 96x96 mouth crops (Auto-AVSR / AV-HuBERT preprocessing)"
+  },
+  "M06": {
+   "class": "inherited",
+   "lineage": "AV-HuBERT large or Conformer encoders with hybrid CTC/attention decoding"
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "no language model reported"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "Vietnamese subword text"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "none"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "none"
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "no cost figures"
+  }
+ }
+}

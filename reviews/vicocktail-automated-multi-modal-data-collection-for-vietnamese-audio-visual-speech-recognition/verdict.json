@@ -1,0 +1,12 @@
+{
+ "short": "First audio-visual recognizer and test set for Vietnamese (9.40% WER clean, 18.39% with two loud interferers). The recipe is borrowed; the noise baselines never trained on interfering speech.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "Vietnamese sentence-level audio-visual speech recognition on the ViCocktail test set (2 h, 36 held-out speakers, manual transcripts), clean and with one or two simulated interfering speakers at -5 to 10 dB, WER",
+  "paper": "9.40% WER clean, 12.78% averaged over nine conditions, 18.39% at -5 dB with two interferers (AV1, AV-HuBERT initialised from the English MuAViC checkpoint) [@nguyen2025vicocktail]",
+  "prior_best": null,
+  "today": "no later result on this test set; the [later] AVSRBench cites it without scoring on it [@jain2026avsrbench]",
+  "basis": "None of the 28 earlier cross-language lip-reading and AVSR decoders and no earlier decoder in the collection covers Vietnamese; the [concurrent] Zero-AVSR trains on 32.9 h of Vietnamese video without a Vietnamese test [@yeo2025zeroavsr]."
+ },
+ "position": "No earlier audio-visual recognizer had been scored on Vietnamese (Appendix), so the paper's 9.40% WER on clean speech, 12.78% averaged over nine cocktail-party conditions and 18.39% in the worst one [@nguyen2025vicocktail] opened the measure, and no later system in the Appendix reports on this test set. The corpus is ahead as the first Vietnamese sentence-level audio-visual training and test set. Everything used to build it is standard: the collection chain, the ASR-generated labels and the English-pretrained initialisation follow 2023-2024 work, ViSpeR above all [@narayan2024visper], which the paper does not cite. The robustness claim holds but is shown against the wrong baselines: A1 and A2 got no interfering-speech training, the audio-visual models trained on the test-time simulation (Sec. 3.1). Against the paper's own audio-only model from the same setup the gain survives, 57.67% against 18.39% in the worst condition (Table 2)."
+}
