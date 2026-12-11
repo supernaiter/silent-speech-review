@@ -380,6 +380,42 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Optopalatograph: real-time feedback of tongue movement in 3D | 1998 |  |
 | 3d tongue motion visualization based on ultrasound image sequences | 2014 |  |
 
+## self-supervised-lip-reading-test-protocol
+
+- Table: [`self-supervised-lip-reading-test-protocol.csv`](self-supervised-lip-reading-test-protocol.csv) (1526 slot-filled, 123 pattern match, usual design in 19, 5 read in full)
+- Inclusion rule: The same 20 prior self-supervised lip-reading encoders as the M03 topic, classified by test protocol: the official test split of a public lip-reading benchmark with human-made transcripts (LRS2, LRS3, LRW, GRID, CMLR, CAS-VSR) versus self-made random splits scored against machine transcripts. Boundary: a study counts as public-benchmark if any visual-only result uses such a split.
+- Used in: [SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations](../../reviews/synclipmae-contrastive-masked-pretraining-for-audio-visual-talking-face-representation/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Perfect match: Improved cross-modal embeddings for audio-visual synchronisation |  |  |
+| Contrastive Learning of Global-Local Video Representations |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading |  |  |
+| Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction | 2022 |  |
+| A Single Self-Supervised Model for Many Speech Modalities Enables Zero-Shot Modality Transfer (u-HuBERT) | 2022 |  |
+| VATLM: Visual-Audio-Text Pre-Training with Unified Masked Prediction for Speech Representation Learning |  |  |
+| Self-Supervised Audio-Visual Speech Representations Learning by Multimodal Self-Distillation | 2022 |  |
+| AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations |  |  |
+| Learning Cross-Lingual Visual Speech Representations | 2023 |  |
+| LiteVSR: Efficient Visual Speech Recognition by Learning from Speech Representations of Unlabeled Data |  |  |
+| Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs | 2024 |  |
+| arxiv-2510.10069 | 2026 |  |
+| SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations | 2025 |  |
+| ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations | 2024 |  |
+| ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations | 2024 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| LiRA: Learning Visual Speech Representations from Audio Through Self-Supervision | 2021 |  |
+| LiRA: Learning Visual Speech Representations from Audio through Self-supervision | 2021 |  |
+| Research on Robust Audio-Visual Speech Recognition Algorithms | 2023 |  |
+| Learning Contextually Fused Audio-visual Representations for Audio-visual Speech Recognition |  |  |
+| Jointly Learning Visual and Auditory Speech Representations from Raw Data |  |  |
+| Learning Video Temporal Dynamics with Cross-Modal Attention for Robust Audio-Visual Speech Recognition |  |  |
+| Multi-Task Corrupted Prediction for Learning Robust Audio-Visual Speech Representation |  |  |
+| Is Lip Region-of-Interest Sufficient for Lipreading? |  |  |
+| Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping |  |  |
+| Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping | 2023 |  |
+
 ## silent-speech-prompt-text-selection
 
 - Table: [`silent-speech-prompt-text-selection.csv`](silent-speech-prompt-text-selection.csv) (234 slot-filled, 1689 pattern match, usual design in 160, 8 read in full)

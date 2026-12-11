@@ -13,7 +13,7 @@
  },
  "M02": {
   "choice": [
-   "Whisper Turbo transcripts of the original audio as VSR labels"
+   "Whisper Turbo transcripts as VSR labels"
   ],
   "field": "Human transcripts; ASR labels for extra data",
   "n": null,
@@ -25,15 +25,15 @@
  },
  "M03": {
   "choice": [
-   "Pixel masked reconstruction plus per-frame audio-visual InfoNCE; Sapiens initialisation"
+   "Face-pixel masked reconstruction plus per-frame audio-visual InfoNCE; Sapiens initialisation"
   ],
   "field": "Masked prediction of audio-derived units or regression to teacher or audio features",
-  "n": 19,
-  "matched": 15,
+  "n": 20,
+  "matched": 17,
   "matched_tier": "confirmed (design labels, unique studies)",
-  "verdict": "ahead",
-  "note": "0 of 19 earlier encoders reconstruct pixels; no lip-reading ablation.",
-  "sota": "17.6% LRS3 visual-only WER, public data [@haliassos2026usr2]"
+  "verdict": "standard",
+  "note": "Known pairing (face-video MAE, audio-visual contrast) transferred to lip reading; no lip-reading ablation.",
+  "sota": "17.6% LRS3 visual-only WER, public data, no external LM [@haliassos2026usr2]"
  },
  "M04": {
   "choice": [
@@ -61,7 +61,7 @@
  },
  "M06": {
   "choice": [
-   "Auto-AVSR Conformer encoder and Transformer decoder on vocal-motion tokens"
+   "Auto-AVSR Conformer-Transformer head on vocal-motion tokens"
   ],
   "field": "Conformer or Transformer encoder with CTC/attention decoder",
   "n": null,
@@ -124,11 +124,11 @@
    "Whisper transcripts; 100 random clips (Hallo3, HDTF), VFHQ partition"
   ],
   "field": "Official test split of a public benchmark with human-made transcripts",
-  "n": 19,
-  "matched": 19,
+  "n": 20,
+  "matched": 20,
   "matched_tier": "confirmed (design labels, unique studies)",
   "verdict": "behind",
-  "note": "AV-HuBERT and Auto-AVSR test on LRS3.",
+  "note": "AV-HuBERT tests on LRS3 [@shi2022avhubert].",
   "sota": "–"
  },
  "M12": {
@@ -145,7 +145,7 @@
  },
  "M13": {
   "choice": [
-   "128 GPUs for about 15 days of pretraining; 0.3B-parameter encoder"
+   "128 GPUs, about 15 days of pretraining"
   ],
   "field": "Parameter count or GPU hours, when given",
   "n": null,
