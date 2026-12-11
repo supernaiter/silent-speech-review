@@ -1,0 +1,45 @@
+{
+ "target": "arxiv-2509-16031-glip",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRS2/LRS3 voiced speech corpora.",
+  "M03": "Two stages: unit alignment, then CTC/attention fine-tuning (Auto-AVSR recipe).",
+  "M04": "Voiced speech video, offline.",
+  "M05": "96x96 lip crop (Ma et al. recipe).",
+  "M07": "Decoding and language model not stated.",
+  "M08": "Text transcript.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Dataset transcripts.",
+  "M13": "Code and a Mandarin test set announced; compute not stated."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "visual-frontend-spatial-pooling",
+   "reuse": "components/M06/visual-frontend-spatial-pooling.json",
+   "inclusion_rule": "Lip-reading/VSR/AVSR decoders dated against 2025-09, classified by how the per-frame spatial map is reduced: global average pooling, one learned spatial attention or attention pooling, multiple learned maps or region queries, hand-crafted global-plus-local features; temporal local/global modelling, fusion attention, generation, perception and citation-only matches excluded.",
+   "metric": "LRS2/LRS3 visual-only WER"
+  },
+  {
+   "slot": "M02",
+   "topic": "audio-knowledge-transfer-to-video",
+   "reuse": "components/M02/audio-knowledge-transfer-to-video.json",
+   "inclusion_rule": "Video-only-at-test models trained with targets computed from the paired audio by a quantiser or self-supervised encoder, dated against 2025-09.",
+   "metric": "LRS2/LRS3 visual-only WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs2-visual-only-sentence-evaluation",
+   "reuse": "components/M12/lrs2-visual-only-sentence-evaluation.json",
+   "inclusion_rule": "Visual-only LRS2 decoders before 2025-03 classified by training-run spread, intervals only, or one value per system.",
+   "metric": "run spread"
+  }
+ ]
+}

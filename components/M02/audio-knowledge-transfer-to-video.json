@@ -1039,6 +1039,35 @@
    "loc": "Sec. 3.2",
    "quote": "one-hot discrete unit label of the t-th frame",
    "by": "syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SyncVSR Transformer 157 93.2 ± 0.1 95.0 ± 0.0 58.2 ± 0.0",
+   "by": "distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "video frame to four vector quantized audio tokens (100Hz)",
+   "by": "glip-a-global-local-integrated-progressive-framework-for-robust-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2410-16438-alignvsr",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "a frame-level local alignment loss is introduced to refine the global alignment",
+   "by": "glip-a-global-local-integrated-progressive-framework-for-robust-visual-speech-recognition"
+  },
+  {
+   "pid": "cvf24-zhang_es3",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "433h 223h 317M LF-MMI 26.7 (25.8)",
+   "by": "glip-a-global-local-integrated-progressive-framework-for-robust-visual-speech-recognition"
   }
  ],
  "known_item_recall": {
@@ -1102,6 +1131,7 @@
   "akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model",
   "av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ",
   "distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading",
+  "glip-a-global-local-integrated-progressive-framework-for-robust-visual-speech-recognition",
   "jointly-learning-visual-and-auditory-speech-representations-from-raw-data",
   "lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua",
   "lira-learning-visual-speech-representations-from-audio-through-self-supervision",
@@ -2376,5 +2406,29 @@
   "known_item_recall": 1.0,
   "term_search_unique": 54,
   "text_only_matches": 0
- }
+ },
+ "inclusion_rule_glip-a-global-local-integrated-progressive-framework-for-robust-visual-speech-recognition": "Published rule (video-only input at test, paired audio or a speech model used in training) dated against 2025-09, bounded to recognisers and video-to-speech systems whose training target is computed from the paired audio by a quantiser or self-supervised encoder; the 2023-12 classification of the topic table is extended to 2025-03 by a keyword scan (vq-wav2vec, discrete or quantised audio units, speech units, audio tokens, HuBERT units) of the prior lip-reading decoders, every match read at the matching passage.",
+ "usual_approach_glip-a-global-local-integrated-progressive-framework-for-robust-visual-speech-recognition": {
+  "design": "discrete audio-unit prediction among audio-to-video transfer designs",
+  "n": 9,
+  "tier": "pattern match",
+  "population_unique": 24,
+  "pids": [
+   "arxiv-2406.12233",
+   "arxiv-2410-16438-alignvsr",
+   "arxiv-2202.09081-vcvts",
+   "isca-choi23_interspeech"
+  ],
+  "note": "24 studies classified before 2023-12 in the topic table: 9 discrete audio-unit prediction, 3 of them per-frame cross-entropy (all video-to-speech). From 2023-12 to 2025-03 a keyword scan of prior lip-reading decoders (vq-wav2vec, discrete or quantised audio units, speech units, audio tokens, HuBERT units) gave 16 matches, each read at the matching passage: 2 recognisers with audio-unit targets included (SyncVSR 2024-06, per-frame cross-entropy on four vq-wav2vec tokens; AlignVSR 2024-10, 200-unit HuBERT bank with a frame-level alignment loss), 14 excluded (visual speech units, LLM audio tokens, synthesis, translation, HMM speech units)."
+ },
+ "state_of_the_art_glip-a-global-local-integrated-progressive-framework-for-robust-visual-speech-recognition": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 VSR WER, USR 2.0 Huge, 3,305 h public video, no LM; LRS2 12.6",
+  "value": 17.6,
+  "unit": "% WER",
+  "timing": "concurrent",
+  "confirmed_in_text": true
+ },
+ "used_by_glip-a-global-local-integrated-progressive-framework-for-robust-visual-speech-recognition": true
 }
