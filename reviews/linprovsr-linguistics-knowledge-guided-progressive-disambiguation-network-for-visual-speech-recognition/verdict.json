@@ -1,0 +1,12 @@
+{
+ "short": "Below the best published CMLR (23.34% vs 10.7%) and LRS2 (35.36% vs 33.4%) visual-only results; new viseme-confusable negative texts, but no test against random negatives.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "visual-only sentence lip reading: CMLR official split (character error) and LRS2 trained on LRS2 only (WER); GRID split not named",
+  "paper": "23.34% CMLR, 35.36% LRS2, 0.99% GRID (Tables 3-4)",
+  "prior_best": "CMLR 10.7% video-only, CMLR only, ten runs, external-text LM (9.1% with audio-feature auxiliary targets); LRS2 33.4% LRS2 only [@ma2022visual]; LRS2 30.9% with 698 h before LM rescoring [@prajwal2022subword]; GRID 0.79% CER on another division [@li2025siflip]",
+  "today": "LRS2 16.0% with 1,759 h of unlabelled video [@haliassos2024usr]; CMLR 9.1% (CMLR only) and 8.0% (extra pre-training) [@ma2022visual]",
+  "basis": "Same test sets and training data on both sides for CMLR and LRS2; the earlier models add a text-trained language model, which the target does not state for itself."
+ },
+ "position": "At publication LinProVSR was below the best visual-only results on both large benchmarks it reports: its 23.34% CMLR error is 12.64 points above the 10.7% CER of Ma et al.'s video-only, CMLR-only model (ten runs, with a language model), and its 35.36% LRS2 WER is 1.96 points above that paper's LRS2-only video model (33.4%) [@xue2026linprovsr; @ma2022visual]<!--calc-->; today LRS2 stands at 16.0% with unlabelled data [@haliassos2024usr]. Its training-only supervision is ahead by design: none of 11 earlier lip-reading decoders with a contrastive or metric objective builds negatives from viseme-confusable text (Appendix), but the closest prior, the same group's SIFLip, already contrasted video with ground-truth and substituted-text features [@li2025siflip]. No experiment in the paper (Table 5) sets viseme-confusable against random substitutions, so its gain is not shown to come from the linguistics it is named after. \"Outperforming all baselines\" holds only in a comparison that omits Ma et al. and SIFLip, and the \"first\" ambiguous-word measure follows earlier homophene-specific evaluations [@kim2022homophenes; @ahn2024syncvsr]."
+}
