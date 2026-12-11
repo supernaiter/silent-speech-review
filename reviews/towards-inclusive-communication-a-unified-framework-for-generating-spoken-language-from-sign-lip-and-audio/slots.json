@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced TED speech (LRS3); How2Sign signing"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "How2Sign signers mouth while signing.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Transcripts, translations; LRS3 lip-reading loss"
+  ],
+  "field": "Text labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "The lip-reading loss adds 0.5 BLEU-4 in one run (Table III).",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "One LoRA-tuned LLaMA 3.2-3B for four tasks; two stages"
+  ],
+  "field": "No shared model across speech inputs; the 5 exceptions lack sign input and an LLM",
+  "n": 549,
+  "matched": 544,
+  "matched_tier": "confirmed",
+  "verdict": "ahead",
+  "note": "First shared model across sign translation and speech recognition; 15.2 BLEU-4 How2Sign; 25.9/0.79/0.93% LRS3.",
+  "sota": "[@haliassos2024usr] 22.3/1.2/1.1%, also VoxCeleb2 pseudo-labels; [@zhang2025uasrllm] 21.4/0.87/0.80% [concurrent]"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech and signing; babble noise"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Sign video plus a lip crop (AV-HuBERT Large); lip video, audio"
+  ],
+  "field": "One visual stream in sign translation, of 17 earlier; 5 add a mouth or face stream",
+  "n": 17,
+  "matched": 11,
+  "matched_tier": "confirmed",
+  "verdict": "standard",
+  "note": "+1.5 BLEU-4 from the lip stream (Table III), not separated from encoder pre-training.",
+  "sota": "[@thomas2025signbind] 23.1 BLEU-4 with YouTube-ASL, 13.7 How2Sign only [concurrent]"
+ },
+ "M06": {
+  "choice": [
+   "Length adapters, concatenation, MLP into the LLM"
+  ],
+  "field": "Encoders projected into an LLM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Frame-wise fusion of the same group's MMS-LLaMA.",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "LLM decoder; no external LM"
+  ],
+  "field": "No external LM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "English text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "–",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "–",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "How2Sign test (2,322 sentences); LRS3 test (1,321 utterances)"
+  ],
+  "field": "Public test split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One run, seed 1; selection set not named"
+  ],
+  "field": "No spread reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Two small BLEU-4 steps rest on one run each.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "Training GPUs only; no inference cost"
+  ],
+  "field": "Rarely reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ }
+}
