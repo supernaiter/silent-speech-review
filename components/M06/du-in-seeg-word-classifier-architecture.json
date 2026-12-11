@@ -506,6 +506,182 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "brainstratify-coarse-to-fine-disentanglement-of-intracranial-neural-dynamics",
   "neurosketch-a-practical-design-recipe-for-neural-decoding"
- ]
+ ],
+ "inclusion_rule_brainstratify-coarse-to-fine-disentanglement-of-intracranial-neural-dynamics": "Decoders evaluated on the Du-IN sEEG 61-word reading task with per-subject models; design compared: how the pretraining quantizes neural tokens (one codebook or several product-quantized codexes) and whether the encoder is pretrained on unlabelled recordings of the same subject. Boundary: models re-run as baselines inside another paper are not separate studies; reviews and papers that only cite the dataset are excluded; versions merged by title.",
+ "at_target_time_brainstratify-coarse-to-fine-disentanglement-of-intracranial-neural-dynamics": {
+  "target_first_public": "2025-05",
+  "population": "Decoders evaluated on the Du-IN sEEG word-reading recordings (12 subjects, 61 Mandarin words, per-subject models); 17 candidate records merged by title into 12 studies, plus Du-IN-v2 from the same group (bioRxiv, outside the collection): 13 studies; 4 included for this target (target, 2 prior, 1 [concurrent]) and 1 [later]; 8 excluded (3 reviews; 5 that cite the dataset without evaluating on it or are not decoders). Window from the target's first public date 2025-05-26: prior before 2024-11-26; [concurrent] 2024-11-26 to 2025-11-26; [later] after 2025-11-26.",
+  "decisions": [
+   {
+    "pid": "arxiv-2405.11459",
+    "first_public": "2024-05",
+    "timing": "prior",
+    "decision": "include",
+    "channel_selection": "top 10 channels ranked by learned spatial weights, chosen on the training set (supervised)",
+    "decoder": "region-level encoder, one-codebook VQ-VAE then mask-modelling pretraining per subject"
+   },
+   {
+    "pid": "biorxiv-10.1101-2024.10.16.618686",
+    "first_public": "2024-10",
+    "timing": "prior",
+    "decision": "include",
+    "channel_selection": "top 10 channels chosen on the training set (supervised)",
+    "decoder": "region-level encoder, Decoupling Product Quantization with 4 codexes, then mask-modelling pretraining per subject",
+    "note": "same group; not cited by the target; read from the bioRxiv v1 PDF (posted 2024-10-18)"
+   },
+   {
+    "pid": "arxiv-2505.20480",
+    "first_public": "2025-05",
+    "timing": "target",
+    "decision": "include"
+   },
+   {
+    "pid": "arxiv-2509.24700",
+    "first_public": "2025-09",
+    "timing": "concurrent",
+    "decision": "include",
+    "note": "MDM-Tent; 12 per-subject means in Table 1 average 59.1%, with its own Du-IN re-run at 52.0% (below the Du-IN paper's 62.70%)"
+   },
+   {
+    "pid": "arxiv-2512.09524",
+    "first_public": "2025-12",
+    "timing": "later",
+    "decision": "include",
+    "channel_selection": "the dataset's 10 channels per subject",
+    "decoder": "supervised 2D CNN, 65.2%"
+   },
+   {
+    "pid": "arxiv-2601.21148",
+    "decision": "exclude",
+    "reason": "scalp EEG; the Du-IN recordings are not evaluated"
+   },
+   {
+    "pid": "arxiv-2603.03312",
+    "decision": "exclude",
+    "reason": "EEG-to-text decoder; cites Du-IN only"
+   },
+   {
+    "pid": "arxiv-2603.12628-ub2t",
+    "decision": "exclude",
+    "reason": "own intracranial recordings; cites Du-IN only"
+   },
+   {
+    "pid": "doi-10.1101-2024.07.18.604038",
+    "decision": "exclude",
+    "reason": "imagined-speech network study; not the Du-IN task"
+   },
+   {
+    "pid": "isca-wong15_interspeech",
+    "decision": "exclude",
+    "reason": "dysarthric speech corpus; not a neural decoder"
+   },
+   {
+    "pid": "arxiv-2603-12279-icbci; arxiv-2603.12279",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "doi-10.1038-s42003-025-08511-z; pmc-12460843-lingdecode; pmc-12460843-linguistic-neural-decoding",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "doi-10.1186-s12911-026-03552-8; pmc-13383455-b2s; pmc-13383455-b2srev",
+    "decision": "exclude",
+    "reason": "systematic review"
+   }
+  ],
+  "cited_by_target": "Decoders the target cites (Moses et al. 2021, Metzger et al. 2023, Willett et al. 2023, Fan et al. 2023, Feng et al. 2023, H2DiLR, BrainBERT, PopT, LaBraM, CBraMod, EEG-Conformer) report no 61-word result of their own and are excluded; those run as baselines inside the target are not separate studies."
+ },
+ "usual_approach_brainstratify-coarse-to-fine-disentanglement-of-intracranial-neural-dynamics": {
+  "design": "region-level encoder with per-subject VQ-VAE and mask-modelling pretraining",
+  "n": 2,
+  "tier": "confirmed",
+  "population_unique": 2,
+  "pids": [
+   "arxiv-2405.11459",
+   "biorxiv-10.1101-2024.10.16.618686"
+  ],
+  "note": "Quantizer: one codebook in Du-IN; Decoupling Product Quantization with 4 codexes in Du-IN-v2. Both use the top 10 channels chosen on the training set, an 80/10/10 split and six seeds."
+ },
+ "state_of_the_art_brainstratify-coarse-to-fine-disentanglement-of-intracranial-neural-dynamics": {
+  "pid": "arxiv-2505.20480",
+  "year": 2025,
+  "timing": "target",
+  "metric": "61-word top-1 accuracy, Du-IN sEEG, 10 channels, per-subject models, 80/10/10, six seeds",
+  "value": 66.35,
+  "unit": "% accuracy",
+  "prior_best": {
+   "pid": "biorxiv-10.1101-2024.10.16.618686",
+   "year": 2024,
+   "value": 64.53,
+   "unit": "% accuracy",
+   "note": "same protocol"
+  },
+  "later": {
+   "pid": "arxiv-2512.09524",
+   "year": 2025,
+   "value": 65.2,
+   "unit": "% accuracy",
+   "note": "fixed 20% test split, one seed"
+  }
+ },
+ "read_fulltext_brainstratify-coarse-to-fine-disentanglement-of-intracranial-neural-dynamics": [
+  {
+   "pid": "arxiv-2505.20480",
+   "role": "target",
+   "loc": "Table 3",
+   "quote": "BrainStra.-Fine MC 66.35±3.86 75.54±3.19"
+  },
+  {
+   "pid": "biorxiv-10.1101-2024.10.16.618686",
+   "role": "prior",
+   "loc": "Sec. 1; Table 2; Fig. 2; App. I",
+   "quote": "Du-IN-v2 achieves top-1 accuracy of 64.53% on the 61-word classification task and 74.72% on the 49-syllable sequence classification task"
+  },
+  {
+   "pid": "arxiv-2405.11459",
+   "role": "prior",
+   "loc": "Sec. 1; Table 2",
+   "quote": "Du-IN achieves 62.70% top-1"
+  },
+  {
+   "pid": "arxiv-2512.09524",
+   "role": "later",
+   "loc": "Sec. 3.2",
+   "quote": "On Du-IN, NeuroSketch-Large achieves 65.2% accuracy"
+  }
+ ],
+ "known_item_recall_brainstratify-coarse-to-fine-disentanglement-of-intracranial-neural-dynamics": {
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "basis": "Du-IN and BrainStratify, this review's run"
+ },
+ "tally_brainstratify-coarse-to-fine-disentanglement-of-intracranial-neural-dynamics": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 6,
+  "population_studies": 13,
+  "included": 5,
+  "prior": 2,
+  "concurrent": 1,
+  "later": 1,
+  "usual_approach": {
+   "design": "region-level encoder with per-subject VQ-VAE and mask-modelling pretraining",
+   "n": 2,
+   "tier": "confirmed",
+   "population_unique": 2,
+   "pids": [
+    "arxiv-2405.11459",
+    "biorxiv-10.1101-2024.10.16.618686"
+   ],
+   "note": "Quantizer: one codebook in Du-IN; Decoupling Product Quantization with 4 codexes in Du-IN-v2. Both use the top 10 channels chosen on the training set, an 80/10/10 split and six seeds."
+  },
+  "read_prior": [
+   "arxiv-2405.11459",
+   "biorxiv-10.1101-2024.10.16.618686"
+  ]
+ }
 }

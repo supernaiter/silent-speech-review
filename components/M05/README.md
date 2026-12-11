@@ -177,6 +177,20 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Non-Invasive Silent Phoneme Recognition Using Microwave Signals | 2018 |  |
 | We Can Hear You with Wi-Fi! | 2016 |  |
 
+## du-in-seeg-word-channel-selection
+
+- Table: [`du-in-seeg-word-channel-selection.csv`](du-in-seeg-word-channel-selection.csv) (7329 slot-filled, 6 pattern match, usual design in 2, 3 read in full)
+- Inclusion rule: Decoders evaluated on the Du-IN sEEG 61-word reading task with per-subject models; design compared: how the channel subset is chosen (supervised ranking on labelled trials, unsupervised grouping, or the dataset's fixed subset) and from which data. Boundary: channel-selection baselines re-run inside another paper are not separate studies; reviews and papers that only cite the dataset are excluded; versions merged by title.
+- Used in: [BrainStratify: Coarse-to-Fine Disentanglement of Intracranial Neural Dynamics](../../reviews/brainstratify-coarse-to-fine-disentanglement-of-intracranial-neural-dynamics/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Du-IN: Discrete units-guided mask modeling for decoding speech from Intracranial Neural signals | 2024 |  |
+| BrainStratify: Coarse-to-Fine Disentanglement of Intracranial Neural Dynamics | 2025 |  |
+| A Robust Multi-Scale Framework with Test-Time Adaptation for sEEG-Based Speech Decoding | 2025 |  |
+| NeuroSketch: A Practical Design Recipe for Neural Decoding | 2025 |  |
+| Du-IN-v2: Unleashing the Power of Vector Quantization for Decoding Cognitive States from Intracranial Neural Signals | 2024 |  |
+
 ## ear-worn-sensor-speech-production-decoding
 
 - Table: [`ear-worn-sensor-speech-production-decoding.csv`](ear-worn-sensor-speech-production-decoding.csv) (0 confirmed, 0 candidates read, 0 unread)
