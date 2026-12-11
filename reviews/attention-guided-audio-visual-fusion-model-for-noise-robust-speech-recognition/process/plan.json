@@ -1,0 +1,36 @@
+{
+ "target": "njsap-02-03-04-attention-av-fusion",
+ "first_public": "2026-07",
+ "window": "prior before 2026-01; [concurrent] 2026-01 to 2027-01; [later] after 2027-01",
+ "population": "Shared AVSR decoder population re-dated against 2026-07, versions merged, target excluded: 272 unique studies (231 prior, 38 [concurrent], 3 date unresolved).",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12",
+  "M13"
+ ],
+ "unchanged": {
+  "M01": "voiced speech of an unnamed corpus",
+  "M02": "transcripts; joint CTC/attention loss",
+  "M03": "multi-condition noise training; data size and pre-training unstated",
+  "M04": "voiced speech; noise added to the audio only",
+  "M05": "microphone and lip crops of an unnamed corpus",
+  "M07": "no language model mentioned",
+  "M08": "text",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "transcripts of an unnamed corpus"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "AVSR decoders of the shared population classified by whether stream fusion uses cross-modal attention in one direction or in both directions; keyword matches in the main text classified at the matching passage; related-work mentions, references, decoder cross-attention over a fused encoder, non-lip context and non-recognition tasks excluded.",
+   "pattern": "cross(-)(modal )attention | co-attention | inter-modal attention | audio-to-visual / visual-to-audio attention",
+   "metric": "audio-visual WER under additive audio noise; clean LRS2 WER as the nearest named benchmark",
+   "better": "lower"
+  }
+ ]
+}
