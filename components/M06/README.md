@@ -5947,6 +5947,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Decoders that output text or classes (phones, words, phrases, sentences) from non-acoustic speech signals measured on the speaker (flesh-point magnetic sensing, EMG, ultrasound, lip video, neural recordings) with an LSTM or GRU recurrent network as the recognizer, classified by direction (unidirectional or bidirectional) and signal. Boundary: audio-visual systems count only with a reported video-only recognizer; synthesis or conversion without text output, acoustic-to-articulatory inversion, emotion and voice-activity detection, and papers that only mention LSTMs are excluded; versions of one study count once.
 - Used in: [Speaker-Independent Silent Speech Recognition From Flesh-Point Articulatory Movements Using an LSTM Neural Network](../../reviews/speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm/)
 
+## self-recorded-word-lipreading-attention
+
+- Table: [`self-recorded-word-lipreading-attention.csv`](self-recorded-word-lipreading-attention.csv) (6960 slot-filled, 407 pattern match, usual design in 6, 3 read in full)
+- Inclusion rule: Deep-network classifiers of closed word, phrase or digit sets from camera video recorded by the authors (not public benchmarks such as LRW, GRID, OuluVS, AVLetters, CUAVE or MIRACL-VC1), first public 2016-01 to 2024-10; each labelled from its method section: attention module in the network / none. Boundary: sentence or character transcription, letters and isolated single sounds, few-shot enrolment on encoders pretrained on public corpora, non-camera sensors, dataset papers without a classifier of their own, and studies first public from 2024-10 on are excluded; versions merged.
+- Used in: [Lip Reading with Deep Learning: A Comprehensive Analysis of Model Architectures](../../reviews/lip-reading-with-deep-learning-a-comprehensive-analysis-of-model-architectures/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Indonesian Lip-Reading Detection and Recognition Based on Lip Shape Using Face Mesh and Long-Term Recurrent Convolutional Network | 2024 |  |
+| Integration of Audio video Speech Recognition using LSTM and Feed Forward Convolutional Neural Network | 2021 |  |
+| Visual Speech Recognition using VGG16 Convolutional Neural Network | 2021 |  |
+| Visual Speech Recognition for Kannada Language Using VGG16 Convolutional Neural Network | 2023 |  |
+| Automatic Lip-Reading System Based on Deep Convolutional Neural Network and Attention-Based Long Short-Term Memory | 2019 |  |
+| End-to-End Lip-Reading Open Cloud-Based Speech Architecture | 2022 |  |
+| Noise-Robust Multimodal Audio-Visual Speech Recognition System for Speech-Based Interaction Applications | 2022 |  |
+| Lip reading using deep learning in Turkish language | 2024 |  |
+| End-to-End Lip-Reading Open Cloud-Based Speech Recognition | 2022 |  |
+| Noise-Robust Multimodal Audio-Visual Speech Recognition System for Speech-Based Interaction Applications | 2022 |  |
+| Neural network-based method for visual recognition of driver's voice commands using attention mechanism | 2023 |  |
+| Lip reading using deep learning in Turkish language | 2024 |  |
+
 ## sentence-lipreading-encoder-architecture
 
 - Table: [`sentence-lipreading-encoder-architecture.csv`](sentence-lipreading-encoder-architecture.csv) (7345 slot-filled, 633 pattern match, usual design in 233, 6 read in full)
