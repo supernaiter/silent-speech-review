@@ -2865,6 +2865,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Optopalatograph: real-time feedback of tongue movement in 3D | 1998 |  |
 | 3d tongue motion visualization based on ultrasound image sequences | 2014 |  |
 
+## meg-speech-activity-detector-architecture
+
+- Table: [`meg-speech-activity-detector-architecture.csv`](meg-speech-activity-detector-architecture.csv) (7345 slot-filled, 12 pattern match, usual design in 3, 6 read in full)
+- Inclusion rule: Detectors of speech activity (speech versus silence or non-speech, per time point or per segment) from non-invasive MEG, during listening or speaking. Boundary: word, phoneme, sentence and semantic decoders, segment retrieval, yes/no decoding of trials already segmented by an acoustic detector, EEG-only and intracranial recordings, reviews and neurophysiology studies without a detector are excluded; versions of one study are merged by title; every work the target cites is screened by the same rule. One population for M05 and M06.
+- Used in: [MEBM-Speech: Multi-scale Enhanced BrainMagic for Robust MEG Speech Detection](../../reviews/mebm-speech-multi-scale-enhanced-brainmagic-for-robust-meg-speech-detection/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale | 2025 |  |
+| The 2025 PNPL Competition: Speech Detection and Phoneme Classification in the LibriBrain Dataset | 2025 |  |
+| MEG-to-MEG Transfer Learning and Cross-Task Speech/Silence Detection with Limited Data | 2026 |  |
+| MEBM-Speech: Multi-scale Enhanced BrainMagic for Robust MEG Speech Detection | 2026 |  |
+| LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale | 2026 |  |
+| LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale | 2026 |  |
+| NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals | 2020 |  |
+| MEGConformer: Conformer-Based MEG Decoder for Robust Speech and Phoneme Classification | 2026 |  |
+| NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals | 2020 |  |
+| The Brain's Bitter Lesson: Scaling Speech Decoding With Self-Supervised Learning | 2024 |  |
+| Benchmarking Non-Invasive Speech BCIs: Lessons Learned from the 2025 PNPL Competition | 2026 |  |
+
 ## neural-encoder-decoder-text-decoding
 
 - Table: [`neural-encoder-decoder-text-decoding.csv`](neural-encoder-decoder-text-decoding.csv) (7345 slot-filled, 145 pattern match, usual design in 63, 4 read in full)

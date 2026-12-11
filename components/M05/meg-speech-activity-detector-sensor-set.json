@@ -1,0 +1,504 @@
+{
+ "topic": "meg-speech-activity-detector-sensor-set",
+ "slot": "M05",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?is)^(?=.*\\b(meg|magnetoenceph|neuromagnetic))(?=.*(voice[- ]activity|speech[- ]activity|speech detection|speech/silence|speech vs\\.? silence|speech/non-?speech|speech versus silence|speech onset detect|\\bvad\\b))",
+ "scope": "index title and summary text",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Detectors of speech activity (speech versus silence or non-speech, per time point or per segment) from non-invasive MEG, during listening or speaking. Boundary: word, phoneme, sentence and semantic decoders, segment retrieval, yes/no decoding of trials already segmented by an acoustic detector, EEG-only and intracranial recordings, reviews and neurophysiology studies without a detector are excluded; versions of one study are merged by title; every work the target cites is screened by the same rule. One population for M05 and M06.",
+ "sota_candidates": [
+  {
+   "metric": "speech detection F1-macro, final-ranking holdout, Standard track",
+   "value": 92.18,
+   "unit": "%",
+   "pid": "nosrc-elvers2026pnpl",
+   "year": 2026,
+   "tier": "confirmed"
+  },
+  {
+   "metric": "speech detection F1-macro, final-ranking holdout, Extended track",
+   "value": 95.6,
+   "unit": "%",
+   "pid": "nosrc-elvers2026pnpl",
+   "year": 2026,
+   "tier": "confirmed"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "screen": {
+  "window": "prior = first public before 2025-08; [concurrent] 2025-08 to 2026-08; [later] after 2026-08, by month (target first public 27 Feb 2026, arXiv:2603.02255v1)",
+  "records": 20,
+  "records_unique_titles": 18,
+  "records_keyword_match": 14,
+  "records_keyword_match_unique": 12,
+  "records_added_by_screen": 6,
+  "included_records": 11,
+  "included_unique": 8,
+  "prior_unique": 4,
+  "concurrent_unique": 3,
+  "later_unique": 1,
+  "excluded_records": 9,
+  "unclassified": 0,
+  "groups": {
+   "NV20": {
+    "first_public": "2020-04",
+    "timing": "prior",
+    "architecture": "per-time-point features into an LSTM-RNN giving a speech probability at each time point",
+    "sensors": "gradiometers only"
+   },
+   "JA24": {
+    "first_public": "2024-06",
+    "timing": "prior",
+    "architecture": "SEANet-based convolutional encoder with self-supervised pretraining",
+    "sensors": "all sensors of each dataset through a dataset-conditional linear layer"
+   },
+   "LB25": {
+    "first_public": "2025-06",
+    "timing": "prior",
+    "architecture": "lightweight SEANet-inspired convolutional network",
+    "sensors": "306 sensors"
+   },
+   "PC25": {
+    "first_public": "2025-06",
+    "timing": "prior",
+    "architecture": "convolutional reference model of the competition tutorials",
+    "sensors": "306 sensors"
+   },
+   "ZU25": {
+    "first_public": "2025-12",
+    "timing": "concurrent",
+    "architecture": "Conformer on raw windows",
+    "sensors": "306 sensors"
+   },
+   "MM26": {
+    "first_public": "2026-02",
+    "timing": "concurrent",
+    "architecture": "MEGConformer transferred to new speakers; same group as ZU25",
+    "sensors": ""
+   },
+   "TGT": {
+    "first_public": "2026-02",
+    "timing": "target",
+    "architecture": "BrainMagic encoders plus multi-scale convolution and BiLSTM, regression to speech probability, pooling and threshold",
+    "sensors": "204 gradiometers at 100 Hz"
+   },
+   "LB26": {
+    "first_public": "2026-08",
+    "timing": "concurrent",
+    "architecture": "dataset with speech-detection baselines",
+    "sensors": ""
+   },
+   "EL26": {
+    "first_public": "2026-11",
+    "timing": "later",
+    "architecture": "competition retrospective: temporal convolutional template, BiLSTM heads in Extended track, smoothing",
+    "sensors": "306 sensors (template)"
+   }
+  }
+ },
+ "candidates": [
+  {
+   "pid": "arxiv-2506.02098",
+   "key": "t:libribrainover50hoursofwithinsubjectmegtoimprovespeechdecodingmethodsatscale",
+   "title": "LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale",
+   "year": 2025,
+   "via": [
+    "keyword"
+   ],
+   "decision": "include",
+   "group": "LB25",
+   "first_public": "2025-06",
+   "timing": "prior",
+   "architecture": "lightweight SEANet-inspired convolutional network",
+   "sensors": "306 sensors"
+  },
+  {
+   "pid": "arxiv-2506.10165",
+   "key": "t:the2025pnplcompetitionspeechdetectionandphonemeclassificationinthelibribraindata",
+   "title": "The 2025 PNPL Competition: Speech Detection and Phoneme Classification in the LibriBrain Dataset",
+   "year": 2025,
+   "via": [
+    "keyword"
+   ],
+   "decision": "include",
+   "group": "PC25",
+   "first_public": "2025-06",
+   "timing": "prior",
+   "architecture": "convolutional reference model of the competition tutorials",
+   "sensors": "306 sensors"
+  },
+  {
+   "pid": "arxiv-2602.18253",
+   "key": "t:megtomegtransferlearningandcrosstaskspeechsilencedetectionwithlimiteddata",
+   "title": "MEG-to-MEG Transfer Learning and Cross-Task Speech/Silence Detection with Limited Data",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "include",
+   "group": "MM26",
+   "first_public": "2026-02",
+   "timing": "concurrent",
+   "architecture": "MEGConformer transferred to new speakers; same group as ZU25",
+   "sensors": ""
+  },
+  {
+   "pid": "arxiv-2603-02255-mebm",
+   "key": "t:mebmspeechmultiscaleenhancedbrainmagicforrobustmegspeechdetection",
+   "title": "MEBM-Speech: Multi-scale Enhanced BrainMagic for Robust MEG Speech Detection",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "include",
+   "group": "TGT",
+   "first_public": "2026-02",
+   "timing": "target",
+   "architecture": "BrainMagic encoders plus multi-scale convolution and BiLSTM, regression to speech probability, pooling and threshold",
+   "sensors": "204 gradiometers at 100 Hz"
+  },
+  {
+   "pid": "arxiv-2608.01481-megmasc",
+   "key": "t:interpretablemegdecodingofperceivedspeechcorticalsourcesandthestimulusfeaturesth",
+   "title": "Interpretable MEG Decoding of Perceived Speech: Cortical Sources and the Stimulus Features That Drive Retrieval",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:segment retrieval, no speech-activity detector"
+  },
+  {
+   "pid": "arxiv-2608.25204",
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodingatscale",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "include",
+   "group": "LB26",
+   "first_public": "2026-08",
+   "timing": "concurrent",
+   "architecture": "dataset with speech-detection baselines",
+   "sensors": ""
+  },
+  {
+   "pid": "arxiv-2608.25204-libribrain100",
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodingatscale",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "include",
+   "group": "LB26",
+   "first_public": "2026-08",
+   "timing": "concurrent",
+   "architecture": "dataset with speech-detection baselines",
+   "sensors": ""
+  },
+  {
+   "pid": "doi-10.1044-2024-jslhr-24-00046",
+   "key": "t:neuraldecodingofspontaneousovertandintendedspeech",
+   "title": "Neural Decoding of Spontaneous Overt and Intended Speech",
+   "year": 2025,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:yes/no word decoding of acoustically segmented trials, no speech-activity detector"
+  },
+  {
+   "pid": "doi-10.3390-s20082248",
+   "key": "t:neurovadrealtimevoiceactivitydetectionfromnoninvasiveneuromagneticsignals",
+   "title": "NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals",
+   "year": 2020,
+   "via": [
+    "keyword"
+   ],
+   "decision": "include",
+   "group": "NV20",
+   "first_public": "2020-04",
+   "timing": "prior",
+   "architecture": "per-time-point features into an LSTM-RNN giving a speech probability at each time point",
+   "sensors": "gradiometers only"
+  },
+  {
+   "pid": "isca-zuazo26-megconf",
+   "key": "t:megconformerconformerbasedmegdecoderforrobustspeechandphonemeclassification",
+   "title": "MEGConformer: Conformer-Based MEG Decoder for Robust Speech and Phoneme Classification",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "include",
+   "group": "ZU25",
+   "first_public": "2025-12",
+   "timing": "concurrent",
+   "architecture": "Conformer on raw windows",
+   "sensors": "306 sensors"
+  },
+  {
+   "pid": "pmc-13236962-cbci-als-coa",
+   "key": "t:clinicalevaluationofcommunicationbraincomputerinterfacesinamyotrophiclateralscle",
+   "title": "Clinical evaluation of communication brain computer interfaces in amyotrophic lateral sclerosis: a landscape analysis",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:review of clinical evaluation, no decoder"
+  },
+  {
+   "pid": "pmc-13642280-megopt",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:yes/no word decoding with sensor selection, no speech-activity detector"
+  },
+  {
+   "pid": "pmc-5126633-temporalpole",
+   "key": "t:neuraloscillationsinthetemporalpoleforatemporallycongruentaudiovisualspeechdetec",
+   "title": "Neural oscillations in the temporal pole for a temporally congruent audio-visual speech detection task",
+   "year": 2016,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology study, no decoder"
+  },
+  {
+   "pid": "pmc-7218843-neurovad",
+   "key": "t:neurovadrealtimevoiceactivitydetectionfromnoninvasiveneuromagneticsignals",
+   "title": "NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals",
+   "year": 2020,
+   "via": [
+    "keyword"
+   ],
+   "decision": "include",
+   "group": "NV20",
+   "first_public": "2020-04",
+   "timing": "prior",
+   "architecture": "per-time-point features into an LSTM-RNN giving a speech probability at each time point",
+   "sensors": "gradiometers only"
+  },
+  {
+   "pid": "nosrc-arxiv-2406.04328",
+   "key": "t:thebrainsbitterlessonscalingspeechdecodingwithselfsupervisedlearning",
+   "title": "The Brain's Bitter Lesson: Scaling Speech Decoding With Self-Supervised Learning",
+   "year": 2024,
+   "via": [
+    "cited by included work"
+   ],
+   "decision": "include",
+   "group": "JA24",
+   "first_public": "2024-06",
+   "timing": "prior",
+   "architecture": "SEANet-based convolutional encoder with self-supervised pretraining",
+   "sensors": "all sensors of each dataset through a dataset-conditional linear layer"
+  },
+  {
+   "pid": "nosrc-elvers2026pnpl",
+   "key": "t:benchmarkingnoninvasivespeechbcislessonslearnedfromthe2025pnplcompetition",
+   "title": "Benchmarking Non-Invasive Speech BCIs: Lessons Learned from the 2025 PNPL Competition",
+   "year": 2026,
+   "via": [
+    "cited by included work"
+   ],
+   "decision": "include",
+   "group": "EL26",
+   "first_public": "2026-11",
+   "timing": "later",
+   "architecture": "competition retrospective: temporal convolutional template, BiLSTM heads in Extended track, smoothing",
+   "sensors": "306 sensors (template)"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "key": "t:decodingspeechperceptionfromnoninvasivebrainrecordings",
+   "title": "Decoding speech perception from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "cited by target"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:segment retrieval by contrastive learning, no speech-activity detector; source of the BrainMagic backbone"
+  },
+  {
+   "pid": "pmc-5031534-nsr",
+   "key": "t:neuralspeechrecognitioncontinuousphonemedecodingusingspatiotemporalrepresentationsofhumancorticalactivity",
+   "title": "Neural speech recognition: continuous phoneme decoding using spatiotemporal representations of human cortical activity",
+   "year": 2016,
+   "via": [
+    "cited by target"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:intracranial recording"
+  },
+  {
+   "pid": "nosrc-xu2024convconcatnet",
+   "key": "t:convconcatnetadeepconvolutionalneuralnetworktoreconstructmelspectrogramfromtheeeg",
+   "title": "ConvConcatNet: A deep convolutional neural network to reconstruct mel spectrogram from the EEG",
+   "year": 2024,
+   "via": [
+    "cited by target"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:EEG mel-spectrogram reconstruction"
+  },
+  {
+   "pid": "arxiv-2603.02254",
+   "key": "t:mebmphonememultiscaleenhancedbrainmagicforendtoendmegphonemeclassification",
+   "title": "MEBM-Phoneme: Multi-scale Enhanced BrainMagic for End-to-End MEG Phoneme Classification",
+   "year": 2026,
+   "via": [
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:phoneme classification, no speech-activity detector; same group"
+  }
+ ],
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": null,
+  "slot_filled_unique": 7329,
+  "string_match_folders": 14,
+  "string_match_unique": 12,
+  "fulltext_only_folders": 0
+ },
+ "usual_approach": {
+  "design": "whole sensor array",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 4,
+  "tier_detail": "screened population, each prior study classified by sensor set (4 prior unique studies)",
+  "pids": [
+   "nosrc-arxiv-2406.04328",
+   "arxiv-2506.02098",
+   "arxiv-2506.10165"
+  ],
+  "note": "Prior: 306 sensors (LibriBrain 2025, competition 2025); all sensors per dataset (Jayalath 2024); gradiometers only (NeuroVAD 2020)."
+ },
+ "prior_time_tally": {
+  "window": "prior = first public before 2025-08; [concurrent] 2025-08 to 2026-08; [later] after 2026-08, by month (target first public 27 Feb 2026, arXiv:2603.02255v1)",
+  "population_prior_unique": 4,
+  "design_counts": [
+   {
+    "design": "whole sensor array",
+    "n": 3,
+    "of": 4
+   },
+   {
+    "design": "gradiometers only",
+    "n": 1,
+    "of": 4
+   }
+  ]
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2603-02255-mebm",
+   "role": "target",
+   "loc": "Sec. 2-3; Table 1",
+   "quote": "Full Model89.34±0.2489.25±0.37"
+  },
+  {
+   "pid": "pmc-7218843-neurovad",
+   "role": "prior",
+   "loc": "Sec. 2; Sec. 3.2.2; Results",
+   "quote": "Only gradiometer sensors were considered in this study considering their effectiveness in noise suppression."
+  },
+  {
+   "pid": "arxiv-2506.02098",
+   "role": "prior",
+   "loc": "Sec. 3; Sec. 4",
+   "quote": "we employ a lightweight convolutional neural network architecture inspired by SEANet"
+  },
+  {
+   "pid": "arxiv-2506.10165",
+   "role": "prior",
+   "loc": "Table 2; Sec. 3",
+   "quote": "Reference Model 68.04% 60.39%"
+  },
+  {
+   "pid": "nosrc-arxiv-2406.04328",
+   "role": "prior",
+   "loc": "Sec. 3 (arXiv:2406.04328v1)",
+   "quote": "we apply a dataset-conditional linear layer"
+  },
+  {
+   "pid": "nosrc-elvers2026pnpl",
+   "role": "sota",
+   "loc": "Table 1; Sec. 3.3",
+   "quote": "Speech Detection Standard 92.18% 1st Standard$1,200 Parameter Team"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "nosrc-elvers2026pnpl",
+  "year": 2026,
+  "timing": "later",
+  "metric": "LibriBrain 2025 speech detection, F1-macro on the final-ranking holdout (one listener, about 78% speech frames); Standard track best 92.18 (Parameter Team), Extended track best 95.6 (Sherlock Holmes); this paper's team 90.74 in the Extended track",
+  "value": 92.18,
+  "unit": "% F1-macro"
+ },
+ "known_item_recall": {
+  "seeds_in_wiki": 7,
+  "found": 6,
+  "recall": 0.86,
+  "missed": [
+   "nosrc-arxiv-2406.04328"
+  ]
+ },
+ "known_item_recall_mebm-speech-multi-scale-enhanced-brainmagic-for-robust-meg-speech-detection": {
+  "seeds": [
+   "pmc-7218843-neurovad",
+   "nosrc-arxiv-2406.04328",
+   "arxiv-2506.02098",
+   "arxiv-2506.10165",
+   "isca-zuazo26-megconf",
+   "arxiv-2602.18253",
+   "arxiv-2608.25204"
+  ],
+  "found": 6,
+  "recall": 0.86,
+  "note": "known MEG speech-activity detectors; keyword matches over title and index text"
+ },
+ "tally": {
+  "slot_filled_unique": 7329,
+  "string_match_unique": 12,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "whole sensor array",
+   "n": 3,
+   "tier": "confirmed",
+   "population_unique": 4
+  },
+  "state_of_the_art": {
+   "pid": "nosrc-elvers2026pnpl",
+   "year": 2026,
+   "timing": "later",
+   "metric": "LibriBrain 2025 speech detection, F1-macro on the final-ranking holdout (one listener, about 78% speech frames); Standard track best 92.18 (Parameter Team), Extended track best 95.6 (Sherlock Holmes); this paper's team 90.74 in the Extended track",
+   "value": 92.18,
+   "unit": "% F1-macro"
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-2506.02098",
+   "arxiv-2506.10165",
+   "nosrc-arxiv-2406.04328",
+   "pmc-7218843-neurovad"
+  ],
+  "unread": 0,
+  "confirmed_unique": 9,
+  "known_item_recall": 0.86
+ },
+ "used_by": [
+  "mebm-speech-multi-scale-enhanced-brainmagic-for-robust-meg-speech-detection"
+ ]
+}
