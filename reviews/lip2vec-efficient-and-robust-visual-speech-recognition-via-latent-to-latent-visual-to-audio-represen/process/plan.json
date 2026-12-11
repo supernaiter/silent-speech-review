@@ -1,0 +1,59 @@
+{
+ "target": "arxiv-2308.06112",
+ "first_public": "2023-08",
+ "window": "prior before 2023-02; [concurrent] 2023-02 to 2024-02",
+ "setting": "visual and audio-visual speech recognisers with text output",
+ "slots": {
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "pretrained-speech-recognizer-decoding-visual-features",
+     "reuse": "components/M06/pretrained-speech-recognizer-decoding-visual-features.json (append-only)",
+     "inclusion_rule": "Visual and audio-visual speech recognisers with text output, labelled by whether a separately pretrained audio recogniser decodes video-derived input and whether video-text labels are used; ASR used only as teacher, pseudo-labeller or scorer excluded; target excluded; u-HuBERT added.",
+     "metric": "LRS3 test VSR WER, 1,759 h audio-visual pre-training, 433 h LRS3, no self-training, no external LM"
+    }
+   ]
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "audio-derived training targets as in AV-HuBERT, RAVEn and Afouras et al. 2020; no video-text labels, as in u-HuBERT zero-shot"
+  },
+  "M03": {
+   "class": "inherited",
+   "note": "frozen AV-HuBERT and wav2vec 2.0; progressive audio masking schedule for the mapping network"
+  },
+  "M11": {
+   "class": "incidental",
+   "note": "VoxCeleb2 references are Whisper transcripts; folds 02/03 selected by the decoder's own recogniser"
+  },
+  "M12": {
+   "class": "inherited",
+   "note": "one run per row; lead 1.8 points against a 0.3-point run spread"
+  },
+  "M01": {
+   "class": "inherited"
+  },
+  "M04": {
+   "class": "inherited"
+  },
+  "M05": {
+   "class": "inherited"
+  },
+  "M07": {
+   "class": "inherited"
+  },
+  "M08": {
+   "class": "inherited"
+  },
+  "M09": {
+   "class": "not_applicable"
+  },
+  "M10": {
+   "class": "not_applicable"
+  },
+  "M13": {
+   "class": "inherited"
+  }
+ }
+}

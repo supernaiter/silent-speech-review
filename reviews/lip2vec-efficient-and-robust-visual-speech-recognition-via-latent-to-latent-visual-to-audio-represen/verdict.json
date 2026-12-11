@@ -1,0 +1,12 @@
+{
+ "short": "Best LRS3 lip reading without self-training at its data scale when published (26.0% vs 27.8% WER), decoding through a frozen speech recogniser; its gain over RAVEn is overstated.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 test visual-only WER, Large self-supervised encoder pre-trained on 1,759 h of LRS3 and VoxCeleb2-en, 433 h of LRS3 for the decoder stage, no self-training, no external language model",
+  "paper": "26.0% WER, no lip-video transcripts, frozen wav2vec 2.0 decoder [@djilali2023lip2vec]",
+  "prior_best": "27.8% WER, RAVEn with 433 h of LRS3 transcripts [@haliassos2023raven]; 31.6% for u-HuBERT without lip-video transcripts [@hsu2022uhubert]; 24.4% for RAVEn with self-training",
+  "today": "24.3% WER with a frozen Whisper decoder and 433 h of video-text labels [@prajwal2024whisperer]; 22.3% for USR at the same hours [@haliassos2024usr]",
+  "basis": "Same test set, metric, pre-training hours, encoder size and LRS3 hours as the prior rows; the sides differ in label source (LRS3 video transcripts vs an unnamed transcribed-speech recogniser), and self-trained rows are reported apart."
+ },
+ "position": "When it appeared, the 26.0% LRS3 lip-reading word error rate (WER) [@djilali2023lip2vec] was the best on the shared 1,759 h pre-training with 433 h of LRS3 and no self-training or language model, against 27.8% for RAVEn [@haliassos2023raven], and the best of any system trained without lip-video transcripts (Appendix), against 31.6% for u-HuBERT [@hsu2022uhubert]; RAVEn with self-training already stood at 24.4%, and today a frozen-recogniser lip reader reaches 24.3% [@prajwal2024whisperer] [later] and USR 22.3% [@haliassos2024usr] [later] at the same hours. The one component the paper changes, decoding lip video through a frozen, separately trained speech recogniser, is ahead by result: the lead over RAVEn is six times the run spread known for LRS3 [@ma2022multilingual]<!--calc-->. The idea had precedents the paper does not cite, u-HuBERT's zero-shot video decoding and LipSound2 [@qu2022lipsound2]. Presenting the method as free of labelled data overstates the case, since the frozen recogniser was trained on transcribed speech the paper does not name (Sec. 3.1). The out-of-domain claim fails on the one VoxCeleb2 fold that was not filtered by that same recogniser (Table 5)."
+}
