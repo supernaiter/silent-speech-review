@@ -2,6 +2,19 @@
 
 Topics searched for this component across the whole field, and the confirmed papers. Each table lists every candidate found in the ledgers and full texts, read and marked include or exclude.
 
+## aam-shape-versus-appearance-features
+
+- Table: [`aam-shape-versus-appearance-features.csv`](aam-shape-versus-appearance-features.csv) (7345 slot-filled, 193 pattern match, usual design in 2, 5 read in full)
+- Inclusion rule: Lip-reading decoders of one filtered lip-reading decoder population (the study record names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; non-decoders removed by a checked list and a recognizer-term filter; versions merged by record key, real title and a checked pair list; target excluded), dated against 2009-09 (AVSP 2009, 10-13 September 2009): 76 prior (before 2009-03) in the collection plus one decoder outside it found through a prior decoder's citation (Movellan 1995), 77 prior in all; 7 [concurrent] (2009-03 to 2010-03); 783 [later]; Matthews et al. 2002, the paper's reference [5], merged with its conference version Matthews et al. 1998. A decoder counts as a matched shape-versus-appearance comparison when its own experiment trains the same recognizer on the same data and split with shape-only lip features (contour, landmark or AAM shape parameters) and with features that carry appearance (grey-level profiles, AAM texture or combined parameters, pixel transforms), and reports both. Boundary: comparisons across different datasets or speakers, related-work mentions, and combinations without a shape-only arm are excluded.
+- Used in: [Comparison of human and machine-based lip-reading](../../reviews/comparison-of-human-and-machine-based-lip-reading/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Speechreading using shape and intensity information | 1996 | Sec. 7 |
+| Lipreading Using Shape, Shading and Scale | 1998 | Abstract; Table 2 |
+| Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition | 2009 |  |
+| Comparing Visual Features for Lipreading | 2009 |  |
+
 ## air-and-body-conducted-channel-fusion
 
 - Table: [`air-and-body-conducted-channel-fusion.csv`](air-and-body-conducted-channel-fusion.csv) (7345 slot-filled, 68 pattern match, usual design in 42, 2 read in full)
