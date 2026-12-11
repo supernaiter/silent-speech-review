@@ -4717,7 +4717,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`lightweight-lipreading-network.csv`](lightweight-lipreading-network.csv) (7345 slot-filled, 52 pattern match, usual design in 2, 6 read in full)
 - Inclusion rule: Lip-reading decoders (video at test) whose full text names depthwise-separable convolution or a mobile image backbone (MobileNet, ShuffleNet, SqueezeNet, EfficientNet, GhostNet) as part of the recogniser, compared on the 156 prior and 22 [concurrent] studies of the shared population; separately, a depthwise-separable temporal (1D) convolution back end. Boundary: mentions in related work and references are not designs (snippets read for prior and concurrent hits); compression by quantisation or pruning only is out.
-- Used in: [Lightweight Operations for Visual Speech Recognition](../../reviews/lightweight-operations-for-visual-speech-recognition/), [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/)
+- Used in: [Designing Practical Models for Isolated Word Visual Speech Recognition](../../reviews/designing-practical-models-for-isolated-word-visual-speech-recognition/), [Lightweight Operations for Visual Speech Recognition](../../reviews/lightweight-operations-for-visual-speech-recognition/), [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/)
 
 ## lip-landmark-geometric-stream
 

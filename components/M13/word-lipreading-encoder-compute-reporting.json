@@ -40,6 +40,7 @@
   "missed": []
  },
  "used_by": [
+  "designing-practical-models-for-isolated-word-visual-speech-recognition",
   "swinlip-an-efficient-visual-speech-encoder-for-lip-reading-using-swin-transformer"
  ],
  "inclusion_rule": "Word-level lip-reading decoders (visual-only or audio-visual) reporting top-1 accuracy on English LRW or on Mandarin LRW-1000 (CAS-VSR-W1K), merged by real title, plus every decoder the target cites; candidates are the records whose title or component text names LRW, lip reading in the wild, LRW-1000 or CAS-VSR-W1K, the main-text LRW matches of the earlier word-level population, and the target reference list. Boundary: sentence-level systems that use LRW only for pre-training, keyword spotting, synthesis, enhancement, forgery detection, other-language corpora, datasets without a decoder and surveys are excluded; works with no source text are decided on the citing paper's description. Classified by what the main text reports about inference cost: FLOPs or multiply-adds, parameter counts, and latency or run time. Boundary: keyword matches include mentions; a FLOPs figure counts once per study whether it covers the encoder or the whole model.",
@@ -109,6 +110,42 @@
    "role": "sota",
    "loc": "Table 4",
    "quote": "MobileNetV4 + TCN (Star-V block) 2.0 14.0 88.1"
+  },
+  {
+   "pid": "arxiv-2508.17894",
+   "role": "target",
+   "loc": "Table 1",
+   "quote": "ResNet baseline (18-layer) [37] 31.2 (30.8) 17.7 (11.1) 87.7",
+   "by": "designing-practical-models-for-isolated-word-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "role": "sota",
+   "loc": "Table 7",
+   "quote": "SwinLip (Ours) 1.92 (3.40) 12.46 (53.84) 90.67",
+   "by": "designing-practical-models-for-isolated-word-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2502.04834",
+   "role": "prior",
+   "loc": "Sec. IV-C",
+   "quote": "All measurements are obtained using torchinfo",
+   "by": "designing-practical-models-for-isolated-word-visual-speech-recognition"
+  },
+  {
+   "pid": "t:hypercomplexvsr",
+   "role": "sota",
+   "loc": "thesis Table 3.4 (reprint of the 2024 paper)",
+   "quote": "3D conv. + ResNet‐18 + DC‐TCN, (PH layers, N=4)       54            31.0               1375          88.4%",
+   "by": "designing-practical-models-for-isolated-word-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2506.16073",
+   "role": "sota",
+   "loc": "Table 2 caption",
+   "quote": "Inference time reflects the full model (frontend+backend), measured on the entire test set with a batch size of 32.",
+   "timing": "concurrent",
+   "by": "designing-practical-models-for-isolated-word-visual-speech-recognition"
   }
  ],
  "candidates": [
@@ -3264,5 +3301,3382 @@
   "unread": 1,
   "confirmed_unique": 85,
   "known_item_recall": 1.0
- }
+ },
+ "inclusion_rule_designing-practical-models-for-isolated-word-visual-speech-recognition": "Word-level lip-reading decoders (visual-only or audio-visual) reporting top-1 accuracy on English LRW or on Mandarin LRW-1000 (CAS-VSR-W1K), merged by real title, plus every decoder the target cites; candidates are the records whose title or component text names LRW, lip reading in the wild, LRW-1000 or CAS-VSR-W1K, the main-text LRW matches of the earlier word-level population, the target reference list, and one uncited LRW benchmark of image backbones (Arakane and Saitoh 2023). Boundary: sentence-level systems that use LRW only for pre-training, keyword spotting, synthesis, enhancement, forgery detection, other-language corpora, datasets without a decoder and surveys are excluded; works with no source text are decided on the citing paper's description; two reports of one experiment are merged. Classified by what the main text reports about inference cost: FLOPs or multiply-adds, parameter counts, and a measured run time. Boundary: keyword matches were read at the matching passage; a FLOPs figure counts once per study whether it covers a sub-network or the whole model.",
+ "dated_population_designing-practical-models-for-isolated-word-visual-speech-recognition": {
+  "cutoffs": "target first public 2025-08-25 (arXiv:2508.17894v1); prior before 2025-02-25, [concurrent] 2025-02-25 to 2026-02-25, [later] after; day from the arXiv v1 where a month straddles a boundary (Lightweight Operations for Visual Speech Recognition, arXiv v1 2025-02-07, prior), else month from the arXiv id, the earliest version or the venue issue; SwinLip dated by its SSRN preprint (2024-12); year-only 2025 and 2026 records are date unresolved",
+  "bins": {
+   "exclude prior": 151,
+   "include prior": 80,
+   "include later": 5,
+   "include concurrent": 8,
+   "exclude date unresolved": 2,
+   "exclude concurrent": 11,
+   "target target": 1,
+   "include date unresolved": 3,
+   "exclude later": 1
+  },
+  "included_prior": 80,
+  "included_prior_with_source_text": 62,
+  "included_total": 96,
+  "excluded_total": 165,
+  "candidates_total": 262
+ },
+ "design_counts_designing-practical-models-for-isolated-word-visual-speech-recognition": {
+  "prior_population": 80,
+  "with_source_text": 62,
+  "flops_reported": 7,
+  "no_flops": 55,
+  "no_source_text": 18,
+  "designs": {
+   "no FLOPs": 55,
+   "FLOPs or multiply-adds reported": 7,
+   "no source text": 18
+  }
+ },
+ "usual_approach_designing-practical-models-for-isolated-word-visual-speech-recognition": {
+  "design": "no FLOPs reported",
+  "n": 55,
+  "tier": "pattern match",
+  "population_unique": 62,
+  "pids": [
+   "arxiv-2011.07557",
+   "arxiv-2209.01383",
+   "arxiv-2009.14233"
+  ],
+  "note": "62 prior LRW / LRW-1000 word decoders with source text: FLOPs or multiply-adds reported in 7 (MobiVSR, deformation flow, Ma et al. 2020, ALSOS, AVEC, SwinLip, Panagos et al. 2025); 18 further priors have no source text; the same authors' 2024 hypercomplex models are timed on a named CPU and GPU (thesis Table 3.4)"
+ },
+ "state_of_the_art_designing-practical-models-for-isolated-word-visual-speech-recognition": {
+  "pid": "t:hypercomplexvsr",
+  "year": 2024,
+  "metric": "runtime of compact LRW lip readers on a named GPU (RTX 2080 Ti) and CPU (Xeon 3204) for one 29-frame 88x88 clip, averaged over 20 runs, beside parameters and size on disk (88.4% LRW at 13.8 M: 31.0 ms GPU, 1375 ms CPU), as reprinted in the first author's thesis, Table 3.4",
+  "value": 31.0,
+  "unit": "ms (GPU)",
+  "timing": "prior"
+ },
+ "known_item_recall_designing-practical-models-for-isolated-word-visual-speech-recognition": {
+  "seeds": "LRW word-level decoders the target cites that have a record in the collection",
+  "seeds_in_wiki": 9,
+  "found": 9,
+  "recall": 1.0,
+  "missed": [],
+  "pids": [
+   "isca-liu20r-lipgraph",
+   "arxiv-1710.11201",
+   "arxiv-2001.08702",
+   "arxiv-2012.14360",
+   "arxiv-2009.14233",
+   "arxiv-2501.04204",
+   "arxiv-2502.04834",
+   "arxiv-2007.06504",
+   "arxiv-2011.07557"
+  ]
+ },
+ "candidates_designing-practical-models-for-isolated-word-visual-speech-recognition": [
+  {
+   "pid": "doi-10.1038-s41467-022-33457-9",
+   "pids": [
+    "doi-10.1038-s41467-022-33457-9"
+   ],
+   "key": "t:naturecommunications2022article135815",
+   "title": "Nature Communications 2022 article (13:5815)",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "strain-gauge silent-speech interface using LRW words as vocabulary, not a video decoder"
+  },
+  {
+   "pid": "arxiv-2012.14360",
+   "pids": [
+    "arxiv-2012.14360",
+    "isca-chen21k_interspeech"
+   ],
+   "key": "t:automaticlipreadingwithhierarchicalpyramidalconvolutionandselfattentionforimages",
+   "title": "Automatic Lip-Reading with Hierarchical Pyramidal Convolution and Self-Attention for Image Sequences with No Word Boundaries",
+   "first_public": "2021-08",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual); preprint and Interspeech 2021 versions merged",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "isca-wu21e_interspeech",
+   "pids": [
+    "isca-wu21e_interspeech"
+   ],
+   "key": "t:audiovisualmultitalkerspeechrecognitioninacocktailparty",
+   "title": "Audio-Visual Multi-Talker Speech Recognition in A Cocktail Party",
+   "first_public": "2021-08",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "LRW-trained lip reader used only as a feature extractor; no LRW top-1"
+  },
+  {
+   "pid": "isca-yang23w_interspeech",
+   "pids": [
+    "isca-yang23w_interspeech"
+   ],
+   "key": "t:animprovedendtoendaudiovisualspeechrecognitionmodel",
+   "title": "An Improved End-to-End Audio-Visual Speech Recognition Model",
+   "first_public": "2023-08",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "LRS2 AVSR; LRW only for pre-training, no LRW top-1"
+  },
+  {
+   "pid": "w2594690981-lrw",
+   "pids": [
+    "w2594690981-lrw"
+   ],
+   "key": "t:lipreadinginthewild",
+   "title": "Lip Reading in the Wild",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "pids": [
+    "arxiv-1611.05358"
+   ],
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "first_public": "2016-11",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "doi-10.1109-access.2017.2761539",
+   "pids": [
+    "doi-10.1109-access.2017.2761539"
+   ],
+   "key": "t:3dconvolutionalneuralnetworksforcrossaudiovisualmatchingrecognition",
+   "title": "3D Convolutional Neural Networks for Cross Audio-Visual Matching Recognition",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "audio-visual matching, not word recognition"
+  },
+  {
+   "pid": "isca-thangthai17_lipdnn",
+   "pids": [
+    "isca-thangthai17_lipdnn"
+   ],
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "TCD-TIMIT, not LRW"
+  },
+  {
+   "pid": "arxiv-1710.11201",
+   "pids": [
+    "arxiv-1710.11201"
+   ],
+   "key": "t:deepwordembeddingsforvisualspeechrecognition",
+   "title": "Deep word embeddings for visual speech recognition",
+   "first_public": "2017-10",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1807-08469-zeroshotkws",
+   "pids": [
+    "arxiv-1807-08469-zeroshotkws",
+    "eccv18-stafylakis_zskws"
+   ],
+   "key": "t:zeroshotkeywordspottingforvisualspeechrecognitioninthewild",
+   "title": "Zero-shot keyword spotting for visual speech recognition in-the-wild",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "keyword spotting, not closed-set 500-word classification"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "pids": [
+    "arxiv-1802.06424"
+   ],
+   "key": "t:endtoendaudiovisualspeechrecognition",
+   "title": "End-to-End Audiovisual Speech Recognition",
+   "first_public": "2018-02",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1804.04121",
+   "pids": [
+    "arxiv-1804.04121"
+   ],
+   "key": "t:theconversationdeepaudiovisualspeechenhancement",
+   "title": "The Conversation: Deep Audio-Visual Speech Enhancement",
+   "first_public": "2018-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "speech enhancement, not recognition"
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "pids": [
+    "arxiv-1805.12371"
+   ],
+   "key": "t:lipreadingusingconvolutionalautoencodersasfeatureextractor",
+   "title": "Lip Reading Using Convolutional Auto Encoders as Feature Extractor",
+   "first_public": "2018-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1806.06053",
+   "pids": [
+    "arxiv-1806.06053",
+    "isca-afouras18b_interspeech"
+   ],
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "first_public": "2018-06",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "sentence-level LRS2 decoder; LRW used only for front-end pre-training"
+  },
+  {
+   "pid": "arxiv-1807.07860",
+   "pids": [
+    "arxiv-1807.07860"
+   ],
+   "key": "t:talkingfacegenerationbyadversariallydisentangledaudiovisualrepresentation",
+   "title": "Talking Face Generation by Adversarially Disentangled Audio-Visual Representation",
+   "first_public": "2018-07",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "talking-face generation, not recognition"
+  },
+  {
+   "pid": "arxiv-1809.00496",
+   "pids": [
+    "arxiv-1809.00496"
+   ],
+   "key": "t:lrs3tedalargescaledatasetforvisualspeechrecognition",
+   "title": "LRS3-TED: a large-scale dataset for visual speech recognition",
+   "first_public": "2018-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "sentence-level dataset paper (LRS3), not an LRW word decoder"
+  },
+  {
+   "pid": "arxiv-1809.08001",
+   "pids": [
+    "arxiv-1809.08001"
+   ],
+   "key": "t:perfectmatchimprovedcrossmodalembeddingsforaudiovisualsynchronisation",
+   "title": "Perfect match: Improved cross-modal embeddings for audio-visual synchronisation",
+   "first_public": "2018-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "synchronisation or embedding study, not word recognition"
+  },
+  {
+   "pid": "arxiv-1810.06178",
+   "pids": [
+    "arxiv-1810.06178"
+   ],
+   "key": "t:3dfeaturepyramidattentionmoduleforrobustvisualspeechrecognition",
+   "title": "3D Feature Pyramid Attention Module for Robust Visual Speech Recognition",
+   "first_public": "2018-10",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "pids": [
+    "arxiv-1810.06990"
+   ],
+   "key": "t:lrw1000anaturallydistributedlargescalebenchmarkforlipreadinginthewild",
+   "title": "LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild",
+   "first_public": "2018-10",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW-1000 benchmark with word-level baseline decoders",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1811.01194",
+   "pids": [
+    "arxiv-1811.01194"
+   ],
+   "key": "t:pushingtheboundariesofaudiovisualwordrecognitionusingresidualnetworksandlstms",
+   "title": "Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs",
+   "first_public": "2018-11",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1812.09336",
+   "pids": [
+    "arxiv-1812.09336"
+   ],
+   "key": "t:anempiricalanalysisofdeepaudiovisualmodelsforspeechrecognition",
+   "title": "An Empirical Analysis of Deep Audio-Visual Models for Speech Recognition",
+   "first_public": "2018-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "cvf-zhang19-stfcsl",
+   "pids": [
+    "cvf-zhang19-stfcsl"
+   ],
+   "key": "t:spatiotemporalfusionbasedconvolutionalsequencelearningforlipreading",
+   "title": "Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "pids": [
+    "w3082193865-hahncnn"
+   ],
+   "key": "t:lipreadingwithhahnconvolutionalneuralnetworks",
+   "title": "Lip Reading with Hahn Convolutional Neural Networks",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1903.09616",
+   "pids": [
+    "arxiv-1903.09616"
+   ],
+   "key": "t:ontheimportanceofvideoactionrecognitionforvisuallipreading",
+   "title": "On the Importance of Video Action Recognition for Visual Lipreading",
+   "first_public": "2019-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1904.03760",
+   "pids": [
+    "arxiv-1904.03760"
+   ],
+   "key": "t:timedomainaudiovisualspeechseparation",
+   "title": "Time Domain Audio Visual Speech Separation",
+   "first_public": "2019-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "speech separation, not recognition"
+  },
+  {
+   "pid": "arxiv-1904.04817",
+   "pids": [
+    "arxiv-1904.04817"
+   ],
+   "key": "t:learningfromvideoswithdeepconvolutionallstmnetworks",
+   "title": "Learning from Videos with Deep Convolutional LSTM Networks",
+   "first_public": "2019-04",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1904.07002",
+   "pids": [
+    "arxiv-1904.07002"
+   ],
+   "key": "t:synthesising3dfacialmotionfrominthewildspeech",
+   "title": "Synthesising 3D Facial Motion from In-the-Wild Speech",
+   "first_public": "2019-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "facial motion synthesis, not recognition"
+  },
+  {
+   "pid": "arxiv-1905.02540",
+   "pids": [
+    "arxiv-1905.02540"
+   ],
+   "key": "t:learningspatiotemporalfeatureswithtwostreamdeep3dcnnsforlipreading",
+   "title": "Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading",
+   "first_public": "2019-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1905.03968",
+   "pids": [
+    "arxiv-1905.03968",
+    "isca-shrivastava19_interspeech",
+    "isca-shrivastava19-mobivsr"
+   ],
+   "key": "t:mobivsravisualspeechrecognitionsolutionformobiledevices",
+   "title": "MobiVSR: A Visual Speech Recognition Solution for Mobile Devices",
+   "first_public": "2019-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual); preprint and Interspeech version merged",
+   "design": "FLOPs or multiply-adds reported"
+  },
+  {
+   "pid": "arxiv-1906.06337",
+   "pids": [
+    "arxiv-1906.06337"
+   ],
+   "key": "t:realisticspeechdrivenfacialanimationwithgans",
+   "title": "Realistic Speech-Driven Facial Animation with GANs",
+   "first_public": "2019-06",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "facial animation, not recognition"
+  },
+  {
+   "pid": "arxiv-1908.11618",
+   "pids": [
+    "arxiv-1908.11618"
+   ],
+   "key": "t:multigrainedspatiotemporalmodelingforlipreading",
+   "title": "Multi-Grained Spatio-temporal Modeling for Lip-reading",
+   "first_public": "2019-08",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1911.06095",
+   "pids": [
+    "arxiv-1911.06095",
+    "doi-10.1109-icassp40776.2020.9054384"
+   ],
+   "key": "t:towardsposeinvariantlipreading",
+   "title": "Towards Pose-invariant Lip-Reading",
+   "first_public": "2019-11",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-1912.08639",
+   "pids": [
+    "arxiv-1912.08639"
+   ],
+   "key": "t:detectingadversarialattacksonaudiovisualspeechrecognition",
+   "title": "Detecting Adversarial Attacks on Audiovisual Speech Recognition",
+   "first_public": "2019-12",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "adversarial-attack detection, no new recognizer"
+  },
+  {
+   "pid": "cvf-xu20-aemsr",
+   "pids": [
+    "cvf-xu20-aemsr",
+    "cvf-xu20-msr"
+   ],
+   "key": "t:discriminativemultimodalityspeechrecognition",
+   "title": "Discriminative Multi-modality Speech Recognition",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3036865",
+   "pids": [
+    "doi-10.1109-access.2020.3036865"
+   ],
+   "key": "t:asurveyofresearchonlipreadingtechnology",
+   "title": "A Survey of Research on Lipreading Technology",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "survey, not a decoder"
+  },
+  {
+   "pid": "arxiv-2001.08702",
+   "pids": [
+    "arxiv-2001.08702"
+   ],
+   "key": "t:lipreadingusingtemporalconvolutionalnetworks",
+   "title": "Lipreading using Temporal Convolutional Networks",
+   "first_public": "2020-01",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2003.03206",
+   "pids": [
+    "arxiv-2003.03206"
+   ],
+   "key": "t:canwereadspeechbeyondthelipsrethinkingroiselectionfordeepvisualspeechrecognition",
+   "title": "Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition",
+   "first_public": "2020-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2003.03983",
+   "pids": [
+    "arxiv-2003.03983"
+   ],
+   "key": "t:pseudoconvolutionalpolicygradientforsequencetosequencelipreading",
+   "title": "Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading",
+   "first_public": "2020-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2003.05709",
+   "pids": [
+    "arxiv-2003.05709"
+   ],
+   "key": "t:deformationflowbasedtwostreamnetworkforlipreading",
+   "title": "Deformation Flow Based Two-Stream Network for Lip Reading",
+   "first_public": "2020-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "FLOPs or multiply-adds reported"
+  },
+  {
+   "pid": "arxiv-2003.06439",
+   "pids": [
+    "arxiv-2003.06439"
+   ],
+   "key": "t:mutualinformationmaximizationforeffectivelipreading",
+   "title": "Mutual Information Maximization for Effective Lip Reading",
+   "first_public": "2020-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2004.14326",
+   "pids": [
+    "arxiv-2004.14326"
+   ],
+   "key": "t:seeingvoicesandhearingvoiceslearningdiscriminativeembeddingsusingcrossmodalselfs",
+   "title": "Seeing voices and hearing voices: learning discriminative embeddings using cross-modal self-supervision",
+   "first_public": "2020-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "synchronisation or embedding study, not word recognition"
+  },
+  {
+   "pid": "arxiv-2005.03846",
+   "pids": [
+    "arxiv-2005.03846"
+   ],
+   "key": "t:synchronousbidirectionallearningformultilinguallipreading",
+   "title": "Synchronous Bidirectional Learning for Multilingual Lip Reading",
+   "first_public": "2020-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "word-level decoder on LRW and LRW-1000",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2005.08209",
+   "pids": [
+    "arxiv-2005.08209"
+   ],
+   "key": "t:learningindividualspeakingstylesforaccurateliptospeechsynthesis",
+   "title": "Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis",
+   "first_public": "2020-05",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2005.10903",
+   "pids": [
+    "arxiv-2005.10903"
+   ],
+   "key": "t:spotfastnetworkswithmemoryaugmentedlateraltransformersforlipreading",
+   "title": "SpotFast Networks with Memory Augmented Lateral Transformers for Lipreading",
+   "first_public": "2020-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2006.08599",
+   "pids": [
+    "arxiv-2006.08599"
+   ],
+   "key": "t:noticmyspeechblendingspeechpatternswithmultimedia",
+   "title": "\"Notic My Speech\" -- Blending Speech Patterns With Multimedia",
+   "first_public": "2020-06",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "trains 14-class viseme recognition on LRW clips but reports viseme error rate, no word top-1 (viseme-target prior outside the population)"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "pids": [
+    "arxiv-2007.06504"
+   ],
+   "key": "t:towardspracticallipreadingwithdistilledandefficientmodels",
+   "title": "Towards Practical Lipreading with Distilled and Efficient Models",
+   "first_public": "2020-07",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "FLOPs or multiply-adds reported"
+  },
+  {
+   "pid": "arxiv-2009.01225",
+   "pids": [
+    "arxiv-2009.01225"
+   ],
+   "key": "t:seeingwakewordsaudiovisualkeywordspotting",
+   "title": "Seeing wake words: Audio-visual Keyword Spotting",
+   "first_public": "2020-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "keyword spotting, not closed-set 500-word classification"
+  },
+  {
+   "pid": "arxiv-2009.09561",
+   "pids": [
+    "arxiv-2009.09561"
+   ],
+   "key": "t:correlatingsubwordarticulationwithlipshapesforembeddingawareaudiovisualspeechenh",
+   "title": "Correlating Subword Articulation with Lip Shapes for Embedding Aware Audio-Visual Speech Enhancement",
+   "first_public": "2020-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "speech enhancement, not recognition"
+  },
+  {
+   "pid": "arxiv-2009.14233",
+   "pids": [
+    "arxiv-2009.14233",
+    "cvf-ma21-dctcn"
+   ],
+   "key": "t:lipreadingwithdenselyconnectedtemporalconvolutionalnetworks",
+   "title": "Lip-reading with Densely Connected Temporal Convolutional Networks",
+   "first_public": "2020-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2011.07557",
+   "pids": [
+    "arxiv-2011.07557",
+    "t:effsoftwarewithoutpains"
+   ],
+   "key": "t:learnaneffectivelipreadingmodelwithoutpains",
+   "title": "Learn an Effective Lip Reading Model without Pains",
+   "first_public": "2020-11",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual); the ICMEW 2021 software paper by the same authors reports the same 88.4% LRW experiment and is merged here",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2011.14334",
+   "pids": [
+    "arxiv-2011.14334"
+   ],
+   "key": "t:audiovisualspeechseparationwithadversariallydisentangledvisualrepresentation",
+   "title": "Audio-visual Speech Separation with Adversarially Disentangled Visual Representation",
+   "first_public": "2020-11",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "speech separation, not recognition"
+  },
+  {
+   "pid": "arxiv-2012.07657",
+   "pids": [
+    "arxiv-2012.07657"
+   ],
+   "key": "t:lipsdontlieageneralisableandrobustapproachtofaceforgerydetection",
+   "title": "Lips Dont Lie: A Generalisable and Robust Approach to Face Forgery Detection",
+   "first_public": "2020-12",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2106.09171",
+   "pids": [
+    "arxiv-2106.09171",
+    "isca-ma21c_interspeech"
+   ],
+   "key": "t:liralearningvisualspeechrepresentationsfromaudiothroughselfsupervision",
+   "title": "LiRA: Learning Visual Speech Representations from Audio through Self-supervision",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2204.01265",
+   "pids": [
+    "arxiv-2204.01265",
+    "cvf-kim21-mabm"
+   ],
+   "key": "t:multimodalityassociativebridgingthroughmemoryspeechsoundrecollectedfromfacevideo",
+   "title": "Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "cvf-ren21-master-kd",
+   "pids": [
+    "cvf-ren21-master-kd",
+    "cvpr21-ren"
+   ],
+   "key": "t:learningfromthemasterdistillingcrossmodaladvancedknowledgeforlipreading",
+   "title": "Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3107946",
+   "pids": [
+    "doi-10.1109-access.2021.3107946"
+   ],
+   "key": "t:deeplearningbasedautomatedlipreadingasurvey",
+   "title": "Deep Learning-Based Automated Lip-Reading: A Survey",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "survey, not a decoder"
+  },
+  {
+   "pid": "doi-10.3390-jimaging7050091",
+   "pids": [
+    "doi-10.3390-jimaging7050091",
+    "pmc-8321361-altconv-lipread"
+   ],
+   "key": "t:lipreadingbyalternatingbetweenspatiotemporalandspatialconvolutions",
+   "title": "Lip Reading by Alternating between Spatiotemporal and Spatial Convolutions",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "FLOPs or multiply-adds reported"
+  },
+  {
+   "pid": "hal-3326002-frontal",
+   "pids": [
+    "hal-3326002-frontal"
+   ],
+   "key": "t:robustfacefrontalizationforvisualspeechrecognition",
+   "title": "Robust Face Frontalization For Visual Speech Recognition",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "isca-botelho21_interspeech",
+   "pids": [
+    "isca-botelho21_interspeech"
+   ],
+   "key": "t:visualspeechforobstructivesleepapneadetection",
+   "title": "Visual Speech for Obstructive Sleep Apnea Detection",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "apnea detection from a pre-trained lip reader; no new LRW top-1"
+  },
+  {
+   "pid": "arxiv-2102.06657",
+   "pids": [
+    "arxiv-2102.06657"
+   ],
+   "key": "t:endtoendaudiovisualspeechrecognitionwithconformers",
+   "title": "End-to-End Audio-Visual Speech Recognition with Conformers",
+   "first_public": "2021-02",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "sentence-level decoder; LRW only for pre-training, no LRW top-1"
+  },
+  {
+   "pid": "arxiv-2104.05418",
+   "pids": [
+    "arxiv-2104.05418"
+   ],
+   "key": "t:contrastivelearningofgloballocalvideorepresentations",
+   "title": "Contrastive Learning of Global-Local Video Representations",
+   "first_public": "2021-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "general video representation, not a lip-reading decoder"
+  },
+  {
+   "pid": "arxiv-2104.13332",
+   "pids": [
+    "arxiv-2104.13332"
+   ],
+   "key": "t:endtoendvideotospeechsynthesisusinggenerativeadversarialnetworks",
+   "title": "End-to-End Video-To-Speech Synthesis using Generative Adversarial Networks",
+   "first_public": "2021-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2108.03543",
+   "pids": [
+    "arxiv-2108.03543"
+   ],
+   "key": "t:spatiotemporalattentionmechanismandknowledgedistillationforlipreading",
+   "title": "Spatio-Temporal Attention Mechanism and Knowledge Distillation for Lip Reading",
+   "first_public": "2021-08",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2109.06692",
+   "pids": [
+    "arxiv-2109.06692"
+   ],
+   "key": "t:lrwrlargescalebenchmarkforlipreadinginrussianlanguage",
+   "title": "LRWR: Large-Scale Benchmark for Lip Reading in Russian language",
+   "first_public": "2021-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "other-language benchmark, not LRW or LRW-1000"
+  },
+  {
+   "pid": "arxiv-2110-15957-vkwsattn",
+   "pids": [
+    "arxiv-2110-15957-vkwsattn",
+    "arxiv-2110.15957"
+   ],
+   "key": "t:visualkeywordspottingwithattention",
+   "title": "Visual Keyword Spotting with Attention",
+   "first_public": "2021-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "keyword spotting, not closed-set 500-word classification"
+  },
+  {
+   "pid": "arxiv-2110.06507",
+   "pids": [
+    "arxiv-2110.06507"
+   ],
+   "key": "t:perceptionpointidentifyingcriticallearningperiodsinspeechforbilingualnetworks",
+   "title": "Perception Point: Identifying Critical Learning Periods in Speech for Bilingual Networks",
+   "first_public": "2021-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "other-language benchmark, not LRW or LRW-1000"
+  },
+  {
+   "pid": "arxiv-2110.07879",
+   "pids": [
+    "arxiv-2110.07879"
+   ],
+   "key": "t:advancesandchallengesindeeplipreading",
+   "title": "Advances and Challenges in Deep Lip Reading",
+   "first_public": "2021-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "survey, not a decoder"
+  },
+  {
+   "pid": "arxiv-2111.01740",
+   "pids": [
+    "arxiv-2111.01740"
+   ],
+   "key": "t:personalizedoneshotlipreadingforanalspatient",
+   "title": "Personalized One-Shot Lipreading for an ALS Patient",
+   "first_public": "2021-11",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "personal command sets, not LRW"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "pids": [
+    "arxiv-2202.13084",
+    "doi-10.21203-rs.3.rs-1386805-v1"
+   ],
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "sentence-level decoder; LRW only for pre-training, no LRW top-1"
+  },
+  {
+   "pid": "arxiv-2202.13403",
+   "pids": [
+    "arxiv-2202.13403",
+    "lrec22-glips"
+   ],
+   "key": "t:amultimodalgermandatasetforautomaticlipreadingsystemsandtransferlearning",
+   "title": "A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "other-language benchmark, not LRW or LRW-1000"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "pids": [
+    "arxiv-2208.04498",
+    "ecva-kim22-udp"
+   ],
+   "key": "t:speakeradaptivelipreadingwithuserdependentpadding",
+   "title": "Speaker-adaptive Lip Reading with User-dependent Padding",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "cvf-tan22-dvs-lip-mstp",
+   "pids": [
+    "cvf-tan22-dvs-lip-mstp"
+   ],
+   "key": "t:multigrainedspatiotemporalfeaturesperceivednetworkforeventbasedlipreading",
+   "title": "Multi-grained Spatio-Temporal Features Perceived Network for Event-based Lip-Reading",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "event-camera DVS-Lip benchmark, LRW vocabulary only, no LRW top-1"
+  },
+  {
+   "pid": "doi-10.3390-s22103732",
+   "pids": [
+    "doi-10.3390-s22103732",
+    "pmc-9147953-reldyn-lipread"
+   ],
+   "key": "t:learningtherelativedynamicfeaturesforwordlevellipreading",
+   "title": "Learning the Relative Dynamic Features for Word-Level Lipreading",
+   "first_public": "2022-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "ieee-9777678-dmclr",
+   "pids": [
+    "ieee-9777678-dmclr"
+   ],
+   "key": "t:usinglipreadingrecognitiontopredictdailymandarinconversation",
+   "title": "Using Lip Reading Recognition to Predict Daily Mandarin Conversation",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "other-language benchmark, not LRW or LRW-1000"
+  },
+  {
+   "pid": "pmc-9530138-straintssi",
+   "pids": [
+    "pmc-9530138-straintssi"
+   ],
+   "key": "t:ultrathincrystallinesiliconbasedstraingaugeswithdeeplearningalgorithmsforsilents",
+   "title": "Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "strain-gauge sensor study, not video lip reading on LRW"
+  },
+  {
+   "pid": "arxiv-2202.07428",
+   "pids": [
+    "arxiv-2202.07428"
+   ],
+   "key": "t:learningcontextuallyfusedaudiovisualrepresentationsforaudiovisualspeechrecogniti",
+   "title": "Learning Contextually Fused Audio-visual Representations for Audio-visual Speech Recognition",
+   "first_public": "2022-02",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2202.09081-vcvts",
+   "pids": [
+    "arxiv-2202.09081-vcvts"
+   ],
+   "key": "t:vcvtsmultispeakervideotospeechsynthesisviacrossmodalknowledgetransferfromvoiceco",
+   "title": "VCVTS: Multi-Speaker Video-to-Speech Synthesis via Cross-Modal Knowledge Transfer from Voice Conversion",
+   "first_public": "2022-02",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2203.01265",
+   "pids": [
+    "arxiv-2203.01265"
+   ],
+   "key": "t:selfsupervisedtransformerfordeepfakedetection",
+   "title": "Self-supervised Transformer for Deepfake Detection",
+   "first_public": "2022-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "deepfake detection, not recognition"
+  },
+  {
+   "pid": "arxiv-2203.07996",
+   "pids": [
+    "arxiv-2203.07996",
+    "doi-10.18653-v1-2022.acl-long.308"
+   ],
+   "key": "t:leveragingunimodalselfsupervisedlearningformultimodalaudiovisualspeechrecognitio",
+   "title": "Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition",
+   "first_public": "2022-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "sentence-level decoder; LRW only for pre-training, no LRW top-1"
+  },
+  {
+   "pid": "arxiv-2204.01725",
+   "pids": [
+    "arxiv-2204.01725"
+   ],
+   "key": "t:distinguishinghomophenesusingmultiheadvisualaudiomemoryforlipreading",
+   "title": "Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading",
+   "first_public": "2022-04",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2204.01726",
+   "pids": [
+    "arxiv-2204.01726"
+   ],
+   "key": "t:liptospeechsynthesiswithvisualcontextattentionalgan",
+   "title": "Lip to Speech Synthesis with Visual Context Attentional GAN",
+   "first_public": "2022-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2204.02810",
+   "pids": [
+    "arxiv-2204.02810"
+   ],
+   "key": "t:expressionpreservingfacefrontalizationimprovesvisuallyassistedspeechprocessing",
+   "title": "Expression-preserving face frontalization improves visually assisted speech processing",
+   "first_public": "2022-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2205.02058",
+   "pids": [
+    "arxiv-2205.02058"
+   ],
+   "key": "t:svtsscalablevideotospeechsynthesis",
+   "title": "SVTS: Scalable Video-to-Speech Synthesis",
+   "first_public": "2022-05",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2205.10839",
+   "pids": [
+    "arxiv-2205.10839",
+    "arxiv-2205.10839-vsa-survey"
+   ],
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "first_public": "2022-05",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "survey, not a decoder"
+  },
+  {
+   "pid": "arxiv-2207.05692",
+   "pids": [
+    "arxiv-2207.05692"
+   ],
+   "key": "t:liplisteningmixingsensestounderstandlipsusingcrossmodalityknowledgedistillationf",
+   "title": "Lip-Listening: Mixing Senses to Understand Lips using Cross Modality Knowledge Distillation for Word-Based Models",
+   "first_public": "2022-07",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2209.00642",
+   "pids": [
+    "arxiv-2209.00642"
+   ],
+   "key": "t:liptospeechsynthesisforarbitraryspeakersinthewild",
+   "title": "Lip-to-Speech Synthesis for Arbitrary Speakers in the Wild",
+   "first_public": "2022-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2209.01383",
+   "pids": [
+    "arxiv-2209.01383"
+   ],
+   "key": "t:trainingstrategiesforimprovedlipreading",
+   "title": "Training Strategies for Improved Lip-reading",
+   "first_public": "2022-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2211.10883",
+   "pids": [
+    "arxiv-2211.10883"
+   ],
+   "key": "t:audiovisualvideofacehallucinationwithfrequencysupervisionandcrossmodalitysupport",
+   "title": "Audio-visual video face hallucination with frequency supervision and cross modality support by speech based lip reading loss",
+   "first_public": "2022-11",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "pids": [
+    "arxiv-2301.01456",
+    "cvf-burchi23-avec"
+   ],
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition",
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "FLOPs or multiply-adds reported"
+  },
+  {
+   "pid": "arxiv-2310.05058",
+   "pids": [
+    "arxiv-2310.05058",
+    "bmvc23-separable-vsr"
+   ],
+   "key": "t:learningseparablehiddenunitcontributionsforspeakeradaptivelipreading",
+   "title": "Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "cvf-hong23-wol",
+   "pids": [
+    "cvf-hong23-wol",
+    "doi-10.1109-cvpr52729.2023.01801"
+   ],
+   "key": "t:watchorlistenrobustaudiovisualspeechrecognitionwithvisualcorruptionmodelingandre",
+   "title": "Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "LRS2/LRS3 AVSR; LRW only for front-end pre-training"
+  },
+  {
+   "pid": "doi-10.3390-s23042284",
+   "pids": [
+    "doi-10.3390-s23042284",
+    "pmc-9967234-mobavsr",
+    "pmc-9967234-mobileavsr",
+    "pmc-9967234-mobileav"
+   ],
+   "key": "t:audiovisualspeechandgesturerecognitionbysensorsofmobiledevices",
+   "title": "Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devices",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual); versions merged by real title",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "interspeech-2023-969-pov",
+   "pids": [
+    "interspeech-2023-969-pov",
+    "isca-pouthier23_interspeech"
+   ],
+   "key": "t:anotherpointofviewonvisualspeechrecognition",
+   "title": "Another Point of View on Visual Speech Recognition",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "mdpi-math11071733",
+   "pids": [
+    "mdpi-math11071733"
+   ],
+   "key": "t:researchonrobustaudiovisualspeechrecognitionalgorithms",
+   "title": "Research on Robust Audio-Visual Speech Recognition Algorithms",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "pmc-9963439-avsrnoisy",
+   "pids": [
+    "pmc-9963439-avsrnoisy",
+    "pmc-9963439-lipnoise"
+   ],
+   "key": "t:improvingspeechrecognitionperformanceinnoisyenvironmentsbyenhancinglipreadingacc",
+   "title": "Improving Speech Recognition Performance in Noisy Environments by Enhancing Lip Reading Accuracy",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "w4402925227-kuey",
+   "pids": [
+    "w4402925227-kuey"
+   ],
+   "key": "t:deeplearninginvisualspeechrecognitionareviewofrecentdevelopmentsandperformancean",
+   "title": "Deep Learning In Visual Speech Recognition: A Review Of Recent Developments And Performance Analysis",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "survey, not a decoder"
+  },
+  {
+   "pid": "arxiv-2301.10180",
+   "pids": [
+    "arxiv-2301.10180"
+   ],
+   "key": "t:amultipurposeaudiovisualcorpusformultimodalpersianspeechrecognitionthearmanavdat",
+   "title": "A Multi-Purpose Audio-Visual Corpus for Multi-Modal Persian Speech Recognition: the Arman-AV Dataset",
+   "first_public": "2023-01",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "other-language benchmark, not LRW or LRW-1000"
+  },
+  {
+   "pid": "arxiv-2302.05907",
+   "pids": [
+    "arxiv-2302.05907"
+   ],
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "first_public": "2023-02",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "personal command sets, not LRW"
+  },
+  {
+   "pid": "arxiv-2302.08102",
+   "pids": [
+    "arxiv-2302.08102"
+   ],
+   "key": "t:prompttuningofdeepneuralnetworksforspeakeradaptivevisualspeechrecognition",
+   "title": "Prompt Tuning of Deep Neural Networks for Speaker-adaptive Visual Speech Recognition",
+   "first_public": "2023-02",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2302.08841",
+   "pids": [
+    "arxiv-2302.08841"
+   ],
+   "key": "t:liptospeechsynthesisinthewildwithmultitasklearning",
+   "title": "Lip-to-Speech Synthesis in the Wild with Multi-task Learning",
+   "first_public": "2023-02",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "pids": [
+    "arxiv-2303.14307"
+   ],
+   "key": "t:autoavsraudiovisualspeechrecognitionwithautomaticlabels",
+   "title": "Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels",
+   "first_public": "2023-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "sentence-level LRS2/LRS3 decoder; LRW only for pre-training"
+  },
+  {
+   "pid": "arxiv-2303.17480",
+   "pids": [
+    "arxiv-2303.17480"
+   ],
+   "key": "t:seeingwhatyousaidtalkingfacegenerationguidedbyalipreadingexpert",
+   "title": "Seeing What You Said: Talking Face Generation Guided by a Lip Reading Expert",
+   "first_public": "2023-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "talking-face generation, not recognition"
+  },
+  {
+   "pid": "arxiv-2304.04068",
+   "pids": [
+    "arxiv-2304.04068"
+   ],
+   "key": "t:wordlevelpersianlipreadingdataset",
+   "title": "Word-level Persian Lipreading Dataset",
+   "first_public": "2023-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "other-language benchmark, not LRW or LRW-1000"
+  },
+  {
+   "pid": "arxiv-2305.04542",
+   "pids": [
+    "arxiv-2305.04542"
+   ],
+   "key": "t:multitemporallipaudiomemoryforvisualspeechrecognition",
+   "title": "Multi-Temporal Lip-Audio Memory for Visual Speech Recognition",
+   "first_public": "2023-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2306.08314",
+   "pids": [
+    "arxiv-2306.08314"
+   ],
+   "key": "t:automatedspeakerindependentvisualspeechrecognitionacomprehensivesurvey",
+   "title": "Automated Speaker Independent Visual Speech Recognition: A Comprehensive Survey",
+   "first_public": "2023-06",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "survey, not a decoder"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "pids": [
+    "arxiv-2306.15464-v2apretrain"
+   ],
+   "key": "t:largescaleunsupervisedaudiopretrainingforvideotospeechsynthesis",
+   "title": "Large-scale unsupervised audio pre-training for video-to-speech synthesis",
+   "first_public": "2023-06",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2307.16584-av2acascade",
+   "pids": [
+    "arxiv-2307.16584-av2acascade"
+   ],
+   "key": "t:audiovisualvideotospeechsynthesiswithsynthesizedinputaudio",
+   "title": "Audio-visual video-to-speech synthesis with synthesized input audio",
+   "first_public": "2023-07",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2308.08488",
+   "pids": [
+    "arxiv-2308.08488"
+   ],
+   "key": "t:improvingaudiovisualspeechrecognitionbylipsubwordcorrelationbasedvisualpretraini",
+   "title": "Improving Audio-Visual Speech Recognition by Lip-Subword Correlation Based Visual Pre-training and Cross-Modal Fusion Encoder",
+   "first_public": "2023-08",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "MISP Mandarin AVSR; LRW-1000 only for a pre-trained front end, no word top-1"
+  },
+  {
+   "pid": "arxiv-2308.09311",
+   "pids": [
+    "arxiv-2308.09311"
+   ],
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "first_public": "2023-08",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "other-language benchmark, not LRW or LRW-1000"
+  },
+  {
+   "pid": "arxiv-2310-04858-romanian",
+   "pids": [
+    "arxiv-2310-04858-romanian",
+    "arxiv-2310.04858"
+   ],
+   "key": "t:endtoendlipreadinginromanianwithcrosslingualdomainadaptationandlateralinhibition",
+   "title": "End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition",
+   "first_public": "2023-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "other-language benchmark, not LRW or LRW-1000"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "pids": [
+    "arxiv-2406.12233",
+    "in24-syncvsr",
+    "isca-ahn24_interspeech"
+   ],
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "first_public": "2024-06",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2024.01506156",
+   "pids": [
+    "doi-10.14569-ijacsa.2024.01506156"
+   ],
+   "key": "t:textextractionandtranslationthroughlipreadingusingdeeplearning",
+   "title": "Text Extraction and Translation Through Lip Reading using Deep Learning",
+   "first_public": "2024-06",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-3852300-v1",
+   "pids": [
+    "doi-10.21203-rs.3.rs-3852300-v1"
+   ],
+   "key": "t:lip2textsentencelevellipreadingonenglishspeakersusingthedeeplearningapproach",
+   "title": "Lip2Text: Sentence-Level Lipreading on English Speakers Using the Deep Learning Approach",
+   "first_public": "2024-01",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "sentence-level lip reading; no LRW or LRW-1000 word accuracy"
+  },
+  {
+   "pid": "doi-10.28991-esj-2024-08-06-024",
+   "pids": [
+    "doi-10.28991-esj-2024-08-06-024",
+    "esj-2024-08-06-024"
+   ],
+   "key": "t:slowfasttcnadeeplearningapproachforvisualspeechrecognition",
+   "title": "SlowFast-TCN: A Deep Learning Approach for Visual Speech Recognition",
+   "first_public": "2024-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2402.11520",
+   "pids": [
+    "arxiv-2402.11520"
+   ],
+   "key": "t:crossattentionfusionofvisualandgeometricfeaturesforlargevocabularyarabiclipreadi",
+   "title": "Cross-Attention Fusion of Visual and Geometric Features for Large Vocabulary Arabic Lipreading",
+   "first_public": "2024-02",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "other-language benchmark, not LRW or LRW-1000"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "pids": [
+    "arxiv-2403.01087"
+   ],
+   "key": "t:towardsaccurateliptospeechsynthesisinthewild",
+   "title": "Towards Accurate Lip-to-Speech Synthesis in-the-Wild",
+   "first_public": "2024-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "generation or forgery detection, not word recognition"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "pids": [
+    "arxiv-2405.12983"
+   ],
+   "key": "t:multilingualaudiovisualspeechrecognitionwithhybridctcrnntfastconformer",
+   "title": "Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer",
+   "first_public": "2024-05",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "other-language benchmark, not LRW or LRW-1000"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "pids": [
+    "arxiv-2407.06606"
+   ],
+   "key": "t:tailoreddesignofaudiovisualspeechrecognitionmodelsusingbranchformers",
+   "title": "Tailored Design of Audio-Visual Speech Recognition Models using Branchformers",
+   "first_public": "2024-07",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2408.16564",
+   "pids": [
+    "arxiv-2408.16564"
+   ],
+   "key": "t:humaninspiredcomputingforrobustandefficientaudiovisualspeechrecognition",
+   "title": "Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition",
+   "first_public": "2024-08",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2409.00481",
+   "pids": [
+    "arxiv-2409.00481"
+   ],
+   "key": "t:dcimavsrefficientaudiovisualspeechrecognitionviadualconformerinteractionmodule",
+   "title": "DCIM-AVSR: Efficient Audio-Visual Speech Recognition via Dual Conformer Interaction Module",
+   "first_public": "2024-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2409.05307",
+   "pids": [
+    "arxiv-2409.05307",
+    "arxiv-2409.05307-ral-lipreading"
+   ],
+   "key": "t:ralredundancyawarelipreadingmodelbasedondifferentiallearningwithsymmetricviews",
+   "title": "RAL: Redundancy-Aware Lipreading Model Based on Differential Learning with Symmetric Views",
+   "first_public": "2024-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "pids": [
+    "arxiv-2412.17129"
+   ],
+   "key": "t:uncoveringthevisualcontributioninaudiovisualspeechrecognition",
+   "title": "Uncovering the Visual Contribution in Audio-Visual Speech Recognition",
+   "first_public": "2024-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "doi-10.22452-mjcs.vol38no4.4",
+   "pids": [
+    "doi-10.22452-mjcs.vol38no4.4"
+   ],
+   "key": "t:lipcoordnetadualstreamdeeplearningarchitectureforvisualspeechrecognitionusingfac",
+   "title": "LIPCOORDNET: A Dual-Stream Deep Learning Architecture for Visual Speech Recognition Using Facial Landmarks",
+   "first_public": "2026-06",
+   "bin": "later",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "doi-10.3390-e27111121",
+   "pids": [
+    "doi-10.3390-e27111121",
+    "entropy-27-01121-mviblip",
+    "entropy-27-1121-mvib",
+    "pmc-12651204-mviblip"
+   ],
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling",
+   "first_public": "2025-10",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "doi-10.3390-s25082366",
+   "pids": [
+    "doi-10.3390-s25082366",
+    "mdpi-s25082366_ptm",
+    "pmc-12031098-ptmst3d",
+    "pmc-12031098-st3d-ptm"
+   ],
+   "key": "t:anovelapproachforvisualspeechrecognitionusingthepartitiontimemaskingandswintrans",
+   "title": "A Novel Approach for Visual Speech Recognition Using the Partition-Time Masking and Swin Transformer 3D Convolutional Model",
+   "first_public": "2025-04",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "doi-10.48175-ijarsct-29758",
+   "pids": [
+    "doi-10.48175-ijarsct-29758"
+   ],
+   "key": "t:deeplipacomprehensivereviewondeeplearningbasedlipreadingforvisualspeechrecogniti",
+   "title": "DeepLip: A Comprehensive Review on Deep Learning Based Lip Reading for Visual Speech Recognition",
+   "first_public": "2025",
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "survey, not a decoder"
+  },
+  {
+   "pid": "pmc-12675527-qazlip",
+   "pids": [
+    "pmc-12675527-qazlip"
+   ],
+   "key": "t:akazakhlanguagedatasetoflipmovementsforcommandrecognition",
+   "title": "A Kazakh language Dataset of Lip Movements for Command Recognition",
+   "first_public": "2025-11",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "Kazakh command dataset, not LRW"
+  },
+  {
+   "pid": "stj-13-1-18-assamese-lip",
+   "pids": [
+    "stj-13-1-18-assamese-lip"
+   ],
+   "key": "t:analysisoflipreadingofassamesedigitsusingdeeplearning",
+   "title": "Analysis of Lip Reading of Assamese Digits using Deep Learning",
+   "first_public": "2025",
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "Assamese digits, not LRW"
+  },
+  {
+   "pid": "arxiv-2502.03128",
+   "pids": [
+    "arxiv-2502.03128"
+   ],
+   "key": "t:metisafoundationspeechgenerationmodelwithmaskedgenerativepretraining",
+   "title": "Metis: A Foundation Speech Generation Model with Masked Generative Pre-training",
+   "first_public": "2025-02",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "speech generation model, not a word-level lip reader"
+  },
+  {
+   "pid": "arxiv-2502.04834",
+   "pids": [
+    "arxiv-2502.04834"
+   ],
+   "key": "t:lightweightoperationsforvisualspeechrecognition",
+   "title": "Lightweight Operations for Visual Speech Recognition",
+   "first_public": "2025-02-07",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)",
+   "design": "FLOPs or multiply-adds reported"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "pids": [
+    "arxiv-2505.04394"
+   ],
+   "key": "t:swinlipanefficientvisualspeechencoderforlipreadingusingswintransformer",
+   "title": "SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer",
+   "first_public": "2024-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW and LRW-1000 word-recognition decoder; first public on SSRN, December 2024",
+   "design": "FLOPs or multiply-adds reported"
+  },
+  {
+   "pid": "arxiv-2505.13784",
+   "pids": [
+    "arxiv-2505.13784"
+   ],
+   "key": "t:transferlearningfromvisualspeechrecognitiontomouthingrecognitioningermansignlang",
+   "title": "Transfer Learning from Visual Speech Recognition to Mouthing Recognition in German Sign Language",
+   "first_public": "2025-05",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "other-language benchmark, not LRW or LRW-1000"
+  },
+  {
+   "pid": "arxiv-2506.16073",
+   "pids": [
+    "arxiv-2506.16073"
+   ],
+   "key": "t:td3netatemporaldenselyconnectedmultidilatedconvolutionalnetworkforlipreading",
+   "title": "TD3Net: A temporal densely connected multi-dilated convolutional network for lipreading",
+   "first_public": "2025-06",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "arxiv-2507.18863",
+   "pids": [
+    "arxiv-2507.18863"
+   ],
+   "key": "t:phonemelevelvisualspeechrecognitionviapointvisualfusionandlanguagemodelreconstru",
+   "title": "Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconstruction",
+   "first_public": "2025-07",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "arxiv-2508.02460",
+   "pids": [
+    "arxiv-2508.02460"
+   ],
+   "key": "t:infosyncnetinformationsynchronizationtemporalconvolutionalnetworkforvisualspeech",
+   "title": "InfoSyncNet: Information Synchronization Temporal Convolutional Network for Visual Speech Recognition",
+   "first_public": "2025-06",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "arxiv-2508.07233",
+   "pids": [
+    "arxiv-2508.07233",
+    "arxiv-2508.07233-landvfe"
+   ],
+   "key": "t:landmarkguidedvisualfeatureextractorforvisualspeechrecognitionwithlimitedresourc",
+   "title": "Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource",
+   "first_public": "2025-08",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "arxiv-2508.13576",
+   "pids": [
+    "arxiv-2508.13576"
+   ],
+   "key": "t:endtoendaudiovisuallearningforcochlearimplantsoundcodingsimulationsinnoisyenviro",
+   "title": "End-to-End Audio-Visual Learning for Cochlear Implant Sound Coding Simulations in Noisy Environments",
+   "first_public": "2025-08",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "arxiv-2508.17894",
+   "pids": [
+    "arxiv-2508.17894"
+   ],
+   "key": "t:designingpracticalmodelsforisolatedwordvisualspeechrecognition",
+   "title": "Designing Practical Models for Isolated Word Visual Speech Recognition",
+   "first_public": "2025-08",
+   "bin": "target",
+   "decision": "target",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "arxiv-2510-22716-lrwpersian",
+   "pids": [
+    "arxiv-2510-22716-lrwpersian",
+    "arxiv-2510.22716",
+    "arxiv-2510.22716-lrwper"
+   ],
+   "key": "t:lrwpersianlipreadinginthewilddatasetforpersianlanguage",
+   "title": "LRW-Persian: Lip-reading in the Wild Dataset for Persian Language",
+   "first_public": "2025-10",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "other-language benchmark, not LRW or LRW-1000"
+  },
+  {
+   "pid": "arxiv-2510.10069-synclipmae",
+   "pids": [
+    "arxiv-2510.10069-synclipmae"
+   ],
+   "key": "t:synclipmaecontrastivemaskedpretrainingforaudiovisualtalkingfacerepresentations",
+   "title": "SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations",
+   "first_public": "2025-10",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "cmc-nestlipgnn",
+   "pids": [
+    "cmc-nestlipgnn"
+   ],
+   "key": "t:nestlipgnnahierarchicalgraphneuralnetworkframeworkwithnestedmultigranularitylear",
+   "title": "NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Learning for Robust Visual Speech Recognition",
+   "first_public": "2026-05",
+   "bin": "later",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11207165-v1",
+   "pids": [
+    "doi-10.21203-rs.3.rs-11207165-v1"
+   ],
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbanglataskprotocolandresults",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+   "first_public": "2026",
+   "bin": "date unresolved",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "ijraset-77475-deeplip",
+   "pids": [
+    "ijraset-77475-deeplip"
+   ],
+   "key": "t:deeplipahybridcnnrnnlstmframeworkforendtoendvisualspeechrecognitionusingctcloss",
+   "title": "DeepLip: A Hybrid CNN-RNN-LSTM Framework for End-to-End Visual Speech Recognition using CTC Loss",
+   "first_public": "2026",
+   "bin": "date unresolved",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "rsquare-10510743-cmtd",
+   "pids": [
+    "rsquare-10510743-cmtd"
+   ],
+   "key": "t:cmtdcascadedmultitokendisambiguationmodelforlipreading",
+   "title": "CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading",
+   "first_public": "2026",
+   "bin": "date unresolved",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "arxiv-2606.00751",
+   "pids": [
+    "arxiv-2606.00751"
+   ],
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "first_public": "2026-06",
+   "bin": "later",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "arxiv-2606.07259",
+   "pids": [
+    "arxiv-2606.07259"
+   ],
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "first_public": "2026-06",
+   "bin": "later",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "arxiv-2607.08236",
+   "pids": [
+    "arxiv-2607.08236"
+   ],
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "first_public": "2026-07",
+   "bin": "later",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual or audio-visual)"
+  },
+  {
+   "pid": "arxiv-2609.10394",
+   "pids": [
+    "arxiv-2609.10394"
+   ],
+   "key": "t:candorlradyadicconversationaldatasetforaudiovisualspeechrecognition",
+   "title": "Candor-LR: A Dyadic Conversational Dataset for Audio-Visual Speech Recognition",
+   "first_public": "2026-09",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "conversational audio-visual dataset, not an LRW decoder"
+  },
+  {
+   "pid": "arxiv-1703.04105",
+   "pids": [
+    "arxiv-1703.04105",
+    "isca-stafylakis17-resnetlstm",
+    "isca-stafylakis17_interspeech",
+    "isca-stafylakis17_lipread"
+   ],
+   "key": "t:combiningresidualnetworkswithlstmsforlipreading",
+   "title": "Combining Residual Networks with LSTMs for Lipreading",
+   "first_public": "2017-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder (visual); versions merged by real title",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "t:learningtolipreadwordsbywatchingvideos",
+   "pids": [
+    "t:learningtolipreadwordsbywatchingvideos"
+   ],
+   "key": "t:learningtolipreadwordsbywatchingvideoschungandzissermancviu2018",
+   "title": "Learning to lip read words by watching videos (Chung and Zisserman, CVIU 2018)",
+   "first_public": "2018-02",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW visual decoder cited by the target (Sec. 2, Table 2); design and value as reported by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:wordspottinginsilentlipvideos",
+   "pids": [
+    "t:wordspottinginsilentlipvideos"
+   ],
+   "key": "t:wordspottinginsilentlipvideosjhaetalwacv2018",
+   "title": "Word Spotting in Silent Lip Videos (Jha et al., WACV 2018)",
+   "first_public": "2018-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "keyword spotting, cited by the target"
+  },
+  {
+   "pid": "isca-koumparoulis17_avsp",
+   "pids": [
+    "isca-koumparoulis17_avsp"
+   ],
+   "key": "t:exploringroisizeindeeplearningbasedlipreading",
+   "title": "Exploring ROI size in deep learning based lipreading",
+   "first_public": "2017-08",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not evaluated on LRW, cited by the target"
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "pids": [
+    "arxiv-1611.01599"
+   ],
+   "key": "t:lipnetsentencelevellipreading",
+   "title": "LipNet: Sentence-level lipreading",
+   "first_public": "2016-11",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "GRID sentences, not LRW, cited by the target"
+  },
+  {
+   "pid": "arxiv-1601.08188",
+   "pids": [
+    "arxiv-1601.08188",
+    "doi-10.1109-icassp.2016.7472852"
+   ],
+   "key": "t:lipreadingwithlongshorttermmemorywandetalicassp2016",
+   "title": "Lipreading with long short-term memory (Wand et al., ICASSP 2016)",
+   "first_public": "2016-01",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "GRID, not LRW, cited by the target"
+  },
+  {
+   "pid": "isca-petridis17_avsp",
+   "pids": [
+    "isca-petridis17_avsp"
+   ],
+   "key": "t:endtoendaudiovisualfusionwithlstmspetridisetalavsp2017",
+   "title": "End-to-End Audiovisual Fusion with LSTMs (Petridis et al., AVSP 2017)",
+   "first_public": "2017-08",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "OuluVS2, not LRW, cited by the target"
+  },
+  {
+   "pid": "arxiv-1501.05396",
+   "pids": [
+    "arxiv-1501.05396"
+   ],
+   "key": "t:deepmultimodallearningforaudiovisualspeechrecognitionmrouehetalicassp2015",
+   "title": "Deep multimodal learning for audio-visual speech recognition (Mroueh et al., ICASSP 2015)",
+   "first_public": "2015-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "IBM AV-ASR studio data, not LRW, cited by the target"
+  },
+  {
+   "pid": "t:gatingneuralnetworkforlargevocabularyaudiovisualspeechrecognition",
+   "pids": [
+    "t:gatingneuralnetworkforlargevocabularyaudiovisualspeechrecognition"
+   ],
+   "key": "t:gatingneuralnetworkforlargevocabularyaudiovisualspeechrecognitiontaoandbusso2018",
+   "title": "Gating neural network for large vocabulary audio-visual speech recognition (Tao and Busso, 2018)",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not LRW, cited by the target"
+  },
+  {
+   "pid": "arxiv-1807.05162",
+   "pids": [
+    "arxiv-1807.05162",
+    "isca-shillingford19-largescale"
+   ],
+   "key": "t:largescalevisualspeechrecognitionshillingfordetal",
+   "title": "Large-Scale Visual Speech Recognition (Shillingford et al.)",
+   "first_public": "2018-07",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "sentence-level YouTube data, not LRW, cited by the target"
+  },
+  {
+   "pid": "aaai-29926-vishallu",
+   "pids": [
+    "aaai-29926-vishallu"
+   ],
+   "key": "t:visualhallucinationelevatesspeechrecognition",
+   "title": "Visual Hallucination Elevates Speech Recognition",
+   "first_public": "2024-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-1710.07168",
+   "pids": [
+    "arxiv-1710.07168",
+    "isca-zimmermann17_avsp"
+   ],
+   "key": "t:combiningmultipleviewsforvisualspeechrecognition",
+   "title": "Combining Multiple Views for Visual Speech Recognition",
+   "first_public": "2017-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-1803.04988",
+   "pids": [
+    "arxiv-1803.04988"
+   ],
+   "key": "t:lcanetendtoendlipreadingwithcascadedattentionctc",
+   "title": "LCANet: End-to-End Lipreading with Cascaded Attention-CTC",
+   "first_public": "2018-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "pids": [
+    "arxiv-1809.02108",
+    "doi-10.1109-tpami.2018.2889052"
+   ],
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "first_public": "2018-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-1810.00108",
+   "pids": [
+    "arxiv-1810.00108",
+    "doi-10.1109-slt.2018.8639643"
+   ],
+   "key": "t:audiovisualspeechrecognitionwithahybridctcattentionarchitecture",
+   "title": "Audio-Visual Speech Recognition With A Hybrid CTC/Attention Architecture",
+   "first_public": "2018-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "pids": [
+    "arxiv-1904.01954"
+   ],
+   "key": "t:endtoendvisualspeechrecognitionforsmallscaledatasets",
+   "title": "End-to-End Visual Speech Recognition for Small-Scale Datasets",
+   "first_public": "2019-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-1906.12170",
+   "pids": [
+    "arxiv-1906.12170"
+   ],
+   "key": "t:lipreadingwith3d2dcnnblstmhmmandwordctcmodels",
+   "title": "LipReading with 3D-2D-CNN BLSTM-HMM and word-CTC models",
+   "first_public": "2019-06",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-1908.04917",
+   "pids": [
+    "arxiv-1908.04917",
+    "doi-10.1145-3338533.3366579"
+   ],
+   "key": "t:acascadesequencetosequencemodelforchinesemandarinlipreading",
+   "title": "A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading",
+   "first_public": "2019-08",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-1911.04890",
+   "pids": [
+    "arxiv-1911.04890",
+    "doi-10.1109-asru46091.2019.9004036"
+   ],
+   "key": "t:recurrentneuralnetworktransducerforaudiovisualspeechrecognition",
+   "title": "Recurrent Neural Network Transducer for Audio-Visual Speech Recognition",
+   "first_public": "2019-11",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2104.04784",
+   "pids": [
+    "arxiv-2104.04784"
+   ],
+   "key": "t:lipreadingusingexternalvisemedecoding",
+   "title": "Lip reading using external viseme decoding",
+   "first_public": "2021-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "sentence-level LRS2 lip reading through viseme targets; no LRW word top-1 (viseme-target prior outside the population)"
+  },
+  {
+   "pid": "arxiv-2109.09536",
+   "pids": [
+    "arxiv-2109.09536"
+   ],
+   "key": "t:audiovisualspeechrecognitionisworth32x32x8voxels",
+   "title": "Audio-Visual Speech Recognition is Worth 32x32x8 Voxels",
+   "first_public": "2021-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2110.07603",
+   "pids": [
+    "arxiv-2110.07603",
+    "cvf-prajwal22-subword-vtp",
+    "cvpr22-prajwal"
+   ],
+   "key": "t:subwordlevellipreadingwithvisualattention",
+   "title": "Sub-word Level Lip Reading With Visual Attention",
+   "first_public": "2021-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "pids": [
+    "arxiv-2112.04748",
+    "doi-10.1109-tnnls.2022.3191677"
+   ],
+   "key": "t:lipsound2selfsupervisedpretrainingforliptospeechreconstructionandlipreading",
+   "title": "LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading",
+   "first_public": "2021-12",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2207.06020",
+   "pids": [
+    "arxiv-2207.06020",
+    "isca-hong22-viscontext",
+    "isca-hong22_interspeech"
+   ],
+   "key": "t:visualcontextdrivenaudiofeatureenhancementforrobustendtoendaudiovisualspeechreco",
+   "title": "Visual Context-driven Audio Feature Enhancement for Robust End-to-End Audio-Visual Speech Recognition",
+   "first_public": "2022-07",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2209.01768",
+   "pids": [
+    "arxiv-2209.01768"
+   ],
+   "key": "t:predictandupdatenetworkaudiovisualspeechrecognitioninspiredbyhumanspeechpercepti",
+   "title": "Predict-and-Update Network: Audio-Visual Speech Recognition Inspired by Human Speech Perception",
+   "first_public": "2022-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2211.11275",
+   "pids": [
+    "arxiv-2211.11275"
+   ],
+   "key": "t:vatlmvisualaudiotextpretrainingwithunifiedmaskedpredictionforspeechrepresentatio",
+   "title": "VATLM: Visual-Audio-Text Pre-Training with Unified Masked Prediction for Speech Representation Learning",
+   "first_public": "2022-11",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2212.11377",
+   "pids": [
+    "arxiv-2212.11377"
+   ],
+   "key": "t:reviseselfsupervisedspeechresynthesiswithvisualinputforuniversalandgeneralizedsp",
+   "title": "ReVISE: Self-Supervised Speech Resynthesis with Visual Input for Universal and Generalized Speech Enhancement",
+   "first_public": "2022-12",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2301.06375",
+   "pids": [
+    "arxiv-2301.06375"
+   ],
+   "key": "t:olkavsanopenlargescalekoreanaudiovisualspeechdataset",
+   "title": "OLKAVS: An Open Large-Scale Korean Audio-Visual Speech Dataset",
+   "first_public": "2023-01",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2302.02141",
+   "pids": [
+    "arxiv-2302.02141",
+    "doi-10.1109-tcsvt.2023.3282224"
+   ],
+   "key": "t:lipformerlearningtolipreadunseenspeakersbasedonvisuallandmarktransformers",
+   "title": "LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers",
+   "first_public": "2023-02",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2302.13523-vekws",
+   "pids": [
+    "arxiv-2302.13523-vekws"
+   ],
+   "key": "t:vekwsvisualmodalityenhancedendtoendkeywordspotting",
+   "title": "VE-KWS: Visual Modality Enhanced End-to-End Keyword Spotting",
+   "first_public": "2023-02",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2303.17200",
+   "pids": [
+    "arxiv-2303.17200",
+    "cvf23-liu_synthvsr"
+   ],
+   "key": "t:synthvsrscalingupvisualspeechrecognitionwithsyntheticsupervision",
+   "title": "SynthVSR: Scaling Up Visual Speech Recognition With Synthetic Supervision",
+   "first_public": "2023-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2305.11095",
+   "pids": [
+    "arxiv-2305.11095"
+   ],
+   "key": "t:promptingthehiddentalentofwebscalespeechmodelsforzeroshottaskgeneralization",
+   "title": "Prompting the Hidden Talent of Web-Scale Speech Models for Zero-Shot Task Generalization",
+   "first_public": "2023-05",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2305.14203",
+   "pids": [
+    "arxiv-2305.14203",
+    "isca-kashiwagi23-silentvsr",
+    "isca-kashiwagi23_interspeech"
+   ],
+   "key": "t:improvingthegapinvisualspeechrecognitionbetweennormalandsilentspeechbasedonmetri",
+   "title": "Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning",
+   "first_public": "2023-05",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2307.10157",
+   "pids": [
+    "arxiv-2307.10157"
+   ],
+   "key": "t:leveragingvisemesforbettervisualspeechrepresentationandlipreading",
+   "title": "Leveraging Visemes for Better Visual Speech Representation and Lip Reading",
+   "first_public": "2023-07",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "Persian word- and sentence-level lip reading with viseme targets; not LRW or LRW-1000 (viseme-target prior outside the population)"
+  },
+  {
+   "pid": "arxiv-2308.06112",
+   "pids": [
+    "arxiv-2308.06112",
+    "cvf23-djilali_lip2vec"
+   ],
+   "key": "t:lip2vecefficientandrobustvisualspeechrecognitionvialatenttolatentvisualtoaudiore",
+   "title": "Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping",
+   "first_public": "2023-08",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2308.07593",
+   "pids": [
+    "arxiv-2308.07593"
+   ],
+   "key": "t:akvsraudioknowledgeempoweredvisualspeechrecognitionbycompressingaudioknowledgeof",
+   "title": "AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model",
+   "first_public": "2023-08",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2309.08535",
+   "pids": [
+    "arxiv-2309.08535"
+   ],
+   "key": "t:visualspeechrecognitionforlanguageswithlimitedlabeleddatausingautomaticlabelsfro",
+   "title": "Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper",
+   "first_public": "2023-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2311.14063",
+   "pids": [
+    "arxiv-2311.14063"
+   ],
+   "key": "t:dovsrmodelsgeneralizebeyondlrs3",
+   "title": "Do VSR Models Generalize Beyond LRS3?",
+   "first_public": "2023-11",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "pids": [
+    "arxiv-2403.04245",
+    "cvf-dai24-modalbias",
+    "cvf-dai24-modalitybias",
+    "cvf24-dai_modality"
+   ],
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "first_public": "2024-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2403.16071",
+   "pids": [
+    "arxiv-2403.16071"
+   ],
+   "key": "t:landmarkguidedcrossspeakerlipreadingwithmutualinformationregularization",
+   "title": "Landmark-Guided Cross-Speaker Lip Reading with Mutual Information Regularization",
+   "first_public": "2024-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2404.11979",
+   "pids": [
+    "arxiv-2404.11979"
+   ],
+   "key": "t:mtgamultiviewtemporalgranularityalignedaggregationforeventbasedlipreading",
+   "title": "MTGA: Multi-View Temporal Granularity Aligned Aggregation for Event-Based Lip-Reading",
+   "first_public": "2024-04",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2406.10313",
+   "pids": [
+    "arxiv-2406.10313",
+    "in24-cnvsrc",
+    "isca-chen24y-cnvsrc",
+    "isca-chen24y_interspeech"
+   ],
+   "key": "t:cnvsrc2023thefirstchinesecontinuousvisualspeechrecognitionchallenge",
+   "title": "CNVSRC 2023: The First Chinese Continuous Visual Speech Recognition Challenge",
+   "first_public": "2024-06",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3040906",
+   "pids": [
+    "doi-10.1109-access.2020.3040906",
+    "ieee-9272286-vislrs2"
+   ],
+   "key": "t:lipreadingsentencesusingdeeplearningwithonlyvisualcues",
+   "title": "Lip Reading Sentences Using Deep Learning With Only Visual Cues",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "sentence-level LRS2 lip reading with a viseme classifier; no LRW word top-1 (viseme-target prior outside the population)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-173380-v1",
+   "pids": [
+    "doi-10.21203-rs.3.rs-173380-v1"
+   ],
+   "key": "t:integrationofaudiovideospeechrecognitionusinglstmandfeedforwardconvolutionalneur",
+   "title": "Integration of Audio video Speech Recognition using LSTM and Feed Forward Convolutional Neural Network",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-177220-v1",
+   "pids": [
+    "doi-10.21203-rs.3.rs-177220-v1"
+   ],
+   "key": "t:visualspeechrecognitionusingvgg16convolutionalneuralnetwork",
+   "title": "Visual Speech Recognition using VGG16 Convolutional Neural Network",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-2932736-v1",
+   "pids": [
+    "doi-10.21203-rs.3.rs-2932736-v1"
+   ],
+   "key": "t:lipreadingofsentencewithcombinedmodeloflongshorttermmemorynetworkandtemporalconv",
+   "title": "Lip reading of Sentence with combined model of long short-term memory network and temporal convolutional network",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "doi-10.3389-frai.2022.1070964",
+   "pids": [
+    "doi-10.3389-frai.2022.1070964"
+   ],
+   "key": "t:isolatedsinglesoundlipreadingusingaframebasedcameraandeventbasedcamera",
+   "title": "Isolated single sound lip-reading using a frame-based camera and event-based camera",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "doi-10.3390-acoustics5010020",
+   "pids": [
+    "doi-10.3390-acoustics5010020"
+   ],
+   "key": "t:visualspeechrecognitionforkannadalanguageusingvgg16convolutionalneuralnetwork",
+   "title": "Visual Speech Recognition for Kannada Language Using VGG16 Convolutional Neural Network",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "doi-10.3390-e22121367",
+   "pids": [
+    "doi-10.3390-e22121367",
+    "pmc-7761847-gabor-vsr"
+   ],
+   "key": "t:visualspeechrecognitionwithlightweightpsychologicallymotivatedgaborfeatures",
+   "title": "Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "word-level decoder evaluated on LRW",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "doi-10.3390-info14100575",
+   "pids": [
+    "doi-10.3390-info14100575"
+   ],
+   "key": "t:generativeadversarialnetworksgansforaudiovisualspeechrecognitioninartificialinte",
+   "title": "Generative Adversarial Networks (GANs) for Audio-Visual Speech Recognition in Artificial Intelligence IoT",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "doi-10.3390-s23041834",
+   "pids": [
+    "doi-10.3390-s23041834",
+    "pmc-9959127-avsrwild",
+    "pmc-9959127-wav2lip-avsr"
+   ],
+   "key": "t:multimodalsensorinputarchitecturewithdeeplearningforaudiovisualspeechrecognition",
+   "title": "Multimodal Sensor-Input Architecture with Deep Learning for Audio-Visual Speech Recognition in Wild",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "doi-10.3390-s23041971",
+   "pids": [
+    "doi-10.3390-s23041971"
+   ],
+   "key": "t:futurespeechinterfaceswithsensorsandmachineintelligence",
+   "title": "Future Speech Interfaces with Sensors and Machine Intelligence",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "doi-10.5194-isprs-archives-xliv-2-w1-2021-85-2021",
+   "pids": [
+    "doi-10.5194-isprs-archives-xliv-2-w1-2021-85-2021"
+   ],
+   "key": "t:anoveltaskorientedapproachtowardautomatedlipreadingsystemimplementation",
+   "title": "A Novel Task-Oriented Approach Toward Automated Lip-Reading System Implementation",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "pids": [
+    "hal-4183135-neurolip"
+   ],
+   "key": "t:endtoendneuromorphiclipreading",
+   "title": "End-to-end Neuromorphic Lip Reading",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "isca-afouras20-vislang",
+   "pids": [
+    "isca-afouras20-vislang"
+   ],
+   "key": "t:nowyourespeakingmylanguagevisuallanguageidentication",
+   "title": "Now you’re speaking my language: Visual language identiﬁcation",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "isca-koumparoulis19-mobilipnet",
+   "pids": [
+    "isca-koumparoulis19-mobilipnet"
+   ],
+   "key": "t:mobilipnetresourceefcientdeeplearningbasedlipreading",
+   "title": "MobiLipNet: Resource-efﬁcient deep learning based lipreading",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "isca-li23k-avencoder",
+   "pids": [
+    "isca-li23k-avencoder"
+   ],
+   "key": "t:anefcientandnoiserobustaudiovisualencoderforaudiovisualspeechrecognition",
+   "title": "An Efﬁcient and Noise-Robust Audiovisual Encoder for Audiovisual Speech Recognition",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "isca-liu20r-lipgraph",
+   "pids": [
+    "isca-liu20r-lipgraph",
+    "isca-liu20r_interspeech"
+   ],
+   "key": "t:lipgraphassistedaudiovisualspeechrecognitionusingbidirectionalsynchronousfusion",
+   "title": "Lip Graph Assisted Audio-Visual Speech Recognition Using Bidirectional Synchronous Fusion",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "word-level audio-visual decoder evaluated on LRW",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "isca-sari18-avicar",
+   "pids": [
+    "isca-sari18-avicar",
+    "isca-sari18_avicar"
+   ],
+   "key": "t:speakeradaptiveaudiovisualfusionfortheopenvocabularysectionofavicar",
+   "title": "Speaker Adaptive Audio-Visual Fusion for the Open-Vocabulary Section of AVICAR",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "isca-wand20-fusionarch",
+   "pids": [
+    "isca-wand20-fusionarch",
+    "isca-wand20_interspeech"
+   ],
+   "key": "t:fusionarchitecturesforwordbasedaudiovisualspeechrecognition",
+   "title": "Fusion Architectures for Word-based Audiovisual Speech Recognition",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "isprs-xlviii2w3-89-lipread",
+   "pids": [
+    "isprs-xlviii2w3-89-lipread"
+   ],
+   "key": "t:improvedautomaticlipreadingbasedontheevaluationofintensitylevelofspeakersemotion",
+   "title": "Improved Automatic Lip-Reading Based on the Evaluation of Intensity Level of Speaker’s Emotion",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "pmc-9160146-germanlip",
+   "pids": [
+    "pmc-9160146-germanlip"
+   ],
+   "key": "t:entwicklungundevaluationeinesdeeplearningalgorithmusfrdiewor",
+   "title": "Entwicklung und Evaluation eines Deep-Learning-Algorithmus für die Wor",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "pmc-9874941-eventcam",
+   "pids": [
+    "pmc-9874941-eventcam"
+   ],
+   "key": "t:isolatedsinglesoundlipreadingusingaframebasedcameraandevent",
+   "title": "Isolated single sound lip-reading using a frame-based camera and event",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "w2944749979-turkishcnn",
+   "pids": [
+    "w2944749979-turkishcnn"
+   ],
+   "key": "t:lipreadingusingconvolutionalneuralnetworkswithandwithoutdataaugmentation",
+   "title": "Lip Reading Using Convolutional Neural Networks with and without Data Augmentation",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2409.00986",
+   "pids": [
+    "arxiv-2409.00986"
+   ],
+   "key": "t:personalizedlipreadingadaptingtoyouruniquelipmovementswithvisionandlanguage",
+   "title": "Personalized Lip Reading: Adapting to Your Unique Lip Movements with Vision and Language",
+   "first_public": "2024-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2502.05758",
+   "pids": [
+    "arxiv-2502.05758"
+   ],
+   "key": "t:targetspeakerlipreadingbyaudiovisualselfdistillationpretrainingandspeakeradaptat",
+   "title": "Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation",
+   "first_public": "2025-02",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2502.12002",
+   "pids": [
+    "arxiv-2502.12002"
+   ],
+   "key": "t:naturall2sendtoendhighqualitymultispeakerliptospeechsynthesiswithdifferentialdig",
+   "title": "NaturalL2S: End-to-End High-quality Multispeaker Lip-to-Speech Synthesis with Differential Digital Signal Processing",
+   "first_public": "2025-02",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2503.06273",
+   "pids": [
+    "arxiv-2503.06273",
+    "cvf-yeo25-zeroavsr",
+    "iccv25-yeo_zeroavsr"
+   ],
+   "key": "t:zeroavsrzeroshotaudiovisualspeechrecognitionwithllmsbylearninglanguageagnosticsp",
+   "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+   "first_public": "2025-03",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2503.21408",
+   "pids": [
+    "arxiv-2503.21408",
+    "iccv25-thomas_vallr"
+   ],
+   "key": "t:vallrvisualasrlanguagemodelforlipreading",
+   "title": "VALLR: Visual ASR Language Model for Lip Reading",
+   "first_public": "2025-03",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2504.15066",
+   "pids": [
+    "arxiv-2504.15066"
+   ],
+   "key": "t:chineselipsachineseaudiovisualspeechrecognitiondatasetwithlipreadingandpresentat",
+   "title": "Chinese-LiPS: A Chinese audio-visual speech recognition dataset with Lip-reading and Presentation Slides",
+   "first_public": "2025-04",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "arxiv-2504.15792",
+   "pids": [
+    "arxiv-2504.15792",
+    "doi-10.1007-s00106-021-01143-9",
+    "pmc-9160146-germandl"
+   ],
+   "key": "t:developmentandevaluationofadeeplearningalgorithmforgermanwordrecognitionfromlipm",
+   "title": "Development and evaluation of a deep learning algorithm for German word recognition from lip movements",
+   "first_public": "2025-04",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no English LRW or LRW-1000 word-level result (sentence-level, other corpus, or LRW named only in passing)"
+  },
+  {
+   "pid": "t:liplearner",
+   "pids": [
+    "t:liplearner"
+   ],
+   "key": "t:liplearnersuetalchi2023cited1",
+   "title": "LipLearner (Su et al., CHI 2023), cited [1]",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "few-shot command lip reading on own data, not LRW, cited by the target"
+  },
+  {
+   "pid": "t:lipreadingbysurveillancecameras",
+   "pids": [
+    "t:lipreadingbysurveillancecameras"
+   ],
+   "key": "t:lipreadingbysurveillancecamerasrothkrantz2017cited2",
+   "title": "Lip-reading by surveillance cameras (Rothkrantz, 2017), cited [2]",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not an LRW decoder, cited by the target"
+  },
+  {
+   "pid": "t:lipreadingofhearingimpairedpersonsusinghmm",
+   "pids": [
+    "t:lipreadingofhearingimpairedpersonsusinghmm"
+   ],
+   "key": "t:lipreadingofhearingimpairedpersonsusinghmmpuviarasan2011cited3",
+   "title": "Lip reading of hearing impaired persons using HMM (Puviarasan, 2011), cited [3]",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "HMM on own data, not LRW, cited by the target"
+  },
+  {
+   "pid": "t:comparisonofmodelandtransformbasedvisualfeatures",
+   "pids": [
+    "t:comparisonofmodelandtransformbasedvisualfeatures"
+   ],
+   "key": "t:acomparisonofmodelandtransformbasedvisualfeaturesforaudiovisuallvcsrmatthewsetal",
+   "title": "A comparison of model and transform-based visual features for audio-visual LVCSR (Matthews et al., 2001), cited [4]",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not LRW, cited by the target"
+  },
+  {
+   "pid": "t:lipreadinginprofile",
+   "pids": [
+    "t:lipreadinginprofile"
+   ],
+   "key": "t:lipreadinginprofilechungandzissermanbmvc2017cited27",
+   "title": "Lip reading in profile (Chung and Zisserman, BMVC 2017), cited [27]",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-level VGG-M decoder as listed by the target (Table I), cited by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:timeshiftmodulelipreading",
+   "pids": [
+    "t:timeshiftmodulelipreading"
+   ],
+   "key": "t:howtousetimeinformationeffectivelycombiningwithtimeshiftmoduleforlipreadinghaoet",
+   "title": "How to use time information effectively? Combining with time shift module for lipreading (Hao et al., ICASSP 2021), cited [29]",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-level decoder as listed by the target (Table I), cited by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:crotsm3dconvolutionslipreading",
+   "pids": [
+    "t:crotsm3dconvolutionslipreading"
+   ],
+   "key": "t:thecollaborationof3dconvolutionsandcrotsminlipreadingxiangetalicassp2024cited31",
+   "title": "The collaboration of 3D convolutions and CRO-TSM in lipreading (Xiang et al., ICASSP 2024), cited [31]",
+   "first_public": "2024-04",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-level decoder, the target baseline (Table I, Sec. III-C), cited by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:aniportrait",
+   "pids": [
+    "t:aniportrait"
+   ],
+   "key": "t:aniportraitweietal2024cited14",
+   "title": "AniPortrait (Wei et al., 2024), cited [14]",
+   "first_public": "2024-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "portrait animation generator, not a recognizer, cited by the target"
+  },
+  {
+   "pid": "isca-abdelaziz17b_ntcd",
+   "pids": [
+    "isca-abdelaziz17b_ntcd"
+   ],
+   "key": "t:tcdtimitcorpusharteandgillen2015cited19",
+   "title": "TCD-TIMIT corpus (Harte and Gillen, 2015), cited [19]",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "corpus, not an LRW decoder, cited by the target"
+  },
+  {
+   "pid": "t:vgg",
+   "pids": [
+    "t:vgg"
+   ],
+   "key": "t:verydeepconvolutionalnetworkssimonyanandzisserman2015cited6",
+   "title": "Very deep convolutional networks (Simonyan and Zisserman, 2015), cited [6]",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a speech decoder, cited by the target"
+  },
+  {
+   "pid": "t:resnet",
+   "pids": [
+    "t:resnet"
+   ],
+   "key": "t:deepresiduallearningheetal2016cited7",
+   "title": "Deep residual learning (He et al., 2016), cited [7]",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a speech decoder, cited by the target"
+  },
+  {
+   "pid": "t:outfitgeneration",
+   "pids": [
+    "t:outfitgeneration"
+   ],
+   "key": "t:outfitgenerationframeworkzhouetal2024cited8",
+   "title": "Outfit generation framework (Zhou et al., 2024), cited [8]",
+   "first_public": "2024",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a speech decoder, cited by the target"
+  },
+  {
+   "pid": "t:coutfitgan",
+   "pids": [
+    "t:coutfitgan"
+   ],
+   "key": "t:coutfitganzhouetal2023cited15",
+   "title": "COutfitGAN (Zhou et al., 2023), cited [15]",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a speech decoder, cited by the target"
+  },
+  {
+   "pid": "t:collocatedclothing",
+   "pids": [
+    "t:collocatedclothing"
+   ],
+   "key": "t:collocatedclothingsynthesisdongetal2024cited16",
+   "title": "Collocated clothing synthesis (Dong et al., 2024), cited [16]",
+   "first_public": "2024",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a speech decoder, cited by the target"
+  },
+  {
+   "pid": "t:ffhq",
+   "pids": [
+    "t:ffhq"
+   ],
+   "key": "t:ffhqstylebasedgeneratorkarrasetal2019cited17",
+   "title": "FFHQ, style-based generator (Karras et al., 2019), cited [17]",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a speech decoder, cited by the target"
+  },
+  {
+   "pid": "t:vggface",
+   "pids": [
+    "t:vggface"
+   ],
+   "key": "t:deepfacerecognitionparkhietal2015cited18",
+   "title": "Deep face recognition (Parkhi et al., 2015), cited [18]",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a speech decoder, cited by the target"
+  },
+  {
+   "pid": "t:csra",
+   "pids": [
+    "t:csra"
+   ],
+   "key": "t:residualattentionformultilabelrecognitionzhuandwu2021cited20",
+   "title": "Residual attention for multi-label recognition (Zhu and Wu, 2021), cited [20]",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a speech decoder, cited by the target"
+  },
+  {
+   "pid": "t:protonets",
+   "pids": [
+    "t:protonets"
+   ],
+   "key": "t:prototypicalnetworkssnelletal2017cited21",
+   "title": "Prototypical networks (Snell et al., 2017), cited [21]",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a speech decoder, cited by the target"
+  },
+  {
+   "pid": "t:retinaface",
+   "pids": [
+    "t:retinaface"
+   ],
+   "key": "t:retinafacedengetal2020cited25",
+   "title": "RetinaFace (Deng et al., 2020), cited [25]",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a speech decoder, cited by the target"
+  },
+  {
+   "pid": "t:mixup",
+   "pids": [
+    "t:mixup"
+   ],
+   "key": "t:mixupzhangetal2018cited26",
+   "title": "mixup (Zhang et al., 2018), cited [26]",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a speech decoder, cited by the target"
+  },
+  {
+   "pid": "t:adam",
+   "pids": [
+    "t:adam"
+   ],
+   "key": "t:adamkingmaandba2014cited32",
+   "title": "Adam (Kingma and Ba, 2014), cited [32]",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a speech decoder, cited by the target"
+  },
+  {
+   "pid": "arxiv-2501.04204",
+   "pids": [
+    "arxiv-2501.04204"
+   ],
+   "key": "t:lipgenvisemeguidedlipvideogenerationforenhancingvisualspeechrecognition",
+   "title": "LipGen: Viseme-Guided Lip Video Generation for Enhancing Visual Speech Recognition",
+   "first_public": "2025-01",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder",
+   "design": "no FLOPs"
+  },
+  {
+   "pid": "arxiv-2509.16031",
+   "pids": [
+    "arxiv-2509.16031"
+   ],
+   "key": "t:glipagloballocalintegratedprogressiveframeworkforrobustvisualspeechrecognition",
+   "title": "GLip: A Global-Local Integrated Progressive Framework for Robust Visual Speech Recognition",
+   "first_public": "2025-09",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "sentence-level VSR; no LRW or LRW-1000 word accuracy"
+  },
+  {
+   "pid": "cvf-zhang24-es3",
+   "pids": [
+    "cvf-zhang24-es3",
+    "cvf24-zhang_es3"
+   ],
+   "key": "t:es3evolvingselfsupervisedlearningofrobustaudiovisualspeechrepresentations",
+   "title": "ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations",
+   "first_public": "2024",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "self-supervised audio-visual representation evaluated on sentence-level tasks"
+  },
+  {
+   "pid": "pmc-9530138-sinm",
+   "pids": [
+    "pmc-9530138-sinm"
+   ],
+   "key": "t:ultrathincrystallinesiliconbasedstraingaugeswithdeeplearningalgorithmsforsilents",
+   "title": "Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "strain-gauge sensor study using LRW words as vocabulary, not a video decoder"
+  },
+  {
+   "pid": "t:efficientnetv2lipreading",
+   "pids": [
+    "t:efficientnetv2lipreading"
+   ],
+   "key": "t:accurateandresourceefficientlipreadingwithefficientnetv2andtransformerskoumparou",
+   "title": "Accurate and resource-efficient lipreading with EfficientNetV2 and Transformers (Koumparoulis and Potamianos, ICASSP 2022)",
+   "first_public": "2022-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder cited by the target; no source text",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:3dcvtlipreading",
+   "pids": [
+    "t:3dcvtlipreading"
+   ],
+   "key": "t:alipreadingmethodbasedon3dconvolutionalvisiontransformerwangpuandchenieeeaccess2",
+   "title": "A lip reading method based on 3D convolutional vision transformer (Wang, Pu and Chen, IEEE Access 2022)",
+   "first_public": "2022-07",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW and LRW-1000 word-recognition decoder cited by the target; no source text",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:wpclapfflipreading",
+   "pids": [
+    "t:wpclapfflipreading"
+   ],
+   "key": "t:lipreadingmodelbasedonwholepartcollaborativelearningtianetalicassp2022",
+   "title": "Lipreading model based on whole-part collaborative learning (Tian et al., ICASSP 2022)",
+   "first_public": "2022-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW and LRW-1000 word-recognition decoder cited by the target; no source text",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:crommvsr",
+   "pids": [
+    "t:crommvsr"
+   ],
+   "key": "t:crommvsrcrossmodalmemoryaugmentedvisualspeechrecognitionkimetalieeetmm2021",
+   "title": "CroMM-VSR: Cross-modal memory augmented visual speech recognition (Kim et al., IEEE TMM 2021)",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW and LRW-1000 word-recognition decoder cited by the target; no source text",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:novelmachinelipreadingmodel",
+   "pids": [
+    "t:novelmachinelipreadingmodel"
+   ],
+   "key": "t:anovelmachinelipreadingmodelhuangetalprocediacomputerscience2022",
+   "title": "A novel machine lip reading model (Huang et al., Procedia Computer Science 2022)",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "listed in the target bibliography without a benchmark result; no LRW or LRW-1000 accuracy in the citing paper"
+  },
+  {
+   "pid": "t:twostepfusionavsr",
+   "pids": [
+    "t:twostepfusionavsr"
+   ],
+   "key": "t:audiovisualspeechrecognitionusingatwostepfeaturefusionstrategyliuxuandyangicpr20",
+   "title": "Audio-visual speech recognition using a two-step feature fusion strategy (Liu, Xu and Yang, ICPR 2020/2021)",
+   "first_public": "2021-01",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "audio-visual word recogniser evaluated on LRW and LRW-1000, cited by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:crossmodallmlipreading",
+   "pids": [
+    "t:crossmodallmlipreading"
+   ],
+   "key": "t:crossmodallanguagemodelinginmultimotioninformedcontextforlipreadingaiandfangieee",
+   "title": "Cross-modal language modeling in multi-motion-informed context for lip reading (Ai and Fang, IEEE/ACM TASLP 2023)",
+   "first_public": "2023-06",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "lip reader evaluated on LRS2, LRS3, LRW and GRID, cited by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:ivankohri2022",
+   "pids": [
+    "t:ivankohri2022"
+   ],
+   "key": "t:endtoendvisualspeechrecognitionforhumanrobotinteractionivankoryuminandmarkitanto",
+   "title": "End-to-end visual speech recognition for human-robot interaction (Ivanko, Ryumin and Markitantov, MIP 2022)",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "human-robot command recognition paper cited for its LSTM back end; no LRW word accuracy in the citing passage"
+  },
+  {
+   "pid": "t:xingmandarin2023",
+   "pids": [
+    "t:xingmandarin2023"
+   ],
+   "key": "t:applicationofdeeplearninginmandarinchineselipreadingrecognitionxingetaleurasipjw",
+   "title": "Application of deep learning in Mandarin Chinese lip-reading recognition (Xing et al., EURASIP JWCN 2023)",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "Mandarin lip reading outside LRW and LRW-1000"
+  },
+  {
+   "pid": "t:asstgcn",
+   "pids": [
+    "t:asstgcn"
+   ],
+   "key": "t:adaptivesemanticspatiotemporalgraphconvolutionalnetworkforlipreadingshengetaliee",
+   "title": "Adaptive Semantic-Spatio-Temporal Graph Convolutional Network for Lip Reading (Sheng et al., IEEE TMM 2021)",
+   "first_public": "2021-08",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW and LRW-1000 word-recognition decoder cited by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:mvfnlipreading",
+   "pids": [
+    "t:mvfnlipreading"
+   ],
+   "key": "t:boostinglipreadingwithamultiviewfusionnetworkzhangetalicme2022",
+   "title": "Boosting lip reading with a multi-view fusion network (Zhang et al., ICME 2022)",
+   "first_public": "2022-07",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder cited by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:tcslipnet",
+   "pids": [
+    "t:tcslipnet"
+   ],
+   "key": "t:tcslipnettemporalchannelspatialattentionbasedlipreadingnetworkchenetalicann2023",
+   "title": "TCS-LipNet: Temporal & Channel & Spatial Attention-Based Lip Reading Network (Chen et al., ICANN 2023)",
+   "first_public": "2023-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder cited by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:jptcn",
+   "pids": [
+    "t:jptcn"
+   ],
+   "key": "t:lipreadingusingjointpreceptiontemporalconvolutionalnetworklietalmsn2023",
+   "title": "Lipreading using Joint Preception Temporal Convolutional Network (Li et al., MSN 2023)",
+   "first_public": "2023-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder cited by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:gslip",
+   "pids": [
+    "t:gslip"
+   ],
+   "key": "t:gslipagloballipreadingframeworkwithsoliddilatedconvolutionsjiangetalijcnn2024",
+   "title": "GSLip: A Global Lip-Reading Framework with Solid Dilated Convolutions (Jiang et al., IJCNN 2024)",
+   "first_public": "2024-06",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder cited by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:wisesalightweight",
+   "pids": [
+    "t:wisesalightweight"
+   ],
+   "key": "t:developingalightweightmodelforlipreadingwisesaandruaniccetaiwan2023",
+   "title": "Developing a lightweight model for lip-reading (Wisesa and Ruan, ICCE-Taiwan 2023)",
+   "first_public": "2023-07",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "lightweight LRW word-recognition decoder cited by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:hypercomplexvsr",
+   "pids": [
+    "t:hypercomplexvsr"
+   ],
+   "key": "t:visualspeechrecognitionusingcompacthypercomplexneuralnetworkspanagossfikasandnik",
+   "title": "Visual speech recognition using compact hypercomplex neural networks (Panagos, Sfikas and Nikou, Pattern Recognition Letters 2024)",
+   "first_public": "2024-04",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "compact LRW word-recognition decoder by the target authors, cited by the target; SSRN preprint 2024",
+   "design": "no source text"
+  },
+  {
+   "pid": "t:ivankodriver",
+   "pids": [
+    "t:ivankodriver"
+   ],
+   "key": "t:visualspeechrecognitioninadriverassistancesystemivankoetaleusipco2022",
+   "title": "Visual speech recognition in a driver assistance system (Ivanko et al., EUSIPCO 2022)",
+   "first_public": "2022-08",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition decoder cited by the target",
+   "design": "no source text"
+  },
+  {
+   "pid": "doi-10.3390-a16060269",
+   "pids": [
+    "doi-10.3390-a16060269"
+   ],
+   "key": "t:efficientdnnmodelforwordlipreadingarakaneandsaitohalgorithms2023",
+   "title": "Efficient DNN Model for Word Lip-Reading (Arakane and Saitoh, Algorithms 2023)",
+   "first_public": "2023-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "LRW word-recognition benchmark of image backbones and temporal models",
+   "design": "no FLOPs"
+  }
+ ]
 }
