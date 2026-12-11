@@ -1,0 +1,47 @@
+{
+ "target": "doi-10.1109-embc58623.2025.11253269",
+ "first_public": "2025-07",
+ "window": "prior = first public before 2025-01; [concurrent] 2025-01 to 2026-01; [later] after 2026-01",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M05",
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Overt repetition of heard sentences from memory.",
+  "M02": "Envelope of own recorded audio.",
+  "M03": "Per-participant training.",
+  "M04": "Overt speech, offline; silent conditions recorded but unused.",
+  "M07": "No lexicon or language model.",
+  "M08": "No audible output.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Simultaneous microphone audio.",
+  "M13": "Clinical epilepsy monitoring."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "intracranial-speech-envelope-reconstruction",
+   "inclusion_rule": "Intracranial acoustic decoders of produced, attempted, mimed or imagined speech, classified by the acoustic quantity decoded (time-domain envelope scored; envelope bands; loudness inside a richer set; other). An envelope used only to segment speech does not count.",
+   "pattern": "intracranial term + envelope/loudness/intensity + decoding term (ledger); whole-collection envelope keyword search for recall",
+   "metric": "Pearson r of decoded vs spoken envelope"
+  },
+  {
+   "slot": "M05",
+   "topic": "intracranial-synthesis-electrode-type",
+   "inclusion_rule": "Same population, classified by electrode type feeding the decoder.",
+   "pattern": "topic table reused, append only",
+   "metric": "spectrogram PCC on sEEG"
+  },
+  {
+   "slot": "M12",
+   "topic": "intracranial-overt-speech-acoustic-contamination-control",
+   "inclusion_rule": "Same population, classified by contamination test or removal; decoded condition without vocal output; neither.",
+   "pattern": "topic table reused, append only; contamination keywords over the population texts",
+   "metric": "presence of the control"
+  }
+ ]
+}
