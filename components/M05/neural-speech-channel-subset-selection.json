@@ -6139,6 +6139,20 @@
    "loc": "Abstract",
    "quote": "individual word decoding in reconstructed speech achieves 92%–100% accuracy (chance level is 8%)",
    "review": "optimal-positioning-and-size-of-high-density-electrocorticography-grids-for-speech-brain-computer-in"
+  },
+  {
+   "pid": "doi-10.1101-2022.06.07.495084",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "We achieved on average 58% accuracy using only 6 channels of data recorded with a single",
+   "for": "du-in-discrete-units-guided-mask-modeling-for-decoding-speech-from-intracranial-neural-signals"
+  },
+  {
+   "pid": "arxiv-2505.20480",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "BrainStra.-Fine BrainStra.-Coarse 66.44±3.65",
+   "for": "du-in-discrete-units-guided-mask-modeling-for-decoding-speech-from-intracranial-neural-signals"
   }
  ],
  "known_item_recall": {
@@ -6360,6 +6374,7 @@
  },
  "used_by": [
   "classification-of-articulator-movements-and-movement-direction-from-se",
+  "du-in-discrete-units-guided-mask-modeling-for-decoding-speech-from-intracranial-neural-signals",
   "meg-sensor-selection-for-neural-speech-decoding",
   "optimal-positioning-and-size-of-high-density-electrocorticography-grids-for-speech-brain-computer-in",
   "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
@@ -8827,5 +8842,161 @@
   "found": 5,
   "recall": 1.0,
   "missed": []
+ },
+ "inclusion_rule_du-in-discrete-units-guided-mask-modeling-for-decoding-speech-from-intracranial-neural-signals": "Decoders of produced, attempted, imagined or covert speech from EEG, MEG, ECoG, sEEG or intracortical recordings that decode from a channel subset smaller than the recorded array, or decode or rank single channels; first public before 2023-11 for the prior population. Boundary: perception-only decoding, reviews, analyses with no decoder run on the subset, artifact-only channel removal and non-neural sensors are excluded; a hardware-fixed montage is not a subset; versions count once.",
+ "target_time_population_du-in-discrete-units-guided-mask-modeling-for-decoding-speech-from-intracranial-neural-signals": {
+  "cutoff": {
+   "target_first_public": "2024-05",
+   "prior_before": "2023-11",
+   "concurrent": "2023-11 to 2024-11"
+  },
+  "note": "32 prior unique studies: the 24 prior studies of the topic table's 2021-12 target-time population plus the 8 studies of its 2024-09 target-time additions first public from 2021-12 to 2023-10 (each with a design label assigned per study in the topic table); 3 of the 32 record from sEEG (Angrick et al. 2021, Petrosyan et al. 2022, bioRxiv 2022.08.04.502829). The target ranks channels by the contribution scores of a supervised decoder trained on all channels of the training set and keeps the top 10, an embedded model-based ranking.",
+  "prior_added": [
+   {
+    "pid": "applsci-13-11787-lipsync",
+    "first_public": "2023-10",
+    "signal": "EEG",
+    "subset_design": "wrapper search (forward channel selection)"
+   },
+   {
+    "pid": "arxiv-2210.06472",
+    "first_public": "2022-10",
+    "signal": "EEG",
+    "subset_design": "anatomical subset a priori (left hemisphere)"
+   },
+   {
+    "pid": "arxiv-2310.04644",
+    "first_public": "2023-10",
+    "signal": "ECoG",
+    "subset_design": "data-driven filter (speech-sensitive electrodes)"
+   },
+   {
+    "pid": "doi-10.1101-2022.06.07.495084",
+    "first_public": "2022-06",
+    "signal": "sEEG/ECoG",
+    "subset_design": "data-driven filter (mutual information; one shaft or strip)"
+   },
+   {
+    "pid": "doi-10.1101-2022.08.04.502829",
+    "first_public": "2022-08",
+    "signal": "sEEG",
+    "subset_design": "single-channel decoding and ranking"
+   },
+   {
+    "pid": "doi-10.1126-sciadv.adh0478",
+    "first_public": "2023-06",
+    "signal": "HD-ECoG",
+    "subset_design": "data-driven filter (speech-responsive electrodes)"
+   },
+   {
+    "pid": "doi-10.21203-rs.3.rs-2287259-v1",
+    "first_public": "2022-11",
+    "signal": "EEG",
+    "subset_design": "anatomical subset a priori (channels over speech cortex)"
+   },
+   {
+    "pid": "pmc-10616086-lextone",
+    "first_public": "2023-10",
+    "signal": "HD-ECoG",
+    "subset_design": "data-driven filter (speech-responsive and tone-discriminant electrodes)"
+   }
+  ],
+  "concurrent": [
+   {
+    "pid": "doi-10.1038-s41467-023-42555-1",
+    "first_public": "2023-11",
+    "signal": "micro-ECoG",
+    "subset_design": "contiguous sub-array sweep (rectangular subgrids 2x4 to 8x16) plus random subsampling"
+   },
+   {
+    "pid": "doi-10.1101-2023.11.05.562313",
+    "first_public": "2023-11",
+    "signal": "sEEG",
+    "subset_design": "anatomical subset (speech-related contacts; visual cortex and white matter excluded)"
+   },
+   {
+    "pid": "doi-10.1016-j.celrep.2024.114924",
+    "first_public": "2024-03",
+    "signal": "HD-ECoG",
+    "subset_design": "data-driven filter (speech-responsive and discriminant electrodes)"
+   },
+   {
+    "pid": "doi-10.1016-j.imu.2024.101491",
+    "first_public": "2024-03",
+    "signal": "EEG",
+    "subset_design": "wrapper search (greedy forward and backward) with single-channel ranking"
+   },
+   {
+    "pid": "doi-10.1038-s41598-024-60277-2",
+    "first_public": "2023-12",
+    "signal": "ECoG",
+    "subset_design": "data-driven filter (electrodes with speech-related high-gamma changes)"
+   },
+   {
+    "pid": "doi-10.1038-s42003-024-06518-6",
+    "first_public": "2024-07",
+    "signal": "ECoG",
+    "subset_design": "single-channel ranking, then increasing electrode count"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ad8d0a",
+    "first_public": "2024-05",
+    "signal": "EEG",
+    "subset_design": "several selection methods compared (filter and search)"
+   },
+   {
+    "pid": "doi-10.1101-2024.05.09.591996",
+    "first_public": "2024-05",
+    "signal": "EEG",
+    "subset_design": "channel-count sweep over fixed montages (4, 8, 16, 32 of 128)"
+   },
+   {
+    "pid": "doi-10.21437-interspeech.2024-1289",
+    "first_public": "2024-04",
+    "signal": "EEG",
+    "subset_design": "channel-count sweep over fixed montages"
+   }
+  ],
+  "prior_unique": 32,
+  "concurrent_unique": 9
+ },
+ "target_time_tally_du-in-discrete-units-guided-mask-modeling-for-decoding-speech-from-intracranial-neural-signals": {
+  "data-driven filter": 14,
+  "anatomical subset chosen a priori": 8,
+  "single-channel ranking or decoding": 6,
+  "wrapper search with the decoder": 3,
+  "embedded selection from a trained model": 1
+ },
+ "usual_approach_du-in-discrete-units-guided-mask-modeling-for-decoding-speech-from-intracranial-neural-signals": {
+  "design": "data-driven filter before decoding",
+  "n": 14,
+  "tier": "confirmed",
+  "population_unique": 32,
+  "pids": [
+   "pmc-6433278-hdecog",
+   "doi-10.1038-s41598-019-50834-5",
+   "doi-10.1101-2022.06.07.495084",
+   "doi-10.1126-sciadv.adh0478",
+   "pmc-10616086-lextone"
+  ],
+  "basis": "prior population at the target's time (first public before 2023-11); design labels per study from the topic table"
+ },
+ "state_of_the_art_du-in-discrete-units-guided-mask-modeling-for-decoding-speech-from-intracranial-neural-signals": {
+  "pid": "arxiv-2505.20480",
+  "year": 2025,
+  "timing": "later",
+  "metric": "61-word top-1 accuracy on the Du-IN sEEG task; label-free channel groups against the target's supervised top-10 channels with the same decoder",
+  "value": 66.44,
+  "unit": "% accuracy",
+  "note": "66.35% with the target's top-10 channels; one sEEG shaft (6 channels) gave 58% on 26 words plus silence in Petrosyan et al. 2022 (prior)"
+ },
+ "known_item_recall_du-in-discrete-units-guided-mask-modeling-for-decoding-speech-from-intracranial-neural-signals": {
+  "seeds": [
+   "doi-10.1038-s42003-021-02578-0",
+   "doi-10.1101-2022.06.07.495084",
+   "doi-10.1101-2022.08.04.502829"
+  ],
+  "found": 3,
+  "recall": 1.0
  }
 }

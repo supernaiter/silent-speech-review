@@ -2044,6 +2044,247 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding semantic information from human electrocorticographic (ECoG) signals | 2011 |  |
 | Semantic attributes are encoded in human electrocorticographic signals during visual object recognition | 2017 |  |
 
+## intracranial-speech-decoder-self-supervised-pretraining
+
+- Table: [`intracranial-speech-decoder-self-supervised-pretraining.csv`](intracranial-speech-decoder-self-supervised-pretraining.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Human decoders of speech or language (words, phonemes, syllables, sentences, speech acoustics or speech activity; produced, attempted, imagined or perceived) from intracranial recordings (ECoG, sEEG, depth or intracortical electrodes), first public before 2023-11; journal papers dated 2023 without a month are counted as prior. Design compared: whether the neural encoder is first trained with a self-supervised or other label-free objective on unlabelled neural recordings, or only on labelled trials. Boundary: pretrained speech, audio or language models used on the stimulus or output side do not count; pseudo-labels from a supervised decoder do not count; reviews, non-decoding analyses and non-speech tasks are excluded; versions merged by title.
+- Used in: [Du-IN: Discrete units-guided mask modeling for decoding speech from Intracranial Neural signals](../../reviews/du-in-discrete-units-guided-mask-modeling-for-decoding-speech-from-intracranial-neural-signals/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| On Neural Phone Recognition of Mixed-Source ECoG Signals | 2019 |  |
+| Improving EEG based continuous speech recognition using GAN | 2020 |  |
+| Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework | 2022 |  |
+| Decoding Chinese phonemes from intracortical brain signals with hyperbolic-space neural representations | 2023 |  |
+| arxiv-2310.04644 |  |  |
+| Auditory cortex encodes lipreading information through spatially distributed activity | 2022 |  |
+| Differential Representation of Articulatory Gestures and Phonemes in Precentral and Inferior Frontal Gyri | 2018 |  |
+| Toward a Speech Neuroprosthesis | 2019 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months | 2023 |  |
+| Repeated Vowel Production Affects Features of Neural Activity in Sensorimotor Cortex | 2019 |  |
+| The Potential for a Speech Brain-Computer Interface Using Chronic Electrocorticography | 2019 |  |
+| Brain-Computer Interface: Applications to Speech Decoding and Synthesis to Augment Communication | 2022 |  |
+| doi-10.1016-j.bandl.2015.03.003 |  |  |
+| Key considerations in designing a speech brain-computer interface | 2017 |  |
+| doi-10.1016-j.neuroimage.2009.12.084 |  |  |
+| doi-10.1016-j.neuroimage.2017.10.011 |  |  |
+| doi-10.1016-j.neuroimage.2017.12.051 |  |  |
+| Brain-informed speech separation (BISS) for enhancement of target speaker in multitalker speech perception | 2020 |  |
+| Mapping cortical activations underlying covert and overt language production using high-density diffuse optical tomography | 2023 |  |
+| Silent speech interfaces | 2010 |  |
+| doi-10.1016-j.specom.2010.01.001 |  |  |
+| Inner speech as language process and cognitive tool |  |  |
+| doi-10.1038-nature11897 |  |  |
+| Structured neuronal encoding and decoding of human speech features | 2012 |  |
+| doi-10.1038-nn.2641 |  |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Language prediction mechanisms in human auditory cortex | 2020 |  |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG features | 2022 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| High-resolution neural recordings improve the accuracy of speech decoding | 2023 |  |
+| doi-10.1038-s41586-019-1119-1 |  |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| Dataset of Speech Production in intracranial Electroencephalography | 2022 |  |
+| Real-life speech production and perception have a shared premotor-cortical substrate | 2018 |  |
+| Towards reconstructing intelligible speech from the human auditory cortex | 2019 |  |
+| Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity | 2019 |  |
+| Human motor cortex relies on sparse and action-specific activation during laughing, smiling and speech production | 2019 |  |
+| Decoding speech from spike-based neural population recordings in secondary auditory cortex of non-human primates | 2019 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| doi-10.1073-pnas.1414491112 |  |  |
+| doi-10.1073-pnas.2101777118 |  |  |
+| doi-10.1073-pnas.2108959118 |  |  |
+| Real-time classification of auditory sentences using evoked cortical activity in humans | 2018 |  |
+| Brain-to-speech decoding will require linguistic and pragmatic data | 2018 |  |
+| doi-10.1088-1741-2552-ab0c59 |  |  |
+| Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus | 2021 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2020 |  |
+| Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models | 2023 |  |
+| doi-10.1088-1741-2560-11-3-035015 |  |  |
+| doi-10.1088-1741-2560-13-5-056004 |  |  |
+| doi-10.1088-1741-2560-7-5-056007 |  |  |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| doi-10.1088-1741-2560-8-4-046028 |  |  |
+| doi-10.1093-brain-awn147 |  |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+| Speaker Responsibility for Synthetic Speech Derived from Neural Activity | 2022 |  |
+| Imagined speech can be decoded from low- and cross-frequency features in perceptual space | 2021 |  |
+| Speech Production in Intracranial Electroencephalography: iBIDS Dataset | 2022 |  |
+| Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network | 2022 |  |
+| The Nested Hierarchy of Overt, Mouthed, and Imagined Speech Activity Evident in Intracranial Recordings | 2022 |  |
+| A Neural Speech Decoding Framework Leveraging Deep Learning and Speech Synthesis |  |  |
+| Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks |  |  |
+| Speech Synthesis from Stereotactic EEG using an Electrode Shaft Dependent Multi-Input Convolutional Neural Network Approach | 2021 |  |
+| Towards naturalistic speech decoding from intracranial brain data | 2022 |  |
+| Towards Closed-Loop Speech Synthesis From Stereotactic EEG: A Unit Selection Approach | 2022 |  |
+| Semantic Representations of Speech Production in Intracranial EEG | 2023 |  |
+| Electrocorticography reveals continuous auditory and visual speech tracking in temporal and occipital cortex | 2020 |  |
+| Visual speech differentially modulates beta, theta, and high gamma bands in auditory cortex | 2021 |  |
+| Speaker-independent auditory attention decoding without access to clean speech sources | 2019 |  |
+| The phase of cortical oscillations determines the perceptual fate of visual cues in naturalistic audiovisual speech | 2020 |  |
+| Decoding and synthesizing tonal language speech from brain activity | 2023 |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| doi-10.1371-journal.pbio.1001251 |  |  |
+| Deep learning as a tool for neural data analysis: Speech classification and cross-frequency coupling in human sensorimotor cortex | 2019 |  |
+| Spatio-Temporal Progression of Cortical Activity Related to Continuous Overt and Covert Speech Production in a Reading Task | 2016 |  |
+| Dynamic Brain Interactions during Picture Naming | 2019 |  |
+| doi-10.1523-jneurosci.0655-18.2019 |  |  |
+| Visual Activation and Audiovisual Interactions in the Auditory Cortex during Speech Perception: Intracranial Recordings in Humans | 2008 |  |
+| doi-10.1523-jneurosci.3305-14.2016 |  |  |
+| Development of speech prostheses: current status and recent advances | 2010 |  |
+| Characterization and Decoding of Speech Representations From the Electrocorticogram | 2015 |  |
+| Characterization of Language Cortex Activity During Speech Production and Perception | 2018 |  |
+| Electroencephalogram (EEG) Based Imagined Speech Decoding and Recognition | 2019 |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+| doi-10.3389-fnhum.2014.00125 |  |  |
+| From speech to thought: the neuronal basis of cognitive units in non-experimental, real-life communication investigated using ECoG | 2014 |  |
+| Electrocorticographic representations of segmental features in continuous speech | 2015 |  |
+| Converging Evidence From Electrocorticography and BOLD fMRI for a Sharp Functional Boundary in Superior Temporal Gyrus Related to Multisensory Speech Processing | 2018 |  |
+| A Study of Word Complexity Under Conditions of Non-experimental, Natural Overt Speech Production Using ECoG | 2021 |  |
+| Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech | 2022 |  |
+| Overt speech decoding from cortical activity: a comparison of different linear methods | 2023 |  |
+| Recommendations for promoting user agency in the design of speech neuroprostheses | 2023 |  |
+| doi-10.3389-fnins.2011.00065 |  |  |
+| doi-10.3389-fnins.2015.00217 |  |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents | 2016 |  |
+| Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex |  |  |
+| Keyword Spotting Using Human Electrocorticographic Recordings | 2019 |  |
+| Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 |  |
+| doi-10.5075-epfl-thesis-7740 | 2017 |  |
+| The Modulatory Effects of Visual Speech on Auditory Speech Perception | 2022 |  |
+| [Key technology of brain-computer interaction based on speech imagery] 基于言语想象的脑机交互关键技术 | 2022 |  |
+| Frontal cortex selects representations of the talker's mouth to aid in speech perception | 2018 |  |
+| The visual speech head start improves perception and reduces superior temporal cortex responses to auditory speech | 2019 |  |
+| Uncovering the functional anatomy of the human insula during speech | 2019 |  |
+| doi-10.7554-elife.46015 |  |  |
+| The visual speech head start improves perception and reduces superior temporal cortex responses to auditory speech | 2019 |  |
+| Probabilistic Modeling of Neural Data for Analysis and Synthesis of Speech | 2012 |  |
+| Speech Spectrogram Estimation from Intracranial Brain Activity using a Quantization Approach |  |  |
+| Artificial speech synthesizer control by brain-computer interface | 2009 |  |
+| Continuous Speech Recognition from ECoG |  |  |
+| Perception and production of Italian vowels: an ERP study | 2013 |  |
+| Evidence of Onset and Sustained Neural Responses to Isolated Phonemes from Intracranial Recordings in a Voice-based Cursor Control Task |  |  |
+| Identifying input features for development of real-time translation of neural signals to text |  |  |
+| Speech Reconstruction from Human Auditory Cortex with Deep Neural Networks | 2015 |  |
+| Observation and assessment of acoustic contamination of electrophysiological brain signals during speech production and sound perception | 2020 |  |
+| Visual activation and audiovisual interactions in the auditory cortex during speech perception | 2008 |  |
+| Decoding and synthesizing tonal language speech from brain activity | 2023 |  |
+| Overt speech decoding from cortical activity: a comparison of different linear methods | 2023 |  |
+| Vowel and formant representation in human auditory speech cortex | 2023 |  |
+| A brain-computer typing interface using finger movements | 2023 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models | 2023 |  |
+| Toward a Speech Neuroprosthesis | 2020 |  |
+| Real-time classification of auditory sentences using evoked cortical activity | 2023 |  |
+| Lateralization and time-course of cortical phonological representations during syllable production | 2023 |  |
+| A click-based electrocorticographic brain-computer interface enables | 2023 |  |
+| High-resolution neural recordings improve the accuracy of speech decoding | 2023 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| Intracranial electrophysiology of spectrally degraded speech in the human cortex | 2023 |  |
+| Key technology of brain-computer interaction based on speech imagery | 2022 |  |
+| Using Automatic Speech Recognition to Measure the Intelligibility of Speech Synthesized from Brain Signals | 2023 |  |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex | 2011 |  |
+| Classification of intended phoneme production from chronic intracortic | 2011 |  |
+| Linking speech perception and neurophysiology: speech decoding guided by cascaded oscillators locked to the input rhythm | 2011 |  |
+| Reconstructing Speech from Human Auditory Cortex | 2012 |  |
+| Reconstructing speech from human auditory cortex | 2012 |  |
+| Evaluating Reverse Speech as a Control Task with Language-Related Gamm | 2010 |  |
+| Temporal evolution of gamma activity in human cortex during an overt a | 2010 |  |
+| Temporal evolution of gamma activity in human cortex during an overt and covert word repetition task | 2012 |  |
+| Doctor or darling? Decoding the communication partner from ECoG of | 2012 |  |
+| Brain-Machine Interfaces for Real-time Speech Synthesis | 2011 |  |
+| Using the Electrocorticographic Speech Network to Control a Brain-Computer Interface | 2014 |  |
+| Speech through ears and eyes: interfacing the senses with the supramodal brain | 2013 |  |
+| Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic | 2013 |  |
+| Neural decoding of single vowels during covert articulation using | 2014 |  |
+| Neural decoding of single vowels during covert articulation using elec | 2014 |  |
+| Sensory-motor transformations for speech occur bilaterally | 2014 |  |
+| Joint Spatial-Spectral Feature Space Clustering for Speech Activity Detection from ECoG Signals | 2014 |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+| From speech to thought: the neuronal basis of cognitive units in non-experimental, real-life communication investigated using ECoG | 2014 |  |
+| Direct classification of all American English phonemes using signals from functional speech motor cortex | 2014 |  |
+| Control of Spoken Vowel Acoustics and the Influence of Phonetic Context in Human Speech Sensorimotor Cortex | 2014 |  |
+| Electrocorticographic representations of segmental features in continuous speech | 2015 |  |
+| Electrocorticographic representations of segmental features in continuous speech | 2015 |  |
+| Brain-to-text: decoding spoken phrases from phone representations in the brain | 2015 |  |
+| Brain-to-text: decoding spoken phrases from phone representations in the brain | 2015 |  |
+| The auditory representation of speech sounds in human motor cortex | 2016 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
+| Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations | 2016 |  |
+| Spatial resolution dependence on spectral frequency in human speech cortex electrocorticography. | 2016 |  |
+| Spatio-Temporal Progression of Cortical Activity Related to Continuous Overt and Covert Speech Production in a Reading Task | 2016 |  |
+| Spatio-Temporal Progression of Cortical Activity Related to Continuous Overt and Covert Speech Production in a Reading Task | 2016 |  |
+| Perceptual restoration of masked speech in human cortex | 2016 |  |
+| The use of intracranial recordings to decode human language: Challenges and opportunities | 2019 |  |
+| The use of intracranial recordings to decode human language: Challenges and opportunities | 2019 |  |
+| Feedback control policies employed by people using intracortical brain-computer interfaces. | 2017 |  |
+| High performance communication by people with paralysis using an intracortical brain-computer interface | 2017 |  |
+| Decoding hand gestures from primary somatosensory cortex using high-density ECoG. | 2017 |  |
+| Signal-independent noise in intracortical brain-computer interfaces causes movement time properties inconsistent with Fitts law. | 2017 |  |
+| Three- and four-dimensional mapping of speech and language in patients with epilepsy | 2017 |  |
+| A Double Dissociation between Anterior and Posterior Superior Temporal Gyrus for Processing Audiovisual Speech Demonstrated by Electrocorticography | 2017 |  |
+| Characterizing Neural Entrainment to Hierarchical Linguistic Units using Electroencephalography (EEG) | 2017 |  |
+| Semi-automated Anatomical Labeling and Inter-subject Warping of High-Density Intracranial Recording Electrodes in Electrocorticography. | 2017 |  |
+| Neurofeedback Control in Parkinsonian Patients Using Electrocorticography Signals Accessed Wirelessly With a Chronic, Fully Implanted Device. | 2017 |  |
+| Prediction of movement intention using connectivity within motor-related network: An electrocorticography study. | 2018 |  |
+| Thin-film, high-density micro-electrocorticographic decoding of a human cortical gyrus | 2016 |  |
+| Thin-film, high-density micro-electrocorticographic decoding of a human cortical gyrus. | 2016 |  |
+| Focal versus distributed temporal cortex activity for speech sound category assignment | 2018 |  |
+| A simulation study on the effects of neuronal ensemble properties on decoding algorithms for intracortical brain-machine interfaces. | 2018 |  |
+| Human Sensorimotor Cortex Control of Directly Measured Vocal Tract Movements during Vowel Production | 2018 |  |
+| Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex | 2018 |  |
+| Proprioceptive and cutaneous sensations in humans elicited by intracortical microstimulation. | 2018 |  |
+| Converging Evidence From Electrocorticography and BOLD fMRI for a Sharp Functional Boundary in Superior Temporal Gyrus Related to Multisensory Speech Processing | 2018 |  |
+| Converging Evidence From Electrocorticography and BOLD fMRI for a Sharp Functional Boundary in Superior Temporal Gyrus Related to Multisensory Speech Processing | 2018 |  |
+| Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface | 2018 |  |
+| Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface | 2018 |  |
+| Neural dynamics of verbal working memory in auditory description namin | 2019 |  |
+| The influence of prior pronunciations on sensorimotor cortex activity patterns during vowel production | 2018 |  |
+| Cortical control of a tablet computer by people with paralysis | 2018 |  |
+| The Relative Contribution of High-Gamma Linguistic Processing Stages | 2018 |  |
+| Towards reconstructing intelligible speech from the human auditory cortex | 2019 |  |
+| Towards reconstructing intelligible speech from the human auditory cortex | 2019 |  |
+| Decoding spoken phonemes from sensorimotor cortex with High-Density ECoG | 2018 |  |
+| Neuronal Correlates of Informational and Energetic Masking in the Huma | 2019 |  |
+| The Encoding of Speech Sounds in the Superior Temporal Gyrus | 2019 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity | 2019 |  |
+| Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity | 2019 |  |
+| Neural tracking of speech mental imagery during rhythmic inner counting | 2019 |  |
+| Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks | 2019 |  |
+| Articulating: The Neural Mechanisms of Speech Production | 2019 |  |
+| Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 |  |
+| Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 |  |
+| Neural ensemble dynamics in dorsal motor cortex during speech in people with paralysis | 2019 |  |
+| Using Neural Circuit Interrogation in Rodents to Unravel Human Speech Decoding | 2020 |  |
+| Transformation of a temporal speech cue to a spatial neural code in human auditory cortex | 2020 |  |
+| Continuous speech processing | 2020 |  |
+| Human cortical encoding of pitch in tonal and non-tonal languages | 2021 |  |
+| Decoding spoken English from intracortical electrode arrays in dorsal motor cortex | 2021 |  |
+| Parallel and distributed encoding of speech across human auditory cortex | 2021 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Visual speech differentially modulates beta, theta, and high gamma bands in auditory cortex | 2021 |  |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG features | 2022 |  |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG features | 2022 |  |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG | 2022 |  |
+| Brain-Computer Interface: Applications to Speech Decoding and Synthesis to Augment Communication | 2022 |  |
+| Decoding grasp and speech signals from the cortical grasp circuit in a tetraplegic human | 2022 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2023 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Speech synthesis from neural decoding of spoken sentences | 2019 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+
 ## length-curriculum
 
 - Table: [`length-curriculum.csv`](length-curriculum.csv) (18 confirmed, 71 candidates read, 5 unread)
