@@ -955,6 +955,248 @@
   "known_item_recall": 1.0
  },
  "used_by": [
-  "contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences"
- ]
+  "contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences",
+  "ultraunet-real-time-ultrasound-tongue-segmentation-for-diverse-linguistic-and-imaging-conditions"
+ ],
+ "usual_approach_ultraunet-real-time-ultrasound-tongue-segmentation-for-diverse-linguistic-and-imaging-conditions": {
+  "design": "CNN tracker (encoder-decoder mask or keypoints)",
+  "n": 7,
+  "tier": "pattern match",
+  "pids": [
+   "arxiv-1906.04232",
+   "arxiv-1906.04301",
+   "arxiv-1907.10210",
+   "arxiv-1911.03972",
+   "arxiv-2003.08808",
+   "doi-10.3390-s22031133",
+   "qmu-balchtomes-2024-ema-coreg"
+  ],
+  "population_unique": 12,
+  "note": "12 prior unique studies at the target date 2025-09 (screened, same population as the published candidates plus decisions below): CNN 7 (encoder-decoder mask 4, keypoints 3; all 7 since 2019), classical or shallow-learning trackers 5; [concurrent] 0; [later] 1 (arxiv-2608.17983). Outside the collection, from the target reference list: DAFT-Net 2024 (U-Net with dual attention), Karimi et al. 2019, Laporte and Menard 2018, Xu et al. 2016 (two papers), Li et al. 2005, Akgul et al. 1998."
+ },
+ "state_of_the_art_ultraunet-real-time-ultrasound-tongue-segmentation-for-diverse-linguistic-and-imaging-conditions": {
+  "pid": "doi-10.3390-s22031133",
+  "year": 2022,
+  "metric": "MSD of tongue contours from DeepLabCut keypoints against hand labels, 25 unseen speakers from six corpora (two human labellers: 0.96 mm)",
+  "value": 0.93,
+  "unit": "mm",
+  "timing": "prior",
+  "confirmed_in_text": true
+ },
+ "read_fulltext_ultraunet-real-time-ultrasound-tongue-segmentation-for-diverse-linguistic-and-imaging-conditions": [
+  {
+   "pid": "doi-10.3390-s22031133",
+   "role": "sota",
+   "loc": "Abstract; Table 2",
+   "quote": "produced an average mean sum of distances (MSD) of 0.93, s.d. 0.46 mm"
+  },
+  {
+   "pid": "arxiv-1911.03972",
+   "role": "prior",
+   "loc": "Tables 2-4",
+   "quote": "Params 31.1m 0.92m 0.79m 5.93m 134.2m"
+  },
+  {
+   "pid": "arxiv-1906.04232",
+   "role": "prior",
+   "loc": "Sec. 4.2-4.4",
+   "quote": "Frame-rate using GPU 72 32 42 30"
+  },
+  {
+   "pid": "arxiv-1907.10210",
+   "role": "prior",
+   "loc": "Secs. 3-5",
+   "quote": "D UNet-Dice 3.25 (1.96)"
+  },
+  {
+   "pid": "arxiv-2003.08808",
+   "role": "prior",
+   "loc": "Sec. 3, Table 1",
+   "quote": "FrameRate (f/s) 67 54 46 38 45"
+  }
+ ],
+ "population_ultraunet-real-time-ultrasound-tongue-segmentation-for-diverse-linguistic-and-imaging-conditions": [
+  {
+   "pid": "isca-xu14b_interspeech",
+   "first_public": "2014-09",
+   "chronology": "prior",
+   "design": "speckle tracking"
+  },
+  {
+   "pid": "isca-csapo15b_interspeech",
+   "first_public": "2015-09",
+   "chronology": "prior",
+   "design": "tracker evaluation (snake, MRF, DBN)"
+  },
+  {
+   "pid": "isca-fabre15_interspeech",
+   "first_public": "2015-09",
+   "chronology": "prior",
+   "design": "EigenTongue plus neural network"
+  },
+  {
+   "pid": "isca-laporte15_interspeech",
+   "first_public": "2015-09",
+   "chronology": "prior",
+   "design": "active shape model with particle filter"
+  },
+  {
+   "pid": "arxiv-1605.05967",
+   "first_public": "2016-03",
+   "chronology": "prior",
+   "design": "active contour (snake)"
+  },
+  {
+   "pid": "arxiv-1906.04232",
+   "first_public": "2019-06",
+   "chronology": "prior",
+   "design": "CNN encoder-decoder mask"
+  },
+  {
+   "pid": "arxiv-1906.04301",
+   "first_public": "2019-06",
+   "chronology": "prior",
+   "design": "CNN encoder-decoder mask"
+  },
+  {
+   "pid": "arxiv-1907.10210",
+   "first_public": "2019-07",
+   "chronology": "prior",
+   "design": "CNN encoder-decoder mask"
+  },
+  {
+   "pid": "arxiv-1911.03972",
+   "first_public": "2019-11",
+   "chronology": "prior",
+   "design": "CNN encoder-decoder mask"
+  },
+  {
+   "pid": "arxiv-2003.08808",
+   "first_public": "2020-03",
+   "chronology": "prior",
+   "design": "CNN keypoints"
+  },
+  {
+   "pid": "doi-10.3390-s22031133",
+   "first_public": "2022-01",
+   "chronology": "prior",
+   "design": "CNN keypoints"
+  },
+  {
+   "pid": "qmu-balchtomes-2024-ema-coreg",
+   "first_public": "2024",
+   "chronology": "prior",
+   "design": "CNN keypoints"
+  },
+  {
+   "pid": "arxiv-2608.17983",
+   "first_public": "2026-08",
+   "chronology": "later",
+   "design": "CNN encoder-decoder mask with source-free adaptation"
+  },
+  {
+   "pid": "isca-beeson23-articssr",
+   "decision": "exclude",
+   "reason": "decoder that consumes estimated articulator positions"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2023-1966",
+   "decision": "exclude",
+   "reason": "decoder that consumes estimated articulator positions"
+  },
+  {
+   "pid": "isca-ibrahimov26-tongueroi",
+   "decision": "exclude",
+   "reason": "ultrasound-to-speech decoder; tongue region used for input ablation"
+  },
+  {
+   "pid": "isca-su18c_tonguesnake",
+   "decision": "exclude",
+   "reason": "MRI tongue segmentation, not ultrasound"
+  },
+  {
+   "pid": "isca-richmond12_interspeech",
+   "decision": "exclude",
+   "reason": "vocal-tract display model trained on MRI and EMA"
+  },
+  {
+   "pid": "arxiv-2008.02470",
+   "decision": "exclude",
+   "reason": "transducer misalignment measurement, no tongue extraction"
+  },
+  {
+   "pid": "isca-csapo20d-usmisalign",
+   "decision": "exclude",
+   "reason": "transducer misalignment measurement, no tongue extraction"
+  },
+  {
+   "pid": "pmc-13267241-markerless3d",
+   "decision": "exclude",
+   "reason": "camera-based face tracking, not ultrasound"
+  },
+  {
+   "pid": "pmc-9696288-utiaam",
+   "decision": "exclude",
+   "reason": "ultrasound-to-speech input representation"
+  },
+  {
+   "pid": "doi-10.3390-s22228601",
+   "decision": "exclude",
+   "reason": "ultrasound-to-speech input representation"
+  },
+  {
+   "pid": "arxiv-2101.11245",
+   "decision": "exclude",
+   "reason": "age estimation from ultrasound images"
+  },
+  {
+   "pid": "arxiv-1907.01413",
+   "decision": "exclude",
+   "reason": "phonetic classification decoder"
+  },
+  {
+   "pid": "arxiv-2402.17482",
+   "decision": "exclude",
+   "reason": "phonetic classification decoder"
+  },
+  {
+   "pid": "isca-eshky18-ultrasuite",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "pmc-9689563-utitrack",
+   "decision": "exclude",
+   "reason": "review"
+  }
+ ],
+ "inclusion_rule_ultraunet-real-time-ultrasound-tongue-segmentation-for-diverse-linguistic-and-imaging-conditions": "As the topic rule; versions merged by title; chronology against the target first public date 2025-09 (window 2025-03 to 2026-03).",
+ "known_item_recall_ultraunet-real-time-ultrasound-tongue-segmentation-for-diverse-linguistic-and-imaging-conditions": {
+  "seeds": [
+   "arxiv-1907.10210",
+   "arxiv-1906.04232",
+   "arxiv-1911.03972",
+   "arxiv-2003.08808"
+  ],
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": []
+ },
+ "base_with_reference_list_ultraunet-real-time-ultrasound-tongue-segmentation-for-diverse-linguistic-and-imaging-conditions": {
+  "n": 19,
+  "cnn": 8,
+  "measured_rate": 8,
+  "rate_27fps_or_more_gpu": 5,
+  "added": [
+   "DAFT-Net 2024 (CNN, 29 fps on 96x96, per target Sec. 2.2)",
+   "Karimi et al. 2019",
+   "Laporte and Menard 2018",
+   "Xu et al. 2016 robust contour tracking (about 5 Hz, per target Sec. 2.1)",
+   "Xu et al. 2016 comparative study",
+   "Li et al. 2005",
+   "Akgul et al. 1998"
+  ],
+  "note": "Designs of the 7 added trackers as the target describes them; M11 and M12 counts stay on the 12 in-collection studies."
+ }
 }

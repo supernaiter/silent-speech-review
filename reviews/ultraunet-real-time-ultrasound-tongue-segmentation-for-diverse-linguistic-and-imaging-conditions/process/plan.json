@@ -1,0 +1,50 @@
+{
+ "target": "arxiv-2509.23225",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M11",
+  "M12",
+  "M13"
+ ],
+ "inherited": {
+  "M01": "overt speech tasks recorded with ultrasound (UltraSuite and in-house corpora)",
+  "M02": "pixel-wise manual masks",
+  "M03": "supervised training per source corpus with augmentation and histogram matching",
+  "M04": "overt speech of adults and children",
+  "M05": "midsagittal B-mode ultrasound, eight corpora",
+  "M08": "segmentation mask skeletonized to a contour",
+  "M07": "none",
+  "M09": "none",
+  "M10": "none"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "ultrasound-tongue-contour-extraction",
+   "inclusion_rule": "published topic rule; population re-dated to the target first public date 2025-09; design labels in slug-suffixed keys",
+   "pattern": "published topic pattern",
+   "design_field": "tracker family (classical, CNN mask, CNN keypoints)",
+   "metric": "MSD to manual contours; Dice"
+  },
+  {
+   "slot": "M11",
+   "topic": "ultrasound-tongue-tracker-reference-agreement",
+   "inclusion_rule": "same population, classified by the reference the extracted surface is scored against",
+   "metric": "inter-rater MSD"
+  },
+  {
+   "slot": "M12",
+   "topic": "ultrasound-tongue-tracker-cross-corpus-test",
+   "inclusion_rule": "same population, classified by whether test data come from a corpus or device not used in training",
+   "metric": "cross-corpus MSD / Dice"
+  },
+  {
+   "slot": "M13",
+   "topic": "ultrasound-tongue-tracker-runtime",
+   "inclusion_rule": "same population, classified by whether an analysis rate is measured",
+   "metric": "frames per second"
+  }
+ ]
+}

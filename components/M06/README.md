@@ -5399,7 +5399,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`ultrasound-tongue-contour-extraction.csv`](ultrasound-tongue-contour-extraction.csv) (7345 slot-filled, 48 pattern match, usual design in 1, 3 read in full)
 - Inclusion rule: Include methods or tool evaluations that extract or track the tongue surface (contour, segmentation mask, keypoints or speckle-tracked surface points) from ultrasound tongue images, any year. Boundary: exclude phonetic studies that only use traced contours as measurements, decoders that consume contours or images, reviews and datasets, and contour prediction from non-ultrasound inputs (pellets, EMA, formants); count versions once by title.
-- Used in: [Contour-based 3D tongue motion visualization using ultrasound image sequences](../../reviews/contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/)
+- Used in: [Contour-based 3D tongue motion visualization using ultrasound image sequences](../../reviews/contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/), [UltraUNet: Real-Time Ultrasound Tongue Segmentation for Diverse Linguistic and Imaging Conditions](../../reviews/ultraunet-real-time-ultrasound-tongue-segmentation-for-diverse-linguistic-and-imaging-conditions/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

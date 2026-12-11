@@ -462,6 +462,30 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Decoders that transcribe or recognise speech from lip, face or articulator video (alone or with audio) and claim online, streaming, simultaneous or real-time operation, classified by whether the full text reports a measured latency, algorithmic delay or real-time factor and an online-scored error rate. Boundary: human-perception studies, speech enhancement or separation, talking-head synthesis and phonetic analyses are excluded on reading of the ledger text; reference-list mentions do not count; versions count once; Cai et al. 2011 (isca-cai11-lightssi) and a 2017 real-time lip vowel recogniser (doi-10.1109-access.2017.2649838) are added from the whole-wiki recall check.
 - Used in: [Deep Lip Reading: a comparison of models and an online application](../../reviews/deep-lip-reading-a-comparison-of-models-and-an-online-application/)
 
+## ultrasound-tongue-tracker-runtime
+
+- Table: [`ultrasound-tongue-tracker-runtime.csv`](ultrasound-tongue-tracker-runtime.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Include methods or tool evaluations that extract or track the tongue surface (contour, segmentation mask, keypoints or speckle-tracked surface points) from ultrasound tongue images, any year, classified by whether an analysis rate is measured. Boundary: exclude phonetic studies that only use traced contours as measurements, decoders that consume contours or images, reviews and datasets, MRI or camera segmentation, and contour prediction from non-ultrasound inputs; count versions once by title.
+- Used in: [UltraUNet: Real-Time Ultrasound Tongue Segmentation for Diverse Linguistic and Imaging Conditions](../../reviews/ultraunet-real-time-ultrasound-tongue-segmentation-for-diverse-linguistic-and-imaging-conditions/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Contour-based 3D tongue motion visualization using ultrasound image sequences |  |  |
+| BowNet: Dilated Convolution Neural Network for Ultrasound Tongue Contour Extraction |  |  |
+| Transfer Learning for Ultrasound Tongue Contour Extraction with Different Domains |  |  |
+| A CNN-based tool for automatic tongue contour tracking in ultrasound images |  |  |
+| IrisNet: Deep Learning for Automatic and Real-time Tongue Contour Tracking in Ultrasound Video Data using Peripheral Vision |  |  |
+| Deep Learning for Automatic Tracking of Tongue Surface in Real-time Ultrasound Videos, Landmarks instead of Contours |  |  |
+| UltraUNet: Real-Time Ultrasound Tongue Segmentation for Diverse Linguistic and Imaging Conditions | 2025 |  |
+| DUALCO-TRAIN: CROSS-DATASET ULTRASOUND TONGUE SEGMENTATION UNDER EXTREME DATA SCARCITY | 2026 |  |
+| Tongue Tracking in Ultrasound Images using EigenTongue Decomposition and Artificial Neural Networks |  |  |
+| Beyond the Edge: Markerless Pose Estimation of Speech Articulators from Ultrasound and Camera Images Using DeepLabCut | 2022 |  |
+| Error analysis of extracted tongue contours from 2D ultrasound images | 2015 |  |
+| Tongue Tracking in Ultrasound Images using EigenTongue Decomposition and Artificial Neural Networks |  |  |
+| Robust tongue tracking in ultrasound images: a multi-hypothesis approach | 2015 |  |
+| 3d tongue motion visualization based on ultrasound image sequences | 2014 |  |
+| Improving ultrasound pose estimation accuracy by training on co-registered EMA data | 2024 |  |
+
 ## use-time-adaptation-cost
 
 - Table: [`use-time-adaptation-cost.csv`](use-time-adaptation-cost.csv) (6075 slot-filled, 64 pattern match, usual design in 22, 2 read in full)
