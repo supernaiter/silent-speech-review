@@ -1922,6 +1922,56 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Any decoder in the whole collection (7,274 unique studies) whose phoneme- or viseme-to-text (or -to-word) model is trained on synthetically corrupted unit strings (random insertion, deletion, substitution, swapping, masking) or on recognizer outputs. Boundary: image or audio augmentation, label noise in the recognizer's own targets, and perception studies of phoneme errors are excluded.
 - Used in: [Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconstruction](../../reviews/phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction/)
 
+## pooled-neural-decoder-subject-parameters
+
+- Table: [`pooled-neural-decoder-subject-parameters.csv`](pooled-neural-decoder-subject-parameters.csv) (1526 slot-filled, 21 pattern match, usual design in 5, 6 read in full)
+- Inclusion rule: Speech or language decoders from neural recordings (EEG, MEG, fMRI, ECoG, sEEG, intracortical) that train one model on data pooled across participants and give each participant its own parameters (subject layer or matrix, subject embedding, subject-specific read-in, readout or adapter). Each study gets one design label at its method passage: full-rank per-subject matrix; subject embedding; shared weight plus low-rank per-subject correction; per-subject head. Boundary: per-participant models, whole-model fine-tuning without subject parameters, pooled models without subject parameters, non-language tasks (images, attention tracking) and reviews are excluded; versions of one study count once. prior = first public before 2025-04; [concurrent] 2025-04 to 2026-04 (target first public 2025-10, arXiv v1); [later] after 2026-04.
+- Used in: [Mitigating Subject Dependency in EEG Decoding with Subject-Specific Low-Rank Adapters](../../reviews/mitigating-subject-dependency-in-eeg-decoding-with-subject-specific-low-rank-adapters/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding speech perception from non-invasive brain recordings | 2023 |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG |  |  |
+| Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding |  |  |
+| Brain-to-Text Decoding: A Non-invasive Approach via Typing |  |  |
+| Pretraining Large Brain Language Model for Active BCI: Silent Speech |  |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| Optimizing fMRI Data Acquisition for Decoding Natural Speech with Limited Participants | 2025 |  |
+| Towards Unified Neural Decoding with Brain Functional Network Modeling |  |  |
+| A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations | 2025 |  |
+| Mitigating Subject Dependency in EEG Decoding with Subject-Specific Low-Rank Adapters | 2025 |  |
+| Decoding non-invasive brain activity with novel deep-learning approaches |  |  |
+| A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals | 2025 |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| What Are We Actually Decoding? Source Attribution for Non-Invasive Brain-to-Language Retrieval | 2026 |  |
+| What Are We Actually Decoding? Source Attribution for Non-Invasive Brain-to-Language Retrieval | 2026 |  |
+| Cross-Subject Semantic Decoding with Shared-Space Alignment for Generalized Neural Representation Learning | 2026 |  |
+| Cross-Subject Semantic Decoding with Shared-Space Alignment for Generalized Neural Representation Learning | 2026 |  |
+| Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception | 2026 |  |
+| Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception | 2026 |  |
+| Interpretable MEG Decoding of Perceived Speech: Cortical Sources and the Stimulus Features That Drive Retrieval | 2026 |  |
+| Cross-Subject Generalization in Decoding Perceived Speech from Non-Invasive Brain Recordings | 2026 |  |
+| Subject-Invariant Cross-Modal Decoding of Perceived Speech from Brain Recordings | 2026 |  |
+| The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding |  |  |
+| Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding | 2026 |  |
+| HDND: Hierarchical Dynamic Neural Decoding for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings | 2026 |  |
+| HDND for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings | 2026 |  |
+| Subject-Invariant Cross-Modal Decoding of Perceived Speech from Brain Recordings | 2026 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Noninvasive decoding of typed sentences from human brain activity | 2026 |  |
+| Large-scale training data enhances silent speech decoding with around-ear EEG |  |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces | 2026 |  |
+| Cross-subject decoding of human neural data for speech Brain Computer Interfaces | 2026 |  |
+| HFFN-ID: A Hierarchical Feature Fusion Network with Bi-Phase Subject ID Modulation for EEG Mel-Spectrogram Reconstruction | 2026 |  |
+| Subject-Invariant Dynamic Graph Modeling for Cross-Subject EEG Imagined Speech Decoding | 2026 |  |
+| A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations | 2025 |  |
+| A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations | 2025 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Noninvasive decoding of typed sentences from human brain activity | 2026 |  |
+| Noninvasive decoding of typed sentences from human brain activity | 2026 |  |
+
 ## self-supervised-pretraining
 
 - Table: [`self-supervised-pretraining.csv`](self-supervised-pretraining.csv) (1526 slot-filled, 123 pattern match, usual design in 31, 3 read in full)
