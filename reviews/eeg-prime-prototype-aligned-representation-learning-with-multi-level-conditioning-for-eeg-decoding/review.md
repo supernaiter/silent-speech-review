@@ -1,0 +1,85 @@
+# EEG-PRIME: Prototype-Aligned Representation Learning with Multi-Level Conditioning for EEG Decoding
+
+Zhang S, Jiang M, Zhang W, Chen J, Guo Z, Li Y, Ding Y, Guan C. arXiv, 2026. [arXiv:2608.13072](https://arxiv.org/abs/2608.13072)
+
+## Verdict
+
+On its one speech task, five-class covert speech (BCIC-Speech, test trials 301–350), EEG-PRIME [[1]](#ref-1) reaches 0.4769 balanced accuracy, below the 0.5453 that the same group's LEAF [[2]](#ref-2) reported earlier on the identical split, still the best there today. Its own Table II(d) ranks it third, behind TSception (0.5314) and LaBraM (0.4819). The decoder change (M06), layer-wise modulation of an instruction-conditioned Q-Former scored against text embeddings of class names, is standard: LEAF had the conditioned Q-Former and text prototypes first [[2]](#ref-2), and EEG-PRIME does not cite it. The training change (M03), a frozen encoder tuned across 16 datasets with a dataset embedding and a subject adversary, is standard, and Table IV never removes the adversary. For covert speech the abstract's "consistent improvements" over state-of-the-art baselines do not hold.
+
+## Against the field, component by component
+
+### M06 Processing and decoding: instruction-conditioned Q-Former with text-label prototypes
+
+**Usual approach:** Of 9 earlier speech or language decoders built on a pretrained neural checkpoint (Appendix), 7 put a per-task head on it [[3]](#ref-3), [[4]](#ref-4), one feeds neural tokens to a pretrained language model, and one, LEAF [[2]](#ref-2), matches an instruction-conditioned Q-Former output to text embeddings of class names. EEG-PRIME keeps LEAF's design, adds a learned dataset embedding and applies the conditioning as scale and shift pairs after every Q-Former sublayer (Sec. III-C1).
+
+**State of the art:** LEAF (2025) holds the best covert-speech result for this design, 0.5453 balanced accuracy and 0.4317 kappa on the same split, three seeds [[2]](#ref-2); EEG-PRIME, at 0.4769 and 0.3461, is 6.84 points lower (12.5% relative)<!--calc-->.
+
+The papers share seven authors<!--calc-->, template, baselines and split, yet the 47-entry reference list names NeuroLM, not LEAF, as precedent (Sec. II). The modulation is tested only as an average over 16 tasks under direct inference without fine-tuning (Sec. VI-C; Fig. 9(h)), so its effect on fine-tuned covert speech is unknown. Verdict: standard; the design has one earlier instance, and on speech the newer version scores lower.
+
+### M03 Training: frozen encoder, multi-dataset instruction tuning, subject adversary
+
+**Usual approach:** 8 of the 9 earlier checkpoint-based speech decoders (Appendix) fine-tune on one target dataset; LEAF [[2]](#ref-2) instruction-tunes across datasets first, end to end. EEG-PRIME freezes the encoder while tuning 20.79 M parameters, including a dataset embedding and a gradient-reversal subject adversary (Sec. IV-C(a)); its nine pretraining corpora include two imagined- or inner-speech EEG sets, Chisco and ThinkOutLoud (Sec. IV-A).
+
+**State of the art:** On this split, multi-dataset instruction tuning peaks at LEAF's 0.5453 (2025) [[2]](#ref-2); the frozen-encoder route ends 0.0684 lower<!--calc-->.
+
+Ablations remove only the task instruction or the dataset embedding (fine-tuned average 0.6465 to 0.6142 and 0.6165; Table IV), so the subject-invariance claim (Abstract) rests on design alone. Speech EEG in pretraining did not lift covert speech above end-to-end LaBraM (0.4769 against 0.4819; Table II(d)). Verdict: standard.
+
+### M12 Evaluation: the covert-speech split and the pooled significance test
+
+**Usual approach:** Track 3 studies (18 name the data; Appendix) test on held-out trials of the same participants, either the competition's released test trials [[5]](#ref-5) or per-participant splits. EEG-PRIME pools participants and tests trials 301–350 after training on 1–250 (Table I), LEAF's split, whose trials 251–300 are validation [[2]](#ref-2); EEG-PRIME leaves those 50 trials unexplained.
+
+**State of the art:** On this split, LEAF's 0.5453 (2025) [[2]](#ref-2); under the competition protocol, 82.6% accuracy on the released test trials [[5]](#ref-5), which the paper does not report.
+
+This undoes the abstract's "consistent improvements" across sixteen datasets that include covert speech: on BCIC-Speech EEG-PRIME is 5.45 points below its own TSception row<!--calc-->, and Table III, treating datasets as independent observations, folds that loss into a 15-to-1 count. Five classes put chance at 0.20 balanced accuracy<!--calc-->, unstated in the paper. Verdict: standard.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Benchmarks; pretraining incl. two speech-EEG sets | Recorded protocol | – | standard |
+| M02 Training-only supervision | Label-name embeddings, subject IDs | Task labels | – | standard |
+| M03 Training and adaptation | Frozen encoder, 16-dataset tuning, subject adversary | Single-dataset fine-tuning (8) | [[2]](#ref-2) (2025): 0.5453 BAcc | standard |
+| M04 Use-time action | Offline covert-speech trials | Overt or silent production | – | standard |
+| M05 Sensors | Scalp EEG, 65-channel template | Scalp EEG | – | standard |
+| M06 Processing and decoding | Modulated Q-Former, text-label prototypes | Per-task head (7) | [[2]](#ref-2) (2025): 0.5453 BAcc | standard |
+| M07 Lexicon and LM | Frozen label-name embeddings | None | – | standard |
+| M08 Output | Class labels | Class labels | – | standard |
+| M09 Confirmation | Offline | None | – | not applicable |
+| M10 Correction | Offline | None | – | not applicable |
+| M11 Reference construction | Corpus labels and splits | Corpus labels | – | standard |
+| M12 Evaluation | Pooled cross-trial split, 3 seeds | Held-out trials, same participants | [[2]](#ref-2) (2025): 0.5453 BAcc | standard |
+| M13 Device and cost | 20.79 M trainable parameters | Not reported | – | standard |
+
+## Where the claims outrun the evidence
+
+- §V-A(c) concedes third place on BCIC-Speech, then concludes "strong robustness" for that task group.
+- Every BCIC-Speech baseline mean in Table II(d) equals LEAF's [[2]](#ref-2) (TSception 0.5314, LaBraM 0.4819) with different spreads (±0.0139 against ±0.0024; ±0.0062 against ±0.0024), as does EEGNet on OpenBMI-MI (0.8170, ±0.0216 against ±0.0032). Retrained baselines (§IV-B) rarely reproduce three-seed means to four decimals.
+- §I presents instruction conditioning and text prototypes as new, with no comparison to LEAF [[2]](#ref-2).
+
+## What the field needs next
+
+- M06: LEAF and EEG-PRIME on the same seeds and BCIC-Speech split, with and without layer-wise modulation and the dataset embedding, covert speech reported separately.
+- M03: the subject adversary ablated on held-out participants for covert speech, where invariance matters.
+- M12: BCIC-Speech scored on the competition's released test trials, beside the 82.6% winner [[5]](#ref-5).
+
+## Questions for the authors
+
+- Were the Table II baselines retrained for this paper or carried over from LEAF, and why do their spreads differ?
+- Which BCIC-Speech trials serve as validation, and are trials 301–350 the competition's validation release?
+- Why is LEAF neither cited nor compared?
+
+## Appendix: literature search
+
+- M06, language-conditioned-neural-foundation-decoder (new topic). Inclusion rule: speech or language decoders from EEG, MEG or intracranial recordings that start from a checkpoint pretrained on large neural corpora, classified by how the output is produced (per-task head; pretrained language model generating text; instruction-conditioned query transformer matching text embeddings of class names); audio or video foundation models, reviews, surveys, data platforms and decoders trained from scratch excluded; versions once; first public from 2026-02 on counts as concurrent or later. Counts: 7,345 unique studies slot-filled for M06; 62 unique studies keyword matches (foundation-model terms plus instruction tuning, Q-Former and language-aligned terms). Every candidate received an include or exclude decision. Prior unique decoders with a design label: 9 (one further prior has no source text and is unclassified); 11 concurrent or later unique studies are not counted. Per-task head 7, pretrained language model 1, instruction-conditioned query transformer with text-label prototypes 1 [[2]](#ref-2) (confirmed). Main-text keyword matches: instruction conditioning 10, text-label prototype 2. Read in full: [[2]](#ref-2), [[3]](#ref-3). Known-item recall 1.0.
+- M03, neural-foundation-model-speech-transfer (topic table, appended). Inclusion rule: as in the topic table (speech or language decoders from EEG, MEG or intracranial recordings that fine-tune a neural foundation model). Counts: 1,526 unique studies slot-filled for M03; 40 unique studies keyword matches; the table's usual design, a general neural checkpoint fine-tuned for the speech task, 28. For this review, the same 9 prior unique decoders are labelled: single-dataset fine-tuning 8, multi-dataset instruction tuning before per-dataset fine-tuning 1 [[2]](#ref-2) (confirmed). Known-item recall 1.0.
+- M12, bci2020-imagined-speech-benchmark (topic table, appended). Inclusion rule: as in the topic table (classification results on the 2020 International BCI Competition Track 3 imagined-speech data, classified by the test data scored), with the names BCIC-Speech and BCIC2020-3 added. Counts: 6,960 unique studies slot-filled for M12; 16 unique studies keyword matches with the table's terms, 18 with the added names. The pooled cross-trial split with test trials 301–350 occurs in [[2]](#ref-2) and the target. Read in full: [[2]](#ref-2), [[5]](#ref-5). Known-item recall in this run 0.5 with the table's terms (missed: LEAF and the target); 0.33 in the table's first run.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Zhang, S., Jiang, M., Zhang, W., Chen, J., Guo, Z., Li, Y., et al. “EEG-PRIME: Prototype-Aligned Representation Learning with Multi-Level Conditioning for EEG Decoding.” *arXiv preprint*, 2026. doi:[10.48550/arXiv.2608.13072](https://doi.org/10.48550/arXiv.2608.13072). arXiv:[2608.13072](https://arxiv.org/abs/2608.13072). Target. Read as arXiv v1. [wiki: arxiv-2608.13072](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2608.13072/article.md)
+2. <a id="ref-2"></a>Jiang, M., Zhang, S., Yang, Z., Wu, M., Jiang, W., Guo, Z., et al. “LEAF: Language-EEG Aligned Foundation Model for Brain-Computer Interfaces.” *arXiv preprint*, 2025. doi:[10.48550/arXiv.2509.24302](https://doi.org/10.48550/arXiv.2509.24302). arXiv:[2509.24302](https://arxiv.org/abs/2509.24302). Prior, same group; instruction-conditioned Q-Former with textual prototypes; BCIC-Speech result on the same split (values from v2, 2026-03). State of the art for M03, M06 and M12. [wiki: arxiv-2509.24302](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2509.24302/article.md)
+3. <a id="ref-3"></a>Wang, S., Deng, Y., Bao, Z., Zhan, X., Duan, Y. “NeuroTTT: Bridging Pretrain-Downstream Task Misalignment in EEG Foundation Models via Test-Time Training.” *arXiv preprint*, 2025. doi:[10.48550/arXiv.2509.26301](https://doi.org/10.48550/arXiv.2509.26301). arXiv:[2509.26301](https://arxiv.org/abs/2509.26301). Prior; per-task head on an EEG foundation model, BCIC2020-III. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/neurottt-bridging-pretraining-downstream-task-misalignment-in-eeg-foundation-models-via-test-tim) [wiki: arxiv-2509-26301-neurottt](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2509-26301-neurottt/article.md) [wiki: arxiv-2509.26301](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2509.26301/article.md)
+4. <a id="ref-4"></a>Zhou, J., Cao, Z., Duan, Y., Barkley, C., Leong, D., Jiang, X., et al. “Pretraining Large Brain Language Model for Active BCI: Silent Speech.” *Proceedings of the 33rd ACM International Conference on Multimedia*, 2025, 5883-5892. doi:[10.1145/3746027.3754810](https://doi.org/10.1145/3746027.3754810). arXiv:[2504.21214](https://arxiv.org/abs/2504.21214). Prior; per-task head on a pretrained EEG model for silent-speech words. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/pretraining-large-brain-language-model-for-active-bci-silent-speech) [wiki: arxiv-2504.21214](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2504.21214/article.md)
+5. <a id="ref-5"></a>Jeong, J., Cho, J., Lee, Y., Lee, S., Shin, G., Kweon, Y., et al. “2020 International brain-computer interface competition: A review.” *Frontiers in Human Neuroscience*, 2022, 16, 898300. doi:[10.3389/fnhum.2022.898300](https://doi.org/10.3389/fnhum.2022.898300). Prior; best Track 3 accuracy on the released test trials (M12). [wiki: pmc-9354666-bcicomp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-9354666-bcicomp/article.md) [wiki: pmc-9354666-bci2020](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-9354666-bci2020/article.md) [wiki: doi-10.3389-fnhum.2022.898300](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3389-fnhum.2022.898300/article.md)
