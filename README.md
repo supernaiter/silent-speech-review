@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **618 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **619 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (48) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (262) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (228) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (20) · [Other sensors](#other-sensors) (16)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (48) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (263) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (228) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (20) · [Other sensors](#other-sensors) (16)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 596; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 597; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms](reviews/a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio/) (2026). 3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.
@@ -313,6 +313,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2025 | [Speech decoding from EEG signals](reviews/speech-decoding-from-eeg-signals/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Speech Envelope Reconstruction From Stereo EEG in a Speech Production Task](reviews/speech-envelope-reconstruction-from-stereo-eeg-in-a-speech-production-task/) | Speech envelope reconstruction from intracranial signals during overt sentence repetition | 50 Harvard sentences | Speaker-dependent (8 epilepsy patients, per-participant models) | Single session, trial-wise 10-fold cross-validation | Overt speech, offline | Median Pearson r 0.15 to 0.49 per participant |
 | 2025 | [Speech mode classification from electrocorticography: transfer between electrodes and participants](reviews/speech-mode-classification-from-electrocorticography-transfer-between-electrodes-and-participants/) |  |  | Not stated | Not stated | Not stated |  |
+| 2025 | [Speech prediction of a listener via EEG-based classification through subject-independent phase dissimilarity model](reviews/speech-prediction-of-a-listener-via-eeg-based-classification-through-subject-independent-phase-dissi/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG](reviews/ssm2mel-state-space-model-to-reconstruct-mel-spectrogram-from-the-eeg/) | Mel-spectrogram reconstruction of heard speech | Continuous Flemish stories | Seen subjects (subject IDs as input) | Not stated | Offline | Pearson r 0.069 (own split); re-implemented 0.066 held-out stories, 0.041 held-out subjects |
 | 2025 | [STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition](reviews/stcca-spatial-temporal-coupled-cross-attention-through-hierarchical-network-for-eeg-based-speech-recognition/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Stochasticity as a solution for overfitting—A new model and comparative study on non-invasive EEG prospects](reviews/stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr/) |  |  | Not stated | Not stated | Not stated |  |

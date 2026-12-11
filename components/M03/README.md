@@ -1512,6 +1512,44 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG) | 2026 |  |
 | MDRG: Graph-Riemannian Multi-View Fusion for EEG Imagined Speech Decoding (companion: Int. J. Intelligent Engineering and Systems 2026) | 2026 |  |
 
+## eeg-meg-heard-speech-identification-listener-transfer
+
+- Table: [`eeg-meg-heard-speech-identification-listener-transfer.csv`](eeg-meg-heard-speech-identification-listener-transfer.csv) (1526 slot-filled, 104 pattern match, usual design in 9, 7 read in full)
+- Inclusion rule: Decoders that identify which heard speech stimulus (word, syllable, sentence, passage or story segment) a listener heard, by choosing among two or more candidate stimuli, from scalp EEG or MEG; match-mismatch of a heard speech segment counts. Design compared: whether the test listener contributes training data (own listener; other listeners only, test listener held out; pooled across listeners with the test listener seen). Boundary: attended-talker decoding, envelope or spectrogram reconstruction scored only by correlation, text generation, imagined, read, typed or produced speech, non-speech sounds, encoding or ERP analyses without a decoder, datasets, and reviews are excluded. Versions of one study count once.
+- Used in: [Speech prediction of a listener via EEG-based classification through subject-independent phase dissimilarity model](../../reviews/speech-prediction-of-a-listener-via-eeg-based-classification-through-subject-independent-phase-dissi/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding speech perception from non-invasive brain recordings | 2023 |  |
+| LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale | 2025 |  |
+| The 2025 PNPL Competition: Speech Detection and Phoneme Classification in the LibriBrain Dataset | 2025 |  |
+| What Are We Actually Decoding? Source Attribution for Non-Invasive Brain-to-Language Retrieval | 2026 |  |
+| Interpretable MEG Decoding of Perceived Speech: Cortical Sources and the Stimulus Features That Drive Retrieval | 2026 |  |
+| Cross-Subject Generalization in Decoding Perceived Speech from Non-Invasive Brain Recordings | 2026 |  |
+| LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale | 2026 |  |
+| The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100 | 2026 |  |
+| Subject-Invariant Cross-Modal Decoding of Perceived Speech from Brain Recordings | 2026 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Leakage-Audited Benchmarking Reveals Limited Evidence for Cross-Subject Auditory-Evoked EEG Vowel Perception Decoding | 2026 |  |
+| Discrimination of speech stimuli based on neuronal response phase patterns depends on acoustics but not comprehension | 2010 |  |
+| Extracting Different Levels of Speech Information from EEG Using an LSTM-Based Model | 2021 |  |
+| Relating the Fundamental Frequency of Speech with EEG Using a Dilated Convolutional Network |  |  |
+| Enhancing the EEG Speech Match Mismatch Tasks With Word Boundaries | 2023 |  |
+| Phase patterns of neuronal responses reliably discriminate speech in human auditory cortex | 2007 |  |
+| Auditory cortex tracks both auditory and visual stimulus dynamics using low-frequency neuronal phase modulation | 2010 |  |
+| EEG phase patterns reflect the selectivity of neural firing | 2013 |  |
+| Speech prediction of a listener via EEG-based classification through subject-independent phase dissimilarity model | 2025 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Brain wave recognition of words | 1997 |  |
+| Decoding Speech Perception by Native and Non-Native Speakers Using Single-Trial Electrophysiological Data | 2013 |  |
+| EEG decoding of spoken words in bilingual listeners | 2015 |  |
+| Vowel decoding from single-trial speech-evoked electrophysiological responses | 2017 |  |
+| Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks | 2021 |  |
+| Enhanced Time-Locked Decoding for Spoken Words but Not Environmental Sounds in Natural-Like Auditory Conditions | 2026 |  |
+| Contrastive representation learning with transformers for robust auditory EEG decoding | 2025 |  |
+| Subject-independent classification of Japanese spoken sentences by multiple frequency bands phase pattern of EEG response during speech perception | 2017 |  |
+| EEG-based classification of natural sounds reveals specialized responses to speech and music | 2020 |  |
+
 ## eeg-speech-envelope-decoder-subject-training
 
 - Table: [`eeg-speech-envelope-decoder-subject-training.csv`](eeg-speech-envelope-decoder-subject-training.csv) (1526 slot-filled, 165 pattern match, usual design in 28, 8 read in full)
