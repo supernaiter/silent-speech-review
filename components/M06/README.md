@@ -3206,6 +3206,23 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that synthesize speech acoustics from a non-acoustic signal (neural, EMG, articulography, ultrasound, video) online, in real time, with the audio played back to the user while or right after they speak. Boundary: include formant or vocoder synthesis of vowels, words or sentences, and offline studies only when they simulate causal frame-level inference; exclude offline acausal reconstruction, text decoding read out by TTS, and conversion from acoustic input; count versions once.
 - Used in: [A Wireless Brain-Machine Interface for Real-Time Speech Synthesis](../../reviews/a-wireless-brain-machine-interface-for-real-time-speech-synthesis/), [An instantaneous voice-synthesis neuroprosthesis](../../reviews/an-instantaneous-voice-synthesis-neuroprosthesis/), [Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding](../../reviews/brain2speech-net-intelligible-real-time-brain-to-speech-synthesis-without-text-decoding/), [Online speech synthesis using a chronically implanted brain–computer interface in an individual with ALS](../../reviews/online-speech-synthesis-using-a-chronically-implanted-brain-computer-interface-in-an-individual-with/), [Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces](../../reviews/real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces/), [Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity](../../reviews/real-time-synthesis-of-imagined-speech-processes-from-minimally-invasive-recordings-of-neural-activi/), [Towards Closed-Loop Speech Synthesis From Stereotactic EEG: A Unit Selection Approach](../../reviews/towards-closed-loop-speech-synthesis-from-stereotactic-eeg-a-unit-selection-approach/)
 
+## chronic-ecog-discrete-speech-classifier
+
+- Table: [`chronic-ecog-discrete-speech-classifier.csv`](chronic-ecog-discrete-speech-classifier.csv) (7345 slot-filled, 69 pattern match, usual design in 5, 3 read in full)
+- Inclusion rule: Classifiers of discrete speech units (words, syllables, commands, letters) decoded from chronically implanted ECoG in people with paralysis, first public before 2025-09 (target 2026-03; [concurrent] 2025-09 to 2026-09); versions merged by title. Excluded: intracortical and sEEG decoders, epilepsy-monitoring ECoG, continuous synthesis and speech detection, non-invasive signals, reviews and neuroscience analyses. Classified by classifier family (neural network vs linear or nearest-neighbour). Result compared: 12-class accuracy on the CortiCom 12-syllable overt repetition task on held-out later days.
+- Used in: [Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study](../../reviews/stable-speech-bci-performance-during-slow-progression-of-als-a-longitudinal-ecog-study/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months | 2023 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| Stability of ECoG high gamma signals during speech and implications for a speech BCI system in an individual with ALS: a year-long longitudinal study | 2024 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Stability of ECoG high gamma signals during speech and implications for a speech BCI system in an individual with ALS: a year-long longitudinal study | 2024 |  |
+| A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages | 2024 |  |
+
 ## closed-vocabulary-word-classification
 
 - Table: [`closed-vocabulary-word-classification.csv`](closed-vocabulary-word-classification.csv) (7345 slot-filled, 360 pattern match, usual design in 82, 2 read in full)
