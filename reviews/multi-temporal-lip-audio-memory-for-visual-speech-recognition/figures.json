@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced broadcast word clips (LRW, LRW-1000); no participant action"
+     ],
+     "field": "Recorded speech corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Public benchmarks."
+    },
+    "M02": {
+     "choice": [
+      "Paired audio stored as context-matched features in memories, recalled from video"
+     ],
+     "field": "Distillation from an audio or ASR teacher; of 14 prior",
+     "n": 14,
+     "matched": 5,
+     "verdict": "ahead",
+     "note": "91.7% against 90.4% best prior single model, same LRW data, no word boundaries."
+    },
+    "M03": {
+     "choice": [
+      "End-to-end training per dataset with the Ma et al. 2022 recipe; audio stream with its own word loss"
+     ],
+     "field": "Per-corpus supervised training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Recipe of [@ma2022training]."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; video only at test"
+     ],
+     "field": "Voiced articulation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No audio at test."
+    },
+    "M05": {
+     "choice": [
+      "Lip crops resized to 96x96 (LRW from 136x136, no face alignment)"
+     ],
+     "field": "Mouth crops",
+     "matched": null,
+     "verdict": "standard",
+     "note": "ResNet-18 front end."
+    },
+    "M06": {
+     "choice": [
+      "ResNet-18 + DC-TCN; audio TCN with matched receptive fields; three multi-head memories"
+     ],
+     "field": "Memories at several back-end levels holding fixed front-end audio (MVM)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Gain of context-matched audio not separated from multi-level querying."
+    },
+    "M07": {
+     "choice": [
+      "None (word classification)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Closed word set."
+    },
+    "M08": {
+     "choice": [
+      "Word class (500 / 1,000)"
+     ],
+     "field": "Word class",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark vocabularies."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M11": {
+     "choice": [
+      "Benchmark splits; LRW-1000 clips lengthened by 0.2 s"
+     ],
+     "field": "Benchmark splits",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same extension as MVM."
+    },
+    "M12": {
+     "choice": [
+      "Top-1 on LRW and LRW-1000; no repeated runs"
+     ],
+     "field": "One number per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "0.1-point lead over a four-model ensemble is within run spread."
+    },
+    "M13": {
+     "choice": [
+      "Not addressed; about seven days on eight GPUs per model"
+     ],
+     "field": "Not addressed",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No parameter count or inference cost for the memories."
+    }
+   }
+  }
+ ]
+}
