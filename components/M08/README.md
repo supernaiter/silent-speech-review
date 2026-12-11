@@ -14,6 +14,24 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: VSR/AVSR studies (lip-reading, visual or audio-visual speech recognition pattern in the ledger; 1,049 unique) whose full text names speech-to-text translation output (speech translation, AVST, VST) or BLEU; among prior and [concurrent] hits, classified on reading into systems that output a translation from lip or audio-visual input versus BLEU used as a transcription metric or named in related work. Boundary: speech-to-speech translation and sign-language translation are out; versions count once by key; target excluded.
 - Used in: [Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing](../../reviews/where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p/), [Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation](../../reviews/whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr/)
 
+## bangla-lip-reading-output-space
+
+- Table: [`bangla-lip-reading-output-space.csv`](bangla-lip-reading-output-space.csv) (3268 slot-filled, 5 pattern match, usual design in 7, 2 read in full)
+- Inclusion rule: Bangla or Bengali visual speech decoders (video or lip-image input, any output) first public before 2026-04, from the whole collection plus every work the target cites; classified by output space: a label from a closed list against a generated character or sub-character string. Boundary: dataset deposits with no system, studies without a Bengali result, reviews, audio-only and sign-language systems excluded; versions merged by title. Online theses within the target own search scope (Sec. 2.2) are included.
+- Used in: [The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results](../../reviews/the-first-character-level-visual-speech-recognition-for-bangla-task-protocol-and-results/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures | 2025 |  |
+| LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures | 2024 |  |
+| BenAV: A Bengali audio-visual corpus for visual speech recognition | 2021 |  |
+| Lip reading Bengali words | 2022 |  |
+| Deep learning and ensemble machine learning for Bengali vowel recognition from consonant pronunciation using face and lip images | 2023 |  |
+| Bengali word detection from lip movements using Mask RCNN and generalized linear model | 2024 |  |
+| Lip landmark aided Bengali visual speech recognition leveraging Xception and Multi-GRU architecture | 2025 |  |
+| Transformer-Driven Multimodal Visual Speech Recognition of Bengali Numerals | 2025 |  |
+| Silent voice: harnessing deep learning for lip-reading in Bangla | 2024 |  |
+
 ## biosignal-to-speech-voice-control
 
 - Table: [`biosignal-to-speech-voice-control.csv`](biosignal-to-speech-voice-control.csv) (3268 slot-filled, 93 pattern match, usual design in 48, 4 read in full)
