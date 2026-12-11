@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **638 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **639 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (49) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (270) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (236) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (22) · [Other sensors](#other-sensors) (17)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (49) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (270) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (237) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (22) · [Other sensors](#other-sensors) (17)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 616; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 617; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms](reviews/a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio/) (2026). 3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.
@@ -538,6 +538,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2025 | [Large Language Models are Strong Audio-Visual Speech Recognition Learners](reviews/large-language-models-are-strong-audio-visual-speech-recognition-learners/) | Sentence-level ASR, VSR and AVSR on LRS3 with a frozen LLM decoder | Open vocabulary (English) | Not stated | Not stated | Not stated | LRS3 WER 0.77% AVSR and 0.79% ASR at 1,756 h; 25.3% VSR at 433 h (Table I) |
 | 2025 | [Learning Speaker-Invariant Visual Features for Lipreading](reviews/learning-speaker-invariant-visual-features-for-lipreading/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Lightweight Operations for Visual Speech Recognition](reviews/lightweight-operations-for-visual-speech-recognition/) |  |  | Not stated | Not stated | Not stated |  |
+| 2025 | [LIP DECODER: Converting Lip Movements to Text Using NLP and Deep Learning](reviews/lip-decoder-converting-lip-movements-to-text-using-nlp-and-deep-learning/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Lip Reading Model – Convert Silent Video to Text](reviews/lip-reading-model-convert-silent-video-to-text/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Lip Reading to Distinguish Phrases Using Squeezenet](reviews/lip-reading-to-distinguish-phrases-using-squeezenet/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Lip Reading Using Convolutional Neural Networks](reviews/lip-reading-using-convolutional-neural-networks/) |  |  | Not stated | Not stated | Not stated |  |

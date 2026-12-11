@@ -2,6 +2,22 @@
 
 Topics searched for this component across the whole field, and the confirmed papers. Each table lists every candidate found in the ledgers and full texts, read and marked include or exclude.
 
+## indian-language-lip-reading-corpora
+
+- Table: [`indian-language-lip-reading-corpora.csv`](indian-language-lip-reading-corpora.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Lip-reading decoders (visual or audio-visual input, text or word-class output) whose own experiments use a language of the Indian subcontinent, first public before 2025-03 (target first public 2025-09; [concurrent] 2025-03 to 2026-03); each labelled from its corpus passage by the number of Indian languages and whether corpus size is stated. Excluded: speech synthesis from lip video, perception and neural studies, reviews, studies naming a language only in related work, studies without a lip-reading result. Versions merged by title, and reports of one group's experiment on one corpus counted once; decoders cited by the target and absent from the collection are counted without source text.
+- Used in: [LIP DECODER: Converting Lip Movements to Text Using NLP and Deep Learning](../../reviews/lip-decoder-converting-lip-movements-to-text-using-nlp-and-deep-learning/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Recognition of Isolated Words using Zernike and MFCC features for Audio Visual Speech Recognition |  |  |
+| Harnessing GANs for Zero-shot Learning of New Classes in Visual Speech Recognition |  |  |
+| LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures | 2025 |  |
+| Visual Speech Recognition using VGG16 Convolutional Neural Network | 2021 |  |
+| Visual Speech Recognition for Kannada Language Using VGG16 Convolutional Neural Network | 2023 |  |
+| LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures | 2024 |  |
+| Integration of Audio video Speech Recognition using LSTM and Feed Forward Convolutional Neural Network | 2021 |  |
+
 ## letter-lipreading-corpus
 
 - Table: [`letter-lipreading-corpus.csv`](letter-lipreading-corpus.csv) (3882 slot-filled, 53 pattern match, usual design in 17, 4 read in full)
