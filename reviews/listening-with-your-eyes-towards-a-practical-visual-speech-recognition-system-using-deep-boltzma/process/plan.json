@@ -1,0 +1,42 @@
+{
+ "target": "iccv15-sui_dboltzmann",
+ "pid_aliases": [],
+ "changed": {
+  "M02": {
+   "what": "parallel clean audio (stacked MFCCs) used only in training a multimodal DBM; at test the audio features are inferred from LBP-TOP video features by Gibbs sampling and fed back to form the joint representation",
+   "topics": [
+    {
+     "topic": "audio-as-training-only-cue-for-visual-speech",
+     "inclusion_rule": "Lip-reading, VSR and AVSR recognizers of one filtered decoder population (optical-camera input and a lip-reading, VSR or AVSR task; versions merged by real title; perception, enhancement, synthesis, surveys and non-recognizers removed), plus every decoder the target cites that has a record in the collection, dated against 2015-12; each prior study is labelled by whether parallel audio is used during training to shape the visual representation while the recognizer sees video alone at test. Boundary: audio used only for alignment or frame labels does not count; audio as a second test-time stream does not count; estimation of speech acoustics from visual features outside a recognizer is named separately.",
+     "pattern": "one filtered lip-reading decoder population (pop.json), prior before 2015-06",
+     "metric": "connected-digit word accuracy, visual only, speaker-independent"
+    }
+   ]
+  },
+  "M06": {
+   "what": "multimodal DBM feature (LBP-TOP visual stream, stacked MFCC audio stream, joint layer) fine-tuned as a deterministic network, concatenated with DCT, reduced by LDA, decoded by GMM-HMM",
+   "topics": [
+    {
+     "topic": "deep-bottleneck-visual-features-lipreading",
+     "inclusion_rule": "Same filtered lip-reading decoder population dated against 2015-12; each prior study is labelled by its visual front end: a neural network that learns the visual representation (from pixels or low-level visual features), or hand-crafted and transform features (DCT, PCA, AAM, LBP, geometric) without a neural feature learner. Boundary: a network named only in related work does not count; dynamic Bayesian networks are not neural feature learners; versions count once; works the target cites that are not in the collection (Huang and Kingsbury 2013, Srivastava and Salakhutdinov 2012 and 2014, Sui et al. ICASSP 2015) are named separately.",
+     "pattern": "one filtered lip-reading decoder population (pop.json), prior before 2015-06",
+     "metric": "AusTalk connected-digit word accuracy"
+    }
+   ]
+  }
+ },
+ "incidental": {},
+ "inherited": {
+  "M01": "AusTalk read digit strings (12 four-digit strings per speaker), 125 speakers",
+  "M03": "speaker-independent 3-fold training; DBM pre-trained on pooled AusTalk and AVLetters data",
+  "M04": "voiced read speech, video at test",
+  "M05": "Haar/AdaBoost mouth crop, LBP-TOP over 2x5 subregions plus DCT",
+  "M07": "11 whole-word HMMs, free digit-and-silence grammar",
+  "M08": "digit word strings",
+  "M09": "none",
+  "M10": "none",
+  "M11": "AusTalk prompts",
+  "M12": "word accuracy, mean of three speaker-independent folds",
+  "M13": "offline GPU training"
+ }
+}
