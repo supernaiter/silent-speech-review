@@ -1,0 +1,461 @@
+{
+ "target": {
+  "pid": "arxiv-2510.10069",
+  "pid_aliases": [
+   "arxiv-2510.10069-synclipmae"
+  ],
+  "title": "SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations",
+  "authors": [
+   "Ling, Zeyu",
+   "Gu, Xiaodong",
+   "Tang, Jiangnan",
+   "Zou, Changqing"
+  ],
+  "venue": "arXiv preprint (submitted to ICLR 2026; listed as a rejected submission on OpenReview)",
+  "first_public": "2025-10",
+  "version": "arXiv:2510.10069v2 (6 Jan 2026); v1 11 Oct 2025 compared for the VSR table, splits and claims",
+  "read": {
+   "text": true,
+   "pdf": "Tables 1-15 read in the text; Table 14 values absent from the text layer",
+   "code": null
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "arxiv-2510.10069-synclipmae",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "VSR WER on VFHQ / Hallo3 / HDTF: AV-HuBERT 14.29 / 16.57 / 15.28, Auto-AVSR 8.13 / 6.23 / 5.91, SyncLipMAE 7.37 / 5.99 / 5.78",
+   "value": "7.37 / 5.99 / 5.78",
+   "unit": "% WER",
+   "condition": "authors' test clips of VFHQ, Hallo3, HDTF; visual-only; same values in v1 and v2",
+   "quote": "AV-HuBERT Shi et al. (2022) 14.29 16.57 15.28 Auto-AVSR Ma et al. (2023) 8.13 6.23 5.91 SyncLipMAE 7.37 5.99 5.78",
+   "loc": "v1 Table 5; v2 Table 6"
+  },
+  {
+   "id": "t2",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "gains over Auto-AVSR of 0.76, 0.24 and 0.13 absolute WER points",
+   "value": "0.76 / 0.24 / 0.13",
+   "unit": "WER points",
+   "condition": "VFHQ / Hallo3 / HDTF",
+   "quote": "improving over Auto-AVSR by absolute 0.76, 0.24, and 0.13, respectively, and outperforming AV-HuBERT on each set",
+   "loc": "Sec. 5, Visual Speech Recognition, Results"
+  },
+  {
+   "id": "t3",
+   "paper": "arxiv-2510.10069-synclipmae",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "datasets without an official split: 100 random instances each for validation and test, remainder for training",
+   "value": "100",
+   "unit": "instances per test set",
+   "condition": "v1 wording",
+   "quote": "",
+   "loc": "v1 Sec. 5, Pretraining data",
+   "quote_sha1": "c6919ed862294f331527fcc5f8006e1d8240e8e0"
+  },
+  {
+   "id": "t4",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Hallo3, CelebV-HQ, CelebV-Text, HDTF and RAVDESS: 100 random clips for validation and 100 for test, rest for pretraining; VFHQ and MEAD use released test partitions",
+   "value": "100",
+   "unit": "clips per test set",
+   "condition": "v2 wording",
+   "quote": "For Hallo3, CelebV-HQ, CelebV-Text, HDTF, and RAVDESS, which lack standardized splits in our setting, we randomly sample 100 clips for validation and 100 clips for testing, and use the rest for pretraining.",
+   "loc": "Sec. 5, SyncLipMAE training data"
+  },
+  {
+   "id": "t5",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M02",
+   "text": "VSR training and reference transcripts come from Whisper Turbo run on the original audio; non-English utterances filtered",
+   "quote": "using speech transcripts obtained by running the Whisper Turbo model (Radford et al., 2023) on the original audio",
+   "loc": "Sec. 5, Visual Speech Recognition (VSR)"
+  },
+  {
+   "id": "t6",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "one VSR head trained jointly on the training splits of the three evaluation datasets",
+   "quote": "A single VSR head is trained jointly on the training splits of all three datasets",
+   "loc": "Sec. 5, Visual Speech Recognition (VSR)"
+  },
+  {
+   "id": "t7",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "AV-HuBERT baseline is the public LRS3-fine-tuned checkpoint, not trained on the evaluation datasets",
+   "quote": "For AV-HuBERT, we use the official Large + Self-Training checkpoint pretrained on LRS3 + VoxCeleb2 (En) and finetuned on LRS3-433h.",
+   "loc": "Sec. 5, Visual Speech Recognition, Results (added in v2)"
+  },
+  {
+   "id": "t8",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "Whether the Auto-AVSR baseline was retrained or fine-tuned on the same Whisper-transcribed VFHQ/Hallo3/HDTF training splits, or used as a released checkpoint, is not stated in v1 or v2",
+   "loc": "Sec. 5 VSR; Table 6"
+  },
+  {
+   "id": "t9",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No LRS2, LRS3 or LRW result; no seeds, run spread, confidence interval or word counts of the 100-clip test sets",
+   "loc": "Sec. 5; Appendices A-C"
+  },
+  {
+   "id": "t10",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M03",
+   "text": "No VSR ablation: all pretraining ablations (masking, audio adapter, cross-attention, prompt tokens) are scored on audio-visual synchronisation only; no VSR result for the Sapiens-initialised encoder without SyncLipMAE pretraining",
+   "loc": "Appendix B, Table 8"
+  },
+  {
+   "id": "t11",
+   "paper": "arxiv-2510.10069-synclipmae",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "ablations scored with the synchronisation protocol on Hallo3",
+   "quote": "We evaluate four variants on Hallo3 using the same A/V synchronisation protocol as the main results",
+   "loc": "v1 Appendix A; v2 Appendix B"
+  },
+  {
+   "id": "t12",
+   "paper": "arxiv-2510.10069-synclipmae",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "visual encoder initialised from pretrained Sapiens-0.3B weights",
+   "quote": "The visual encoder follows the Sapiens-0.3B configuration and is initialized from its pretrained weights",
+   "loc": "Sec. 5, Implementation details"
+  },
+  {
+   "id": "t13",
+   "paper": "arxiv-2510.10069-synclipmae",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "pretraining corpus includes CelebV-HQ, CelebV-Text and RAVDESS as well as the three VSR datasets",
+   "quote": "We pretrain SyncLipMAE on a mixture of talking-face corpora: Hallo3 Cui et al. (2025) , CelebV-HQ Zhu et al. (2022) , CelebV-Text Yu et al. (2023) , MEAD Wang et al. (2020) , VFHQ Xie et al. (2022) , HDTF Zhang et al. (2021) and RAVDESS",
+   "loc": "v1 Sec. 5, Pretraining data"
+  },
+  {
+   "id": "t14",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "number",
+   "slot": "M01",
+   "text": "pretraining corpus of 427,956 clips, about 758 hours, from seven datasets",
+   "value": "758",
+   "unit": "hours",
+   "quote": "Our pretraining corpus aggregates 427,956 talking-face clips spanning approximately 758 hours of video from seven public datasets",
+   "loc": "Appendix A, Table 7"
+  },
+  {
+   "id": "t15",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "zero-shot claim for VSR on CelebV-HQ, CelebV-Text and RAVDESS",
+   "quote": "",
+   "loc": "Appendix C, Zero-shot Comparison",
+   "quote_sha1": "2f101bef4d4ffd8769f23379df6aa42394a2b98d"
+  },
+  {
+   "id": "t16",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "zero-shot VSR WER CelebV-HQ / CelebV-Text / RAVDESS: AV-HuBERT 15.17 / 16.73 / 3.09, Auto-AVSR 10.39 / 12.80 / 2.45, SyncLipMAE 10.05 / 12.19 / 2.42",
+   "value": "10.05 / 12.19 / 2.42",
+   "unit": "% WER",
+   "condition": "50 selected clips per set for CelebV-HQ and CelebV-Text",
+   "quote": "AV-HuBERT Shi et al. (2022) 15.17 16.73 3.09 Auto-AVSR Ma et al. (2023) 10.39 12.80 2.45 SyncLipMAE 10.05 12.19 2.42",
+   "loc": "Appendix C, Table 15"
+  },
+  {
+   "id": "t17",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "the zero-shot VSR set is 50 selected clips with normal talking behaviour",
+   "value": "50",
+   "unit": "clips",
+   "quote": "we additionally constructed a zero-shot test set by selecting 50 clips with normal talking behaviour from these datasets",
+   "loc": "Appendix C"
+  },
+  {
+   "id": "t18",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "RAVDESS uses two fixed sentences",
+   "value": "2",
+   "unit": "sentences",
+   "quote": "",
+   "loc": "Appendix C",
+   "quote_sha1": "6227da1b6dbf581ed17cbb20d3a62509e35403da"
+  },
+  {
+   "id": "t19",
+   "paper": "arxiv-2510.10069-synclipmae",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "headline claim of state-of-the-art results across four task families",
+   "quote": "SyncLipMAE achieves state-of-the-art results, underscoring the effectiveness of synchronization-aware, factorized self-supervised pretraining.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "t20",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "authors say their joint audio-visual representation is optimised for facial dynamics and dubbing/synchronisation rather than word recognition",
+   "quote": "but optimise them for speech-driven facial dynamics and dubbing/synchronisation rather than word recognition",
+   "loc": "Sec. 2, Visual speech recognition and audio-visual ASR"
+  },
+  {
+   "id": "t21",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M13",
+   "text": "authors concede the model is much heavier than SyncNet-type backbones",
+   "quote": "",
+   "loc": "Appendix D (1)",
+   "quote_sha1": "488de9c17832bfdf4b947afb797dbbbe78594744"
+  },
+  {
+   "id": "t22",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "authors call the factorisation preliminary and say downstream use centres on the vocal-motion token",
+   "quote": "",
+   "loc": "Appendix D (3)",
+   "quote_sha1": "f0b4bd2bf68cdf92e337a78a99c8de4e4b12ab28"
+  },
+  {
+   "id": "t23",
+   "paper": "arxiv-2510.10069-synclipmae",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M13",
+   "text": "pretraining on 128 GPUs, batch 48 per GPU, 400k steps",
+   "value": "128",
+   "unit": "GPUs",
+   "quote": "",
+   "loc": "Sec. 5, Implementation details",
+   "quote_sha1": "b132a0f5adf6b50b0f34c9e494b4fbf6569f533e"
+  },
+  {
+   "id": "t24",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M00",
+   "text": "the v1 PDF carries the running header 'Published as a conference paper at ICLR 2026'; OpenReview lists the ICLR 2026 submission (forum HgdXXylDjs) as a rejected submission; v2 drops the header",
+   "quote": "Published as a conference paper at ICLR 2026",
+   "loc": "v1 PDF running header; OpenReview forum HgdXXylDjs (venue: ICLR 2026 Rejected Submission, accessed 2026-12-11)"
+  },
+  {
+   "id": "t25",
+   "paper": "arxiv-2510.10069-synclipmae",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "VSR head is a Conformer encoder and Transformer decoder on the vocal-motion tokens",
+   "quote": "We use a visual-only sequence-to-sequence head on top of SyncLipMAE",
+   "loc": "v1 Sec. 4.3"
+  },
+  {
+   "id": "p1",
+   "paper": "arxiv-2201.02184",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M03",
+   "text": "AV-HuBERT Large with self-training, 433 h labelled LRS3: 26.9% visual-only WER on LRS3 test",
+   "value": "26.9",
+   "unit": "% WER",
+   "condition": "LRS3 test, 433 h labels, self-training",
+   "quote": "The lip-reading WER is further reduced to 26.9% when using all 433 hours of labeled data from LRS3 and combined with self-training.",
+   "loc": "Abstract / Sec. 1"
+  },
+  {
+   "id": "p2",
+   "paper": "arxiv-2303.14307",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Auto-AVSR best visual-only LRS3 WER 19.1%",
+   "value": "19.1",
+   "unit": "% WER",
+   "condition": "LRS3 test, 3,448 h incl. automatically transcribed data",
+   "quote": "For LRS3, the best visual-only model has a WER of 19.1 %, which is outperformed only by [16] (17.0 % WER) which uses 26× more training data.",
+   "loc": "Sec. 4, comparison with state of the art"
+  },
+  {
+   "id": "s1",
+   "paper": "arxiv-2302.10915",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "LP Conformer: 12.8% VSR WER on LRS3 (about 100k h non-public YouTube data)",
+   "value": "12.8",
+   "unit": "% WER",
+   "condition": "LRS3 test, non-public training data",
+   "quote": "We achieve a new state-of-the-art of 12.8% WER for visual speech recognition on the TED LRS3 dataset",
+   "loc": "Abstract"
+  },
+  {
+   "id": "s2",
+   "paper": "arxiv-2303.17200",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "SynthVSR: 16.9% VSR WER on LRS3 with public data plus synthetic video and pseudo-labels",
+   "value": "16.9",
+   "unit": "% WER",
+   "condition": "LRS3 test, public data, 2,630 h pseudo-labelled plus synthetic video",
+   "quote": "our proposed method yields a new state-of-the-art VSR WER of 16.9%",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "s3",
+   "paper": "arxiv-2602.19316",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "USR 2.0 Huge: 17.6% VSR WER on LRS3, public data, no external LM",
+   "value": "17.6",
+   "unit": "% WER",
+   "condition": "LRS3 test, LRS2+LRS3 labels, about 2,500 h unlabelled",
+   "quote": "yielding WERs of 17.6% (VSR), 0.9% (ASR), and 0.8% (A VSR) on LRS3",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p3",
+   "paper": "arxiv-1809.08001",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Perfect match: audio-visual contrastive synchronisation embeddings, learnt without labels, used for word-level lip reading on LRW",
+   "quote": "we compare the performance using the embeddings learnt by the proposed self-supervised method to networks trained end-to-end with full supervision",
+   "loc": "Sec. 4.2, lip reading"
+  },
+  {
+   "id": "p4",
+   "paper": "arxiv-2104.05418",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "global-local audio-visual contrastive pretraining transferred to lip reading on LRW and LRS2",
+   "quote": "The results show that our approach with the same ResNet18 backbone outperforms SOTA supervised approaches on LRS and LRW by large margins",
+   "loc": "Sec. 4.1, Lip Reading"
+  },
+  {
+   "id": "t26",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "videos resized and centre-cropped to 512x512 keeping the full face",
+   "value": "512",
+   "unit": "pixels",
+   "quote": "",
+   "loc": "Sec. 5, SyncLipMAE training data",
+   "quote_sha1": "9f0b2c0f89ba916e453c839c79dcfa029f14ffe2"
+  },
+  {
+   "id": "t27",
+   "paper": "arxiv-2510.10069-synclipmae",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "audio tokens aligned to vocal-motion tokens per frame by a symmetric InfoNCE; audio encoder wav2vec 2.0 base kept frozen",
+   "quote": "using a CLIP-style symmetric InfoNCE",
+   "loc": "Sec. 3.3"
+  },
+  {
+   "id": "t28",
+   "paper": "arxiv-2510.10069-synclipmae",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "audio branch is a frozen pretrained wav2vec 2.0 base encoder",
+   "quote": "The audio branch uses a pretrained wav2vec 2.0 base encoder kept frozen",
+   "loc": "Sec. 5, Implementation details"
+  },
+  {
+   "id": "p5",
+   "paper": "arxiv-2202.07428",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "masked audio-visual embeddings recovered at frame level with a contrastive loss",
+   "quote": "The recovery is evaluated using a contrastive loss",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t29",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "authors call MAE and contrastive learning standard building blocks; MARLIN cited as facial-video masked autoencoding",
+   "quote": "These two paradigms are now standard building blocks for multimodal pretraining.",
+   "loc": "Sec. 2"
+  },
+  {
+   "id": "t30",
+   "paper": "arxiv-2510.10069",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Appendix C says neither model nor baselines are trained on CelebV-HQ or CelebV-Text for VSR",
+   "quote": "For VSR, neither our model nor the baselines are trained on CelebV-HQ",
+   "loc": "Appendix C"
+  },
+  {
+   "id": "s4",
+   "paper": "arxiv-2303.17200",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "SynthVSR decodes with an external transformer language model",
+   "quote": "a pre-trained transformer-based language model is used in the VSR decoding stage",
+   "loc": "Sec. 4"
+  }
+ ],
+ "questions": [],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}

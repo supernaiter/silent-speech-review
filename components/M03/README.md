@@ -32,6 +32,42 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Text decoders of the setting population whose training set includes transcribed speech audio that has no recording of the non-acoustic signal (for example LibriSpeech, TED-LIUM, Common Voice), entering through a shared encoder or decoder, joint training, or pre-training of the recognizer. Boundary: corpora used only to train an external language model, an off-the-shelf ASR used only to pseudo-label recorded signal data, and generation of synthetic signal data from audio (counted separately) are excluded; versions of one study count once.
 - Used in: [A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition](../../reviews/a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition/), [VATLM: Visual-Audio-Text Pre-Training with Unified Masked Prediction for Speech Representation Learning](../../reviews/vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni/)
 
+## audio-visual-self-supervised-pretraining-for-lip-reading
+
+- Table: [`audio-visual-self-supervised-pretraining-for-lip-reading.csv`](audio-visual-self-supervised-pretraining-for-lip-reading.csv) (1526 slot-filled, 123 pattern match, usual design in 15, 5 read in full)
+- Inclusion rule: Lip-reading systems whose visual encoder is pre-trained with a self-supervised objective on unlabelled video or audio-visual data (no transcripts or word labels) and then evaluated on visual-only speech recognition, classified by pretraining objective: masked prediction of audio-derived discrete units, regression to teacher or audio features, audio-visual or visual contrastive learning, pixel-level masked reconstruction. Boundary: AVSR-only evaluation, label-supervised contrastive training, auxiliary losses during supervised training, reuse of a released checkpoint without a new objective, and tongue-ultrasound input are excluded; versions merge by title.
+- Used in: [SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations](../../reviews/synclipmae-contrastive-masked-pretraining-for-audio-visual-talking-face-representation/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Perfect match: Improved cross-modal embeddings for audio-visual synchronisation |  |  |
+| Contrastive Learning of Global-Local Video Representations |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading |  |  |
+| Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction | 2022 |  |
+| A Single Self-Supervised Model for Many Speech Modalities Enables Zero-Shot Modality Transfer (u-HuBERT) | 2022 |  |
+| VATLM: Visual-Audio-Text Pre-Training with Unified Masked Prediction for Speech Representation Learning |  |  |
+| Self-Supervised Audio-Visual Speech Representations Learning by Multimodal Self-Distillation | 2022 |  |
+| AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations |  |  |
+| Learning Cross-Lingual Visual Speech Representations | 2023 |  |
+| LiteVSR: Efficient Visual Speech Recognition by Learning from Speech Representations of Unlabeled Data |  |  |
+| Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs | 2024 |  |
+| arxiv-2510.10069 | 2026 |  |
+| SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations | 2025 |  |
+| ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations | 2024 |  |
+| ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations | 2024 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| LiRA: Learning Visual Speech Representations from Audio Through Self-Supervision | 2021 |  |
+| LiRA: Learning Visual Speech Representations from Audio through Self-supervision | 2021 |  |
+| Research on Robust Audio-Visual Speech Recognition Algorithms | 2023 |  |
+| Learning Contextually Fused Audio-visual Representations for Audio-visual Speech Recognition |  |  |
+| Jointly Learning Visual and Auditory Speech Representations from Raw Data |  |  |
+| Learning Video Temporal Dynamics with Cross-Modal Attention for Robust Audio-Visual Speech Recognition |  |  |
+| Multi-Task Corrupted Prediction for Learning Robust Audio-Visual Speech Representation |  |  |
+| Is Lip Region-of-Interest Sufficient for Lipreading? |  |  |
+| Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping |  |  |
+| Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping | 2023 |  |
+
 ## avsr-self-supervised-and-noise-augmented-training
 
 - Table: [`avsr-self-supervised-and-noise-augmented-training.csv`](avsr-self-supervised-and-noise-augmented-training.csv) (1526 slot-filled, 349 pattern match, usual design in 141, 4 read in full)
