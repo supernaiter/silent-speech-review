@@ -1,0 +1,82 @@
+# Spelling interface using intracortical signals in a completely locked-in patient enabled via auditory neurofeedback training
+
+Chaudhary, U., Vlachos, I., Zimmermann, J. B., Espinosa, A., Tonin, A., et al. · Nature Communications 13, 1236 · 2022 (first public medRxiv, June 2020) · [doi:10.1038/s41467-022-28859-8](https://doi.org/10.1038/s41467-022-28859-8)
+
+## Verdict
+
+At first public in June 2020 this was the first spelled text from a person in the completely locked-in state (CLIS), 0.92 characters per minute, intelligible on 20 of 42 speller days [[1]](#ref-1), where the best prior CLIS result was a yes/no answer: 9 and 7 of 10 known-answer questions, 38 s each, by two of three CLIS patients [[2]](#ref-2); the 2022 version reports 1.08 characters per minute on 44 of 107 days, and none of the 12 later locked-in communication studies (Appendix) reports spelling in CLIS [[3]](#ref-3). The output level is ahead as a first demonstration; the auditory-only operation is standard, used in 5 of 20 earlier locked-in studies (Appendix), including intracortical auditory feedback [[4]](#ref-4). The claim that no earlier technology gave any voluntary communication in CLIS is too strong against [[2]](#ref-2) and [[5]](#ref-5). The CLIS status and the author-rated intelligibility carry the main claim and are its weakest parts.
+
+## Against the field, component by component
+
+### M08 Output: spelled sentences in CLIS
+
+**Usual approach:** All 5 earlier studies with a participant in CLIS obtained binary answers at most, and none of them spelled text (Appendix): fNIRS yes/no above 70% in a now-retracted report [[6]](#ref-6), vibrotactile P300 answers [[2]](#ref-2), and SSVEP attend/ignore answers that the authors judged possibly unreliable [[5]](#ref-5). Spelled text came only from users with vision and residual movement, in 11 of 20 earlier studies (Appendix), such as the ECoG click speller at 33 s per letter [[7]](#ref-7).
+
+**State of the art:** As of 2024, no later study among the 12 (Appendix) reports text from a person in CLIS; the [later] auditory yes/no study reports most patients at chance online [[3]](#ref-3). Outside CLIS, intracortical typing by a person with ALS reached 24.4 correct characters per minute in 2017 [[8]](#ref-8), and [concurrent] attempted handwriting after spinal cord injury 90 characters per minute [[9]](#ref-9).
+
+Against the CLIS priors the gain is one level of output, from one binary answer per question to 5747 intelligible characters (Results). The rate is about 1.7 times below [[7]](#ref-7) and 23 times below [[8]](#ref-8)<!--calc-->, but those users had vision and residual movement, so the gap mixes patient state with design. Repetition is across days, not people: 44 of 107 speller days gave intelligible output (Fig. 4). Verdict: ahead, as a first demonstration (rule c), with the closest prior [[2]](#ref-2).
+
+### M04 Operation: auditory-only cues and feedback
+
+**Usual approach:** 14 of 20 earlier studies present visual options or feedback (Appendix). Auditory operation preceded this paper in 5, three of them with CLIS participants, and the intracortical vowel synthesizer of [[4]](#ref-4) already gave a locked-in user auditory feedback within 50 ms. The paper maps a spike-rate average of one to four channels to a tone the patient raises or lowers (Discussion).
+
+**State of the art:** In 2024 the [later] auditory study [[3]](#ref-3) reached 100% online only in two people with ALS, with most patients at chance.
+
+Verdict: standard; the authors themselves state that multichannel decoding was not implemented after unsuccessful attempts (Discussion).
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Auditory neurofeedback: match high or low target tones | Cued attempted or imagined movement | – | standard |
+| M02 Training-only supervision | Target tone (high or low) as the label | Cue-timed labels | – | standard |
+| M03 Training and adaptation | Daily baseline, manual channel selection and recalibration | Per-user decoder calibration | – | standard |
+| M04 Use-time action | Auditory-only: spoken options, tone feedback of firing rate | Visual stimuli or feedback; of 20 prior (14) | [[3]](#ref-3) (2024): auditory yes/no, most patients at chance | standard |
+| M05 Sensors | Two 64-electrode arrays, SMA and primary motor cortex; 1 to 4 channels used | Intracortical arrays or ECoG | – | standard |
+| M06 Processing and decoding | Normalized spike rate of 1 to 4 channels mapped to a tone, hold threshold | Multichannel decoder | – | standard |
+| M07 Lexicon and LM | Letter groups ordered by German letter frequency | Speller layout, word prediction in some | – | standard |
+| M08 Output | Free-spelled German and English sentences, 1.08 characters per minute | Binary yes/no answers; of 5 prior CLIS studies (5) | No later spelled output in CLIS; [[3]](#ref-3) (2024) | ahead |
+| M09 Confirmation | Yes or No to each spoken letter group and letter | Scanning selection | – | standard |
+| M10 Correction | Delete option among the selections | Delete key | – | standard |
+| M11 Reference construction | Intelligibility rated 0 to 2 by three authors | Copy-spelling targets | – | standard |
+| M12 Evaluation | Neurofeedback accuracy with 50% chance; characters per minute; ITR | Online accuracy and rate | – | standard |
+| M13 Device and cost | Percutaneous pedestal; home sessions run by investigators, partly remote | Laboratory or supervised home sessions | – | standard |
+
+## Where the claims outrun the evidence
+
+- No existing assistive technology had provided voluntary communication in CLIS (Introduction): two earlier EEG studies report CLIS patients answering yes/no questions [[2]](#ref-2) or operating a binary interface [[5]](#ref-5), the first not cited. The narrower claim, sentence-level communication, holds.
+- CLIS status rests on the absence of usable eye movements: EOG communication last succeeded in February 2019 as the amplitude fell below 20 µV (Discussion). The authors themselves concede that no accepted definition separates LIS from CLIS and that more sensitive measures could make the CLIS label inaccurate (Discussion [[1]](#ref-1)).
+- Intelligibility was rated on a 0–2 scale by three authors (Methods), with no blinded rater and no chance reference for the speller. On 63 of 107 speller days the output was not intelligible (Fig. 4).
+- Auditory systems are called intrinsically slower (Discussion), but no condition compares feedback senses. The response hold is 250 ms in the Methods and typically 500 ms in Fig. 1.
+
+## What the field needs next
+
+- M11: a blinded rating of the spelled output, with a simulated chance speller driven by the measured yes/no error rates (13.2% and 12.2%, Results).
+- M04: an auditory against vibrotactile comparison in the same CLIS user, to test whether the sense or the user's state limits the rate.
+- M06: offline multichannel decoding of the stored neurofeedback blocks from both arrays, scored on later days, to show whether one to four channels were a limit of the signal or of the decoder.
+
+## Questions for the authors
+
+- Which channels were used on each speller day, and how often did the selection change within a day?
+- Was the word prediction in the released speller configuration active in any analysed session?
+- Why is the vibrotactile CLIS study [[2]](#ref-2) not discussed?
+
+## Appendix: literature search
+
+Topic M08, locked-in-bci-communication-output. Inclusion rule: primary studies in which at least one person with ALS or locked-in syndrome (LIS or CLIS) communicates online through a brain signal (EEG, fNIRS, ECoG or intracortical), giving yes/no answers, commands, speech sounds or text; reviews, ethics papers, offline decoding, eye-tracking and EOG systems and other patient groups only are excluded; versions merged by title; every decoder the target cites is screened by the same rule. Candidates: 248 records (keyword matches over the index, pattern match tier, 139 records, 101 unique studies; a further 94 records from a main-text search for "completely locked" or "CLIS"; works in the target's reference list). Included: 33 unique studies (prior 20, [concurrent] 1, [later] 12; target excluded). Prior outputs: text 11, binary answers 8, speech sounds 1. Prior studies with a CLIS participant: 5, all binary answers, text 0 of 5; later studies reporting text from a CLIS participant: 0 of 12. Usual design: binary answers, 5 of 5 (confirmed). Read in full: [[2]](#ref-2), [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7), [[3]](#ref-3). Known-item recall: 1.0 (5 of 5).
+
+Topic M04, locked-in-bci-stimulus-and-feedback-sense. Inclusion rule: the same population; a study counts under every sense through which options, cues or feedback reach the participant. Of 20 prior studies (keyword matches 101 unique studies before screening): visual 14, auditory 5, tactile 1, unclassified 1. Usual design: visual, 14 of 20 (confirmed). Read in full: [[4]](#ref-4), [[2]](#ref-2), [[6]](#ref-6), [[8]](#ref-8), [[3]](#ref-3); [[9]](#ref-9) read for the rate comparison. Known-item recall: 1.0.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Chaudhary, U., Vlachos, I., Zimmermann, J. B., Espinosa, A., Tonin, A., Jaramillo-Gonzalez, A., et al. “Spelling interface using intracortical signals in a completely locked-in patient enabled via auditory neurofeedback training.” *Nature Communications*, 2022, 13, 1236. doi:[10.1038/s41467-022-28859-8](https://doi.org/10.1038/s41467-022-28859-8). First public as medRxiv 10.1101/2020.06.10.20122408 v1 (12 Jun 2020), titled "Verbal Communication using Intracortical Signals in a Completely Locked In-Patient". [wiki: pmc-8941070-clisspelling](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-8941070-clisspelling/article.md)
+2. <a id="ref-2"></a>Guger, C., Spataro, R., Allison, B. Z., Heilinger, A., Ortner, R., Cho, W., et al. “Complete Locked-in and Locked-in Patients: Command Following Assessment and Communication with Vibro-Tactile P300 and Motor Imagery Brain-Computer Interface Tools.” *Frontiers in Neuroscience*, 2017, 11, 251. doi:[10.3389/fnins.2017.00251](https://doi.org/10.3389/fnins.2017.00251).
+3. <a id="ref-3"></a>Séguin, P., Maby, E., Fouillen, M., Otman, A., Luauté, J., Giraux, P., et al. “The challenge of controlling an auditory BCI in the case of severe motor disability.” *Journal of NeuroEngineering and Rehabilitation*, 2024, 21, 9. doi:[10.1186/s12984-023-01289-3](https://doi.org/10.1186/s12984-023-01289-3). [later] [wiki: pmc-10795353-audbci](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-10795353-audbci/article.md)
+4. <a id="ref-4"></a>Guenther, F. H., Brumberg, J. S., Wright, E. J., Nieto-Castanon, A., Tourville, J. A., Panko, M., et al. “A Wireless Brain-Machine Interface for Real-Time Speech Synthesis.” *PLoS ONE*, 2009, 4(12), e8218. doi:[10.1371/journal.pone.0008218](https://doi.org/10.1371/journal.pone.0008218). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-wireless-brain-machine-interface-for-real-time-speech-synthesis) [wiki: pmc-2784218-wireless](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-2784218-wireless/article.md) [wiki: pmc-2784218-wirelesssynth](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-2784218-wirelesssynth/article.md)
+5. <a id="ref-5"></a>Okahara, Y., Takano, K., Nagao, M., Kondo, K., Iwadate, Y., Birbaumer, N., et al. “Long-term use of a neural prosthesis in progressive paralysis.” *Scientific Reports*, 2018, 8, 16787. doi:[10.1038/s41598-018-35211-y](https://doi.org/10.1038/s41598-018-35211-y).
+6. <a id="ref-6"></a>Chaudhary, U., Xia, B., Silvoni, S., Cohen, L. G., Birbaumer, N. “Brain-Computer Interface-Based Communication in the Completely Locked-In State.” *PLOS Biology*, 2017, 15(1), e1002593. doi:[10.1371/journal.pbio.1002593](https://doi.org/10.1371/journal.pbio.1002593). Retracted in December 2019 (doi:10.1371/journal.pbio.3000607). [wiki: pmc-5283652-clisfnirs](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-5283652-clisfnirs/article.md)
+7. <a id="ref-7"></a>Vansteensel, M. J., Pels, E. G. M., Bleichner, M. G., Branco, M. P., Denison, T., Freudenburg, Z. V., et al. “Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS.” *New England Journal of Medicine*, 2016, 375(21), 2060-2066. doi:[10.1056/NEJMoa1608085](https://doi.org/10.1056/NEJMoa1608085). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/fully-implanted-brain-computer-interface-in-a-locked-in-patient-with-als) [wiki: pmc-5326682-als-implant-bci](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-5326682-als-implant-bci/article.md)
+8. <a id="ref-8"></a>Pandarinath, C., Nuyujukian, P., Blabe, C. H., Sorice, B. L., Saab, J., Willett, F. R., et al. “High performance communication by people with paralysis using an intracortical brain-computer interface.” *eLife*, 2017, 6, e18554. doi:[10.7554/eLife.18554](https://doi.org/10.7554/eLife.18554). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/high-performance-communication-by-people-with-paralysis-using-an-intracortical-brain-computer-interf) [wiki: pmc-5319839-ibcityping](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-5319839-ibcityping/article.md) [wiki: pmc-5319839-hiprofiBCI](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-5319839-hiprofiBCI/article.md)
+9. <a id="ref-9"></a>Willett, F. R., Avansino, D. T., Hochberg, L. R., Henderson, J. M., Shenoy, K. V. “High-performance brain-to-text communication via handwriting.” *Nature*, 2021, 593, 249-254. doi:[10.1038/s41586-021-03506-2](https://doi.org/10.1038/s41586-021-03506-2). First public as bioRxiv 10.1101/2020.07.01.183384 (2 Jul 2020). [concurrent] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/high-performance-brain-to-text-communication-via-handwriting) [wiki: pmc-8163299-b2thand](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-8163299-b2thand/article.md) [wiki: doi-10.1038-s41586-021-03506-2](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41586-021-03506-2/article.md)
