@@ -2883,6 +2883,36 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Invariance between subjects of brain wave representations of language | 1999 |  |
 | Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
 
+## neural-signal-state-space-model-decoder
+
+- Table: [`neural-signal-state-space-model-decoder.csv`](neural-signal-state-space-model-decoder.csv) (7345 slot-filled, 90 pattern match, usual design in 2, 4 read in full)
+- Inclusion rule: Speech or language decoders from EEG, MEG, ECoG, sEEG or intracortical recordings whose decoder applies deep state-space layers (S4, S5, Mamba or another structured or selective state-space sequence layer) to the neural signal. Boundary: classical state-space models (Kalman filters, linear dynamical systems, probabilistic latent-state models), state-space layers applied only to audio, attention-detection studies, studies that only cite or list such a model, and participant or electrode labels such as S4 or S5 are excluded; versions of one study count once.
+- Used in: [MEGState: Phoneme Decoding from Magnetoencephalography Signals](../../reviews/megstate-phoneme-decoding-from-magnetoencephalography-signals/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| SSM2Mel: state space model to reconstruct mel spectrogram from the EEG | 2025 |  |
+| SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG |  |  |
+| Generalizable, real-time neural decoding with hybrid state-space models | 2025 |  |
+| DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction | 2025 |  |
+| DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction |  |  |
+| MEGState: Phoneme Decoding from Magnetoencephalography Signals |  |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding | 2026 |  |
+| Does EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text |  |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding | 2026 |  |
+| Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding | 2026 |  |
+| SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph Encoding | 2026 |  |
+| Reconstructing the brain’s language network from non-invasive EEG enables interpretable speech decoding | 2026 |  |
+| HFFN-ID: A Hierarchical Feature Fusion Network with Bi-Phase Subject ID Modulation for EEG Mel-Spectrogram Reconstruction | 2026 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals |  |  |
+| Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models | 2026 |  |
+| Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models | 2026 |  |
+
 ## neural-speech-event-detection
 
 - Table: [`neural-speech-event-detection.csv`](neural-speech-event-detection.csv) (7345 slot-filled, 22 pattern match, usual design in 15, 6 read in full)

@@ -1,0 +1,3700 @@
+{
+ "topic": "neural-signal-state-space-model-decoder",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(state[- ]space model|\\bS4\\b|\\bS5\\b|mamba|\\bSSM\\b)",
+ "scope": "ledger",
+ "fulltext_pattern": "(structured state[- ]space|state[- ]space (sequence )?model|\\bS4 layer|\\bS5\\b layer|mamba(-based| block| layer|\\b))",
+ "inclusion_rule": "Speech or language decoders from EEG, MEG, ECoG, sEEG or intracortical recordings whose decoder applies deep state-space layers (S4, S5, Mamba or another structured or selective state-space sequence layer) to the neural signal. Boundary: classical state-space models (Kalman filters, linear dynamical systems, probabilistic latent-state models), state-space layers applied only to audio, attention-detection studies, studies that only cite or list such a model, and participant or electrode labels such as S4 or S5 are excluded; versions of one study count once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 102,
+  "string_match_unique": 90,
+  "fulltext_only_folders": 179
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "model_family=other",
+    "n": 20,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607-26751-phonchar",
+     "arxiv-2608.10836",
+     "natneuro-02456-motordyn",
+     "srep-66298-electrode-is",
+     "doi-10.21437-iberspeech.2024-18"
+    ]
+   },
+   {
+    "design": "model_family=cnn",
+    "n": 8,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607-27268-eegfm",
+     "arxiv-2607-27268-eegfmspeech",
+     "arxiv-2608.10836",
+     "arxiv-2402.15011",
+     "arxiv-2406.08644"
+    ]
+   },
+   {
+    "design": "model_family=rnn",
+    "n": 8,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607-26751-phonchar",
+     "arxiv-2607-27268-eegfm",
+     "srep-66298-electrode-is",
+     "arxiv-2506.05320",
+     "arxiv-2406.08644"
+    ]
+   },
+   {
+    "design": "model_family=transformer",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607-27268-eegfm",
+     "arxiv-2607-27268-eegfmspeech",
+     "arxiv-2608.10836",
+     "arxiv-2506.05320",
+     "arxiv-2402.15011"
+    ]
+   },
+   {
+    "design": "model_family=svm",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "applsci-13-11787-lipsync",
+     "isca-kane13_interspeech",
+     "doi-10.1007-s41133-016-0001-z",
+     "doi-10.1044-2023_jslhr-22-00319",
+     "doi-10.3390-s22020649"
+    ]
+   },
+   {
+    "design": "model_family=linear_model",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21437-iberspeech.2024-18",
+     "applsci-13-11787-lipsync",
+     "isca-drioli11_interspeech",
+     "doi-10.3390-s22020649"
+    ]
+   },
+   {
+    "design": "model_family=llm",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.10836",
+     "arxiv-2402.15011"
+    ]
+   },
+   {
+    "design": "model_family=hmm",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-taslp.2018.2835719",
+     "doi-10.1044-2023_jslhr-22-00319"
+    ]
+   },
+   {
+    "design": "model_family=rule_based",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-taslp.2018.2835719"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": null,
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "applsci-13-11787-lipsync",
+   "key": "t:theperformanceofalipsyncimagerymodelnaebifeng",
+   "title": "The Performance of a Lip-Sync Imagery Model... (Naebi & Feng)",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "2%) | best linear accuracy Dataset SI (Channel 3) | best nonlinear SI accuracy (KNN) | best nonlinear IVa accuracy (SVM S5 ch22) | best IVa subject accuracy (S7) | best fold accuracy (Fold9 Step8) | best subject accuracy 10-10-fold | deep for",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-1701.00495",
+   "key": "t:vid2speechspeechreconstructionfromsilentvideocvpr2017",
+   "title": "Vid2speech: Speech Reconstruction from Silent Video (CVPR 2017)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ctive=CNN maps silent-video mouth frames -> PCA-compressed 18-dim LSP coefficient trajectories -> LPC resynthesis; GRID S4 1000-video train; MTurk intelligibility + OOV digit-leaveout. | task_family=speech_reconstruction | extra.Task.scope=au",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-1708.01204",
+   "key": "t:improvedspeechreconstructionfromsilentvideoephratpelegiccv2017",
+   "title": "Improved Speech Reconstruction from Silent Video (Ephrat & Peleg ICCV 2017)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ry={'electrodes': 'mouth ROI + dense optical flow', 'coordinate_system': 'face'} | dataset_description=GRID speakers S1-S4 full corpus | dataset_description=TCD-TIMIT Lipspeakers 1-3, 254 videos, ~25min train | representation_kind=ROI pixels",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-1708.01565",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtrainingwandschmidhube",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training (Wand & Schmidhuber)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t1 fc128l | t1 fc128fc128l | t1 fc256fc256l | t1 fc256x3l | t1 fc256dp3l | t2 s1 train | t2 s1 test | t2 s1 target | t2 s4 train | t2 s4 test | t2 s4 target | t2 s8 train | t2 s8 test | t2 s8 target | t3 none-1 | t3 none-4 | t3 none-8 | t3 al",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-1710.09798",
+   "key": "t:lip2audspecspeechreconstructionfromsilentlipmovementsvideo",
+   "title": "Lip2AudSpec: Speech reconstruction from silent lip movements video",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "restoration, private_communication | acoustic_mode=no_vocalization | Cohort.demographics=GRID speakers; evaluated S1/S2/S4/S29 + MTurk raters | modalities=optical_camera | Acquisition.sensor_geometry={'electrodes': 'GRID lip video 3s clips',",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-1805.02948",
+   "key": "t:comparingheterogeneousvisualgesturesformeasuringthediversityofvisualspeechsignal",
+   "title": "Comparing heterogeneous visual gestures for measuring the diversity of visual speech signals",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "pe | t1 avl2-s2 appearance | t1 avl2-s2 concat | t1 avl2-s3 shape | t1 avl2-s3 appearance | t1 avl2-s3 concat | t1 avl2-s4 shape | t1 avl2-s4 appearance | t1 avl2-s4 concat | t1 rmav-s1 shape | t1 rmav-s1 appearance | t1 rmav-s1 concat | t1 r",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-1909.07147",
+   "key": "t:alternativevisualunitsforanoptimizedphonemebasedlipreadingsystem",
+   "title": "Alternative Visual Units for an Optimized Phoneme-Based Lipreading System",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t3 s1 combined | t3 s2 shape | t3 s2 appearance | t3 s2 combined | t3 s3 shape | t3 s3 appearance | t3 s3 combined | t3 s4 shape | t3 s4 appearance | t3 s4 combined | t3 s5 shape | t3 s5 appearance | t3 s5 combined | t3 s6 shape | t3 s6 appea",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-1911.04255",
+   "key": "t:decodingimaginedspeechandcomputercontrolusingbrainwaves",
+   "title": "Decoding Imagined Speech and Computer Control using Brain Waves",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "S-vs-rest long | T3 long s2 | T3 long s6 | T3 long s7 | T3 long s9 | T3 long s11 | T3 short s1 | T3 short s3 | T3 short s5 | T3 short s8 | T3 short s12 | T3 vow s8 | T3 vow s9 | T3 vow s11 | T3 vow s12 | T3 vow s13 | T3 vow s15 | max s9 svslo",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2003.09374",
+   "key": "t:anoveldeeplearningarchitecturefordecodingimaginedspeechfromeeg",
+   "title": "A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tat+ELM/Tangent+RVM x2 | EvaluationProtocol.statistical_plan={'metrics': '10-fold CV accuracy mean±sd', 'subjects': 'S1,S5,S8,S9 reported + 13-subject average', 'split': 'random_trial within subject'} | Claim.claim_scope=Proposed DNN+voting g",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2004.09347",
+   "key": "t:endtoendwhispertonaturalspeechconversionusingmodifiedtransformernetwork",
+   "title": "End-to-End Whisper to Natural Speech Conversion using Modified Transformer Network",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "devother | T2 S2 testclean | T2 S2 testother | T2 S3 devclean | T2 S3 devother | T2 S3 testclean | T2 S3 testother | T2 S4 devclean | T2 S4 devother | T2 S4 testclean | T2 S4 testother | T2 S5 devclean | T2 S5 devother | T2 S5 testclean | T2",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "key": "t:towardspracticallipreadingwithdistilledandefficientmodels",
+   "title": "Towards Practical Lipreading with Distilled and Efficient Models",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "acher and student degrades distillation transfer | Contrast.changed_dimensions={'model': ['Teacher', 'S1', 'S2', 'S3', 'S4', 'Ensemble'], 'LRW_acc': ['85.3', '87.4', '87.8', '87.9', '87.7', '88.5']} | Contrast.changed_dimensions={'variant': [",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2010.03360",
+   "key": "t:interpretingimaginedspeechwaveswithmachinelearningtechniques",
+   "title": "Interpreting Imagined Speech Waves with Machine Learning techniques",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s1 aucBin | ds3 s1 accMulti | ds3 s1 aucMulti | ds3 s6 accBin | ds3 s6 aucBin | ds3 s6 accMulti | ds3 s6 aucMulti | ds3 s5 accBin | ds3 s5 aucBin | ds3 s5 accMulti | ds3 s5 aucMulti | ds3 s7 accBin | ds3 s7 aucBin | ds3 s7 accMulti | ds3 s7 a",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2012.03507",
+   "key": "t:designofaneegbaseddroneswarmcontrolsystemusingendogenousbciparadigms",
+   "title": "Design of an EEG-based Drone Swarm Control System using Endogenous BCI Paradigms",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e endogenous paradigms for swarm DoF | production_labels=instructed_imagery | Cohort.demographics=5 healthy subjects S1-S5, 3M 2F, age 25.4±3.1; Korea University protocol | sensor_hardware=EEG electrodes 10/20 system, ground FPz, impedance <1",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2107-07064-dal",
+   "key": "t:dalfeaturelearningfromovertspeechtodecodeimaginedspeechbasedeegsignalswithconvol",
+   "title": "DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ".41% vs w/o 40.99 (+7.42%); CSP-LDA 32.59/28.52, EEGNet 34.13/33.65 — conventional methods do not benefit; best subject S4 58.83; std 7.06→6.16 | extra.Output.output_kind=4-class command label | Dataset.collection_protocol=Same Korea-Univ 4-w",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2107.07335",
+   "key": "t:towardsnaturalbrainmachineinteractionusingendogenouspotentialsbasedondeepneuraln",
+   "title": "Towards Natural Brain-Machine Interaction using Endogenous Potentials based on Deep Neural Networks",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "BCI without external stimulation (e.g., drone-swarm formation+direction control) | subjects | TINN paradigm accuracy | S5 best-subject acc | SI trials acquired | train epochs | sampling rate | SI word classes | imagery window | frequency ban",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2107.12003",
+   "key": "t:facetronamultispeakerfacetospeechmodelbasedoncrossmodallatentrepresentations",
+   "title": "Facetron: A Multi-speaker Face-to-Speech Model based on Cross-modal Latent Representations",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "een +SMOS +VCVTS MOS; T3 disentangle. | intended_use_cases=speech_restoration | Cohort.demographics=small: 4 spk (s1,s2,s4,s29); large: 33 spk, 4 held-out unseen; MOS 15 subjects, VCVTS-test 11 subjects | modalities=optical_camera, microphone",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2201.01763",
+   "key": "t:robustselfsupervisedaudiovisualspeechrecognition",
+   "title": "Robust Self-Supervised Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "0 b0 | t2 avhub30 b5 | t2 avhub30 b10 | t2 avhub30 bavg | t2 avhub30 s-10 | t2 avhub30 s-5 | t2 avhub30 s0 | t2 avhub30 s5 | t2 avhub30 s10 | t2 avhub30 savg | t2 avhub30 m-10 | t2 avhub30 m-5 | t2 avhub30 m0 | t2 avhub30 m5 | t2 avhub30 m10",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2206.07327",
+   "key": "t:exploitingcrossdomainandcrosslingualultrasoundtongueimagingfeaturesforelderlyand",
+   "title": "Exploiting Cross-domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ov | Table2 s3-tdnn-mlan t-sv | Table2 s3-tdnn-mlan t-md | Table2 s3-tdnn-mlan t-ml | Table2 s3-tdnn-mlan t-ov | Table2 s4-tdnn-aug p-dp | Table2 s4-tdnn-aug p-di | Table2 s4-tdnn-aug p-ep | Table2 s4-tdnn-aug p-ei | Table2 s4-tdnn-aug p-ov |",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "key": "t:speakeradaptivelipreadingwithuserdependentpadding",
+   "title": "Speaker-adaptive Lip Reading with User-dependent Padding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| t3 3m l5 | t3 3m l11 | t3 3m l17 | t3 5m l5 | t3 5m l11 | t3 5m l17 | t4 base s1 | t4 base s2 | t4 base s3 | t4 base s4 | t4 base s5 | t4 base s6 | t4 base s7 | t4 base s8 | t4 base s9 | t4 base s10 | t4 base s11 | t4 base s12 | t4 base s1",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2209.01383",
+   "key": "t:trainingstrategiesforimprovedlipreading",
+   "title": "Training Strategies for Improved Lip-reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "er avs | t2 s1 sc | t2 s1 lira | t2 s1 avs | t2 s2 sc | t2 s2 lira | t2 s2 avs | t2 s3 sc | t2 s3 lira | t2 s3 avs | t2 s4 lira | t2 s4 avs | t2 ens sc | t2 ens lira | t2 ens avs | t3 cnn3d | t3 rn34b | t3 c3dbl | t3 rn18b | t3 bgrucut | t3 b",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2211.00988",
+   "key": "t:audiovisualspeechenhancementwithadeepkalmanfiltergenerativemodel",
+   "title": "Audio-Visual Speech Enhancement with a Deep Kalman Filter Generative Model",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2302.08102",
+   "key": "t:prompttuningofdeepneuralnetworksforspeakeradaptivevisualspeechrecognition",
+   "title": "Prompt Tuning of Deep Neural Networks for Speaker-adaptive Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t6 apc 1min | t6 apc 3min | t6 apc 5min | t6 baseline | t7 baseline s1 | t7 baseline s2 | t7 baseline s3 | t7 baseline s4 | t7 baseline s5 | t7 baseline s6 | t7 baseline s7 | t7 baseline s8 | t7 baseline s9 | t7 baseline s10 | t7 baseline s1",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2303.00502",
+   "key": "t:ontheaudiovisualsynchronizationforliptospeechsynthesis",
+   "title": "On the Audio-visual Synchronization for Lip-to-Speech Synthesis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t AV offsets, not just model output offsets) and model asynchrony: SLTS with ASM = offset predictor + DSM (data sync) + SSM (speech sync), plus aligned-metrics evaluation | Study.unit_of_analysis=per-dataset STOI/ESTOI/PESQ/MCD + aligned a-* v",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2303.01639",
+   "key": "t:wesperzeroshotandrealtimewhispertonormalvoiceconversionforwhisperbasedspeechinte",
+   "title": "WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ographics={'detail': 'Vocal Fold Polyps speakers S1-S3'} | Cohort.demographics={'detail': 'Spasmodic Dysphonia speakers S4-S5'} | ProcessingStep.hyperparameters={'sturno': '12 transformer + CNN feat extractor; 100 discrete units via 2-stage k",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2307-14389-diffe",
+   "key": "t:diffediffusionbasedlearningfordecodingimaginedspeecheeg",
+   "title": "Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2307.14389",
+   "key": "t:diffediffusionbasedlearningfordecodingimaginedspeecheeg",
+   "title": "Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2402.05457",
+   "key": "t:itsnevertoolatefusingacousticinformationintolargelanguagemodelsforautomaticspeec",
+   "title": "It's Never Too Late: Fusing Acoustic Information into Large Language Models for Automatic Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "uadf | t6 m5 uadfwe | t6 s0 av | t6 s0 stat | t6 s0 statwe | t6 s0 msrl | t6 s0 msrlwe | t6 s0 uadf | t6 s0 uadfwe | t6 s5 av | t6 s5 stat | t6 s5 statwe | t6 s5 msrl | t6 s5 msrlwe | t6 s5 uadf | t6 s5 uadfwe | t6 avg av | t6 avg stat | t6 a",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2402.15011",
+   "key": "t:aconversationalbrainartificialintelligenceinterface",
+   "title": "A Conversational Brain-Artificial Intelligence Interface",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ipants was conducted. | tested_population=healthy_volunteers | population_description=Five healthy subjects labelled S1-S5; demographic/clinical detail beyond healthy status is not provided in the reviewed result description. They are not a c",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2404.05466",
+   "key": "t:enhancinglipreadingwithmultiscalevideoandmultiencoder",
+   "title": "Enhancing Lip Reading with Multi-Scale Video and Multi-Encoder",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s1 eval | t1 s2 scale | t1 s2 param | t1 s2 dev | t1 s2 eval | t1 s3 scale | t1 s3 param | t1 s3 dev | t1 s3 eval | t1 s4 scale | t1 s4 param | t1 s4 dev | t1 s4 eval | t1 s5 scale | t1 s5 param | t1 s5 dev | t1 s5 eval | t1 s6 scale | t1 s6",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2406.08644",
+   "key": "t:towardfullyendtoendlistenedspeechdecodingfromeegsignals",
+   "title": "Toward Fully-End-to-End Listened Speech Decoding from EEG Signals",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "le 256Hz | Representation.feature_dimensions=EEG module encodes 128ch signal via conv blocks (1Dconv+dropout+LN+GELU) + S4 layers; connector models mean+variance of speech-embedding distribution to bridge EEG/speech latent spaces | Processing",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2024-06",
+   "design": "S4 layers in listened-speech EEG encoder"
+  },
+  {
+   "pid": "arxiv-2407.03563",
+   "key": "t:learningvideotemporaldynamicswithcrossmodalattentionforrobustaudiovisualspeechre",
+   "title": "Learning Video Temporal Dynamics with Cross-Modal Attention for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "b-5 | t1 avh-c b0 | t1 avh-c b5 | t1 avh-c b10 | t1 avh-c bavg | t1 avh-c s-10 | t1 avh-c s-5 | t1 avh-c s0 | t1 avh-c s5 | t1 avh-c s10 | t1 avh-c savg | t1 avh-c m-10 | t1 avh-c m-5 | t1 avh-c m0 | t1 avh-c m5 | t1 avh-c m10 | t1 avh-c mav",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2407.08751",
+   "key": "p:arxiv-2407.08751",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ded for ~5ms autocorr dip; conditional sampling yields kinematic-consistent activity decodable to queried reach angles; S4 latents enable 16x longer generation than LFADS at 182->16 compression | evidence_relation=supported_within_scope | tec",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2409.00986",
+   "key": "t:personalizedlipreadingadaptingtoyouruniquelipmovementswithvisionandlanguage",
+   "title": "Personalized Lip Reading: Adapting to Your Unique Lip Movements with Vision and Language",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "utcome); baseline rows descriptive within own experiments. | t2 train_v S1 | t2 train_v S2 | t2 train_v S3 | t2 train_v S4 | t2 train_v S5 | t2 train_v S6 | t2 train_v S7 | t2 train_v S8 | t2 train_v S9 | t2 train_v S10 | t2 train_v S11 | t2",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2411.09400",
+   "key": "t:imaginedspeechandvisualimageryasintuitiveparadigmsforbraincomputerinterfaces",
+   "title": "Imagined Speech and Visual Imagery as Intuitive Paradigms for Brain-Computer Interfaces",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ation.subgroup_dimensions={'participant': 'S3', 'word_class': 'Yes'} | Observation.subgroup_dimensions={'participant': 'S4', 'word_class': 'Ambulance'} | Observation.subgroup_dimensions={'participant': 'S4', 'word_class': 'Clock'} | Observati",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2411.18266",
+   "key": "t:wearableintelligentthroatenablesnaturalspeechinstrokepatientswithdysarthria",
+   "title": "Wearable intelligent throat enables natural speech in stroke patients with dysarthria",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "hout': 'DFT preprocessing'} | EvaluationProtocol.statistical_plan={'metric': 'patient satisfaction questionnaire (Table S4 criteria)', 'design': 'TSA direct vs SEA expanded; ablation on emotion labels/objective info/CoT'} | Claim.claim_scope=",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2412.17227",
+   "key": "t:braintotextbenchmark24lessonslearned",
+   "title": "Brain-to-Text Benchmark '24: Lessons Learned",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "n held-out 1200 sentences; winning formula = neural-decoder ensembles + fine-tuned LLM merge; RNNs resisted Transformer/SSM alternatives. | task_family=sentence_recognition | intended_use_cases=speech_restoration, assistive_text_entry | acoust",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2501-10402-ssm2mel",
+   "key": "t:ssm2melstatespacemodeltoreconstructmelspectrogramfromtheeeg",
+   "title": "SSM2Mel: state space model to reconstruct mel spectrogram from the EEG",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2501-10402-ssm2mel | title=SSM2Mel: state space model to reconstruct mel spectrogram from the EEG | authors=Cunhang Fan, Sheng Zhang, Jingjing Zhang, Zexu Pan, Zhao Lv | ven",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2025-01",
+   "design": "version of SSM2Mel"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "key": "p:arxiv-2501.04844",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2501.06530",
+   "key": "t:multimodalspeechenhancementwithlimitedelectromyographychannels",
+   "title": "Multi-modal Speech Enhancement with Limited Electromyography Channels",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "audio (prior methods needed 35ch); two stages: SU-E2S EMG encoder predicts soft speech units+phonemes, then modified SEMamba (TF-Mamba x1/x4/x8) fuses cross-modal features | production_labels=silent_articulation, ordinary_voiced_speech | Cohort",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2501.09459",
+   "key": "p:arxiv-2501.09459",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2501.10402",
+   "key": "t:ssm2melstatespacemodeltoreconstructmelspectrogramfromtheeeg",
+   "title": "SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2501.10402 | title=SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG | venue=workshop; v1 (5pp) | Study.research_objective=SSM2Mel (S4-UNet + Ex",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2025-01",
+   "design": "Mamba and S4 in EEG-to-mel decoder (listening)"
+  },
+  {
+   "pid": "arxiv-2502.13508",
+   "key": "t:vlasvisionlanguageactionmodelwithspeechinstructionsforcustomizedrobotmanipulatio",
+   "title": "VLAS: Vision-Language-Action Model With Speech Instructions For Customized Robot Manipulation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2504.18539",
+   "key": "t:multitaskcorruptedpredictionforlearningrobustaudiovisualspeechrepresentation",
+   "title": "Multi-Task Corrupted Prediction for Learning Robust Audio-Visual Speech Representation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "o vcafe b3 | t1 o vcafe b4 | t1 o vcafe b5 | t1 o vcafe ba | t1 o vcafe s1 | t1 o vcafe s2 | t1 o vcafe s3 | t1 o vcafe s4 | t1 o vcafe s5 | t1 o vcafe sa | t1 o vcafe m1 | t1 o vcafe m2 | t1 o vcafe m3 | t1 o vcafe m4 | t1 o vcafe m5 | t1 o",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2505.14336",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2506.02010",
+   "key": "t:cnvsrc2024thesecondchinesecontinuousvisualspeechrecognitionchallenge",
+   "title": "CNVSRC 2024: The Second Chinese Continuous Visual Speech Recognition Challenge",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2506.05320",
+   "key": "t:generalizablerealtimeneuraldecodingwithhybridstatespacemodels",
+   "title": "Generalizable, real-time neural decoding with hybrid state-space models",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arXiv:2506.05320 | title=Generalizable, real-time neural decoding with hybrid state-space models | authors=Avery Hee-Woon Ryoo, Nanda H Krishna, Ximeng Mao, Mehdi Azabou, Eva L Dyer, Matthew G Perich, Guillaume Lajo",
+   "decision": "include",
+   "timing": "concurrent",
+   "first_public": "2025-06-05",
+   "design": "S4D and Mamba backbones compared for intracortical phoneme-sequence decoding (POSSM)"
+  },
+  {
+   "pid": "arxiv-2506.12055",
+   "key": "t:towardsunifiedneuraldecodingwithbrainfunctionalnetworkmodeling",
+   "title": "Towards Unified Neural Decoding with Brain Functional Network Modeling",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "set; pronunciation errors excluded. | extra.Configuration.configuration_scope={'neuro_embedding': '2 conv1D blocks (k7 s4, k5 s2) + BN + LeakyReLU, dropout 0.1, d=32, T/8', 'prototypes': 'learnable region tokens P for regions without electro",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2506.16969",
+   "key": "t:statespacemodelsinefficientwhisperedandmultidialectspeechrecognition",
+   "title": "State-Space Models in Efficient Whispered and Multi-dialect Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_version=2506.16969v2 | title=State-Space Models in Efficient Whispered and Multi-dialect Speech Recognition | authors=Aref Farhadipour, Homayoon Beigi, Volker Dellwo,",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2507-07526-dmf2mel",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectrogramreconstruction",
+   "title": "DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "n foreground/background separation → HAMS-Net U-Net top-down multi-scale fusion → SplineMap (AGKAN spline+global) → convMamba bidirectional SSM long-range dynamics | EvaluationProtocol.experimental_design=Baselines VLAAI, HappyQuokka, SSM2Mel, S",
+   "decision": "include",
+   "timing": "concurrent",
+   "first_public": "2025-07",
+   "design": "version of DMF2Mel"
+  },
+  {
+   "pid": "arxiv-2507.07526",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectrogramreconstruction",
+   "title": "DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ect-ID embedding vectors personalize decoding | technical_essence=dynamic fusion of local conv + global attention + convMamba + SplineMap attention | technical_essence=progressive mel/envelope reconstruction with L1+smooth losses | extra.Output.",
+   "decision": "include",
+   "timing": "concurrent",
+   "first_public": "2025-07",
+   "design": "bidirectional Mamba module in EEG-to-mel decoder"
+  },
+  {
+   "pid": "arxiv-2508.07608",
+   "key": "t:adavsrasymmetricdualstreamenhancementforrobustaudiovisualspeechrecognition",
+   "title": "AD-AVSR: Asymmetric Dual-stream Enhancement for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lysis=Own runs (ours rows + T3-T5) + literature baselines (T1/T2 rows). | t1 asr LRS2.c | t1 asr LRS2.s10 | t1 asr LRS2.s5 | t1 asr LRS2.s0 | t1 asr LRS2.sm5 | t1 asr LRS2.avg | t1 aveca LRS2.c | t1 aveca LRS2.s10 | t1 aveca LRS2.s5 | t1 avec",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2508.13576",
+   "key": "t:endtoendaudiovisuallearningforcochlearimplantsoundcodingsimulationsinnoisyenviro",
+   "title": "End-to-End Audio-Visual Learning for Cochlear Implant Sound Coding Simulations in Noisy Environments",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2508.13624",
+   "key": "t:leveragingmambawithfullfacevisionforaudiovisualspeechenhancement",
+   "title": "Leveraging Mamba with Full-Face Vision for Audio-Visual Speech Enhancement",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2508.13624 | doi=10.48550/arxiv.2508.13624 | title=Leveraging Mamba with Full-Face Vision for Audio-Visual Speech Enhancement | venue=arXiv (challenge paper); Academia Sinica + NTU + NVID",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2509.03111",
+   "key": "t:handwritingimageryeegclassificationbasedonconvolutionalneuralnetworks",
+   "title": "Handwriting Imagery EEG Classification based on Convolutional Neural Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "agined letters among 26 classes for 5 participants; chance 3.85% -> best 22.44% (DeepConvNet S1) / 22.31% (EEGInception S5). | task_family=phoneme_or_character_classification | intended_use_cases=assistive_text_entry, research_of_inner_speech",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2510.08059",
+   "key": "t:mitigatingsubjectdependencyineegdecodingwithsubjectspecificlowrankadapters",
+   "title": "Mitigating Subject Dependency in EEG Decoding with Subject-Specific Low-Rank Adapters",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2512.14083",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t31 vcafe-a.b5 | t31 vcafe-a.b10 | t31 vcafe-a.bavg | t31 vcafe-a.s-10 | t31 vcafe-a.s-5 | t31 vcafe-a.s0 | t31 vcafe-a.s5 | t31 vcafe-a.s10 | t31 vcafe-a.savg | t31 vcafe-a.mn-10 | t31 vcafe-a.mn-5 | t31 vcafe-a.mn0 | t31 vcafe-a.mn5 | t31 v",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2512.16518",
+   "key": "t:posterrecognizinghiddenintheearprivatekeyforreliablesilentspeechinterfaceusingmu",
+   "title": "Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "empts for 11 participants; recognition head is user-dependent. | Study.negative_findings=Recognition fell below 10% for S5, S9 and S10; S9/S10 had near-zero authentication TPR; authors attribute weakness to unclear articulation, idiosyncratic",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2512.17978",
+   "key": "t:megstatephonemedecodingfrommagnetoencephalographysignals",
+   "title": "MEGState: Phoneme Decoding from Magnetoencephalography Signals",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "; LibriBrain Competition @ NeurIPS 2025 | Study.research_objective=MEGState: Multi-Resolution Convolution + Sensor-wise SSM for MEG phoneme decoding on LibriBrain; test acc/kappa/F1 45.53/54.19/41.11 (+6.73/8.48/6.29 over baseline), leaderboar",
+   "decision": "include",
+   "timing": "target",
+   "first_public": "2025-12",
+   "design": "target"
+  },
+  {
+   "pid": "arxiv-2602-01247-mechint",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2602.01247",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2602.01247-mib2s",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "t_articulation, instructed_imagery | Acquisition.sensor_geometry=Multi-channel sEEG; Conv1D over raw signals (64 ch, k4 s4 p2, temporal downsampling) -> multi-layer bidirectional GRU (64 in) -> frame mel-spectrogram -> neural vocoder | repres",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2602.13447-msmsaad",
+   "key": "t:sampleleveleegbasedselectiveauditoryattentiondecodingwithmarkovswitchingmodels",
+   "title": "Sample-level EEG-based Selective Auditory Attention Decoding with Markov Switching Models",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2602.19395",
+   "key": "t:decafdynamicenvelopecontextawarefusionforspeechenvelopereconstructionfromeeg",
+   "title": "DECAF: Dynamic Envelope Context-Aware Fusion for Speech-Envelope Reconstruction from EEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2603.26394-catcn",
+   "key": "t:catcnacausalanticausaltemporalconvolutionalnetworkfordirectauditoryattentiondeco",
+   "title": "CA-TCN: A Causal-Anticausal Temporal Convolutional Network for Direct Auditory Attention Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2604-27866-lrsvoxmm",
+   "key": "t:lrsvoxmmabenchmarkforinthewildaudiovisualspeechrecognition",
+   "title": "LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2604.08359",
+   "key": "t:trackinglistenerattentiongazeguidedaudiovisualspeechenhancementframework",
+   "title": "Tracking Listener Attention: Gaze-Guided Audio-Visual Speech Enhancement Framework",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "r in multi-talker video: GG-VM selects YOLO5Face-detected face per gaze signal, feeds face features into pretrained AVSEMamba via zero-shot merge or partial visual fine-tuning (PVFT) | Cohort.demographics=AVSEC2-Gaze: eyeglass-perspective multi-",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2604.27866",
+   "key": "t:lrsvoxmmabenchmarkforinthewildaudiovisualspeechrecognition",
+   "title": "LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2604.27866-lrsvoxmm",
+   "key": "t:lrsvoxmmabenchmarkforinthewildaudiovisualspeechrecognition",
+   "title": "LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2605.01673-dpcnet",
+   "key": "t:delayedperceptualcommitmentrepresentationreadinessinstagewiseaudiovisuallearning",
+   "title": "Delayed Perceptual Commitment: Representation Readiness in Stage-wise Audio-Visual Learning",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2606.14120-faconformer",
+   "key": "t:faconformerfrequencyawareconvolutionaltransformerforauditoryattentiondecoding",
+   "title": "FAConformer: Frequency-Aware Convolutional Transformer for Auditory Attention Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2606.23712",
+   "key": "t:audiovisualcontrastivealignmentfordiffusionbasedvisualconditionedspeechenhanceme",
+   "title": "Audio-visual Contrastive Alignment for Diffusion-based Visual-conditioned Speech Enhancement",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2607-08236-tvta",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2607-26751-phonchar",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | authors=Zamora Vera (UOC), Gonzalez-Lopez (Univ. Granada CITIC) | venue=arXiv 2607.2",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026-07",
+   "design": "selective state-space decoder, intracortical brain-to-text"
+  },
+  {
+   "pid": "arxiv-2607-27268-eegfm",
+   "key": "t:doeegfoundationmodelstransfertospeechabenchmarkonovertandimaginedspeechdecoding",
+   "title": "Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "IC) | venue=arXiv 2607.27268 | Study.research_objective=First systematic benchmark of EEG foundation models (LaBraM, EEGMamba) vs convolutional baselines (EEGNet, ShallowFBCSPNet, EEGConformer) for speech decoding on UGR-MINDVOICE (overt/covert",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026-07",
+   "design": "EEG-Mamba evaluated on overt and imagined speech"
+  },
+  {
+   "pid": "arxiv-2607-27268-eegfmspeech",
+   "key": "t:doeseegfoundationmodelstransfertospeechabenchmarkonovertandimaginedspeechdecodin",
+   "title": "Does EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "y of Granada et al.) | venue=arXiv 2607.27268 | Study.research_objective=benchmark of EEG foundation models (LaBraM, EEGMamba) vs EEGNet on overt+imagined speech decoding across UGR-MINDVOICE and BCIC2020-T3: speech-mode (chance 33.3%) EEGNet 61",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026-07",
+   "design": "version"
+  },
+  {
+   "pid": "arxiv-2607.08236",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "tage ResNet-18空間encoder。各ResBlockのresidual branchへDropPath。 | technical_essence=TDAは空間をN=H×W位置別トークンに平坦化し位置埋込みを加える。共有の双方向Mambaで各位置の時間系列を処理し、各時刻の全体空間平均との差分をMLPと学習可能温度でスコア化、位置方向softmax重みでframe-level特徴を集約する。 | ProcessingStep.hyperparameters={'tempor",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2607.08236-tvta",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "luationProtocol.experimental_design=DVS-Lip benchmark: Acc1/Acc2/Acc vs 15 baselines (Event Clouds, I3D, MSTP family, E-Mamba, HFR-Lip, STCNet); ablations of TDA, VGA, teacher-student; qualitative viseme decoding | EvaluationRun.execution_artifa",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2607.18614-markovaad",
+   "key": "t:endtoendmarkovstatesequencelearningforauditoryattentiondecoding",
+   "title": "End-to-End Markov State Sequence Learning for Auditory Attention Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2607.25626",
+   "key": "t:jointtextaudioalignmentforeegtotextdecodinginchinesespeechproductionandperceptio",
+   "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2607.25626-eegalign",
+   "key": "t:jointtextaudioalignmentforeegtotextdecodinginchinesespeechproductionandperceptio",
+   "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2607.26751",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | arxiv_id=2607.26751v1 | paper_version=arXiv v1, 29 Jul 2026 | source_url=https://arx",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026-07",
+   "design": "version"
+  },
+  {
+   "pid": "arxiv-2607.26751-convmamba",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2607.26751-convmamba | title=Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | authors",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026-07",
+   "design": "version"
+  },
+  {
+   "pid": "arxiv-2607.27268",
+   "key": "t:doeegfoundationmodelstransfertospeechabenchmarkonovertandimaginedspeechdecoding",
+   "title": "Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ormer p<0.05 on three tasks; EEGConformer p=1.0.', 'pairwise': 'Speech mode: EEGNet vs LaBraM Δ=−4.0 pp, p=0.007; vs EEGMamba Δ=−4.7 pp, p<0.001. EEGMamba vs EEGNet semantic-category p=0.25, word p=0.79; LaBraM is below EEGNet on lexical tasks p",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026-07",
+   "design": "version"
+  },
+  {
+   "pid": "arxiv-2607.27268-eegf",
+   "key": "t:doeegfoundationmodelstransfertospeechabenchmarkonovertandimaginedspeechdecoding",
+   "title": "Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ent | Study.research_objective=First systematic benchmark: do large-scale-pretrained EEG foundation models (LaBraM, EEG-Mamba) transfer to overt/covert/imagined speech decoding vs compact CNN baselines under unified preprocessing+LOSO? | Study.u",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026-07",
+   "design": "version"
+  },
+  {
+   "pid": "arxiv-2608.10836",
+   "key": "t:whisperawarellmselfsuperviseduncertaintylearningforrobustwhisperedspeechrecognit",
+   "title": "Whisper-Aware LLM: Self-Supervised Uncertainty Learning for Robust Whispered Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r does not state the runtime substitute., Provenance of S1-S7 table scores (re-run by authors vs quoted) is not stated; S4 is an audio-visual system while the proposed model is audio-only., Denominator of the Hallucination Rate (count of file",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2609-36736-bcreview",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2609-36736-speechbcirev",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2609.11372-ramamba",
+   "key": "t:ramambanetareliabilityawareandmambabasedmultimodalfusionnetworkforauditoryattent",
+   "title": "RAMamba-Net: A Reliability-Aware and Mamba-Based Multimodal Fusion Network for Auditory Attention Detection",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2609.11372-ramamba | title=RAMamba-Net: A Reliability-Aware and Mamba-Based Multimodal Fusion Network for Auditory Attention Detection | a",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2609.18009",
+   "key": "t:sgmambasparsegraphguidedmambaforaudiovisualspeechenhancement",
+   "title": "SG-Mamba: Sparse Graph-Guided Mamba for Audio-Visual Speech Enhancement",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2609.18009 | doi=10.48550/arxiv.2609.18009 | title=SG-Mamba: Sparse Graph-Guided Mamba for Audio-Visual Speech Enhancement | venue=arXiv; NTNU + Academia Sinica | task_family=inte",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2609.31898-maestro",
+   "key": "t:maestroamultimodalauditoryattentionegocentricspeechtrackingopencorpus",
+   "title": "MAESTRO: a Multimodal Auditory-attention Egocentric Speech-TRacking Open corpus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "key": "t:sensesemanticneuralspeechsynthesisfrombraindynamicsviaspatialgraphencoding",
+   "title": "SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph Encoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026-09",
+   "design": "S4 blocks in EEG speech-synthesis encoder"
+  },
+  {
+   "pid": "arxiv-2610.00397",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditionalflowmatc",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "arxiv-2610.00397-neurotoken-aad",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditionalflowmatc",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "cvf-niu23-slts",
+   "key": "t:ontheaudiovisualsynchronizationforliptospeechsynthesis",
+   "title": "On the Audio-visual Synchronization for Lip-to-Speech Synthesis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ynchrony in LTS: time-aligned metrics + SLTS model with automatic synchronization mechanism (DSM corrects data offsets, SSM penalizes model asynchrony) | Study.unit_of_analysis=Aligned vs vanilla STOI/ESTOI/PESQ/MCD + w-WER/k-WER on GRID-4S-As",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1007-s41133-016-0001-z",
+   "key": "t:acommunicationparadigmusingsubvocalizedspeechtranslatingbrainsignalsintospeech",
+   "title": "A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "on=instructed_content | representation_kind=per-trial variances of first 4 principal representative features (PRF) from SSM covariance decomposition across 64 channels (99% variance; frontal-channel loadings FPZ/F2/CP6/FZ, PO4/FC2) | technical",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1016-j.cortex.2025.06.008",
+   "key": "p:doi-10.1016-j.cortex.2025.06.008",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2020.117282",
+   "key": "t:braininformedspeechseparationbissforenhancementoftargetspeakerinmultitalkerspeec",
+   "title": "Brain-informed speech separation (BISS) for enhancement of target speaker in multitalker speech perception",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1016-j.neuron.2020.12.026",
+   "key": "p:doi-10.1016-j.neuron.2020.12.026",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-023-42555-1",
+   "key": "t:highresolutionneuralrecordingsimprovetheaccuracyofspeechdecoding",
+   "title": "High-resolution neural recordings improve the accuracy of speech decoding",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "emographics=4 awake intra-operative patients (1 female, mean age 53): S1-S3 movement-disorder surgery with 128ch array; S4 tumor resection with 256ch array | sensor_hardware=LCP thin-film micro-ECoG arrays over SMC: 128ch (8x16, 1.33mm pitch)",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1038-s41593-026-02218-y",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-04741-2",
+   "key": "p:doi-10.1038-s41597-025-04741-2",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "downsampled 200 Hz; audio mel-spectrogram 80 bins, 16 kHz, 64 ms window / 20 ms hop | technical_essence=Conv1D 64ch k4 s4 p2 + dropout 0.7 + 3-layer biGRU 256 hidden + linear to 80 mel bins | decoder_route=direct_signal_to_audio | output_typ",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-019-47795-0",
+   "key": "t:comparisonoftwotalkerattentiondecodingfromeegwithnonlinearneuralnetworksandlinea",
+   "title": "Comparison of Two-Talker Attention Decoding from EEG with Nonlinear Neural Networks and Linear Methods",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1044-2023_jslhr-22-00319",
+   "key": "t:magtrackawearabletonguemotiontrackingsystemforsilentspeechinterfaces",
+   "title": "MagTrack: A Wearable Tongue Motion Tracking System for Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "periment | tested_population=healthy_volunteers | Cohort.demographics=4 male researchers: S1 35, S2 25 (vowels); S3 43, S4 33 (continuous); S4 also prior EMA data at UT Dallas lab | modalities=magnetic_tracking, microphone | observed_quantiti",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace8be",
+   "key": "t:directspeechreconstructionfromsensorimotorbrainactivitywithoptimizeddeeplearning",
+   "title": "Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "bility in the reconstructed audio | production_labels=ordinary_voiced_speech | Cohort.demographics=5 human subjects (S1-S5) with medication-resistant epilepsy temporarily implanted with HD-ECoG grids over sensorimotor cortex | sensor_hardware",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.ae8576",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech brain computer interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1101-2025.05.27.656311",
+   "key": "t:neuralhierarchyforcodingarticulatorydynamicsinspeechimageryandproduction",
+   "title": "Neural hierarchy for coding articulatory dynamics in speech imagery and production",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "els=instructed_imagery | Cohort.demographics=9 subjects undergoing awake brain-tumor surgery with high-density ECoG; S1-S5 Paradigm 1 (6 syllables), S6-S9 Paradigm 2 (8 syllables) | Dataset.collection_protocol=P1: syllable articulated/imagine",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1101-2025.07.30.667805",
+   "key": "t:imaginedspeechreconstructionwith3dneuralmetabolismandlargelanguagemodelintegrati",
+   "title": "Imagined Speech Reconstruction with 3D Neural Metabolism and Large Language Model Integration",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2018.2835719",
+   "key": "t:usingvisualspeechinformationinmaskingmethodsforaudiospeakerseparation",
+   "title": "Using Visual Speech Information in Masking Methods for Audio Speaker Separation",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n.activity_origin=overt_articulation | Cohort.demographics=GRID 30 speakers; experiments use 2 male (S2,S6) + 2 female (S4,S7) | dataset_description=GRID audio-visual corpus: 30 speakers x 1000 sentences, 25fps video; 4-speaker subset used |",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.aav6134",
+   "key": "t:speakerindependentauditoryattentiondecodingwithoutaccesstocleanspeechsources",
+   "title": "Speaker-independent auditory attention decoding without access to clean speech sources",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.974",
+   "key": "t:multimodalfnirseegsensorfusionreviewofdatadrivenmethodsandperspectivefornaturali",
+   "title": "Multimodal fNIRS–EEG sensor fusion: Review of data-driven methods and perspective for naturalistic brain imaging",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1186-s12911-026-03552-8",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.12688-openresafrica-16257.3",
+   "key": "t:eegbasedinnerspeechdecodingusingphaselockingandspatialfeatureswithadualbranchdee",
+   "title": "EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "population=speech_impairment | tested_population=healthy_volunteers | Cohort.demographics=DS1: 4 subjects (5 collected, S4 removed); DS2 (Nieto et al.): 10 participants | intended_use_cases=speech_restoration, assistive_text_entry | demonstra",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3003876",
+   "key": "t:competingspeechstreamsaresimultaneouslyrepresentedinthehumancortexduringattentio",
+   "title": "Competing speech streams are simultaneously represented in the human cortex during attention switching",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pcbi.1011244",
+   "key": "p:doi-10.1371-journal.pcbi.1011244",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.1523-ENEURO.0472-18.2019",
+   "key": "t:dynamicbraininteractionsduringpicturenaming",
+   "title": "Dynamic Brain Interactions during Picture Naming",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10426644-v1",
+   "key": "t:reconstructingthebrainslanguagenetworkfromnoninvasiveeegenablesinterpretablespee",
+   "title": "Reconstructing the brain’s language network from non-invasive EEG enables interpretable speech decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026",
+   "design": "EEGMamba among compared EEG language decoders"
+  },
+  {
+   "pid": "doi-10.21437-iberspeech.2024-18",
+   "key": "t:directspeechsynthesisfromnonaudiblespeechbiosignalsacomparativestudy",
+   "title": "Direct Speech Synthesis from Non-audible Speech Biosignals: A Comparative Study",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "'subjects': 4, 'tidigits_sentences': 'S1 324 / S2 308', 'tidigits_minutes': '10.3 / 8.0', 'arctic_sentences': 'S3 470 / S4 510', 'arctic_minutes': '26.9 / 28.0', 'tidigits_vocab': '11 words 21 phones', 'magnets': 6} | dataset_description=time",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2015-139",
+   "key": "t:reconstructingintelligibleaudiospeechfromvisualspeechfeatures",
+   "title": "Reconstructing intelligible audio speech from visual speech features",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "udio speech solely from visual speech features | Study.study_design=controlled_experiment | Study.unit_of_analysis=GRID S4 800/200 sentences | task_family=speech_reconstruction | extra.Task.target=spectral envelope from visual features | extr",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.3389-fninf.2025.1583428",
+   "key": "t:frompronouncedtoimaginedimprovingspeechdecodingwithmulticonditioneegdata",
+   "title": "From pronounced to imagined: improving speech decoding with multi-condition EEG data",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "per scenario: S1 imagined-only 80/20; S2 mixed imagined80+overt100 -> imagined20; S3 overt-only train -> imagined test; S4 multi-subject overt100(all)+imagined80(target) -> imagined20; z-score on train-fold params | system_name=EEGNet imagine",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2016.00349",
+   "key": "t:targetspeakerdetectionwithconcealedeegaroundtheear",
+   "title": "Target Speaker Detection with Concealed EEG Around the Ear",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2021.760611",
+   "key": "t:aspeechlevelbasedsegmentedmodeltodecodethedynamicauditoryattentionstatesinthecom",
+   "title": "A Speech-Level–Based Segmented Model to Decode the Dynamic Auditory Attention States in the Competing Speaker Scenes",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.3390-biology15141148",
+   "key": "t:closingthelooponthecocktailpartyeffectfromattentiondecodingtoneurosteeredselecti",
+   "title": "Closing the Loop on the Cocktail Party Effect: From Attention Decoding to Neuro-Steered Selective Hearing",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.3390-s22020649",
+   "key": "t:exploringsilentspeechinterfacesbasedonfrequencymodulatedcontinuouswaveradar",
+   "title": "Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "hy_volunteers | Cohort.demographics=S1 author 26M PhD student; S2 24F Psychologist (session1 only); S3 50F real estate; S4 22F Physiotherapist; S1+S4 asked to keep consistent speaking pattern | observed_quantities=position, other | intrusiven",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.3390-s26103212",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.3390-vibration5040041",
+   "key": "p:doi-10.3390-vibration5040041",
+   "title": null,
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ry=neck: digastric/mylohyoid/geniohyoid, platysma/thyrohyoid etc (s1-4); face: zygomaticus, orbicularis oris, mentalis (s5-8) | Acquisition.temporal_resolution=sEMG 2222 Hz, bandpass 20-450 Hz, gain 300; audio 44.1 kHz | Acquisition.instrumen",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.48550-arxiv.2501.06530",
+   "key": "t:multimodalspeechenhancementwithlimitedelectromyographychannels",
+   "title": "Multi-modal Speech Enhancement with Limited Electromyography Channels",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "mation_definition=EMG+AC -> fused spec | technical_essence=cross-modality fusion modules | technical_essence=modified SEMamba denoiser | EvaluationProtocol.experimental_design={'channels': 8, 'snr': 'low', 'conds': ['matched', 'mismatched']} | s",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.64898-2025.11.30.691403",
+   "key": "t:representationalignmentandgenerationacomprehensivesurveyoffoundationmodelsfornon",
+   "title": "Representation, Alignment, and Generation: A Comprehensive Survey of Foundation Models for Non-Invasive Brain Decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.64898-2025.12.10.693470",
+   "key": "t:speakeridentityisrobustlyencodedinspatialpatternsofintracranialeegforattentionde",
+   "title": "Speaker Identity is Robustly Encoded in Spatial Patterns of Intracranial EEG for Attention Decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.27.708564",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech Brain Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "iber24-pma2speech",
+   "key": "t:directspeechsynthesisfromnonaudiblespeechbiosignalsacomparativestudy",
+   "title": "Direct Speech Synthesis from Non-audible Speech Biosignals: A Comparative Study",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=Four healthy British English participants: S1–S2 recorded TiDigits digit strings (324/308 sentences, 10.3/8.0 min); S3–S4 recorded CMU Arctic phonetically-rich sentences (470/510 sentences, 26.9/28.0 min) | intended_use_cases=speech_restorat",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "icassp2017-tatulli-multimodal-cnn-vsr",
+   "key": "t:featureextractionusingmultimodalconvolutionalneuralnetworksforvisualspeechrecogn",
+   "title": "Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ry=lips video (640x480 60fps CMOS) + tongue ultrasound (320x240 60fps) -> CNN feature extraction (S1/S2 independent, S3/S4 multimodal joint) -> 1- or 2-stream HMM-GMM phonetic decoder (34 phonemes, 3-state triphone) -> phoneme sequence | Syst",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "ijcai-2026-402-hffnid",
+   "key": "t:hffnidahierarchicalfeaturefusionnetworkwithbiphasesubjectidmodulationforeegmelsp",
+   "title": "HFFN-ID: A Hierarchical Feature Fusion Network with Bi-Phase Subject ID Modulation for EEG Mel-Spectrogram Reconstruction",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026",
+   "design": "bidirectional Mamba in EEG character/digit decoder"
+  },
+  {
+   "pid": "isca-ahmed25-visualassess",
+   "key": "t:astudyonspeechassessmentwithvisualcues",
+   "title": "A Study on Speech Assessment with Visual Cues",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-birkholz12_interspeech",
+   "key": "t:advancesincombinedelectroopticalpalatography",
+   "title": "Advances in combined electro-optical palatography",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ate with WinEPG contact electrodes + 5 reflective optical distance sensors (LED+phototransistor, sequential drive) — S1–S4 midsagittal tongue-palate distance, S0 lip position — @100Hz, synchronized on laptop; feeds EPG-index + distance featur",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-cappellazzo25-smop",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-cappellazzo25_interspeech",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-ding26c_interspeech",
+   "key": "t:throughwallradarspeechacquisitionviacascadedattentionfusion",
+   "title": "Through-Wall Radar Speech Acquisition via Cascaded Attention Fusion",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-ding26d_interspeech",
+   "key": "t:sgadastateguidedadaptivedecisionframeworkforrobusteegbasedauditoryattentionswitc",
+   "title": "SGAD: A State-Guided Adaptive Decision Framework for Robust EEG-Based Auditory Attention Switch Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-drioli11_interspeech",
+   "key": "t:voiceprocessingbydynamicglottalmodelswithapplicationstospeechenhancement",
+   "title": "Voice processing by dynamic glottal models with applications to speech enhancement",
+   "year": 2011,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ise realizations | model_family=linear_model | ProcessingStep.architecture=EKF on linearization (Jacobian) of nonlinear state-space model; filtering on subset of stable states; augmented state = random-walk fold oscillation frequency + additive model-gap no",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-dumouchel09_interspeech",
+   "key": "t:cepstralandlongtermfeaturesforemotionrecognition",
+   "title": "Cepstral and Long-Term Features for Emotion Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ldout | evidence_relation=supported_within_scope | technical_limits=SVM-supervector S2 weak alone (60.91 UA); long-term S5 underperforms cepstral GMM in 5-class (36.91 vs 39.40); fusion gain over S1 small (+0.57 UA) | UA recall% on challenge",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-frye16_interspeech",
+   "key": "t:neuralresponsestospeechspecificmodulationsderivedfromaspectrotemporalfilterbank",
+   "title": "Neural Responses to Speech-Specific Modulations Derived from a Spectro-Temporal Filter Bank",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ls=ordinary_voiced_speech | representation_kind=2D Gabor spectro-temporal filterbank on mel spectrograms: 4 spectral S1-S4, 6 temporal T1-T6, 4 true ST groups; per-filter output tracks cortical high gamma 70-110Hz (z-scored) | technical_essen",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-kane13_interspeech",
+   "key": "t:usingphoneticfeatureextractiontodetermineoptimalspeechregionsformaximisingtheeff",
+   "title": "Using phonetic feature extraction to determine optimal speech regions for maximising the effectiveness of glottal source analysis",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "a set by max F1 for sparse classes) -> systems: baseline all-voiced params; S1 -high vowels; S2 -frication; S3 -nasals; S4 -nasals only; S5 baseline+4 feature contours -> SVM voice-quality classifier | TrainingRun.training_objective=ANN backp",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-katz14_interspeech",
+   "key": "t:optispeecharealtime3dvisualfeedbacksystemforspeechtraining",
+   "title": "Opti-speech: a real-time, 3d visual feedback system for speech training",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "bject's own perceptually-correct alveolar CV productions (/da/,/sa/,/na/); then repeated 4-syllable stimulus sets with (S4) and without (S1-3) visual feedback | EvaluationProtocol.test_material_selection=video+audio re-scored by author + inde",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-kawashima10_timstruct",
+   "key": "t:speechestimationinnonstationarynoiseenvironmentsusingtimingstructuresbetweenmout",
+   "title": "Speech Estimation in Non-Stationary Noise Environments Using Timing Structures between Mouth Movements and Sound Signals",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-kienegger25-selective",
+   "key": "t:steeringdeepnonlinearspatiallyselectivefiltersforweaklyguidedextractionofmovings",
+   "title": "Steering Deep Non-Linear Spatially Selective Filters for Weakly Guided Extraction of Moving Speakers",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-kim23g-diffe",
+   "key": "t:diffediffusionbasedlearningfordecodingimaginedspeecheeg",
+   "title": "Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-kim23g_interspeech",
+   "key": "t:diffediffusionbasedlearningfordecodingimaginedspeecheeg",
+   "title": "Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-lee24c-e2eeeg",
+   "key": "t:towardfullyendtoendlistenedspeechdecodingfromeegsignals",
+   "title": "Toward Fully-End-to-End Listened Speech Decoding from EEG Signals",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2024-06",
+   "design": "version of Lee et al. 2024"
+  },
+  {
+   "pid": "isca-lee24c_interspeech",
+   "key": "t:towardfullyendtoendlistenedspeechdecodingfromeegsignals",
+   "title": "Toward Fully-End-to-End Listened Speech Decoding from EEG Signals",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2024-06",
+   "design": "version of Lee et al. 2024"
+  },
+  {
+   "pid": "isca-liu25g-cnvsrc2024",
+   "key": "t:cnvsrc2024thesecondchinesecontinuousvisualspeechrecognitionchallenge",
+   "title": "CNVSRC 2024: The Second Chinese Continuous Visual Speech Recognition Challenge",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-liu25g_interspeech",
+   "key": "t:cnvsrc2024thesecondchinesecontinuousvisualspeechrecognitionchallenge",
+   "title": "CNVSRC 2024: The Second Chinese Continuous Visual Speech Recognition Challenge",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-luo25b-mispavsr",
+   "key": "t:pseudolabelsbasedneuralspeechenhancementfortheavsrtaskinthemispmeetingchallenge",
+   "title": "Pseudo Labels-based Neural Speech Enhancement for the AVSR Task in the MISP-Meeting Challenge",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "hallenge Dev/Eval sets; official Paraformer and Whisper pre-trained params for fairness; CER metric; system variants S1–S4 ablate front-end/pseudo-label choices | EvaluationRun.execution_artifacts=CER 5.44% Dev / 9.52% Eval; relative improvem",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-scheck25_interspeech",
+   "key": "t:diffmvetsdiffusionbasedmultivoiceelectromyographytospeechconversionusingspeakeri",
+   "title": "DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ription=single 23-year-old male proficient non-native English speaker with German accent, no impairments; EMG-Vox S1/S3/S4 used for pretraining; ethics-approved | dataset_description=10,185 utterances / 10:19h total: silent 6626 (06:34h) + au",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-simko11_interspeech",
+   "key": "t:investigatingthestabilityofintergesturaltimingrelations",
+   "title": "Investigating the stability of intergestural timing relations",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ts); consonantal closure onset and peak acceleration expressed on the V2 cycle are context-stable for some speakers (S2/S4/S3), supporting vowel-tier-referenced C timing as predicted by task-dynamic models | technical_limits=4 speakers, two V",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-sung26-fmrisp",
+   "key": "t:fmridecodingofspeechconditionsacrossbrainregionsofinterestforneuralevaluationofs",
+   "title": "fMRI Decoding of Speech Conditions Across Brain Regions of Interest for Neural Evaluation of Speech Enhancement",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-sung26_interspeech",
+   "key": "t:fmridecodingofspeechconditionsacrossbrainregionsofinterestforneuralevaluationofs",
+   "title": "fMRI Decoding of Speech Conditions Across Brain Regions of Interest for Neural Evaluation of Speech Enhancement",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-taylor16_interspeech",
+   "key": "p:isca-taylor16_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-vachhani18_interspeech",
+   "key": "p:isca-vachhani18_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ochs; GMM-HMM bootstrap: MLE, 100 senones, 8 Gaussians | extra.Protocol.evaluation_target=WER overall + per severity S1-S4; baseline = silence-trimmed HC training + fMLLR (29.06%); augmentation systems trained on synthetic-only or HC+syntheti",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-wand17_interspeech",
+   "key": "p:isca-wand17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tion=cross-speaker baseline collapses (13.5% single-source); gains vary strongly by speaker pair (8/9 improve, one pair s5->s6 best); 50-sequence significance only for single source; adversarial weight must ramp from zero (nonzero start disco",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-wang13b_interspeech",
+   "key": "t:anmribasedacousticstudyofmandarinvowels",
+   "title": "An MRI-based Acoustic Study of Mandarin Vowels",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "8 Beijing-region speakers (6M/2F, no pathology/dialect deviation, trained supine production with earphone scan-noise); SSM external-trigger synchronized acquisition skipping inhalation; ~30-36 repetitions x 3s sustain per vowel per subject |",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-yang98e_icslp",
+   "key": "t:estimationofvoicesourceandvocaltractparametersusingcombinedsubspacebasedandampli",
+   "title": "Estimation of voice source and vocal tract parameters using combined subspace-based and amplitude spectrum-based algorithm",
+   "year": 1998,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-yu25b-avcrossnet",
+   "key": "t:onlineavcrossnetacausalandefficientaudiovisualsystemforspeechenhancementandtarge",
+   "title": "Online AV-CrossNet: a Causal and Efficient Audiovisual System for Speech Enhancement and Target",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "isca-zhu25c-ssfdst",
+   "key": "t:ssfdstaspectrospatialfeaturesenhanceddeepspatiotemporalnetworkforeegbasedauditor",
+   "title": "SSF-DST: A Spectro-Spatial Features Enhanced Deep Spatiotemporal Network for EEG-Based Auditory",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "natneuro-02456-motordyn",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r_character_classification | elicitation=instructed_content | extra.Production.scope_note=Two paradigms: Paradigm 1 (S1-S5) visual syllable cue -> articulate 5x (SA) or imagine 5x (SI), 6 syllables; Paradigm 2 (S6-S9) auditory syllable then S",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-10025398-cingulofrontal",
+   "key": "t:predictiveneuromodulationofcingulofrontalneuraldynamicsinmajordepression",
+   "title": "Predictive neuromodulation of cingulo-frontal neural dynamics in major depression",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-10330878-painstate",
+   "key": "t:firstinhumanpredictionofchronicpainstateusingintracranialneuralbiomarkers",
+   "title": "First-in-human prediction of chronic pain state using intracranial neural biomarkers",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-10402019-oscillatorymodel",
+   "key": "t:adynamicgenerativemodelcanextractinterpretableoscillatorycomponents",
+   "title": "A dynamic generative model can extract interpretable oscillatory components",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-10437206-closedloop",
+   "key": "t:largescaleclosedloopinterrogationofneuralcircuitsunderlyingcognition",
+   "title": "Large-scale, closed-loop interrogation of neural circuits underlying cognition",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-10510111-berezutskaya",
+   "key": "t:directspeechreconstructionfromsensorimotorbrainactivitywithoptimizeddeeplearning",
+   "title": "Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tion_artifacts=Word decoding in reconstructed speech 92-100% (chance 8%); perceptually intelligible Dutch speech; S1/S2/S5 outperform S3/S4 (bad electrodes: S4 had 17) | extra.Output.output_kind=Intelligible reconstructed speech directly from",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-10634964-phonmanifold",
+   "key": "t:neuralmanifoldscarryreactivationofphoneticrepresentationsduringsemanticprocessin",
+   "title": "Neural manifolds carry reactivation of phonetic representations during semantic processing",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-10859875-tvglmdyn",
+   "key": "t:timevaryinggeneralizedlinearmodelscharacterizinganddecodingneuronaldynamicsinhig",
+   "title": "Time-varying generalized linear models: characterizing and decoding neuronal dynamics in higher visual areas",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-10913727-multispace",
+   "key": "t:multimodalsubspaceidentificationformodelingdiscretecontinuousspikingandfieldpote",
+   "title": "Multimodal subspace identification for modeling discrete-continuous spiking and field potential population activity",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-11595501-eegdl",
+   "key": "t:decodingimaginedspeechfromeegdataahybriddeeplearning",
+   "title": "Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-11595501-hybdl-imgspeech",
+   "key": "t:decodingimaginedspeechfromeegdataahybriddeeplearningapproachtocapturingspatialan",
+   "title": "Decoding imagined speech from EEG data: a hybrid deep learning approach to capturing spatial and temporal features",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-11595501-hybriddl",
+   "key": "t:decodingimaginedspeechfromeegdataahybriddeeplearningapproachtocapturingspatialan",
+   "title": "Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-11903136-cub",
+   "key": "t:semanticlanguagedecodingacrossparticipantsandstimulusmodalities",
+   "title": "Semantic language decoding across participants and stimulus modalities",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ech_impairment, other | tested_population=healthy_volunteers | Cohort.demographics=7 participants (S1 m38,S2 m25,S3 m22,S4 f22,...) | intended_use_cases=speech_restoration, other | production_labels=ordinary_voiced_speech | Acquisition.signal",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-11936488-transwaves",
+   "key": "t:transformersandcorticalwavesencodersforpullingincontextacrosstime",
+   "title": "Transformers and cortical waves: encoders for pulling in context across time",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-12185313-hwstates",
+   "key": "t:humanmotorcortexencodescomplexhandwritingthroughasequenceofstableneuralstates",
+   "title": "Human motor cortex encodes complex handwriting through a sequence of stable neural states",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-12713671-spkidspatial",
+   "key": "t:speakeridentityisrobustlyencodedinspatialpatternsofintracranialeegforattention",
+   "title": "Speaker Identity is Robustly Encoded in Spatial Patterns of Intracranial EEG for Attention",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-12713671-spkrid",
+   "key": "t:speakeridentityisrobustlyencodedinspatialpatternsofintracrani",
+   "title": "Speaker Identity is Robustly Encoded in Spatial Patterns of Intracrani",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-12944054-bonecond",
+   "key": "t:enhancingboneconductionsensorsignalsviaselfsupervisedacousticpriorsandkeyvalueme",
+   "title": "Enhancing Bone Conduction Sensor Signals via Self-Supervised Acoustic Priors and Key-Value Memory.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13211074-imgrev",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13211074-isbcirev",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain-Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13317701-bcireview",
+   "key": "t:braincomputerinterfacesthedawnofaneweraindiseasetreatment",
+   "title": "Brain-Computer Interfaces: The Dawn of a New Era in Disease Treatment.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13383455-b2s",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13406005-cocktail",
+   "key": "t:closingthelooponthecocktailpartyeffectfromattentiondecoding",
+   "title": "Closing the Loop on the Cocktail Party Effect: From Attention Decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13406005-neurosteer",
+   "key": "t:closingthelooponthecocktailpartyeffectfromattentiondecodingtoneurosteeredselecti",
+   "title": "Closing the Loop on the Cocktail Party Effect: From Attention Decoding to Neuro-Steered Selective Hearing",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13426423-roadmap",
+   "key": "t:fromtradeoffstotranslationaninterdisciplinaryroadmapforneurotechnology",
+   "title": "From trade-offs to translation: An interdisciplinary roadmap for neurotechnology",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13493818-bibci",
+   "key": "t:towardsneuromorphicneurotechnologiesintegratingbraininspiredcomputingwithbrainco",
+   "title": "Towards neuromorphic neurotechnologies: integrating brain-inspired computing with brain-computer interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13633114-aadrt",
+   "key": "t:realtimebraincontrolledselectivehearingenhancesspeechperceptioninmultitalkerenvi",
+   "title": "Real-time brain-controlled selective hearing enhances speech perception in multi-talker environments",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "k_encoding=natural_utterance | task_family=speech_activity_detection | Cohort.demographics=4 iEEG epilepsy patients (S1–S4), self-reported normal hearing; S2–S4 native English, S1 non-native; coverage over STG/auditory cortex per clinical nee",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13633114-iiegaad",
+   "key": "t:realtimebraincontrolledselectivehearingenhancesspeechperceptioninmultitalkerenvi",
+   "title": "Real-time brain-controlled selective hearing enhances speech perception in multi-talker environments",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "iced_speech | Acquisition.sensor_geometry=epilepsy-monitoring sEEG depth + ECoG grid over temporal lobe (S1/S3 L, S2 R, S4 bilateral); speech-responsive electrodes | representation_kind=reconstructed attended speech envelope from preceding 40",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13633126-bimanualtype",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterp",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after p",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13633126-bitype",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-13633126-bityping",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-2645675-bayesnoise",
+   "key": "t:lipreadingaidswordrecognitionmostinmoderatenoiseabayesianexplanationusinghighdim",
+   "title": "Lip-Reading Aids Word Recognition Most in Moderate Noise: A Bayesian Explanation Using High-Dimensional Feature Space",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-2645675-lipbayes",
+   "key": "t:lipreadingaidswordrecognitionmostinmoderatenoiseabayesianexplanationusinghighdim",
+   "title": "Lip-reading aids word recognition most in moderate noise: a Bayesian explanation using high-dimensional feature space",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-4652844-robustmeg",
+   "key": "t:robustdecodingofselectiveauditoryattentionfrommeginacompetin",
+   "title": "Robust decoding of selective auditory attention from MEG in a competin",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-4863149-ecog-word-pairs",
+   "key": "t:wordpairclassificationduringimaginedspeechusingdirectbrainrecordings",
+   "title": "Word pair classification during imagined speech using direct brain recordings",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y (binary choice within pair) | Claim.claim_scope=ECoG high-gamma decodes imagined words pairwise up to 88% (best pair, S4), mean 58% across 15 pairs | Claim.claim_scope=listening (89%) and overt (86%) decode better than imagined; partially o",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-4961688-ceegrid",
+   "key": "t:targetspeakerdetectionwithconcealedeegaroundtheear",
+   "title": "Target speaker detection with concealed EEG around the ear",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-4961688-eareeg",
+   "key": "t:targetspeakerdetectionwithconcealedeegaroundtheear",
+   "title": "Target Speaker Detection with Concealed EEG Around the Ear",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5026156-fnirsspeech",
+   "key": "t:speechevokedactivationinadulttemporalcortexmeasuredusingfunctionalnearinfraredsp",
+   "title": "Speech-evoked activation in adult temporal cortex measured using functional near-infrared spectroscopy (fNIRS): Are the measurements reliable?",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5116473-bbci",
+   "key": "t:theberlinbraincomputerinterfaceprogressbeyondcommunicationandcontrol",
+   "title": "The Berlin Brain-Computer Interface: Progress Beyond Communication and Control",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5355525-semglip3d",
+   "key": "t:predicting3dlipmovementusingfacialsemgafirststeptowardsestimatingfunctionalandae",
+   "title": "Predicting 3D lip movement using facial sEMG: a first step towards estimating functional and aesthetic outcome of oral cancer surgery",
+   "year": 2017,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "8 muscles bilateral) + 3x Basler avA1000-100gc tracking 16 facial markers | technical_essence=16-channel sEMG vector -> state-space model -> predicted 3D lip marker displacements; leave-one-out validation; cross-correlation per marker | SystemConfiguration.",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5371026-bcinoise",
+   "key": "t:signalindependentnoiseinintracorticalbraincomputerinterfacescausesmovementtimepr",
+   "title": "Signal-independent noise in intracortical brain-computer interfaces causes movement time properties inconsistent with Fitts law.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5406739-reach-prior",
+   "key": "t:priorknowledgeoftargetdirectionandintendedmovementselectionimprovesindirectreach",
+   "title": "Prior Knowledge of Target Direction and Intended Movement Selection Improves Indirect Reaching Movement Decoding.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5461249-eegfmri-link",
+   "key": "t:anewgenerationofbraincomputerinterfacesdrivenbydiscoveryoflatenteegfmrilinkagesu",
+   "title": "A New Generation of Brain-Computer Interfaces Driven by Discovery of Latent EEG-fMRI Linkages Using Tensor Decomposition.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5466511-boldclean",
+   "key": "t:methodsforcleaningtheboldfmrisignal",
+   "title": "Methods for cleaning the BOLD fMRI signal.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5519212-cubature-kalman",
+   "key": "t:hybridcubaturekalmanfilteringforidentifyingnonlinearmodelsfromsampledrecordinges",
+   "title": "Hybrid Cubature Kalman filtering for identifying nonlinear models from sampled recording: Estimation of neuronal dynamics.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5522881-hybrid-bci",
+   "key": "t:hybridbraincomputerinterfacetechniquesforimprovedclassificationaccuracyandincrea",
+   "title": "Hybrid Brain-Computer Interface Techniques for Improved Classification Accuracy and Increased Number of Commands: A Review.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5522881-hybridbci",
+   "key": "t:hybridbraincomputerinterfacetechniquesforimprovedclassificationaccuracyandincrea",
+   "title": "Hybrid brain–computer interface techniques for improved classification accuracy and increased number of commands: a review",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5547077-bmi-lifetime",
+   "key": "t:leveragingneuraldynamicstoextendfunctionallifetimeofbrainmachineinterfaces",
+   "title": "Leveraging neural dynamics to extend functional lifetime of brain-machine interfaces.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5568457-trfest",
+   "key": "t:dynamicestimationoftheauditorytemporalresponsefunctionfrommeg",
+   "title": "Dynamic Estimation of the Auditory Temporal Response Function From MEG",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5591042-clickcal",
+   "key": "t:retrospectivelysupervisedclickdecodercalibrationforselfcalibratingpointandclickb",
+   "title": "Retrospectively supervised click decoder calibration for self-calibrating point-and-click brain-computer interfaces.",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5592436-cns2017-p1",
+   "key": "t:26thannualcomputationalneurosciencemeetingcns2017part1",
+   "title": "26th Annual Computational Neuroscience Meeting (CNS*2017): Part 1.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5592442-cns2017-p2",
+   "key": "t:26thannualcomputationalneurosciencemeetingcns2017part2",
+   "title": "26th Annual Computational Neuroscience Meeting (CNS*2017): Part 2.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5665393-nbandspectra",
+   "key": "t:robustestimationofsparsenarrowbandspectrafromneuronalspikingdata",
+   "title": "Robust Estimation of Sparse Narrowband Spectra from Neuronal Spiking Data.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5671609-nerverev",
+   "key": "t:selectivityandlongevityofperipheralnerveandmachineinterfacesareview",
+   "title": "Selectivity and Longevity of Peripheral-Nerve and Machine Interfaces: A Review.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5679238-paincodes",
+   "key": "t:decipheringneuronalpopulationcodesforacutethermalpain",
+   "title": "Deciphering neuronal population codes for acute thermal pain.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5681401-attnmodel",
+   "key": "t:agraphicalmodelforonlineauditoryscenemodulationusingeegevidenceforattention",
+   "title": "A Graphical Model for Online Auditory Scene Modulation Using EEG Evidence for Attention.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5741641-pointproc",
+   "key": "t:amarkedpointprocessframeworkforextracellularelectricalpotentials",
+   "title": "A Marked Point Process Framework for Extracellular Electrical Potentials.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5776037-virt4d",
+   "key": "t:afourdimensionalvirtualhandbrainmachineinterfaceusingactivedimensionselection",
+   "title": "A four-dimensional virtual hand brain-machine interface using active dimension selection.",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5805380-attnselect",
+   "key": "t:neuraldecodingofattentionalselectioninmultispeakerenvironments",
+   "title": "Neural decoding of attentional selection in multi-speaker environments",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5823702-rapidcalib",
+   "key": "t:rapidcalibrationofanintracorticalbraincomputerinterfaceforpeoplewithtetraplegia",
+   "title": "Rapid calibration of an intracortical brain-computer interface for people with tetraplegia.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5895763-hybridvsmc",
+   "key": "t:decodingspeechwithintegratedhybridsignalsrecordedfromthehumanventralmotorcortex",
+   "title": "Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "012); 10 received the custom hybrid electrode + grids, 6 analyzed after QC (9 implanted, 8 usable); unilateral in S1/S2/S4/S5, bilateral in S3/S6; written consent under institutional ethics | intended_use_cases=speech_restoration, assistive_t",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5937559-synergies",
+   "key": "t:asystematicreviewonmusclesynergiesfrombuildingblocksofmotorbehaviortoaneurorehab",
+   "title": "A Systematic Review on Muscle Synergies: From Building Blocks of Motor Behavior to a Neurorehabilitation Tool.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-5938416-bayesatt",
+   "key": "t:realtimetrackingofselectiveauditoryattentionfrommeeg",
+   "title": "Real-Time Tracking of Selective Auditory Attention From M/EEG",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6104172-motorbci",
+   "key": "t:datadriventransducerdesignandidentificationforinternallypacedmotorbraincomputeri",
+   "title": "Data-Driven Transducer Design and Identification for Internally-Paced Motor Brain Computer Interfaces: A Review.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6186847-phasevar",
+   "key": "t:reducingtheeffectofspuriousphasevariationsinneuraloscillatorysignals",
+   "title": "Reducing the Effect of Spurious Phase Variations in Neural Oscillatory Signals.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6212489-initialdip",
+   "key": "t:existenceofinitialdipforbcianillusionorreality",
+   "title": "Existence of Initial Dip for BCI: An Illusion or Reality.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6231049-refitfinger",
+   "key": "t:corticaldecodingofindividualfingergroupmotionsusingrefitkalmanfilter",
+   "title": "Cortical Decoding of Individual Finger Group Motions Using ReFIT Kalman Filter.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6286377-armspeed",
+   "key": "t:decodingarmspeedduringreaching",
+   "title": "Decoding arm speed during reaching.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6380887-lfads",
+   "key": "t:inferringsingletrialneuralpopulationdynamicsusingsequentialautoencoders",
+   "title": "Inferring single-trial neural population dynamics using sequential auto-encoders.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6476983-adaptiveartifact",
+   "key": "t:adaptiveartifactremovalfromintracorticalchannelsforaccuratedecodingofaforcesigna",
+   "title": "Adaptive Artifact Removal From Intracortical Channels for Accurate Decoding of a Force Signal in Freely Moving Rats.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6520028-aadnoclean",
+   "key": "t:speakerindependentauditoryattentiondecodingwithoutaccesstocleanspeechsources",
+   "title": "Speaker-independent auditory attention decoding without access to clean speech sources.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6624411-picnaming",
+   "key": "t:dynamicbraininteractionsduringpicturenaming",
+   "title": "Dynamic Brain Interactions during Picture Naming.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6657402-selatt",
+   "key": "t:decodingselectiveattentioninnormalhearinglistenersandbilateral",
+   "title": "Decoding Selective Attention in Normal Hearing Listeners and Bilateral",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6687829-twotalker",
+   "key": "t:comparisonoftwotalkerattentiondecodingfromeegwithnonlinearneuralnetworksandlinea",
+   "title": "Comparison of Two-Talker Attention Decoding from EEG with Nonlinear Neural Networks and Linear Methods.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6788380-lowdimkin",
+   "key": "t:lowdimensionalmotorcortexdynamicspreservekinematicsinformationduringunconstraine",
+   "title": "Low-Dimensional Motor Cortex Dynamics Preserve Kinematics Information During Unconstrained Locomotion in Nonhuman Primates.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6859843-vargranger",
+   "key": "t:estimationofvectorautoregressiveparametersandgrangercausalityfromnoisymultichann",
+   "title": "Estimation of Vector Autoregressive Parameters and Granger Causality From Noisy Multichannel Data",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6889345-hierctrl",
+   "key": "t:hierarchicalmotorcontrolinmammalsandmachines",
+   "title": "Hierarchical motor control in mammals and machines",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-6980278-seizurerisk",
+   "key": "t:prospectivevalidationstudyofanepilepsyseizurerisksystemforoutpatientevaluation",
+   "title": "Prospective validation study of an epilepsy seizure risk system for outpatient evaluation",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7286310-effconn",
+   "key": "t:modelbasedwholebraineffectiveconnectivitytostudydistributedcognitioninhealthandd",
+   "title": "Model-based whole-brain effective connectivity to study distributed cognition in health and disease",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7337233-motorexplay",
+   "key": "t:replayoflearnedneuralfiringsequencesduringrestinhumanmotorcortex",
+   "title": "Replay of Learned Neural Firing Sequences during Rest in Human Motor Cortex",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7355237-spatfilt",
+   "key": "t:stimulusawarespatialfilteringforsingletrialneuralresponseand",
+   "title": "Stimulus-aware spatial filtering for single-trial neural response and",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7451990-kalman",
+   "key": "t:modelingtimevaryingbrainnetworkswithaselftuningoptimizedkalmanfilter",
+   "title": "Modeling time-varying brain networks with a self-tuning optimized Kalman filter",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7486259-neuromodmood",
+   "key": "t:acausalnetworkanalysisofneuromodulationinthemoodprocessingnetwork",
+   "title": "A Causal Network Analysis of Neuromodulation in the Mood Processing Network",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7512905-audobject",
+   "key": "t:identificationofauditoryobjectspecificattentionfromsingletrialelectroencephalogr",
+   "title": "Identification of Auditory Object-Specific Attention from Single-Trial Electroencephalogram Signals via Entropy Measures and Machine Learning",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7596741-dccam1",
+   "key": "t:decodingkinematicinformationfromprimarymotorcortexensembleactivitiesusingadeepca",
+   "title": "Decoding Kinematic Information From Primary Motor Cortex Ensemble Activities Using a Deep Canonical Correlation Analysis",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7598774-stimmaptract",
+   "key": "t:noveldeeplearningnetworkanalysisofelectricalstimulationmappingdrivendiffusionmri",
+   "title": "Novel Deep Learning Network Analysis of Electrical Stimulation Mapping-Driven Diffusion MRI Tractography to Improve Preoperative Evaluation of Pediatric Epilepsy",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7598906-multiarearm",
+   "key": "t:neuronalactivitydistributedinmultiplecorticalareasduringvoluntarycontrolofthenat",
+   "title": "Neuronal Activity Distributed in Multiple Cortical Areas during Voluntary Control of the Native Arm or a Brain-Computer Interface",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7655113-commcontrol",
+   "key": "t:modelsofcommunicationandcontrolforbrainnetworksdistinctionsconvergenceandfutureo",
+   "title": "Models of communication and control for brain networks: distinctions, convergence, and future outlook",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7717175-neurocurrent",
+   "key": "t:neurocurrentresponsefunctionsaunifiedapproachtomegsourceanalysisunderthecontinuo",
+   "title": "Neuro-current response functions: A unified approach to MEG source analysis under the continuous stimuli paradigm",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7761847-gabor-vsr",
+   "key": "t:visualspeechrecognitionwithlightweightpsychologicallymotivatedgaborfeatures",
+   "title": "Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Cohort.demographics=Grid corpus: 34 speakers x 1000 utterances; focused subset S1-S6, S12-S20; single-speaker models S4, S5 | tested_population=healthy_volunteers | EvaluationProtocol.experimental_design=word/phrase recognition on Grid cor",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7801741-auditorycues",
+   "key": "t:auditorycuesrevealintendedmovementinformationinmiddlefrontalgyrusneuronalensembl",
+   "title": "Auditory cues reveal intended movement information in middle frontal gyrus neuronal ensemble activity of a person with tetraplegia",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7828508-onlineaad",
+   "key": "t:implementationofanonlineauditoryattentiondetectionmodel",
+   "title": "Implementation of an Online Auditory Attention Detection Model",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-7840738-multiscalemotor",
+   "key": "t:multiscalelowdimensionalmotorcorticalstatedynamicspredictnaturalisticreachandgra",
+   "title": "Multiscale low-dimensional motor cortical state dynamics predict naturalistic reach-and-grasp behavior",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-8056438-biss",
+   "key": "t:braininformedspeechseparationbissforenhancementoftargetspeaker",
+   "title": "Brain-informed speech separation (BISS) for enhancement of target speaker",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-8143791-aad",
+   "key": "t:eegbaseddetectionofthelocusofauditoryattentionwithconvolutionalneuralnetworks",
+   "title": "EEG-based detection of the locus of auditory attention with convolutional neural networks",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-8259355-discriminativekalman",
+   "key": "t:thediscriminativekalmanfilterforbayesianfilteringwithnonlinearandnongaussianobse",
+   "title": "The Discriminative Kalman Filter for Bayesian Filtering with Nonlinear and Nongaussian Observation Models",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-8322190-aadrl",
+   "key": "t:dynamicselectiveauditoryattentiondetectionusingrnnandreinforcementlearning",
+   "title": "Dynamic selective auditory attention detection using RNN and reinforcement learning",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-8323844-neuroengineering",
+   "key": "t:systemsneuroengineeringunderstandingandinteractingwiththebrain",
+   "title": "Systems Neuroengineering: Understanding and Interacting with the Brain",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-8463672-spikewavelet",
+   "key": "t:capturingspiketraintemporalpatternwithwaveletaveragecoefficientforbrainmachinein",
+   "title": "Capturing spike train temporal pattern with wavelet average coefficient for brain machine interface",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-8559728-biomimeticstim",
+   "key": "t:acomprehensivemodelbasedframeworkforoptimaldesignofbiomimeticpatternsofelectrica",
+   "title": "A comprehensive model-based framework for optimal design of biomimetic patterns of electrical stimulation for prosthetic sensation",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-8648261-linmodel",
+   "key": "t:linearmodelingofneurophysiologicalresponsestospeechandother",
+   "title": "Linear Modeling of Neurophysiological Responses to Speech and Other",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-8866945-segatt",
+   "key": "t:aspeechlevelbasedsegmentedmodeltodecodethedynamicauditory",
+   "title": "A Speech-Level-Based Segmented Model to Decode the Dynamic Auditory",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-8874015-networktimeseries",
+   "key": "t:networkanalysisoftimeseriesnovelapproachestonetworkneuroscience",
+   "title": "Network Analysis of Time Series: Novel Approaches to Network Neuroscience",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-8900181-metastable",
+   "key": "t:metastabledynamicsofneuralcircuitsandnetworks",
+   "title": "Metastable dynamics of neural circuits and networks",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-8925650-structureactivity",
+   "key": "t:linkingbrainstructureactivityandcognitivefunctionthroughcomputation",
+   "title": "Linking Brain Structure, Activity, and Cognitive Function through Computation",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-9056584-closedloopctrl",
+   "key": "t:closedloopenhancementandneuraldecodingofcognitivecontrolinhumans",
+   "title": "Closed-loop enhancement and neural decoding of cognitive control in humans",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-9387855-netdyn",
+   "key": "t:networkmodelingofdynamicbraininteractionspredictsemergenceofneuralinformationtha",
+   "title": "Network modeling of dynamic brain interactions predicts emergence of neural information that supports human cognitive behavior",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-9435442-nlgc",
+   "key": "t:nlgcnetworklocalizedgrangercausalitywithapplicationtomegdirectionalfunctionalcon",
+   "title": "NLGC: Network localized Granger causality with application to MEG directional functional connectivity analysis",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-9469793-hippgamma",
+   "key": "t:acontroltheoreticalsystemformodulatinghippocampalgammaoscillationsusingstimulati",
+   "title": "A Control-Theoretical System for Modulating Hippocampal Gamma Oscillations Using Stimulation of the Posterior Cingulate Cortex",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-9676543-mlprecision",
+   "key": "t:modernviewsofmachinelearningforprecisionpsychiatry",
+   "title": "Modern views of machine learning for precision psychiatry",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-9761688-closedloopstim",
+   "key": "t:closedloopstimulationusingamultiregionbrainmachineinterfacehasanalgesiceffectsin",
+   "title": "Closed-loop stimulation using a multiregion brain-machine interface has analgesic effects in rodents",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-9928778-audmodels",
+   "key": "t:quantitativemodelsofauditorycorticalprocessing",
+   "title": "Quantitative models of auditory cortical processing",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc-PMC10634547",
+   "key": "t:inhibitorytmsovervisualareav5mtdisruptsvisualspeechrecognition",
+   "title": "Inhibitory TMS over Visual Area V5/MT Disrupts Visual Speech Recognition",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ".8 | Dataset.collection_protocol=4 sessions (S1 fMRI localizer, S2/S3 cTBS V5/MT vs vertex counterbalanced 3-14d apart, S4 behavioral 1-3d); 48 muted syllable videos (one female German speaker, black background) + 336 random-dot motion-direct",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc13374923-switchstreams",
+   "key": "t:competingspeechstreamsaresimultaneouslyrepresentedinthehumancortexduringattentio",
+   "title": "Competing speech streams are simultaneously represented in the human cortex during attention switching",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "pmc2645675_lipnoise",
+   "key": "t:lipreadingaidswordrecognitionmostinmoderatenoiseabayesianexplanationusinghighdim",
+   "title": "Lip-Reading Aids Word Recognition Most in Moderate Noise: A Bayesian Explanation Using High-Dimensional Feature Space",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "srep-66298-electrode-is",
+   "key": "t:decodingimaginedspeechroleofelectrodelocalizationandsubjectspecificclassificatio",
+   "title": "Decoding imagined speech: role of electrode localization and subject-specific classification",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ithout_attention_mean': 71.04, 'kappa': 0.9206} | Observation.measurement_instrument={'instrument': 'ETC, best subject (S5)'} | Observation.measurement_instrument={'instrument': 'KNN classifier'} | ETC mean accuracy % | LSTM-SWA mean accuracy",
+   "decision": "exclude",
+   "reason": "no deep state-space layer applied to neural signals in a speech or language decoder (classical state-space model, audio-only use, citation or listing only, participant or electrode label, or not a decoder)"
+  },
+  {
+   "pid": "uef-20261375-listenss",
+   "key": "t:decodinglistenedspeechfromraweegsignalsusingsubjectindependentembeddingsandpretr",
+   "title": "Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026",
+   "design": "S4 encoder compared for listened-speech EEG"
+  },
+  {
+   "pid": "uef-kapoor26_thesis",
+   "key": "t:decodinglistenedspeechfromraweegsignalsusingsubjectindependentembeddingsandpretr",
+   "title": "Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026",
+   "design": "version"
+  }
+ ],
+ "usual_approach": {
+  "design": "deep state-space layers (S4 or Mamba) in an EEG encoder that reconstructs heard speech",
+  "n": 2,
+  "tier": "confirmed",
+  "population_unique": 2,
+  "pids": [
+   "arxiv-2406.08644",
+   "arxiv-2501.10402"
+  ],
+  "note": "prior (before June 2025, by month): Lee et al. 2024 and SSM2Mel; per-sensor 0 of 2; MEG 0 of 2; phoneme classification 0 of 2. [concurrent] 2 besides the target: POSSM (2025-06-05, intracortical phoneme sequences, S4D and Mamba compared) and DMF2Mel; [later] 6."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2406.08644",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "consists of convolution blocks and Structured State Space Sequence (S4) layers"
+  },
+  {
+   "pid": "arxiv-2501.10402",
+   "role": "prior",
+   "loc": "Abstract; Sec. II",
+   "quote": "introduces a novel Mamba module to effectively model the long sequence of EEG signals"
+  },
+  {
+   "pid": "arxiv-2506.05320",
+   "role": "prior",
+   "loc": "Sec. 3.3, Table 3",
+   "quote": "S4D 35.99 Mamba 32.19"
+  },
+  {
+   "pid": "isca-zuazo26-megconf",
+   "role": "sota",
+   "loc": "Abstract; Table 1; Sec. 6",
+   "quote": "73.6% (Phoneme) on the leaderboard, winning the Phoneme Classification Standard track"
+  },
+  {
+   "pid": "arxiv-2512.17978",
+   "role": "target",
+   "loc": "Sec. 2.2; Table 1",
+   "quote": "Next, the Sensor-wise SSM module models global temporal dependencies in a sensor-specific manner."
+  }
+ ],
+ "prior_time_tally": {
+  "window": "prior = first public before 2025-06; [concurrent] 2025-06 to 2026-06; [later] after 2026-06, by month (target first public 2025-12-19)",
+  "records_screened": 281,
+  "included_records": 21,
+  "included_unique": 11,
+  "population_prior_unique": 2,
+  "design_counts": [
+   {
+    "design": "listened-speech EEG decoder with state-space layers",
+    "n": 2,
+    "of": 2
+   },
+   {
+    "design": "state-space layer run separately per sensor",
+    "n": 0,
+    "of": 2
+   },
+   {
+    "design": "MEG input",
+    "n": 0,
+    "of": 2
+   },
+   {
+    "design": "phoneme classification",
+    "n": 0,
+    "of": 2
+   }
+  ],
+  "concurrent_unique": [
+   "arxiv-2506.05320",
+   "arxiv-2507.07526"
+  ],
+  "later_unique": 6
+ },
+ "state_of_the_art": {
+  "pid": "isca-zuazo26-megconf",
+  "year": 2025,
+  "timing": "concurrent",
+  "metric": "LibriBrain 2025 phoneme final independent holdout, 39 classes, 100-sample averages, macro-F1, five-seed majority vote; MEGState 73% on the same holdout (organisers' Table 1); Conformer, not a state-space decoder",
+  "value": 73.6,
+  "unit": "%"
+ },
+ "recall_note": "whole-collection source-text search for structured or selective state-space and Mamba terms (179 records beyond the study records), screened with the study-record matches on main text for deep state-space terms co-occurring with neural-signal terms",
+ "used_by": [
+  "megstate-phoneme-decoding-from-magnetoencephalography-signals"
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "missed": [],
+  "seeds": [
+   "arxiv-2506.05320",
+   "arxiv-2507.07526",
+   "arxiv-2501.10402"
+  ],
+  "note": "seeds named by the independent evaluation, not taken from the included set"
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 90,
+  "fulltext_only_folders": 179,
+  "usual_approach": {
+   "design": "deep state-space layers (S4 or Mamba) in an EEG encoder that reconstructs heard speech",
+   "n": 2,
+   "tier": "confirmed",
+   "population_unique": 2
+  },
+  "state_of_the_art": {
+   "pid": "isca-zuazo26-megconf",
+   "year": 2025,
+   "timing": "concurrent",
+   "metric": "LibriBrain 2025 phoneme holdout, 39 classes, 100-sample averages, macro-F1, five-seed majority vote (single models 55.09 +/- 1.77%); Conformer, not a state-space decoder",
+   "value": 73.6,
+   "unit": "%"
+  },
+  "read": 4,
+  "read_prior": [
+   "arxiv-2406.08644",
+   "arxiv-2501.10402"
+  ],
+  "unread": 0,
+  "confirmed_unique": 12,
+  "known_item_recall": 1.0
+ }
+}

@@ -886,6 +886,7 @@
  },
  "used_by": [
   "decoding-imagined-speech-from-eeg-using-transfer-learning",
+  "megstate-phoneme-decoding-from-magnetoencephalography-signals",
   "physiological-noise-augmentation-improves-non-invasive-brain-to-speech",
   "scaling-law-in-neural-data-non-invasive-speech-decoding-with-175-hours-of-eeg-data"
  ],
@@ -1646,5 +1647,98 @@
   "pattern_counts": [],
   "metric_pattern": "accura",
   "better": "higher"
+ },
+ "screen_megstate-phoneme-decoding-from-magnetoencephalography-signals": {
+  "window": "prior = first public before 2025-06-19; [concurrent] 2025-06-19 to 2026-06-19; [later] after (target first public 2025-12-19)",
+  "scope": "whole collection: records whose main text names mixup and has at least five neural-signal terms (23 records), plus same-class window averaging in LibriBrain decoders",
+  "records": 23,
+  "decisions": {
+   "isca-li24ga-eeg2mel": "include, prior 2024-09: mixup in EEG-to-mel training",
+   "isca-li24ga_interspeech": "include, version of the same study",
+   "pmc-10619368-groupdecode": "exclude: names mixup as complementary, does not use it",
+   "arxiv-2510.24733": "exclude: thesis version naming mixup as complementary",
+   "arxiv-2511.18294": "include, concurrent 2025-11: temporal masked mixup",
+   "arxiv-2511-18294-multidiff": "include, version",
+   "arxiv-2511.18294-multidiff": "include, version",
+   "pmc-12588286-chinesebci": "include, concurrent 2025: mixup in ECoG Mandarin decoder training",
+   "doi-10.1126-sciadv.adz9968": "include, version",
+   "arxiv-2512.17978": "target",
+   "arxiv-2603.12628": "include, concurrent 2026-03: mixup in brain-to-text training",
+   "arxiv-2604.02362": "include, concurrent 2026-04: mixup in high-density phoneme decoder",
+   "doi-10.1038-s41562-026-02546-w": "include, later 2026: mix-up synthetic trials",
+   "arxiv-2609.11341-comadit": "exclude: lists mixup as related work",
+   "pmc-13391774-megdecode": "exclude: citation only",
+   "pmc-9096265-bciartifact": "exclude: motor BCI, not a speech decoder"
+  },
+  "design_counts": [
+   {
+    "design": "mixup of neural training windows",
+    "n": 1,
+    "of_prior_included": 1,
+    "pids": [
+     "isca-li24ga-eeg2mel"
+    ]
+   },
+   {
+    "design": "mixup of class-averaged prototypes with label draws balanced over classes",
+    "n": 0,
+    "of_prior_included": 1
+   },
+   {
+    "design": "averaging same-phoneme windows in training and test (LibriBrain dataset paper)",
+    "n": 1,
+    "pids": [
+     "arxiv-2506.02098"
+    ],
+    "note": "prior, first public 2025-06-02"
+   }
+  ],
+  "known_item_recall": {
+   "seeds_in_wiki": 1,
+   "found": 1,
+   "recall": 1.0,
+   "seeds": [
+    "arxiv-2511.18294"
+   ],
+   "note": "seed taken from the published topic table, independent of the mixup screen"
+  }
+ },
+ "usual_approach_megstate-phoneme-decoding-from-magnetoencephalography-signals": {
+  "design": "mixup named in 1 earlier neural speech decoder (mention screen, no denominator over the augmentation population); same-phoneme averaging from the LibriBrain protocol",
+  "n": 1,
+  "tier": "pattern match",
+  "population_unique": 23,
+  "pids": [
+   "isca-li24ga-eeg2mel",
+   "arxiv-2506.02098"
+  ]
+ },
+ "read_fulltext_megstate-phoneme-decoding-from-magnetoencephalography-signals": [
+  {
+   "pid": "isca-li24ga-eeg2mel",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3",
+   "quote": "Mixup augmentation technique are also employed"
+  },
+  {
+   "pid": "arxiv-2506.02098",
+   "role": "prior",
+   "loc": "App. D, Fig. 7",
+   "quote": "take their average both during model training and evaluation"
+  },
+  {
+   "pid": "isca-zuazo26-megconf",
+   "role": "sota",
+   "loc": "Sec. 4.3",
+   "quote": "we use a 100-sample dynamic grouping loader that reshuffles groups each epoch"
+  }
+ ],
+ "state_of_the_art_megstate-phoneme-decoding-from-magnetoencephalography-signals": {
+  "pid": "isca-zuazo26-megconf",
+  "year": 2025,
+  "timing": "concurrent",
+  "metric": "LibriBrain 2025 phoneme final holdout macro-F1 with 100-sample dynamic grouping in training, five-seed majority vote",
+  "value": 73.6,
+  "unit": "%"
  }
 }
