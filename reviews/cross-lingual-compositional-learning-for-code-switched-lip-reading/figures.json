@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Read-aloud sentences (CSLR); YouTube clips (MultiVSR)"
+     ],
+     "field": "Recorded voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Public corpora; no new recording."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts; automatic labels (MultiVSR); concatenated labels"
+     ],
+     "field": "Human or automatic transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Composed labels follow the clip order."
+    },
+    "M03": {
+     "choice": [
+      "LoRA on pretrained multilingual model; CSLR plus composed clips"
+     ],
+     "field": "One language per utterance; of 33 prior",
+     "n": 33,
+     "matched": 31,
+     "verdict": "ahead",
+     "note": "Ahead by design; composition raises CSLR MER (Table 2)."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech video, visual input only"
+     ],
+     "field": "Voiced speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in the field."
+    },
+    "M05": {
+     "choice": [
+      "Grayscale mouth crops, 96x96, 25 fps"
+     ],
+     "field": "Mouth crops from face video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "MultiVSR preprocessing."
+    },
+    "M06": {
+     "choice": [
+      "3D-CNN and VTP front end, Transformer encoder-decoder"
+     ],
+     "field": "Visual front end with sequence decoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "MultiVSR architecture with shared adapters."
+    },
+    "M07": {
+     "choice": [
+      "Beam search, width 20; no external language model"
+     ],
+     "field": "Beam search",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in the backbone."
+    },
+    "M08": {
+     "choice": [
+      "Mixed Chinese-character and English-word transcript"
+     ],
+     "field": "Text transcript",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same output as the CSLR benchmark."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "CSLR, MultiVSR and LRS2 transcripts"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in the field."
+    },
+    "M12": {
+     "choice": [
+      "CER, WER, MER; CSLR split and runs not given"
+     ],
+     "field": "Same metrics on the benchmark's split",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Table 1 and Table 3 shared rows disagree."
+    },
+    "M13": {
+     "choice": [
+      "4 GPUs; trainable parameters not given"
+     ],
+     "field": "Parameter count when efficiency is claimed",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Efficiency argued without a count."
+    }
+   }
+  }
+ ]
+}

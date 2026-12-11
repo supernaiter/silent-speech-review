@@ -1125,6 +1125,66 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Representation of internal speech by single neurons in human supramarginal gyrus | 2024 |  |
 | Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus | 2021 |  |
 
+## code-switched-lip-reading-training-data
+
+- Table: [`code-switched-lip-reading-training-data.csv`](code-switched-lip-reading-training-data.csv) (1526 slot-filled, 152 pattern match, usual design in 33, 2 read in full)
+- Inclusion rule: Text decoders (recognition or translation) of lip video or audio-visual speech whose own experiments decode utterances in two or more languages, first public before 2026-03 (prior to the target, first public 2026-09); versions and duplicate reports of one study merged by title; every keyword candidate and every decoder the target cites gets a decision. Each included study is labelled by how its mixed-language material is obtained: one language per utterance (languages pooled, transferred or trained separately), recorded mixed-language utterances, or mixed-language utterances composed from monolingual clips. Boundary: lip-to-speech and audio-only systems are excluded; code-switching named only as a limitation or future work does not count as recorded mixed-language data unless the evaluated data contain it. Outside this collection: CSLR (Zhang et al. 2024, target ref. 15, recorded) and MultiVSR (Prajwal et al. 2025, target ref. 19, one language per utterance) are described in the text, not counted.
+- Used in: [Cross-Lingual Compositional Learning for Code-Switched Lip Reading](../../reviews/cross-lingual-compositional-learning-for-code-switched-lip-reading/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing | 2024 |  |
+| Synchronous Bidirectional Learning for Multilingual Lip Reading |  |  |
+| CI-AVSR: A Cantonese Audio-Visual Speech Dataset for In-car Command Recognition |  |  |
+| Visual Speech Recognition for Multiple Languages in the Wild |  |  |
+| Kaggle Competition: Cantonese Audio-Visual Speech Recognition for In-car Commands |  |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation |  |  |
+| Learning Cross-Lingual Visual Speech Representations | 2023 |  |
+| Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper |  |  |
+| End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition | 2023 |  |
+| End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition |  |  |
+| Intuitive Multilingual Audio-Visual Speech Recognition with a Single-Trained Model |  |  |
+| Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation |  |  |
+| XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception |  |  |
+| Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer |  |  |
+| ViSpeR: Multilingual Audio-Visual Speech Recognition |  |  |
+| Tailored Design of Audio-Visual Speech Recognition Models using Branchformers |  |  |
+| ALIGNVSR: Audio-Visual Cross-Modal Alignment for Visual Speech Recognition | 2024 |  |
+| mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition |  |  |
+| Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation |  |  |
+| MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition |  |  |
+| Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations |  |  |
+| Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses |  |  |
+| Multi-Dimensional Attention Networks for Robust Lipreading | 2026 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations | 2025 |  |
+| MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition | 2023 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation | 2025 |  |
+| E-commerce video & content understanding via vision: a comprehensive study on lip reading and visual speech recognition for enhanced shopping experience | 2026 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment | 2026 |  |
+| doi-10.3390-app13116521 | 2023 |  |
+| Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect | 2012 |  |
+| Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations | 2025 |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | 2024 |  |
+| LIP DECODER: Converting Lip Movements to Text Using NLP and Deep Learning | 2025 |  |
+| MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment | 2026 |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation | 2023 |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation | 2023 |  |
+| Bilingual corpus for AVASR using multiple sensors and depth information | 2011 |  |
+| Cross-lingual Data Selection Using Clip-level Acoustic Similarity for Enhancing Low-resource Audiovisual | 2025 |  |
+| Speech Recognition Models are Strong Lip-readers |  |  |
+| Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | 2024 |  |
+| CI-AVSR: A Cantonese Audio-Visual Speech Dataset for In-car Command Recognition | 2022 |  |
+| Developing a Kazakh Audio-Visual Multimodal Speech Recognition Model Based on Hierarchical and Cross-Modal Attention | 2026 |  |
+| E-commerce Video & Content Understanding via Vision: A Comprehensive Study on Lip Reading and Visual Speech Recognition for Enhanced Shopping Experience | 2026 |  |
+| Learn an effective lip reading model without pains | 2020 |  |
+
 ## continuous-spanish-lipreading-training-regime
 
 - Table: [`continuous-spanish-lipreading-training-regime.csv`](continuous-spanish-lipreading-training-regime.csv) (1526 slot-filled, 17 pattern match, usual design in 6, 6 read in full)

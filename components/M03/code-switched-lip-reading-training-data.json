@@ -1,0 +1,3029 @@
+{
+ "topic": "code-switched-lip-reading-training-data",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?i)multilingual|multi-lingual|cross-lingual|crosslingual|code-switch|codeswitch|code-mix|bilingual|multiple languages|language-agnostic",
+ "scope": "ledger",
+ "fulltext_pattern": "(?i)code-switch|code switch|codeswitch|code-mix|intra-sentential",
+ "inclusion_rule": "Text decoders (recognition or translation) of lip video or audio-visual speech whose own experiments decode utterances in two or more languages, first public before 2026-03 (prior to the target, first public 2026-09); versions and duplicate reports of one study merged by title; every keyword candidate and every decoder the target cites gets a decision. Each included study is labelled by how its mixed-language material is obtained: one language per utterance (languages pooled, transferred or trained separately), recorded mixed-language utterances, or mixed-language utterances composed from monolingual clips. Boundary: lip-to-speech and audio-only systems are excluded; code-switching named only as a limitation or future work does not count as recorded mixed-language data unless the evaluated data contain it. Outside this collection: CSLR (Zhang et al. 2024, target ref. 15, recorded) and MultiVSR (Prajwal et al. 2025, target ref. 19, one language per utterance) are described in the text, not counted.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 179,
+  "string_match_unique": 152,
+  "fulltext_only_folders": 19
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=other",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-12750410-infant-facescan",
+     "sdata-2026-07745-eegtv",
+     "doi-10.1038-s41597-025-05387-w",
+     "pmc-12695901-meg-scans",
+     "isca-schnall14_interspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=paired_audio",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.64898-2026.05.26.727650",
+     "arxiv-2502.03128",
+     "doi-10.1038-s41467-025-65499-0",
+     "isca-telaar14_interspeech",
+     "arxiv-2511.01056"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware=unreported",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2309.08535",
+     "arxiv-2310.04858",
+     "arxiv-2310.14946"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware=not specified",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2403.14402",
+     "arxiv-2405.12983",
+     "arxiv-2407.06606"
+    ]
+   },
+   {
+    "design": "supervision_kind=phoneme_label",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.20839",
+     "isca-baljekar15_interspeech",
+     "isca-lim16_interspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.20839",
+     "doi-10.1038-s41467-025-65499-0",
+     "doi-10.21203-rs.3.rs-1386805-v1"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware=not reported",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2502.01547",
+     "arxiv-2502.10447"
+    ]
+   },
+   {
+    "design": "supervision_kind=gesture_label",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2502.03128",
+     "isca-karpov14_interspeech"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=viseme ce; shuffled epochs; per-epoch test acc tracking",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2110.06507"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=aux-task + main loss; pretrain->finetune for small corpora; 10-run reruns",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2202.13084"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "composed_codeswitch",
+    "n": 26,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2601.20447",
+     "arxiv-2603.17109-sense",
+     "arxiv-2604.05605",
+     "arxiv-2609-36736-bcreview",
+     "cell-2026-bilingual-hippocampus"
+    ]
+   },
+   {
+    "design": "recorded_codeswitch",
+    "n": 26,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2609-36736-bcreview",
+     "doi-10.1038-s41598-026-62988-0",
+     "doi-10.21437-interspeech.2026-1163",
+     "doi-10.26092-elib.5498",
+     "mdpi-info17-756-kazakh-avsr"
+    ]
+   }
+  ],
+  "metric_pattern": "(?i)\\bMER\\b|mixture error|CER|WER",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "t2 example wer",
+   "value": 0.0,
+   "unit": "percent",
+   "raw": "0.0",
+   "pid": "arxiv-2510.13281",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "MCD [source direction: lower]",
+   "value": 0.0,
+   "unit": null,
+   "raw": "",
+   "pid": "arxiv-2603.14853",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t3 ours-61 mean sd",
+   "value": 0.05,
+   "unit": "cer",
+   "raw": "±0.05",
+   "pid": "arxiv-2202.13084",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER standard deviation (%)",
+   "value": 0.3,
+   "unit": "percent",
+   "raw": "0.3",
+   "pid": "arxiv-2606.07259",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t6 babble avg xen-multi-a snrn10",
+   "value": 0.4,
+   "unit": "wer",
+   "raw": "0.4",
+   "pid": "arxiv-2303.00628",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "card WER 50-word",
+   "value": 0.44,
+   "unit": "percent",
+   "raw": "0.44",
+   "pid": "arxiv-2603.12279",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "clean WER",
+   "value": 0.68,
+   "unit": "percent",
+   "raw": "LRS3 clean WER",
+   "pid": "arxiv-2607.29112-doublehelix",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t1a-l3 burchi65 wer",
+   "value": 0.7,
+   "unit": "percent",
+   "raw": "0.7",
+   "pid": "arxiv-2407.06606",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LOGWER R2",
+   "value": 0.71,
+   "unit": null,
+   "raw": "0.71",
+   "pid": "isca-ohta05b_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRS3 WER / MuAViC BLEU",
+   "value": 0.74,
+   "unit": "percent",
+   "raw": "WER 0.74% LRS3; BLEU 28.1 Es / 26.3 Fr / 21.8 Pt (new records)",
+   "pid": "isca-a26-mtcavsr",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-11280904-atcasr",
+  "arxiv-2609-36736-speechbcirev",
+  "scirep-62988-livevsr-net",
+  "zenodo-23184990-lingframe",
+  "isca-sam10_interspeech",
+  "arxiv-1907.01367",
+  "pmc-8550752-animacycode",
+  "arxiv-2201.03804",
+  "pmc-5124707-n400switch",
+  "arxiv-2609.36736",
+  "mdpi-info17-756-kazakh-avsr",
+  "pmc-11611992-thalami",
+  "pmc-13324735-fingerspell",
+  "pmc-11436096-avater",
+  "doi-10.1038-s41598-026-62988-0",
+  "arxiv-2512.14083-scalableavsr",
+  "doi-10.26092-elib.5498",
+  "arxiv-2207.02663",
+  "arxiv-2609-36736-bcreview"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "acl-emnlp24-vspll",
+   "key": "t:wherevisualspeechmeetslanguagevspllmframeworkforefficientandcontextawarevisualsp",
+   "title": "Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eometry=mouth-region video frames from TED/TEDx (LRS3/MuAViC) | Dataset.content_inventory=LRS3 433h English AV + MuAViC multilingual translation | EvaluationProtocol.experimental_design=WER on LRS3 VSR; BLEU En→It/Fr/Pt/Es on MuAViC; 30h-vs-433h data e",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "VSP-LLM",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "applsci-13-11787-lipsync",
+   "key": "t:theperformanceofalipsyncimagerymodelnaebifeng",
+   "title": "The Performance of a Lip-Sync Imagery Model... (Naebi & Feng)",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "A) | doi=10.3390/app132111787 | Study.study_design=controlled_experiment | Study.research_objective=lip-sync imagery as language-agnostic substitute for speech imagery + new signal combinations, bond-graph linear classifier, deep formula detection | intende",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-1907.01367",
+   "key": "t:lippersynthesizingthyspeechusingmultiviewlipreading",
+   "title": "Lipper: Synthesizing Thy Speech using Multi-View Lipreading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "output is speech or audio quality, not text"
+  },
+  {
+   "pid": "arxiv-2005.03846",
+   "key": "t:synchronousbidirectionallearningformultilinguallipreading",
+   "title": "Synchronous Bidirectional Learning for Multilingual Lip Reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2005.03846 | title=Synchronous Bidirectional Learning for Multilingual Lip Reading | Study.research_objective=Multilingual (EN+CN) word lipreading: phonemes as shared modeling units; SBL blo",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "SBL multilingual lip reading",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2009-01225-wakewords",
+   "key": "t:seeingwakewordsaudiovisualkeywordspotting",
+   "title": "Seeing wake words: Audio-Visual Keyword Spotting",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_classification | extra.Production.scope_note=audio-visual KWS treated as object detection; robust to profile views and multilingual transfer | modalities=optical_camera, microphone | SystemConfiguration.system_lifecycle=implemented_evaluated | model_f",
+   "decision": "exclude",
+   "reason": "video decoder evaluated in one language only"
+  },
+  {
+   "pid": "arxiv-2110.06507",
+   "key": "t:perceptionpointidentifyingcriticallearningperiodsinspeechforbilingualnetworks",
+   "title": "Perception Point: Identifying Critical Learning Periods in Speech for Bilingual Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2110.06507 | title=Perception Point: Identifying Critical Learning Periods in Speech for Bilingual Networks | Study.research_objective=Viseme-classification over LRW (English) + LRW-1000 (Mandarin), mono vs bilingual m",
+   "decision": "exclude",
+   "reason": "viseme classification, not a text decoder"
+  },
+  {
+   "pid": "arxiv-2201.03804",
+   "key": "t:ciavsracantoneseaudiovisualspeechdatasetforincarcommandrecognition",
+   "title": "CI-AVSR: A Cantonese Audio-Visual Speech Dataset for In-car Command Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "recorded mixed-language utterances",
+   "group": "CI-AVSR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; test or training utterances mix two languages"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2202.13084 | title=Visual Speech Recognition for Multiple Languages in the Wild | Study.research_objective=VSR with prediction-based auxiliary audio+visual tasks; WER/CER on LRS2/LRS3 (En",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Ma 2022",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2205.10839-vsa-survey",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ers and saturates GRID (1.3% WER); in-the-wild sentence-level remains open | claim=open gaps: label-efficient learning, multilingual VSA, extended applications, virtual characters, security/robustness, privacy preservation | GRID SOTA WER | LRW SOTA ac",
+   "decision": "exclude",
+   "reason": "corpus description, survey or acoustic-only system without a visual decoder"
+  },
+  {
+   "pid": "arxiv-2206.07327",
+   "key": "t:exploitingcrossdomainandcrosslingualultrasoundtongueimagingfeaturesforelderlyand",
+   "title": "Exploiting Cross-domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2206.07327 | title=Exploiting Cross-domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech Recognition | venue=INTERSPEECH 2022 (arXiv v3) |",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2207.02663",
+   "key": "t:kagglecompetitioncantoneseaudiovisualspeechrecognitionforincarcommands",
+   "title": "Kaggle Competition: Cantonese Audio-Visual Speech Recognition for In-car Commands",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "recorded mixed-language utterances",
+   "group": "CI-AVSR (competition overview, same data)",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; test or training utterances mix two languages"
+  },
+  {
+   "pid": "arxiv-2303.00628",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2303.00628 | title=MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation | Study.research_objective=MuAV",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "MuAViC",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2303.09455",
+   "key": "t:learningcrosslingualvisualspeechrepresentations",
+   "title": "Learning Cross-Lingual Visual Speech Representations",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2303.09455 | title=Learning Cross-Lingual Visual Speech Representations | authors=Zinonos A, Haliassos A, Ma P, Petridis S, Pantic M (Imperial College London) |",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "cross-lingual VSR representations",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2305.11095",
+   "key": "t:promptingthehiddentalentofwebscalespeechmodelsforzeroshottaskgeneralization",
+   "title": "Prompting the Hidden Talent of Web-Scale Speech Models for Zero-Shot Task Generalization",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "/ video content semantics (broader than lip-reading); CLIP obj retrieval -> prompt. | extra.Task.scope=Mandarin-English code-switch ASR; concat <|zh|><|en|> prompt. | extra.Task.scope=En->X ST via <|asr|> token + vocab constraint. | Cohort.demographic",
+   "decision": "exclude",
+   "reason": "visual experiment in English only; code-switched recognition audio-only"
+  },
+  {
+   "pid": "arxiv-2307.07748",
+   "key": "t:leveragingselfsupervisedaudiovisualpretrainedmodelstoimprovevocodedspeechintelli",
+   "title": "Leveraging Self-Supervised Audio-Visual Pretrained Models to Improve Vocoded Speech Intelligibility in Cochlear Implant Simulation",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d features to enhance noisy speech before CI vocoding, improving vocoded intelligibility; first AVSE-for-CI study; test cross-lingual (English-pretrain -> Mandarin) transfer | production_labels=ordinary_voiced_speech | Cohort.demographics=TMSV: 18 nativ",
+   "decision": "exclude",
+   "reason": "output is speech or audio quality, not text"
+  },
+  {
+   "pid": "arxiv-2309.08535",
+   "key": "t:visualspeechrecognitionforlanguageswithlimitedlabeleddatausingautomaticlabelsfro",
+   "title": "Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "new SOTA all 4 langs (PT 47.89 WER, ~10.9% better). | task_family=sentence_recognition | extra.Task.scope=Low-resource multilingual VSR WER/CER FR/IT/ES/PT on mTEDx. | intended_use_cases=assistive_text_entry | Cohort.demographics=mTEDx TED talk speake",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "automatic-label VSR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2310-04858-romanian",
+   "key": "t:endtoendlipreadinginromanianwithcrosslingualdomainadaptationandlateralinhibition",
+   "title": "End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition | authors=Manescu; Smadu; Avram; Cercel; Pop | venue=arXiv 2310.04858 | Study.",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Romanian",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2310.04858",
+   "key": "t:endtoendlipreadinginromanianwithcrosslingualdomainadaptationandlateralinhibition",
+   "title": "End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2310.04858 | title=End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition | Study.research_objective=Romanian VSR on Wild LRRo: DropBlock+lateral inhibi",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Romanian",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2310.14946",
+   "key": "t:intuitivemultilingualaudiovisualspeechrecognitionwithasingletrainedmodel",
+   "title": "Intuitive Multilingual Audio-Visual Speech Recognition with a Single-Trained Model",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2310.14946 | title=Intuitive Multilingual Audio-Visual Speech Recognition with a Single-Trained Model | Study.research_objective=Single-trained multilingual AVSR",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "intuitive multilingual AVSR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2312.02512",
+   "key": "t:av2avdirectaudiovisualspeechtoaudiovisualspeechtranslationwithunifiedaudiovisual",
+   "title": "AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "io-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation | language=english, multilingual | intended_use_cases=noisy_environment, other | task_family=intermediate_signal_processing | Study.study_design=control",
+   "decision": "exclude",
+   "reason": "output is speech or audio quality, not text"
+  },
+  {
+   "pid": "arxiv-2401.09802",
+   "key": "t:efficienttrainingformultilingualvisualspeechrecognitionpretrainingwithdiscretize",
+   "title": "Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2401.09802 | title=Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation | Study.research_objective=mAV-Hu",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "mAV-HuBERT VSR (Kim 2024)",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2403.14402",
+   "key": "t:xlavsrcrosslingualaudiovisualspeechrepresentationlearningfornoiserobustspeechper",
+   "title": "XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2403.14402 | title=XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception | Study.research_objective=XLAVS-R: A-on",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "XLAVS-R",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "key": "t:multilingualaudiovisualspeechrecognitionwithhybridctcrnntfastconformer",
+   "title": "Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2405.12983 | title=Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer | Study.research_objective=Fast Conformer AV/A/V A",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "hybrid CTC/RNN-T AVSR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2406.00038",
+   "key": "t:vispermultilingualaudiovisualspeechrecognition",
+   "title": "ViSpeR: Multilingual Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2406.00038 | title=ViSpeR: Multilingual Audio-Visual Speech Recognition | Study.research_objective=ViSpeR multilingual VSR dataset (fr/es/ar/zh + en WildVSR; T",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "ViSpeR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "key": "t:tailoreddesignofaudiovisualspeechrecognitionmodelsusingbranchformers",
+   "title": "Tailored Design of Audio-Visual Speech Recognition Models using Branchformers",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ared across A/V in one encoder + parameter-shared FFNs. En LRS2/LRS3 818h A/V/AV; Es MuAViC/CMU-MOSEAS/LIP-RTVE/VLRF w/ cross-lingual init. Tailored AVSR 59.3M (15.5% fewer params), LRS3-AV 2.1 WER. 95% bootstrap CIs; NoiseX babble -5..15dB. | task_fami",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Branchformer AVSR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2410-16438-alignvsr",
+   "key": "t:alignvsraudiovisualcrossmodalalignmentforvisualspeechrecognition",
+   "title": "ALIGNVSR: Audio-Visual Cross-Modal Alignment for Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "pen_sentence_transcription | extra.Production.scope_note=visual-only decoding with audio used at training (align loss); multilingual (EN+ZH) | modalities=optical_camera | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyper",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "AlignVSR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "key": "t:unifiedspeechrecognitionasinglemodelforauditoryvisualandaudiovisualinputs",
+   "title": "Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s; corpora LRS3 (433h), LRS3 low-resource (30h), LRS2 (223h), VoxCeleb2 English subset (1,326h; ~6,000 speakers, 2,400h multilingual), WildVSR (~5h test) | Session.session_timing=75 epochs (20 warmup) AdamW lr3e-3 (LRS3) / 2e-3 (LRS3+Vox2), wd 0.04, co",
+   "decision": "exclude",
+   "reason": "video decoder evaluated in one language only"
+  },
+  {
+   "pid": "arxiv-2501.10402",
+   "key": "t:ssm2melstatespacemodeltoreconstructmelspectrogramfromtheeeg",
+   "title": "SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tate-space temporal modeling + ConvConcat-style encoder | technical_essence=subject-ID embedding personalizes decoding (bilingual-TTS inspired) | technical_essence=ExternalAttention + Mamba modules integrated for local/global context | extra.Output.",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2502.01547",
+   "key": "t:mwhisperflamingoformultilingualaudiovisualnoiserobustspeechrecognition",
+   "title": "mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2502.01547 | title=mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition | Study.research_objective=Multilingual AVSR: prepend multilingual AV-HuBE",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "mWhisper-Flamingo",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2502.03128",
+   "key": "t:metisafoundationspeechgenerationmodelwithmaskedgenerativepretraining",
+   "title": "Metis: A Foundation Speech Generation Model with Masked Generative Pre-training",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_use_cases=speech_restoration, other | tested_population=healthy_volunteers | Dataset.content_inventory=pretrain 300K h multilingual (Emilia 100K + 200K self-collected; 87K zh/185K en/7K de/8K fr/2.5K ja/7.5K ko); L2S fine-tune on combined LRW+LRS2+LRS",
+   "decision": "exclude",
+   "reason": "output is speech or audio quality, not text"
+  },
+  {
+   "pid": "arxiv-2502.05758",
+   "key": "t:targetspeakerlipreadingbyaudiovisualselfdistillationpretrainingandspeakeradaptat",
+   "title": "Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t regression) on LRS3/CN-CVS+ChatCLR → SI finetune → per-speaker adaptation w/ KLD reg → ensemble face+lip+seed models. Cross-lingual EN→ZH transfer. | task_family=sentence_recognition | extra.Task.scope=ChatCLR task-2 target-speaker lipreading CER (val",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "target-speaker lipreading",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "key": "t:mohavemixtureofhierarchicalaudiovisualexpertsforrobustspeechrecognition",
+   "title": "MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "group-level load-biasing loss; BASE 12enc+6dec / LARGE 24enc+9dec on AV-HuBERT encoders; robust LRS3 noisy benchmark + multilingual MuAViC + DEMAND + unimodal + expert/variant ablations. | task_family=sentence_recognition | extra.Task.scope=Robust AVS",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "MoHAVE",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2503.06273",
+   "key": "t:zeroavsrzeroshotaudiovisualspeechrecognitionwithllmsbylearninglanguageagnosticsp",
+   "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2503.06273 | title=Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations | Study.research_objective=Zero-AVSR: language-agnostic AV speech reps via AV-Romanizer (AV-HuBE",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Zero-AVSR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2503.11315",
+   "key": "t:mmsllamaefficientllmbasedaudiovisualspeechrecognitionwithminimalmultimodalspeech",
+   "title": "MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "VSR'} | dataset_description=LRS3 433h train + 1h eval TED/TEDx AV w/ transcripts | dataset_description=VoxCeleb2 2,442h multilingual; English subset 1,326h + Whisper pseudo transcripts → combined 1,759h | dataset_description=NOISEX babble noise @75% mi",
+   "decision": "exclude",
+   "reason": "video decoder evaluated in one language only"
+  },
+  {
+   "pid": "arxiv-2506.08981",
+   "key": "t:frostemafinnishandrussianoralspeechdatasetofelectromagneticarticulographymeasure",
+   "title": "FROST-EMA: Finnish and Russian Oral Speech Dataset of Electromagnetic Articulography Measurements with L1, L2 and Imitated L2 Accents",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tracked for illustrations | technical_essence=accent condition manipulates articulation itself — EMA coils capture how bilinguals reshape gestures for L2 vs fake accent; case study shows ECAPA-TDNN EER shifts modestly under imitated/L2 speech while",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2507.02530",
+   "key": "p:arxiv-2507.02530",
+   "title": null,
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "predictor, discriminator freezable; LibriVox male Spanish speaker; A100-40GB 56h, 235k epochs | system_name=open-source multilingual translation and cloned speech synthesis cascade | SystemConfiguration.component_versions=Silero VAD -> whisper.large-v3",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2507.19616",
+   "key": "t:hitszsendtoendspeechtranslationsystemscombiningsequencetosequenceautospeechrecog",
+   "title": "HITSZ's End-To-End Speech Translation Systems Combining Sequence-to-Sequence Auto Speech Recognition Model and Indic Large Language Model for IWSLT 2025 in Indic Track",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nly trainable bridge besides LoRA for en->Indic | ProcessingStep.hyperparameters=Krutrim 7B dense transformer (2T-token multilingual corpus); LoRA rank 8 alpha 32; warmup 3,000 steps 1e-6 -> peak 3e-5, cosine decay 3e-5<->1e-5; short-segment batch 4 th",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2508.09913",
+   "key": "p:arxiv-2508.09913",
+   "title": null,
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "dataset SOTA: 99.0 FakeAVCeleb (+8.8 vs RealForensics), 91.7 KoDF (+7.4); 100% on Wav2Lip; avg 95.4 | Claim.claim_scope=language-agnostic: AUC EN 97.8, AR 98.3, ES 98.3, RU 100, UK 99.3, TL 99.7, others 97.2; robust to all 7 perturbations | FailureMode.fail",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2509.25670",
+   "key": "t:ltal2slexicaltoneawareliptospeechsynthesisformandarinwithcrosslingualtransferlea",
+   "title": "LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2509.25670 | title=LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning | authors=Kang Yang, Yifan Liang, Fangkun Liu, Zhenping Xie, Chengshi Zheng | venue=arXiv preprint 25",
+   "decision": "exclude",
+   "reason": "output is speech or audio quality, not text"
+  },
+  {
+   "pid": "arxiv-2509.25670-ltal2s",
+   "key": "t:ltal2slexicaltoneawareliptospeechsynthesisformandarinwithcrosslingualtransferlea",
+   "title": "LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2509.25670-ltal2s | title=LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning | authors=Yang Kang, Liang Yifan, Liu Fangkun, Xie Zhenping, Zheng Chengshi | venue=arXiv preprint 25",
+   "decision": "exclude",
+   "reason": "output is speech or audio quality, not text"
+  },
+  {
+   "pid": "arxiv-2510.13281",
+   "key": "t:twoheadsarebetterthanoneaudiovisualspeecherrorcorrectionwithdualhypotheses",
+   "title": "Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "remature fusion (McGurk motivation). | intended_use_cases=assistive_text_entry, noisy_environment, other | language=en; multilingual eval on MuAViC (8 langs) | Cohort.demographics=LRS2 test + LRS3 + MuAViC under joint audio/visual corruptions | modalit",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "DualHyp",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2511.01056",
+   "key": "t:whispervcdecoupledcrossdomainalignmentandspeechgenerationforlowresourcewhisperto",
+   "title": "WhisperVC: Decoupled Cross-Domain Alignment and Speech Generation for Low-Resource Whisper-to-Normal Conversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d 36.028 DistillW2N. | Claim.counterevidence=The framework is trained on target-language corpora; this is not zero-shot cross-lingual transfer, and speaker/test counts are absent. | Claim.claim_type=generalization | Claim.claim_scope=English W2N results",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2512.14083",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "sk_family=sentence_recognition | intended_use_cases=noisy_environment, assistive_text_entry | language=en (LRS2/LRS3) + multilingual (MuAViC 8 langs) | Cohort.demographics=LRS3/LRS2 talk speakers; MuAViC multilingual; corruption stress tests (object oc",
+   "decision": "exclude",
+   "reason": "thesis compiling MoHAVE and DualHyp experiments (duplicate report)"
+  },
+  {
+   "pid": "arxiv-2512.14083-scalableavsr",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "thesis compiling MoHAVE and DualHyp experiments (duplicate report)"
+  },
+  {
+   "pid": "arxiv-2601.20447",
+   "key": "t:assemblingthemindsmosaictowardseegsemanticintentdecoding",
+   "title": "Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ProductionCondition.activity_origin=instructed_imagery | modalities=scalp_eeg, ecog | Dataset.content_inventory=public multilingual EEG sets (ZuCo, Chinese literary, Chisco) + private clinical sEEG; imagined-speech corpus: 5 subjects, >20k samples, ~9",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2601.20881-malipnet",
+   "key": "t:multidimensionalattentionnetworksforrobustlipreading",
+   "title": "Multi-Dimensional Attention Networks for Robust Lipreading",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "itation.limitation=Single mid-range GPU training; sentence-level benchmark datasets only (CMLR/GRID), no in-the-wild or multilingual evaluation beyond Chinese/English | extra.Limitation.status=acknowledged | CMLR CER | SSTA CER | GRID size | DualLip |",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "MA-LipNet",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "arxiv-2603.08046",
+   "key": "t:whispearabidirectionalframeworkforscalingwhisperedspeechconversionviapseudoparal",
+   "title": "WhispEar: A Bi-directional Framework for Scaling Whispered Speech Conversion via Pseudo-Parallel Whisper Generation",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Zhizheng Wu | abstract=Authors report a shared-semantic bidirectional W2N/N2W system, pseudo-parallel data scaling, and bilingual wEar dataset construction. | tags=whispered-speech conversion, pseudo-parallel data, bilingual dataset, flow matching |",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2603.12279",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review of Neural Mechanisms, Hardware, Algorithms, Evaluation, Clinical Pathways and Future Directions",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "recognition | intended_use_cases=speech_restoration, assistive_text_entry | language=English-dominant surveyed systems; multilingual/cross-language agenda proposed | Cohort.demographics=surveyed cohorts: single-participant clinical (T12, T15, Bravo-3)",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2603.14853",
+   "key": "t:whispsynthscalingmultilingualwhispercorpusthroughrealdatacurationandanovelpitchf",
+   "title": "WhispSynth: Scaling Multilingual Whisper Corpus through Real Data Curation and A Novel Pitch-free Generative Framework",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=WhispSynth: Scaling Multilingual Whisper Corpus through Real Data Curation and A Novel Pitch-free Generative Framework | paper_version=2603.14853v1 | so",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2603.17109-sense",
+   "key": "t:senseefficienteegtotextviaprivacypreservingsemanticretrieval",
+   "title": "SENSE: Efficient EEG-to-Text via Privacy-Preserving Semantic Retrieval",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_labels=task_evoked_inner_speech | Acquisition.sensor_geometry=Public 128-channel EEG while viewing images w/ captions (language-agnostic stimuli); 9,940 samples across 6 subjects | representation_kind=Pooled 512-d EEG vector (frozen ChannelNet) -> Similari",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2604.05605",
+   "key": "t:interactanaidrivenextendedrealityframeworkforaccessiblecommunicationfeaturingrea",
+   "title": "INTERACT: An AI-Driven Extended Reality Framework for Accessible Communication Featuring Real-Time Sign Language Interpretation and Emotion Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rachalios, Evangelos Papatheou | Study.research_objective=unify real-time speech-to-text, ISL rendering via 3D avatars, multilingual translation and emotion recognition in one immersive video-conferencing platform for deaf/hard-of-hearing/multilingual",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2604.09111",
+   "key": "p:arxiv-2604.09111",
+   "title": null,
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "S-360 + KMSSS (TTS training) | Dataset.counts_by_unit={'libritts360_speakers': 904, 'kmsss_speakers': 550} | dataset_id=cross-lingual TTS training set (vowel-distance estimation) | Dataset.counts_by_unit={'korean_sentences': 6000, 'english_sentences': 5",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2606.07259",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s_train_validation': 30, 'hours_test': 0.9, 'test_utterances': 1321, 'talks': 5594} | dataset_description=MultiVSR is a multilingual visual-speech dataset of nearly 12,000 video hours from about 200,000 publicly available YouTube videos; 13 languages;",
+   "decision": "exclude",
+   "reason": "video decoder evaluated in one language only"
+  },
+  {
+   "pid": "arxiv-2606.07259-mv2lrs3",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nd=Released MV2LRS3 matched test set + all extracted metadata | Dataset.collection_protocol=MV2LRS3: MultiVSR (~12,000h multilingual) subsampled to match LRS3-Test (0.9h, 1,321 utt) on 7 factors; WhisperX machine transcripts, 1h manual verification 2.3",
+   "decision": "exclude",
+   "reason": "video decoder evaluated in one language only"
+  },
+  {
+   "pid": "arxiv-2607.18749",
+   "key": "t:iseegtotextfeasibleinrealworldscenariosanindepthanalysisusinganeuropsychologyins",
+   "title": "Is EEG-to-Text Feasible in Real-World Scenarios? An In-Depth Analysis Using a Neuropsychology-Inspired Benchmark",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "iveness=external_noncontact | Representation.feature_dimensions=EEG time series (128ch) ↔ sentence embeddings via LaBSE multilingual encoder; vector-alignment metric scores TF-free outputs w/o gold conditioning | ProcessingStep.architecture=neuropsycho",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2607.29112-doublehelix",
+   "key": "t:doublehelixstructuredcrossmodalfusionforaudiovisualspeechrecognitionwithllms",
+   "title": "DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed audio-visual tokens via LLaMA decoder | Dataset.collection_protocol=LRS3 sentence-level AV corpus (~439h); VoxCeleb2 multilingual 2,442h -> English subset 1,326h with Whisper ASR pseudo-labels | Claim.claim_scope=Structured iterative fusion achieves",
+   "decision": "exclude",
+   "reason": "video decoder evaluated in one language only"
+  },
+  {
+   "pid": "arxiv-2608.13610",
+   "key": "t:loopvsraloopengineeringframeworkforautomatedrepairofvisualspeechrecognitioninfer",
+   "title": "LoopVSR: A Loop Engineering Framework for Automated Repair of Visual Speech Recognition Inference Pipelines",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nge', 'length-penalty range'], 'fault_specific_rules_added': False} | SystemConfiguration.component_versions={'model': 'multilingual VSR system of Ma et al.; CMLR video-only model', 'weights': 'public CMLR weights, frozen; no fine-tuning/update/replace",
+   "decision": "exclude",
+   "reason": "repairs an existing one-language VSR system; no new decoder"
+  },
+  {
+   "pid": "arxiv-2609-36736-bcreview",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2609-36736-speechbcirev",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2609.20839",
+   "key": "t:curriculumbasednoiseadaptationforphonemetotextreconstructioninvisualspeechrecogn",
+   "title": "Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n, confidence estimates, or n-best phoneme hypotheses. | technical_limits=Experiments use English datasets and ARPAbet; multilingual and cross-lingual VSR were not evaluated despite NLLB multilingual capability. | technical_limits=Synthetic error injec",
+   "decision": "exclude",
+   "reason": "video decoder evaluated in one language only"
+  },
+  {
+   "pid": "arxiv-2609.24095",
+   "key": "t:hdndhierarchicaldynamicneuraldecodingformultilingualwordcharacterretrievalfromno",
+   "title": "HDND: Hierarchical Dynamic Neural Decoding for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2609.24095v2 | title=HDND: Hierarchical Dynamic Neural Decoding for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings | authors=Yueyang Li, Shuran Chen, Wai Ting Siok, Nizhuan W",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2609.24095-hdnd",
+   "key": "t:hdndformultilingualwordcharacterretrievalfromnoninvasivebrainrecordings",
+   "title": "HDND for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.24095-hdnd | title=HDND for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings | authors=Yueyang Li, Shuran Chen, Wai Ting Siok, Nizhuan W",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2609.31961",
+   "key": "t:improvingaudiovisualspeechrecognitionthroughsyntheticvisualdataaugmentation",
+   "title": "Improving Audiovisual Speech Recognition through Synthetic Visual Data Augmentation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tion MixedVisual vs RealVisual on CMU-MOSEAS_es | relative WER reduction MixedVisual vs RealVisual on MuAViC_es | Anwar multilingual AVSR WER on LIP-RTVE | Anwar multilingual AVSR WER on CMU-MOSEAS_es | Anwar multilingual AVSR WER on MuAViC_es | Anwar",
+   "decision": "exclude",
+   "reason": "video decoder evaluated in one language only"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2610-00825-lipsyncjudge",
+   "key": "t:alignthenreasonamultimodallipsyncjudgefordubbing",
+   "title": "Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Jawade, Li, Mehta, Saxena, Lan, Wolfe (Netflix) | venue=arXiv 2610.00825 | Study.research_objective=ATR: reference-free multilingual lip-sync judge — monotonic alignment between frame-level lip representations and phonetic units of a candidate text lin",
+   "decision": "exclude",
+   "reason": "not a speech-content decoder (lip-sync judging, authentication, prominence, backchannel or emotion)"
+  },
+  {
+   "pid": "arxiv-2610.00825",
+   "key": "p:arxiv-2610.00825",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "frames) + calibrated global monotonic-alignment scalar | representation_kind=candidate line as phonetic-unit sequence (language-agnostic labels); CTC target = unit positions | EvaluationProtocol.experimental_design=~50K multilingual train / 2,100 test dial",
+   "decision": "exclude",
+   "reason": "not a speech-content decoder (lip-sync judging, authentication, prominence, backchannel or emotion)"
+  },
+  {
+   "pid": "cell-2026-bilingual-hippocampus",
+   "key": "t:sharedneuralgeometriesforbilingualsemanticrepresentationsinhumanhippocampalneuro",
+   "title": "Shared neural geometries for bilingual semantic representations in human hippocampal neurons",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cell-2026-bilingual-hippocampus | title=Shared neural geometries for bilingual semantic representations in human hippocampal neurons | auth",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "cvf-kim23-lowresource-lipread",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "extra.Limitation.limitation=Low-resource V-T data scarcity (e.g. 47h IT vs 443h EN LRS3) is the motivating bottleneck; cross-lingual transfer alone insufficient — plain CM-seq2seq on EN-labeled data still fails on FR (88.41% WER) | 23.8 | 68.04 | 86.7",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Kim 2023",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "cvf-yeo25-zeroavsr",
+   "key": "t:zeroavsrzeroshotaudiovisualspeechrecognitionwithllmsbylearninglanguageagnosticsp",
+   "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-yeo25-zeroavsr | title=Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations | authors=J. H. Yeo, M. Kim, C. W. Kim, S. Petridis, Y. M. Ro | review_state=source_checked | St",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Zero-AVSR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "cvf23-cheng_mixspeech",
+   "key": "t:mixspeechcrossmodalityselflearningwithaudiovisualstreammixupforvisualspeechtrans",
+   "title": "MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ", Aoxiong Yin, Zhou Zhao | review_state=source_checked | Study.study_design=dataset_resource | Study.research_objective=cross-lingual visual speech translation dataset + cross-modality self-learning for VST and VSR (lip reading) | Study.unit_of_analysis",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "MixSpeech",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "cvf23-kim_lowres",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Yong Man Ro | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=low-resource multilingual lip reading via general speech knowledge (high-resource pretraining) + language-specific knowledge | Study.unit_of_anal",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Kim 2023",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "cvf24-choi_av2av",
+   "key": "t:av2avdirectaudiovisualspeechtoaudiovisualspeechtranslationwithunifiedaudiovisual",
+   "title": "A V2A V: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ne | language=en, es, fr, it, pt, other | target_population=general_population, speech_impairment | Cohort.demographics=multilingual TED/TEDx/VoxCeleb speakers, 100+ languages pretrain, 19 translation languages | intended_use_cases=noisy_environment, a",
+   "decision": "exclude",
+   "reason": "output is speech or audio quality, not text"
+  },
+  {
+   "pid": "doi-10.1016-j.bandl.2013.05.009",
+   "key": "t:neuralcorrelatesofaudiovisualspeechprocessinginasecondlanguage",
+   "title": "Neural correlates of audiovisual speech processing in a second language",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "author preprint | extra.Task.target=identify neural correlates (BOLD, MSI index) of audiovisual speech processing when bilinguals perceive speech in their second language vs native language, across A-only/V-only/AV conditions | production_labels=or",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1016-j.bandl.2026.105833",
+   "key": "t:neuraltrackingofsurprisalinspanishenglishbilingualchildrenduringnaturalisticheri",
+   "title": "Neural tracking of surprisal in Spanish-English bilingual children during naturalistic heritage language listening",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.bandl.2026.105833 | title=Neural tracking of surprisal in Spanish-English bilingual children during naturalistic heritage language listening | authors=Salig et al. | venue=Brain and Language | review_sta",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1016-j.eswa.2025.126741",
+   "key": "t:targetspeakerlipreadingbyaudiovisualselfdistillationpretrainingandspeakeradaptat",
+   "title": "Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rget_population=general_population | Study.study_design=controlled_experiment | Study.research_objective=extend AV2vec: cross-lingual transfer (English LRS3→Chinese), KLD-regularized speaker adaptation, lip+face ensemble for target-speaker sentence lipr",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "target-speaker lipreading",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "doi-10.1016-j.isci.2024.110247",
+   "key": "t:earlylanguageexperiencemodulatesthetradeoffbetweenacoustictemporalandlexicoseman",
+   "title": "Early language experience modulates the tradeoff between acoustic-temporal and lexico-semantic cortical tracking of speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d_quantities=neural_activity | intrusiveness=skin_contact | technical_essence=Experience-dependent tracking tradeoff in bilingual children: 35 six-year-olds (Basque-dominant, higher Basque vocabulary t(32)=13.18 p<.001) hear continuous speech in bot",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1016-j.neuropsychologia.2023.108659",
+   "key": "p:doi-10.1016-j.neuropsychologia.2023.108659",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "down processing | technical_limits=exploratory study; EEG source localization is modeled not measured; Polish group was bilingual (not monolingual) | qualitative_observation=beta suppression for native-language phonotactic patterns in with-task vs w",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-025-65499-0",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ale non-invasive word decoding across participants/devices/languages/tasks with a contrastive CNN+transformer against a multilingual LM embedding target | Study.unit_of_analysis=top-10 word-retrieval accuracy over fixed 250-word vocabulary; per-dataset",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1038-s41551-024-01207-5",
+   "key": "p:doi-10.1038-s41551-024-01207-5",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "task_family=sentence_recognition | extra.Task.target=Online closed-loop phrase decoding for a Spanish-English bilingual participant: isolated-target word trials (104 bilingual words: 51 EN + 50 ES + 3 shared) then phrase decoding over a 17",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1038-s41583-024-00819-9",
+   "key": "t:thespeechneuroprosthesis",
+   "title": "The speech neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "claim=future progress requires exploring the multidimensional feature space of speech and language (prosody, semantics, multilingual, avatar/orofacial outputs) | BRAVO decoding rate (cited) | BRAVO vocabulary (cited) | Metzger avatar decoding rate (cit",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1038-s41597-024-04114-1",
+   "key": "p:doi-10.1038-s41597-024-04114-1",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "its=imagined-speech (unverifiable inner articulation) labels rely on participant compliance; Chinese-only corpus limits cross-lingual transfer; decoding accuracy benchmarks preliminary | imagined-speech sentences recorded (dataset size)",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-05387-w",
+   "key": "t:areeganopenaccessarabicinnerspeecheegdataset",
+   "title": "ArEEG: an Open-Access Arabic Inner Speech EEG Dataset",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tch 50 Hz + 0.5-30 Hz band-pass, RobustScaler, 80/20 split; 13 classifiers evaluated, best ~28% (chance 20%) — low-cost multilingual inner-speech benchmark for MENA/Arabic BCI research | target_population=general_population | model_family=svm, linear_m",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1038-s41597-026-07745-8",
+   "key": "t:adatasetwithbilingualtvcommandsforsilentspeechinterfacesusingelectroencephalogra",
+   "title": "A Dataset with Bilingual TV Commands for Silent Speech Interfaces Using Electroencephalographic Signals",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41597-026-07745-8 | title=A Dataset with Bilingual TV Commands for Silent Speech Interfaces Using Electroencephalographic Signals | venue=Scientific Data | review_state=s",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1038-s41597-026-07809-9",
+   "key": "t:eegbasedbraincomputerinterfacebcidatasetfordirectionalwordrecognition",
+   "title": "EEG-based brain-computer interface (BCI) dataset for directional word recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "el monopolar EEG @500Hz, paired overt+covert spatial-direction words, subset with masseter+laryngeal EMG | 22-volunteer bilingual paired overt+covert dataset: 38-ch 10-10 EEG @500 Hz, directional commands, subset EMG",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-023-41636-x",
+   "key": "t:signlanguageexperiencehaslittleeffectonfaceandbiomotionperceptioninbimodalbiling",
+   "title": "Sign language experience has little effect on face and biomotion perception in bimodal bilinguals",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ".1038/s41598-023-41636-x | title=Sign language experience has little effect on face and biomotion perception in bimodal bilinguals | authors=Jessica M. Lammert, Alexandra T. Levine, Dursa Koshkebaghi, Blake E. Butler, et al. | venue=Scientific Repor",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-62988-0",
+   "key": "t:ecommercevideocontentunderstandingviavisionacomprehensivestudyonlipreadingandvis",
+   "title": "E-commerce video & content understanding via vision: a comprehensive study on lip reading and visual speech recognition for enhanced shopping experience",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "e-commerce lip reading",
+   "timing": "concurrent",
+   "reason": "first public within six months of the target"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-07601-2",
+   "key": "t:alisteningadvantagefornativespeechisreflectedbyattentionrelatedactivityinauditor",
+   "title": "A listening advantage for native speech is reflected by attention-related activity in auditory cortex",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "x | observed_quantities=neural_activity | intrusiveness=external_noncontact | technical_essence=MEG cocktail-party: one bilingual speaker recorded Chinese+German streams for 17 native-Chinese and 17 native-German listeners detecting a cued target wo",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1038-s42256-022-00550-z",
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Visual Speech Recognition for Multiple Languages in the Wild | authors=P. Ma; S. Petridis; M. Pantic | venue=Nature Machine Intelligence 4 | Study.research_objective=mo",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Ma 2022",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "doi-10.1093-deafed-enac019",
+   "key": "t:predictingearlyliteracyauditoryandvisualspeechdecodingindeafandhardofhearingchil",
+   "title": "Predicting Early Literacy: Auditory and Visual Speech Decoding in Deaf and Hard-of-Hearing Children",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r knowledge ONLY in DHH children — compensatory early-literacy factor for DHH children exposed to spoken language (mono/bilingual, bimodal) | target_population=general_population, speech_impairment | population_description=27 DHH kindergartners (M a",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1101-2023.03.22.533825-bilingmeg",
+   "key": "t:earlylanguagedissociationinthebilingualmindsensorlevelmegevidence",
+   "title": "Early language dissociation in the bilingual mind: Sensor-level MEG evidence",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Early language dissociation in the bilingual mind: Sensor-level MEG evidence | authors=Molinaro N; Nara S; Carreiras M | venue=bioRxiv preprint | Study.research_obj",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1109-iccv51070.2023.01409",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "pairs | Study.study_design=controlled_experiment | task_family=sentence_recognition | extra.Task.target=sentence-level multilingual lip reading for low-resource languages | extra.Task.output_kind=text in target language | language=multilingual: EN/ES/",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Kim 2023",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "doi-10.1109-smc58881.2025.11342466",
+   "key": "t:eegbasedneuralrepresentationanddecodingofimaginedphonemes",
+   "title": "EEG-based Neural Representation and Decoding of Imagined Phonemes",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nts_by_unit={'phonemes': 6, 'channels': 32, 'repeats_per_session': 10} | Dataset.sampling_bias=naive participants only; bilingual mix | Dataset.data_license=not stated (conference dataset) | DataPartition.partition_membership=10-fold CV within subje",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1109-tnnls.2022.3191677",
+   "key": "t:lipsound2selfsupervisedpretrainingforliptospeechreconstructionandlipreading",
+   "title": "LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "thesized audio + text | extra.Protocol.evaluator=PESQ, intel tests, WER | extra.Protocol.split=SD + SI settings | 2400h multilingual AV pretrain | domain finetune GRID/TCD/CMLR | EN+DE+ZH evaluated | SOTA recon+lipread scores",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "LipSound2",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "doi-10.1111-desc.70117",
+   "key": "t:nodifferenceinfacescanningpatternsbetweenmonolingualandbilingualinfantsat5months",
+   "title": "No Difference in Face Scanning Patterns Between Monolingual and Bilingual Infants at 5 Months of Age",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1111-desc.70117 | title=No Difference in Face Scanning Patterns Between Monolingual and Bilingual Infants at 5 Months of Age | authors=Viktorsson & Falck-Ytter | venue=Developmental Science | review_state=source_check",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1145-3544548.3581465",
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "f user-registered silent commands on mobile | extra.Task.output_kind=command label (visual keyword spotting) | language=multilingual user-defined commands (text-free labels) | modalities=optical_camera | Acquisition.sensor_geometry=smartphone front cam",
+   "decision": "exclude",
+   "reason": "user-defined command classification with text-free labels, not a text decoder"
+  },
+  {
+   "pid": "doi-10.1162-imag_a_00003",
+   "key": "t:auditorydyadicinteractionsthroughtheeyeofthesocialbrainhowvisualistheposteriorst",
+   "title": "Auditory dyadic interactions through the eye of the social brain: How visual is the posterior STS interaction region?",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_inner_speech | tested_population=healthy_volunteers | Cohort.demographics=Exp1 N=23 monolingual (mean 22.4y, 7M); Exp2 bilinguals; TVA + visual SI localisers | Dataset.content_inventory=English/German 2-speaker conversations (intact, sentence-scram",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v35i18.17933",
+   "key": "t:authnetadeeplearningbasedauthenticationmechanismusingtemporalfacialfeaturemoveme",
+   "title": "AuthNet: A Deep Learning Based Authentication Mechanism Using Temporal Facial Feature Movements (Student Abstract)",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "dentity | author_claimed_contribution=VGGFace+LSTM lip-movement password verifier, photo-replay-resistant, contactless, language-agnostic | extra.Limitation.limitation=only 5 speakers/7 words custom set; student-abstract scale; MIRACL-VC1 is small (evaluati",
+   "decision": "exclude",
+   "reason": "not a speech-content decoder (lip-sync judging, authentication, prominence, backchannel or emotion)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-1386805-v1",
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.21203-rs.3.rs-1386805-v1 | title=Visual Speech Recognition for Multiple Languages in the Wild | authors=Pingchuan Ma, Stavros Petridis, Maja Pantic | venue=Research Square (preprint) | review_state=sou",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Ma 2022",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2026-1163",
+   "key": "t:crosslingualcompositionallearningforcodeswitchedlipreading",
+   "title": "Cross-Lingual Compositional Learning for Code-Switched Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.21437-interspeech.2026-1163 | title=Cross-Lingual Compositional Learning for Code-Switched Lip Reading | authors=Jeonghyeon Joo, Jiyoung Lee | venue=Interspeech 2026 | r",
+   "decision": "exclude",
+   "reason": "target paper (all versions)"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2026-266",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "use | DataPartition.split_axes=dataset, language | EvaluationProtocol.experimental_design=LRS3 WER; MuAViC En-X BLEU vs Bilingual AV-HuBERT + Whisper-Flamingo; memory-overhead ablation of injection strategies | representation_kind=compressed multimo",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "MTC-AVSR",
+   "timing": "concurrent",
+   "reason": "first public within six months of the target"
+  },
+  {
+   "pid": "doi-10.21437-odyssey.2026-19",
+   "key": "t:adaptivephonewiseweightedlossforsilentspeechrestorationincontinuousspanish",
+   "title": "Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "reading produced unintelligible speech (CER ~96.8 baseline); resolved by full pretraining | extra.Limitation.limitation=language-agnostic claim tested only on Spanish; behavior in multi-speaker training unexplored; large-data regime untested | extra.Limitat",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.21437-ssw.2025-25",
+   "key": "t:exploringlanguagedependencyinultrasoundtospeechsynthesis",
+   "title": "Exploring Language Dependency in Ultrasound-to-Speech Synthesis",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Exploring Language Dependency in Ultrasound-to-Speech Synthesis | needs_manual_check=small n=3 male-speaker bilingual corpus; language effects entangled with speaker idiosyncrasies | task_family=speech_reconstruction | task_encoding=natu",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "key": "t:personalizingmyoelectricsilentspeechinterfacesviacrossspeakertrainingandvoicetim",
+   "title": "Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1838064",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfromnoninvasivebrainsigna",
+   "title": "The current status of foundation models in decoding inner speech from non-invasive brain signals: a mini review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "mentary non-invasive modalities; standardized sharing (OpenNeuro), harmonized pipelines and BIDS formats; cross-subject/cross-lingual generalization; privacy/consent frameworks against \"mind reading\" concerns | evidence_relation=partially_supported | te",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2026.1856832",
+   "key": "t:innerspeechrelatedbrainareasmappedusinganovelrhymingtask",
+   "title": "Inner speech-related brain areas mapped using a novel rhyming task",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "-handed healthy adults recruited Barcelona metro; final 28 (17M/11F) after 3 motion + 1 missing-data exclusions; native/bilingual Spanish (Spanish:Catalan typical) | tested_population=healthy_volunteers | dataset_description=block design: 8 blocks/c",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.3390-app13116521",
+   "key": "p:doi-10.3390-app13116521",
+   "title": null,
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "~9h train / 2h dev; per-speaker ~15min train / 4min dev / 4min test | dataset_id=pretraining corpora: >1500h English + Multilingual-TEDx + CMU-MOSEAS Spanish + Common Voice + Multilingual LibriSpeech | modalities=optical_camera | Acquisition.sensor_ge",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Spanish VSR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "doi-10.3390-brainsci15040336",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain-Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "in | google chat rate | selection success low | vowel task accuracy gain | targets selected | 3-month median accuracy | bilingual median WER | language-ID accuracy | bilingual decode speed | prior AAC rate | silent-speech CER | silent-speech WER | s",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.3390-math11122665",
+   "key": "t:areviewofrecentadvancesondeeplearningmethodsforaudiovisualspeechrecognition",
+   "title": "A Review of Recent Advances on Deep Learning Methods for Audio-Visual Speech Recognition",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "onformer AVSR reaches 2.3% WER vs 3.9% earlier AV result | Claim.claim_scope=English-language bias limits current SOTA; multilingual data needed | extra.Limitation.limitation=review scope only; English bias of SOTA; poor single VSR baseline on hard cor",
+   "decision": "exclude",
+   "reason": "corpus description, survey or acoustic-only system without a visual decoder"
+  },
+  {
+   "pid": "doi-10.3390-s26103212",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "abulary; rigor of evaluation split | task_encoding=task_evoked_inner | task_family=inner_experience_analysis | language=multilingual | target_population=speech_impairment | intended_use_cases=assistive_text_entry, research_of_inner_speech | demonstrate",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "doi-10.5281-zenodo.43183",
+   "key": "t:audiovisualspeechrecognitionincorporatingfacialdepthinformationcapturedbythekine",
+   "title": "Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "traction still primitive (authors expect more gain) | extra.Limitation.status=acknowledged | dataset_description=BAVCD: bilingual AV corpus w/ Kinect depth; English part ~4.5k connected-digit utt from 15 spk (14 used), Greek ~2k; Kinect+Canon HF100+",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "BAVCD AVSR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "doi-10.64898-2026.05.26.727650",
+   "key": "t:visualspeechsupportsphoneticattunementintheabsenceofearlyauditoryinput",
+   "title": "Visual speech supports phonetic attunement in the absence of early auditory input",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "recorded / 75 final: 19 CD (2.92-14.58y, 9F/10M), 19 AD (4.50-16.33y, 11F/8M), age-matched HC; all Italian L1 except 6 bilingual; CI users oral-trained only | Dataset.content_inventory=3-min Italian stories by trained native speaker; 10 per age ban",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "ib22-lleer",
+   "key": "t:spanishlipreadinginrealisticscenariosthelleerproject",
+   "title": "Spanish Lipreading in Realistic Scenarios: the LLEER project",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "representation vs English/Chinese | Study.unit_of_analysis=Project work packages: corpus acquisition (VLRF, CMU-MOSEAS, Multilingual-TEDx; transfer corpora LRS2/LRS3; new LIP-RTVE from Albayzín RTVE), feature extraction, HMM-based and end-to-end VSR, V",
+   "decision": "exclude",
+   "reason": "video decoder evaluated in one language only"
+  },
+  {
+   "pid": "ib22-vsr-sat",
+   "key": "t:speakeradaptedendtoendvisualspeechrecognitionforcontinuousspanish",
+   "title": "Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "der + 6-layer Transformer character LM (beam size 10); pre-trained on >1000 h English corpora then Spanish CMU-MOSEAS + Multilingual-TEDx; LM from >200 M chars; fine-tune 5 epochs, AdamW + OneCycleLR, lr 5e-4, bs=1, ESPNet/PyTorch | EvaluationProtocol.",
+   "decision": "exclude",
+   "reason": "video decoder evaluated in one language only"
+  },
+  {
+   "pid": "ib24-neural2speech",
+   "key": "t:neural2speechdecodingspeechandlanguagefromthehumanbrain",
+   "title": "#neural2speech: Decoding Speech and Language from the Human Brain",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ting perceived AND produced speech from non-invasive fMRI and MEG, integrating deep learning and LLMs, with emphasis on multilingual (Spanish-Basque) processing and future communication aids for speech-impaired users | Study.unit_of_analysis=Planned wo",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "iccv25-yeo_zeroavsr",
+   "key": "t:zeroavsrzeroshotaudiovisualspeechrecognitionwithllmsbylearninglanguageagnosticsp",
+   "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=iccv25-yeo_zeroavsr | title=Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations | authors=Jeong Hun Yeo, Minsu Kim, Chae Won Kim, Stavros Petridis, Yong Man Ro | review_state=s",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Zero-AVSR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "in24-interleaved-av",
+   "key": "t:interleavedaudioaudiovisualtransferlearningforavasrinlowresourcedlanguages",
+   "title": "Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "iovisual input — same network serves both modalities | Dataset.collection_protocol=MuAViC (TED/TEDx talking-head video, multilingual splits incl. 10h DE) for AV; CommonVoice v13 (>20s clips removed) for audio-only batches; English pretrain corpora LRS3",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "interleaved AV transfer",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "in24-whisperflamingo",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "family=sentence_recognition | Cohort.demographics=Corpus speakers of LRS3 (TED talk videos) for English ASR and MuAViC (multilingual TED/TEDx, machine-translated text) for En-X into El/Es/Fr/It/Pt/Ru | intended_use_cases=noisy_environment | modalities=",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Whisper-Flamingo",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "irjmets-83126-lipdecoder",
+   "key": "t:lipdecoderconvertinglipmovementstotextusingnlpanddeeplearning",
+   "title": "LIP DECODER: Converting Lip Movements to Text Using NLP and Deep Learning",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "rnational Research Journal of Modernization in Engineering Technology and Science 7(9), 2025 | Study.research_objective=multilingual lip-to-text VSR with CNN-Transformer hybrid: 82.6% average word-recognition accuracy across languages; ~5% drop under n",
+   "decision": "include",
+   "design": "recorded mixed-language utterances",
+   "group": "LIP DECODER (HT2K)",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; test or training utterances mix two languages"
+  },
+  {
+   "pid": "isca-a26-mtcavsr",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "LLM; lexicon+language adapter trainable; Whisper-style task conditioning; 2-stage: contrastive language alignment then cross-lingual adaptation | Dataset.counts_by_unit=LRS3 eval; MuAViC En-Es/Fr/Pt translation | LRS3 WER / MuAViC BLEU",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "MTC-AVSR",
+   "timing": "concurrent",
+   "reason": "first public within six months of the target"
+  },
+  {
+   "pid": "isca-abraham17_interspeech",
+   "key": "p:isca-abraham17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "etrained; AM random'} | extra.Protocol.evaluation_target=WER% on Hindi, Tamil, swbd-6hr under DNN-sep vs DNN-joint-est; cross-lingual: high-resource-trained or pooled classifiers with and without joint estimation; 13-dim MFCC GMM-HMM (Kaldi) for alignme",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "isca-anwar23-muavic",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation | authors=Anwar, Shi, Goswami,",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "MuAViC",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "isca-anwar23_interspeech",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-anwar23_interspeech | title=MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation | authors=Mubashar Anwar, Mingd",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "MuAViC",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "isca-baljekar15_interspeech",
+   "key": "t:usingarticulatoryfeaturesandinferredphonologicalsegmentsinzeroresourcespeechproc",
+   "title": "Using Articulatory Features and Inferred Phonological Segments in Zero Resource Speech Processing",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "material_selection=ABX minimal-pair within/across speakers; 10% holdout MCD for synthesis; DTW same-keyword match cost; cross-lingual transfer to Tsonga/Indic; ground-truth Full TTS baseline | system_boundary=high-resource AF training -> unlabeled targe",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "isca-baumann24b_interspeech",
+   "key": "t:towardsselfattentionunderstandingforautomaticarticulatoryprocessesanalysisinclef",
+   "title": "Towards Self-Attention Understanding for Automatic Articulatory Processes Analysis in Cleft Lip and Palate Speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "fied split; multi-class & multi-label per-process F1; attention-map analysis + head pruning | representation_kind=large cross-lingual wav2vec 2.0 hidden states, weighted layer sum over transformer blocks | ProcessingStep.architecture={'stages': ['pretra",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "isca-galatas11_avsp",
+   "key": "t:bilingualcorpusforavasrusingmultiplesensorsanddepthinformation",
+   "title": "Bilingual corpus for AVASR using multiple sensors and depth information",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Bilingual corpus for AVASR using multiple sensors and depth information | authors=Galatas, Potamianos, Kosmopoulos, McMurrough, M",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "BAVCD corpus",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "isca-ghosh26b_interspeech",
+   "key": "t:lipadaptertexttovideoalignmentisallyouneedforliptospeech",
+   "title": "LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ech generator via text-to-video alignment between phoneme representations and lip embeddings — modular, data-efficient, multilingual zero-shot | Study.unit_of_analysis=LRS3 (in-the-wild English) 30h training vs 430h prior; MultiVSR multilingual zero-sh",
+   "decision": "exclude",
+   "reason": "output is speech or audio quality, not text"
+  },
+  {
+   "pid": "isca-heckmann13_avsp",
+   "key": "t:avdetectionofwordprominencejapanesevsenglish",
+   "title": "AV detection of word prominence: Japanese vs English",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "glish | authors=M. Heckmann; K. Nakamura; K. Nakadai | venue=Proc. AVSP 2013, Annecy, France | Study.research_objective=cross-lingual AV word-prominence detection | Study.study_design=controlled_experiment | Study.unit_of_analysis=prominent vs non-promi",
+   "decision": "exclude",
+   "reason": "not a speech-content decoder (lip-sync judging, authentication, prominence, backchannel or emotion)"
+  },
+  {
+   "pid": "isca-hu23b-xdomainus",
+   "key": "t:exploitingcrossdomainandcrosslingualultrasoundtongueimagingfeaturesforelderlyand",
+   "title": "Exploiting Cross-Domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Exploiting Cross-Domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech | authors=Hu, Xie, Wang, Cai, Wang, Xu, et-al | ve",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "isca-joo26-codeswitch",
+   "key": "t:crosslingualcompositionallearningforcodeswitchedlipreading",
+   "title": "Cross-Lingual Compositional Learning for Code-Switched Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Cross-Lingual Compositional Learning for Code-Switched Lip Reading | authors=Jeonghyeon Joo, Jiyoung Lee | venue=Proc. Interspeech 20",
+   "decision": "exclude",
+   "reason": "target paper (all versions)"
+  },
+  {
+   "pid": "isca-joo26_interspeech",
+   "key": "t:crosslingualcompositionallearningforcodeswitchedlipreading",
+   "title": "Cross-Lingual Compositional Learning for Code-Switched Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-joo26_interspeech | title=Cross-Lingual Compositional Learning for Code-Switched Lip Reading | authors=Jeonghyeon Joo, Jiyoung Lee | venue=Interspeech 2026 | r",
+   "decision": "exclude",
+   "reason": "target paper (all versions)"
+  },
+  {
+   "pid": "isca-karpov14_interspeech",
+   "key": "t:audiovisualsignalprocessinginamultimodalassistedlivingenvironment",
+   "title": "Audio-visual signal processing in a multimodal assisted living environment",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "earch_objective=build a multimodal assisted-living smart space integrating video-based user tracking/fall detection and multilingual speech+non-speech acoustic-event recognition for elderly/disabled care (Ambient Assisted Living) | Study.unit_of_analys",
+   "decision": "exclude",
+   "reason": "video decoder evaluated in one language only"
+  },
+  {
+   "pid": "isca-levow12_backcue",
+   "key": "t:contrastingcuestoverbalandnonverbalbackchannelsinmultilingualdyadicrapport",
+   "title": "Contrasting Cues to Verbal and Non-Verbal Backchannels in Multi-lingual Dyadic Rapport",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-levow12_backcue | title=Contrasting Cues to Verbal and Non-Verbal Backchannels in Multi-lingual Dyadic Rapport | authors=Gina-Anne Levow, Susan Duncan | venue=Interspeech 2012 | review_state=source_checked | Study.s",
+   "decision": "exclude",
+   "reason": "not a speech-content decoder (lip-sync judging, authentication, prominence, backchannel or emotion)"
+  },
+  {
+   "pid": "isca-li19j_artattr",
+   "key": "t:endtoendarticulatoryattributemodelingforlowresourcemultilingualspeechrecognition",
+   "title": "End-to-End Articulatory Attribute Modeling for Low-resource Multilingual Speech Recognition",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-li19j_artattr | title=End-to-End Articulatory Attribute Modeling for Low-resource Multilingual Speech Recognition | authors=Sheng Li, Chenchen Ding, Xugang Lu, Peng Shen, Tatsuya Kawahara, Hisashi Kawai | review_st",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "isca-lihan05_interspeech",
+   "key": "p:isca-lihan05_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ulary_regime=closed_lexicon | dataset_id=SpeechDat-E Slovak and Czech telephone databases (largest for both languages); bilingual set = linked SK+CZ | Representation.transformation_definition=39-dim MFCC incl energy+deltas; 3-state left-right tripho",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "isca-lim16_interspeech",
+   "key": "t:transferlearningwithbottleneckfeaturenetworksforwhisperedspeechrecognition",
+   "title": "Transfer Learning with Bottleneck Feature Networks for Whispered Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Transfer Learning with Bottleneck Feature Networks for Whispered Speech Recognition | system_name=Cross-lingual speech-mode transfer via bottleneck feature networks: joint-mode GMM AM → forced alignments (~15h/lang) → senone labels",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "isca-mitsumori25-crosslingual",
+   "key": "t:crosslingualdataselectionusingcliplevelacousticsimilarityforenhancinglowresource",
+   "title": "Cross-lingual Data Selection Using Clip-level Acoustic Similarity for Enhancing Low-resource Audiovisual",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cross-lingual Data Selection Using Clip-level Acoustic Similarity for Enhancing Low-resource Audiovisual | authors=Mitsumori, et-al |",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "cross-lingual data selection",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "isca-ohta05b_interspeech",
+   "key": "p:isca-ohta05b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "h; utterances whose translation is already bad on correct transcripts are excluded (rank C/D removed) | dataset_id=MAD4 bilingual dialog corpus Japanese part: 1370 JP + 1293 EN utterances; 502 test; after subjective A/B-only filtering -> 209 analysi",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "isca-prajwal24_interspeech",
+   "key": "t:speechrecognitionmodelsarestronglipreaders",
+   "title": "Speech Recognition Models are Strong Lip-readers",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ", ViT-3D 17.0 w/ 90Kh); requires AV-HuBERT pretrained encoder | generalization_gap=English-only Whisper-medium-English; multilingual lip-reading untested (language-ID only as extension) | LRS3-test WER 25.5% with 30h labeled data — 5.7 points better th",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "ASR models as lip-readers",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "isca-qian12b_interspeech",
+   "key": "t:articulatoryfeaturebasedmultilingualmlpsforlowresourcespeechrecognition",
+   "title": "Articulatory Feature based Multilingual MLPs for Low-Resource Speech Recognition",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-qian12b_interspeech | title=Articulatory Feature based Multilingual MLPs for Low-Resource Speech Recognition | venue=Proc. Interspeech 2012 | review_state=source_checked | task_family=sen",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "isca-rallabandi19_vac",
+   "key": "t:variationalattentionusingarticulatorypriorsforgeneratingcodemixedspeechusingmono",
+   "title": "Variational Attention using Articulatory Priors for generating Code Mixed Speech using Monolingual Corpora",
+   "year": 2019,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": ", Alan W Black | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=synthesize code-mixed speech using only monolingual corpora by making variational-attention latent codes match articulatory priors | Study.",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "isca-rouditchenko21b-multiling",
+   "key": "t:cascadedmultilingualaudiovisuallearningfromvideos",
+   "title": "Cascaded Multilingual Audio-Visual Learning from Videos",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cascaded Multilingual Audio-Visual Learning from Videos | authors=Rouditchenko, Boggust, Glass, Harwath | venue=Interspeech 2021 | Study.rese",
+   "decision": "exclude",
+   "reason": "video-text retrieval, not a speech-content decoder"
+  },
+  {
+   "pid": "isca-rouditchenko21b_interspeech",
+   "key": "t:cascadedmultilingualaudiovisuallearningfromvideos",
+   "title": "Cascaded Multilingual Audio-Visual Learning from Videos",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-rouditchenko21b_interspeech | title=Cascaded Multilingual Audio-Visual Learning from Videos | authors=Andrew Rouditchenko, Angie Boggust, David Harwath, Samuel Thomas, Hilde Kue",
+   "decision": "exclude",
+   "reason": "video-text retrieval, not a speech-content decoder"
+  },
+  {
+   "pid": "isca-rouditchenko24_interspeech",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "+ 6 En-X target languages | target_population=general_population | Cohort.demographics=LRS3 English talk videos; MuAViC multilingual AV clips for En-X translation | intended_use_cases=noisy_environment, other | production_labels=ordinary_voiced_speech",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Whisper-Flamingo",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; experiments in two or more languages"
+  },
+  {
+   "pid": "isca-sam10_interspeech",
+   "key": "p:isca-sam10_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "isca-schnall14_interspeech",
+   "key": "t:integratingsequenceinformationintheaudiovisualdetectionofwordprominenceinahumanm",
+   "title": "Integrating sequence information in the audio-visual detection of word prominence in a human-machine interaction scenario",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "-> 8 subjects kept with Fleiss-Kappa >0.55 inter-annotator agreement; British/American English natives + English/German bilinguals; 48->16kHz audio, CCD 1280x1024 25Hz video; ~8x non-prominent:prominent imbalance | ProcessingStep.architecture=libsvm",
+   "decision": "exclude",
+   "reason": "not a speech-content decoder (lip-sync judging, authentication, prominence, backchannel or emotion)"
+  },
+  {
+   "pid": "isca-telaar14_interspeech",
+   "key": "t:biokitrealtimedecoderforbiosignalprocessing",
+   "title": "BioKIT - real-time decoder for biosignal processing",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "er phonetic feature; airwriting 26 letter HMMs initialized on isolated letters then word data; ASR = Kaldi-trained DNN (multilingual init + target-language retrain) scored by BioKIT decoder | EvaluationProtocol.test_material_selection=WER: EMG session-",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "isca-terissi18_frescorpus",
+   "key": "t:afrenchspanishmultimodalspeechcommunicationcorpusincorporatingacousticdatafacial",
+   "title": "A French-Spanish Multimodal Speech Communication Corpus Incorporating Acoustic Data, Facial, Hands and Arms Gestures Information",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=Interspeech 2018 | review_state=source_checked | Study.study_design=dataset_resource | Study.research_objective=build bilingual multimodal speech corpus with acoustic + facial/hand/arm gesture capture | Study.unit_of_analysis=corpus size in words/",
+   "decision": "exclude",
+   "reason": "corpus description, survey or acoustic-only system without a visual decoder"
+  },
+  {
+   "pid": "lrec22-ciavsr",
+   "key": "t:ciavsracantoneseaudiovisualspeechdatasetforincarcommandrecognition",
+   "title": "CI-AVSR: A Cantonese Audio-Visual Speech Dataset for In-car Command Recognition",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "in-car command dataset for a low-resource language; extends AVSR coverage beyond English news/TED corpora and supports multilingual in-car assistants | Claim.claim_scope=Adding the visual channel lowers CER in both architectures under both clean and n",
+   "decision": "include",
+   "design": "recorded mixed-language utterances",
+   "group": "CI-AVSR",
+   "timing": "prior",
+   "reason": "lip-video or audio-visual text decoder; test or training utterances mix two languages"
+  },
+  {
+   "pid": "mdpi-info17-756-kazakh-avsr",
+   "key": "t:developingakazakhaudiovisualmultimodalspeechrecognitionmodelbasedonhierarchicala",
+   "title": "Developing a Kazakh Audio-Visual Multimodal Speech Recognition Model Based on Hierarchical and Cross-Modal Attention",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "recorded mixed-language utterances (Kazakh-Russian)",
+   "group": "Kazakh AVSR",
+   "timing": "concurrent",
+   "reason": "first public within six months of the target"
+  },
+  {
+   "pid": "nemar-241-cerebvoice",
+   "key": "t:cerebrovoicebilingualseegspeechdataset",
+   "title": "CerebroVoice: Bilingual sEEG Speech Dataset",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=CerebroVoice: Bilingual sEEG Speech Dataset | venue=NEMAR nm000241 v1.0.0 | doi=10.82901/nemar.nm000241.v1.0.0 | Study.research_objective=publi",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "osf-4jc5h-bilmcs",
+   "key": "t:multisensoryintegrationofnativeandnonnativespeechinbilingualandmonolingualadults",
+   "title": "Multisensory integration of native and non-native speech in bilingual and monolingual adults",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Multisensory integration of native and non-native speech in bilingual and monolingual adults | authors=Mohamed, Ansari, Abdeljawad, Valdivia, Edwards, Parks, Rafat, Stevenson | venue=OSF pr",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "osf-s8x49-uzchild",
+   "key": "t:exploringaudiovisualspeechperceptioninmonolingualandbilingualchildreninuzbekista",
+   "title": "Exploring audiovisual speech perception in monolingual and bilingual children in Uzbekistan",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Exploring audiovisual speech perception in monolingual and bilingual children in Uzbekistan | authors=Nematova, Zinszer, Jasińska | venue=OSF preprint | Study.research_objective=AV speech",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-10973108-talkfaces",
+   "key": "t:monolingualandbilingualinfantsattentiontotalkingfacesevidencefromeyetrackingandb",
+   "title": "Monolingual and bilingual infants attention to talking faces: evidence from eye-tracking and Bayesian modeling",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Monolingual and bilingual infants attention to talking faces: evidence from eye-tracking and Bayesian modeling | authors=Lemonnier S, Fayolle B,",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-11025569-vrbilingual",
+   "key": "t:multilingualismatthemarketapreregisteredimmersivevirtualrealitystudyofbilinguall",
+   "title": "Multilingualism at the Market: A Pre-registered Immersive Virtual Reality Study of Bilingual Language Switching",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Multilingualism at the Market: A Pre-registered Immersive Virtual Reality Study of Bilingual Language Switching | authors=Titus A, P",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-11062550-bilingatt",
+   "key": "t:isthereabilingualadvantageinauditoryattentionamongchildrenasystematicreviewandme",
+   "title": "Is there a bilingual advantage in auditory attention among children? A systematic review and meta-analysis of standardized auditory attention tests",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Is there a bilingual advantage in auditory attention among children? A systematic review and meta-analysis of standardized auditory attentio",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-11132507-facescan",
+   "key": "t:visualscanningpatternsofatalkingfacewhenevaluatingphoneticinformationinanativean",
+   "title": "Visual scanning patterns of a talking face when evaluating phonetic information in a native and non-native language",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lunteers | Cohort.demographics=24 native English perceivers; stimuli recorded by a female simultaneous English–Mandarin bilingual | intended_use_cases=assistive_text_entry | production_labels=silent_articulation | modalities=optical_camera | Acquisi",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-11150345-cocktailparty",
+   "key": "t:aonemanbilingualcocktailpartylinguisticandnonlinguisticeffectsonbilingualsspeech",
+   "title": "A one-man bilingual cocktail party: linguistic and non-linguistic effects on bilinguals speech recognition in Mandarin and English",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A one-man bilingual cocktail party: linguistic and non-linguistic effects on bilinguals speech recognition in Mandarin and English | author",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-11192821-morphtransfer",
+   "key": "t:crosslanguagemorphologicaltransferinsimilarscriptbilinguals",
+   "title": "Cross-language morphological transfer in similar-script bilinguals",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cross-language morphological transfer in similar-script bilinguals | authors=Kahraman H, de Wit B, Beyersmann E | venue=Psychonomic bulletin & review | Study.research_objective=cross-la",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-11280904-atcasr",
+   "key": "t:enhancingairtrafficcontrolcommunicationsystemswithintegratedautomaticspeechrecog",
+   "title": "Enhancing Air Traffic Control Communication Systems with Integrated Automatic Speech Recognition: Models, Applications and Performance Evaluation",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus description, survey or acoustic-only system without a visual decoder"
+  },
+  {
+   "pid": "pmc-11436096-avater",
+   "key": "t:avaterfusingaudiovisualandtextualmodalitiesusingcrossmodalattentionforemotionrec",
+   "title": "AVaTER: Fusing Audio, Visual, and Textual Modalities Using Cross-Modal Attention for Emotion Recognition",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a speech-content decoder (lip-sync judging, authentication, prominence, backchannel or emotion)"
+  },
+  {
+   "pid": "pmc-11554235-bilingual",
+   "key": "t:abilingualspeechneuroprosthesisdrivenbycorticalarticulatoryrepresentations",
+   "title": "A bilingual speech neuroprosthesis driven by cortical articulatory representations",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=A bilingual speech neuroprosthesis driven by cortical articulatory representations | authors=bilingual neuroprosthesis group | Stud",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-11611992-thalami",
+   "key": "t:contributionsoftheleftandrightthalamitolanguage",
+   "title": "Contributions of the left and right thalami to language",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-11612012-bilingual",
+   "key": "t:unveilingtheneuroplasticcapacityofthebilingualbrain",
+   "title": "Unveiling the neuroplastic capacity of the bilingual brain",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Unveiling the neuroplastic capacity of the bilingual brain | authors=bilingual group | Study.research_objective=bilingual-brain neuroplasticity | Study.study_design=control",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-12026362-invbcirev",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain-Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "l below natural 120-150 wpm | claim=ECoG converts attempted speech to text at 29.4 chars/min with 6.13% CER and decoded bilingual English/Spanish phrases; wide-area coverage trade-off | claim=sEEG is infant but promising: left Vim speech production/",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-12213747-hypoxia-listening",
+   "key": "t:exploringtheeegrepresentationofenglishlisteningcomprehensionunderhypoxicconditio",
+   "title": "Exploring the EEG representation of English listening comprehension under hypoxic conditions",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Claim.claim_type=generalization | claim=model generalizes cross-linguistically to Mandarin SEED (88.75% acc) supporting multilingual deployment | technical_limits=no hypoxic data; English-listening task not directly measured (proxy datasets for sleep/e",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-12695901-meg-scans",
+   "key": "t:megscansacomprehensivemagnetoencephalographyspeechdatasetwithstorieschirpsandnoi",
+   "title": "MEG-SCANS - A comprehensive magnetoencephalography speech dataset with Stories, Chirps and Noisy Sentences",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ses of temporally-resolved brain responses to speech | technical_limits=24 subjects only; German-language stimuli limit cross-lingual claims; passive listening only (no production/imagined speech); ~40-60 min per subject; OPM-portable MEG not used (Triu",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-12750410-infant-facescan",
+   "key": "t:nodifferenceinfacescanningpatternsbetweenmonolingualandbilingualinfantsat5months",
+   "title": "No Difference in Face Scanning Patterns Between Monolingual and Bilingual Infants at 5 Months of Age",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=No Difference in Face Scanning Patterns Between Monolingual and Bilingual Infants at 5 Months of Age | venue=Developmental Science (2026) | doi=10.1111/desc.70117 | Study.study_design=observati",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-12843577-av-srt-review",
+   "key": "t:audiovisualspeechinnoisetestsforevaluatingspeechreceptionthresholdsascopingrevie",
+   "title": "Audio-visual speech-in-noise tests for evaluating speech reception thresholds: A scoping review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ewed studies span normal-hearing adults, hearing-impaired listeners, cochlear implant users (incl. CI children), across multiple languages and materials | intended_use_cases=noisy_environment, speech_restoration | demonstrated_use_cases=noisy_environment | p",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-13096943-aacaccess",
+   "key": "t:alternativewaystoaccessaactechnologies",
+   "title": "Alternative Ways to Access AAC Technologies",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "head mouse preferred; UCSF surface implant Feb 2019 (Dr Chang), sensorimotor cortex -> intended speech + motor actions; bilingual speech decoding + avatar synthesis | task_encoding=task_evoked_inner | language=english, spanish | target_population=co",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-13324735-fingerspell",
+   "key": "t:fingerspellingasapathwaytodeafchildrensreadingascopingreview",
+   "title": "Fingerspelling as a pathway to deaf childrens reading: a scoping review.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-13326865-grammeg",
+   "key": "t:asharedneuralmechanismforabstractgrammaticalcomputationsacrosslanguagesinbilingu",
+   "title": "A Shared Neural Mechanism for Abstract Grammatical Computations across Languages in Bilinguals",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "per_id=pmc-13326865-grammeg | title=A Shared Neural Mechanism for Abstract Grammatical Computations across Languages in Bilinguals | authors=Xuanyi Chen, Esti Blanco-Elorrieta | venue=Journal of Neuroscience | review_state=source_checked | Study.stu",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-13346406-lingbrain",
+   "key": "t:linguisticsandhumanbrainaperspectiveofcomputationalneuroscience",
+   "title": "Linguistics and human brain: a perspective of computational neuroscience",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y.unit_of_analysis=narrative perspective: fMRI/EEG/MEG/ECoG/SEEG measurement table; encoding+RSA+SRM alignment methods; multilingual/disorder populations | task_family=semantic_or_intent_decoding | target_population=speech_impairment | intended_use_cas",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-13573281-tumormap",
+   "key": "t:mappingandanatomosurgicaltechniquesforlanguagepreservationinbraintumoursreview",
+   "title": "Mapping and anatomo-surgical techniques for language preservation in brain tumours (Review)",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "atients with brain tumours incl. gliomas in/near eloquent language areas | Cohort.recruitment=neurosurgical candidates; multilingual patients need bilingual neuropsychologist consultation | modalities=other, fmri, ecog | sensor_hardware=direct electric",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-13592032-bilsurp",
+   "key": "t:neuraltrackingofsurprisalinspanishenglishbilingualchildrenduringnaturalisticheri",
+   "title": "Neural tracking of surprisal in Spanish-English bilingual children during naturalistic heritage language listening",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Neural tracking of surprisal in Spanish-English bilingual children during naturalistic heritage language listening | venue=Brain and Language | doi=10.1016/j.bandl.2026.105833 |",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-13597393-rhyme",
+   "key": "t:innerspeechrelatedbrainareasmappedusinganovelrhymingtask",
+   "title": "Inner speech-related brain areas mapped using a novel rhyming task",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed confounds, vs a presemantic visual-object control | Study.unit_of_analysis=28/32 healthy right-handed adults (native/bilingual Spanish; 3 motion +1 missing-data exclusions); rhyming-vs-control blocks; whole-brain voxel GLM | task_encoding=task_ev",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-13597393-rhymeis",
+   "key": "t:innerspeechrelatedbrainareasmappedusinganovelrhymingtask",
+   "title": "Inner speech-related brain areas mapped using a novel rhyming task",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ent_articulation | tested_population=healthy_volunteers | Cohort.demographics=28/32 right-handed healthy adults, native/bilingual Spanish (Barcelona) | representation_kind=BOLD activation, whole-brain voxel-based rhyming>control and control>rhyming",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-2394569-deafspeech",
+   "key": "t:corticalcircuitsforsilentspeechreadingindeafandhearingpeople",
+   "title": "Cortical circuits for silent speechreading in deaf and hearing people",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "5 mm in-plane, 40 near-axial 3 mm slices in a 240 mm FOV; stimuli are full-colour full-face video of a deaf BSL-English bilingual model mouthing English words | representation_kind=Search targets: perisylvian speech cortex — lateral sulcus, mid/post",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-4319403-bilingual",
+   "key": "t:eegdecodingofspokenwordsinbilinguallisteners",
+   "title": "EEG decoding of spoken words in bilingual listeners",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=EEG decoding of spoken words in bilingual listeners | authors=bilingual group | Study.research_objective=bilingual spoken-word EEG decode | Study.study_design=co",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-4920218-signspeechbil",
+   "key": "t:letsnotforgettheroleofdeafnessinsignspeechbilingualism",
+   "title": "Lets not forget the role of deafness in sign/speech bilingualism",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lets not forget the role of deafness in sign/speech bilingualism | authors=Woll B, Macsweeney M | venue=Bilingualism (Cambridge, England) | Study.research_objective=lets not forget",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-4949974-bilingface",
+   "key": "t:theimpactofearlybilingualismonfacerecognitionprocesses",
+   "title": "The Impact of Early Bilingualism on Face Recognition Processes",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The Impact of Early Bilingualism on Face Recognition Processes | authors=Kandel S, Burfin S, Méary D | venue=Frontiers in psychology | Study.research",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-5124707-n400switch",
+   "key": "t:then400effectduringspeakerswitchtowardsaconversationalapproac",
+   "title": "The N400 Effect during Speaker-Switch—Towards a Conversational Approac",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-5461974-bimodalbil",
+   "key": "t:thedevelopmentofbimodalbilingualismimplicationsforlinguistictheory",
+   "title": "The Development of Bimodal Bilingualism: Implications for Linguistic Theory",
+   "year": 2016,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=The Development of Bimodal Bilingualism: Implications for Linguistic Theory | authors=Lillo-Martin D, de Quadros RM, Pichler DC | venue=Linguistic approache",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-5553278-bimodalbil",
+   "key": "t:psycholinguisticcognitiveandneuralimplicationsofbimodalbilingualism",
+   "title": "Psycholinguistic, cognitive, and neural implications of bimodal bilingualism",
+   "year": 2016,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Psycholinguistic, cognitive, and neural implications of bimodal bilingualism | authors=Emmorey K, Giezen MR, Gollan TH | venue=Bilingualism: language and cognition | Study.research_objective=ps",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-5568634-bilingual",
+   "key": "t:neuralsignaturesoflanguagecoactivationandcontrolinbilingualsp",
+   "title": "Neural Signatures of Language Co-activation and Control in Bilingual Sp",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Neural Signatures of Language Co-activation and Control in Bilingual Sp | authors=bilingual-control group | Study.research_objective=bilingual co-activation control EEG | Study.study_desig",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-5769874-aslenglishsim",
+   "key": "t:simultaneousperceptionofaspokenandasignedlanguagethebrainbasisofaslenglishcodebl",
+   "title": "Simultaneous perception of a spoken and a signed language: The brain basis of ASL-English code-blends",
+   "year": 2015,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "sign=controlled_experiment | task_family=semantic_or_intent_decoding | extra.Production.scope_note=primary V-N: bimodal bilingual simultaneous language perception | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperpar",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-6124687-insularspeech",
+   "key": "t:anteriorinsularthicknesspredictsspeechsoundlearningabilityinbilinguals",
+   "title": "Anterior insular thickness predicts speech sound learning ability in bilinguals.",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Anterior insular thickness predicts speech sound learning ability in bilinguals. | authors=Rodriguez SM; Archila-Suerte P; Vaughn KA; Chiarello C; Hernandez AE | Study.research_objective=insularspee",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-6166835-langswitch",
+   "key": "t:languageswitchingdecomposedthroughmegandevidencefrombimodalbi",
+   "title": "Language switching decomposed through MEG and evidence from bimodal bi",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "and evidence from bimodal bi | authors=language-switch group | Study.research_objective=language-switching MEG bimodal bilingual | Study.study_design=controlled_experiment | task_family=sentence_recognition | SystemConfiguration.system_lifecycle=im",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-7145445-spokenandsigned",
+   "key": "t:languageexperienceimpactsbrainactivationforspokenandsignedlanguageininfancyfurth",
+   "title": "Language Experience Impacts Brain Activation for Spoken and Signed Language in Infancy: Further Insights From Bimodal Bilingual Families",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=Language Experience Impacts Brain Activation for Spoken and Signed Language in Infancy: Further Insights From Bimodal Bilingual Families | authors=Mercure, Evans, Pirazzoli | venue=Neurobiology of Language | Study.research_objective=how language e",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-7734739-signecog",
+   "key": "t:neuralcorrelatesofsignlanguageproductionrevealedbyelectrocorticography",
+   "title": "Neural correlates of sign language production revealed by electrocorticography",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "emporal cortical dynamics of sign vs speech production directly — first ECoG comparison in a hearing native ASL-English bilingual — using a clinical-style 5-task battery and production-locked (not stimulus-locked) high-gamma analysis | Study.unit_of",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-8062318-multimap",
+   "key": "t:multimapmultilingualpicturenamingtestformappingeloquentareasduringawakesurgeries",
+   "title": "MULTIMAP: Multilingual picture naming test for mapping eloquent areas during awake surgeries",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MULTIMAP: Multilingual picture naming test for mapping eloquent areas during awake surgeries | authors=Gisbert-Muñoz S, Quiñones I, Amoruso L",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-8550752-animacycode",
+   "key": "t:evidenceforadeepdistributedanddynamiccodeforanimacyinhumanventralanteriortempora",
+   "title": "Evidence for a deep, distributed and dynamic code for animacy in human ventral anterior temporal cortex",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-8978084-bilingdisc",
+   "key": "t:researchonbilingualismasdiscoveryscience",
+   "title": "Research on bilingualism as discovery science",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Research on bilingualism as discovery science | authors=Navarro-Torres CA, Beatty-Martínez AL, Kroll JF | venue=Brain and language | Study.re",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-9486589-dhhlipread",
+   "key": "t:predictingearlyliteracyauditoryandvisualspeechdecodingindeafandhardofhearingchil",
+   "title": "Predicting Early Literacy: Auditory and Visual Speech Decoding in Deaf and Hard-of-Hearing Children",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "01); DHH span hearing devices (CI/hearing aids, profound-to-mild loss), 3 mainstream spoken-Dutch vs 24 special (mostly bilingual) schools; auditory discrimination (46-item Taalontwikkelingsstoornissen subtest), word speechreading, phonological awar",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc-pmc11554235",
+   "key": "t:abilingualspeechneuroprosthesisdrivenbycorticalarticulatoryrepresentationsshared",
+   "title": "A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-pmc11554235 | title=A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages | authors=Alexander B S",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "pmc13592032-fsnirs",
+   "key": "t:neuraltrackingofsurprisalinspanishenglishbilingualchildrenduringnaturalisticheri",
+   "title": "Neural tracking of surprisal in Spanish-English bilingual children during naturalistic heritage language listening",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13592032-fsnirs | title=Neural tracking of surprisal in Spanish-English bilingual children during naturalistic heritage language listening | authors=Lauren K. Salig, Chi-Lin Yu, Molly Leachman, Nivedhi",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "scirep-62988-livevsr-net",
+   "key": "t:ecommercevideocontentunderstandingviavisionacomprehensivestudyonlipreadingandvis",
+   "title": "E-commerce Video & Content Understanding via Vision: A Comprehensive Study on Lip Reading and Visual Speech Recognition for Enhanced Shopping Experience",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "e-commerce lip reading",
+   "timing": "concurrent",
+   "reason": "first public within six months of the target"
+  },
+  {
+   "pid": "sdata-2026-07745-eegtv",
+   "key": "t:adatasetwithbilingualtvcommandsforsilentspeechinterfacesusingelectroencephalogra",
+   "title": "A Dataset with Bilingual TV Commands for Silent Speech Interfaces Using Electroencephalographic Signals",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Dataset with Bilingual TV Commands for Silent Speech Interfaces Using Electroencephalographic Signals | venue=Scientific Data (2026) | doi=10.",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "zenodo-23184990-lingframe",
+   "key": "t:machinescanproducewhatwespeakinthebrainalinguisticframeworkfordecodinginnerspeec",
+   "title": "Machines Can Produce What We Speak in the Brain: A Linguistic Framework for Decoding Inner Speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no lip-video or audio-visual decoder (neural, physiological, perception or behavioural study, or non-visual signal)"
+  },
+  {
+   "pid": "arxiv-2011.07557",
+   "title": "Learn an effective lip reading model without pains",
+   "year": 2020,
+   "via": [
+    "target reference [1]"
+   ],
+   "decision": "include",
+   "design": "one language per utterance",
+   "group": "Feng 2020 (LRW, LRW-1000)",
+   "timing": "prior",
+   "reason": "cited by the target; word-level lip reading in English and Mandarin",
+   "key": "t:learnaneffectivelipreadingmodelwithoutpains"
+  },
+  {
+   "pid": "arxiv-1807.05162",
+   "title": "",
+   "year": null,
+   "via": [
+    "target reference"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; English only",
+   "key": "t:arxiv180705162"
+  },
+  {
+   "pid": "cvf-zhang19-stfcsl",
+   "title": "",
+   "year": null,
+   "via": [
+    "target reference"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; English only",
+   "key": "t:cvfzhang19stfcsl"
+  },
+  {
+   "pid": "arxiv-2110.07603",
+   "title": "",
+   "year": null,
+   "via": [
+    "target reference"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; English only",
+   "key": "t:arxiv211007603"
+  },
+  {
+   "pid": "arxiv-2503.21408",
+   "title": "",
+   "year": null,
+   "via": [
+    "target reference"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; English only",
+   "key": "t:arxiv250321408"
+  },
+  {
+   "pid": "arxiv-2409.00986",
+   "title": "",
+   "year": null,
+   "via": [
+    "target reference"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; English only",
+   "key": "t:arxiv240900986"
+  },
+  {
+   "pid": "cvf-yuan25-notonlyvision",
+   "title": "",
+   "year": null,
+   "via": [
+    "target reference"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; English only",
+   "key": "t:cvfyuan25notonlyvision"
+  },
+  {
+   "pid": "arxiv-2508.20476",
+   "title": "",
+   "year": null,
+   "via": [
+    "target reference"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; English only for lip input",
+   "key": "t:arxiv250820476"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "title": "",
+   "year": null,
+   "via": [
+    "target reference"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; English only",
+   "key": "t:arxiv180902108"
+  },
+  {
+   "pid": "arxiv-1809.00496",
+   "title": "",
+   "year": null,
+   "via": [
+    "target reference"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; dataset",
+   "key": "t:arxiv180900496"
+  }
+ ],
+ "usual_approach": {
+  "design": "one language per training and test utterance (multilingual pooling, cross-lingual transfer or separate models)",
+  "n": 31,
+  "tier": "confirmed",
+  "population_unique": 33,
+  "pids": [
+   "arxiv-2401.09802",
+   "arxiv-2202.13084",
+   "arxiv-2503.06273",
+   "cvf-kim23-lowresource-lipread",
+   "arxiv-2406.00038"
+  ],
+  "note": "Per-study design labels over the 33 prior unique studies: one language per utterance 31; recorded mixed-language utterances 2 (CI-AVSR Cantonese commands with English words; LIP DECODER on HT2K); composed from monolingual clips 0. Outside the collection: the CSLR systems (recorded intra-sentential switches) and MultiVSR (one language per utterance). Concurrent: 3 studies (one with recorded Kazakh-Russian utterances)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "lrec22-ciavsr",
+   "role": "prior",
+   "loc": "Sec. 3, Fig. 1; Sec. 4.3, Table 4",
+   "quote": "For commands that contains English words, each English word is counted as one character."
+  },
+  {
+   "pid": "arxiv-2401.09802",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "The proposed VSR model can recognize five different languages using a single model, whereas previous methods required training separate models for each language."
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 5,
+  "found": 5,
+  "recall": 1.0,
+  "missed": []
+ },
+ "population": {
+  "prior_unique": 33,
+  "one_language_per_utterance": 31,
+  "recorded_mixed_language": 2,
+  "composed_from_monolingual": 0,
+  "concurrent_unique": 3,
+  "concurrent_designs": {
+   "e-commerce lip reading": "one language per utterance",
+   "MTC-AVSR": "one language per utterance",
+   "Kazakh AVSR": "recorded mixed-language utterances (Kazakh-Russian)"
+  },
+  "target_versions": [
+   "doi-10.21437-interspeech.2026-1163",
+   "isca-joo26-codeswitch",
+   "isca-joo26_interspeech"
+  ],
+  "candidates": 208
+ },
+ "cross_signal_precedents": [
+  {
+   "pid": "pmc-11204283-liplang-wearable",
+   "note": "wearable lip-motion decoder trained on sentences concatenated from recorded word samples, with lead/end segmentation of each word (2024, prior)"
+  },
+  {
+   "pid": "nosrc-ali2021arabic",
+   "doi": "10.21437/interspeech.2021-2231",
+   "note": "acoustic Arabic-English recognition: development and test sets built by concatenating monolingual utterances to simulate inter-sentential code-switching (2021, prior)"
+  }
+ ],
+ "recall_sample_check": "Main-text code-switching terms over all 208 keyword candidates: mixed-language material in an evaluated lip-video or audio-visual dataset only in CI-AVSR (and its competition overview), LIP DECODER and the concurrent Kazakh AVSR study; other hits are related-work or limitation mentions. The ECoG bilingual speech decoder (pmc-11554235-bilingual) decodes English or Spanish per sentence and names code-switching as future work. A main-text scan of all candidates for concatenat-, splic- and mixed-language terms found only feature-level or token-level concatenation, no composed mixed-language clips.",
+ "state_of_the_art": {
+  "pid": "doi-10.21437-interspeech.2026-1163",
+  "year": 2026,
+  "metric": "CSLR Chinese-English code-switched lip reading, mixture error rate over the CSLR test as used by the authors, video only, beam 20",
+  "value": 16.48,
+  "unit": "% MER",
+  "timing": "target",
+  "confirmed_in_text": true,
+  "note": "No later CSLR result in the collection. Best earlier result: 37.54% MER, LR-MoE CTC, ShuffleNet+Conformer trained on CSLR only (Zhang et al. 2024, NeurIPS, Table 3; outside the collection, read in full)."
+ },
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 152,
+  "fulltext_only_folders": 19,
+  "usual_approach": {
+   "design": "one language per training and test utterance (multilingual pooling, cross-lingual transfer or separate models)",
+   "n": 33,
+   "tier": "confirmed",
+   "population_unique": 35
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.21437-interspeech.2026-1163",
+   "year": 2026,
+   "metric": "CSLR Chinese-English code-switched lip reading, mixture error rate over the CSLR test as used by the authors, video only, beam 20",
+   "value": 16.48,
+   "unit": "% MER",
+   "timing": "target",
+   "confirmed_in_text": true,
+   "note": "No later CSLR result in the collection. Best earlier result: 37.54% MER, LR-MoE CTC, ShuffleNet+Conformer trained on CSLR only (Zhang et al. 2024, NeurIPS, Table 3; outside the collection, read in full)."
+  },
+  "read": 2,
+  "read_prior": [
+   "arxiv-2401.09802",
+   "lrec22-ciavsr"
+  ],
+  "unread": 0,
+  "confirmed_unique": 39,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "cross-lingual-compositional-learning-for-code-switched-lip-reading"
+ ]
+}
