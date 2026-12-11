@@ -1,0 +1,40 @@
+{
+ "target": "hal-5371232-ismeeg",
+ "first_public": "2025-11",
+ "window": "prior before 2025-05; concurrent 2025-05 to 2026-05; later after 2026-05",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "cued inner speech (Chisco recall phase; pilot sentences)",
+  "M02": "class labels only",
+  "M03": "per-participant, per-session models",
+  "M04": "offline binary contrasts; 3 and 7 participants",
+  "M05": "scalp EEG; pilot montage not stated",
+  "M07": "none",
+  "M08": "binary state label",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "cue-timed labels; button-held duration report tested behaviourally",
+  "M13": "offline analysis; neurofeedback loop proposed"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "inner-speech-versus-rest-eeg-detection",
+   "inclusion_rule": "Trial-, window- or segment-level classifiers separating inner or imagined speech epochs from non-speech epochs (rest, idle, relaxation, non-speech mental task) with scalp EEG or MEG; word decoding with one rest class among word classes, overt-only, intracranial and fNIRS detectors, reviews and dataset descriptors excluded. Design compared: decoder family (spatial-covariance features vs hand-crafted spectral features vs deep networks), filter-bank CSP, covariance recentering.",
+   "pattern": "records keyword pattern plus main-text keyword search (EEG/MEG and speech-versus-rest wording)",
+   "metric": "accuracy (higher), per participant, binary"
+  },
+  {
+   "slot": "M12",
+   "topic": "inner-speech-versus-rest-epoch-order",
+   "inclusion_rule": "Same population; design compared: where non-speech epochs sit relative to speech epochs (fixed place in each trial, pseudorandom separate trials, blocks, continuous segments) and how folds are drawn.",
+   "pattern": "same population",
+   "metric": "protocol, not accuracy"
+  }
+ ]
+}
