@@ -1,0 +1,2273 @@
+{
+ "topic": "heard-sound-category-decoder-class-set",
+ "slot": "M08",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(speech|language)[^|]{0,30}\\b(vs\\.?|versus|from|or)\\b[^|]{0,15}\\b(music|silence)|\\bmusic\\b[^|]{0,30}\\b(vs\\.?|versus|from|or)\\b[^|]{0,15}\\b(speech|silence|language)|(sound|stimulus|auditory)[ -]categor|incomprehensib|clear and unintelligible|intelligible (vs\\.?|versus) unintelligible|native (and|vs\\.?|versus) (non-?native|foreign|unfamiliar)|familiar (and|vs\\.?|versus) unfamiliar language|speckle|libribrain|speech[- ]detection",
+ "scope": "ledger",
+ "fulltext_pattern": "(classif|decod)[a-z]{0,6}[^.]{0,80}(speech|language)[^.]{0,40}(versus|vs\\.?|and|from)[^.]{0,20}(music|silence|rest|noise)|(speech|language)[^.]{0,40}(versus|vs\\.?|and|from)[^.]{0,20}music[^.]{0,80}(classif|decod)|(sound|stimulus) categor[a-z]*[^.]{0,60}(classif|decod)|(classif|decod)[a-z]{0,6}[^.]{0,60}(sound|stimulus) categor|(native|foreign|unfamiliar|known|unknown) language[^.]{0,60}(classif|decod)",
+ "inclusion_rule": "Decoders whose classes are categories of a heard sound (speech in different languages or intelligibility, music, silence or rest, or other sound categories), from brain or head signals with any sensor, reporting a classification result. Prior: first public before 2026-03-08 (six months before the target's first public date, 2026-09-08); 2026-03-08 to 2027-03-08 is [concurrent]. Versions and reports of the same study once. Boundary: produced, attempted or imagined speech, words, phonemes, tones or phonetic contrasts as classes, encoding or tracking analyses without a category classifier, animal recordings, reviews and datasets without their own decoder, and sensors on the face, mouth or tongue are excluded. Design compared: sensor family (contact, scanner, implanted, remote) and number of classes; for M12 also the order of classes within a run and the test session.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 3760,
+  "slot_filled_unique": 3268,
+  "string_match_folders": 134,
+  "string_match_unique": 111,
+  "fulltext_only_folders": 95
+ },
+ "ledger_tally": {
+  "design_slot": "M08",
+  "design_slot_fill": 0.418,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "extra.Output.output_kind=other",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.02254",
+     "arxiv-2512.15830",
+     "isca-csapo15b_interspeech",
+     "isca-xu14b_interspeech",
+     "isca-qin08_interspeech"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=phoneme",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2506.02098",
+     "arxiv-2506.10165"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=descriptive_report",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-davis13_interspeech",
+     "isca-laurent13_interspeech"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=recognized word / reconstructed image",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1903.00888"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=srt scores + speechreading %",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1912.04700"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=15-word class (conf-matrix acc)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2303.08295"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=decoded sentence text + word classifications",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2505.13446"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=speech activity / 48-word class / initial class (top-5)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2505.19652"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=keyword detection decision (spot/no-spot)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2510.21038"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=speech/idle class label",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2511.13739"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "accura|AUC|F1",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "ROC-AUC condenser 99.63/99.96/98.82; smartphone 99.38/97.36/91.68 (3/15/50cm)",
+   "value": 99.96,
+   "unit": "AUC",
+   "raw": "CNN+imbalance AUC 99.63/99.96/98.82 condenser, 99.38/97.36/91.68 smartphone (3/15/50cm); CNN 87.23→98.82 at 50cm",
+   "pid": "isca-ashihara19_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T1 accuracy baseline",
+   "value": 99.5,
+   "unit": "% (from fraction)",
+   "raw": "0.995",
+   "pid": "arxiv-2510.21038",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "5-class 96.65% macro-acc",
+   "value": 96.65,
+   "unit": "% macro-accuracy",
+   "raw": "5-class Wernicke decoding 96.65% acc / 0.97 F1 / 0.997 AUC @4s calibration, N=13",
+   "pid": "doi-10.21203-rs.3.rs-10789510-v1",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "95.7% accuracy (40-ms inputs, 10-fold CV, 3,180 s balanced)",
+   "value": 95.7,
+   "unit": "%",
+   "raw": "accuracy, 40-ms inputs, 10-fold CV, 3,180 s",
+   "pid": "preprint-rs-8703722",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "2025 winner F1-macro",
+   "value": 95.6,
+   "unit": "percent",
+   "raw": "prior winners 95.6% (speech detection) / 73.6% (phoneme classification)",
+   "pid": "arxiv-2609-03231-pnpl26",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "global-scale accuracy maximum (all contacts)",
+   "value": 93.79,
+   "unit": "percent",
+   "raw": "between 60.13% and 93.79%",
+   "pid": "doi-10.1016-j.celrep.2025.116241",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Kanas detection accuracy",
+   "value": 92,
+   "unit": "%",
+   "raw": "92",
+   "pid": "doi-10.3389-fnhum.2023.1298129",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "voice-activity tracking (speech vs silence) up to 91% accuracy, chance 50%, binary SVM on correlation-ranked narrow-band features",
+   "value": 91,
+   "unit": null,
+   "raw": "voice activity accuracy %",
+   "pid": "isca-meng22d_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "89.34 F1",
+   "value": 89.34,
+   "unit": "pct",
+   "raw": "f1macro",
+   "pid": "arxiv-2603-02255-mebm",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "UTI subject-adaptive accuracy",
+   "value": 89.13,
+   "unit": "%",
+   "raw": "patch-masking subject-adaptive 89.13%",
+   "pid": "doi-10.1109-ojemb.2024.3374966",
+   "year": 2024,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "arxiv-2601.15909",
+  "arxiv-2601.15909-imgmeg",
+  "doi-10.1016-j.celrep.2025.116241",
+  "doi-10.1038-s41586-025-09127-3",
+  "doi-10.1038-s41597-026-07619-z",
+  "doi-10.1088-1741-2552-adaa20",
+  "doi-10.1088-1741-2560-7-5-056007",
+  "doi-10.1101-2024.08.14.607690",
+  "doi-10.1162-imag.a.1348",
+  "doi-10.1186-s12984-025-01689-7",
+  "doi-10.1523-jneurosci.2735-20.2022",
+  "doi-10.21203-rs.3.rs-10789510-v1",
+  "doi-10.3389-fnhum.2015.00097",
+  "doi-10.3389-fnhum.2023.1186594",
+  "doi-10.3389-fnins.2026.1816455",
+  "doi-10.3390-s20082248",
+  "doi-10.7554-elife.109400",
+  "isca-cheng23e-hierrep",
+  "isca-cheng23e_interspeech",
+  "oa-W2975100131",
+  "pmc-10167079-ageclass",
+  "pmc-10212951-natstimseq",
+  "pmc-10461632-namemd",
+  "pmc-10461632-noiseassist",
+  "pmc-10832414-deafferent",
+  "pmc-10854295-falsepos",
+  "pmc-10871532-melodyenc",
+  "pmc-10913025-eegsem",
+  "pmc-10991497-implantethics",
+  "pmc-11027130-betakin",
+  "pmc-11027130-betakinem",
+  "pmc-11822885-nonfrontal",
+  "pmc-12245923-imaginedeeg",
+  "pmc-12245923-multicond",
+  "pmc-12245923-pron2img-eeg",
+  "pmc-12274610-phasepred",
+  "pmc-12313072-natsound",
+  "pmc-12313072-natsoundrecon",
+  "pmc-12362870-bcifa",
+  "pmc-12362870-falsepos",
+  "pmc-12362870-falsewords",
+  "pmc-12369848-voice-synth-np",
+  "pmc-12369848-voicesynth",
+  "pmc-12528453-imdb",
+  "pmc-12528453-paradigm",
+  "pmc-12727522-phonolang",
+  "pmc-12820132-wecog",
+  "pmc-12962650-dualpath",
+  "pmc-12962650-hiresrecon",
+  "pmc-13194996-seeg-ssd",
+  "pmc-13194996-sparseintr",
+  "pmc-13329805-megworddec",
+  "pmc-13453738-chineeg",
+  "pmc-13453738-chinese-eeg",
+  "pmc-13453738-chineseds",
+  "pmc-13453738-cneeg",
+  "pmc-13635214-ecog-mandarin",
+  "pmc-13635214-ecog-tonal",
+  "pmc-13635214-ecogmand",
+  "pmc-13635214-ecogmandarin",
+  "pmc-13635214-ecogtonal",
+  "pmc-13635214-ecogtone",
+  "pmc-13635214-tonalecog",
+  "pmc-2970568-lfpwords",
+  "pmc-3708957-native",
+  "pmc-4338752-ecogsegment",
+  "pmc-4338752-segfeat",
+  "pmc-5409179-hybrid-bci-rev",
+  "pmc-5605645-eegfnirs-hyb",
+  "pmc-5819402-focal",
+  "pmc-6220042-contspeech",
+  "pmc-6236866-spectraldegrade",
+  "pmc-6614036-timescales",
+  "pmc-6788721-soundcorr",
+  "pmc-7217881-spectralcat",
+  "pmc-7218843-neurovad",
+  "pmc-7419548-endoactivity",
+  "pmc-7547662-perceptdecision",
+  "pmc-7581859-sceneieeg",
+  "pmc-7979519-cochleardegen",
+  "pmc-8113416-fnirssoundcat",
+  "pmc-8296978-eegrnnspeech",
+  "pmc-8480853-envelopespeechmusic",
+  "pmc-8527895-linghier",
+  "pmc-8945195-neurodisorder",
+  "pmc-9248853-articulable",
+  "pmc-9387855-netdyn",
+  "pmc-9531138-musicenc",
+  "pmc-9533325-mlneurointerp",
+  "pmc-9581567-audiospeech",
+  "pmc-9612920-musicianacoustic",
+  "pmc-9616802-frontotheta",
+  "pmc-9846853-tva",
+  "pmc-9930621-voiceprocessing",
+  "pmc13329805-wordenv"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1903.00888",
+   "key": "t:denoisingconvolutionalautoencoderbasedbmodeultrasoundtongueimagefeatureextractio",
+   "title": "Denoising convolutional autoencoder based B-mode ultrasound tongue image feature extraction",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ssence=convolutional AE (3 conv+3 maxpool: 8x8x32,6x6x16,4x4x2) vs deep AE(1000,500,250) vs DCT; denoising variant adds speckle noise | technical_essence=DNN-HMM (DMM) isolated-word recognition on extracted features | extra.Output.output_kind=reco",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "arxiv-1912.04700",
+   "key": "t:developmentandevaluationofvideorecordingsfortheolsamatrixsentencetest",
+   "title": "Development and Evaluation of Video Recordings for the OLSA Matrix Sentence Test",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "open>closed gap; SRT floor below -20dB SNR is pure visual. | Study.unit_of_analysis=all cells own measurements; -16.9dB speech-detection threshold from [22] TSN literature. | t3 aoncl | t3 aonq | t3 aonop | t3 aonqop | t3 avncl | t3 avqcl | t3 avnop | t3 a",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "arxiv-2303.08295",
+   "key": "t:alargescalemultimodaldatasetofhumanspeechrecognition",
+   "title": "A large-scale multimodal dataset of human speech recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "of human speech recognition | Study.research_objective=~400min multimodal SSR set: UWB7.5G x2 + mmWave77G FMCW + laser speckle + Kinect landmarks + audio; 20p x {5 vowels,15 words,16 sentences}, distance(60/120/220cm) + 2-person variants; ResNet1",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "key": "t:unlockingnoninvasivebraintotext",
+   "title": "Unlocking Non-Invasive Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ocking Non-Invasive Brain-to-Text | venue=arXiv 2025 (PNAS 2025); v1 | Study.research_objective=Non-invasive MEG B2T on LibriBrain (50h, 1 subject): predictive in-context fill of OOV words + selective dataset pooling (2.1-2.3x word-cls gain) -> WER 0",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound"
+  },
+  {
+   "pid": "arxiv-2505.19652",
+   "key": "t:sacmseegaudiocontrastivematchingforchinesespeechdecoding",
+   "title": "SACM: SEEG-Audio Contrastive Matching for Chinese Speech Decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sEEG-audio contrastive matching on new HUST-MIND dataset (8 epilepsy subjects reading 48 Mandarin monosyllabic words): speech-detection FULL avg 71.09/70.39% (CAR/bipolar), word top-5 16.76/16.56%, initial top-5 24.91/25.21% — all above random, SMC near-b",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "arxiv-2506.02098",
+   "key": "t:libribrainover50hoursofwithinsubjectmegtoimprovespeechdecodingmethodsatscale",
+   "title": "LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2506.02098 | title=LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale | authors=Miran Özdogan, Gilad Landau,",
+   "decision": "include",
+   "reason": "prior (2025-06): heard speech versus silence from MEG; read",
+   "chronology": "prior",
+   "design": {
+    "sensor": "scanner (MEG)",
+    "classes": 2,
+    "class_order": "interleaved (continuous audiobook, speech and silence alternate)",
+    "test": "held-out sessions on a separate day"
+   },
+   "year_checked": 2025
+  },
+  {
+   "pid": "arxiv-2506.10165",
+   "key": "t:the2025pnplcompetitionspeechdetectionandphonemeclassificationinthelibribraindata",
+   "title": "The 2025 PNPL Competition: Speech Detection and Phoneme Classification in the LibriBrain Dataset",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2506.10165 | title=The 2025 PNPL Competition: Speech Detection and Phoneme Classification in the LibriBrain Dataset | authors=Gilad Landau, Miran Özdogan, Gereon Elvers, Oiwi Parker",
+   "decision": "exclude",
+   "reason": "same study as arxiv-2506.02098 (competition description with the same dataset and speech-detection task), counted once"
+  },
+  {
+   "pid": "arxiv-2509.23225",
+   "key": "t:ultraunetrealtimeultrasoundtonguesegmentationfordiverselinguisticandimagingcondi",
+   "title": "UltraUNet: Real-Time Ultrasound Tongue Segmentation for Diverse Linguistic and Imaging Conditions",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "o generate augmented training samples'} | ProcessingStep.hyperparameters={'strategies': ['point spread function blur', 'speckle noise', 'denoising', 'horizontal flipping'], 'note': 'denoising mutually exclusive with PSF and speckle'} | ProcessingS",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "arxiv-2510.21038",
+   "key": "t:elementarymydearwatsonnoninvasiveneuralkeywordspottinginthelibribraindataset",
+   "title": "Elementary, My Dear Watson: Non-Invasive Neural Keyword Spotting in the LibriBrain Dataset",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2510.21038 | title=Elementary, My Dear Watson: Non-Invasive Neural Keyword Spotting in the LibriBrain Dataset | venue=arXiv 2025; v2; NeurIPS 2025 Data-on-the-Brain workshop | Study.research_objective=Standardized non-inv",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound (keyword spotting)"
+  },
+  {
+   "pid": "arxiv-2511.13739",
+   "key": "t:subjectindependentimaginedspeechdetectionviacrosssubjectgeneralizationandcalibra",
+   "title": "Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Calibration",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2511.13739 | title=Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Calibration | venue=IEEE conf; v1 (4pp) | Study.research_objective=Subject-indepen",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "arxiv-2512.15830",
+   "key": "t:fromminutestodaysscalingintracranialspeechdecodingwithsupervisedpretraining",
+   "title": "From Minutes to Days: Scaling Intracranial Speech Decoding with Supervised Pretraining",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ality differs from experimental audio; Mel centroid not globally reflected; only 3 subjects; Whisper filtering used for speech detection | rank scaling result | per-subject p-values",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "arxiv-2512.17978",
+   "key": "t:megstatephonemedecodingfrommagnetoencephalographysignals",
+   "title": "MEGState: Phoneme Decoding from Magnetoencephalography Signals",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "aper_id=arxiv-2512.17978 | title=MEGState: Phoneme Decoding from Magnetoencephalography Signals | venue=arXiv 2025; v1; LibriBrain Competition @ NeurIPS 2025 | Study.research_objective=MEGState: Multi-Resolution Convolution + Sensor-wise SSM for MEG",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound"
+  },
+  {
+   "pid": "arxiv-2601.15909",
+   "key": "t:transferlearningfromimagenetformegbaseddecodingofimaginedspeech",
+   "title": "Transfer Learning from ImageNet for MEG-Based Decoding of Imagined Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rch_objective=Time-frequency scalograms + ImageNet-pretrained vision backbones (ResNet-18/ViT-Tiny) decode MEG imagined speech across 21 participants: ISP-vs-silence 90.4% SAP, ISP-vs-silent-reading 81.0%, vowels 60.6%; partial FT + conv sensor projection ablated; LOSO cross-subject ~",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "arxiv-2602.02494",
+   "key": "t:megxldataefficientbraintotextvialongcontextpretraining",
+   "title": "MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s=research_of_inner_speech, other | Cohort.demographics=pretraining: hundreds of subjects; eval: MEG-MASC 27, Armeni 3, LibriBrain 1 | dataset_description=MEG-MASC: 27 subjects x 2h short stories (shallow multi-subject) | dataset_description=Armeni e",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound"
+  },
+  {
+   "pid": "arxiv-2602.18253",
+   "key": "t:megtomegtransferlearningandcrosstaskspeechsilencedetectionwithlimiteddata",
+   "title": "MEG-to-MEG Transfer Learning and Cross-Task Speech/Silence Detection with Limited Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "coding spanning perception/production under realistic per-subject data limits: pretrain Conformer on 50h single-subject LibriBrain listening, fine-tune 5min/subject on Bourguignon2020 18 participants | Study.unit_of_analysis=in-task + cross-task F1-m",
+   "decision": "include",
+   "reason": "prior (arXiv 2026-02-20): heard speech versus silence from MEG with transfer from the same audiobook dataset",
+   "chronology": "prior",
+   "design": {
+    "sensor": "scanner (MEG)",
+    "classes": 2,
+    "class_order": "interleaved (continuous listening, by dataset design)",
+    "test": "not classified"
+   },
+   "year_checked": 2026
+  },
+  {
+   "pid": "arxiv-2603-02255-mebm",
+   "key": "t:mebmspeechmultiscaleenhancedbrainmagicforrobustmegspeechdetection",
+   "title": "MEBM-Speech: Multi-scale Enhanced BrainMagic for Robust MEG Speech Detection",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603-02255-mebm | title=MEBM-Speech: Multi-scale Enhanced BrainMagic for Robust MEG Speech Detection | authors=Li Songyi, Zheng Linze, Liang Jinghua, Zhang Zifeng | venue=arXiv 2603.02255 | review_state=source_checked |",
+   "decision": "include",
+   "reason": "prior (arXiv 2026-02-27): heard speech versus silence from MEG on the same audiobook dataset",
+   "chronology": "prior",
+   "design": {
+    "sensor": "scanner (MEG)",
+    "classes": 2,
+    "class_order": "interleaved (continuous audiobook, by dataset design)",
+    "test": "not classified"
+   },
+   "year_checked": 2026
+  },
+  {
+   "pid": "arxiv-2603.02254",
+   "key": "t:mebmphonememultiscaleenhancedbrainmagicforendtoendmegphonemeclassification",
+   "title": "MEBM-Phoneme: Multi-scale Enhanced BrainMagic for End-to-End MEG Phoneme Classification",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tudy_design=controlled_experiment | Study.research_objective=end-to-end non-invasive MEG->39-phoneme classification for LibriBrain 2025 Track 2, augmenting BrainMagic with short-term multi-scale conv + conv attention + imbalance/shift-robust training",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound"
+  },
+  {
+   "pid": "arxiv-2608-25204-libribrain100",
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodingatscale",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale | authors=Mantegna, Jayalath, et a",
+   "decision": "exclude",
+   "reason": "dataset, review, ethics or design paper without its own heard-sound category decoder [later than the cut-off, 2026-08]"
+  },
+  {
+   "pid": "arxiv-2608.17983",
+   "key": "t:dualcotraincrossdatasetultrasoundtonguesegmentationunderextremedatascarcity",
+   "title": "DUALCO-TRAIN: CROSS-DATASET ULTRASOUND TONGUE SEGMENTATION UNDER EXTREME DATA SCARCITY",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "thetic pool top-50% area, 1000/epoch w/ replacement; deform/move/rotate p=0.6/0.3/0.4, artifact p=0.10, cond noise 0.1, speckle p=0.3 σ=0.05, PSF blur p=0.3 σ 0.1–0.7, gain/bias+dilation disabled | dataset_description=one of 8 held-out test UTI da",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "arxiv-2608.25204",
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodingatscale",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.25204 | paper_version=arXiv 2608.25204v1 [cs.LG], 25 Aug 2026 | title=LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale | authors=Francesco Mantegna, Dulh",
+   "decision": "exclude",
+   "reason": "dataset, review, ethics or design paper without its own heard-sound category decoder [2026-08]"
+  },
+  {
+   "pid": "arxiv-2608.25204-libribrain100",
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodingatscale",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.25204-libribrain100 | title=LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale | authors=Fr",
+   "decision": "exclude",
+   "reason": "dataset, review, ethics or design paper without its own heard-sound category decoder [2026-08]"
+  },
+  {
+   "pid": "arxiv-2609-03231-pnpl26",
+   "key": "t:the2026pnplcompetitionwordclassificationandefficientcrosssubjectgeneralisationin",
+   "title": "The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100 | authors=Mantegna, Elvers, Jayalath, Landau, Parker Jones et al. (PNPL) | venue=arXiv 2609.03231 | Study.research_o",
+   "decision": "exclude",
+   "reason": "dataset, review, ethics or design paper without its own heard-sound category decoder (competition report of others' results)"
+  },
+  {
+   "pid": "arxiv-2609-40359-shortcuts",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "shortcut by changing window placement; controls on Brain2Qwerty | Study.study_design=controlled_experiment | dataset_id=LibriBrain continuous-speech MEG (LibriBrain100 subjects); Brain2Qwerty as control task | task_family=sentence_recognition | extra",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound"
+  },
+  {
+   "pid": "arxiv-2609.03231",
+   "key": "t:the2026pnplcompetitionwordclassificationandefficientcrosssubjectgeneralisationin",
+   "title": "The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cs.LG], 3 Sep 2026 | title=The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100 | authors=Francesco Mantegna, Gereon Elvers, Dulhan Jayalath, Gilad Landau, Tasha Kim, Miran Özdogan, Luisa Kurth, T",
+   "decision": "exclude",
+   "reason": "dataset, review, ethics or design paper without its own heard-sound category decoder (competition report)"
+  },
+  {
+   "pid": "arxiv-2609.10296",
+   "key": "t:thesemanticbottleneckleveragingsemanticrepresentationsfornoninvasivespeechdecodi",
+   "title": "The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "requested overt/whispered/imagined speech-production condition.'} | population_description=Single participant from the LibriBrain Sherlock Holmes subset; participant demographics and target-user status are not reported in this paper. | dataset_id=Li",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound"
+  },
+  {
+   "pid": "arxiv-2609.40359",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "k.scope=word-aligned B2T; onsets-unknown setting explicitly not evaluated | elicitation=instructed_content | dataset_id=LibriBrain100 | split_protocol=session_holdout | Representation.windowing=3 s fixed word-aligned windows, ~90.6% shared samples be",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound"
+  },
+  {
+   "pid": "cvpr22-prajwal",
+   "key": "t:subwordlevellipreadingwithvisualattention",
+   "title": "Sub-word Level Lip Reading With Visual Attention",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_kind=sub-word (WordPiece) transcription | task_family=speech_activity_detection | extra.Task.target=frame-level visual speech detection on AVA-ActiveSpeaker | production_labels=ordinary_voiced_speech | ProductionCondition.activity_origin=overt_articulatio",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2025.116241",
+   "key": "t:movingbeyondthemotorcortexabrainwideevaluationoftargetlocationsforintracranialsp",
+   "title": "Moving beyond the motor cortex: A brain-wide evaluation of target locations for intracranial speech neuroprostheses",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ll contacts within the same shaft (shaft-restricted common average reference) | technical_essence=continuous binary LDA speech-vs-silence classifier; features normalized to zero mean/unit variance from training data; applied at global/shaft/local scales and",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "doi-10.1016-j.dcn.2021.100915",
+   "key": "t:theoriginsanddevelopmentofspeechenvelopetrackingduringthefirstmonthsoflife",
+   "title": "The origins and development of speech envelope tracking during the first months of life",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ested (47 analyzed) plus 6-month-olds (20 longitudinal returns); preverbal infants track envelope phase at both ages in native and unfamiliar languages, while amplitude tracking to the native language present at birth disappears by 6 months — early cortical spe",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "doi-10.1016-j.xpro.2025.103650",
+   "key": "t:protocoltoperformofflineecogbraintotextdecodingfornaturaltonalsentences",
+   "title": "Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "modalities=ecog, microphone | observed_quantities=neural_activity | technical_essence=Multi-stream high-gamma decoders: speech detection → syllable + tone classification → tone-aware syllable LM composing Mandarin sentences; electrode discrimination rankin",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-33611-3",
+   "key": "t:generalizablespellingusingaspeechneuroprosthesisinanindividualwithseverelimbandv",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ssion data only (params fit exclusively on earlier sessions) | system_name=ECoG silent-spelling neuroprosthesis: silent-speech detection -> 2.5s-cycle RNN letter classifier -> beam search (1152-word constrained) -> DistilGPT-2 rescoring; hand-squeeze end s",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "doi-10.1038-s41551-024-01207-5",
+   "key": "p:doi-10.1038-s41551-024-01207-5",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "glish/Spanish 5-gram LMs for online language inference; GPT2 scored final decoded sequences only for post-hoc analysis; speech-detection module gates decoding | EvaluationProtocol.statistical_plan=WER as primary metric (median across online testing blocks,",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "doi-10.1038-s41597-026-07619-z",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallanguage",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "[concurrent]: same dataset paper as pmc-13635214-ecog-tonal, counted once"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adaa20",
+   "key": "t:decodingspeechintentfromnonfrontalcorticalareas",
+   "title": "Decoding speech intent from non-frontal cortical areas",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ption=8 epilepsy iEEG (ECoG/sEEG, temporal+parietal) + 1 awake craniotomy brain-tumor participant; no speech deficits | Speech-intent vs silence decoding at voice onset, non-frontal cortex, mean across participants | Causal-window decoding accuracy 100–0 ms before",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae0965",
+   "key": "t:realtimedetectionofspokenspeechfromunlabeledecogsignalsapilotstudywithanalsparti",
+   "title": "Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ural ECoG over speech/upper-limb cortex | Median speech-onset alignment error ~530ms (dev set 450ms; 75% under 680ms) | Speech detection probability 0.74 at false-alarm 0.08 (10ms frames) | Real-time neural VAD runs at 10ms latency | n=1 ALS participant; o",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.adf50e",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "score, consumed at 33.3Hz | ProcessingStep.architecture=GRU classifier -> FC10 -> softmax over isolated words; separate speech-detection and speech-verification models ([−0.5,3.5]s / [−1,3]s windows); 10-model random-init ensembling | supervision_kind=gest",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "doi-10.1088-2515-7647.ae869f",
+   "key": "t:remoteopticaldecodingofinnerspeechinbrocasareaviaaibasedspecklepatternanalysis",
+   "title": "Remote optical decoding of inner speech in Broca's area via AI-based speckle pattern analysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.1088/2515-7647/ae869f | title=Remote optical decoding of inner speech in Broca's area via AI-based speckle pattern analysis | authors=Natalya Segal, Moshe Bar, Daniel Rubinstein, Sergey Agdarov, Yafim Beiderman, Yevgeny Beider",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound (same group, inner speech)"
+  },
+  {
+   "pid": "doi-10.1101-2022.04.05.487183",
+   "key": "t:speechproductioninintracranialelectroencephalographyibidsdataset",
+   "title": "Speech Production in Intracranial Electroencephalography: iBIDS Dataset",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "onstructable from sEEG high-gamma via linear regression for all 10 participants | claim=reconstruction driven mostly by speech-vs-silence contrast; fine spectral variation within speech is NOT captured by the linear baseline | extra.Limitation.limitation=Pe",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "doi-10.1101-2024.10.04.616375",
+   "key": "t:representationofverbalthoughtinmotorcortexandimplicationsforspeechneuroprosthese",
+   "title": "Representation of verbal thought in motor cortex and implications for speech neuroprostheses",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "xtra.Protocol.evaluation_target=10-fold CV accuracy vs 14.3% chance (7 words); cross-behavior correlation; uncued inner-speech detection in non-speech task | Study.negative_findings=inner speech decodable even when NOT instructed (eavesdropping risk); verb",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "doi-10.1109-ojemb.2024.3374966",
+   "key": "p:doi-10.1109-ojemb.2024.3374966",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lines Raw+DNN/PCA+DCT/CNN/SimCLR/SimSiam/USCL/HiCo/ViT-scratch on same splits | extra.Limitation.limitation=low SNR and speckle/artifacts create hard examples; class imbalance possible | extra.Limitation.limitation=masked pixels inferable from cor",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "doi-10.1152-jn.91128.2008",
+   "key": "p:doi-10.1152-jn.91128.2008",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nvelope in AEP and high-frequency ERBP across compression ratios — envelope-following persists even when speech becomes incomprehensible, while anterolateral belt field shows little time-locking | claim=comprehension is intact down to 0.40 compression bu",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.1348",
+   "key": "t:theroleofhighamplitudeburstsofhighgammaactivityinnaturalisticspeechandmusicliste",
+   "title": "The role of high-amplitude bursts of high-gamma activity in naturalistic speech and music listening",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "evidence_relation=supported_within_scope | claim=avalanche activity is strongly stimulus-driven and condition-specific (speech vs music vs rest) | technical_limits=epilepsy patients; envelope-only acoustic model ignores linguistic features; modest decodin",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "doi-10.1162-nol.a.215",
+   "key": "t:embodiedspeechsensorimotorcontributionstonativeandnonnativephonemeprocessingandl",
+   "title": "Embodied Speech: Sensorimotor Contributions to Native and Non-Native Phoneme Processing and Learning",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1162/NOL.a.215 | title=Embodied Speech: Sensorimotor Contributions to Native and Non-Native Phoneme Processing and Learning | authors=Tzuyi Tseng, Jennifer Krzonowski, Claudio Brozzoli, Alice C. Roy, Véronique B",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "doi-10.1162-nol_a_00123",
+   "key": "t:lefthemispherecorticallanguageregionsrespondequallytoobserveddialogueandmonologu",
+   "title": "Left-Hemisphere Cortical Language Regions Respond Equally to Observed Dialogue and Monologue",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "on by assigned-speaker group | EvaluationProtocol.test_material_selection=preregistered; comprehensible=forward speech, incomprehensible=backward; identical visual input across Task-2 groups | system_boundary=fMRI neuroscience of conversation comprehensi",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "doi-10.1177-0165025417728582",
+   "key": "t:braineventrelatedpotentialstophonemecontrastsandtheircorrelationtoreadingskillsi",
+   "title": "Brain event-related potentials to phoneme contrasts and their correlation to reading skills in school-age children",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eech-discrimination responses to reading skills across two orthographies | Study.unit_of_analysis=MMN/LDN amplitudes to native vs nonnative phoneme contrasts correlated with reading measures per language group | task_encoding=natural_utterance | task_family=p",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0304150",
+   "key": "t:visualscanningpatternsofatalkingfacewhenevaluatingphoneticinformationinanativean",
+   "title": "Visual scanning patterns of a talking face when evaluating phonetic information in a native and non-native language",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ".1371-journal.pone.0304150 | title=Visual scanning patterns of a talking face when evaluating phonetic information in a native and non-native language | review_state=source_checked | task_family=phoneme_or_character_classification | task_encoding=natural_uttera",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0320519",
+   "key": "t:anatomicallydistinctcorticaltrackingofmusicandspeechbyslow18hzandfast70120hzosci",
+   "title": "Anatomically distinct cortical tracking of music and speech by slow (1-8Hz) and fast (70-120Hz) oscillatory activity",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e | production_labels=ordinary_voiced_speech | observed_quantities=neural_activity | technical_essence=ECoG tracking of music vs speech: 30 subjects with left-hemisphere ECoG grids (from 63-patient UMC Utrecht epilepsy database) passively watch a movie co",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "doi-10.1587-transinf.2021edp7090",
+   "key": "p:doi-10.1587-transinf.2021edp7090",
+   "title": null,
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r-sentence mean/std MSE over test set; N=4/8/16 input-length sweep | extra.Limitation.limitation=3DCNN cannot reproduce speckle pattern (coherent only in small local window) | extra.Limitation.limitation=worse than prev-image predictor on nearly-i",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10789510-v1",
+   "key": "t:noncontactopticaldecodingofmultiplecorticallanguageandauditoryresponsestatesinwe",
+   "title": "Non-contact optical decoding of multiple cortical language and auditory response states in Wernicke's area",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "iew_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=extend contactless laser-speckle cortical decoding from binary to multi-class language/auditory states in Wernicke's area with low-shot calibration | St",
+   "decision": "exclude",
+   "reason": "the target"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-8670830-v1",
+   "key": "t:robustaudiovisualspeechrecognitionusingnoiseresilientattentionanddynamicfeaturef",
+   "title": "Robust Audio-Visual Speech Recognition Using Noise-Resilient Attention and Dynamic Feature Fusion",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "uated | claim=NRCD-AVSR beats AV-HuBERT and MIR-GAN at every noise x SNR point (e.g. babble -10dB 23.08 vs 28.40/25.55; music -10 7.86 vs 9.9/8.79; speech -10 10.18 vs 11.4/10.75) and on unseen UrbanSound8K | evidence_relation=supported_within_scope | claim=dynamic confiden",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-8703722-v1",
+   "key": "t:remoteopticaldecodingofinnerspeechinbrocasareaviaaibasedspecklepatternanalysis",
+   "title": "Remote Optical Decoding of Inner Speech in Broca’s Area via AI-based Speckle Pattern Analysis",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.21203-rs.3.rs-8703722-v1 | title=Remote Optical Decoding of Inner Speech in Broca’s Area via AI-based Speckle Pattern Analysis | authors=Segal, Bar, Rubinstein, Agdarov et al. | venue=Research Square (preprint) | review_state=sou",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound (same group, inner speech)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9141990-v1",
+   "key": "t:contactlessopticaldecodingofcorticallanguageresponsesviaregiontransferablespeckl",
+   "title": "Contactless optical decoding of cortical language responses via region-transferable speckle dynamics",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "10.21203/rs.3.rs-9141990/v1 | title=Contactless optical decoding of cortical language responses via region-transferable speckle dynamics | authors=Segal N, Bar M, Rubinstein D, Agdarov S, Krapovnytskyi Y, Beiderman Y, Beiderman Y, Zalevsky Z | ven",
+   "decision": "include",
+   "reason": "[concurrent] (2026-03-26): same group, laser speckle over Wernicke area, binary English versus Swedish; read",
+   "chronology": "concurrent"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1237395",
+   "key": "t:visualauditoryperceptionofprosodicfocusinjapanesebynativeandnonnativespeakers",
+   "title": "Visual-auditory perception of prosodic focus in Japanese by native and non-native speakers",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3389/fnhum.2023.1237395 | title=Visual-auditory perception of prosodic focus in Japanese by native and non-native speakers | authors=Yixin Zhang, Xi Chen, Si Chen, Yuzhe Meng, Albert Lee, Jennifer Arnold, et al. | venue=Frontiers in",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1247811",
+   "key": "t:multimodalcrosslinguisticperceptionofmandarintonesinclearspeech",
+   "title": "Multi-modal cross-linguistic perception of Mandarin tones in clear speech",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Study.research_objective=whether clear speech enhances visual (facial) intelligibility of Mandarin lexical tones, for native and nonnative perceivers | Study.unit_of_analysis=tone-identification accuracy by modality (VO/AO/AV) x style (plain/clear) x tone x",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1298129",
+   "key": "t:recommendationsforpromotinguseragencyinthedesignofspeechneuroprostheses",
+   "title": "Recommendations for promoting user agency in the design of speech neuroprostheses",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tput conveys, how output is rendered | Dataset.collection_protocol=design space over intracranial speech BCIs: separate speech-detection module gating decode windows; attempted speech vs internal speech channels; LM post-processing; voice/avatar output per",
+   "decision": "exclude",
+   "reason": "dataset, review, ethics or design paper without its own heard-sound category decoder"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2024.1420334",
+   "key": "t:theethicalsignificanceofusercontrolinaidrivenspeechbcisanarrativereview",
+   "title": "The ethical significance of user-control in AI-driven speech-BCIs: a narrative review",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ech motor attempts preferred, e.g., attempted hand movements; possibly eye gaze or salient mental image) and a separate speech-detection module; first-listen/first-read review gives control at cost of speed/continuity. | Claim.claim_scope=Design synthesis",
+   "decision": "exclude",
+   "reason": "dataset, review, ethics or design paper without its own heard-sound category decoder"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2025.1661010",
+   "key": "t:differentialelectroencephalographyresponsesinspeechperceptionbetweennativeandnon",
+   "title": "Differential electroencephalography responses in speech perception between native and non-native speakers",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "er_id=doi-10.3389-fnhum.2025.1661010 | title=Differential electroencephalography responses in speech perception between native and non-native speakers | venue=Frontiers in Human Neuroscience | review_state=source_checked | task_family=sentence_recognition | tas",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2014.00639",
+   "key": "t:comparisonofinformationalvsenergeticmaskingeffectsonspeechreadingperformance",
+   "title": "Comparison of informational vs. energetic masking effects on speechreading performance",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ding ability | decoder_route=closed_set_classification | Four-talker babble (informational masking) reduces visual-only speechreading accuracy (11.2%) vs silence (14.8%) / SSN (16.9%)",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "doi-10.3390-biology15131028",
+   "key": "t:temporalresponsefunctiondrivenrepresentationalsimilarityanalysisforspeechpercept",
+   "title": "Temporal Response Function-Driven Representational Similarity Analysis for Speech Perception Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e | task_family=phoneme_or_character_classification | extra.Task.scope=speech-perception decoding method: discriminates sound-category neural patterns; not language reconstruction | target_population=general_population | Cohort.demographics=16 healthy r",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category (representational similarity analysis) [2026]"
+  },
+  {
+   "pid": "doi-10.3390-diagnostics12112811",
+   "key": "p:doi-10.3390-diagnostics12112811",
+   "title": null,
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_imaging | Acquisition.sensor_geometry=submental transducer probe, midsagittal orientation | Acquisition.signal_quality=speckle noise and shadow artifacts typical in US; MRI better resolution but less portable | ProcessingStep.architecture=snake a",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "doi-10.3390-s20082248",
+   "key": "t:neurovadrealtimevoiceactivitydetectionfromnoninvasiveneuromagneticsignals",
+   "title": "NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "doi-10.3758-s13414-025-03206-3",
+   "key": "t:thedualtaskcostsofaudiovisualbenefiteffectsofnoiseandnativespeakerstatus",
+   "title": "The Dual-Task Costs of Audiovisual Benefit: Effects of Noise and Native Speaker Status",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ve-cost index | EvaluationProtocol.test_material_selection=SNRs piloted to span easy-to-hard audio-only identification; native vs nonnative groups | system_boundary=perception/cognitive-cost study — not a decoder | SystemConfiguration.system_lifecycle=impleme",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "doi-10.5281-zenodo.40178",
+   "key": "t:visualspeechdetectionusingmouthregionintensities",
+   "title": "Visual Speech Detection Using Mouth Region Intensities",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.5281-zenodo.40178 | title=Visual Speech Detection Using Mouth Region Intensities | authors=Spyridon Siatras, Nikos Nikolaidis, Ioannis Pitas | venue=conference paper (AU",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "iber24-seegovc",
+   "key": "t:comparativeanalysisofpowerdynamicsfrominvasiveeegrecordingsduringovertandcoverts",
+   "title": "Comparative Analysis of Power Dynamics from Invasive EEG Recordings During Overt and Covert Speech Production in Epilepsy Patients",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ean-power value per trial×channel×segment; high-gamma outliers filtered; UMAP (McInnes) clusters high-gamma features by stimulus category; trial counts S05 360/360, S06 180/180, S10 120/120, S11 180/180 overt/covert | EvaluationProtocol.experimental_design",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound (picture naming categories)"
+  },
+  {
+   "pid": "icphs2007-hueber-ouisper",
+   "key": "t:ouispercorpusbasedsynthesisdrivenbyarticulatorydata",
+   "title": "Ouisper: Corpus Based Synthesis Driven by Articulatory Data",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=implemented_evaluated | ProcessingStep.architecture=polar ROI crop by hyoid/mandible shadows + anisotropic diffusion despeckle; PCA \"EigenTongues\" and \"EigenLips\" image encodings | ProcessingStep.architecture=MFCC+energy+delta+accel; HMM forced a",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-ashihara19-whisperdet",
+   "key": "t:neuralwhisperedspeechdetectionwithimbalancedlearning",
+   "title": "Neural Whispered Speech Detection with Imbalanced Learning",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Neural Whispered Speech Detection with Imbalanced Learning | authors=Ashihara, Moriya, Ashihara | venue=Interspeech 2019 | Study.research_objective=neura",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-ashihara19_interspeech",
+   "key": "t:neuralwhisperedspeechdetectionwithimbalancedlearning",
+   "title": "Neural Whispered Speech Detection with Imbalanced Learning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Neural Whispered Speech Detection with Imbalanced Learning | system_name=utterance-level whispered/non-whispered detector: log mel-filterbank → CNN (freq",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-beeson23_interspeech",
+   "key": "t:silentspeechrecognitionwitharticulatorpositionsestimatedfromtongueultrasoundandl",
+   "title": "Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "split is only 2.34h so no silent-only training; DLC confidence filtering discards utterances w/ insufficient points; US speckle/occlusion artefacts; speakers miss voiced articulatory targets when silent; tuning conf threshold left to future work |",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-cantisani23-speechmusic",
+   "key": "t:investigatingthecorticaltrackingofspeechandmusicwithsungspeech",
+   "title": "Investigating the cortical tracking of speech and music with sung speech",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ith sung speech | authors=Cantisani, Grahn, et-al | venue=Interspeech 2023 | Study.research_objective=cortical tracking speech vs music sung speech | Study.study_design=controlled_experiment | task_family=intermediate_signal_processing | extra.Production.",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "isca-cantisani23_interspeech",
+   "key": "t:investigatingthecorticaltrackingofspeechandmusicwithsungspeech",
+   "title": "Investigating the cortical tracking of speech and music with sung speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nditions; engagement QA | speaker_split=within_subject | claim=sung-speech paradigm enables like-for-like comparison of speech vs music cortical tracking; robust consistent envelope responses across conditions; only significant TRF differences trace melod",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "isca-cheng23e_interspeech",
+   "key": "t:similarhierarchicalrepresentationofspeechandothercomplexsoundsinthebrainanddeepr",
+   "title": "Similar Hierarchical Representation of Speech and Other Complex Sounds In the Brain and Deep Residual Networks: An MEG Study",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=DECODING of stimulus sound category from MEG (not language decoding): compare primary vs secondary auditory cortex selectivity for speech/song vs other so",
+   "decision": "include",
+   "reason": "prior (2023): MEG decoder of ten heard sound categories including English and foreign speech and song; read",
+   "chronology": "prior",
+   "design": {
+    "sensor": "scanner (MEG)",
+    "classes": 10,
+    "class_order": "interleaved (random order)",
+    "test": "cross-validation"
+   },
+   "year_checked": 2023
+  },
+  {
+   "pid": "isca-csapo15b_interspeech",
+   "key": "t:erroranalysisofextractedtonguecontoursfrom2dultrasoundimages",
+   "title": "Error analysis of extracted tongue contours from 2D ultrasound images",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "o\" from 4 adults (F1,F2,M1,M2); jaw/hyoid shadow alignment; 7 trained student tracers (Apache webserver + SQL store); despeckle-filtered for TongueTrack | modalities=ultrasound_imaging | body_sites=tongue, jaw, other | intrusiveness=skin_contact |",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-davis13_interspeech",
+   "key": "t:theeffectofvisualspeechtimingandformcuesontheprocessingofspeechandnonspeech",
+   "title": "The effect of visual speech timing and form cues on the processing of speech and nonspeech",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ch timing cues (peri-oral motion with mouth obscured) vs form cues (full moving face) in an early-processing speech/non-speech detection task | Study.unit_of_analysis=button-press response time from auditory onset and error percentage for speech (nonword)",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-esling98_icslp",
+   "key": "t:laryngoscopicanalysisofpharyngealarticulationsandlarynxheightvoicequalitysetting",
+   "title": "Laryngoscopic analysis of pharyngeal articulations and larynx-height voice quality settings",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ttings | elicitation=instructed_content | production_instruction=author-produced articulations modeled on Catford/Laver auditory categories in [i _ i] carrier; varied manner, larynx height (raised/neutral/lowered), pitch 87-440Hz in 8 steps | dataset_descr",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-joosten13_avsp",
+   "key": "t:visualvoiceactivitydetectionatdifferentspeeds",
+   "title": "Visual voice activity detection at different speeds",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ".status=acknowledged | extra.Limitation.limitation=SGF smoothing adds noise sensitivity | extra.Task.target=camera-only speech detection | author_claimed_contribution=speed-resolved VVAD analysis | extra.Protocol.evaluation_target=per-speed/region F-score",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-laurent13_interspeech",
+   "key": "t:acomputationalmodelofperceptuomotorprocessinginspeechperceptionlearningtoimitate",
+   "title": "A computational model of perceptuo-motor processing in speech perception: learning to imitate and categorize synthetic CV syllables",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ")P(S|M); PM = product of both under C=1 | TrainingRun.training_objective=3-stage developmental sequence: (1) supervised auditory categorization = 9 x 4-dim Gaussians on (formants; syllable) pairs; (2) unsupervised imitation (target-oriented babbling) learn",
+   "decision": "exclude",
+   "reason": "computational model, no recorded signals"
+  },
+  {
+   "pid": "isca-meng22d_interspeech",
+   "key": "t:evidenceofonsetandsustainedneuralresponsestoisolatedphonemesfromintracranialreco",
+   "title": "Evidence of Onset and Sustained Neural Responses to Isolated Phonemes from Intracranial Recordings in a Voice-based Cursor Control Task",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tested on additional phonemes; real-time neural decoding not demonstrated (offline post-hoc) | voice-activity tracking (speech vs silence) up to 91% accuracy, chance 50%, binary SVM on correlation-ranked narrow-band features | 5-class phoneme classification",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound (own voice in a voice-controlled task)"
+  },
+  {
+   "pid": "isca-naini20-whisperactivity",
+   "key": "t:whisperactivitydetectionusingcnnlstmbasedattentionpoolingnetworktrainedforaspeak",
+   "title": "Whisper activity detection using CNN-LSTM based attention pooling network trained for a speaker",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tudy.study_design=controlled_experiment | task_family=speech_activity_detection | extra.Production.scope_note=whispered speech detection study | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=whisper activity CN",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-qin08_interspeech",
+   "key": "t:predictingtongueshapesfromafewlandmarklocations",
+   "title": "Predicting tongue shapes from a few landmark locations",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t 100 Hz | Acquisition.signal_quality=EdgeTrak active-contour automatic tracking + manual corrections (semi-automatic); speckle noise/bone shadows limit fully automatic tracking | Representation.feature_dimensions={'contour_points': 24, 'landmark_",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-rivet07b-vvad",
+   "key": "t:developmentandcomparisonoftwoapproachesforvisualspeechanalysiswithapplicationtov",
+   "title": "Development and comparison of two approaches for visual speech analysis with application to voice activity detection",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ilter motion V-VAD on speech/non-speech classification | Study.unit_of_analysis=One video frame (or TF-frame window) -> speech vs silence decision via smoothed likelihood/intensity threshold; frame-level CSD/FSD over the corpus | task_encoding=natural_utter",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-schacht07-liptrack",
+   "key": "t:fastliptrackingforspeechnonspeechdetection",
+   "title": "Fast lip tracking for speech/nonspeech detection",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-schacht07-liptrack | title=Fast lip tracking for speech/nonspeech detection | authors=Stefan Schacht, Oleg Fallman, Dietrich Klakow | venue=Auditory-Visual Speech Processing 2007 (AVSP2007) | rev",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-schacht07_avsp",
+   "key": "t:fastliptrackingforspeechnonspeechdetection",
+   "title": "Fast lip tracking for speech/nonspeech detection",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Fast lip tracking for speech/nonspeech detection | authors=Stefan Schacht; Oleg Fallman; Dietrich Klakow | venue=Proc. AVSP 2007, Hilvarenbeek, Netherlands (abstract pa",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-schwartz04-interspeech",
+   "key": "p:isca-schwartz04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Direct Identification | ConceptualModel.constructs=very-early route: AV contact before classical fusion, improves noisy-speech detection/identification | tStatistic | audioDurations | visualPositions | avDesyncMs | dataPoints",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-wang06c_avfric",
+   "key": "t:nativeandnonnativeaudiovisualperceptionofenglishfricativesinquietandcafnoiseback",
+   "title": "Native and Nonnative Audio-visual Perception of English Fricatives in Quiet and Café-noise Backgrounds",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-wang06c_avfric | title=Native and Nonnative Audio-visual Perception of English Fricatives in Quiet and Café-noise Backgrounds | authors=Yue Wang, Dawn Behne, Haish",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-wen26d_interspeech",
+   "key": "t:towardsrobustultrasoundbasedsilentspeechrecognitionlearningphysicsawareandcontex",
+   "title": "Towards Robust Ultrasound-based Silent Speech Recognition: Learning Physics-Aware and Context-Rich Representations",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=physics-aware + context-rich representations for robust ultrasound tongue-imaging SSR against acquisition variability (speckle, probe shift) and weak temporal context | Study.unit_of_analysis=UXTD Type-A word-level UTI; Overlap (shared speakers,1",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-xu14b_interspeech",
+   "key": "t:3dtonguemotionvisualizationbasedonultrasoundimagesequences",
+   "title": "3d tongue motion visualization based on ultrasound image sequences",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "posal | Study.research_objective=drive a 3D tongue model in real time from midsagittal ultrasound image sequences: SIFT speckle tracking extracts tongue-surface motion, transmitted to constraint nodes on an ArtiSynth finite-element mesh deformed b",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "isca-zuazo26-megconf",
+   "key": "t:megconformerconformerbasedmegdecoderforrobustspeechandphonemeclassification",
+   "title": "MEGConformer: Conformer-Based MEG Decoder for Robust Speech and Phoneme Classification",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "2026 | doi=10.21437/odyssey.2026-24 | Study.research_objective=decode speech-related information from non-invasive MEG: speech detection and phoneme classification on LibriBrain 2025 PNPL benchmark | Study.study_design=system_proposal | task_family=phoneme",
+   "decision": "include",
+   "reason": "date unresolved (Odyssey 2026 proceedings; earliest public version not settled): MEG heard speech versus silence on the same audiobook dataset; counted apart",
+   "chronology": "date unresolved",
+   "design": {
+    "sensor": "scanner (MEG)",
+    "classes": 2,
+    "class_order": "interleaved (continuous audiobook)",
+    "test": "not classified"
+   }
+  },
+  {
+   "pid": "medrxiv-2023.01.18.23284110-avfrench",
+   "key": "t:astandardisedtesttoevaluateaudiovisualspeechintelligibilityinfrench",
+   "title": "A standardised test to evaluate audio-visual speech intelligibility in French",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "AV asynchronies (kept <240 ms); proficient-lipreader outliers (0.7% of 445 SRTs) capped at -20 dB SNR/0 dB SPL; German speech-detection threshold extrapolated to French (no French threshold published); cohort = young normal-hearing adults only. | Observat",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "oa-W2975100131",
+   "key": "t:towardanimaginedspeechbasedbraincomputerinterfaceusingeegsignals",
+   "title": "Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "[0-2 s] interval | system_name=Emotiv Epoc 14ch @128Hz -> DTW-aligned time/spectral features -> LDA/SVM 5-word imagined-speech + imagined-vs-silence classifiers | extra.Protocol.evaluation_target=10-fold CV accuracy per subject; pairwise t-tests comparing DTW framewor",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "osf-4jc5h-bilmcs",
+   "key": "t:multisensoryintegrationofnativeandnonnativespeechinbilingualandmonolingualadults",
+   "title": "Multisensory integration of native and non-native speech in bilingual and monolingual adults",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Multisensory integration of native and non-native speech in bilingual and monolingual adults | authors=Mohamed, Ansari, Abdeljawad, Valdivia, Edwards, Parks, Rafat, Stev",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "pmc-10719268-mmdataset",
+   "key": "t:acomprehensivemultimodaldatasetforcontactlesslipreadingandacousticanalysis",
+   "title": "A comprehensive multimodal dataset for contactless lip reading and acoustic analysis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rrected in post | representation_kind=7.5GHz UWB CIR + 77GHz FMCW radar + RGB/depth lip landmarks + 16kHz audio + laser speckle vibration | ProcessingStep.architecture=multi-threaded master/slave control across four laptops with NTP timestamps and",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "pmc-10719268-rvtall",
+   "key": "t:acomprehensivemultimodaldatasetforcontactlesslipreadingandacousticanalysis",
+   "title": "A comprehensive multimodal dataset for contactless lip reading and acoustic analysis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "— a contactless multimodal lip-reading/acoustic corpus combining 7.5 GHz UWB radar CIR, 77 GHz mmWave FMCW radar, laser speckle, Kinect depth/lip-landmark streams, audio and text — to solve SSR and multi-speaker limits of audio-only ASR | Study.un",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "pmc-10854295-falsepos",
+   "key": "t:dontputwordsinmymouthspeechperceptioncangeneratefalsepositiveactivationsinspeech",
+   "title": "Don't put words in my mouth: Speech perception can generate False Positive activations in speech motor cortex",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-11132470-ammusicspeech",
+   "key": "t:thehumanauditorysystemusesamplitudemodulationtodistinguishmusicfromspeech",
+   "title": "The human auditory system uses amplitude modulation to distinguish music from speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The human auditory system uses amplitude modulation to distinguish music from speech | authors=Chang A, Teng X, Assaneo MF | venue=PLoS biology | Study.research_objective=the human auditory system uses am",
+   "decision": "exclude",
+   "reason": "behavioural study without a neural decoder"
+  },
+  {
+   "pid": "pmc-11132507-facescan",
+   "key": "t:visualscanningpatternsofatalkingfacewhenevaluatingphoneticinformationinanativean",
+   "title": "Visual scanning patterns of a talking face when evaluating phonetic information in a native and non-native language",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r_id=pmc-11132507-facescan | title=Visual scanning patterns of a talking face when evaluating phonetic information in a native and non-native language | authors=W. Deng, K. McClay, M. Jastrzebski, L. Wang | review_state=source_checked | Study.study_design=contr",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "pmc-11226700-imagineddetect",
+   "key": "t:imaginedspeecheventdetectionfromelectrocorticographyanditstransferbetweenspeechm",
+   "title": "Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed speech; 196/588 electrodes above 65% performed, 114 perceived, 54 imagined; 10/16 subjects show significant imagined-speech detection (best single electrode 75.03%); gamma dominates imagined detection in motor cortex while low frequencies dominate tempo",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-11262799-speechmusic",
+   "key": "t:speechandmusicrecruitfrequencyspecificdistributedandoverlappingcorticalnetworks",
+   "title": "Speech and music recruit frequency-specific distributed and overlapping cortical networks",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "distributed and overlapping cortical networks | Study.study_design=controlled_experiment | extra.Production.scope_note=speech-versus-music cortical network encoding | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "pmc-11348099-entrainment-echo",
+   "key": "t:entrainmentechoesinthecerebellum",
+   "title": "Entrainment echoes in the cerebellum",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "permutation tests (5,000) with FDR correction | EvaluationProtocol.experimental_design=Within-subject 2×2 comparison of intelligible vs unintelligible vocoded speech at 2 vs 3 Hz; RSR computed for during-sequence and post-offset (entrainment-echo) windows anchored to th",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "pmc-11904493-tonal-b2t",
+   "key": "t:protocoltoperformofflineecogbraintotextdecodingfornaturaltonalsentences",
+   "title": "Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "window), syllable-discriminative | ProcessingStep.architecture=Preprocessing → speech-responsive electrode selection → speech detection → multi-stream decoders for tone and syllable → constrained language model that maps decoded tonal syllables to Chinese",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-12106081-whisperecog",
+   "key": "t:aunifiedacoustictospeechtolanguageembeddingspacecapturestheneuralbasisofnaturall",
+   "title": "A unified acoustic-to-speech-to-language embedding space captures the neural basis of natural language processing in everyday conversations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "CA to 50 dims; symbolic POS/phoneme baselines for comparison | ProcessingStep.architecture=Privacy-preserving pipeline: speech detection + de-identification + transcription + word-onset alignment → Whisper embedding extraction (30-s sliding windows, 16 kHz",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "pmc-12313072-natsoundrecon",
+   "key": "t:naturalsoundscanbereconstructedfromhumanneuroimagingdatausingdeepneuralnetworkre",
+   "title": "Natural sounds can be reconstructed from human neuroimaging data using deep neural network representation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ediate brain→sound reconstruction: decoded auditory features outperform acoustic baselines and generalize across unseen sound categories | Claim.claim_scope=non-invasive fMRI supports perceptually plausible sound reconstruction at short timescales; long",
+   "decision": "exclude",
+   "reason": "reconstruction of sounds without a category classifier"
+  },
+  {
+   "pid": "pmc-12337102-sharedpercept",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rceptual electrode populations on midPrCG | ProcessingStep.architecture={'stages': ['artifact rejection on HGA', 'train speech detection + verification models on attempted speech', 'evaluate online in baseline/reading/listening settings', 'check specificit",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-12362870-falsepos",
+   "key": "t:dontputwordsinmymouthspeechperceptioncanfalselyactivateabraincomputerinterface",
+   "title": "Don’t put words in my mouth: speech perception can falsely activate a brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound (perception versus production versus rest)"
+  },
+  {
+   "pid": "pmc-12498269-nvad",
+   "key": "t:realtimedetectionofspokenspeechfromunlabeledecogsignalsapilotstudywithanalsparti",
+   "title": "Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "S | Study.study_design=controlled_experiment | task_family=speech_activity_detection | extra.Production.scope_note=ECoG speech-detection pilot | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=real-time neural vo",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-12498269-rtspoken",
+   "key": "t:realtimedetectionofspokenspeechfromunlabeledecogsignals",
+   "title": "Real-time detection of spoken speech from unlabeled ECoG signals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tion of spoken speech from unlabeled ECoG signals | authors=rt-spoken group | Study.research_objective=real-time spoken-speech detection unlabeled ECoG | Study.study_design=controlled_experiment | task_family=sentence_recognition | SystemConfiguration.syst",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-12592156-native-nonnative",
+   "key": "t:differentialelectroencephalographyresponsesinspeechperceptionbetweennativeandnon",
+   "title": "Differential electroencephalography responses in speech perception between native and non-native speakers",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "per_id=pmc-12592156-native-nonnative | title=Differential electroencephalography responses in speech perception between native and non-native speakers | authors=L. D. A. Quan, T. L. T. Trang, I. Choi, J. Woo | venue=Frontiers in Human Neuroscience | review_stat",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "pmc-12978677-embodied",
+   "key": "t:embodiedspeechsensorimotorcontributionstonativeandnonnativephonemeprocessingandl",
+   "title": "Embodied Speech: Sensorimotor Contributions to Native and Non-Native Phoneme Processing and Learning.",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Embodied Speech: Sensorimotor Contributions to Native and Non-Native Phoneme Processing and Learning. | authors=Tseng T, Krzonowski J, Brozzoli C, Roy AC, Boulenger V | venue=Neurobiology",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "pmc-13060832-speechmusic",
+   "key": "t:humanauditorycortexpreferentiallytracksspeechovermusicwithoutexplicitattention",
+   "title": "Human auditory cortex preferentially tracks speech over music without explicit attention",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Study.study_design=controlled_experiment | task_family=semantic_or_intent_decoding | extra.Production.scope_note=iEEG speech-vs-music encoding study | modalities=ecog, microphone | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingS",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category [2026]"
+  },
+  {
+   "pid": "pmc-13229553-facs-au-speech",
+   "key": "t:theroleoffacialactionunitsininvestigatingfacialmovementsduringspeech",
+   "title": "The Role of Facial Action Units in Investigating Facial Movements During Speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "-amplitude distributions (mean/median/IQR/SD boxplots) → identification of the most activated, lowest-variation AUs per sound category | EvaluationProtocol.experimental_design=Within-subject phoneme-block design (17 phonemes × 6 repetitions); AU amplitu",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "pmc-13278958-minslit",
+   "key": "t:minimallyinvasiveimplantationofscalablehighdensitycorticalmicroelectrodearraysfo",
+   "title": "Minimally invasive implantation of scalable high-density cortical microelectrode arrays for multimodal neural decoding and stimulation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "extraction for somatosensory/visual/walking & speech decoding', 'classifier trained on 54 patient utterances separates speech from silence', 'sub-mm focal cortical stimulation']} | EvaluationProtocol.experimental_design=minipig in-vivo + 23 cadaveric inserti",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-13329805-megworddec",
+   "key": "t:enhancedtimelockeddecodingforspokenwordsbutnotenvironmentalsoundsinnaturallikeau",
+   "title": "Enhanced Time-Locked Decoding for Spoken Words but Not Environmental Sounds in Natural-Like Auditory Conditions",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound (individual words and environmental sounds)"
+  },
+  {
+   "pid": "pmc-13397126-aphasia-tracking",
+   "key": "t:corticalspeechenvelopetrackingreflectslesionsymptomprofilesinpoststrokeaphasia",
+   "title": "Cortical speech envelope tracking reflects lesion-symptom profiles in post-stroke aphasia",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s with left temporal lesions, 14 with left frontal lesions, and 15 age/hearing-matched controls listening to ~12 min of clear and unintelligible stories (plus low-intelligibility for controls) | task_encoding=natural_utterance | task_family=semantic_or_intent_deco",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "pmc-13454891-voicecat",
+   "key": "t:causalevidencefrominvasiverecordingsrevealsdistributedacousticfeatureencodingund",
+   "title": "Causal evidence from invasive recordings reveals distributed acoustic feature encoding underlying categorical voice perception",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "5mm spacing) left temporal; Ripple Grapevine Nomad 1kHz; BHA 70-150Hz z-scored | representation_kind=vocal vs non-vocal sound categories (Voice Localizer one-back listening) + 2AFC voice-nonvoice categorization | ProcessingStep.architecture={'stages': [",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category [2026]"
+  },
+  {
+   "pid": "pmc-13501234-stgvoice",
+   "key": "t:auditorycategoryencodingofhumanvoiceisdistributedacrosssuperiortemporalgyrusbutc",
+   "title": "Auditory category encoding of human voice is distributed across superior temporal gyrus but converges with speech production sites in posterior STG/S",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13501234-stgvoice | title=Auditory category encoding of human voice is distributed across superior temporal gyrus but converges with speech production sites in po",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category [2026]"
+  },
+  {
+   "pid": "pmc-13501234-voicestg",
+   "key": "t:auditorycategoryencodingofhumanvoiceisdistributedacrosssuperiortemporalgyrusbutc",
+   "title": "Auditory category encoding of human voice is distributed across superior temporal gyrus but converges with speech production",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13501234-voicestg | title=Auditory category encoding of human voice is distributed across superior temporal gyrus but converges with speech production | authors=A",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category [2026]"
+  },
+  {
+   "pid": "pmc-13522956-avalanche",
+   "key": "t:theroleofhighamplitudeburstsofhighgammaactivityinnaturalisticspeechandmusicliste",
+   "title": "The role of high-amplitude bursts of high-gamma activity in naturalistic speech and music listening",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "hreshold high-gamma burst events across channels/areas; cross-participant synchronization to the same stimulus; STG/MTG speech-vs-music dominance | task_encoding=natural_utterance | tested_population=other, proxy_users | intended_use_cases=research_of_inn",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "pmc-13522956-hgbursts",
+   "key": "t:theroleofhighamplitudeburstsofhighgammaactivityinnaturalisticspeechandmusicliste",
+   "title": "The role of high-amplitude bursts of high-gamma activity in naturalistic speech and music listening",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "objective=characterize spatial/temporal features of high-amplitude HFa bursts (neuronal avalanches) during naturalistic speech vs music listening and their stimulus information content | Study.unit_of_analysis=19 sEEG epilepsy patients; 10min storytelling",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "pmc-13629153-avdualtask",
+   "key": "t:thedualtaskcostsofaudiovisualbenefiteffectsofnoiseandnativespeakerstatus",
+   "title": "The Dual-Task Costs of Audiovisual Benefit: Effects of Noise and “Native” Speaker Status",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "objective=does seeing the face reduce cognitive cost (dual-task RT), not just intelligibility, and does this differ for native vs nonnative listeners | Study.unit_of_analysis=word identification accuracy + secondary-task RT across modality (A vs AV) x SNR x l",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "pmc-13635214-ecog-tonal",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallanguage",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "darin ECoG speech-perception dataset (ASCCD-aligned) | system_boundary=record + annotate + validate; decoding demos for speech-vs-silence and lexical tone | SystemConfiguration.system_lifecycle=implemented_evaluated | connection_types=wired, other | Trainin",
+   "decision": "include",
+   "reason": "[concurrent] (2026, received 2025-09, published 2026): ECoG heard speech versus silence detector in a dataset paper",
+   "chronology": "concurrent"
+  },
+  {
+   "pid": "pmc-13635214-ecogtone",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallanguage",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "–F6, Pinyin, lexical tone, BI, ST, vowel/consonant, electrode coords | ProcessingStep.architecture=Validation decoders: speech-vs-silence CNN+2×GRU(128,dropout 0.5) on 1000 ms windows (sliding-window); 4-class BI CNN (1-s windows, class-balanced CE, stratif",
+   "decision": "exclude",
+   "reason": "[concurrent]: same dataset paper as pmc-13635214-ecog-tonal, counted once",
+   "chronology": "concurrent"
+  },
+  {
+   "pid": "pmc-13635214-tonalecog",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallanguage",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| representation_kind=Hilbert high-gamma amplitude z-scored per session/electrode | ProcessingStep.architecture=CNN+GRU speech-vs-silence detector; 1-D CNN 4-way tone decoder; 4-class break-index CNN; TRF encoding over mel+pinyin+syllable+BI+stress | Evalua",
+   "decision": "exclude",
+   "reason": "[concurrent]: same dataset paper as pmc-13635214-ecog-tonal, counted once",
+   "chronology": "concurrent"
+  },
+  {
+   "pid": "pmc-3292135-mmwave",
+   "key": "t:anovelradarsensorforthenoncontactdetectionofspeechsignals",
+   "title": "A Novel Radar Sensor for the Non-Contact Detection of Speech Signals",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ble quality incl high-frequency energy, non-contact | Claim.claim_scope=microwave penetrability enables through-barrier speech detection where contact/optical sensors fail | extra.Limitation.limitation=10 male subjects only; loudspeaker playback; 4-5kHz co",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "pmc-3708957-native",
+   "key": "t:decodingspeechperceptionbynativeandnonnativespeakersusing",
+   "title": "Decoding Speech Perception by Native and Non-Native Speakers Using",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding Speech Perception by Native and Non-Native Speakers Using | authors=native/non-native EEG group | Study.research_objective=native vs non-native speech-perception",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound (deviant phonetic contrasts; listener language)"
+  },
+  {
+   "pid": "pmc-4338752-ecogsegment",
+   "key": "t:electrocorticographicrepresentationsofsegmentalfeaturesincontinuousspeech",
+   "title": "Electrocorticographic representations of segmental features in continuous speech",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "gularized LDA binary contrasts per feature', '5-fold CV AUC, activation index = -log(p)', 'subject screening at AUC>0.8 speech-vs-silence']} | EvaluationProtocol.experimental_design=binary LDA contrasts for each feature value; AUC>0.5 significant; AUC>0.8 s",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-5126633-temporalpole",
+   "key": "t:neuraloscillationsinthetemporalpoleforatemporallycongruentaudiovisualspeechdetec",
+   "title": "Neural oscillations in the temporal pole for a temporally congruent audio-visual speech detection task",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Neural oscillations in the temporal pole for a temporally congruent audio-visual speech detection task | authors=Ohki, Gunji, Takei | venue=Scientific reports | Study.research_objective=temporal-pole oscillations for",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "pmc-5819402-focal",
+   "key": "t:focalversusdistributedtemporalcortexactivityforspeechsoundcategoryassignment",
+   "title": "Focal versus distributed temporal cortex activity for speech sound category assignment",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Focal versus distributed temporal cortex activity for speech sound category assignment | authors=temporal-cortex ECoG group | Study.research_objective=focal vs distributed temporal ECoG speech-s",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-6614036-timescales",
+   "key": "t:mappingdistincttimescalesoffunctionalinteractionsamongbrainnetworks",
+   "title": "Mapping distinct timescales of functional interactions among brain networks.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "task-state classification, not heard-sound categories"
+  },
+  {
+   "pid": "pmc-6667454-qadialogue",
+   "key": "t:realtimedecodingofquestionandanswerspeechdialogueusinghumancorticalactivity",
+   "title": "Real-time decoding of question-and-answer speech dialogue using human cortical activity",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "representation_kind=Real-time filtered high-gamma (70–150 Hz) activity per electrode; spatiotemporal HG patterns feed a speech-detection model, then phone-level utterance likelihoods | ProcessingStep.architecture=Speech-event detection on HG patterns → que",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-6786620-musicspeech",
+   "key": "t:discerningthefunctionalnetworksbehindprocessingofmusicandspeech",
+   "title": "Discerning the functional networks behind processing of music and speech",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "g the functional networks behind processing of music and speech | authors=music-speech group | Study.research_objective=music-vs-speech functional networks | Study.study_design=controlled_experiment | task_family=sentence_recognition | SystemConfiguration",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "pmc-6788721-soundcorr",
+   "key": "t:aneuralensemblecorrelationcodeforsoundcategoryidentification",
+   "title": "A neural ensemble correlation code for sound category identification",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A neural ensemble correlation code for sound category identification | authors=Sadeghi M, Zhai X, Stevenson IH | venue=PLoS biology | Study.research_objective=a neural ense",
+   "decision": "exclude",
+   "reason": "animal recordings"
+  },
+  {
+   "pid": "pmc-7058909-erpaudimg",
+   "key": "t:erpdataonauditoryimageryofnativeandnonnativeenglishspeechduringsilentreading",
+   "title": "ERP data on auditory imagery of native and non-native English speech during silent reading",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=ERP data on auditory imagery of native and non-native English speech during silent reading | venue=Data in Brief | doi=10.1016/j.dib.2020.105242 | Study.study_design=dataset",
+   "decision": "exclude",
+   "reason": "dataset, review, ethics or design paper without its own heard-sound category decoder"
+  },
+  {
+   "pid": "pmc-7217881-spectralcat",
+   "key": "t:identifyingtaskrelevantspectralsignaturesofperceptualcategorizationinthehumancor",
+   "title": "Identifying task-relevant spectral signatures of perceptual categorization in the human cortex",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "visual stimulus categories"
+  },
+  {
+   "pid": "pmc-7218843-neurovad",
+   "key": "t:neurovadrealtimevoiceactivitydetectionfromnoninvasiveneuromagneticsignals",
+   "title": "NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-7254629-nonnatvisible",
+   "key": "t:nonnativelistenersbenefitlessfromgesturesandvisiblespeechthannativelistenersinde",
+   "title": "Non-native Listeners Benefit Less from Gestures and Visible Speech than Native Listeners in Degraded Speech Comprehension",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ures | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=experiment comparing native and non-native listeners benefit from gestures and visible speech in degraded speech comprehension | Dataset.counts_by_unit=23 non-nat",
+   "decision": "exclude",
+   "reason": "behavioural study without a neural decoder"
+  },
+  {
+   "pid": "pmc-8113416-fnirssoundcat",
+   "key": "t:decodingmultiplesoundcategoriesintheauditorycortexbyneuralnetworksanfnirsstudy",
+   "title": "Decoding Multiple Sound-Categories in the Auditory Cortex by Neural Networks: An fNIRS Study",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding Multiple Sound-Categories in the Auditory Cortex by Neural Networks: An fNIRS Study | authors=Yoo SH, Santosa H, Kim CS | venue=Frontiers in h",
+   "decision": "include",
+   "reason": "prior (2021): fNIRS decoder of six heard sound categories including English, non-English and music; read",
+   "chronology": "prior",
+   "design": {
+    "sensor": "contact (fNIRS)",
+    "classes": 6,
+    "class_order": "interleaved (pseudo-randomized blocks)",
+    "test": "within-subject cross-validation"
+   },
+   "year_checked": 2021
+  },
+  {
+   "pid": "pmc-8748887-phonologicalonset",
+   "key": "t:acousticlevelandlanguagespecificprocessingofnativeandnonnativephonologicalsequen",
+   "title": "Acoustic-level and language-specific processing of native and non-native phonological sequence onsets in the low gamma and theta-frequency bands",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Acoustic-level and language-specific processing of native and non-native phonological sequence onsets in the low gamma and theta-frequency bands | authors=Wagner M, Ortiz-Mantilla S, Rusiniak",
+   "decision": "exclude",
+   "reason": "encoding, tracking or group comparison without a classifier of the heard-sound category"
+  },
+  {
+   "pid": "pmc-9248853-articulable",
+   "key": "t:neuralrepresentationofarticulableandinarticulablenovelsound",
+   "title": "Neural Representation of Articulable and Inarticulable Novel Sound",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "classes are words, phonemes, tones or phonetic contrasts within speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-9643551-bravospelling",
+   "key": "t:generalizablespellingusingaspeechneuroprosthesisinanindividualwithseverelimbandv",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "utions concentrated on ventral electrodes, LFS more dorsal/posterior (Spearman 0.501) | ProcessingStep.architecture=RNN speech-detection with thresholding + per-letter classifier on attempted NATO code words; beam search under n-gram LM (n=3, NLTK); Distil",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "pmc-9846853-tva",
+   "key": "t:thetemporalvoiceareasarenot",
+   "title": "The Temporal Voice Areas are not",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (2022): fMRI decoding of heard stimulus categories (voice areas); class order not classified",
+   "chronology": "prior",
+   "design": {
+    "sensor": "scanner (fMRI)",
+    "classes": null,
+    "class_order": "not classified",
+    "test": "not classified"
+   },
+   "year_checked": 2022
+  },
+  {
+   "pid": "pmc-9930621-voiceprocessing",
+   "key": "t:distinctfunctionallevelsofhumanvoiceprocessingintheauditorycortex",
+   "title": "Distinct functional levels of human voice processing in the auditory cortex",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (Cerebral Cortex, online 2022, issue 2023): fMRI decoding of heard voice and non-voice sound categories (6 major categories); read at the design passage",
+   "chronology": "prior",
+   "design": {
+    "sensor": "scanner (fMRI)",
+    "classes": 6,
+    "class_order": "interleaved (randomized mini blocks)",
+    "test": "cross-validation"
+   },
+   "year_checked": 2022
+  },
+  {
+   "pid": "pmc-PMC6786888",
+   "key": "t:acousticnoiseandvisiondifferentiallywarptheauditorycategorizationofspeech",
+   "title": "Acoustic noise and vision differentially warp the auditory categorization of speech",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-PMC6786888 | doi=10.1121/1.5114822 | title=Acoustic noise and vision differentially warp the auditory categorization of speech | authors=Bidelman GM et al. (2019, JASA) | venue=J Acoust Soc Am 146(4) | task_family=phoneme_or_char",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  },
+  {
+   "pid": "pmc13594855-dysadapt",
+   "key": "t:earlydifferencesinneuraladaptationtowrittenwordsbeforereadinginstructionindyslex",
+   "title": "Early differences in neural adaptation to written words before reading instruction in dyslexia",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ergarten (pre-instruction) and third grade | Study.unit_of_analysis=fMRI-RA adaptation index (ADAPT minus MIX BOLD) per stimulus category in vOT ROIs and whole brain | task_encoding=natural_utterance | Cohort.demographics=56 longitudinal → 47 motion-clean;",
+   "decision": "exclude",
+   "reason": "reading study, no heard-sound decoder"
+  },
+  {
+   "pid": "preprint-rs-8703722",
+   "key": "t:remoteopticaldecodingofinnerspeechinbrocasareaviaaibasedspecklepatternanalysis",
+   "title": "Remote Optical Decoding of Inner Speech in Broca’s Area via AI-based Speckle Pattern Analysis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Remote Optical Decoding of Inner Speech in Broca’s Area via AI-based Speckle Pattern Analysis | system_name=remote optical speckle-pattern inner-speech decoder: green laser + high-frame-rate camer",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound (same group, inner speech)"
+  },
+  {
+   "pid": "sut-warren26_thesis",
+   "key": "t:imaginedspeechdetectionwitheeganddeeplearningmodels",
+   "title": "Imagined Speech detection with EEG and Deep Learning Models",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=sut-warren26_thesis | title=Imagined Speech detection with EEG and Deep Learning Models | authors=Cliff Warren | venue=MEng thesis, Swinburne University of Technology | revi",
+   "decision": "exclude",
+   "reason": "classes are produced, attempted or imagined speech, not categories of heard sound"
+  },
+  {
+   "pid": "w4210435229-avasync",
+   "key": "t:detectionandrecognitionofasynchronousauditoryvisualspeecheffectsofageandhearingl",
+   "title": "Detection and Recognition of Asynchronous Auditory/Visual Speech: Effects of Age and Hearing Loss",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ng Loss | authors=Sandra Gordon-Salant et al | venue=Frontiers in Psychology | Study.research_objective=asynchronous AV speech detection + recognition across age/hearing | Study.study_design=controlled_experiment | task_family=sentence_recognition | elicit",
+   "decision": "exclude",
+   "reason": "not a decoder of brain or head signals (sensor on the face, mouth, tongue or audio)"
+  }
+ ],
+ "usual_approach": {
+  "design": "heard-sound category decoded from scanner or contact sensors (MEG or fMRI in most)",
+  "n": 8,
+  "tier": "confirmed",
+  "population_unique": 10,
+  "pids": [
+   "pmc-8113416-fnirssoundcat",
+   "isca-cheng23e_interspeech",
+   "arxiv-2506.02098",
+   "pmc-9930621-voiceprocessing"
+  ],
+  "basis": "prior_tally: 10 prior decoders (7 in the collection, 3 outside it): scanner 6, contact 2, remote 2 (both two-class, same group)"
+ },
+ "read_fulltext": [
+  {
+   "pid": "pmc-8113416-fnirssoundcat",
+   "role": "sota",
+   "loc": "Results, Fig. 3",
+   "quote": "The within-subject classification accuracies were 21.35 ± 6.71% for SVM and 19.14 ± 9.16% for LSTM"
+  },
+  {
+   "pid": "pmc-8113416-fnirssoundcat",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "The audio stimuli were presented in a pseudo-randomized order."
+  },
+  {
+   "pid": "isca-cheng23e_interspeech",
+   "role": "prior",
+   "loc": "Methods, Stimuli",
+   "quote": "These sounds were played in random order"
+  },
+  {
+   "pid": "arxiv-2506.02098",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The validation, test, and competition holdout sessions were acquired on a separate day from all training data"
+  },
+  {
+   "pid": "pmc-9930621-voiceprocessing",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "The order of mini blocks within each run was completely randomized"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": []
+ },
+ "scope_note": "record keyword pattern over all entries plus a main-text keyword search for classification of speech, language, music, silence or sound categories over brain-signal entries; every candidate decided",
+ "prior_tally": {
+  "population": 10,
+  "in_collection": 7,
+  "outside_collection": [
+   "Segal et al. 2025, J. Biomed. Opt. (same group, laser speckle over Wernicke area, two classes: clear English versus Swedish; read)",
+   "Kalyuzhner et al. 2022, Sci. Rep. (same group, laser speckle, sense versus no sense including heard constant-frequency noise, two classes; read at the abstract and methods)",
+   "Hong and Santosa 2016, Hear. Res. (fNIRS, four heard sound categories; cited by Yoo et al. 2021, class order not classified)"
+  ],
+  "design_counts": [
+   {
+    "design": "scanner (MEG or fMRI)",
+    "n": 6,
+    "of": 10
+   },
+   {
+    "design": "contact (fNIRS)",
+    "n": 2,
+    "of": 10
+   },
+   {
+    "design": "remote sensing at a distance from the head",
+    "n": 2,
+    "of": 10,
+    "names": [
+     "Kalyuzhner et al. 2022",
+     "Segal et al. 2025"
+    ]
+   },
+   {
+    "design": "three or more heard-sound classes",
+    "n": 4,
+    "of": 10,
+    "names": [
+     "Hong and Santosa 2016 (4, fNIRS)",
+     "Yoo et al. 2021 (6, fNIRS)",
+     "Staib and Fruhholz 2023 (6, fMRI)",
+     "Cheng et al. 2023 (10, MEG)"
+    ]
+   },
+   {
+    "design": "three or more heard-sound classes with remote sensing",
+    "n": 0,
+    "of": 10
+   },
+   {
+    "design": "two classes",
+    "n": 5,
+    "of": 10
+   },
+   {
+    "design": "class count not classified",
+    "n": 1,
+    "of": 10
+   }
+  ],
+  "other_remote_prior": "Kalyuzhner et al. 2025, Sci. Rep. (same group, laser speckle over striate cortex, seen shapes and blank screens, multi-class; outside the heard-sound population)",
+  "unresolved": [
+   "isca-zuazo26-megconf (MEG, two classes)"
+  ],
+  "concurrent": [
+   "doi-10.21203-rs.3.rs-9141990-v1 (remote speckle, two classes)",
+   "pmc-13635214-ecog-tonal (ECoG, two classes)"
+  ],
+  "collection_coverage_note": "no scalp-EEG decoder of heard-sound categories met the rule in the collection; the sensor shares describe this population"
+ },
+ "state_of_the_art": {
+  "pid": "pmc-8113416-fnirssoundcat",
+  "year": 2021,
+  "metric": "six heard-sound categories (English, non-English, music, nature, annoying, gunshot), fNIRS over both auditory cortices, 10 s blocks in pseudo-randomized order, within-subject cross-validation, 18 participants, chance 16.7%",
+  "value": 21.35,
+  "unit": "% accuracy",
+  "timing": "prior",
+  "note": "closest earlier multi-class decoder whose classes include languages and music; the ten-class MEG study (Cheng et al. 2023) reports accuracy above 10% chance per region of interest; the earlier remote study is binary (89%, morning to afternoon)"
+ },
+ "recall_sample_note": "main-text keyword matches among brain-signal entries (95), each checked at the matching passage; heard-sound category decoders added: 2 prior (two fMRI studies, 2022), 1 concurrent (ECoG dataset, 2026); none with remote sensing",
+ "tally": {
+  "slot_filled_unique": 3268,
+  "string_match_unique": 111,
+  "fulltext_only_folders": 95,
+  "usual_approach": {
+   "design": "heard-sound category decoded from scanner or contact sensors (MEG or fMRI in most)",
+   "n": 7,
+   "tier": "confirmed",
+   "population_unique": 7
+  },
+  "state_of_the_art": {
+   "pid": "pmc-8113416-fnirssoundcat",
+   "year": 2021,
+   "metric": "six heard-sound categories (English, non-English, music, nature, annoying, gunshot), fNIRS over both auditory cortices, 10 s blocks in pseudo-randomized order, within-subject cross-validation, 18 participants, chance 16.7%",
+   "value": 21.35,
+   "unit": "% accuracy",
+   "timing": "prior",
+   "note": "closest earlier multi-class decoder whose classes include languages and music; the ten-class MEG study (Cheng et al. 2023) reports accuracy above 10% chance per region of interest; the earlier remote study is binary (89%, morning to afternoon)"
+  },
+  "read": 4,
+  "read_prior": [
+   "arxiv-2506.02098",
+   "isca-cheng23e_interspeech",
+   "pmc-8113416-fnirssoundcat",
+   "pmc-9930621-voiceprocessing"
+  ],
+  "unread": 0,
+  "confirmed_unique": 10,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "non-contact-optical-decoding-of-multiple-cortical-language-and-auditory-response-states-in-werni"
+ ]
+}

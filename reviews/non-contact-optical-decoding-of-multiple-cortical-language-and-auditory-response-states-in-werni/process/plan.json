@@ -1,0 +1,41 @@
+{
+ "target": "doi-10.21203-rs.3.rs-10789510-v1",
+ "changed": [
+  "M08",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "listening, one stimulus class per 10 s clip",
+  "M02": "class labels; unlabelled pretraining data",
+  "M04": "listening to native language, English, Swedish, classical music, silence",
+  "M05": "laser speckle arrangement of the group (2025)",
+  "M06": "frozen pretrained video encoder and boosted trees, as in the group preprints",
+  "M07": "none",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "stimulus class of each clip",
+  "M13": "laboratory, head stabilization, 532 nm laser, eye protection"
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "heard-sound-category-decoder-class-set",
+   "inclusion_rule": "Decoders whose classes are categories of a heard sound (speech in different languages or intelligibility, music, silence or rest, or other sound categories), from brain or head signals with any sensor, reporting a classification result. Prior: first public before 2026-03-08 (six months before the target's first public date, 2026-09-08); 2026-03-08 to 2027-03-08 is [concurrent]. Versions and reports of the same study once. Boundary: produced, attempted or imagined speech, words, phonemes, tones or phonetic contrasts as classes, encoding or tracking analyses without a category classifier, animal recordings, reviews and datasets without their own decoder, and sensors on the face, mouth or tongue are excluded. Design compared: sensor family (contact, scanner, implanted, remote) and number of classes; for M12 also the order of classes within a run and the test session.",
+   "pattern": "(speech|language)[^|]{0,30}\\b(vs\\.?|versus|from|or)\\b[^|]{0,15}\\b(music|silence)|\\bmusic\\b[^|]{0,30}\\b(vs\\.?|versus|from|or)\\b[^|]{0,15}\\b(speech|silence|language)|(sound|stimulus|auditory)[ -]categor|incomprehensib|clear and unintelligible|intelligible (vs\\.?|versus) unintelligible|native (and|vs\\.?|versus) (non-?native|foreign|unfamiliar)|familiar (and|vs\\.?|versus) unfamiliar language|speckle|libribrain|speech[- ]detection",
+   "design_field": "sensor family; number of classes",
+   "metric": "accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "heard-sound-category-decoder-class-order",
+   "inclusion_rule": "the M08 population; design compared: class order within a run, test session, control site",
+   "pattern": "(speech|language)[^|]{0,30}\\b(vs\\.?|versus|from|or)\\b[^|]{0,15}\\b(music|silence)|\\bmusic\\b[^|]{0,30}\\b(vs\\.?|versus|from|or)\\b[^|]{0,15}\\b(speech|silence|language)|(sound|stimulus|auditory)[ -]categor|incomprehensib|clear and unintelligible|intelligible (vs\\.?|versus) unintelligible|native (and|vs\\.?|versus) (non-?native|foreign|unfamiliar)|familiar (and|vs\\.?|versus) unfamiliar language|speckle|libribrain|speech[- ]detection",
+   "design_field": "class order; test session",
+   "metric": "accuracy"
+  }
+ ],
+ "M03_note": "judged against the group lineage and the concurrent preprint; no field audit"
+}

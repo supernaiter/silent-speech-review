@@ -89,6 +89,25 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Ding et al., Research Square preprint 5350539 (2024) | 2024 |  |
 | Jiang et al., arXiv 2501.17489 (2025) | 2025 |  |
 
+## heard-sound-category-decoder-class-set
+
+- Table: [`heard-sound-category-decoder-class-set.csv`](heard-sound-category-decoder-class-set.csv) (3268 slot-filled, 111 pattern match, usual design in 7, 4 read in full)
+- Inclusion rule: Decoders whose classes are categories of a heard sound (speech in different languages or intelligibility, music, silence or rest, or other sound categories), from brain or head signals with any sensor, reporting a classification result. Prior: first public before 2026-03-08 (six months before the target's first public date, 2026-09-08); 2026-03-08 to 2027-03-08 is [concurrent]. Versions and reports of the same study once. Boundary: produced, attempted or imagined speech, words, phonemes, tones or phonetic contrasts as classes, encoding or tracking analyses without a category classifier, animal recordings, reviews and datasets without their own decoder, and sensors on the face, mouth or tongue are excluded. Design compared: sensor family (contact, scanner, implanted, remote) and number of classes; for M12 also the order of classes within a run and the test session.
+- Used in: [Non-contact optical decoding of multiple cortical language and auditory response states in Wernicke's area](../../reviews/non-contact-optical-decoding-of-multiple-cortical-language-and-auditory-response-states-in-werni/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale | 2025 |  |
+| MEG-to-MEG Transfer Learning and Cross-Task Speech/Silence Detection with Limited Data | 2026 |  |
+| MEBM-Speech: Multi-scale Enhanced BrainMagic for Robust MEG Speech Detection | 2026 |  |
+| Contactless optical decoding of cortical language responses via region-transferable speckle dynamics | 2026 |  |
+| Similar Hierarchical Representation of Speech and Other Complex Sounds In the Brain and Deep Residual Networks: An MEG Study | 2023 |  |
+| MEGConformer: Conformer-Based MEG Decoder for Robust Speech and Phoneme Classification | 2026 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| Decoding Multiple Sound-Categories in the Auditory Cortex by Neural Networks: An fNIRS Study | 2021 |  |
+| The Temporal Voice Areas are not | 2022 |  |
+| Distinct functional levels of human voice processing in the auditory cortex | 2023 |  |
+
 ## intracranial-imagined-speech-output-unit
 
 - Table: [`intracranial-imagined-speech-output-unit.csv`](intracranial-imagined-speech-output-unit.csv) (3268 slot-filled, 89 pattern match, usual design in 3, 6 read in full)
