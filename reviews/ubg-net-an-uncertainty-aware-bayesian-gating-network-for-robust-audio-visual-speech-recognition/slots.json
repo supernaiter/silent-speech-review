@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced speech video (LRS2, VoxCeleb2, AVYT)"
+  ],
+  "field": "Voiced speech video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Training material follows the baseline recipe.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Transcripts; baseline silent-face recipe in Stage 1"
+  ],
+  "field": "Paired transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Stage 1 repeats the baseline protocol; label provenance not described.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Stage 1 baseline fine-tuning; Stage 2 frozen backbone, DoRA adapters, KL terms"
+  ],
+  "field": "Full fine-tuning of a pre-trained encoder",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Decoder adapters trained with the new modules; no adapter-only control.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Overt conversational speech"
+  ],
+  "field": "Overt speech plus video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged from the baseline.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Face video plus one audio channel"
+  ],
+  "field": "Microphone plus camera",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Input preprocessing not stated in the paper.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Bayesian gate on learned audio and visual variances; vote over 5 sampled transcripts"
+  ],
+  "field": "No estimated-uncertainty input to fusion, of 231",
+  "n": 231,
+  "matched": 225,
+  "matched_tier": "pattern match (unique studies; complement of 6 decided includes)",
+  "verdict": "ahead",
+  "note": "Ahead as a system (gate plus five-sample voting): best AVCocktail WER in all three segmentations, margins 0.7, 3.1 and 0.8 points without a training-run spread; decoded once the model is level with the baseline (Fig. 2). The gate extends Liu et al. 2019 with learned feature variance; uncertainty-driven fusion came earlier (Papandreou et al. 2009, Yu et al. 2022).",
+  "sota": "[@fu2026ubgnet] (2026): 21.9% WER AVCocktail, active-speaker segmentation; best before: [@nguyen2025cocktail] 22.6%"
+ },
+ "M07": {
+  "choice": [
+   "Beam search; language model not stated"
+  ],
+  "field": "Beam search, often an LM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Beam width and any language model not given.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Word transcript"
+  ],
+  "field": "Characters or subwords",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Human transcripts (AVCocktail), LRS2 references"
+  ],
+  "field": "Manual transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Benchmarks from the baseline paper.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "AVCocktail three segmentations; LRS2 with 0-2 interferers; mean of 10 runs, no spread"
+  ],
+  "field": "Stated-SNR tests",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Ten-run means without spread; ablation gaps of 0.2 to 0.5 points.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "Latency trade-off claimed, not measured"
+  ],
+  "field": "Not reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "K = 5 called an accuracy-latency operating point without a latency figure.",
+  "sota": "–"
+ }
+}

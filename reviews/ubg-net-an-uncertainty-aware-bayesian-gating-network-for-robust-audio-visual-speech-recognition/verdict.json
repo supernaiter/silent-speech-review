@@ -1,0 +1,12 @@
+{
+ "short": "Best AVCocktail result at release (21.9% vs 22.6% WER), but decoded once it matches the baseline: the gain comes with five sampled passes, not shown to come from its uncertainty gate.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "AVCocktail recorded cocktail-party AVSR, WER with active-speaker-detection segmentation (also fixed 10 s chunks and gold segments); training on LRS2, VoxCeleb2 and AVYT",
+  "paper": "21.9% WER (fixed 36.1, gold 17.4)",
+  "prior_best": "22.6% WER (fixed 39.2, gold 18.2) [@nguyen2025cocktail]",
+  "today": "21.9% WER, this paper; no later AVCocktail result [@fu2026ubgnet]",
+  "basis": "Only one earlier system reports AVCocktail; UBG-Net extends it with the same training data and is lower in all three segmentations (no training-run spread); on LRS2 with interferers its average is 3.9% against 4.1%, though its clean 2.2% trails Auto-AVSR (1.7%) in the baseline paper."
+ },
+ "position": "On AVCocktail, UBG-Net [@fu2026ubgnet] reports 21.9% WER with active-speaker segmentation (36.1% on fixed 10 s chunks, 17.4% with gold segments), the best result on this set when it appeared and still today, against 22.6%, 39.2% and 18.2% for the system it extends [@nguyen2025cocktail]; on LRS2 with up to two interferers its average is 3.9% against 4.1%. It changes one component, processing and decoding: a Bayesian fusion gate reading learned per-frame audio and visual variances, and a vote over five sampled transcripts; the package is ahead by 0.7, 3.1 and 0.8 points, with no training-run spread<!--calc-->. Decoded once, the model is level with the baseline (about 22.7%, 39.1% and 18.1%, Fig. 2), so the gain arrives with sampled decoding, not with the gate under matched decoding. A Bayesian posterior over an audio-visual fusion gate [@liu2019bayesian] and fusion weights driven by estimated uncertainty [@papandreou2009adaptive], [@yu2022reliability], [@chen2024uadf] came earlier and are not cited; what remains new is learned feature variance as the gate's input, absent from 231 earlier AVSR decoders (Appendix). The claimed \"complementary nature\" of the two uncertainty types (§4.2) rests on ablation gaps of 0.2 to 0.5 points outside fixed chunks, with no spread (Table 2)<!--calc-->."
+}
