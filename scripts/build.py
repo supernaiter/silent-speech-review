@@ -347,8 +347,18 @@ PROCESS_FILES = [
 ]
 
 
+_TOPICS = None
+
+
 def topics():
-    """All topic tables: components/<Mxx>/<topic>.json."""
+    """All topic tables: components/<Mxx>/<topic>.json (read once per run)."""
+    global _TOPICS
+    if _TOPICS is None:
+        _TOPICS = _read_topics()
+    return _TOPICS
+
+
+def _read_topics():
     out = []
     for f in sorted(COMPONENTS_DIR.glob("M[0-9][0-9]/*.json")) if COMPONENTS_DIR.exists() else []:
         d = json.loads(f.read_text(encoding="utf-8"))
