@@ -5024,6 +5024,18 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Recognizers of words or phones from non-acoustic speech-production signals measured on the speaker (surface EMG, articulography, ultrasound, neural recordings), classified by the recognition unit (whole-word models, isolated phoneme classes, or words composed from sub-word models) and by whether any test word is absent from training. Boundary: acoustic-microphone and lip-video-only recognizers, reviews and non-decoders excluded; versions of one study count once; usual-approach counts use the surface-EMG decoders first public before 2006-03.
 - Used in: [Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography](../../reviews/sub-word-unit-based-non-audible-speech-recognition-using-surface-electromyography/)
 
+## emg-word-recognizer-emission-model
+
+- Table: [`emg-word-recognizer-emission-model.csv`](emg-word-recognizer-emission-model.csv) (7345 slot-filled, 23 pattern match, usual design in 13, 7 read in full)
+- Inclusion rule: Surface-EMG speech recognizers that decode word sequences (connected or continuous speech, scored with WER) first public before 2016-03, classified by the frame-level emission model that feeds the sequence decoder: Gaussian mixtures (plain, phonetic-feature or bundled-phonetic-feature streams, subspace GMM), neural-network posteriors, or other. Boundary: isolated-word or phone classifiers without a word decoder, EMG-to-speech synthesis, decoder toolkits, reviews and non-EMG signals are excluded from the count; versions of one study are merged; non-EMG articulatory recognizers with neural emissions are checked for novelty only.
+- Used in: [Deep Neural Network Frontend for Continuous EMG-based Speech Recognition](../../reviews/deep-neural-network-frontend-for-continuous-emg-based-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| BioKIT - real-time decoder for biosignal processing | 2014 |  |
+| isca-wand09_interspeech |  |  |
+| The EMG-UKA Corpus for Electromyographic Speech Processing |  |  |
+
 ## event-lip-temporal-aggregation
 
 - Table: [`event-lip-temporal-aggregation.csv`](event-lip-temporal-aggregation.csv) (0 confirmed, 0 candidates read, 0 unread)
