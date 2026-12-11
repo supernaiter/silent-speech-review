@@ -4546,6 +4546,7 @@
   "e-commerce-video-content-understanding-via-vision-a-comprehensive-study-on-lip-reading-and-visual-sp",
   "jointly-learning-visual-and-auditory-speech-representations-from-raw-data",
   "learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction",
+  "mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation",
   "multiavsr-robust-speech-recognition-via-supervised-multi-task-audio-visual-learning",
   "pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition",
   "speech-recognition-models-are-strong-lip-readers",
@@ -5724,5 +5725,160 @@
    "arxiv-2401.09802"
   ]
  },
- "used_by_e-commerce-video-content-understanding-via-vision-a-comprehensive-study-on-lip-reading-and-visual-sp": true
+ "used_by_e-commerce-video-content-understanding-via-vision-a-comprehensive-study-on-lip-reading-and-visual-sp": true,
+ "inclusion_rule_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": "Published rule (visual-only WER on the LRS3 test set, any training regime). For this review: the matched-condition reference points for the target's LRS3, LRS2 and CMLR claims at its first public month (2023-03): the best earlier result with the same backbone and data (AV-HuBERT LARGE, 433 h or 30 h labelled LRS3 plus 1,759 h unlabelled), the best earlier result on any data, the best earlier LRS2 and CMLR results the target's Table 3 leaves out, and the best value today; each read at its table. CMLR values are character error rates in their sources.",
+ "window_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": {
+  "first_public": "2023-03",
+  "prior": "before 2022-09",
+  "concurrent": "2022-09 to 2023-09",
+  "later": "after 2023-09"
+ },
+ "best_prior_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": [
+  {
+   "pid": "arxiv-2201.02184",
+   "value": 26.9,
+   "unit": "% WER",
+   "condition": "LRS3, AV-HuBERT LARGE with self-training, 433 h labelled + 1,759 h unlabelled (target 28.0)"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "value": 28.6,
+   "unit": "% WER",
+   "condition": "LRS3, AV-HuBERT LARGE with self-training, 30 h labelled + 1,759 h unlabelled (target 28.6)"
+  },
+  {
+   "pid": "arxiv-2201.10439",
+   "value": 17.0,
+   "unit": "% WER",
+   "condition": "LRS3, ViT 3D front end, non-public YouTube video"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "value": 25.5,
+   "unit": "% WER",
+   "condition": "LRS2, 1,459 h, best of ten runs (mean 25.8, SD 0.4); target 25.5"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "value": 9.1,
+   "unit": "% CER",
+   "condition": "CMLR, 61 h CMLR video only, mean of ten runs (SD 0.05); target 11.1"
+  },
+  {
+   "pid": "arxiv-2110.07603",
+   "value": 22.6,
+   "unit": "% WER",
+   "condition": "LRS2, 2,676 h incl. non-public MV-LRS (target 25.5)"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "value": 8.0,
+   "unit": "% CER",
+   "condition": "CMLR, best of ten runs with LRW+LRS2+LRS3+AVSpeech pretraining (mean 8.1)"
+  }
+ ],
+ "state_of_the_art_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": {
+  "pid": "arxiv-2302.10915",
+  "year": 2023,
+  "metric": "LRS3 VSR WER, about 100,000 h non-public video, no external LM ([concurrent]); public data: USR 2.0 17.6% without external LM or synthetic video (arxiv-2602.19316, [later]); SynthVSR 16.9% with LM and synthetic video (arxiv-2303.17200, [concurrent])",
+  "value": 12.8,
+  "unit": "% WER",
+  "timing": "concurrent",
+  "confirmed_in_text": true
+ },
+ "read_fulltext_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": [
+  {
+   "pid": "arxiv-2201.02184",
+   "role": "prior",
+   "loc": "Abstract; Table 1",
+   "quote": "A V-HuBERT + Self-Training Transformer-LARGE S2S - 30 1,759 28.6"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Tables 1 and 3",
+   "quote": "Ours - CMLR 61 9.1±0.05 9.1"
+  },
+  {
+   "pid": "arxiv-2201.10439",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "obtains 31.4% WER on YTDEV18 and 17.0% on LRS3-TED"
+  },
+  {
+   "pid": "arxiv-2302.10915",
+   "role": "sota",
+   "timing": "concurrent",
+   "loc": "Abstract",
+   "quote": "a new state-of-the-art of 12.8% WER for visual speech recognition"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "timing": "later",
+   "loc": "Abstract; Table 2",
+   "quote": "yielding WERs of 17.6% (VSR), 0.9% (ASR), and 0.8% (A VSR) on LRS3"
+  },
+  {
+   "pid": "arxiv-2110.07603",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "Ours LRS2, LRS3, MV-LRS †, TEDxext 2,676 22.6 30.7"
+  },
+  {
+   "pid": "arxiv-2212.06246",
+   "role": "prior",
+   "timing": "concurrent",
+   "loc": "Table 2",
+   "quote": "1,759 433 24.4 1.4"
+  },
+  {
+   "pid": "arxiv-2303.17200",
+   "role": "sota",
+   "timing": "concurrent",
+   "loc": "Sec. 4.6",
+   "quote": "better VSR performance with the WER of 16.9% (18.2%"
+  }
+ ],
+ "known_item_recall_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": {
+  "seeds": [
+   "arxiv-1809.02108",
+   "arxiv-1911.12747",
+   "cvf-ren21-master-kd",
+   "cvpr22-prajwal",
+   "arxiv-2201.02184",
+   "cvf-zhang19-stfcsl"
+  ],
+  "found": 5,
+  "seeds_in_collection": 6,
+  "recall": 0.83,
+  "missed": [
+   "cvf-zhang19-stfcsl (Conv-seq2seq; outside the topic population)"
+  ],
+  "note": "seeds: the LRS2/LRS3 comparators of the target Table 3 that are in the collection"
+ },
+ "concurrent_reference_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": [
+  {
+   "pid": "arxiv-2212.06246",
+   "value": 24.4,
+   "unit": "% WER",
+   "condition": "RAVEn Large with self-training, 433 h labelled + 1,759 h, no LM (24.8 at 30 h)"
+  },
+  {
+   "pid": "arxiv-2303.17200",
+   "value": 16.9,
+   "unit": "% WER",
+   "condition": "SynthVSR, public data, external LM, 3,652 h synthetic video (18.2 without LM)"
+  }
+ ],
+ "design_rule_check_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": {
+  "condition": "results compared at matched labelled and unlabelled hours, with the training hours of each row stated",
+  "earlier_studies_meeting_it": [
+   "arxiv-2201.02184 (Table 1, labelled and unlabelled hours columns)",
+   "arxiv-2202.13084 (Tables 1 and 3, training hours column, ten runs)",
+   "arxiv-2110.07603 (Table 4, training hours column)"
+  ],
+  "best_read": "arxiv-2201.02184",
+  "target": "Table 3 lists labelled visual hours only, omits the self-training rows of AV-HuBERT and the labelled audio of its own first stage"
+ }
 }
