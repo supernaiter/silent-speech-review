@@ -1,0 +1,49 @@
+{
+ "target": "isca-wen26d_interspeech",
+ "first_public": "2026-09",
+ "prior_before": "2026-03",
+ "changed": {
+  "M06": [
+   {
+    "topic": "ultrasound-recognizer-network-design",
+    "inclusion_rule": "Prior ultrasound tongue recognizers of linguistic units with a recognition score, labelled by network (see audit).",
+    "pattern": "(?s)modalities=[^|]*ultrasound_imaging.*(recogni|classif|word error|phone|WER\\b|class_label|output_types=text)",
+    "design_field": "network from the method passage",
+    "metric": "WER / accuracy",
+    "better": "lower"
+   }
+  ],
+  "M03": [
+   {
+    "topic": "ultrasound-recognizer-input-augmentation",
+    "inclusion_rule": "M06 population labelled by input augmentation.",
+    "pattern": "as M06",
+    "design_field": "augmentation from the training passage",
+    "metric": "WER",
+    "better": "lower"
+   }
+  ]
+ },
+ "incidental": {
+  "M12": [
+   {
+    "topic": "uxtd-held-out-speaker-gap",
+    "inclusion_rule": "UXTD recognizers with seen- and held-out-speaker results.",
+    "metric": "accuracy / WER",
+    "better": "higher accuracy"
+   }
+  ]
+ },
+ "inherited": {
+  "M01": "UXTD Type-A words",
+  "M02": "UXTD transcripts",
+  "M04": "voiced therapy-session speech",
+  "M05": "midsagittal ultrasound",
+  "M07": "not stated",
+  "M08": "word text via CTC",
+  "M09": "not applicable",
+  "M10": "not applicable",
+  "M11": "UXTD annotations",
+  "M13": "offline"
+ }
+}
