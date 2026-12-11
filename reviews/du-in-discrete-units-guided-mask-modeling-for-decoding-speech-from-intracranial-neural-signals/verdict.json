@@ -1,0 +1,12 @@
+{
+ "short": "Best 61-word sEEG result when posted (62.70% vs 45.82% for the best re-run prior design), now passed at 66.35%; its pretraining pays, but its first single-electrode claim is wrong.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "61-word Chinese word reading, sEEG, 12 subjects, top 10 channels chosen on the training set, per-subject models, 80/10/10 trial split, six seeds, top-1 accuracy",
+  "paper": "62.70% (Du-IN, MAE-initialized), identical in arXiv v1 and the NeurIPS version",
+  "prior_best": "No earlier published result on this new dataset; best earlier design re-run on the same splits: EEG-Conformer 45.82% [@song2023eegconformer]",
+  "today": "66.35% with the same top-10 input, BrainStratify (2025) [@zheng2025brainstratify]",
+  "basis": "The target introduces the dataset; its v1 Table 2 re-runs earlier designs on the same splits, and the [later] BrainStratify reports Du-IN at 62.70% in the same table as its own 66.35%."
+ },
+ "position": "At first public (arXiv v1, 2024-05) Du-IN's 62.70% top-1 accuracy on its own 61-word sEEG reading task [@zheng2024duin] was the best result on that task, 16.9 points above the strongest earlier design re-run on the same splits, EEG-Conformer at 45.82% [@song2023eegconformer], with no earlier published result on the dataset<!--calc-->; today the same group's [later] BrainStratify reaches 66.35% with the same input [@zheng2025brainstratify]. The lead comes from per-subject self-supervised pretraining, which lifts the identical encoder from 56.29% to 62.70% on all 12 subjects while the earlier self-supervised sEEG models BrainBERT and Brant fall to 7.50% and 12.42%: ahead by result, though label-free sEEG pretraining for speech already existed in the uncited brain2vec [@lesaja2022brain2vec]. Channel selection is standard, and the claim of the first speech decoding from a single sEEG electrode is wrong [@petrosyan2022speech]. The strongest confound is that the headline pretraining set includes the test trials' recordings; without the task recordings the pretraining gain shrinks from 6.4 to 3.7 points<!--calc-->."
+}
