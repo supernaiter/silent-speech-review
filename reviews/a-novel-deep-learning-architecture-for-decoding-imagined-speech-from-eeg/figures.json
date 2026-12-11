@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "ASU protocol: visual cue, paced beeps, prompt imagined three times; no user training"
+     ],
+     "field": "Cued imagery trials",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Dataset protocol."
+    },
+    "M02": {
+     "choice": [
+      "Class labels, sigmoid output"
+     ],
+     "field": "Class labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No training-only signal."
+    },
+    "M03": {
+     "choice": [
+      "Per-participant training from scratch; optimiser, epochs and stopping unstated"
+     ],
+     "field": "Per-participant supervised training",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Training settings absent (Sec. IV)."
+    },
+    "M04": {
+     "choice": [
+      "Cued imagined 'in' vs 'cooperate', offline"
+     ],
+     "field": "Cued imagined speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Word cue precedes imagery."
+    },
+    "M05": {
+     "choice": [
+      "64-channel EEG, 256 Hz, 8-70 Hz; 9 + 9 channels ranked by CSP weights"
+     ],
+     "field": "Full montage or fixed channel set",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Channel count tuned on S9 folds (Fig. 1)."
+    },
+    "M06": {
+     "choice": [
+      "Each CSP channel pair a 24-feature DWT sample; 4x40 dense network; majority vote over 9 outputs"
+     ],
+     "field": "One feature vector or matrix per trial from all channels",
+     "n": 35,
+     "matched": 35,
+     "verdict": "ahead",
+     "note": "No earlier decoder votes over channels; epoch voting precedes it; no ablation."
+    },
+    "M07": {
+     "choice": [
+      "None (two words)"
+     ],
+     "field": "No lexicon",
+     "matched": null,
+     "verdict": "na",
+     "note": "Closed binary set."
+    },
+    "M08": {
+     "choice": [
+      "One of two word labels per trial"
+     ],
+     "field": "Class label",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Binary output."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "No feedback."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "No correction."
+    },
+    "M11": {
+     "choice": [
+      "Cued prompt identity"
+     ],
+     "field": "Cue identity as label",
+     "matched": null,
+     "verdict": "standard",
+     "note": "S10, S14 dropped (80 trials)."
+    },
+    "M12": {
+     "choice": [
+      "Per-participant 10-fold CV, trial-grouped; 4 participants; no chance level or test"
+     ],
+     "field": "Cross-validation within participant",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Comparators copied, not rerun on the target's folds."
+    },
+    "M13": {
+     "choice": [
+      "Offline analysis"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "No device or timing."
+    }
+   }
+  }
+ ]
+}
