@@ -1,0 +1,48 @@
+{
+ "target": "doi-10.1109-tim.2025.3583386",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Silently mouthed isolated command words, cued; no voiced reference recording",
+  "M02": "Class labels only (ten command words)",
+  "M03": "Per-study supervised training on pooled samples of four participants; no calibration or adaptation step",
+  "M04": "Silent articulation of one command word per 3-s window",
+  "M07": "None: closed-set classifier, no lexicon or language model",
+  "M08": "Discrete command-word label (softmax over ten classes)",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Own ten-word dataset, labels from the cued word",
+  "M13": "Wi-Fi to an external PC or phone; latency estimated from FLOPs"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "wearable-integrated-dry-emg-speech-sensing",
+   "inclusion_rule": "Surface-EMG speech or silent-speech decoding studies whose electrodes are dry, textile or printed and mounted on a worn object or garment (headphones, earphones, around-ear frame, glasses, mask, collar or choker, headband, patch-free garment) rather than adhesive gel electrodes placed one by one. Boundary: tattoo-like or adhesive dry patches count as dry electrodes but not as integrated into a worn object; wet adhesive arrays, non-speech EMG and non-EMG wearables (strain, acoustic) are excluded when read; versions count once. Population for this review: surface-EMG closed-set word, phrase, syllable or command classifiers first public before 2024-10, 25 unique studies, each labelled by electrode mounting.",
+   "pattern": "surface EMG ledger text with dry, textile, fabric, printed, headphone, earphone, ear-worn, around-ear, glasses, mask, choker or collar wording",
+   "design_field": "M05 sensor_hardware / sensor_geometry / body_sites",
+   "metric": "word or command accuracy, higher better"
+  },
+  {
+   "slot": "M06",
+   "topic": "closed-vocabulary-word-classification",
+   "inclusion_rule": "Studies that decode words or utterances from non-acoustic signals by classifying each segment into a closed set of at most a few hundred words or utterances; the design compared is the model family.",
+   "pattern": "published table",
+   "design_field": "M06 model_family",
+   "metric": "word accuracy, higher better"
+  },
+  {
+   "slot": "M12",
+   "topic": "wearable-sensor-word-test-split",
+   "inclusion_rule": "Word or command classification studies with a wearable non-acoustic sensor on the face or neck; the design compared is how test samples are separated from training. Population for this review: the 25 surface-EMG closed-set classifiers first public before 2024-10 (shared with M05).",
+   "pattern": "published table",
+   "design_field": "full-text split patterns",
+   "metric": "word accuracy under the stated split, higher better"
+  }
+ ]
+}

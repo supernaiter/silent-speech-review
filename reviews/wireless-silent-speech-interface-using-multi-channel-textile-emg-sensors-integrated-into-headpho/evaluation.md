@@ -1,64 +1,150 @@
-# Evaluation: Wireless Silent Speech Interface Using Multi-Channel Textile EMG Sensors Integrated into Headphones
+Evaluator: a language model separate from the writer
 
-Date: 2026-11-22. Fallback evaluator (claim table only). Input: the compact review (Verdict, component sections, 13-component table, "Where the claims outrun the evidence", references) and its claim table. Sources were not re-opened. Statements marked "evaluator knowledge" draw on general familiarity with the literature and were not re-checked against sources.
+# Evaluation: Wireless Silent Speech Interface Using Multi-Channel Textile EMG Sensors Integrated into Headphones (doi-10.1109-tim.2025.3583386)
 
-## Claim checks
+## Sources checked
 
-| No | Claim | Where checked | Result | Note |
-|---|---|---|---|---|
-| 1 | Target uses four dry textile EMG electrodes in a headphone earmuff | Claim row 1 (Abstract; Fig. 1) | correct | Quote gives four graphene/PEDOT:PSS-coated textile electrodes; "dry" and "earmuff" come from the title and figure, not from the quote. |
-| 2 | Moving dry electrodes into a worn object follows the necklace of [2] | Claim rows 2, 8; ref. [2] | correct | Quote supports dry electrodes around the neck. [2] (arXiv July 2024, Interspeech Sept 2024) is 7 to 9 months before the target, so treating it as prior work is fair. |
-| 3 | No condition compares earmuff with conventional electrodes on the same words; electrode evidence is impedance vs wet electrodes (Sec. II.A.1) | M05 section | insufficient evidence | No claim-table row or quote for Sec. II.A.1. The absence claim is plausible but has no quote. |
-| 4 | Authors concede earmuff contact pressure varies more than with adhesive electrodes (Sec. IV) | M05 section | insufficient evidence | No quote in the claim table. |
-| 5 | SE-ResNet adaptation to contact quality rests on one example (Fig. 5) | Claim rows 3, 11, 12 | insufficient evidence | Quote supports the channel 1–2 vs 3–4 reading. "One example" cannot be checked from the quote. The point that SE weights act on feature maps rather than electrodes is correctly marked as inference. |
-| 6 | 96% on ten words from one random 80/20 sample split pooled over four people | Claim row 4 | correct | All three elements are quoted. "Without seeds, repeated runs or stated speaker separation" is an absence claim consistent with the quotes. |
-| 7 | About 200 test samples (inference) | Claim rows 4, 16, 23 | correct (as inference) | 8 off-diagonal errors out of 200 gives 96%, which is consistent. But "100 times among the 4 subjects" is ambiguous (the review's own question 23 says so): with 100 per subject, the test set would be 800. The Verdict states 200 without citing Fig. 4 or giving the alternative. |
-| 8 | "Real-time" and "low-power" are not measured | Claim rows 5, 21 | correct | Latency is a FLOPs estimate at an assumed 10 GFLOPs/ms; no power figure is quoted. |
-| 9 | M05 usual approach: 16 of 21 mention adhesive or tattoo-like patches; neck 7, ear 7, glasses/mask 5 | Claim rows 6, 26, 27 | insufficient evidence | Ledger tally; the row 26 text is truncated, so the neck/ear/glasses counts cannot be seen. The sub-counts sum to 35, more than 21, and the overlap is not explained. The population was selected for dry, textile or worn electrodes, yet its "usual design" is adhesive patches. This needs one sentence of explanation. |
-| 10 | M05 state of the art: [3] reaches 98.7% on five silent phrases and adds leave-one-subject-out tests on 10 subjects | Claim row 7 | wrong / insufficient | The quote gives 98.7% for a configuration "used as the baseline", with a 3.7-s training time. It does not show "five phrases", and it does not show that 98.7% is the subject-independent result. Read as written, the sentence pairs the within-subject figure with the LOSO design. Five classes vs ten is also not flagged. |
-| 11 | [2]: 93.9% on 11 words, two speakers, 10 random splits, 95% CI | Claim rows 8, 17 | partly correct | 93.9% and the CI [92.7, 95.0] are quoted, and so are 11 words (from the chance sentence) and the cross-speaker test. "10 random splits" is not in any quote. The quote says 93.9% uses all 13 electrodes, against 4 in the target; the review does not mention this. The speech mode in [2] (silent vs vocalized) is not stated. |
-| 12 | M06 usual approach: 355 classifiers, "other" 82, CNN 35; a 1D residual CNN is common practice | Claim rows 9, 31, 32 | wrong (last clause) | The counts match the Appendix rows, but the Appendix gives 360 pattern-matched studies against 355 in the text, and the difference is not explained. "A 1D residual CNN is common practice" has no support: CNNs are 35 of 355 (~10%) and residual nets are not counted. |
-| 13 | M06 state of the art: [4] 99.6% on 50 words on day one, intracortical | Claim row 10; ref. [4] | correct number, wrong category | The value and year match evaluator knowledge of Card et al. 2024 (NEJM 391:609–618). But that figure is word accuracy from sentence decoding with a language model and a 50-word vocabulary, not closed-set isolated-word classification, the slot the review defines. There is no source quote (only "ledger tally"). |
-| 14 | SE-ResNet vs ResNet gap (Fig. 6) comes from one split without spread | Claim row 13 | correct | Consistent with the single-split quotes. |
-| 15 | M12 usual approach: speaker-disjoint 65 of 143; random/k-fold 58; session/day 44 | Claim rows 14, 36–38 | insufficient evidence for "usual" | 65 of 143 is under half, and the pattern counts overlap. These counts do not show a dominant protocol, so "usual" is stronger than the counts allow. |
-| 16 | M12 state of the art: [5] 85.8% on 26 words, subject-independent folds, re-test after re-attachment | Claim row 15 | insufficient evidence | No source quote. [5] is a strain-sensor interface; it fits "wearable-sensor" but is not EMG. |
-| 17 | Fig. 4 rates move in 5% steps; off-diagonal cells sum to eight errors | Claim row 16 | correct (as inference) | Internally consistent with 96% over 200. |
-| 18 | [2] reports chance ~9% and a cross-speaker one-shot test; the target reports neither; chance here is 10% | Claim row 17 | correct | Quotes support both features of [2]. |
-| 19 | Superiority over single-channel and non-adaptive baselines rests on one split with unstated baseline settings | Claim row 18 | correct | |
-| 20 | Removing the 20–450 Hz filter: 96% to 76.5%, 19.5 points, 20.3% relative | Claim row 19 | partly correct | The arithmetic is correct (19.5/96 = 20.3%). The quote reads "ResNet drops from 96% to 76.5%" and does not name the filter condition; check whether the model is the SE-ResNet or the plain ResNet. |
-| 21 | Single-channel drop "nearly 40%" does not say points or relative | Claim row 20 | correct | |
-| 22 | Decoding on external PC/phone via Wi-Fi; FLOPs-based latency at 10 GFLOPs/ms | Claim row 21 | correct | |
-| 23 | Authors name small vocabulary, small participant pool and silver-paste adhesion as limits (Sec. IV) | Limits bullet | insufficient evidence | No quote. Correctly attributed to the authors, not presented as the review's own finding. |
-| 24 | M04 usual "offline decoding of produced speech", verdict standard | Component table | inconsistent | The target is silent articulation. If "produced speech" means voiced speech, "standard" does not follow. |
-| 25 | M09 and M10 usual-approach counts (slot-filled 82) | Component table | insufficient evidence | Identical to the M06 "other" count of 82. Check that they were not copied. |
+- **Target paper:** the copy held under both wiki ids, which is the arXiv:2504.13921 v1 PDF (SHA-256 fa4736fc…). Pages 2, 5, 6 and 7 were rendered to read Fig. 1, 4, 5 and 6.
+- **Journal version:** the IEEE TIM accepted manuscript "TIM-25-01227" from the University of Cambridge repository (https://api.repository.cam.ac.uk/server/api/core/bitstreams/0d87f867-5edb-4c1a-a0fa-99387d485d30/content). The PDF is dated 2025-06-16.
+- **Comparison papers:**
+  - Maier-Hein et al. 2005 (PDF in the wiki)
+  - Raugas et al. 2010
+  - Meltzner et al. 2008
+  - Wu et al. 2024
+  - SilentWear (arXiv 2603.02847)
+  - Kurotaki et al. (arXiv 2608.27048 and the Research Square v1)
+  - AESSI (arXiv 2609.21436)
+  - Dong et al. 2024 (author PDF)
+  - Srivastava et al. 2024, QuietSync (Microsoft Research PDF)
+  - Shafiq et al. 2024 (wiki)
+- **Citations:** every DOI was checked against Crossref and every arXiv id against arxiv.org.
 
-Fairness: [3] and [5] are labelled [later] and used only as state of the art, not as missed citations. [2] is outside the 6-month window. No author-reported finding is presented as the review's own.
+## What checked out
 
-Strongest confound for the central claim: the 96% comes from a sample-level random split pooled across four subjects. Repetitions from the same subject and session sit on both sides of the split, which inflates accuracy relative to [2]'s cross-speaker test and [5]'s subject-independent folds. The review handles this (M12, Verdict). It does not handle the comparator differences: [2] has 13 electrodes against 4, and [3] has 5 classes against 10.
+- **Numbers from the target:**
+  - 96%, 76.5% and "nearly 40%".
+  - The 80/20 split, the 3-s windows and the silver paste (Sec. IV).
+  - The 5% steps in Fig. 4, which match 20 test samples per class.
+  - The ±2.7-point interval: 1.96·√(0.96·0.04/200) = 2.72.
+- **Numbers from the comparison papers:**
+  - Maier-Hein: 97.3% and 76.2% (abstract and Table 1). Three speakers, seven gel Ag/AgCl channels, within-session round robin, 1,600 test samples per speaker.
+  - Raugas: 95.13% over nine speakers on 65 words.
+  - SilentWear: 77.5 ± 6.6% silent, with four subjects, eight commands and three days.
+  - Kurotaki: 97.2 ± 1.3% on 30 words with three subjects. It is later work, first public 2025-11-07.
+  - AESSI: 92.24% on 25 sentences, with three seeds.
+- **M12 tally:** the member labels in the audit add up. 15 test on trials from the training recordings, 1 after repositioning, 1 under electrode shift and 8 are not resolved, for 25 in total.
+- **Citations:** all 14 DOIs and all six arXiv ids match their titles, venues and years.
+- **Timing labels:** Meier et al. (2025-09-26) is correctly [concurrent]. SilentWear, Kurotaki and AESSI are correctly [later].
+- **Format:**
+  - The body is 6,977 characters under the checker's rule.
+  - There is no Japanese and no pipeline vocabulary before the Appendix.
+  - `short` contains no slot codes.
 
-Novelty and absence: there is no "first / only" sentence. The M05 "standard" verdict names only [2] as the deciding prior, although the Appendix counts 7 ear-worn studies. Evaluator knowledge: worn-object facial and jaw EMG for silent speech predates [2]. One example is the AlterEgo headset (Kapur et al., ACM IUI 2018, electrodes held by a worn frame). Naming an ear-worn EMG prior from the 7 counted would make the verdict hold on its own.
+## Findings
 
-Within-modality comparator (evaluator knowledge, medium confidence): tattoo-like EMG silent speech with machine learning, Wang et al., npj Flexible Electronics 2021, reports about 92.6% on 110 words. This is a closer EMG closed-set reference point than [4].
+1. **Major: the review is labelled as the journal article, but it evaluates arXiv v1 only and misses author statements added in the journal version.**
+   - **Text at fault:**
+     - The header line ("IEEE Transactions on Instrumentation and Measurement · 2025 · doi:10.1109/TIM.2025.3583386").
+     - "Headphone contact changes between wearings and with head movement; the split contains neither, and speaker overlap is not stated (Sec. III.A)."
+     - "The authors themselves call the vocabulary and participant pool limited (Sec. IV)."
+     - The figure locations "Fig. 5" and "Fig. 6".
+   - **Evidence:** the accepted manuscript has 11 pages and about 60k characters of text, against 37k for v1. It adds the following:
+     - Table I, a comparison with Deng, Ullah, Tan, Li and Wang.
+     - A photograph of the device (Fig. 2) and a gravimetric check of coating uniformity.
+     - An SNR comparison of filter types, and a static-versus-head-movement SNR test (18.9 dB against 12.7 dB).
+     - Training and validation loss curves over 70 epochs (new Fig. 6), and a mean AUC of 0.98.
+     - A longer limitations passage: "While this work focuses on demonstrating technical feasibility and model robustness under controlled settings, we acknowledge the need for broader validation ... a follow-up protocol involving over 20 participants ... to rigorously assess cross-user generalization, inter-session variability, and the real-world readiness of the proposed system."
 
-## Required fixes (ordered by impact)
+     The figure numbers also change between versions: v1 Fig. 4, 5 and 6 become Fig. 5, 8 and 9. The rules call for a version check, and caveats the authors state themselves must be credited to them.
+   - **Fix:**
+     - Keep the standing on the v1 numbers, which are unchanged (96%).
+     - Either mark the cited locations as "arXiv v1" or switch them to the journal numbering.
+     - In M12, credit the authors with stating that inter-session variability and cross-user generalization remain untested (journal Sec. IV). Note that the journal adds a measured SNR drop under head movement (18.9 to 12.7 dB) but still reports no accuracy under movement or after re-donning.
+     - Record the URL, retrieval time and SHA-256 of the accepted manuscript in the work-folder metadata.
 
-1. M06 state of the art: [4]'s 99.6% is word accuracy from language-model-assisted sentence decoding with a 50-word vocabulary, not a closed-set word classifier. State the metric and condition, add a source quote, and add a surface-EMG closed-set comparator, so the slot is not compared only against an intracortical, different-task figure.
-2. M05 state of the art: separate [3]'s 98.7% (the baseline configuration) from its leave-one-subject-out result and give the LOSO accuracy. Add a quote for "five phrases" and note five classes vs ten.
-3. [2] comparison (M05, M12): add a quote for "10 random splits" and "two speakers". State that 93.9% uses 13 electrodes (the target uses 4) and state [2]'s speech mode, so the reader sees how unlike the two setups are.
-4. M05 verdict: name at least one of the 7 ear-worn EMG studies, and an earlier worn-object system (e.g., Kapur et al., IUI 2018), as deciding priors. Right now "standard" rests on [2] alone.
-5. M06 usual approach: delete "a 1D residual CNN is common practice" or support it with a count. Reconcile 355 (text) with 360 (Appendix).
-6. M12 usual approach and table row: 65 of 143 is not a majority and the counts overlap. Say that no split protocol dominates instead of calling speaker-disjoint "usual".
-7. Add source quotes for the uncited positions: impedance vs wet electrodes (Sec. II.A.1), the contact-pressure concession and the stated limits (Sec. IV), "one example" (Fig. 5), and the [5] figures.
-8. Filter ablation: the quote names "ResNet" and no filter condition. Confirm the model and the condition behind 96% → 76.5% before attributing the drop to filter removal.
-9. Verdict: cite Fig. 4 for the ~200 test-sample estimate and give the alternative of 800 if "100 times" is per subject, matching the review's own question.
-10. M05 usual approach: explain why a population selected for dry, textile or worn electrodes has adhesive patches as its usual design, and why the sub-counts (7 + 7 + 5 + 16) exceed 21.
-11. Component table M04: reconcile "offline decoding of produced speech" with silent articulation and the "standard" verdict.
-12. Component table M09/M10 (82) and M02 (31): verify that these counts are not copied from M06's "other" (82) or mis-tallied.
-13. M13 verdict: the text cites a FLOPs-based latency estimate, so write "measured latency and power not reported" instead of a bare "not reported".
+2. **Major: Fig. 6 shows error bars on every bar, which contradicts "one run".**
+   - **Text at fault:**
+     - M06: "the gain over ResNet (Fig. 6) comes from one run with unreported baseline settings (Sec. III.D.1)".
+     - "Superiority over single-channel and non-adaptive baselines (Abstract) rests on one split with unreported baseline settings (Fig. 6, § III.D.1)."
+   - **Evidence:** on rendered page 6 of v1, every bar in Fig. 6 has an error bar. 1D SE-ResNet is about 96 ± 2 and 1D ResNet about 88.5 ± 4. The paper never says what the bars represent (seeds, folds or subjects). The single 80/20 split is accurate; "one run" is not.
+   - **Fix:** write "the gain over ResNet (Fig. 6) carries error bars of unstated origin on one 80/20 split, and the baseline settings are not reported". Add a question to the authors asking what the error bars represent.
 
-## Scores
+3. **Major: the M05 section and the concurrent list leave out QuietSync, the closest system with the same form factor.**
+   - **Text at fault:** "The earmuff is thus the first worn object with every electrode dry to report word results (Appendix) …", and the list of concurrent exclusions in the Appendix.
+   - **Evidence:** Srivastava, Winters, Gable, Wang, LaScala and Tashev, "Whispering Wearables: Multimodal Approach to Silent Speech Recognition with Head-Worn Devices", ICMI '24, 4–8 November 2024, doi:10.1145/3678957.3685720.
+     - It mounts "novel, foam-based, dry electrodes (ExG)" on headphones, glasses and a VR face interface.
+     - It recognizes 12 silent commands from 9 participants: 94.2% user-dependent with IMU fused, and 84.3% from ExG alone (Sec. 7).
+     - It was first public on 2024-11-04, five months before the target's 2025-04-11, so it is [concurrent].
 
-- Procedure: 6/10. The target claims are well quoted and the inferences are marked, but several comparator figures and positions have no source quote, and two state-of-the-art entries mismatch their slot or condition.
-- Final text: 6/10. The position is clear and mostly backed, but the M06 state of the art, the M05 comparator pairing and the "usual approach" wording for M06 and M12 overstate the evidence.
+     Because `ahead` is judged against prior work only, QuietSync does not remove that verdict. It is still the nearest design: dry electrodes on consumer headphones, used for silent words. Two things separate it from the target. It fuses IMU signals, and it pools electrodes across form factors.
+   - **Fix:**
+     - In the M05 section, add QuietSync as [concurrent] with a one-sentence contrast.
+     - Add it to the Appendix concurrent exclusions and to refs/bib.
+     - Consider it as a worn-object comparison in the M05 state-of-the-art sentence.
 
-The review's handling of the target's evaluation design (single pooled random split, the inferred test size, missing chance level and spread) is careful and correctly marked as inference.
+4. **Major: the `ahead` capability rests on an electrode property that, by the review's own account, the paper does not state.**
+   - **Text at fault:**
+     - "none of 25 earlier surface-EMG word classifiers reports results from a worn object with every electrode dry".
+     - "The earmuff is thus the first worn object with every electrode dry …".
+     - "Two limits are the paper's own: the text leaves the material of the reference and ground unstated (Sec. II.A.2), and no accuracy is reported against attached electrodes on the same words (Sec. II.A.1)."
+   - **Evidence:**
+     - Fig. 1 draws REF and GND on the earmuff but gives no material.
+     - Sec. II.B.1 says only that "the earmuff-integrated textile electrodes do not have adhesive fixation".
+     - The review's contrast with Wu et al. 2024 depends on exactly this point, since Wu used a wet mastoid reference. So "every electrode dry" is an inference from Fig. 1, not a reported fact.
+     - "The paper's own" also attributes two of the reviewer's findings to the authors. The paper does not state either of them as a limitation.
+   - **Fix:**
+     - Restate the first demonstration in terms of what the paper reports: "the first silent-word results from dry sensing electrodes built into a worn object". Wu et al. 2024 classified voiced words only, and AlterEgo reported results with conductive paste only. This claim holds whatever the reference material is.
+     - If "every electrode dry" is kept, mark it as an inference ("REF and GND are drawn on the earmuff, Fig. 1").
+     - Replace "Two limits are the paper's own" with "Two gaps remain in the paper".
+
+5. **Minor: the standing calls the target level with Raugas 2010, whose conditions do not match, and omits a closer ten-word anchor.**
+   - **Text at fault:** "… and with 95.13% on 65 mouthed words [[3]]".
+   - **Evidence:**
+     - Raugas used a vocabulary 6.5 times larger, with session-dependent models per speaker. Equal accuracy on 65 words is the stronger result, so "level" overstates the target against it.
+     - Maier-Hein reports 97.3% speaker-dependent, within session, with gel electrodes and 1,600 test samples per speaker. The target pools four subjects with dry electrodes. Its gap to Maier-Hein lies inside the ±2.7-point interval, so "level" is defensible there once the conditions are named.
+     - Meltzner et al. 2008, which is in the population, reports 96.7% on ten mouthed digits.
+   - **Fix:** write "level with the best ten-word results (97.3% [2]; 96.7%, Meltzner 2008), below 95.13% on a 6.5-times larger vocabulary [3]", or drop Raugas from "level".
+
+6. **Minor: the 25-study population misses earlier surface-EMG closed-set classifiers that are in the collection, so the denominators are too small.**
+   - **Evidence:**
+     - Shafiq et al. 2024, IEEE Access, doi:10.1109/ACCESS.2024.3356597, online 2024-01-22. Subvocal words with vocabularies of 70 and 96 words, recorded with four Delsys electrodes taped to the face. The best subject reaches 98.6% on 70 words (Table 2). The ten-word averages over ten subjects are in Table 3, which is an image and was not read.
+     - doi-10.1109-tnsre.2023.3266299 (2023): high-density arrays on adhesive tape, 33 phrases, a 60/20/20 split with five-fold cross-validation.
+     - doi-10.1088-1757-899x-1062-1-012055 (2021): facial EMG, five Acehnese words, four subjects.
+     - Dong et al. 2024 cite their own earlier silent-speech study with dry nanowire facial EMG (their ref. 45). That study is not checked.
+
+     All of these use attached electrodes, so neither `ahead` nor the absence claim changes. The counts do change, to at least 24 of 28 attached and about 17 of 28 tested on trials from the training recordings. Shafiq should also be checked as a standing anchor.
+   - **Fix:** add these studies, recount them, and update the Appendix, slots.json and the audit tally.
+
+7. **Minor: Dong et al. 2024 is labelled [concurrent], but it is prior work.**
+   - **Text at fault:** "Concurrent; online 2024-10; cited by the target as ref. 20. [concurrent]".
+   - **Evidence:** Crossref gives an online date of 2024-10-01. That is more than six months before 2025-04-11, since the window opens on 2024-10-11. The study uses a self-adhesive facial patch with four ionic-gel electrodes and reports 91.5% keyword accuracy under five-fold cross-validation.
+   - **Fix:** relabel it as prior and count it as attached electrodes tested on trials from the training recordings.
+
+8. **Minor: the M05 state of the art compares results across different protocols and metrics.**
+   - **Text at fault:** "the paper's 96% on ten words stays above the fully dry neckband of 2026, 77.5% silent balanced accuracy …", and the table cell "77.5%, eight commands, worn neckband".
+   - **Evidence:**
+     - SilentWear reports balanced accuracy with a rest class and per-subject models, using cross-validation over sessions recorded on three different days.
+     - The target reports plain accuracy on one random split of pooled samples.
+     - State-of-the-art cells require the same task and condition.
+   - **Fix:** name the protocol difference ("on a harder multi-day protocol"), or set the cell to "–" and keep the comparison in the prose only.
+
+9. **Minor: the objection to "nearly 40%" has little weight.**
+   - **Text at fault:** "The single-channel decline of 'nearly 40%' does not say whether it is points or relative (§ III.D.1)."
+   - **Evidence:** in Fig. 6, single-channel SE-ResNet is about 57% against 96%. That is about 39 points and about 41% relative, so both readings come to roughly 40.
+   - **Fix:** drop the bullet, or replace it with the real gap: the "best-performing single channel" is chosen without any stated selection data.
+
+10. **Minor: the question about the checkpoint should cite where the validation set appears.**
+    - **Text at fault:** "What validation data selected the checkpoint in Algorithm 1 …".
+    - **Evidence:**
+      - Algorithm 1 (v1 p. 5) says "Evaluate accuracy on validation set".
+      - The journal version adds validation loss curves (journal Fig. 6).
+      - Sec. III.A defines only an 80/20 train/test split.
+    - **Fix:** ask "Algorithm 1 and the loss curves use a validation set that Sec. III.A does not define; was it carved from the 80% or taken from the 20% test split?"
+
+## Count
+
+10 findings: 4 major and 6 minor. The majors are:
+1. A version mismatch with author caveats left uncredited.
+2. "One run" contradicted by the error bars in Fig. 6.
+3. QuietSync, a concurrent dry-electrode headphone system, missing.
+4. "Every electrode dry" resting on a reference material the paper does not state.
