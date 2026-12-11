@@ -1,0 +1,12 @@
+{
+ "short": "Below the best at release: 21.49% CMLR CER against 9.1% from 2022, and 1.09% GRID WER against 0.79%. The front-end attention reworks known blocks, and the reference list does not match the text.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "Sentence-level lip reading, visual only: CMLR character error rate and GRID word error rate with test speakers seen in training",
+  "paper": "21.49% CMLR CER, 1.09% GRID WER (Table 2)",
+  "prior_best": "9.1% CMLR CER with CMLR as the only audio-visual training data, mean of ten runs, with a text-trained Mandarin LM; 8.0% best with 1,520 h extra pre-training [@ma2022visual]; 0.79% GRID seen-speaker error [@li2025siflip]",
+  "today": "7.89% CMLR CER with pinyin-guided LLM refinement, four weeks before the target ([concurrent]) [@sun2025vallrpin]",
+  "basis": "Both earlier results use only the benchmark's audio-visual training data with test speakers seen in training. Ma et al. add a Mandarin language model trained on CMLR and news2016zh text, and SIFLip uses audio-derived word boundaries in training; the target uses neither, yet it also trails CMLR-only results without them, such as JEP-KD's base model at 19.92% and SIFLip at 20.55%."
+ },
+ "position": "MA-LipNet [@rossi2026malipnet] was below the best earlier results when it appeared: 21.49% CMLR character error rate against 9.1% for Ma et al. with CMLR as the only audio-visual training data [@ma2022visual], and 1.09% GRID word error rate against 0.79% on seen speakers [@li2025siflip]; 7.89% with pinyin-guided LLM refinement had appeared four weeks earlier [@sun2025vallrpin] and is still the best CMLR figure today. The \"new state-of-the-art results on both datasets\" claim (Sec. 4.3) holds only against the ten systems Table 2 lists, whose best entry is LipFormer at 27.79% and 1.45% [@xue2023lipformer]. The changed component, attention inside the visual front-end (M06), is standard: front-end channel attention of the same pooled shared-MLP form was already used on CMLR and GRID by LipFormer [@xue2023lipformer], and a spatio-temporal attention mask on LipNet's front-end by 3D-FPA [@xiao2018fpa]; 36 of 38 earlier GRID or CMLR decoders use no front-end attention (Appendix). The ablation gain, 31.51% to 24.90% on CMLR (Table 3), is never compared with them. No baseline value can be traced through the paper's own citations, because the numbered references do not correspond to the in-text citations (References), and the test split is not stated (Sec. 4.1)."
+}
