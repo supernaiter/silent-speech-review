@@ -1,15 +1,158 @@
 {
- "M01": {"choice": ["Voiced LRS3 and VoxCeleb2 speech"], "field": "Voiced speech", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "LRS3 and VoxCeleb2 English data.", "sota": "–"},
- "M02": {"choice": ["Transcripts (Whisper-large-v2 for VoxCeleb2); clean-audio speech-model targets in visual pre-training"], "field": "Text labels", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "Distillation target follows the same group's DistillAV [@zhang2025distillav].", "sota": "–"},
- "M03": {"choice": ["One LoRA-tuned LLM over a frozen speech model for ASR, VSR and AVSR"], "field": "Separate models per input; 5 earlier one-model designs, none with an LLM", "n": 560, "matched": 5, "matched_tier": "pattern match (unique studies)", "verdict": "ahead", "note": "21.4/0.87/0.80% against USR Large 22.3/1.2/1.1% at the same hours; extra WavLM-large and Qwen 2.5-7B.", "sota": "[@zhang2025uasrllm] 21.4/0.87/0.80%; [@haliassos2026usr2] 21.5/1.3/1.0% [concurrent]"},
- "M04": {"choice": ["Voiced; MUSAN noise at test"], "field": "Voiced speech", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "–", "sota": "–"},
- "M05": {"choice": ["Full-face video plus audio; DistillAV visual encoder, WavLM-large"], "field": "Camera plus microphone", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "No lip crop.", "sota": "–"},
- "M06": {"choice": ["Gated cross-attention to lip features before every frozen speech-model block; no token reduction"], "field": "Separate encoders concatenated or fused before the LLM", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "Whisper-Flamingo gating moved into the encoder; position not ablated.", "sota": "[@cheng2026doublehelix] 0.68% AVSR, 1,759 h [later]"},
- "M07": {"choice": ["LLM decoder; no external LM"], "field": "No external LM", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "–", "sota": "–"},
- "M08": {"choice": ["Text"], "field": "Text", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "–", "sota": "–"},
- "M09": {"choice": ["None"], "field": "Mostly absent", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "not_applicable", "note": "Offline.", "sota": "–"},
- "M10": {"choice": ["None"], "field": "Mostly absent", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "not_applicable", "note": "Offline.", "sota": "–"},
- "M11": {"choice": ["LRS3 test set; own noisy test sets"], "field": "Public test split", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "Noise type and SNR of the noisy columns not stated.", "sota": "–"},
- "M12": {"choice": ["No repeated runs"], "field": "No spread reported", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "AVSR margins of 0.03 to 0.10 points over MMS-LLaMA.", "sota": "–"},
- "M13": {"choice": ["Trainable parameter counts; no time or memory"], "field": "Parameter counts", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "Efficiency left to future work by the authors.", "sota": "–"}
+ "M01": {
+  "choice": [
+   "Voiced LRS3 and VoxCeleb2 speech"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "LRS3 and VoxCeleb2 English data.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Transcripts (Whisper-large-v2 for VoxCeleb2); clean-audio speech-model targets in visual pre-training"
+  ],
+  "field": "Text labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Distillation target follows the same group's DistillAV [@zhang2025distillav].",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "One LoRA-tuned LLM over a frozen speech model for ASR, VSR and AVSR"
+  ],
+  "field": "Separate models per input; 5 earlier one-model designs, none with an LLM",
+  "n": 560,
+  "matched": 5,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "21.4/0.87/0.80% against USR Large 22.3/1.2/1.1% at equal audio-visual hours, with WavLM-large and Qwen 2.5-7B added; LLM decoder after Llama-AVSR.",
+  "sota": "[@zhang2025uasrllm] 21.4/0.87/0.80%; [@haliassos2026usr2] 21.5/1.3/1.0% [concurrent]"
+ },
+ "M04": {
+  "choice": [
+   "Voiced; MUSAN noise at test"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Full-face video plus audio; DistillAV visual encoder, WavLM-large"
+  ],
+  "field": "Camera plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No lip crop.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Gated cross-attention to face-video features before every frozen speech-model block; no token reduction"
+  ],
+  "field": "Separate encoders concatenated or fused before the LLM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Whisper-Flamingo gating moved into the encoder; position not ablated.",
+  "sota": "[@cheng2026doublehelix] 0.68% AVSR, 1,759 h [later]"
+ },
+ "M07": {
+  "choice": [
+   "LLM decoder; no external LM"
+  ],
+  "field": "No external LM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 test set; own noisy test sets"
+  ],
+  "field": "Public test split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Noise type and SNR of the noisy columns not stated.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "No repeated runs"
+  ],
+  "field": "No spread reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "AVSR margins of 0.03 to 0.10 points over MMS-LLaMA.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "Trainable parameter counts; no time or memory"
+  ],
+  "field": "Parameter counts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Efficiency left to future work by the authors.",
+  "sota": "–"
+ }
 }
