@@ -205,6 +205,41 @@ Topics searched for this component across the whole field, and the confirmed pap
 | SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition | 2022 | Ledger M06 |
 | Reliability-Based Large-Vocabulary Audio-Visual Speech Recognition | 2022 | §3 |
 
+## audio-visual-speech-activity-fusion
+
+- Table: [`audio-visual-speech-activity-fusion.csv`](audio-visual-speech-activity-fusion.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Audio-visual speech-activity detectors: systems that output speech/non-speech or active-speaker decisions from a microphone signal and face or lip video together. Visual-only, audio-only and non-camera detectors, recognisers, enhancement and separation systems, datasets, toolkits, challenge descriptions, perception studies and surveys removed; versions merged by title; target excluded; audio-visual detectors the target cites added (three are outside the collection and counted separately). Dated against 2021-08 (Interspeech 2021): prior before 2021-02, [concurrent] 2021-02 to 2022-02, [later] after. Each study labelled by fusion design: decision-level combination, feature or hidden-state concatenation, kernel product, learned weights, attention, bilinear pooling. A design named only in related work does not count.
+- Used in: [Audio-Visual Information Fusion Using Cross-modal Teacher-Student Learning for Voice Activity Detection in Realistic Environments](../../reviews/audio-visual-information-fusion-using-cross-modal-teacher-student-learning-for-voice-activity-detect/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| arxiv-1604.02946 |  |  |
+| Robust Active Speaker Detection in Noisy Environments |  |  |
+| On the improvement of multimodal voice activity detection | 2013 |  |
+| Attention-based cross-modal fusion for audio-visual voice activity detection in musical video streams | 2021 |  |
+| Real-time audio-visual voice activity detection for speech recognition in noisy environments | 2010 |  |
+| Target Active Speaker Detection with Audio-visual Cues | 2023 |  |
+| Noise-Tolerant Self-Supervised Learning for Audio-Visual Voice Activity Detection | 2021 |  |
+| isca-kim21b_interspeech |  |  |
+| Preventing an External Acoustic Noise from being Misrecognized as a Speech Recognition Object by Confirming the Lip Movement Image Signal | 2007 |  |
+| Fast lip tracking for speech/nonspeech detection | 2007 |  |
+| Fast lip tracking for speech/nonspeech detection | 2007 |  |
+| Voice activity detection based on fusion of audio and visual information | 2009 |  |
+| Decision fusion by boosting method for multi-modal voice activity detection | 2010 |  |
+| isca-tamura10c |  |  |
+| A Robust Audio-visual Speech Recognition Using Audio-visual Voice Activity Detection | 2010 |  |
+| Improving Boundary Estimation in Audiovisual Speech Activity Detection Using Bayesian Information and Dynamic Programming | 2016 |  |
+| Improving Boundary Estimation in Audiovisual Speech Activity Detection Using Bayesian Information Criterion |  |  |
+| Bimodal Recurrent Neural Network for Audiovisual Voice Activity Detection | 2017 |  |
+| Bimodal Recurrent Neural Network for Audiovisual Voice Activity Detection | 2017 |  |
+| isca-tao17_interspeech |  |  |
+| Audiovisual Speech Activity Detection with Advanced Long Short-Term Memory | 2018 |  |
+| Audiovisual Speech Activity Detection with Advanced Long Short-Term Memory | 2018 |  |
+| Audiovisual Speech Activity Detection with Advanced Long Short-Term Memory |  |  |
+| Two-Layered Audio-Visual Integration in Voice Activity Detection and Automatic Speech Recognition | 2010 |  |
+| isca-yoshida10_avsp |  |  |
+| isca-hou21_interspeech |  |  |
+
 ## audio-visual-speech-restoration
 
 - Table: [`audio-visual-speech-restoration.csv`](audio-visual-speech-restoration.csv) (7345 slot-filled, 92 pattern match, usual design in 54, 2 read in full)

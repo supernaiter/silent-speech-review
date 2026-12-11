@@ -1,0 +1,42 @@
+{
+ "target": "isca-zhou21_interspeech",
+ "first_public": "2021-08",
+ "window": "prior before 2021-02; [concurrent] 2021-02 to 2022-02; [later] after 2022-02",
+ "setting": "audio-visual speech-activity detection: systems that output speech/non-speech decisions from a microphone signal and face or lip video together; one population for both topics",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "voiced speech recorded in TV programmes, on mobile phones and in cars",
+  "M03": "supervised frame-level training on 520 h in-house audio-visual data; audio stream copied from the teacher",
+  "M04": "voiced speech in realistic noise",
+  "M05": "one microphone plus 64x64 grayscale lip crop; MobileNetV2 and GRU video stream, LSTM audio stream (Hughes and Mierle lineage)",
+  "M07": "none for detection; 3-gram LM in the downstream recogniser",
+  "M08": "frame-level speech/non-speech posteriors, used to segment an audio-visual Mandarin recogniser",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "in-house 6 h car test set; reference labels not described",
+  "M12": "one value per system and metric; no significance test",
+  "M13": "no compute or latency figure"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "audio-visual-speech-activity-fusion",
+   "inclusion_rule": "Audio-visual speech-activity detectors (speech/non-speech or active-speaker decisions from audio and face or lip video together); visual-only, audio-only and non-camera detectors, recognisers, enhancement and separation systems, datasets, toolkits, perception studies and surveys removed; versions merged by title; target excluded; audio-visual detectors cited by the target added. Each study is labelled by its fusion design: decision-level combination (logical rules, boosting, Bayesian networks, combined unimodal detectors), feature or hidden-state concatenation, kernel product, learned weights, attention, or bilinear pooling. Boundary: a design named only in related work does not count.",
+   "pattern": "ledger text names speech-activity, voice-activity, VAD, speech/non-speech, active-speaker or end-point detection and the optical_camera modality",
+   "design_field": "main-text wording: concatenation, decision fusion, product of kernels, stream weights, cross-modal attention, bilinear pooling",
+   "metric": "frame accuracy, F-score or AUC (%), higher is better; only matched corpora compared"
+  },
+  {
+   "slot": "M02",
+   "topic": "audio-teacher-distillation-for-speech-activity-detection",
+   "inclusion_rule": "The same audio-visual speech-activity detector population as the M06 topic, labelled for training-only supervision from a separately trained audio-only teacher (teacher-student training, knowledge distillation, KL divergence to teacher posteriors). Boundary: a student initialised from a pre-trained audio network without a teacher loss does not count; distillation in lip reading or recognition is outside the population and is checked separately as the nearest design.",
+   "pattern": "same population pattern as the M06 topic",
+   "design_field": "main-text wording: teacher-student, student-teacher, knowledge distillation, KL divergence to a teacher",
+   "metric": "frame accuracy and AUC (%), higher is better"
+  }
+ ]
+}

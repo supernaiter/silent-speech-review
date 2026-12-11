@@ -173,6 +173,41 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include the video-to-speech population of components/M06/video-to-speech-one-to-many-decoder (speech synthesized from lip or face video, audio muted at test) and count, from full text with the reference list removed, studies that pretrain the speech generator on audio without video before training with paired video, and studies that denoise or enhance the training target audio. Boundary: a study counts under every design its text names (upper bound, mentions and vocoder-only pretraining included); audio-visual enhancement with noisy audio at test is counted only if it is in that population; versions counted once.
 - Used in: [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../../reviews/lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/)
 
+## audio-teacher-distillation-for-speech-activity-detection
+
+- Table: [`audio-teacher-distillation-for-speech-activity-detection.csv`](audio-teacher-distillation-for-speech-activity-detection.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: The same audio-visual speech-activity detector population as M06/audio-visual-speech-activity-fusion (13 prior, 2 [concurrent], 2 [later]; dated against 2021-08), labelled for training-only supervision from a separately trained audio-only teacher (teacher-student training, knowledge distillation, KL divergence to teacher posteriors). A student only initialised from a pre-trained audio network, without a teacher loss, does not count; distillation in lip reading or recognition is outside the population and checked as the nearest design.
+- Used in: [Audio-Visual Information Fusion Using Cross-modal Teacher-Student Learning for Voice Activity Detection in Realistic Environments](../../reviews/audio-visual-information-fusion-using-cross-modal-teacher-student-learning-for-voice-activity-detect/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| arxiv-1604.02946 |  |  |
+| Robust Active Speaker Detection in Noisy Environments |  |  |
+| On the improvement of multimodal voice activity detection | 2013 |  |
+| Attention-based cross-modal fusion for audio-visual voice activity detection in musical video streams | 2021 |  |
+| Real-time audio-visual voice activity detection for speech recognition in noisy environments | 2010 |  |
+| Target Active Speaker Detection with Audio-visual Cues | 2023 |  |
+| Noise-Tolerant Self-Supervised Learning for Audio-Visual Voice Activity Detection | 2021 |  |
+| isca-kim21b_interspeech |  |  |
+| Preventing an External Acoustic Noise from being Misrecognized as a Speech Recognition Object by Confirming the Lip Movement Image Signal | 2007 |  |
+| Fast lip tracking for speech/nonspeech detection | 2007 |  |
+| Fast lip tracking for speech/nonspeech detection | 2007 |  |
+| Voice activity detection based on fusion of audio and visual information | 2009 |  |
+| Decision fusion by boosting method for multi-modal voice activity detection | 2010 |  |
+| isca-tamura10c |  |  |
+| A Robust Audio-visual Speech Recognition Using Audio-visual Voice Activity Detection | 2010 |  |
+| Improving Boundary Estimation in Audiovisual Speech Activity Detection Using Bayesian Information and Dynamic Programming | 2016 |  |
+| Improving Boundary Estimation in Audiovisual Speech Activity Detection Using Bayesian Information Criterion |  |  |
+| Bimodal Recurrent Neural Network for Audiovisual Voice Activity Detection | 2017 |  |
+| Bimodal Recurrent Neural Network for Audiovisual Voice Activity Detection | 2017 |  |
+| isca-tao17_interspeech |  |  |
+| Audiovisual Speech Activity Detection with Advanced Long Short-Term Memory | 2018 |  |
+| Audiovisual Speech Activity Detection with Advanced Long Short-Term Memory | 2018 |  |
+| Audiovisual Speech Activity Detection with Advanced Long Short-Term Memory |  |  |
+| Two-Layered Audio-Visual Integration in Voice Activity Detection and Automatic Speech Recognition | 2010 |  |
+| isca-yoshida10_avsp |  |  |
+| isca-hou21_interspeech |  |  |
+
 ## audio-visual-synchronization-loss-video-to-speech
 
 - Table: [`audio-visual-synchronization-loss-video-to-speech.csv`](audio-visual-synchronization-loss-video-to-speech.csv) (0 confirmed, 0 candidates read, 0 unread)
