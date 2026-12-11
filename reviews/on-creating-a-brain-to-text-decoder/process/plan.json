@@ -1,0 +1,78 @@
+{
+ "slug": "on-creating-a-brain-to-text-decoder",
+ "target": "arxiv-2501.06326",
+ "first_public": "2025-01",
+ "window": "prior before 2024-07; concurrent 2024-07 to 2025-07; later after 2025-07",
+ "slots": {
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "pretrained-language-model-brain-text-decoder",
+     "inclusion_rule": "Scalp-EEG (incl. M/EEG) decoders whose output is multi-word text, first public before 2024-07, labelled by input representation (word-level fixation features vs continuous or sentence-level EEG; raw ZuCo EEG with a self-supervised encoder) and decoder class (CTC from scratch, pretrained BART class, attention from scratch). Boundary: isolated-unit classifiers, selection spellers, acoustic output, MEG-only, ECoG/intracortical and fMRI decoders, reviews and datasets excluded; target-cited EEG text decoders included.",
+     "pattern": "EEG + (open vocabulary|EEG-to-text|brain-to-text|sentence decoding|text generation|BLEU|ROUGE|BART|T5|GPT-2|LLaMA|language model|CTC|continuous speech recognition|ZuCo)",
+     "design_field": "input representation; decoder class",
+     "metric": "BLEU-1 without teacher forcing on a sentence-disjoint ZuCo split; WER on T12"
+    }
+   ],
+   "note": "Includes the encoder choices of M03 (wav2vec 2.0, data2vec, BENDR, EEG-Conformer), which serve the CTC decoder."
+  },
+  "M03": {
+   "class": "changed",
+   "note": "Self-supervised or pre-trained EEG encoders; discussed within M06; no audit of its own."
+  },
+  "M12": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "brain-text-generation-test-controls",
+     "inclusion_rule": "(a) the 13 prior EEG text decoders of the M06 topic, labelled by input control (shuffled or random input); (b) text decoders on the T12 intracortical attempted-speech recordings first public before 2024-07, labelled by whether they report word error rate on held-out sentences.",
+     "pattern": "random input|shuffled input|Gaussian noise|chance level|word error rate|held-out sentences",
+     "design_field": "metric and reference",
+     "metric": "WER on T12 held-out sentences; EEG minus random-input score"
+    }
+   ],
+   "note": "Raised because the missing measures and the discarded teacher-forced results undo both conclusions of Sec. 6."
+  },
+  "M07": {
+   "class": "changed",
+   "note": "LLM substitution (BART to GPT-Neo, BlenderBot, BigBird Pegasus, ProphetNet, RoBERTa, T5); results discarded by the authors; verdict not reported."
+  },
+  "M01": {
+   "class": "inherited",
+   "lineage": "ZuCo reading; Willett 2023 attempted speech"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "stimulus sentences"
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "as M01"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "ZuCo EEG; T12 Utah arrays"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "character CTC (Krishna et al.)"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "offline"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "offline"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "stimulus text"
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "offline"
+  }
+ }
+}
