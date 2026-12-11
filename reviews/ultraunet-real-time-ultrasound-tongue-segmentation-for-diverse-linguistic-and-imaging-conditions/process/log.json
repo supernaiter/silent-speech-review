@@ -1,6 +1,6 @@
 {
  "slug": "ultraunet-real-time-ultrasound-tongue-segmentation-for-diverse-linguistic-and-imaging-conditions",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,30 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-11T07:18:52+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-11T07:25:14+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-11T07:28:31+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 74 found, 0 missing, 10 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-ultrasound-tongue-contour-extraction": "ok",
+  "topic counts M11-ultrasound-tongue-tracker-reference-agreement": "ok",
+  "topic counts M12-ultrasound-tongue-tracker-cross-corpus-test": "ok",
+  "topic counts M13-ultrasound-tongue-tracker-runtime": "ok"
+ },
  "inputs": {
   "notes_sha256": "15c77ae4a471f2304da4d21e869190db062891bbb046a1a7e668311a52e99af5",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +61,6 @@
  },
  "body_chars": {
   "draft": 14482,
-  "final": null
+  "final": 14934
  }
 }
