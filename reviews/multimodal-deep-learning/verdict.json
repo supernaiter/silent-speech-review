@@ -1,0 +1,12 @@
+{
+ "short": "Best visual-only AVLetters result when published (64.4% vs 58.85%), now well behind (81.85%); the lead comes from audio used only in training, with extra unlabeled data.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "AVLetters 26-letter classification, visual input at test, first two repetitions per speaker train and third test, accuracy",
+  "paper": "64.4% ± 2.4% (video deep autoencoder trained with audio reconstruction) [@ngiam2011multimodal]",
+  "prior_best": "58.85% local binary patterns with SVM [@zhao2009lipreading], as listed by the target, [@mesbah2019hahn] and [@petridis2019endtoend] (58.9)",
+  "today": "81.85% CorrRNN, features learned from audio and video, video at training and test, same split [@yang2017corrrnn] [later]; on CUAVE (target split) 90.88% audio-visual at 0 dB [@yang2017corrrnn] and 96.9% clean [@cangea2017xflow]",
+  "basis": "Same corpus, test split, input condition at test and metric, but the target adds unlabeled audio-visual data from other corpora (AVLetters2, a Stanford set, TIMIT) in feature learning while the prior uses AVLetters only; the 5.55-point lead exceeds the 2.4-point (2 s.d.) initialization spread. On CUAVE earlier values use other splits and noise types, so there is no shared measure at publication."
+ },
+ "position": "On visual-only AVLetters letter classification (third repetition tested), the video deep autoencoder trained with audio as a reconstruction target reached 64.4% ± 2.4% [@ngiam2011multimodal] with extra unlabeled audio-visual data from other corpora in feature learning, 5.55 points above the best earlier result, 58.85% with local binary patterns [@zhao2009lipreading; @petridis2019endtoend], and today trails CorrRNN's 81.85% under the same split and condition [@yang2017corrrnn] [later]<!--calc-->. The lead comes from using audio only during feature learning (ahead): the authors' ablation, trained on the same extra data, falls below the earlier best without it, and none of the 12 earlier recognizers in the Appendix trains visual features this way. Unsupervised deep features by themselves are standard, since the video RBM (54.2%) stays below local binary patterns. Fusion helps only in 0 dB white noise, and the shared representation loses to the authors' own CCA baseline in both directions. On CUAVE there is no shared measure with earlier work (Table 1b); its odd/even speaker split was reused by later deep-learning work [@yang2017corrrnn; @cangea2017xflow]."
+}

@@ -115,6 +115,46 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies whose ledger text names lip reading, visual speech recognition (VSR), AVSR or audio-visual speech recognition, classified from the full text (reference list removed) by the training-label source for unlabelled video: transcripts produced by an audio ASR model or other automatic labeller (pseudo-labels), self-supervised pretraining, or cross-modal teacher distillation. Boundary: a study counts under every design its text names, mentions in related work included (upper bound); papers that only cite or reuse Auto-AVSR as a checkpoint or scorer stay in the population; video-to-speech synthesis is in the population only when its ledger names VSR or AVSR; versions counted once.
 - Used in: [ASR is all you need: cross-modal distillation for lip reading](../../reviews/asr-is-all-you-need-cross-modal-distillation-for-lip-reading/), [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../../reviews/auto-avsr-audio-visual-speech-recognition-with-automatic-labels/), [Large-Scale Visual Speech Recognition](../../reviews/large-scale-visual-speech-recognition/), [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../../reviews/recurrent-neural-network-transducer-for-audio-visual-speech-recognition/), [Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs](../../reviews/unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs/)
 
+## audio-as-training-only-cue-for-visual-speech
+
+- Table: [`audio-as-training-only-cue-for-visual-speech.csv`](audio-as-training-only-cue-for-visual-speech.csv) (31 slot-filled, 91 pattern match, usual design in 12, 5 read in full)
+- Inclusion rule: Speech recognizers (visual-only or audio-visual) that report recognition results on AVLetters, AVLetters2 or CUAVE, merged by real title, plus every speech decoder the target cites that has a record in the collection; candidates are the records whose title or component text names AVLetters or CUAVE and every record whose main text names them. Boundary: speaker identification, voice activity detection, mouth tracking, annotation tools, surveys, theses and works that name the corpora only in related work or references are excluded. Prior = first public before 2010-12, [concurrent] 2010-12 to 2011-12, [later] after (target first public 2011-06, ICML 2011).
+- Used in: [Multimodal Deep Learning](../../reviews/multimodal-deep-learning/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| See me, hear me: integrating automatic speech recognition and lip-reading |  |  |
+| Lipreading Using Shape, Shading and Scale |  |  |
+| An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition |  |  |
+| Problems associated with current area-based visual speech feature extraction techniques |  |  |
+| Improved speech reading through a free-parts representation |  |  |
+| An Extension 2DPCA based Visual Feature Extraction Method for Audio-Visual Speech Recognition |  |  |
+| Continuous Pose-Invariant Lipreading |  |  |
+| The challenge of multispeaker lip-reading |  |  |
+| Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition |  |  |
+| Information Theoretic Feature Extraction for Audio-Visual Speech Recognition |  |  |
+| Comparison of human and machine-based lip-reading |  |  |
+| Space-time audio-visual speech recognition with multiple multi-class probabilistic Support Vector Machines |  |  |
+| Efficient Face Model for Lip Reading |  |  |
+| Visual Speech Recognition using Histogram of Oriented Displacements |  |  |
+| Speaker-independent machine lip-reading with speaker-dependent viseme classifiers |  |  |
+| Deep Complementary Bottleneck Features for Visual Speech Recognition |  |  |
+| Manifold-Kernels Comparison in MKPLS for Visual Speech Recognition |  |  |
+| Auxiliary Multimodal LSTM for Audio-visual Speech Recognition and Lipreading |  |  |
+| Deep Multimodal Representation Learning from Temporal Data |  |  |
+| XFlow: Cross-modal Deep Neural Networks for Audiovisual Classification |  |  |
+| Which phoneme-to-viseme maps best improve visual-only computer lip-reading? |  |  |
+| Phoneme-to-viseme mappings: the good, the bad, and the ugly |  |  |
+| Comparing heterogeneous visual gestures for measuring the diversity of visual speech signals |  |  |
+| Dense Multimodal Fusion for Hierarchically Joint Representation |  |  |
+| Lip-Reading via Deep Neural Networks Using Hybrid Visual Features |  |  |
+| Lip Reading Using Convolutional Neural Networks with and without Data Augmentation |  |  |
+| Lip Reading with Hahn Convolutional Neural Networks |  |  |
+| End-to-End Visual Speech Recognition for Small-Scale Datasets |  |  |
+| Dynamical predictive coding with reservoir computing performs noise-robust multi-sensory speech recognition |  |  |
+| Automatic lipreading using convolutional neural networks and orthogonal moments |  |  |
+| Neural Network Based on Convolutional, Recurrent Layers and an Attention Mechanism for Visual Speech Recognition |  |  |
+
 ## audio-derived-speech-activity-labels
 
 - Table: [`audio-derived-speech-activity-labels.csv`](audio-derived-speech-activity-labels.csv) (31 slot-filled, 119 pattern match, usual design in 22, 2 read in full)

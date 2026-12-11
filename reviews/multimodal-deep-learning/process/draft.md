@@ -1,0 +1,91 @@
+# Multimodal Deep Learning
+
+Jiquan Ngiam, Aditya Khosla, Mingyu Kim, Juhan Nam, Honglak Lee, Andrew Y. Ng · Proceedings of the 28th International Conference on Machine Learning (ICML), Bellevue, 2011, pp. 689–696 · [paper](https://icml.cc/2011/papers/399_icmlpaper.pdf)
+
+## Verdict
+
+On visual-only AVLetters letter classification (third repetition tested), the video deep autoencoder trained with audio as a reconstruction target reached 64.4% ± 2.4% [[1]](#ref-1), 5.55 points above the best earlier result, 58.85% with local binary patterns [[2]](#ref-2), and today trails CorrRNN's 81.85% under the same split and condition [[3]](#ref-3) [later]<!--calc-->. The lead comes from using audio only during feature learning (ahead): the authors' ablation shows the network falls below the earlier best without it, and none of the 12 earlier AVLetters or CUAVE recognizers in the Appendix trains visual features this way. Unsupervised deep features by themselves are standard, since the video RBM (54.2%) stays below local binary patterns. Fusion helps only in 0 dB white noise, and the shared representation loses to the authors' own CCA baseline in both directions. On CUAVE there is no shared measure with earlier work (Table 1b); its odd/even speaker split became the later protocol [[4]](#ref-4).
+
+## Against the field, component by component
+
+### M02 Training-only supervision: audio as a reconstruction target for video features
+
+**Usual approach:** none of the 12 earlier AVLetters, AVLetters2 or CUAVE recognizers (Appendix) uses audio to shape visual features; 7 use audio only as a second stream at test time [[5]](#ref-5), [[6]](#ref-6). The nearest earlier training-only use of parallel audio supplied phone alignments (labels) to EMG recognizers [[7]](#ref-7); here audio is an unlabeled reconstruction target.
+
+**State of the art:** CorrRNN (2017) reaches 81.85% on AVLetters and 96.22% on CUAVE with features learned from audio and video and video at training and test, against 64.4% and 68.7% here [[3]](#ref-3) [later].
+
+The 5.55-point margin is more than twice the 2.4-point (2 s.d.) initialization spread, and a later CNN on the same split lists 58.85% for local binary patterns and reaches 59.23% itself [[8]](#ref-8)<!--calc-->. Removing audio reconstruction lowers the result by 14.3% on AVLetters and 7.7% on CUAVE (Sec. 4.7); read as points or as relative loss, 64.4% minus 14.3% lies below 58.85%<!--calc-->. Labels match on both sides, but feature learning adds unlabeled AVLetters2, a 23-speaker Stanford set and TIMIT (Sec. 4.2). Verdict: ahead, by design (Appendix) and by result on a matched split.
+
+### M06 Representation: unsupervised deep features with a linear SVM
+
+**Usual approach:** 11 of 12 earlier recognizers on these corpora use hand-engineered visual features (eigenlips, DCT, active appearance models, sieves) with HMM or SVM classifiers [[5]](#ref-5), [[6]](#ref-6); the other is a supervised network on normalized pixels [[9]](#ref-9).
+
+**State of the art:** learned deep features are used by 12 of 19 later included works (Appendix); on the target's AVLetters split the best visual-at-test value is CorrRNN's 81.85% (2017) [[3]](#ref-3) [later].
+
+The video RBM reaches 54.2% ± 3.3% on AVLetters and 65.4% on CUAVE (Table 1), and the shallow audio-cued variant loses 5.0% on AVLetters against the deep one (Sec. 4.7). The CUAVE visual-only 68.7% sits inside the 64% to 83% range of earlier values, which use other splits: six test speakers over several splits [[5]](#ref-5) or leave-one-speaker-out over 36 runs [[6]](#ref-6). Verdict: standard.
+
+### M04 Use-time action: fusion under noise and a shared representation
+
+**Usual approach:** earlier CUAVE audio-visual systems fuse streams in HMMs and test in babble or additive noise on their own splits [[6]](#ref-6), [[5]](#ref-5); none matches the 0 dB white-noise condition here.
+
+**State of the art:** on the target's CUAVE split CorrRNN (2017) reaches 90.88% at 0 dB and 96.11% clean [[3]](#ref-3), and XFlow (2017) 96.9% clean [[4]](#ref-4) [later], against 82.2% and 94.4% here.
+
+Bimodal plus audio-RBM features give 82.2% against 75.8% for audio alone at 0 dB, but 94.4% against 95.8% with clean audio (Table 2). The shared representation scores 30.7% (audio train, video test) and 24.3% (video train, audio test) against 57.3% and 91.7% for CCA on RBM features (Table 4), as the authors state (Sec. 4.6). Verdict: standard.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Read letters and digits (benchmark corpora) | Benchmark corpora as released | – | standard |
+| M02 Training-only supervision | Audio as unlabeled reconstruction target for video features | No audio in visual feature training, of 12 earlier (12) | 81.85% AVLetters, video at test [[3]](#ref-3) | ahead |
+| M03 Training and adaptation | Sparse RBM pretraining, autoencoder fine-tuning, linear SVM | Supervised HMM or SVM training | – | standard |
+| M04 Use-time action | Zero input for absent modality; feature fusion | Test-time stream fusion in HMMs | 90.88% CUAVE at 0 dB [[3]](#ref-3) | standard |
+| M05 Sensors | Detector-cropped mouth region; spectrogram | Tracked mouth region | – | standard |
+| M06 Processing and decoding | Stacked sparse RBM and deep autoencoder features | Hand-engineered visual features, of 12 earlier (11) | 81.85% AVLetters, video at test [[3]](#ref-3) | standard |
+| M07 Lexicon and LM | None (isolated classes) | None | – | not applicable |
+| M08 Output | Letter, digit or syllable class | Letter or word class | – | standard |
+| M09 Confirmation | None | None | – | not applicable |
+| M10 Correction | None | None | – | not applicable |
+| M11 Reference construction | Own odd/even CUAVE speaker split | Per-paper CUAVE splits | – | standard |
+| M12 Evaluation | Accuracy, ± 2 s.d., run count not given | One accuracy per system | – | standard |
+| M13 Device and cost | Not reported | Not reported | – | standard |
+
+## Where the claims outrun the evidence
+
+- The best-result claim (Abstract) rests on an AVLetters split given only by reference to earlier "third test" settings, with no speaker list, and its significance is asserted without a test (Sec. 4.2, Sec. 4.3).
+- The ± intervals (Table 1, Table 2) give no run count; the CUAVE gain of the video autoencoder over the video RBM (68.7% against 65.4% ± 0.6%) depends on it.
+- Ablation losses are stated as "decreased by 7.7%" without saying points or relative (Sec. 4.7).
+- The McGurk result (Table 3, 58.7% /da/) gives no SVM split or speaker overlap (Sec. 4.5).
+
+## What the field needs next
+
+- M02: an audio-target ablation with the extra unlabeled corpora held fixed, separating the audio cue from added video.
+- M04: shared-representation training that beats CCA on the same CUAVE split, as CorrRNN later reports [[3]](#ref-3).
+- M11: a published speaker list for the AVLetters split.
+
+## Questions for the authors
+
+- Which speakers and repetitions form the AVLetters test set?
+- How many initializations and noise draws underlie each ± interval?
+- On which data were the sparsity target, PCA whitening and CCA fitted?
+- What was the SVM partition in the McGurk experiment?
+
+## Appendix: literature search
+
+**M02, audio-as-training-only-cue-for-visual-speech.** Inclusion rule: speech recognizers reporting results on AVLetters, AVLetters2 or CUAVE, merged by real title, plus every speech decoder the target cites that is in the collection; speaker identification, voice activity detection, tracking, surveys and mention-only works excluded. Candidates: 92 records, 91 studies; 12 prior included (10 with source text), 8 prior excluded, 1 [concurrent] excluded, 19 [later] included, 52 [later] excluded. Slot filled for 31 studies in the collection. Usual design: audio not used to train visual features, 12 of 12 prior (pattern match); audio as a test-time stream 7 of 12. Main-text keyword matches for cross-modal training wording over the 1,108 records first public before 2011 with source text: 0. Read: [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7) (prior); [[8]](#ref-8), [[3]](#ref-3) (state of the art). Known-item recall 1.0 (3 of 3 cited decoders).
+
+**M06, avletters-cuave-learned-visual-features.** Same inclusion rule and population. Slot filled for 7,345 studies in the collection. Usual design: hand-engineered visual features with HMM or SVM classifiers, 11 of 12 prior (pattern match); supervised network on pixels 1 of 12; unsupervised deep feature learning 0 of 12, and 0 main-text keyword matches (Boltzmann, autoencoder, deep belief) over the 1,108 pre-2011 records. Later included works with learned deep features: 12 of 19. Read: [[5]](#ref-5), [[6]](#ref-6), [[9]](#ref-9) (prior); [[8]](#ref-8), [[3]](#ref-3), [[4]](#ref-4) (state of the art). Known-item recall 1.0.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [multimodal-deep-learning.bib](multimodal-deep-learning.bib).
+
+1. <a id="ref-1"></a>Ngiam, J., Khosla, A., Kim, M., Nam, J., Lee, H., Ng, A. Y. “Multimodal Deep Learning.” *Proceedings of the 28th International Conference on Machine Learning (ICML)*, 2011, 689-696. <https://icml.cc/2011/papers/399_icmlpaper.pdf> Target. [wiki: w2076462394-ngiamavsr](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/w2076462394-ngiamavsr/article.md)
+2. <a id="ref-2"></a>Zhao, G., Barnard, M., Pietikäinen, M. “Lipreading With Local Spatiotemporal Descriptors.” *IEEE Transactions on Multimedia*, 2009, 11(7), 1254-1265. doi:[10.1109/TMM.2009.2030637](https://doi.org/10.1109/TMM.2009.2030637). Prior; best earlier AVLetters value, as listed by the target (Table 1a) and by Mesbah et al. (2019).
+3. <a id="ref-3"></a>Yang, X., Ramesh, P., Chitta, R., Madhvanath, S., Bernal, E. A., Luo, J. “Deep Multimodal Representation Learning from Temporal Data.” *IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)*, 2017. arXiv:[1704.03152](https://arxiv.org/abs/1704.03152). Later; best AVLetters and CUAVE values on the target split. [later] [wiki: arxiv-1704.03152](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-1704.03152/article.md)
+4. <a id="ref-4"></a>Cangea, C., Veličković, P., Liò, P. “XFlow: Cross-modal Deep Neural Networks for Audiovisual Classification.” *arXiv preprint*, 2017. arXiv:[1709.00572](https://arxiv.org/abs/1709.00572). Later; audio-visual results on the target split. [later] [wiki: arxiv-1709.00572](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-1709.00572/article.md)
+5. <a id="ref-5"></a>Papandreou, G., Katsamanis, A., Pitsikalis, V., Maragos, P. “Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition.” *IEEE Transactions on Audio, Speech, and Language Processing*, 2009, 17(3), 423-435. doi:[10.1109/TASL.2008.2011515](https://doi.org/10.1109/TASL.2008.2011515). Prior; CUAVE audio-visual recognition on its own split. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn) [wiki: doi-10.1109-tasl.2008.2011515](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-tasl.2008.2011515/article.md)
+6. <a id="ref-6"></a>Gurban, M., Thiran, J. “Information Theoretic Feature Extraction for Audio-Visual Speech Recognition.” *IEEE Transactions on Signal Processing*, 2009, 57(12), 4765-4776. doi:[10.1109/TSP.2009.2026513](https://doi.org/10.1109/TSP.2009.2026513). Prior; CUAVE leave-one-speaker-out with babble noise. [wiki: doi-10.1109-tsp.2009.2026513](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-tsp.2009.2026513/article.md)
+7. <a id="ref-7"></a>Janke, M., Wand, M., Schultz, T. “Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition.” *Proc. Interspeech 2010*, 2010, 2686-2689. doi:[10.21437/Interspeech.2010-712](https://doi.org/10.21437/Interspeech.2010-712). Prior; training-only use of parallel audio for EMG alignments. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/impact-of-lack-of-acoustic-feedback-in-emg-based-silent-speech-recognition) [wiki: isca-janke10-emgfeedback](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-janke10-emgfeedback/article.md)
+8. <a id="ref-8"></a>Mesbah, A., Berrahou, A., Hammouchi, H., Berbia, H., Qjidaa, H., Daoudi, M. “Lip Reading with Hahn Convolutional Neural Networks.” *Image and Vision Computing*, 2019, 88, 76-83. doi:[10.1016/j.imavis.2019.04.010](https://doi.org/10.1016/j.imavis.2019.04.010). Later; AVLetters on the same two-repetition split. [later] [wiki: w3082193865-hahncnn](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/w3082193865-hahncnn/article.md)
+9. <a id="ref-9"></a>Duchnowski, P., Meier, U., Waibel, A. “See me, hear me: integrating automatic speech recognition and lip-reading.” *Proc. ICSLP 1994*, 1994. doi:[10.21437/ICSLP.1994-139](https://doi.org/10.21437/ICSLP.1994-139). Prior; supervised network on lip pixels, cited by the target. [wiki: isca-duchnowski94_icslp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-duchnowski94_icslp/article.md)

@@ -1,0 +1,1390 @@
+{
+ "topic": "audio-as-training-only-cue-for-visual-speech",
+ "slot": "M02",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "avletters|cuave",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Speech recognizers (visual-only or audio-visual) that report recognition results on AVLetters, AVLetters2 or CUAVE, merged by real title, plus every speech decoder the target cites that has a record in the collection; candidates are the records whose title or component text names AVLetters or CUAVE and every record whose main text names them. Boundary: speaker identification, voice activity detection, mouth tracking, annotation tools, surveys, theses and works that name the corpora only in related work or references are excluded. Prior = first public before 2010-12, [concurrent] 2010-12 to 2011-12, [later] after (target first public 2011-06, ICML 2011).",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 31,
+  "slot_filled_unique": 31,
+  "string_match_folders": 46,
+  "string_match_unique": 91,
+  "fulltext_only_folders": 0,
+  "note": "string_match_unique = 91 candidate studies after merging versions by real title (92 records), every one decided; slot_filled_unique = studies in the whole collection with this component recorded"
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=phoneme_label",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1805.02934"
+    ]
+   },
+   {
+    "design": "supervision_kind=other",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-burlick13_interspeech"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "audio_visual_fusion",
+    "n": 41,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.23939-mmc2025.01.090",
+     "pmc-11456454-reservoir",
+     "doi-10.1109-access.2020.3036865",
+     "w3082193865-hahncnn",
+     "arxiv-1805.02934"
+    ]
+   },
+   {
+    "design": "audio_alignment_labels",
+    "n": 9,
+    "tier": "pattern match",
+    "pids": [
+     "isca-bear15b_avsp",
+     "isca-burlick13_interspeech",
+     "isca-kalantari13_avsp",
+     "isca-navarathna10_avsp",
+     "isca-lucey08_poselip"
+    ]
+   },
+   {
+    "design": "audio_reconstruction_target",
+    "n": 3,
+    "tier": "pattern match",
+    "pids": [
+     "w2076462394-ngiamavsr",
+     "arxiv-1704.03152",
+     "arxiv-1810.03414"
+    ]
+   }
+  ],
+  "metric_pattern": "accuracy|recognition rate",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "mean recognition rate",
+   "value": 81.03,
+   "unit": "%",
+   "raw": "81.03%",
+   "pid": "oa-W650851844",
+   "year": 2015,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "SNR-averaged accuracy of augmented two-tier on CUAVE",
+   "value": 75.1,
+   "unit": "percent accuracy",
+   "raw": "Augmented Two-Tier average on CUAVE (56.7 70.6 77.4 83.7 86.9 75.1)",
+   "pid": "isca-burlick13_interspeech",
+   "year": 2013,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "mean accuracy",
+   "value": 49.9,
+   "unit": "percent",
+   "raw": "mean integration-reservoir recognition accuracy with dynamic modulation",
+   "pid": "pmc-11456454-reservoir",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "max per-speaker accuracy",
+   "value": 31.9,
+   "unit": "percent",
+   "raw": "31.9%",
+   "pid": "bguir-2026-makarvsr",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "isca-duchnowski94_icslp",
+   "pids": [
+    "isca-duchnowski94_icslp"
+   ],
+   "key": "t:seemehearmeintegratingautomaticspeechrecognitionandlipreading",
+   "title": "See me, hear me: integrating automatic speech recognition and lip-reading",
+   "first_public": "1994",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "audio-visual spelled-letter recognizer cited by the target (own corpus); normalized pixel or LDA input to a supervised MS-TDNN",
+   "design": "supervised network on pixels; no unsupervised feature learning; audio used as a test-time stream"
+  },
+  {
+   "pid": "isca-matthews98_avsp",
+   "pids": [
+    "isca-matthews98_avsp"
+   ],
+   "key": "p:isca-matthews98_avsp",
+   "title": "Lipreading Using Shape, Shading and Scale",
+   "first_public": "1998",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "AVLetters lipreading with ASM, AAM and multiscale spatial analysis features and HMMs",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "isca-lucey01_eurospeech",
+   "pids": [
+    "isca-lucey01_eurospeech"
+   ],
+   "key": "t:aninvestigationofhmmclassifiercombinationstrategiesforimprovedaudiovisualspeechr",
+   "title": "An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "AVLetters audio-visual HMM combination; eigenlip (PCA) visual features",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "isca-lucey05_avsp",
+   "pids": [
+    "isca-lucey05_avsp"
+   ],
+   "key": "t:problemsassociatedwithcurrentareabasedvisualspeechfeatureextractiontechniques",
+   "title": "Problems associated with current area-based visual speech feature extraction techniques",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "CUAVE isolated-digit visual features (area-based transforms); no source text",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "isca-lucey05b_avsp",
+   "pids": [
+    "isca-lucey05b_avsp"
+   ],
+   "key": "t:improvedspeechreadingthroughafreepartsrepresentation",
+   "title": "Improved speech reading through a free-parts representation",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "CUAVE visual-only digit recognition with a free-parts representation; no source text",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "isca-dean05_avsp",
+   "pids": [
+    "isca-dean05_avsp"
+   ],
+   "key": "t:audiovisualspeakeridentificationusingthecuavedatabase",
+   "title": "Audio-visual speaker identification using the CUAVE database",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "speaker identification, not speech recognition"
+  },
+  {
+   "pid": "isca-walsh05_avsp",
+   "pids": [
+    "isca-walsh05_avsp"
+   ],
+   "key": "t:anagentbasedframeworkforauditoryvisualspeechinvestigation",
+   "title": "An agent-based framework for auditory-visual speech investigation",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "annotation framework on CUAVE, no recognizer"
+  },
+  {
+   "pid": "isca-shdaifat03_avsp",
+   "pids": [
+    "isca-shdaifat03_avsp"
+   ],
+   "key": "p:isca-shdaifat03_avsp",
+   "title": "A System for Automatic Lip Reading",
+   "first_public": "2003",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "names AVLetters only in its corpus overview; evaluates on other data"
+  },
+  {
+   "pid": "isca-shao06_interspeech",
+   "pids": [
+    "isca-shao06_interspeech"
+   ],
+   "key": "p:isca-shao06_interspeech",
+   "title": "Audio-Visual Speech Recognition in the Presence of a Competing Speaker",
+   "first_public": "2006",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "CUAVE named only in the reference list"
+  },
+  {
+   "pid": "isca-seymour07-mwsp",
+   "pids": [
+    "isca-seymour07-mwsp"
+   ],
+   "key": "t:audiovisualintegrationforrobustspeechrecognitionusingmaximumweightedstreamposter",
+   "title": "Audio-visual Integration for Robust Speech Recognition Using Maximum Weighted Stream Posteriors",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "evaluates on XM2VTS; CUAVE named only in the reference list"
+  },
+  {
+   "pid": "isca-wu07d-2dpca",
+   "pids": [
+    "isca-wu07d-2dpca",
+    "isca-wu07d_2dpca",
+    "isca-wu07d_interspeech"
+   ],
+   "key": "t:anextension2dpcabasedvisualfeatureextractionmethodforaudiovisualspeechrecognitio",
+   "title": "An Extension 2DPCA based Visual Feature Extraction Method for Audio-Visual Speech Recognition",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "CUAVE audio-visual recognition with 2DPCA visual features; three records merged",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "isca-lucey08_poselip",
+   "pids": [
+    "isca-lucey08_poselip",
+    "isca-lucey08-poseinv",
+    "isca-lucey08_interspeech"
+   ],
+   "key": "t:continuousposeinvariantlipreading",
+   "title": "Continuous Pose-Invariant Lipreading",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "CUAVE pose-invariant lipreading; three records merged",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "isca-cox08_avsp",
+   "pids": [
+    "isca-cox08_avsp"
+   ],
+   "key": "p:isca-cox08_avsp",
+   "title": "The challenge of multispeaker lip-reading",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "AVLetters2 multispeaker classification with AAM and sieve features",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "doi-10.1109-tasl.2008.2011515",
+   "pids": [
+    "doi-10.1109-tasl.2008.2011515"
+   ],
+   "key": "t:adaptivemultimodalfusionbyuncertaintycompensationwithapplicationtoaudiovisualspe",
+   "title": "Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition",
+   "first_public": "2009-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "CUAVE audio-visual digit recognition in noise, AAM visual front end; cited by the target",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "doi-10.1109-tsp.2009.2026513",
+   "pids": [
+    "doi-10.1109-tsp.2009.2026513"
+   ],
+   "key": "t:informationtheoreticfeatureextractionforaudiovisualspeechrecognition",
+   "title": "Information Theoretic Feature Extraction for Audio-Visual Speech Recognition",
+   "first_public": "2009-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "CUAVE audio-visual digit recognition, DCT features selected by mutual information with class labels; cited by the target",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "isca-lan09_avsp",
+   "pids": [
+    "isca-lan09_avsp"
+   ],
+   "key": "p:isca-lan09_avsp",
+   "title": "Comparing Visual Features for Lipreading",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "evaluates on GRID; AVLetters named only as history"
+  },
+  {
+   "pid": "isca-hilder09_avsp",
+   "pids": [
+    "isca-hilder09_avsp"
+   ],
+   "key": "p:isca-hilder09_avsp",
+   "title": "Comparison of human and machine-based lip-reading",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine lipreading of AVLetters2-style high-definition letters with AAM features and HMMs",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "isca-pachoud09_avsp",
+   "pids": [
+    "isca-pachoud09_avsp"
+   ],
+   "key": "p:isca-pachoud09_avsp",
+   "title": "Space-time audio-visual speech recognition with multiple multi-class probabilistic Support Vector Machines",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "CUAVE audio-visual digit recognition with PCA and SIFT-type descriptors and SVMs",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "isca-navarathna10_avsp",
+   "pids": [
+    "isca-navarathna10_avsp"
+   ],
+   "key": "t:cascadingappearancebasedfeaturesforvisualvoiceactivitydetection",
+   "title": "Cascading appearance-based features for visual voice activity detection",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "voice activity detection on CUAVE, not recognition"
+  },
+  {
+   "pid": "intech2011_avsr",
+   "pids": [
+    "intech2011_avsr",
+    "doi-10.5772-36466"
+   ],
+   "key": "t:automaticvisualspeechrecognition",
+   "title": "Automatic Visual Speech Recognition",
+   "first_public": "2011",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "book chapter evaluating on its own Dutch corpus; AVLetters and CUAVE named in its overview"
+  },
+  {
+   "pid": "isca-burlick13_interspeech",
+   "pids": [
+    "isca-burlick13_interspeech"
+   ],
+   "key": "t:ontheimprovementofmultimodalvoiceactivitydetection",
+   "title": "On the improvement of multimodal voice activity detection",
+   "first_public": "2013",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "voice activity detection"
+  },
+  {
+   "pid": "isca-kalantari13_avsp",
+   "pids": [
+    "isca-kalantari13_avsp"
+   ],
+   "key": "t:visualfrontendwarsviolajonesvsfourierlucaskanade",
+   "title": "Visual front-end wars: Viola-Jones vs Fourier Lucas-Kanade",
+   "first_public": "2013",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "mouth tracking front end, no recognition result"
+  },
+  {
+   "pid": "isca-saitoh13_avsp",
+   "pids": [
+    "isca-saitoh13_avsp"
+   ],
+   "key": "p:isca-saitoh13_avsp",
+   "title": "Efficient Face Model for Lip Reading",
+   "first_public": "2013",
+   "bin": "later",
+   "decision": "include",
+   "reason": "CUAVE digit lipreading with AAM features and HMMs",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "isca-tao14-digitlip",
+   "pids": [
+    "isca-tao14-digitlip"
+   ],
+   "key": "t:lipreadingapproachforisolateddigitsrecognitionunderwhisperandneutralspeech",
+   "title": "Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech",
+   "first_public": "2014",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "own whisper corpus; CUAVE named as related corpus"
+  },
+  {
+   "pid": "oa-W650851844",
+   "pids": [
+    "oa-W650851844"
+   ],
+   "key": "t:visualspeechrecognitionusinghistogramoforienteddisplacements",
+   "title": "Visual Speech Recognition using Histogram of Oriented Displacements",
+   "first_public": "2015",
+   "bin": "later",
+   "decision": "include",
+   "reason": "CUAVE visual word recognition",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "isca-bear15b_avsp",
+   "pids": [
+    "isca-bear15b_avsp"
+   ],
+   "key": "t:speakerindependentmachinelipreadingwithspeakerdependentvisemeclassifiers",
+   "title": "Speaker-independent machine lip-reading with speaker-dependent viseme classifiers",
+   "first_public": "2015",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters2 viseme recognizers",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "isca-thangthai15b_avsp",
+   "pids": [
+    "isca-thangthai15b_avsp"
+   ],
+   "key": "p:isca-thangthai15b_avsp",
+   "title": "Improving Lip-reading Performance for Robust Audiovisual Speech Recognition using DNNs",
+   "first_public": "2015",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "evaluates on its own corpus; names AVLetters and CUAVE when citing the target"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472088",
+   "pids": [
+    "doi-10.1109-icassp.2016.7472088"
+   ],
+   "key": "t:deepcomplementarybottleneckfeaturesforvisualspeechrecognition",
+   "title": "Deep Complementary Bottleneck Features for Visual Speech Recognition",
+   "first_public": "2016",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters and CUAVE visual-only recognition with deep bottleneck features; no source text",
+   "design": "learned deep features"
+  },
+  {
+   "pid": "arxiv-1601.05861",
+   "pids": [
+    "arxiv-1601.05861"
+   ],
+   "key": "t:manifoldkernelscomparisoninmkplsforvisualspeechrecognition",
+   "title": "Manifold-Kernels Comparison in MKPLS for Visual Speech Recognition",
+   "first_public": "2016-01",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters semi-speaker-dependent protocol defined by the target",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "arxiv-1701.05847",
+   "pids": [
+    "arxiv-1701.05847"
+   ],
+   "key": "t:endtoendvisualspeechrecognitionwithlstmsicassp2017",
+   "title": "End-To-End Visual Speech Recognition With LSTMs",
+   "first_public": "2017-01",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "evaluates on OuluVS2; CUAVE named only in the reference list"
+  },
+  {
+   "pid": "arxiv-1701.04224",
+   "pids": [
+    "arxiv-1701.04224"
+   ],
+   "key": "t:auxiliarymultimodallstmforaudiovisualspeechrecognitionandlipreadingicassp2017",
+   "title": "Auxiliary Multimodal LSTM for Audio-visual Speech Recognition and Lipreading",
+   "first_public": "2017-01",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters cross-modality protocol of the target",
+   "design": "learned deep features"
+  },
+  {
+   "pid": "arxiv-1704.03152",
+   "pids": [
+    "arxiv-1704.03152"
+   ],
+   "key": "t:deepmultimodalrepresentationlearningfromtemporaldatacvprw2017",
+   "title": "Deep Multimodal Representation Learning from Temporal Data",
+   "first_public": "2017-04",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters and CUAVE on the target split; unsupervised recurrent encoder-decoder",
+   "design": "learned deep features"
+  },
+  {
+   "pid": "arxiv-1709.00572",
+   "pids": [
+    "arxiv-1709.00572"
+   ],
+   "key": "t:xflowcrossmodaldeepneuralnetworksforaudiovisualclassification",
+   "title": "XFlow: Cross-modal Deep Neural Networks for Audiovisual Classification",
+   "first_public": "2017-09",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters and CUAVE audio-visual classification on the target split",
+   "design": "learned deep features"
+  },
+  {
+   "pid": "arxiv-1710.01093",
+   "pids": [
+    "arxiv-1710.01093"
+   ],
+   "key": "t:whichphonemetovisememapsbestimprovevisualonlycomputerlipreadingbear2014",
+   "title": "Which phoneme-to-viseme maps best improve visual-only computer lip-reading?",
+   "first_public": "2017",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters2 viseme recognizers",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "arxiv-1710.01288",
+   "pids": [
+    "arxiv-1710.01288"
+   ],
+   "key": "t:decodingvisemesimprovingmachinelipreadingphdthesisbear2017",
+   "title": "Decoding visemes: improving machine lipreading",
+   "first_public": "2017",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "doctoral thesis collecting the authors' AVLetters2 papers"
+  },
+  {
+   "pid": "arxiv-1805.02934",
+   "pids": [
+    "arxiv-1805.02934"
+   ],
+   "key": "t:phonemetovisememappingsthegoodthebadandtheugly",
+   "title": "Phoneme-to-viseme mappings: the good, the bad, and the ugly",
+   "first_public": "2018",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters2 viseme recognizers",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "arxiv-1805.02948",
+   "pids": [
+    "arxiv-1805.02948"
+   ],
+   "key": "t:comparingheterogeneousvisualgesturesformeasuringthediversityofvisualspeechsignal",
+   "title": "Comparing heterogeneous visual gestures for measuring the diversity of visual speech signals",
+   "first_public": "2018",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters2 speaker-dependent recognizers",
+   "design": "hand-engineered visual features"
+  },
+  {
+   "pid": "arxiv-1810.03414",
+   "pids": [
+    "arxiv-1810.03414"
+   ],
+   "key": "p:arxiv-1810.03414",
+   "title": "Dense Multimodal Fusion for Hierarchically Joint Representation",
+   "first_public": "2018-10",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters2 audio-visual recognition with deep fusion",
+   "design": "learned deep features"
+  },
+  {
+   "pid": "w2812118123-iasiss",
+   "pids": [
+    "w2812118123-iasiss"
+   ],
+   "key": "t:lipreadingviadeepneuralnetworksusinghybridvisualfeatures",
+   "title": "Lip-Reading via Deep Neural Networks Using Hybrid Visual Features",
+   "first_public": "2018",
+   "bin": "later",
+   "decision": "include",
+   "reason": "CUAVE lipreading with deep networks",
+   "design": "learned deep features"
+  },
+  {
+   "pid": "arxiv-1903.09616",
+   "pids": [
+    "arxiv-1903.09616"
+   ],
+   "key": "t:ontheimportanceofvideoactionrecognitionforvisuallipreading",
+   "title": "On the Importance of Video Action Recognition for Visual Lipreading",
+   "first_public": "2019",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "LRW word recognition; CUAVE named in related work"
+  },
+  {
+   "pid": "w2944749979-turkishcnn",
+   "pids": [
+    "w2944749979-turkishcnn"
+   ],
+   "key": "t:lipreadingusingconvolutionalneuralnetworkswithandwithoutdataaugmentation",
+   "title": "Lip Reading Using Convolutional Neural Networks with and without Data Augmentation",
+   "first_public": "2019",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters CNN lipreading",
+   "design": "learned deep features"
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "pids": [
+    "w3082193865-hahncnn"
+   ],
+   "key": "t:lipreadingwithhahnconvolutionalneuralnetworks",
+   "title": "Lip Reading with Hahn Convolutional Neural Networks",
+   "first_public": "2019-04",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters on the two-repetitions-train split",
+   "design": "learned deep features"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "pids": [
+    "arxiv-1904.01954"
+   ],
+   "key": "t:endtoendvisualspeechrecognitionforsmallscaledatasets",
+   "title": "End-to-End Visual Speech Recognition for Small-Scale Datasets",
+   "first_public": "2019-04",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters per-speaker classification",
+   "design": "learned deep features"
+  },
+  {
+   "pid": "pmc-7761847-gabor-vsr",
+   "pids": [
+    "pmc-7761847-gabor-vsr"
+   ],
+   "key": "t:visualspeechrecognitionwithlightweightpsychologicallymotivatedgaborfeatures",
+   "title": "Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features",
+   "first_public": "2020",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "evaluates on other corpora; AVLetters named in its comparison table"
+  },
+  {
+   "pid": "pmc-11456454-reservoir",
+   "pids": [
+    "pmc-11456454-reservoir"
+   ],
+   "key": "t:dynamicalpredictivecodingwithreservoircomputingperformsnoiserobustmultisensorysp",
+   "title": "Dynamical predictive coding with reservoir computing performs noise-robust multi-sensory speech recognition",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "reason": "CUAVE audio-visual recognition in noise",
+   "design": "learned deep features"
+  },
+  {
+   "pid": "doi-10.23939-mmc2025.01.090",
+   "pids": [
+    "doi-10.23939-mmc2025.01.090"
+   ],
+   "key": "t:automaticlipreadingusingconvolutionalneuralnetworksandorthogonalmoments",
+   "title": "Automatic lipreading using convolutional neural networks and orthogonal moments",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters lipreading",
+   "design": "learned deep features"
+  },
+  {
+   "pid": "bguir-2026-makarvsr",
+   "pids": [
+    "bguir-2026-makarvsr",
+    "w7133723049-doklady"
+   ],
+   "key": "t:neuralnetworkbasedonconvolutionalrecurrentlayersandanattentionmechanismforvisual",
+   "title": "Neural Network Based on Convolutional, Recurrent Layers and an Attention Mechanism for Visual Speech Recognition",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "AVLetters2 speaker-independent recognition; two records merged",
+   "design": "learned deep features"
+  },
+  {
+   "pid": "w2594690981-lrw",
+   "pids": [
+    "w2594690981-lrw"
+   ],
+   "key": "p:w2594690981-lrw",
+   "title": "Lip Reading in the Wild",
+   "first_public": "2016",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-abdelaziz17b-ntcdtimit",
+   "pids": [
+    "isca-abdelaziz17b-ntcdtimit"
+   ],
+   "key": "t:ntcdtimitanewdatabaseandbaselinefornoiserobustaudiovisualspeechrecognition",
+   "title": "NTCD-TIMIT: A New Database and Baseline for Noise-robust Audio-visual Speech Recognition",
+   "first_public": "2017",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-abdelaziz17b_interspeech",
+   "pids": [
+    "isca-abdelaziz17b_interspeech"
+   ],
+   "key": "t:ntcdtimitanewdatabaseandbaselinefornoiserobustaudiovisualspeechrecognition",
+   "title": "NTCD-TIMIT: A New Database and Baseline for Noise-Robust Audio-Visual Speech Recognition",
+   "first_public": "2017",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-stafylakis17-resnetlstm",
+   "pids": [
+    "isca-stafylakis17-resnetlstm"
+   ],
+   "key": "t:combiningresidualnetworkswithlstmsforlipreading",
+   "title": "Combining Residual Networks with LSTMs for Lipreading",
+   "first_public": "2017",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-stafylakis17_interspeech",
+   "pids": [
+    "isca-stafylakis17_interspeech"
+   ],
+   "key": "p:isca-stafylakis17_interspeech",
+   "title": null,
+   "first_public": "2017",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1703.04105",
+   "pids": [
+    "arxiv-1703.04105"
+   ],
+   "key": "t:combiningresidualnetworkswithlstmsforlipreadinginterspeech2017",
+   "title": "Combining Residual Networks with LSTMs for Lipreading (Interspeech 2017)",
+   "first_public": "2017-03",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "pids": [
+    "arxiv-1810.06990"
+   ],
+   "key": "t:lrw1000anaturallydistributedlargescalebenchmarkforlipreadinginthewild",
+   "title": "LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild",
+   "first_public": "2018",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "pids": [
+    "arxiv-1802.06424"
+   ],
+   "key": "t:endtoendaudiovisualspeechrecognition",
+   "title": "End-to-End Audiovisual Speech Recognition",
+   "first_public": "2018",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3036865",
+   "pids": [
+    "doi-10.1109-access.2020.3036865"
+   ],
+   "key": "t:asurveyofresearchonlipreadingtechnology",
+   "title": "A Survey of Research on Lipreading Technology",
+   "first_public": "2020",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "ieee-9364986-rusavic",
+   "pids": [
+    "ieee-9364986-rusavic"
+   ],
+   "key": "t:multimodalcorpusdesignforaudiovisualspeechrecognitioninvehiclecabin",
+   "title": "Multimodal Corpus Design for Audio-Visual Speech Recognition in Vehicle Cabin",
+   "first_public": "2021",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-8321361-altconv-lipread",
+   "pids": [
+    "pmc-8321361-altconv-lipread"
+   ],
+   "key": "t:lipreadingbyalternatingbetweenspatiotemporalandspatialconvolutions",
+   "title": "Lip Reading by Alternating between Spatiotemporal and Spatial Convolutions",
+   "first_public": "2021",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "ieee-9522117-alrsurvey",
+   "pids": [
+    "ieee-9522117-alrsurvey"
+   ],
+   "key": "t:deeplearningbasedautomatedlipreadingasurvey",
+   "title": "Deep Learning-Based Automated Lip-Reading: A Survey",
+   "first_public": "2021",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-9029225-cloudlip",
+   "pids": [
+    "pmc-9029225-cloudlip"
+   ],
+   "key": "t:endtoendlipreadingopencloudbasedspeechrecognition",
+   "title": "End-to-End Lip-Reading Open Cloud-Based Speech Recognition",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "doi-10.3390-s22082938",
+   "pids": [
+    "doi-10.3390-s22082938"
+   ],
+   "key": "t:endtoendlipreadingopencloudbasedspeecharchitecture",
+   "title": "End-to-End Lip-Reading Open Cloud-Based Speech Architecture",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-9609693-mavsr",
+   "pids": [
+    "pmc-9609693-mavsr"
+   ],
+   "key": "t:noiserobustmultimodalaudiovisualspeechrecognitionsystemforspeechbasedinteraction",
+   "title": "Noise-Robust Multimodal Audio-Visual Speech Recognition System for Speech-Based Interaction Applications",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "doi-10.3390-s22207738",
+   "pids": [
+    "doi-10.3390-s22207738"
+   ],
+   "key": "t:noiserobustmultimodalaudiovisualspeechrecognitionsystemforspeechbasedinteraction",
+   "title": "Noise-Robust Multimodal Audio-Visual Speech Recognition System for Speech-Based Interaction Applications",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "ieee-9777678-dmclr",
+   "pids": [
+    "ieee-9777678-dmclr"
+   ],
+   "key": "t:usinglipreadingrecognitiontopredictdailymandarinconversation",
+   "title": "Using Lip Reading Recognition to Predict Daily Mandarin Conversation",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-8747278-mcnnlip",
+   "pids": [
+    "pmc-8747278-mcnnlip"
+   ],
+   "key": "t:lipreadingarchitecturebasedonmultipleconvolutionalneuralnetworksforsentencelevel",
+   "title": "Lipreading Architecture Based on Multiple Convolutional Neural Networks for Sentence-Level Visual Speech Recognition",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-8747278-multicnn",
+   "pids": [
+    "pmc-8747278-multicnn"
+   ],
+   "key": "t:lipreadingarchitecturebasedonmultipleconvolutionalneuralnetworks",
+   "title": "Lipreading Architecture Based on Multiple Convolutional Neural Networks",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-wang23o-mavd",
+   "pids": [
+    "isca-wang23o-mavd"
+   ],
+   "key": "t:mavdthefirstopenlargescalemandarinaudiovisualdatasetwithdepthinformation",
+   "title": "MAVD: The First Open Large-Scale Mandarin Audio-Visual Dataset with Depth Information",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2306.02263",
+   "pids": [
+    "arxiv-2306.02263"
+   ],
+   "key": "t:mavdthefirstopenlargescalemandarinaudiovisualdatasetwithdepthinformation",
+   "title": "MAVD: The First Open Large-Scale Mandarin Audio-Visual Dataset with Depth Information",
+   "first_public": "2023-06",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "pids": [
+    "hal-4183135-neurolip"
+   ],
+   "key": "t:endtoendneuromorphiclipreading",
+   "title": "End-to-end Neuromorphic Lip Reading",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "w4405706429-turkishcnnlstm",
+   "pids": [
+    "w4405706429-turkishcnnlstm"
+   ],
+   "key": "t:visualspeechrecognitionwithcnnandlstmusingturkishdailywordsexpressions",
+   "title": "Visual Speech Recognition with CNN and LSTM using Turkish daily words/expressions",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "w4400733400-turkish24",
+   "pids": [
+    "w4400733400-turkish24"
+   ],
+   "key": "t:lipreadingusingdeeplearninginturkishlanguage",
+   "title": "Lip reading using deep learning in Turkish language",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "cmes-63186-rehab",
+   "pids": [
+    "cmes-63186-rehab"
+   ],
+   "key": "t:deeplearningbasedlipreadingforvocalimpairedpatientrehabilitation",
+   "title": "Deep Learning-Based Lip-Reading for Vocal Impaired Patient Rehabilitation",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "w7164654225-urdu",
+   "pids": [
+    "w7164654225-urdu"
+   ],
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-13527132-urdulip",
+   "pids": [
+    "pmc-13527132-urdulip"
+   ],
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "pmc-13527132-urdu",
+   "pids": [
+    "pmc-13527132-urdu"
+   ],
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "mjcs-38-4-lipcoordnet",
+   "pids": [
+    "mjcs-38-4-lipcoordnet"
+   ],
+   "key": "t:lipcoordnetadualstreamdeeplearningarchitectureforvisualspeechrecognitionusingfac",
+   "title": "LIPCOORDNET: A Dual-Stream Deep Learning Architecture for Visual Speech Recognition Using Facial Landmarks",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2306.08314",
+   "pids": [
+    "arxiv-2306.08314"
+   ],
+   "key": "t:automatedspeakerindependentvisualspeechrecognitionacomprehensivesurvey",
+   "title": "Automated Speaker Independent Visual Speech Recognition: A Comprehensive Survey",
+   "first_public": "2023-06",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1804.03619",
+   "pids": [
+    "arxiv-1804.03619"
+   ],
+   "key": "p:arxiv-1804.03619",
+   "title": null,
+   "first_public": "2018-04",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-taylor16_interspeech",
+   "pids": [
+    "isca-taylor16_interspeech"
+   ],
+   "key": "p:isca-taylor16_interspeech",
+   "title": null,
+   "first_public": "2016",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2007.10629",
+   "pids": [
+    "arxiv-2007.10629"
+   ],
+   "key": "p:arxiv-2007.10629",
+   "title": null,
+   "first_public": "2020-07",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2101.03149",
+   "pids": [
+    "arxiv-2101.03149"
+   ],
+   "key": "p:arxiv-2101.03149",
+   "title": null,
+   "first_public": "2021-01",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2008.09586",
+   "pids": [
+    "arxiv-2008.09586"
+   ],
+   "key": "p:arxiv-2008.09586",
+   "title": null,
+   "first_public": "2020-08",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2304.04068",
+   "pids": [
+    "arxiv-2304.04068"
+   ],
+   "key": "t:wordlevelpersianlipreadingdataset",
+   "title": "Word-level Persian Lipreading Dataset",
+   "first_public": "2023-04",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2311.12468",
+   "pids": [
+    "arxiv-2311.12468"
+   ],
+   "key": "t:analysisofvisualfeaturesforcontinuouslipreadinginspanish",
+   "title": "Analysis of Visual Features for Continuous Lipreading in Spanish",
+   "first_public": "2023-11",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1808.09825",
+   "pids": [
+    "arxiv-1808.09825"
+   ],
+   "key": "t:contextualaudiovisualswitchingforspeechenhancementinrealworldenvironments",
+   "title": "Contextual Audio-Visual Switching For Speech Enhancement in Real-World Environments",
+   "first_public": "2018-08",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1704.08028",
+   "pids": [
+    "arxiv-1704.08028"
+   ],
+   "key": "t:towardsestimatingtheupperboundofvisualspeechrecognitionthevisuallipreadingfeasib",
+   "title": "Towards Estimating the Upper Bound of Visual-Speech Recognition: The Visual Lip-Reading Feasibility Database (FG 2017)",
+   "first_public": "2017-04",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1409.6689",
+   "pids": [
+    "arxiv-1409.6689"
+   ],
+   "key": "t:visualwordsforautomaticlipreadingphdthesis204pp",
+   "title": "Visual Words for Automatic Lip-Reading (PhD thesis, 204pp)",
+   "first_public": "2014-09",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "isca-daubias03_eurospeech",
+   "pids": [
+    "isca-daubias03_eurospeech"
+   ],
+   "key": "t:theliumavsdatabaseacorpustotestlipsegmentationandspeechreadingsystemsinnaturalco",
+   "title": "The LIUM-AVS database: a corpus to test lip segmentation and speechreading systems in natural conditions",
+   "first_public": "2003",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2506.16073",
+   "pids": [
+    "arxiv-2506.16073"
+   ],
+   "key": "t:td3netatemporaldenselyconnectedmultidilatedconvolutionalnetworkforlipreading",
+   "title": "TD3Net: A temporal densely connected multi-dilated convolutional network for lipreading",
+   "first_public": "2025-06",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1808.00046",
+   "pids": [
+    "arxiv-1808.00046"
+   ],
+   "key": "t:lipreadingdrivendeeplearningapproachforspeechenhancement",
+   "title": "Lip-Reading Driven Deep Learning Approach for Speech Enhancement",
+   "first_public": "2018-08",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-2110.07879",
+   "pids": [
+    "arxiv-2110.07879"
+   ],
+   "key": "t:advancesandchallengesindeeplipreading",
+   "title": "Advances and Challenges in Deep Lip Reading",
+   "first_public": "2021-10",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  },
+  {
+   "pid": "arxiv-1609.01932",
+   "pids": [
+    "arxiv-1609.01932"
+   ],
+   "key": "t:athreedimensionalapproachtovisualspeechrecognitionusingdiscretecosinetransforms",
+   "title": "A three-dimensional approach to Visual Speech Recognition using Discrete Cosine Transforms",
+   "first_public": "2016-09",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "names AVLetters or CUAVE only in related work, a corpus overview or the reference list; no result on these corpora"
+  }
+ ],
+ "usual_approach": {
+  "design": "audio not used in training a visual-only recognizer (audio, where present, is a second test-time stream)",
+  "n": 12,
+  "tier": "pattern match",
+  "population_unique": 12,
+  "pids": [
+   "isca-matthews98_avsp",
+   "isca-lucey01_eurospeech",
+   "doi-10.1109-tasl.2008.2011515",
+   "doi-10.1109-tsp.2009.2026513",
+   "isca-pachoud09_avsp"
+  ],
+  "note": "12 prior AVLetters / AVLetters2 / CUAVE recognizers: audio used only in training to shape visual features in 0 of 12; audio as a second input stream, in training and at test, in 7 of 12 (keyword matches for audio-visual fusion). Nearest earlier use of a parallel audio stream only in training, in another signal: EMG silent-speech recognizers that take phone alignments from a recognizer run on the parallel audio (Janke et al. 2010, read)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1109-tasl.2008.2011515",
+   "role": "prior",
+   "loc": "Sec. VI-A",
+   "quote": "Recognition performance is tested on data from six speakers, while the recordings of the remaining 30 speakers have been used for training the digit models."
+  },
+  {
+   "pid": "doi-10.1109-tsp.2009.2026513",
+   "role": "prior",
+   "loc": "Sec. V",
+   "quote": "For each experiment there are 36 runs, with one speaker left aside for testing and 35 speakers used for training."
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "role": "sota",
+   "loc": "Sec. 1; Table 4",
+   "quote": "The best performance attained was 58.85% using Support Vector Machine"
+  },
+  {
+   "pid": "arxiv-1704.03152",
+   "role": "sota",
+   "loc": "Table 5",
+   "quote": "Cross- Video Raw 38.08 42.05 modality /Video CorrRNN 81.85 96.22"
+  },
+  {
+   "pid": "isca-janke10-emgfeedback",
+   "role": "prior",
+   "loc": "Sec. 3.3",
+   "quote": "Our previous work on audible EMG data used a conventional speech recognizer on the parallely recorded audio stream to"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "LBP-TOP + SVM (Zhao et al., 2009) - 58.9"
+  }
+ ],
+ "known_item_recall": {
+  "seeds": "speech decoders the target cites that have a record in the collection (Duchnowski 1994, Papandreou 2009, Gurban 2009)",
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "missed": []
+ },
+ "dated_population": {
+  "cutoffs": "target first public 2011-06 (ICML 2011); prior before 2010-12, [concurrent] 2010-12 to 2011-12, [later] after",
+  "bins": {
+   "include prior": 12,
+   "exclude prior": 8,
+   "include concurrent": 0,
+   "exclude concurrent": 1,
+   "include later": 19,
+   "exclude later": 52
+  },
+  "candidates_total": 92
+ },
+ "design_counts": {
+  "prior_population": 12,
+  "audio_training_only_visual_features": 0,
+  "audio_as_test_stream": 7,
+  "pre_2011_collection_texts": 1108,
+  "pre_2011_keyword_matches_cross_modal_training": 0
+ },
+ "fulltext_step": {
+  "pattern": "cross-modal(ity) learning|training|supervision; audio or acoustic only/available during training; learning visual features from/using audio; audio as teacher/target/training signal, main text of every record first public before 2011 with source text",
+  "records_scanned": 1108,
+  "records_matched": 0,
+  "second_pattern": "cross-modal|crossmodal, same scope: 111 records; recognizers among them use the word for test-time fusion or asynchrony (Papandreou 2009), EMG speaking-mode transfer (Wand 2009; Janke 2010) or cite it; none trains visual features with audio"
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-1704.03152",
+  "year": 2017,
+  "metric": "AVLetters 26-letter accuracy, video at training and test, features learned from audio and video, first two repetitions train, third test",
+  "value": 81.85,
+  "unit": "%",
+  "timing": "later"
+ },
+ "used_by": [
+  "multimodal-deep-learning"
+ ],
+ "repetition": "the authors' own ablation removes audio reconstruction and the AVLetters and CUAVE results fall (Sec. 4.7)",
+ "tally": {
+  "slot_filled_unique": 31,
+  "string_match_unique": 91,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "audio not used in training a visual-only recognizer (audio, where present, is a second test-time stream)",
+   "n": 12,
+   "tier": "pattern match",
+   "population_unique": 12
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-1704.03152",
+   "year": 2017,
+   "metric": "AVLetters 26-letter accuracy, video at training and test, features learned from audio and video, first two repetitions train, third test",
+   "value": 81.85,
+   "unit": "%",
+   "timing": "later"
+  },
+  "read": 5,
+  "read_prior": [
+   "doi-10.1109-tasl.2008.2011515",
+   "doi-10.1109-tsp.2009.2026513",
+   "isca-janke10-emgfeedback"
+  ],
+  "unread": 0,
+  "confirmed_unique": 31,
+  "known_item_recall": 1.0
+ },
+ "target_references": {
+  "note": "Yuhas, Goldstein and Sejnowski 1989 (IEEE Communications Magazine), cited by the target in Sec. 5, is not in the collection and is excluded from the count; it predicts the auditory signal from video with a supervised network and fuses the prediction with noisy audio at test, so audio is not a training-only cue there."
+ }
+}
