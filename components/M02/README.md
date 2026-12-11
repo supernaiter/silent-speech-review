@@ -573,6 +573,42 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models | 2026 |  |
 | Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models | 2026 |  |
 
+## frozen-speech-model-teachers-for-lip-reading-pretraining
+
+- Table: [`frozen-speech-model-teachers-for-lip-reading-pretraining.csv`](frozen-speech-model-teachers-for-lip-reading-pretraining.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Lip-reading systems whose visual encoder is pre-trained with a self-supervised objective on unlabelled video or audio-visual data and evaluated on visual-only recognition (the M03 population), classified by the source of the pretraining targets (built during pretraining from the same audio-visual corpus by iterated clustering or a momentum teacher; a frozen speech model trained elsewhere; raw acoustic features; contrastive pairing), by student input (visual only or audio-visual) and by teacher count. Boundary: AVSR-only systems and label-supervised distillation are excluded and named separately when they share the teacher design.
+- Used in: [Audio-Visual Representation Learning via Knowledge Distillation from Speech Foundation Models](../../reviews/audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Perfect match: Improved cross-modal embeddings for audio-visual synchronisation |  |  |
+| Contrastive Learning of Global-Local Video Representations |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading |  |  |
+| Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction | 2022 |  |
+| A Single Self-Supervised Model for Many Speech Modalities Enables Zero-Shot Modality Transfer (u-HuBERT) | 2022 |  |
+| VATLM: Visual-Audio-Text Pre-Training with Unified Masked Prediction for Speech Representation Learning |  |  |
+| Self-Supervised Audio-Visual Speech Representations Learning by Multimodal Self-Distillation | 2022 |  |
+| AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations |  |  |
+| Learning Cross-Lingual Visual Speech Representations | 2023 |  |
+| LiteVSR: Efficient Visual Speech Recognition by Learning from Speech Representations of Unlabeled Data |  |  |
+| Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs | 2024 |  |
+| arxiv-2510.10069 | 2026 |  |
+| SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations | 2025 |  |
+| ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations | 2024 |  |
+| ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations | 2024 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| LiRA: Learning Visual Speech Representations from Audio Through Self-Supervision | 2021 |  |
+| LiRA: Learning Visual Speech Representations from Audio through Self-supervision | 2021 |  |
+| Research on Robust Audio-Visual Speech Recognition Algorithms | 2023 |  |
+| Learning Contextually Fused Audio-visual Representations for Audio-visual Speech Recognition |  |  |
+| Jointly Learning Visual and Auditory Speech Representations from Raw Data |  |  |
+| Learning Video Temporal Dynamics with Cross-Modal Attention for Robust Audio-Visual Speech Recognition |  |  |
+| Multi-Task Corrupted Prediction for Learning Robust Audio-Visual Speech Representation |  |  |
+| Is Lip Region-of-Interest Sufficient for Lipreading? |  |  |
+| Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping |  |  |
+| Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping | 2023 |  |
+
 ## future-word-auxiliary-target-brain-to-text
 
 - Table: [`future-word-auxiliary-target-brain-to-text.csv`](future-word-auxiliary-target-brain-to-text.csv) (0 confirmed, 0 candidates read, 0 unread)

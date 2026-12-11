@@ -2152,6 +2152,72 @@
    "role": "prior",
    "loc": "Sec. 1",
    "quote": "The recovery is evaluated using a contrastive loss"
+  },
+  {
+   "pid": "isca-ma21c-lira",
+   "role": "prior",
+   "loc": "Sec. 2, Fig. 1",
+   "quote": "To train the model, we apply an L1 loss between the generated embeddings and the features extracted from the pre-trained (frozen) PASE+ model"
+  },
+  {
+   "pid": "arxiv-2308.06112",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "Ours: Lip2Vec 433h 30h† CTC 55.4"
+  },
+  {
+   "pid": "arxiv-2312.09727",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "In this process, the audio base remains frozen"
+  },
+  {
+   "pid": "arxiv-2312.13873",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "For each training example, target data are generated from the clean audio signal at different positions of our model"
+  },
+  {
+   "pid": "arxiv-2302.06419",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "A V-data2vec 433h 30h 325M CE 40.5 3.7 3.4"
+  },
+  {
+   "pid": "arxiv-2212.02782",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "The parameters of the teacher model are a momentum update of the student."
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "role": "prior",
+   "loc": "App. B.4, Table 15",
+   "quote": "Table 15 shows the WER mean and standard deviation over ﬁve runs when ﬁne-tuning the two"
+  },
+  {
+   "pid": "arxiv-2212.06246",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "1,759 30 24.8 2.3"
+  },
+  {
+   "pid": "arxiv-1911.12747",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "is combined with minimizing the KL-divergence between the student and teacher posterior distributions."
+  },
+  {
+   "pid": "arxiv-2308.09311",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "lip reading and ASR models as teachers, a new lip reading model initialized from A V-HuBERT is trained by distilling the knowledge of the two teachers"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "USR 2.0 ✓ 23.7 2.3 2.2"
   }
  ],
  "known_item_recall": {
@@ -2216,6 +2282,126 @@
   "known_item_recall": 0.8
  },
  "used_by": [
+  "audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models",
   "synclipmae-contrastive-masked-pretraining-for-audio-visual-talking-face-representation"
- ]
+ ],
+ "inclusion_rule_audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models": "Lip-reading systems whose visual encoder is pre-trained with a self-supervised objective on unlabelled video or audio-visual data (no transcripts) and evaluated on visual-only recognition; AVSR-only evaluation, label-supervised training, auxiliary losses during supervised training and checkpoint reuse without a new objective excluded; every work the target cites decided; versions merged by title; re-dated to the target's window.",
+ "dated_population_audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models": {
+  "cutoffs": "target first public 2025-02 (arXiv:2502.05766v1, 9 February 2025; Pattern Recognition 162, 2025); prior before 2024-08-09, [concurrent] 2024-08-09 to 2025-08-09, [later] after; versions merged by title (LiRA, LipSound2, ES3, Lip2Vec have 2 or 3 ids)",
+  "prior_unique": 20,
+  "out_of_collection_prior": {
+   "BRAVEn (arXiv:2404.02098, 2024-04)": "momentum teacher, regression to teacher features; no record in the collection; values as listed by USR (arxiv-2411.02256) Table 4; not cited by the target"
+  },
+  "concurrent_unique": 2,
+  "concurrent_pids": [
+   "arxiv-2411.02256",
+   "arxiv-2504.18539"
+  ],
+  "prior_pids": [
+   "arxiv-2201.02184",
+   "arxiv-2207.07036",
+   "arxiv-2211.11275",
+   "cvf-zhang24-es3",
+   "doi-10.1109-iccv51070.2023.01409",
+   "mdpi-math11071733",
+   "arxiv-2407.03563",
+   "arxiv-2205.14295",
+   "arxiv-2212.02782",
+   "arxiv-2302.06419",
+   "arxiv-2212.06246",
+   "arxiv-2303.09455",
+   "isca-ma21c-lira",
+   "arxiv-2308.06112",
+   "arxiv-2312.09727",
+   "arxiv-2112.04748",
+   "arxiv-1809.08001",
+   "arxiv-2104.05418",
+   "arxiv-2202.07428"
+  ],
+  "note": "Included studies of the topic table re-dated to the target; every candidate of the table keeps its include/exclude decision; target references decided under decisions_audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models"
+ },
+ "decisions_audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models": {
+  "arxiv-1809.02108": "exclude: supervised lip reading and AVSR, no self-supervised pretraining (target ref. 4)",
+  "doi-10.1109-tpami.2018.2889052": "exclude: same study as arxiv-1809.02108",
+  "arxiv-1911.12747": "exclude: lip reader trained on ASR-teacher transcripts and posteriors, no separate self-supervised pretraining (target ref. 17); named as nearest out-of-population teacher design",
+  "arxiv-1911.11502": "exclude: distillation from a speech recognizer during supervised training (target ref. 18)",
+  "doi-10.1609-aaai.v34i04.6174": "exclude: same study as arxiv-1911.11502",
+  "arxiv-2102.06657": "exclude: supervised AVSR (target ref. 22)",
+  "arxiv-1810.00108": "exclude: supervised AVSR (target ref. 23)",
+  "doi-10.1109-slt.2018.8639643": "exclude: same study as arxiv-1810.00108",
+  "arxiv-1911.04890": "exclude: supervised AVSR (target ref. 24)",
+  "doi-10.1109-asru46091.2019.9004036": "exclude: same study as arxiv-1911.04890",
+  "arxiv-2001.08702": "exclude: supervised word lip reading (target ref. 25)",
+  "arxiv-2201.10439": "exclude: supervised front end (target ref. 26)",
+  "isca-serdyuk22-videofrontend": "exclude: same study as arxiv-2201.10439",
+  "isca-serdyuk22_interspeech": "exclude: same study as arxiv-2201.10439",
+  "arxiv-2110.07603": "exclude: supervised lip reading (target ref. 27)",
+  "cvf-prajwal22-subword-vtp": "exclude: same study as arxiv-2110.07603",
+  "cvpr22-prajwal": "exclude: same study as arxiv-2110.07603",
+  "arxiv-2207.06020": "exclude: supervised AVSR fusion (target ref. 28)",
+  "isca-hong22-viscontext": "exclude: same study as arxiv-2207.06020",
+  "isca-hong22_interspeech": "exclude: same study as arxiv-2207.06020",
+  "isca-prajwal24-lipreaders": "exclude: label-supervised adaptation of an ASR model to video (target ref. 31)",
+  "arxiv-2312.13873": "exclude: AVSR-only evaluation (target ref. 32); named as the closest out-of-population design: frozen Whisper targets from clean audio train an audio-visual fusion module",
+  "arxiv-2406.10082": "exclude: supervised AVSR (target ref. 33)",
+  "in24-whisperflamingo": "exclude: same study as arxiv-2406.10082",
+  "isca-rouditchenko24-whisperflamingo": "exclude: same study as arxiv-2406.10082",
+  "arxiv-2409.12319": "exclude: supervised LLM-based AVSR (target ref. 34)",
+  "doi-10.1109-icassp49660.2025.10889251": "exclude: same study as arxiv-2409.12319",
+  "arxiv-2003.03206": "exclude: supervised lip reading, input-region study (target ref. 37)",
+  "arxiv-2212.05301": "exclude: supervised AVSR (target ref. 44)",
+  "arxiv-2201.01763": "exclude: AVSR-only evaluation (target ref. 42)",
+  "not in collection": "Huang et al. 2023 (target ref. 19, audio-only student), Li et al. unified cross-modal attention (ref. 29), Chang et al. 2024 (ref. 43): outside the collection; all excluded (audio-only or supervised)"
+ },
+ "design_counts_audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models": {
+  "prior_population": 20,
+  "masked prediction of audio-derived discrete units": 8,
+  "regression to teacher or audio features": 9,
+  "contrastive (audio-visual or visual)": 3,
+  "pixel masked reconstruction": 0,
+  "unclassified": 0,
+  "loss on all frames with soft cluster assignments": 0,
+  "note_soft_targets": "frame-level KL to a frozen ASR teacher posterior on unlabelled video: Afouras et al. 2020, outside the population (no separate pretraining stage)",
+  "note": "design labels per study as in the topic table; USR (2024-11) is [concurrent] here and leaves the prior regression count at 8"
+ },
+ "usual_approach_audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models": {
+  "design": "masked prediction of audio-derived discrete units or regression to teacher or audio features",
+  "n": 17,
+  "tier": "confirmed",
+  "population_unique": 20,
+  "pids": [
+   "arxiv-2201.02184",
+   "arxiv-2207.07036",
+   "arxiv-2211.11275",
+   "arxiv-2212.02782",
+   "arxiv-2302.06419",
+   "isca-ma21c-lira",
+   "arxiv-2308.06112",
+   "arxiv-2312.09727"
+  ],
+  "note": "20 prior self-supervised lip-reading encoders (BRAVEn without a record): unit prediction 8, regression 9, contrastive 3; no single usual design"
+ },
+ "state_of_the_art_audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 visual-only WER, Large, LRS3+VoxCeleb2 unlabelled (1,759 h), 30 h labelled, pseudo-labels from its own model, no outside speech model, no external LM (the target: 30.2%)",
+  "value": 23.7,
+  "unit": "% WER",
+  "timing": "later"
+ },
+ "known_item_recall_audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models": {
+  "seeds": "self-supervised lip-reading encoders cited by the target with a record in the collection",
+  "seeds_in_wiki": 11,
+  "found": 11,
+  "recall": 1.0,
+  "missed": []
+ },
+ "recall_sample_audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models": {
+  "pattern": "main text (reference lists removed) naming lip reading, VSR or audio-visual speech, with a speech-model name (WavLM, wav2vec, HuBERT, Whisper, PASE+, pretrained ASR or speech model, speech foundation model) or several teachers within one sentence of 'teacher' or 'distil'",
+  "scope": "whole collection",
+  "hits_records": 38,
+  "read": "every hit read at the matching passage",
+  "result": "No study first public before 2024-08-09 pre-trains an audio-visual lip-reading encoder on targets from a frozen speech model trained elsewhere. Same-design or closest hits: Lip2Vec (frozen wav2vec 2.0, visual-only student, in population); Kim et al. 2023 (two teachers, ASR and lip reading, in a supervised distillation baseline, in population); Li et al. 2023 Interspeech (audio-visual AV-HuBERT teacher compressed into a smaller AVSR encoder, AVSR only); AKVSR, JEP-KD and the homophene-memory study (ASR teacher in supervised lip-reading training). The remaining hits are reference-like passages, later works or other tasks.",
+  "same_design_prior": 0
+ }
 }
