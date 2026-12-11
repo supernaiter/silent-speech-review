@@ -1,0 +1,1161 @@
+{
+ "topic": "eeg-handwritten-letter-paradigm",
+ "slot": "M04",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "handwrit|air-?writ|imagined (letter|character)|written (letter|character)|(letters|characters|alphabet).{0,40}(writ|imagin)",
+ "scope": "ledger",
+ "fulltext_pattern": "handwrit[a-z]* .{0,60}(EEG|electroenceph)|(EEG|electroenceph).{0,60}handwrit|air-?writ",
+ "inclusion_rule": "Decoders that classify letters or characters from scalp EEG recorded while a person writes them (on a tablet, on paper or in the air) or imagines them, first public before 2024-07 (target first public 2025-01 as arXiv 2501.17489 v1: prior before 2024-07, [concurrent] 2024-07 to 2025-07, [later] after 2025-07). Design compared: the letter set and how the classes are ordered during recording. Boundary: intracortical and ECoG handwriting decoders, speech imagery of letters, perception of displayed letters, fMRI, datasets without a decoder and reviews are excluded; versions count once; decoders cited by the target or found by citation search are added with a cite: id.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 6538,
+  "slot_filled_unique": 5595,
+  "string_match_folders": 49,
+  "string_match_unique": 38,
+  "fulltext_only_folders": 17
+ },
+ "ledger_tally": {
+  "design_slot": "M04",
+  "design_slot_fill": 0.727,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "elicitation=task_evoked",
+    "n": 13,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-12966342-hwieeg",
+     "pmc-13133357-handwriting3d",
+     "pmc-12185313-hwstates",
+     "pmc-12561361-b2text",
+     "pmc-12561361-handtraj"
+    ]
+   },
+   {
+    "design": "production_labels=attempted_speech",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-13317629-fullstack",
+     "doi-10.1016-j.clinph.2025.2110942",
+     "doi-10.3390-s25133987",
+     "pmc-12561361-handwrite-b2t",
+     "pmc-11561076-icn-review"
+    ]
+   },
+   {
+    "design": "production_labels=task_evoked_inner_speech",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.15374-lfa",
+     "pmc-13317629-fullstack",
+     "doi-10.1016-j.clinph.2025.2110942",
+     "doi-10.21203-rs.3.rs-7306546-v1",
+     "pmc-12686446-mdataset"
+    ]
+   },
+   {
+    "design": "production_labels=instructed_imagery",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-12966342-ccshi",
+     "pmc-13601420-seeginner",
+     "rs-10911750-eeg-handwriting-trie",
+     "doi-10.3390-s25133987",
+     "pmc-11561076-icn-review"
+    ]
+   },
+   {
+    "design": "production_labels=other",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-13633126-bitype",
+     "doi-10.3390-s25133987",
+     "arxiv-2402.15733-areegchars",
+     "pmc-pmc11086983"
+    ]
+   },
+   {
+    "design": "elicitation=instructed_content",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-12871243-xbrain",
+     "rs-10911750-xsadapt",
+     "rs-11207165-banglavsr",
+     "rs-7306546-seeg-innerspeech"
+    ]
+   },
+   {
+    "design": "ProductionCondition.activity_origin=instructed_imagery",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "rs-10911750-eeg-handwriting-trie",
+     "doi-10.21203-rs.3.rs-7306546-v1",
+     "arxiv-2609-29820-strictimg"
+    ]
+   },
+   {
+    "design": "ProductionCondition.activity_origin=mixed",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.clinph.2025.2110942",
+     "doi-10.3390-s25133987",
+     "pmc-12686446-mdataset"
+    ]
+   },
+   {
+    "design": "production_labels=ordinary_voiced_speech",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "rs-11207165-banglavsr",
+     "doi-10.21203-rs.3.rs-7306546-v1",
+     "pmc-12686446-mdataset"
+    ]
+   },
+   {
+    "design": "acoustic_mode=no_vocalization",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2311.03611",
+     "arxiv-2509.03111"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "accuracy",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "Willett offline accuracy",
+   "value": 99,
+   "unit": "%",
+   "raw": "99",
+   "pid": "doi-10.3390-s23125575",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "93.84% stable accuracy",
+   "value": 93.84,
+   "unit": "% accuracy",
+   "raw": "stable online handwriting iBCI decoding accuracy",
+   "pid": "pmc-pmc11086983",
+   "year": 2023,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-12453656-eegspeech-review",
+  "doi-10.1101-2025.10.13.682161",
+  "pmc-9912159-steppingbci",
+  "pmc-9560163-deepsharpwave",
+  "pmc-12453656-eegsirev",
+  "arxiv-2309.01848",
+  "pmc-10346878-bcastate",
+  "pmc-8231488-correntropyfilter",
+  "doi-10.1038-s41593-026-02303-2",
+  "doi-10.7717-peerj-cs.2938",
+  "pmc-13324735-fingerspell",
+  "pmc-13633113-b2qwerty",
+  "peerj-40989443-eegimgrev",
+  "arxiv-2510.24733",
+  "pmc13075287-cheonjiin",
+  "doi-10.1007-s40820-025-02042-2",
+  "doi-10.1038-s41598-025-24972-y"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2309.01848",
+   "key": "t:ahumancentricmetaverseenabledbybraincomputerinterfaceasurvey",
+   "title": "A Human-Centric Metaverse Enabled by Brain-Computer Interface: A Survey",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "arxiv-2311.03611",
+   "key": "t:plugandplaystabilityforintracorticalbraincomputerinterfacesaoneyeardemonstration",
+   "title": "Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Brain-to-Text Communication | venue=NeurIPS 2023; v1 | Study.research_objective=CORP continual online recalibration for handwriting iBCI (T5, 403 days): unsupervised recalibration after each sentence maintains 93.84%±2.28 accuracy, CER 6.35±1.75 vs",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "arxiv-2402.15733-areegchars",
+   "key": "t:areegcharsdatasetforenvisionedspeechrecognitionusingeegforarabiccharacters",
+   "title": "ArEEG_Chars: Dataset for Envisioned Speech Recognition using EEG for Arabic Characters",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "esource | Study.research_objective=Release ArEEG_Chars — the first publicly available EEG dataset for envisioned Arabic characters — closing the non-English gap in imagined-speech corpora for Arabic speakers with disabilities | Study.unit_of_analysis=31 Arabic characters envisioned individ",
+   "decision": "exclude",
+   "reason": "envisioned speech of Arabic characters: speech imagery, outside the boundary"
+  },
+  {
+   "pid": "arxiv-2506.05320",
+   "key": "t:generalizablerealtimeneuraldecodingwithhybridstatespacemodels",
+   "title": "Generalizable, real-time neural decoding with hybrid state-space models",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "st causal online decoding + multi-dataset pretraining generalization across sessions/animals/tasks (NHP reaching, human handwriting, human attempted-speech phonemes) | Study.unit_of_analysis=per-task decoding: mean R2 NHP reaching, character acc ha",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "arxiv-2509.03111",
+   "key": "t:handwritingimageryeegclassificationbasedonconvolutionalneuralnetworks",
+   "title": "Handwriting Imagery EEG Classification based on Convolutional Neural Networks",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2509.03111 | title=Handwriting Imagery EEG Classification based on Convolutional Neural Networks | venue=arXiv 2025; v1 | Study.research_objective=",
+   "decision": "include",
+   "reason": "later: imagined handwriting of 26 letters, scalp EEG, randomized order (first public 2025-09)",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2510.19832",
+   "key": "t:lowlatencyneuralinferenceonanedgedeviceforrealtimehandwritingrecognitionfromeegs",
+   "title": "Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arXiv:2510.19832 | title=Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals | authors=Ovishake Sen, Raghav Soni, Darpan Virmani, Akshar Parekh, Patrick Lehman, Sar",
+   "decision": "include",
+   "reason": "later: imagined handwriting of 26 letters plus rest, scalp EEG, one block per letter (first public 2025-10); versions merged",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2510.24733",
+   "key": "t:decodingnoninvasivebrainactivitywithnoveldeeplearningapproaches",
+   "title": "Decoding non-invasive brain activity with novel deep-learning approaches",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "scalp EEG study that does not classify written or imagined letters (main-text keyword match only)"
+  },
+  {
+   "pid": "arxiv-2604.15374-lfa",
+   "key": "t:aligningtheimaginedlatentfunctionalalignmentinvisualimagerydecodingfromfmridata",
+   "title": "Aligning the Imagined: Latent Functional Alignment in Visual Imagery Decoding from fMRI Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cts 1,2,5,7 (most runs); retrieval pool = NSD train (excl. shared1000 test); COCO captions for 5 shared1000 stimuli + 1 handwritten | Claim.claim_scope=A small voxel-space latent functional alignment module added to a frozen perception decoder, wit",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: fmri)"
+  },
+  {
+   "pid": "arxiv-2609-29820-strictimg",
+   "key": "t:decodingimaginedspeechastrictlysubjectindependentapproachusingeeg",
+   "title": "Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ion.activity_origin=instructed_imagery | task_family=phoneme_or_character_classification | extra.Production.instruction=imagined letters digits objects (3 coarse classes x 10 fine subclasses) | tested_population=healthy_volunteers | ProcessingStep.hyperpa",
+   "decision": "exclude",
+   "reason": "scalp EEG study that does not classify written or imagined letters (main-text keyword match only)"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ency, LM fluency vs faithful neural evidence | max accuracy perceived-Q dialogue | median WER Moses ECoG | median speed handwriting/attempted | WER 50-word vocab | WPM Card 2024 | WER 125,000-word vocab | Utah array electrodes | typical ECoG partic",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1002-advs.202505492",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1002/advs.202505492 | title=Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication | authors=Guangxiang Xu, Zebin Wang, K",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "doi-10.1007-s00415-026-13734-z",
+   "key": "t:theevolutionofspeechcommunicationdevicesforanarthriaareview",
+   "title": "The evolution of speech communication devices for anarthria: a review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "event-related-potential letter selection on 5×5 grid; MI linear/nonlinear dependency decoding; intracortical attempted-handwriting and speech-gesture decoders | EvaluationProtocol.test_material_selection=communication rate/accuracy reported for co",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1007-s40820-025-02042-2",
+   "key": "t:noninvasivebraincomputerinterfacesconvergingfrontiersinneuralsignaldecodingandfl",
+   "title": "Non-Invasive Brain-Computer Interfaces: Converging Frontiers in Neural Signal Decoding and Flexible Bioelectronics Integration",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "scalp EEG study that does not classify written or imagined letters (main-text keyword match only)"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2025.2110942",
+   "key": "t:emergenttechnologiesinclinicalneurophysiologytostudythecentralnervoussystemifcnh",
+   "title": "Emergent technologies in clinical neurophysiology to study the central nervous system: IFCN handbook chapter",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Dataset.content_inventory=reviewed datasets/paradigms: attempted/inner speech decoding, spelling in locked-in patient, handwriting brain-to-text | EvaluationProtocol.experimental_design=review protocol: synthesis of breakthroughs; notes BCI calibr",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41467-026-70536-7",
+   "key": "t:corticalrepresentationofmultidimensionalhandwritingmovementandimplicationsforneu",
+   "title": "Cortical representation of multidimensional handwriting movement and implications for neuroprostheses",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi/10.1038/s41467-026-70536-7 | title=Cortical representation of multidimensional handwriting movement and implications for neuroprostheses | authors=Zebin Wang, Guangxiang Xu, Bowen Yu, Kedi Xu, Junming Zhu, G",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "doi-10.1038-s41586-021-03506-2",
+   "key": "t:highperformancebraintotextcommunicationviahandwriting",
+   "title": "High-performance brain-to-text communication via handwriting",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41586-021-03506-2 | title=High-performance brain-to-text communication via handwriting | authors=Francis R. Willett, Donald T. Avansino, Leigh R. Hochberg, Jaimie M. Henderson, Krishna V. Shenoy | review",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "doi-10.1038-s41593-026-02303-2",
+   "key": "t:noninvasivedecodingoftypedsentencesfromhumanbrainactivity",
+   "title": "Noninvasive decoding of typed sentences from human brain activity",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "scalp EEG study that does not classify written or imagined letters (main-text keyword match only)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-24972-y",
+   "key": "p:doi-10.1038-s41598-025-24972-y",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "merge",
+   "reason": "later, version of arxiv-2510.19832",
+   "timing": "later"
+  },
+  {
+   "pid": "doi-10.1080-2326263x.2023.2283345",
+   "key": "t:whatstakeholderswithneurodegenerativeconditionsvalueaboutspeechandaccuracyindeve",
+   "title": "What stakeholders with neurodegenerative conditions value about speech and accuracy in development of BCI systems for communication",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "qualitative, no quantitative performance measures; self-selected sample | themes + vignette responses | 90 WPM imagined-handwriting BCI",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1101-2024.07.02.24309802",
+   "key": "t:decodingimaginaryhandwritingtrajectorieswithshapeandtimedistortionlossforbrainto",
+   "title": "Decoding imaginary handwriting trajectories with shape and time distortion loss for brain-to-text communication",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2024.07.02.24309802 | doi=10.1101/2024.07.02.24309802 | title=Decoding imaginary handwriting trajectories with shape and time distortion loss for brain-to-text communication | authors=Guangxiang Xu, Zebin Wang",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "doi-10.1101-2025.10.13.682161",
+   "key": "t:towardsdecodinginnerspeechfromeegandmeg",
+   "title": "Towards decoding inner speech from EEG and MEG",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "scalp EEG study that does not classify written or imagined letters (main-text keyword match only)"
+  },
+  {
+   "pid": "doi-10.1109-msp.2024.3484629",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s, epilepsy ECoG patients, anarthric paralysis patient, healthy MEG/EEG listeners | Dataset.content_inventory=examples: handwriting-sentences BrainGate, ECoG overt/attempted speech, imagined speech, MEG/EEG story-listening | modalities=intracortica",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1109-tbme.2026.3691322",
+   "key": "t:neuralspellingaspellbasedbcisystemforlanguageneuraldecoding",
+   "title": "Neural Spelling: A Spell-Based BCI System for Language Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=full-alphabet non-invasive EEG letter decoding via handwriting-trajectory curriculum + GenAI/LLM sentence-level correction | Study.unit_of_analysis=letter-level top-1/3/5 accuracy",
+   "decision": "target",
+   "reason": "the target"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-7306546-v1",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nventory=15 bisyllabic Russian words, 5 presentations per session; 3 speech conditions (overt, articulated, imagined) + handwriting task; 75 trials/participant/session; 6s epochs | Acquisition.signal_quality=sEEG depth electrodes (Ad-Tech Probe Dep",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: ecog,other)"
+  },
+  {
+   "pid": "doi-10.3390-s23125575",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuralsignalsareview",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.3390-s23125575 | doi=10.3390/s23125575 | title=Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review | authors=Nigam, Singh, Mirza | venue=Sensors 23(12):5575 | extra.Task.targ",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.3390-s25133987",
+   "key": "t:towardspredictivecommunicationthefusionoflargelanguagemodelsandbraincomputerinte",
+   "title": "Towards Predictive Communication: The Fusion of Large Language Models and Brain-Computer Interface",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| production_labels=instructed_imagery, attempted_speech, other | Dataset.content_inventory=reviewed corpora: imagined-handwriting ECoG, P300 speller sessions, inner-speech EEG datasets (Thinking-out-loud, Chisco) | Dataset.collection_protocol=per",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.7717-peerj-cs.2938",
+   "key": "t:systematicreviewprogressineegbasedspeechimagerybraincomputerinterfacedecodingand",
+   "title": "Systematic review: progress in EEG-based speech imagery brain-computer interface decoding and encoding research",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "isca-telaar14_interspeech",
+   "key": "t:biokitrealtimedecoderforbiosignalprocessing",
+   "title": "BioKIT - real-time decoder for biosignal processing",
+   "year": 2014,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "in/motion fields can build online decoders | Study.unit_of_analysis=per-task decode performance: EMG silent-speech WER, airwriting WER, GlobalPhone ASR error rates + real-time factor | task_encoding=attempted_utterance | task_family=phoneme_or_cha",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: surface_emg,other,microphone)"
+  },
+  {
+   "pid": "peerj-40989443-eegimgrev",
+   "key": "t:systematicreviewprogressineegbasedspeechimagerybcidecodingandencodingresearch",
+   "title": "Systematic review: progress in EEG-based speech imagery BCI decoding and encoding research",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-10303480-speechhand",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuraldata",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Data",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Machine-Learning Methods for Speech and Handwriting Detection Using Neural Data | authors=Sen, Sheehan, Raman | Study.research_objective=machine-learning methods for sp",
+   "decision": "exclude",
+   "reason": "scalp EEG study that does not classify written or imagined letters (main-text keyword match only)"
+  },
+  {
+   "pid": "pmc-10346878-bcastate",
+   "key": "t:stateoftheartonbraincomputerinterfacetechnology",
+   "title": "State-of-the-Art on Brain-Computer Interface Technology",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-11224314-imgchars",
+   "key": "t:temporalspatialcrossattentionnetworkforrecognizingimaginedcharacters",
+   "title": "Temporal-spatial cross attention network for recognizing imagined characters",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Temporal-spatial cross attention network for recognizing imagined characters | authors=Xu, Zhou, Shen | venue=Scientific Reports | Study.research_objective=recognizing imagined characters from EE",
+   "decision": "exclude",
+   "reason": "classifies intracortical spiking data of handwritten characters, not scalp EEG"
+  },
+  {
+   "pid": "pmc-11561076-icn-review",
+   "key": "t:implantedcorticalneuroprostheticsforspeechandmovementrestoration",
+   "title": "Implanted cortical neuroprosthetics for speech and movement restoration",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ntational drift countered by continuous online recalibration, achieving >90% accuracy without retraining for >1 year on handwriting | EvaluationProtocol.experimental_design=Decoding evaluated in laboratory trials: BrainGate cursor/handwriting tasks",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode,ecog,other)"
+  },
+  {
+   "pid": "pmc-11561076-impnp",
+   "key": "t:implantedcorticalneuroprostheticsforspeechandmovementrestoration",
+   "title": "Implanted cortical neuroprosthetics for speech and movement restoration",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=review of implanted cortical neuroprostheses covering handwriting and speech decoding demonstrations | Dataset.counts_by_unit=patients with paralysis or speech loss | tested_populati",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: ecog,intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc-12185313-hwstates",
+   "key": "t:humanmotorcortexencodescomplexhandwritingthroughasequenceofstableneuralstates",
+   "title": "Human motor cortex encodes complex handwriting through a sequence of stable neural states",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Human motor cortex encodes complex handwriting through a sequence of stable neural states | authors=Li, Wang, et al. | venue=Nature Human Behaviour | Study.researc",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc-12453656-eegsirev",
+   "key": "t:systematicreviewprogressineegbasedspeechimagerybraincomputerinterfacedecodingand",
+   "title": "Systematic review: progress in EEG-based speech imagery brain-computer interface decoding and encoding research",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-12453656-eegspeech-review",
+   "key": "t:systematicreviewprogressineegbasedspeechimagerybraincomputerinterfacedecodingand",
+   "title": "Systematic review: progress in EEG-based speech imagery brain-computer interface decoding and encoding research",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-12561361-b2text",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication | authors=Xu, Wang, Xu, Zhu | venue=Ad",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc-12561361-handtraj",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignals",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding Handwriting Trajectories from Intracortical Brain Signals | authors=handwriting-traj group | Study.research_objective=intracorti",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc-12561361-handwrite-b2t",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12561361-handwrite-b2t | title=Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication | autho",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc-12635066-eeg-handwrite",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwritingrecognitionfromeegsigna",
+   "title": "A low-latency neural inference framework for real-time handwriting recognition from EEG signals on an edge device",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=A low-latency neural inference framework for real-time handwriting recognition from EEG signals on an edge device | venue=Scientific Reports (2025) | doi=10.1038/s41598-025-24972-y |",
+   "decision": "merge",
+   "reason": "later, version of arxiv-2510.19832",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12635066-eeghandw",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwritingrecognitionfromeegsigna",
+   "title": "A low-latency neural inference framework for real-time handwriting recognition from EEG signals",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=A low-latency neural inference framework for real-time handwriting recognition from EEG signals | authors=Sen, Soni, Virmani, Parekh | venue=Scientific Reports | Study.research_object",
+   "decision": "merge",
+   "reason": "later, version of arxiv-2510.19832",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12635066-lowlat",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwriting",
+   "title": "A low-latency neural inference framework for real-time handwriting",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=A low-latency neural inference framework for real-time handwriting | authors=low-latency group | Study.research_objective=low-latency real-time neural handwriting inference | Study.st",
+   "decision": "merge",
+   "reason": "later, version of arxiv-2510.19832",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12686446-mdataset",
+   "key": "t:anopendatasetofmultidimensionalsignalsbasedondifferentspeechpatternsinpragmaticm",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e | task_encoding=imagined_utterance | task_family=phoneme_or_character_classification | extra.Task.scope=read Mandarin characters/sentences in overt, silent, imagined modes | target_population=speech_impairment | tested_population=healthy_volunteers | Cohort.demographics=30 adults 17",
+   "decision": "exclude",
+   "reason": "scalp EEG study that does not classify written or imagined letters (main-text keyword match only)"
+  },
+  {
+   "pid": "pmc-12871243-xbrain",
+   "key": "t:crossbraintransferofhighperformanceintracorticalspeechandhandwritingbcis",
+   "title": "Cross-brain transfer of high-performance intracortical speech and handwriting BCIs",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cross-brain transfer of high-performance intracortical speech and handwriting BCIs | authors=Levin AD; Avansino DT; Kamdar FB; Card NS; Wairagkar M; Jacques BG; Jude JJ; Iacobacci C; Lacayo BE;",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc-12966342-ccshi",
+   "key": "t:aneegdatasetforhandwritingimagerydecodingofchinesecharacterstrokesandpinyinsingl",
+   "title": "An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin single vowels",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-12966342-ccshi | title=An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin single vowels | authors=Wang Fan, Chen Yanxiao, Wang Peng,",
+   "decision": "merge",
+   "reason": "later, version of pmc-12966342-hwieeg",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12966342-hwieeg",
+   "key": "t:aneegdatasetforhandwritingimagerydecodingofchinesecharacterstrokesandpinyin",
+   "title": "An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin | authors=Wang, Chen, Wang, Gong, Xu | venue=Scientific Dat",
+   "decision": "include",
+   "reason": "later: handwriting-imagery EEG data set of Chinese strokes and Pinyin vowels (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-13133357-handwmv",
+   "key": "t:corticalrepresentationofmultidimensionalhandwritingmovementandi",
+   "title": "Cortical representation of multidimensional handwriting movement and i",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Cortical representation of multidimensional handwriting movement and i | authors=handwriting group | Study.research_objective=handwriting-movement cortical 96.7% | Study.st",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc-13133357-handwriting3d",
+   "key": "t:corticalrepresentationofmultidimensionalhandwritingmovementandimplicationsforneu",
+   "title": "Cortical representation of multidimensional handwriting movement and implications for neuroprostheses",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Cortical representation of multidimensional handwriting movement and implications for neuroprostheses | authors=Wang, Xu, Yu, Xu, Zhu | venue=Nature Communications | Study.",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc-13317629-fullstack",
+   "key": "t:fullstackarchitecturesforintelligentbraincomputerinterfaces",
+   "title": "Full-Stack Architectures for Intelligent Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "wireless, decoding algorithms (CNN/RNN/Transformer); benchmark table incl. brain-to-voice PER 37.1% <10ms and attempted-handwriting WER 1.5% | task_encoding=attempted_utterance | task_family=speech_reconstruction | target_population=combined_impair",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-13324735-fingerspell",
+   "key": "t:fingerspellingasapathwaytodeafchildrensreadingascopingreview",
+   "title": "Fingerspelling as a pathway to deaf childrens reading: a scoping review.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-13601420-seeginner",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sis=11 epilepsy patients under presurgical sEEG monitoring; tasks: overt, articulated, and imagined (inner) speech plus handwriting; time/frequency spectral analyses in alpha 8-12 Hz and gamma 50-80 Hz over temporal/frontal regions; 3-way ML decodi",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: ecog)"
+  },
+  {
+   "pid": "pmc-13633113-b2qwerty",
+   "key": "t:noninvasivedecodingoftypedsentencesfromhumanbrainactivity",
+   "title": "Noninvasive decoding of typed sentences from human brain activity",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "scalp EEG study that does not classify written or imagined letters (main-text keyword match only)"
+  },
+  {
+   "pid": "pmc-13633126-bitype",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "; per-block chars/min and raw/post-LM char+word error rates across sessions; calibration-scaling test (30→70 trials) vs handwriting decode | EvaluationRun.execution_artifacts=T18: peak 110 chars/min → 22 WPM (81% of able-bodied 27.3 WPM smartphone)",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc-7116116-imaginedchars",
+   "key": "t:towardsanintuitivecommunicationbcidecodingvisuallyimaginedcharactersfromtheearly",
+   "title": "Towards an intuitive communication-BCI: decoding visually imagined characters from the early visual cortex using high-field fMRI",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards an intuitive communication-BCI: decoding visually imagined characters from the early visual cortex using high-field fMRI | authors=van den Boom MA, Vansteensel MJ, Koppeschaar MI | venue=B",
+   "decision": "exclude",
+   "reason": "fMRI decoding of visually imagined characters, not scalp EEG"
+  },
+  {
+   "pid": "pmc-8163299-b2thand",
+   "key": "t:highperformancebraintotextcommunicationviahandwriting",
+   "title": "High-performance brain-to-text communication via handwriting",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=High-performance brain-to-text communication via handwriting | authors=Willett group | Study.research_objective=brain-to-text handwriting 90cpm 94.1% | Study.study_design=contro",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc-8231488-correntropyfilter",
+   "key": "t:anonlinearmaximumcorrentropyinformationfilterforhighdimensionalneuraldecoding",
+   "title": "A Nonlinear Maximum Correntropy Information Filter for High-Dimensional Neural Decoding",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc-9560163-deepsharpwave",
+   "key": "t:deeplearningbasedfeatureextractionforpredictionandinterpretationofsharpwaverippl",
+   "title": "Deep learning-based feature extraction for prediction and interpretation of sharp-wave ripples in the rodent hippocampus",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc-9912159-steppingbci",
+   "key": "t:braincomputerinterfacecontrolofsteppingfrominvasiveelectrocorticographyupperlimb",
+   "title": "Brain-Computer interface control of stepping from invasive electrocorticography upper-limb motor cortex",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: ecog)"
+  },
+  {
+   "pid": "pmc-pmc11086983",
+   "key": "t:plugandplaystabilityforintracorticalbraincomputerinterfacesaoneyeardemonstration",
+   "title": "Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eudo-labels for continual online decoder updates | Study.unit_of_analysis=word error rate / decoding accuracy of online handwriting iBCI over 403 days vs recalibration baselines | task_encoding=attempted_utterance | task_family=spelling_text_entry",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: intracortical_microelectrode)"
+  },
+  {
+   "pid": "pmc13075287-cheonjiin",
+   "key": "t:acheonjiinlayoutmentalspellerdevelopingasimpleandcosteffectiveeegbasedbraincompu",
+   "title": "A Cheonjiin Layout Mental Speller: Developing a Simple and Cost-Effective EEG-Based Brain-Computer Interface System",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "scalp EEG study that does not classify written or imagined letters (main-text keyword match only)"
+  },
+  {
+   "pid": "rs-10911750-eeg-handwriting-trie",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=rs-10911750-eeg-handwriting-trie | title=Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagin",
+   "decision": "merge",
+   "reason": "later, version of rs-10911750-xsadapt",
+   "timing": "later"
+  },
+  {
+   "pid": "rs-10911750-handwrieeg",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | Study.study_design=controlled_experiment | Study.research_objective=cross-subject personalization with",
+   "decision": "merge",
+   "reason": "later, version of rs-10911750-xsadapt",
+   "timing": "later"
+  },
+  {
+   "pid": "rs-10911750-xsadapt",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | authors=Soni, Sen, Chatterjee (University of Florida) | venue=Research Square preprint 10.21203/rs.3.r",
+   "decision": "include",
+   "reason": "later: cross-participant adaptation on the arxiv-2510.19832 data (first public 2026-09)",
+   "timing": "later"
+  },
+  {
+   "pid": "rs-11207165-banglavsr",
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbangla",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "o 23036345 | Study.research_objective=First character-level VSR for Bangla: visual-only character transducer generating written characters in order (no fixed label list); speaker-independent protocol on LipBengal; five training seeds | Study.study_design=co",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "rs-7306546-seeg-innerspeech",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "test whether imagined (inner) speech is a neurally distinct phenomenon vs overt/articulated speech and vs a motor task (handwriting). | Study.study_design=controlled_experiment | task_family=speech_activity_detection | elicitation=instructed_conten",
+   "decision": "exclude",
+   "reason": "not a scalp EEG decoder (signal: ecog,other,microphone)"
+  },
+  {
+   "pid": "cite:pei2021online",
+   "key": "cite:cite:pei2021online",
+   "title": "Online recognition of handwritten characters from scalp-recorded brain activities during handwriting",
+   "year": 2021,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior: executed writing of the symbols of HELLO, WORLD! in a fixed repeated sentence, 5 participants; cited by the target (ref. 20)",
+   "timing": "prior"
+  },
+  {
+   "pid": "cite:tripathi2024neuroair",
+   "key": "cite:cite:tripathi2024neuroair",
+   "title": "NeuroAiR: Deep Learning Framework for Airwriting Recognition From Scalp-Recorded Neural Signals",
+   "year": 2023,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior: air-writing of 26 uppercase letters, one prompted letter per trial in 100 sets of 26 (order within a set not stated), 10 participants, 31 channels (arXiv 2308.03555 v1, 2023-08); cited by the target",
+   "timing": "prior"
+  },
+  {
+   "pid": "cite:crell2024handwritten",
+   "key": "cite:cite:crell2024handwritten",
+   "title": "Handwritten character classification from EEG through continuous kinematic decoding",
+   "year": 2024,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior: index-finger writing of ten letters shuffled in random order, 20 participants, 64 channels; cue faded out before writing (bioRxiv 10.1101/2024.04.26.591369, 2024-04); found by citation search",
+   "timing": "prior"
+  },
+  {
+   "pid": "cite:ravishankar2025decoding",
+   "key": "cite:cite:ravishankar2025decoding",
+   "title": "Decoding Imagined Handwriting from EEG",
+   "year": 2025,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "concurrent: reanalysis of NeuroAiR and Pei and Ouyang data plus imagined handwriting (arXiv 2503.11202 v1, 2025-03); found by citation search",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "cite:ullah2021imagined",
+   "key": "cite:cite:ullah2021imagined",
+   "title": "Imagined character recognition through EEG signals using deep convolutional neural network",
+   "year": 2021,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior: visual imagery of 26 letters; found by citation search",
+   "timing": "prior"
+  }
+ ],
+ "usual_approach": {
+  "design": "a partial letter set (ten letters or the symbols of one sentence), handwritten",
+  "n": 2,
+  "tier": "confirmed",
+  "population_unique": 4,
+  "pids": [
+   "cite:pei2021online",
+   "cite:crell2024handwritten",
+   "cite:tripathi2024neuroair",
+   "cite:ullah2021imagined"
+  ],
+  "note": "4 earlier scalp EEG letter decoders (all read): Pei and Ouyang 2021 write the symbols of one fixed sentence; Crell and Mueller-Putz (bioRxiv 2024-04) write ten letters shuffled in random order; NeuroAiR (Tripathi et al., arXiv 2023-08) air-writes 26 letters, one prompted letter per trial in 100 sets of 26, order within a set not stated; Ullah and Halim 2021 use visual imagery of 26 letters. Partial letter set 2 of 4; all 26 letters 2 of 4 (one executed air-writing, one imagery); random order stated 1 of 4 (ten letters). The target writes 26 letters on a tablet in randomized order."
+ },
+ "read_fulltext": [
+  {
+   "pid": "cite:tripathi2024neuroair",
+   "role": "prior",
+   "loc": "Sec. II-A (arXiv 2308.03555 v1)",
+   "quote": "Every letter of the alphabet was recorded separately"
+  },
+  {
+   "pid": "cite:tripathi2024neuroair",
+   "role": "sota",
+   "loc": "Abstract (arXiv 2308.03555 v1)",
+   "quote": "The highest accuracy achieved in this study is 44.04% using Independent Component Analysis components and the EEGNet classification model."
+  },
+  {
+   "pid": "cite:crell2024handwritten",
+   "role": "prior",
+   "loc": "Dataset description, Experimental Paradigm",
+   "quote": "In every run, the set of ten letters was written four times by shuffling the set of ten letters randomly and concatenating the shuffled sets."
+  },
+  {
+   "pid": "cite:pei2021online",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Five participants were instructed to write the sentence ‘HELLO, WORLD!’ repeatedly on a tablet while their brain signals were simultaneously recorded by electroencephalography (EEG)."
+  },
+  {
+   "pid": "cite:ullah2021imagined",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The model also achieves an average recognition rate of 95.2% for the 26 English-language alphabets."
+  },
+  {
+   "pid": "doi-10.1109-tbme.2026.3691322",
+   "role": "target",
+   "loc": "Sec. V-C",
+   "quote": "The sequence of the 26 letters was randomized for each participant, with each letter repeated 25 times, resulting in a total of 650 trials (25×26) per participant."
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "missed": []
+ },
+ "state_of_the_art": {
+  "pid": "cite:tripathi2024neuroair",
+  "year": 2023,
+  "metric": "26-class accuracy, executed air-writing of 26 letters, 10 participants, 31 channels, 10-fold within participant (air versus stylus; order within a set not stated)",
+  "value": 44.04,
+  "unit": "% accuracy",
+  "timing": "prior"
+ },
+ "tally": {
+  "slot_filled_unique": 5595,
+  "string_match_unique": 38,
+  "fulltext_only_folders": 17,
+  "usual_approach": {
+   "design": "a partial letter set (ten letters or the symbols of one sentence), handwritten",
+   "n": 2,
+   "tier": "confirmed",
+   "population_unique": 4
+  },
+  "state_of_the_art": {
+   "pid": "cite:tripathi2024neuroair",
+   "year": 2023,
+   "metric": "26-class accuracy, executed air-writing of 26 letters, 10 participants, 31 channels, 10-fold within participant (air versus stylus; order within a set not stated)",
+   "value": 44.04,
+   "unit": "% accuracy",
+   "timing": "prior"
+  },
+  "read": 5,
+  "read_prior": [
+   "cite:crell2024handwritten",
+   "cite:pei2021online",
+   "cite:tripathi2024neuroair",
+   "cite:ullah2021imagined"
+  ],
+  "unread": 8,
+  "confirmed_unique": 9,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "neural-spelling-a-spell-based-bci-system-for-language-neural-decoding"
+ ]
+}

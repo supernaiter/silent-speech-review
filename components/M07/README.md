@@ -1256,6 +1256,21 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Invariance between subjects of brain wave representations of language | 1999 |  |
 | Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
 
+## neural-spelling-sentence-language-correction
+
+- Table: [`neural-spelling-sentence-language-correction.csv`](neural-spelling-sentence-language-correction.csv) (119 slot-filled, 159 pattern match, usual design in 6, 6 read in full)
+- Inclusion rule: Neural decoders (intracortical, ECoG, sEEG, scalp EEG, MEG) that decode a sequence of letters, characters or syllables and turn it into sentences with a language model, first public before 2024-07 (target first public 2025-01: prior before 2024-07, [concurrent] 2024-07 to 2025-07, [later] after 2025-07). Boundary: selection interfaces with word completion only (cursor typing, switch scanning), word- or phoneme-level speech decoders, non-neural signals, reviews and data sets are excluded; versions and reports of one experiment count once. Design compared: how the language model meets the decoder (per-step probabilities into beam search, fusion or rescoring, versus a generative model fine-tuned on synthetic decoder errors that rewrites a discrete letter string).
+- Used in: [Neural Spelling: A Spell-Based BCI System for Language Neural Decoding](../../reviews/neural-spelling-a-spell-based-bci-system-for-language-neural-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication |  |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2020 |  |
+| Acoustic inspired brain-to-sentence decoder for logosyllabic language | 2024 |  |
+| Brain-computer interface with language model-electroencephalography fusion for locked-in syndrome | 2014 |  |
+
 ## neural-word-decoder-vocabulary-selection
 
 - Table: [`neural-word-decoder-vocabulary-selection.csv`](neural-word-decoder-vocabulary-selection.csv) (119 slot-filled, 127 pattern match, usual design in 21, 5 read in full)

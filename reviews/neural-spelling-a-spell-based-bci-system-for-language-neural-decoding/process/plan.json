@@ -1,0 +1,47 @@
+{
+ "target": "doi-10.1109-tbme.2026.3691322",
+ "first_public": "2025-01",
+ "window": "prior before 2024-07; [concurrent] 2024-07 to 2025-07; [later] after 2025-07",
+ "changed": [
+  "M04",
+  "M07"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Cued single-letter trials.",
+  "M02": "No training-only target beyond the label; trajectory images enter through the M06 loss.",
+  "M03": "Within-participant training.",
+  "M05": "64-channel wet EEG.",
+  "M06": "Two-layer CNN on EEG with a contrastive loss to a ResNet18 trajectory encoder.",
+  "M08": "Text.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Cue as label; story text as sentence reference.",
+  "M13": "Offline."
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "eeg-handwritten-letter-paradigm",
+   "metric": "26-class letter accuracy",
+   "better": "higher",
+   "inclusion_rule": "Decoders that classify letters or characters from scalp EEG recorded while a person writes them (on a tablet, on paper or in the air) or imagines them, first public before 2024-07 (target first public 2025-01 as arXiv 2501.17489 v1: prior before 2024-07, [concurrent] 2024-07 to 2025-07, [later] after 2025-07). Design compared: the letter set and how the classes are ordered during recording. Boundary: intracortical and ECoG handwriting decoders, speech imagery of letters, perception of displayed letters, fMRI, datasets without a decoder and reviews are excluded; versions count once; decoders cited by the target or found by citation search are added with a cite: id."
+  },
+  {
+   "slot": "M07",
+   "topic": "neural-spelling-sentence-language-correction",
+   "metric": "sentence CER/WER",
+   "better": "lower",
+   "inclusion_rule": "Neural decoders (intracortical, ECoG, sEEG, scalp EEG, MEG) that decode a sequence of letters, characters or syllables and turn it into sentences with a language model, first public before 2024-07 (target first public 2025-01: prior before 2024-07, [concurrent] 2024-07 to 2025-07, [later] after 2025-07). Boundary: selection interfaces with word completion only (cursor typing, switch scanning), word- or phoneme-level speech decoders, non-neural signals, reviews and data sets are excluded; versions and reports of one experiment count once. Design compared: how the language model meets the decoder (per-step probabilities into beam search, fusion or rescoring, versus a generative model fine-tuned on synthetic decoder errors that rewrites a discrete letter string)."
+  },
+  {
+   "slot": "M12",
+   "topic": "neural-spelling-sentence-evaluation-source",
+   "metric": "sentence CER/WER on decoded recordings",
+   "better": "lower",
+   "inclusion_rule": "Neural decoders (intracortical, ECoG, sEEG, scalp EEG, MEG) that decode a sequence of letters, characters or syllables and turn it into sentences with a language model, first public before 2024-07 (target first public 2025-01: prior before 2024-07, [concurrent] 2024-07 to 2025-07, [later] after 2025-07). Boundary: selection interfaces with word completion only (cursor typing, switch scanning), word- or phoneme-level speech decoders, non-neural signals, reviews and data sets are excluded; versions and reports of one experiment count once. Design compared: where the sentence-level error rates come from (letter sequences decoded from neural recordings of the sentences, versus letter strings simulated from aggregated confusion statistics)."
+  }
+ ]
+}
