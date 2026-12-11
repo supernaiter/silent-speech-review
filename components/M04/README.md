@@ -280,6 +280,51 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Speech synthesis from neural decoding of spoken sentences | 2019 |  |
 | Across-speaker articulatory reconstruction from sensorimotor cortex for generalizable brain-computer interface | 2026 |  |
 
+## neural-speech-decoding-without-auditory-feedback
+
+- Table: [`neural-speech-decoding-without-auditory-feedback.csv`](neural-speech-decoding-without-auditory-feedback.csv) (5595 slot-filled, 196 pattern match, usual design in 7, 7 read in full)
+- Inclusion rule: Neural decoders (EEG, MEG, ECoG, sEEG, intracortical) of produced or attempted speech content or speech activity that report decoding, within the same participants, both for speech the speaker hears and for a condition in which the speaker does not hear their own voice while articulating (mimed, mouthed or silently attempted speech, or overt speech with auditory feedback masked or altered). Boundary: contrasts of overt with imagined or inner speech only, whispered speech (still audible), perception-only decoding, classification of the speech mode itself, reviews, datasets without a decoding check, non-neural sensors (EMG, video, ultrasound) and fMRI are excluded, because non-neural sensors record articulator output, not the cortical feedback loop; versions count once.
+- Used in: [The effect of perceived auditory feedback on speech Brain-Computer Interface decoding performance](../../reviews/the-effect-of-perceived-auditory-feedback-on-speech-brain-computer-interface-decoding-performance/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Towards Dynamic Neural Communication and Speech Neuroprosthesis Based on Viseme Decoding |  |  |
+| Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech | 2026 |  |
+| Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech |  |  |
+| Investigating Neural Representations of Vocalized, Mimed, and Imagined Speech | 2026 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months | 2023 |  |
+| doi-10.1038-s41586-019-1119-1 |  |  |
+| doi-10.1038-s41586-025-09127-3 |  |  |
+| doi-10.1038-s41597-025-04741-2 |  |  |
+| doi-10.1038-s41597-025-06346-1 |  |  |
+| Word classification across speech modes from low-density electrocorticography signals | 2026 |  |
+| The Nested Hierarchy of Overt, Mouthed, and Imagined Speech Activity Evident in Intracranial Recordings | 2022 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| Don't put words in my mouth: speech perception can falsely activate a brain-computer interface | 2025 |  |
+| doi-10.3389-fpsyg.2026.1833448 |  |  |
+| Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech | 2026 |  |
+| VocalMind: A Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech in Tonal Language |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS | 2024 |  |
+| Don't put words in my mouth: Speech perception can generate False Positive activations in speech motor cortex | 2024 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| VocalMind: A Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech | 2025 |  |
+| Don2019t put words in my mouth: speech perception can falsely activate a brain-computer interface | 2025 |  |
+| Don’t put words in my mouth: speech perception can falsely activate a brain-computer interface | 2025 |  |
+| Dont put words in my mouth: speech perception can falsely activate | 2025 |  |
+| An instantaneous voice-synthesis neuroprosthesis | 2025 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2025 |  |
+| 3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech | 2025 |  |
+| 3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech | 2025 |  |
+| 3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt | 2025 |  |
+| pmc-13453738-chineeg |  |  |
+| pmc-13453738-chinese-eeg |  |  |
+| pmc-13453738-chineseds |  |  |
+| pmc-13453738-cneeg |  |  |
+| Speech synthesis from neural decoding of spoken sentences | 2019 |  |
+| VocalMind: A Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech in Tonal Language | 2025 |  |
+| pmcid-PMC13453738 |  |  |
+
 ## neural-text-entry-action
 
 - Table: [`neural-text-entry-action.csv`](neural-text-entry-action.csv) (5595 slot-filled, 154 pattern match, usual design in 68, 4 read in full)
