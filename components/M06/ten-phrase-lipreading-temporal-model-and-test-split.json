@@ -136,6 +136,44 @@
    "role": "sota",
    "loc": "Table 3",
    "quote": "4-Layer CNN + MP-LSTM (Ours) 94.6% 95.6% 95.0% 96.8%"
+  },
+  {
+   "pid": "arxiv-1701.05847",
+   "role": "prior",
+   "loc": "Sec. 5, Table 1",
+   "quote": "with a classiﬁcation accuracy of 84.5%",
+   "note": "[concurrent] (2017-01); end-to-end encoder and BLSTM on the same 12 test subjects; also reports the challenge baseline 74.8%",
+   "review": "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
+  },
+  {
+   "pid": "w2594690981-lrw",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "MT 91.4% 93.2%",
+   "note": "[concurrent] (2016-11); 93.2% frontal OuluVS2 phrases with BBC pre-training",
+   "review": "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "93.6 (1.0) 95.6",
+   "review": "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
+  },
+  {
+   "pid": "arxiv-2105.02802",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "4-Layer CNN + MP-LSTM (Ours) 94.6% 95.6% 95.0% 96.8%",
+   "review": "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
+  },
+  {
+   "pid": "pmc-9099765-mvlip",
+   "role": "sota",
+   "loc": "Table 2; Sec. 3.1",
+   "quote": "98.31 97.89 97.21 96.78 97.55",
+   "note": "same split: twelve test speakers (Sec. 3.1)",
+   "review": "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
   }
  ],
  "candidates": [
@@ -1350,6 +1388,117 @@
   "known_item_recall": 1.0
  },
  "used_by": [
-  "lip-reading-to-distinguish-phrases-using-squeezenet"
+  "lip-reading-to-distinguish-phrases-using-squeezenet",
+  "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
+ ],
+ "inclusion_rule_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": "Same inclusion rule as the topic table (recognizers reporting a visual-only accuracy of their own for the ten OuluVS2 phrases), re-dated against the target's first public month 2016-11: prior before 2016-05, [concurrent] 2016-05 to 2017-05, [later] after. The OuluVS2 challenge baseline (Anina et al. 2015, DCT + HMM, leave-one-subject-out) has no source text in the collection; it is counted as the one prior result, with its value taken from the target and from Petridis et al. 2017.",
+ "dated_population_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": {
+  "prior": 0,
+  "prior_without_source_text": 1,
+  "concurrent": 2,
+  "later": 11,
+  "unresolved": 0,
+  "total_with_target": 14,
+  "concurrent_pids": [
+   "w2594690981-lrw",
+   "arxiv-1701.05847"
+  ],
+  "later_pids": [
+   "arxiv-1709.04343",
+   "isca-zimmermann17_avsp",
+   "arxiv-1709.00443",
+   "arxiv-1802.06399",
+   "arxiv-1901.10139",
+   "arxiv-1904.01954",
+   "doi-10.1109-access.2019.2927166",
+   "arxiv-2105.02802",
+   "mdpi-fi13070182",
+   "doi-10.47831-mjpas.v3i4.306",
+   "pmc-9099765-mvlip"
+  ]
+ },
+ "design_counts_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": {
+  "prior": {
+   "population": 1,
+   "DCT features with HMM, leave-one-subject-out (challenge baseline)": 1
+  },
+  "concurrent": {
+   "population": 2,
+   "end-to-end network with BLSTM, 12 held-out test subjects": 1,
+   "multi-frame CNN pre-trained on BBC data": 1
+  },
+  "later": {
+   "population": 11,
+   "PCA network front end": 1,
+   "note": "the one later PCA-network study is the same group's multi-view follow-up"
+  }
+ },
+ "usual_approach_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": {
+  "design": "the challenge baseline: DCT features with an HMM, leave-one-subject-out cross-validation (the only earlier ten-phrase result)",
+  "n": 1,
+  "tier": "confirmed",
+  "population_unique": 1,
+  "pids": [
+   "arxiv-1701.05847"
+  ],
+  "note": "no earlier ten-phrase recognizer in the collection; value 74.8% from the target (Sec. 4.2) and Petridis et al. 2017 (Sec. 5)"
+ },
+ "state_of_the_art_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": {
+  "pid": "pmc-9099765-mvlip",
+  "year": 2022,
+  "metric": "OuluVS2 ten-phrase accuracy, frontal view, video only, the standard 12 test speakers, one reported value labelled Top 10 Accuracy, data augmentation and CTC decoding; with repeated runs the best is 93.6 (s.d. 1.0, ten runs, arxiv-1904.01954)",
+  "value": 98.31,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "tally_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 90,
+  "usual_approach": {
+   "design": "the challenge baseline: DCT features with an HMM, leave-one-subject-out cross-validation (the only earlier ten-phrase result)",
+   "n": 1,
+   "tier": "confirmed",
+   "population_unique": 1
+  },
+  "state_of_the_art": {
+   "pid": "pmc-9099765-mvlip",
+   "year": 2022,
+   "metric": "OuluVS2 ten-phrase accuracy, frontal view, video only, the standard 12 test speakers, one reported value labelled Top 10 Accuracy, data augmentation and CTC decoding; with repeated runs the best is 93.6 (s.d. 1.0, ten runs, arxiv-1904.01954)",
+   "value": 98.31,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 3,
+  "read_prior": [
+   "arxiv-1701.05847"
+  ],
+  "read_concurrent": [
+   "w2594690981-lrw",
+   "arxiv-1701.05847"
+  ],
+  "read_sota": [
+   "arxiv-1904.01954",
+   "arxiv-2105.02802",
+   "pmc-9099765-mvlip"
+  ]
+ },
+ "candidate_decisions_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": [
+  {
+   "pid": "pmc-9099765-mvlip",
+   "versions": [
+    "pmc-9099765-mvlip",
+    "doi-10.3390-s22093597"
+   ],
+   "title": "End-to-End Sentence-Level Multi-View Lipreading Architecture with Spatial Attention Module Integrated Multiple CNNs and Cascaded Local Self-Attention-CTC",
+   "first_public": [
+    2022,
+    5
+   ],
+   "timing": "later",
+   "decision": "include",
+   "reason": "reports ten-phrase accuracy on the OuluVS2 phrase set with the standard 12 test speakers (Sec. 3.1, Table 2); the topic table listed it as a sentence study"
+  }
  ]
 }
