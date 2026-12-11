@@ -1,0 +1,44 @@
+{
+ "target": "isca-liu20r-lipgraph",
+ "first_public": "2020-10",
+ "window": "prior before 2020-04; [concurrent] 2020-04 to 2021-04; [later] after 2021-04",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "LRW voiced speech",
+  "M02": "word labels",
+  "M03": "staged training of Stafylakis and Tzimiropoulos",
+  "M04": "voiced speech with babble noise on the audio",
+  "M05": "microphone, mouth crop, Dlib lip points",
+  "M07": "closed 500-word set",
+  "M08": "word class",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "LRW labels",
+  "M13": "not stated"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "lip-landmark-geometric-stream",
+   "reuse": "components/M06/lip-landmark-geometric-stream.json",
+   "inclusion_rule": "Lip-reading, VSR or AVSR decoders whose main text puts a graph-network term within 150 characters of a landmark term, plus landmark-graph decoders already labelled in the table and landmark-feature lip readers the target cites; labelled by whether a landmark graph enters the recognizer.",
+   "pattern": "graph convolution | GCN | GNN | graph attention | ST-GCN | lip graph | spatio-temporal graph, within 150 characters of landmark | key point | lip contour | point cloud",
+   "metric": "LRW top-1 accuracy, visual stream",
+   "better": "higher"
+  },
+  {
+   "slot": "M06",
+   "topic": "lrw-audiovisual-word-recognition",
+   "reuse": "components/M06/lrw-audiovisual-word-recognition.json",
+   "inclusion_rule": "Decoders reporting audio-visual word recognition on English LRW, labelled by fusion design (concatenation then recurrent or temporal network, late fusion, cross-modal attention in one or both directions).",
+   "pattern": "LRW and audio-visual; plus LRW with babble noise at -5 dB",
+   "metric": "LRW audio-visual accuracy under babble noise at -5 dB and clean",
+   "better": "higher"
+  }
+ ]
+}

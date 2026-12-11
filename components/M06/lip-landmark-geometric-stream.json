@@ -15974,6 +15974,44 @@
    "loc": "Table 1",
    "quote": "Graph branch & lip graph 49.31",
    "by": "mvib-lip-multi-view-information-bottleneck-for-visual-speech-recognition-via-time-series-modeling"
+  },
+  {
+   "pid": "isca-tao14-digitlip",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "between six of the facial landmarks",
+   "by": "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion"
+  },
+  {
+   "pid": "isca-lan09_avsp",
+   "role": "prior",
+   "loc": "Sec. 2.1",
+   "quote": "is formed by concatenating the appearance parameters with the shape parameters",
+   "by": "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion"
+  },
+  {
+   "pid": "isca-pouthier23-povvsr",
+   "role": "prior",
+   "timing": "later",
+   "loc": "Table 1",
+   "quote": "Face 478 11.7M 62.7",
+   "by": "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "timing": "later",
+   "loc": "Table 2",
+   "quote": "Lip Graph Assisted [32] Graph 30M 49.3 Adaptive GCN [33] Graph 45M 60.7",
+   "by": "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion"
+  },
+  {
+   "pid": "cmc-nestlipgnn",
+   "role": "sota",
+   "timing": "later",
+   "loc": "Table 3",
+   "quote": "NestLipGNN (Ours) 92.3 ± 0.2",
+   "by": "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion"
   }
  ],
  "known_item_recall": {
@@ -15992,6 +16030,7 @@
  },
  "used_by": [
   "landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource",
+  "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion",
   "lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks",
   "lipformer-learning-to-lipread-unseen-speakers-based-on-visual-landmark-transformers",
   "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech",
@@ -20513,6 +20552,241 @@
   "recall": 0.89,
   "missed": [
    "arxiv-1804.11127 (added by decision)"
+  ]
+ },
+ "inclusion_rule_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": "Lip-reading, VSR or AVSR decoders in the collection whose main text puts a graph-network term (graph convolution, GCN, GNN, graph attention, ST-GCN, lip graph, spatio-temporal graph) within 150 characters of a landmark term (landmark, key point, keypoint, lip contour, point cloud), with at least three lip-reading terms in the text, plus the landmark-graph decoders listed in this table for the NestLipGNN review and every landmark-feature lip reader the target cites; each labelled by whether a graph over lip or face landmarks enters the recognizer. Boundary: landmarks used only to detect, align or crop; graphs over pixels, audio or channels; related-work mentions; surveys; and non-speech tasks count as no landmark graph. Dated against 2020-10 (Interspeech 2020, 25-29 October 2020): prior before 2020-04, [concurrent] 2020-04 to 2021-04, [later] after 2021-04.",
+ "decisions_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": [
+  {
+   "pids": "isca-tao14-digitlip; isca-tao14_interspeech",
+   "title": "Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech",
+   "first_public": "2014-09",
+   "bin": "prior",
+   "decision": "include",
+   "design": "landmark distances beside DCT appearance features, no graph (cited by the target as ref. 13)"
+  },
+  {
+   "pids": "isca-lan09_avsp",
+   "title": "Comparing Visual Features for Lipreading",
+   "first_public": "2009-09",
+   "bin": "prior",
+   "decision": "include",
+   "design": "AAM shape parameters concatenated with appearance parameters, no graph"
+  },
+  {
+   "pids": "doi-10.3390-app9081599",
+   "title": "Automatic Lip-Reading System Based on Deep Convolutional Neural Network and Attention-Based Long Short-Term Memory",
+   "first_public": "2019-04",
+   "bin": "prior",
+   "decision": "include",
+   "design": "mouth key points used to locate the mouth region; pixels into the recognizer, no graph"
+  },
+  {
+   "pids": "not in the collection (target ref. 9)",
+   "title": "Wei et al. 2018, three-dimensional joint geometric-physiologic feature for lip reading",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "include",
+   "design": "geometric lip features, no graph (as described by the target)"
+  },
+  {
+   "pids": "arxiv-1810.06990",
+   "title": "LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild",
+   "first_public": "2018-10",
+   "bin": "prior",
+   "decision": "include",
+   "design": "pixel mouth crops only"
+  },
+  {
+   "pids": "not in the collection (cited by SyncVSR Table 2 and Pouthier et al.)",
+   "title": "Sheng et al., adaptive semantic-spatio-temporal graph convolution (ASST-GCN)",
+   "first_public": "2021-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "landmark graph (alone and beside a pixel stream)"
+  },
+  {
+   "pids": "arxiv-2205.10839; arxiv-2205.10839-vsa-survey",
+   "title": "Deep learning for visual speech analysis: a survey",
+   "first_public": "2022-05",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "survey"
+  },
+  {
+   "pids": "arxiv-2302.02141",
+   "title": "LipFormer",
+   "first_public": "2023-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "landmark coordinate stream encoded without a graph"
+  },
+  {
+   "pids": "isca-pouthier23-povvsr; isca-pouthier23_interspeech; interspeech-2023-969-pov",
+   "title": "Another Point of View on Visual Speech Recognition",
+   "first_public": "2023-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "landmark graph alone"
+  },
+  {
+   "pids": "arxiv-2402.11520",
+   "title": "Cross-Attention Fusion of Visual and Geometric Features for Large-Vocabulary Arabic Lipreading",
+   "first_public": "2024-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "landmark graph (GAT) beside a pixel stream"
+  },
+  {
+   "pids": "arxiv-2403.16071",
+   "title": "Landmark-Guided Cross-Speaker Lip Reading with Mutual Information Regularization",
+   "first_public": "2024-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no landmark graph (graph term in the reference list only)"
+  },
+  {
+   "pids": "arxiv-2406.12233; in24-syncvsr; isca-ahn24-syncvsr; isca-ahn24_interspeech",
+   "title": "SyncVSR",
+   "first_public": "2024-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "landmark-only point cloud without a graph (side experiment, 75.1% on LRW); main system pixels"
+  },
+  {
+   "pids": "arxiv-2507.18863",
+   "title": "Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconstruction",
+   "first_public": "2025-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "landmark graph (ST-GCN) beside a pixel stream"
+  },
+  {
+   "pids": "arxiv-2508.07233; arxiv-2508.07233-landvfe",
+   "title": "Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource",
+   "first_public": "2025-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "landmark graph beside a pixel stream"
+  },
+  {
+   "pids": "pmc-12749688-multistream; pmc-12749688-signkeynet; pmc-12749688-signkeynet-miracl",
+   "title": "A multistream attention based neural network for visual speech recognition and sign language understanding",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "no landmark graph (graph term in a sign-language table row)"
+  },
+  {
+   "pids": "doi-10.22452-mjcs.vol38no4.4",
+   "title": "LIPCOORDNET",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "no landmark graph (landmark coordinates as a second stream)"
+  },
+  {
+   "pids": "not in the collection (cited in ijcisim-2986-3dconv and doi-10.20517-ss.2026.38)",
+   "title": "Leveraging 3D-CNN and graph neural network with attention mechanism for visual speech recognition (2025)",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "unclassified (graph input not described by the citing works)"
+  },
+  {
+   "pids": "cmc-nestlipgnn",
+   "title": "NestLipGNN",
+   "first_public": "2026-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "landmark graph beside appearance patches"
+  },
+  {
+   "pids": "arxiv-2606.00751; arxiv-2606-00751-filmhp; arxiv-2606-00751-hpvsr",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "first_public": "2026-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "no landmark graph (related-work mention)"
+  },
+  {
+   "pids": "doi-10.3390-electronics15122677",
+   "title": "KUCHIMOJI",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no landmark graph (image only)"
+  },
+  {
+   "pids": "zenodo-19695886-lipsynclite; zenodo-19695887-lipsynclite",
+   "title": "LipSyncLite",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no landmark graph (related-work mention)"
+  }
+ ],
+ "counts_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": {
+  "keyword_matched_unique_studies": 11,
+  "keyword_matched_folders": 19,
+  "keyword_matched_unique_besides_target": 10,
+  "added_from_table_and_citations": 11,
+  "population_unique_besides_target": 21,
+  "scope": "every source text in the collection naming lip reading, VSR or AVSR at least three times, main text before the reference list"
+ },
+ "design_counts_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": {
+  "prior": {
+   "included": 5,
+   "landmark graph": 0,
+   "landmark or shape features without a graph": 3,
+   "pixels only": 2
+  },
+  "concurrent": {
+   "included": 0
+  },
+  "later": {
+   "included": 15,
+   "excluded (survey)": 1,
+   "landmark graph": 6,
+   "landmark features without a graph": 3,
+   "no landmark graph": 5,
+   "unclassified": 1
+  },
+  "earliest later landmark graph": "Sheng et al., 2021-08"
+ },
+ "usual_approach_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": {
+  "design": "no graph over landmarks: earlier landmark streams enter as distances, coordinates or shape-model parameters; LRW lip readers use pixel crops",
+  "n": 5,
+  "tier": "confirmed (per-study labels over keyword matches and cited works)",
+  "population_unique": 5,
+  "pids": [
+   "isca-tao14-digitlip",
+   "isca-lan09_avsp",
+   "doi-10.3390-app9081599",
+   "arxiv-1810.06990"
+  ]
+ },
+ "state_of_the_art_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": {
+  "pid": "cmc-nestlipgnn",
+  "year": 2026,
+  "timing": "later",
+  "metric": "LRW top-1, landmark graph beside appearance patches, five runs; landmark-only best 75.1 ± 0.1 (point cloud with audio-token targets, arxiv-2406.12233, 2024) and 62.7 with a graph (isca-pouthier23-povvsr, 2023), against the target's 49.31",
+  "value": 92.3,
+  "unit": "%"
+ },
+ "known_item_recall_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": {
+  "seeds": [
+   "isca-liu20r-lipgraph",
+   "isca-pouthier23-povvsr",
+   "arxiv-2507.18863",
+   "arxiv-2508.07233",
+   "arxiv-2402.11520",
+   "cmc-nestlipgnn"
+  ],
+  "seed_basis": "landmark-graph decoders in the collection labelled in this table",
+  "found": 5,
+  "recall": 0.83,
+  "missed": [
+   "arxiv-2402.11520"
   ]
  }
 }

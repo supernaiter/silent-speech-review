@@ -1,0 +1,10 @@
+# Triage of the independent evaluation
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accepted | Crossref and the abstracts confirm two designs. Liu, Wang and Yang (ICPR 2020, published 2021-01) use mutual iterative attention between audio and visual features on LRW. Lee et al. (Applied Sciences, 2020-10) use dual cross-modality attention on LRS2 and LRS3. Tsai et al. (ACL 2019) has two-way crossmodal attention. Both speech recognizers are [concurrent], so `ahead` against prior work stands. | M06 fusion section; Appendix fusion entry (concurrent works added; 2023-2025 statement now scoped to the collection); refs, audit design_counts |
+| 2 | accepted in part | SyncVSR Table 2: "SyncVSR Pointcloud 11M 75.1 ± 0.1" (notes p26). It is a landmark-only input but not a graph, so "landmark-only graphs" was accurate. The higher landmark-only value is now given with its audio-token training targets. | M06 lip-graph State of the art; Appendix classification of SyncVSR; audit state_of_the_art key |
+| 3 | accepted in part | The 2026-12 rules judge `ahead` by design against prior work and do not veto it for a single run. The text now names its yardstick and its repetition: Table 1 (lip graph against the other graphs and the pseudo-image ResNet on one test set) and Table 3 (the two-way block leads both one-way blocks at all seven noise conditions). Both verdicts stay `ahead`. | Both M06 verdict lines |
+| 4 | accepted in part | Abstracts confirm that the hybrid-fusion and two-step ICPR 2020 papers report LRW audio-visual results; they are added as [concurrent]. Their table values (including the baseline reproductions) could not be checked against an accessible text, so the baseline-spread argument is not added. | Appendix fusion and standing entries |
+| 5 | accepted | The 5 earlier studies are 3 with landmark or shape features and 2 pixel-only. | M06 lip-graph Usual approach |
+| 6 | accepted | Fusion design count with denominator. | slots.json M06 matched=5, n=5 |

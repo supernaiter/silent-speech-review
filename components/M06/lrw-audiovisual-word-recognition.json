@@ -800,6 +800,48 @@
    "role": "prior",
    "loc": "Sec. 5",
    "quote": "By replacing the raw audio features with the log-Mel filter-bank features, we observe the same performance, WER 4.3 %"
+  },
+  {
+   "pid": "arxiv-2001.08702",
+   "role": "sota",
+   "loc": "Sec. 5.4",
+   "quote": "Similarly at -5dB, the audiovisual model achieves an error rate of 6.53%",
+   "by": "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion"
+  },
+  {
+   "pid": "arxiv-2001.08702",
+   "role": "prior",
+   "loc": "Sec. 5.4; Fig. 2",
+   "quote": "The baseline corresponds to the model presented in [15].",
+   "by": "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "role": "prior",
+   "loc": "Table 1; Sec. 5",
+   "quote": "A + V (End-to-End) 98.0",
+   "by": "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion"
+  },
+  {
+   "pid": "arxiv-2004.08250",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "the acoustic representations are explicitly aligned with the visual ones in an unsupervised way using a cross-modal attention mechanism",
+   "by": "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion"
+  },
+  {
+   "pid": "arxiv-1812.09336",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "attention is just a 1-D vector that is the same size as the output of the previous layer",
+   "by": "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion"
+  },
+  {
+   "pid": "arxiv-1912.08639",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "further models the temporal dynamics of the concatenated feature",
+   "by": "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion"
   }
  ],
  "known_item_recall": {
@@ -852,6 +894,7 @@
  },
  "used_by": [
   "end-to-end-audiovisual-speech-recognition",
+  "lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion",
   "pushing-the-boundaries-of-audiovisual-word-recognition-using-residual-networks-and-lstms"
  ],
  "inclusion_rule_pushing-the-boundaries-of-audiovisual-word-recognition-using-residual-networks-and-lstms": "The table's LRW audio-visual studies together with the visual-only LRW decoders of the M07 topic lrw-word-boundary-input (one population of 155 unique keyword matches plus the decoders the target cites), re-dated to this target and classified by visual front end, audio front end and fusion.",
@@ -951,5 +994,351 @@
    "doi-10.3390-s23042284"
   ]
  },
- "verdict_pushing-the-boundaries-of-audiovisual-word-recognition-using-residual-networks-and-lstms": "standard"
+ "verdict_pushing-the-boundaries-of-audiovisual-word-recognition-using-residual-networks-and-lstms": "standard",
+ "inclusion_rule_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": "The table's LRW audio-visual candidates (50 folders, 44 unique studies) plus the LRW audio-visual decoders found by a keyword search of the whole collection for LRW with babble noise at -5 dB (Martinez et al. 2020 added), merged by real title and dated against 2020-10: prior before 2020-04, [concurrent] 2020-04 to 2021-04, [later] after 2021-04. Included: decoders that report audio-visual word recognition on English LRW; labelled by how the audio and visual streams are fused (concatenation followed by a recurrent or temporal network, late score fusion, cross-modal attention in one direction, cross-modal attention in both directions). Boundary: LRW used only for visual pre-training or visual-only results, sentence corpora, keyword spotting, synchronisation, synthesis, separation and surveys are excluded.",
+ "decisions_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": {
+  "arxiv-1611.05358": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "audio-visual results on LRS sentences; LRW visual only"
+  },
+  "arxiv-1802.06424": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "concatenation of audio and visual BGRU outputs followed by a 2-layer BGRU (read)"
+  },
+  "arxiv-1807.07860": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "talking-face generation"
+  },
+  "arxiv-1809.00496": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "dataset paper (LRS3)"
+  },
+  "arxiv-1809.08001": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "audio-visual synchronisation"
+  },
+  "arxiv-1810.06990": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "Mandarin LRW-1000 benchmark"
+  },
+  "arxiv-1811.01194": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "intermediate concatenation with BLSTM, and late score fusion; DEMAND noise; word boundaries (read)"
+  },
+  "arxiv-1812.09336": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "concatenation with per-time-step attention weights inside each stream; no cross-modal attention (read)"
+  },
+  "arxiv-1904.03760": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "speech separation"
+  },
+  "arxiv-1912.08639": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "concatenated stream features into a 2-layer BGRU, model of Petridis et al. 2018 (read)"
+  },
+  "arxiv-2001.08702": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "audio-visual model based on Petridis et al. 2018 with TCN changes; babble noise -5 to 20 dB (read; added from the keyword search)"
+  },
+  "doi-10.1109-access.2017.2761539": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "audio-visual matching, not recognition"
+  },
+  "cvf-xu20-msr": {
+   "decision": "exclude",
+   "timing": "concurrent",
+   "reason": "LRW visual-only; audio-visual results on LRS3"
+  },
+  "arxiv-2009.01225": {
+   "decision": "exclude",
+   "timing": "concurrent",
+   "reason": "keyword spotting"
+  },
+  "isca-liu20r-lipgraph": {
+   "decision": "target",
+   "timing": "target",
+   "design": "cross-modal attention in both directions with shared parameters, then concatenation and BGRU"
+  },
+  "isca-liu20r_interspeech": {
+   "decision": "target",
+   "timing": "target",
+   "design": "same study as isca-liu20r-lipgraph"
+  },
+  "arxiv-2102.06657": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW used for visual pre-training; audio-visual results on LRS2 and LRS3 (read)"
+  },
+  "arxiv-2104.05418": {
+   "decision": "include",
+   "timing": "later",
+   "design": "representation learning evaluated on LRW; concatenation of pooled features; design not used in the prior count"
+  },
+  "arxiv-2202.07428": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW visual-only lipreading; audio-visual results on sentence corpora"
+  },
+  "arxiv-2203.07996": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW used for visual pre-training"
+  },
+  "doi-10.18653-v1-2022.acl-long.308": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "same study as arxiv-2203.07996"
+  },
+  "arxiv-2204.01726": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "lip-to-speech synthesis"
+  },
+  "arxiv-2205.10839-vsa-survey": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "survey"
+  },
+  "arxiv-2211.10883": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "face hallucination"
+  },
+  "arxiv-2301.01456": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW used for visual pre-training"
+  },
+  "cvf-burchi23-avec": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "same study as arxiv-2301.01456"
+  },
+  "arxiv-2301.10180": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "Persian corpus paper; LRW only listed"
+  },
+  "arxiv-2303.14307": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW used for pre-training and training data of sentence models"
+  },
+  "arxiv-2303.17480": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "talking-face generation"
+  },
+  "arxiv-2307.16584-av2acascade": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "video-to-speech synthesis"
+  },
+  "arxiv-2308.08488": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW used for visual pre-training"
+  },
+  "arxiv-2405.12983": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW only in a results table of other systems"
+  },
+  "arxiv-2407.06606": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW used for visual pre-training"
+  },
+  "arxiv-2408.16564": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "no LRW result in the main text"
+  },
+  "arxiv-2409.00481": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW used for visual pre-training"
+  },
+  "arxiv-2412.17129": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW named as training data of other systems"
+  },
+  "arxiv-2508.13576": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "cochlear-implant sound coding"
+  },
+  "arxiv-2510.10069-synclipmae": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "representation learning without LRW audio-visual word results in the main text"
+  },
+  "arxiv-2606.00751": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "visual-only recognition"
+  },
+  "arxiv-2606.07259": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW named as training data of other systems"
+  },
+  "arxiv-2609.10394": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW named as training data of other systems"
+  },
+  "cvf-hong23-wol": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "sentence corpora"
+  },
+  "doi-10.1109-cvpr52729.2023.01801": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "same study as cvf-hong23-wol"
+  },
+  "cvf-ren21-master-kd": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "visual-only lip reading with audio teachers"
+  },
+  "cvpr21-ren": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "same study as cvf-ren21-master-kd"
+  },
+  "doi-10.3390-s23042284": {
+   "decision": "include",
+   "timing": "later",
+   "design": "model-level fusion; 98.76% clean LRW (read)"
+  },
+  "pmc-9967234-mobavsr": {
+   "decision": "include",
+   "timing": "later",
+   "design": "same study as doi-10.3390-s23042284"
+  },
+  "pmc-9967234-mobileav": {
+   "decision": "include",
+   "timing": "later",
+   "design": "same study as doi-10.3390-s23042284"
+  },
+  "pmc-9967234-mobileavsr": {
+   "decision": "include",
+   "timing": "later",
+   "design": "same study as doi-10.3390-s23042284"
+  },
+  "isca-wu21e_interspeech": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "multi-talker sentences; LRW for the lip-reading front end"
+  },
+  "isca-yang23w_interspeech": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW used for visual pre-training"
+  },
+  "mdpi-math11071733": {
+   "decision": "include",
+   "timing": "later",
+   "design": "audio-visual recognition evaluated on LRW; design not used in the prior count"
+  },
+  "pmc-9963439-avsrnoisy": {
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "LRW used for visual pre-training"
+  }
+ },
+ "dated_population_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": {
+  "cutoffs": "target first public 2020-10; prior before 2020-04; [concurrent] 2020-04 to 2021-04; [later] after 2021-04; month from the arXiv id, the publisher record or the venue date, else year",
+  "prior_unique": 12,
+  "prior_included": 5,
+  "concurrent_unique": 2,
+  "concurrent_included": 0,
+  "later_unique": 30,
+  "later_included": 3,
+  "note": "unique studies after merging versions; the target excluded"
+ },
+ "design_counts_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": {
+  "prior_population": 5,
+  "concatenation_then_recurrent_or_temporal_network": 5,
+  "late_score_fusion_also": 1,
+  "cross_modal_attention_one_direction": 0,
+  "cross_modal_attention_both_directions": 0,
+  "one_direction_attention_outside_LRW_prior": [
+   "arxiv-2004.08250 (AV Align, read)",
+   "Sterpu et al. 2018, ICMI (outside the collection; target ref. 23)",
+   "Tao and Busso 2018, ICME (outside the collection; target ref. 22)"
+  ],
+  "babble_noise_LRW_audio_visual_prior": [
+   "arxiv-1802.06424",
+   "arxiv-2001.08702"
+  ],
+  "concurrent_outside_collection": [
+   "Liu, Wang, Yang, ICPR 2020 (doi 10.1109/ICPR48806.2021.9412349): mutual iterative attention between audio and visual features, LRW, same lab",
+   "Liu, Li, Yang, ICPR 2020 (doi 10.1109/ICPR48806.2021.9412817): hybrid feature and decision fusion, LRW, same lab",
+   "Liu, Xu, Yang, ICPR 2020 (doi 10.1109/ICPR48806.2021.9412454): two-step feature fusion, LRW, same lab",
+   "Lee et al., Applied Sciences 2020 (doi 10.3390/app10207263): dual cross-modality attention, LRS2 and LRS3"
+  ],
+  "two_way_attention_prior_outside_speech": "Tsai et al., ACL 2019 (doi 10.18653/v1/P19-1656)"
+ },
+ "usual_approach_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": {
+  "design": "concatenation of audio and visual stream outputs followed by a recurrent or temporal network",
+  "n": 5,
+  "tier": "confirmed (per-study labels)",
+  "population_unique": 5,
+  "pids": [
+   "arxiv-1802.06424",
+   "arxiv-1811.01194",
+   "arxiv-1812.09336",
+   "arxiv-1912.08639",
+   "arxiv-2001.08702"
+  ]
+ },
+ "state_of_the_art_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": {
+  "pid": "arxiv-2001.08702",
+  "year": 2020,
+  "timing": "prior",
+  "metric": "LRW 500-word audio-visual error under babble noise: 6.53% at -5 dB, 2.92% at 0 dB, 1.04% clean (accuracy 93.47 / 97.08 / 98.96); best later clean value 98.76 (pmc-9967234-mobavsr)",
+  "value": 6.53,
+  "unit": "% error"
+ },
+ "babble_search_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": {
+  "keyword": "LRW or Lip Reading in the Wild, plus babble, plus -5 dB, anywhere in the source text",
+  "matched_folders": 30,
+  "matched_unique": 25,
+  "lrw_audio_visual_babble_results": [
+   "arxiv-1802.06424",
+   "arxiv-2001.08702",
+   "isca-liu20r-lipgraph"
+  ],
+  "note": "the other matches report sentence corpora, enhancement, other languages or LRW only for pre-training"
+ },
+ "known_item_recall_lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion": {
+  "seeds": [
+   "arxiv-1802.06424",
+   "arxiv-1811.01194",
+   "arxiv-2001.08702"
+  ],
+  "seed_basis": "LRW audio-visual word decoders before 2020-04 found by the babble keyword search or cited by the target",
+  "found": 2,
+  "recall": 0.67,
+  "missed": [
+   "arxiv-2001.08702"
+  ]
+ }
 }
