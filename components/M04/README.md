@@ -319,6 +319,51 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Setting (one definition for all three topics): human studies, any signal type in the wiki, that close a loop from recorded activity to a device or display with feedback (online, real-time or closed-loop BCI/BMI/neuroprosthesis) in a speech-related context. Design of interest: the user's control action is a speech task (overt, attempted, mimed or imagined phonemes, vowels, words) rather than limb movement or imagery, a non-speech cognitive task or an evoked-potential selection. Boundary: reviews, offline-only decoders and perception studies are excluded from the prior population; reports of the same experiment are counted once; ledger and full-text pattern counts are upper bounds; earlier BCIs missing from the wiki are taken from the target's own citations and labelled so.
 - Used in: [Online classification of imagined speech using functional near-infrared spectroscopy signals](../../reviews/online-classification-of-imagined-speech-using-functional-near-infrared-spectroscopy-signals/), [Using the electrocorticographic speech network to control a brain-computer interface in humans](../../reviews/using-the-electrocorticographic-speech-network-to-control-a-brain-computer-interface-in-humans/)
 
+## uncued-self-initiated-speech-production-decoding
+
+- Table: [`uncued-self-initiated-speech-production-decoding.csv`](uncued-self-initiated-speech-production-decoding.csv) (3232 slot-filled, 64 pattern match, usual design in 24, 5 read in full)
+- Inclusion rule: Decoders of speech content or speech activity from scalp EEG or MEG recorded while the participant articulates (overt, read-aloud or mouthed speech), first public before 2024-01, plus the same laboratory's earlier MEG decoders in the target's reference list; design compared: how each production is elicited (a per-trial cue such as a displayed word, picture, sound or question, versus self-paced productions with no per-trial cue) and whether the content is self-chosen and decoded. Boundary: intracranial recordings, fNIRS and fMRI are outside the setting but every keyword match from them is decided and the closest is named; imagined-only, perception-only, reviews and analyses without a decoder are excluded; versions of one study count once; [concurrent] 2024-02 to 2025-02, [later] after 2025-02.
+- Used in: [Neural Decoding of Spontaneous Overt and Intended Speech](../../reviews/neural-decoding-of-spontaneous-overt-and-intended-speech/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Continuous Speech Recognition using EEG and Video | 2019-12 |  |
+| The "Sound of Silence" in EEG -- Cognitive voice activity detection | 2020-10 |  |
+| Correlation based Multi-phasal models for improved imagined speech EEG recognition | 2020-11 |  |
+| DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder | 2021-07 |  |
+| DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder | 2021-07 |  |
+| EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech | 2021-12 |  |
+| Towards Neural Decoding of Imagined Speech based on Spoken Speech | 2022-12 |  |
+| NeuroTalk: Towards Voice Reconstruction from EEG during Imagined Speech | 2023-01 |  |
+| Towards Voice Reconstruction from EEG during Imagined Speech | 2023-01 |  |
+| Towards Ultrasound Tongue Image prediction from EEG during speech production | 2023-06 |  |
+| Neural representations of the content and production of human vocalization | 2023 |  |
+| Neural representations of the content and production of human vocalization | 2022 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| doi-10.1109-tbme.2021.3132861 | 2022 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Magnetoencephalography Signals | 2020 |  |
+| NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals | 2020 |  |
+| Temporal dynamics of the speech readiness potential, and its use in a neural decoder of speech-related movements | 2015 |  |
+| Towards Ultrasound Tongue Image prediction from EEG during speech production | 2023 |  |
+| Towards Ultrasound Tongue Image Prediction from EEG during Speech Production | 2023 |  |
+| Towards a Speaker Independent Speech-BCI Using Speaker Adaptation | 2019 |  |
+| Neural Speech Decoding for Amyotrophic Lateral Sclerosis | 2020 |  |
+| Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography | 2023 |  |
+| Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography | 2023 |  |
+| Neural representations of the content and production of human vocalization | 2023 |  |
+| Semantic categorization of naming responses based on pre-articulatory EEG | 2023 |  |
+| Determining the Optimal Number of MEG Trials: A Machine Learning and | 2019 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals | 2020 |  |
+| NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals | 2020 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| The Time Course of Language Production as Revealed by Pattern Classification | 2020 |  |
+| Overt speech retrieval from neuromagnetic signals using wavelets and artificial neural networks | 2018 |  |
+| Decoding speech evoked jaw motion from non-invasive neuromagnetic oscillations | 2020 |  |
+| Role of brainwaves in neural speech decoding | 2020 |  |
+| Imagined, intended, and spoken speech envelope synthesis from neuromagnetic signals | 2021 |  |
+| Magnetometers vs gradiometers for neural speech decoding | 2021 |  |
+
 ## unvoiced-speech-recognition
 
 - Table: [`unvoiced-speech-recognition.csv`](unvoiced-speech-recognition.csv) (5595 slot-filled, 506 pattern match, usual design in 3, 5 read in full)
