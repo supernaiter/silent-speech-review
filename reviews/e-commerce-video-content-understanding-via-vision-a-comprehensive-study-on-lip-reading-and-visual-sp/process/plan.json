@@ -1,0 +1,45 @@
+{
+ "target": "doi-10.1038-s41598-026-62988-0",
+ "changed": [
+  "M06",
+  "M07"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRS2, LRS3, GRID voiced-speech corpora.",
+  "M02": "Transcripts only.",
+  "M03": "LRS3 then LRS2 then filtered fine-tuning, curriculum, augmentation (Ma et al. recipe); pre-training data unnamed.",
+  "M04": "Voiced speech video, offline clips.",
+  "M05": "96x96 grayscale lip crop from RetinaFace and 68 landmarks (Ma et al. recipe).",
+  "M08": "Word transcript; multi-speaker subtitle streams described, not evaluated.",
+  "M09": "No display or confirmation evaluated.",
+  "M10": "None.",
+  "M11": "Corpus transcripts; no e-commerce test set (authors' caveat).",
+  "M13": "RTF 0.35 on A100, 95.6M parameters, offline clips."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "sentence-lipreading-encoder-architecture",
+   "reuse": "components/M06/sentence-lipreading-encoder-architecture.json",
+   "inclusion_rule": "Sentence-level lip-reading decoders classified by temporal encoder; deciding prior is the encoder of the target's cited lineage (Auto-AVSR, Ma et al. 2022).",
+   "metric": "LRS2/LRS3 visual-only WER"
+  },
+  {
+   "slot": "M07",
+   "topic": "use-time-language-model-visual-speech",
+   "reuse": "components/M07/use-time-language-model-visual-speech.json",
+   "inclusion_rule": "Sentence-level lip-reading decoders classified by use-time language information; deciding priors are the LMs of the target's lineage; a domain-specific LM tested on its own domain counts as the same design.",
+   "metric": "LRS2/LRS3 visual-only WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs3-visual-only-wer",
+   "reuse": "components/M12/lrs3-visual-only-wer.json",
+   "inclusion_rule": "Visual-only LRS3 WER results dated against 2026-07; earlier results confirmed at source, classified below or above 25.1%; quoted prior values checked against sources.",
+   "metric": "LRS3 visual-only WER"
+  }
+ ]
+}
