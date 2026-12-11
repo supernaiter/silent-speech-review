@@ -8687,7 +8687,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`visual-keyword-spotting.csv`](visual-keyword-spotting.csv) (7345 slot-filled, 18 pattern match, usual design in 12, 4 read in full)
 - Inclusion rule: Studies whose ledger names a camera modality and keyword spotting, wake words or hotwords; the design compared is how the keyword is specified and which signal is used: a fixed wake word or keyword set, a text or phoneme query (zero-shot), an enrolled example query (few-shot), audio-visual fusion or visual-only input. Boundary: a study counts under every design its full text (reference list removed) names (upper bound); audio-only KWS and visual forced alignment without spotting are pattern hits only; versions count once.
-- Used in: [LipLearner: Customizable Silent Speech Interactions on Mobile Devices](../../reviews/liplearner-customizable-silent-speech-interactions-on-mobile-devices/)
+- Used in: [LipLearner: Customizable Silent Speech Interactions on Mobile Devices](../../reviews/liplearner-customizable-silent-speech-interactions-on-mobile-devices/), [Zero-shot keyword spotting for visual speech recognition in-the-wild](../../reviews/zero-shot-keyword-spotting-for-visual-speech-recognition-in-the-wild/)
 
 ## visual-speech-optical-flow-input
 
