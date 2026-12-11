@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **625 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **626 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (48) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (265) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (230) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (21) · [Other sensors](#other-sensors) (17)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (48) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (266) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (230) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (21) · [Other sensors](#other-sensors) (17)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 603; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 604; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms](reviews/a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio/) (2026). 3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.
@@ -235,6 +235,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2026 | [MEGConformer: Conformer-Based MEG Decoder for Robust Speech and Phoneme Classification](reviews/megconformer-conformer-based-meg-decoder-for-robust-speech-and-phoneme-classification/) | speech detection and 39-class phoneme classification from MEG during listening (LibriBrain 2025) |  | one participant (within-subject) | Not stated | Not stated | 73.6% F1-macro phoneme (final ranking, first); 88.90% speech |
 | 2026 | [MindVoice: Reconstructing intelligible speech from non-invasive neural signals with pretrained priors](reviews/mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [MoDAl: Self-supervised neural modality discovery via decorrelation for speech neuroprosthesis](reviews/modal-self-supervised-neural-modality-discovery-via-decorrelation-for-speech-neuroprosthesis/) | Sentence decoding from intracortical attempted speech (Brain-to-Text '24, participant T12), end-to-end with an LLM decoder | Large vocabulary, open sentences | One participant (T12) | 25 sessions over about four months; day-block test and hidden holdout | Attempted speech, offline | 17.7% WER on the hidden '24 holdout and 21.6% on test (mean of 5 seeds), against 24.7% / 26.3% for the best prior end-to-end decoder |
+| 2026 | [Modality-agnostic decoding of vision and language from fMRI](reviews/modality-agnostic-decoding-of-vision-and-language-from-fmri/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [Neural decoding of speech using deep neural ensembles](reviews/neural-decoding-of-speech-using-deep-neural-ensembles/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [Neural Spelling: A Spell-Based BCI System for Language Neural Decoding](reviews/neural-spelling-a-spell-based-bci-system-for-language-neural-decoding/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [Non-contact optical decoding of multiple cortical language and auditory response states in Wernicke's area](reviews/non-contact-optical-decoding-of-multiple-cortical-language-and-auditory-response-states-in-werni/) |  |  | Not stated | Not stated | Not stated |  |

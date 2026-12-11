@@ -3795,6 +3795,34 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that pre-train an encoder on unlabelled non-audio-only input (video, audio-visual, biosignal or neural recordings) with a self-supervised or teacher-generated objective (masked prediction, contrastive, feature regression, cross-modal distillation) before supervised fine-tuning for speech or text decoding. Boundary: exclude audio-only self-supervised ASR; exclude studies that only reuse a released pre-trained checkpoint without training a new objective; count versions of one study once.
 - Used in: [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../../reviews/av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/), [Jointly Learning Visual and Auditory Speech Representations from Raw Data](../../reviews/jointly-learning-visual-and-auditory-speech-representations-from-raw-data/), [Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction](../../reviews/learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction/), [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../../reviews/lira-learning-visual-speech-representations-from-audio-through-self-supervision/), [Pretraining Large Brain Language Model for Active BCI: Silent Speech](../../reviews/pretraining-large-brain-language-model-for-active-bci-silent-speech/), [Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs](../../reviews/unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs/), [Visual Speech Recognition for Multiple Languages in the Wild](../../reviews/visual-speech-recognition-for-multiple-languages-in-the-wild/)
 
+## semantic-decoder-training-across-stimulus-modalities
+
+- Table: [`semantic-decoder-training-across-stimulus-modalities.csv`](semantic-decoder-training-across-stimulus-modalities.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders of semantic content from neural recordings (fMRI, MEG, EEG or intracranial) whose training or test data include brain responses to the same content presented in two or more stimulus modalities (pictures or images, written text, speech, silent video), so that the decoder is trained on one modality and tested on another, or trained on several. Boundary: encoding-only models, decoders whose brain data come from one stimulus modality even if the target features come from another modality (image fMRI to text features), perception-to-imagery tests within one perceptual modality, recording-signal fusion, surveys and non-decoding studies are excluded; versions count once; decoders the target cites that lie outside the collection are added.
+- Used in: [Modality-agnostic decoding of vision and language from fMRI](../../reviews/modality-agnostic-decoding-of-vision-and-language-from-fmri/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Modality-Agnostic fMRI Decoding of Vision and Language | 2024 |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2023 |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2022 |  |
+| Phonological Representations of Auditory and Visual Speech in the Occipito-temporal Cortex and Beyond | 2025 |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2023 |  |
+| Phonological Representations of Auditory and Visual Speech in the Occipito-temporal Cortex and Beyond | 2025 |  |
+| Modality-agnostic decoding of vision and language from fMRI | 2026 |  |
+| Semantic language decoding across participants and stimulus modalities | 2025 |  |
+| Commonality of neural representations of words and pictures | 2011 |  |
+| Brain regions that represent amodal conceptual knowledge | 2013 |  |
+| Modality-independent decoding of semantic information from the human brain | 2014 |  |
+| Toward a universal decoder of linguistic meaning from brain activation | 2018 |  |
+| MEG evidence that modality-independent conceptual representations contain semantic and visual features | 2024 |  |
+| Semantic language decoding across participants and stimulus modalities | 2025 |  |
+| Semantic language decoding across participants and stimulus modalities | 2025 |  |
+| Cross-view Brain Decoding | 2022 |  |
+| Decoding semantics across fMRI sessions with different stimulus modalities: a practical MVPA study | 2012 |  |
+| Sight and sound converge to form modality-invariant representations in temporoparietal cortex | 2012 |  |
+| Modality-independent coding of scene categories in prefrontal cortex | 2018 |  |
+
 ## spatial-occlusion-augmentation-lip-reading
 
 - Table: [`spatial-occlusion-augmentation-lip-reading.csv`](spatial-occlusion-augmentation-lip-reading.csv) (1526 slot-filled, 1108 pattern match, usual design in 172, 5 read in full)

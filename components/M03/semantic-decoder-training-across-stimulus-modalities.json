@@ -1,0 +1,1238 @@
+{
+ "topic": "semantic-decoder-training-across-stimulus-modalities",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*(modalities=[^|]*(fmri|meg|eeg)|fMRI|MEG))(?=.*(cross[- ]modal|across (stimulus )?modalit|modality[- ](independent|invariant|agnostic)|supramodal|amodal|words? and pictures|pictures? and words|images? and captions|reading and listening|listening and reading|silent (film|movie|video)))(?=.*(decod|classif|retriev|identif))",
+ "scope": "ledger",
+ "fulltext_pattern": "(train(ed|ing)?)[^.]{0,80}(jointly|both|pooled|combined)[^.]{0,80}(stimulus modalit|presentation modalit|images and (captions|text|sentences|words)|pictures and words|words and pictures|written and spoken|spoken and written)",
+ "inclusion_rule": "Decoders of semantic content from neural recordings (fMRI, MEG, EEG or intracranial) whose training or test data include brain responses to the same content presented in two or more stimulus modalities (pictures or images, written text, speech, silent video), so that the decoder is trained on one modality and tested on another, or trained on several. Boundary: encoding-only models, decoders whose brain data come from one stimulus modality even if the target features come from another modality (image fMRI to text features), perception-to-imagery tests within one perceptual modality, recording-signal fusion, surveys and non-decoding studies are excluded; versions count once; decoders the target cites that lie outside the collection are added.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 70,
+  "string_match_unique": 57,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=other",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.30832",
+     "isca-badin13_interspeech",
+     "isca-sadakata13_interspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=unpaired",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-9927859-lipnarr"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "pairwise|accuracy",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "imagined-speech pairwise identification",
+   "value": 100,
+   "unit": "%",
+   "raw": "pairwise identification accuracy matching imagined-story fMRI to reference transcripts",
+   "pid": "doi-10.1101-2022.09.29.509744",
+   "year": 2022,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "listening task accuracy",
+   "value": 95.67,
+   "unit": "percent",
+   "raw": "Behavioral word-ID accuracy, listening condition",
+   "pid": "biorxiv-2022.11.11.516209",
+   "year": 2022,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Card 2024 reported accuracy",
+   "value": 93.7,
+   "unit": "percent",
+   "raw": "93.7",
+   "pid": "arxiv-2609.02887",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "word-VOTC cross-modal decoding accuracy",
+   "value": 33.9,
+   "unit": "percent",
+   "raw": "33.9%",
+   "pid": "doi-10.1523-jneurosci.1415-24.2025",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Top-10 accuracy decrease",
+   "value": 19.0,
+   "unit": "percent",
+   "raw": "19.0",
+   "pid": "arxiv-2609.30832",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "crossParticipantAccuracyDelta",
+   "value": 4.6,
+   "unit": "percentage_points",
+   "raw": "leave-one-participant-out cross-participant generalization beats best baseline by 4.6 pp (social) and 4.5 pp (numeric)",
+   "pid": "doi-10.3390-app14177720",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "0.79",
+   "value": 0.79,
+   "unit": "accuracy",
+   "raw": "fNIRS cognitive-classification accuracy range upper bound ~0.67-0.79 (Table 1)",
+   "pid": "pmc-13254259-fm-is-review",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2403.11771",
+   "key": "t:modalityagnosticfmridecodingofvisionandlanguage",
+   "title": "Modality-Agnostic fMRI Decoding of Vision and Language",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2403.11771 | title=Modality-Agnostic fMRI Decoding of Vision and Language | authors=Mitja Nikolaus, Milad",
+   "decision": "include",
+   "reason": "target, first public version (2024-03)"
+  },
+  {
+   "pid": "arxiv-2606.20696-mindalign",
+   "key": "t:mindaligndecodinginnerspeechfromfmrisignalsviamultimodalembeddingalignmentunderl",
+   "title": "MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding Alignment under Limited Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2606.20696-mindalign | title=MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding",
+   "decision": "exclude",
+   "reason": "excluded: inner-speech decoder with multimodal embedding targets; brain data from one condition"
+  },
+  {
+   "pid": "arxiv-2609-30832-xmodal",
+   "key": "t:subjectinvariantcrossmodaldecodingofperceivedspeechfrombrainrecordings",
+   "title": "Subject-Invariant Cross-Modal Decoding of Perceived Speech from Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Subject-Invariant Cross-Modal Decoding of Perceived Speech from Brain Recordings | authors=Zhang, Chen (Peking Uni",
+   "decision": "exclude",
+   "reason": "excluded: same study as arxiv-2609.30832; recording-signal fusion"
+  },
+  {
+   "pid": "arxiv-2609.02887",
+   "key": "t:acommonmeasureofcommunicationforspeechbraincomputerinterfaces",
+   "title": "A Common Measure of Communication for Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.02887 | doi=10.48550/arxiv.2609.02887 | title=A Common Measure of Communication for Speech Brain-Com",
+   "decision": "exclude",
+   "reason": "excluded: evaluation-measure paper, no decoder"
+  },
+  {
+   "pid": "arxiv-2609.11341-comadit",
+   "key": "t:exploringdiffusiontransformersforcrossmodalaugmentationinmultimodalbrainstatedec",
+   "title": "Exploring Diffusion Transformers for Cross-Modal Augmentation in Multimodal Brain State Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.11341-comadit | title=Exploring Diffusion Transformers for Cross-Modal Augmentation in Multimodal Br",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "arxiv-2609.11372-ramamba",
+   "key": "t:ramambanetareliabilityawareandmambabasedmultimodalfusionnetworkforauditoryattent",
+   "title": "RAMamba-Net: A Reliability-Aware and Mamba-Based Multimodal Fusion Network for Auditory Attention Detection",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.11372-ramamba | title=RAMamba-Net: A Reliability-Aware and Mamba-Based Multimodal Fusion Network for",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "arxiv-2609.30832",
+   "key": "t:subjectinvariantcrossmodaldecodingofperceivedspeechfrombrainrecordings",
+   "title": "Subject-Invariant Cross-Modal Decoding of Perceived Speech from Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.30832 | paper_version=arXiv 2609.30832v1 [cs.SD], 25 Sep 2026 (v1) | title=Subject-Invariant Cross-M",
+   "decision": "exclude",
+   "reason": "excluded: fuses fMRI and MEG recordings of perceived speech; recording-signal fusion"
+  },
+  {
+   "pid": "biorxiv-2022.11.11.516209",
+   "key": "t:auditorycortexencodeslipreadinginformationthroughspatiallydistributedactivity",
+   "title": "Auditory cortex encodes lipreading information through spatially distributed activity",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=biorxiv-2022.11.11.516209 | title=Auditory cortex encodes lipreading information through spatially distributed",
+   "decision": "exclude",
+   "reason": "excluded: classification of lipread words in auditory cortex; not a semantic decoder trained or tested across stimulus modalities"
+  },
+  {
+   "pid": "doi-10.1002-brb3.2869",
+   "key": "t:lipreadinganaturalisticnarrativeinafemalepopulationneuralcharacteristicssharedwi",
+   "title": "Lipreading a naturalistic narrative in a female population: Neural characteristics shared with listening and reading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1002-brb3.2869 | doi=10.1002/brb3.2869 | title=Lipreading a naturalistic narrative in a female populatio",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1007-s11357-025-02013-w",
+   "key": "t:visualcorticalresponsesinagerelatedhearinglossshowevidenceforcompensatoryneuropl",
+   "title": "Visual cortical responses in age-related hearing loss show evidence for compensatory neuroplasticity",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1007/s11357-025-02013-w | title=Visual cortical responses in age-related hearing loss show evidence for comp",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1016-j.cub.2018.03.044",
+   "key": "t:avisualcorticalnetworkforderivingphonologicalinformationfromintelligiblelipmovem",
+   "title": "A Visual Cortical Network for Deriving Phonological Information from Intelligible Lip Movements",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.cub.2018.03.044 | title=A Visual Cortical Network for Deriving Phonological Information from Intellig",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1016-j.cub.2024.07.073",
+   "key": "t:auditorycortexencodeslipreadinginformationthroughspatiallydistributedactivity",
+   "title": "Auditory cortex encodes lipreading information through spatially distributed activity",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.cub.2024.07.073 | title=Auditory cortex encodes lipreading information through spatially distributed",
+   "decision": "exclude",
+   "reason": "excluded: journal version of biorxiv-2022.11.11.516209"
+  },
+  {
+   "pid": "doi-10.1016-j.dcn.2023.101289",
+   "key": "t:thedevelopmentoftherelationshipbetweenauditoryandvisualneuralsensitivityandauton",
+   "title": "The development of the relationship between auditory and visual neural sensitivity and autonomic arousal from 6 m to 12 m",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.dcn.2023.101289 | title=The development of the relationship between auditory and visual neural sensit",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1016-j.isci.2026.117610",
+   "key": "t:differentialcrossmodalfunctionalplasticityindeafindividualsametaanalysisofneuroi",
+   "title": "Differential cross-modal functional plasticity in deaf individuals: A meta-analysis of neuroimaging studies",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.isci.2026.117610 | title=Differential cross-modal functional plasticity in deaf individuals: A meta-a",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1038-s41583-024-00802-4",
+   "key": "t:thelanguagenetworkasanaturalkindwithinthebroaderlandscapeofthehumanbrain",
+   "title": "The language network as a natural kind within the broader landscape of the human brain",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s41583-024-00802-4 | title=The language network as a natural kind within the broader landscape of the h",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1038-s41593-023-01304-9",
+   "key": "t:semanticreconstructionofcontinuouslanguagefromnoninvasivebrainrecordings",
+   "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41593-023-01304-9 | title=Semantic reconstruction of continuous language from non-invasive brain r",
+   "decision": "include",
+   "reason": "prior, journal version of Tang et al. 2023 (counted once); trained on one stimulus modality, tested on another"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06466-8",
+   "key": "t:aneegdatasetformultimodalsemanticalignmentandneuraldecodingduringreadingandliste",
+   "title": "An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41597-025-06466-8 | title=An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding dur",
+   "decision": "exclude",
+   "reason": "excluded: later (2025) EEG dataset of reading and listening; dataset paper"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-98026-8",
+   "key": "t:neuralmechanismsoflipreadinginthepolishspeakingpopulationeffectsoflinguisticcomp",
+   "title": "Neural mechanisms of lipreading in the Polish-speaking population: effects of linguistic complexity and sex differences",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41598-025-98026-8 | doi=10.1038/s41598-025-98026-8 | title=Neural mechanisms of lipreading in the",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-07466-5",
+   "key": "t:neuralrepresentationofsensorimotorfeaturesinlanguagemotorareasduringauditoryandv",
+   "title": "Neural representation of sensorimotor features in language-motor areas during auditory and visual perception",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s42003-025-07466-5 | title=Neural representation of sensorimotor features in language-motor areas d",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1073-pnas.2535704123",
+   "key": "t:readingabilityinbothdeafandhearingadultsislinkedtoneuralrepresentationsofabstrac",
+   "title": "Reading ability in both deaf and hearing adults is linked to neural representations of abstract phonology derived from visual speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1073-pnas.2535704123 | title=Reading ability in both deaf and hearing adults is linked to neural represe",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1101-2022.09.29.509744",
+   "key": "t:semanticreconstructionofcontinuouslanguagefromnoninvasivebrainrecordings",
+   "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1101/2022.09.29.509744 | title=Semantic reconstruction of continuous language from non-invasive brain record",
+   "decision": "include",
+   "reason": "prior (bioRxiv 2022-09), version of Tang et al. 2023; design: trained on story listening, tested on silent films and imagined stories (one training modality)"
+  },
+  {
+   "pid": "doi-10.1101-233676",
+   "key": "t:skilledlipreadersreadandlistentolips",
+   "title": "Skilled lipreaders read and listen to lips",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-233676 | doi=10.1101/233676 | title=Skilled lipreaders read and listen to lips | authors=Saalasti S",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1146-annurev-linguistics-011718-012353",
+   "key": "t:crossmodaleffectsinspeechperception",
+   "title": "Cross-modal effects in speech perception",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1146-annurev-linguistics-011718-012353 | doi=10.1146/annurev-linguistics-011718-012353 | title=Cross-mod",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1162-imag_a_00003",
+   "key": "t:auditorydyadicinteractionsthroughtheeyeofthesocialbrainhowvisualistheposteriorst",
+   "title": "Auditory dyadic interactions through the eye of the social brain: How visual is the posterior STS interaction region?",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1162/imag_a_00003 | title=Auditory dyadic interactions through the eye of the social brain: How visual is th",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1177-09727531241262193",
+   "key": "t:eegcorticalsourcesofthetabetaandgammafrequenciesorchestrateaudiovisualinteractio",
+   "title": "EEG Cortical Sources of Theta, Beta and Gamma Frequencies Orchestrate Audio–Visual Interactions",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1177/09727531241262193 | title=EEG Cortical Sources of Theta, Beta and Gamma Frequencies Orchestrate Audio–V",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1186-s12911-026-03552-8",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1186-s12911-026-03552-8 | title=Artificial intelligence for brain-to-speech decoding in paralysis: a sys",
+   "decision": "exclude",
+   "reason": "excluded: review"
+  },
+  {
+   "pid": "doi-10.1523-ENEURO.0055-25.2025",
+   "key": "t:eyemovementsinsilentvisualspeechtrackunheardacousticsignalsandrelatetohearingexp",
+   "title": "Eye Movements in Silent Visual Speech Track Unheard Acoustic Signals and Relate to Hearing Experience",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1523/ENEURO.0055-25.2025 | title=Eye Movements in Silent Visual Speech Track Unheard Acoustic Signals and Re",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.1415-24.2025",
+   "key": "t:phonologicalrepresentationsofauditoryandvisualspeechintheoccipitotemporalcortexa",
+   "title": "Phonological Representations of Auditory and Visual Speech in the Occipito-temporal Cortex and Beyond",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1523-jneurosci.1415-24.2025 | doi=10.1523/jneurosci.1415-24.2025 | title=Phonological Representations of",
+   "decision": "include",
+   "reason": "later (2025); cross-decoding between auditory and visual speech in occipito-temporal cortex"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2025.1661010",
+   "key": "t:differentialelectroencephalographyresponsesinspeechperceptionbetweennativeandnon",
+   "title": "Differential electroencephalography responses in speech perception between native and non-native speakers",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnhum.2025.1661010 | title=Differential electroencephalography responses in speech perception betwe",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "doi-10.3390-app14177720",
+   "key": "t:exploringinnerspeechrecognitionviacrossperceptionapproachineegandfmri",
+   "title": "Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI | intended_use_cases=assistive_te",
+   "decision": "exclude",
+   "reason": "excluded: fuses EEG and fMRI recordings of inner speech; recording-signal fusion, one stimulus condition"
+  },
+  {
+   "pid": "doi-10.3390-brainsci13071008",
+   "key": "t:modalityspecificperceptuallearningofvocodedauditoryversuslipreadspeechdifferente",
+   "title": "Modality-Specific Perceptual Learning of Vocoded Auditory versus Lipread Speech: Different Effects of Prior Information",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3390/brainsci13071008 | title=Modality-Specific Perceptual Learning of Vocoded Auditory versus Lipread Speec",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "isca-badin13_interspeech",
+   "key": "t:developmentandimplementationoffiducialmarkersforvocaltractmriimagingandspeechart",
+   "title": "Development and implementation of fiducial markers for vocal tract MRI imaging and speech articulatory modelling",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/badin13-interspeech | title=Development and implementation of fiducial markers for vocal tract MRI imaging",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "isca-calabresi07-srerp",
+   "key": "t:speechreadingincontextanerpstudy",
+   "title": "Speechreading in context: an ERP study",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-calabresi07-srerp | title=Speechreading in context: an ERP study | authors=Marco Calabresi, Sharon M. Thom",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "isca-sadakata13_interspeech",
+   "key": "t:composingauditoryerpscrosslinguisticcomparisonofauditorychangecomplexforjapanese",
+   "title": "Composing auditory ERPs: Cross-linguistic comparison of auditory change complex for Japanese fricative consonants",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/sadakata13-interspeech | title=Composing auditory ERPs: Cross-linguistic comparison of auditory change com",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-11154148-crossmodalci",
+   "key": "t:crossmodalplasticityinchildrenwithcochlearimplantconvergingevidencefromeegandfun",
+   "title": "Cross-modal plasticity in children with cochlear implant: converging evidence from EEG and functional near-infrared spectroscopy",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cross-modal plasticity in children with cochlear implant: converging evidence from EEG and functional near-infrare",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-11304553-fmri-semrec",
+   "key": "t:semanticreconstructionofcontinuouslanguagefromnoninvasivebrainrecordings",
+   "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Semantic reconstruction of continuous language from non-invasive brain recordings | authors=Tang Jerry, LeBel Aman",
+   "decision": "include",
+   "reason": "prior, repository copy of Tang et al. 2023 (counted once)"
+  },
+  {
+   "pid": "pmc-11387126-audctx-lipread",
+   "key": "t:auditorycortexencodeslipreadinginformationthroughspatiallydistributedactivity",
+   "title": "Auditory cortex encodes lipreading information through spatially distributed activity",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Auditory cortex encodes lipreading information through spatially distributed activity | authors=see manuscript aut",
+   "decision": "exclude",
+   "reason": "excluded: repository copy of biorxiv-2022.11.11.516209"
+  },
+  {
+   "pid": "pmc-11637322-decodebrain",
+   "key": "t:decodingthebrainfromneuralrepresentationstomechanisticmodels",
+   "title": "Decoding the brain: From neural representations to mechanistic models",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding the brain: From neural representations to mechanistic models | authors=Mathis, Perez Rotondo, Chang, Toli",
+   "decision": "exclude",
+   "reason": "excluded: review"
+  },
+  {
+   "pid": "pmc-12199548-phonrep",
+   "key": "t:phonologicalrepresentationsofauditoryandvisualspeechintheoccipitotemporalcortexa",
+   "title": "Phonological Representations of Auditory and Visual Speech in the Occipito-temporal Cortex and Beyond",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12199548-phonrep | title=Phonological Representations of Auditory and Visual Speech in the Occipito-tempora",
+   "decision": "include",
+   "reason": "later, repository copy of the same study as doi-10.1523-jneurosci.1415-24.2025 (counted once)"
+  },
+  {
+   "pid": "pmc-12287026-innspeech",
+   "key": "t:neuralsignalsmachinelearningandthefutureofinnerspeechrecognition",
+   "title": "Neural signals, machine learning, and the future of inner speech recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Neural signals, machine learning, and the future of inner speech recognition | authors=Chowdhury; Hassanein; Al Sh",
+   "decision": "exclude",
+   "reason": "excluded: review"
+  },
+  {
+   "pid": "pmc-12301459-tone",
+   "key": "t:preliminarystudyontheneuralmechanismsoffourtonerecognitionindeafchildrenusingfmr",
+   "title": "Preliminary study on the neural mechanisms of four tone recognition in deaf children using fMRI",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12301459-tone | title=Preliminary study on the neural mechanisms of four tone recognition in deaf children",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-12319854-vwfa-seeg",
+   "key": "t:revealingthecoexistenceofwrittenandspokenlanguagecodingneuralpopulationsinthevis",
+   "title": "Revealing the co-existence of written and spoken language coding neural populations in the visual word form area",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Revealing the co-existence of written and spoken language coding neural populations in the visual word form area |",
+   "decision": "exclude",
+   "reason": "excluded: later (2025) sEEG coding study of written and spoken words; no cross-modal semantic decoder"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12460843-linguistic-neural-decoding | title=Progress, challenges and future of linguistic neural decoding w",
+   "decision": "exclude",
+   "reason": "excluded: review"
+  },
+  {
+   "pid": "pmc-12517167-phnet",
+   "key": "t:sharedphonologicalnetworksinfrontalandtemporalcortexforlanguageproductionandcomp",
+   "title": "Shared phonological networks in frontal and temporal cortex for language production and comprehension",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12517167-phnet | title=Shared phonological networks in frontal and temporal cortex for language production",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-12730276-deaf-ale",
+   "key": "t:nonverbalcommunicationprocessingindeafadultsanactivationlikelihoodestimationmeta",
+   "title": "Nonverbal Communication Processing in Deaf Adults: An Activation Likelihood Estimation Meta-Analysis",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12730276-deaf-ale | title=Nonverbal Communication Processing in Deaf Adults: An Activation Likelihood Estim",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-12730276-nvcomm",
+   "key": "t:nonverbalcommunicationprocessingindeafadultsanactivationlikelihoodestimationmeta",
+   "title": "Nonverbal Communication Processing in Deaf Adults: An Activation Likelihood Estimation Meta-Analysis",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Nonverbal Communication Processing in Deaf Adults: An Activation Likelihood Estimation Meta-Analysis | venue=Brain",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-12864990-chineseeg2",
+   "key": "t:aneegdatasetformultimodalsemanticalignmentandneuraldecodingduringreadingandliste",
+   "title": "An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12864990-chineseeg2 | title=An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Rea",
+   "decision": "exclude",
+   "reason": "excluded: later (2025) EEG dataset of reading and listening; dataset paper"
+  },
+  {
+   "pid": "pmc-12864990-readlisten",
+   "key": "t:aneegdatasetformultimodalsemanticalignmentandneuraldecodingduringreadingandliste",
+   "title": "An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening | authors=Chen,",
+   "decision": "exclude",
+   "reason": "excluded: later (2025) EEG dataset of reading and listening; dataset paper"
+  },
+  {
+   "pid": "pmc-12956258-absling",
+   "key": "t:arepresentationofabstractlinguisticcategoriesinthevisualsystemunderliessuccessfu",
+   "title": "A representation of abstract linguistic categories in the visual system underlies successful lipreading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A representation of abstract linguistic categories in the visual system underlies successful lipreading | doi=10.1",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-13090028-semreps",
+   "key": "t:modalityagnosticdecodingofvisionandlanguagefromfmri",
+   "title": "Modality-agnostic decoding of vision and language from fMRI",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Modality-agnostic decoding of vision and language from fMRI | authors=Nikolaus M; Mozafari M; Berry I; Asher N; Re",
+   "decision": "include",
+   "reason": "target, version of record"
+  },
+  {
+   "pid": "pmc-13229273-vsphon-read",
+   "key": "t:readingabilityinbothdeafandhearingadultsislinkedtoneuralrepresentationsofabstrac",
+   "title": "Reading ability in both deaf and hearing adults is linked to neural representations of abstract phonology derived from visual speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Reading ability in both deaf and hearing adults is linked to neural representations of abstract phonology derived",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-13254259-fm-is-review",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfromnoninvasivebrainsigna",
+   "title": "The current status of foundation models in decoding inner speech from non-invasive brain signals: a mini review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13254259-fm-is-review | title=The current status of foundation models in decoding inner speech from non-inv",
+   "decision": "exclude",
+   "reason": "excluded: review"
+  },
+  {
+   "pid": "pmc-3400256-kidentrain",
+   "key": "t:neuralentrainmenttorhythmicallypresentedauditoryvisualandaudiovisualspeechinchil",
+   "title": "Neural entrainment to rhythmically presented auditory, visual, and audio-visual speech in children",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-3400256-kidentrain | title=Neural entrainment to rhythmically presented auditory, visual, and audio-visual",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-3689691-avcortex",
+   "key": "t:anfmristudyofaudiovisualspeechperceptionrevealsmultisensoryinteractionsinauditor",
+   "title": "An fMRI study of audiovisual speech perception reveals multisensory interactions in auditory cortex",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-3689691-avcortex | title=An fMRI study of audiovisual speech perception reveals multisensory interactions i",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-3709159-supramodal",
+   "key": "t:speechthroughearsandeyesinterfacingthesenseswiththesupramodalbrain",
+   "title": "Speech through ears and eyes: interfacing the senses with the supramodal brain",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-3709159-supramodal | title=Speech through ears and eyes: interfacing the senses with the supramodal brain |",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-3837007-fmrispeechread",
+   "key": "t:effectivecerebralconnectivityduringsilentspeechreadingrevealedbyfunctionalmagnet",
+   "title": "Effective cerebral connectivity during silent speech reading revealed by functional magnetic resonance imaging",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-3837007-fmrispeechread | title=Effective cerebral connectivity during silent speech reading revealed by fun",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-4097954-attentionav",
+   "key": "t:effectofattentionalloadonaudiovisualspeechperceptionevidencefromerps",
+   "title": "Effect of attentional load on audiovisual speech perception: evidence from ERPs",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-4097954-attentionav | title=Effect of attentional load on audiovisual speech perception: evidence from ERPs",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-4248808-vispathways",
+   "key": "t:neuralpathwaysforvisualspeechperception",
+   "title": "Neural pathways for visual speech perception",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-4248808-vispathways | title=Neural pathways for visual speech perception | authors=Lynne E. Bernstein, Eina",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-5225113-visentr",
+   "key": "t:visualcorticalentrainmenttomotionandcategoricalspeechfeaturesduringsilentlipread",
+   "title": "Visual Cortical Entrainment to Motion and Categorical Speech Features during Silent Lipreading",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5225113-visentr | title=Visual Cortical Entrainment to Motion and Categorical Speech Features during Silent",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-5522881-hybridbci",
+   "key": "t:hybridbraincomputerinterfacetechniquesforimprovedclassificationaccuracyandincrea",
+   "title": "Hybrid brain–computer interface techniques for improved classification accuracy and increased number of commands: a review",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5522881-hybridbci | title=Hybrid brain–computer interface techniques for improved classification accuracy a",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-5577186-crossmodalconn",
+   "key": "t:increasedcrossmodalfunctionalconnectivityincochlearimplantusers",
+   "title": "Increased cross-modal functional connectivity in cochlear implant users",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Increased cross-modal functional connectivity in cochlear implant users | authors=Chen LC, Puschmann S, Debener S",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-5609862-crossmodci",
+   "key": "t:auditorycrossmodalreorganizationincochlearimplantusersindicatesaudiovisualintegr",
+   "title": "Auditory cross-modal reorganization in cochlear implant users indicates audio-visual integration",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Auditory cross-modal reorganization in cochlear implant users indicates audio-visual integration | authors=Stropah",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-5928751-stgboundary",
+   "key": "t:convergingevidencefromelectrocorticographyandboldfmriforasharpfunctionalboundary",
+   "title": "Converging Evidence From Electrocorticography and BOLD fMRI for a Sharp Functional Boundary in Superior Temporal Gyrus Related to Multisensory Speech Processing",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5928751-stgboundary | title=Converging Evidence From Electrocorticography and BOLD fMRI for a Sharp Functio",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-5956463-visphonmap",
+   "key": "t:avisualcorticalnetworkforderivingphonologicalinformationfromintelligiblelipmovem",
+   "title": "A visual cortical network for deriving phonological information from intelligible lip movements",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5956463-visphonmap | title=A visual cortical network for deriving phonological information from intelligibl",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-7304574-visspeech",
+   "key": "t:sensitivityofoccipitotemporalcortexpremotorandbrocasareastovisiblespeechgestures",
+   "title": "Sensitivity of occipito-temporal cortex, premotor and Broca's areas to visible speech gestures in a familiar language",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Sensitivity of occipito-temporal cortex, premotor and Broca's areas to visible speech gestures in a familiar langu",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-9624066-eegfmricompare",
+   "key": "t:amultivariatecomparisonofelectroencephalogramandfunctionalmagneticresonanceimagi",
+   "title": "A multivariate comparison of electroencephalogram and functional magnetic resonance imaging to electrocorticogram using visual object representations in humans",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A multivariate comparison of electroencephalogram and functional magnetic resonance imaging to electrocorticogram",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-9627034-formant",
+   "key": "t:corticaltrackingofformantmodulationsderivedfromsilentlypresentedlipmovementsandi",
+   "title": "Cortical tracking of formant modulations derived from silently presented lip movements and its decline with age",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-9627034-formant | title=Cortical tracking of formant modulations derived from silently presented lip moveme",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-9927859-lipnarr",
+   "key": "t:lipreadinganaturalisticnarrativeinafemalepopulationneuralcharacteristicssharedwi",
+   "title": "Lipreading a naturalistic narrative in a female population: Neural characteristics shared with listening and reading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lipreading a naturalistic narrative in a female population: Neural characteristics shared with listening and readi",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "pmc-pmc11903136",
+   "key": "t:semanticlanguagedecodingacrossparticipantsandstimulusmodalities",
+   "title": "Semantic language decoding across participants and stimulus modalities",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-pmc11903136 | title=Semantic language decoding across participants and stimulus modalities | authors=Jerry",
+   "decision": "include",
+   "reason": "later (2025-02); transfer of semantic decoders across stimulus modalities by functional alignment; no joint training on several modalities"
+  },
+  {
+   "pid": "pmc-pmc12037164",
+   "key": "t:eyemovementsinsilentvisualspeechtrackunheardacousticsignalsandrelatetohearingexp",
+   "title": "Eye Movements in Silent Visual Speech Track Unheard Acoustic Signals and Relate to Hearing Experience",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-pmc12037164 | title=Eye Movements in Silent Visual Speech Track Unheard Acoustic Signals and Relate to Hear",
+   "decision": "exclude",
+   "reason": "excluded: not a decoder of semantic content evaluated on brain responses to two or more stimulus modalities (perception, connectivity, plasticity, articulatory imaging or ERP study, review, or signal fusion)"
+  },
+  {
+   "pid": "shinkareva2011commonality",
+   "key": "shinkareva2011commonality",
+   "title": "Commonality of neural representations of words and pictures",
+   "year": 2011,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (2010-10), cited by the target, outside the collection; design: category identification trained on words and tested on pictures and vice versa (stated in the abstract); category level"
+  },
+  {
+   "pid": "fairhall2013brain",
+   "key": "fairhall2013brain",
+   "title": "Brain regions that represent amodal conceptual knowledge",
+   "year": 2013,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (2013-06), cited by the target, outside the collection; crossmodal pattern analysis of five categories, pictures and names; category level; training scheme unclassified"
+  },
+  {
+   "pid": "simanova2014modality",
+   "key": "simanova2014modality",
+   "title": "Modality-independent decoding of semantic information from the human brain",
+   "year": 2014,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (online 2012-10), cited by the target, outside the collection; training and testing across four stimulus modalities, two categories; whether training used one modality or pooled several is unclassified"
+  },
+  {
+   "pid": "pereira2018universal",
+   "key": "pereira2018universal",
+   "title": "Toward a universal decoder of linguistic meaning from brain activation",
+   "year": 2018,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (2018-03), cited by the target, outside the collection, read in full (Methods; Results, experiment 1: \"we further averaged the images for each concept across the three paradigms\" for experiments 2 and 3); written word shown in every paradigm; item level"
+  },
+  {
+   "pid": "dirani2024meg",
+   "key": "dirani2024meg",
+   "title": "MEG evidence that modality-independent conceptual representations contain semantic and visual features",
+   "year": 2024,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "concurrent (2024-05), cited by the target, outside the collection; MEG word/picture cross-condition decoding; labelled from its abstract"
+  },
+  {
+   "pid": "pmc-11903136-cub",
+   "key": "pmc-11903136-cub",
+   "title": "Semantic language decoding across participants and stimulus modalities",
+   "year": 2025,
+   "via": [
+    "added"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "later; version of pmc-pmc11903136 (counted once)"
+  },
+  {
+   "pid": "pmc-11903136-crosssemdec",
+   "key": "pmc-11903136-crosssemdec",
+   "title": "Semantic language decoding across participants and stimulus modalities",
+   "year": 2025,
+   "via": [
+    "added"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "later; version of pmc-pmc11903136 (counted once)"
+  },
+  {
+   "pid": "arxiv-2505.10356",
+   "key": "arxiv-2505.10356",
+   "title": "Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing",
+   "year": 2025,
+   "via": [
+    "added"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "excluded: later (2025-05); each fMRI dataset used has one stimulus modality"
+  },
+  {
+   "pid": "oota2022crossview",
+   "key": "oota2022crossview",
+   "title": "Cross-view Brain Decoding",
+   "year": 2022,
+   "via": [
+    "added"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (2022-04), outside the collection, read at the universal-decoder passage (Introduction; Sec. 3); one decoder trained across the three Pereira presentation formats, each showing the written word, scored per concept"
+  },
+  {
+   "pid": "akama2012decoding",
+   "key": "akama2012decoding",
+   "title": "Decoding semantics across fMRI sessions with different stimulus modalities: a practical MVPA study",
+   "year": 2012,
+   "via": [
+    "added"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (2012-08), outside the collection; category decoding trained on spoken-word sessions and tested on written-word sessions or vice versa (stated in the abstract)"
+  },
+  {
+   "pid": "man2012sight",
+   "key": "man2012sight",
+   "title": "Sight and sound converge to form modality-invariant representations in temporoparietal cortex",
+   "year": 2012,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (2012-11), cited by the target, outside the collection; crossmodal pattern analysis of a few objects across videos and sounds; training scheme unclassified"
+  },
+  {
+   "pid": "jung2018modality",
+   "key": "jung2018modality",
+   "title": "Modality-independent coding of scene categories in prefrontal cortex",
+   "year": 2018,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (2018-06), cited by the target, outside the collection; scene categories decoded across images and sounds; category level; training scheme unclassified"
+  },
+  {
+   "pid": "liuzzi2017crossmodal",
+   "key": "liuzzi2017crossmodal",
+   "title": "Cross-modal representation of spoken and written word meaning in left pars triangularis",
+   "year": 2017,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "excluded: representational similarity analysis, no decoder"
+  },
+  {
+   "pid": "handjaras2016concepts",
+   "key": "handjaras2016concepts",
+   "title": "How concepts are encoded in the human brain: a modality independent, category-based cortical organization of semantic knowledge",
+   "year": 2016,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "excluded: correlation of activity patterns with linguistic production, no decoder"
+  }
+ ],
+ "usual_approach": {
+  "design": "cross-modal classification of a few categories or objects",
+  "n": 6,
+  "n_confirmed": 6,
+  "of": 9,
+  "tier": "confirmed",
+  "population_unique": 9,
+  "pids": [
+   "shinkareva2011commonality",
+   "akama2012decoding",
+   "man2012sight",
+   "fairhall2013brain",
+   "simanova2014modality",
+   "jung2018modality"
+  ]
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1038-s41593-023-01304-9",
+   "role": "prior",
+   "loc": "Fig. 4c legend",
+   "quote": "To test whether the language decoder can transfer across modalities, subjects were decoded while they watched four silent short films."
+  },
+  {
+   "pid": "pmc-11903136-cub",
+   "role": "sota",
+   "loc": "Results",
+   "quote": "In this study, we assessed how well semantic decoders can be transferred across participants and stimulus modalities."
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 3,
+  "recall": 0.75,
+  "missed": [
+   "pmc-11903136-cub"
+  ]
+ },
+ "population": {
+  "prior": 9,
+  "concurrent": 1,
+  "later": 2,
+  "prior_in_collection": 1,
+  "prior_outside_collection": 8,
+  "window": "prior = first public before 2023-09; [concurrent] 2023-09 to 2024-09; [later] after 2024-09",
+  "note": "target excluded from the counts"
+ },
+ "design_counts": [
+  {
+   "design": "cross-modal classification of a few categories or objects",
+   "n": 6,
+   "of": 9,
+   "pids": [
+    "shinkareva2011commonality",
+    "akama2012decoding",
+    "man2012sight",
+    "fairhall2013brain",
+    "simanova2014modality",
+    "jung2018modality"
+   ]
+  },
+  {
+   "design": "training on one stimulus modality stated, testing on another",
+   "n": 3,
+   "of": 9,
+   "pids": [
+    "shinkareva2011commonality",
+    "akama2012decoding",
+    "doi-10.1038-s41593-023-01304-9"
+   ]
+  },
+  {
+   "design": "training scheme (one modality or several pooled) unclassified",
+   "n": 4,
+   "of": 9,
+   "pids": [
+    "man2012sight",
+    "fairhall2013brain",
+    "simanova2014modality",
+    "jung2018modality"
+   ]
+  },
+  {
+   "design": "presentation formats that all show the written word, pooled or averaged for training, scored per concept",
+   "n": 2,
+   "of": 9,
+   "pids": [
+    "pereira2018universal",
+    "oota2022crossview"
+   ]
+  },
+  {
+   "design": "one decoder trained on separate trials of a word-free modality and a text modality, scored per item in each",
+   "n": 0,
+   "of": 9
+  },
+  {
+   "design": "whole-collection keyword matches for joint training on two stimulus modalities",
+   "n": 1,
+   "of": null,
+   "note": "the only match is the target itself"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "pmc-11903136-cub",
+  "year": 2025,
+  "metric": "design reference: semantic decoders transferred across stimulus modalities by functional alignment (BERTScore on story decoding); no result on the target data or metric",
+  "value": null,
+  "unit": null,
+  "timing": "later"
+ },
+ "used_by": [
+  "modality-agnostic-decoding-of-vision-and-language-from-fmri"
+ ]
+}
