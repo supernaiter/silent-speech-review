@@ -110,6 +110,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Setting above; classified by the use-time action: every attempt cued by a prompt or go signal; self-initiated start with cued items; or self-paced, uncued attempts; and by what the output drives (text or audio vs navigation or device control). Boundary: training-data collection is not the use-time action; cued items inside a self-started sequence count as cued.
 - Used in: [Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months](../../reviews/stable-decoding-from-a-speech-bci-enables-control-for-an-individual-with-als/)
 
+## intracranial-word-meaning-decoding-task
+
+- Table: [`intracranial-word-meaning-decoding-task.csv`](intracranial-word-meaning-decoding-task.csv) (5595 slot-filled, 213 pattern match, usual design in 6, 7 read in full)
+- Inclusion rule: Decoders that classify or regress the meaning of individual words (semantic category, semantic domain, or a word-embedding target) from intracranial recordings (ECoG, sEEG, depth or cortical microelectrodes) under any task; versions merged. Excluded: encoding-only analyses (embedding to neural activity), reviews, decoders of word identity, phonemes or acoustics without a semantic label, sentence-level text generation, perception of non-linguistic objects or images. Design compared: the task during which word meaning is decoded: listening or reading (comprehension), covert judgment of presented words, cued overt production (naming, reading aloud), or spontaneous production in unscripted conversation.
+- Used in: [Decoding semantics from natural speech using human intracranial EEG](../../reviews/decoding-semantics-from-natural-speech-using-human-intracranial-eeg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Cross-Subject Semantic Decoding with Shared-Space Alignment for Generalized Neural Representation Learning | 2026 |  |
+| Spatiotemporal Dynamics in Prespeech Semantic Category Decoding: An Intracranial EEG Study | 2026 |  |
+| Semantic encoding during language comprehension at single-cell resolution | 2024 |  |
+| Decoding semantic information from human electrocorticographic (ECoG) signals | 2011 |  |
+| Decoding semantics from natural speech using human intracranial EEG | 2025 |  |
+| Representational similarity learning reveals a graded multidimensional semantic space in the human brain | 2024 |  |
+| All spectral frequencies of neural activity reveal semantic representation in the human anterior temporal lobe | 2026 |  |
+| Spatiotemporal Dynamics in Prespeech Semantic Category Decoding: An Intracranial EEG Study | 2026 |  |
+| Spatiotemporal Dynamics in Prespeech Semantic Category Decoding | 2025 |  |
+| Evidence for a deep, distributed and dynamic code for animacy in human ventral anterior temporal cortex | 2021 |  |
+| Shared computational principles for language processing in humans and deep language models | 2022 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract concepts | 2022 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+
 ## lipreading-word-segmentation-at-test
 
 - Table: [`lipreading-word-segmentation-at-test.csv`](lipreading-word-segmentation-at-test.csv) (5595 slot-filled, 975 pattern match, usual design in 65, 2 read in full)
