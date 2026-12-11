@@ -1,0 +1,12 @@
+{
+ "short": "Its 0.91 spectrogram correlation has no matched prior on the same sEEG word dataset, and the released code feeds audio-derived features at test time, so as released it is not a brain-only result.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "mean Mel-spectrogram Pearson correlation on the public Dutch sEEG word-production dataset (10 participants)",
+  "paper": "0.91 (tenfold CV; inputs include audio-derived features in the released code)",
+  "prior_best": "0.9179, NeuroIncept, 80-20 split, neural-only input [@khanday2025neuroincept]; 0.9050 in a later re-run [@buragohain2026exploiting]",
+  "today": "0.9349, WaveNet decoder, 80:20 split [@buragohain2026exploiting]",
+  "basis": "Same dataset and metric, but no prior shares MiSTR's split or its audio-derived inputs, so no matched comparison exists."
+ },
+ "position": "MiSTR's mean Mel-spectrogram correlation of 0.91 on the public Dutch sEEG word dataset [@alradhi2025mistr] had no matched prior: the uncited NeuroIncept reported 0.9179 [@khanday2025neuroincept] and a later re-run of it 0.9050, both on 80/20 splits with neural-only input, while MiSTR used tenfold cross-validation with audio-derived inputs; a [later] decoder reports 0.9349 (80:20) [@buragohain2026exploiting]. The released code, offered for reproduction, computes pitch, energy and the coupling term from each frame's own audio, test folds included, so as released the 0.91 is not a brain-only number and the features (M06) are behind the three earlier neural-only decoders on this dataset (Appendix). The phase step (M08) is standard: the released code is a refined Griffin-Lim loop, used by 6 of 26 classified earlier decoders (Appendix). The evaluation (M12) is behind: 18 of 22 classified earlier decoders score against a null (Appendix), MiSTR has none and no listener test, and two baseline MCDs equal another study's 80/20-split means [@arthur2024speech]. The dataset authors found their correlations mostly driven by speech versus silence [@verwoert2022dataset], so correlation alone does not support the intelligibility claim."
+}

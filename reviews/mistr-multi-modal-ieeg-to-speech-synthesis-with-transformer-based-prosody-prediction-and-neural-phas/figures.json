@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Overt reading of Dutch words"
+     ],
+     "field": "Overt reading or repetition",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Public dataset task."
+    },
+    "M02": {
+     "choice": [
+      "Mel regression from paired audio"
+     ],
+     "field": "Direct spectral regression",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No auxiliary target."
+    },
+    "M03": {
+     "choice": [
+      "Tenfold CV; code normalizes on all frames"
+     ],
+     "field": "Training-fold normalization",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Text gives a 90/10 validation split with early stopping; released code uses all frames and a fixed 50 epochs."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech"
+     ],
+     "field": "Overt speech production",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Taken from the dataset."
+    },
+    "M05": {
+     "choice": [
+      "Clinical sEEG, 1024 Hz"
+     ],
+     "field": "Clinical ECoG or sEEG",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Electrode count not stated."
+    },
+    "M06": {
+     "choice": [
+      "Wavelet, coupling, audio-derived prosody; Transformer"
+     ],
+     "field": "High gamma, of 29 earlier",
+     "n": 29,
+     "matched": 20,
+     "verdict": "behind",
+     "note": "Audio-derived features enter test frames in the released code; the three earlier same-dataset decoders use neural input only; no ablation."
+    },
+    "M07": {
+     "choice": [
+      "None"
+     ],
+     "field": "No language model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Acoustic output only."
+    },
+    "M08": {
+     "choice": [
+      "IHPR (code: refined Griffin-Lim)"
+     ],
+     "field": "Neural vocoder, of 26",
+     "n": 26,
+     "matched": 11,
+     "verdict": "standard",
+     "note": "Griffin-Lim family used by 6 of 26; no vocoder comparison on identical spectrograms."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Audio of 100 Dutch words"
+     ],
+     "field": "Recorded speech of the same trials",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Described in the paper as continuous and isolated speech."
+    },
+    "M12": {
+     "choice": [
+      "PC, MCD, STOI, HNR, MOSA-Net; no null"
+     ],
+     "field": "Null reference, of 22",
+     "n": 22,
+     "matched": 18,
+     "verdict": "behind",
+     "note": "Two baseline MCDs come from an 80/20-split study; the Seq2Seq source reports no MCD."
+    },
+    "M13": {
+     "choice": [
+      "Offline; public code"
+     ],
+     "field": "Offline laboratory study",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No causal or real-time evaluation."
+    }
+   }
+  }
+ ]
+}
