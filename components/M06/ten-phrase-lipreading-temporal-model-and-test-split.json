@@ -1,0 +1,1355 @@
+{
+ "topic": "ten-phrase-lipreading-temporal-model-and-test-split",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "oulu ?-?vs ?-?2|ibug-avs|normal, whispered and silent (case-insensitive) over the main text of every record, reference lists cut",
+ "scope": "every record with source text in the collection",
+ "fulltext_pattern": "oulu ?-?vs ?-?2|ibug-avs|normal, whispered and silent",
+ "inclusion_rule": "Recognizers that report a visual-only classification accuracy of their own for the ten OuluVS2 phrases, recorded in OuluVS2 itself or in the iBUG normal/whispered/silent corpus that reuses them, merged by real title; each labelled by how the decision uses the frames of an utterance (temporal back end, multi-frame or concatenated-frame input, or independent single frames) and by how the test set is separated. Boundary: digit, sentence or viseme tasks, audio-visual recognition, speech synthesis, frontalization studies without a phrase accuracy, comparison-table and related-work mentions, and surveys are excluded. Dated against the target first public month 2025-09: prior before 2025-03, [concurrent] 2025-03 to 2026-03, [later] after. The same population carries the M12 split labels.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 139,
+  "string_match_unique": 90,
+  "fulltext_only_folders": 0,
+  "note": "string_match_unique = candidate studies after merging versions by key; 139 records matched"
+ },
+ "dated_population": {
+  "prior": 12,
+  "concurrent": 0,
+  "later": 0,
+  "unresolved": 0,
+  "total_with_target": 13
+ },
+ "design_counts": {
+  "prior": {
+   "population": 12,
+   "temporal back end over the frame sequence (LSTM, BLSTM, BiLSTM, HMM)": 9,
+   "multi-frame or concatenated-frame input to a CNN (stacked frames, tiled frames, 3D convolution)": 3,
+   "separate test set stated": 12,
+   "test speakers held out, stated in the study text": 8,
+   "independent single frames without temporal context or an utterance-level vote": 0,
+   "speaker-independent challenge test set (PCANet studies)": 2,
+   "note": "each paper counted once; five Petridis-group papers reuse an encoder-and-BLSTM visual stream and label frames after the BLSTM with a majority vote per utterance"
+  }
+ },
+ "usual_approach": {
+  "design": "utterance-level decision with context from the whole frame sequence: temporal back end 9 of 12, multi-frame or concatenated-frame CNN input 3 of 12; single frames without temporal context or an utterance-level vote 0 of 12; test speakers held out in 8 of 12 (stated in the study text) plus 2 on the speaker-independent challenge test set; separate test set in 12 of 12",
+  "n": 12,
+  "tier": "confirmed",
+  "population_unique": 12,
+  "pids": [
+   "arxiv-1701.05847",
+   "arxiv-1709.00443",
+   "arxiv-1802.06399",
+   "arxiv-1904.01954",
+   "mdpi-fi13070182"
+  ],
+  "note": "labels assigned per study from the method and protocol passages"
+ },
+ "sota_candidates": [
+  {
+   "pid": "arxiv-1904.01954",
+   "year": 2019,
+   "metric": "OuluVS2 ten-phrase accuracy, frontal view, 12 held-out test subjects, mean (s.d. 1.0) of ten runs, max 95.6",
+   "value": 93.6,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-2105.02802",
+   "year": 2021,
+   "metric": "OuluVS2 ten-phrase accuracy, three combined views (0-45-90 degrees), speaker independent",
+   "value": 96.8,
+   "unit": "%"
+  },
+  {
+   "pid": "mdpi-fi13070182",
+   "year": 2021,
+   "metric": "OuluVS2 ten-phrase accuracy, frontal view, 12 test speakers",
+   "value": 91.02,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-1802.06399",
+   "year": 2018,
+   "metric": "iBUG normal/whispered/silent corpus ten-phrase accuracy, normal speech train and test, 11 held-out participants, mean of ten runs",
+   "value": 69.7,
+   "unit": "%"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-1904.01954",
+  "year": 2019,
+  "metric": "OuluVS2 ten-phrase accuracy, frontal view, video only, 12 held-out test subjects, mean (s.d. 1.0) of ten runs, max 95.6; on the iBUG phrase set 69.7 (normal speech, 11 held-out participants, Petridis et al. 2018); multi-view best 96.8 (Sepas-Moghaddam et al. 2021, three views); iBUG matched modes 64.4-70.8",
+  "value": 93.6,
+  "unit": "%",
+  "timing": "prior",
+  "confirmed_in_text": true
+ },
+ "recall_sample": {
+  "rule": "every record whose main text matches the keyword pattern; all read at the matching passage",
+  "n": 139,
+  "with_design": 0,
+  "pids": []
+ },
+ "known_item_recall": {
+  "items": "OuluVS2 phrase recognizers listed in Table 1 of Petridis et al. 2019 and present in the collection (Chung and Zisserman 2016, LRW)",
+  "found": 1,
+  "of": 1,
+  "recall": 1.0
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-1904.01954",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "End-to-End (Raw\n+ Diﬀ Images)\n93.6 (1.0) 95.6"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "role": "prior",
+   "loc": "Sec. 5.1",
+   "quote": "40 subjects are used for training and\nvalidation and 12 for testing"
+  },
+  {
+   "pid": "arxiv-1802.06399",
+   "role": "prior",
+   "loc": "Sec. 2; Sec. 4.2; Table 2",
+   "quote": "The phrases are the same as the ones used\nin the OuluVS2 database [17]"
+  },
+  {
+   "pid": "mdpi-fi13070182",
+   "role": "prior",
+   "loc": "Sec. 4.1.1; Table 4",
+   "quote": "End-to-end Encoder + BLSTM [11] 91.8 87.3 88.8 86.4 91.2 89.1"
+  },
+  {
+   "pid": "doi-10.47831-mjpas.v3i4.306",
+   "role": "target",
+   "loc": "Sec. 5",
+   "quote": "It the training operation and test process was 80% (24729 frames), and  20% (7680) frames"
+  },
+  {
+   "pid": "arxiv-2105.02802",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "4-Layer CNN + MP-LSTM (Ours) 94.6% 95.6% 95.0% 96.8%"
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "acisc-6479124-inlip",
+   "key": "t:indonesianlipreadingdetectionandrecognitionbasedonlipshapeusingfacemeshandlongte",
+   "title": "Indonesian Lip-Reading Detection and Recognition Based on Lip Shape Using Face Mesh and Long-Term Recurrent Convolutional Network",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "key": "t:lipnetendtoendsentencelevellipreading2016",
+   "title": "LipNet: End-to-End Sentence-level Lipreading (2016)",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-1701.05847",
+   "key": "t:endtoendvisualspeechrecognitionwithlstmsicassp2017",
+   "versions": [
+    "arxiv-1701.05847"
+   ],
+   "title": "End-To-End Visual Speech Recognition With LSTMs",
+   "first_public": [
+    2017,
+    1
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "encoder with BLSTM over the sequence",
+   "split": "subject independent, 12 test subjects"
+  },
+  {
+   "pid": "arxiv-1704.08028",
+   "key": "t:towardsestimatingtheupperboundofvisualspeechrecognitionthevisuallipreadingfeasib",
+   "title": "Towards Estimating the Upper Bound of Visual-Speech Recognition: The Visual Lip-Reading Feasibility Database (FG 2017)",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-1709.00443",
+   "key": "t:endtoendmultiviewlipreadingpetridispanticbmvc2017",
+   "versions": [
+    "arxiv-1709.00443"
+   ],
+   "title": "End-to-End Multi-View Lipreading",
+   "first_public": [
+    2017,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "encoder with BLSTM over the sequence",
+   "split": "40 subjects train/validation, 12 test"
+  },
+  {
+   "pid": "arxiv-1709.04343",
+   "key": "p:arxiv-1709.04343",
+   "versions": [
+    "arxiv-1709.04343",
+    "isca-petridis17_avsp"
+   ],
+   "title": "End-to-End Audiovisual Fusion with LSTMs",
+   "first_public": [
+    2017,
+    8
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "encoder with BLSTM over the sequence (video-only rows)",
+   "split": "12 test subjects"
+  },
+  {
+   "pid": "arxiv-1710.07161",
+   "key": "t:visualspeechrecognitionusingpcanetworksandlstmsinatandemgmmhmmsystem",
+   "versions": [
+    "arxiv-1710.07161"
+   ],
+   "title": "Visual Speech Recognition Using PCA Networks and LSTMs in a Tandem GMM-HMM System",
+   "first_public": [
+    2016,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "PCANet frame features with LSTM and GMM-HMM over the sequence",
+   "split": "challenge test set"
+  },
+  {
+   "pid": "isca-zimmermann17_avsp",
+   "key": "t:combiningmultipleviewsforvisualspeechrecognition",
+   "versions": [
+    "isca-zimmermann17_avsp",
+    "arxiv-1710.07168"
+   ],
+   "title": "Combining Multiple Views for Visual Speech Recognition",
+   "first_public": [
+    2017,
+    8
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "PCANet features with LSTM and GMM-HMM over the sequence",
+   "split": "challenge test set"
+  },
+  {
+   "pid": "arxiv-1802.06399",
+   "key": "t:visualonlyrecognitionofnormalwhisperedandsilentspeech",
+   "versions": [
+    "arxiv-1802.06399",
+    "doi-10.1109-icassp.2018.8461596"
+   ],
+   "title": "Visual-Only Recognition of Normal, Whispered and Silent Speech",
+   "first_public": [
+    2018,
+    2
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "encoder with BLSTM; majority label over the utterance",
+   "split": "subject independent 20/8/11 participants; ten runs"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "key": "t:endtoendaudiovisualspeechrecognition",
+   "title": "End-to-End Audiovisual Speech Recognition",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-1805.11688",
+   "key": "t:towardslipreadingsentenceswithactiveappearancemodels",
+   "title": "Towards Lipreading Sentences with Active Appearance Models",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-1807.00619",
+   "key": "t:harnessingaiforspeechreconstructionusingmultiviewsilentvideofeed",
+   "title": "Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed",
+   "year": null,
+   "decision": "exclude",
+   "reason": "speech reconstruction, no phrase classification"
+  },
+  {
+   "pid": "arxiv-1810.00108",
+   "key": "t:audiovisualspeechrecognitionwithahybridctcattentionarchitecture",
+   "title": "Audio-Visual Speech Recognition With A Hybrid CTC/Attention Architecture",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "key": "t:lrw1000anaturallydistributedlargescalebenchmarkforlipreadinginthewild",
+   "title": "LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-1811.01194",
+   "key": "t:pushingtheboundariesofaudiovisualwordrecognitionusingresidualnetworksandlstms",
+   "title": "Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-1901.10139",
+   "key": "t:harnessinggansforzeroshotlearningofnewclassesinvisualspeechrecognition",
+   "versions": [
+    "arxiv-1901.10139"
+   ],
+   "title": "Harnessing GANs for Zero-shot Learning of New Classes in Visual Speech Recognition",
+   "first_public": [
+    2019,
+    1
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "encoder with two BiLSTM layers",
+   "split": "12 test speakers"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "key": "t:endtoendvisualspeechrecognitionforsmallscaledatasets",
+   "versions": [
+    "arxiv-1904.01954"
+   ],
+   "title": "End-to-End Visual Speech Recognition for Small-Scale Datasets",
+   "first_public": [
+    2019,
+    4
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "encoder with BLSTM over the sequence",
+   "split": "40 subjects train/validation, 12 test; ten runs"
+  },
+  {
+   "pid": "arxiv-1907.01367",
+   "key": "t:lippersynthesizingthyspeechusingmultiviewlipreading",
+   "title": "Lipper: Synthesizing Thy Speech using Multi-View Lipreading",
+   "year": null,
+   "decision": "exclude",
+   "reason": "speech synthesis, no phrase classification"
+  },
+  {
+   "pid": "arxiv-2003.03206",
+   "key": "t:canwereadspeechbeyondthelipsrethinkingroiselectionfordeepvisualspeechrecognition",
+   "title": "Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2005.01972",
+   "key": "t:endtoendwhisperedspeechrecognitionwithfrequencyweightedapproachesandpseudowhispe",
+   "title": "End-to-end Whispered Speech Recognition with Frequency-weighted Approaches and Pseudo Whisper Pre-training",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2006.08599",
+   "key": "t:noticmyspeechblendingspeechpatternswithmultimedia",
+   "title": "\"Notic My Speech\" -- Blending Speech Patterns With Multimedia",
+   "year": null,
+   "decision": "exclude",
+   "reason": "viseme error rate on unseen phrases and sentences, not ten-phrase classification"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "key": "t:towardspracticallipreadingwithdistilledandefficientmodels",
+   "title": "Towards Practical Lipreading with Distilled and Efficient Models",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2008.09586",
+   "key": "p:arxiv-2008.09586",
+   "title": "arxiv-2008.09586",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2009.14233",
+   "key": "t:lipreadingwithdenselyconnectedtemporalconvolutionalnetworks",
+   "title": "Lip-reading with Densely Connected Temporal Convolutional Networks",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2104.13332",
+   "key": "t:endtoendvideotospeechsynthesisusinggenerativeadversarialnetworks",
+   "title": "End-to-End Video-To-Speech Synthesis using Generative Adversarial Networks",
+   "year": null,
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis"
+  },
+  {
+   "pid": "arxiv-2105.02802",
+   "key": "t:multiperspectivelstmforjointvisualrepresentationlearning",
+   "versions": [
+    "arxiv-2105.02802"
+   ],
+   "title": "Multi-Perspective LSTM for Joint Visual Representation Learning",
+   "first_public": [
+    2021,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "CNN features with a multi-perspective BiLSTM",
+   "split": "speaker-independent protocol"
+  },
+  {
+   "pid": "arxiv-2109.06692",
+   "key": "t:lrwrlargescalebenchmarkforlipreadinginrussianlanguage",
+   "title": "LRWR: Large-Scale Benchmark for Lip Reading in Russian language",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2110.07879",
+   "key": "t:advancesandchallengesindeeplipreading",
+   "title": "Advances and Challenges in Deep Lip Reading",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2204.02810",
+   "key": "t:expressionpreservingfacefrontalizationimprovesvisuallyassistedspeechprocessing",
+   "title": "Expression-preserving face frontalization improves visually assisted speech processing",
+   "year": null,
+   "decision": "exclude",
+   "reason": "face frontalization; no ten-phrase accuracy of its own"
+  },
+  {
+   "pid": "arxiv-2205.10839",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2205.10839-vsa-survey",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2301.06375",
+   "key": "t:olkavsanopenlargescalekoreanaudiovisualspeechdataset",
+   "title": "OLKAVS: An Open Large-Scale Korean Audio-Visual Speech Dataset",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2304.04068",
+   "key": "t:wordlevelpersianlipreadingdataset",
+   "title": "Word-level Persian Lipreading Dataset",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2305.14203",
+   "key": "t:improvingthegapinvisualspeechrecognitionbetweennormalandsilentspeechbasedonmetri",
+   "title": "Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning",
+   "year": null,
+   "decision": "exclude",
+   "reason": "digits only"
+  },
+  {
+   "pid": "arxiv-2306.08314",
+   "key": "t:automatedspeakerindependentvisualspeechrecognitionacomprehensivesurvey",
+   "title": "Automated Speaker Independent Visual Speech Recognition: A Comprehensive Survey",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2509-16031-glip",
+   "key": "t:glipagloballocalintegratedprogressiveframeworkforrobustvisualspeechrecognition",
+   "title": "GLip: A Global-Local Integrated Progressive Framework for Robust Visual Speech Recognition",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2509.16031",
+   "key": "t:glipagloballocalintegratedprogressiveframeworkforrobustvisualspeechrecognition",
+   "title": "GLip: A Global-Local Integrated Progressive Framework for Robust Visual Speech Recognition",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2510-22716-lrwpersian",
+   "key": "t:lrwpersianlipreadinginthewilddatasetforpersianlanguage",
+   "title": "LRW-Persian: Lip-reading in the Wild Dataset for Persian Language",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2510.22716",
+   "key": "t:lrwpersianlipreadinginthewilddatasetforpersianlanguage",
+   "title": "LRW-Persian: Lip-reading in the Wild Dataset for Persian Language",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2510.22716-lrwper",
+   "key": "t:lrwpersianlipreadinginthewilddatasetforpersianlanguage",
+   "title": "LRW-Persian: Lip-reading in the Wild Dataset for Persian Language",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2604.15718-neurolip",
+   "key": "t:neurolipaneventdrivenspatiotemporallearningframeworkforcrossscenelipmotionbasedv",
+   "title": "NeuroLip: An Event-driven Spatiotemporal Learning Framework for Cross-Scene Lip-Motion-based Visual Speaker Recognition",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2606-00751-filmhp",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2606-00751-hpvsr",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2606-05763-m2savsr",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2606.00751",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2606.05763",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "decision": "exclude",
+   "reason": "audio-visual recognition [later]"
+  },
+  {
+   "pid": "arxiv-2606.05763-m2savsr",
+   "key": "t:modalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspeechreco",
+   "title": "Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "audio-visual recognition [later]"
+  },
+  {
+   "pid": "arxiv-2609-28988-korlip",
+   "key": "t:personalizedkoreanlipreadingasvsrtransfercensusandadaptationonolkavs",
+   "title": "Personalized Korean Lipreading as VSR: Transfer, Census and Adaptation on OLKAVS",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2609-28988-korlip2",
+   "key": "t:personalizedkoreanlipreadingasvisualspeechrecognitiontransfercensusandadaptation",
+   "title": "Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKAVS",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2609-28988-krlip",
+   "key": "t:personalizedkoreanlipreadingasvisualspeechrecognitiontransfercensusandadaptation",
+   "title": "Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKAVS",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2609.28988",
+   "key": "t:personalizedkoreanlipreadingasvisualspeechrecognitiontransfercensusandadaptation",
+   "title": "Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKAVS",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "arxiv-2609.28988-korlip",
+   "key": "t:personalizedkoreanlipreadingasvisualspeechrecognitiontransfercensusandadaptation",
+   "title": "Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKA VS",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "cmes-2025-063186",
+   "key": "t:deeplearningbasedlipreadingforvocalimpairedpatientrehabilitation",
+   "title": "Deep Learning-Based Lip-Reading for Vocal Impaired Patient Rehabilitation",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "cmes-63186-rehab",
+   "key": "t:deeplearningbasedlipreadingforvocalimpairedpatientrehabilitation",
+   "title": "Deep Learning-Based Lip-Reading for Vocal Impaired Patient Rehabilitation",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "cvf-ma21-dctcn",
+   "key": "t:lipreadingwithdenselyconnectedtemporalconvolutionalnetworks",
+   "title": "Lip-reading with Densely Connected Temporal Convolutional Networks",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "cvf-tan22-dvs-lip-mstp",
+   "key": "t:multigrainedspatiotemporalfeaturesperceivednetworkforeventbasedlipreading",
+   "title": "Multi-grained Spatio-Temporal Features Perceived Network for Event-based Lip-Reading",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "data8010015-turkish-lr",
+   "key": "t:visuallipreadingdatasetinturkish",
+   "title": "Visual Lip Reading Dataset in Turkish",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "w2594690981-lrw",
+   "key": "p:w2594690981-lrw",
+   "versions": [
+    "w2594690981-lrw",
+    "doi-10.1007-978-3-319-54184-6_6"
+   ],
+   "title": "Lip Reading in the Wild",
+   "first_public": [
+    2016,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "multi-frame CNN input (stacked frames), LRW-pretrained",
+   "split": "separate test set; 93.2 listed in Table 1 of Petridis et al. 2019"
+  },
+  {
+   "pid": "doi-10.1016-j.dib.2024.111254",
+   "key": "t:lipbengalpioneeringbengalilipreadingdatasetforpronunciationmappingthroughlipgest",
+   "title": "LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06193-0",
+   "key": "t:akazakhlanguagedatasetoflipmovementsforcommandrecognition",
+   "title": "A Kazakh language Dataset of Lip Movements for Command Recognition",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-53299-5",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.1109-access.2019.2927166",
+   "key": "t:lipreadingusingcommitteenetworkswithtwodifferenttypesofconcatenatedframeblocks",
+   "versions": [
+    "doi-10.1109-access.2019.2927166"
+   ],
+   "title": "Lip Reading Using Committee Networks With Two Different Types of Concatenated Frame Images",
+   "first_public": [
+    2019,
+    7
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "concatenated frame image (whole utterance tiled into one image) into a CNN committee",
+   "split": "separate test set"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3036865",
+   "key": "t:asurveyofresearchonlipreadingtechnology",
+   "title": "A Survey of Research on Lipreading Technology",
+   "year": 2020,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3062752",
+   "key": "t:multimodalcorpusdesignforaudiovisualspeechrecognitioninvehiclecabin",
+   "title": "Multimodal Corpus Design for Audio-Visual Speech Recognition in Vehicle Cabin",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3107946",
+   "key": "t:deeplearningbasedautomatedlipreadingasurvey",
+   "title": "Deep Learning-Based Automated Lip-Reading: A Survey",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.1109-slt.2018.8639643",
+   "key": "t:audiovisualspeechrecognitionwithahybridctcattentionarchitecture",
+   "title": "Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2021.3066303",
+   "key": "t:anoverviewofdeeplearningbasedaudiovisualspeechenhancementandseparation",
+   "title": "An Overview of Deep-Learning-Based Audio-Visual Speech Enhancement and Separation",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2024.01506156",
+   "key": "t:textextractionandtranslationthroughlipreadingusingdeeplearning",
+   "title": "Text Extraction and Translation Through Lip Reading using Deep Learning",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v33i01.33019211",
+   "key": "t:understandingpictographwithfacialfeaturesendtoendsentencelevellipreadingofchines",
+   "title": "Understanding Pictograph with Facial Features: End-to-End Sentence-Level Lip Reading of Chinese",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-1386805-v1",
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-173380-v1",
+   "key": "t:integrationofaudiovideospeechrecognitionusinglstmandfeedforwardconvolutionalneur",
+   "title": "Integration of Audio video Speech Recognition using LSTM and Feed Forward Convolutional Neural Network",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.23939-mmc2025.01.090",
+   "key": "t:automaticlipreadingusingconvolutionalneuralnetworksandorthogonalmoments",
+   "title": "Automatic lipreading using convolutional neural networks and orthogonal moments",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.32604-cmes.2025.063186",
+   "key": "t:deeplearningbasedlipreadingforvocalimpairedpatientrehabilitation",
+   "title": "Deep Learning-Based Lip-Reading for Vocal Impaired Patient Rehabilitation",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.3390-acoustics5010020",
+   "key": "t:visualspeechrecognitionforkannadalanguageusingvgg16convolutionalneuralnetwork",
+   "title": "Visual Speech Recognition for Kannada Language Using VGG16 Convolutional Neural Network",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.3390-e22121367",
+   "key": "t:visualspeechrecognitionwithlightweightpsychologicallymotivatedgaborfeatures",
+   "title": "Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features",
+   "year": 2020,
+   "decision": "exclude",
+   "reason": "OuluVS2 results only in a comparison table; own experiments on another corpus"
+  },
+  {
+   "pid": "doi-10.3390-e27111121",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.3390-math11122665",
+   "key": "t:areviewofrecentadvancesondeeplearningmethodsforaudiovisualspeechrecognition",
+   "title": "A Review of Recent Advances on Deep Learning Methods for Audio-Visual Speech Recognition",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.3390-s22020649",
+   "key": "t:exploringsilentspeechinterfacesbasedonfrequencymodulatedcontinuouswaveradar",
+   "title": "Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.3390-s22093597",
+   "key": "t:endtoendsentencelevelmultiviewlipreadingarchitecturewithspatialattentionmodulein",
+   "title": "End-to-End Sentence-Level Multi-View Lipreading Architecture with Spatial Attention Module Integrated Multiple CNNs and Cascaded Local Self-Attention-CTC",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "OuluVS2 sentences, not phrases"
+  },
+  {
+   "pid": "doi-10.3390-s23041971",
+   "key": "t:futurespeechinterfaceswithsensorsandmachineintelligence",
+   "title": "Future Speech Interfaces with Sensors and Machine Intelligence",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.3390-s25082366",
+   "key": "t:anovelapproachforvisualspeechrecognitionusingthepartitiontimemaskingandswintrans",
+   "title": "A Novel Approach for Visual Speech Recognition Using the Partition-Time Masking and Swin Transformer 3D Convolutional Model",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "doi-10.47831-mjpas.v3i4.306",
+   "key": "t:lipreadingtodistinguishphrasesusingsqueezenet",
+   "title": "Lip Reading to Distinguish Phrases Using Squeezenet",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "ecva-stafylakis18-zerokws",
+   "key": "t:zeroshotkeywordspottingforvisualspeechrecognitioninthewild",
+   "title": "Zero-shot keyword spotting for visual speech recognition in-the-wild",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "entropy-27-01121-mviblip",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "entropy-27-1121-mvib",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "hal-3326002-frontal",
+   "key": "t:robustfacefrontalizationforvisualspeechrecognition",
+   "title": "Robust Face Frontalization For Visual Speech Recognition",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "face frontalization; no ten-phrase accuracy of its own"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "key": "t:endtoendneuromorphiclipreading",
+   "title": "End-to-end Neuromorphic Lip Reading",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "ieee-9364986-rusavic",
+   "key": "t:multimodalcorpusdesignforaudiovisualspeechrecognitioninvehiclecabin",
+   "title": "Multimodal Corpus Design for Audio-Visual Speech Recognition in Vehicle Cabin",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "ieee-9522117-alrsurvey",
+   "key": "t:deeplearningbasedautomatedlipreadingasurvey",
+   "title": "Deep Learning-Based Automated Lip-Reading: A Survey",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "ieee-9777678-dmclr",
+   "key": "t:usinglipreadingrecognitiontopredictdailymandarinconversation",
+   "title": "Using Lip Reading Recognition to Predict Daily Mandarin Conversation",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "ijai-2024-turkish",
+   "key": "t:lipreadingusingdeeplearninginturkishlanguage",
+   "title": "Lip reading using deep learning in Turkish language",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-blanco26-phonewise",
+   "key": "t:adaptivephonewiseweightedlossforsilentspeechrestorationincontinuousspanish",
+   "title": "Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-chen21k-hpc",
+   "key": "t:automaticlipreadingwithhierarchicalpyramidalconvolutionandselfattentionforimages",
+   "title": "Automatic Lip-Reading with Hierarchical Pyramidal Convolution and Self-Attention for Image Sequence",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-chen21k_interspeech",
+   "key": "t:automaticlipreadingwithhierarchicalpyramidalconvolutionandselfattentionforimages",
+   "title": "Automatic Lip-Reading with Hierarchical Pyramidal Convolution and Self-Attention for Image Sequences with No Word Boundaries",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-chen22o-misp",
+   "key": "t:audiovisualspeechrecognitioninmisp2021challengedatasetreleaseanddeepanalysis",
+   "title": "Audio-Visual Speech Recognition in MISP2021 Challenge: Dataset Release and Deep Analysis",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-chen22o_interspeech",
+   "key": "t:audiovisualspeechrecognitioninmisp2021challengedatasetreleaseanddeepanalysis",
+   "title": "Audio-Visual Speech Recognition in MISP2021 Challenge: Dataset Release and Deep Analysis",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-chen25k-avcorpus",
+   "key": "t:astudyofrealworldaudiovisualcorpusdesignandproductionaperspectivefrommispchallen",
+   "title": "A Study of Real-world Audio-Visual Corpus Design and Production: A Perspective from MISP Challenge",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-chen25k_interspeech",
+   "key": "t:astudyofrealworldaudiovisualcorpusdesignandproductionaperspectivefrommispchallen",
+   "title": "A Study of Real-world Audio-Visual Corpus Design and Production: A Perspective from MISP Challenges",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-kashiwagi23-silentvsr",
+   "key": "t:improvingthegapinvisualspeechrecognitionbetweennormalandsilentspeechbasedonmetri",
+   "title": "Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "digits only"
+  },
+  {
+   "pid": "isca-kashiwagi23_interspeech",
+   "key": "t:improvingthegapinvisualspeechrecognitionbetweennormalandsilentspeechbasedonmetri",
+   "title": "Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning",
+   "year": null,
+   "decision": "exclude",
+   "reason": "digits only"
+  },
+  {
+   "pid": "isca-koumparoulis19-mobilipnet",
+   "key": "t:mobilipnetresourceefcientdeeplearningbasedlipreading",
+   "title": "MobiLipNet: Resource-efﬁcient deep learning based lipreading",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-koumparoulis19_interspeech",
+   "key": "t:mobilipnetresourceefficientdeeplearningbasedlipreading",
+   "title": "MobiLipNet: Resource-Efficient Deep Learning Based Lipreading",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-narwekar17-prav",
+   "key": "t:pravaphoneticallyrichaudiovisualcorpus",
+   "title": "PRAV: A Phonetically Rich Audio Visual Corpus",
+   "year": 2017,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-narwekar17_prav",
+   "key": "t:pravaphoneticallyrichaudiovisualcorpus",
+   "title": "PRAV: A Phonetically Rich Audio Visual Corpus",
+   "year": 2017,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-saitoh19_avsp",
+   "key": "p:isca-saitoh19_avsp",
+   "title": "isca-saitoh19_avsp",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-sterpu17_avsp",
+   "key": "t:towardslipreadingsentenceswithactiveappearancemodels",
+   "title": "Towards Lipreading Sentences with Active Appearance Models",
+   "year": 2017,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-thangthai18-largevocab",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building large-vocabulary speaker-independent lipreading systems",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-thangthai18_interspeech",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building Large-Vocabulary Speaker-Independent Lipreading Systems",
+   "year": null,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-thangthai18_lipread",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building Large-vocabulary Speaker-independent Lipreading Systems",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "isca-uttam19-hushhush",
+   "key": "t:hushhushspeakspeechreconstructionusingsilentvideos",
+   "title": "Hush-Hush Speak: Speech Reconstruction Using Silent Videos",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "speech reconstruction, no phrase classification"
+  },
+  {
+   "pid": "isca-uttam19_interspeech",
+   "key": "t:hushhushspeakspeechreconstructionusingsilentvideos",
+   "title": "Hush-Hush Speak: Speech Reconstruction Using Silent Videos",
+   "year": null,
+   "decision": "exclude",
+   "reason": "speech reconstruction, no phrase classification"
+  },
+  {
+   "pid": "mdpi-fi13070182",
+   "key": "t:multianglelipreadingwithangleclassificationbasedfeatureextractionanditsapplicati",
+   "versions": [
+    "mdpi-fi13070182"
+   ],
+   "title": "Multi-Angle Lipreading with Angle Classification-Based Feature Extraction and Its Application to Audio-Visual Speech Recognition",
+   "first_public": [
+    2021,
+    7
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "3D CNN over 64-frame sequences",
+   "split": "35/5/12 speakers train/validation/test"
+  },
+  {
+   "pid": "mjpas-306-squeezenet",
+   "key": "t:lipreadingtodistinguishphrasesusingsqueezenet",
+   "title": "Lip Reading to Distinguish Phrases Using Squeezenet",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "target (same journal PDF)"
+  },
+  {
+   "pid": "osf-ncdtp_v1",
+   "key": "t:realtimelipreadingandspeechsynthesisusingctccnnbilstmnetworkswithflaskdeployment",
+   "title": "Real-Time Lip Reading and Speech Synthesis Using CTC-CNN-BiLSTM Networks with Flask Deployment",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-11750490-lipbengal",
+   "key": "t:lipbengalpioneeringbengalilipreadingdatasetforpronunciationmappingthroughlipgest",
+   "title": "LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-12031098-ptmst3d",
+   "key": "t:anovelapproachforvisualspeechrecognitionusingthepartitiontimemaskingandswintrans",
+   "title": "A Novel Approach for Visual Speech Recognition Using the Partition-Time Masking and Swin Transformer 3D Convolutional Model",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-12031098-st3d-ptm",
+   "key": "t:anovelapproachforvisualspeechrecognitionusingthepartitiontimemaskingandswintrans",
+   "title": "A Novel Approach for Visual Speech Recognition Using the Partition-Time Masking and Swin Transformer 3D Convolutional Model",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-12196818-lipfinger",
+   "key": "t:unsupervisedclusteringandensemblelearningforclassifyingliparticulationinfingersp",
+   "title": "Unsupervised Clustering and Ensemble Learning for Classifying Lip Articulation in Fingerspelling",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-12651204-mviblip",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-12675527-kazakh",
+   "key": "t:akazakhlanguagedatasetoflipmovementsforcommandrecognition",
+   "title": "A Kazakh language Dataset of Lip Movements for Command Recognition",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-12675527-kazakh-lip",
+   "key": "t:akazakhlanguagedatasetoflipmovementsforcommandrecognition",
+   "title": "A Kazakh language Dataset of Lip Movements for Command Recognition",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-12675527-kazakhlip",
+   "key": "t:akazakhlanguagedatasetoflipmovementsforcommandrecognition",
+   "title": "A Kazakh language Dataset of Lip Movements for Command Recognition",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-12675527-qazlip",
+   "key": "t:akazakhlanguagedatasetoflipmovementsforcommandrecognition",
+   "title": "A Kazakh language Dataset of Lip Movements for Command Recognition",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-13527132-ulra",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-13527132-urdu",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-13527132-urdulip",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-13527132-urdulr",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-7761847-gabor-vsr",
+   "key": "t:visualspeechrecognitionwithlightweightpsychologicallymotivatedgaborfeatures",
+   "title": "Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features",
+   "year": 2020,
+   "decision": "exclude",
+   "reason": "OuluVS2 results only in a comparison table; own experiments on another corpus"
+  },
+  {
+   "pid": "pmc-8781659-fmcw-radar",
+   "key": "t:exploringsilentspeechinterfacesbasedonfrequencymodulatedcontinuouswaveradar",
+   "title": "Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "pmc-9099765-mvlip",
+   "key": "t:endtoendsentencelevelmultiviewlipreadingarchitecturewithspatialattention",
+   "title": "End-to-End Sentence-Level Multi-View Lipreading Architecture with Spatial Attention",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "OuluVS2 sentences, not phrases"
+  },
+  {
+   "pid": "w2812118123-iasiss",
+   "key": "t:lipreadingviadeepneuralnetworksusinghybridvisualfeatures",
+   "title": "Lip-Reading via Deep Neural Networks Using Hybrid Visual Features",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "w2944749979-turkishcnn",
+   "key": "t:lipreadingusingconvolutionalneuralnetworkswithandwithoutdataaugmentation",
+   "title": "Lip Reading Using Convolutional Neural Networks with and without Data Augmentation",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "key": "t:lipreadingwithhahnconvolutionalneuralnetworks",
+   "title": "Lip Reading with Hahn Convolutional Neural Networks",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "OuluVS2 digits only, no phrase result"
+  },
+  {
+   "pid": "w4400733400-turkish24",
+   "key": "t:lipreadingusingdeeplearninginturkishlanguage",
+   "title": "Lip reading using deep learning in Turkish language",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  },
+  {
+   "pid": "w7164654225-urdu",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "mention only (related work, dataset table, survey or reference); no ten-phrase result of its own"
+  }
+ ],
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 90,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "utterance-level decision from the whole frame sequence: temporal back end 9 of 12, multi-frame or concatenated-frame CNN input 3 of 12; independent single frames 0 of 12; test speakers held out in 8 of 12 (stated in the study text), separate test set in 12 of 12",
+   "n": 12,
+   "tier": "confirmed",
+   "population_unique": 12
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-1904.01954",
+   "year": 2019,
+   "metric": "OuluVS2 ten-phrase accuracy, frontal view, video only, 12 held-out test subjects, mean (s.d. 1.0) of ten runs, max 95.6; on the iBUG phrase set 69.7 (normal speech, 11 held-out participants, Petridis et al. 2018)",
+   "value": 93.6,
+   "unit": "%",
+   "timing": "prior",
+   "confirmed_in_text": true
+  },
+  "read": 4,
+  "read_prior": [
+   "arxiv-1802.06399",
+   "arxiv-1904.01954",
+   "mdpi-fi13070182"
+  ],
+  "unread": 0,
+  "confirmed_unique": 12,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "lip-reading-to-distinguish-phrases-using-squeezenet"
+ ]
+}
