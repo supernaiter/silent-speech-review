@@ -1367,6 +1367,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that identify or verify the speaker (or subject) from a non-acoustic speech signal: lip or face motion video during speech, ultrasound, EMA, EMG, non-audible murmur or throat contact microphones, or EEG during speech tasks. Boundary: static face recognition without speech, acoustic-only speaker recognition, and identification used only as an auxiliary loss or nuisance factor are excluded; audio-visual fusion counts when the non-acoustic stream is scored on its own; versions count once.
 - Used in: [Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces](../../reviews/neural-speaker-embeddings-for-ultrasound-based-silent-speech-interfaces/)
 
+## speaker-variability-in-hand-crafted-lip-features
+
+- Table: [`speaker-variability-in-hand-crafted-lip-features.csv`](speaker-variability-in-hand-crafted-lip-features.csv) (7345 slot-filled, 975 pattern match, usual design in 39, 4 read in full)
+- Inclusion rule: Lip-reading, VSR or AVSR decoders of one filtered population (ledger names optical-camera input and a lip-reading, VSR or AVSR term, or the title names one; the group's 2009 GRID feature study added because its ledger names no modality), classified by the visual front end and speaker handling their main text names: AAM, DCT, LDA, LDA over stacked consecutive frames (HiLDA), per-speaker or feature-mean normalisation, and a speaker-independent (held-out-speaker) test. Boundary: a study counts under every design its main text names, related-work mentions included (upper bound); perception, synthesis, neuroimaging and survey items are excluded; versions count once; dated against the target's first public month 2010-09.
+- Used in: [Improving Visual Features for Lip-reading](../../reviews/improving-visual-features-for-lip-reading/)
+
 ## speech-feature-encoding-model
 
 - Table: [`speech-feature-encoding-model.csv`](speech-feature-encoding-model.csv) (7345 slot-filled, 137 pattern match, usual design in 124, 3 read in full)

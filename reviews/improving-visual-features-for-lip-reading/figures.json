@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Read Resource Management sentences, 12 speakers"
+     ],
+     "field": "Read speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Ordinary voiced reading, one sitting per speaker."
+    },
+    "M02": {
+     "choice": [
+      "Viseme labels from audio forced alignment"
+     ],
+     "field": "Audio-aligned labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio alignment supplies the LDA class labels (Sec. 4.2)."
+    },
+    "M03": {
+     "choice": [
+      "Per-speaker z-scores; AAM rebuilt per fold"
+     ],
+     "field": "Pooled training, no adaptation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Assumes the test speaker is known (Sec. 4.1); statistics source not stated."
+    },
+    "M04": {
+     "choice": [
+      "Offline continuous sentences"
+     ],
+     "field": "Offline recognition",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No online use."
+    },
+    "M05": {
+     "choice": [
+      "Frontal HD video, mouth region"
+     ],
+     "field": "Mouth RoI video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Tri-chip HD camera, constant illumination (Sec. 2)."
+    },
+    "M06": {
+     "choice": [
+      "AAM or DCT, per-speaker z-score, stacked-frame LDA, HMMs"
+     ],
+     "field": "DCT features, of 83",
+     "n": 83,
+     "matched": 39,
+     "verdict": "standard",
+     "note": "Stacked-frame LDA with mean normalisation existed in speaker-independent IBM work; no earlier test settles AAM against DCT."
+    },
+    "M07": {
+     "choice": [
+      "Bigram word LM, penalty and scale grid"
+     ],
+     "field": "Word LM in HMM decoding",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Settings picked as best over a grid (Fig. 11)."
+    },
+    "M08": {
+     "choice": [
+      "14 viseme classes via a fixed map"
+     ],
+     "field": "Viseme or word units",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Authors question the phoneme-to-viseme map (Sec. 5.1)."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Forced-aligned audio transcriptions"
+     ],
+     "field": "Prompt or aligned transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Fig. 14 rests on subjective event marking."
+    },
+    "M12": {
+     "choice": [
+      "12-fold held-out speaker; 5-fold multi-speaker; viseme accuracy"
+     ],
+     "field": "Held-out-speaker folds",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Best of 48 settings per feature on test folds; fold counts differ between protocols."
+    },
+    "M13": {
+     "choice": [
+      "Not reported"
+     ],
+     "field": "Not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No latency or compute figures."
+    }
+   }
+  }
+ ]
+}
