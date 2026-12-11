@@ -1,0 +1,12 @@
+{
+ "short": "No earlier result on its private data; MEG pretraining for speech detection came earlier, gains are 0.6-2.8 points, and read as speech-class F1, most values sit below an always-speech output.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "MEG speech/silence detection in 18 Spanish speakers with about 5 minutes per task (listening, own-voice playback, reading aloud), private data, random frame split",
+  "paper": "79.0% accuracy, 87.7 F1, 68.7 AUC for listening after pretraining (Table 1)",
+  "prior_best": "no earlier result on this dataset; nearest earlier design: ROC AUC 0.705 with self-supervised MEG pretraining (frozen backbone, linear probe) against 0.539 for a supervised linear model, Armeni listening [@jayalath2024bitter]",
+  "today": "no later result on this dataset",
+  "basis": "The data are private and first used for detection here, and the nearest earlier pretraining result uses another dataset, model training regime and metric set."
+ },
+ "position": "On its private 18-speaker Spanish data no earlier result exists, so the pretrained model's listening scores [@dezuazo2026meg] (79.0% accuracy, 87.7 F1, 68.7 AUC, Table 1) have no shared measure at publication or today; the nearest earlier result, self-supervised MEG-to-MEG pretraining for listening speech detection, reached ROC AUC 0.705 against 0.539 for a supervised linear model on another dataset [@jayalath2024bitter]. The changed component, pretraining plus cross-task transfer (M03), is standard: that study and 4 of 33 earlier neural speech detectors that crossed speech modes (Appendix) leave novelty only for MEG transfer \"spanning perception and production\" (Abstract). The abstract's \"1-4%\" in-task gains are unlabelled relative changes: 0.6 to 2.8 accuracy points in Table 1<!--calc-->. The evaluation (M12) is the weak point: read as speech-class F1, as the numbers imply, 15 of the 16 perception and cross-task F1 values in Tables 1-3 sit below what an always-\"speech\" output would score<!--calc-->. Only AUC, 54.0 to 61.6 across task pairs (Tables 2-3), shows cross-task signal, so \"reliable cross-task decoding between perception and production\" (Abstract) is not established."
+}
