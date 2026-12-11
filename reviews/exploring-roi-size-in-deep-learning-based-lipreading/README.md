@@ -146,7 +146,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/) (2017). CNN image features are standard: new to ultrasound recognition but prior in lip and audio-visual work; the gain over PCA confounds supervision, and the joint CNN's edge is within the interval.
 - [Generating Intelligible Audio Speech From Visual Speech](../generating-intelligible-audio-speech-from-visual-speech/) (2017). Codebook classification and training-mean excitation are standard; the controlled gain over windowed regression is 7.2 points, untested, on two speaker-dependent GRID speakers.
 - [Improved Speech Reconstruction from Silent Video](../improved-speech-reconstruction-from-silent-video/) (2017). Optical-flow tower and mel-to-linear post-net are standard: no flow gain in Table 5; trails Le Cornu on S3; no listener test; Lip2Wav's re-run: 27.83% vs 14.08% WER.
-- [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../improving-speaker-independent-lipreading-with-domain-adversarial-training/) (2017). Adversarial speaker removal is ahead for non-acoustic decoders and repeats over 10 speakers; the 40% headline is a development figure, multi-speaker 15-20 s gains are not significant.
+- [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../improving-speaker-independent-lipreading-with-domain-adversarial-training/) (2017). Adversarial speaker removal for lipreading: 18.7% to 24.1% word accuracy with one source speaker; the 40% headline is a development figure and multi-speaker gains are not significant.
 
 ---
 
