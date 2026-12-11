@@ -1,0 +1,12 @@
+{
+ "short": "Best silent-EMG speech synthesis result so far (11.89% vs 25.74% WER), but it comes from steering toward an LLM-aided recognizer's text; no text-to-speech baseline was run.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "speech synthesis from silent EMG, Gaddy and Klein test set, one speaker, open vocabulary; WER of Whisper-medium transcripts of the synthesized speech",
+  "paper": "11.89% WER [@lee2026gets]",
+  "prior_best": "25.74% WER for Gaddy and Klein 2021 as listed in the target Table 1 [@gaddy2021improved]",
+  "today": "11.89% WER [@lee2026gets] remains the lowest; [concurrent] TAP-ETS 19.77% with the same recognizer text [@han2026tapets]",
+  "basis": "Same test set and evaluator family; the lead of 13.85 points is far beyond the about 1% seed spread reported for this test set [@lee2026sva]; the recognizer that supplies the guide text scores 12.2% as text [@benster2024monalisa]."
+ },
+ "position": "At publication GETS [@lee2026gets] set the best synthesis result on the Gaddy and Klein silent-EMG test set, 11.89% WER (Whisper-medium) against 25.74% for Gaddy and Klein 2021 [@gaddy2021improved] in its Table 1, and it remains the best today; the [concurrent] TAP-ETS [@han2026tapets] reaches 19.77% with the same recognizer's text. The gain comes from one changed component, decoding: a diffusion generator steered at inference toward text from a separate silent-speech recognizer, ahead as a first for EMG (Appendix) and a transfer of LipVoicer [@yemini2024lipvoicer] from video. EMG-to-acoustics mapping did not improve: without the text guide the generator scores 32.78% (Table 4), worse than the 2021 model. The speech is less intelligible than the guide text, which the paper puts at 8.93% WER (§3.3), so the intelligibility comes from the recognizer, MONA-LISA [@benster2024monalisa]. With no text-to-speech baseline, the claimed fusion distinct from text-to-speech is unsupported on intelligibility, and its prosody evidence comes from voiced EMG (§5.2)."
+}

@@ -1,0 +1,39 @@
+{
+ "target": "isca-lee26r_interspeech",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M07"
+ ],
+ "inherited": {
+  "M01": "Gaddy and Klein 2020 corpus: one speaker, parallel vocalized and silent recordings of book sentences.",
+  "M02": "Voiced EMG and audio as proxy targets, DTW transfer to silent EMG (Gaddy and Klein 2020/2021 lineage), here in feature space.",
+  "M03": "Single-speaker training; EMG encoder initialized from Gaddy and Klein 2021 and fine-tuned jointly.",
+  "M04": "Silent articulation at use time, as in the Gaddy benchmark.",
+  "M05": "8-channel monopolar facial EMG at 1 kHz, resampled to 800 Hz (Gaddy corpus).",
+  "M08": "One output voice through a pretrained HiFi-GAN vocoder.",
+  "M09": "Offline study, no confirmation stage.",
+  "M10": "Offline study, no correction loop.",
+  "M11": "Gaddy benchmark transcripts and test split.",
+  "M12": "ASR WER with Whisper-medium and DeepSpeech, one trained model, baselines partly quoted.",
+  "M13": "Laboratory recordings, offline inference."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "recognizer-text-guidance-emg-to-speech",
+   "inclusion_rule": "Surface-EMG speech synthesis systems first public before 2026-03, classified by whether text predicted from the EMG is used at inference (none, recognition-then-synthesis cascade, recognizer text guiding an EMG-conditioned generator); recognition-only, speech-to-EMG, auxiliary-EMG, non-EMG and review studies excluded; versions once; cited EMG systems added.",
+   "pattern": "(?is)\\A(?=.*(surface[_ -]?emg|\\bsemg\\b|electromyogra))(?=.*(speech_reconstruction|to[- ]speech|speech synthes|voicing|vocoder|waveform))",
+   "design_regex": [
+    "classifier_or_asr_guidance",
+    "recognized_text_condition",
+    "recognition_then_tts",
+    "direct_acoustic_mapping"
+   ],
+   "metric": "silent-EMG WER on the Gaddy test set (Whisper-medium)",
+   "better": "lower"
+  }
+ ],
+ "population": "One dated population of 25 surface-EMG synthesis systems before 2026-03 (20 in the collection, two known by DOI only, Bu et al. 2005, and two systems cited by the target without source text), stored under population_gets in the M06 audit."
+}
