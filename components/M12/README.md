@@ -624,6 +624,33 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding concept representations in aphasia after stroke | 2025 |  |
 | Simultaneously uncovering the patterns of brain regions involved in different story reading subprocesses | 2014 |  |
 
+## fnirs-language-decoder-test-vocabulary
+
+- Table: [`fnirs-language-decoder-test-vocabulary.csv`](fnirs-language-decoder-test-vocabulary.csv) (7345 slot-filled, 45 pattern match, usual design in 8, 5 read in full)
+- Inclusion rule: Same population and window as the M06 topic. Design compared: whether the reported test items were seen in training (closed class set, or retrieval over training words) or held out (leave-two-words-out, held-out categories or unseen sentences).
+- Used in: [Towards semantic reconstruction of individual words from fNIRS using CLIP loss](../../reviews/towards-semantic-reconstruction-of-individual-words-from-fnirs-using-clip-loss/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Online classification of imagined speech using functional near-infrared spectroscopy signals |  |  |
+| MindGPT: Advancing Human-AI Interaction with Non-Invasive fNIRS-Based Imagined Speech Decoding |  |  |
+| MindSpeech: Continuous Imagined Speech Decoding using High-Density fNIRS and Prompt Tuning for Advanced Human-AI Interaction |  |  |
+| Towards Semantic Reconstruction of Individual Words from fNIRS Using CLIP Loss | 2026 |  |
+| Speech Recognition via fNIRS Based Brain Signals | 2018 |  |
+| Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech | 2026 |  |
+| Classification of Overt and Covert Speech for Near-Infrared Spectroscopy-Based Brain Computer Interface | 2018 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech | 2026 |  |
+| Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech | 2026 |  |
+| Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
+| Speech Recognition via fNIRS Based Brain Signals | 2018 |  |
+| Speech Recognition via fNIRS Based Brain Signals. | 2018 |  |
+| Decoding semantic representations from functional near-infrared spectroscopy signals | 2018 |  |
+| Brain decoding using fNIRS | 2021 |  |
+| A bimodal deep learning architecture for EEG-fNIRS decoding of overt and imagined speech | 2021 |  |
+| Decoding of semantic categories of imagined concepts of animals and tools in fNIRS | 2021 |  |
+| Semantic reconstruction from fNIRS using recurrent neural networks | 2025 |  |
+
 ## grid-sentence-lipreading-protocol
 
 - Table: [`grid-sentence-lipreading-protocol.csv`](grid-sentence-lipreading-protocol.csv) (6960 slot-filled, 93 pattern match, usual design in 54, 5 read in full)
