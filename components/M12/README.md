@@ -561,6 +561,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 | pmc-9396306-cientrain |  |  |
 | pmc-9874229-bimodal |  |  |
 
+## eeg-speech-regression-network-test-subjects
+
+- Table: [`eeg-speech-regression-network-test-subjects.csv`](eeg-speech-regression-network-test-subjects.csv) (7345 slot-filled, 31 pattern match, usual design in 10, 3 read in full)
+- Inclusion rule: Neural networks that regress a continuous speech representation (envelope or mel spectrogram) from scalp EEG and are evaluated on the KU Leuven story corpus (SparrKULee) or the ICASSP auditory EEG challenge data derived from it, the benchmark the target names; this benchmark defines a held-out-subjects test set, so the boundary keeps the test-subject question comparable. Other corpora, classifiers, MEG, fMRI and intracranial recordings excluded; versions merged. prior = first public before 2025-08; [concurrent] 2025-08 to 2026-08; [later] after 2026-08 (target first public 2026-02).
+- Used in: [DECAF: Dynamic Envelope Context-Aware Fusion for Speech-Envelope Reconstruction from EEG](../../reviews/decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| SSM2Mel: state space model to reconstruct mel spectrogram from the EEG | 2025 |  |
+| SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG |  |  |
+| DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction | 2025 |  |
+| DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction |  |  |
+| Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2023 |  |
+| ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG Signals | 2024 |  |
+| Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | 2024 |  |
+| Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | 2024 |  |
+| ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG | 2024 |  |
+| ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG Signals | 2024 |  |
+| Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2022 |  |
+| Contrastive representation learning with transformers for robust auditory EEG decoding | 2025 |  |
+
 ## eeg-to-text-noise-input-control
 
 - Table: [`eeg-to-text-noise-input-control.csv`](eeg-to-text-noise-input-control.csv) (0 confirmed, 0 candidates read, 0 unread)
