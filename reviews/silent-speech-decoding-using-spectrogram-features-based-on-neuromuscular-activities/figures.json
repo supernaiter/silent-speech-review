@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "69,296 valid samples, 7 subjects"
+     ],
+     "field": "Cued repetitions per word",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Per-subject counts not given."
+    },
+    "M02": {
+     "choice": [
+      "Word labels only"
+     ],
+     "field": "Class labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No audio or text target."
+    },
+    "M03": {
+     "choice": [
+      "Frozen image-pretrained Xception features; decoders trained on 7 subjects pooled"
+     ],
+     "field": "Training on own EMG only",
+     "n": 23,
+     "matched": 0,
+     "verdict": "ahead",
+     "note": "0 of 23 earlier speech sEMG classifiers; same pipeline for sEMG actions [@demir2019semg]; no from-scratch control."
+    },
+    "M04": {
+     "choice": [
+      "Ten classes (nine words and null), mimed or imagined"
+     ],
+     "field": "Silent articulation",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Abstract says mimed; Sec. 2.1 says no articulator motion."
+    },
+    "M05": {
+     "choice": [
+      "6 channels, face and neck, gel electrodes"
+     ],
+     "field": "Several facial and neck channels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Authors plan channel optimisation."
+    },
+    "M06": {
+     "choice": [
+      "Per-channel spectrogram images, Xception, bLSTM across 6 channel vectors"
+     ],
+     "field": "Hand-crafted features and a classical classifier",
+     "n": 23,
+     "matched": 14,
+     "verdict": "standard",
+     "note": "Spectrograms of microphone plus sEMG with a bidirectional recurrent network since 2017 [@elmahdy2017subvocal]."
+    },
+    "M07": {
+     "choice": [
+      "None (closed 10-class decision)"
+     ],
+     "field": "Lexicon or LM",
+     "matched": null,
+     "verdict": "na",
+     "note": "Isolated words."
+    },
+    "M08": {
+     "choice": [
+      "Class label"
+     ],
+     "field": "Word label",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Text or speech output named as future forms."
+    },
+    "M09": {
+     "choice": [
+      "No confirmation step"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "No correction step"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Cue labels; 'valid' samples kept"
+     ],
+     "field": "Cue labels",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Validity criterion not stated."
+    },
+    "M12": {
+     "choice": [
+      "One random 7:2:1 split of pooled samples"
+     ],
+     "field": "Test trials from the training recordings",
+     "n": 23,
+     "matched": 10,
+     "verdict": "standard",
+     "note": "Sec. 5 values differ from the Sec. 4.2 test values."
+    },
+    "M13": {
+     "choice": [
+      "Offline; under 50 ms per prediction on a CPU"
+     ],
+     "field": "Offline evaluation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No online test."
+    }
+   }
+  }
+ ]
+}
