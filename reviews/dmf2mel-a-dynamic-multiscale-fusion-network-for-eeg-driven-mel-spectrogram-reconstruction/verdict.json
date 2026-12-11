@@ -1,0 +1,12 @@
+{
+ "short": "Its 0.074 and 0.048 mel scores beat reruns of older baselines but not the challenge winner, which it never compares; a later independent table ranks it below SSM2Mel.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "EEG-to-mel reconstruction on SparrKULee (Auditory EEG Challenge data), Pearson r, held-out stories and held-out subjects",
+  "paper": "0.074 on held-out stories (70 training subjects) and 0.048 on 15 held-out subjects (Table 1)",
+  "prior_best": "ConvConcatNet, first in the 2024 challenge at 0.0420 on 20 unseen subjects with unseen stimuli, not rerun by DMF2Mel [@xu2024convconcatnet]; best prior rerun in Table 1 is HappyQuokka at 0.052 and 0.038 [@piao2023happyquokka]",
+  "today": "HFFN-ID [later] 0.0723 on an 80/10/10 split, listing DMF2Mel at 0.063 and SSM2Mel at 0.069 [@huang2026hffnid]",
+  "basis": "The strongest prior decoder was never evaluated on DMF2Mel's split, its lead over the concurrent SSM2Mel is within the module-count swings of Table 3, and a later table orders the two the other way."
+ },
+ "position": "DMF2Mel's 0.074 Pearson r on held-out stories and 0.048 on held-out subjects (Table 1) [@fan2025dmf2mel] had no shared measure with the strongest prior mel decoder, ConvConcatNet, first in the 2024 challenge at 0.0420 on 20 unseen subjects [@xu2024convconcatnet] and absent from Table 1; its leads are over reruns of VLAAI (0.05, 0.0355), HappyQuokka (0.052, 0.038) and the group's SSM2Mel [concurrent] (0.066, 0.041) [@fan2025ssm2mel], and today HFFN-ID [later] lists DMF2Mel at 0.063 on an 80/10/10 split, below SSM2Mel's 0.069 and its own 0.072 [@huang2026hffnid]. The fusion backbone (M06) is standard: convolution with attention was in 2 of 13 earlier decoders (Appendix), and the Mamba block comes from SSM2Mel. The InfoNCE term (M02) and the subject embedding (M03) are standard; the first adds 0.004 (Table 4), the second is SSM2Mel's ESM. Evaluation (M12) meets the field's usual test on subjects absent from training, as 7 of 13 earlier decoders did (Appendix), but the state-of-the-art claim (Sec. 1) does not hold: the 0.008 lead over SSM2Mel is no larger than the swing between adjacent module counts (Table 3), and the text and Table 1 disagree on the baselines. \"Imagined speech\" (Abstract) labels EEG recorded while listening."
+}

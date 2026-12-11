@@ -1,0 +1,44 @@
+{
+ "target": [
+  "arxiv-2507.07526",
+  "arxiv-2507-07526-dmf2mel"
+ ],
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [
+  "M12",
+  "M13"
+ ],
+ "inherited": {
+  "M03": "Subject-ID embedding (ESM) from the group's SSM2Mel [concurrent], after HappyQuokka's one-hot conditioner.",
+  "M01": "SparrKULee listening",
+  "M04": "Listening",
+  "M05": "SparrKULee scalp EEG preprocessing",
+  "M07": "No lexicon or language model",
+  "M08": "Mel and envelope regression",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Stimulus audio mel"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "eeg-acoustic-feature-regression-backbone",
+   "inclusion_rule": "Neural-network decoders that regress a continuous acoustic feature of heard speech (speech envelope, mel spectrogram, MFCC or waveform) from scalp EEG recorded while people listen to speech. Boundary: linear backward decoders, TRF and CCA, match/mismatch and attention classification networks without a regressed output, intracranial, MEG-only and fMRI recordings, imagery, covert and production tasks, text or semantic output, datasets, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged by title; works the target cites and works described by the included studies are screened by the same rule, also when the collection has no source text for them. One population for M06 and M12.",
+   "design_compared": "backbone family; convolution combined with attention; selective state-space layer",
+   "metric": "Pearson r, mel reconstruction",
+   "reuse": "components/M06/eeg-acoustic-feature-regression-backbone.json"
+  },
+  {
+   "slot": "M12",
+   "topic": "eeg-acoustic-feature-regression-test-condition",
+   "inclusion_rule": "Neural-network decoders that regress a continuous acoustic feature of heard speech (speech envelope, mel spectrogram, MFCC or waveform) from scalp EEG recorded while people listen to speech. Boundary: linear backward decoders, TRF and CCA, match/mismatch and attention classification networks without a regressed output, intracranial, MEG-only and fMRI recordings, imagery, covert and production tasks, text or semantic output, datasets, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged by title; works the target cites and works described by the included studies are screened by the same rule, also when the collection has no source text for them. One population for M06 and M12.",
+   "design_compared": "a result on subjects absent from training",
+   "metric": "Pearson r",
+   "reuse": "components/M12/eeg-acoustic-feature-regression-test-condition.json"
+  }
+ ],
+ "M02_note": "InfoNCE term: no topic; the paper's own ablation decides (Table 4)."
+}
