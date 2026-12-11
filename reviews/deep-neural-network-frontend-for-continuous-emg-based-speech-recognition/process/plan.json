@@ -1,0 +1,46 @@
+{
+ "target": "isca-wand16_interspeech",
+ "versions": {
+  "merged": [],
+  "not_merged": {}
+ },
+ "first_public": "2016-09",
+ "window": {
+  "prior_before": "2016-03",
+  "concurrent": "2016-03 to 2017-03",
+  "later_after": "2017-03"
+ },
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "audible read EMG-UKA sentences (group lineage)",
+  "M02": "frame targets from the acoustic phone alignments shipped with EMG-UKA (Jou et al. 2006 lineage)",
+  "M03": "session-dependent systems, 40 training sentences per session",
+  "M04": "audible speech only (authors' own restriction, Sec. 3)",
+  "M05": "EMG-UKA electrode layout, 5 of 6 channels, 600 Hz",
+  "M07": "trigram Broadcast News LM over the 108 test words (group default)",
+  "M08": "word sequence",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "read BASE and SPEC prompts",
+  "M12": "per-session average WER, development/evaluation split by corpus release, paired t-test over 49 sessions; baseline strength treated under claims",
+  "M13": "wired, offline"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "emg-word-recognizer-emission-model",
+   "reuse": null,
+   "inclusion_rule": "Surface-EMG speech recognizers that decode word sequences (connected or continuous speech, scored with WER) first public before 2016-03, classified by the frame-level emission model that feeds the sequence decoder: Gaussian mixtures (plain, phonetic-feature or bundled-phonetic-feature streams, subspace GMM), neural-network posteriors, or other. Boundary: isolated-word or phone classifiers without a word decoder, EMG-to-speech synthesis, decoder toolkits, reviews and non-EMG signals are excluded from the count; versions of one study are merged; non-EMG articulatory recognizers with neural emissions are checked for novelty only.",
+   "pattern": "(?s)(?=.*modalities=[^|]*surface_emg)(?=.*(word error|\\bWER\\b|continuous speech|word sequence|sentence recognition))",
+   "design_field": "model_family|emission|acoustic_model|decoder",
+   "metric": "WER, session-dependent, EMG-UKA small audible sessions",
+   "better": "lower"
+  }
+ ],
+ "dropped_topics": {
+  "M12/emg-text-unseen-sentence-test": "the test sentences are absent from training (BASE vs SPEC); no point beyond the baseline-strength finding"
+ }
+}
