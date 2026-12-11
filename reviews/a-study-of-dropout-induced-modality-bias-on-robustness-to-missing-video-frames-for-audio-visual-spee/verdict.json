@@ -1,0 +1,12 @@
+{
+ "short": "Best MISP2021 audio-visual result without external data at publication (21.53% vs 24.58% CER), but a retrained baseline carries the lead; the missing-video distillation adds nothing on full video.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "MISP2021 far-field Mandarin audio-visual recognition, oracle segmentation, no external training data, CER",
+  "paper": "21.53% CER from a ROVER of three systems; 22.13% best single system (Sec. 7.4)",
+  "prior_best": "24.58% CER, ROVER of four systems, original evaluation set, 500 h [@dai2023lipsubword]",
+  "today": "[later] M2S-AVSR 21.95% single and 18.82% with ROVER, Whisper-initialised audio and English LRS3+VoxCeleb2 video pre-training [@su2026m2savsr]; without external data the paper's 22.13% single system remains the best matched result",
+  "basis": "The 3.05-point lead over the best earlier MISP2021 system is far beyond run spread and repeats on MISP2022 (28.06% cpCER against 29.58% for the 2022 challenge winner), but it is carried by the retrained baseline, not by the missing-video distillation."
+ },
+ "position": "At publication the paper set the best MISP2021 far-field result without external training data, 21.53% CER from a ROVER combination of three systems (22.13% for the best single system) against 24.58% for the best earlier system, also a ROVER combination, from the same group; today a [later] system reaches 21.95% single and 18.82% combined with Whisper-initialised audio and English video pre-training. The changed component, missing-video training (frame dropout, distillation from a complete-input teacher, an audio-only adapter), is ahead on result: on the same backbone it is lower than three earlier dropout recipes at every test missing rate (Table 3), and the system lead repeats on MISP2022 (28.06% cpCER against the [concurrent] 29.13%). It is not ahead by design: AV2vec tied a modality-dropped student to a complete-input teacher in 2022. Distillation adds nothing on complete input (21.11% against 21.14% without dropout, Table 1), so the 3.05-point MISP2021 lead comes from a retrained baseline (twice the training hours, intermediate CTC, a GPU source separator) that the paper never isolates."
+}
