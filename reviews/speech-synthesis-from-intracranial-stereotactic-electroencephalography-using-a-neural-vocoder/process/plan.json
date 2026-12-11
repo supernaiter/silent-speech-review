@@ -1,0 +1,39 @@
+{
+ "target": "doi-10.36244-icj.2024.1.6",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Overt reading of prompted Dutch words (public sEEG word-production dataset)",
+  "M02": "Direct regression of 80-band mel spectrograms from paired audio",
+  "M03": "Per-speaker training, 80/20 split",
+  "M04": "Overt speech, offline",
+  "M05": "Clinical sEEG from the public dataset",
+  "M07": "No lexicon or language model",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Dataset audio, pitch-shifted",
+  "M13": "Offline, clinical sEEG"
+ },
+ "population": "One prior population for both topics: human decoders reconstructing speech acoustics from intracranial recordings during speech production, first public before 2023-09 (target 2024-03); keyword pool of the intracranial-synthesis topic tables (180 unique) plus target-cited decoders; versions merged.",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "intracranial-synthesis-decoder-architecture",
+   "inclusion_rule": "Prior population classified by the regression model the study runs: deep network, linear, unit selection.",
+   "pattern": "topic table pool, appended",
+   "design_field": "per-study label from method passages",
+   "metric": "MCD on the same dataset; spectrogram correlation where no MCD"
+  },
+  {
+   "slot": "M08",
+   "topic": "intracranial-synthesis-waveform-generation",
+   "inclusion_rule": "Prior population classified by the waveform step: pretrained neural vocoder, Griffin-Lim family, unit concatenation, parametric or formant, none.",
+   "pattern": "topic table pool, appended",
+   "design_field": "per-study label from method passages",
+   "metric": "MCD on the same dataset"
+  }
+ ]
+}

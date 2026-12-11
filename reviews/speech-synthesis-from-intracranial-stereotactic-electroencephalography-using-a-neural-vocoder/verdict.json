@@ -1,0 +1,12 @@
+{
+ "short": "Its 4.55 dB distortion on a public sEEG word dataset had no published comparator; an earlier sEEG study already paired deep decoders with WaveGlow, and decoder and vocoder gains are confounded.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "mean test-set mel-cepstral distortion (MCD) of synthesized speech on the public Dutch sEEG word-production dataset (10 participants, 100 words each), per-speaker 80/20 split",
+  "paper": "4.55 dB, FC-DNN with WaveGlow (Table I); the authors' re-run of the linear Griffin-Lim baseline gives 5.39 dB",
+  "prior_best": null,
+  "today": "3.90 dB (seq2seq baseline) and 3.92 dB (MiSTR) under tenfold cross-validation [@alradhi2025mistr]; no later MCD on the target split",
+  "basis": "The only earlier decoder on this dataset reported Pearson correlation, not MCD [@verwoert2022dataset], so the 5.39 dB baseline is the authors' own re-run and no published value shares the metric and split."
+ },
+ "position": "On the public Dutch sEEG word dataset the paper's [@arthur2024speech] mean mel-cepstral distortion (MCD) of 4.55 dB had no published comparator, since the only earlier decoder on these data reported correlations alone [@verwoert2022dataset]; it is 16% below the authors' re-run of that linear baseline (5.39 dB), and the lowest MCD on the dataset today, 3.90 dB, uses tenfold cross-validation, not this split [@alradhi2025mistr] [later]. The paper swaps linear regression for neural networks (M06) and Griffin-Lim for a pretrained WaveGlow (M08); both are standard, as 9 of 20 earlier intracranial speech synthesizers used deep networks and 5 of 17 classifiable ones a pretrained neural vocoder (Appendix). One of them, an uncited sEEG decoder from the dataset authors' group, already ran the same pretrained WaveGlow [@kohler2022synthesizing], against the Introduction's claim that this combination \"has not been previously explored\" for sEEG. The headline comparison changes decoder and vocoder together (Table I), so neither the MCD gain nor the naturalness gain can be credited to the networks. Early stopping and learning-rate halving use a validation set that the 80/20 train-test split does not define (§III-B, §III-D), and the authors themselves call the output unintelligible, with naturalness of 18–29 of 100 (§IV-C)."
+}
