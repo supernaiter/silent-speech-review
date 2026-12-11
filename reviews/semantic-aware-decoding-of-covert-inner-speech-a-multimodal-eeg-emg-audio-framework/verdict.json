@@ -1,0 +1,12 @@
+{
+ "short": "No shared benchmark: 41.6% covert accuracy on four inner-speech commands (25% chance) on the authors' own data, but its own ablation scores 52% once the EMG and audio of the title are removed.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "four-command covert inner-speech classification from scalp EEG with two EMG channels, 10 participants, held-out-subject covert test with the subject's overt trials in training, on the authors' own Spanish recordings",
+  "paper": "0.416 mean covert-test accuracy (Table II); 0.38 under strict leave-one-subject-out (Table III, X2)",
+  "prior_best": null,
+  "today": "unchanged; no other study reports on these recordings. Nearest public setting: four Spanish inner-speech words, 10 participants, leave-one-subject-out without calibration, 27.50% to 30.37% per subject for the proposed model of a [concurrent] benchmark [@liang2025stcca]",
+  "basis": "The recordings are new and unpublished, so no earlier or later result shares task, data and split; the nearest public setting differs in corpus, channel count and calibration."
+ },
+ "position": "There is no shared measure for this result: on the authors' own four-command Spanish recordings, covert-test accuracy is 0.416 against 0.25 chance with the held-out subject's overt trials in training, and 0.38 without them (Table II, Table III) [@ahmadi2026semantic]; no other group reports on these data, and in the nearest public setting, four Spanish inner-speech words from 10 people scored on held-out subjects, a [concurrent] model reaches 27.50% to 30.37% per subject [@liang2025stcca]. The components named in the title do not carry the result: dropping EMG and audio from overt training raises covert accuracy from 0.42 to 0.52, and dropping the sentence-embedding prototypes only moves it to 0.39 (Table III). The overt-to-covert transfer is standard: trial-paired alignment of overt and covert epochs follows Sharon and Murthy's multi-phase correlation network [@sharon2020corrnet], and 10 of 46 earlier imagined-speech decoders with an overt condition add overt data to imagined training (Appendix). The \"semantic\" decoding is four-way classification against four fixed sentence vectors with no unseen sentence or class, so it shows class separation, not meaning. Ablation gaps of 0.01 to 0.05 come as means without spread, so the ranking of the alignment terms is unsupported."
+}
