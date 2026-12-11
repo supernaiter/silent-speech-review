@@ -2218,6 +2218,41 @@
    "loc": "Sec. 1",
    "quote": "Integrated Scoring Adjustment (LISA) to significantly",
    "by": "beyond-intelligibility-minute-long-lip-to-speech"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "visual text-to-speech model conditioned on (i) the noisy text and\n(ii) the lip features",
+   "by": "watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "enabling our approach to work without text annotations during\ninference.",
+   "by": "watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning"
+  },
+  {
+   "pid": "arxiv-2602.01908",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "During inference, we retain the CG strategy with lip-reader pre-\ndicted text to preserve the strong intelligibility of LipVoicer.",
+   "by": "watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning"
+  },
+  {
+   "pid": "arxiv-2610.01012",
+   "role": "target",
+   "loc": "Table 1",
+   "quote": "Ours (WYS)\n20.1321\n7.5032\n6.8118\n0.9144\n3.0927\n23.7349",
+   "by": "watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning"
+  },
+  {
+   "pid": "arxiv-2504.20629",
+   "role": "prior",
+   "loc": "Sec. 5.4",
+   "quote": "For a fair comparison with LipVoicer, we adopt the same lip reading model [46] to obtain pseudo-text labels.",
+   "by": "watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning"
   }
  ],
  "known_item_recall": {
@@ -2265,7 +2300,8 @@
  },
  "used_by": [
   "beyond-intelligibility-minute-long-lip-to-speech",
-  "lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading"
+  "lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading",
+  "watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning"
  ],
  "dated_pattern_counts_beyond-intelligibility-minute-long-lip-to-speech": {
   "cutoffs": "first public relative to the target (2026-12): prior before 2026-06, [concurrent] 2026-06 to 2027-06; month from the arXiv id, else year (2026 without a month: date unresolved); versions grouped once; keyword matches over the text with the reference list removed, related-work mentions included (upper bounds)",
@@ -2352,5 +2388,144 @@
   "value": 17.6,
   "unit": "% WER",
   "timing": "prior"
- }
+ },
+ "dated_pattern_counts_watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning": {
+  "cutoffs": "first public relative to the target (2026-10): prior before 2026-04, [concurrent] 2026-04 to 2027-04; month from the arXiv id, else the publication year (2026 without a month: date unresolved); versions grouped once by title",
+  "population": "the 165-study video-to-speech population of this topic table plus AlignDiT (cited by the target, added): 158 prior, 6 [concurrent], 2 date unresolved (candidates with an empty index year resolved from their own first page: 1998, 2000, 2006, 2006, 2021, 2025 prior)",
+  "keyword_rule": "main text with the reference list removed; a sentence that names a lip reader, lip-to-text or VSR model together with text or transcripts and the words predicted, noisy, estimated, pseudo, inferred or recognized",
+  "matches_unique": 16,
+  "known_item_recall": {
+   "seeds": [
+    "arxiv-2306.03258",
+    "arxiv-2403.01087",
+    "arxiv-2602.01908",
+    "isca-ghosh26b-lipadapt"
+   ],
+   "found": 3,
+   "recall": 0.75,
+   "missed": [
+    "isca-ghosh26b-lipadapt ([concurrent]; added as a candidate)"
+   ]
+  }
+ },
+ "population_decisions_watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning": [
+  {
+   "pid": "arxiv-2306.03258",
+   "first_public": "2023-06",
+   "decision": "include",
+   "design": "lip-reader text at use time through an ASR classifier guiding the diffusion sampler"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "first_public": "2023-10",
+   "decision": "include",
+   "design": "lip-reader text as a learned input of a visual TTS, video frames as attention queries over text, no guiding classifier"
+  },
+  {
+   "pid": "arxiv-2504.20629",
+   "first_public": "2025-04",
+   "decision": "include, prior (cited by the target as ref. [7]; not in the keyword population; source arXiv:2504.20629v1 (29 Apr 2025), https://arxiv.org/pdf/2504.20629v1, fetched 2026-12-11, sha256 1f08f82f2a0b27e1da65156333dabcbd7df1de97c37214e13d02d9495088532f)",
+   "design": "ground-truth transcripts in training; Auto-AVSR lip-reader text at video-to-speech inference; audio-video queries over text, conditional flow matching, multimodal classifier-free guidance; no guiding classifier"
+  },
+  {
+   "pid": "arxiv-2602.01908",
+   "first_public": "2026-02",
+   "decision": "include",
+   "design": "lip-reader text at use time through classifier guidance (LipVoicer lineage; shares an author with the target)"
+  },
+  {
+   "pid": "isca-ghosh26b-lipadapt",
+   "first_public": "2026 (Interspeech 2026)",
+   "decision": "include, [concurrent]",
+   "design": "predicted text aligned to video into a frozen TTS"
+  },
+  {
+   "pid": "arxiv-2610.01012",
+   "first_public": "2026-10",
+   "decision": "target",
+   "design": "lip-reader text as a learned input, trained with ground-truth text, classifier-free guidance"
+  },
+  {
+   "pid": "arxiv-2209.00642",
+   "first_public": "2022-09",
+   "decision": "exclude",
+   "reason": "lip-to-text plus TTS run as a baseline only"
+  },
+  {
+   "pid": "arxiv-2502.12002",
+   "first_public": "2025-02",
+   "decision": "exclude",
+   "reason": "names cascades in related work"
+  },
+  {
+   "pid": "arxiv-2212.11377",
+   "first_public": "2022-12",
+   "decision": "exclude",
+   "reason": "pseudo recognition targets are speech units, not text"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "first_public": "2023-06",
+   "decision": "exclude",
+   "reason": "related-work mention of a speech-to-text model"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "first_public": "2021-12",
+   "decision": "exclude",
+   "reason": "text predicted from synthesized speech, not used for synthesis (versions: doi-10.1109-tnnls.2022.3191677)"
+  },
+  {
+   "pid": "arxiv-1807.00619",
+   "first_public": "2018-07",
+   "decision": "exclude",
+   "reason": "lip-reading systems named in related work"
+  },
+  {
+   "pid": "arxiv-2206.02050",
+   "first_public": "2022-06",
+   "decision": "exclude",
+   "reason": "lip-reading applications named, no text input"
+  },
+  {
+   "pid": "arxiv-2307.16584-av2acascade",
+   "first_public": "2023-07",
+   "decision": "exclude",
+   "reason": "lip reading named in related work"
+  },
+  {
+   "pid": "arxiv-2606-09667-xmask",
+   "first_public": "2026-06",
+   "decision": "exclude",
+   "reason": "not video input; speech-to-text work named"
+  },
+  {
+   "pid": "icphs2007-hueber-ouisper",
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "phone recognizer evaluation, no text-conditioned synthesis"
+  },
+  {
+   "pid": "isca-qu19-lipsound",
+   "first_public": "2019",
+   "decision": "exclude",
+   "reason": "teacher forcing on spectrograms, no text input"
+  }
+ ],
+ "usual_approach_watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning": {
+  "design": "video only, no lip-reader text at use time",
+  "n": 154,
+  "tier": "pattern match",
+  "population_unique": 158,
+  "note": "158 prior studies; 4 condition synthesis on lip-reader text at use time (LipVoicer 2023-06, Hegde et al. 2023-10, AlignDiT 2025-04, LipSody 2026-02), 2 of them as a learned input without a guiding classifier (Hegde et al. 2023, AlignDiT)"
+ },
+ "state_of_the_art_watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning": {
+  "pid": "arxiv-2610.01012",
+  "year": 2026,
+  "metric": "LRS3 WER with the Auto-AVSR scorer in the target's Table 1: LipVoicer 22.24% (prior, classifier guidance) against the target 23.73%; SLD-L2S re-scores LipVoicer at 20.62%",
+  "value": 22.24,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "deciding_priors_note_watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning": "Target first public 2026-10. Deciding priors for the design: AlignDiT 2025-04 (read; cited by the target only as a plain baseline: ground-truth transcripts in training, Auto-AVSR lip-reader text at inference, flow matching, classifier-free guidance, audio-video queries over text) and Hegde et al. 2023 (read; lip-reader text and lip features condition a visual TTS, video queries attend over text; not cited by the target). Result priors: LipVoicer (target's Table 1; SLD-L2S Table 1) and AlignDiT Table 6 (Whisper-large-v3, same-speaker reference speech, not matched). Same-group prior: LipSody 2026-02. [concurrent]: LipAdapter."
 }
