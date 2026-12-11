@@ -1857,6 +1857,7 @@
  },
  "used_by": [
   "constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis",
+  "eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea",
   "inner-speech-classification-using-deep-learning-techniques-for-eeg-based-brain-computer-interfaces"
  ],
  "screen_constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis": {
@@ -1907,5 +1908,95 @@
     "of": 7
    }
   ]
+ },
+ "screen_eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea": {
+  "window": "prior = first public before 2025-05-07; [concurrent] 2025-05-07 to 2026-05-07; [later] after 2026-05-07 (target first public 2025-11-07, version 1; the review reads version 3 of 2026-10-05)",
+  "population": "Decoders evaluated on the Thinking Out Loud four-word inner-speech recordings (Nieto et al., OpenNeuro ds003626), any decoder and any condition subset; versions merged by title; dataset descriptors, reviews, analyses without a word classifier and decoders on other recordings excluded.",
+  "design_compared": "feature type (cross-trial phase consistency, spatial filters, raw signals, other hand-crafted) and whether feature branches are fused inside one network.",
+  "included_prior": {
+   "doi-10.21203-rs.3.rs-2287259-v1": "Wei et al. 2022-11, SVM on intrinsic mode functions",
+   "arxiv-2210.06472": "Gasparini et al. 2022-10, LSTM and BiLSTM on raw signals",
+   "doi-10.54254-2755-2721-42-20230786": "Sun 2024, hybrid small-world network",
+   "doi-10.1088-1741-2552-ad3f50": "Lopez-Bernal et al. 2024-04, per-word circular-mean phase templates across trials, SVM and kNN",
+   "arxiv-2412.17824": "Tasin et al. 2024-12, stacked logistic regression",
+   "doi-10.3389-fnhum.2025.1484470": "Radwan et al. 2025-01, CSP (pairwise and one-versus-all) among its feature extractors, tree ensembles",
+   "(no record) van den Berg et al. 2021": "EEGNet; design from its description in later work"
+  },
+  "included_concurrent": [
+   "doi-10.3390-s25216541",
+   "doi-10.12688-openresafrica-16257.3 (the target, version 3)",
+   "arxiv-2601.21148",
+   "doi-10.31796-ogummf.1871961",
+   "doi-10.21203-rs.3.rs-8963357-v1",
+   "zenodo-imgspeech-baselines",
+   "cogneuro-00725-degraph (Hao et al. 2026-04)"
+  ],
+  "same_group_priors": 0,
+  "target_reference_list_check": "The target cites Lopez-Bernal et al. 2024, Gasparini et al. 2022 and Sun 2024 inside this population; it does not cite Wei et al. 2022, Tasin et al. 2024 (only in its Introduction, without the number) or Radwan et al. 2025.",
+  "included_later": [
+   "doi-10.21203-rs.3.rs-9694892-v1 (Van Dyck and Van Hulle, 2026-05-21)"
+  ]
+ },
+ "prior_time_tally_eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea": {
+  "window": "prior = first public before 2025-05-07; [concurrent] 2025-05-07 to 2026-05-07; [later] after 2026-05-07 (target first public 2025-11-07, version 1; the review reads version 3 of 2026-10-05)",
+  "population_prior_unique": 7,
+  "classified": 7,
+  "design_counts": [
+   {
+    "design": "hand-crafted features with a shallow classifier",
+    "n": 4,
+    "of": 7
+   },
+   {
+    "design": "phase consistency computed across trials (per-word mean phase templates)",
+    "n": 1,
+    "of": 7
+   },
+   {
+    "design": "CSP spatial filters among the features",
+    "n": 1,
+    "of": 7
+   },
+   {
+    "design": "two feature branches fused inside one network",
+    "n": 0,
+    "of": 7
+   }
+  ],
+  "target": "iPLV averaged across trials (Eq. 3) through an RNN, CSP through an MLP, concatenated"
+ },
+ "read_fulltext_eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea": [
+  {
+   "pid": "doi-10.1088-1741-2552-ad3f50",
+   "role": "prior",
+   "loc": "Sec. 2.3.2",
+   "quote": "This was done separately for each word, subject, and recording session."
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2025.1484470",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "The CSP algorithm was used with pairwise comparison and one-versus-all comparison, each separately."
+  },
+  {
+   "pid": "arxiv-2411.09243",
+   "role": "prior",
+   "loc": "Table I caption",
+   "quote": "OF THE ACCURACY PERFORMANCE OF CONVENTIONAL MODELS BASED ON CONNECTIVITY METHODS ACROSS FREQUENCY BANDS"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "Nieto 2022 25.0 25.0 25.1 23.7 23.3 24.1 25.6 23.0 22.0 24.4 28.1 23.5 26.9 25.2 29.2"
+  }
+ ],
+ "state_of_the_art_eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea": {
+  "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+  "year": 2026,
+  "timing": "later",
+  "metric": "four-word balanced accuracy, subject-specific nested 5x5 cross-validation, seven decoders, chance 25%",
+  "value": 25.2,
+  "unit": "%"
  }
 }

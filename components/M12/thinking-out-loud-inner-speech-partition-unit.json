@@ -1853,6 +1853,7 @@
  },
  "used_by": [
   "constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis",
+  "eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea",
   "inner-speech-classification-using-deep-learning-techniques-for-eeg-based-brain-computer-interfaces"
  ],
  "screen_constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis": {
@@ -1899,5 +1900,72 @@
    }
   ],
   "target": "two incompatible partitions stated, none named per table"
- }
+ },
+ "screen_eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea": {
+  "window": "prior = first public before 2025-05-07; [concurrent] 2025-05-07 to 2026-05-07; [later] after 2026-05-07 (target first public 2025-11-07, version 1; the review reads version 3 of 2026-10-05)",
+  "population": "Decoders evaluated on the Thinking Out Loud four-word inner-speech recordings (Nieto et al., OpenNeuro ds003626), any decoder and any condition subset; versions merged by title; dataset descriptors, reviews, analyses without a word classifier and decoders on other recordings excluded.",
+  "design_compared": "whether each test trial is scored from features computed from that trial alone, inside a stated partition (trial-level folds or held-out participants).",
+  "included_prior": {
+   "doi-10.21203-rs.3.rs-2287259-v1": "Wei et al. 2022-11, SVM on intrinsic mode functions",
+   "arxiv-2210.06472": "Gasparini et al. 2022-10, LSTM and BiLSTM on raw signals",
+   "doi-10.54254-2755-2721-42-20230786": "Sun 2024, hybrid small-world network",
+   "doi-10.1088-1741-2552-ad3f50": "Lopez-Bernal et al. 2024-04, per-word circular-mean phase templates across trials, SVM and kNN",
+   "arxiv-2412.17824": "Tasin et al. 2024-12, stacked logistic regression",
+   "doi-10.3389-fnhum.2025.1484470": "Radwan et al. 2025-01, CSP (pairwise and one-versus-all) among its feature extractors, tree ensembles",
+   "(no record) van den Berg et al. 2021": "EEGNet; design from its description in later work"
+  },
+  "included_concurrent": [
+   "doi-10.3390-s25216541",
+   "doi-10.12688-openresafrica-16257.3 (the target, version 3)",
+   "arxiv-2601.21148",
+   "doi-10.31796-ogummf.1871961",
+   "doi-10.21203-rs.3.rs-8963357-v1",
+   "zenodo-imgspeech-baselines",
+   "cogneuro-00725-degraph (Hao et al. 2026-04)"
+  ],
+  "labels": {
+   "arxiv-2210.06472": "single-trial raw signals, per-subject folds with stated trial counts",
+   "arxiv-2412.17824": "one feature vector per trial, 10-fold per subject (feature selection before the folds)",
+   "doi-10.3389-fnhum.2025.1484470": "single-trial features, held-out subjects in a stated split",
+   "doi-10.1088-1741-2552-ad3f50": "per-word mean phase templates computed across trials, each trial scored against them",
+   "doi-10.21203-rs.3.rs-2287259-v1": "not determined (partition unit not stated)",
+   "doi-10.54254-2755-2721-42-20230786": "not determined (partition not stated)",
+   "(no record) van den Berg et al. 2021": "not determined"
+  },
+  "included_later": [
+   "doi-10.21203-rs.3.rs-9694892-v1 (Van Dyck and Van Hulle, 2026-05-21)"
+  ]
+ },
+ "prior_time_tally_eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea": {
+  "window": "prior = first public before 2025-05-07; [concurrent] 2025-05-07 to 2026-05-07; [later] after 2026-05-07 (target first public 2025-11-07, version 1; the review reads version 3 of 2026-10-05)",
+  "population_prior_unique": 7,
+  "classified": 4,
+  "design_counts": [
+   {
+    "design": "each test trial scored from its own features inside a stated partition (Tasin et al. after per-subject feature selection)",
+    "n": 3,
+    "of": 7
+   },
+   {
+    "design": "features built from averages across trials of the same word",
+    "n": 1,
+    "of": 7
+   },
+   {
+    "design": "not determined",
+    "n": 3,
+    "of": 7
+   }
+  ],
+  "target": "iPLV averaged across trials (Eq. 3); CSP, PCA and electrode choice not stated as fitted inside the folds; S-Ind pools all participants' trials"
+ },
+ "state_of_the_art_eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea": {
+  "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+  "year": 2026,
+  "timing": "later",
+  "metric": "four-word balanced accuracy, subject-specific nested 5x5 cross-validation, seven decoders, chance 25%",
+  "value": 25.2,
+  "unit": "%"
+ },
+ "verdict_basis_eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea": "Not reported: the target states no fold-internal fitting of CSP, PCA, electrode choice or the trial sets of its phase average, and no participant grouping of its pooled folds. Of the 3 earlier decoders scoring each trial from its own features (Gasparini et al. 2022, Tasin et al. 2024, Radwan et al. 2025), Tasin et al. select features on each subject's data before the folds, so fewer than 3 meet a fold-internal fitting condition."
 }
