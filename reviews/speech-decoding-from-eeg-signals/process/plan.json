@@ -1,0 +1,44 @@
+{
+ "target": "ijacsa-160485-eeg-decode",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Kumar et al. 2018 protocol: picture cue, then 10 s imagination with eyes closed",
+  "M02": "class labels only",
+  "M03": "pooled participants per category",
+  "M04": "imagined digits, characters and objects from the public dataset",
+  "M05": "Emotiv EPOC+ 14 channels, 128 Hz",
+  "M07": "none",
+  "M08": "one of 10 class labels per category",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "cue identity as label",
+  "M13": "offline; real-time claimed without timing"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "kumar-envisioned-speech-eeg-decoder",
+   "inclusion_rule": "Decoders evaluated on the Kumar et al. (2018) envisioned-speech EEG recordings (Emotiv EPOC+, 14 channels, 128 Hz, 23 participants, ten digits, ten characters and ten objects, one 10 s imagination period per class per participant), first public before 2024-10 (prior to the target's 2025-04 issue); 2024-10 to 2025-10 is [concurrent], after that [later]. Versions of one study count once. Boundary: works that only cite the dataset, other Emotiv or Arabic envisioned-speech recordings, reviews and subject-identification studies are excluded; decoders on these recordings that the target or a read prior cites are included with the design that citing work gives. Design compared: decoder family (a CNN followed by a recurrent layer versus random forest, CNN alone or CNN-transformer) and band filtering of overlapping 32-sample windows.",
+   "pattern": "(?i)envisioned speech|kumar.{0,40}(eeg|dataset|imagined)|emotiv.{0,200}(imagined|envisioned|covert|inner) speech|(imagined|envisioned) speech.{0,200}emotiv|thoughtviz",
+   "fulltext_pattern": "(?i)envisioned speech|kumar.{0,40}(EEG|dataset)|ThoughtViz|NetTraST",
+   "design_field": "model_family",
+   "metric": "10-class accuracy or macro F1 per category",
+   "reuse": "components/M06/kumar-envisioned-speech-eeg-decoder.json"
+  },
+  {
+   "slot": "M12",
+   "topic": "kumar-envisioned-speech-eeg-test-partition",
+   "inclusion_rule": "Decoders evaluated on the Kumar et al. (2018) envisioned-speech EEG recordings (Emotiv EPOC+, 14 channels, 128 Hz, 23 participants, ten digits, ten characters and ten objects, one 10 s imagination period per class per participant), first public before 2024-10 (prior to the target's 2025-04 issue); 2024-10 to 2025-10 is [concurrent], after that [later]. Versions of one study count once. Boundary: works that only cite the dataset, other Emotiv or Arabic envisioned-speech recordings, reviews and subject-identification studies are excluded; decoders on these recordings that the target or a read prior cites are included with the design that citing work gives. Design compared: the unit that separates test from training data (windows of one recording on both sides; whole recordings held out; held-out subjects); a split given only as a percentage of the windowed data counts as unit not stated.",
+   "pattern": "(?i)envisioned speech|kumar.{0,40}(eeg|dataset|imagined)|emotiv.{0,200}(imagined|envisioned|covert|inner) speech|(imagined|envisioned) speech.{0,200}emotiv|thoughtviz",
+   "fulltext_pattern": "(?i)envisioned speech|kumar.{0,40}(EEG|dataset)|ThoughtViz|NetTraST",
+   "design_field": "test partition unit",
+   "metric": "accuracy with the held-out unit named",
+   "reuse": "components/M12/kumar-envisioned-speech-eeg-test-partition.json"
+  }
+ ]
+}
