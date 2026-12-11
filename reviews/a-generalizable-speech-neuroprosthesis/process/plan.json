@@ -1,0 +1,36 @@
+{
+ "slug": "a-generalizable-speech-neuroprosthesis",
+ "pid": "doi-10.64898-2026.07.23.739430",
+ "first_public": "2026-07",
+ "window": "prior before 2026-01-27; [concurrent] 2026-01-27 to 2027-01-27; [later] after 2027-01-27 (bioRxiv v1 posted 2026-07-27)",
+ "scope_note": "Open-vocabulary attempted-speech brain-to-text decoding from intracortical arrays in speech motor cortex; six BrainGate2 participants.",
+ "changed": {
+  "M03": "one transformer phoneme decoder trained jointly on the labelled data of six users through per-user input projections; held-out users adapted by training only a new input projection under the frozen decoder"
+ },
+ "incidental": {},
+ "inherited": {
+  "M01": "attempted speech, Copy Task and self-generated sentences",
+  "M02": "sentence labels converted to phonemes (g2p)",
+  "M04": "attempted speech, vocalized to silent",
+  "M05": "64-electrode Utah arrays in precentral gyrus, 64-384 channels",
+  "M06": "transformer phoneme encoder with CTC, intermediate CTC, stochastic depth, weight averaging",
+  "M07": "5-gram CTC beam search with LLM rescoring (WFST or KenLM/Flashlight with Qwen3.5-4B)",
+  "M08": "text, optional text-to-speech",
+  "M09": "closed-loop display of decoded words",
+  "M10": "continuous online fine-tuning",
+  "M11": "prompted Switchboard sentences; participant-confirmed self-generated labels",
+  "M12": "per-participant held-out blocks; Brain-to-Text holdouts for T12 and T15; 3 seeds, bootstrap CIs",
+  "M13": "six participants with ALS or pontine stroke, dysarthria or anarthria"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "multi-participant-training-on-brain-to-text-benchmark",
+   "reuse": "components/M03/multi-participant-training-on-brain-to-text-benchmark.json (slug-suffixed keys)",
+   "inclusion_rule": "Text decoders trained on the T12/T15 Brain-to-Text attempted-speech recordings, labelled by training design (one model per participant; self-supervised cross-participant pretraining; supervised pretraining on other users then fine-tuning; one model trained jointly on all users' labels); dated against 2026-07-27.",
+   "pattern": "published",
+   "design_field": "per-study label from the training passage",
+   "metric": "WER on the Brain-to-Text '24 T12 holdout"
+  }
+ ]
+}

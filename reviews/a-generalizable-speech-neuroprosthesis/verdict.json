@@ -1,0 +1,12 @@
+{
+ "short": "Its 3.77% error on the T12 benchmark holdout beats the best earlier 5.10%, using five other users' data; its only few-shot baseline is a from-scratch model, and the closed-loop gain is partly offline.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Brain-to-Text '24 holdout of participant T12 (1,200 sentences), word error rate, offline",
+  "paper": "3.77% multi-user (three seeds, Fig. 3); 7.61% single-user on the same sentences",
+  "prior_best": "5.10% with model ensembling and LLM merging [@zhang2025bit]; 5.68% [@feghhi2025tmt]",
+  "today": "3.77%; the [concurrent] LightBeam reaches 5.01% with T12 labels only [@feghhi2026lightbeam]",
+  "basis": "Same 1,200 holdout sentences; earlier entries train on T12 labels only, while the multi-user model adds labels from five other participants, and the paper's own single-user model scores 7.61%."
+ },
+ "position": "On the Brain-to-Text '24 holdout of participant T12 (1,200 sentences), the multi-user decoder's 3.77% word error rate [@fogg2026gennp] is below the best earlier 5.10% [@zhang2025bit] and 5.68% [@feghhi2025tmt], and below the 5.01% that the [concurrent] LightBeam reaches with T12 alone [@feghhi2026lightbeam]; its own single-user model scores 7.61% there, so the gain comes from five other participants' labels. The change that carries it is training (M03), ahead by result: one decoder trained jointly on six users' labels beats each user's own decoder for all six, by 30.1% to 73.3% relative, while the nearest earlier design, self-supervised pretraining across participants [@zhang2025bit], still needed thousands of labelled trials per user, as the authors note (Sec. 3.2). The adaptation recipe is old, since training a new participant's input layer under a frozen network fitted to another participant was done on ECoG with closed sentence sets [@makin2020], but here it brings a held-out user to 6.5% after 200 trials (about 37 minutes), where an earlier T15 calibration reached 9.8% online after a first session plus 260 sentences over 1.4 hours [@card2024]. The strongest overreach is the closed-loop 55.9% figure, which sets real-time multi-user sessions against single-user accuracy re-inferred offline, with both arms offline for T16 (Sec. 4.6.1). The few-shot gain is measured only against a 4-block model trained from scratch (87.0% at 90 trials for T21), so an advantage of pooling over transfer from one earlier user is not shown."
+}
