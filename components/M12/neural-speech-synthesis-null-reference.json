@@ -2917,7 +2917,8 @@
   "speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional",
   "synthesizing-intelligible-utterances-from-eeg-of-imagined-speech",
   "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework",
-  "towards-voice-reconstruction-from-eeg-during-imagined-speech"
+  "towards-voice-reconstruction-from-eeg-during-imagined-speech",
+  "vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language"
  ],
  "prior_time_tally_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": {
   "cutoff": "prior = first public before 2021-05 (target arXiv v1 2021-11); [concurrent] 2021-05 to 2022-05; later after 2022-05",
@@ -4223,5 +4224,89 @@
   "unit": "% TER",
   "timing": "prior"
  },
- "target_design_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": "four-option listener identification by 24 listeners and MOS; spectrogram and MFCC similarity to a training-set reference after DTW; no decoder-level null, no shuffled-EEG input, no classification baseline"
+ "target_design_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": "four-option listener identification by 24 listeners and MOS; spectrogram and MFCC similarity to a training-set reference after DTW; no decoder-level null, no shuffled-EEG input, no classification baseline",
+ "inclusion_rule_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": "Same non-overt synthesis population as the M11 topic for this target (6 prior studies before 2024-10, designs checked in text). Design compared: a decoder-level null, and whether the null passes acoustic output through the same DTW alignment.",
+ "usual_approach_at_target_time_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": {
+  "design": "decoder-level null",
+  "n": 4,
+  "of": 6,
+  "tier": "confirmed",
+  "pids": [
+   "doi-10.3389-fneng.2014.00014",
+   "doi-10.1038-s41586-019-1119-1",
+   "doi-10.1038-s42003-021-02578-0",
+   "doi-10.1101-2024.08.21.608927"
+  ]
+ },
+ "dtw_matched_null_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": {
+  "n": 2,
+  "of": 6,
+  "pids": [
+   "doi-10.3389-fneng.2014.00014",
+   "doi-10.1038-s42003-021-02578-0"
+  ],
+  "designs": {
+   "doi-10.3389-fneng.2014.00014": "resting-state reconstruction through the same DTW",
+   "doi-10.1038-s42003-021-02578-0": "non-speech segments through the decoder and DTW, chance 0.17"
+  },
+  "not_counted": {
+   "doi-10.1038-s41586-019-1119-1": "random-sentence DTW null for decoded kinematic trajectories; acoustic significance by electrode shuffling"
+  }
+ },
+ "target_design_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": "retraining on temporally swapped audio; no chance values reported; DTW use for the null not stated",
+ "state_of_the_art_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": {
+  "pid": "arxiv-2602.01247",
+  "year": 2026,
+  "metric": "retrained VocalMind baseline on the VocalMind recordings, DTW-PCC per sample: imagined 0.8326, vocalized 0.8184, mimed 0.7928",
+  "value": 0.8326,
+  "unit": "DTW-PCC",
+  "timing": "later"
+ },
+ "read_fulltext_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": [
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "To establish a chance level, we applied our decoding approach to randomly selected 2-s segments of neural data acquired during a separate session of nonspeech tasks"
+  },
+  {
+   "pid": "doi-10.3389-fneng.2014.00014",
+   "role": "prior",
+   "loc": "Fig. 4 legend",
+   "quote": "Because dynamic time warping has substantial degrees of freedom, due to its ability to stretch and compress"
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "compared to correlations to DTW of a randomly selected sentence trajectory"
+  },
+  {
+   "pid": "doi-10.1038-s41597-022-01542-9",
+   "role": "prior",
+   "loc": "Technical Validation",
+   "quote": "it can be seen that the results are mostly driven by the accurate reconstruction of speech versus silence"
+  },
+  {
+   "pid": "arxiv-2602.01247",
+   "role": "sota",
+   "loc": "Appendix A, Table 2",
+   "quote": "0.8184 ± 0.0064 0.8326 ± 0.0352 0.7928 ± 0.0143"
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "75 random words overlapped with the open-loop run"
+  }
+ ],
+ "verdict_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": "not_reported",
+ "nearest_prior_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": {
+  "pid": "doi-10.1038-s42003-021-02578-0",
+  "year": 2021,
+  "metric": "imagined words, sEEG, DTW correlation against a non-speech null; 75 test words also in the training run",
+  "value": 0.32,
+  "unit": "Pearson r after DTW (chance 0.17)",
+  "timing": "prior"
+ }
 }

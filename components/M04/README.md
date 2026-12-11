@@ -243,6 +243,76 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Automatic lip-reading or audio-visual speech recognizers (camera input, a recognizer scored on speech) among the 1,075 unique studies whose record names lip reading, visual or audio-visual speech recognition, dated against 2010-09 (prior before 2010-03; [concurrent] 2010-03 to 2011-03). Design of interest: the recognizer is tested on visual speech produced while the talker hears noise (Lombard speech), separated from speech recorded in quiet. Boundary: perception, articulation-measurement, synthesis, tracking-only and corpus-only studies are excluded; speech recorded in real noise (in-car corpora) counts as noise-produced speech but not as an isolated Lombard test; versions count once; works the target or later Lombard studies cite that the collection lacks are named, not counted.
 - Used in: [Investigating the role of the Lombard reflex in visual and audiovisual speech recognition](../../reviews/investigating-the-role-of-the-lombard-reflex-in-visual-and-audiovisual-speech-recognition/)
 
+## mandarin-intracranial-non-overt-speech-production
+
+- Table: [`mandarin-intracranial-non-overt-speech-production.csv`](mandarin-intracranial-non-overt-speech-production.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders run on neural recordings (scalp EEG, MEG, ECoG, sEEG or intracortical) made while people produce Mandarin speech units overtly, silently (mouthed or attempted) or in imagery, labelled by recording type and production conditions; a dataset paper counts when it reports a decoding check. Boundary: perception, listening or silent-reading studies, reviews, handwriting decoders, analyses without a decoder and decoders run only on another group's public data are excluded; versions count once. Prior = first public before 2024-10-19 (target published 2025-04-19, no preprint); [concurrent] 2024-10-19 to 2025-10-19; [later] after. Across languages, intracranial studies recording mimed and imagined speech are checked in the non-overt acoustic-synthesis population of the M11 topic and in the works the target cites.
+- Used in: [VocalMind: a Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech in Tonal Language](../../reviews/vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Du-IN: Discrete units-guided mask modeling for decoding speech from Intracranial Neural signals | 2024 |  |
+| SACM: SEEG-Audio Contrastive Matching for Chinese Speech Decoding |  |  |
+| CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding | 2025 |  |
+| CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding | 2025 |  |
+| Towards unified brain-to-text decoding across speech production and perception |  |  |
+| Towards unified brain-to-text decoding across speech production and perception | 2026 |  |
+| Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception | 2026 |  |
+| Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception | 2026 |  |
+| Shared and distinct temporal representations of Chinese words across imagined, silent, and overt speech | 2026 |  |
+| The LightGBM-based classification algorithm for Chinese characters speech imagery BCI system | 2022 |  |
+| doi-10.1007-s40846-023-00798-9 | 2023 |  |
+| doi-10.1016-j.celrep.2024.114924 |  |  |
+| doi-10.1038-s41597-024-04114-1 |  |  |
+| Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding | 2025 |  |
+| Investigation of contributions from cortical and subcortical brain structures for speech decoding |  |  |
+| doi-10.1101-2024.03.16.585337 |  |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Speech decoding using cortical and subcortical electrophysiological signals | 2024 |  |
+| Synthesizing intelligible utterances from EEG of imagined speech |  |  |
+| Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings | 2026 |  |
+| Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization | 2026 |  |
+| Decoding Mandarin Action Verbs from EEG Using a Dual-LSTM Network: Towards Practical Assistive Brain–Computer Interfaces | 2026 |  |
+| Classify Imaginary Mandarin Tones with Cortical EEG Signals | 2020 |  |
+| Classify Imaginary Mandarin Tones with Cortical EEG Signals |  |  |
+| Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography |  |  |
+| CerebroVoice: Bilingual sEEG Speech Dataset | 2026 |  |
+| Chisco |  |  |
+| 3M-CPSEED: An EEG-based Dataset for Chinese Pinyin Production in Overt, Silent-intended, and Imagined Speech |  |  |
+| Decoding and synthesizing tonal language speech from brain activity | 2023 |  |
+| Chisco: An EEG-based BCI dataset for decoding of imagined speech | 2024 |  |
+| Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences | 2025 |  |
+| Acoustic Inspired Brain-to-Sentence Decoder for Logosyllabic Language | 2025 |  |
+| Synthesizing intelligible utterances from EEG of imagined speech | 2025 |  |
+| Synthesizing intelligible utterances from EEG of imagined speech | 2025 |  |
+| Synthesizing intelligible utterances from EEG of imagined speech | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin | 2025 |  |
+| An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin | 2025 |  |
+| An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin | 2025 |  |
+| 3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech | 2025 |  |
+| 3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech | 2025 |  |
+| 3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt | 2025 |  |
+| Decoding Mandarin Action Verbs from EEG Using a Dual-LSTM Network: Towards Practical Assistive Brain-Computer Interfaces | 2026 |  |
+| Decoding Mandarin Action Verbs from EEG Using a Dual-LSTM Network: Towards Practical Assistive Brain-Computer Interfaces | 2026 |  |
+| Decoding Mandarin Action Verbs from EEG Using a Dual-LSTM Network: Towards Practical Assistive Brain-Computer Interfaces | 2026 |  |
+| Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings | 2026 |  |
+| Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings | 2026 |  |
+| Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization | 2026 |  |
+| Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization | 2026 |  |
+| Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization | 2026 |  |
+| Study on speech imagery electroencephalography decoding of Chinese words based on the CAM-Net model | 2025 |  |
+| Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization | 2026 |  |
+| arxiv-2506.12817 |  |  |
+| doi-10.1101-2023.11.05.562313 |  |  |
+| pmc-12038182-logo |  |  |
+| pmc-12236229-camnet |  |  |
+| pmc-12686446-opends2 |  |  |
+| Towards Homogeneous Lexical Tone Decoding from Heterogeneous Intracranial Recordings (H2DiLR) |  |  |
+| Effects of EEG Analysis Window Location on Classifying Spoken Mandarin Monosyllables |  |  |
+
 ## mandarin-neural-speech-production-conditions
 
 - Table: [`mandarin-neural-speech-production-conditions.csv`](mandarin-neural-speech-production-conditions.csv) (5595 slot-filled, 183 pattern match, usual design in 14, 8 read in full)

@@ -2709,7 +2709,8 @@
  },
  "used_by": [
   "synthesizing-intelligible-utterances-from-eeg-of-imagined-speech",
-  "towards-voice-reconstruction-from-eeg-during-imagined-speech"
+  "towards-voice-reconstruction-from-eeg-during-imagined-speech",
+  "vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language"
  ],
  "inclusion_rule_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": "The non-overt synthesis population defined in prior_time_tally (prior before 2024-10). Design compared: how a training or scoring reference is built for trials without audio: the overt recording of the same item with the output time-warped to it, protocol timing, or alignment in the neural input (imagined recording warped onto the same trial's overt recording, which is in register with the audio). Boundary: class labels and text are other references; a neural-to-neural warp used only for analysis does not count as a decoder design.",
  "prior_time_tally_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": {
@@ -2961,5 +2962,41 @@
    "pid": "arxiv-2301.07173",
    "part": "domain adaptation linking imagined EEG, spoken EEG and spoken audio"
   }
- ]
+ ],
+ "inclusion_rule_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": "The non-overt synthesis population already in this table for the 2025-04 cutoff: acoustic synthesis from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) during imagined, covert or mimed speech, prior before 2024-10 (6 studies, designs checked in text). Design compared: how the training target and the scoring reference are built for trials without audio. Target design: each mode trained on its own trials with the vocalized spectrogram of the same item as target, temporal alignment not stated; scored by correlation with and without DTW to that spectrogram.",
+ "usual_approach_at_target_time_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": {
+  "design": "overt-trained decoder; non-overt output scored after DTW to the overt recording",
+  "n": 3,
+  "of": 6,
+  "tier": "confirmed",
+  "pids": [
+   "doi-10.3389-fneng.2014.00014",
+   "doi-10.1038-s41586-019-1119-1",
+   "doi-10.1038-s42003-021-02578-0"
+  ],
+  "other_designs": {
+   "output DTW to the spoken recording as training target": [
+    "arxiv-2301.07173"
+   ],
+   "protocol timing with the sentence audio": [
+    "doi-10.1101-2024.08.21.608927"
+   ],
+   "reference not stated": [
+    "isca-clayton20_interspeech"
+   ]
+  }
+ },
+ "target_design_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": "trained on the non-overt trials themselves with the vocalized spectrogram of the same item as target (temporal alignment not stated); DTW correlation at scoring",
+ "closest_prior_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": [
+  "doi-10.1101-2024.08.21.608927",
+  "arxiv-2301.07173"
+ ],
+ "state_of_the_art_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": {
+  "pid": "doi-10.1101-2024.08.21.608927",
+  "year": 2024,
+  "metric": "closest design: covert ECoG trained on the covert trials with the sentence audio aligned by protocol timing (design, not a score)",
+  "value": "design",
+  "timing": "prior"
+ },
+ "verdict_vocalmind-a-stereotactic-eeg-dataset-for-vocalized-mimed-and-imagined-speech-in-tonal-language": "standard"
 }
