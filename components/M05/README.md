@@ -921,6 +921,44 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech or silent-speech recognition studies that sense the articulators with radar or other RF signals (IR-UWB, FMCW/SFCW, mmWave, RFID, backscatter, Wi-Fi channel sensing); the design compared is the RF front end and where it sits (active radar at a distance, Wi-Fi channel sensing, or a tag or antenna worn on the face, in a headset or in a mask). Boundary: papers that mention Wi-Fi only as a data link are left out by the pattern; datasets and surveys count; full-text and ledger hits include related-work mentions, so counts are upper bounds.
 - Used in: [Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter](../../reviews/lip-siri-contactless-open-sentence-silent-speech-with-wi-fi-backscatter/), [Movement Detection of Tongue and Related Body Parts Using IR-UWB Radar](../../reviews/movement-detection-of-tongue-and-related-body-parts-using-ir-uwb-radar/)
 
+## rf-sensing-with-second-articulatory-sensor
+
+- Table: [`rf-sensing-with-second-articulatory-sensor.csv`](rf-sensing-with-second-articulatory-sensor.csv) (7329 slot-filled, 43 pattern match, usual design in 11, 6 read in full)
+- Inclusion rule: Speech or silent-speech recognizers that sense the articulators with radar or other RF signals (on-face antennas, IR-UWB, CW, FMCW or SFCW radar, mmWave, Wi-Fi channel sensing, RFID or backscatter) and report a recognition score for phonemes, words, commands or sentences; the design compared is whether RF is the only articulatory input or is fused with a second non-acoustic articulatory sensor (camera, palate sensor, EMG, ultrasound and the like). Boundary: audio used only for segmentation or labels does not count as a second sensor; radar used to recover the acoustic speech signal, tongue-movement detection without speech units, datasets without a recognizer, reviews and non-RF studies are excluded; versions of one study count once; the target's reference list is searched for RF recognizers outside the collection.
+- Used in: [Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces](../../reviews/multimodal-silent-recognition-of-phonemes-using-radar-and-optopalatographic-silent-speech-interf/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A large-scale multimodal dataset of human speech recognition |  |  |
+| IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases |  |  |
+| arxiv-2509.26409 |  |  |
+| Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter | 2026 |  |
+| Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter | 2026 |  |
+| Pushing the limits of remote RF sensing by reading lips under the face mask | 2022 |  |
+| A comprehensive multimodal dataset for contactless lip reading and acoustic analysis | 2023 |  |
+| Silent speech command word recognition using stepped frequency continuous wave radar |  |  |
+| Artificial intelligence enabled smart mask for speech recognition for future hearing devices | 2024 |  |
+| doi-10.1109-access.2023.3344177 | 2023 |  |
+| Exploring Antenna Placement Configurations with a Radar-based Silent Speech Interface | 2025 |  |
+| Non-Invasive Silent Phoneme Recognition Using Microwave Signals | 2018 |  |
+| Towards Contactless Silent Speech Recognition Based on Detection of Active and Visible Articulators Using IR-UWB Radar | 2016 |  |
+| Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar |  |  |
+| A user-friendly headset for radar-based silent speech recognition | 2022 |  |
+| A User-Friendly Headset for Radar-Based Silent Speech Recognition |  |  |
+| RaSSpeR: Radar-based Silent Speech Recognition | 2021 |  |
+| isca-ferreira21_interspeech |  |  |
+| Evaluation of different antenna types and positions in a stepped frequency continuous-wave radar for silent speech recognition | 2022 |  |
+| Evaluation of Different Antenna Types and Positions in a Stepped Frequency Continuous-Wave Radar-Based Silent Speech Interface |  |  |
+| A comprehensive multimodal dataset for contactless lip reading and acoustic analysis | 2023 |  |
+| A comprehensive multimodal dataset for contactless lip reading and acoustic analysis | 2023 |  |
+| Microwave Speech Recognizer Empowered by a Programmable Metasurface | 2024 |  |
+| Artificial intelligence enabled smart mask for speech recognition for future hearing devices | 2024 |  |
+| A large-scale Wi-Fi channel state information dataset for contactless human speech recognition | 2026 |  |
+| Towards contactless silent speech recognition based on detection of active and visible articulators using IR-UWB radar | 2016 |  |
+| Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar | 2022 |  |
+| Silent speech command word recognition using stepped frequency continuous wave radar | 2022 |  |
+| Pushing the limits of remote RF sensing by reading lips under the face mask | 2022 |  |
+
 ## skin-strain-sensor-channel-count
 
 - Table: [`skin-strain-sensor-channel-count.csv`](skin-strain-sensor-channel-count.csv) (7329 slot-filled, 27 pattern match, usual design in 18, 3 read in full)
