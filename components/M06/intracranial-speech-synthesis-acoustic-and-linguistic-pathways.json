@@ -1,0 +1,1298 @@
+{
+ "topic": "intracranial-speech-synthesis-acoustic-and-linguistic-pathways",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "population: records whose recording modality is ECoG, stereo-EEG, depth or intracortical electrodes and whose output component or title names synthesis, reconstruction, vocoder, waveform, text-to-speech, mel-spectrogram, audio or voice (110 records), plus a known item from the field (Card et al. 2024) and the decoders the target cites; keyword count over component text: intracranial term within 200 characters of a synthesis term",
+ "scope": "topic population + keyword search",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Decoders that turn intracranial recordings (ECoG, stereo-EEG, depth or intracortical electrodes) into audible speech, in any speech condition (heard, overt, mimed, attempted or imagined), first public before 2025-03 for the prior count; design compared: how the audio is produced: acoustic features regressed from neural activity and vocoded; decoded text read by a text-to-speech system; text and acoustic outputs decoded in parallel; or decoded linguistic labels merged with an acoustic neural stream into one waveform. Boundary: text-only or class-only decoders with no audio output, reviews, evaluation methods, non-speech sounds and noninvasive or fMRI studies are excluded; versions and repeated reports of one system count once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 386,
+  "string_match_unique": 329,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 128,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2510.23969",
+     "arxiv-2602-22597-vmi",
+     "arxiv-2603-12279-icbci",
+     "arxiv-2603.08249",
+     "arxiv-2603.11877"
+    ]
+   },
+   {
+    "design": "model_family=other",
+    "n": 97,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603-12279-icbci",
+     "arxiv-2608.10836",
+     "arxiv-2609-04455-b2snet",
+     "arxiv-2609-36736-bcreview",
+     "doi-10.1016-j.iccn.2026.104579"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 48,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2510.23969",
+     "arxiv-2604.05751",
+     "arxiv-2608.10836",
+     "arxiv-2609.20839",
+     "doi-10.64898-2026.07.08.737343"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=generate",
+    "n": 48,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2510.23969",
+     "arxiv-2604.05751",
+     "doi-10.64898-2026.03.02.709171",
+     "doi-10.64898-2026.07.08.737343",
+     "doi-10.1101-2025.05.27.656311"
+    ]
+   },
+   {
+    "design": "model_family=cnn",
+    "n": 34,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.01247",
+     "arxiv-2608.10836",
+     "doi-10.1038-s44460-025-00010-2",
+     "doi-10.31234-osf.io-g34v7_v2",
+     "irjmets-88433-silent2sound"
+    ]
+   },
+   {
+    "design": "model_family=rnn",
+    "n": 34,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.01247",
+     "arxiv-2609-36736-speechbcirev",
+     "arxiv-2609.04455",
+     "irjmets-88433-silent2sound",
+     "doi-10.1002-advs.202505492"
+    ]
+   },
+   {
+    "design": "model_family=transformer",
+    "n": 34,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.05751",
+     "arxiv-2606-09667-xmask",
+     "arxiv-2608.10836",
+     "arxiv-2609-04455-b2snet",
+     "arxiv-2609-20839-currnoise"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 31,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2510.23969",
+     "arxiv-2604.05751",
+     "arxiv-2609.20839",
+     "doi-10.1038-s44460-025-00010-2",
+     "nemar-241-cerebvoice"
+    ]
+   },
+   {
+    "design": "model_family=linear_model",
+    "n": 25,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602-22597-vmi",
+     "doi-10.1088-1741-2552.ae4cca",
+     "arxiv-2406.11568",
+     "doi-10.1371-journal.pbio.3002534",
+     "arxiv-2312.13600"
+    ]
+   },
+   {
+    "design": "decoder_route=direct_signal_to_audio",
+    "n": 23,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.7554-elife.109400",
+     "doi-10.1007-s13311-022-01190-2",
+     "doi-10.1016-j.rlfa.2018.07.004",
+     "doi-10.5220-0005754100960105",
+     "isca-lorenzotrueba12_interspeech"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "WER|word error|PER|phoneme error",
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "pmc-2784218-wireless",
+   "aliases": [
+    "pmc-2784218-wirelesssynth",
+    "doi-10.1371-journal.pone.0008218",
+    "isca-brumberg09_bcisynth",
+    "pmc-3637898-guenther"
+   ],
+   "title": "A wireless brain-machine interface for real-time speech synthesis (and two reports of the same system)",
+   "year": "2009-12",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:awirelessbrainmachineinterfaceforrealtimespeechsynthesisandtworeportsofthesamesystem"
+  },
+  {
+   "pid": "pmc-3269422-pasley",
+   "aliases": [
+    "pmc-3269422-speechrecon"
+   ],
+   "title": "Reconstructing speech from human auditory cortex",
+   "year": "2012-01",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:reconstructingspeechfromhumanauditorycortex"
+  },
+  {
+   "pid": "isca-yang15c_interspeech",
+   "aliases": [],
+   "title": "Speech Reconstruction from Human Auditory Cortex with Deep Neural Networks",
+   "year": "2015-09",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:speechreconstructionfromhumanauditorycortexwithdeepneuralnetworks"
+  },
+  {
+   "pid": "doi-10.5075-epfl-thesis-7740",
+   "aliases": [],
+   "title": "EPFL thesis 7740 (spectrogram reconstruction from ECoG)",
+   "year": "2017",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:epflthesis7740spectrogramreconstructionfromecog"
+  },
+  {
+   "pid": "pmc-6822609-3dcnn",
+   "aliases": [
+    "doi-10.1101-478644"
+   ],
+   "title": "Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks",
+   "year": "2018-11",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:speechsynthesisfromecogusingdenselyconnected3dconvolutionalneuralnetworks"
+  },
+  {
+   "pid": "pmc-9714519-speechsynth",
+   "aliases": [],
+   "title": "Speech synthesis from neural decoding of spoken sentences",
+   "year": "2019-04",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:speechsynthesisfromneuraldecodingofspokensentences"
+  },
+  {
+   "pid": "doi-10.1038-s41598-018-37359-z",
+   "aliases": [
+    "pmc-6351601-audrecon"
+   ],
+   "title": "Towards reconstructing intelligible speech from the human auditory cortex",
+   "year": "2019-01",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:towardsreconstructingintelligiblespeechfromthehumanauditorycortex"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2019.01267",
+   "aliases": [
+    "pmc-6882773-braintospeech"
+   ],
+   "title": "Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices",
+   "year": "2019-11",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:generatingnaturalintelligiblespeechfrombrainactivityinmotorpremotorandinferiorfrontalcortices"
+  },
+  {
+   "pid": "pmc-6383050-formant",
+   "aliases": [],
+   "title": "Formant Space Reconstruction From Brain Activity in Frontal and Temporal Regions",
+   "year": "2019-02",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:formantspacereconstructionfrombrainactivityinfrontalandtemporalregions"
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "aliases": [],
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity",
+   "year": "2021-09",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:realtimesynthesisofimaginedspeechprocessesfromminimallyinvasiverecordingsofneuralactivity"
+  },
+  {
+   "pid": "doi-10.1109-embc46164.2021.9629711",
+   "aliases": [],
+   "title": "Speech Synthesis from Stereotactic EEG using an Electrode Shaft Dependent Multi-Input Convolutional Neural Network",
+   "year": "2021-11",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:speechsynthesisfromstereotacticeegusinganelectrodeshaftdependentmultiinputconvolutionalneuralnetwork"
+  },
+  {
+   "pid": "arxiv-2111.01457",
+   "aliases": [],
+   "title": "Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework",
+   "year": "2021-11",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:synthesizingspeechfromintracranialdepthelectrodesusinganencoderdecoderframework"
+  },
+  {
+   "pid": "doi-10.1101-2022.04.05.487183",
+   "aliases": [],
+   "title": "Speech Production in Intracranial Electroencephalography: iBIDS Dataset",
+   "year": "2022-04",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:speechproductioninintracranialelectroencephalographyibidsdataset"
+  },
+  {
+   "pid": "doi-10.1101-2022.06.07.495084",
+   "aliases": [],
+   "title": "Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes",
+   "year": "2022-06",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:speechdecodingfromasmallsetofspatiallysegregatedminimallyinvasiveintracranialeegelectrodes"
+  },
+  {
+   "pid": "doi-10.1109-embc48229.2022.9871301",
+   "aliases": [],
+   "title": "Towards naturalistic speech decoding from intracranial brain data",
+   "year": "2022-07",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:towardsnaturalisticspeechdecodingfromintracranialbraindata"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1124065",
+   "aliases": [],
+   "title": "Overt speech decoding from cortical activity: a comparison of different linear methods",
+   "year": "2023-06",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:overtspeechdecodingfromcorticalactivityacomparisonofdifferentlinearmethods"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace8be",
+   "aliases": [
+    "pmc-10510111-berezutskaya",
+    "pmc-10510111-recon"
+   ],
+   "title": "Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models",
+   "year": "2022-07",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:directspeechreconstructionfromsensorimotorbrainactivitywithoptimizeddeeplearningmodels"
+  },
+  {
+   "pid": "pmc-10256166-tonal-synth",
+   "aliases": [
+    "pmc-10256166-tonaldecode",
+    "doi-10.1126-sciadv.adh0478"
+   ],
+   "title": "Decoding and synthesizing tonal language speech from brain activity",
+   "year": "2023-06",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "decoded linguistic labels merged with an acoustic neural stream into one waveform",
+   "key": "t:decodingandsynthesizingtonallanguagespeechfrombrainactivity"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06443-4",
+   "aliases": [],
+   "title": "A high-performance neuroprosthesis for speech decoding and avatar control",
+   "year": "2023-08",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "text and acoustic outputs decoded in parallel, not merged",
+   "key": "t:ahighperformanceneuroprosthesisforspeechdecodingandavatarcontrol"
+  },
+  {
+   "pid": "arxiv-2310.04644",
+   "aliases": [
+    "doi-10.1101-2024.12.16.628596"
+   ],
+   "title": "Neural2Speech: A Transfer Learning Framework for Neural-Driven Speech Reconstruction (and its 2024 preprint report)",
+   "year": "2023-10",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:neural2speechatransferlearningframeworkforneuraldrivenspeechreconstruction"
+  },
+  {
+   "pid": "arxiv-2312.13600",
+   "aliases": [],
+   "title": "BrainTalker: Low-Resource Brain-to-Speech Synthesis with Transfer Learning using Wav2Vec 2.0",
+   "year": "2023-12",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:braintalkerlowresourcebraintospeechsynthesiswithtransferlearningusingwav2vec20"
+  },
+  {
+   "pid": "doi-10.1101-2023.09.16.558028",
+   "aliases": [
+    "doi-10.1038-s42256-024-00824-8",
+    "pmc-12965882-nsdecode"
+   ],
+   "title": "A neural speech decoding framework leveraging deep learning and speech synthesis",
+   "year": "2023-09",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:aneuralspeechdecodingframeworkleveragingdeeplearningandspeechsynthesis"
+  },
+  {
+   "pid": "arxiv-2402.16996",
+   "aliases": [],
+   "title": "Towards Decoding Brain Activity During Passive Listening of Speech",
+   "year": "2024-02",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:towardsdecodingbrainactivityduringpassivelisteningofspeech"
+  },
+  {
+   "pid": "doi-10.1101-2024.03.11.584533",
+   "aliases": [
+    "pmc-10980022-satrans-decode",
+    "pmc-10980022-subjagn",
+    "doi-10.1088-1741-2552-adab21",
+    "pmc-11773629-sdtrans"
+   ],
+   "title": "Subject-Agnostic Transformer-Based Neural Speech Decoding from Surface and Depth Electrode Signals",
+   "year": "2024-03",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:subjectagnostictransformerbasedneuralspeechdecodingfromsurfaceanddepthelectrodesignals"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-60277-2",
+   "aliases": [
+    "pmc-11053081-als-ecog-synth",
+    "pmc-11053081-onlinesyn"
+   ],
+   "title": "Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS",
+   "year": "2023-12",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:onlinespeechsynthesisusingachronicallyimplantedbraincomputerinterfaceinanindividualwithals"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.14.607690",
+   "aliases": [
+    "pmc-11370360-instvoice",
+    "pmc-12369848-voice-synth-np",
+    "pmc-12369848-voicesynth"
+   ],
+   "title": "An instantaneous voice synthesis neuroprosthesis",
+   "year": "2024-08",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.21.608927",
+   "aliases": [],
+   "title": "Speech Synthesis from Electrocorticogram During Imagined Speech Using a Transformer-Based Decoder",
+   "year": "2024-08",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:speechsynthesisfromelectrocorticogramduringimaginedspeechusingatransformerbaseddecoder"
+  },
+  {
+   "pid": "pmc-11328962-rapidcal",
+   "aliases": [
+    "doi-10.1056-NEJMoa2314132",
+    "doi-10.1056-nejmoa2314132"
+   ],
+   "title": "An Accurate and Rapidly Calibrating Speech Neuroprosthesis",
+   "year": "2023-12",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "decoded text vocalized by text-to-speech",
+   "key": "t:anaccurateandrapidlycalibratingspeechneuroprosthesis"
+  },
+  {
+   "pid": "tel-5219015-ecogthesis",
+   "aliases": [],
+   "title": "Reconstruction of overt speech from Electrocorticographic (ECoG) data using deep neural networks (thesis)",
+   "year": "2025-02",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "prior",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:reconstructionofovertspeechfromelectrocorticographicecogdatausingdeepneuralnetworksthesis"
+  },
+  {
+   "pid": "isca-alradhi25-mistr",
+   "aliases": [
+    "isca-alradhi25_interspeech"
+   ],
+   "title": "MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction",
+   "year": "2025-08",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "concurrent",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:mistrmultimodalieegtospeechsynthesiswithtransformerbasedprosodyprediction"
+  },
+  {
+   "pid": "doi-10.1101-2025.05.27.656311",
+   "aliases": [],
+   "title": "Neural hierarchy for coding articulatory dynamics in speech imagery and production",
+   "year": "2025-05",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "concurrent",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:neuralhierarchyforcodingarticulatorydynamicsinspeechimageryandproduction"
+  },
+  {
+   "pid": "arxiv-2602.22597-vmi",
+   "aliases": [],
+   "title": "Investigating Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": "2026-02",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "concurrent",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:investigatingneuralrepresentationsofvocalizedmimedandimaginedspeech"
+  },
+  {
+   "pid": "arxiv-2609.04455",
+   "aliases": [
+    "arxiv-2609-04455-b2snet",
+    "arxiv-2609.04455-brain2speech"
+   ],
+   "title": "Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding",
+   "year": "2026-09",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "later",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:brain2speechnetfastandintelligiblebraintospeechsynthesiswithouttextdecoding"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2026.117162",
+   "aliases": [
+    "pmc-13335209-anarthria",
+    "pmc-13335209-celrep"
+   ],
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria",
+   "year": "2026",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "later",
+   "design": "decoded text vocalized by text-to-speech",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlongstandinganarthria"
+  },
+  {
+   "pid": "doi-10.64898-2026.06.30.735633",
+   "aliases": [],
+   "title": "Brain2voice 2.0: High-performance voice synthesis brain-computer interface",
+   "year": "2026-06",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "later",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:brain2voice20highperformancevoicesynthesisbraincomputerinterface"
+  },
+  {
+   "pid": "isca-buragohain26_interspeech",
+   "aliases": [],
+   "title": "Exploiting EEG-based Gamma-Band Time Frequency Feature in WaveNet Decoder Framework",
+   "year": "2026-08",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "later",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:exploitingeegbasedgammabandtimefrequencyfeatureinwavenetdecoderframework"
+  },
+  {
+   "pid": "isca-maghsoudi26_interspeech",
+   "aliases": [],
+   "title": "Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": "2026-08",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "later",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:relatingtheneuralrepresentationsofvocalizedmimedandimaginedspeech"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.ae4cca",
+   "aliases": [],
+   "title": "Across-speaker articulatory reconstruction from sensorimotor cortex",
+   "year": "2026",
+   "via": [
+    "topic population"
+   ],
+   "decision": "include",
+   "timing": "later",
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "key": "t:acrossspeakerarticulatoryreconstructionfromsensorimotorcortex"
+  },
+  {
+   "pid": "doi-10.1007-s13311-022-01190-2",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:doi101007s13311022011902"
+  },
+  {
+   "pid": "pmc-9130409-bcispeechrev",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:pmc9130409bcispeechrev"
+  },
+  {
+   "pid": "doi-10.3389-fninf.2019.00074",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:doi103389fninf201900074"
+  },
+  {
+   "pid": "pmc-12026362-invasive-bci-communication",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:pmc12026362invasivebcicommunication"
+  },
+  {
+   "pid": "doi-10.1186-s12911-026-03552-8",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:doi101186s12911026035528"
+  },
+  {
+   "pid": "pmc-13383455-b2s",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:pmc13383455b2s"
+  },
+  {
+   "pid": "pmc-13317629-fullstack",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:pmc13317629fullstack"
+  },
+  {
+   "pid": "pmc-13317701-dawn",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:pmc13317701dawn"
+  },
+  {
+   "pid": "pmc-13534989-dbsbci",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:pmc13534989dbsbci"
+  },
+  {
+   "pid": "pmc12929501-indivbci",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:pmc12929501indivbci"
+  },
+  {
+   "pid": "doi-10.1016-j.xcrm.2023.101115",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:doi101016jxcrm2023101115"
+  },
+  {
+   "pid": "doi-10.1016-j.tics.2023.08.014",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:doi101016jtics202308014"
+  },
+  {
+   "pid": "doi-10.1093-jmp-jhac011",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "review, commentary, ethics or survey",
+   "key": "t:doi101093jmpjhac011"
+  },
+  {
+   "pid": "pmc-11424044-ailistener",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "no speech audio output (text, class, alignment, activity detection or evaluation method)",
+   "key": "t:pmc11424044ailistener"
+  },
+  {
+   "pid": "pmc-11351572-iad-dtw",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "no speech audio output (text, class, alignment, activity detection or evaluation method)",
+   "key": "t:pmc11351572iaddtw"
+  },
+  {
+   "pid": "pmc-12498269-ecogvad",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "no speech audio output (text, class, alignment, activity detection or evaluation method)",
+   "key": "t:pmc12498269ecogvad"
+  },
+  {
+   "pid": "pmc-3096823-phoneme-intracortical",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "no speech audio output (text, class, alignment, activity detection or evaluation method)",
+   "key": "t:pmc3096823phonemeintracortical"
+  },
+  {
+   "pid": "pmc-11106343-ecogtransformer",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "no speech audio output (text, class, alignment, activity detection or evaluation method)",
+   "key": "t:pmc11106343ecogtransformer"
+  },
+  {
+   "pid": "pmc-9753048-intracranial-semantic",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "no speech audio output (text, class, alignment, activity detection or evaluation method)",
+   "key": "t:pmc9753048intracranialsemantic"
+  },
+  {
+   "pid": "doi-10.1162-IMAG.a.146",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "no speech audio output (text, class, alignment, activity detection or evaluation method)",
+   "key": "t:doi101162imaga146"
+  },
+  {
+   "pid": "pmc-12434379-wavevalev",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "no speech audio output (text, class, alignment, activity detection or evaluation method)",
+   "key": "t:pmc12434379wavevalev"
+  },
+  {
+   "pid": "isca-shams25_interspeech",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "no speech audio output (text, class, alignment, activity detection or evaluation method)",
+   "key": "t:iscashams25interspeech"
+  },
+  {
+   "pid": "gatech-matthews-201212-phd",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "no speech audio output (text, class, alignment, activity detection or evaluation method)",
+   "key": "t:gatechmatthews201212phd"
+  },
+  {
+   "pid": "pmc-10427021-brain2music",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:pmc10427021brain2music"
+  },
+  {
+   "pid": "pmc-8375361-neuralsynth",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:pmc8375361neuralsynth"
+  },
+  {
+   "pid": "pmc-10516113-expressivedyn",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:pmc10516113expressivedyn"
+  },
+  {
+   "pid": "pmc-5513987-spikefeat-decode",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:pmc5513987spikefeatdecode"
+  },
+  {
+   "pid": "pmc-5562672-spikesort",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:pmc5562672spikesort"
+  },
+  {
+   "pid": "pmc-5606933-reachecog",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:pmc5606933reachecog"
+  },
+  {
+   "pid": "pmc-7280216-sciircuits",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:pmc7280216sciircuits"
+  },
+  {
+   "pid": "pmc-8358079-socstimulator",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:pmc8358079socstimulator"
+  },
+  {
+   "pid": "pmc-8443190-parrmartifact",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:pmc8443190parrmartifact"
+  },
+  {
+   "pid": "pmc-8863890-virtualieeg",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:pmc8863890virtualieeg"
+  },
+  {
+   "pid": "pmc-9171725-icmswave",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:pmc9171725icmswave"
+  },
+  {
+   "pid": "arxiv-2608.26998",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:arxiv260826998"
+  },
+  {
+   "pid": "pmc13456956-melodyecog",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "not human speech (music, birdsong, movement, stimulation, signal processing)",
+   "key": "t:pmc13456956melodyecog"
+  },
+  {
+   "pid": "pmc-5187421-restoration",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "neuroscience analysis without a decoder",
+   "key": "t:pmc5187421restoration"
+  },
+  {
+   "pid": "isca-meng22d_interspeech",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "neuroscience analysis without a decoder",
+   "key": "t:iscameng22dinterspeech"
+  },
+  {
+   "pid": "pmc-9333263-voicestc",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "neuroscience analysis without a decoder",
+   "key": "t:pmc9333263voicestc"
+  },
+  {
+   "pid": "pmc-9930621-voiceprocessing",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "neuroscience analysis without a decoder",
+   "key": "t:pmc9930621voiceprocessing"
+  },
+  {
+   "pid": "pmc-13454891-voicecat",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "neuroscience analysis without a decoder",
+   "key": "t:pmc13454891voicecat"
+  },
+  {
+   "pid": "pmc-13501234-stgvoice",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "neuroscience analysis without a decoder",
+   "key": "t:pmc13501234stgvoice"
+  },
+  {
+   "pid": "pmc-13501234-voicestg",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "neuroscience analysis without a decoder",
+   "key": "t:pmc13501234voicestg"
+  },
+  {
+   "pid": "pmc-13522956-hgbursts",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "neuroscience analysis without a decoder",
+   "key": "t:pmc13522956hgbursts"
+  },
+  {
+   "pid": "arxiv-2609.31992",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "neuroscience analysis without a decoder",
+   "key": "t:arxiv260931992"
+  },
+  {
+   "pid": "arxiv-2602.01247-mib2s",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "neuroscience analysis without a decoder",
+   "key": "t:arxiv260201247mib2s"
+  },
+  {
+   "pid": "arxiv-2602-01247-mechint",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "neuroscience analysis without a decoder",
+   "key": "t:arxiv260201247mechint"
+  },
+  {
+   "pid": "nemar-241-cerebvoice",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "dataset without a new decoder",
+   "key": "t:nemar241cerebvoice"
+  },
+  {
+   "pid": "doi-10.7554-elife.109400",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "target versions",
+   "key": "t:doi107554elife109400"
+  },
+  {
+   "pid": "pmc-12962650-dualpath",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "target versions",
+   "key": "t:pmc12962650dualpath"
+  },
+  {
+   "pid": "pmc-12962650-hiresrecon",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "target versions",
+   "key": "t:pmc12962650hiresrecon"
+  },
+  {
+   "pid": "arxiv-2405.18726",
+   "via": [
+    "topic population"
+   ],
+   "decision": "exclude",
+   "reason": "outside the setting (fMRI, cited by the target)",
+   "key": "t:arxiv240518726"
+  },
+  {
+   "pid": "pmc-5031534-nsr",
+   "aliases": [
+    "pmc-5031534-phoneme"
+   ],
+   "key": "t:neuralspeechrecognitioncontinuousphonemedecoding",
+   "via": [
+    "target reference list check"
+   ],
+   "decision": "exclude",
+   "reason": "no speech audio output (phoneme decoding of heard TIMIT sentences); prior linguistic decoder for this paradigm"
+  }
+ ],
+ "usual_approach": {
+  "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+  "n": 26,
+  "tier": "confirmed",
+  "population_unique": 29,
+  "pids": [
+   "pmc-2784218-wireless",
+   "pmc-3269422-pasley",
+   "isca-yang15c_interspeech",
+   "doi-10.5075-epfl-thesis-7740",
+   "pmc-6822609-3dcnn"
+  ],
+  "note": "29 prior intracranial speech-audio decoders, every one decided (the 2023 and 2024 reports of one acoustic decoder merged): acoustic only 26; decoded text read by text-to-speech 1 (Card et al. 2024); parallel text and acoustic outputs 1 (Metzger et al. 2023); decoded linguistic labels merged with an acoustic neural stream 1 (Liu et al. 2023, Mandarin production)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1101-2024.12.16.628596",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "with phoneme error rate (PER) at 28.6%, and human listeners were able to recognize 71.6% of the words in the re-synthesized speech"
+  },
+  {
+   "pid": "pmc-10256166-tonal-synth",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The speech was synthesized by combining tonal syllable labels with nondiscriminant speech neural activity."
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06443-4",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "For speech audio, we demonstrate intelligible and rapid speech synthesis and personalization to the participant’s pre-injury voice."
+  },
+  {
+   "pid": "pmc-11328962-rapidcal",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Decoded words were displayed on a screen, then vocalized using text-to-speech software designed to sound like his pre-ALS voice."
+  },
+  {
+   "pid": "doi-10.1038-s41598-018-37359-z",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "The DNN-vocoder combination achieved the best performance (75% accuracy), which is 67% higher than the baseline system (Linear regression with auditory spectrogram)."
+  },
+  {
+   "pid": "doi-10.7554-elife.109400",
+   "role": "target",
+   "loc": "Results, voice cloner",
+   "quote": "a target word sequence (transcribed from the output of the linguistic pathway) to specify the linguistic content"
+  },
+  {
+   "pid": "arxiv-2310.04644",
+   "role": "sota",
+   "loc": "Sec. 3.2.2",
+   "quote": "The average PER of the neural-driven reconstructed speech was 0.286 ± 0.110"
+  },
+  {
+   "pid": "pmc-5031534-nsr",
+   "role": "prior",
+   "loc": "Sec. 2.1.2",
+   "quote": "Most stimuli were presented to each subject multiple times, although the number of presentations of each stimulus varied by subject due to these external constraints."
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 5,
+  "found": 5,
+  "recall": 1.0,
+  "missed": []
+ },
+ "design_counts_at_target_time": {
+  "population_unique": 29,
+  "acoustic_only": 26,
+  "text_to_speech_only": 1,
+  "parallel_unmerged": 1,
+  "merged_linguistic_and_acoustic": 1,
+  "keyword_unique": 329,
+  "records_decided": 110,
+  "unclassified": 0,
+  "concurrent": 3,
+  "later": 6
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2310.04644",
+  "year": 2023,
+  "metric": "heard TIMIT sentences, same nine ECoG participants, acoustic-only decoder; PER 28.6% under a recognizer scoring clean speech at 18.9%; 28.1% under the target scorer",
+  "value": "PER 28.6% (own scorer); 28.1% (target scorer)",
+  "unit": "%",
+  "timing": "prior"
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 329,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "acoustic only (neural activity regressed to acoustic, articulatory or latent speech features, then a vocoder)",
+   "n": 26,
+   "tier": "confirmed",
+   "population_unique": 29
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2310.04644",
+   "year": 2023,
+   "metric": "heard TIMIT sentences, same nine ECoG participants, acoustic-only decoder; PER 28.6% under a recognizer scoring clean speech at 18.9%; 28.1% under the target scorer",
+   "value": "PER 28.6% (own scorer); 28.1% (target scorer)",
+   "unit": "%",
+   "timing": "prior"
+  },
+  "read": 8,
+  "read_prior": [
+   "doi-10.1038-s41586-023-06443-4",
+   "doi-10.1038-s41598-018-37359-z",
+   "doi-10.1101-2024.12.16.628596",
+   "pmc-10256166-tonal-synth",
+   "pmc-11328962-rapidcal",
+   "pmc-5031534-nsr"
+  ],
+  "unread": 0,
+  "confirmed_unique": 38,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "high-fidelity-neural-speech-reconstruction-through-an-efficient-acoustic-linguistic-dual-pathway-fra"
+ ]
+}

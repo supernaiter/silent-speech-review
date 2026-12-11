@@ -3717,6 +3717,53 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Members of the 30-decoder population (human intracranial acoustic decoders of produced, attempted, mimed or imagined speech, first public before 2025-01), classified by the acoustic quantity the decoder outputs: a time-domain speech envelope or power decoded and scored; spectral bands of the envelope; loudness or envelope inside a richer feature set and not scored separately; other spectral, vocoder, unit or formant targets. Boundary: an envelope used only to segment or align speech does not count; listening-only envelope tracking and channel-wise correlation analyses without a decoder are excluded; versions once. The keyword pattern over the index (intracranial term, envelope, loudness or intensity term, decoding term) is the candidate source only.
 - Used in: [Speech Envelope Reconstruction From Stereo EEG in a Speech Production Task](../../reviews/speech-envelope-reconstruction-from-stereo-eeg-in-a-speech-production-task/)
 
+## intracranial-speech-synthesis-acoustic-and-linguistic-pathways
+
+- Table: [`intracranial-speech-synthesis-acoustic-and-linguistic-pathways.csv`](intracranial-speech-synthesis-acoustic-and-linguistic-pathways.csv) (7345 slot-filled, 329 pattern match, usual design in 26, 8 read in full)
+- Inclusion rule: Decoders that turn intracranial recordings (ECoG, stereo-EEG, depth or intracortical electrodes) into audible speech, in any speech condition (heard, overt, mimed, attempted or imagined), first public before 2025-03 for the prior count; design compared: how the audio is produced: acoustic features regressed from neural activity and vocoded; decoded text read by a text-to-speech system; text and acoustic outputs decoded in parallel; or decoded linguistic labels merged with an acoustic neural stream into one waveform. Boundary: text-only or class-only decoders with no audio output, reviews, evaluation methods, non-speech sounds and noninvasive or fMRI studies are excluded; versions and repeated reports of one system count once.
+- Used in: [High-fidelity neural speech reconstruction through an efficient acoustic-linguistic dual-pathway framework](../../reviews/high-fidelity-neural-speech-reconstruction-through-an-efficient-acoustic-linguistic-dual-pathway-fra/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A wireless brain-machine interface for real-time speech synthesis (and two reports of the same system) | 2009-12 |  |
+| Reconstructing speech from human auditory cortex | 2012-01 |  |
+| Speech Reconstruction from Human Auditory Cortex with Deep Neural Networks | 2015-09 |  |
+| EPFL thesis 7740 (spectrogram reconstruction from ECoG) | 2017 |  |
+| Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks | 2018-11 |  |
+| Speech synthesis from neural decoding of spoken sentences | 2019-04 |  |
+| Towards reconstructing intelligible speech from the human auditory cortex | 2019-01 |  |
+| Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019-11 |  |
+| Formant Space Reconstruction From Brain Activity in Frontal and Temporal Regions | 2019-02 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021-09 |  |
+| Speech Synthesis from Stereotactic EEG using an Electrode Shaft Dependent Multi-Input Convolutional Neural Network | 2021-11 |  |
+| Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework | 2021-11 |  |
+| Speech Production in Intracranial Electroencephalography: iBIDS Dataset | 2022-04 |  |
+| Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes | 2022-06 |  |
+| Towards naturalistic speech decoding from intracranial brain data | 2022-07 |  |
+| Overt speech decoding from cortical activity: a comparison of different linear methods | 2023-06 |  |
+| Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models | 2022-07 |  |
+| Decoding and synthesizing tonal language speech from brain activity | 2023-06 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023-08 |  |
+| Neural2Speech: A Transfer Learning Framework for Neural-Driven Speech Reconstruction (and its 2024 preprint report) | 2023-10 |  |
+| BrainTalker: Low-Resource Brain-to-Speech Synthesis with Transfer Learning using Wav2Vec 2.0 | 2023-12 |  |
+| A neural speech decoding framework leveraging deep learning and speech synthesis | 2023-09 |  |
+| Towards Decoding Brain Activity During Passive Listening of Speech | 2024-02 |  |
+| Subject-Agnostic Transformer-Based Neural Speech Decoding from Surface and Depth Electrode Signals | 2024-03 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2023-12 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024-08 |  |
+| Speech Synthesis from Electrocorticogram During Imagined Speech Using a Transformer-Based Decoder | 2024-08 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2023-12 |  |
+| Reconstruction of overt speech from Electrocorticographic (ECoG) data using deep neural networks (thesis) | 2025-02 |  |
+| MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction | 2025-08 |  |
+| Neural hierarchy for coding articulatory dynamics in speech imagery and production | 2025-05 |  |
+| Investigating Neural Representations of Vocalized, Mimed, and Imagined Speech | 2026-02 |  |
+| Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026-09 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria | 2026 |  |
+| Brain2voice 2.0: High-performance voice synthesis brain-computer interface | 2026-06 |  |
+| Exploiting EEG-based Gamma-Band Time Frequency Feature in WaveNet Decoder Framework | 2026-08 |  |
+| Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech | 2026-08 |  |
+| Across-speaker articulatory reconstruction from sensorimotor cortex | 2026 |  |
+
 ## intracranial-speech-unit-classification
 
 - Table: [`intracranial-speech-unit-classification.csv`](intracranial-speech-unit-classification.csv) (7345 slot-filled, 101 pattern match, usual design in 2, 3 read in full)
