@@ -1,0 +1,40 @@
+{
+ "target": "isca-chaloupka08_avsp",
+ "aliases": [],
+ "first_public": "2008-09",
+ "window": "prior before 2008-03; [concurrent] 2008-03 to 2009-03; [later] after 2009-03",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Own Czech audio-visual set, 35 speakers x 20 commands.",
+  "M02": "Whole-word labels.",
+  "M03": "Whole-word two-stream HMMs (HTK), 14 states, 1 mixture.",
+  "M04": "Voiced commands, NOISEX noise added at stated SSNR.",
+  "M05": "Web camera and 8 kHz microphone; front-end from the group's 2004-2005 work.",
+  "M07": "Isolated words; no language model.",
+  "M08": "One of 20 commands.",
+  "M09": "Offline evaluation.",
+  "M10": "Offline evaluation.",
+  "M11": "Prompted words.",
+  "M13": "Parameterization time only."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "metric": "audio-visual vs audio-only and visual-only accuracy under additive noise",
+   "inclusion_rule": "Audio-visual speech recognizers dated against 2008-09 (prior before 2008-03), labelled by fusion design; noise-dependent stream weights are the design of interest."
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-stream-weight-selection-data",
+   "metric": "data on which stream weights were selected",
+   "inclusion_rule": "The prior stream-weighted recognizers of the M06 population, labelled by whether weights were chosen on separate data, on the scored test set, or not stated."
+  }
+ ]
+}
