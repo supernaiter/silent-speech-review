@@ -1,0 +1,12 @@
+{
+ "short": "Below the earlier MRI system on spectral error for the two shared speakers (5.84 and 5.40 vs 4.40 and 4.51 dB), but the first to take pitch from the images; pitch is never measured.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "speech decoded from USC-TIMIT midsagittal rtMRI with per-speaker models, scored by MCD against the recorded speech on the speakers shared with the earlier system",
+  "paper": "5.84 and 5.40 dB MCD on F2 and M2 (5.51 dB mean over four speakers) [@yu2021reconstructing]; first MRI decoder whose excitation comes from the images",
+  "prior_best": "4.40 and 4.51 dB MCD on F2 and M2, spectral envelope from the MRI with the recorded excitation; MCD recipes differ [@csapo2020speaker]",
+  "today": "15.18-15.25% WER on USC-TIMIT through predicted text and a text-to-speech voice, speakers pooled [@shah2025mri2speech]; the same acoustic route reaches narrowband PESQ 2.07 on M3 at 102.6% WER [@otani2023speech]",
+  "basis": "Same corpus and two shared speakers; the earlier system keeps the recorded excitation and excludes the 0th coefficient while the target's MCD recipe is unstated, so the comparison is near-matched, not exact."
+ },
+ "position": "At first public the paper trailed the best prior on its own headline measure: on the two USC-TIMIT speakers it shares with the only earlier learned MRI mapping, its best network scores 5.84 and 5.40 dB MCD (F2, M2) against 4.40 and 4.51 dB [@yu2021reconstructing], [@csapo2020speaker], though MCD recipes differ and the earlier system kept the recorded excitation; it was the first MRI decoder whose excitation came from the images (Appendix). Today USC-TIMIT speech reaches 15.18% WER through predicted text and a text-to-speech voice [@shah2025mri2speech], while the paper's own route, with a fine-tuned vocoder, gives PESQ 2.07 on speaker M3 at 102.6% WER [@otani2023speech]. Both changed components are standard: the output route (M08) is the group's ultrasound system moved to MRI [@csapo2020waveglow], and the three networks (M06) differ by 0.07 dB MCD<!--calc-->, a difference the authors themselves call minimal (Sec. IV). The strongest confound is the missing resynthesis of the true mel spectrum through the same vocoder, so the STOI of 0.43 and PESQ of 1.75 (Table IV) cannot be split between the MRI mapping, the vocoder and the noisy scanner references. The pitch claim rests on one spectrogram (Fig. 3) and is never measured (Tables II-IV)."
+}

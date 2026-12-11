@@ -1,0 +1,36 @@
+{
+ "target": "arxiv-2104.11598",
+ "first_public": "2021-04",
+ "window": {
+  "prior_before": "2021-04",
+  "concurrent": "2020-10 to 2021-10"
+ },
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "USC-TIMIT read speech in the scanner (Csapo 2020 lineage)",
+  "M02": "parallel denoised scanner audio",
+  "M03": "per-speaker training",
+  "M04": "audible speech",
+  "M05": "USC-TIMIT midsagittal rtMRI",
+  "M07": "none",
+  "M11": "recorded speech as reference",
+  "M12": "per-speaker sentence split, objective metrics",
+  "M13": "offline"
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "rtmri-decoder-output",
+   "reuse": "components/M08/rtmri-decoder-output.json (append slug-suffixed keys)",
+   "inclusion_rule": "Systems that produce speech audio or vocoder-ready acoustic features from recorded vocal-tract MRI, classified by where the output's excitation comes from (physical simulation with rule-set glottis and F0; spectral envelope from the MRI with recorded excitation; full spectrum from the MRI rendered by a vocoder; explicit F0 from the MRI; direct waveform). Boundary: MRI recognition, inversion, segmentation, analysis, acquisition, synthesizers not driven by a recorded MRI sequence and non-MRI decoders excluded; versions count once.",
+   "pattern": "published table pattern (rtMRI terms) plus main-text scan for MRI and synthesis terms",
+   "design_field": "excitation source of the synthesized output",
+   "metric": "MCD, PESQ, STOI, WER of the synthesized speech"
+  }
+ ],
+ "M06_note": "No own audit: CNN-LSTM over consecutive frames from the only earlier learned MRI mapping; matched set to null."
+}
