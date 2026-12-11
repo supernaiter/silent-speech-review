@@ -1,0 +1,49 @@
+{
+ "target": [
+  "arxiv-2607-09001-otalign",
+  "arxiv-2607.09001",
+  "arxiv-2607.09001-otavsr"
+ ],
+ "first_public": "2026-07",
+ "changed": [
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "voiced LRS3 speech",
+  "M03": "frozen Whisper-medium and AV-HuBERT-large encoders, LoRA on LLaMA 3.2 3B, NOISEX babble augmentation (MMS-LLaMA / Llama-AVSR lineage)",
+  "M04": "voiced speech; additive noise at test",
+  "M05": "mouth video plus audio",
+  "M06": "channel-wise concatenation chosen from five fusion options; LLM decoder",
+  "M07": "LLaMA 3.2 3B decoder, no external LM",
+  "M08": "text",
+  "M09": "not applicable",
+  "M10": "not applicable",
+  "M11": "LRS3 official split, 1,321 test utterances",
+  "M13": "offline; inference graph unchanged; no compute reported"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "llm-avsr-ot-text-space-alignment",
+   "reuse": null,
+   "inclusion_rule": "Studies naming AVSR (one per real title; target and surveys excluded), labelled by whether training adds an auxiliary loss aligning audio or visual encoder features with text or LLM token embeddings that is not used at inference (optimal transport, contrastive or distance terms). Boundary: a projector trained only through the recognition loss, CTC or forced alignment, and audio-visual losses without a text side do not count.",
+   "pattern": "audio[- ]visual speech recognition|audiovisual speech recognition|\\bavsr\\b",
+   "design_regex": {
+    "optimal_transport": "optimal[- ]transport|sinkhorn",
+    "text_space_alignment": "(align\\w*|contrastive|map\\w*|project\\w*).{0,60}(text|linguistic|word|token)[- ](embedding|space)|(text|linguistic)[- ]embedding space",
+    "linguistic_transfer": "(linguistic|semantic) (knowledge )?(transfer|distillation|alignment)|cross-modal knowledge (transfer|distillation)|BERT near align/distill"
+   },
+   "metric": "LRS3 AVSR WER at 433 labelled hours, clean and babble at -5/0/5 dB"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "the published rule and population, dated against 2026-07",
+   "metric": "spread reporting; configuration per headline row; noise source"
+  }
+ ]
+}
