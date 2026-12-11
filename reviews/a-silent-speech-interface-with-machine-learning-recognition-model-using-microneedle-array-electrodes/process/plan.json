@@ -1,0 +1,41 @@
+{
+ "target": "doi-10.1016-j.snr.2025.100407",
+ "setting_definition": "Silent-speech recognizers from surface EMG, alone or with a mechanical channel, any vocabulary; electrode construction compared across all speech decoders that record through needles or skin patches.",
+ "changed": [
+  "M05"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Silent articulation of 1,396 prompted words, word list drawn from Kapur et al. and Gaddy and Klein",
+  "M02": "Character labels for CTC",
+  "M03": "Pooled training over five subjects, random 7:1:2 split; leave-one-subject-out as a secondary test",
+  "M04": "Silent articulation",
+  "M06": "CNN feature extractor, 6-layer transformer encoder, CTC (Gaddy and Klein lineage)",
+  "M07": "Not stated",
+  "M08": "Character sequence read as words",
+  "M09": "None (offline)",
+  "M10": "None (offline)",
+  "M11": "Prompted word labels",
+  "M13": "Head band with five arms, OpenBCI Cyton, laptop inference"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "microneedle-emg-electrodes-for-speech-decoding",
+   "inclusion_rule": "see audit",
+   "pattern": "ledger and source text: micro-?needle",
+   "design_field": "electrode construction (skin-penetrating vs non-penetrating)",
+   "metric": "word recognition accuracy or WER"
+  },
+  {
+   "slot": "M05",
+   "topic": "emg-with-mechanical-sensor-fusion-for-silent-speech",
+   "inclusion_rule": "see audit",
+   "pattern": "ledger: EMG and silent/speech and strain|IMU|accelerometer|piezo|pressure|mechanical",
+   "design_field": "mechanical channel used as recognizer input or not",
+   "metric": "accuracy with and without the mechanical channel"
+  }
+ ]
+}
