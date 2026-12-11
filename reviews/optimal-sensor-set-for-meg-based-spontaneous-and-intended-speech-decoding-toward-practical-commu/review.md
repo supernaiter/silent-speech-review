@@ -4,50 +4,50 @@ Alba Diaz PA, Kwon J, Berstis K, Weed M, Ferrari P, Wang J. Frontiers in Human N
 
 ## Verdict
 
-On the same seven speakers and chronological 70/30 split, the paper's full-array decoders [[1]](#ref-1) reach 61.9% (SVM) and 64.9% (random forest) for uncued intended yes/no, below the 67.19% of the 2024 one-dimensional CNN on this dataset [[2]](#ref-2), still the best matched result; the headline 85.8% and 88.5% subset figures are selection-curve peaks, not held-out results (Sec. 3.1, Algorithm 1). The one changed component, the sensor set (M05), is the group's 2020 forward wrapper [[3]](#ref-3) moved to uncued speech: standard, while 15 of 19 earlier MEG speech-production decoders use the whole array (Appendix). Evaluation (M12) is behind the best comparable work: the 7-8-sensor gain is scored on the split that chose the sensors, against baselines weaker than the same group's 79.02% overt LDA on the same 203 gradiometers [[2]](#ref-2). The pre-onset "intended" window gets no movement control, while three earlier MEG decoders tested for it [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6); the 24-sensor wearable and the 250 Hz floor are therefore unsupported.
+On the same seven speakers and the same chronological 70/30 split rule, the paper's full-array decoders [[1]](#ref-1) reach 61.9% (SVM) and 64.9% (random forest) for uncued intended yes/no, below the 67.19% of the 2024 one-dimensional CNN on this dataset [[2]](#ref-2) by 2.3-5.3 points, within participant spread and with different preprocessing<!--calc-->; the headline 85.8% and 88.5% subset figures are selection-curve peaks with no independent held-out score (Sec. 3.1, Algorithm 1). The one changed component, the sensor set (M05), is the group's 2020 forward wrapper [[3]](#ref-3) moved to uncued speech: standard, while 15 of 19 earlier MEG speech-production decoders use the whole array (Appendix). Evaluation (M12) is behind the best comparable work on movement control: three of 19 earlier MEG decoders test for it [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6), none here. The subset gain is a selection-curve peak, against baselines weaker than the group's 79.02% overt LDA [[2]](#ref-2); the 24-sensor wearable and the 250 Hz floor are unsupported.
 
 ## Against the field, component by component
 
 ### M05 Sensors: per-participant forward selection
 
-**Usual approach:** Of 19 earlier MEG decoders of produced, intended or imagined speech (Appendix), 15 use the whole array [[7]](#ref-7), [[8]](#ref-8), [[9]](#ref-9); one keeps 137 evenly spread sensors a priori [[10]](#ref-10), one a beamformer-localized region [[6]](#ref-6), and two choose sensors by decoding accuracy [[4]](#ref-4), [[3]](#ref-3). The paper reuses the last design, "adapted from Dash et al. (2020c)" (Sec. 2.6.1).
+**Usual approach:** Of 19 earlier MEG decoders of produced, intended or imagined speech (Appendix), 15 use the whole array [[7]](#ref-7), [[8]](#ref-8), [[9]](#ref-9); one keeps 137 evenly spread sensors a priori [[10]](#ref-10), one a beamformer-localized region [[6]](#ref-6), and two choose sensors by decoding accuracy [[4]](#ref-4), [[3]](#ref-3). The paper reuses the last design (Sec. 2.6.1).
 
-**State of the art:** No MEG speech decoder has reported a selected subset on trials kept out of the selection (Appendix); the closest is the 2020 wrapper: nine of 196 gradiometers, 54.34% against 45.46% with all for five imagined phrases (20% chance), each step scored on the reported folds [[3]](#ref-3). This paper's 7.4 sensors at 85.8% against 62.1% (Sec. 3.1.1) share the problem.
+**State of the art:** No MEG speech decoder has reported a selected subset on trials kept out of the selection (Appendix); the closest is the 2020 wrapper: nine of 196 gradiometers, 54.34% against 45.46% with all for five imagined phrases (20% chance), each step scored on the reported folds [[3]](#ref-3). This paper's 7.4 sensors at 85.8% against 62.1% (Sec. 3.1.1) are a selection peak too.
 
-What is new is the uncued task. The authors credit the gain to dimension: "the classiﬁers are too simple to handle the higher dimension when using the full set (203 sensors)" (Sec. 4). Without equal-size random subsets or an equal-dimension reduction (Sec. 3), location is untested, as the authors concede ("rather than exact locations to place sensors", Sec. 4). Verdict: standard.
+The authors credit the gain to dimension: "the classiﬁers are too simple to handle the higher dimension" (Sec. 4). Without equal-size random subsets or an equal-dimension reduction (Sec. 3), location is untested, as the authors concede ("rather than exact locations to place sensors", Sec. 4). Verdict: standard.
 
 ### M12 Evaluation: subset scoring and movement control
 
-**Usual approach:** 16 of 19 earlier MEG speech-production decoders run no explicit test that articulatory movement does not explain decoding (Appendix); three do, with EMG [[4]](#ref-4), [[5]](#ref-5) or cross-frequency decoding [[6]](#ref-6). This paper describes no artifact handling (Sec. 2.3).
+**Usual approach:** 16 of 19 earlier MEG speech-production decoders run no explicit test that articulatory movement does not explain decoding (Appendix); three do, with EMG [[4]](#ref-4), [[5]](#ref-5) or cross-frequency decoding [[6]](#ref-6). This paper has none (Sec. 2.3).
 
 **State of the art:** On this dataset (2024), models chosen by fourfold cross-validation inside the first 70% score 67.19% intended and 90.40% overt on the last 30% (1D CNN), and LDA on one RMS feature per gradiometer 79.02% overt [[2]](#ref-2). The paper trails by 2.3-5.3 points intended and 19.4-24.7 overt<!--calc-->.
 
-First conclusion undone, "7-8 sensors beat 203": S\* is "the subset that maximized hold-out accuracy" (Sec. 3.1), the 85.8-91.4% values are curve peaks, and the all-sensor lines in those curves (62.1-68.3%) are not the held-out baselines of Fig. 3 (61.9-71.0%), so no subset is scored on the last 30% (Sec. 3.1). About 37 inner trials per participant, each step keeping the best of up to 203 scores, can lift a peak by up to about 20 points on selection alone<!--calc-->. Second, "intended speech": the window is the word-length interval before acoustic onset (Sec. 2.4), and on these recordings the 2024 authors cite articulation artifacts at least 300 ms before onset [[2]](#ref-2), which a 0.37-0.52 s window (Sec. 3) covers<!--calc-->. Verdict: behind the best comparable work, the closest being EMG-checked imagery decoding [[5]](#ref-5).
+First conclusion undone, "7-8 sensors beat 203": S\* is the arg max of the selection curve (Algorithm 1), so 85.8-91.4% is the peak of the selection criterion, not an independent score. Sec. 2.6.1 places selection inside the training set, Fig. 1E and Algorithm 1 on the 70/30 split, and the curves' all-sensor lines (62.1-68.3%) differ from Fig. 3 (61.9-71.0%). Scored band by band (Sec. 2.6.3), subsets come out "overall lower" (Sec. 3.3). About 37 inner trials per participant, each step keeping the best of up to 203 scores, can lift a peak by up to about 20 points on selection alone<!--calc-->. Second, "intended speech": the window is the word-length interval before acoustic onset (Sec. 2.4); the 2024 study of these recordings names as a limitation articulation artifacts that an EEG study placed at least 300 ms before onset, and its group found overt MEG decoding mixes neural and movement signals [[2]](#ref-2); a 0.37-0.52 s window covers that interval<!--calc-->. Verdict: behind the best comparable work, the closest being EMG-checked imagery decoding [[5]](#ref-5).
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Uncued yes/no spoken at random every 4-5 s | Cued imagery or overt speech | – | standard |
-| M02 Training-only supervision | Word labels from voice activity detection, checked by listening | Class-label supervision | – | standard |
+| M02 Training-only supervision | Word labels from voice activity detection | Class-label supervision | – | standard |
 | M03 Training and adaptation | Per-participant SVM and random forest; per-participant subset | Per-participant training | – | standard |
-| M04 Use-time action | Pre-onset intended window and overt window decoded separately | Cued imagined or overt speech | – | standard |
-| M05 Sensors | Forward selection: 7.4 (SVM) or 11.0 (RF) of 203 gradiometers, intended | Whole array, of 19 prior MEG production decoders (15) | 9 of 196 gradiometers, 54.34% vs 45.46%, five imagined phrases, selection-scored [[3]](#ref-3) | standard |
+| M04 Use-time action | Pre-onset intended and overt windows, decoded separately | Cued imagined or overt speech | – | standard |
+| M05 Sensors | Forward selection: 7.4 (SVM) or 11.0 (RF) of 203 gradiometers, intended | Whole array, of 19 prior MEG production decoders (15) | – | standard |
 | M06 Processing and decoding | Seven DWT band powers; RBF SVM, 500-tree RF; per-band decoding | Hand-crafted band features, shallow classifier | – | standard |
 | M07 Lexicon and LM | None (two words) | No lexicon | – | not applicable |
 | M08 Output | Word class (yes or no) | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Intended = word-length window before acoustic onset | Cue- or onset-locked labels | – | standard |
-| M12 Evaluation | Subset accuracy = selection-curve peak; one split, seed 42; no movement control | No explicit movement test, of 19 prior (16) | 67.19% intended, 90.40% overt, same data and split, inner 4-fold CV [[2]](#ref-2) | behind |
-| M13 Device and cost | SQUID MEG (MEGIN TRIUX); proposes 24 OPM sensors and 250 Hz | Laboratory SQUID recording | – | standard |
+| M12 Evaluation | Subset score = selection-curve peak; one split, seed 42; no movement control | No explicit movement test, of 19 prior (16) | 67.19% intended, 90.40% overt, same data and split, inner 4-fold CV [[2]](#ref-2) | behind |
+| M13 Device and cost | SQUID MEG; proposes 24 OPM sensors, 250 Hz | Laboratory SQUID recording | – | standard |
 
 ## Where the claims outrun the evidence
 
-- Durations of 0.37 s and 0.52 s are "statistically equivalent" (Sec. 3), yet the no window is about 41% longer<!--calc--> and window length equals word duration (Sec. 2.4), so length carries the class.
+- Durations of 0.37 s and 0.52 s are "statistically equivalent" (Sec. 3), with effect size 0.16, hard to square with those means; the no window is about 41% longer<!--calc--> and window length equals word duration (Sec. 2.4), so length can carry the class, and no length-matched control is reported.
 - The 250 Hz floor rests on 1 of 4 ANOVAs (F(6,36) = 3.83, p = 0.0047) and one surviving post-hoc contrast, whose sentence names Upper High-Gamma on both sides (Sec. 3.3); the authors add "pending replication in a larger cohort" (Sec. 4).
-- "These performance levels (accuracies) are convincing and can be generalized" (Sec. 4) sits beside seven participants, the authors' own major limitation, and one split with seed 42 (Sec. 2.6).
-- The 24-sensor module comes from SQUID subsets; the two recorded sessions (Sec. 2.2) go uncompared, though the authors say transfer assumes stable locations (Sec. 4).
+- "Convincing and can be generalized" (Sec. 4) sits beside seven participants, the authors' own major limitation, and one split with seed 42 (Sec. 2.6).
+- The 24-sensor module comes from SQUID subsets; the two sessions (Sec. 2.2) go uncompared, though transfer assumes stable locations (Sec. 4).
 
 ## What the field needs next
 
@@ -58,15 +58,14 @@ First conclusion undone, "7-8 sensors beat 203": S\* is "the subset that maximiz
 ## Questions for the authors
 
 - On which trials are Figs. 4 and 6 scored, and what does each S\* reach on the last 30%?
-- Why do the all-sensor lines in Figs. 4 and 6 differ from Fig. 3?
-- Was muscle-artifact rejection or ICA applied, as in the 2024 study?
+- Sec. 2.6.1 places selection in the training set; Fig. 1E and Algorithm 1 on the 70/30 split. Which is right, and why do the all-sensor lines in Figs. 4 and 6 differ from Fig. 3?
 
 ## Appendix: literature search
 
 Target time: first public 2026-09 (version of record, 23 September 2026; received 1 July 2026; no earlier preprint). Prior means first public before 2026-03; [concurrent] 2026-03 to 2027-03. One population serves both topics: decoders of produced, attempted, intended, imagined or covert speech from MEG (alone or with EEG), found by one keyword pattern over the per-paper summaries (MEG term plus a production or imagery term), plus works the target cites and two known items the pattern missed; every candidate has an include or exclude decision; perception-only decoding, typing, mental-task classification, analyses without a decoder and reviews are excluded; versions are merged by real title. 19 prior unique studies (22 records), design-labelled at the matching passage; 4 further MEG decoders the target cites have no source text and stay unclassified (Dash et al. 2018 GlobalSIP, 2020 IJCNN, 2021 SPECOM, 2021 EUSIPCO); 4 [concurrent] decoders.
 
-- M05 meg-speech-production-sensor-set (new). Inclusion rule: the population above; design compared is how the decoded sensor set is chosen. Counts: slot-filled 7,329 unique studies (M05); pattern match 157 unique studies, all years. Among the 19 prior (confirmed at the matching passage): whole array 15, data-driven selection by decoding 2 [[4]](#ref-4), [[3]](#ref-3), a priori evenly spread subset 1 [[10]](#ref-10), beamformer-localized source region 1 [[6]](#ref-6). Read: [[3]](#ref-3) (state of the art and prior), [[4]](#ref-4), [[7]](#ref-7), [[10]](#ref-10), [[2]](#ref-2), [[9]](#ref-9) (prior). Known-item recall 0.8 (10 seeds; both misses added).
-- M12 meg-speech-production-movement-contamination-control (new). Inclusion rule: the same population; design compared is whether the study tests that decoding is not explained by articulatory movement (EMG or kinematics analysed against decoding, or a decoding test for movement artefact). Counts: slot-filled 6,960 unique studies (M12); pattern match 157 unique studies, all years. Among the 19 prior (confirmed): explicit test 3 [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6); no explicit test 16, of which several reject artifact trials or note the risk [[2]](#ref-2), [[8]](#ref-8). Read: [[2]](#ref-2) (state of the art and prior), [[5]](#ref-5), [[6]](#ref-6), [[4]](#ref-4), [[8]](#ref-8), [[3]](#ref-3) (prior). Known-item recall 0.8 (10 seeds).
+- M05 meg-speech-production-sensor-set (new). Inclusion rule: the population above; design compared is how the decoded sensor set is chosen. Counts: slot-filled 7,329 unique studies (M05); pattern match 157 unique studies, all years. Among the 19 prior (confirmed at the matching passage): whole array 15, data-driven selection by decoding 2 [[4]](#ref-4), [[3]](#ref-3), a priori evenly spread subset 1 [[10]](#ref-10), beamformer-localized source region 1 [[6]](#ref-6). Read: [[3]](#ref-3) (state of the art and prior), [[4]](#ref-4), [[7]](#ref-7), [[10]](#ref-10), [[2]](#ref-2) (prior); [[9]](#ref-9) labelled at the matching passage. Known-item recall 0.8 (10 seeds; both misses added).
+- M12 meg-speech-production-movement-contamination-control (new). Inclusion rule: the same population; design compared is whether the study tests that decoding is not explained by articulatory movement (EMG or kinematics analysed against decoding, or a decoding test for movement artefact). Counts: slot-filled 6,960 unique studies (M12); pattern match 157 unique studies, all years. Among the 19 prior (confirmed): explicit test 3 [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6); no explicit test 16, of which several reject artifact trials or note the risk [[2]](#ref-2), [[8]](#ref-8). The group's 2018 GlobalSIP study, unclassified for want of source text, is described by the 2024 study as movement-tracked [[2]](#ref-2). Read: [[2]](#ref-2) (state of the art and prior), [[5]](#ref-5), [[6]](#ref-6), [[4]](#ref-4), [[8]](#ref-8), [[3]](#ref-3) (prior). Known-item recall 0.8 (10 seeds).
 
 ## References
 

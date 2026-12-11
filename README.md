@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **524 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **525 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (45) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (215) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (195) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (17) · [Other sensors](#other-sensors) (8)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (45) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (215) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (195) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (17) · [Other sensors](#other-sensors) (9)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 501; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 502; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
@@ -625,6 +625,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 
 | Year | Paper | Task | Vocabulary | Speaker | Session | Online | Key result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026 | [Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication](reviews/optimal-sensor-set-for-meg-based-spontaneous-and-intended-speech-decoding-toward-practical-commu/) | Uncued spoken yes/no word classification from MEG, pre-onset (intended) and overt segments | 2 words (yes, no) | Speaker-dependent; 7 healthy adults | Two sessions per participant; chronological 70/30 split | Offline | All 203 gradiometers: 61.9% (SVM) and 64.9% (RF) intended on the held-out block; selected subsets of 7.4-11.0 sensors reported at 85.8-88.5% as selection-curve peaks |
 | 2026 | [UltraUNet: Real-Time Ultrasound Tongue Segmentation for Diverse Linguistic and Imaging Conditions](reviews/ultraunet-real-time-ultrasound-tongue-segmentation-for-diverse-linguistic-and-imaging-conditions/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study](reviews/electrode-setup-for-electromyography-based-silent-speech-interfaces-a-pilot-study/) | Frame-based phone classification from facial and neck surface EMG to choose an electrode setup | 29 Spanish phones (sentences); 26 in CV syllables | One male native Spanish speaker (laryngeal) | Three sessions; per-session 80/20 split with 5-fold cross-validation on the training part | Audible speech | Paired electrodes above concentric (p < 0.001); 48.42% test frame-based phone accuracy with nine channels; final eight-channel set not tested |
 | 2023 | [Force-induced ion generation in zwitterionic hydrogels for a sensitive silent-speech sensor](reviews/force-induced-ion-generation-in-zwitterionic-hydrogels-for-a-sensitive-silent-speech-sensor/) | Letter entry by Morse code: tongue movements read as short and long throat vibrations | 26 English letters; six emotion words spelled by 12 volunteers | Not stated for the 26-letter test; 12 volunteers (6 female, 6 male) for the emotion-word test | Not stated | Silent (no voicing, mouth closed); Morse-coded tongue movement | 95% average accuracy over 26 Morse-coded letters, 90 repetitions each |
