@@ -5305,7 +5305,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`imagined-speech-eeg-metric-learning-encoder.csv`](imagined-speech-eeg-metric-learning-encoder.csv) (7345 slot-filled, 377 pattern match, usual design in 30, 3 read in full)
 - Inclusion rule: Decoders that classify imagined, covert or inner speech from scalp EEG into a closed set (words, phrases, syllables, vowels or commands), first public up to the target's concurrent window (2022-01); design compared is the training objective of the feature encoder: pair- or triplet-based metric learning (Siamese contrastive, triplet, prototypical) versus class-prediction training (cross-entropy networks) or hand-crafted features with a shallow classifier. Boundary: intracranial, MEG, fMRI and fNIRS-only studies, perception-only decoding, reviews, datasets without a decoder and non-decoding analyses are excluded; versions count once.
-- Used in: [Decoding Imagined Speech Based on Deep Metric Learning for Intuitive BCI Communication](../../reviews/decoding-imagined-speech-based-on-deep-metric-learning-for-intuitive-bci-communication/)
+- Used in: [Classification of Imagined Speech Using Siamese Neural Network](../../reviews/classification-of-imagined-speech-using-siamese-neural-network/), [Decoding Imagined Speech Based on Deep Metric Learning for Intuitive BCI Communication](../../reviews/decoding-imagined-speech-based-on-deep-metric-learning-for-intuitive-bci-communication/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
