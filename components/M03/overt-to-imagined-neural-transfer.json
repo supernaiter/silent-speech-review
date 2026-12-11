@@ -4601,6 +4601,76 @@
     "ledger"
    ],
    "snippet": "title=Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG) | authors=Luporini (Faculdade Sao Leopoldo Mandic) | venue=Zenodo research artifact v0.1.2 | Study.research_objective=leakage-controlled linear baselines testing whether decoders trained on spoken/silent speech transfer to imagined speech on 3 public sets: sEMG Gaddy 6.0-7.1% top-10 vs 3.2% chance (transfers); EEG Nieto null 29.2/25.4% vs 25%; FEIS null 6.7% vs 6.25%; same-trials vs held-out-session control exposes trial-identity leakage (9.0% vs 6.7%); Nieto within-session 32.4% decodable but session-bound | Study.study_design=controlled_experiment | dataset_id=Gaddy 2020 sEMG + Nieto 2022 EEG (ds003626) + FEIS 2019 EEG | task_family=isolated_word_recognition | elicitation=instructed_content | extra.Production.scope_note=linear bandpower/logistic + ridge TF-IDF retrieval; permutation nulls; session-split validation | modalities=surface_emg, scalp_eeg | SystemConfiguration.system_lifecycle=implemented_evaluated | model_family=linear_model | ProcessingStep.hyperparameters=Welch bandpower theta/alpha/beta/gamma + logistic C=0.05; LOSO and within-session CV; 100-1000 permutation nulls | Dataset.counts_by_unit=Gaddy 1588 sentence pairs 1 subject; Nieto 4 words 2 subj x 3 sessions; FEIS 16 phonemes 21 subj | sEMG transfer top-10 | EEG transfer outcome | same-trials vs held-out | within-session decodability"
+  },
+  {
+   "pid": "arxiv-2607.26751",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | arxiv_id=2607.26751v1 | paper_version=arXiv v1, 29 Jul 2026 | source_url=https://arxiv.org/pdf/2607.26751v1 | authors=Lucas Zamora Vera, Jose A. Gonzalez-Lopez | abstract=Controlled comparison of recurrent GRU and ConvMambaGRU decoder architectures with phonetic versus character targets, evaluated on Brain-to-Text ’25 validation data from one participant. | Study.study_design=controlled_experiment | Study.research_objective=Test whether a selective state-space hybrid improves intracortical brain-to-text decoding and whether target representation interacts with decoder architecture. | Study.unit_of_analysis=Prompted attempted-speech trial; paired comparison uses 1,426 validation trials. | question=Does a ConvMambaGRU selective state-space hybrid improve over a recurrent GRU baseline on intracortical speech decoding? | question=How do phonetic versus character-level target representations interact with decoder architecture and error type? | task_family=speech_reconstruction | task_encoding=attempted_utterance | scope_limits=Prompted attempted speech mapped from intracortical activity to phoneme/character sequences and decoded into sentence text. | ProductionCondition.activity_origin=attempted_speech | extra.Production.scope_note={'scope': 'Participant attempted prompted speech; study is not covert/imagined speech.'} | population_description=One participant with ALS, severe dysarthria and tetraparesis but intact cognition; implanted intracortical speech neuroprosthesis cohort. | dataset_id=Brain-to-Text ’25 benchmark | dataset_description=Prompted attempted-speech trials with aligned transcripts and intracortical neural features; official train/validation/test partitions. | Dataset.counts_by_unit={'train_trials': 8072, 'validation_trials': 1426, 'test_trials': 1450, 'test_transcripts': 'not public; test trials excluded from this paper’s results'} | Dataset.collection_protocol=Prompted speech attempts from one implanted participant, paired with aligned trial transcripts; original benchmark acquisition details are cited to Card et al. | split_id=Official Brain-to-Text ’25 training partition | split_id=Official Brain-to-Text ’25 validation partition | split_id=Official Brain-to-Text ’25 test partition (1450 trials; transcripts not public and excluded from reported results) | modalities=intracortical_microelectrode | observed_quantities=neural_activity | sensor_hardware=Four 64-channel intracortical microelectrode arrays (256 electrodes) in left ventral precentral gyrus. | representation_kind=Variable-length time sequence with 512 neural features: two measures per electrode (threshold-crossing counts and spike-band power), binned in 20 ms time bins. | representation_kind=ARPAbet phoneme sequence (with CTC blank class), converted to text by a language-model stage. | representation_kind=Character sequence (with CTC blank class), decoded directly to text and optionally rescored by a language model. | representation_kind=Sentence-level decoded text transcription. | technical_essence=Gaussian temporal smoothing and per-session normalization; exact filter parameters are not specified. | ProcessingStep.hyperparameters={'temporal_smoothing': 'Gaussian; width not stated', 'session_normalization': 'per-session'} | technical_essence=Per-session adaptation layer normalizes day/session distribution shifts related to electrode drift and impedance variation. | technical_essence=Temporal patching shortens effective sequence length; patch dimensions/stride are not specified in this version. | ProcessingStep.architecture={'GRU baseline': 'five unidirectional GRU layers', 'Mamba': 'five Mamba residual blocks', 'ConvMamba': 'residual Conv1D front-end plus five Mamba blocks', 'ConvMambaGRU': 'Conv1D + five Mamba blocks + final unidirectional GRU temporal-refinement stage', 'all': 'per-session adaptation, temporal patching, projection to per-frame logits'} | technical_essence=End-to-end CTC loss sums over possible alignments; variable-length padded batches preserve true lengths. | TrainingRun.training_objective=CTC sequence objective over phoneme or character targets; models trained end-to-end. | adaptation=feature_calibration | TrainingRun.augmentation={'scope': 'training only', 'per_channel_gain': True, 'white_noise': True, 'constant_offsets': True, 'random_walk_noise': True, 'random_start_crops': True, 'exact magnitudes/probabilities': 'not reported'} | TrainingRun.selection_data=Official training partition; model selection, best-run selection and LM weight α use validation. | TrainingRun.training_hardware={'framework': 'PyTorch', 'gpu': 'NVIDIA 3060', 'GPU_VRAM_GB': 12, 'GPU_count': 1} | TrainingRun.random_seeds={'phonetic_backbone_exploration': 5, 'textual_configurations': 'single run', 'random_seeds': 'fixed; exact values not stated'} | system_name=GRU baseline, phonetic target (Table 1: 44.3M parameters) | system_name=GRU baseline, character target (Table 1: 44.3M parameters) | system_name=Mamba, five residual Mamba blocks (Table 1: 36.2M P/T parameters) | system_name=ConvMamba: Conv1D + five Mamba blocks (Table 1: 50.6M P/T parameters) | system_name=MambaGRU phonetic exploratory variant; parameter count not reported in Table 1. | system_name=ConvMambaGRU with phonetic target (Table 1: 50.7M parameters) | system_name=ConvMambaGRU with character target (Table 1: 54.2M parameters) | system_name=Table 2 five-backbone phonetic validation exploration | system_name=Table 3 phonetic GRU vs ConvMambaGRU comparison | system_name=Table 3 character GRU vs ConvMambaGRU comparison | system_name=Table 4 textual target language-model rescoring configurations | vocabulary_regime=not_a_word_task | validation_state=demonstrated_test | reference_access=not_runtime_input | evaluator_chain=PER (%) on the 1426-trial official validation partition; five seeds, mean±SD; exact evaluator implementation/tokenization not specified. | EvaluationProtocol.metric_denominator={'unit': 'phoneme', 'split': '1426 validation trials', 'aggregation': 'mean and SD over five seeds'} | evaluator_chain=PER and final WER (%) on validation; phonetic results are selected best Table 2 runs; official 1-gram OpenWebText baseline LM with silence-token handling. | EvaluationProtocol.metric_denominator={'validation_trials': 1426, 'phonetic_target': 'ARPAbet', 'WER_language_model': 'official 1-gram OpenWebText', 'phonetic_results': 'best run from Table 2'} | vocabulary_regime=open_vocabulary | evaluator_chain=CER and WER (%) on validation; textual configurations are single runs with GPT-2 XL rescoring and best validation α. | EvaluationProtocol.metric_denominator={'validation_trials': 1426, 'textual_results': 'single run', 'beam_width': 100, 'retained_hypotheses': 100, 'alpha_selection': 'best validation alpha per decoder'} | evaluator_chain=Table 4 selects each textual neural decoder/language-model α configuration by lowest validation WER; CER/WER reported. | EvaluationProtocol.statistical_plan={'textual model rows': 'single-run validation results', 'alpha': 'selected on validation to minimize WER', 'inferential test': 'not reported for LM rows'} | EvaluationProtocol.statistical_plan={'paired comparison': 'GRU vs ConvMambaGRU on same 1426 validation trials', 'test': 'Wilcoxon signed-rank', 'reported': 'two-sided and directional p-values'} | EvaluationProtocol.test_material_selection={'Table 6': 'validation text errors after beam search and LM rescoring', 'exact decoder and LM': 'not specified in caption'} | Reference.reference_kind=verbatim_transcript | reference_construction=recorded_audio | Reference.reference_validity=Prompted speech trial transcripts are aligned to the trial; detailed transcript validation is not restated here. | information_kind=Official 1-gram OpenWebText language model with silence-token handling used to convert phonetic output to text. | InformationResource.resource_version=Official benchmark baseline; exact checkpoint/release is not identified here. | information_kind=Generalist pretrained GPT-2 XL used for textual hypothesis rescoring. | InformationResource.resource_version=GPT-2 XL; exact checkpoint/release is not specified. | information_kind=Domain-trained KenLM 3-gram/5-gram language models used for textual rescoring. | InformationResource.resource_version=KenLM n-gram models; exact training corpus/checkpoints are not specified here. | information_availability=runtime_available | target_relation=language_prior | InteractionProtocol.confirmation_policy={'workflow': 'offline validation decoding', 'user-facing display/confirmation/correction': 'not reported'} | claim=On the reported validation set, recurrent GRU outperforms ConvMambaGRU in the main comparison for both phonetic and character targets; the best main WER is the phonetic GRU. Results do not establish performance on independent held-out test transcripts or other participants. | claim=Phonetic targets expose local articulatory/phonetic substitutions, while textual outputs show lexical and segmentation-sensitive confusions in the reported error analyses. | technical_limits=One participant with ALS is included; population-level and cross-participant generalization are not evaluated. | technical_limits=The 1450 official test trials are excluded because transcripts are not public. Reported results, model selection, and LM α selection use the validation partition; no independent labeled test-set result is reported in this version. | technical_limits=No online user interaction, user correction workflow, latency measurement, or multi-participant clinical deployment evaluation is reported. | aggregation={'model': 'GRU', 'seed_run': 'R1', 'validation_trials': 1426} | aggregation={'model': 'GRU', 'seed_run': 'R2', 'validation_trials': 1426} | aggregation={'model': 'GRU', 'seed_run': 'R3', 'validation_trials': 1426} | aggregation={'model': 'GRU', 'seed_run': 'R4', 'validation_trials': 1426} | aggregation={'model': 'GRU', 'seed_run': 'R5', 'validation_trials': 1426} | uncertainty={'kind': 'sd', 'value': 0.47, 'level': 'reported with central value', 'method': 'Source table displays mean ± standard deviation.', 'unit': 'percent'} | aggregation={'model': 'GRU', 'seed_count': 5, 'aggregation': 'mean over five runs', 'summary': 'mean ± standard deviation', 'uncertainty_value': 0.47, 'uncertainty_kind': 'sd'} | aggregation={'model': 'Mamba', 'seed_run': 'R1', 'validation_trials': 1426} | aggregation={'model': 'Mamba', 'seed_run': 'R2', 'validation_trials': 1426} | aggregation={'model': 'Mamba', 'seed_run': 'R3', 'validation_trials': 1426} | aggregation={'model': 'Mamba', 'seed_run': 'R4', 'validation_trials': 1426} | aggregation={'model': 'Mamba', 'seed_run': 'R5', 'validation_trials': 1426} | uncertainty={'kind': 'sd', 'value': 0.29, 'level': 'reported with central value', 'method': 'Source table displays mean ± standard deviation.', 'unit': 'percent'} | aggregation={'model': 'Mamba', 'seed_count': 5, 'aggregation': 'mean over five runs', 'summary': 'mean ± standard deviation', 'uncertainty_value': 0.29, 'uncertainty_kind': 'sd'} | aggregation={'model': 'ConvMamba', 'seed_run': 'R1', 'validation_trials': 1426} | aggregation={'model': 'ConvMamba', 'seed_run': 'R2', 'validation_trials': 1426} | aggregation={'model': 'ConvMamba', 'seed_run': 'R3', 'validation_trials': 1426} | aggregation={'model': 'ConvMamba', 'seed_run': 'R4', 'validation_trials': 1426} | aggregation={'model': 'ConvMamba', 'seed_run': 'R5', 'validation_trials': 1426} | uncertainty={'kind': 'sd', 'value': 0.38, 'level': 'reported with central value', 'method': 'Source table displays mean ± standard deviation.', 'unit': 'percent'} | aggregation={'model': 'ConvMamba', 'seed_count': 5, 'aggregation': 'mean over five runs', 'summary': 'mean ± standard deviation', 'uncertainty_value': 0.38, 'uncertainty_kind': 'sd'} | aggregation={'model': 'MambaGRU', 'seed_run': 'R1', 'validation_trials': 1426} | aggregat"
+  },
+  {
+   "pid": "doi-10.7507-1001-5515.202107018",
+   "key": "t:keytechnologyofbraincomputerinteractionbasedonspeechimagery",
+   "title": "[Key technology of brain-computer interaction based on speech imagery] 基于言语想象的脑机交互关键技术",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.7507-1001-5515.202107018 | doi=10.7507/1001-5515.202107018 | title=[Key technology of brain-computer interaction based on speech imagery] 基于言语想象的脑机交互关键技术 | authors=Yanpeng Liu, Anmin Gong, Peng Ding, Lei Zhao, Qian Qian, Jianhua Zhou, Lei Su, Yunfa Fu | venue=Journal of Biomedical Engineering (生物医学工程学杂志) 39(3):596-611 | tags=funding_nsfc_81771926, funding_nsfc_61763022, funding_nsfc_82172058, funding_nsfc_62006246 | extra.Task.target=classify neural signals during covert speech into finite classes; decode continuous sentence features from neural signals during reading/mouthing | language=chinese, english, spanish | production_labels=instructed_imagery, task_evoked_inner_speech | ProductionCondition.volitional_control=first-person perspective instruction: silently rehearse prompted material, no voicing, articulators/facial organs must not move; paced variants use periodic beep/tick rhythm cues | Cohort.demographics=reviewed studies mostly used healthy normal participants; authors flag need for speech-impaired/patient participants and transfer learning for patient decoders | modalities=scalp_eeg, ecog, intracortical_microelectrode, fnirs, meg | body_sites=cortex, scalp | sensor_hardware=reviewed hardware families: invasive neurotrophic/microelectrode arrays and ECoG grids (surgical implantation limits cohorts), scalp EEG, fNIRS; recommendation to develop lightweight multimodal acquisition devices | technical_essence=MFCC (borrowed from speech recognition) achieved best classification on Riaz/Cooney data; CSP + frequency-domain methods most used; alpha band best in syllable-imagery, low-gamma 30-40Hz features, Broca beta, high-gamma for decoding; ERP differences between imagined tasks small | technical_essence=reviewed comparisons: ELM>LDA and RBF-SVM (Min); Gaussian SVM best with little data (suited online, Matsumoto); ANN best on EEG, regularized LDA best on fNIRS (Sereshkeh); classic CSP+SVM pairing common; no single algorithm wins across datasets; DL needs large data and hampers online deployment | InteractionProtocol.feedback_modalities=cue modalities: auditory, visual, or combined audio-visual prompts; combined audio-visual beats visual-only on Mandarin 4-tone syllables (Zhang 2020); paced imagination with periodic beep/tick rhythm (D'Zmura, Nguyen, Qureshi/Mohanchandra Table 2) | extra.Interaction.correction=trial phases: preparation (fixation cross for baseline + async idle separability) -> cue -> imagination -> rest (black screen); AlSaleh: prep-vs-imagery binary beats rest-vs-imagery due to visual attention | extra.Output.output_kind=classified speech-imagery commands (device/IoT/wheelchair/mouse control) and decoded synthetic speech/text; applications include silent encrypted communication, brainprint ID, education focus assessment, VR/game control | claim=Speech imagery is a viable spontaneous (non-evoked) BCI paradigm: true and imagined speech partly share neural substrates; two paradigm families exist - finite-class classification (phoneme/syllable/tone/character/word) and continuous-sentence decoding | Claim.claim_type=generalization | Claim.claim_scope=Survey-level claim over reviewed literature; advantages claimed: spontaneous generation, no training, subject-friendly. | claim=Real-time online output/control is the gold standard of BCI, but most speech-imagery BCIs remain offline; online works concentrate on binary/ternary classification - multi-class online systems are the needed direction | Claim.claim_scope=Nonstationarity + individual differences hinder online deployment; adaptive algorithms and transfer learning proposed as partial fixes. | claim=No single feature/classifier dominates across datasets: CSP+frequency features are most used, MFCC best where applied; CSP+SVM is the classic pairing; algorithm choice should follow data size (DL for large, transfer learning for small, SVM for online) | Claim.claim_scope=Comparison restricted to studies sharing the same datasets (Table 5, EEG imagined-speech only); metrics mostly accuracy - authors call for ITR/failure-rate evaluation. | claim=Key data gaps: corpora are mostly from healthy participants (patients with speech disorders needed); most work is offline classification not control; no Chinese imagined-character database exists despite Chinese being the most-spoken language | Claim.claim_scope=Existing databases noted: Spanish (Coretto 2017) and English (Zhao 2015); MOCHA-TIMIT dominant for decoding. | claim=Outlook/applications: silent encrypted communication (military), multi-person coordinated decision fusion, IoT/smart-home/smart-driving control, education attention assessment, brainprint identification, VR/games; neurofeedback could improve imagery ability | Claim.claim_scope=Forward-looking speculation; ethical issues acknowledged for education use (privacy, network security). | Risk.mitigation=acknowledged as open ethical issues; no concrete mitigation specified in review | extra.Limitation.limitation=Field-level limitations identified by authors: mostly offline analysis (online is the gold standard); no standardized paradigm; participants mostly healthy not patients; no Chinese imagined-speech corpus; sentence decoding restricted to ECoG (surgical invasiveness limits cohorts); ERP between-task differences small | extra.Limitation.limitation=Evaluation practice: nearly all studies report accuracy only; kappa/sensitivity/specificity rare; authors call for ITR and failure-rate metrics | DaSalla 2009 CSP+SVM paired-binary acc /a/ vs idle (%) | DaSalla 2009 paired-binary acc /u/ vs idle (%) | DaSalla 2009 paired-binary acc /a/ vs /u/ (%) | Riaz 2015 MFCC+KNN paired-binary acc /a/ vs /u/ (%) | Iqbal 2016 time-domain+linear paired-binary acc /u/ vs idle (%) | Zhao 2015 time-domain+SVM category binary acc mean/max (%) | Sun 2016 NN category binary acc mean/max (%) | Saha 2019 covariance+CNN/LSTM/DAE/XGBoost binary acc mean/max (%) | Bakhshali 2020 Riemannian+KNN binary acc mean/max (%) | Cooney 2018 MFCC+SVM 11-class acc mean/max (%) | Panachakel 2019 DWT+DNN 11-class acc mean/max (%) | Coretto 2017 DWT+RF 5-vowel / 6-word acc mean (%) | Garcia-Salinas 2018 tensor decomposition+SVM 6-word acc mean (%) | Cooney 2019 CNN+transfer 5-vowel acc mean (%) | Cooney 2020 CNN/EEGNet 5-vowel acc mean (%) | Nguyen 2018 kappa long vs short word (long-word kappa) | Nguyen 2018 short-vs-long word binary acc max (%) | Sereshkeh online speech-imagery BCI: no vs rest acc (%) | Sereshkeh online: no vs yes acc (%) | Sereshkeh online 3-class (no/yes/rest) acc (%) | Chaudhary online no/yes acc lower bound (%) | Wang online speech+motor imagery acc lower bound (%) | Makin ECoG sentence decoding mean WER (%) | Sun ECoG read+mouthed sentence decoding best WER (%) | Brumberg 2011 imagined American-English phoneme count | AlSaleh 2018 distinct imagination materials count"
+  },
+  {
+   "pid": "pmc-10849751-covertcortical",
+   "key": "t:covertcorticalprocessingadiagnosisinsearchofadefinition",
+   "title": "Covert cortical processing: a diagnosis in search of a definition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-10849751-covertcortical | title=Covert cortical processing: a diagnosis in search of a definition | authors=Michael J. Young, Matteo Fecchio, Yelena G. Bodien, Brian L. Edlow | venue=Neuroscience of Consciousness | review_state=source_checked | Study.research_objective=define covert cortical processing as a distinct diagnostic concept — separating language comprehension/volitional modulation detectable on fMRI/EEG from broader covert consciousness, and standardize criteria for clinical use | Study.unit_of_analysis=behaviorally unresponsive DoC patients studied via task-based fMRI/EEG (motor imagery, spatial navigation, language/music passive stimuli) plus healthy-control sensitivity audits; taxonomy spans CMD, covert speech comprehension, CCP | task_encoding=task_evoked_inner | task_family=semantic_or_intent_decoding | tested_population=target_users, healthy_volunteers | modalities=fmri, scalp_eeg, other | intrusiveness=external_noncontact | Acquisition.sensor_geometry=task-based fMRI BOLD, scalp EEG, TMS-EEG, PET; active command paradigms vs passive stimulus paradigms | representation_kind=localized BOLD changes + neurophysiologic tracking of high-level language structure as evidence of covert command-following | ProcessingStep.architecture={'stages': ['serial behavioral exam (insensitive to covert function)', 'task-based or passive neuroimaging/electrophysiology', 'classify CMD via covert command-following; passive tracking as covert speech comprehension', 'grade CCP and integrate into DoC nosology']} | EvaluationProtocol.experimental_design=active motor-imagery/spatial-navigation tasks vs passive language/music stimuli; sensitivity audited against healthy controls; graded vs all-or-none criteria debated | EvaluationRun.execution_artifacts=Owen 2006: BOLD loci during tennis/navigation imagery in VS patient; EEG paradigms flag covert command-following in up to 25% of healthy controls; Sokoliuk 2021: covert speech comprehension predicts recovery | extra.Output.output_kind=diagnostic classifications — CMD, covert speech comprehension, proposed CCP grades | Claim.claim_scope=detectable command-following on fMRI/EEG evidences preserved language comprehension and volitional modulation despite absent behavioral signs — a decodable covert channel | Claim.claim_scope=command-following tasks have imperfect sensitivity (25% false-negative in controls) and passive paradigms confound reflexive tracking with comprehension — CCP needs multimodal graded criteria | extra.Limitation.limitation=sensitivity/specificity of single-task paradigms inadequate; passive tracking ambiguous for subjective comprehension; no unified definition exists | extra.Limitation.status=acknowledged | 25 | 2006"
+  },
+  {
+   "pid": "pmc-11348099-entrainment-echo",
+   "key": "t:entrainmentechoesinthecerebellum",
+   "title": "Entrainment echoes in the cerebellum",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11348099-entrainment-echo | title=Entrainment echoes in the cerebellum | authors=B. Zoefel, O. Abbasi, J. Gross, S. A. Kotz | venue=Proceedings of the National Academy of Sciences | review_state=source_checked | Study.study_design=observational | Study.research_objective=Reveal a cortico-cerebellar coordination mechanism in speech processing — test whether cerebellar activity entrains to rhythmic speech, whether the entrainment persists as an “echo” after stimulus offset, and whether the echo is speech-specific and coupled to cortex | Study.unit_of_analysis=MEG responses (reanalysis of van Bree et al.) while participants heard rhythmic sequences of noise-vocoded monosyllabic words — intelligible 16-channel vs unintelligible 1-channel — presented 2–3 s at 2 or 3 Hz (constant within each of 10 pseudorandom blocks; 640 trials), detecting rhythmic irregularities; analysis compares during-sequence vs post-offset windows around the first omitted word | tested_population=healthy_volunteers | Cohort.demographics=Secondary reanalysis of an existing healthy-volunteer MEG dataset (van Bree et al.) — participants completed 640 trials of rhythmic-irregularity detection | intended_use_cases=research_of_inner_speech, other | production_labels=ordinary_voiced_speech, other | modalities=meg, microphone | Acquisition.sensor_geometry=Elekta Neuromag VectorView (shielded room): 102 sensor triplets (1 magnetometer + 2 planar gradiometers each), 1 kHz sampling; tSSS/MaxFilter denoising + motion compensation; 5 HPI coils + bipolar EOG; coregistered to individual T1 (3T Siemens Prisma); LCMV beamformer + single-shell head model, AAL parcellation to 6 ROIs (3 bilateral) | representation_kind=Intertrial coherence (ITC) of source-projected MEG phase at stimulus rate; rate-specific response (RSR) = ITC at the presented rate minus ITC at the same frequency under the other rate — isolating rate-locked rather than generic oscillatory activity | ProcessingStep.architecture=FieldTrip/MATLAB pipeline: MaxFilter+tSSS → gradiometer+magnetometer combination → LCMV beamforming (single-shell lead field) → AAL parcellation to six ROIs → ITC phase-consistency → RSR metric during vs post-sequence → cluster-based permutation tests (5,000) with FDR correction | EvaluationProtocol.experimental_design=Within-subject 2×2 comparison of intelligible vs unintelligible vocoded speech at 2 vs 3 Hz; RSR computed for during-sequence and post-offset (entrainment-echo) windows anchored to the first omitted word; cerebellar source cluster vs other regions; cortico-cerebellar connectivity estimated during echo window at the preceding rate; cluster permutation (5,000) + FDR | EvaluationRun.execution_artifacts=Cerebellar activity aligned to rhythmic sequences irrespective of intelligibility; sustained post-offset rhythmic responses (entrainment echo) occurred ONLY after intelligible speech — localized to a Crus II/I cluster and strongest region-wide, driven mainly by 2-Hz stimulation; during the echo (not during speech), cerebellar activity coupled to left IFG specifically at the preceding stimulus rate | extra.Output.output_kind=Evidence that cerebellar entrainment echoes encode temporal-prediction updating specific to intelligible speech and relay those predictions to left-IFG cortex — a mechanism for speech-specific cortico-cerebellar coordination | Claim.claim_scope=The cerebellum entrains to rhythmic speech regardless of intelligibility, but only intelligible speech leaves a sustained post-offset “entrainment echo” in Crus II/I — a cerebellar signature of temporal-prediction updating rather than passive tracking | Claim.claim_scope=During the echo — when rhythm-induced temporal expectation is violated — cerebellar activity couples with left inferior frontal gyrus at the preceding stimulus rate, consistent with cerebellum-driven predictions being relayed to cortical regions | extra.Limitation.status=acknowledged | extra.Limitation.limitation=Echo signals were essentially restricted to 2-Hz blocks; a post-offset rhythm could alternatively reflect anticipation of the next stimulus rather than prediction-error updating; reanalysis inherits the original dataset’s design and cohort bounds | 640 | 2 | 5000 | 6"
+  },
+  {
+   "pid": "pmc-11581396-whisper-eeg-context",
+   "key": "t:deeplearningmodelsrevealhowcontextandlistenerattentionshapeelectrophysiologicalc",
+   "title": "Deep-learning models reveal how context and listener attention shape electrophysiological correlates of speech-to-language transformation",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11581396-whisper-eeg-context | title=Deep-learning models reveal how context and listener attention shape electrophysiological correlates of speech-to-language transformation | authors=N. Anderson, M. Davis, E. C. Lalor, D. Marinazzo | venue=PLOS Computational Biology | review_state=source_checked | Study.study_design=observational | Study.research_objective=Use the end-to-end deep-learning ASR model Whisper as a self-contained encoding model of EEG during speech comprehension — testing whether its learned intermediary representations beat context-invariant acoustic/phonemic categorical models and how context length and listener attention shape the speech-to-language transformation | Study.unit_of_analysis=Reanalysis of two public EEG corpora: 19 subjects hearing ~1 h of “The Old Man and the Sea” audiobook, and a two-speaker cocktail-party set where participants attended one ear while two audiobooks ran concurrently | task_encoding=natural_utterance | tested_population=healthy_volunteers | Cohort.demographics=19 subjects in the public single-speaker audiobook dataset (~1 h The Old Man and the Sea) plus a separate public two-speaker selective-attention cohort; reanalysis of released recordings | intended_use_cases=research_of_inner_speech, other | production_labels=ordinary_voiced_speech | modalities=scalp_eeg, microphone | Acquisition.sensor_geometry=BioSemi ActiveTwo: 128 scalp electrodes + 2 mastoid references at 512 Hz, re-referenced to mastoid average; EEG and model signals resampled to 32 Hz for regression | representation_kind=Whisper encoder activations per transformer layer (input: 80-channel log-Mel spectrogram; each time-frame re-represented by self-attention as a weighted average of itself and preceding frames within a ≤30 s window); controls = acoustic envelope+derivatives (gammachirp Env&Dv), phoneme categories, GPT-2 lexical surprisal | ProcessingStep.architecture=Regularized multiple regression (ridge) in nested cross-validation maps each model/layer to each EEG channel over a 750 ms TRF lag window; Pearson r per electrode; variance partitioning and pseudo-correlation for Union=[Whisper,Surprisal]; temporal-structure and full-timeline shuffle ablations isolate Whisper’s contribution | EvaluationProtocol.experimental_design=(1) Single-speaker audiobook encoding accuracy vs context length (≤30 s); (2) attended vs unattended speech in the cocktail-party set across encoder layer depths (0–7); signed-ranks tests (one-tail, 19 subjects) with FDR correction across layers and 128 channels; Spearman correlation of accuracy vs depth | EvaluationRun.execution_artifacts=Whisper predicts EEG beyond acoustic and lexical controls; accuracy peaks at 5–10 s of context (~20% extra variance vs context-invariant models, not the 30 s max); accuracy-vs-depth Spearman correlations significantly >0 for attended speech only — deep linguistic layers dominate in cocktail-party attended speech, while unattended speech shows superficial acoustic-level processing; shuffle ablation removes Whisper’s unique contribution | extra.Output.output_kind=Evidence that end-to-end ASR encoders model the brain’s intermediary speech-to-language stage — capturing prelexical+lexical and predictive representations — and that selective attention determines how deeply linguistic layers dominate the EEG | Claim.claim_scope=Whisper’s self-contained encoder provides an EEG model of an intermediary representational stage reflecting prelexical and lexical representation plus prediction; 5–10 s context improves modeling beyond what context-invariant categorical models can encode | Claim.claim_scope=Deep Whisper layers encoding linguistic structure model selectively attended cocktail-party speech better than early acoustic layers; no depth advantage exists for unattended speech — attention gates the depth of linguistic processing in the brain | extra.Limitation.status=acknowledged | extra.Limitation.limitation=Shuffled-timeline ablations retained some predictive value; encoder-layer outputs only (no within-layer states); reanalysis inherits the cohorts and designs of the source datasets; correlation r rather than R² quantifies prediction | 19 | 128 | 30 | 750"
+  },
+  {
+   "pid": "pmc-13431270-innersis",
+   "key": "t:exploringthemechanismsunderlyingthephenomenonofinnerspeakinginducedsuppression",
+   "title": "Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppression",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13431270-innersis | title=Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppression | authors=Thomas J. Whitford, Marianthe Godwin, Damien J. Mannion, Lawrence Kin-hei Chung, Kevin M. Spencer, Yoji Hirano, Oren Griffiths, Wadim Vodovozov, Anthony W. F. Harris, Mike E. Le Pelley, Bradley N. Jack | review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=test whether inner speaking-induced suppression (inner SIS) can be reproduced by an expectancy-only priming manipulation without inner speech — i.e. decide between a corollary-discharge account and a subjective-expectation/priming account | Study.unit_of_analysis=N=70 (45F/25M), expectancy-only paradigm: on-screen syllable (/ba/,/bi/,/fo/) then audible syllable (/ba/ or /bi/); inner syllable never predictive of the sound; EEG N1, P2, prestimulus activity, gamma-band (30-100Hz) between-condition comparisons; Bayesian benchmark vs prior inner-speech effect sizes | task_encoding=task_evoked_inner | task_family=inner_experience_analysis | target_population=general_population | tested_population=healthy_volunteers | intended_use_cases=research_of_inner_speech | production_labels=instructed_imagery, ordinary_voiced_speech | intrusiveness=skin_contact | Acquisition.sensor_geometry=EEG over central/auditory cortex electrodes; ERPs (N1, P2), prestimulus activity, and time-frequency gamma (30-100Hz) to audible syllables | representation_kind=per-condition evoked N1/P2 amplitudes, prestimulus activity, gamma power; Primed vs Misprimed vs Control contrast structure inherited from inner-SIS paradigm | ProcessingStep.architecture={'stages': ['on-screen syllable cue (never predictive of sound)', 'audible syllable presented', 'condition-wise EEG measures extracted', 'frequentist ANOVA + Bayesian analysis vs inner-speech benchmarks']} | EvaluationProtocol.experimental_design=expectancy-only control experiment replicating the inner-SIS task minus inner speech; within-subject Primed/Misprimed/Control conditions; Bayesian comparison to prior inner-speech effect magnitudes | EvaluationRun.execution_artifacts=no significant between-condition differences in N1, P2, prestimulus activity, or gamma power; Bayesian analysis: results have low probability of matching the magnitudes of prior inner-speech results | extra.Output.output_kind=null frequentist + Bayesian evidence that cue-based expectation alone does not suppress auditory evoked responses | Claim.claim_scope=priming without inner speech is insufficient to reproduce inner SIS — expectation alone does not generate the suppression | Claim.claim_scope=inner SIS is likely underpinned by corollary discharge/efference-copy predictions of inner-speech motor commands, analogous to overt SIS | extra.Limitation.limitation=null-result control design; does not directly re-run the inner-speech task here (comparison is against prior published effect sizes); cognitive load of inner production unquantified | extra.Limitation.status=acknowledged | 70 | 100"
+  },
+  {
+   "pid": "pmcid-PMC13453738",
+   "key": "t:decodingchinesespeechacrossmultipleneuralconditionsviaeegdatasetconstructionandi",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmcid:PMC13453738 | title=Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization | authors=Haoming Wang, Gaoyuan Zhang, Xurong Xie, Ying Qin, Tian Zheng, Chao Zhou, Jin Huang, Feng Tian, Shikui Wei | venue=Frontiers in Psychology 17:1833448 (PMC13453738) | review_state=source_checked | Study.study_design=dataset_resource | Study.research_objective=build a multi-condition Mandarin EEG dataset simulating speech-impairment states (overt, overt-noisy masked auditory feedback, intend=attempted articulation without phonation, imagine=covert) and evaluate speech decoding with STFT-SVM, EEG-Conformer and multi-task variants plus SHAP/RF electrode reduction | Study.unit_of_analysis=trial-level classification accuracy (majority-vote over STFT windows / Conformer), per stimulus set and condition; chi-square vs theoretical chance; condition-classification accuracy; electrode ablation accuracy change | task_encoding=imagined_utterance | task_family=phoneme_or_character_classification | target_population=general_population, speech_impairment | intended_use_cases=speech_restoration, assistive_text_entry | ProductionCondition.activity_origin=overt_articulation | ProductionCondition.activity_origin=instructed_imagery | production_labels=ordinary_voiced_speech | production_labels=ordinary_voiced_speech, other | production_labels=attempted_speech | ProductionCondition.content_certainty=verbatim_reference | Cohort.demographics=single deep-design subject: 22-year-old right-handed male, native Mandarin, no neurological/psychiatric history, audiometric screening passed, written informed consent (Declaration of Helsinki) | tested_population=healthy_volunteers | dataset_description=Mandarin EEG dataset: 24 tonal-vowels (6 vowel phonemes x 4 tones) x 30 trials = 720 trials ~7.28h + 6 daily-life/clinical vocabularies (吃饭 喝水 睡觉 厕所 头疼 换药) x 80 trials = 480 trials ~4.7h, each under 4 conditions (Overt/Overt-noisy/Intend/Imagine; Table 3 valid hours 1.64/2.1/1.87/1.67 tonal-vowel, 1.15/1.15/1.17/1.23 vocabulary) | observed_quantities=neural_activity | intrusiveness=external_noncontact | Acquisition.temporal_resolution=128-channel EGI NetAmps 400 (10-20 ext, <50 kohm, electrolyte); 1000 Hz -> 250 Hz; 8s trials (2s display +1s fix +2s task +3s rest), 100-trial blocks; re-acquired on discomfort/errors | Representation.feature_dimensions=EEG tensor X 128x500 per 2s task window; preprocess: VREF removed, 50 Hz notch, 0.1-30 Hz bandpass, bad-channel interpolation, ICA ocular/myo/cardiac artifact removal, CAR re-reference; STFT features over delta(1-4)/theta(4-8)/alpha(8-12)/beta(12-30)+peak, standard scaler + PCA 95%; Conformer patch embedding (temporal+spatial conv) -> 3 transformer blocks x10 heads -> FC 40-256-64 | ProcessingStep.architecture=STFT-SVM: grid-searched windows 64-200 / overlaps 25-75%, RBF kernel C=10 gamma=0.01, trial-level majority vote; EEG-Conformer (Song et al. 2022); multi-task EEG-Conformer with adaptive parameter-sharing at Deep(2/3)/Mid(1/2)/Early(1/3) branching + Dynamic Loss Weighting; RF+SHAP electrode ranking | model_family=svm, transformer | EvaluationProtocol.test_material_selection=24 tonal-vowels + 6 vocabularies x 4 conditions; 5-fold Group CV at trial level (80/20, augmented windows stay within fold); chi-square + p + Cramers V vs theoretical chance (16.67% 6-class, 4.17% 24-class) | EvaluationProtocol.statistical_plan=Acc/Prec/Recall/F1 + decomposed Acc-T (tone) and Acc-V (vowel); chi-square binary correct/incorrect vs chance df=1; multi-task avg; condition 4-class accuracy | vocabulary_regime=closed_lexicon | validation_state=demonstrated_test | system_boundary=offline single-subject within-subject decoding; simulated impairment conditions (not real patients); discrete 2s trial windows; dataset-construction contribution | SystemConfiguration.system_lifecycle=implemented_evaluated | device_form_factor=stationary_probe | extra.Output.output_kind=class label among 24 tonal-vowels or 6 vocabularies (trial-level majority vote / softmax head); condition classifier labels one of 4 conditions | claim=Mandarin speech is decodable from EEG across all four conditions and both models, with EEG-Conformer roughly doubling STFT-SVM: vocabulary 69.83/57.29/61.46/32.29 (overt/overt-noisy/intend/imagine) vs 38.96/31.67/25.62/18.75; tonal-vowel 26.39/21.53/11.11/9.03 vs chance 4.17; accuracy declines overt->imagine | evidence_relation=supported_within_scope | claim=the four simulated clinical conditions are neurally distinguishable (condition classification >97%; avg 98.60 tonal-vowel, 99.38 vocabulary), validating the multi-condition dataset design | claim=joint multi-task decoding degrades vs single-task due to negative transfer from scale/category imbalance (6-class vocab vs 24-class tonal-vowel) and differing cognitive granularity (semantic vs phonetic); optimal branching shifts from Deep-Layer(2/3) for overt to Early-Layer(1/3) for imagine | technical_limits=single deep-design subject -> within-subject only, no cross-subject generalization; negative transfer limits multi-task gains; discrete trials not continuous sentence-level speech; simulated impairment conditions rather than real patients; modest inner-speech accuracies (imagine vocab 32.29, tonal-vowel 9.03) | vocabulary decoding overt | vocabulary decoding intend | vocabulary decoding imagine | tonal-vowel decoding across conditions + trials | trial/hour counts per stimulus set | condition distinguishability | multi-task paradigm results + branching optimum shift | SHAP/RF electrode reduction ablation | comparative context vs Brigham&Kumar 61% binary, van den Berg 29.67%"
   }
  ],
  "usual_approach": {
@@ -4741,6 +4811,21 @@
    "loc": "Results B; Fig. 10",
    "quote": "All multi-channel WM and CM models performed significantly better than chance-level",
    "used_by": "word-classification-across-speech-modes-from-low-density-electrocorticography-signals"
+  },
+  {
+   "pid": "arxiv-2011.02195",
+   "role": "prior",
+   "loc": "Abstract; Sec. 1",
+   "quote": "to strengthen single phase unit discrimination",
+   "used_by": "semantic-aware-decoding-of-covert-inner-speech-a-multimodal-eeg-emg-audio-framework"
+  },
+  {
+   "pid": "pmc-12610093-stcca",
+   "role": "sota",
+   "loc": "Table 8",
+   "quote": "STCCA (Proposed) 30.36 29.83 29.37 30.17 29.33 29.30 27.67 30.37 27.50 27.83",
+   "note": "[concurrent]; held-out-subject comparison only",
+   "used_by": "semantic-aware-decoding-of-covert-inner-speech-a-multimodal-eeg-emg-audio-framework"
   }
  ],
  "known_item_recall": {
@@ -4969,6 +5054,7 @@
   "eeg-based-speech-decoding-based-on-multi-mode-joint-modeling",
   "feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech",
   "from-pronounced-to-imagined-improving-speech-decoding-with-multi-condition-eeg-data",
+  "semantic-aware-decoding-of-covert-inner-speech-a-multimodal-eeg-emg-audio-framework",
   "towards-voice-reconstruction-from-eeg-during-imagined-speech",
   "word-classification-across-speech-modes-from-low-density-electrocorticography-signals"
  ],
@@ -6680,5 +6766,363 @@
   ],
   "missed": [],
   "note": "seeds = works the target cites on decoding or detecting imagined speech with another speech mode that have a record in the collection; all seven are in the population (Kunz et al. through the screen of cited works)"
+ },
+ "inclusion_rule_semantic-aware-decoding-of-covert-inner-speech-a-multimodal-eeg-emg-audio-framework": "Decoders (classification or reconstruction) of imagined, covert or inner speech from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) in studies that also record an overt or mouthed condition. Design compared: how overt data enter the imagined decoder: none (imagined trials only, other conditions analysed separately), an overt-trained model applied to imagined trials, or overt data used in imagined training (shared features, joint training, paired-trial alignment, transfer, fine-tuning, domain adaptation). Boundary: reviews, perception studies, data descriptors without a decoder, speech-mode classification, speaker identification, attempted speech by paralysed users, and studies without an overt condition are excluded; versions once; prior = first public before 2025-10-10, [concurrent] 2025-10-10 to 2026-10-10.",
+ "at_target_time_semantic-aware-decoding-of-covert-inner-speech-a-multimodal-eeg-emg-audio-framework": {
+  "cutoff": "prior = first public before 2025-10-10 (target first public 2026-04-10, Research Square); [concurrent] 2025-10-10 to 2026-10-10",
+  "population_unique": 46,
+  "population_unique_ledger": 43,
+  "basis": "the 2025-02-17 population of this topic table (40 unique studies), extended with a screen of candidates dated 2025-02 to 2025-10, the date-unresolved records, and the works the target cites",
+  "design_counts": [
+   {
+    "design": "overt_model_applied_to_imagined",
+    "n": 8,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1038-s42003-021-02578-0",
+     "doi-10.3389-fneng.2014.00014",
+     "doi-10.1101-2022.08.04.502829",
+     "arxiv-2212.02047",
+     "doi-10.1101-2024.02.05.578911",
+     "doi-10.1038-s41562-024-01867-y",
+     "doi-10.1038-s42003-024-06518-6",
+     "doi-10.1101-2025.05.27.656311"
+    ],
+    "named_by_citation": [
+     {
+      "doi": "10.1109/SMC53654.2022.9945447",
+      "title": "Improving Silent Speech BCI Training Procedures Through Transfer from Overt to Silent Speech",
+      "venue": "IEEE SMC 2022, pp. 2650-2656",
+      "first_public": "2022-10",
+      "signal": "scalp EEG",
+      "via": "cited by earlier reviews; not cited by this target; no source text in the collection",
+      "timing": "prior"
+     }
+    ],
+    "n_with_named_by_citation": 9
+   },
+   {
+    "design": "overt_data_in_imagined_training",
+    "n": 8,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2011.02195",
+     "arxiv-2107-07064-dal",
+     "arxiv-2301-07173-neurotalk",
+     "arxiv-2312.05814",
+     "isca-bras24-articeeg",
+     "arxiv-2502-04132-covtr",
+     "doi-10.3389-fninf.2025.1583428",
+     "isca-li25j_interspeech"
+    ],
+    "named_by_citation": [
+     {
+      "arxiv": "1612.05369",
+      "title": "Neural networks based EEG-Speech Models",
+      "first_public": "2016-12",
+      "signal": "scalp EEG",
+      "via": "cited by pmc-9268757-eeg-cnn-imagined; no record in the collection",
+      "timing": "prior",
+      "design_note": "NES-B and NES-G add spoken-speech EEG to imagined phoneme classification"
+     },
+     {
+      "doi": "10.1109/OJSP.2025.3528368",
+      "title": "Harnessing the Multi-Phasal Nature of Speech-EEG for Enhancing Imagined Speech Recognition",
+      "venue": "IEEE Open Journal of Signal Processing 6:78-88",
+      "first_public": "2025-01",
+      "signal": "scalp EEG",
+      "via": "cited by earlier reviews; not cited by this target; no source text in the collection",
+      "timing": "prior",
+      "design_note": "common representation learned across speech phases, then a single-phase classifier"
+     }
+    ],
+    "n_with_named_by_citation": 10
+   },
+   {
+    "design": "imagined_trials_only",
+    "n": 26,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2112.09239",
+     "doi-10.1007-s10916-018-1137-9",
+     "doi-10.1007-s13534-020-00152-x",
+     "doi-10.1007-s41133-016-0001-z",
+     "doi-10.1038-srep25803",
+     "doi-10.1088-1741-2560-8-4-046028",
+     "doi-10.1101-2022.05.30.494046",
+     "doi-10.1109-tbme.2021.3132861",
+     "doi-10.3389-fnhum.2014.00125",
+     "doi-10.3389-fnins.2016.00175",
+     "isca-clayton20_interspeech",
+     "pmc-6974026-vowelcvc",
+     "rs-31374711-coverteegltj",
+     "doi-10.3389-frsip.2022.760643",
+     "biorxiv-2022.05.24.492109",
+     "pmc-3701859-ecognetwork",
+     "doi-10.1101-2021.01.26.428315",
+     "doi-10.1101-2024.08.21.608927",
+     "doi-10.1101-2024.05.09.591996",
+     "pmc-9268757-eeg-cnn-imagined",
+     "doi-10.3389-fnins.2020.00290",
+     "isca-dash20_interspeech",
+     "arxiv-2501.14790",
+     "pmc-12480242-mimedecog",
+     "pmc-12009324-vocalmind",
+     "doi-10.1038-s41467-021-27725-3"
+    ]
+   },
+   {
+    "design": "other_cross_decoding",
+    "n": 1,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1101-2022.09.30.510259-vocalmeg"
+    ]
+   }
+  ],
+  "screen_added": [
+   {
+    "pid": "doi-10.3389-fninf.2025.1583428",
+    "year_month": "2025-06",
+    "decision": "include",
+    "design": "overt_data_in_imagined_training",
+    "reason": "pronounced-speech EEG used to train imagined-speech classifiers"
+   },
+   {
+    "pid": "isca-li25j_interspeech",
+    "year_month": "2025-08",
+    "decision": "include",
+    "design": "overt_data_in_imagined_training",
+    "reason": "joint training on imagined, mouthed and spoken EEG with mode masking"
+   },
+   {
+    "pid": "doi-10.1101-2025.05.27.656311",
+    "year_month": "2025-05",
+    "decision": "include",
+    "design": "overt_model_applied_to_imagined",
+    "reason": "ECoG articulatory synthesizers trained on production and tested on imagery (SA2SI)"
+   },
+   {
+    "pid": "pmc-12480242-mimedecog",
+    "year_month": "2025-09",
+    "decision": "include",
+    "design": "imagined_trials_only",
+    "reason": "ECoG overt, mimed and imagined words decoded per condition; cited by the target"
+   },
+   {
+    "pid": "pmc-12009324-vocalmind",
+    "year_month": "2025-04",
+    "decision": "include",
+    "design": "imagined_trials_only",
+    "reason": "sEEG vocalized, mimed and imagined speech, decoders per mode"
+   },
+   {
+    "pid": "doi-10.1038-s41467-021-27725-3",
+    "year_month": "2022-01",
+    "decision": "include",
+    "design": "imagined_trials_only",
+    "reason": "intracranial overt and imagined speech decoded per condition; cited by the target; date resolved (Nature Communications, January 2022)"
+   },
+   {
+    "pid": "isca-duraisamy25-coverteeg",
+    "year_month": "2025-08",
+    "decision": "exclude",
+    "reason": "covert-speech EEG only; no overt condition"
+   },
+   {
+    "pid": "pmc-11810546-innergamma",
+    "year_month": "2025-02",
+    "decision": "exclude",
+    "reason": "oscillation analysis of inner speech, no content decoder"
+   },
+   {
+    "pid": "pmc-12043648-eeg-utterance-synth",
+    "year_month": "2025-04",
+    "decision": "exclude",
+    "reason": "imagined-speech EEG synthesis without an overt EEG condition"
+   },
+   {
+    "pid": "pmc-12174370-eegdataset",
+    "year_month": "2025-06",
+    "decision": "exclude",
+    "reason": "data descriptor of spoken phonemes and words, no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-12589180-egx",
+    "year_month": "2025-10",
+    "decision": "exclude",
+    "reason": "inner-speech decoding without an overt condition"
+   },
+   {
+    "pid": "pmc-12528453-paradigm",
+    "year_month": "2025-10",
+    "decision": "exclude",
+    "reason": "imagined-speech data descriptor comparing paradigms, no overt condition"
+   },
+   {
+    "pid": "ucl-smc25-1960-phonemes",
+    "year_month": "2025",
+    "decision": "exclude",
+    "reason": "imagined phonemes only; no overt condition"
+   },
+   {
+    "pid": "kyutech-neuro157-innerspeech",
+    "year_month": "2025-03",
+    "decision": "exclude",
+    "reason": "inner-speech trials only of a corpus that also has pronounced trials; overt trials not used (same rule as earlier inner-speech-only decoders on that corpus)"
+   },
+   {
+    "pid": "arxiv-2505.15355",
+    "year_month": "2025-05",
+    "decision": "exclude",
+    "reason": "MEG phone pairs across overt modes, no imagined condition"
+   },
+   {
+    "pid": "arxiv-2509.24700",
+    "year_month": "2025-09",
+    "decision": "exclude",
+    "reason": "sEEG overt speech decoding only"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-adab21",
+    "year_month": "2025",
+    "decision": "exclude",
+    "reason": "overt speech decoding only"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ae1ea2",
+    "year_month": "2025",
+    "decision": "exclude",
+    "reason": "overt speech decoding only"
+   },
+   {
+    "pid": "pmc-12038182-seeg-mandarin",
+    "year_month": "2025",
+    "decision": "exclude",
+    "reason": "overt speech decoding only"
+   },
+   {
+    "pid": "doi-10.1016-j.cell.2025.06.015",
+    "year_month": "2025-08",
+    "decision": "exclude",
+    "reason": "attempted speech by paralysed participants is not an overt condition under this rule"
+   },
+   {
+    "pid": "doi-10.1101-2025.08.12.668516",
+    "year_month": "2025-08",
+    "decision": "exclude",
+    "reason": "attempted speech by a paralysed participant"
+   },
+   {
+    "pid": "pmc-11842755-bcilearning",
+    "year_month": "2025-01",
+    "decision": "exclude",
+    "reason": "imagined-speech BCI training without an overt condition; cited by the target"
+   },
+   {
+    "pid": "isca-inoue25b_interspeech",
+    "year_month": "2025-08",
+    "decision": "exclude",
+    "reason": "silent articulation with EEG and EMG, no imagined condition"
+   },
+   {
+    "pid": "doi-10.1016-j.dib.2025.112258",
+    "year_month": "2025",
+    "decision": "exclude",
+    "reason": "data descriptor without a decoder"
+   },
+   {
+    "pid": "pmc-12610093-stcca",
+    "year_month": "2025-10-23",
+    "decision": "exclude",
+    "reason": "[concurrent]; inner-speech decoding without overt data; compared on the held-out-subject setting only"
+   },
+   {
+    "pid": "doi-10.21203-rs.3.rs-9365678-v1",
+    "year_month": "2026-04",
+    "decision": "exclude",
+    "reason": "the target"
+   }
+  ],
+  "same_group_priors": {
+   "n": 5,
+   "items": [
+    {
+     "doi": "10.1088/1741-2552/add08f",
+     "title": "Universal semantic feature extraction from EEG signals: a task-independent framework",
+     "first_public": "2025",
+     "decision": "exclude",
+     "reason": "semantic EEG features, no imagined-speech decoder with an overt condition"
+    },
+    {
+     "doi": "10.1109/EMBC58623.2025.11251641",
+     "title": "Decoding Visual Imagination and Perception from EEG via Topomap Sequences",
+     "first_public": "2025-07",
+     "decision": "exclude",
+     "reason": "visual imagery, not speech"
+    },
+    {
+     "doi": "10.3390/app16020661",
+     "title": "Semantic Latent Geometry Reveals Imagination-Perception Structure in EEG",
+     "first_public": "2026-01",
+     "decision": "exclude",
+     "reason": "[concurrent]; visual imagination and perception, not speech"
+    },
+    {
+     "doi": "10.1109/TNSRE.2020.3048106",
+     "title": "EEG-Inception",
+     "first_public": "2020-12",
+     "decision": "exclude",
+     "reason": "ERP speller decoder, not speech"
+    },
+    {
+     "doi": "10.1109/TNSRE.2022.3186442",
+     "title": "EEGSym",
+     "first_public": "2022-06",
+     "decision": "exclude",
+     "reason": "motor-imagery decoder, not speech"
+    }
+   ]
+  },
+  "subdesign_paired_alignment": {
+   "note": "cross-phase common-representation designs within overt data in imagined training",
+   "n": 2,
+   "pids": [
+    "arxiv-2011.02195"
+   ],
+   "named_by_citation": [
+    "10.1109/OJSP.2025.3528368"
+   ],
+   "tier": "confirmed"
+  }
+ },
+ "usual_approach_semantic-aware-decoding-of-covert-inner-speech-a-multimodal-eeg-emg-audio-framework": {
+  "design": "imagined trials only; overt condition analysed separately",
+  "n": 26,
+  "tier": "pattern match",
+  "population_unique": 46
+ },
+ "state_of_the_art_semantic-aware-decoding-of-covert-inner-speech-a-multimodal-eeg-emg-audio-framework": {
+  "pid": "arxiv-2107-07064-dal",
+  "year": 2021,
+  "metric": "four-word imagined-speech EEG, 8 subjects, within-subject: convolutional autoencoder with overt-speech EEG features 48.41% (+7.42 points); speaker-independently, articulated EEG as extra training data did not help imagined vowels (Bras et al. 2024); no other group reports on the target's recordings",
+  "value": 48.41,
+  "unit": "% accuracy",
+  "timing": "prior"
+ },
+ "known_item_recall_semantic-aware-decoding-of-covert-inner-speech-a-multimodal-eeg-emg-audio-framework": {
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "seeds": [
+   "doi-10.3389-fneng.2014.00014",
+   "doi-10.1038-s42003-021-02578-0",
+   "doi-10.1038-s41467-021-27725-3",
+   "pmc-12480242-mimedecog",
+   "arxiv-2301-07173-neurotalk",
+   "doi-10.3389-fnins.2020.00290"
+  ],
+  "missed": [],
+  "note": "seeds = works the target cites on overt and imagined speech decoding that have a record in the collection"
  }
 }
