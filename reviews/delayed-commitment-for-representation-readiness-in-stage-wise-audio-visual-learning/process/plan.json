@@ -1,0 +1,37 @@
+{
+ "slug": "delayed-commitment-for-representation-readiness-in-stage-wise-audio-visual-learning",
+ "target": "arxiv-2605-01673-dpcnet",
+ "first_public": "2026-05",
+ "slots": {
+  "changed": {
+   "M06": "per-input selection of one intermediate fusion stage with gated all-stage support correction"
+  },
+  "incidental": {
+   "M12": "copied baselines with unstated noise type; LRS3 lead within spread",
+   "M13": "bracket citations misaligned with the reference list"
+  },
+  "inherited": {
+   "M01": "LRS2/LRS3 voiced speech",
+   "M02": "CTC/attention backbone losses",
+   "M03": "backbone recipe (not stated)",
+   "M04": "voiced speech",
+   "M05": "microphone and face video",
+   "M07": "Transformer decoder",
+   "M08": "text",
+   "M09": "offline",
+   "M10": "offline",
+   "M11": "corpus transcripts"
+  }
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-fusion-stage-selection",
+   "inclusion_rule": "AVSR decoders (audio plus lip or face video, recognising text) classified by where and how audio and visual streams are fused inside the encoder: input-dependent selection of one intermediate fusion stage (per utterance, at inference) counts as the target design; fusion at several fixed encoder stages and aggregation of all-layer features are recorded separately; per-time-step or per-stream reliability weighting, pruning of audio-visual feature pairs and offline choice of one layer for feature extraction are not stage selection; surveys, datasets without a decoder, separation or enhancement without recognition, perception studies excluded; versions merged; target and its aliases excluded; dated against 2026-05 (arXiv:2605.01673 v1).",
+   "pattern": "audio[- ]?visual speech recognition|audiovisual speech recognition|\\bavsr\\b",
+   "design": "stage_select, multistage, allstage regexes over the dated AVSR population; whole-collection stage-selection scan",
+   "metric": "average WER over clean and -5 to 10 dB, LRS2 and LRS3"
+  }
+ ],
+ "window": "prior before 2025-11; [concurrent] 2025-11 to 2026-11; [later] after 2026-11"
+}

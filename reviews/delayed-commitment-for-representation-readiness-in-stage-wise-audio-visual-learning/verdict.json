@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best prior result for noisy audio-visual speech recognition (4.6% vs 4.8% WER on LRS2) via a new per-input fusion-stage correction; the LRS3 lead is 0.1 point over a copied baseline.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "Audio-visual speech recognition on LRS2 and LRS3, WER averaged over clean audio and added noise at 10, 5, 0 and -5 dB",
+  "paper": "4.6% LRS2, 3.9% LRS3 [@xu2026dpcnet]",
+  "prior_best": "4.8% LRS2, 4.0% LRS3 [@xue2025adavsr]",
+  "today": "4.6% LRS2, 3.9% LRS3 [@xu2026dpcnet]; no later result on this protocol; clean audio 1.5% LRS2 and 0.9% LRS3 with 3,448 h [@ma2023autoavsr]",
+  "basis": "Leads of 0.2 and 0.1 points over copied AD-AVSR rows, against a five-run spread of 0.12 to 0.13 points measured at one LRS2 condition."
+ },
+ "position": "On audio-visual speech recognition averaged over clean audio and added noise at 10 to −5 dB, DPC-Net's 4.6% (LRS2) and 3.9% (LRS3) WER [@xu2026dpcnet] were level with the best prior result, AD-AVSR's 4.8% and 4.0% [@xue2025adavsr], and no later result on this protocol has passed them; on clean audio its 2.3% and 2.0% remain well behind the 1.5% and 0.9% that Auto-AVSR reached with 3,448 hours of training data [@ma2023autoavsr]. The one component it changes is fusion: per input it picks one intermediate fusion stage and corrects it with support from all stages, which none of 229 earlier AVSR decoders does (Appendix), so the design is ahead. In its own pipeline the module carries most of the result (9.5% to 4.6% on LRS2, Table VIII); against the one re-trained competitor, AV-RelScore, it gains 22% relative on LRS2 but 7% on LRS3<!--calc-->. The claim of the lowest average WER on both corpora is weaker than it reads: the LRS3 lead over AD-AVSR is 0.1 points against a copied row, below the 0.12 to 0.13 point spread the authors measured at one LRS2 condition (Table VII). The training data, noise type and AVSR backbone are not stated, and the bracket citations do not match the reference list (Sec. V)."
+}
