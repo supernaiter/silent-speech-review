@@ -1,0 +1,4651 @@
+{
+ "topic": "neural-speech-decoding-without-auditory-feedback",
+ "slot": "M04",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?is)(ecog|seeg|scalp_eeg|\\bmeg\\b|intracortical|electrocortico|stereo)(?=.*(mimed|mouth|silent(ly)? (attempt|articulat|speech)|masked|masking|auditory feedback))(?=.*(overt|vocali[sz]ed|audible|aloud))",
+ "scope": "ledger",
+ "fulltext_pattern": "main text, reference list removed: neural-recording term (3+) and decoding term (3+) with mimed, mouthed, silently attempted or articulated, non-vocalized, masking noise, masked feedback, pink or white noise (2+) and overt, vocalized, aloud or audible speech (2+)",
+ "inclusion_rule": "Neural decoders (EEG, MEG, ECoG, sEEG, intracortical) of produced or attempted speech content or speech activity that report decoding, within the same participants, both for speech the speaker hears and for a condition in which the speaker does not hear their own voice while articulating (mimed, mouthed or silently attempted speech, or overt speech with auditory feedback masked or altered). Boundary: contrasts of overt with imagined or inner speech only, whispered speech (still audible), perception-only decoding, classification of the speech mode itself, reviews, datasets without a decoding check, non-neural sensors (EMG, video, ultrasound) and fMRI are excluded, because non-neural sensors record articulator output, not the cortical feedback loop; versions count once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 6538,
+  "slot_filled_unique": 5595,
+  "string_match_folders": 212,
+  "string_match_unique": 196,
+  "fulltext_only_folders": 0,
+  "main_text_matches": 187,
+  "candidates_decided": 372,
+  "masking_keyword_matches": 300,
+  "masking_in_neural_decoding": 76
+ },
+ "ledger_tally": {
+  "design_slot": "M04",
+  "design_slot_fill": 0.727,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "production_labels=ordinary_voiced_speech",
+    "n": 49,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.01247",
+     "arxiv-2602.22597-vmi",
+     "arxiv-2603.02847",
+     "arxiv-2607.27268",
+     "arxiv-2608.10836"
+    ]
+   },
+   {
+    "design": "production_labels=silent_articulation",
+    "n": 27,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2502.05762",
+     "arxiv-2602.01247",
+     "arxiv-2602.22597-vmi",
+     "arxiv-2603.02847",
+     "arxiv-2609.21436"
+    ]
+   },
+   {
+    "design": "production_labels=instructed_imagery",
+    "n": 10,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.01247",
+     "arxiv-2602.22597-vmi",
+     "arxiv-2607.27268",
+     "arxiv-2609.31992",
+     "isca-maghsoudi26_interspeech"
+    ]
+   },
+   {
+    "design": "production_labels=other",
+    "n": 9,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2502.05762",
+     "arxiv-2608.10836",
+     "arxiv-2609.21288",
+     "doi-10.1109-embc58623.2025.11253269",
+     "doi-10.48175-ijarsct-29758"
+    ]
+   },
+   {
+    "design": "production_labels=task_evoked_inner_speech",
+    "n": 6,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.3389-fnhum.2026.1838064",
+     "pmc-12686446-mdataset",
+     "pmc12009324_vocalmind",
+     "doi-10.3389-fnhum.2022.804832",
+     "pmc-8844234-thinkoutloud"
+    ]
+   },
+   {
+    "design": "production_labels=whisper",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.10836",
+     "arxiv-2506.16969",
+     "pmc-12362870-falsepos"
+    ]
+   },
+   {
+    "design": "production_labels=spontaneous_inner_speech",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.3389-fnhum.2022.804832",
+     "pmc-4538954-innerspeech",
+     "isca-meltzner08_semg"
+    ]
+   },
+   {
+    "design": "production_labels=attempted_speech",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-13375540-ltbci",
+     "pmc-12026362-invasive-bci-communication",
+     "isca-meltzner08_semg"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "accura|WER|error",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "WER on a single-word example; decimal edit-error score",
+   "value": 400.0,
+   "unit": "percent",
+   "raw": "4.0",
+   "pid": "arxiv-2606.07435",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (word error rate)",
+   "value": 115.1,
+   "unit": "percent",
+   "raw": "115.1",
+   "pid": "arxiv-2609.21288",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (spectrogram baseline)",
+   "value": 100,
+   "unit": "percent",
+   "raw": "100",
+   "pid": "arxiv-2502.05762",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "online accuracy (correct / 50 trials)",
+   "value": 100.0,
+   "unit": "percent",
+   "raw": "100.0",
+   "pid": "arxiv-2609.21436",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "vocalized copy-task accuracy/WPM",
+   "value": 99,
+   "unit": "percent",
+   "raw": ">99% at 30.6 WPM vocalized",
+   "pid": "pmc-13375540-ibciterm",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "wordAccuracy",
+   "value": 96.4,
+   "unit": "percent",
+   "raw": "96.40",
+   "pid": "isca-shao06_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "single-label test accuracy, 10-digit vocab",
+   "value": 96.1,
+   "unit": "percent",
+   "raw": "96.1%",
+   "pid": "oa-W2992647453",
+   "year": 2019,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LipNet 95.2% GRID accuracy as prior context",
+   "value": 95.2,
+   "unit": "percent",
+   "raw": "LipNet reference accuracy on GRID (context)",
+   "pid": "doi-10.1109-tcsvt.2023.3282224",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "listener word-ID mean accuracy",
+   "value": 94.23,
+   "unit": "percent",
+   "raw": "94.23%",
+   "pid": "doi-10.1101-2024.08.14.607690",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "global-scale accuracy maximum (all contacts)",
+   "value": 93.79,
+   "unit": "percent",
+   "raw": "between 60.13% and 93.79%",
+   "pid": "doi-10.1016-j.celrep.2025.116241",
+   "year": 2024,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "aaai-29882-lips-occlusion-avsr",
+   "key": "t:restoringspeakinglipsfromocclusionforaudiovisualspeechrecognition",
+   "title": "Restoring Speaking Lips from Occlusion for Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "acl-2025-mms-llama",
+   "key": "t:mmsllamaefficientllmbasedaudiovisualspeechrecognitionwithminimalmultimodalspeech",
+   "title": "MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "acl-emnlp24-vspll",
+   "key": "t:wherevisualspeechmeetslanguagevspllmframeworkforefficientandcontextawarevisualsp",
+   "title": "Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "apsipa-2025-p302-clinavsr",
+   "key": "t:robustaudiovisualspeechrecognitioninnoisyclinicalenvironments",
+   "title": "Robust Audio-Visual Speech Recognition in Noisy Clinical Environments",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-1411.4114",
+   "key": "t:definitionofvisualspeechelementandresearchonamethodofextractingfeaturevectorfork",
+   "title": "Definition of Visual Speech Element and Research on a Method of Extracting Feature Vector for Korean Lip-Reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "key": "t:endtoendaudiovisualspeechrecognition",
+   "title": "End-to-End Audiovisual Speech Recognition",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "key": "t:audiovisualrecognitionofoverlappedspeechforthelrs2dataset",
+   "title": "Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "key": "t:towardspracticallipreadingwithdistilledandefficientmodels",
+   "title": "Towards Practical Lipreading with Distilled and Efficient Models",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2009.02110",
+   "key": "",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "arxiv-2010.04556",
+   "key": "p:arxiv-2010.04556",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2102.06657",
+   "key": "t:endtoendaudiovisualspeechrecognitionwithconformers",
+   "title": "End-to-End Audio-Visual Speech Recognition with Conformers",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2112.09239",
+   "key": "t:eegtransformerselfattentionfromtransformerarchitecturefordecodingeegofimaginedsp",
+   "title": "EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "key": "t:learningaudiovisualspeechrepresentationbymaskedmultimodalclusterprediction",
+   "title": "Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2206.07684",
+   "key": "p:arxiv-2206.07684",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "key": "p:arxiv-2303.14307",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "key": "t:acrossmodalapproachtosilentspeechwithllmenhancedrecognition",
+   "title": "A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2405.08021",
+   "key": "t:diffetslearningadiffusionprobabilisticmodelforelectromyographytospeechconversion",
+   "title": "Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2405.11459",
+   "key": "t:duindiscreteunitsguidedmaskmodelingfordecodingspeechfromintracranialneuralsignal",
+   "title": "Du-IN: Discrete units-guided mask modeling for decoding speech from Intracranial Neural signals",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2408.12500",
+   "key": "t:whispermaskanoisesuppressivemasktypemicrophoneforwhisperspeech",
+   "title": "WhisperMask: A Noise Suppressive Mask-Type Microphone for Whisper Speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2409.05307-ral-lipreading",
+   "key": "t:ralredundancyawarelipreadingmodelbasedondifferentiallearningwithsymmetricviews",
+   "title": "RAL: Redundancy-Aware Lipreading Model Based on Differential Learning with Symmetric Views",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2411.18266",
+   "key": "t:wearableintelligentthroatenablesnaturalspeechinstrokepatientswithdysarthria",
+   "title": "Wearable intelligent throat enables natural speech in stroke patients with dysarthria",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2501-04359-augvae",
+   "key": "",
+   "title": "EEG-to-words/sentences decoding: AugVAE-EEG pipeline with EMG-adapted transformer",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2501.04359",
+   "key": "",
+   "title": "Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2501.14790",
+   "key": "",
+   "title": "Towards Dynamic Neural Communication and Speech Neuroprosthesis Based on Viseme Decoding",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2025-01, scalp EEG): overt, mimed and imagined viseme decoding"
+  },
+  {
+   "pid": "arxiv-2502.05762",
+   "key": "t:noninvasiveelectromyographicspeechneuroprosthesisageometricperspective",
+   "title": "Non-invasive electromyographic speech neuroprosthesis: a geometric perspective",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "arxiv-2506.04635-vicocktail",
+   "key": "t:vicocktailautomatedmultimodaldatacollectionforvietnameseaudiovisualspeechrecogni",
+   "title": "ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2506.12055",
+   "key": "t:towardsunifiedneuraldecodingwithbrainfunctionalnetworkmodeling",
+   "title": "Towards Unified Neural Decoding with Brain Functional Network Modeling",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2506.12817",
+   "key": "",
+   "title": "Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2506.13835",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2506.16969",
+   "key": "t:statespacemodelsinefficientwhisperedandmultidialectspeechrecognition",
+   "title": "State-Space Models in Efficient Whispered and Multi-dialect Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2508.18127",
+   "key": "t:anintroductiontosilentparalinguistics",
+   "title": "An Introduction to Silent Paralinguistics",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "arxiv-2509.04507",
+   "key": "t:fromsilentsignalstonaturallanguageadualstagetransformerllmapproach",
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2509.04507-dualstg",
+   "key": "t:fromsilentsignalstonaturallanguageadualstagetransformerllmapproach",
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2510.10069-synclipmae",
+   "key": "t:synclipmaecontrastivemaskedpretrainingforaudiovisualtalkingfacerepresentations",
+   "title": "SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2512.16518",
+   "key": "t:posterrecognizinghiddenintheearprivatekeyforreliablesilentspeechinterfaceusingmu",
+   "title": "Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2602-01247-mechint",
+   "key": "",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "analysis of trained models across speech modes"
+  },
+  {
+   "pid": "arxiv-2602-22597-vmi",
+   "key": "t:relatingtheneuralrepresentationsofvocalizedmimedandimaginedspeech",
+   "title": "Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "[later] (2026-02, intracranial): vocalized, mimed and imagined speech decoders compared"
+  },
+  {
+   "pid": "arxiv-2602.01247",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "analysis of trained models across speech modes, no new comparison of heard against unheard speech decoding"
+  },
+  {
+   "pid": "arxiv-2602.01247-mib2s",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "analysis of trained models across speech modes"
+  },
+  {
+   "pid": "arxiv-2602.22597",
+   "key": "t:relatingtheneuralrepresentationsofvocalizedmimedandimaginedspeech",
+   "title": "Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "[later] (2026-02, intracranial): vocalized, mimed and imagined speech decoders compared"
+  },
+  {
+   "pid": "arxiv-2602.22597-vmi",
+   "key": "t:investigatingneuralrepresentationsofvocalizedmimedandimaginedspeech",
+   "title": "Investigating Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "[later] (2026-02, intracranial): vocalized, mimed and imagined speech decoders compared"
+  },
+  {
+   "pid": "arxiv-2603-12279-icbci",
+   "key": "",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "arxiv-2603.02847",
+   "key": "t:silentwearanultralowpowerwearablesystemforemgbasedsilentspeechrecognition",
+   "title": "SilentWear: an Ultra-Low Power Wearable System for EMG-based Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2603.12279",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review of Neural Mechanisms, Hardware, Algorithms, Evaluation, Clinical Pathways and Future Directions",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "arxiv-2605.08075-i2lmeg",
+   "key": "",
+   "title": "Imagined Speech Decoding via Imagined-to-Listened MEG Mapping",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2605.24313",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2606.07435",
+   "key": "t:thelipreadinggapdovsrmodelsperceivevisualspeechlikehumanlipreaders",
+   "title": "The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders?",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2607.12071",
+   "key": "t:beyondparalleltrackinginteractivemultifeaturefusiondrivessemanticreconstructionf",
+   "title": "Beyond Parallel Tracking: Interactive Multi-Feature Fusion Drives Semantic Reconstruction from Non-invasive Brain Recordings",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2607.25626-eegalign",
+   "key": "",
+   "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2607.27268",
+   "key": "t:doeegfoundationmodelstransfertospeechabenchmarkonovertandimaginedspeechdecoding",
+   "title": "Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2608.00803",
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldatasetforwearablesilentspeechinterfa",
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2608.10836",
+   "key": "t:whisperawarellmselfsuperviseduncertaintylearningforrobustwhisperedspeechrecognit",
+   "title": "Whisper-Aware LLM: Self-Supervised Uncertainty Learning for Robust Whispered Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2608.13610",
+   "key": "t:loopvsraloopengineeringframeworkforautomatedrepairofvisualspeechrecognitioninfer",
+   "title": "LoopVSR: A Loop Engineering Framework for Automated Repair of Visual Speech Recognition Inference Pipelines",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2608.18114",
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasivebrainrecordings",
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2608.27048",
+   "key": "",
+   "title": "Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2609-31992-mechinterp",
+   "key": "t:mechanisticinterpretabilityrevealssharedcausalsubspacesinbraintospeechdecoders",
+   "title": "Mechanistic Interpretability Reveals Shared Causal Subspaces in Brain-to-Speech Decoders",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "analysis of trained models across speech modes"
+  },
+  {
+   "pid": "arxiv-2609-36736-bcreview",
+   "key": "",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2609-36736-speechbcirev",
+   "key": "",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2609.10296",
+   "key": "t:thesemanticbottleneckleveragingsemanticrepresentationsfornoninvasivespeechdecodi",
+   "title": "The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2609.10366-avsrbench",
+   "key": "t:avsrbenchamulticonditionavsrbenchmark",
+   "title": "AVSRBench: A Multi-Condition AVSR Benchmark",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2609.21288",
+   "key": "t:multisubjectpretrainingenablesshortcalibrationpersonalizationforclosedcorpussurf",
+   "title": "Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2609.21436",
+   "key": "t:aessianaroundearsilentspeechinterfaceforcrossdayonlinereusewithouttestdaycalibra",
+   "title": "AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "arxiv-2609.31992",
+   "key": "t:mechanisticinterpretabilityrevealssharedcausalsubspacesinbraintospeechdecoders",
+   "title": "Mechanistic Interpretability Reveals Shared Causal Subspaces in Brain-to-Speech Decoders",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "analysis of trained models across speech modes"
+  },
+  {
+   "pid": "asee-45521-tensorflow-vsr",
+   "key": "t:atensorflowpoweredvisualspeechrecognitionmodelforimprovingeducationalaccessibili",
+   "title": "A TensorFlow-Powered Visual Speech Recognition Model for Improving Educational Accessibility",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "biorxiv-747136-chinesewords",
+   "key": "",
+   "title": "Shared and distinct temporal representations of Chinese words across imagined, silent, and overt speech",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "cell-40816265-innersp",
+   "key": "",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "attempted against inner speech"
+  },
+  {
+   "pid": "cmes-2025-063186",
+   "key": "t:deeplearningbasedlipreadingforvocalimpairedpatientrehabilitation",
+   "title": "Deep Learning-Based Lip-Reading for Vocal Impaired Patient Rehabilitation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "cvf23-cheng_mixspeech",
+   "key": "t:mixspeechcrossmodalityselflearningwithaudiovisualstreammixupforvisualspeechtrans",
+   "title": "MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "cvf23-djilali_lip2vec",
+   "key": "t:lip2vecefficientandrobustvisualspeechrecognitionvialatenttolatentvisualtoaudiore",
+   "title": "Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1002-advs.202304853",
+   "key": "",
+   "title": "Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2023-10, ECoG): overt against mimed commands, separate decoders"
+  },
+  {
+   "pid": "doi-10.1007-978-3-319-54184-6_6",
+   "key": "p:doi-10.1007-978-3-319-54184-6_6",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "key": "",
+   "title": "Decoding silent speech: a machine learning perspective on data, methods, and frameworks",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.1007-s13311-018-00692-2",
+   "key": "",
+   "title": "The Potential for a Speech Brain-Computer Interface Using Chronic Electrocorticography",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1007-s13311-022-01190-2",
+   "key": "",
+   "title": "Brain-Computer Interface: Applications to Speech Decoding and Synthesis to Augment Communication",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.1007-s41133-016-0001-z",
+   "key": "",
+   "title": "A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1016-j.cell.2025.06.015",
+   "key": "",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "attempted against inner speech"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2025.116241",
+   "key": "t:movingbeyondthemotorcortexabrainwideevaluationoftargetlocationsforintracranialsp",
+   "title": "Moving beyond the motor cortex: A brain-wide evaluation of target locations for intracranial speech neuroprostheses",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2026.117162",
+   "key": "",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2025.2111403",
+   "key": "t:theeffectofperceivedauditoryfeedbackonspeechbraincomputerinterfacedecodingperfor",
+   "title": "The effect of perceived auditory feedback on speech Brain-Computer Interface decoding performance",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2016.02.002",
+   "key": "t:asilentspeechsystembasedonpermanentmagnetarticulographyanddirectsynthesis",
+   "title": "A silent speech system based on permanent magnet articulography and direct synthesis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.1016-j.isci.2018.09.016",
+   "key": "",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.1016-j.jphysparis.2017.07.002",
+   "key": "",
+   "title": "Key considerations in designing a speech brain-computer interface",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.1016-j.neubiorev.2022.104783",
+   "key": "",
+   "title": "Opportunities, pitfalls and trade-offs in designing protocols for measuring the neural correlates of speech",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2021.117724",
+   "key": "",
+   "title": "Neural representations of imagined speech revealed by frequency-tagged magnetoencephalography responses",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "key": "t:silentspeechinterfaces",
+   "title": "Silent speech interfaces",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2018.02.002",
+   "key": "t:updatingthesilentspeechchallengebenchmarkwithdeeplearning",
+   "title": "Updating the Silent Speech Challenge benchmark with deep learning",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1038-s41467-020-19010-6",
+   "key": "",
+   "title": "Language prediction mechanisms in human auditory cortex",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1038-s41467-021-27725-3",
+   "key": "",
+   "title": "Imagined speech can be decoded from low- and cross-frequency intracranial EEG features",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "overt against imagined speech only"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-33611-3",
+   "key": "",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "silently attempted speech only"
+  },
+  {
+   "pid": "doi-10.1038-s41467-026-71284-4",
+   "key": "",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "speech-mode and loudness encoding"
+  },
+  {
+   "pid": "doi-10.1038-s41562-024-01867-y",
+   "key": "",
+   "title": "Representation of internal speech by single neurons in human supramarginal gyrus",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "vocalized against internal speech only"
+  },
+  {
+   "pid": "doi-10.1038-s41562-025-02250-1",
+   "key": "",
+   "title": "Speech sequencing in the human precentral gyrus",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "key": "p:doi-10.1038-s41586-019-1119-1",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2019-04, ECoG): overt-trained synthesis tested on mimed sentences"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06443-4",
+   "key": "",
+   "title": "A high-performance neuroprosthesis for speech decoding and avatar control",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "silently attempted speech only"
+  },
+  {
+   "pid": "doi-10.1038-s41586-025-09127-3",
+   "key": "",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-08, intracortical): vocalized-trained synthesis applied to mimed speech"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-04741-2",
+   "key": "p:doi-10.1038-s41597-025-04741-2",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "[concurrent] (2025-04, sEEG): vocalized, mimed and imagined speech dataset with decoding"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06346-1",
+   "key": "",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "[concurrent] (2025-12, scalp EEG): overt, mouthed and imagined pinyin with decoding"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-18537-2",
+   "key": "t:mimedspeechasanintermediarystatebetweenovertandimaginedspeechproductioninanelect",
+   "title": "Mimed speech as an intermediary state between overt and imagined speech production in an electrocorticography study",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "classifies the production type, not speech content"
+  },
+  {
+   "pid": "doi-10.1038-s42003-019-0360-3",
+   "key": "t:humanmotorcortexreliesonsparseandactionspecificactivationduringlaughingsmilingan",
+   "title": "Human motor cortex relies on sparse and action-specific activation during laughing, smiling and speech production",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "key": "",
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "whispered and imagined against overt; whispered speech stays audible"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae1ea2",
+   "key": "",
+   "title": "Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae3a1b",
+   "key": "",
+   "title": "Word classification across speech modes from low-density electrocorticography signals",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "[concurrent] (2026-02, ECoG): word classification across speaking, mouthing and imagining"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae54d0",
+   "key": "",
+   "title": "Large-scale training data enhances silent speech decoding with around-ear EEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.ae8576",
+   "key": "",
+   "title": "Cross-subject decoding of human neural data for speech brain computer interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1088-2515-7647.ae869f",
+   "key": "",
+   "title": "Remote optical decoding of inner speech in Broca's area via AI-based speckle pattern analysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "doi-10.1101-2021.01.26.428315",
+   "key": "t:imaginedspeechcanbedecodedfromlowandcrossfrequencyfeaturesinperceptualspace",
+   "title": "Imagined speech can be decoded from low- and cross-frequency features in perceptual space",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "overt against imagined speech only"
+  },
+  {
+   "pid": "doi-10.1101-2022.08.04.502829",
+   "key": "t:thenestedhierarchyofovertmouthedandimaginedspeechactivityevidentinintracranialre",
+   "title": "The Nested Hierarchy of Overt, Mouthed, and Imagined Speech Activity Evident in Intracranial Recordings",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2022-08, sEEG): speech-activity detection in overt, mouthed and imagined speech"
+  },
+  {
+   "pid": "doi-10.1101-2023.09.16.558028",
+   "key": "",
+   "title": "A Neural Speech Decoding Framework Leveraging Deep Learning and Speech Synthesis",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "overt speech only"
+  },
+  {
+   "pid": "doi-10.1101-2024.05.09.591996",
+   "key": "",
+   "title": "Delineating neural contributions to electroencephalogram-based speech decoding",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.14.607690",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis",
+   "title": "An instantaneous voice synthesis neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-08, intracortical): vocalized-trained synthesis applied to mimed speech"
+  },
+  {
+   "pid": "doi-10.1101-2024.10.04.616375",
+   "key": "t:representationofverbalthoughtinmotorcortexandimplicationsforspeechneuroprosthese",
+   "title": "Representation of verbal thought in motor cortex and implications for speech neuroprostheses",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "contrast is attempted against inner speech; no within-participant audible against mimed comparison"
+  },
+  {
+   "pid": "doi-10.1101-2025.05.30.657105",
+   "key": "",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "[concurrent]; speech-mode and loudness encoding"
+  },
+  {
+   "pid": "doi-10.1101-2025.08.04.668236",
+   "key": "t:silentspeechrecognitionwithwearablemagnetometers",
+   "title": "Silent Speech Recognition with Wearable Magnetometers",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1101-2025.08.12.668516",
+   "key": "",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1101-2025.10.09.681482",
+   "key": "",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3026579",
+   "key": "",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.1109-embc58623.2025.11253269",
+   "key": "t:speechenvelopereconstructionfromstereoeeginaspeechproductiontask",
+   "title": "Speech Envelope Reconstruction From Stereo EEG in a Speech Production Task",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472852",
+   "key": "t:lipreadingwithlongshorttermmemory",
+   "title": "Lipreading with Long Short-Term Memory",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2018.8461596",
+   "key": "t:visualonlyrecognitionofnormalwhisperedandsilentspeech",
+   "title": "Visual-Only Recognition of Normal, Whispered and Silent Speech",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1109-icassp40776.2020.9054384",
+   "key": "t:towardsposeinvariantlipreading",
+   "title": "Towards Pose-Invariant Lip-Reading",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1109-iccv51070.2023.01409",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1109-slt.2018.8639643",
+   "key": "t:audiovisualspeechrecognitionwithahybridctcattentionarchitecture",
+   "title": "Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2716178",
+   "key": "t:generatingintelligibleaudiospeechfromvisualspeech",
+   "title": "Generating Intelligible Audio Speech from Visual Speech",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2752365",
+   "key": "t:biosignalbasedspokencommunicationasurvey",
+   "title": "Biosignal-based Spoken Communication: A Survey",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.1109-tcsvt.2023.3282224",
+   "key": "t:lipformerlearningtolipreadunseenspeakersbasedonvisuallandmarktransformers",
+   "title": "LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1109-tcyb.2013.2250954",
+   "key": "t:robustaudiovisualspeechrecognitionundernoisyaudiovideoconditions",
+   "title": "Robust Audio-Visual Speech Recognition Under Noisy Audio-Video Conditions",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1145-3338533.3366579",
+   "key": "t:acascadesequencetosequencemodelforchinesemandarinlipreading",
+   "title": "A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1145-3411764.3445565",
+   "key": "t:liptypeasilentspeechrecognizeraugmentedwithanindependentrepairmodel",
+   "title": "LipType: A Silent Speech Recognizer Augmented with an Independent Repair Model",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1145-3652920.3652925",
+   "key": "p:doi-10.1145-3652920.3652925",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1145-3706598.3714174",
+   "key": "t:m2silentenablingmultiusersilentspeechinteractionsviamultidirectionalspeakersinsh",
+   "title": "M2SILENT: Enabling Multi-user Silent Speech Interactions via Multi-directional Speakers in Shared Spaces",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.1162-imag_a_00428",
+   "key": "",
+   "title": "Differential weighting of information during aloud and silent reading: Evidence from representational similarity analysis of fMRI data",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "doi-10.1162-nol_a_00088",
+   "key": "",
+   "title": "Predictive Coding and Internal Error Correction in Speech Production",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "doi-10.1186-s12911-026-03552-8",
+   "key": "",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.1186-s12984-025-01689-7",
+   "key": "t:dontputwordsinmymouthspeechperceptioncanfalselyactivateabraincomputerinterface",
+   "title": "Don't put words in my mouth: speech perception can falsely activate a brain-computer interface",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-01, HD-ECoG, same group): overt and mimed production detected against rest in the same Do-Re-Mi task"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3003924",
+   "key": "",
+   "title": null,
+   "year": null,
+   "via": [
+    "masking keyword search"
+   ],
+   "decision": "exclude",
+   "reason": "speech rhythm analysis with white noise during speaking; no content decoder; [later]"
+  },
+  {
+   "pid": "doi-10.1523-ENEURO.0297-24.2025",
+   "key": "",
+   "title": "Gamma and Theta/Alpha-Band Oscillations in the Electroencephalogram Distinguish the Content of Inner Speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v37i5.25745",
+   "key": "",
+   "title": "Towards Voice Reconstruction from EEG during Imagined Speech",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.17576-jkukm-2024-36-1-14",
+   "key": "t:deeplearningbasedaudiovisualspeechrecognitionforbosniandigits",
+   "title": "Deep Learning-Based Audio-Visual Speech Recognition for Bosnian Digits",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.18653-v1-2022.acl-long.308",
+   "key": "t:leveragingunimodalselfsupervisedlearningformultimodalaudiovisualspeechrecognitio",
+   "title": "Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-177220-v1",
+   "key": "t:visualspeechrecognitionusingvgg16convolutionalneuralnetwork",
+   "title": "Visual Speech Recognition using VGG16 Convolutional Neural Network",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-7777281-v1",
+   "key": "",
+   "title": "Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9365678-v1",
+   "key": "",
+   "title": "Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Audio Framework",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+   "key": "",
+   "title": "The limits of imagined-speech decoding from EEG: A cross-dataset comparison and critical evaluation",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.25777-he41-jj63",
+   "key": "t:characterizationanddecodingofspeechrepresentationsfromtheelectrocorticogram",
+   "title": "Characterization and Decoding of Speech Representations From the Electrocorticogram",
+   "year": 2015,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "key": "",
+   "title": "Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "doi-10.28991-esj-2024-08-06-024",
+   "key": "t:slowfasttcnadeeplearningapproachforvisualspeechrecognition",
+   "title": "SlowFast-TCN: A Deep Learning Approach for Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2022.804832",
+   "key": "t:theroleofmotorinhibitionduringcovertspeechproduction",
+   "title": "The Role of Motor Inhibition During Covert Speech Production",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1124065",
+   "key": "",
+   "title": "Overt speech decoding from cortical activity: a comparison of different linear methods",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2024.1398065",
+   "key": "",
+   "title": "Decoding imagined speech with delay differential analysis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1838064",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfromnoninvasivebrainsigna",
+   "title": "The current status of foundation models in decoding inner speech from non-invasive brain signals: a mini review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2025.1565848",
+   "key": "",
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "overt against imagined speech only"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2026.1816455",
+   "key": "t:distributedcorticosubcorticalnetworksenablerobustspeechstatedetectionfromsparsei",
+   "title": "Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2026.1833448",
+   "key": "",
+   "title": null,
+   "year": null,
+   "via": [
+    "masking keyword search"
+   ],
+   "decision": "include",
+   "reason": "[later] (2026-07, scalp EEG): overt speech with and without white-noise masking (masked feedback)"
+  },
+  {
+   "pid": "doi-10.3390-s21041399",
+   "key": "",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.3390-s25196168",
+   "key": "",
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.3390-s26103212",
+   "key": "",
+   "title": "Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.48175-ijarsct-29758",
+   "key": "t:deeplipacomprehensivereviewondeeplearningbasedlipreadingforvisualspeechrecogniti",
+   "title": "DeepLip: A Comprehensive Review on Deep Learning Based Lip Reading for Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "doi-10.5220-0001549601550162",
+   "key": "t:towardsspeakeradaptivespeechrecognitionbasedonsurfaceelectromyography",
+   "title": "Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.5220-0002814100220031",
+   "key": "t:aspectralmappingmethodforemgbasedrecognitionofsilentspeech",
+   "title": "A Spectral Mapping Method for EMG-based Recognition of Silent Speech",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.5220-0004252400890096",
+   "key": "p:doi-10.5220-0004252400890096",
+   "title": null,
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.19.26346583",
+   "key": "t:restoringbraintotextcommunicationinapersonwithdysarthriafrompontinestrokeusingan",
+   "title": "Restoring brain-to-text communication in a person with dysarthria from pontine stroke using an intracortical brain-computer interface",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.27.708564",
+   "key": "",
+   "title": "Cross-subject decoding of human neural data for speech Brain Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.23.739430",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "esj-2024-08-06-024",
+   "key": "t:slowfasttcnadeeplearningapproachforvisualspeechrecognition",
+   "title": "SlowFast-TCN: A Deep Learning Approach for Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "iber24-pma2speech",
+   "key": "t:directspeechsynthesisfromnonaudiblespeechbiosignalsacomparativestudy",
+   "title": "Direct Speech Synthesis from Non-audible Speech Biosignals: A Comparative Study",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "ijai-2024-turkish",
+   "key": "t:lipreadingusingdeeplearninginturkishlanguage",
+   "title": "Lip reading using deep learning in Turkish language",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "ijcisim-2026-2986",
+   "key": "t:adeeplearningframeworkforvisualspeechrecognitionusing3dconvolutionalnetworksanda",
+   "title": "A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "ijfmr-62938-lip-reading-ai",
+   "key": "t:aiforsilentspeechrecognitionlipreadingai",
+   "title": "AI for Silent Speech Recognition ( Lip Reading AI )",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "intech2011_avsr",
+   "key": "t:automaticvisualspeechrecognition",
+   "title": "Automatic Visual Speech Recognition",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-abdelaziz13_interspeech",
+   "key": "t:usingtwinhmmbasedaudiovisualspeechenhancementasafrontendforrobustaudiovisualspee",
+   "title": "Using Twin-HMM-Based Audio-Visual Speech Enhancement as a Front-End for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-abdelaziz17b_interspeech",
+   "key": "t:ntcdtimitanewdatabaseandbaselinefornoiserobustaudiovisualspeechrecognition",
+   "title": "NTCD-TIMIT: A New Database and Baseline for Noise-Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-brungart03_eurospeech",
+   "key": "t:crossmodalinformationalmaskingduetomismatchedaudiocuesinaspeechreadingtask",
+   "title": "Cross-modal informational masking due to mismatched audio cues in a speechreading task",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-cai10",
+   "key": "p:isca-cai10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-chandramohan96_icslp",
+   "key": "t:amultipledeformabletemplateapproachforvisualspeechrecognition",
+   "title": "A multiple deformable template approach for visual speech recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-chao16_interspeech",
+   "key": "t:speakertargetedaudiovisualmodelsforspeechrecognitionincocktailpartyenvironments",
+   "title": "Speaker-Targeted Audio-Visual Models for Speech Recognition in Cocktail-Party Environments",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-daubias01_eurospeech",
+   "key": "t:evaluationofanautomaticallyobtainedshapeandappearancemodelforautomaticaudiovisua",
+   "title": "Evaluation of an Automatically Obtained Shape and Appearance Model For Automatic Audio Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-daubias03_eurospeech",
+   "key": "t:theliumavsdatabaseacorpustotestlipsegmentationandspeechreadingsystemsinnaturalco",
+   "title": "The LIUM-AVS database: a corpus to test lip segmentation and speechreading systems in natural conditions",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-deng09_interspeech",
+   "key": "p:isca-deng09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-fernandezlopez24_interspeech",
+   "key": "t:msrstrainingmultimodalspeechrecognitionmodelsfromscratchwithsparsemaskoptimizati",
+   "title": "MSRS: Training Multimodal Speech Recognition Models from Scratch with Sparse Mask Optimization",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-florescu10",
+   "key": "p:isca-florescu10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-gurbuz01_eurospeech",
+   "key": "t:lipreadingfromparametriclipcontoursforaudiovisualspeechrecognition",
+   "title": "Lip-Reading from Parametric Lip Contours for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-heckmann00_icslp",
+   "key": "t:labelingaudiovisualspeechcorporaandtraininganannhmmaudiovisualspeechrecognitions",
+   "title": "Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-heracleous10-nam",
+   "key": "t:nonaudiblemurmurrecognitionbasedonfusionofaudioandvisualstreams",
+   "title": "Non-Audible Murmur recognition based on fusion of audio and visual streams",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-herff11_interspeech",
+   "key": "",
+   "title": null,
+   "year": null,
+   "via": [
+    "masking keyword search"
+   ],
+   "decision": "exclude",
+   "reason": "surface EMG, not a neural recording; audible speech under loud headphone music (cross-signal precedent)"
+  },
+  {
+   "pid": "isca-hofe10",
+   "key": "p:isca-hofe10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-huang05d_interspeech",
+   "key": "p:isca-huang05d_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-huang05e_interspeech",
+   "key": "p:isca-huang05e_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-inan19",
+   "key": "t:evaluatingaudiovisualsourceseparationinthecontextofvideoconferencing",
+   "title": "Evaluating Audiovisual Source Separation in the Context of Video Conferencing",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-ivanko22_interspeech",
+   "key": "t:davisdriversaudiovisualspeechrecognition",
+   "title": "DAVIS: Driver’s Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-janke10",
+   "key": "p:isca-janke10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-janke10_interspeech",
+   "key": "t:impactoflackofacousticfeedbackinemgbasedsilentspeechrecognition",
+   "title": "Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "surface EMG, not a neural recording; audible, whispered and silent modes"
+  },
+  {
+   "pid": "isca-jou06_interspeech",
+   "key": "t:towardscontinuousspeechrecognitionusingsurfaceelectromyography",
+   "title": "Towards Continuous Speech Recognition Using Surface Electromyography",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-karpov10",
+   "key": "p:isca-karpov10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-kim17g_interspeech",
+   "key": "t:multiviewrepresentationlearningviadeepccaforsilentspeechrecognition",
+   "title": "Multiview Representation Learning via Deep CCA for Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-koumparoulis19_interspeech",
+   "key": "t:mobilipnetresourceefficientdeeplearningbasedlipreading",
+   "title": "MobiLipNet: Resource-Efficient Deep Learning Based Lipreading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-lalonde19_interspeech",
+   "key": "t:effectsofnaturalvariabilityincrossmodaltemporalcorrelationsonaudiovisualspeechre",
+   "title": "Effects of Natural Variability in Cross-Modal Temporal Correlations on Audiovisual Speech Recognition Benefit",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-li23k_interspeech",
+   "key": "t:anefficientandnoiserobustaudiovisualencoderforaudiovisualspeechrecognition",
+   "title": "An Efficient and Noise-Robust Audiovisual Encoder for Audiovisual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-li23l_interspeech",
+   "key": "t:hybridsilentspeechinterfacethroughfusionofelectroencephalographyandelectromyogra",
+   "title": "Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-lucey01_eurospeech",
+   "key": "t:aninvestigationofhmmclassifiercombinationstrategiesforimprovedaudiovisualspeechr",
+   "title": "An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-ma19b_interspeech",
+   "key": "p:isca-ma19b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-ma21c_interspeech",
+   "key": "t:liralearningvisualspeechrepresentationsfromaudiothroughselfsupervision",
+   "title": "LiRA: Learning Visual Speech Representations from Audio through Self-supervision",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-maghsoudi26_interspeech",
+   "key": "t:relatingtheneuralrepresentationsofvocalizedmimedandimaginedspeech",
+   "title": "Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "[later] (2026-02, intracranial): vocalized, mimed and imagined speech decoders compared"
+  },
+  {
+   "pid": "isca-marcheret04-interspeech",
+   "key": "p:isca-marcheret04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-martinez04-interspeech",
+   "key": "p:isca-martinez04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-matthews96_icslp",
+   "key": "t:audiovisualspeechrecognitionusingmultiscalenonlinearimagedecomposition",
+   "title": "Audiovisual speech recognition using multiscale nonlinear image decomposition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-meltzner08-subvocal",
+   "key": "t:speechrecognitionforvocalizedandsubvocalmodesofproductionusingsurfaceemgsignalsf",
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-meltzner08_interspeech",
+   "key": "p:isca-meltzner08_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-meltzner08_semg",
+   "key": "t:speechrecognitionforvocalizedandsubvocalmodesofproductionusingsurfaceemgsignalsf",
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-meltzner08_semgsubvoc",
+   "key": "t:speechrecognitionforvocalizedandsubvocalmodesofproductionusingsurfaceemgsignalsf",
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-meltzner13_interspeech",
+   "key": "t:themutesilentspeechrecognitionsystem",
+   "title": "The MUTE Silent Speech Recognition System",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-menezes25_interspeech",
+   "key": "t:multimodalsilentrecognitionofphonemesusingradarandoptopalatographicsilentspeechi",
+   "title": "Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-miao16_interspeech",
+   "key": "t:opendomainaudiovisualspeechrecognitionadeeplearningapproach",
+   "title": "Open-Domain Audio-Visual Speech Recognition: A Deep Learning Approach",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-noda14_interspeech",
+   "key": "t:lipreadingusingconvolutionalneuralnetwork",
+   "title": "Lipreading using Convolutional Neural Network",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-potamianos01_eurospeech",
+   "key": "t:largevocabularyaudiovisualspeechrecognitionbymachinesandhumans",
+   "title": "Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-potamianos97_avsp",
+   "key": "t:speakerindependentaudiovisualdatabaseforbimodalasr",
+   "title": "Speaker independent audio-visual database for bimodal ASR",
+   "year": 1997,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-pouthier23_interspeech",
+   "key": "t:anotherpointofviewonvisualspeechrecognition",
+   "title": "Another Point of View on Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-prajwal24_interspeech",
+   "key": "t:speechrecognitionmodelsarestronglipreaders",
+   "title": "Speech Recognition Models are Strong Lip-readers",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-rose21_interspeech",
+   "key": "t:endtoendaudiovisualspeechrecognitionforoverlappingspeech",
+   "title": "End-to-end audio-visual speech recognition for overlapping speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-scanlon04-interspeech",
+   "key": "p:isca-scanlon04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-serdyuk22_interspeech",
+   "key": "t:transformerbasedvideofrontendsforaudiovisualspeechrecognitionforsingleandmultipe",
+   "title": "Transformer-Based Video Front-Ends for Audio-Visual Speech Recognition for Single and Multi-Person Video",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-shao06_interspeech",
+   "key": "p:isca-shao06_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-shdaifat01_eurospeech",
+   "key": "t:visemerecognitionusingmultiplefeaturematching",
+   "title": "Viseme Recognition Using Multiple Feature Matching",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-sheth19_interspeech",
+   "key": "t:identifyinginputfeaturesfordevelopmentofrealtimetranslationofneuralsignalstotext",
+   "title": "Identifying input features for development of real-time translation of neural signals to text",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-shi22_interspeech",
+   "key": "t:robustselfsupervisedaudiovisualspeechrecognition",
+   "title": "Robust Self-Supervised Audio-Visual Speech Recognition",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-sridhar10",
+   "key": "p:isca-sridhar10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-tamura10c",
+   "key": "p:isca-tamura10c",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-walliczek06_interspeech",
+   "key": "t:subwordunitbasednonaudiblespeechrecognitionusingsurfaceelectromyography",
+   "title": "Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-watanabe90_icslp",
+   "key": "t:lipreadingofjapanesevowelsusingneuralnetworks",
+   "title": "Lip-reading of Japanese Vowels Using Neural Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-wiggers02_icslp",
+   "key": "t:mediumvocabularycontinuousaudiovisualspeechrecognition",
+   "title": "Medium vocabulary continuous audio-visual speech recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-wojdel01_eurospeech",
+   "key": "t:usingaerialandgeometricfeaturesinautomaticlipreading",
+   "title": "Using Aerial and Geometric Features in Automatic Lip-reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-wu21e_interspeech",
+   "key": "t:audiovisualmultitalkerspeechrecognitioninacocktailparty",
+   "title": "Audio-Visual Multi-Talker Speech Recognition in A Cocktail Party",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "isca-zhang26y-sonispeech",
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldatasetforwearablesilentspeechinterfa",
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "kyutech-neuro157-innerspeech",
+   "key": "t:innerspeechrecognitionusingeegsignalswithreservoircomputing",
+   "title": "Inner Speech Recognition Using EEG Signals with Reservoir Computing",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "lirias-90c2-ecogmode",
+   "key": "t:speechmodeclassificationfromelectrocorticographytransferbetweenelectrodesandpart",
+   "title": "Speech mode classification from electrocorticography: transfer between electrodes and participants",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "classifies the speech mode itself (speaking, imagining, mouthing), not speech content"
+  },
+  {
+   "pid": "mdpi-e14122310_multiavsr",
+   "key": "t:multiavsrrobustspeechrecognitionviasupervisedmultitaskaudiovisuallearning",
+   "title": "MultiAVSR: Robust Speech Recognition via Supervised Multi-Task Audio–Visual Learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "mdpi-s25082366_ptm",
+   "key": "t:anovelapproachforvisualspeechrecognitionusingthepartitiontimemaskingandswintrans",
+   "title": "A Novel Approach for Visual Speech Recognition Using the Partition-Time Masking and Swin Transformer 3D Convolutional Model",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "mjcs-38-4-lipcoordnet",
+   "key": "t:lipcoordnetadualstreamdeeplearningarchitectureforvisualspeechrecognitionusingfac",
+   "title": "LIPCOORDNET: A Dual-Stream Deep Learning Architecture for Visual Speech Recognition Using Facial Landmarks",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "nemar-251-vocalmind",
+   "key": "t:vocalmindastereotacticeegdatasetforvocalizedmimedandimaginedspeechintonallanguag",
+   "title": "VocalMind: A Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech in Tonal Language",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "reason": "[concurrent] (2025-04, sEEG): vocalized, mimed and imagined speech dataset with decoding"
+  },
+  {
+   "pid": "oa-W2778189107",
+   "key": "",
+   "title": "What Was I Thinking? Using Multi-Voxel Pattern Analysis to Identify Shared Neural Representations Between External and Internal Speech",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "oa-W2975100131",
+   "key": "",
+   "title": "Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "oa-W2992647453",
+   "key": "t:acontinuoussilentspeechrecognitionsystemforalteregoasilentspeechinterface",
+   "title": "A Continuous Silent Speech Recognition System for AlterEgo, a Silent Speech Interface",
+   "year": 2019,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "oa-W3088488915",
+   "key": "",
+   "title": "Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis)",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "oa-W7132988407",
+   "key": "",
+   "title": "Training a Covert Speech Brain-Computer Interface Through the Passive Perception of Speech",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "openaccess_avsp_berthommier01",
+   "key": "t:audiovisualrecognitionofspectrallyreducedspeech",
+   "title": "Audio-visual recognition of spectrally reduced speech",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "osf-ncdtp_v1",
+   "key": "t:realtimelipreadingandspeechsynthesisusingctccnnbilstmnetworkswithflaskdeployment",
+   "title": "Real-Time Lip Reading and Speech Synthesis Using CTC-CNN-BiLSTM Networks with Flask Deployment",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-10104030-spatiallfilter",
+   "key": "",
+   "title": "A supervised data-driven spatial filter denoising method for speech artifacts in invasive electrophysiology",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-10205072-predcode",
+   "key": "",
+   "title": "Predictive Coding and Internal Error Correction in Speech Production",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-10326283-lineardecode",
+   "key": "",
+   "title": "Overt speech decoding from cortical activity: a comparison of different linear methods",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-10326283-overtdec",
+   "key": "",
+   "title": "Overt speech decoding from cortical activity: a comparison of different",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-10468393-neuroprosthesis",
+   "key": "",
+   "title": "A high-performance speech neuroprosthesis",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2023-01, intracortical): vocalized against mouthed attempts"
+  },
+  {
+   "pid": "pmc-10724434-stablebci",
+   "key": "",
+   "title": "Stable Decoding from a Speech BCI Enables Control for an Individual with ALS",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2023-10, ECoG): overt against mimed commands, separate decoders"
+  },
+  {
+   "pid": "pmc-10826467-avatarnp",
+   "key": "",
+   "title": "A high-performance neuroprosthesis for speech decoding and avatar control",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "silently attempted speech only"
+  },
+  {
+   "pid": "pmc-10854295-falsepos",
+   "key": "",
+   "title": "Don't put words in my mouth: Speech perception can generate False Positive activations in speech motor cortex",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-01, HD-ECoG, same group): overt and mimed production detected against rest in the same Do-Re-Mi task"
+  },
+  {
+   "pid": "pmc-11140152-dda-imagined-speech",
+   "key": "",
+   "title": "Decoding imagined speech with delay differential analysis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-11140152-delaydiff",
+   "key": "",
+   "title": "Decoding imagined speech with delay differential analysis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-11199147-internalsmg",
+   "key": "",
+   "title": "Representation of internal speech by single neurons in human supramarginal gyrus",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "vocalized against internal speech only"
+  },
+  {
+   "pid": "pmc-11370360-instvoice",
+   "key": "",
+   "title": "An instantaneous voice synthesis neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-08, intracortical): vocalized-trained synthesis applied to mimed speech"
+  },
+  {
+   "pid": "pmc-11393141-7tfmri",
+   "key": "",
+   "title": "Decoding Single and Paired Phonemes Using 7T Functional MRI",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-11540306-speechnprev",
+   "key": "",
+   "title": "The speech neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-11666235-cortico-subcortical",
+   "key": "t:frequencyspecificcorticosubcorticalinteractionincontinuousspeakingandlistening",
+   "title": "Frequency-specific cortico-subcortical interaction in continuous speaking and listening",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-11810546-gammatheta",
+   "key": "",
+   "title": "Gamma and Theta/Alpha-Band Oscillations in the Electroencephalogram Distinguish the Content of Inner Speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-11810546-innergamma",
+   "key": "",
+   "title": "Gamma and Theta/Alpha-Band Oscillations in the Electroencephalogram Distinguish the Content of Inner Speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-11842755-bcilearn",
+   "key": "",
+   "title": "Learning to operate an imagined speech Brain-Computer Interface involves the spatial and frequency tuning of neural activity",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-12009324-vocalmind",
+   "key": "t:vocalmindastereotacticeegdatasetforvocalizedmimedandimaginedspeech",
+   "title": "VocalMind: A Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "[concurrent] (2025-04, sEEG): vocalized, mimed and imagined speech dataset with decoding"
+  },
+  {
+   "pid": "pmc-12026362-invasive-bci-communication",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain–Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-12026362-scoping",
+   "key": "",
+   "title": "Invasive Brain-Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-12043648-eeg-utterance-synth",
+   "key": "",
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "overt against imagined speech only"
+  },
+  {
+   "pid": "pmc-12043648-eegsynth",
+   "key": "",
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "overt against imagined speech only"
+  },
+  {
+   "pid": "pmc-12043648-ets",
+   "key": "",
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "overt against imagined speech only"
+  },
+  {
+   "pid": "pmc-12043648-synthutt",
+   "key": "",
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "overt against imagined speech only"
+  },
+  {
+   "pid": "pmc-12154859-vpcgmodes",
+   "key": "",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "[concurrent]; speech-mode and loudness encoding, outside the content-decoding rule"
+  },
+  {
+   "pid": "pmc-12290705-pcddenoise",
+   "key": "",
+   "title": "A supervised data-driven spatial filter denoising method for speech artifacts in intracranial electrophysiological recordings",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-12290705-spfilt",
+   "key": "",
+   "title": "A supervised data-driven spatial filter denoising method for speech artifacts in intracranial recordings",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-12319848-readweight",
+   "key": "",
+   "title": "Differential weighting of information during aloud and silent reading: Evidence from representational similarity analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-12319848-rsa-reading",
+   "key": "",
+   "title": "Differential weighting of information during aloud and silent reading: Evidence from representational similarity analysis of fMRI data",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-12354118-erpfeedback",
+   "key": "t:erpsignalsduringspeecharticulationdoesauditoryfeedbackmaskotherongoingcognitivem",
+   "title": "ERP Signals During Speech Articulation: Does Auditory Feedback Mask Other Ongoing Cognitive-motor Processes?",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "ERP analysis, no decoder"
+  },
+  {
+   "pid": "pmc-12360486-inner-motor",
+   "key": "",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "attempted against inner speech"
+  },
+  {
+   "pid": "pmc-12360486-innercell",
+   "key": "",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "attempted against inner speech"
+  },
+  {
+   "pid": "pmc-12360486-innermtrcx",
+   "key": "",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "attempted against inner speech"
+  },
+  {
+   "pid": "pmc-12362870-bcifa",
+   "key": "",
+   "title": "Don2019t put words in my mouth: speech perception can falsely activate a brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-01, HD-ECoG, same group): overt and mimed production detected against rest in the same Do-Re-Mi task"
+  },
+  {
+   "pid": "pmc-12362870-falsepos",
+   "key": "t:dontputwordsinmymouthspeechperceptioncanfalselyactivateabraincomputerinterface",
+   "title": "Don’t put words in my mouth: speech perception can falsely activate a brain-computer interface",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-01, HD-ECoG, same group): overt and mimed production detected against rest in the same Do-Re-Mi task"
+  },
+  {
+   "pid": "pmc-12362870-falsewords",
+   "key": "",
+   "title": "Dont put words in my mouth: speech perception can falsely activate",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-01, HD-ECoG, same group): overt and mimed production detected against rest in the same Do-Re-Mi task"
+  },
+  {
+   "pid": "pmc-12363778-anarthria-ibci",
+   "key": "",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-12369848-voice-synth-np",
+   "key": "",
+   "title": "An instantaneous voice-synthesis neuroprosthesis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-08, intracortical): vocalized-trained synthesis applied to mimed speech"
+  },
+  {
+   "pid": "pmc-12369848-voicesynth",
+   "key": "",
+   "title": "An instantaneous voice synthesis neuroprosthesis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-08, intracortical): vocalized-trained synthesis applied to mimed speech"
+  },
+  {
+   "pid": "pmc-12453656-eegspeech-review",
+   "key": "",
+   "title": "Systematic review: progress in EEG-based speech imagery brain-computer interface decoding and encoding research",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-12480242-mimed",
+   "key": "",
+   "title": "Mimed speech as an intermediary state between overt and imagined speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "classifies the production type (overt, mimed, imagined), not speech content"
+  },
+  {
+   "pid": "pmc-12480242-mimedecog",
+   "key": "t:mimedspeechasanintermediarystatebetweenovertandimaginedspeechproductioninanelect",
+   "title": "Mimed speech as an intermediary state between overt and imagined speech production in an electrocorticography study",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "classifies the production type, not speech content"
+  },
+  {
+   "pid": "pmc-12480242-mimedspeech",
+   "key": "t:mimedspeechasanintermediarystatebetweenovertandimaginedspeechproductioninanelect",
+   "title": "Mimed speech as an intermediary state between overt and imagined speech production in an electroencephalography study",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "classifies the production type, not speech content"
+  },
+  {
+   "pid": "pmc-12526642-emg-eeg-ssi",
+   "key": "t:sentencelevelsilentspeechrecognitionusingawearableemgeegsensorsystemwithaidriven",
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-12526642-emgeeg-snn",
+   "key": "t:sentencelevelsilentspeechrecognitionusingawearableemgeegsensorsystemwithaidriven",
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-12632566-speechtheta",
+   "key": "",
+   "title": "Sensorimotor Theta Oscillations Coordinate Speech Movements",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-12686446-mdataset",
+   "key": "t:anopendatasetofmultidimensionalsignalsbasedondifferentspeechpatternsinpragmaticm",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-12686446-mdspeech",
+   "key": "",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-12686446-opends2",
+   "key": "",
+   "title": "An open dataset of multidimensional signals based on different speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-12808263-3m-cpseed",
+   "key": "",
+   "title": "3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "[concurrent] (2025-12, scalp EEG): overt, mouthed and imagined pinyin with decoding"
+  },
+  {
+   "pid": "pmc-12808263-3mcpseed",
+   "key": "",
+   "title": "3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "[concurrent] (2025-12, scalp EEG): overt, mouthed and imagined pinyin with decoding"
+  },
+  {
+   "pid": "pmc-12808263-cpseed",
+   "key": "",
+   "title": "3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "[concurrent] (2025-12, scalp EEG): overt, mouthed and imagined pinyin with decoding"
+  },
+  {
+   "pid": "pmc-12965882-nmidecode",
+   "key": "t:aneuralspeechdecodingframeworkleveragingdeeplearningandspeechsynthesis",
+   "title": "A neural speech decoding framework leveraging deep learning and speech synthesis",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "overt speech only"
+  },
+  {
+   "pid": "pmc-12987850-anarthria-devices",
+   "key": "t:theevolutionofspeechcommunicationdevicesforanarthriaareview",
+   "title": "The evolution of speech communication devices for anarthria: a review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-13194996-seeg-ssd",
+   "key": "",
+   "title": "Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-13211074-imgrev",
+   "key": "",
+   "title": "Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-13211074-isbcirev",
+   "key": "",
+   "title": "Imagined Speech Brain-Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-13251988-deepems",
+   "key": "",
+   "title": "Neural decoding of speech using deep neural ensembles",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-13270037-pcgmodes",
+   "key": "",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "speech-mode and loudness encoding"
+  },
+  {
+   "pid": "pmc-13270037-vpcg",
+   "key": "",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "[later] version; speech-mode and loudness encoding"
+  },
+  {
+   "pid": "pmc-13270037-vpcg-loudness",
+   "key": "",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "speech-mode and loudness encoding"
+  },
+  {
+   "pid": "pmc-13270037-vpcgloud",
+   "key": "",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "speech-mode and loudness encoding"
+  },
+  {
+   "pid": "pmc-13335209-anarthria",
+   "key": "",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-13335209-celrep",
+   "key": "",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-13335209-ibcilong",
+   "key": "",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-13335209-intended-bci",
+   "key": "",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-13375540-ibciterm",
+   "key": "t:longtermindependentuseofanintracorticalbraincomputerinterfaceforspeechandcursorc",
+   "title": "Long-term independent use of an intracortical brain-computer interface for speech and cursor control",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-13375540-ltbci",
+   "key": "t:longtermindependentuseofanintracorticalbraincomputerinterfaceforspeechandcursorc",
+   "title": "Long-term independent use of an intracortical brain–computer interface for speech and cursor control",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-13382169-wificsi",
+   "key": "t:alargescalewifichannelstateinformationdatasetforcontactlesshumanspeechrecognitio",
+   "title": "A large-scale Wi-Fi channel state information dataset for contactless human speech recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-13383455-b2s",
+   "key": "",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-13446743-endog-rhythm",
+   "key": "",
+   "title": null,
+   "year": null,
+   "via": [
+    "masking keyword search"
+   ],
+   "decision": "exclude",
+   "reason": "speech rhythm analysis with white noise during speaking; no content decoder; [later]"
+  },
+  {
+   "pid": "pmc-13449677-ecogmi",
+   "key": "t:revealingspatiotemporalneuralactivationpatternsinelectrocorticographyrecordingso",
+   "title": "Revealing spatiotemporal neural activation patterns in electrocorticography recordings of human speech production by mutual information",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-13453738-chineeg",
+   "key": "",
+   "title": null,
+   "year": null,
+   "via": [
+    "masking keyword search"
+   ],
+   "decision": "include",
+   "reason": "[later] (2026-07, scalp EEG): overt speech with and without white-noise masking (masked feedback)"
+  },
+  {
+   "pid": "pmc-13453738-chinese-eeg",
+   "key": "",
+   "title": null,
+   "year": null,
+   "via": [
+    "masking keyword search"
+   ],
+   "decision": "include",
+   "reason": "[later] (2026-07, scalp EEG): overt speech with and without white-noise masking (masked feedback)"
+  },
+  {
+   "pid": "pmc-13453738-chineseds",
+   "key": "",
+   "title": null,
+   "year": null,
+   "via": [
+    "masking keyword search"
+   ],
+   "decision": "include",
+   "reason": "[later] (2026-07, scalp EEG): overt speech with and without white-noise masking (masked feedback)"
+  },
+  {
+   "pid": "pmc-13453738-cneeg",
+   "key": "",
+   "title": null,
+   "year": null,
+   "via": [
+    "masking keyword search"
+   ],
+   "decision": "include",
+   "reason": "[later] (2026-07, scalp EEG): overt speech with and without white-noise masking (masked feedback)"
+  },
+  {
+   "pid": "pmc-13483768-speechnp",
+   "key": "",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-13525832-mprcg",
+   "key": "",
+   "title": "Speech sequencing in the human precentral gyrus",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-13525832-prcg_sequencing",
+   "key": "",
+   "title": "Speech sequencing in the human precentral gyrus",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-13525832-prcseq",
+   "key": "",
+   "title": "Speech sequencing in the human precentral gyrus",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-13537912-semg_laryngectomy",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-13648430-wholebrain-ecog",
+   "key": "",
+   "title": "Toward A Whole-Brain Interface Enabled by High-Resolution Surface Electrophysiology",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-3158430-fwdmodels",
+   "key": "t:mentalimageryofspeechandmovementimplicatesthedynamicsofinternalforwardmodels",
+   "title": "Mental imagery of speech and movement implicates the dynamics of internal forward models",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-3398395-price20yr",
+   "key": "",
+   "title": "A review and synthesis of the first 20 years of PET and fMRI studies of heard speech, spoken language and reading",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-3398395-pricereview",
+   "key": "",
+   "title": "A review and synthesis of the first 20 years of PET and fMRI studies of heard speech, spoken language and reading",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-4538954-innerspeech",
+   "key": "t:innerspeechdevelopmentcognitivefunctionsphenomenologyandneurobiology",
+   "title": "Inner speech: development, cognitive functions, phenomenology, and neurobiology",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-5037201-herffrev",
+   "key": "t:automaticspeechrecognitionfromneuralsignalsafocusedreview",
+   "title": "Automatic Speech Recognition from Neural Signals: A Focused Review",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-5350153-vspitg",
+   "key": "t:activationandfunctionalconnectivityoftheleftinferiortemporalgyrusduringvisualspe",
+   "title": "Activation and Functional Connectivity of the Left Inferior Temporal Gyrus during Visual Speech Priming in Healthy Listeners and Listeners with Schizophrenia",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-5466511-boldclean",
+   "key": "",
+   "title": "Methods for cleaning the BOLD fMRI signal.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-6174918-directspeech",
+   "key": "",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-6174918-dsbci",
+   "key": "",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-6174918-dsbci-review",
+   "key": "",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-6597252-sentenceale",
+   "key": "",
+   "title": "Neural networks for sentence comprehension and production: An ALE-based meta-analysis of neuroimaging studies",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-7567874-langpred",
+   "key": "",
+   "title": "Language prediction mechanisms in human auditory cortex",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-7761847-gabor-vsr",
+   "key": "t:visualspeechrecognitionwithlightweightpsychologicallymotivatedgaborfeatures",
+   "title": "Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-7922488-biosigspeech",
+   "key": "",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-8116487-coverteeg-review",
+   "key": "t:decodingcovertspeechfromeegacomprehensivereview",
+   "title": "Decoding Covert Speech From EEG—A Comprehensive Review",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-8321361-altconv-lipread",
+   "key": "t:lipreadingbyalternatingbetweenspatiotemporalandspatialconvolutions",
+   "title": "Lip Reading by Alternating between Spatiotemporal and Spatial Convolutions",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-8323032-whitenoisereading",
+   "key": "",
+   "title": "Sensory white noise improves reading skills and memory recall in children with reading disability",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "pmc-8460739-realtimesynth",
+   "key": "",
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "whispered and imagined against overt; whispered speech stays audible"
+  },
+  {
+   "pid": "pmc-8748882-cfc",
+   "key": "",
+   "title": "Imagined speech can be decoded from low- and cross-frequency intracranial EEG features",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "overt against imagined speech only"
+  },
+  {
+   "pid": "pmc-8748882-imaginedecog",
+   "key": "",
+   "title": "Imagined speech can be decoded from low- and cross-frequency intracranial EEG features",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "overt against imagined speech only"
+  },
+  {
+   "pid": "pmc-8748882-lcf",
+   "key": "",
+   "title": "Imagined speech can be decoded from low- and cross-frequency intracranial EEG",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "overt against imagined speech only"
+  },
+  {
+   "pid": "pmc-8844234-thinkoutloud",
+   "key": "t:thinkingoutloudanopenaccesseegbasedbcidatasetforinnerspeechrecognition",
+   "title": "Thinking out loud, an open-access EEG-based BCI dataset for inner speech recognition",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-8913675-sfcw-radar",
+   "key": "t:silentspeechcommandwordrecognitionusingsteppedfrequencycontinuouswaveradar",
+   "title": "Silent speech command word recognition using stepped frequency continuous wave radar",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc-9130409-bcispeechrev",
+   "key": "",
+   "title": "Brain-Computer Interface: Applications to Speech Decoding and Synthesis to Augment Communication",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-9643551-bravospell",
+   "key": "",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "silently attempted speech only"
+  },
+  {
+   "pid": "pmc-9643551-bravospelling",
+   "key": "",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "silently attempted speech only"
+  },
+  {
+   "pid": "pmc-9648159-signlang",
+   "key": "",
+   "title": "New Perspectives on the Neurobiology of Sign Languages",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, survey, thesis overview or perspective, not a primary decoder comparison"
+  },
+  {
+   "pid": "pmc-9714519-speechsynth",
+   "key": "",
+   "title": "Speech synthesis from neural decoding of spoken sentences",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2019-04, ECoG): overt-trained synthesis tested on mimed sentences"
+  },
+  {
+   "pid": "pmc-pmc5703212",
+   "key": "t:crossmodalinformationalmaskingoflipreadingbybabble",
+   "title": "Cross-modal Informational Masking of Lipreading by Babble",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc12009324_vocalmind",
+   "key": "t:vocalmindastereotacticeegdatasetforvocalizedmimedandimaginedspeechintonallanguag",
+   "title": "VocalMind: A Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech in Tonal Language",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "[concurrent] (2025-04, sEEG): vocalized, mimed and imagined speech dataset with decoding"
+  },
+  {
+   "pid": "pmc13270037-vpcgloud",
+   "key": "",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "speech-mode and loudness encoding"
+  },
+  {
+   "pid": "pmc3810281",
+   "key": "t:experiencewithatalkercantransferacrossmodalitiestofacilitatelipreading",
+   "title": "Experience with a Talker Can Transfer Across Modalities to Facilitate Lipreading",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmc7308176",
+   "key": "t:visualenhancementofrelevantspeechinacocktailparty",
+   "title": "Visual Enhancement of Relevant Speech in a Cocktail Party",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "pmcid-PMC13453738",
+   "key": "",
+   "title": null,
+   "year": null,
+   "via": [
+    "masking keyword search"
+   ],
+   "decision": "include",
+   "reason": "[later] (2026-07, scalp EEG): overt speech with and without white-noise masking (masked feedback)"
+  },
+  {
+   "pid": "rs-7306546-seeg-innerspeech",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "rs-7306546-seegint",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "sottovoce",
+   "key": "t:sottovoceanultrasoundimagingbasedsilentspeechinteractionusingdeepneuralnetworks",
+   "title": "SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "sut-warren26_thesis",
+   "key": "",
+   "title": "Imagined Speech detection with EEG and Deep Learning Models",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "tel-5219015-ecogthesis",
+   "key": "",
+   "title": "Reconstruction of overt speech from Electrocorticographic (ECoG) data using deep neural networks",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "w-2246823171",
+   "key": "",
+   "title": "Silent Communication: whispered speech-to-clear speech conversion",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not a neural recording (lip video, audio, EMG, ultrasound, radar or other sensor)"
+  },
+  {
+   "pid": "zenodo-19695887-lipsynclite",
+   "key": "t:lipsyncliteanefficientlipmovementbasedvisualspeechrecognition",
+   "title": "LipSyncLite - An Efficient Lip-movement-based Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "zenodo-22978645-tagalogvsr",
+   "key": "t:developmentandevaluationofa2dconvolutionalneuralnetworkwithtemporalshiftmodulefo",
+   "title": "Development and Evaluation of a 2D Convolutional Neural Network with Temporal Shift Module for Tagalog Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  },
+  {
+   "pid": "zenodo-23184990-lingframe",
+   "key": "",
+   "title": "Machines Can Produce What We Speak in the Brain: A Linguistic Framework for Decoding Inner Speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no decoding of speech the speaker hears against articulated speech the speaker does not hear in the same participants"
+  }
+ ],
+ "usual_approach": {
+  "design": "audible speech against mimed or mouthed speech",
+  "n": 8,
+  "tier": "pattern match",
+  "population_unique": 8,
+  "pids": [
+   "doi-10.1038-s41586-019-1119-1",
+   "doi-10.1101-2022.08.04.502829",
+   "doi-10.1038-s41586-023-06377-x",
+   "doi-10.1002-advs.202304853",
+   "doi-10.1101-2024.08.14.607690",
+   "arxiv-2501.14790",
+   "pmc-10854295-falsepos"
+  ],
+  "basis": "prior population at the target time (first public before 2025-04), decided on reading"
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "role": "prior",
+   "loc": "Results, Synthesizing mimed speech",
+   "quote": "To rule out the possibility that the decoder is relying on the auditory feedback of participants"
+  },
+  {
+   "pid": "pmc-10468393-neuroprosthesis",
+   "role": "prior",
+   "loc": "Results; Table 1",
+   "quote": "T12 achieved a 9.1% word error rate for the 50-word vocabulary across all vocalizing days (11.2% for silent)"
+  },
+  {
+   "pid": "pmc-10724434-stablebci",
+   "role": "prior",
+   "loc": "Results; Fig. 5",
+   "quote": "Median accuracy across the eight silent speech control sessions was 85.18%"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.14.607690",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "Although the decoder was only trained on attempted vocalized speech, it generalized well to mimed speech"
+  },
+  {
+   "pid": "arxiv-2501.14790",
+   "role": "prior",
+   "loc": "Sec. III.A; Table I",
+   "quote": "VER of 34.07%, showcasing strong viseme decoding"
+  },
+  {
+   "pid": "isca-herff11_interspeech",
+   "role": "prior",
+   "loc": "Secs. 3, 4.5; Table 3",
+   "quote": "WER for the aud-lombard mode are better than for all silent EMG modes and are usually in the same region as the aud recordings"
+  },
+  {
+   "pid": "pmcid-PMC13453738",
+   "role": "sota",
+   "loc": "Methods; decoding results table",
+   "quote": "the participant performed overt speech while wearing headphones that delivered calibrated white noise"
+  },
+  {
+   "pid": "pmc-10854295-falsepos",
+   "role": "prior",
+   "loc": "Methods; Results",
+   "quote": "we conducted the analyses for overt as well as for mimed speech"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 6,
+  "found": 3,
+  "recall": 0.5,
+  "missed": [
+   "arxiv-2501.14790",
+   "pmc-10468393-neuroprosthesis",
+   "pmc-10724434-stablebci"
+  ],
+  "note": "record-text pattern"
+ },
+ "target_time_population": {
+  "cutoff": {
+   "target_first_public": "2025-10",
+   "prior_before": "2025-04",
+   "concurrent": "2025-04 to 2026-04"
+  },
+  "prior": [
+   {
+    "pids": [
+     "doi-10.1038-s41586-019-1119-1",
+     "pmc-9714519-speechsynth"
+    ],
+    "first_public": "2019-04",
+    "signal": "ECoG",
+    "design": "overt-trained synthesis tested on mimed sentences",
+    "silent_condition": "mimed or mouthed",
+    "feedback_masked": "no"
+   },
+   {
+    "pids": [
+     "doi-10.1101-2022.08.04.502829"
+    ],
+    "first_public": "2022-08",
+    "signal": "sEEG",
+    "design": "speech-activity detection in overt, mouthed and imagined speech",
+    "silent_condition": "mimed or mouthed",
+    "feedback_masked": "no"
+   },
+   {
+    "pids": [
+     "doi-10.1038-s41586-023-06377-x",
+     "pmc-10468393-neuroprosthesis"
+    ],
+    "first_public": "2023-01",
+    "signal": "intracortical",
+    "design": "vocalized against mouthed attempts",
+    "silent_condition": "mimed or mouthed",
+    "feedback_masked": "no"
+   },
+   {
+    "pids": [
+     "doi-10.1002-advs.202304853",
+     "pmc-10724434-stablebci"
+    ],
+    "first_public": "2023-10",
+    "signal": "ECoG",
+    "design": "overt against mimed commands, separate decoders",
+    "silent_condition": "mimed or mouthed",
+    "feedback_masked": "no"
+   },
+   {
+    "pids": [
+     "doi-10.1101-2024.08.14.607690",
+     "pmc-11370360-instvoice",
+     "pmc-12369848-voice-synth-np",
+     "pmc-12369848-voicesynth",
+     "doi-10.1038-s41586-025-09127-3"
+    ],
+    "first_public": "2024-08",
+    "signal": "intracortical",
+    "design": "vocalized-trained synthesis applied to mimed speech",
+    "silent_condition": "mimed or mouthed",
+    "feedback_masked": "no"
+   },
+   {
+    "pids": [
+     "arxiv-2501.14790"
+    ],
+    "first_public": "2025-01",
+    "signal": "scalp EEG",
+    "design": "overt, mimed and imagined viseme decoding",
+    "silent_condition": "mimed or mouthed",
+    "feedback_masked": "no"
+   },
+   {
+    "pids": [],
+    "source": "classified from its abstract and from the citing description in pmc-12480242-mimed",
+    "citation": "Meng et al. 2023, J. Neural Eng. 20, 046019, doi:10.1088/1741-2552/ace7f6",
+    "first_public": "2023-07",
+    "signal": "ECoG",
+    "design": "overt-trained synthesis tested on overt, mimed and imagined words",
+    "silent_condition": "mimed",
+    "feedback_masked": "no"
+   },
+   {
+    "pids": [
+     "pmc-10854295-falsepos",
+     "doi-10.1186-s12984-025-01689-7",
+     "pmc-12362870-bcifa",
+     "pmc-12362870-falsewords",
+     "pmc-12362870-falsepos"
+    ],
+    "first_public": "2024-01",
+    "signal": "HD-ECoG",
+    "design": "overt and mimed production detected against rest, same task as the target, same group",
+    "silent_condition": "mimed",
+    "feedback_masked": "no"
+   }
+  ],
+  "concurrent": [
+   {
+    "pids": [
+     "pmc-12009324-vocalmind",
+     "pmc12009324_vocalmind",
+     "nemar-251-vocalmind",
+     "doi-10.1038-s41597-025-04741-2"
+    ],
+    "first_public": "2025-04",
+    "signal": "sEEG",
+    "design": "vocalized, mimed and imagined speech dataset with decoding"
+   },
+   {
+    "pids": [
+     "pmc-12808263-3mcpseed",
+     "pmc-12808263-3m-cpseed",
+     "pmc-12808263-cpseed",
+     "doi-10.1038-s41597-025-06346-1"
+    ],
+    "first_public": "2025-12",
+    "signal": "scalp EEG",
+    "design": "overt, mouthed and imagined pinyin with decoding"
+   },
+   {
+    "pids": [
+     "doi-10.1088-1741-2552-ae3a1b"
+    ],
+    "first_public": "2026-02",
+    "signal": "ECoG",
+    "design": "word classification across speaking, mouthing and imagining"
+   }
+  ],
+  "later": [
+   {
+    "pids": [
+     "pmcid-PMC13453738",
+     "doi-10.3389-fpsyg.2026.1833448",
+     "pmc-13453738-chineeg",
+     "pmc-13453738-chinese-eeg",
+     "pmc-13453738-chineseds",
+     "pmc-13453738-cneeg"
+    ],
+    "first_public": "2026-07",
+    "signal": "scalp EEG",
+    "design": "overt speech with and without white-noise masking (masked feedback)"
+   },
+   {
+    "pids": [
+     "arxiv-2602.22597",
+     "arxiv-2602-22597-vmi",
+     "arxiv-2602.22597-vmi",
+     "isca-maghsoudi26_interspeech"
+    ],
+    "first_public": "2026-02",
+    "signal": "intracranial",
+    "design": "vocalized, mimed and imagined speech decoders compared"
+   }
+  ],
+  "cross_signal": [
+   {
+    "pids": [
+     "isca-herff11_interspeech"
+    ],
+    "first_public": "2011-08",
+    "signal": "surface EMG",
+    "design": "audible speech with and without loud music on headphones, recognizer WER for nine speakers"
+   }
+  ],
+  "note": "8 prior unique studies, all removing the voice by miming or mouthing (8 of 8), two of them speech-activity detectors; none masks or alters auditory feedback while keeping phonation (0 of 8). Masking search over the main text of every paper: 300 keyword matches, 76 of them in papers with neural recording and decoding terms; among these, the only production decoders that mask feedback are the target and Wang et al. 2026 ([later])."
+ },
+ "target_time_tally": {
+  "prior_unique": 8,
+  "audible against mimed or mouthed": 8,
+  "feedback masked with phonation kept": 0,
+  "concurrent_unique": 3,
+  "later_unique": 2,
+  "masking_keyword_matches": 300,
+  "masking_matches_in_neural_decoding_papers": 76
+ },
+ "state_of_the_art": {
+  "pid": "pmcid-PMC13453738",
+  "year": 2026,
+  "metric": "six overt Mandarin words, one participant, scalp EEG, EEG-Conformer; normal against white-noise-masked feedback",
+  "value": "69.83 to 57.29",
+  "unit": "% accuracy",
+  "timing": "later",
+  "note": "the only other masked-feedback decoding result; different signal, language and items, so not matched to the target"
+ },
+ "known_item_recall_main_text": {
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed": []
+ },
+ "used_by": [
+  "the-effect-of-perceived-auditory-feedback-on-speech-brain-computer-interface-decoding-performance"
+ ],
+ "tally": {
+  "slot_filled_unique": 5595,
+  "string_match_unique": 196,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "audible speech against mimed or mouthed speech",
+   "n": 7,
+   "tier": "pattern match",
+   "population_unique": 7
+  },
+  "state_of_the_art": {
+   "pid": "pmcid-PMC13453738",
+   "year": 2026,
+   "metric": "six overt Mandarin words, one participant, scalp EEG, EEG-Conformer; normal against white-noise-masked feedback",
+   "value": "69.83 to 57.29",
+   "unit": "% accuracy",
+   "timing": "later",
+   "note": "the only other masked-feedback decoding result; different signal, language and items, so not matched to the target"
+  },
+  "read": 7,
+  "read_prior": [
+   "arxiv-2501.14790",
+   "doi-10.1038-s41586-019-1119-1",
+   "doi-10.1101-2024.08.14.607690",
+   "isca-herff11_interspeech",
+   "pmc-10468393-neuroprosthesis",
+   "pmc-10724434-stablebci"
+  ],
+  "unread": 0,
+  "confirmed_unique": 9,
+  "known_item_recall": 0.5
+ }
+}
