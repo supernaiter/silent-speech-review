@@ -9377,6 +9377,41 @@
    "role": "sota",
    "loc": "Methods, Language model",
    "quote": "This language model was trained on a corpus consisting of the predefined set of sentences used in the experimental tasks."
+  },
+  {
+   "pid": "doi-10.1126-sciadv.adh0478",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "these participants were instructed to speak eight designated tonal syllables",
+   "by": "a-brain-to-text-framework-of-decoding-natural-tonal-sentences"
+  },
+  {
+   "pid": "arxiv-2305.08354",
+   "role": "prior",
+   "loc": "Fig. 5",
+   "quote": "of 21 consonants, 24 vowels, and 20 words in",
+   "by": "a-brain-to-text-framework-of-decoding-natural-tonal-sentences"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06443-4",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "We used a custom-trained 5-gram language model",
+   "by": "a-brain-to-text-framework-of-decoding-natural-tonal-sentences"
+  },
+  {
+   "pid": "doi-10.1056-nejmoa2027540",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "We trained this model on a collection of sentences that included only words from the 50-word set",
+   "by": "a-brain-to-text-framework-of-decoding-natural-tonal-sentences"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.adz9968",
+   "role": "sota",
+   "loc": "Results",
+   "quote": "With the integration of a 3-gram language model, the CAR significantly improved to 73.1%",
+   "by": "a-brain-to-text-framework-of-decoding-natural-tonal-sentences"
   }
  ],
  "known_item_recall": {
@@ -9455,6 +9490,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "a-brain-to-text-framework-of-decoding-natural-tonal-sentences",
   "acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language",
   "neural-speech-recognition-continuous-phoneme-decoding-using-spatiotemporal-representations-of-human"
  ],
@@ -9616,6 +9652,359 @@
   ],
   "unread": 904,
   "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ },
+ "prior_tally_a-brain-to-text-framework-of-decoding-natural-tonal-sentences": {
+  "reference_date": "2024-03 (bioRxiv v1 2024-03-18): prior before 2023-09-18; [concurrent] 2023-09-18 to 2024-09-18; [later] after 2024-09-18",
+  "inclusion_rule": "Human intracranial (ECoG, sEEG, depth or intracortical) decoders that output a multi-word or multi-character sequence (sentence or phrase, open or closed set) from produced or attempted speech, first public before 2023-09-18. Boundary: isolated-unit or single-word classifiers (including word decoding from phoneme classifiers), synthesis-only and perception-only decoders, reviews, datasets and handwriting or typing BCIs excluded; versions and repeated reports of one experiment count once; target versions excluded.",
+  "basis": "The 7-study prior set built for the 2023-11 reference date in this table, plus the decoders first public 2023-05 to 2023-09-18 screened from the 2023 intracranial records of the collection: Metzger 2023 included; Tan 2023 (arxiv-2305.08354, consonants, vowels and 20 words, no sentences), Liu 2023 (doi-10.1126-sciadv.adh0478, 8 tonal monosyllables), Luo 2023 (doi-10.1002-advs.202304853, six commands) excluded as isolated-unit decoders; doi-10.1016-j.xcrm.2023.101115 excluded (commentary).",
+  "population_unique": 8,
+  "prior": [
+   {
+    "sid": "S1",
+    "label": "Herff 2015 Brain-to-Text (ECoG, overt read phrases)",
+    "first_public": "2015-06",
+    "pids": [
+     "doi-10.3389-fnins.2015.00217",
+     "isca-heger15_interspeech"
+    ],
+    "design": "word-level n-gram with a lexicon in Viterbi or beam search",
+    "language": "English",
+    "lm_text": "bigrams estimated on the texts the participants read"
+   },
+   {
+    "sid": "S2",
+    "label": "Moses 2019 question-and-answer decoding (ECoG)",
+    "first_public": "2019-07",
+    "pids": [
+     "doi-10.1038-s41467-019-10994-4"
+    ],
+    "design": "closed utterance set with a context prior",
+    "language": "English"
+   },
+   {
+    "sid": "S3",
+    "label": "Sun 2020 Brain2Char (ECoG; arXiv 2019-09)",
+    "first_public": "2019-09",
+    "pids": [
+     "doi-10.1088-1741-2552-abc742"
+    ],
+    "design": "word-level n-gram with a lexicon in Viterbi or beam search",
+    "language": "English"
+   },
+   {
+    "sid": "S4",
+    "label": "Makin 2020 encoder-decoder (ECoG)",
+    "first_public": "2020-03",
+    "pids": [
+     "doi-10.1038-s41593-020-0608-8"
+    ],
+    "design": "no use-time language model",
+    "language": "English"
+   },
+   {
+    "sid": "S5",
+    "label": "Moses 2021 (ECoG, attempted speech, 50 words; speech detector, word classifier, n-gram and Viterbi)",
+    "first_public": "2021-07",
+    "pids": [
+     "doi-10.1056-nejmoa2027540"
+    ],
+    "design": "word-level n-gram with a lexicon in Viterbi or beam search",
+    "language": "English",
+    "lm_text": "trained on crowd-sourced sentences built only from the 50-word set"
+   },
+   {
+    "sid": "S6",
+    "label": "Metzger 2022 spelling (ECoG)",
+    "first_public": "2022-11",
+    "pids": [
+     "doi-10.1038-s41467-022-33611-3"
+    ],
+    "design": "word-level n-gram with a lexicon in Viterbi or beam search; neural LM rescoring",
+    "language": "English"
+   },
+   {
+    "sid": "S7",
+    "label": "Willett 2023 (intracortical; bioRxiv 2023-01)",
+    "first_public": "2023-01",
+    "pids": [
+     "doi-10.1038-s41586-023-06377-x"
+    ],
+    "design": "word-level n-gram with a lexicon in Viterbi or beam search",
+    "language": "English",
+    "lm_text": "125,000-word trigram"
+   },
+   {
+    "sid": "S8",
+    "label": "Metzger 2023 (ECoG, attempted speech, 5-gram in CTC beam search)",
+    "first_public": "2023-08",
+    "pids": [
+     "doi-10.1038-s41586-023-06443-4"
+    ],
+    "design": "word-level n-gram with a lexicon in Viterbi or beam search",
+    "language": "English"
+   }
+  ],
+  "design_counts": [
+   {
+    "design": "word-level n-gram with a lexicon in Viterbi or beam search",
+    "n": 6,
+    "pids": [
+     "doi-10.3389-fnins.2015.00217",
+     "doi-10.1088-1741-2552-abc742",
+     "doi-10.1056-nejmoa2027540",
+     "doi-10.1038-s41467-022-33611-3",
+     "doi-10.1038-s41586-023-06377-x",
+     "doi-10.1038-s41586-023-06443-4"
+    ]
+   },
+   {
+    "design": "speech detector, per-unit classifier and n-gram Viterbi (the target pipeline)",
+    "n": 1,
+    "pids": [
+     "doi-10.1056-nejmoa2027540"
+    ]
+   },
+   {
+    "design": "neural language-model rescoring",
+    "n": 1,
+    "pids": [
+     "doi-10.1038-s41467-022-33611-3"
+    ]
+   },
+   {
+    "design": "closed utterance set with a context prior",
+    "n": 1,
+    "pids": [
+     "doi-10.1038-s41467-019-10994-4"
+    ]
+   },
+   {
+    "design": "no use-time language model",
+    "n": 1,
+    "pids": [
+     "doi-10.1038-s41593-020-0608-8"
+    ]
+   }
+  ],
+  "tonal_language_prior": 0,
+  "capability_checked": "decoding a sentence of a tonal language character by character from intracranial recordings: 0 of 8 prior; [concurrent] Feng 2023 (doi-10.1101-2023.11.05.562313, sEEG, 2023-11)"
+ },
+ "concurrent_decisions_a-brain-to-text-framework-of-decoding-natural-tonal-sentences": [
+  {
+   "pid": "doi-10.1101-2023.11.05.562313",
+   "decision": "exclude",
+   "reason": "[concurrent]: bioRxiv v1 2023-11-05, within the window; sEEG Mandarin sentences decoded character by character (initial, tone and final models with a language model); not counted as prior"
+  },
+  {
+   "pid": "doi-10.1101-2023.11.12.566678",
+   "decision": "exclude",
+   "reason": "[concurrent], single characters"
+  }
+ ],
+ "usual_approach_a-brain-to-text-framework-of-decoding-natural-tonal-sentences": {
+  "design": "word-level n-gram language model with a lexicon in Viterbi or beam search",
+  "n": 6,
+  "tier": "confirmed",
+  "population_unique": 8,
+  "pids": [
+   "doi-10.3389-fnins.2015.00217",
+   "doi-10.1056-nejmoa2027540",
+   "doi-10.1038-s41586-023-06377-x",
+   "doi-10.1038-s41586-023-06443-4"
+  ]
+ },
+ "state_of_the_art_a-brain-to-text-framework-of-decoding-natural-tonal-sentences": {
+  "pid": "doi-10.1126-sciadv.adz9968",
+  "year": 2025,
+  "timing": "later",
+  "metric": "online character accuracy of Mandarin sentences from ECoG with a 3-gram LM trained on the task sentences, 394-syllable decoder, one participant",
+  "value": 73.1,
+  "unit": "% character accuracy",
+  "matched": false,
+  "also": {
+   "pid": "arxiv-2603.12628",
+   "year": 2026,
+   "timing": "later",
+   "metric": "mean speaking CER over 12 sEEG participants, toneless pinyin to a 7B LLM",
+   "value": 31.52,
+   "unit": "% CER"
+  }
+ },
+ "fulltext_pattern_a-brain-to-text-framework-of-decoding-natural-tonal-sentences": "(mandarin|chinese|cantonese|tonal language)[^.]{0,150}(sentence|sentences|phrases)[^.]{0,150}(ecog|electrocorticograph|seeg|stereo-?eeg|stereotactic|intracortical|intracranial|utah array)|(ecog|electrocorticograph|seeg|stereo-?eeg|stereotactic|intracortical|intracranial|utah array)[^.]{0,150}(mandarin|chinese|cantonese|tonal language)[^.]{0,150}(sentence|sentences|phrases)",
+ "ledger_pattern_a-brain-to-text-framework-of-decoding-natural-tonal-sentences": "(mandarin|chinese|cantonese|tonal).{0,80}(sentence|phrase)|(sentence|phrase).{0,80}(mandarin|chinese|cantonese|tonal)",
+ "recall_counts_a-brain-to-text-framework-of-decoding-natural-tonal-sentences": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 120,
+  "slot_filled_unique": 119,
+  "string_match_folders": 166,
+  "string_match_unique": 131,
+  "fulltext_only_folders": 24
+ },
+ "recall_sample_a-brain-to-text-framework-of-decoding-natural-tonal-sentences": [
+  {
+   "pid": "arxiv-2201.05845",
+   "decision": "exclude",
+   "reason": "no intracranial tonal-language sentence decoder at the matching passage (review, lip reading, audio, perception or non-intracranial)"
+  },
+  {
+   "pid": "arxiv-2603-12279-icbci",
+   "decision": "exclude",
+   "reason": "2026 review; lists VocalMind Mandarin sEEG data (later)"
+  },
+  {
+   "pid": "arxiv-2603.12279",
+   "decision": "exclude",
+   "reason": "2026 review; lists VocalMind Mandarin sEEG data (later)"
+  },
+  {
+   "pid": "doi-10.1016-j.isci.2018.09.016",
+   "decision": "exclude",
+   "reason": "2018 review; lists Zhang 2012 ECoG sentence classification"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3107946",
+   "decision": "exclude",
+   "reason": "no intracranial tonal-language sentence decoder at the matching passage (review, lip reading, audio, perception or non-intracranial)"
+  },
+  {
+   "pid": "doi-10.1145-3491102.3502015",
+   "decision": "exclude",
+   "reason": "no intracranial tonal-language sentence decoder at the matching passage (review, lip reading, audio, perception or non-intracranial)"
+  },
+  {
+   "pid": "doi-10.25777-he41-jj63",
+   "decision": "exclude",
+   "reason": "thesis; reports Zhang 2012 (EMBC, outside the collection), two eight-character Chinese sentences classified from ECoG, 77.5% against 50% chance: whole-sentence classification, no character decoding"
+  },
+  {
+   "pid": "doi-10.3389-fnbot.2022.971446",
+   "decision": "exclude",
+   "reason": "surface EMG phrase recognition, not intracranial"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2022.867281",
+   "decision": "exclude",
+   "reason": "review; reports the same Zhang 2012 sentence classification"
+  },
+  {
+   "pid": "doi-10.3390-electronics12051151",
+   "decision": "exclude",
+   "reason": "no intracranial tonal-language sentence decoder at the matching passage (review, lip reading, audio, perception or non-intracranial)"
+  },
+  {
+   "pid": "doi-10.3390-electronics15122677",
+   "decision": "exclude",
+   "reason": "no intracranial tonal-language sentence decoder at the matching passage (review, lip reading, audio, perception or non-intracranial)"
+  },
+  {
+   "pid": "doi-10.3390-s26103212",
+   "decision": "exclude",
+   "reason": "2026 review"
+  },
+  {
+   "pid": "ieee-9522117-alrsurvey",
+   "decision": "exclude",
+   "reason": "no intracranial tonal-language sentence decoder at the matching passage (review, lip reading, audio, perception or non-intracranial)"
+  },
+  {
+   "pid": "isca-wellington26_interspeech",
+   "decision": "exclude",
+   "reason": "2026; cites Yang 2021, scalp-EEG Mandarin sentence recognition (not intracranial)"
+  },
+  {
+   "pid": "pmc-11150345-cocktailparty",
+   "decision": "exclude",
+   "reason": "no intracranial tonal-language sentence decoder at the matching passage (review, lip reading, audio, perception or non-intracranial)"
+  },
+  {
+   "pid": "pmc-12727522-phonolang",
+   "decision": "exclude",
+   "reason": "no intracranial tonal-language sentence decoder at the matching passage (review, lip reading, audio, perception or non-intracranial)"
+  },
+  {
+   "pid": "pmc-13211074-imgrev",
+   "decision": "exclude",
+   "reason": "2026 review"
+  },
+  {
+   "pid": "pmc-5956133-cigaps",
+   "decision": "exclude",
+   "reason": "no intracranial tonal-language sentence decoder at the matching passage (review, lip reading, audio, perception or non-intracranial)"
+  },
+  {
+   "pid": "pmc-6174918-directspeech",
+   "decision": "exclude",
+   "reason": "2018 review; lists Zhang 2012 ECoG sentence classification"
+  },
+  {
+   "pid": "pmc-6174918-dsbci",
+   "decision": "exclude",
+   "reason": "2018 review; lists Zhang 2012 ECoG sentence classification"
+  },
+  {
+   "pid": "pmc-6174918-dsbci-review",
+   "decision": "exclude",
+   "reason": "2018 review; lists Zhang 2012 ECoG sentence classification"
+  },
+  {
+   "pid": "pmc-7922488-biosigspeech",
+   "decision": "exclude",
+   "reason": "no intracranial tonal-language sentence decoder at the matching passage (review, lip reading, audio, perception or non-intracranial)"
+  },
+  {
+   "pid": "pmc-9086783-eegimgspeech",
+   "decision": "exclude",
+   "reason": "review; reports Zhang 2012"
+  },
+  {
+   "pid": "pmc-9086783-sotarev",
+   "decision": "exclude",
+   "reason": "review; reports Zhang 2012"
+  }
+ ],
+ "outside_collection_prior_a-brain-to-text-framework-of-decoding-natural-tonal-sentences": "Zhang, Gong, Wu, Lin, Zhou and Hong 2012 (EMBC, doi 10.1109/EMBC.2012.6346668): ECoG classification between two eight-character Chinese sentences (77.5%, chance 50%), whole-sentence template matching with dynamic time warping, as reported in Chakrabarti 2015 (doi-10.25777-he41-jj63). Yang et al. 2021 (IEEE TCDS): scalp-EEG Mandarin sentence recognition.",
+ "known_item_recall_a-brain-to-text-framework-of-decoding-natural-tonal-sentences": {
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": []
+ },
+ "tally_a-brain-to-text-framework-of-decoding-natural-tonal-sentences": {
+  "slot_filled_unique": 119,
+  "string_match_unique": 618,
+  "recall_string_match_unique": 131,
+  "recall_fulltext_only_folders": 24,
+  "usual_approach": {
+   "design": "word-level n-gram language model with a lexicon in Viterbi or beam search",
+   "n": 6,
+   "tier": "confirmed",
+   "population_unique": 8,
+   "pids": [
+    "doi-10.3389-fnins.2015.00217",
+    "doi-10.1056-nejmoa2027540",
+    "doi-10.1038-s41586-023-06377-x",
+    "doi-10.1038-s41586-023-06443-4"
+   ]
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1126-sciadv.adz9968",
+   "year": 2025,
+   "timing": "later",
+   "metric": "online character accuracy of Mandarin sentences from ECoG with a 3-gram LM trained on the task sentences, 394-syllable decoder, one participant",
+   "value": 73.1,
+   "unit": "% character accuracy",
+   "matched": false,
+   "also": {
+    "pid": "arxiv-2603.12628",
+    "year": 2026,
+    "timing": "later",
+    "metric": "mean speaking CER over 12 sEEG participants, toneless pinyin to a 7B LLM",
+    "value": 31.52,
+    "unit": "% CER"
+   }
+  },
   "known_item_recall": 1.0
  }
 }
