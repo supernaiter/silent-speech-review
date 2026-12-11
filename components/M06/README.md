@@ -4566,6 +4566,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Decoders that classify imagined, covert, inner or internal speech from human electrophysiological recordings (scalp EEG, MEG, ECoG, depth, intracortical); design compared is the decoder input and classifier: time-frequency images (scalograms or spectrograms) fed to a CNN, an ImageNet-pretrained CNN, any CNN, or hand-crafted features with a shallow classifier. Boundary: fMRI and fNIRS, reviews, listening-only or overt-only decoding and analyses without a decoder are excluded; a design term used only in related work does not count; versions once.
 - Used in: [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../../reviews/decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/)
 
+## inner-speech-versus-rest-eeg-detection
+
+- Table: [`inner-speech-versus-rest-eeg-detection.csv`](inner-speech-versus-rest-eeg-detection.csv) (7345 slot-filled, 5 pattern match, usual design in 4, 6 read in full)
+- Inclusion rule: Trial-, window- or segment-level classifiers that separate inner or imagined speech epochs from non-speech epochs (rest, idle, relaxation, or a non-speech mental task) using scalp EEG or MEG, any decoder. Boundary: word, phoneme or speaker decoding whose only non-speech class is one rest class among many word classes is excluded (it measures word identity); overt-speech-only detectors, intracranial and fNIRS detectors, reviews, dataset descriptors without such a classifier, and neuroscience contrasts without a classifier are excluded; versions merged by title; works the target cites are decided; first-public dates from the earliest version.
+- Used in: [Inner-speech marker detection with EEG and possible extension to auditory-verbal hallucinations](../../reviews/inner-speech-marker-detection-with-eeg-and-possible-extension-to-auditory-verbal-hallucinations/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding Imagined Speech and Computer Control using Brain Waves |  |  |
+| Interpreting Imagined Speech Waves with Machine Learning techniques |  |  |
+| Toward asynchronous EEG-based BCI: Detecting imagined words segments in continuous EEG signals |  |  |
+| Imagined Speech State Classification for Robust Brain-Computer Interface |  |  |
+| Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Calibration |  |  |
+| EEG-based brain-computer interface (BCI) dataset for directional word recognition | 2026 |  |
+| Inner-speech marker detection with EEG and possible extension to auditory-verbal hallucinations | 2025 |  |
+| Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals | 2019 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| EEG-based brain-computer interface (BCI) dataset for directional word recognition | 2026 |  |
+| EEG-based brain-computer interface (BCI) dataset for directional word recognition | 2026 |  |
+| Single-trial classification of vowel speech imagery using common spatial patterns | 2009 |  |
+
 ## inner-speech-yes-no-decoder-features
 
 - Table: [`inner-speech-yes-no-decoder-features.csv`](inner-speech-yes-no-decoder-features.csv) (6960 slot-filled, 7 pattern match, usual design in 3, 2 read in full)

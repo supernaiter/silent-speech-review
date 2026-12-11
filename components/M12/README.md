@@ -1040,6 +1040,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same population as M13/wireless-implanted-speech-bci; the design compared is the floor reported for decoding or selection accuracy: a chance level or shuffled or permutation null, and a false-positive (unintended selection) rate. Boundary: full-text pattern counts with the reference list removed (upper bounds; offline classification studies count); a study counts under every design it names.
 - Used in: [Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS](../../reviews/fully-implanted-brain-computer-interface-in-a-locked-in-patient-with-als/)
 
+## inner-speech-versus-rest-epoch-order
+
+- Table: [`inner-speech-versus-rest-epoch-order.csv`](inner-speech-versus-rest-epoch-order.csv) (7345 slot-filled, 5 pattern match, usual design in 4, 5 read in full)
+- Inclusion rule: Same population as M06 inner-speech-versus-rest-eeg-detection. Design classified by where the non-speech epochs sit relative to the speech epochs: at a fixed place in every trial (immediately before or after the speech epoch); in separate trials presented in pseudorandom order; in separate blocks or recording periods; or as segments of continuous recordings. Boundary: studies without a stated order are unclassified.
+- Used in: [Inner-speech marker detection with EEG and possible extension to auditory-verbal hallucinations](../../reviews/inner-speech-marker-detection-with-eeg-and-possible-extension-to-auditory-verbal-hallucinations/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding Imagined Speech and Computer Control using Brain Waves |  |  |
+| Interpreting Imagined Speech Waves with Machine Learning techniques |  |  |
+| Toward asynchronous EEG-based BCI: Detecting imagined words segments in continuous EEG signals |  |  |
+| Imagined Speech State Classification for Robust Brain-Computer Interface |  |  |
+| Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Calibration |  |  |
+| EEG-based brain-computer interface (BCI) dataset for directional word recognition | 2026 |  |
+| Inner-speech marker detection with EEG and possible extension to auditory-verbal hallucinations | 2025 |  |
+| Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals | 2019 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| EEG-based brain-computer interface (BCI) dataset for directional word recognition | 2026 |  |
+| EEG-based brain-computer interface (BCI) dataset for directional word recognition | 2026 |  |
+| Single-trial classification of vowel speech imagery using common spatial patterns | 2009 |  |
+
 ## inner-speech-yes-no-class-order-and-control-site
 
 - Table: [`inner-speech-yes-no-class-order-and-control-site.csv`](inner-speech-yes-no-class-order-and-control-site.csv) (6960 slot-filled, 7 pattern match, usual design in 3, 3 read in full)
