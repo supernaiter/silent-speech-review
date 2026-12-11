@@ -1,0 +1,46 @@
+{
+ "slug": "hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments",
+ "pid": "cseij-15110-hybatten",
+ "first_public": "2025-02",
+ "window": "prior before 2024-08; [concurrent] 2024-08 to 2025-08; [later] after 2025-08",
+ "scope_note": "Sentence-level visual-only lip reading on GRID, deployed as a web application.",
+ "changed": {
+  "M06": "three Conv3D layers, two BiLSTM layers and character CTC; the title's hybrid attention mechanisms are not in the method"
+ },
+ "incidental": {
+  "M12": "no test partition, test size or speaker condition; WER 0.0033 alongside 88.7% accuracy; Table 1 compares with word-level LRW figures"
+ },
+ "inherited": {
+  "M01": "GRID read sentences",
+  "M02": "GRID alignment transcripts",
+  "M03": "supervised training on GRID",
+  "M04": "voiced speech video, clean only",
+  "M05": "static mouth crop",
+  "M07": "decoding not stated",
+  "M08": "characters",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "GRID transcripts as reference",
+  "M13": "Streamlit web application, about 20 M parameters"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "grid-cmlr-lipreading-front-end-attention",
+   "reuse": "components/M06/grid-cmlr-lipreading-front-end-attention.json (published labels, re-dated under slug-suffixed keys)",
+   "inclusion_rule": "Published rule kept; prior = first public before 2024-08.",
+   "pattern": "published",
+   "design_field": "published design labels",
+   "metric": "GRID WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "grid-sentence-lipreading-protocol",
+   "reuse": "components/M12/grid-sentence-lipreading-protocol.json (slug-suffixed keys)",
+   "inclusion_rule": "GRID text-output decoders with lip or face video, first public 2016-01 to 2024-07, with source text, labelled by whether the evaluation passage states the test partition or speaker condition.",
+   "pattern": "published",
+   "design_field": "per-study label: partition or speaker condition stated / not stated",
+   "metric": "GRID WER by split"
+  }
+ ]
+}

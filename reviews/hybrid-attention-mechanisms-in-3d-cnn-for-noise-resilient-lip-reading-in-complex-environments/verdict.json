@@ -1,0 +1,12 @@
+{
+ "short": "Its GRID error rate (0.0033) has no stated test split and conflicts with its own 88.7% accuracy; the attention and noise resilience in the title are never built or tested.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Sentence-level visual-only lip reading on GRID, word error rate by speaker split",
+  "paper": "WER 0.0033 and CER 0.0008 with 88.7% accuracy (Sec. 4.2); 87.65% top-1 (Table 1); test split not stated",
+  "prior_best": "1.45% seen-speaker WER [@xue2023lipformer] (1.1 tabulated for [@ai2023crossmodal]); 9.59% unseen-speaker WER [@luo2023separable]",
+  "today": "0.79 seen and 6.23 unseen speakers, column labelled CER [@li2025siflip] ([concurrent])",
+  "basis": "Every earlier GRID figure is tied to a seen- or unseen-speaker split; the paper names neither, and its own sequence accuracy is incompatible with its word error rate, so no figure can be placed against them."
+ },
+ "position": "The GRID result has no shared measure with earlier work: the paper reports a word error rate of 0.0033 and an accuracy of 88.7% with no test split [@metipatil2025hybatten], while the best earlier visual-only GRID word error rates were 1.45% on seen speakers [@xue2023lipformer] (1.1 is tabulated for a 2023 model [@ai2023crossmodal]) and 9.59% on unseen speakers [@luo2023separable], and the best today are 0.79 and 6.23, in a column labelled CER ([concurrent]) [@li2025siflip]. Read as a fraction, 0.0033 would be three to four times lower than the best earlier seen-speaker figures, and the paper's own 88.7% sequence accuracy contradicts it<!--calc-->. The changed component, the recognition network (M06), is standard: three Conv3D layers, two BiLSTM layers and character CTC follow LipNet's design [@assael2016lipnet], and the \"hybrid attention mechanisms\" of the title appear nowhere in the method (Sec. 3.2, Sec. 4.2), matching the 33 of 35 earlier GRID or CMLR decoders with no front-end attention (Appendix). Evaluation (M12) is behind: 26 of 29 earlier GRID decoders state how their test set was formed (Appendix), this paper does not, and Table 1 sets its number beside word-classification accuracies from another benchmark."
+}
