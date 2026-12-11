@@ -1,0 +1,3362 @@
+{
+ "topic": "emg-isolated-unit-recognizer-features-and-classifier",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(surface |s)?electromyog|\\bs?EMG\\b",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Surface-EMG recognizers of isolated speech units (vowels, phones, words); design compared is the input unit (a segmented utterance record versus single short frames) and the classifier family; the dated population is first public before 2003-03, resolved from the papers themselves or from the descriptions in the target and in Betts and Jorgensen 2005. Boundary: EMG studies with no recognizer, reviews, EEG-only or acoustic-microphone systems excluded; versions once; the CHI 2003 extended abstract of the same vowel experiment is merged with the target.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 300,
+  "string_match_unique": 238,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "representation_kind=raw_signal",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-13482365-dirword",
+     "doi-10.1038-s41467-022-33457-9",
+     "doi-10.1109-tim.2025.3583386",
+     "doi-10.18653-v1-2025.acl-short.56",
+     "doi-10.21437-interspeech.2023-1881"
+    ]
+   },
+   {
+    "design": "representation_kind=other",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-5355525-semglip3d",
+     "isca-boucher07_interspeech",
+     "isca-meltzner08_interspeech"
+    ]
+   },
+   {
+    "design": "representation_kind=time_domain",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-toth09_interspeech",
+     "isca-wand09_interspeech"
+    ]
+   },
+   {
+    "design": "representation_kind=seed lexicon -> grammatical-subject rule sentences -> embedding input sequence",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1905.01974"
+    ]
+   },
+   {
+    "design": "representation_kind=audio spectral frames for cca/alignment",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2010.02960"
+    ]
+   },
+   {
+    "design": "representation_kind=emg frames 27ms/10ms",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2010.02960"
+    ]
+   },
+   {
+    "design": "representation_kind=5 features incl zcr + high-order stats",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2010.02960"
+    ]
+   },
+   {
+    "design": "representation_kind=raw facial emg -> conv feature extraction",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2106.01933"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "accura",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "spelling accuracy (cited)",
+   "value": 100,
+   "unit": "%",
+   "raw": "100",
+   "pid": "arxiv-2009.02110",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Willett offline accuracy",
+   "value": 99,
+   "unit": "%",
+   "raw": "99",
+   "pid": "doi-10.3390-s23125575",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "accuracy %",
+   "value": 98.3,
+   "unit": "%",
+   "raw": "S02 accuracy 98.3%",
+   "pid": "doi-10.1002-aisy.70440",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "97.4",
+   "value": 97.4,
+   "unit": "% accuracy",
+   "raw": "93 words, 6 training samples each, n=8",
+   "pid": "pmc-11204283-lip-mocap",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "95.63",
+   "value": 95.63,
+   "unit": "% accuracy",
+   "raw": "SNN fused EMG+PZT",
+   "pid": "pmc-12031478-emg-pzt-siltext",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "95.3% healthy (vs 70.1%)",
+   "value": 95.3,
+   "unit": "% accuracy",
+   "raw": "healthy-participant word accuracy vs 70.1% single-subject",
+   "pid": "isca-inoue25b_interspeech",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "93.9% mean 11-word accuracy, 95% CI [92.7%,95.0%], RF depth-32, 13ch, 10 random 80/20 splits",
+   "value": 93.9,
+   "unit": "%",
+   "raw": "11-word multi-speaker RF accuracy 93.9% mean, 95% CI [92.7,95.0], 13ch; degrades when restricted to 2 electrodes",
+   "pid": "isca-wu24k_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "best subject gesture accuracy",
+   "value": 91.5,
+   "unit": "% (from fraction)",
+   "raw": "0.915",
+   "pid": "arxiv-2411.02591",
+   "year": 2024,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1905.01974",
+   "key": "t:anoveltaskorientedtextcorpusinsilentspeechrecognitionanditsnaturallanguagegenera",
+   "title": "A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed by quality criteria | dataset_description=task-oriented SSR text corpus generated by NLG on the seed corpus; for EEG/EMG-text pair SSR training | representation_kind=seed lexicon -> grammatical-subject rule sentences -> embedding input sequ"
+  },
+  {
+   "pid": "arxiv-2006.01260-eeggan",
+   "key": "t:improvingeegbasedcontinuousspeechrecognitionusinggan",
+   "title": "Improving EEG based continuous speech recognition using GAN",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sor_geometry=Same pipeline as [1]: ActiChamp 32 wet electrodes, 1000 Hz, IIR BP 0.1–70 Hz, 60 Hz notch, ICA removes ECG/EMG/EOG (visible EMG artifact from speech production); 5 features × 31 channels = 155 @100 Hz → KPCA → 30 dims | representa"
+  },
+  {
+   "pid": "arxiv-2009.02110",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "g, contact_microphone, magnetic_tracking, fmri, other | sensor_hardware=Sensor families per Table I: EMA/PMA, UTI, EPG, sEMG, vibration/bone mics, NAM, PMA, brain-signal; elg (electrolarynx) as control | information_kind=systematic survey of di"
+  },
+  {
+   "pid": "arxiv-2010.02960",
+   "key": "t:digitalvoicingofsilentspeech",
+   "title": "Digital Voicing of Silent Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ital Voicing of Silent Speech | venue=EMNLP 2020; v1 | Study.research_objective=Generate intelligible audio from silent EMG: CCA domain transfer + predicted-audio alignment trains on vocalized+silent EMG; closed-vocab WER 64->4%; open-vocab im"
+  },
+  {
+   "pid": "arxiv-2106.01933",
+   "key": "t:animprovedmodelforvoicingsilentspeech",
+   "title": "An Improved Model for Voicing Silent Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "v-2106.01933 | title=An Improved Model for Voicing Silent Speech | venue=ACL/IJCNLP 2021; v2 | Study.research_objective=EMG->speech via conv features + Transformer + phoneme auxiliary loss + WaveNet; open-vocab single-speaker. | task_family=sp"
+  },
+  {
+   "pid": "arxiv-2108.00190",
+   "key": "t:sequencetosequencevoicereconstructionforsilentspeechinatonallanguage",
+   "title": "Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ent Speech in a Tonal Language | venue=IEEE journal (VOL. XX 2022 draft); v3 | Study.research_objective=SSRNet: seq2seq sEMG->speech reconstruction for silent Mandarin; address tonal language (toneme classification) and length-mismatch via dura"
+  },
+  {
+   "pid": "arxiv-2112.09239",
+   "key": "t:eegtransformerselfattentionfromtransformerarchitecturefordecodingeegofimaginedsp",
+   "title": "EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "': 'AF3,F3,F5,FC3,FC5,T7,C5,TP7,CP5,P5 (Broca/Wernicke areas)', 'coordinate_system': '10-20 derived', 'notes': 'ICA EOG/EMG artifact removal'} | Acquisition.temporal_resolution=downsampled to 250 Hz; 2 s segments; 500 ms baseline correction |"
+  },
+  {
+   "pid": "arxiv-2210.06472",
+   "key": "t:innerspeechrecognitionthroughelectroencephalographicsignals",
+   "title": "Inner speech recognition through electroencephalographic signals",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ics=15 subjects (7F), mean age 25, Imagined Speech | Acquisition.sensor_geometry={'electrodes': '128 active EEG + 8 EOG/EMG wet electrodes', 'coordinate_system': None, 'notes': '24-bit, 1024 Hz, downsampled 254 Hz'} | Acquisition.sensor_geomet"
+  },
+  {
+   "pid": "arxiv-2307.14389",
+   "key": "t:diffediffusionbasedlearningfordecodingimaginedspeecheeg",
+   "title": "Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "aphics=22 healthy (15 male), mean age 24.68, Lee et al cohort | dataset_description=64ch 10-10 cap FCz ref/FPz gnd, EOG/EMG removed, high-gamma band, 2s epochs 500ms baseline, 1300 samples/subject (100/class x13) | split_protocol=random_trial"
+  },
+  {
+   "pid": "arxiv-2308.06533",
+   "key": "t:knowledgedistilledensemblemodelforsemgbasedsilentspeechinterface",
+   "title": "Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2308.06533 | title=Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface | authors=Wenqiang Lai, Qihan Yang, Ye Mao, Endong Sun, Jiangnan Ye | venue=arXiv v1 (Imp"
+  },
+  {
+   "pid": "arxiv-2312.05814",
+   "key": "t:neuralspeechembeddingsforspeechsynthesisbasedondeepgenerativenetworks",
+   "title": "Neural Speech Embeddings for Speech Synthesis Based on Deep Generative Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "amma range 30–120 Hz; notch at 60 Hz and its 120 Hz harmonic(s) to reduce line noise. | ProcessingStep.architecture=EOG/EMG-referenced independent component analysis to remove eye/muscle artifacts during spoken speech; baseline correction subt"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "key": "t:acrossmodalapproachtosilentspeechwithllmenhancedrecognition",
+   "title": "A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ery/ChemEng/Neurobiology) | Study.research_objective=MONA: shared-latent multimodal ResNet-Transformer trained on Gaddy EMG + audio + LibriSpeech with crossCon/supTcon (+latent DTW); LISA: LLM rescore of ensemble beam outputs; silent EMG WER 2"
+  },
+  {
+   "pid": "arxiv-2405.08021",
+   "key": "t:diffetslearningadiffusionprobabilisticmodelforelectromyographytospeechconversion",
+   "title": "Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2405.08021 | title=Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion | authors=Zhao Ren, Kevin Scheck, Qinhan Hou, Stefano van Gogh, Michael Wand, Tanja Schultz |"
+  },
+  {
+   "pid": "arxiv-2407.07595",
+   "key": "t:scalinglawinneuraldatanoninvasivespeechdecodingwith175hoursofeegdata",
+   "title": "Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "-electrode sheets over left-hemisphere language areas; g.NEEDaccess 1200Hz; notch 50Hz, bandpass 2-120Hz, NLMS adaptive EMG removal, clip/z-score, resample 240Hz; mic 48k->16k + Silero VAD | Session.session_timing=read-aloud sessions over seve"
+  },
+  {
+   "pid": "arxiv-2407.21345",
+   "key": "t:towardsemgtospeechwithanecklaceformfactor",
+   "title": "Towards EMG-to-Speech with a Necklace Form Factor",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2407.21345 | arxiv_id=2407.21345v1 | title=Towards EMG-to-Speech with a Necklace Form Factor | venue=arXiv preprint (UC Berkeley) | task_family=isolated_word_recognition | ex"
+  },
+  {
+   "pid": "arxiv-2411.02591",
+   "key": "t:geometryoforofacialneuromuscularsignalsspeecharticulationdecodingusingsurfaceele",
+   "title": "Geometry of orofacial neuromuscular signals: speech articulation decoding using surface electromyography",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| doi=10.48550/arxiv.2411.02591 | title=Geometry of orofacial neuromuscular signals: speech articulation decoding using surface electromyography | venue=arXiv:2411.02591 v3 cs.CL (UC Davis; NSF NRT 2152260) | task_family=phoneme_or_character_classification |"
+  },
+  {
+   "pid": "arxiv-2412.13387",
+   "key": "t:deepspeechsynthesisfrommultimodalarticulatoryrepresentations",
+   "title": "Deep Speech Synthesis from Multimodal Articulatory Representations",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "speech_reconstruction | extra.Task.target=synthesize acoustic waveforms end-to-end from articulatory signals (EMA/rtMRI/sEMG) via a multimodal pretrained encoder-decoder, improving low-resource single-speaker articulatory synthesis incl. silent"
+  },
+  {
+   "pid": "arxiv-2501-04359-augvae",
+   "key": "t:eegtowordssentencesdecodingaugvaeeegpipelinewithemgadaptedtransformer",
+   "title": "EEG-to-words/sentences decoding: AugVAE-EEG pipeline with EMG-adapted transformer",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501-04359-augvae | title=EEG-to-words/sentences decoding: AugVAE-EEG pipeline with EMG-adapted transformer | authors=Terrance Yu-Hao Chen, Yulin Chen, Pontus Soederhaell, Sadrishya Agrawal, Kateryna Shapova"
+  },
+  {
+   "pid": "arxiv-2501.04359",
+   "key": "t:decodingeegspeechperceptionwithtransformersandvaebaseddataaugmentation",
+   "title": "Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cal_essence=transformer word classifier over 601 word classes | technical_essence=seq2seq sentence decoder adapted from EMG-to-text model | technical_essence=VAE generative augmentation (dim64, trained on eeg_raw of 10 subjects) + stratified s"
+  },
+  {
+   "pid": "arxiv-2501.06530",
+   "key": "t:multimodalspeechenhancementwithlimitedelectromyographychannels",
+   "title": "Multi-modal Speech Enhancement with Limited Electromyography Channels",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501.06530 | doi=10.48550/arxiv.2501.06530 | title=Multi-modal Speech Enhancement with Limited Electromyography Channels | venue=arXiv:2501.06530 v1 eess.AS | task_family=intermediate_signal_processing | extra.Task.target=spee"
+  },
+  {
+   "pid": "arxiv-2501.16780",
+   "key": "t:avespeechacomprehensivemultimodaldatasetforspeechrecognitionintegratingaudiovisu",
+   "title": "AVE Speech: A Comprehensive Multi-Modal Dataset for Speech Recognition Integrating Audio, Visual, and Electromyographic Signals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "501.16780 | title=AVE Speech: A Comprehensive Multi-Modal Dataset for Speech Recognition Integrating Audio, Visual, and Electromyographic Signals | venue=arXiv:2501.16780v2 (Zhou et al., Defense Innovation Institute / NUDT) | task_family=sentence_reco"
+  },
+  {
+   "pid": "arxiv-2502.05762",
+   "key": "t:noninvasiveelectromyographicspeechneuroprosthesisageometricperspective",
+   "title": "Non-invasive electromyographic speech neuroprosthesis: a geometric perspective",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2502.05762 | paper_version=2502.05762v3 | title=Non-invasive electromyographic speech neuroprosthesis: a geometric perspective | authors=Harshavardhana T. Gowda, Lee M. Miller | source_url=htt"
+  },
+  {
+   "pid": "arxiv-2504.13921",
+   "key": "t:wirelesssilentspeechinterfaceusingmultichanneltextileemgsensorsintegratedintohea",
+   "title": "Wireless Silent Speech Interface Using Multi-Channel Textile EMG Sensors Integrated into Headphones",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2504.13921 | title=Wireless Silent Speech Interface Using Multi-Channel Textile EMG Sensors Integrated into Headphones | authors=Chenyu Tang, Josee Mallah, Dominika Kazieczko, Wentian Yi, Tharun Reddy Ka"
+  },
+  {
+   "pid": "arxiv-2505.13814",
+   "key": "t:articulatoryfeaturepredictionfromsurfaceemgduringspeechproduction",
+   "title": "Articulatory Feature Prediction from Surface EMG during Speech Production",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2505.13814v2 | title=Articulatory Feature Prediction from Surface EMG during Speech Production | authors=Jihwan Lee, Kevin Huang, Kleanthis Avramidis, Simon Pistrosch, Monica Gonzalez-Macho"
+  },
+  {
+   "pid": "arxiv-2506.11862",
+   "key": "t:confidencebasedselftrainingforemgtospeechleveragingsyntheticemgforrobustmodeling",
+   "title": "Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2506.11862v2 | title=Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling | authors=Xiaodan Chen, Xiaoxue Gao, Mathias Quoy, Alexandre Pi"
+  },
+  {
+   "pid": "arxiv-2506.13835",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2506.13835 | paper_version=2506.13835v1 | title=A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations | authors=Masakazu Inoue; Motoshige Sato; Kenichi Tomeoka; Nathania Nah; Eri"
+  },
+  {
+   "pid": "arxiv-2508.18127",
+   "key": "t:anintroductiontosilentparalinguistics",
+   "title": "An Introduction to Silent Paralinguistics",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "'emotion', 'stress', 'pain', 'confidence']}, 'biosignal_modalities': ['EEG', 'fNIRS', 'ECoG', 'intracortical signals', 'EMG', 'video', 'ultrasound', 'EMA', 'PMA', 'EGG'], 'excluded_modality_note': 'fMRI is mentioned as potentially relevant but"
+  },
+  {
+   "pid": "arxiv-2509.04507",
+   "key": "t:fromsilentsignalstonaturallanguageadualstagetransformerllmapproach",
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t, other | scope_limits=The evaluated system recognizes and corrects text from waveforms synthesized from silent-speech EMG; ASR uses generated audio as an intermediate signal. Only the cited Digital Voicing corpus and an approximately 100-utt"
+  },
+  {
+   "pid": "arxiv-2509.04507-dualstg",
+   "key": "t:fromsilentsignalstonaturallanguageadualstagetransformerllmapproach",
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "oach | authors=Nithyashree Sivasubramaniam | venue=arXiv preprint | Study.research_objective=improve intelligibility of sEMG silent-speech recognition via transformer ASR + LLM correction stage | Study.study_design=system_proposal | task_family"
+  },
+  {
+   "pid": "arxiv-2509.21964",
+   "key": "p:arxiv-2509.21964",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "DS1298+BLE), 22.2mW | intrusiveness=skin_contact | TrainingRun.training_objective=8-class word classification from 1.4s EMG utterance windows | claim=Fully-dry wearable EMG SSI feasible at 22.2mW; silent accuracy drops vs vocalized (68 vs 87%)"
+  },
+  {
+   "pid": "arxiv-2510.23969",
+   "key": "t:emg2speechsynthesizingspeechfromelectromyographyusingselfsupervisedspeechmodels",
+   "title": "emg2speech: synthesizing speech from electromyography using self-supervised speech models",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2510.23969 | title=emg2speech: synthesizing speech from electromyography using self-supervised speech models | authors=Harshavardhana T. Gowda, Daniel C. Comstock, Lee M. Miller | venue=a"
+  },
+  {
+   "pid": "arxiv-2510.27247",
+   "key": "t:reconstructingunseensentencesfromspeechrelatedbiosignalsforopenvocabularyneuralc",
+   "title": "Reconstructing Unseen Sentences from Speech-related Biosignals for Open-vocabulary Neural Communication",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "27247v1 | abstract=Feasibility study of reconstructing previously unseen sentences from non-invasive EEG, alone or with EMG, across overt, whispered and imagined speech modes; it also analyzes phoneme-decoding properties and neural activity. |"
+  },
+  {
+   "pid": "arxiv-2511.10935",
+   "key": "t:catnetacrossattentiontonenetworkforcrosssubjecteegemgfusiontonedecoding",
+   "title": "CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_id=arXiv:2511.10935 | paper_version=2511.10935v1 | title=CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding | authors=Yifan Zhuang; Calvin Huang; Zepeng Yu; Yongjie Zou; Jiawei Ju | source_url=https://arxiv"
+  },
+  {
+   "pid": "arxiv-2511.10935-catnet",
+   "key": "t:catnetacrossattentiontonenetworkforcrosssubjecteegemgfusiontonedecoding",
+   "title": "CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding | venue=arXiv preprint | Study.research_objective=decode four Mandarin tones from fused EEG+EMG un"
+  },
+  {
+   "pid": "arxiv-2602.01879",
+   "key": "t:speakingwithoutsoundmultispeakersilentspeechvoicingwithfacialinputsonly",
+   "title": "Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Jaejun Lee, Yoori Oh, Kyogu Lee | venue=ICASSP 2025 presentation | abstract=Multi-speaker speech generation uses silent EMG for linguistic content and target face images for speaker identity; a pitch-flattening module is proposed. | task_famil"
+  },
+  {
+   "pid": "arxiv-2602.06460",
+   "key": "t:emgtospeechwithfewerchannels",
+   "title": "EMG-to-Speech with Fewer Channels",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2602.06460 | paper_version=arXiv 2602.06460v1; 5 pages | title=EMG-to-Speech with Fewer Channels | authors=Injune Hwang, Jaejun Lee, Kyogu Lee | abstract=Systematic analysis of eight-cha"
+  },
+  {
+   "pid": "arxiv-2603.02847",
+   "key": "t:silentwearanultralowpowerwearablesystemforemgbasedsilentspeechrecognition",
+   "title": "SilentWear: an Ultra-Low Power Wearable System for EMG-based Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "2603.02847v2 | source_url=https://arxiv.org/pdf/2603.02847v2 | title=SilentWear: an Ultra-Low Power Wearable System for EMG-based Silent Speech Recognition | authors=Giusy Spacone, Sebastian Frey, Giovanni Pollo, Alessio Burrello, Daniele Jahi"
+  },
+  {
+   "pid": "arxiv-2603.04840",
+   "key": "t:anapproachtosimultaneousacquisitionofrealtimemrivideoeegandsurfaceemgforarticula",
+   "title": "An Approach to Simultaneous Acquisition of Real-Time MRI Video, EEG, and Surface EMG for Articulatory, Brain, and Muscle Activity During Speech Production",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2603.04840v2 | title=An Approach to Simultaneous Acquisition of Real-Time MRI Video, EEG, and Surface EMG for Articulatory, Brain, and Muscle Activity During Speech Production | authors=Jihwan Lee, Parsa Razmara, Kevin Huang,"
+  },
+  {
+   "pid": "arxiv-2603.11715",
+   "key": "t:affectdecodinginphonatedandsilentspeechproductionfromsurfaceemg",
+   "title": "Affect Decoding in Phonated and Silent Speech Production from Surface EMG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "aper_version=arXiv 2603.11715v2; 10 pages | title=Affect Decoding in Phonated and Silent Speech Production from Surface EMG | authors=Simon Pistrosch, Kleanthis Avramidis, Zhao Ren, Tiantian Feng, Jihwan Lee, Monica Gonzalez-Machorro, Anton Ba"
+  },
+  {
+   "pid": "arxiv-2603.11877",
+   "key": "t:silentspeechinterfacesintheeraoflargelanguagemodelsacomprehensivetaxonomyandsyst",
+   "title": "Silent Speech Interfaces in the Era of Large Language Models: A Comprehensive Taxonomy and Systematic Review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "; primary sources not independently rechecked in this extraction'} | Synthesis.heterogeneity={'modalities': ['neural', 'sEMG', 'articulatory', 'ultrasound', 'video', 'acoustic/RF'], 'tasks': ['recognition', 'speech synthesis', 'classification',"
+  },
+  {
+   "pid": "arxiv-2604.05751",
+   "key": "t:braintospeechprosodyfeatureengineeringandtransformerbasedreconstruction",
+   "title": "Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ore; VAD speech-onset markers aligned to neural segments by cross-correlation; reject trials with excessive movement or EMG contamination. | Acquisition.motion_artifact_handling=Trials with excessive motion artifacts or EMG contamination were"
+  },
+  {
+   "pid": "arxiv-2604.18920",
+   "key": "t:comparisonofsemgencodingaccuracyacrossspeechmodesusingarticulatoryandphonemefeat",
+   "title": "Comparison of sEMG Encoding Accuracy Across Speech Modes Using Articulatory and Phoneme Features",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2604.18920 | title=Comparison of sEMG Encoding Accuracy Across Speech Modes Using Articulatory and Phoneme Features | authors=Chenqian Le, Ruisi Li, Beatrice"
+  },
+  {
+   "pid": "arxiv-2606-09667-xmask",
+   "key": "t:crossmodalmaskingforrobustsilentspeechsynthesisusingsemgandlipreading",
+   "title": "Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading | authors=del Blanco, Gimeno-Gomez, Navas, Martinez-Hinarejos, Hernaez | venue=arXiv 2606.09667 (IEEE TA"
+  },
+  {
+   "pid": "arxiv-2606.01264",
+   "key": "t:a1000houreegemgaudiodatasetofjapanesespeechproduction",
+   "title": "A 1000-hour EEG–EMG–audio dataset of Japanese speech production",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A 1000-hour EEG–EMG–audio dataset of Japanese speech production | arxiv_id=2606.01264v1 | paper_version=arXiv v1, 31 May 2026 | source_url="
+  },
+  {
+   "pid": "arxiv-2606.09667",
+   "key": "t:crossmodalmaskingforrobustsilentspeechsynthesisusingsemgandlipreading",
+   "title": "Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "v1 | source_url=https://arxiv.org/pdf/2606.09667v1 | title=Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading | authors=Eder del Blanco, David Gimeno-Gómez, Eva Navas, Carlos-D. Martínez-Hinarejos, Inma Hernáez | q"
+  },
+  {
+   "pid": "arxiv-2608.27048",
+   "key": "t:softactiveemginterfaceformachinelearningenabledsilentspeechrecognition",
+   "title": "Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "er_id=arxiv-2608.27048 | paper_version=2608.27048v1 | source_url=https://arxiv.org/pdf/2608.27048v1 | title=Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition | authors=Yuta Kurotaki, Shusuke Yamakoshi, Reitaro Yo"
+  },
+  {
+   "pid": "arxiv-2609-36687-myocodec",
+   "key": "t:myocodecastreamingneuralcodecforelectromyography",
+   "title": "MyoCodec: A Streaming Neural Codec for Electromyography",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MyoCodec: A Streaming Neural Codec for Electromyography | authors=Lee, Avramidis, Lee, Feng, Dehak, Narayanan (USC SAIL; JHU CLSP) | venue=arXiv 2609.36687 | Study.resear"
+  },
+  {
+   "pid": "arxiv-2609.21288",
+   "key": "t:multisubjectpretrainingenablesshortcalibrationpersonalizationforclosedcorpussurf",
+   "title": "Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "2026, 20-page PDF | title=Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding | authors=Chenqian Le, Beatrice Fumagalli, Yasamin Esmaeili, Xupeng Chen, Tianyu He, Nikasadat Emami, A"
+  },
+  {
+   "pid": "arxiv-2609.21436",
+   "key": "t:aessianaroundearsilentspeechinterfaceforcrossdayonlinereusewithouttestdaycalibra",
+   "title": "AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "und-ear electrophysiological recording via cEEGrid flexible printed electrodes; mixed physiological sources (facial/jaw EMG, EEG) not separately quantified | observed_quantities=muscle_activity, neural_activity | sensor_hardware=TMSi SAGA 32+"
+  },
+  {
+   "pid": "arxiv-2609.36687-myocodec",
+   "key": "t:myocodecastreamingneuralcodecforelectromyography",
+   "title": "MYOCODEC: A Streaming Neural Codec for Electromyography",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MYOCODEC: A Streaming Neural Codec for Electromyography | authors=Jihwan Lee, Kleanthis Avramidis, Junhyeok Lee, Tiantian Feng, Najim Dehak, Shrikanth Narayanan | venue=a"
+  },
+  {
+   "pid": "biorxiv-2021.04.19.440473",
+   "key": "t:thinkingoutloudanopenaccesseegbasedbcidatasetforinnerspeechrecognition",
+   "title": "Thinking out loud: an open-access EEG-based BCI dataset for inner speech recognition",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ech, other | modalities=scalp_eeg, other | Acquisition.sensor_geometry=128 active BioSemi EEG channels + 8 external EOG/EMG channels, 1024 Hz, 24-bit | representation_kind=Continuous multichannel EEG with tagged events; trials = word-class lab"
+  },
+  {
+   "pid": "biorxiv-2023.09.11.557181",
+   "key": "t:learningtooperateanimaginedspeechbraincomputerinterfaceinvolvesthespatialandfreq",
+   "title": "Learning to operate an imagined speech Brain-Computer Interface involves the spatial and frequency tuning of neural activity",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ivity_origin=instructed_imagery | ProductionCondition.motor_verification={'method': 'instruction plus concurrent facial EMG monitoring (zygomaticus major + orbicularis oris)'} | Cohort.demographics=15 healthy participants (5 female), mean age"
+  },
+  {
+   "pid": "biorxiv-747136-chinesewords",
+   "key": "t:sharedanddistincttemporalrepresentationsofchinesewordsacrossimaginedsilentandove",
+   "title": "Shared and distinct temporal representations of Chinese words across imagined, silent, and overt speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "per mode + cross-mode generalization + RSA geometry | modalities=scalp_eeg, surface_emg | sensor_hardware=EEG + facial sEMG at 1,000 Hz (open SCIDB dataset, Zhao et al. 2025) | observed_quantities=neural_activity, muscle_activity | intrusivene"
+  },
+  {
+   "pid": "doi-10.1002-aisy.70440",
+   "key": "t:softactiveelectromyographyinterfaceformachinelearningenabledsilentspeechrecognit",
+   "title": "Soft Active Electromyography Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Soft Active Electromyography Interface for Machine Learning-Enabled Silent Speech Recognition | needs_manual_check=supplementary figures/tables"
+  },
+  {
+   "pid": "doi-10.1002-lio2.70559",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1002-lio2.70559 | title=Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | authors=Kaushal, Comstock, Belafsky, Ramirez-Aristizabal, Miller | venue=Laryngoscope Investigative"
+  },
+  {
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "key": "t:decodingsilentspeechamachinelearningperspectiveondatamethodsandframeworks",
+   "title": "Decoding silent speech: a machine learning perspective on data, methods, and frameworks",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "raction + classification pipelines: DNN-HMM (30-dim DCT on WSJ0), SpecAugment x4 augmentation, graphene strain sensing, sEMG phoneme models, neurofeedback BCI | EvaluationProtocol.test_material_selection=per-paper evaluation as reported: WSJ0 5"
+  },
+  {
+   "pid": "doi-10.1016-j.bspc.2015.02.009",
+   "key": "t:currentstateofdigitalsignalprocessinginmyoelectricinterfacesandrelatedapplicatio",
+   "title": "Current state of digital signal processing in myoelectric interfaces and related applications",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "search reported | ReviewProtocol.selection_criteria=inclusion criteria not formally reported; coverage organized around sEMG acquisition, decoding, and four application groups | Synthesis.included_evidence=peer-reviewed sEMG interface studies i"
+  },
+  {
+   "pid": "doi-10.1016-j.jvoice.2024.10.024",
+   "key": "p:doi-10.1016-j.jvoice.2024.10.024",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "extra.Task.target=Perceptual evaluation of sEMG-driven prosody for SSI: listeners rate naturalness of synthesized sentences whose fo contour is manipulated 4 ways (fla"
+  },
+  {
+   "pid": "doi-10.1016-j.nicl.2018.05.026",
+   "key": "t:traitrelatedsensorimotordeficitsinpeoplewhostutteraneeginvestigationofrhythmdyna",
+   "title": "Trait related sensorimotor deficits in people who stutter: An EEG investigation of μ rhythm dynamics during spontaneous fluency",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ion onset | intrusiveness=skin_contact | sensor_hardware=68-channel NeuroScan Quikcap (10-10 system), Synamps2, 500 Hz; EMG above/below lips | Representation.feature_dimensions=ICA μ-components (α~10 Hz, β~20 Hz peaks) over premotor cortex; ER"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "key": "t:silentspeechinterfaces",
+   "title": "Silent speech interfaces",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ructed_content | Synthesis.included_evidence={'families': ['ema_markers', 'us_optical', 'nam', 'glottal_em_vibration', 'semg', 'eeg', 'intracortical_bci']} | Synthesis.heterogeneity={'note': 'reported accuracies drawn from heterogeneous small-v"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.12.002",
+   "key": "t:modelingcoarticulationinemgbasedcontinuousspeechrecognition",
+   "title": "Modeling Coarticulation in EMG-based Continuous Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Modeling Coarticulation in EMG-based Continuous Speech Recognition | intended_use_cases=speech_restoration, private_communication, noisy_environment |"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2010.01.001",
+   "key": "p:doi-10.1016-j.specom.2010.01.001",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "speech synthesizer in real time with <50 ms neural-to-audio delay in a locked-in participant | technical_limits=surface EMG methods suit healthy individuals only; paralyzed users need intracortical approaches | output_authorization=continuous_"
+  },
+  {
+   "pid": "doi-10.1016-j.tics.2023.08.014",
+   "key": "t:innerspeechaslanguageprocessandcognitivetool",
+   "title": "Inner speech as language process and cognitive tool",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ", scalp_eeg, fmri, ecog | body_sites=face, scalp, cortex | Acquisition.sensor_geometry={'sensors': 'facial/articulatory EMG electrodes; scalp EEG; fMRI voxels; ECoG surface grids (cited methods, not deployed by this review)', 'coordinate_syste"
+  },
+  {
+   "pid": "doi-10.1038-s41378-019-0127-5",
+   "key": "t:anepidermalsemgtattoolikepatchasanewhumanmachineinterfaceforpatientswithlossofvo",
+   "title": "An epidermal sEMG tattoo-like patch as a new human–machine interface for patients with loss of voice",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An epidermal sEMG tattoo-like patch as a new human–machine interface for patients with loss of voice | intended_use_cases=speech_restorat"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-33457-9",
+   "key": "p:doi-10.1038-s41467-022-33457-9",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n biaxial strain gauges (~300 nm SiNM, <0.1 mm2 cells, <8 um stack) recording silent-speech skin strain; same-dimension sEMG electrode comparator | Study.study_design=controlled_experiment | Study.research_objective=demonstrate a scalable silen"
+  },
+  {
+   "pid": "doi-10.1038-s41597-022-01147-2",
+   "key": "t:thinkingoutloudanopenaccesseegbasedbcidatasetforinnerspeechrecognition",
+   "title": "Thinking out loud, an open-access EEG-based BCI dataset for inner speech recognition",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Spanish, no prior BCI experience, no hearing/speech loss | sensor_hardware=BioSemi ActiveTwo, 128 EEG + 8 external EOG/EMG channels, 24-bit, impedance <40ohm, reference-free CMS/DRL | Session.session_timing=single recording day, 3 consecutive"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06213-z",
+   "key": "p:doi-10.1038-s41597-025-06213-z",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sensor_hardware=NeuroScan SynAmps2 64ch 10-20, <5kOhm, 1000Hz, Curry 9.0 .cdt | sensor_hardware=NeuSen WM wireless 6ch sEMG, collarbone ground, 1000Hz; double-button 44x22mm on levator labii sup./risorius/zygomaticus/mentalis/anterior digastri"
+  },
+  {
+   "pid": "doi-10.1038-s41597-026-07809-9",
+   "key": "t:eegbasedbraincomputerinterfacebcidatasetfordirectionalwordrecognition",
+   "title": "EEG-based brain-computer interface (BCI) dataset for directional word recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ") in PAIRED overt + covert conditions — monopolar 38-ch 10-10 @500 Hz (Neurovisor NVX) + exploratory masseter/laryngeal EMG in a subset; fills niche between Kara One and Thinking Out Loud datasets | target_population=general_population | popul"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-28855-0",
+   "key": "t:rehanetarevinhybridattentionnetworkwithmultiscaleconvolutionforrobusteegartifact",
+   "title": "ReHA-Net: a ReVIN–hybrid attention network with multiscale convolution for robust EEG artifact removal in brain–computer interfaces",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "id Attention (temporal/spatial/frequency) + multiscale separable conv + ReVIN cross-subject normalization; denoises EOG/EMG-corrupted single-channel EEG as preprocessing enabling imagined-speech decoding, seizure detection etc. | target_popula"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-37421-1",
+   "key": "t:murhythmmotorauditorydelayinimaginedspeechmirrorsovertspeechtiming",
+   "title": "Mu rhythm motor-auditory delay in imagined speech mirrors overt speech timing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "opulation=healthy_volunteers | Dataset.content_inventory=orthographic /pa/, /ta/, /ka/ cues, 4 blocks x120 =480 trials; EMG jaw/lip 4-electrode monitoring; overt-speech pretest for onsets (median 412ms release burst) | modalities=meg, surface_"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-07464-7",
+   "key": "t:learningtooperateanimaginedspeechbraincomputerinterfaceinvolvesthespatialandfreq",
+   "title": "Learning to operate an imagined speech Brain-Computer Interface involves the spatial and frequency tuning of neural activity",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=scalp_eeg, surface_emg | sensor_hardware=64ch ANT Neuro eego mylab @512Hz, AFz ground, CPz ref, <20kΩ, LSL, right-face EMG monitor | Session.session_timing=5 consecutive days same time/day, ~2.5h each, 12-13h total; mental chronometry + BCI-c"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "key": "t:sensingtechnologiesforsilentspeechinterfaces",
+   "title": "Sensing technologies for silent speech interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "feedback (Fig.4 pipeline) | system_boundary=taxonomy comparison framework: off-body optical+acoustic; on-body IMU/TENG/EMG/strain/EEG; in-body ECoG/sEEG/MEA | representation_kind=heterogeneous: pixel/kinematic trajectories, spectral features,"
+  },
+  {
+   "pid": "doi-10.1044-2021_jslhr-20-00257",
+   "key": "p:doi-10.1044-2021_jslhr-20-00257",
+   "title": null,
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ", 'stress_tokens': 150, 'base_phrases': 50, 'unique_words': 1739, 'session_hr': '2-3'} | dataset_id=Vojtech et al. 2021 sEMG subvocal corpus (subset of Meltzner 980-phrase corpus) | sensor_hardware=Delsys Trigno Quattro wireless double-bar, 8 s"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-abca14",
+   "key": "t:towardsoptimizingelectrodeconfigurationsforsilentspeechrecognitionbasedonhighden",
+   "title": "Towards optimizing electrode configurations for silent speech recognition based on high-density surface electromyography",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "741-2552/abca14 | title=Towards optimizing electrode configurations for silent speech recognition based on high-density surface electromyography | authors=Mingxing Zhu, Haoshi Zhang, Xiaochen Wang, Xin Wang, Zijian Yang, Cheng Wang, Oluwarotimi Williams Samue"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad8d0a",
+   "key": "t:continuousanddiscretedecodingofovertspeechwithscalpelectroencephalographyeeg",
+   "title": "Continuous and discrete decoding of overt speech with scalp electroencephalography (EEG)",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "te articulatory/phoneme classes AND continuous acoustic features (MFCC) from non-invasive EEG during overt speech, with EMG decontamination | Study.unit_of_analysis=participant-independent models; accuracy above stratified DummyClassifier chan"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aeb073",
+   "key": "t:involuntaryfacialmuscleactivityduringimaginedvocalisationcontaminateseegandenabl",
+   "title": "Involuntary facial muscle activity during imagined vocalisation contaminates EEG and enables emotion decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "hether emotion is decodable from single-trial EEG during overt vs imagined vocalisation, and whether involuntary facial sEMG contaminates EEG decoding | Study.unit_of_analysis=single-trial EEG epochs (-1..5s) during emotional vocalisation; 5 em"
+  },
+  {
+   "pid": "doi-10.1088-1742-6596-1438.1.012032",
+   "key": "t:comparisonofclassifiersforemgbasedspeechrecognition",
+   "title": "Comparison of Classifiers for EMG based Speech Recognition",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.1088/1742-6596/1438/1/012032 | title=Comparison of Classifiers for EMG based Speech Recognition | authors=N. Srisuwan, P. Phukpattaranont, C. Limsakul | venue=J. Phys.: Conf. Ser. 1438 01203"
+  },
+  {
+   "pid": "doi-10.1101-2022.05.30.494046",
+   "key": "t:speechimagerydecodingasawindowtospeechplanningandproduction",
+   "title": "Speech imagery decoding as a window to speech planning and production",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cue, 1s later second fixation event; practice block of overt productions before MEG | Dataset.collection_protocol=MEG + EMG recorded during Imagery and Reading trial blocks; overt production practice block for timing calibration | modalities=m"
+  },
+  {
+   "pid": "doi-10.1101-2024.05.09.591996",
+   "key": "t:delineatingneuralcontributionstoelectroencephalogrambasedspeechdecoding",
+   "title": "Delineating neural contributions to electroencephalogram-based speech decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "al-averaged EEG waveforms | decoder_route=closed_set_classification | technical_essence=EEGNet 5-way word decoding from EMG-adaptive-filtered uhd-EEG with integrated-gradients attribution; online ensemble of top-4 models driving a Gmail comman"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3026579",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tracking, other | sensor_hardware=taxonomy across reviewed studies: EEG, ECoG, implanted microelectrode arrays (brain); sEMG, intramuscular EMG (muscle); EMA, PMA, ultrasound, video/lipreading, NAM microphone (articulator/glottal effects) | Pro"
+  },
+  {
+   "pid": "doi-10.1109-access.2024.3356597",
+   "key": "p:doi-10.1109-access.2024.3356597",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ration | sensor_hardware=4x Delsys Trigno bipolar electrodes on Buccinator, Masseter, Depressor anguli oris, Digastric; EMG 2000Hz, IMU 148Hz; 10-450Hz BP + 60Hz notch; MATLAB 2020a | intrusiveness=skin_contact | observed_quantities=muscle_act"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "key": "t:sessionindependentnonaudiblespeechrecognitionusingsurfaceelectromyography",
+   "title": "Session Independent Non-Audible Speech Recognition Using Surface Electromyography",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Session Independent Non-Audible Speech Recognition Using Surface Electromyography | authors=Lena Maier-Hein; Florian Metze; Tanja Schultz; Alex Waibel | venue=ASRU 2005 (Interactive Systems Labs,"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2006.1660093",
+   "key": "p:doi-10.1109-icassp.2006.1660093",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t | task_family=phoneme_or_character_classification | modalities=surface_emg, microphone | sensor_hardware=differential sEMG pairs w/ gel, 1-300Hz bandpass; EMG5 repositioned to orbicularis oris | intrusiveness=skin_contact | TrainingRun.traini"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2007.366934",
+   "key": "t:continuouselectromyographicspeechrecognitionwithamultistreamdecodingarchitecture",
+   "title": "Continuous Electromyographic Speech Recognition with a Multi-Stream Decoding Architecture",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Continuous Electromyographic Speech Recognition with a Multi-Stream Decoding Architecture | authors=Szu-Chen Stan Jou; Tanja Schultz; Alex Wai"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2009.4960405",
+   "key": "t:voiceconversionforvarioustypesofbodytransmittedspeech",
+   "title": "Voice conversion for various types of body transmitted speech",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rdware=NAM mic behind ear captures all body-transmitted styles through soft tissue (high quality, better usability than EMG/ultrasound); simultaneous air-mic reference | Cohort.demographics=4 Japanese speakers, 2 male + 2 female | Cohort.demog"
+  },
+  {
+   "pid": "doi-10.1109-jbhi.2020.3034158",
+   "key": "t:multimodaldatafusionofelectromyographyandacousticsignalsforthaisyllablerecogniti",
+   "title": "Multimodal Data Fusion of Electromyography and Acoustic Signals for Thai Syllable Recognition",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1109-jbhi.2020.3034158 | doi=10.1109/jbhi.2020.3034158 | title=Multimodal Data Fusion of Electromyography and Acoustic Signals for Thai Syllable Recognition | venue=IEEE Journal of Biomedical and Health Informatics | tas"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2738568",
+   "key": "t:emgtospeechdirectgenerationofspeechfromfacialelectromyographicsignals",
+   "title": "EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals | authors=M. Janke; L. Diener | venue=IEEE"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2740000",
+   "key": "t:silentspeechrecognitionasanalternativecommunicationdeviceforpersonswithlaryngect",
+   "title": "Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "De Lucia et al | venue=IEEE/ACM Transactions on Audio, Speech, and Language Processing 2017 | Study.research_objective=sEMG silent speech recognition as communication device after laryngectomy | Study.study_design=controlled_experiment | Study"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2752365",
+   "key": "t:biosignalbasedspokencommunicationasurvey",
+   "title": "Biosignal-based Spoken Communication: A Survey",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "gies split into a field-studied baseline category and a laboratory-small-subject category; visual articulatory data and EMG-based recognition are in the first | claim=Speech recognition from electrical brain signals has been limited to laborat"
+  },
+  {
+   "pid": "doi-10.1109-tim.2025.3583386",
+   "key": "p:doi-10.1109-tim.2025.3583386",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=Headphone-integrated multichannel textile-EMG wireless SSI (graphene/PEDOT:PSS electrodes + ESP32-S3 + 1D SE-ResNet) | task_family=command_selection | task_encoding="
+  },
+  {
+   "pid": "doi-10.1109-tnsre.2023.3266299",
+   "key": "p:doi-10.1109-tnsre.2023.3266299",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "c training only); no cross-subject/continuous free-speech eval; authors cite corpus size limit | dataset_id=in-house HD-sEMG corpus (15 subjects x 33 phrases x 20 reps) | Representation.feature_dimensions=T x 8 x 8 x 4 feature map (64 ch -> 8x8"
+  },
+  {
+   "pid": "doi-10.11159-icbes22.141",
+   "key": "t:myospeechasystemforrecognizingwordutterancesofthespeechimpaired",
+   "title": "Myo-Speech: A System for Recognizing Word Utterances of the Speech Impaired",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "olated_word_recognition | extra.Task.target=recognize unintelligible word utterances of speech-impaired volunteers from sEMG at sternocleidomastoid (not microphones) to reissue intelligible versions; 3-word personalized vocabulary | production_"
+  },
+  {
+   "pid": "doi-10.1186-1475-925x-10-31",
+   "key": "t:alternativecommunicationsystemsforpeoplewithseveremotordisabilitiesasurvey",
+   "title": "Alternative communication systems for people with severe motor disabilities: a survey",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| venue=J. NeuroEngineering and Rehabilitation 8:32 (BMC) | task_family=command_selection | extra.Task.target=survey of EMG/EOG/EEG biosignal AAC for severe motor disability (switch/proportional sensors: Morse, scanning, cursor/pointing, text"
+  },
+  {
+   "pid": "doi-10.13140-rg.2.2.34426.03527",
+   "key": "p:doi-10.13140-rg.2.2.34426.03527",
+   "title": null,
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "peech | Study.study_design=controlled_experiment | Dataset.content_inventory=Doctoral thesis (3 studies): ERPs + facial EMG recorded in TD children (Study I, n=18), children with ASD(LI) (Study II, n=10 + 13 matched controls), children with AS"
+  },
+  {
+   "pid": "doi-10.1371-journal-pone-0127040",
+   "key": "p:doi-10.1371-journal-pone-0127040",
+   "title": null,
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=PLoS ONE 10(6) (2015) | needs_manual_check=Tables 1-5 numeric grids partially transcribed, EMG figure captions | Study.study_design=controlled_experiment | task_encoding=attempted_utterance | task_family=phoneme_or"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3002178",
+   "key": "t:spatiotemporaldynamicscharacterisespectralconnectivityprofilesofcontinuousspeaki",
+   "title": "Spatiotemporal dynamics characterise spectral connectivity profiles of continuous speaking and listening",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ities=meg, microphone | body_sites=scalp, cortex | intrusiveness=external_noncontact | sensor_hardware=MEG + concurrent EMG; source-parcel connectivity to speech envelope | Representation.feature_dimensions=parcel-wise spectral connectivity pr"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0233282",
+   "key": "t:canwedecodephoneticfeaturesininnerspeechusingsurfaceelectromyography",
+   "title": "Can we decode phonetic features in inner speech using surface electromyography?",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.1371/journal.pone.0233282 | title=Can we decode phonetic features in inner speech using surface electromyography? | authors=Ladislas Nalborczyk, Romain Grandchamp, Ernst H. W. Koster, Marcela Perrone-Bertolotti, Hélène Lœvenbru"
+  },
+  {
+   "pid": "doi-10.1541-ieejeiss-138-828",
+   "key": "p:doi-10.1541-ieejeiss-138-828",
+   "title": null,
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| task_family=command_selection | target_population=general_population, other | dataset_id=4ch anterior-neck suprahyoid EMG task recordings | Cohort.demographics=participants 1-5 (P2-5 for transfer test); healthy volunteers seated | dataset_de"
+  },
+  {
+   "pid": "doi-10.15439-2017f153",
+   "key": "t:subvocalspeechrecognitionviaclosetalkmicrophoneandsurfaceelectromyogramusingdeep",
+   "title": "Subvocal Speech Recognition via Close-Talk Microphone and Surface Electromyogram Using Deep Learning",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "aper_id=doi-10.15439-2017f153 | doi=10.15439/2017f153 | title=Subvocal Speech Recognition via Close-Talk Microphone and Surface Electromyogram Using Deep Learning | venue=Proc. FedCSIS 2017, pp. 165-168 | task_family=isolated_word_recognition | extra.Task.tar"
+  },
+  {
+   "pid": "doi-10.1586-erd.10.34",
+   "key": "t:developmentofspeechprosthesescurrentstatusandrecentadvances",
+   "title": "Development of speech prostheses: current status and recent advances",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "coding driving a real-time speech synthesizer | technical_limits=indirect letter-selection BCIs limited to ~1 word/min; EMG contamination undermines noninvasive signals in ALS patients; intracortical approaches carry implant risks"
+  },
+  {
+   "pid": "doi-10.1587-transinf-2019edp7211",
+   "key": "p:doi-10.1587-transinf-2019edp7211",
+   "title": null,
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "endency=self_contained | extra.Protocol.evaluation_target=prediction gain, PESQ, STOI; method comparisons A-A/S-S/A-S + EMG + image-based; listener discrimination | EvaluationProtocol.statistical_plan=silent-vs-audible discrepancy analysis; ne"
+  },
+  {
+   "pid": "doi-10.17851-2237-2083.30.3.1314-1338",
+   "key": "p:doi-10.17851-2237-2083.30.3.1314-1338",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nteers | intended_use_cases=research_of_inner_speech | modalities=surface_emg, scalp_eeg | sensor_hardware=varied: e.g. EMG 7-electrode layouts, EGG 10/20 systems | intrusiveness=skin_contact | observed_quantities=muscle_activity, neural_activ"
+  },
+  {
+   "pid": "doi-10.18653-v1-2020.emnlp-main.445",
+   "key": "t:digitalvoicingofsilentspeech",
+   "title": "Digital Voicing of Silent Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| elicitation=instructed_content | production_labels=ordinary_voiced_speech, silent_articulation | representation_kind=EMG: Jou TD features (5/ch: low/high-band energies, means, ZCR via 134Hz triangular split; 27ms win/10ms shift) + 16-pt STF"
+  },
+  {
+   "pid": "doi-10.18653-v1-2021.acl-short.23",
+   "key": "t:animprovedmodelforvoicingsilentspeech",
+   "title": "An Improved Model for Voicing Silent Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "licitation=instructed_content | production_labels=ordinary_voiced_speech, silent_articulation | representation_kind=raw EMG: 60Hz-harmonics band-stop + 2Hz HP, resample 1000->800Hz, scale /10 -> 3 residual 1-D conv blocks (x2 downsample each,"
+  },
+  {
+   "pid": "doi-10.18653-v1-2025.acl-short.56",
+   "key": "p:doi-10.18653-v1-2025.acl-short.56",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=EMG-Ad: trainable EMG adaptor (BiLSTM core, 6M params) feeding frozen LLaMA 2-7B / LLaMA 3.2-3B | task_encoding=natural_utt"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10426456",
+   "key": "t:metricbasedfewshotlearningframeworkforuserdefinedvocabularyregistrationinelectro",
+   "title": "Metric-Based Few-Shot Learning Framework for User-Defined Vocabulary Registration in Electromyography-Based Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ".21203/rs.3.rs-10426456/v1 | title=Metric-Based Few-Shot Learning Framework for User-Defined Vocabulary Registration in Electromyography-Based Silent Speech Interfaces | authors=Hyeseong Jeon, Jangjay Sohn, Sungmin Jung, Taehee Kim, Chang-Hwan Im | ve"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-7777281-v1",
+   "key": "t:softactiveemginterfaceformachinelearningenabledsilentspeechrecognition",
+   "title": "Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.21203-rs.3.rs-7777281-v1 | doi=10.21203/rs.3.rs-7777281/v1 | title=Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition | venue=Research Square preprint (Yokohama National Un"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9365678-v1",
+   "key": "t:semanticawaredecodingofcovertinnerspeechamultimodaleegemgaudioframework",
+   "title": "Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Audio Framework",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.21203-rs.3.rs-9365678-v1 | title=Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Audio Framework | authors=Ahmadi, Santamaría-Vázquez, Mesin | venue=Research Square (preprint) | review_state=source_ch"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2023-1881",
+   "key": "p:doi-10.21437-interspeech.2023-1881",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=HiTZ Spanish sEMG phone classifier (Quattrocentro + LDA→FFNN) | intended_use_cases=speech_restoration | modalities=surface_emg, microphon"
+  },
+  {
+   "pid": "doi-10.21437-odyssey.2026-19",
+   "key": "t:adaptivephonewiseweightedlossforsilentspeechrestorationincontinuousspanish",
+   "title": "Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t | Study.research_objective=does adaptive phone-aware weighting of frame loss improve silent speech restoration across EMG and lipreading? | acoustic_mode=no_vocalization | extra.Production.scope_note=silent mouthed speech; audible paired rec"
+  },
+  {
+   "pid": "doi-10.22214-ijraset.2026.82364",
+   "key": "t:emgbasedsilentspeechrecognition",
+   "title": "EMG Based Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.22214/ijraset.2026.82364 | title=EMG Based Silent Speech Recognition | authors=S Swetha, Sharmeela AS, Sharmila R | venue=International Journal for Research"
+  },
+  {
+   "pid": "doi-10.26021-8583",
+   "key": "p:doi-10.26021-8583",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rest with white circle; 20 picture-namings + 20 purses + 5 sentences per participant | claim=AWS and AWNS differ in lip EMG laterality: for both speech and non-speech tasks the highest peak amplitude was at LL for AWS but RL for AWNS; lower-li"
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "key": "t:personalizingmyoelectricsilentspeechinterfacesviacrossspeakertrainingandvoicetim",
+   "title": "Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "(SuUB repository) | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=enable EMG-to-speech in personal voices, remove speaker-specific training, and reach real-time low-latency synthesis for deployabl"
+  },
+  {
+   "pid": "doi-10.31142-ijtsrd5774",
+   "key": "p:doi-10.31142-ijtsrd5774",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "jtsrd5774; P.Tamil Selvan & supervisor Senthil Kumar A.V, Hindusthan College of Arts & Science, Coimbatore | dataset_id=EMG MUP multisample data (unspecified corpus; QEMG context) | Representation.transformation_definition=aggregate feature se"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-x7emk",
+   "key": "t:distinctneuralmechanismssupportinnerspeakingandinnerhearing",
+   "title": "Distinct neural mechanisms support inner speaking and inner hearing",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "mechanisms, via TMS-evoked MEPs over lip primary motor cortex | Study.unit_of_analysis=MEP amplitude (AUC of rectified EMG) over orbicularis oris and APB per inner-speech mode x syllable | task_encoding=task_evoked_inner | target_population=g"
+  },
+  {
+   "pid": "doi-10.31258-jamt.2.2.74-84",
+   "key": "t:electroencephalogrameegbasedimaginedspeechdecodingandrecognition",
+   "title": "Electroencephalogram (EEG) Based Imagined Speech Decoding and Recognition",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ch datasets remain few; cross-subject variability high | scope_limits=review covers EEG-based imagined speech only (not EMG/acoustic SSI); no original experiment | cited RF vowel accuracy | cited SVM vowel accuracy | multichannel EEG electrode"
+  },
+  {
+   "pid": "doi-10.31796-ogummf.1871961",
+   "key": "t:decodingbrainsignalsforinnerspeecheegsignalsubbanddecompositionandmachinelearnin",
+   "title": "Decoding Brain Signals for Inner Speech: EEG Signal Sub-Band Decomposition and Machine Learning Approach",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "uctionCondition.activity_origin=instructed_imagery | Acquisition.sensor_geometry=BioSemi ActiveTwo 128 EEG + 8 aux (EOG/EMG), 136 ch | Acquisition.temporal_resolution=1024 Hz sampling | Acquisition.signal_quality=ICA artifact processing on EEG"
+  },
+  {
+   "pid": "doi-10.3389-flang.2025.1632226",
+   "key": "p:doi-10.3389-flang.2025.1632226",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tical velocity onset/offset v>0.1 m/s; sign split into preparation/sign/down phases | Representation.feature_dimensions=EMG: mean & median frequency + power in 5 bands (6-15,16-25,26-60,61-75,76-140 Hz); adapted Rudolph co-contraction index (e"
+  },
+  {
+   "pid": "doi-10.3389-fnbot.2022.971446",
+   "key": "t:anovelsilentspeechrecognitionapproachbasedonparallelinceptionconvolutionalneural",
+   "title": "A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "1, native Mandarin | observed_quantities=muscle_activity | intrusiveness=skin_contact | sensor_hardware=NSW308M bipolar EMG system (Neuracle Technology); 6 channels over mentalis/risorius/levator labii sup/ant digastric/mylohyoid/platysma + co"
+  },
+  {
+   "pid": "doi-10.3389-fninf.2025.1583428",
+   "key": "t:frompronouncedtoimaginedimprovingspeechdecodingwithmulticonditioneegdata",
+   "title": "From pronounced to imagined: improving speech decoding with multi-condition EEG data",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ground, right-earlobe reference; g.tec g.HIAMP amplifier at 1,200 Hz; Butterworth band-pass 0.5-500 Hz; 60 Hz notch; 2 EMG electrodes each side (major zygomatic + triangular); microphone audio | Session.session_timing=single session; 8 blocks"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2022.941594",
+   "key": "t:towardsevaluatingpitchrelatedphonationfunctioninspeechcommunicationusinghighdens",
+   "title": "Towards Evaluating Pitch-Related Phonation Function in Speech Communication Using High-Density Surface Electromyography",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nins.2022.941594 | title=Towards Evaluating Pitch-Related Phonation Function in Speech Communication Using High-Density Surface Electromyography | venue=Frontiers in Neuroscience 16:941594 | production_labels=ordinary_voiced_speech | ProductionCondition.repor"
+  },
+  {
+   "pid": "doi-10.3390-app13137746",
+   "key": "t:framebasedphoneclassificationusingemgsignals",
+   "title": "Frame-Based Phone Classification Using EMG Signals",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-app13137746 | doi=10.3390/app13137746 | title=Frame-Based Phone Classification Using EMG Signals | venue=Applied Sciences 13(13):7746 (MDPI, CC-BY) | task_family=phoneme_or_character_classification | extra.Ta"
+  },
+  {
+   "pid": "doi-10.3390-brainsci10070442",
+   "key": "t:silentspeechdecodingusingspectrogramfeaturesbasedonneuromuscularactivities",
+   "title": "Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ce_checked | Study.study_design=controlled_experiment | Study.research_objective=decode silent/mimed speech from facial sEMG via channel-interactive spectrogram features + deep decoders | Study.unit_of_analysis=per-word classification accuracy"
+  },
+  {
+   "pid": "doi-10.3390-brainsci12070818",
+   "key": "t:sequencetosequencevoicereconstructionforsilentspeechinatonallanguage",
+   "title": "Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "phone | observed_quantities=muscle_activity, air_acoustics | intrusiveness=skin_contact | sensor_hardware=multi-channel sEMG recorder, Ag/AgCl wet electrodes; ch1 differential + 4 single; positions: nose±1cm, right mouth corner, left chin corne"
+  },
+  {
+   "pid": "doi-10.3390-s21041399",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "DNN-HMM only phoneme error rate | DNN-HMM + DCCA phoneme error rate | DNN-HMM + DCCA + fMLLR phoneme error rate | 1985 EMG five-vowel word recognition accuracy | Janke 2010 spectral-mapping word recognition accuracy | Srisuwan 2014 moving-ave"
+  },
+  {
+   "pid": "doi-10.3390-s23041971",
+   "key": "t:futurespeechinterfaceswithsensorsandmachineintelligence",
+   "title": "Future Speech Interfaces with Sensors and Machine Intelligence",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s): frames SSI/VSR motivation (privacy, inclusivity, noise robustness); taxonomy — AVSR (mic+lip video), classical SSI (sEMG/EMA/ultrasound/radar), CNN lipreading architectures, speech-inclusivity tools; notes non-acoustic signal handling lags"
+  },
+  {
+   "pid": "doi-10.3390-s23125575",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuralsignalsareview",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "overt, silent, imagined, attempted) and handwriting from invasive (ECoG/sEEG/intracortical) and non-invasive (EEG/SSVEP/sEMG) neural signals published 2014-2022: signal collection, preprocessing, feature extraction, classical vs deep-learning m"
+  },
+  {
+   "pid": "doi-10.3390-s24134125",
+   "key": "t:wirelessmouthmotionrecognitionsystembasedoneegemgsensorsforseverespeechimpairmen",
+   "title": "Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s24134125 | doi=10.3390/s24134125 | title=Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments | venue=Sensors (MDPI) 24(13):4125 | task_family=phoneme_or_character_classificat"
+  },
+  {
+   "pid": "doi-10.3390-s25030781",
+   "key": "t:electrodesetupforelectromyographybasedsilentspeechinterfacesapilotstudy",
+   "title": "Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s25030781 | doi=10.3390/s25030781 | title=Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study | venue=Sensors (MDPI) 25(3):781 | task_family=phoneme_or_character_"
+  },
+  {
+   "pid": "doi-10.3390-s25082624",
+   "key": "t:awearablesilenttextinputsystemusingemgandpiezoelectricsensors",
+   "title": "A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s25082624 | doi=10.3390/s25082624 | title=A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | venue=Sensors (MDPI) 25(8):2624 | task_family=spelling_text_entry | extra.Task.target=silen"
+  },
+  {
+   "pid": "doi-10.3390-s25196168",
+   "key": "t:sentencelevelsilentspeechrecognitionusingawearableemgeegsensorsystemwithaidriven",
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "aper_id=doi-10.3390-s25196168 | doi=10.3390/s25196168 | title=Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model | venue=Sensors (MDPI) 25(19):6168 | task_family=sent"
+  },
+  {
+   "pid": "doi-10.3390-vibration5040041",
+   "key": "p:doi-10.3390-vibration5040041",
+   "title": null,
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e | task_family=intermediate_signal_processing | target_population=general_population, laryngectomy | dataset_id=custom sEMG+acoustic speech task corpus (10 participants) | Cohort.demographics=10 adults, 5F/5M, M29.8 SD9.6 range 21-53 yrs; flue"
+  },
+  {
+   "pid": "doi-10.48550-arxiv.2407.21345",
+   "key": "t:towardsemgtospeechwithanecklaceformfactor",
+   "title": "Towards EMG-to-Speech with a Necklace Form Factor",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards EMG-to-Speech with a Necklace Form Factor | authors=P. Wu; R. Kaveh; R. Nautiyal; C. Zhang; A. Guo; A. Kachinthaya; T. Mish"
+  },
+  {
+   "pid": "doi-10.48550-arxiv.2411.02591",
+   "key": "t:geometryoforofacialneuromuscularsignalsspeecharticulationdecodingusingsurfaceele",
+   "title": "Geometry of orofacial neuromuscular signals: speech articulation decoding using surface electromyography",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Geometry of orofacial neuromuscular signals: speech articulation decoding using surface electromyography | authors=H.T. Gowda; Z.D. McNaughton; L.M. Miller | venue=Journal of Neural Engineering | Study.research_objectiv"
+  },
+  {
+   "pid": "doi-10.48550-arxiv.2501.06530",
+   "key": "t:multimodalspeechenhancementwithlimitedelectromyographychannels",
+   "title": "Multi-modal Speech Enhancement with Limited Electromyography Channels",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Multi-modal Speech Enhancement with Limited Electromyography Channels | authors=F. Feng; L. Xu; R.K. Das | Study.research_objective=few-channel EMG multimodal SE | Study.study"
+  },
+  {
+   "pid": "doi-10.5220-0001549601550162",
+   "key": "t:towardsspeakeradaptivespeechrecognitionbasedonsurfaceelectromyography",
+   "title": "Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography | authors=Michael Wand; Tanja Schultz | venue=BIOSIGNALS 2008 | Study.research_objective=speaker-independent and s"
+  },
+  {
+   "pid": "doi-10.5220-0002814100220031",
+   "key": "t:aspectralmappingmethodforemgbasedrecognitionofsilentspeech",
+   "title": "A Spectral Mapping Method for EMG-based Recognition of Silent Speech",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Spectral Mapping Method for EMG-based Recognition of Silent Speech | authors=Matthias Janke; Michael Wand; Tanja Schultz | venue=ICINCO 2010 (SciTePres"
+  },
+  {
+   "pid": "doi-10.5220-0003169702950300",
+   "key": "t:sessionindependentemgbasedspeechrecognition",
+   "title": "Session-Independent EMG-Based Speech Recognition",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Session-Independent EMG-Based Speech Recognition | authors=M. Wand; T. Schultz | venue=Proc. BIOSIGNALS 2011 | Study.research_objective=robust"
+  },
+  {
+   "pid": "doi-10.5220-0003786100910100",
+   "key": "t:towardsasilentspeechinterfaceforportuguesesurfaceelectromyographyandthenasalityc",
+   "title": "Towards a Silent Speech Interface for Portuguese: Surface Electromyography and the nasality challenge",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d=doi-10.5220-0003786100910100 | doi=10.5220/0003786100910100 | title=Towards a Silent Speech Interface for Portuguese: Surface Electromyography and the nasality challenge | authors=João Freitas, António Teixeira, Miguel Sales Dias | question=is the sEMG sile"
+  },
+  {
+   "pid": "doi-10.5220-0004252400890096",
+   "key": "p:doi-10.5220-0004252400890096",
+   "title": null,
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ers_per_setup': 'A-1:3,A-2:2,B-1:6,B-2:4', 'sessions_per_setup': 'A-1:6,A-2:2,B-1:7,B-2:4'} | dataset_description=array EMG + parallel audio of read sentences; Set1 10 BASE test + 40 train; Set2 160 train + 20 test | Dataset.counts_by_unit={'s"
+  },
+  {
+   "pid": "doi-10.5772-16622",
+   "key": "t:towardsaugmentativespeechcommunication",
+   "title": "Towards Augmentative Speech Communication",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tomatic recognition of Cued Speech (lip shape + hand shape/position) and survey of augmented speech modalities (visual, EMG, brain) for users with speech/hearing disability | production_labels=ordinary_voiced_speech, other | Cohort.demographic"
+  },
+  {
+   "pid": "doi-10.5772-60467",
+   "key": "t:silentspeechrecognitionbysurfaceelectromyography",
+   "title": "Silent Speech Recognition by Surface Electromyography",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.5772-60467 | doi=10.5772/60467 | title=Silent Speech Recognition by Surface Electromyography | authors=Andrzej B. Dobrucki, Piotr Pruchnicki, Przemysław Plaskota, Piotr Staroniewicz, Stefan Brachmański, Maci"
+  },
+  {
+   "pid": "doi-10.5772-intechopen.1008554",
+   "key": "t:perspectivechaptersilentspeechinterfacebasedonneuralactivityashortreview",
+   "title": "Perspective Chapter: Silent Speech Interface Based on Neural Activity - A Short Review",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "onment, private_communication, device_control | Study.research_objective=survey SSI sensing techs (EEG/ECoG/fNIRS/MEG + sEMG/iEMG/MMG/piezo + US/optical), signal-processing+ML pipeline, use cases, challenges | Study.unit_of_analysis=biosignal m"
+  },
+  {
+   "pid": "doi-10.7302-25565",
+   "key": "p:doi-10.7302-25565",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e | vocabulary_regime=not_a_word_task | dataset_id=Monkeys N (2x64ch Utah arrays motor cortex + 8 intramuscular bipolar EMG forearm FCR/FDPx3/FCU/ECRB/EIP/EDC) and W (96ch array); SBP 300-1000Hz 20ms bins; EMG 2kHz->100-500Hz BP->rectify->6Hz"
+  },
+  {
+   "pid": "dtic-ada410037",
+   "key": "t:hiddenmarkovmodelclassificationofmyoelectricsignalsinspeech",
+   "title": "Hidden Markov Model Classification of Myoelectric Signals in Speech",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "periment | Study.research_objective=evaluate HMM vs LDA classifier resilience to temporal misalignment for MES (surface EMG) speech recognition | Study.unit_of_analysis=word repetition | task_family=isolated_word_recognition | task_encoding=na"
+  },
+  {
+   "pid": "isca-aminidigehsara22_interspeech",
+   "key": "t:auserfriendlyheadsetforradarbasedsilentspeechrecognition",
+   "title": "A User-Friendly Headset for Radar-Based Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ual; headset repositioning not worse than tape and more comfortable/portable than prior mounts (350g US headset, gypsum sEMG mask) | evidence_relation=supported_within_scope | technical_limits=only 5 male speakers; gains non-uniform across spea"
+  },
+  {
+   "pid": "isca-anderson15_interspeech",
+   "key": "t:acomprehensive3dbiomechanicallydrivenvocaltractmodelincludinginversedynamicsfors",
+   "title": "A comprehensive 3D biomechanically-driven vocal tract model including inverse dynamics for speech research",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s=glottis still lumped two-mass; targets sparse (6 midsagittal points); validation is self-consistency not ground-truth EMG; single-subject geometry | target point count | vowel count"
+  },
+  {
+   "pid": "isca-bjorkner05_interspeech",
+   "key": "t:subglottalpressureandnaqvariationinvoiceproductionofclassicallytrainedbaritonesi",
+   "title": "Subglottal Pressure and NAQ Variation in Voice Production of Classically Trained Baritone Singers",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tested; no DC flow information (mic-based inverse filter); phonation-mode attribution is indirect (no laryngeal imaging/EMG); Psen normalization assumptions; low-Ps AQ upturn could be falsetto register rather than phonation-mode change; lowest"
+  },
+  {
+   "pid": "isca-blanco26-phonewise",
+   "key": "t:adaptivephonewiseweightedlossforsilentspeechrestorationincontinuousspanish",
+   "title": "Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "bjective=adaptive phone-aware weighted loss for speaker adaptation in continuous-Spanish silent-speech synthesis across sEMG and lipreading: re-weights phones with larger errors; EMG speaker-avg WER 63.7->61.0 (scratch encoder); lipreading base"
+  },
+  {
+   "pid": "isca-botelho20-speech2emg",
+   "key": "t:towardsilentparalinguisticsspeechtoemgretrievingarticulatorymuscleactivityfromsp",
+   "title": "Toward Silent Paralinguistics: Speech-to-EMG – Retrieving Articulatory Muscle Activity from Speech",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Toward Silent Paralinguistics: Speech-to-EMG – Retrieving Articulatory Muscle Activity from Speech | authors=Botelho, Schultz | venue=Interspeech 2020 | Study.resea"
+  },
+  {
+   "pid": "isca-botelho20_interspeech",
+   "key": "p:isca-botelho20_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "bulary_regime=open_vocabulary | scope_limits=step 2 uses true (not synthesized) TD features - proof-of-concept; TD->raw EMG trained pooled across channels/speakers/session | Cohort.demographics=8 speakers; spk2 32 sessions, spk8 19, others <=3"
+  },
+  {
+   "pid": "isca-boucher07_interspeech",
+   "key": "p:isca-boucher07_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=observational | Study.research_objective=define physiological (laryngeal EMG) markers of muscle fatigue and isolate valid acoustic warning signs | intended_use_cases=other, speech_restoration | ta"
+  },
+  {
+   "pid": "isca-brumberg15_interspeech",
+   "key": "t:temporaldynamicsofthespeechreadinesspotentialanditsuseinaneuraldecoderofspeechmo",
+   "title": "Temporal dynamics of the speech readiness potential, and its use in a neural decoder of speech-motor intention",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "alp, lips, other | intrusiveness=skin_contact | Representation.feature_dimensions=EEG epochs 2 s (-1.5 to +0.5 s around EMG onset), 0.1-10 Hz bandpass, baseline (-1.5,-1.0) removed, ICA-cleaned; RP = averaged EEG per subject/electrode/conditio"
+  },
+  {
+   "pid": "isca-dang98_icslp",
+   "key": "t:speechproductionofvowelsequencesusingaphysiologicalarticulatorymodel",
+   "title": "Speech production of vowel sequences using a physiological articulatory model",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "muscle workspace -> positive projections = activation magnitudes; antagonist reciprocity emerges; activations resemble EMG | technical_essence=tongue-wall collision: equilibrium position = projection of free-flight target onto hit triangle; s"
+  },
+  {
+   "pid": "isca-deng09-semgdisord",
+   "key": "t:disorderedspeechrecognitionusingacousticandsemgsignals",
+   "title": "Disordered Speech Recognition Using Acoustic and sEMG Signals",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Disordered Speech Recognition Using Acoustic and sEMG Signals | authors=Deng, Heaton, Colby, Roy, Meltzner, De Luca, Gil | venue=Interspeech 2009 | Study.research_objective="
+  },
+  {
+   "pid": "isca-deng09_interspeech",
+   "key": "p:isca-deng09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=first dysarthric speech recognition study using sEMG (vocalized + mouthed) alone and fused with acoustic | task_family=isolated_word_recognition | intended_use_cases=speech"
+  },
+  {
+   "pid": "isca-deng14b-practicalssi",
+   "key": "t:towardsapracticalsilentspeechrecognitionsystem",
+   "title": "Towards a Practical Silent Speech Recognition System",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "interface study | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=practical sEMG silent speech recognition | tested_population=target_users | metric"
+  },
+  {
+   "pid": "isca-deng14b_interspeech",
+   "key": "t:towardsapracticalsilentspeechrecognitionsystem",
+   "title": "Towards a Practical Silent Speech Recognition System",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards a Practical Silent Speech Recognition System | system_name=BAE sEMG silent speech interface: 8 sEMG channels (4 face + 4 neck/chin) → per-channel 7-dim cepstral + delta, mean/variance nor"
+  },
+  {
+   "pid": "isca-diener15_interspeech",
+   "key": "t:codebookclusteringforunitselectionbasedemgtospeechconversion",
+   "title": "Codebook Clustering for Unit Selection based EMG-to-Speech Conversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Codebook Clustering for Unit Selection based EMG-to-Speech Conversion | system_name=Unit-selection EMG-to-speech with two-stage k-means codebook clustering: sEMG (6-ch"
+  },
+  {
+   "pid": "isca-diener18_interspeech",
+   "key": "t:investigatingobjectiveintelligibilityinrealtimeemgtospeechconversion",
+   "title": "Investigating Objective Intelligibility in Real-Time EMG-to-Speech Conversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Investigating Objective Intelligibility in Real-Time EMG-to-Speech Conversion | task_family=speech_reconstruction | Study.study_design=system_proposal | tested_population=healt"
+  },
+  {
+   "pid": "isca-diener20-emgmode",
+   "key": "t:towardssilentparalinguisticsderivingspeakingmodeandspeakeridfromelectromyographi",
+   "title": "Towards Silent Paralinguistics: Deriving Speaking Mode and Speaker ID from Electromyographic Signals",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards Silent Paralinguistics: Deriving Speaking Mode and Speaker ID from Electromyographic Signals | authors=Diener, Janke, Schultz | venue=Interspeech 2020 | Study.research_objective=speaking mode and sp"
+  },
+  {
+   "pid": "isca-diener20_interspeech",
+   "key": "t:towardssilentparalinguisticsderivingspeakingmodeandspeakeridfromelectromyographi",
+   "title": "Towards Silent Paralinguistics: Deriving Speaking Mode and Speaker ID from Electromyographic Signals",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards Silent Paralinguistics: Deriving Speaking Mode and Speaker ID from Electromyographic Signals | system_name=Silent Computational Paralinguistics (SCP): (1) direct EMG paralinguistics — LDA/RF on TD+F"
+  },
+  {
+   "pid": "isca-diener20b_interspeech",
+   "key": "t:cslemgarrayanopenaccesscorpusforemgtospeechconversion",
+   "title": "CSL-EMG Array: An Open Access Corpus for EMG-to-Speech Conversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=CSL-EMG Array: An Open Access Corpus for EMG-to-Speech Conversion | system_name=online EMG-to-Speech baseline: C-TD15 causal fe"
+  },
+  {
+   "pid": "isca-fang08_interspeech",
+   "key": "t:amodelbasedinvestigationofactivationpatternsofthetonguemusclesforvowelproduction",
+   "title": "A model based investigation of activation patterns of the tongue muscles for vowel production",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y.unit_of_analysis=per-vowel midsagittal tongue-contour and tongue-width error (cm) + per-muscle activation (Newton) vs EMG consistency | task_encoding=attempted_utterance | target_population=general_population | tested_population=healthy_volu"
+  },
+  {
+   "pid": "isca-ferreira21_interspeech",
+   "key": "p:isca-ferreira21_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "kept consistent pattern (best-case proxy) | dataset_id=AAL 13-word EP radar corpus (same corpus as earlier video/depth/sEMG/UD studies) | Dataset.collection_protocol=TI DemoVisualizer; LCD shows random word, beep + green screen cues utterance;"
+  },
+  {
+   "pid": "isca-freitas14_interspeech",
+   "key": "t:enhancingmultimodalsilentspeechinterfaceswithfeatureselection",
+   "title": "Enhancing Multimodal Silent Speech Interfaces with Feature Selection",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Speech Interfaces with Feature Selection | system_name=Quad-modal SSI testbed: Kinect video + depth, Plux 5-pair facial sEMG (+reference), custom UDS board (Zhu et al.; band 2275–5200Hz, DCT-38); RRFS feature-selection filters (MI, Fisher super"
+  },
+  {
+   "pid": "isca-han26f-tapets",
+   "key": "t:tapetstimealignedphonemeguidingforemgtospeechsynthesis",
+   "title": "TAP-ETS: Time Aligned Phoneme Guiding for EMG-to-Speech Synthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=TAP-ETS: Time Aligned Phoneme Guiding for EMG-to-Speech Synthesis | authors=Dongyub Han, Injune Hwang, Jaejun Lee, Jiwon Lee, Kyogu Lee | venue=Interspeech 2026 | do"
+  },
+  {
+   "pid": "isca-herff11_interspeech",
+   "key": "t:impactofdifferentfeedbackmechanismsinemgbasedspeechrecognition",
+   "title": "Impact of Different Feedback Mechanisms in EMG-based Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Impact of Different Feedback Mechanisms in EMG-based Speech Recognition | system_name=surface-EMG silent-speech recognition with feedback manipulation: none / mirror"
+  },
+  {
+   "pid": "isca-hirayama94_icslp",
+   "key": "t:neuralnetworkpredictionoflipshapefrommuscleemginjapanesespeech",
+   "title": "Neural network prediction of lip shape from muscle EMG in Japanese speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Neural network prediction of lip shape from muscle EMG in Japanese speech | venue=Proc. ICSLP 1994 (Yokohama) | task_family=intermediate_signal_processing | population_descri"
+  },
+  {
+   "pid": "isca-inoue25b-eegemg",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations | authors=Inoue, et-al | venue=Interspeech 2025 | Study.research_objective=E"
+  },
+  {
+   "pid": "isca-inoue25b_interspeech",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-inoue25b_interspeech | title=A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations | authors=Masakazu Inoue, Motoshige Sato, Kenichi Tomeoka, Nathania Nah, Eri"
+  },
+  {
+   "pid": "isca-janke10",
+   "key": "p:isca-janke10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=KIT EMG silent speech recognizer (3-state bundled-phonetic-feature HMM, TD15+LDA front-end, phoneme-class spectral mapping) | s"
+  },
+  {
+   "pid": "isca-janke10-emgfeedback",
+   "key": "t:impactoflackofacousticfeedbackinemgbasedsilentspeechrecognition",
+   "title": "Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition | authors=Janke, Wand, Heistermann, Schultz | venue=Interspeech 2010 | Study.research_o"
+  },
+  {
+   "pid": "isca-janke10_interspeech",
+   "key": "t:impactoflackofacousticfeedbackinemgbasedsilentspeechrecognition",
+   "title": "Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca:janke10_interspeech | title=Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition | authors=Matthias Janke, Michael Wand, Tanja Schultz | venue=Interspeech 2010 | review"
+  },
+  {
+   "pid": "isca-jaumardhakoun17_interspeech",
+   "key": "t:anapparatustoinvestigatewesternoperasingingskilllearningusingperformanceandresul",
+   "title": "An Apparatus to Investigate Western Opera Singing Skill Learning Using Performance and Result Biofeedback, and Measuring its Neural Correlates",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t_articulation | elicitation=instructed_content | production_labels=ordinary_voiced_speech, other | representation_kind=EMG Fourier features selected by orthogonal forward selection in 205-245Hz band + normalized singing power ratio (nSPR) aud"
+  },
+  {
+   "pid": "isca-jou06_interspeech",
+   "key": "t:towardscontinuousspeechrecognitionusingsurfaceelectromyography",
+   "title": "Towards Continuous Speech Recognition Using Surface Electromyography",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards Continuous Speech Recognition Using Surface Electromyography | authors=Szu-Chen Jou; Tanja Schultz; Matthias Walliczek; Florian Kraft; Alex Waibel | venue=INTERSPEECH 2006 - I"
+  },
+  {
+   "pid": "isca-kim10i_interspeech",
+   "key": "t:kinematicanalysisoftonguemovementcontrolinspasticdysarthria",
+   "title": "Kinematic Analysis of Tongue Movement Control in Spastic Dysarthria",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cm from tip; head-reference on nose bridge + L/R tragus; jaw, UL, LL and both lip corners; palate trace; concurrent EGG+sEMG (collected, not reported) | Representation.feature_dimensions=inferior-superior tongue-tip displacement/velocity/accele"
+  },
+  {
+   "pid": "isca-kiritani94_icslp",
+   "key": "t:intonationpatternwithfocusandrelatedmuscleactivitiesintokyodialect",
+   "title": "Intonation pattern with focus and related muscle activities in Tokyo dialect",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lities=intramuscular_emg, microphone | observed_quantities=muscle_activity | representation_kind=10ms-averaged absolute EMG + autocorrelation F0, averaged over 10 reps | ProcessingStep.architecture=linear second-order critically-damped system"
+  },
+  {
+   "pid": "isca-kuratate99_eurospeech",
+   "key": "t:audiovisualsynthesisoftalkingfacesfromspeechproductioncorrelates",
+   "title": "Audio-visual synthesis of talking faces from speech production correlates",
+   "year": 1999,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "doi=10.21437/Eurospeech.1999-327 | Study.research_objective=replace linear estimation w/ simple NN for face-motion-from-EMG and from-acoustics; add 3D head-motion/F0 coupling; parameterize talking-face animation from production correlates | St"
+  },
+  {
+   "pid": "isca-lee25d-semgartic",
+   "key": "t:articulatoryfeaturepredictionfromsurfaceemgduringspeechproduction",
+   "title": "Articulatory Feature Prediction from Surface EMG during Speech Production",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Articulatory Feature Prediction from Surface EMG during Speech Production | venue=Interspeech 2025 | Study.research_objective=sEMG articulatory feature prediction | Stu"
+  },
+  {
+   "pid": "isca-lee25d_interspeech",
+   "key": "t:articulatoryfeaturepredictionfromsurfaceemgduringspeechproduction",
+   "title": "Articulatory Feature Prediction from Surface EMG during Speech Production",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Articulatory Feature Prediction from Surface EMG during Speech Production | venue=Proc. Interspeech 2025 | intended_use_cases=speech_restoration, assistive_text_entry |"
+  },
+  {
+   "pid": "isca-lee26b-rtmri",
+   "key": "t:anapproachtosimultaneousacquisitionofrealtimemrivideoeegandsurfaceemgforarticula",
+   "title": "An Approach to Simultaneous Acquisition of Real-Time MRI Video, EEG, and Surface EMG for Articulatory, Brain, and Muscle Activity During Speech Production",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An Approach to Simultaneous Acquisition of Real-Time MRI Video, EEG, and Surface EMG for Articulatory, Brain, and Muscle Activity During Speech Production | authors=Lee, Razmara, Huang, Foley, ... Narayan"
+  },
+  {
+   "pid": "isca-lee26b-rtmrieeg",
+   "key": "t:anapproachtosimultaneousacquisitionofrealtimemrivideoeegandsurfaceemgforarticula",
+   "title": "An Approach to Simultaneous Acquisition of Real-Time MRI Video, EEG, and Surface EMG for Articulatory, Brain, and Muscle Activity During Speech Production",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An Approach to Simultaneous Acquisition of Real-Time MRI Video, EEG, and Surface EMG for Articulatory, Brain, and Muscle Activity During Speech Production | authors=Jihwan Lee, Parsa Razmara, Kevin Huang,"
+  },
+  {
+   "pid": "isca-lee26r_interspeech",
+   "key": "t:getsguidingemgtospeechsynthesisviasilentspeechrecognition",
+   "title": "GETS: Guiding EMG-to-Speech Synthesis via Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-lee26r_interspeech | title=GETS: Guiding EMG-to-Speech Synthesis via Silent Speech Recognition | authors=Jiwon Lee, Jaejun Lee, Kyogu Lee | venue=Interspeech 2026 |"
+  },
+  {
+   "pid": "isca-lee26v_interspeech",
+   "key": "t:enhancingemgtospeechviasilentvoicedrepresentationalignment",
+   "title": "Enhancing EMG-to-Speech via Silent-Voiced Representation Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-lee26v_interspeech | title=Enhancing EMG-to-Speech via Silent-Voiced Representation Alignment | authors=Jiwon Lee, Injune Hwang, Jaejun Lee, Eungbeom Kim, Dongy"
+  },
+  {
+   "pid": "isca-li23l-eegemgssi",
+   "key": "t:hybridsilentspeechinterfacethroughfusionofelectroencephalographyandelectromyogra",
+   "title": "Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography | authors=Li, Zhang, Wang, He | venue=Interspeech 2023 | Study.research_objective=hybrid SSI EEG+EMG fusion | Stud"
+  },
+  {
+   "pid": "isca-li23l_interspeech",
+   "key": "t:hybridsilentspeechinterfacethroughfusionofelectroencephalographyandelectromyogra",
+   "title": "Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography | system_name=bimodal hybrid SSI: 57ch EEG + 5ch sEMG (actiCHamp, 1kHz) → parallel ESPnet Conformer seq2seq conver"
+  },
+  {
+   "pid": "isca-manabe03_eurospeech",
+   "key": "t:speechrecognitionusingemgmimespeechrecognition",
+   "title": "Speech Recognition Using EMG; Mime Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speech Recognition Using EMG; Mime Speech Recognition | venue=Proc. Eurospeech 2003 | intended_use_cases=assistive_text_entry, other | task_family=i"
+  },
+  {
+   "pid": "isca-meltzner08-subvocal",
+   "key": "t:speechrecognitionforvocalizedandsubvocalmodesofproductionusingsurfaceemgsignalsf",
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face | authors=Meltzner, Heaton, Deng, De Luca, Roy, Denby | venue=Interspeech 2008 | Study.r"
+  },
+  {
+   "pid": "isca-meltzner08_interspeech",
+   "key": "p:isca-meltzner08_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=isolated-word speech recognition from neck/face sEMG across vocalized/mouthed/mentally-rehearsed modes | task_family=isolated_word_recognition | intended_use_cases=private_"
+  },
+  {
+   "pid": "isca-meltzner08_semg",
+   "key": "t:speechrecognitionforvocalizedandsubvocalmodesofproductionusingsurfaceemgsignalsf",
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-meltzner08_semg | title=Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face | authors=Geoffrey S. Meltzner, Jason Sroka, James T. Heaton, L. Donald Gilmore, Glen Co"
+  },
+  {
+   "pid": "isca-meltzner08_semgsubvoc",
+   "key": "t:speechrecognitionforvocalizedandsubvocalmodesofproductionusingsurfaceemgsignalsf",
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r_id=isca-meltzner08_semgsubvoc | title=Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face | authors=Geoffrey S. Meltzner, Jason Sroka, James T. Heaton, L. Donald Gilmore, Glen Co"
+  },
+  {
+   "pid": "isca-meltzner13-mute",
+   "key": "t:themutesilentspeechrecognitionsystem",
+   "title": "The MUTE Silent Speech Recognition System",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Luca, Roy, Mays | venue=Interspeech 2013 | Study.research_objective=MUTE silent speech recognition system using surface EMG | Study.study_design=controlled_experiment | task_family=isolated_word_recognition | extra.Production.scope_note=silent"
+  },
+  {
+   "pid": "isca-meltzner13_interspeech",
+   "key": "t:themutesilentspeechrecognitionsystem",
+   "title": "The MUTE Silent Speech Recognition System",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Recognition System | system_name=MUTE (Mouthed-speech Understanding and Transcription Engine): 4 pairs custom wireless sEMG electrodes (face+neck, Delsys) → wireless transmitter → receiver module → USB → Android device running Push-To-Talk sil"
+  },
+  {
+   "pid": "isca-munhall00_icslp",
+   "key": "t:studiesofaudiovisualspeechperceptionusingproductionbasedanimation",
+   "title": "Studies of audiovisual speech perception using production-based animation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "linear deformation model (500 mesh nodes) or physical skull/muscle/soft-tissue model; animations driven by face motion, EMG, tract motion, or acoustics | modalities=optical_camera | modalities=microphone, other | observed_quantities=tissue_vib"
+  },
+  {
+   "pid": "isca-nagle16-selmg",
+   "key": "t:perceivednaturalnessofelectrolaryngealspeechproducedusingsemgcontrolledvsmanualp",
+   "title": "Perceived naturalness of electrolaryngeal speech produced using sEMG-controlled vs. manual pitch control",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Perceived naturalness of electrolaryngeal speech produced using sEMG-controlled vs. manual pitch control | authors=Nagle, McCann, Giliberto | venue=Interspeech 2016 | Study.research_object"
+  },
+  {
+   "pid": "isca-nagle16_interspeech",
+   "key": "t:perceivednaturalnessofelectrolaryngealspeechproducedusingsemgcontrolledvsmanualp",
+   "title": "Perceived naturalness of electrolaryngeal speech produced using sEMG-controlled vs. manual pitch modulation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Perceived naturalness of electrolaryngeal speech produced using sEMG-controlled vs. manual pitch modulation | system_name=EMG-EL: neck-surface sEMG (superior ventral neck/submental, best o"
+  },
+  {
+   "pid": "isca-niimi90_icslp",
+   "key": "t:anelectromyographicstudyonlaryngealadjustmentforproductionofthelighttoneinmandar",
+   "title": "An Electromyographic Study on Laryngeal Adjustment for Production of the Light Tone in Mandarin Chinese",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An Electromyographic Study on Laryngeal Adjustment for Production of the Light Tone in Mandarin Chinese | venue=Proc. ICSLP 1990 (Kobe"
+  },
+  {
+   "pid": "isca-pelachaud01-italian",
+   "key": "t:modellinganitaliantalkinghead",
+   "title": "Modelling an Italian talking head",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ensor_geometry=ELITE optoelectronic facial tracking on an Italian speaker (markers on facial feature points); reference EMG studies inform the muscle-contraction region model underlying feature-point areas of influence | representation_kind=MP"
+  },
+  {
+   "pid": "isca-raugas10",
+   "key": "p:isca-raugas10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=BBN sEMG subvocalic ASR: LIBSVM GLDS-kernel one-vs-all word models, DWT+MFCC fusion | sensor_hardware=11 sEMG sensors on face an"
+  },
+  {
+   "pid": "isca-raugas10_interspeech",
+   "key": "t:multiresolutiondiscriminativemodelsforsubvocalicspeechrecognition",
+   "title": "Multi Resolution Discriminative Models for Subvocalic Speech Recognition",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "experiment | Study.research_objective=evaluate discriminative multiresolution (DWT wavelet) features and SVM models for sEMG subvocalic word recognition vs MFCC baseline and fusion | Study.unit_of_analysis=closed-vocab word accuracy per feature"
+  },
+  {
+   "pid": "isca-salomons23-emgconf",
+   "key": "t:spanishphoneconfusionanalysisforemgbasedsilentspeechinterfaces",
+   "title": "Spanish Phone Confusion Analysis for EMG-Based Silent Speech Interfaces",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Spanish Phone Confusion Analysis for EMG-Based Silent Speech Interfaces | authors=Salomons, Gonzalez-Lopez | venue=Interspeech 2023 | Study.research_objective=S"
+  },
+  {
+   "pid": "isca-salomons23_interspeech",
+   "key": "t:spanishphoneconfusionanalysisforemgbasedsilentspeechinterfaces",
+   "title": "Spanish Phone Confusion Analysis for EMG-Based Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Spanish Phone Confusion Analysis for EMG-Based Silent Speech Interfaces | venue=Proc. Interspeech 2023:1179-1183 | intended_use_cases=speech_restoration | task_"
+  },
+  {
+   "pid": "isca-scheck23_interspeech",
+   "key": "t:steganspeechtoelectromyographysignalconversionusinggenerativeadversarialnetworks",
+   "title": "STE-GAN: Speech-to-Electromyography Signal Conversion using Generative Adversarial Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=STE-GAN: Speech-to-Electromyography Signal Conversion using Generative Adversarial Networks | system_name=STE-GAN: vocoder-style GAN (HiFi-GAN/CARGAN-"
+  },
+  {
+   "pid": "isca-scheck25_interspeech",
+   "key": "t:diffmvetsdiffusionbasedmultivoiceelectromyographytospeechconversionusingspeakeri",
+   "title": "DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets | venue=Proc. Interspeech 2025 | intended_u"
+  },
+  {
+   "pid": "isca-sharma21_interspeech",
+   "key": "t:acomparativestudyofdifferentemgfeaturesforacousticstoemgmapping",
+   "title": "A Comparative Study of Different EMG Features for Acoustics-to-EMG Mapping",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Comparative Study of Different EMG Features for Acoustics-to-EMG Mapping | system_name=AEI (acoustics→EMG-inverse) mapper: BLSTM session-dependent audio→E"
+  },
+  {
+   "pid": "isca-simada90_icslp",
+   "key": "t:sternohyoidmuscleactivityandpitchcontrolattheonsetofutterances",
+   "title": "Sternohyoid Muscle Activity and Pitch Control at the Onset of Utterances",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "dy.negative_findings=SH-onset timing varies strongly across utterance types (94 vs 322 ms before acoustic onset); exact EMG boundaries hard to pinpoint for unaccented umi (sporadic activity); SH activity is speaker-dependent per literature | p"
+  },
+  {
+   "pid": "isca-sridhar10",
+   "key": "p:isca-sridhar10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=BBN Byblos HMM sEMG speech recognition with MI-based feature/sensor selection | sensor_hardware=11 sEMG sensors across facial and neck arti"
+  },
+  {
+   "pid": "isca-sridhar10_interspeech",
+   "key": "t:mutualinformationanalysisforfeatureandsensorsubsetselectioninsurfaceelectromyogr",
+   "title": "Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca:sridhar10_interspeech | title=Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition | authors=Vivek Kumar Rangarajan Sridhar, Rohit Prasad, Prem Natarajan | venue=Interspeec"
+  },
+  {
+   "pid": "isca-takano07_interspeech",
+   "key": "t:afourcubefemmodeloftheextrinsicandintrinsictonguemusclestosimulatetheproductiono",
+   "title": "A four-cube FEM model of the extrinsic and intrinsic tongue muscles to simulate the production of vowel /i/",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "insic genioglossus hydrostat advance: medial tissue compression by Ta drives earlier/faster/greater blade deformation — EMG literature lacks intrinsic-muscle data, filling a mechanistic gap in quantal articulation theory | technical_limits=4-c"
+  },
+  {
+   "pid": "isca-telaar14_interspeech",
+   "key": "t:biokitrealtimedecoderforbiosignalprocessing",
+   "title": "BioKIT - real-time decoder for biosignal processing",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cross speech/muscle/brain/motion fields can build online decoders | Study.unit_of_analysis=per-task decode performance: EMG silent-speech WER, airwriting WER, GlobalPhone ASR error rates + real-time factor | task_encoding=attempted_utterance |"
+  },
+  {
+   "pid": "isca-toth09_interspeech",
+   "key": "p:isca-toth09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "search_objective=test whether FestVox GMM voice-transformation mapping can synthesize speech (and whisper) from surface-EMG-derived features | task_family=speech_reconstruction | task_family=sentence_recognition | intended_use_cases=private_co"
+  },
+  {
+   "pid": "isca-toussaint26_interspeech",
+   "key": "t:emergenceofphoneticrepresentationsinemgbasedsilentspeechinterfaces",
+   "title": "Emergence of Phonetic Representations in EMG-based Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-toussaint26_interspeech | title=Emergence of Phonetic Representations in EMG-based Silent Speech Interfaces | authors=Guillaume Toussaint, Deborah Pereg, Kevin Scheck, Tanja Schultz, Jürgen Schmid"
+  },
+  {
+   "pid": "isca-walliczek06_interspeech",
+   "key": "t:subwordunitbasednonaudiblespeechrecognitionusingsurfaceelectromyography",
+   "title": "Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-walliczek06_interspeech | title=Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography | authors=Matthias Walliczek, Florian Kraft, Szu-Chen Jou, Tanja Schultz, Alex Waibel | venue=Interspeech 2006 - I"
+  },
+  {
+   "pid": "isca-wand07_emgwav",
+   "key": "t:waveletbasedfrontendforelectromyographicspeechrecognition",
+   "title": "Wavelet-based Front-End for Electromyographic Speech Recognition",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-wand07_emgwav | title=Wavelet-based Front-End for Electromyographic Speech Recognition | authors=Michael Wand, Szu-Chen Stan Jou, Tanja Schultz | venue=INTERSPEECH 2007, Antwerp | r"
+  },
+  {
+   "pid": "isca-wand07_interspeech",
+   "key": "t:waveletbasedfrontendforelectromyographicspeechrecognition",
+   "title": "Wavelet-based Front-End for Electromyographic Speech Recognition",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/wand07-interspeech | title=Wavelet-based Front-End for Electromyographic Speech Recognition | authors=Michael Wand, Szu-Chen Stan Jou, Tanja Schultz | venue=Interspeech 2007, pp.686-689"
+  },
+  {
+   "pid": "isca-wand09_interspeech",
+   "key": "p:isca-wand09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "trolled_experiment | Study.research_objective=quantify how audible-vs-silent articulation differences affect continuous EMG speech recognition and compare silent-recognizer initialization methods | task_family=sentence_recognition | intended_u"
+  },
+  {
+   "pid": "isca-wand11_interspeech",
+   "key": "t:investigationsonspeakingmodediscrepanciesinemgbasedspeechrecognition",
+   "title": "Investigations on Speaking Mode Discrepancies in EMG-based Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Investigations on Speaking Mode Discrepancies in EMG-based Speech Recognition | system_name=surface-EMG speech recognizer (facial electrodes, time-domain features, bundled"
+  },
+  {
+   "pid": "isca-wand14_interspeech",
+   "key": "t:towardsreallifeapplicationofemgbasedspeechrecognitionbyusingunsupervisedadaptati",
+   "title": "Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation | system_name=EMG-UKA continuous SSR: 6-ch facial sEMG (Vario"
+  },
+  {
+   "pid": "isca-wand14b_interspeech",
+   "key": "t:theemgukacorpusforelectromyographicspeechprocessing",
+   "title": "The EMG-UKA Corpus for Electromyographic Speech Processing",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The EMG-UKA Corpus for Electromyographic Speech Processing | system_name=EMG-UKA corpus acquisition: 6-channel facial sEMG (Ag/"
+  },
+  {
+   "pid": "isca-wand16_interspeech",
+   "key": "t:deepneuralnetworkfrontendforcontinuousemgbasedspeechrecognition",
+   "title": "Deep Neural Network Frontend for Continuous EMG-based Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Deep Neural Network Frontend for Continuous EMG-based Speech Recognition | system_name=DNN-frontend session-dependent continuous EMG SSR (EMG-UKA): 6 facial surface EM"
+  },
+  {
+   "pid": "isca-wand18_interspeech",
+   "key": "t:domainadversarialtrainingforsessionindependentemgbasedspeechrecognition",
+   "title": "Domain-Adversarial Training for Session Independent EMG-based Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Domain-Adversarial Training for Session Independent EMG-based Speech Recognition | system_name=session-independent sEMG recognizer: 5 facial sEMG ch @600Hz → TD LF/HF features"
+  },
+  {
+   "pid": "isca-wu24k_interspeech",
+   "key": "t:towardsemgtospeechwithanecklaceformfactor",
+   "title": "Towards EMG-to-Speech with a Necklace Form Factor",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards EMG-to-Speech with a Necklace Form Factor | system_name=wireless dry-electrode neckband EMG: 10 gold-plated 3D-printed elec"
+  },
+  {
+   "pid": "isca-zahner14_interspeech",
+   "key": "t:conversionfromfacialmyoelectricsignalstospeechaunitselectionapproach",
+   "title": "Conversion from Facial Myoelectric Signals to Speech: A Unit Selection Approach",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "in=overt_articulation | elicitation=instructed_content | production_labels=ordinary_voiced_speech | representation_kind=EMG frames -> TD15 features; audio -> MCEPs; units = wu-frame segments shifted by su (overlapping), EMG/audio paired | deco"
+  },
+  {
+   "pid": "isca-zulfikar24_interspeech",
+   "key": "t:analyzingspeechmotormovementusingsurfaceelectromyographyinminimallyverbaladultsw",
+   "title": "Analyzing Speech Motor Movement using Surface Electromyography in Minimally Verbal Adults with Autism Spectrum Disorder",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Analyzing Speech Motor Movement using Surface Electromyography in Minimally Verbal Adults with Autism Spectrum Disorder | system_name=8-channel facial/neck sEMG (Ag/AgCl, ref+bi"
+  },
+  {
+   "pid": "oa-W3088488915",
+   "key": "t:developmentofahybridbcibasedonimaginedspeechusingeegandfnirsphdthesis",
+   "title": "Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis)",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "alities=scalp_eeg, fnirs | sensor_hardware=62-electrode EEG; fNIRS optodes (Mayer-wave 0.1Hz removal, 1500ms baseline); EMG-artifact removal in online sessions | Session.session_timing=15 s mental task per trial (EEG/fNIRS); ~80 online trials"
+  },
+  {
+   "pid": "oa-W4392476668",
+   "key": "t:lectromyographielaryngedulangageintrieurdanslaflexibilitmentaleetlammoire",
+   "title": "Électromyographie laryngée du langage intérieur dans la flexibilité mentale et la mémoire",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "is Millot; theses.fr/ABES deposit | task_family=inner_experience_analysis | extra.Task.target=measure laryngeal surface-EMG signatures of inner speech during task-switching (flexibility) and short-term-memory tasks; test whether inner-speech r"
+  },
+  {
+   "pid": "osf-jfuws",
+   "key": "t:avoicewithoutamouthnomoretheneurobiologyoflanguageandconsciousness",
+   "title": "A voice without a mouth no more: The neurobiology of language and consciousness",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Claim.claim_scope=convergent evidence from auditory verbal hallucinations, aphasia inner-speech deficits, rumination, EMG covert-speech activity, and lesion/epilepsy consciousness studies | extra.Limitation.limitation=review is narrative/ane"
+  },
+  {
+   "pid": "pmc-10618714-emgbci",
+   "key": "t:frommonkeystohumansobservationbasedemgbraincomputerinterfacedecodersforhumans",
+   "title": "From monkeys to humans: observation-based EMG brain-computer interface decoders for humans",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=From monkeys to humans: observation-based EMG brain-computer interface decoders for humans | authors=Rizzoglio, Altan, Ma | venue=Journal of Neural Engineering | Stu"
+  },
+  {
+   "pid": "pmc-11204283-lip-mocap",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearablemotioncaptureandspe",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ocal lip decoding from inertial sensors with synthetic training data — lowers the per-user training burden versus prior sEMG/strain/ultrasound SSIs | Claim.claim_scope=A wearable IMU motion-capture interface (headband + lip + chin sensors) achi"
+  },
+  {
+   "pid": "pmc-11244127-eeg-emg-mouth",
+   "key": "t:wirelessmouthmotionrecognitionsystembasedoneegemgsensorsforseverespeechimpairmen",
+   "title": "Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11244127-eeg-emg-mouth | title=Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments | authors"
+  },
+  {
+   "pid": "pmc-11244127-mouthmotion",
+   "key": "t:wirelessmouthmotionrecognitionsystembasedoneegemgsensorsforseverespeechimpairmen",
+   "title": "Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments | venue=Sensors (MDPI) | Study.research_objective=wearable wireless EEG-EMG mouth"
+  },
+  {
+   "pid": "pmc-11314905-facialgemg",
+   "key": "t:acquisitionandanalysisoffacialelectromyographicsignalsforemotionrecognition",
+   "title": "Acquisition and Analysis of Facial Electromyographic Signals for Emotion Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Acquisition and Analysis of Facial Electromyographic Signals for Emotion Recognition | authors=Kołodziej M, Majkowski A, Jurczak M | venue=Sensors (Basel, Switzerland"
+  },
+  {
+   "pid": "pmc-11521834-seeg-montage",
+   "key": "t:bipolarandlaplacianmontagesaresuitableforhighgammamodulationlanguagemappingwiths",
+   "title": "Bipolar and Laplacian montages are suitable for high-gamma modulation language mapping with stereoelectroencephalography",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "0) | extra.Output.output_kind=Practical guidance that bipolar and Laplacian montages (and covert responding to suppress EMG) best isolate gray-matter high-gamma language activity on depth electrodes | Claim.claim_scope=Bipolar and Laplacian mo"
+  },
+  {
+   "pid": "pmc-11666235-cortico-subcortical",
+   "key": "t:frequencyspecificcorticosubcorticalinteractionincontinuousspeakingandlistening",
+   "title": "Frequency-specific cortico-subcortical interaction in continuous speaking and listening",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "swers to seven neutral questions (speaking) and re-listening to recordings of their own voice (listening), with MEG+lip-EMG+head-motion signals segmented into 60-s trials | task_encoding=natural_utterance | task_family=intermediate_signal_proc"
+  },
+  {
+   "pid": "pmc-11821129-emgelectrode",
+   "key": "t:electrodesetupforelectromyographybasedsilentspeechinterfacesapilotstudy",
+   "title": "Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11821129-emgelectrode | title=Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study | authors=I. Salomons, E. del Blanco, E. Navas, I. Hernáez | review_"
+  },
+  {
+   "pid": "pmc-11821129-emgsetup",
+   "key": "t:electrodesetupforelectromyographybasedsilentspeechinterfacesapilotstudy",
+   "title": "Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study | doi=10.3390/s25030781 | Study.study_design=controlled_experiment |"
+  },
+  {
+   "pid": "pmc-11842755-bcilearning",
+   "key": "t:learningtooperateanimaginedspeechbraincomputerinterfaceinvolvesthespatialandfreq",
+   "title": "Learning to operate an imagined speech Brain-Computer Interface involves the spatial and frequency tuning of neural activity",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y 2.5h sessions with continuous visual feedback; a separate group of 10 trained with discontinuous feedback as control; EMG monitored facial movements; Monte-Carlo permutation tests on band power/feature weights | task_encoding=natural_utteran"
+  },
+  {
+   "pid": "pmc-12031478-emg-pzt-siltext",
+   "key": "t:awearablesilenttextinputsystemusingemgandpiezoelectricsensors",
+   "title": "A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12031478-emg-pzt-siltext | title=A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | authors=J. S. Kang, K. S."
+  },
+  {
+   "pid": "pmc-12245923-pron2img-eeg",
+   "key": "t:frompronouncedtoimaginedimprovingspeechdecodingwithmulticonditioneegdata",
+   "title": "From pronounced to imagined: improving speech decoding with multi-condition EEG data",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "g.tec, ground AFz, reference right earlobe), 1,200 Hz sampling, 0.5–500 Hz Butterworth band-pass + 60 Hz notch; facial EMG at zygomaticus major/triangularis + microphone recorded but only EEG analyzed | representation_kind=Trial epochs −1.5 t"
+  },
+  {
+   "pid": "pmc-12319751-megartifact",
+   "key": "t:automatedspeechartefactremovalfrommegdatautilizingfacialgesturesandmutualinforma",
+   "title": "Automated speech artefact removal from MEG data utilizing facial gestures and mutual information",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "reserve cortical activation | Study.unit_of_analysis=12 Finnish volunteers; facial-gesture task (10 movements, 4-muscle EMG) + vocal/silent naming + observation; 306-channel MEG 1kHz; EMG-MI ICA component selection (MIC-ICA) vs Manual-ICA | ta"
+  },
+  {
+   "pid": "pmc-12412612-hsrm",
+   "key": "t:awearableaidrivenmaskwithhumiditysensingrespiratorymicrophonefornonvocalcommunic",
+   "title": "A Wearable AI-Driven Mask with Humidity-Sensing Respiratory Microphone for Non-Vocal Communication",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ".experimental_design=5 healthy participants produce breath-language samples; CNN classification accuracy; comparison vs EMG/EGG/speech baselines in aphonic patients (literature deltas) | EvaluationRun.execution_artifacts=85.61% voiceless recog"
+  },
+  {
+   "pid": "pmc-12452802-aac_access",
+   "key": "t:supportingeffectivealternativeaccessforindividualswithphysicaldisabilitiesstateo",
+   "title": "Supporting effective alternative access for individuals with physical disabilities: state of the science, emerging technologies, and future directions",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ther | intrusiveness=external_noncontact | Acquisition.sensor_geometry=reviewed methods: keyboard/switch, eye tracking, sEMG, surface-electrode BCI, implanted BCI | representation_kind=method-level typing-speed benchmarks plus qualitative exper"
+  },
+  {
+   "pid": "pmc-12459976-pwi",
+   "key": "t:neuraloscillationsintheagingbrainassociatedwithinterferencecontrolinwordproducti",
+   "title": "Neural Oscillations in the Aging Brain Associated With Interference Control in Word Production",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ", 1200 Hz sampling; participant-specific T1 aligned to MNI | Acquisition.signal_quality=ICA artifact removal on EEG/EOG/EMG/ECG; visual inspection; epochs -500 to +1000 ms | representation_kind=Time-frequency oscillatory power (theta, beta) co"
+  },
+  {
+   "pid": "pmc-12526642-emg-eeg-ssi",
+   "key": "t:sentencelevelsilentspeechrecognitionusingawearableemgeegsensorsystemwithaidriven",
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model | venue=Sensors (2025) | doi=10.3390/s25196168 | Stud"
+  },
+  {
+   "pid": "pmc-12526642-emgeeg-snn",
+   "key": "t:sentencelevelsilentspeechrecognitionusingawearableemgeegsensorsystemwithaidriven",
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12526642-emgeeg-snn | title=Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model | authors=N. Satterlee, X. Zuo, K. Moon, S. Q. Lee, M"
+  },
+  {
+   "pid": "pmc-12686446-mandataset",
+   "key": "t:anopendatasetofmultidimensionalsignalsbasedondifferentspeechpatternsinpragmaticm",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "oi=10.1038/s41597-025-06213-z | Study.study_design=dataset_resource | Study.research_objective=T-MSPD: simultaneous EEG+sEMG+audio across overt/silent/imagined Mandarin speech for tonal-language neural decoding and speech BCI | task_family=phon"
+  },
+  {
+   "pid": "pmc-12686446-mdataset",
+   "key": "t:anopendatasetofmultidimensionalsignalsbasedondifferentspeechpatternsinpragmaticm",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "pen multimodal Mandarin dataset for speech-BCI decoding across overt/silent/imagined modes | Study.unit_of_analysis=EEG+sEMG+audio trial per speech mode | task_encoding=imagined_utterance | task_family=phoneme_or_character_classification | extr"
+  },
+  {
+   "pid": "pmc-12686446-mdspeech",
+   "key": "t:anopendatasetofmultidimensionalsignalsbasedondifferentspeechpatternsinpragmaticm",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "search_objective=open multimodal Mandarin speech dataset: 30 subjects across overt/silent/imagined modes covering EEG + sEMG + speech recordings — groundwork for tonal-language neural encoding and assistive communication | Study.study_design=da"
+  },
+  {
+   "pid": "pmc-12909796-mu",
+   "key": "t:murhythmmotorauditorydelayinimaginedspeechmirrorsovertspeechtiming",
+   "title": "Mu rhythm motor–auditory delay in imagined speech mirrors overt speech timing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_family=inner_experience_analysis | extra.Task.scope=covert articulation of orthographic CV syllables /pa//ta//ka/ with EMG no-movement check | target_population=general_population | tested_population=healthy_volunteers | Cohort.demographics=4"
+  },
+  {
+   "pid": "pmc-13006734-cvos-ssi",
+   "key": "t:softmultiaxialstrainmappinginterfacewithaidrivendecodingforsilentspeechinnoise",
+   "title": "Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sers | EvaluationRun.execution_artifacts=85.8% accuracy over the 26 NATO words; SNR max 33.75 dB vs 10.17 dB commercial EMG / ~2 dB EEG / 9.5–27.1 dB sEMG patch systems; stable under 50–90 dB noise; LoRA 80% vs 76% conventional fine-tuning on"
+  },
+  {
+   "pid": "pmc-13039726-eeg",
+   "key": "t:eegimaginedspeechneurosignalpreprocessinganddeeplearningclassification",
+   "title": "EEG imagined speech neuro-signal preprocessing and deep learning classification",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "alization, unlike random splits that overestimate | extra.Limitation.limitation=consumer headset (14ch @128Hz) with EOG/EMG/cardiac artifacts; variable per-category participant availability; vocabulary still limited for practical BCIs | extra."
+  },
+  {
+   "pid": "pmc-13396449-etextile",
+   "key": "t:aninsensorcommunicationelectronictextileforimperceptibleandultrarobustsilentspee",
+   "title": "An in-sensor communication electronic textile for imperceptible and ultrarobust silent speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ion.sensor_geometry=ISC scarf: in-sensor communication e-textile, SSP-confined surface plasmon textile waveguide vs 2ch sEMG reference | Acquisition.signal_quality=anti-motion +24,300%; anti-EMI 46.4dB; SNR 33.44dB in complex environments | Dat"
+  },
+  {
+   "pid": "pmc-13482365-dirword",
+   "key": "t:eegbasedbraincomputerinterfacebcidatasetfordirectionalwordrecognition",
+   "title": "EEG-based brain-computer interface (BCI) dataset for directional word recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ment=volunteer recruitment + confound screening interview + adaptation phase | Dataset.content_inventory=continuous EEG/EMG EDF recordings organized by language group (russian/, spanish/); overt+covert of up/down/left/right/forward/backward; ~"
+  },
+  {
+   "pid": "pmc-13493936-dbs",
+   "key": "t:frequencydependenteffectsofmotorthalamusdeepbrainstimulationonspeechandswallowin",
+   "title": "Frequency-dependent effects of motor thalamus deep brain stimulation on speech and swallowing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "her | Acquisition.sensor_geometry=VIM/VOP motor-thalamus DBS electrodes (Medtronic/Neuro-Omega); bilateral subcutaneous EMG needles in up to 5 facial/oropharyngeal muscles; 3D kinematics + videofluoroscopy + audio | representation_kind=MEP amp"
+  },
+  {
+   "pid": "pmc-13493936-thaldbs",
+   "key": "t:frequencydependenteffectsofmotorthalamusdeepbrainstimulationonspeechandswallowin",
+   "title": "Frequency-dependent effects of motor thalamus deep brain stimulation on speech and swallowing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ary_voiced_speech, attempted_speech | modalities=intramuscular_emg, ecog, other | Acquisition.sensor_geometry=bilateral EMG needles in 5 orofacial muscles + 6-channel subdural strip over face-M1 + VIM/VOP DBS lead | representation_kind=cortico"
+  },
+  {
+   "pid": "pmc-13537912-laryngsemg",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | authors=UC Davis / CITRIS-affiliated authors (pilot) | venue=Laryngoscope Investigative Otolaryngol"
+  },
+  {
+   "pid": "pmc-13537912-larysemg",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13537912-larysemg | title=Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | authors=Naresh K. Kaushal, Daniel C. Comstock, Peter C. Belafsky, Adolfo Ramirez-Aristizabal, Lee M"
+  },
+  {
+   "pid": "pmc-13537912-semg-larynx",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13537912-semg-larynx | title=Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | au"
+  },
+  {
+   "pid": "pmc-13537912-semg_laryngectomy",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13537912-semg_laryngectomy | title=Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | authors=Naresh K. Kaushal, Daniel C. Comstock, Peter C. Belafsky, Adolfo Ramirez-Aristizabal, Lee M"
+  },
+  {
+   "pid": "pmc-13537912-semglar",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13537912-semglar | title=Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | authors=Lauren K. Wills, Sergey Stavisky, David Brandman | venue=Laryngoscope Investigative Otolary"
+  },
+  {
+   "pid": "pmc-13642302-stvowel",
+   "key": "t:ahighprecisionsynchronizationandcentroidbasedframeworkforsingletrialdecodingofpe",
+   "title": "A high-precision synchronization and centroid-based framework for single-trial decoding of perceived natural speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "-millisecond (<21 μs) hardware determinism replacing 5–20 ms software jitter; 16-channel spatial subset; 8 external EOG/EMG reference electrodes | extra.Production.scope_note=Spanish vowels /a/ /i/ /u/ uttered by native speakers (Perceived Utt"
+  },
+  {
+   "pid": "pmc-4466523-emgnasal",
+   "key": "t:detectingnasalvowelsinspeechinterfacesbasedonsurfaceelectromyography",
+   "title": "Detecting Nasal Vowels in Speech Interfaces Based on Surface Electromyography",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-4466523-emgnasal | title=Detecting Nasal Vowels in Speech Interfaces Based on Surface Electromyography | authors=João Freitas, António Teixeira, Samuel Silva, Catarina Oliveira, Miguel Sales Dias | review_state=source"
+  },
+  {
+   "pid": "pmc-5355525-semglip3d",
+   "key": "t:predicting3dlipmovementusingfacialsemgafirststeptowardsestimatingfunctionalandae",
+   "title": "Predicting 3D lip movement using facial sEMG: a first step towards estimating functional and aesthetic outcome of oral cancer surgery",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Predicting 3D lip movement using facial sEMG: a first step towards estimating functional and aesthetic outcome of oral cancer surgery | venue=Medical & Biological E"
+  },
+  {
+   "pid": "pmc-5522881-hybridbci",
+   "key": "t:hybridbraincomputerinterfacetechniquesforimprovedclassificationaccuracyandincrea",
+   "title": "Hybrid brain–computer interface techniques for improved classification accuracy and increased number of commands: a review",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ybrid BCI technologies: how pairing EEG (or other brain signals) with a second brain or non-brain modality (fNIRS, EOG, EMG, eye tracking) raises classification accuracy, expands the command set, and shortens signal detection time for control"
+  },
+  {
+   "pid": "pmc-5718884-emgdecoder",
+   "key": "t:adaptiveneurontoemgdecodertrainingforfesneuroprostheses",
+   "title": "Adaptive neuron-to-EMG decoder training for FES neuroprostheses.",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Adaptive neuron-to-EMG decoder training for FES neuroprostheses. | authors=Ethier C, Acuna D, Solla SA, Miller LE | venue=Journal of neural en"
+  },
+  {
+   "pid": "pmc-7407985-spectrogram-emg",
+   "key": "t:silentspeechdecodingusingspectrogramfeaturesbasedonneuromuscularactivities",
+   "title": "Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-7407985-spectrogram-emg | title=Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities | authors=Y. Wang, M. Zhang"
+  },
+  {
+   "pid": "pmc-7824107-bci50y",
+   "key": "t:summaryofoverfiftyyearswithbraincomputerinterfacesareview",
+   "title": "Summary of over fifty years with brain-computer interfaces—a review",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tropy), classify (LDA/SVM/ANN; deep nets appearing late) → command — plus hybrid systems combining two paradigms or EEG+EMG/eye-trackers | EvaluationProtocol.experimental_design=Historical milestones plus tabulated paradigm comparisons: accura"
+  },
+  {
+   "pid": "pmc-7873899-eraseica",
+   "key": "t:electromyogramemgremovalbyaddingsourcesofemgeraseanovelicabasedalgorithmforremov",
+   "title": "Electromyogram (EMG) Removal by Adding Sources of EMG (ERASE)-A Novel ICA-Based Algorithm for Removing Myoelectric Artifacts From EEG",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Electromyogram (EMG) Removal by Adding Sources of EMG (ERASE)-A Novel ICA-Based Algorithm for Removing Myoelectric Artifacts From E"
+  },
+  {
+   "pid": "pmc-7922488-biosigspeech",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ation.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=review of non-acoustic biosignal sensors (sEMG, EEG, ultrasound, NAM) with deep-learning speech recognition for voice-loss users | Dataset.counts_by_unit=reviewed bio"
+  },
+  {
+   "pid": "pmc-8064233-semggloves",
+   "key": "t:activetriggeringcontrolofpneumaticrehabilitationglovesbasedonsurfaceelectromyogr",
+   "title": "Active triggering control of pneumatic rehabilitation gloves based on surface electromyography sensors",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Active triggering control of pneumatic rehabilitation gloves based on surface electromyography sensors | authors=Feng Y, Zhong M, Wang X | venue=PeerJ. Computer science | Study.research_objective=active trigge"
+  },
+  {
+   "pid": "pmc-8067594-semgprosthetic",
+   "key": "t:amultidofprosthetichandfingerjointcontrollerforwearablesemgsensorsbynonlinearaut",
+   "title": "A Multi-DoF Prosthetic Hand Finger Joint Controller for Wearable sEMG Sensors by Nonlinear Autoregressive Exogenous Model",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Multi-DoF Prosthetic Hand Finger Joint Controller for Wearable sEMG Sensors by Nonlinear Autoregressive Exogenous Model | authors=Gao Z, Tang R, Huang Q | venue=Sensors (Basel, Switzerlan"
+  },
+  {
+   "pid": "pmc-8116487-coverteeg-review",
+   "key": "t:decodingcovertspeechfromeegacomprehensivereview",
+   "title": "Decoding Covert Speech From EEG—A Comprehensive Review",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "oG/fMRI/fNIRS/ICE | technical_essence=bands mostly 8-20Hz (some 2-50Hz; 7 works >80Hz; high-gamma 60-120Hz contested by EMG-artifact concern); most works no spatial filter (2 used narrow Laplacian) | ProcessingStep.architecture=features: stati"
+  },
+  {
+   "pid": "pmc-8433406-episemg",
+   "key": "t:anepidermalsemgtattoolikepatchasanewhumanmachineinterfaceforpatientswithlossofvo",
+   "title": "An epidermal sEMG tattoo-like patch as a new human-machine interface for patients with loss of voice",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An epidermal sEMG tattoo-like patch as a new human-machine interface for patients with loss of voice | authors=Liu; Dong; Li et al | venu"
+  },
+  {
+   "pid": "pmc-8569408-semgchannels",
+   "key": "t:influenceofthenumberofchannelsandclassificationalgorithmontheperformancerobustne",
+   "title": "Influence of the Number of Channels and Classification Algorithm on the Performance Robustness to Electrode Shift in Steady-State Visual Evoked Potential-Based Brain-Computer Interfaces",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "fication algor | Study.study_design=controlled_experiment | task_family=command_selection | extra.Production.scope_note=sEMG channels classification robustness | SystemConfiguration.system_lifecycle=implemented_evaluated | Dataset.counts_by_uni"
+  },
+  {
+   "pid": "pmc-8586988-semginterface",
+   "key": "t:evaluationofuserprosthesisinterfacesforsemgbasedmultifunctionalprosthetichands",
+   "title": "Evaluation of User-Prosthesis-Interfaces for sEMG-Based Multifunctional Prosthetic Hands",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Evaluation of User-Prosthesis-Interfaces for sEMG-Based Multifunctional Prosthetic Hands | authors=Fajardo J, Maldonado G, Cardona D | venue=Sensors (Basel, Switzerland)"
+  },
+  {
+   "pid": "pmc-8623265-semgelement",
+   "key": "t:elementsinfluencingsemgbasedgesturedecodingmusclefatigueforearmangleandacquisiti",
+   "title": "Elements Influencing sEMG-Based Gesture Decoding: Muscle Fatigue, Forearm Angle and Acquisition Time",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Elements Influencing sEMG-Based Gesture Decoding: Muscle Fatigue, Forearm Angle and Acquisition Time | authors=Qing Z, Lu Z, Cai Y | venue=Sensor"
+  },
+  {
+   "pid": "pmc-8781659-fmcw-radar",
+   "key": "t:exploringsilentspeechinterfacesbasedonfrequencymodulatedcontinuouswaveradar",
+   "title": "Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nt, session-independent (3-month gap), and speaker-independent settings — avoiding intrusive/lighting/privacy issues of sEMG/video | Study.unit_of_analysis=Per-word class among 13 European Portuguese words decoded from radar return of face/mout"
+  },
+  {
+   "pid": "pmc-8791746-persianwords",
+   "key": "t:eegbasedmultiwordimaginedspeechclassificationforpersianwords",
+   "title": "EEG-Based Multiword Imagined Speech Classification for Persian Words",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ometry=ETD system (Tehran): 21 EEG channels on the 10-20 string headset at 500 Hz / 16-bit plus 8 external, 2 ECG and 1 EMG channel | representation_kind=Per-instance features = the normalized FFT magnitude of each of 19 EEG channels, 0-32 Hz"
+  },
+  {
+   "pid": "pmc-8844234-thinkoutloud",
+   "key": "t:thinkingoutloudanopenaccesseegbasedbcidatasetforinnerspeechrecognition",
+   "title": "Thinking out loud, an open-access EEG-based BCI dataset for inner speech recognition",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ds × 3 production conditions, 475–570 trials each in one recording day (~9 h continuous, >5600 trials), 128 EEG + 8 EOG/EMG channels at 1024 Hz; trial-level events tagged in BIDS-adjacent .bdf files | task_encoding=imagined_utterance | task_fa"
+  },
+  {
+   "pid": "pmc-8913675-sfcw-radar",
+   "key": "t:silentspeechcommandwordrecognitionusingsteppedfrequencycontinuouswaveradar",
+   "title": "Silent speech command word recognition using stepped frequency continuous wave radar",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ".claim_scope=Radar sensing via skin-surface antennas is fully non-invasive (vs intraoral EMA/EPG/OPG or electrode-based sEMG) and thus more appealing for everyday SSI | extra.Limitation.status=acknowledged | extra.Limitation.limitation=Results"
+  },
+  {
+   "pid": "pmc-9086783-eegimgspeech",
+   "key": "t:astateoftheartreviewofeegbasedimaginedspeechdecoding",
+   "title": "A state-of-the-art review of EEG-based imagined speech decoding",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rimotor coverage), but invasive iEEG/ECoG already exceeds the ~70% practical bar while non-invasive EEG stays below it; EMG-contaminated electrodes are often dropped (18 in early /ba/+/ku/ work) | representation_kind=Feature families: time (me"
+  },
+  {
+   "pid": "pmc-9312762-semgmandarin",
+   "key": "t:sequencetosequencevoicereconstructionforsilentspeechinatonallanguage",
+   "title": "Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "hecked | Study.study_design=controlled_experiment | Study.research_objective=Reconstruct intelligible audio from facial sEMG of silent speech in tonal Mandarin — beyond classification, where prior tonal SSD work stopped — via Seq2Seq mel genera"
+  },
+  {
+   "pid": "pmc-9312762-ssrnet-tonal",
+   "key": "t:sequencetosequencevoicereconstructionforsilentspeechinatonallanguage",
+   "title": "Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ecked | Study.study_design=controlled_experiment | Study.research_objective=Synthesize intelligible voice directly from sEMG-based silent speech in a tonal language (Mandarin) where pitch/tonemes carry lexical meaning | Study.unit_of_analysis=P"
+  },
+  {
+   "pid": "pmc-9478652-picnn-semg",
+   "key": "t:anovelsilentspeechrecognitionapproachbasedonparallelinceptionconvolutionalneural",
+   "title": "A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-9478652-picnn-semg | title=A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel fre"
+  },
+  {
+   "pid": "pmc-9530138-sinm",
+   "key": "t:ultrathincrystallinesiliconbasedstraingaugeswithdeeplearningalgorithmsforsilents",
+   "title": "Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| venue=Nat. Commun. | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=Beat sEMG’s scalability wall with mechanics instead of electrophysiology: capture biaxial skin strain around the mouth using ultr"
+  },
+  {
+   "pid": "pmc-9530138-straintssi",
+   "key": "t:ultrathincrystallinesiliconbasedstraingaugeswithdeeplearningalgorithmsforsilents",
+   "title": "Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s41467-022-33457-9 | Study.study_design=system_proposal | Study.research_objective=wearable strain-gauge SSI overcoming sEMG signal-quality/scalability limits via biaxial SiNM sensors + 3D CNN | task_family=isolated_word_recognition | acoustic_"
+  },
+  {
+   "pid": "pmc-9538146-eegsemgfusion",
+   "key": "t:electroencephalogramandsurfaceelectromyogramfusionbasedprecisedetectionoflowerli",
+   "title": "Electroencephalogram and surface electromyogram fusion-based precise detection of lower limb voluntary movement using convolution neural network-long short-term memory model",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Electroencephalogram and surface electromyogram fusion-based precise detection of lower limb voluntary movement using convolution neural network-long short-term mem"
+  },
+  {
+   "pid": "pmc-9585313-spinalmotor",
+   "key": "t:neuralinputsfromspinalmotorneuronstolateralisvastusmusclecomparisonbetweensprint",
+   "title": "Neural inputs from spinal motor neurons to lateralis vastus muscle: Comparison between sprinters and nonathletes",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=sprint force task with HD-sEMG | Dataset.counts_by_unit=sprinters and nonathletes | tested_population=healthy_volunteers | metric"
+  },
+  {
+   "pid": "pmc-9592063-voicemg",
+   "key": "t:predictionofvoicefundamentalfrequencyandintensityfromsurfaceelectromyographicsig",
+   "title": "Prediction of Voice Fundamental Frequency and Intensity from Surface Electromyographic Signals of the Face and Neck",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Prediction of Voice Fundamental Frequency and Intensity from Surface Electromyographic Signals of the Face and Neck | authors=Vojtech JM, Mitchell CL, Raiff L | Study.research_objective=prediction of"
+  },
+  {
+   "pid": "pmc-9714306-superresmuscle",
+   "key": "t:wearablesuperresolutionmusclemachineinterfacing",
+   "title": "Wearable super-resolution muscle–machine interfacing",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ing | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=wearable high-density sEMG interface decoding fine motor gestures at super resolution | Dataset.counts_by_unit=healthy volunteers | tested_populat"
+  },
+  {
+   "pid": "pmc-9860324-sensorimotorconv",
+   "key": "t:temporaldynamicsofthesensorimotorconvergenceunderlyingvoluntarylimbmovement",
+   "title": "Temporal dynamics of the sensorimotor convergence underlying voluntary limb movement",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "esign=controlled_experiment | extra.Production.scope_note=sensorimotor convergence voluntary limb movement spinal units EMG | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=spinal and EMG unit recor"
+  },
+  {
+   "pid": "pmc7252628_innerspeech",
+   "key": "t:canwedecodephoneticfeaturesininnerspeechusingsurfaceelectromyography",
+   "title": "Can we decode phonetic features in inner speech using surface electromyography?",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc7252628_innerspeech | title=Can we decode phonetic features in inner speech using surface electromyography? | authors=Ladislas Nalborczyk, Romain Grandchamp, Ernst H. W. Koster, Marcela Perrone-Bertolotti, Hélène Lœvenbru"
+  },
+  {
+   "pid": "pmc8791746-persian",
+   "key": "t:eegbasedmultiwordimaginedspeechclassificationforpersianwords",
+   "title": "EEG-Based Multiword Imagined Speech Classification for Persian Words",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ch_of_inner_speech | production_labels=instructed_imagery | Acquisition.sensor_geometry=21 EEG + 8 external + 2 ECG + 1 EMG channels, 10-20 string headset, Fs=500Hz 16-bit; 0-32Hz LPF; downsampled to 100Hz; artifact detection/filtering | repre"
+  },
+  {
+   "pid": "rs-10442598-accssi",
+   "key": "t:efficientsensorconfigurationforaccelerometerbasedsilentspeechinterfaces",
+   "title": "Efficient Sensor Configuration for Accelerometer-based Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "word': '95.58+/-1.83%', 'semg_40word': '89.68+/-5.27%'} | efficient config accuracy | prior 4-sensor 40-word accuracy | sEMG baseline accuracy | optimal sensor count"
+  },
+  {
+   "pid": "tnsre-3266299-hdsemg",
+   "key": "t:decodingsilentspeechbasedonhighdensitysurfaceelectromyogramusingspatiotemporalne",
+   "title": "Decoding Silent Speech Based on High-Density Surface Electromyogram Using Spatiotemporal Neural Network",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding Silent Speech Based on High-Density Surface Electromyogram Using Spatiotemporal Neural Network | authors=Xi Chen, Xu Zhang, Xiang Chen, Xun Chen | venue=IEEE Transactions on N"
+  },
+  {
+   "pid": "tugraz-093-9-064-eeg-ssi-pipelines",
+   "key": "t:comparisonoflightweighteegpipelinesforsilentspeechinterfaces",
+   "title": "Comparison of Lightweight EEG Pipelines for Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ext_entry | production_labels=instructed_imagery | Acquisition.sensor_geometry=BioSemi ActiveTwo 136ch (128 EEG + 8 EOG/EMG), impedances <40 ohm | EvaluationProtocol.experimental_design=9 pipeline scenarios (CSP/ROI/stats/wavelet/denoise/Riema"
+  },
+  {
+   "pid": "w3182989670-subvocalization-stuttering",
+   "key": "p:w3182989670-subvocalization-stuttering",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tive~instrumentally conditioned (Brutten & Shoemaker) - three coined subtypes | claim=Proposal: include subvocalization EMG analysis in a differential diagnostic test battery (with dichotic listening, tachistoscopic recognition, auditory-visua"
+  },
+  {
+   "pid": "zenodo-22441724-leakctrl",
+   "key": "t:doesspokenspeechteachimaginedspeechleakagecontrolledlinearbaselinesonthreepublic",
+   "title": "Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG) | Study.study_design=controlled_experiment | Study.research_objective=test whether a decoder trained on spoken/s"
+  },
+  {
+   "pid": "zenodo-imgspeech-baselines",
+   "key": "t:doesspokenspeechteachimaginedspeechleakagecontrolledlinearbaselinesonthreepublic",
+   "title": "Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG)",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG) | authors=Luporini (Faculdade Sao Leopoldo Mandic) | venue=Zenodo research artifact v0.1.2 | Study.research_obje"
+  }
+ ],
+ "usual_approach": {
+  "design": "one feature vector per segmented utterance record (frequency, time-domain or wavelet features) classified by LDA, HMM, maximum likelihood or a neural network",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 6,
+  "pids": [
+   "dtic-ada410037",
+   "morse-obrien-1986-cbm",
+   "morse-1991-embs"
+  ],
+  "note": "6 prior sEMG recognizers: utterance-record classifiers 3 (Morse and O'Brien 1986, Morse et al. 1991, Chan et al. 2001), binary muscle-state coding with an automaton and no audio, run in real time 1 (Sugie and Tsunoda 1985, as the target, Denby et al. 2010 and Schultz and Wand 2010 describe it), unresolved 2"
+ },
+ "read_fulltext": [
+  {
+   "pid": "dtic-ada410037",
+   "role": "prior",
+   "loc": "Sec. II",
+   "quote": "MES data for each word repetition were segmented into records of 1024 ms, using the acoustic channel as a trigger."
+  },
+  {
+   "pid": "dtic-ada410037",
+   "role": "prior",
+   "loc": "Sec. III",
+   "quote": "has classification errors of 10.36% (S1) and 2.68% (S2), while the HMM classifier has classification errors of 13.06% (S1) and 14.73% (S2)."
+  },
+  {
+   "pid": "isca-manabe03_eurospeech",
+   "role": "target",
+   "loc": "Sec. 5.2",
+   "quote": "This recognition completely disregarded EMG time correlation and recognition was performed using the data of just each one frame of three channels."
+  },
+  {
+   "pid": "doi-10.1541-ieejeiss-138-828",
+   "role": "sota",
+   "loc": "Sec. 5 [1]",
+   "quote": "黙声母音は約84%"
+  },
+  {
+   "pid": "doi-10.5772-60467",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "Bayes network 97.67% 90.70% 97.40% 96.10%"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "role": "prior",
+   "loc": "Sec. II",
+   "quote": "Japanese vowels with 71% accuracy, and output them to a loudspeaker in real-time (Sugie and"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.12.002",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "demonstrated a pilot system which performed this task in realtime"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed": []
+ },
+ "ledger_usual_approach_all_years": {
+  "design": "representation_kind=raw_signal",
+  "n": 5,
+  "tier": "slot-filled",
+  "pids": [
+   "pmc-13482365-dirword",
+   "doi-10.1038-s41467-022-33457-9",
+   "doi-10.1109-tim.2025.3583386",
+   "doi-10.18653-v1-2025.acl-short.56",
+   "doi-10.21437-interspeech.2023-1881"
+  ],
+  "population_unique": 229
+ },
+ "filtered_population": {
+  "cutoff": "prior = first public before 2002-10 (first public 2003-04 through the CHI 2003 extended abstract of the same vowel experiment; Eurospeech 2003 version 2003-09); [concurrent] = 2002-10 to 2003-10; [later] = after 2003-10",
+  "prior_unique": 6,
+  "members": [
+   {
+    "id": "sugie-tsunoda-1985-tbme",
+    "first_public": "1985-07",
+    "source": "target reference [1], described in the target Sec. 3; doi:10.1109/TBME.1985.325564",
+    "speakers": "3 (as Betts and Jorgensen 2005 describe it)",
+    "channels": "3 facial sites",
+    "mode": "not stated in the target",
+    "recognizer": "binary muscle states and an automaton",
+    "task": "5 Japanese vowels, 64% average"
+   },
+   {
+    "id": "morse-obrien-1986-cbm",
+    "first_public": "1986",
+    "source": "described in Betts and Jorgensen 2005 ",
+    "speakers": "2",
+    "channels": "unresolved",
+    "mode": "unresolved",
+    "recognizer": "maximum likelihood",
+    "task": "words"
+   },
+   {
+    "id": "morse-1989-embs",
+    "first_public": "1989",
+    "source": "cited in Betts and Jorgensen 2005, not described",
+    "speakers": "unresolved",
+    "channels": "unresolved",
+    "mode": "unresolved",
+    "recognizer": "unresolved",
+    "task": "unresolved"
+   },
+   {
+    "id": "morse-1991-embs",
+    "first_public": "1991",
+    "source": "target reference [2], described in the target Sec. 3; doi:10.1109/IEMBS.1991.684800",
+    "speakers": "unresolved",
+    "channels": "4 (3 neck, 1 temple)",
+    "mode": "not stated in the target",
+    "recognizer": "frequency components and a neural network",
+    "task": "10 English words, 60%"
+   },
+   {
+    "id": "dtic-ada410037",
+    "first_public": "2001-10",
+    "source": "read; the July 2001 MBEC paper (target reference [3], doi:10.1007/BF02345373) uses the same recording",
+    "speakers": "2",
+    "channels": "5",
+    "mode": "vocalized; records segmented with the acoustic channel as trigger",
+    "recognizer": "LDA (MBEC) and per-word HMM (EMBS) on utterance records",
+    "task": "10 English digits"
+   },
+   {
+    "id": "chan-2002-bmes",
+    "first_public": "2002",
+    "source": "described in Betts and Jorgensen 2005 ",
+    "speakers": "unresolved",
+    "channels": "unresolved",
+    "mode": "vocalized, fused with an acoustic recognizer",
+    "recognizer": "evidence fusion; EMG recognizer unresolved",
+    "task": "words"
+   }
+  ],
+  "later_matched": [
+   "doi-10.1541-ieejeiss-138-828 (2018): five silent Japanese vowels, 4 suprahyoid channels, 5 speakers, about 84% (CNN)",
+   "doi-10.5772-60467 (2016): six Polish vowels, one speaker, one session, 97.67% (Bayes network)",
+   "Kubo et al. 2012 (as Watanabe et al. 2018 describe it): five vowels, 64-electrode submental grid, about 80%",
+   "Manabe et al. 2005 journal version and Murakami et al. 2016 (as Watanabe et al. 2018 describe them): 95% or more"
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "doi-10.1541-ieejeiss-138-828",
+  "year": 2016,
+  "metric": "five Japanese vowels from sEMG, 95% or more (Murakami et al. 2016, as Watanabe et al. 2018 report it, Sec. 5 [1]); Watanabe et al. about 84% from four neck channels, 5 speakers, 10-fold cross-validation; Dobrucki et al. 2016 97.67% on six Polish vowels, one speaker",
+  "value": 95,
+  "unit": "%",
+  "timing": "later"
+ },
+ "verdict": "standard: audio-free classification of facial EMG vowels was already shown in real time by Sugie and Tsunoda 1985 (64% as the target reports it, 71% in Denby et al. 2010); the gap compares an offline static-posture test with a real-time system of unknown protocol",
+ "used_by": [
+  "speech-recognition-using-emg-mime-speech-recognition"
+ ],
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 238,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "one feature vector per segmented utterance record (frequency, time-domain or wavelet features) classified by LDA, HMM, maximum likelihood or a neural network",
+   "n": 3,
+   "tier": "confirmed",
+   "population_unique": 6
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1541-ieejeiss-138-828",
+   "year": 2018,
+   "metric": "five silent Japanese vowels, 4-channel suprahyoid EMG, 5 male speakers, per-speaker 10-fold cross-validation, CNN; the authors cite earlier vowel studies (incl. the 2005 journal version of the target) at 95% or more; a six-vowel Polish one-speaker study reaches 97.67% (Dobrucki et al. 2016)",
+   "value": 84,
+   "unit": "%",
+   "timing": "later"
+  },
+  "read": 4,
+  "read_prior": [
+   "dtic-ada410037"
+  ],
+  "unread": 300,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ }
+}

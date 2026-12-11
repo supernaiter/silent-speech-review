@@ -1,0 +1,56 @@
+{
+ "target": "isca-manabe03_eurospeech",
+ "first_public": "2003-04",
+ "window": "prior before 2002-10; [concurrent] 2002-10 to 2003-10; [later] after 2003-10",
+ "changed": [
+  "M04",
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "per-speaker back-propagation training of a small network",
+  "M02": "vowel identity labels",
+  "M03": "per-speaker data only",
+  "M07": "no language model (isolated units)",
+  "M08": "vowel class output",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "static vowel prompts",
+  "M13": "phone integration argued, not built"
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "unvoiced-speech-recognition",
+   "reuse": "components/M04/unvoiced-speech-recognition.json",
+   "inclusion_rule": "Unvoiced-speech recognizers from any signal except lip video, first public before 2003-03, plus the production mode of the dated surface-EMG population",
+   "metric": "accuracy on unvoiced isolated units"
+  },
+  {
+   "slot": "M05",
+   "topic": "facial-emg-channel-layout",
+   "reuse": "components/M05/facial-emg-channel-layout.json",
+   "inclusion_rule": "Surface-EMG speech recognizers first public before 2003-03 by channel count and electrode attachment",
+   "metric": "accuracy vs channel count"
+  },
+  {
+   "slot": "M06",
+   "topic": "emg-isolated-unit-recognizer-features-and-classifier",
+   "reuse": null,
+   "inclusion_rule": "Surface-EMG recognizers of isolated speech units by input unit (segmented record vs short frames) and classifier family",
+   "pattern": "(surface |s)?electromyog|\\bs?EMG\\b",
+   "design_field": "architecture|representation_kind",
+   "metric": "vowel or word accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "emg-decoder-speaker-and-session-count",
+   "reuse": "components/M12/emg-decoder-speaker-and-session-count.json",
+   "inclusion_rule": "Surface-EMG recognizers first public before 2003-03 by speakers tested and held-out session",
+   "metric": "speakers, held-out unit"
+  }
+ ]
+}
