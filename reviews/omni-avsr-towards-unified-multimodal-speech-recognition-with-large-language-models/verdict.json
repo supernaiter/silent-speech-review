@@ -1,0 +1,12 @@
+{
+ "short": "Behind the best earlier one-model system on LRS3 lip reading (26.8% vs 22.3% WER), level on audio with an added Whisper encoder; its comparison table understates pre-training.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "one set of weights for LRS3 ASR, VSR and AVSR, 433 h labelled, video encoder pre-trained on LRS3 plus VoxCeleb2 (1,759 h)",
+  "paper": "VSR 26.8 / ASR 1.2 / AVSR 1.0 % WER at rates (4,2)",
+  "prior_best": "VSR 22.3 / ASR 1.2 / AVSR 1.1 % WER, USR Large [@haliassos2024usr]",
+  "today": "VSR 21.4 / ASR 0.87 / AVSR 0.80 % WER, UASR-LLM-L [@zhang2025uasrllm] [concurrent], WavLM-large and Qwen 2.5-7B",
+  "basis": "Matched labelled hours and audio-visual pre-training on the video path; Omni-AVSR additionally uses a pre-trained Whisper medium audio encoder and Llama 3.2-1B, and USR also pseudo-labels VoxCeleb2."
+ },
+ "position": "At first release Omni-AVSR's one model reached 26.8/1.2/1.0% LRS3 VSR/ASR/AVSR WER at rates (4,2), 4.5 VSR points behind USR Large (22.3/1.2/1.1%), whose video path saw the same audio-visual pre-training; its ASR and AVSR ties add a Whisper medium encoder and a pre-trained LLM. The concurrent UASR-LLM reaches 21.4/0.87/0.80% on the same labelled hours with WavLM-large and Qwen 2.5-7B. Changed M03 (one LoRA-adapted LLM for audio, video and audio-visual input): standard; five earlier designs without an LLM. Changed M06 (token rates chosen at inference across three tasks): standard; each half has earlier designs (Llama-MTSK rates, MultiRate Ensemble sampling), and the scoped first claim for the combination holds. Llama-MTSK with Llama 3.1-8B reports 1.6% at (16,5) against 1.9%. Table IV understates pre-training and compares with USR's LRS3-only Base row; Sec. III-B contradicts Table I on both datasets; Table V weights appear chosen on the LRS2 test set; margins are 0.1-point averages with no spread."
+}
