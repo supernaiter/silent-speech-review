@@ -1,0 +1,39 @@
+{
+ "target": "isca-liang25d-lightl2s",
+ "changed": [
+  "M06",
+  "M13"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "LRS3 overt speech video with paired audio",
+  "M02": "HuBERT-BASE layer-6 units (200 clusters) and RAPT F0 from paired audio (ReVISE / IntelligibleL2S lineage); no text",
+  "M03": "One A100, 100 epochs (80 without, 20 with discriminator); runs and seeds not stated",
+  "M04": "Overt speech, audio muted at test",
+  "M05": "88x88 grayscale mouth crop after dlib alignment",
+  "M07": "Reference speaker embedding from ESPnet at use time (IntelligibleL2S lineage)",
+  "M08": "16 kHz waveform from the DDSP vocoder (NaturalL2S lineage)",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "LRS3 recordings and transcripts, original split",
+  "M12": "Auto-AVSR WER, UTMOS, SECS, LSE-C, 10-listener MOS; no run count"
+ },
+ "topics": [
+  {
+   "slot": "M13",
+   "topic": "video-to-speech-compute-cost-reporting",
+   "inclusion_rule": "The 54 video-to-speech systems of the shared population, each prior system labelled by the inference cost its main text reports for its own model (operation count, parameter count, measured run time, analytic latency, none); motivation-only mentions and server-side inference behind a mobile front end are not reports.",
+   "pattern": "shared video-to-speech pattern of components/M06/video-to-speech-synthesis",
+   "design_field": "design labels assigned per system (operation_count, parameter_count, runtime keyword matches checked at each passage)",
+   "metric": "GMacs per second of video with ASR WER"
+  },
+  {
+   "slot": "M06",
+   "topic": "video-to-speech-visual-encoder-efficiency",
+   "inclusion_rule": "The same 54 systems, each prior system labelled by the visual encoder named for its own model (ResNet-based incl. AV-HuBERT, plain CNN stack, mobile backbone, transformer front end, handcrafted, not named) and by Zipformer use.",
+   "pattern": "shared video-to-speech pattern",
+   "design_field": "design labels assigned per system (resnet, mobile backbone, zipformer keyword matches checked at each passage)",
+   "metric": "LRS3 ASR WER"
+  }
+ ]
+}

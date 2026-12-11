@@ -1,0 +1,12 @@
+{
+ "short": "First LRS3 lip-to-speech system under 1 GMac per second of video (0.80, WER 64.8%), about 18 times below earlier measured systems; intelligibility far behind the best (20.62%); edge use untested.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "LRS3 lip-to-speech (unseen test speakers, original split): operation count per second of video together with ASR WER of the synthesized speech",
+  "paper": "0.80 GMacs per second of video at 64.8% WER (Auto-AVSR), UTMOS 2.93 (Table 1)",
+  "prior_best": "Lowest earlier operation count measured on the task: Multi-task, 14.62 GMacs at 56.8% WER [@kim2023multitask] (target Table 1); lowest earlier WER: LipVoicer 21.4% with its own ASR [@yemini2024lipvoicer]",
+  "today": "No system in the population states a lower operation count; lowest LRS3 WER under one recognizer 20.62% (LipVoicer re-scored) [@liang2026sldl2s]",
+  "basis": "No earlier video-to-speech system states an operation count (0 of 40); LightL2S is the only one under 1 GMac, while its WER is three times that of the best system."
+ },
+ "position": "On LRS3, LightL2S [@liang2025lightl2s] is the first lip-to-speech system under 1 GMac per second of video (0.80 GMacs at 64.8% WER, Table 1), about 18 times below the lightest earlier system the authors measured, Multi-task at 14.62 GMacs and 56.8% [@kim2023multitask]<!--calc-->; its intelligibility was below the best then and still is, against LipVoicer's 21.4% [@yemini2024lipvoicer], 20.62% under one recognizer in a [concurrent] table [@liang2026sldl2s]. The cost result (M13) is ahead as a first demonstration: none of 40 earlier video-to-speech systems states an operation count (Appendix); earlier efficiency work reported speed or parameters [@wang2022fastlts; @hegde2022arbitrary]. The encoder change (M06) is standard: a mobile video backbone already encodes the lip video in LipVoicer [@yemini2024lipvoicer], and the Zipformer, new to the task (0 of 40, Appendix), buys 0.29 GMacs and 1.5 WER points in one ablation row (Table 3)<!--calc-->. No ablation swaps MoViNet-A0 for ResNet-18, so the saving is not attributed, and baselines also differ in AV-HuBERT, text supervision and data, as the authors concede (§4.1). \"Optimized for edge devices\" (§1) has no device measurement."
+}
