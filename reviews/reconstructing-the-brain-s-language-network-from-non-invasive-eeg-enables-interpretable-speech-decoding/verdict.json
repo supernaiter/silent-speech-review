@@ -1,0 +1,12 @@
+{
+ "short": "Best sentence error rate yet on Chinese reading EEG (29.1% vs 32.7%) from a new source-space encoder, but the test split, a context input and no noise control leave the gain unproven.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "ChineseEEG sentence-level text decoding from silent-reading EEG, readers held out of training and calibrated on 100 of their own sentences, CER on The Little Prince",
+  "paper": "29.1% CER (29.0% on Garnett Dream)",
+  "prior_best": "32.7% CER, CCSUMSP rerun by the authors on the same split [@huang2025ccsumsp]",
+  "today": "29.1% CER, no later result on this split [@zhao2026reconstructing]",
+  "basis": "The only matched numbers are the authors' reruns on their own split; the only earlier published ChineseEEG sentence result, 6.38% BLEU-1 on one reader [@lu2025eeg2textcn], shares no measure."
+ },
+ "position": "On ChineseEEG sentence decoding for held-out readers calibrated on 100 of their own sentences, the paper's 29.1% character error rate (CER) on The Little Prince is the best result at publication and still today, 3.6 points (11% relative) below the strongest earlier system, CCSUMSP, rerun by the authors on the same split at 32.7%; the only earlier published result on these recordings, 6.38% BLEU-1 on one reader, shares no measure. The changed component, the encoder (M06), is ahead by design: 0 of 19 earlier EEG or MEG text generators decode from a source-space cortical representation (Appendix), while its diffusion decoder follows DELTA. No text-accuracy ablation shows that this encoder carries the gain: its one ablation is scored by localization overlap (Fig. 2), and without the context variant the lead over CCSUMSP on Garnett Dream is 0.4 points (29.7% against 30.1%, standard deviations 0.9 and 0.7; Table 2). The strongest confound is the split: every ChineseEEG reader reads the same two books, the test sentences are not stated to be absent from training or from masked pretraining on ChineseEEG (Methods), and no noise-input control is reported, where earlier EEG-to-text models scored as well on noise as on EEG. Localization is scored against a minimum-norm estimate of the same EEG by an encoder that weights language regions by design (Methods), so a Dice of 0.88 shows agreement with that prior, not recovery of the network."
+}
