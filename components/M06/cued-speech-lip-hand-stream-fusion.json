@@ -1,0 +1,2520 @@
+{
+ "topic": "cued-speech-lip-hand-stream-fusion",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(cued[- ]speech|\\bcuers?\\b|cued-speech)",
+ "scope": "ledger",
+ "fulltext_pattern": "(cued[- ]speech|\\bcuers?\\b)",
+ "inclusion_rule": "Lip-plus-hand recognisers classified by how they combine the asynchronous lip and hand streams: frame-level feature concatenation or weighted multi-stream HMM states with no alignment step; explicit re-synchronisation using a hand-preceding time prior; stream-wise recurrent layers followed by a joint recurrent layer trained with CTC; attention-based alignment of the streams to a shared learned representation. Lip-only or hand-only recognisers are excluded from this count. Population: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables, characters or words) first public before 2022-06; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2022-12 is concurrent, later ones are later.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 62,
+  "string_match_unique": 44,
+  "fulltext_only_folders": 103
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 15,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-stanley26-betareb",
+     "pmc-13260914-cuedspeech",
+     "isca-liu18h-cuedspeech",
+     "doi-10.3389-fpsyg.2017.00426",
+     "isca-aboutabit07-cued"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 15,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2404.19277",
+     "isca-ming13_avsp",
+     "doi-10.5772-16622",
+     "isca-elisei05_avsp",
+     "arxiv-2001.00854"
+    ]
+   },
+   {
+    "design": "model_family=other",
+    "n": 11,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1038-s41598-026-40719-9",
+     "isca-stanley26-betareb",
+     "doi-10.1162-imag.a.53",
+     "doi-10.3390-brainsci13071036",
+     "doi-10.3390-brainsci13091345"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-elisei05_avsp",
+     "arxiv-2001.00731",
+     "arxiv-2001.00854",
+     "arxiv-2204.04965",
+     "arxiv-2312.05814"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=postprocess",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2404.19277",
+     "isca-bailly08b_avsp",
+     "arxiv-2308.03432",
+     "arxiv-2312.05814",
+     "arxiv-2508.00391"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=generate",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2404.19277",
+     "isca-bailly08b_avsp",
+     "isca-imaizumi99_avsp",
+     "avsp-duchnowski98-autocued",
+     "arxiv-2506.04134"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=segment",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-liu17_avsp",
+     "arxiv-2306.02596",
+     "arxiv-2306.08290",
+     "arxiv-2312.05814"
+    ]
+   },
+   {
+    "design": "decoder_route=closed_set_classification",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.3389-fnhum.2023.1152516",
+     "doi-10.3389-fpsyg.2014.00416",
+     "isca-heracleous09_interspeech"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=select",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-liu17_avsp",
+     "arxiv-2503.21785"
+    ]
+   },
+   {
+    "design": "model_family=linear_model",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1162-IMAG.a.53",
+     "doi-10.31234-osf.io-dhbre"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "(CER|PER|phoneme error|character error|accuracy)",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "powerPerChannel",
+   "value": 0.00057,
+   "unit": "mW",
+   "raw": "5.7 × 10−4 mW",
+   "pid": "doi-10.1088-1741-2552-ad88a4",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Smoothed Spikes phoneme PER",
+   "value": 0.01,
+   "unit": "ratio",
+   "raw": "mean PER 0.01+/-0 (best)",
+   "pid": "pmc-11528220-ibcpower",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t2 lipvoicer dnsmos-hi",
+   "value": 0.04,
+   "unit": null,
+   "raw": "0.04",
+   "pid": "arxiv-2506.04134",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t4 si-dv c1 ci",
+   "value": 0.2,
+   "unit": "percent",
+   "raw": "±0.2",
+   "pid": "arxiv-2311.12457",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "phoneme error rate",
+   "value": 0.34,
+   "unit": null,
+   "raw": "34.00%",
+   "pid": "doi-10.1038-s41586-025-09127-3",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "per-step time",
+   "value": 0.36724,
+   "unit": "s",
+   "raw": "Average time per system step",
+   "pid": "pmc-8816571-mouthlyrics",
+   "year": 2022,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "EMA AG500 spatial accuracy",
+   "value": 0.5,
+   "unit": "mm",
+   "raw": "0.5 mm",
+   "pid": "doi-10.1044-1092-4388-2013-12-0030",
+   "year": 2013,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "0.75% FR PER red.",
+   "value": 0.75,
+   "unit": "% abs PER",
+   "raw": "PER reduction vs modality streams on French",
+   "pid": "isca-papadimitriou25_interspeech",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "gesture-identity AUC>0.95; SVM 0.977 hand-position / 0.945 hand-shape",
+   "value": 0.977,
+   "unit": "accuracy",
+   "raw": "SVM accu- racy of 0.977 (SD = 0.005) for hand-position",
+   "pid": "doi-10.31234-osf.io-2bmdh",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "deaf_phoneme_acc",
+   "value": 0.9863,
+   "unit": "accuracy",
+   "raw": "deaf CS users 98.63% vs hearing 48.11%",
+   "pid": "pmc-13260914-cuedgaze",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "isca-thangthai18_lipread",
+  "doi-10.21203-rs.3.rs-10510743v1",
+  "doi-10.1044-1092-4388-2013-12-0030",
+  "pmc-8922158-speechartifact",
+  "doi-10.1044-2020_JSLHR-20-00159",
+  "pmc-12498269-ecogvad",
+  "doi-10.1186-s41235-022-00431-4",
+  "pmc-11351572-iad-dtw",
+  "doi-10.1002-hbm.26408",
+  "isca-engwall09_tongueread",
+  "isca-elisei07_avsp",
+  "pmc-13642280-megspk",
+  "isca-thangthai18_interspeech",
+  "pmc-11528220-pwriBCI",
+  "pmc-4768820-phonoaware",
+  "pmc-11351572-iaddtw",
+  "pmc-4916263-speechread",
+  "pmc-12498269-rtspoken",
+  "pmc-13431270-innersis",
+  "doi-10.1101-2024.08.14.607690",
+  "pmc-6624411-picnaming",
+  "pmc-13642280-megsensors",
+  "pmc-12286133-lipreading-review",
+  "pmc-11528220-ibcpower",
+  "doi-10.22190-teme230125057k",
+  "doi-10.21203-rs.3.rs-10510743.v1",
+  "teme-230125057k",
+  "pmc-11335121-prosodyparkinson",
+  "doi-10.1007-s12369-022-00933-7",
+  "isca-zelezny08_avsp"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1806.00812",
+   "key": "t:aframeworkforspeechreadingacquisitiontools",
+   "title": "A Framework for Speechreading Acquisition Tools",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "arxiv-2001.00731",
+   "key": "t:apilotstudyonmandarinchinesecuedspeech",
+   "title": "A Pilot Study on Mandarin Chinese Cued Speech",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2001.00731 | title=A Pilot Study on Mandarin Chinese Cued Speech | Study.research_objective=design Mandarin CS vowel allocation: 16 finals to 5 hand positions via French-CS similarity",
+   "decision": "exclude",
+   "reason": "Mandarin cued speech system definition with a vowel-separability test, no recogniser; closest prior for the Mandarin task"
+  },
+  {
+   "pid": "arxiv-2001.00854",
+   "key": "t:resynchronizationusingthehandprecedingmodelformultimodalfusioninautomaticcontinu",
+   "title": "Re-synchronization using the Hand Preceding Model for Multi-modal Fusion in Automatic Continuous Cued Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "xiv-2001.00854 | title=Re-synchronization using the Hand Preceding Model for Multi-modal Fusion in Automatic Continuous Cued Speech Recognition | Study.research_objective=HPM models hand-precedes-mouth asynchrony in Cued Speech: HPM-based temporal seg",
+   "decision": "include",
+   "reason": "prior (2020-01); explicit re-synchronisation with a hand-preceding time prior; French and British English"
+  },
+  {
+   "pid": "arxiv-2106.13686-cmkdcs",
+   "key": "t:crossmodalknowledgedistillationmethodforautomaticcuedspeechrecognition",
+   "title": "Cross-Modal Knowledge Distillation Method for Automatic Cued Speech Recognition",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2106.13686-cmkdcs | title=Cross-Modal Knowledge Distillation Method for Automatic Cued Speech Recognition | authors=J. Wang, Z. Tang, X. Li, M. Yu, Q. Fang, L. Liu | venue=arXiv 2106.13686 | review_state=source_ch",
+   "decision": "include",
+   "reason": "prior (2021-06); concatenation of lip, hand-shape and hand-position features into a BiLSTM, CTC; French and British English"
+  },
+  {
+   "pid": "arxiv-2106.14016",
+   "key": "t:anattentionselfsupervisedcontrastivelearningbasedthreestagemodelforhandshapefeat",
+   "title": "An Attention Self-supervised Contrastive Learning based Three-stage Model for Hand Shape Feature Representation in Cued Speech",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "itle=An Attention Self-supervised Contrastive Learning based Three-stage Model for Hand Shape Feature Representation in Cued Speech | Study.research_objective=3-stage hand-shape feature model: S1 noisy-label ResNet18, S2 self-supervised contrastive on",
+   "decision": "include",
+   "reason": "prior (2021-06); concatenation of the three stream features, recurrent and self-attention layers; French and British English"
+  },
+  {
+   "pid": "arxiv-2204.04965",
+   "key": "t:multistreamneuralarchitecturesforcuedspeechrecognitionusingapretrainedvisualfeat",
+   "title": "Multistream neural architectures for cued-speech recognition using a pre-trained visual feature extractor and constrained CTC decoding",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2204.04965 | title=Multistream neural architectures for cued-speech recognition using a pre-trained visual feature extractor and constrained CTC decoding | Study.research_objective=French",
+   "decision": "include",
+   "reason": "prior (2022-04); stream-wise Bi-GRUs then a joint Bi-GRU trained with CTC; French"
+  },
+  {
+   "pid": "arxiv-2212.01083-cmlcsr",
+   "key": "t:crossmodalmutuallearningforcuedspeechrecognition",
+   "title": "Cross-Modal Mutual Learning for Cued Speech Recognition",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2212.01083-cmlcsr | title=Cross-Modal Mutual Learning for Cued Speech Recognition | authors=L. Liu, L. Liu | venue=arXiv 2212.01083 | review_state=source_checked | Study.study_design=contro",
+   "decision": "exclude",
+   "reason": "the reviewed paper itself"
+  },
+  {
+   "pid": "arxiv-2306.02263",
+   "key": "t:mavdthefirstopenlargescalemandarinaudiovisualdatasetwithdepthinformation",
+   "title": "MAVD: The First Open Large-Scale Mandarin Audio-Visual Dataset with Depth Information",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "arxiv-2306.02596",
+   "key": "t:anovelinterpretableandgeneralizableresynchronizationmodelforcuedspeechbasedonamu",
+   "title": "A Novel Interpretable and Generalizable Re-synchronization Model for Cued Speech based on a Multi-Cuer Corpus",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2306.02596 | title=A Novel Interpretable and Generalizable Re-synchronization Model for Cued Speech based on a Multi-Cuer Corpus | Study.research_objective=Interpretable LR model predicts HPT from normalized LVE/LVI/LVD",
+   "decision": "exclude",
+   "reason": "concurrent (2023-06): excluded from the prior count"
+  },
+  {
+   "pid": "arxiv-2306.08290",
+   "key": "t:investigatingthedynamicsofhandandlipsinfrenchcuedspeechusingattentionmechanismsa",
+   "title": "Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and CTC-based decoding",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2306.08290 | title=Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and CTC-based decoding | Study.research_objective=ACSR Bi-GRU + temporal self-attention on l",
+   "decision": "exclude",
+   "reason": "concurrent (2023-06): excluded from the prior count"
+  },
+  {
+   "pid": "arxiv-2308.03432",
+   "key": "t:cuingwithoutsharingafederatedcuedspeechrecognitionframeworkviamutualknowledgedis",
+   "title": "Cuing Without Sharing: A Federated Cued Speech Recognition Framework via Mutual Knowledge Distillation",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2308.03432 | title=Cuing Without Sharing: A Federated Cued Speech Recognition Framework via Mutual Knowledge Distillation | Study.research_objective=FedCSR: federated ACSR over 4-cuer N",
+   "decision": "exclude",
+   "reason": "later (2023-08): excluded from the prior count"
+  },
+  {
+   "pid": "arxiv-2311.12457",
+   "key": "t:liprtveanaudiovisualdatabaseforcontinuousspanishinthewild",
+   "title": "LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "arxiv-2312.05814",
+   "key": "t:neuralspeechembeddingsforspeechsynthesisbasedondeepgenerativenetworks",
+   "title": "Neural Speech Embeddings for Speech Synthesis Based on Deep Generative Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ken and imagined speech | Dataset.counts_by_unit={'participants': 6, 'distinct_words': 13} | dataset_description=Screen-cued speech tasks; imagined and spoken EEG recordings, with synchronized microphone voice recordings for spoken speech. The paper s",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "arxiv-2401.17604",
+   "key": "t:computationandparameterefficientmultimodalfusiontransformerforcuedspeechrecognit",
+   "title": "Computation and Parameter Efficient Multi-Modal Fusion Transformer for Cued Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2401.17604 | title=Computation and Parameter Efficient Multi-Modal Fusion Transformer for Cued Speech Recognition | Study.research_objective=EcoCued: efficient multimodal fusion transformer (TIAA modality-specific+shared",
+   "decision": "exclude",
+   "reason": "later (2024-01): excluded from the prior count"
+  },
+  {
+   "pid": "arxiv-2404.19277",
+   "key": "p:arxiv-2404.19277",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "features | Acquisition.temporal_resolution=per-frame landmarks over full CS video (L frames) | Dataset.counts_by_unit={'cuers': 4, 'sentences': 1000, 'videos': 4000, 'words': 10482, 'syllables': 399, 'topics': 23, 'subtopics': 72} | dataset_desc",
+   "decision": "exclude",
+   "reason": "cue gesture generation"
+  },
+  {
+   "pid": "arxiv-2408.16564",
+   "key": "t:humaninspiredcomputingforrobustandefficientaudiovisualspeechrecognition",
+   "title": "Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "arxiv-2503.21785",
+   "key": "t:lendahandsemitrainingfreecuedspeechrecognitionviamllmdrivenhandmodelingforbarrie",
+   "title": "Lend a Hand: Semi Training-Free Cued Speech Recognition via MLLM-Driven Hand Modeling for Barrier-free Communication",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2503.21785 | title=Lend a Hand: Semi Training-Free Cued Speech Recognition via MLLM-Driven Hand Modeling for Barrier-free Communication | Study.research_objective=STF-ACSR: semi trai",
+   "decision": "exclude",
+   "reason": "later (2025-03): excluded from the prior count"
+  },
+  {
+   "pid": "arxiv-2506.04134",
+   "key": "t:unicueunifiedrecognitionandgenerationframeworkforchinesecuedspeechvideotospeechg",
+   "title": "UniCUE: Unified Recognition and Generation Framework for Chinese Cued Speech Video-to-Speech Generation",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2506.04134 | title=UniCUE: Unified Recognition and Generation Framework for Chinese Cued Speech Video-to-Speech Generation | Study.research_objective=UniCUE: unified CS-recognition (CSR, pose-aware visual processor",
+   "decision": "exclude",
+   "reason": "later (2025-06): excluded from the prior count"
+  },
+  {
+   "pid": "arxiv-2508.00391",
+   "key": "t:cuedagentacollaborativemultiagentsystemforautomaticcuedspeechrecognition",
+   "title": "Cued-Agent: A Collaborative Multi-Agent System for Automatic Cued Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2508.00391 | title=Cued-Agent: A Collaborative Multi-Agent System for Automatic Cued Speech Recognition | Study.research_objective=First multi-agent ACSR: 4 agents — Hand Recognition (GPT-4o keyframe hand-shape/",
+   "decision": "exclude",
+   "reason": "later (2025-08): excluded from the prior count"
+  },
+  {
+   "pid": "avsp-duchnowski98-autocued",
+   "key": "t:automaticgenerationofcuedspeechforthedeafstatusandoutlook",
+   "title": "Automatic Generation of Cued Speech for the Deaf: Status and Outlook",
+   "year": 1998,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Automatic Generation of Cued Speech for the Deaf: Status and Outlook | authors=Duchnowski, et-al | Study.research_objective=automatic cued speech system fo",
+   "decision": "exclude",
+   "reason": "generates cues from audio speech recognition, no cue recognition"
+  },
+  {
+   "pid": "doi-10.1002-hbm.26408",
+   "key": "p:doi-10.1002-hbm.26408",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1007-s12369-022-00933-7",
+   "key": "t:designmanufactureandacceptanceevaluationofapoalipsyncingsocialrobotdevelopedforl",
+   "title": "Design, Manufacture, and Acceptance Evaluation of APO: A Lip-syncing Social Robot Developed for Lip-reading Training Programs",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1016-j.ridd.2015.10.004",
+   "key": "t:therelativecontributionsofspeechreadingandvocabularytodeafandhearingchildrensrea",
+   "title": "The relative contributions of speechreading and vocabulary to deaf and hearing children's reading ability",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1038-s41586-025-09127-3",
+   "key": "p:doi-10.1038-s41586-025-09127-3",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-40719-9",
+   "key": "t:gazedynamicsofcuedspeechperception",
+   "title": "Gaze dynamics of cued speech perception",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=10.1038/s41598-026-40719-9 | title=Gaze dynamics of cued speech perception | authors=Annahita Sarre, Laurent Cohen, Jesus Alegria, et al., Sven Mattys | venue=Scientific Reports | rev",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1044-1092-4388-2012-12-0039",
+   "key": "t:speechreadingdevelopmentindeafandhearingchildrenintroducinganewtestofchildspeech",
+   "title": "Speechreading Development in Deaf and Hearing Children: Introducing a New Test of Child Speechreading",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1044-1092-4388-2013-12-0030",
+   "key": "p:doi-10.1044-1092-4388-2013-12-0030",
+   "title": null,
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1044-2020_JSLHR-20-00159",
+   "key": "t:speechreadingabilityisrelatedtophonologicalawarenessandsinglewordreadinginbothde",
+   "title": "Speechreading Ability Is Related to Phonological Awareness and Single-Word Reading in Both Deaf and Hearing Children",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1044-2020_jslhr-20-00159",
+   "key": "t:speechreadingabilityisrelatedtophonologicalawarenessandsinglewordreadinginbothde",
+   "title": "Speechreading Ability Is Related to Phonological Awareness and Single-Word Reading in Both Deaf and Hearing Children",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad663c",
+   "key": "t:iterativealignmentdiscoveryofspeechassociatedneuralactivity",
+   "title": "Iterative alignment discovery of speech-associated neural activity",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad88a4",
+   "key": "p:doi-10.1088-1741-2552-ad88a4",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae0965",
+   "key": "t:realtimedetectionofspokenspeechfromunlabeledecogsignalsapilotstudywithanalsparti",
+   "title": "Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1097-00003446-200504000-00004",
+   "key": "t:developmentofaudiovisualcomprehensionskillsinprelinguallydeafchildren",
+   "title": "Development of Audiovisual Comprehension Skills in Prelingually Deaf Children",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.14.607690",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis",
+   "title": "An instantaneous voice synthesis neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2752365",
+   "key": "t:biosignalbasedspokencommunicationasurvey",
+   "title": "Biosignal-based Spoken Communication: A Survey",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1145-3173574.3173600",
+   "key": "t:mirrormirroramobileapplicationtoimprovespeechreadingacquisition",
+   "title": "MirrorMirror: A Mobile Application to Improve Speechreading Acquisition",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1162-IMAG.a.53",
+   "key": "t:seeingspeechneuralmechanismsofcuedspeechperceptioninprelinguallydeafandhearingus",
+   "title": "Seeing speech: Neural mechanisms of cued speech perception in prelingually deaf and hearing users",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=10.1162/IMAG.a.53 | title=Seeing speech: Neural mechanisms of cued speech perception in prelingually deaf and hearing users | authors=Annahita Sarré, Laurent Cohen | venue=Imaging Neuroscience",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.53",
+   "key": "t:seeingspeechneuralmechanismsofcuedspeechperceptioninprelinguallydeafandhearingus",
+   "title": "Seeing speech: Neural mechanisms of cued speech perception in prelingually deaf and hearing users",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1162-imag.a.53 | title=Seeing speech: Neural mechanisms of cued speech perception in prelingually deaf and hearing users | authors=Annahita Sarré, Laurent Cohen | venue=Imaging Neuroscience",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1186-s12911-026-03552-8",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1186-s41235-022-00431-4",
+   "key": "t:howdofacemasksimpactcommunicationamongstdeafhohpeople",
+   "title": "How do face masks impact communication amongst deaf/HoH people?",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0047-26.2026",
+   "key": "t:exploringthemechanismsunderlyingthephenomenonofinnerspeakinginducedsuppression",
+   "title": "Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppression",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10510743.v1",
+   "key": "t:cmtdcascadedmultitokendisambiguationmodelforlipreading",
+   "title": "CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10510743v1",
+   "key": "t:cmtdcascadedmultitokendisambiguationmodelforlipreading",
+   "title": "CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.22190-teme230125057k",
+   "key": "t:theroleandsignificanceoflipreading",
+   "title": "The Role and Significance of Lip-Reading",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.31219-osf.io-gaum4",
+   "key": "t:bridgingphenomenologyandneuralmechanismsofinnerspeechalemetaanalysisonegocentric",
+   "title": "Bridging Phenomenology and Neural Mechanisms of Inner Speech: ALE Meta-Analysis on Egocentricity and Intentionality in a Dual-Mechanistic Framework",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-2bmdh",
+   "key": "t:automaticrecognitionofgestureidentityandonsetofcuedspeech",
+   "title": "Automatic Recognition of Gesture Identity and Onset of Cued-Speech",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.31234-osf.io-2bmdh | title=Automatic Recognition of Gesture Identity and Onset of Cued-Speech | authors=Annahita Sarré, Hagar Salpeter, Deliane Bechar, Laurent Cohen, Yair Lakretz | venue=PsyArXiv (preprint) | rev",
+   "decision": "exclude",
+   "reason": "later (2024-03): excluded from the prior count"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-dhbre",
+   "key": "t:automaticrecognitionofgestureidentityandonsetofcuedspeech",
+   "title": "AUTOMATIC RECOGNITION OF GESTURE IDENTITY AND ONSET OF CUED-SPEECH",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.31234-osf.io-dhbre | title=AUTOMATIC RECOGNITION OF GESTURE IDENTITY AND ONSET OF CUED-SPEECH | authors=Sarré, Salpeter, Bechar, Cohen, Lakretz | venue=ICASSP 2024 (PsyArXiv) | review_state=source_checked | task_f",
+   "decision": "exclude",
+   "reason": "later (2024-03): excluded from the prior count"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-ev6da_v1",
+   "key": "t:trackingeyegazeduringcuedspeechperception",
+   "title": "Tracking eye gaze during cued speech perception",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.31234-osf.io-ev6da_v1 | title=Tracking eye gaze during cued speech perception | authors=Sarré, Cohen | venue=PsyArXiv (preprint) | review_state=source_checked | task_family=sentence_reco",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1152516",
+   "key": "t:speechrehabilitationinchildrenwithcochlearimplantsusingamultisensoryfrenchcuedsp",
+   "title": "Speech rehabilitation in children with cochlear implants using a multisensory (French Cued Speech) or a hearing-focused (Auditory Verbal Therapy) approach",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "0.3389-fnhum.2023.1152516 | title=Speech rehabilitation in children with cochlear implants using a multisensory (French Cued Speech) or a hearing-focused (Auditory Verbal Therapy) approach | authors=Van Bogaert et al. | venue=Frontiers in Human Neuros",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2014.00416",
+   "key": "t:howisthemcgurkeffectmodulatedbycuedspeechindeafandhearingadults",
+   "title": "How is the McGurk effect modulated by Cued Speech in deaf and hearing adults?",
+   "year": 2014,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.3389-fpsyg.2014.00416 | title=How is the McGurk effect modulated by Cued Speech in deaf and hearing adults? | authors=Bayard, Colin, Leybaert | venue=Frontiers in Psychology | review_state=source_che",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2017.00106",
+   "key": "t:speechreadingindeafadultswithcochlearimplantsevidenceforperceptualcompensation",
+   "title": "Speechreading in Deaf Adults with Cochlear Implants: Evidence for Perceptual Compensation",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2017.00426",
+   "key": "t:theneuralbasisofspeechperceptionthroughlipreadingandmanualcuesevidencefromdeafna",
+   "title": "The Neural Basis of Speech Perception through Lipreading and Manual Cues: Evidence from Deaf Native Users of Cued Speech",
+   "year": 2017,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "26 | title=The Neural Basis of Speech Perception through Lipreading and Manual Cues: Evidence from Deaf Native Users of Cued Speech | venue=Frontiers in Psychology 8:426 (PMC5371603, gold OA) | paper_version=PMC OA article via NCBI BioC API (CC BY) |",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2022.1020211",
+   "key": "t:thedevelopmentofspeechreadingskillsinchinesestudentswithhearingimpairment",
+   "title": "The development of speechreading skills in Chinese students with hearing impairment",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2026.1826567",
+   "key": "t:quantifyingthevisualsalienceofswedishvowelcontrastsacomputervisionapproach",
+   "title": "Quantifying the visual salience of Swedish vowel contrasts: a computer vision approach",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.3390-audiolres15040089",
+   "key": "t:lipreadingadvancesandunresolvedquestionsinakeycommunicationskill",
+   "title": "Lip-Reading: Advances and Unresolved Questions in a Key Communication Skill",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.3390-brainsci13071036",
+   "key": "t:theeffectofcuedspeechcsperceptiononauditoryprocessingintypicallyhearingthindivid",
+   "title": "The Effect of Cued-Speech (CS) Perception on Auditory Processing in Typically Hearing (TH) Individuals Who Are Either Naïve or Experienced CS Producers",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=10.3390/brainsci13071036 | title=The Effect of Cued-Speech (CS) Perception on Auditory Processing in Typically Hearing (TH) Individuals Who Are Either Naïve or Experienced CS Pro",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.3390-brainsci13091345",
+   "key": "t:advancesinunderstandingthephenomenaandprocessinginaudiovisualspeechperception",
+   "title": "Advances in Understanding the Phenomena and Processing in Audiovisual Speech Perception",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "pecial populations | Study.unit_of_analysis=thematic summary of 10 contributions spanning lifespan, learning paradigms, cued speech and clinical groups | task_encoding=natural_utterance | target_population=general_population | Cohort.demographics=n/a",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.3390-brainsci15121299",
+   "key": "t:nonverbalcommunicationprocessingindeafadultsanactivationlikelihoodestimationmeta",
+   "title": "Nonverbal Communication Processing in Deaf Adults: An Activation Likelihood Estimation Meta-Analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "doi-10.5772-16622",
+   "key": "t:towardsaugmentativespeechcommunication",
+   "title": "Towards Augmentative Speech Communication",
+   "year": 2011,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "echnologies (ATR + GIPSA-lab CNRS) | task_family=isolated_word_recognition | extra.Task.target=automatic recognition of Cued Speech (lip shape + hand shape/position) and survey of augmented speech modalities (visual, EMG, brain) for users with speech/",
+   "decision": "exclude",
+   "reason": "book chapter restating the same group's marker-based multistream HMM recognition experiments; same design as isca-heracleous09_cuedrecog, no new system"
+  },
+  {
+   "pid": "fnhum-1925703-meg-sensor-set",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-aboutabit06_interspeech",
+   "key": "p:isca-aboutabit06_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "analysis of lip parameters for French vowels, not a recogniser"
+  },
+  {
+   "pid": "isca-aboutabit07-cued",
+   "key": "t:ahmmrecognitionofconsonantvowelsyllablesfromlipcontoursthecuedspeechcase",
+   "title": "A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | authors=Aboutabit, Beautemps, Clarke, Besacier | venue=Interspeech 2007 | Study.research_objective=consonant-vow",
+   "decision": "include",
+   "reason": "prior (2007-08); lip-only recogniser, excluded from the lip-plus-hand count; French"
+  },
+  {
+   "pid": "isca-aboutabit07_cuedcv",
+   "key": "t:ahmmrecognitionofconsonantvowelsyllablesfromlipcontoursthecuedspeechcase",
+   "title": "A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-aboutabit07_cuedcv | title=A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | authors=Noureddine Aboutabit, Denis Beautemps, Jeanne Clarke, Laurent Besacier | venue=INTERSPEECH 2007, Antwerp",
+   "decision": "exclude",
+   "reason": "version of isca-aboutabit07-cued; counted once under it"
+  },
+  {
+   "pid": "isca-aboutabit07_interspeech",
+   "key": "t:ahmmrecognitionofconsonantvowelsyllablesfromlipcontoursthecuedspeechcase",
+   "title": "A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/aboutabit07-interspeech | title=A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | authors=Noureddine Aboutabit, Denis Beautemps, Jeanne Clarke, Laurent Besacier | venue=Interspeech 2007, pp.646-",
+   "decision": "exclude",
+   "reason": "version of isca-aboutabit07-cued; counted once under it"
+  },
+  {
+   "pid": "isca-aboutabit08_cuedspeech",
+   "key": "t:featureadaptationofhearingimpairedlipshapesthevowelcaseinthecuedspeechcontext",
+   "title": "Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context",
+   "year": 2008,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-aboutabit08_cuedspeech | title=Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context | authors=Noureddine Aboutabit, Denis Beautemps, Olivier Mathieu, Laurent Besacier | venue=INTERSPEECH 2008, Br",
+   "decision": "include",
+   "reason": "prior (2008-09); lip-only recogniser, excluded from the lip-plus-hand count; French"
+  },
+  {
+   "pid": "isca-aboutabit08_cuedvowel",
+   "key": "t:featureadaptationofhearingimpairedlipshapesthevowelcaseinthecuedspeechcontext",
+   "title": "Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context",
+   "year": 2008,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-aboutabit08_cuedvowel | title=Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context | authors=Noureddine Aboutabit, Denis Beautemps, Olivier Mathieu, Laurent Besacier | venue=INTERSPEECH 2008, Br",
+   "decision": "exclude",
+   "reason": "version of isca-aboutabit08_cuedspeech; counted once under it"
+  },
+  {
+   "pid": "isca-attina03_avsp",
+   "key": "t:towardanaudiovisualsynthesizerforcuedspeechrulesforcvfrenchsyllables",
+   "title": "Toward an audiovisual synthesizer for Cued Speech: rules for CV French syllables",
+   "year": 2003,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-attina03_avsp | title=Toward an audiovisual synthesizer for Cued Speech: rules for CV French syllables | authors=V. Attina, D. Beautemps, M.-A. Cathiard, M. Odisio | venue=AVSP 2003 (Auditory",
+   "decision": "exclude",
+   "reason": "cue synthesis"
+  },
+  {
+   "pid": "isca-bailly08b_avsp",
+   "key": "t:retargetingcuedspeechhandgesturesfordifferenttalkingheadsandspeakers",
+   "title": "Retargeting cued speech hand gestures for different talking heads and speakers",
+   "year": 2008,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Retargeting cued speech hand gestures for different talking heads and speakers | authors=Gerard Bailly; Yu Fang; Frederic Elisei; Denis Beautem",
+   "decision": "exclude",
+   "reason": "cue synthesis"
+  },
+  {
+   "pid": "isca-brungart03_eurospeech",
+   "key": "t:crossmodalinformationalmaskingduetomismatchedaudiocuesinaspeechreadingtask",
+   "title": "Cross-modal informational masking due to mismatched audio cues in a speechreading task",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "peechreading task | venue=Proc. Eurospeech 2003 | Study.study_design=controlled_experiment | Study.negative_findings=miscued speech still hurts at +875 ms delay / -1.5 s advance; apparent desynchrony cannot fully release masking | population_descripti",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-elisei05_avsp",
+   "key": "t:capturingdataandrealistic3dmodelsforcuedspeechanalysisandaudiovisualsynthesis",
+   "title": "Capturing data and realistic 3D models for cued speech analysis and audiovisual synthesis",
+   "year": 2005,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Capturing data and realistic 3D models for cued speech analysis and audiovisual synthesis | authors=Frédéric Elisei, Gérard Bailly, Guillaume Gibert, Rémi Brun | venue=Proc.",
+   "decision": "exclude",
+   "reason": "data capture and synthesis"
+  },
+  {
+   "pid": "isca-elisei07_avsp",
+   "key": "t:towardseyegazeawareanalysisandsynthesisofaudiovisualspeech",
+   "title": "Towards eye gaze aware analysis and synthesis of audiovisual speech",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-engwall09_interspeech",
+   "key": "t:arerealtonguemovementseasiertospeechreadthansynthesized",
+   "title": "Are real tongue movements easier to speech read than synthesized?",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-engwall09_tongread",
+   "key": "t:arerealtonguemovementseasiertospeechreadthansynthesized",
+   "title": "Are real tongue movements easier to speech read than synthesized?",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-engwall09_tongueread",
+   "key": "t:arerealtonguemovementseasiertospeechreadthansynthesized",
+   "title": "Are real tongue movements easier to speech read than synthesized?",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-gao23c_interspeech",
+   "key": "t:anovelinterpretableandgeneralizableresynchronizationmodelforcuedspeechbasedonamu",
+   "title": "A Novel Interpretable and Generalizable Re-synchronization Model for Cued Speech based on a Multi-Cuer Corpus",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-gao23c_interspeech | title=A Novel Interpretable and Generalizable Re-synchronization Model for Cued Speech based on a Multi-Cuer Corpus | authors=Lufei Gao, Shan Huang, Li Liu | venue=Interspeech 2023 | review_state=source_che",
+   "decision": "exclude",
+   "reason": "concurrent (2023-06): excluded from the prior count"
+  },
+  {
+   "pid": "isca-heracleous09_cuedrecog",
+   "key": "t:cuedspeechrecognitionforaugmentativecommunicationinnormalhearingandhearingimpair",
+   "title": "Cued Speech Recognition for Augmentative Communication in Normal-hearing and Hearing-impaired Subjects",
+   "year": 2009,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-heracleous09_cuedrecog | title=Cued Speech Recognition for Augmentative Communication in Normal-hearing and Hearing-impaired Subjects | authors=Panikos Heracleous",
+   "decision": "include",
+   "reason": "prior (2009-09); concatenation of synchronous lip and hand-position features, HMM; French"
+  },
+  {
+   "pid": "isca-heracleous09_interspeech",
+   "key": "p:isca-heracleous09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=automatic recognition of French Cued Speech (lip shape + hand position/handshape) for the TELMA deaf-communication terminal, comparing feature fusion vs multistrea",
+   "decision": "exclude",
+   "reason": "version of isca-heracleous09_cuedrecog; counted once under it"
+  },
+  {
+   "pid": "isca-imaizumi99_avsp",
+   "key": "t:asymbolicsystemformultipurposedescriptionofthemouthshapes",
+   "title": "A SYMBOLIC SYSTEM FOR MULTI-PURPOSE DESCRIPTION OF THE MOUTH SHAPES",
+   "year": 1999,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "authors | InformationResource.resource_coverage=phonetic knowledge base: five Japanese vowels -> five visemes; English cued-speech opening steps (wide/medium/small); consonant visibility groups (bilabial, labio-dental, dental-alveolar) | claim=with t",
+   "decision": "exclude",
+   "reason": "mouth shape notation, no recogniser"
+  },
+  {
+   "pid": "isca-liu17_avsp",
+   "key": "t:innerlipsparameterestimationbasedonadaptiveellipsemodel",
+   "title": "Inner Lips Parameter Estimation based on Adaptive Ellipse Model",
+   "year": 2017,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "_experiment | Study.unit_of_analysis=per-frame A/B RMSE | task_family=intermediate_signal_processing | extra.Task.scope=Cued Speech lip parameters | elicitation=instructed_content | production_instruction=read French words, CS optional | Cohort.demogr",
+   "decision": "exclude",
+   "reason": "inner-lip parameter estimation, no recognition"
+  },
+  {
+   "pid": "isca-liu18h-cuedspeech",
+   "key": "t:visualrecognitionofcontinuouscuedspeechusingatandemcnnhmmapproach",
+   "title": "Visual recognition of continuous Cued Speech using a tandem CNN-HMM approach",
+   "year": 2018,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Visual recognition of continuous Cued Speech using a tandem CNN-HMM approach | authors=Liu, Feng, Kitaoka | venue=Interspeech 2018 | Study.research_objective=visual",
+   "decision": "exclude",
+   "reason": "version of isca-liu18h_cuedspeech; counted once under it"
+  },
+  {
+   "pid": "isca-liu18h_cuedspeech",
+   "key": "t:visualrecognitionofcontinuouscuedspeechusingatandemcnnhmmapproach",
+   "title": "Visual Recognition of Continuous Cued Speech Using a Tandem CNN-HMM Approach",
+   "year": 2018,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-liu18h_cuedspeech | title=Visual Recognition of Continuous Cued Speech Using a Tandem CNN-HMM Approach | authors=Li Liu, Thomas Hueber, Gang Feng, Denis Beautemps | venue=Interspeech 2018 |",
+   "decision": "include",
+   "reason": "prior (2018-09); concatenation (early fusion) or 3-stream HMM-GMM (middle fusion), no alignment step; French"
+  },
+  {
+   "pid": "isca-liu19e_cshandseg",
+   "key": "t:automaticdetectionofthetemporalsegmentationofhandmovementsinbritishenglishcuedsp",
+   "title": "Automatic Detection of the Temporal Segmentation of Hand Movements in British English Cued Speech",
+   "year": 2019,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "_id=isca-liu19e_cshandseg | title=Automatic Detection of the Temporal Segmentation of Hand Movements in British English Cued Speech | authors=Li Liu, Jianze Li, Gang Feng, Xiao-Ping Zhang | review_state=source_checked | Study.study_design=controlled_e",
+   "decision": "exclude",
+   "reason": "temporal segmentation of hand movements, no cue recognition"
+  },
+  {
+   "pid": "isca-ming10b_dctlip",
+   "key": "t:estimationofspeechlipfeaturesfromdiscretecosinustransform",
+   "title": "Estimation of Speech Lip Features from Discrete Cosinus Transform",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "xtension test']} | EvaluationProtocol.experimental_design=within-speaker training/test on 50 isolated words; RMS error; Cued-Speech-like finger condition | EvaluationRun.execution_artifacts=lip aperture/width RMS 1–1.4 mm using ≈1% DCT coefficients |",
+   "decision": "exclude",
+   "reason": "lip feature estimation, no recognition"
+  },
+  {
+   "pid": "isca-ming13_avsp",
+   "key": "t:gmmmappingofcsvisualfeaturesfromspeechspectralfeatures",
+   "title": "GMM mapping of CS visual features from speech spectral features",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "EvaluationProtocol.experimental_design={'folds': 5, 'tokens': 1371, 'vowels': 10} | system_name=signal-level speech-to-Cued-Speech mapper | SystemConfiguration.component_versions={'src': 'LSP+MFCC PCs', 'map': 'MLR/GMM-EM/GMM-sup', 'tgt': 'lip+hand'}",
+   "decision": "exclude",
+   "reason": "mapping from speech to cue features, no recognition"
+  },
+  {
+   "pid": "isca-papadimitriou25_interspeech",
+   "key": "t:amultistreamframeworkutilizing3dhumanreconstructionforcuedspeechrecognition",
+   "title": "A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-papadimitriou25_interspeech | title=A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition | authors=Katerina Papadimitriou, Gerasimos Potamianos | venue=Interspeech 2025 | review_state=source_check",
+   "decision": "exclude",
+   "reason": "later (2025-08): excluded from the prior count"
+  },
+  {
+   "pid": "isca-sankar23-cuedspeech",
+   "key": "t:investigatingthedynamicsofhandandlipsinfrenchcuedspeechusingattentionmechanismsa",
+   "title": "Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and transformers",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and transformers | authors=Sankar, Kachouane, Noyel, Attina, Beautemps | venue=Interspeech 2",
+   "decision": "exclude",
+   "reason": "concurrent (2023-06): excluded from the prior count"
+  },
+  {
+   "pid": "isca-sankar23_interspeech",
+   "key": "t:investigatingthedynamicsofhandandlipsinfrenchcuedspeechusingattentionmechanismsa",
+   "title": "Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and CTC-based decoding",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-sankar23_interspeech | title=Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and CTC-based decoding | authors=Sanjana Sankar, Denis Beautemps, Frédéric Elisei, Olivier P",
+   "decision": "exclude",
+   "reason": "concurrent (2023-06): excluded from the prior count"
+  },
+  {
+   "pid": "isca-stanley26-betareb",
+   "key": "t:betareboundasaneuralsignatureforspeechmovementpreliminaryevidenceusingmagnetoenc",
+   "title": "Beta Rebound as a Neural Signature for Speech Movement: Preliminary Evidence Using Magnetoencephalography",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=own MEG protocol, 5 cued phrases | task_family=phoneme_or_character_classification | extra.Production.scope_note=overt cued speech; neural signature (PMBR) of articulation offset | SystemConfiguration.system_lifecycle=implemented_evaluated | Processi",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-thangthai18-largevocab",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building large-vocabulary speaker-independent lipreading systems",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-thangthai18_interspeech",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building Large-Vocabulary Speaker-Independent Lipreading Systems",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-thangthai18_lipread",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building Large-vocabulary Speaker-independent Lipreading Systems",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-wang23o-mavd",
+   "key": "t:mavdthefirstopenlargescalemandarinaudiovisualdatasetwithdepthinformation",
+   "title": "MAVD: The First Open Large-Scale Mandarin Audio-Visual Dataset with Depth Information",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-wang23o_interspeech",
+   "key": "t:mavdthefirstopenlargescalemandarinaudiovisualdatasetwithdepthinformation",
+   "title": "MAVD: The First Open Large-Scale Mandarin Audio-Visual Dataset with Depth Information",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-wik08_aughead",
+   "key": "t:canvisualizationofinternalarticulatorssupportspeechperception",
+   "title": "Can visualization of internal articulators support speech perception?",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-youssef09_interspeech",
+   "key": "t:acoustictoarticulatoryinversionusingspeechrecognitionandtrajectoryformationbased",
+   "title": "Acoustic-to-articulatory inversion using speech recognition and trajectory formation based on phoneme hidden Markov models",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-youssef10_avsp",
+   "key": "t:acoustictoarticulatoryinversioninspeechbasedonstatisticalmodels",
+   "title": "Acoustic-to-articulatory inversion in speech based on statistical models",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "isca-zelezny08_avsp",
+   "key": "t:analysisoftechnologiesandresourcesformultimodalinformationkioskfordeafusers",
+   "title": "Analysis of technologies and resources for multimodal information kiosk for deaf users",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "lrec22-liprtve",
+   "key": "t:liprtveanaudiovisualdatabaseforcontinuousspanishinthewild",
+   "title": "LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-10167864-deafpregnancy",
+   "key": "t:healthcarecommunicationaccessamongdeafandhardofhearingpeopleduringpregnancy",
+   "title": "Healthcare communication access among deaf and hard-of-hearing people during pregnancy",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-10950422-deafintellig",
+   "key": "t:measuringspeechintelligibilitywithdeafandhardofhearingchildrenasystematicreview",
+   "title": "Measuring speech intelligibility with deaf and hard-of-hearing children: A systematic review",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-11025067-avpreci",
+   "key": "t:audiovisualprocessingskillsbeforecochlearimplantationpredictpos",
+   "title": "Audiovisual Processing Skills Before Cochlear Implantation Predict Pos",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-11335121-prosodyparkinson",
+   "key": "t:prosodymatterspreservedprominencemarkingstrategiesinpeoplewithparkinsonsdiseasei",
+   "title": "Prosody matters: Preserved prominence marking strategies in people with Parkinsons disease independent of motor status",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-11351572-iad-dtw",
+   "key": "t:iterativealignmentdiscoveryofspeechassociatedneuralactivity",
+   "title": "Iterative alignment discovery of speech-associated neural activity",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-11351572-iaddtw",
+   "key": "t:iterativealignmentdiscoveryofspeechassociatedneuralactivity",
+   "title": "Iterative alignment discovery of speech-associated neural activity",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-11370360-instvoice",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis",
+   "title": "An instantaneous voice synthesis neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-11451764-angrick",
+   "key": "t:realtimedetectionofspokenspeechfromunlabeledecogsignalsapilotstudywithanalsparti",
+   "title": "Real-time detection of spoken speech from unlabeled ECoG signals: A pilot study with an ALS participant",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-11451764-rtunlabel",
+   "key": "t:realtimedetectionofspokenspeechfromunlabeledecogsignals",
+   "title": "Real-time detection of spoken speech from unlabeled ECoG signals",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-11458425-visual-hl-review",
+   "key": "t:theimpactofvisualinformationinspeechperceptionforindividualswithhearinglossamini",
+   "title": "The impact of visual information in speech perception for individuals with hearing loss: a mini review",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-11501095-lettersoundmeta",
+   "key": "t:ametaanalysisoflettersoundintegrationassimilationandaccommodationinthesuperiorte",
+   "title": "A meta-analysis of letter-sound integration: Assimilation and accommodation in the superior temporal gyrus",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-11528220-ibcpower",
+   "key": "t:reducingpowerrequirementsforhighaccuracydecodinginibcis",
+   "title": "Reducing power requirements for high-accuracy decoding in iBCIs",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-11528220-pwriBCI",
+   "key": "t:reducingpowerrequirementsforhighaccuracydecodinginibcis",
+   "title": "Reducing power requirements for high-accuracy decoding in iBCIs",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12286133-lipread-review",
+   "key": "t:lipreadingadvancesandunresolvedquestionsinakeycommunicationskill",
+   "title": "Lip-Reading: Advances and Unresolved Questions in a Key Communication Skill",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12286133-lipreading-review",
+   "key": "t:lipreadingadvancesandunresolvedquestionsinakeycommunicationskill",
+   "title": "Lip-Reading: Advances and Unresolved Questions in a Key Communication Skill",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12319768-cuedsp",
+   "key": "t:seeingspeechneuralmechanismsofcuedspeechperceptioninprelinguallydeafandhearingus",
+   "title": "Seeing speech: Neural mechanisms of cued speech perception in prelingually deaf and hearing users",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Seeing speech: Neural mechanisms of cued speech perception in prelingually deaf and hearing users | venue=Imaging Neuroscience | doi=10.1162/IMAG.a.53 | Study.study_de",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12319768-cuedspeech",
+   "key": "t:seeingspeechneuralmechanismsofcuedspeechperceptioninprelinguallydeafandhearingus",
+   "title": "Seeing speech: Neural mechanisms of cued speech perception in prelingually deaf and hearing users",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-12319768-cuedspeech | title=Seeing speech: Neural mechanisms of cued speech perception in prelingually deaf and hearing users | authors=Annahita Sarré, Laurent Cohen | venue=Imaging Neuroscience",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12338490-stopsp",
+   "key": "t:inhibitorycontrolofspeechproductioninthehumanpremotorfrontalcortex",
+   "title": "Inhibitory control of speech production in the human premotor frontal cortex",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "on using direct cortical recording | Study.unit_of_analysis=13 intracranial-epilepsy patients; high-density ECoG during cued speech stopping | task_encoding=natural_utterance | task_family=speech_activity_detection | tested_population=target_users | C",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12369848-voice-synth-np",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis",
+   "title": "An instantaneous voice-synthesis neuroprosthesis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12369848-voicesynth",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis",
+   "title": "An instantaneous voice synthesis neuroprosthesis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12383669-sign-literacy",
+   "key": "t:ascopingreviewofliteracyinterventionsusingsignedlanguagesforschoolagedeafstudent",
+   "title": "A Scoping Review of Literacy Interventions Using Signed Languages for School-Age Deaf Students.",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12498269-alsvad",
+   "key": "t:realtimedetectionofspokenspeechfromunlabeledecogsignalsapilotstudywithanalsparti",
+   "title": "Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12498269-ecogvad",
+   "key": "t:realtimedetectionofspokenspeechfromunlabeledecogsignalsapilotstudywithanalsparti",
+   "title": "Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12498269-nvad",
+   "key": "t:realtimedetectionofspokenspeechfromunlabeledecogsignalsapilotstudywithanalsparti",
+   "title": "Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12498269-rtspoken",
+   "key": "t:realtimedetectionofspokenspeechfromunlabeledecogsignals",
+   "title": "Real-time detection of spoken speech from unlabeled ECoG signals",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12730276-deaf-ale",
+   "key": "t:nonverbalcommunicationprocessingindeafadultsanactivationlikelihoodestimationmeta",
+   "title": "Nonverbal Communication Processing in Deaf Adults: An Activation Likelihood Estimation Meta-Analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12730276-deafnonverb",
+   "key": "t:nonverbalcommunicationprocessingindeafadultsanactivationlikelihoodestimationmeta",
+   "title": "Nonverbal Communication Processing in Deaf Adults: An Activation Likelihood Estimation Meta-analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-12730276-nvcomm",
+   "key": "t:nonverbalcommunicationprocessingindeafadultsanactivationlikelihoodestimationmeta",
+   "title": "Nonverbal Communication Processing in Deaf Adults: An Activation Likelihood Estimation Meta-Analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13260914-cued-speech-gaze",
+   "key": "t:gazedynamicsofcuedspeechperception",
+   "title": "Gaze dynamics of cued speech perception",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-13260914-cued-speech-gaze | title=Gaze dynamics of cued speech perception | authors=A. Sarré, L. Cohen | venue=Scientific Reports | review_s",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13260914-cuedgaze",
+   "key": "t:gazedynamicsofcuedspeechperception",
+   "title": "Gaze dynamics of cued speech perception",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Gaze dynamics of cued speech perception | venue=Scientific Reports | doi=10.1038/s41598-026-40719-9 | Study.study_design=controlled_experiment | Stu",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13260914-cuedspeech",
+   "key": "t:gazedynamicsofcuedspeechperception",
+   "title": "Gaze dynamics of cued speech perception",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Gaze dynamics of cued speech perception | authors=cued-speech group | Study.research_objective=cued-speech gaze perception 60% | Study.study_design=",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13278958-layer7array",
+   "key": "t:minimallyinvasiveimplantationofscalablehighdensitycorticalmicroelectrodearraysfo",
+   "title": "Minimally invasive implantation of scalable high-density cortical microelectrode arrays for multimodal neural decoding and stimulation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cadaveric human heads, 5-patient awake pilot (3 with language mapping, STG/angular/frontal-operculum recordings during cued speech) | task_encoding=natural_utterance | target_population=motor_impairment, other | tested_population=target_users, other",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13278958-minslit",
+   "key": "t:minimallyinvasiveimplantationofscalablehighdensitycorticalmicroelectrodearraysfo",
+   "title": "Minimally invasive implantation of scalable high-density cortical microelectrode arrays for multimodal neural decoding and stimulation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "m µECoG modules in minipigs (>2,000 electrodes), 23 cadaveric heads, and intraoperative awake-patient recordings during cued speech | task_encoding=natural_utterance | intended_use_cases=speech_restoration | production_labels=ordinary_voiced_speech |",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13383455-b2s",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13431270-inner-supp",
+   "key": "t:exploringthemechanismsunderlyingthephenomenonofinnerspeakinginducedsuppression",
+   "title": "Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppression",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13431270-innersis",
+   "key": "t:exploringthemechanismsunderlyingthephenomenonofinnerspeakinginducedsuppression",
+   "title": "Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppression",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13431270-innersupp",
+   "key": "t:exploringthemechanismsunderlyingthephenomenonofinnerspeakinginducedsuppression",
+   "title": "Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppression",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13585966-swe-vowel",
+   "key": "t:quantifyingthevisualsalienceofswedishvowelcontrastsacomputervisionapproach",
+   "title": "Quantifying the visual salience of Swedish vowel contrasts: a computer vision approach",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13585966-vowelsal",
+   "key": "t:quantifyingthevisualsalienceofswedishvowelcontrastsacomputervisionapproach",
+   "title": "Quantifying the visual salience of Swedish vowel contrasts: a computer vision approach",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13585966-vowelsalience",
+   "key": "t:quantifyingthevisualsalienceofswedishvowelcontrastsacomputervisionapproach",
+   "title": "Quantifying the visual salience of Swedish vowel contrasts: a computer vision approach.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13642280-megopt",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13642280-megsens",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecod",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decod",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13642280-megsensor",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13642280-megsensors",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13642280-megsensorset",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13642280-megspk",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-13648430-wholebrain-ecog",
+   "key": "t:towardawholebraininterfaceenabledbyhighresolutionsurfaceelectrophysiology",
+   "title": "Toward A Whole-Brain Interface Enabled by High-Resolution Surface Electrophysiology",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-4768820-phonoaware",
+   "key": "t:phonologicalawarenessat5yearsofageinchildrenwhousehearingaidsorcochlearimplants",
+   "title": "Phonological Awareness at 5 years of age in Children who use Hearing Aids or Cochlear Implants",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-4916263-speechread",
+   "key": "t:therelativecontributionsofspeechreadingandvocabularytodeafandhearingchildrensrea",
+   "title": "The relative contributions of speechreading and vocabulary to deaf and hearing children's reading ability",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-5044772-hearfactor",
+   "key": "t:hearingimpairmentcognitionandspeechunderstandingexploratoryfactoranalysesofacomp",
+   "title": "Hearing impairment, cognition and speech understanding: exploratory factor analyses of a comprehensive test battery for a group of hearing aid users, the n200 study",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-5183573-aslsyntax",
+   "key": "t:americansignlanguagesyntaxandanalogicalreasoningskillsareinfluencedbyearlyacquis",
+   "title": "American Sign Language Syntax and Analogical Reasoning Skills Are Influenced by Early Acquisition and Age of Entry to Signing Schools for the Deaf",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-5294775-srci",
+   "key": "t:speechreadingindeafadultswithcochlearimplantsevidenceforperceptualcompensation",
+   "title": "Speechreading in Deaf Adults with Cochlear Implants: Evidence for Perceptual Compensation",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-5371603-cuedfmri",
+   "key": "t:theneuralbasisofspeechperceptionthroughlipreadingandmanualcuesevidencefromdeafna",
+   "title": "The Neural Basis of Speech Perception through Lipreading and Manual Cues: Evidence from Deaf Native Users of Cued Speech",
+   "year": 2017,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ri | title=The Neural Basis of Speech Perception through Lipreading and Manual Cues: Evidence from Deaf Native Users of Cued Speech | authors=M. Aparicio, P. Peigneux, B. Charlier, D. Balériaux, M. Kavec, J. Leybaert | venue=Frontiers in Psychology |",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-5371603-lipmanual",
+   "key": "t:theneuralbasisofspeechperceptionthroughlipreadingandmanualcuesevidencefromdeafna",
+   "title": "The Neural Basis of Speech Perception through Lipreading and Manual Cues: Evidence from Deaf Native Users of Cued Speech",
+   "year": 2017,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=The Neural Basis of Speech Perception through Lipreading and Manual Cues: Evidence from Deaf Native Users of Cued Speech | authors=Aparicio M, Peigneux P, Charlier B | venue=Frontiers in psychology | Study.research_objective=neural basis of",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-5821518-eabrlong",
+   "key": "t:longitudinalchangesinelectricallyevokedauditoryeventrelatedpotentialsinchildrenw",
+   "title": "Longitudinal Changes in Electrically Evoked Auditory Event-Related Potentials in Children With Auditory Brainstem Implants",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-5821574-pediatricabi",
+   "key": "t:pediatricauditorybrainstemimplantationsurgicalelectrophysiologicandbehavioralout",
+   "title": "Pediatric Auditory Brainstem Implantation: Surgical, Electrophysiologic, and Behavioral Outcomes",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-6598101-multisensorystim",
+   "key": "t:immediateimprovementofspeechinnoiseperceptionthroughmultisensorystimulationviaan",
+   "title": "Immediate improvement of speech-in-noise perception through multisensory stimulation via an auditory to tactile sensory substitution",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-6624411-picnaming",
+   "key": "t:dynamicbraininteractionsduringpicturenaming",
+   "title": "Dynamic Brain Interactions during Picture Naming.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-6911035-visrelyci",
+   "key": "t:visualrelianceduringspeechrecognitionincochlearimplantusers",
+   "title": "Visual Reliance during Speech Recognition in Cochlear Implant Users",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-8530507-phonaware",
+   "key": "t:speechreadingabilityisrelatedtophonologicalawarenessandsingle",
+   "title": "Speechreading Ability Is Related to Phonological Awareness and Single-",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-8530507-speechreadpa",
+   "key": "t:speechreadingabilityisrelatedtophonologicalawarenessandsinglewordreadinginbothde",
+   "title": "Speechreading Ability Is Related to Phonological Awareness and Single-Word Reading in Both Deaf and Hearing Children",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-8816571-mouthlyrics",
+   "key": "t:collaborativeresearchonmouthshapeandlyricsinsingingpracticebasedonimageprocessin",
+   "title": "Collaborative Research on Mouth Shape and Lyrics in Singing Practice Based on Image Processing",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-8922158-speechartifact",
+   "key": "t:differentiationofspeechinducedartifactsfromphysiologicalhighgammaactivityinintra",
+   "title": "Differentiation of speech-induced artifacts from physiological high gamma activity in intracranial recordings",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc-9443624-maskhoh",
+   "key": "t:howdofacemasksimpactcommunicationamongstdeafhohpeople",
+   "title": "How do face masks impact communication amongst deaf/HoH people?",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc13260914-csgaze",
+   "key": "t:gazedynamicsofcuedspeechperception",
+   "title": "Gaze dynamics of cued speech perception",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc13260914-csgaze | title=Gaze dynamics of cued speech perception | authors=Annahita Sarre, Laurent Cohen | venue=Scientific Reports 16:18210 | review_state=source_checked |",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "pmc13431270-innersis",
+   "key": "t:exploringthemechanismsunderlyingthephenomenonofinnerspeakinginducedsuppression",
+   "title": "Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppression",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  },
+  {
+   "pid": "teme-230125057k",
+   "key": "t:theroleandsignificanceoflipreading",
+   "title": "The Role and Significance of Lip-Reading",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not an automatic cued speech recogniser (perception, neuroscience, lip-reading, speech BCI or other topic)"
+  }
+ ],
+ "usual_approach": {
+  "design": "frame-level concatenation or weighted HMM streams with no alignment step",
+  "n": 4,
+  "tier": "confirmed",
+  "population_unique": 6,
+  "pids": [
+   "isca-heracleous09_cuedrecog",
+   "isca-liu18h_cuedspeech",
+   "arxiv-2001.00854",
+   "arxiv-2106.13686-cmkdcs",
+   "arxiv-2106.14016",
+   "arxiv-2204.04965"
+  ]
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2106.13686-cmkdcs",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "the three stream features are concatenated in a single feature vector as the input of BiLSTM"
+  },
+  {
+   "pid": "arxiv-2106.13686-cmkdcs",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "Student CTC 77% 68.6% 78.6% KL+CTC 75% 68.4% 75.2% cos+CTC 79% 71.4% 77.5%"
+  },
+  {
+   "pid": "arxiv-2204.04965",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "This step is crucial to automatically learn the time lag between the hand gesture and lip movement in CS"
+  },
+  {
+   "pid": "arxiv-2001.00854",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we propose a novel re-synchronization procedure for multi-modal fusion"
+  },
+  {
+   "pid": "arxiv-2106.14016",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "Ours 20.37 26.16 23.39 24.88 38.42 42.02 Ours(multi) — 19.93 17.64 14.59 20.77 26.38"
+  },
+  {
+   "pid": "arxiv-2106.14016",
+   "role": "prior",
+   "loc": "Sec. 4.2",
+   "quote": "We concatenate the features of the three streams"
+  },
+  {
+   "pid": "arxiv-2401.17604",
+   "role": "sota",
+   "loc": "Sec. V-B",
+   "quote": "9% CER and 24.1% WER on the single cuer setting, as well as 22.2% CER and 53.8% WER on the multiple cuer setting"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed": []
+ },
+ "filtered_population": {
+  "population_unique_prior": 8,
+  "lip_plus_hand_prior": 6,
+  "members": [
+   {
+    "pid": "isca-heracleous09_cuedrecog",
+    "first_public": "2009-09",
+    "design": "concatenation of synchronous lip and hand-position features, HMM"
+   },
+   {
+    "pid": "isca-liu18h_cuedspeech",
+    "first_public": "2018-09",
+    "design": "concatenation (early fusion) or 3-stream HMM-GMM (middle fusion), no alignment step"
+   },
+   {
+    "pid": "arxiv-2001.00854",
+    "first_public": "2020-01",
+    "design": "explicit re-synchronisation with a hand-preceding time prior"
+   },
+   {
+    "pid": "arxiv-2106.13686-cmkdcs",
+    "first_public": "2021-06",
+    "design": "concatenation of lip, hand-shape and hand-position features into a BiLSTM, CTC"
+   },
+   {
+    "pid": "arxiv-2106.14016",
+    "first_public": "2021-06",
+    "design": "concatenation of the three stream features, recurrent and self-attention layers"
+   },
+   {
+    "pid": "arxiv-2204.04965",
+    "first_public": "2022-04",
+    "design": "stream-wise Bi-GRUs then a joint Bi-GRU trained with CTC"
+   },
+   {
+    "pid": "isca-aboutabit07-cued",
+    "first_public": "2007-08",
+    "design": "lip-only, outside the lip-plus-hand count"
+   },
+   {
+    "pid": "isca-aboutabit08_cuedspeech",
+    "first_public": "2008-09",
+    "design": "lip-only, outside the lip-plus-hand count"
+   }
+  ],
+  "cited_by_target_decided": [
+   {
+    "pid": "ext-heracleous2012-eusipco",
+    "title": "Heracleous, Beautemps, Hagita 2012, EUSIPCO, continuous phoneme recognition in French cued speech (target ref. 7)",
+    "decision": "exclude",
+    "reason": "no source text; excluded from the count; French; concatenation of marker-based lip and hand features (target Sec. 1)"
+   },
+   {
+    "pid": "ext-liu2018-icassp",
+    "title": "Liu, Feng, Beautemps 2018, ICASSP, hand position recognition (target ref. 2)",
+    "decision": "exclude",
+    "reason": "no source text; excluded from the count; French; hand-position classifier, no lip-hand fusion"
+   },
+   {
+    "pid": "ext-liu2019-eusipco",
+    "title": "Liu, Feng, Beautemps, Zhang 2019, EUSIPCO, re-synchronisation (target ref. 5)",
+    "decision": "exclude",
+    "reason": "no source text; excluded from the count; French; earlier version of the re-synchronisation design of arxiv-2001.00854"
+   },
+   {
+    "pid": "ext-papadimitriou2021-eusipco",
+    "title": "Papadimitriou and Potamianos 2021, EUSIPCO, fully convolutional ACSR (target ref. 17)",
+    "decision": "exclude",
+    "reason": "no source text; excluded from the count; French and British English"
+   },
+   {
+    "pid": "ext-heracleous2010-speechcomm",
+    "title": "Heracleous, Beautemps, Aboutabit 2010, Speech Communication",
+    "decision": "exclude",
+    "reason": "no source text; excluded from the count; French; marker-based lip and hand parameters"
+   }
+  ],
+  "concurrent": [
+   "arxiv-2306.02596",
+   "arxiv-2306.08290"
+  ],
+  "later": [
+   "arxiv-2308.03432",
+   "arxiv-2401.17604",
+   "doi-10.31234-osf.io-2bmdh",
+   "arxiv-2503.21785",
+   "arxiv-2506.04134",
+   "arxiv-2508.00391",
+   "isca-papadimitriou25_interspeech"
+  ],
+  "merged_versions": {
+   "isca-heracleous09_interspeech": "isca-heracleous09_cuedrecog",
+   "isca-liu18h-cuedspeech": "isca-liu18h_cuedspeech",
+   "isca-aboutabit07_cuedcv": "isca-aboutabit07-cued",
+   "isca-aboutabit07_interspeech": "isca-aboutabit07-cued",
+   "isca-aboutabit08_cuedvowel": "isca-aboutabit08_cuedspeech"
+  },
+  "candidates_decided": 165
+ },
+ "design_counts": {
+  "concatenation_or_weighted_streams_no_alignment": 4,
+  "explicit_resynchronisation_with_hand_preceding_prior": 1,
+  "stream_wise_then_joint_recurrent_layers_with_ctc": 1,
+  "attention_alignment_to_shared_learned_representation": 0,
+  "denominator_lip_plus_hand_prior": 6,
+  "with_target_described_heracleous2012_concatenation": "5 of 7"
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2401.17604",
+  "year": 2024,
+  "metric": "CER on the Mandarin single-cuer set with this paper's split, fusion transformer trained from the same front-end type (same group); this paper 9.7",
+  "value": 9.0,
+  "unit": "%",
+  "timing": "later"
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 44,
+  "fulltext_only_folders": 103,
+  "usual_approach": {
+   "design": "frame-level concatenation or weighted HMM streams with no alignment step",
+   "n": 4,
+   "tier": "confirmed",
+   "population_unique": 6
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2401.17604",
+   "year": 2024,
+   "metric": "CER on the Mandarin single-cuer set with this paper's split, fusion transformer trained from the same front-end type (same group); this paper 9.7",
+   "value": 9.0,
+   "unit": "%",
+   "timing": "later"
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-2001.00854",
+   "arxiv-2106.13686-cmkdcs",
+   "arxiv-2106.14016",
+   "arxiv-2204.04965"
+  ],
+  "unread": 0,
+  "confirmed_unique": 8,
+  "known_item_recall": 1.0
+ },
+ "outside_topic_reference": {
+  "ref": "Yang et al. 2022, AAAI, doi:10.1609/aaai.v36i3.20210",
+  "loc": "Sec. 1",
+  "quote": "learn a codebook which aligns cross-modality data, producing modality-agnostic linguistic representation for AVSR",
+  "note": "audio-video linguistic codebook, the source of the target's codebook; no temporal re-alignment of streams"
+ },
+ "used_by": [
+  "cross-modal-mutual-learning-for-cued-speech-recognition"
+ ]
+}

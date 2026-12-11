@@ -66,6 +66,23 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Ledger pattern: imagined, covert, inner or silent speech within 120 characters of EEG or MEG in the ledger text (202 unique studies, all years). Population: the 30 non-invasive covert-speech studies first public before 2020-03 (setting in prior_tally). Design of interest: a listening condition recorded and analysed against covert speech in the same participants, and whether the heard items are the items produced covertly. Boundary: listening that only serves as a cue and is not analysed does not count; versions count once.
 - Used in: [A comparison of oscillatory characteristics in covert speech and speech perception](../../reviews/a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/)
 
+## cued-speech-recognition-language
+
+- Table: [`cued-speech-recognition-language.csv`](cued-speech-recognition-language.csv) (5595 slot-filled, 44 pattern match, usual design in 8, 6 read in full)
+- Inclusion rule: Recognisers classified by the cued language of their test data: French; British English; Mandarin Chinese; other. Population: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables, characters or words) first public before 2022-06; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2022-12 is concurrent, later ones are later.
+- Used in: [Cross-Modal Mutual Learning for Cued Speech Recognition](../../reviews/cross-modal-mutual-learning-for-cued-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Re-synchronization using the Hand Preceding Model for Multi-modal Fusion in Automatic Continuous Cued Speech Recognition |  |  |
+| Cross-Modal Knowledge Distillation Method for Automatic Cued Speech Recognition | 2021 |  |
+| An Attention Self-supervised Contrastive Learning based Three-stage Model for Hand Shape Feature Representation in Cued Speech |  |  |
+| Multistream neural architectures for cued-speech recognition using a pre-trained visual feature extractor and constrained CTC decoding |  |  |
+| A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | 2007 |  |
+| Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context | 2008 |  |
+| Cued Speech Recognition for Augmentative Communication in Normal-hearing and Hearing-impaired Subjects | 2009 |  |
+| Visual Recognition of Continuous Cued Speech Using a Tandem CNN-HMM Approach | 2018 |  |
+
 ## eeg-handwritten-letter-paradigm
 
 - Table: [`eeg-handwritten-letter-paradigm.csv`](eeg-handwritten-letter-paradigm.csv) (5595 slot-filled, 38 pattern match, usual design in 2, 5 read in full)
