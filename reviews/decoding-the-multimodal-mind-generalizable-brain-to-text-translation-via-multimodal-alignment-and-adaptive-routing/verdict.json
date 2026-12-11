@@ -1,0 +1,12 @@
+{
+ "short": "Below the best single-subject fMRI captioner at first release, best single-subject result from its August 2025 revision; the router follows OneLLM and is untested against plain averaging.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "brain captioning of viewed images, NSD subject 1, COCO caption references; single-subject and cross-subject training both reported",
+  "paper": "v1 (2025-05) BLEU-4 15.87, METEOR 19.48, CIDEr 50.28; from v2 (2025-08) BLEU-4 21.92, METEOR 20.71, CIDEr 63.88, single-subject training [@ye2025decoding]",
+  "prior_best": "UMBRAE single-subject BLEU-4 16.76, CIDEr 51.93; cross-subject 19.03, 61.06 on subject 1 [@xia2024umbrae]",
+  "today": "21.92 BLEU-4 and 63.88 CIDEr remain the best single-subject values; cross-subject MindLLM 21.24 BLEU-4 [@qiu2025mindllm] and BrainJanus 22.45 BLEU-4, 62.37 CIDEr (test subjects 1, 2, 5, 7) [@wu2026brainjanus]",
+  "basis": "v1 was below UMBRAE on BLEU-4 and CIDEr in both settings and above it only on METEOR; the router system of v2 leads single-subject models and is level with cross-subject ones trained on more data."
+ },
+ "position": "At first release (v1, 2025-05) the paper [@ye2025decoding] was below the best on NSD subject 1: BLEU-4 15.87 and CIDEr 50.28 against 16.76 and 51.93 for single-subject UMBRAE and 19.03 and 61.06 for its cross-subject model [@xia2024umbrae], ahead only on METEOR (19.48 against 18.41). The August 2025 revision introduced the routed system at 21.92 BLEU-4 and 63.88 CIDEr, still the best single-subject values and level with cross-subject systems at 21.24 [@qiu2025mindllm] and 22.45 [@wu2026brainjanus] BLEU-4. The changed component (M06), a per-sample router over brain projectors each aligned to a different stimulus modality, is standard: OneLLM already routed NSD fMRI through projection experts with a per-sample soft router [@han2024onellm]; new is only the one-target-per-expert alignment. What that adds is not shown: half of the BLEU-1 gain over single-subject UMBRAE is present with one visual projector (Table 4)<!--calc-->, router weights stay between 41.9% and 58.1% (Fig. 4), and no fixed-average control is run. Table 7 shifts two of the three routers by one constant per subject on all nine metrics, which undoes the robustness-across-subjects claim (App. D), and the MEG and EEG runs have no auxiliary image or audio (Table 5), so they do not test routing."
+}

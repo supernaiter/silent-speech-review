@@ -1,0 +1,1312 @@
+{
+ "topic": "fmri-viewed-image-caption-decoder-modality-fusion",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "\\bNSD\\b|natural scenes dataset|brain[ -]caption|fmri[^|]{0,80}caption|caption[^|]{0,80}fmri|fmri-to-text|fmri.{0,40}(image|visual).{0,60}(text|sentence|language) (decod|generat)",
+ "scope": "ledger",
+ "fulltext_pattern": "(fMRI|EEG|MEG|ECoG|neural|brain)[^.]{0,200}(modality router|router module|gating network|mixture[- ]of[- ]experts|\\bMoE\\b)|(modality router|router module|gating network|mixture[- ]of[- ]experts|\\bMoE\\b)[^.]{0,200}(fMRI|EEG|MEG|ECoG|brain)",
+ "inclusion_rule": "fMRI decoders whose output is free text (captions or sentences) describing viewed natural images or videos, scored against reference descriptions. Prior = first public before 2024-11; [concurrent] 2024-11 to 2025-11 (target first public 2025-05); [later] after 2025-11. Boundary: decoders of read or heard language (Pereira, story listening) are excluded; retrieval or pairwise identification without generated text is excluded; EEG, MEG and intracranial decoders, audio-visual speech recognisers, reviews and datasets are excluded; versions of one study are merged; works the target cites under brain captioning are screened by the same rule and labelled from the target and UMBRAE descriptions where not in the collection.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 17,
+  "string_match_unique": 15,
+  "fulltext_only_folders": 53
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.architecture={'main': 'fmri_encoder+transformer_encdec', 'side': 'predictive_coding_roi_net'}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "acl2026-pred-fmri"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture={'encoder': 'mindformer_subject_token'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2405.17720"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='image_head': 'ipadapter_diffusion'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2405.17720"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='text_head': 'opt-1.3b_mlp'}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2405.17720"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture={'encoder': 'masked_brain_modeling'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2406.07584"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='decoder': 'coca_vl_pretrained'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2406.07584"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='align': 'contrastive'}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2406.07584"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture={'model': 'brain2text'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2503.22697"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='encoder': 'nonlinear_fmri'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2503.22697"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='decoder': 'vec2text'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2503.22697"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "BLEU-?4|CIDEr|METEOR",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "0.190",
+   "value": 0.19,
+   "unit": "meteor",
+   "raw": "MindSemantix fMRI→text Meteor",
+   "pid": "arxiv-2405.17720",
+   "year": 2024,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "arxiv-2505.14336",
+  "pmc-12588286-fullspec",
+  "arxiv-2607.06892-ubgnet",
+  "isca-joo26-codeswitch",
+  "doi-10.21437-interspeech.2026-1163",
+  "arxiv-2607-06892-ubgnet",
+  "doi-10.20944-preprints202505.0540.v1",
+  "pmc-7419548-endoactivity",
+  "doi-10.1038-s41593-026-02456-0",
+  "nature-02456-motor-dyn",
+  "doi-10.3390-electronics14122310",
+  "arxiv-2510.08059",
+  "arxiv-2510-04136-mome",
+  "pmcid-PMC13453738",
+  "pmc-12588286-cnrtbc",
+  "pmc-11904493-b2t",
+  "pmc-6759145-mvposition",
+  "pmc-8840800-multiscale",
+  "isca-cappellazzo25-smop",
+  "pmc-13635214-ecogtonal",
+  "pmc-12588286-mandarin-ecog",
+  "doi-10.3389-fpsyg.2026.1833448",
+  "doi-10.1002-hbm.25603",
+  "isca-joo26_interspeech",
+  "pmc-11904493-tonal-b2t",
+  "doi-10.3389-fnins.2020.00123",
+  "pmc-9282170-modelselect",
+  "pmc-13635214-ecogtone",
+  "pmc-12252171-predcomm",
+  "arxiv-2607.06892"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "acl2026-pred-fmri",
+   "key": "t:languagereconstructionwithbrainpredictivecodingfromfmridata",
+   "title": "Language Reconstruction with Brain Predictive Coding from fMRI Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "selines within- & cross-subject | task_encoding=natural_utterance | task_family=sentence_recognition | extra.Task.scope=fMRI-to-text language reconstruction of heard speech | target_population=general_population | intended_use_cases=research_of_inner_s",
+   "decision": "exclude",
+   "reason": "language stimuli (read or heard), outside the boundary",
+   "design": null,
+   "first_public": null
+  },
+  {
+   "pid": "arxiv-2403.11771",
+   "key": "t:modalityagnosticfmridecodingofvisionandlanguage",
+   "title": "Modality-Agnostic fMRI Decoding of Vision and Language",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eld-out stimuli, per-ROI | task_encoding=natural_utterance | task_family=semantic_or_intent_decoding | extra.Task.scope=fMRI semantic decoding of viewed images AND text captions; new dataset | target_population=general_population | tested_population=healthy_volunteers | Cohort.demographics=6 rig",
+   "decision": "exclude",
+   "reason": "identification by pairwise decoding accuracy, no generated text",
+   "design": null,
+   "first_public": "2024-03"
+  },
+  {
+   "pid": "arxiv-2405.17720",
+   "key": "t:mindformersemanticalignmentofmultisubjectfmriforbraindecoding",
+   "title": "MIND FORMER : S EMANTIC ALIGNMENT OF MULTI - SUBJECT F MRI FOR BRAIN DECODING",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Sentence caption metrics | task_encoding=natural_utterance | task_family=semantic_or_intent_decoding | extra.Task.scope=fMRI→image semantic reconstruction + fMRI→text captioning | target_population=general_population | tested_population=healthy_volunteers | Cohort.demographics=8 NSD adults vie",
+   "decision": "include",
+   "reason": "MindFormer: fMRI to a compact IP-adapter embedding, LLM captions",
+   "design": "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator",
+   "first_public": "2024-05"
+  },
+  {
+   "pid": "arxiv-2406.07584",
+   "key": "t:brainchatdecodingsemanticinformationfromfmriusingvisionlanguagepretrainedmodels",
+   "title": "BrainChat: Decoding Semantic Information from fMRI using Vision-language Pretrained Models",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "4 | review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=generate semantic captions/answers from fMRI via CoCa+Masked Brain Modeling alignment | Study.unit_of_analysis=METEOR/ROUGE/CLIP caption metrics + fQA accuracy vs M",
+   "decision": "include",
+   "reason": "BrainChat: fMRI-image and fMRI-text contrastive losses plus caption loss on one encoder",
+   "design": "one fMRI encoder or linear map trained against image and text targets together, fixed weighting",
+   "first_public": "2024-06"
+  },
+  {
+   "pid": "arxiv-2409.12370",
+   "key": "t:robustaudiovisualspeechrecognitionmodelswithmixtureofexperts",
+   "title": "Robust Audiovisual Speech Recognition Models with Mixture-of-Experts",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "key": "t:mohavemixtureofhierarchicalaudiovisualexpertsforrobustspeechrecognition",
+   "title": "MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "arxiv-2503.22697",
+   "key": "t:brain2textdecodingmodelrevealstheneuralmechanismsofvisualsemanticprocessing",
+   "title": "Brain2Text Decoding Model Reveals the Neural Mechanisms of Visual Semantic Processing",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "; not encoding-only | target_population=general_population | tested_population=healthy_volunteers | Cohort.demographics=NSD subj01/02/05/07, 7T fMRI 30-40 sessions | intended_use_cases=research_of_inner_speech, other | Acquisition.sensor_geome",
+   "decision": "concurrent",
+   "reason": "Brain2Text viewed-image captioning, first public 2025-03",
+   "design": null,
+   "first_public": "2025-03"
+  },
+  {
+   "pid": "arxiv-2505.10356",
+   "key": "t:decodingthemultimodalmindgeneralizablebraintotexttranslationviamultimodalalignme",
+   "title": "Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "lignment and Adaptive Routing | venue=arXiv 2025; v3 | Study.research_objective=Multimodal-alignment + adaptive-routing brain captioning framework: visual/textual/auditory embeddings routed to LLM; SOTA on 5 benchmarks (fMRI NSD/Pereira/Huth + MEG + EEG",
+   "decision": "target",
+   "reason": "target",
+   "design": "modality-specific brain projectors fused by a per-sample router",
+   "first_public": "2025-05"
+  },
+  {
+   "pid": "arxiv-2505.14336",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "arxiv-2510-04136-mome",
+   "key": "t:momemixtureofmatryoshkaexpertsforaudiovisualspeechrecognition",
+   "title": "MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "arxiv-2510.04136",
+   "key": "t:momemixtureofmatryoshkaexpertsforaudiovisualspeechrecognition",
+   "title": "MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "arxiv-2510.08059",
+   "key": "t:mitigatingsubjectdependencyineegdecodingwithsubjectspecificlowrankadapters",
+   "title": "Mitigating Subject Dependency in EEG Decoding with Subject-Specific Low-Rank Adapters",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "arxiv-2512.14083",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "arxiv-2512.14083-scalableavsr",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "arxiv-2601.21148",
+   "key": "t:brainstackneuromoewithfunctionallyguidedexpertroutingforeegbasedlanguagedecoding",
+   "title": "BrainStack: Neuro-MoE with Functionally Guided Expert Routing for EEG-Based Language Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "arxiv-2604.15374-lfa",
+   "key": "t:aligningtheimaginedlatentfunctionalalignmentinvisualimagerydecodingfromfmridata",
+   "title": "Aligning the Imagined: Latent Functional Alignment in Visual Imagery Decoding from fMRI Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d to map imagery-evoked fMRI to the model semantic conditioning space, with neural retrieval-based augmentation (K=1000 NSD trials/subject) to offset scarce matched imagery-perception data | Study.unit_of_analysis=NSD-Imagery fMRI trial: image",
+   "decision": "later",
+   "reason": "visual imagery decoding, 2026",
+   "design": null,
+   "first_public": "2026-04"
+  },
+  {
+   "pid": "arxiv-2605.16739",
+   "key": "t:emominddecodingaffectivecaptionsfromhumanbrainfmri",
+   "title": "EmoMind: Decoding Affective Captions from Human Brain fMRI",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2605.16739 | title=EmoMind: Decoding Affective Captions from Human Brain fMRI | authors=Bilal A. Mohammed, Lin Gu, Ruogu Fang | venue=arXiv 2605.16739 | review_state=source_checked | Study.study_de",
+   "decision": "later",
+   "reason": "affective captions from fMRI, 2026",
+   "design": null,
+   "first_public": "2026-05"
+  },
+  {
+   "pid": "arxiv-2606.20696",
+   "key": "t:mindaligndecodinginnerspeechfromfmrisignalsviamultimodalembeddingalignmentunderl",
+   "title": "MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding Alignment under Limited Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "hors=Muxuan Liu, Ichiro Kobayashi, Satoshi Nishida | source_url=https://arxiv.org/pdf/2606.20696v1 | abstract=Two-stage fMRI-to-text pipeline aligns fMRI-derived representations to image/text semantic embeddings, then uses a frozen multimodal language",
+   "decision": "later",
+   "reason": "inner speech fMRI, 2026; outside the boundary in any case",
+   "design": null,
+   "first_public": "2026-06"
+  },
+  {
+   "pid": "arxiv-2606.30319",
+   "key": "t:brainjanusaunifiedmodelforunderstandingandgenerationacrossbrainvisionandlanguage",
+   "title": "BrainJanus: A Unified Model for Understanding and Generation across Brain, Vision, and Language",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "all-in-one AR for any-to-any generation (img/txt -> brain encoding; brain -> img/txt decoding) | Study.unit_of_analysis=NSD fMRI: brain-to-caption BLEU/METEOR/ROUGE/CIDEr/SPICE/BERT/CLIP on COCO+Qwen GT; brain encoding Inception/CLIP/BERT vs v",
+   "decision": "later",
+   "reason": "BrainJanus brain-to-caption, 2026",
+   "design": null,
+   "first_public": "2026-06"
+  },
+  {
+   "pid": "arxiv-2607-06892-ubgnet",
+   "key": "t:ubgnetanuncertaintyawarebayesiangatingnetworkforrobustaudiovisualspeechrecogniti",
+   "title": "UBG-Net: An Uncertainty-aware Bayesian Gating Network for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "arxiv-2607.06892",
+   "key": "t:ubgnetanuncertaintyawarebayesiangatingnetworkforrobustaudiovisualspeechrecogniti",
+   "title": "UBG-Net: An Uncertainty-aware Bayesian Gating Network for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "arxiv-2607.06892-ubgnet",
+   "key": "t:ubgnetanuncertaintyawarebayesiangatingnetworkforrobustaudiovisualspeechrecogniti",
+   "title": "UBG-Net: An Uncertainty-aware Bayesian Gating Network for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "cmcl-2026-akama-brain2text",
+   "key": "t:braintotextdecodingwithbrainatlasesandbrainfoundationmodels",
+   "title": "Brain-to-Text Decoding with Brain Atlases and Brain Foundation Models",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "brain-encoding strategies (expert atlas mapping to 424 regions vs data-driven PCA vs hybrid brain foundation model) for fMRI-to-text decoding of read/heard stories into full sentences | Study.study_design=system_proposal | task_family=sentence_recognit",
+   "decision": "exclude",
+   "reason": "read or heard stories, outside the boundary",
+   "design": null,
+   "first_public": "2026"
+  },
+  {
+   "pid": "doi-10.1002-hbm.25603",
+   "key": "t:adualchannellanguagedecodingfrombrainactivitywithprogressivetransfertraining",
+   "title": "A dual-channel language decoding from brain activity with progressive transfer training",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "DC-LDM: brain channel and training-only image channel blended by a scheduled transfer factor into one language decoder",
+   "design": "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator",
+   "first_public": "2021-07"
+  },
+  {
+   "pid": "doi-10.1007-s11571-023-09945-z",
+   "key": "t:dynamiccausalmodelinganalysisrevealsthemodulationofmotorcortexandintegrationinsu",
+   "title": "Dynamic causal modeling analysis reveals the modulation of motor cortex and integration in superior temporal gyrus during multisensory speech perception",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "doi-10.1016-j.xpro.2025.103650",
+   "key": "t:protocoltoperformofflineecogbraintotextdecodingfornaturaltonalsentences",
+   "title": "Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "doi-10.1038-s41593-026-02456-0",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "doi-10.1101-2024.02.16.580578-vldm",
+   "key": "t:fromsighttoinsightamultitaskapproachwiththevisuallanguagedecodingmodel",
+   "title": "From Sight to Insight: A Multi-task Approach with the Visual Language Decoding Model",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "e=fMRI BOLD voxel responses in 10 visual ROIs (V1-V3, OFA, EBA, FFA, OPA, VWFA, LVC, HVC) normalized to 1024 dims each; NSD dataset, 4 subjects | ProcessingStep.hyperparameters=Visual-Encoder per ROI + BERT Multitask-Encoder + MLP Category/Lab",
+   "decision": "include",
+   "reason": "VLDM: fMRI to visual-language features, caption decoding",
+   "design": "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator",
+   "first_public": "2024-02"
+  },
+  {
+   "pid": "doi-10.1101-2024.04.23.590673-mindcaption",
+   "key": "t:mindcaptioningevolvingdescriptivetextofmentalcontentfromhumanbrainactivity",
+   "title": "Mind Captioning: Evolving descriptive text of mental content from human brain activity",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "deos': 2196} | Dataset.content_inventory=2,196 short videos (0.15-90.1 s, mean 6.61 s) with ~20 AMT-collected reference captions each; fMRI during viewing and 5-repetition recall | information_availability=evaluation_only | evaluator_chain=Decoded semantic fe",
+   "decision": "include",
+   "reason": "Mind captioning: decoded semantic features, text evolved by masked-LM search",
+   "design": "decoded semantic features with iterative text optimisation by a masked language model",
+   "first_public": "2024-04"
+  },
+  {
+   "pid": "doi-10.1101-2025.05.27.656311",
+   "key": "t:neuralhierarchyforcodingarticulatorydynamicsinspeechimageryandproduction",
+   "title": "Neural hierarchy for coding articulatory dynamics in speech imagery and production",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.adw1464",
+   "key": "t:mindcaptioningevolvingdescriptivetextofmentalcontentfromhumanbrainactivity",
+   "title": "Mind captioning: Evolving descriptive text of mental content from human brain activity",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tterance | observed_quantities=neural_activity, blood_flow | intrusiveness=external_noncontact | technical_essence=Mind captioning: linear decoders map whole-brain fMRI during video viewing onto deep-language-model semantic feature space, then candidate descriptions iteratively evolve (w",
+   "decision": "merged",
+   "reason": "journal version of doi-10.1101-2024.04.23.590673-mindcaption",
+   "design": null,
+   "first_public": "2024-04"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0058-21.2021",
+   "key": "t:bandcorticaltrackingofthespeechenvelopeshowsthelinearphaseproperty",
+   "title": "θ-Band Cortical Tracking of the Speech Envelope Shows the Linear Phase Property",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "doi-10.17430-jhs.2022.12.2.2",
+   "key": "t:audiovisualspeechperceptionindioticanddichoticlisteningconditions",
+   "title": "Audiovisual Speech Perception in Diotic and Dichotic Listening Conditions",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "native Norwegian, hearing better than 20dB HL 0.25-8kHz both ears, Snellen 20/25+, no neuro/speech/attention disorders; NSD-registered consent | modalities=optical_camera, microphone | sensor_hardware=stimulus capture: Sony PDW-F800 XDCAM HD42",
+   "decision": "exclude",
+   "reason": "behavioural audiovisual perception study, no decoder",
+   "design": null,
+   "first_public": null
+  },
+  {
+   "pid": "doi-10.20944-preprints202505.0540.v1",
+   "key": "t:multiavsrrobustspeechrecognitionviasupervisedmultitaskaudiovisuallearning",
+   "title": "MultiAVSR: Robust Speech Recognition via Supervised Multi-Task Audio-Visual Learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2026-1163",
+   "key": "t:crosslingualcompositionallearningforcodeswitchedlipreading",
+   "title": "Cross-Lingual Compositional Learning for Code-Switched Lip Reading",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2020.00123",
+   "key": "t:thepotentialofstereotacticeegforbraincomputerinterfacescurrentprogressandfutured",
+   "title": "The Potential of Stereotactic-EEG for Brain-Computer Interfaces: Current Progress and Future Directions",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2026.1833448",
+   "key": "t:decodingchinesespeechacrossmultipleneuralconditionsviaeegdatasetconstructionandi",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "doi-10.3390-electronics14122310",
+   "key": "t:multiavsrrobustspeechrecognitionviasupervisedmultitaskaudiovisuallearning",
+   "title": "MultiAVSR: Robust Speech Recognition via Supervised Multi-Task Audio–Visual Learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "isca-cappellazzo25-smop",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "isca-cappellazzo25_interspeech",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "isca-joo26-codeswitch",
+   "key": "t:crosslingualcompositionallearningforcodeswitchedlipreading",
+   "title": "Cross-Lingual Compositional Learning for Code-Switched Lip Reading",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "isca-joo26_interspeech",
+   "key": "t:crosslingualcompositionallearningforcodeswitchedlipreading",
+   "title": "Cross-Lingual Compositional Learning for Code-Switched Lip Reading",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "mdpi-e14122310_multiavsr",
+   "key": "t:multiavsrrobustspeechrecognitionviasupervisedmultitaskaudiovisuallearning",
+   "title": "MultiAVSR: Robust Speech Recognition via Supervised Multi-Task Audio–Visual Learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "natneuro-02456-motordyn",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "nature-02456-motor-dyn",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-10256166-tonal-synth",
+   "key": "t:decodingandsynthesizingtonallanguagespeechfrombrainactivity",
+   "title": "Decoding and synthesizing tonal language speech from brain activity",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-10879418-crossmodal",
+   "key": "t:aunifiedmodelforcrossmodalplasticityandskillacquisition",
+   "title": "A unified model for cross-modal plasticity and skill acquisition",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-11904493-b2t",
+   "key": "t:protocoltoperformofflineecogbraintotextdecodingfornaturaltonallanguage",
+   "title": "Protocol to perform offline ECoG brain-to-text decoding for natural tonal language",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-11904493-tonal-b2t",
+   "key": "t:protocoltoperformofflineecogbraintotextdecodingfornaturaltonalsentences",
+   "title": "Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-12252171-llmbci",
+   "key": "t:towardspredictivecommunicationthefusionoflargelanguagemodelsandbraincomputerinte",
+   "title": "Towards Predictive Communication: The Fusion of Large Language Models and Brain-Computer Interfaces",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-12252171-predcomm",
+   "key": "t:towardspredictivecommunicationthefusionoflargelanguagemodelsandbraincomputerinte",
+   "title": "Towards Predictive Communication: The Fusion of Large Language Models and Brain–Computer Interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-12588286-chinesebci",
+   "key": "t:realtimedecodingoffullspectrumchineseusingbraincomputerinterface",
+   "title": "Real-time decoding of full-spectrum Chinese using brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-12588286-cnrtbc",
+   "key": "t:realtimedecodingoffullspectrumchineseusingbraincomputerinterface",
+   "title": "Real-time decoding of full-spectrum Chinese using brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-12588286-fullspec",
+   "key": "t:realtimedecodingoffullspectrumchineseusingbraincomputerinterface",
+   "title": "Real-time decoding of full-spectrum Chinese using brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-12588286-mandarin-ecog",
+   "key": "t:realtimedecodingoffullspectrumchineseusingbraincomputerinterface",
+   "title": "Real-time decoding of full-spectrum Chinese using brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-12588295-mindcap",
+   "key": "t:mindcaptioningevolvingdescriptivetextofmentalcontentfromhumanbrainactivity",
+   "title": "Mind captioning: evolving descriptive text of mental content from human brain activity",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ngStep.architecture={'stages': ['crowdsource text captions for training videos (v2t)', 'extract LM semantic features of captions (t2f)', 'train L2-regularized linear regression fMRI→features (b2f)', 'iteratively evolve candidate text via word replacement+interpolation using an MLM (f2t)', 'evaluate b",
+   "decision": "merged",
+   "reason": "PMC copy of doi-10.1126-sciadv.adw1464",
+   "design": null,
+   "first_public": "2024-04"
+  },
+  {
+   "pid": "pmc-13090028-semreps",
+   "key": "t:modalityagnosticdecodingofvisionandlanguagefromfmri",
+   "title": "Modality-agnostic decoding of vision and language from fMRI",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "I | authors=Nikolaus M; Mozafari M; Berry I; Asher N; Reddy L; VanRullen R | Study.research_objective=modality-agnostic fMRI decoders predicting stimulus identity across vision, language captions and mental imagery using modality-invariant representations; new SemReps-8K dataset | Study.study_design=controlled_ex",
+   "decision": "exclude",
+   "reason": "published version of arxiv-2403.11771; identification, no generated text",
+   "design": null,
+   "first_public": "2024-03"
+  },
+  {
+   "pid": "pmc-13494634-brainai",
+   "key": "t:brainaiconvergencecomparinginternalcomputationsacrossbiologicalandartificialsyst",
+   "title": "Brain-AI convergence: comparing internal computations across biological and artificial systems",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-13635214-ecog-mandarin",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallanguage",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-13635214-ecogmand",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallanguage",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-13635214-ecogtonal",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallanguage",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-13635214-ecogtone",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallanguage",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-13635214-tonalecog",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallanguage",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-6688448-iscmethod",
+   "key": "t:measuringsharedresponsesacrosssubjectsusingintersubjectcorrelation",
+   "title": "Measuring shared responses across subjects using intersubject correlation.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-6759145-mvposition",
+   "key": "t:intersubjectmvpdempiricalcomparisonoffmridenoisingmethodsforconnectivityanalysis",
+   "title": "Intersubject MVPD: Empirical comparison of fMRI denoising methods for connectivity analysis.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-7056827-seegbci",
+   "key": "t:thepotentialofstereotacticeegforbraincomputerinterfacescurrentprogressandfutured",
+   "title": "The Potential of Stereotactic-EEG for Brain-Computer Interfaces: Current Progress and Future Directions",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-7419548-endoactivity",
+   "key": "t:endogenousactivitymodulatesstimulusandcircuitspecificneuraltuningandpredictsperc",
+   "title": "Endogenous activity modulates stimulus and circuit-specific neural tuning and predicts perceptual behavior",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-8840800-multiscale",
+   "key": "t:multiscaleneuraldecodingandanalysis",
+   "title": "Multi-scale neural decoding and analysis",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmc-9282170-modelselect",
+   "key": "t:navigatingthestatisticalminefieldofmodelselectionandclusteringinneuroscience",
+   "title": "Navigating the Statistical Minefield of Model Selection and Clustering in Neuroscience",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "pmcid-PMC13453738",
+   "key": "t:decodingchinesespeechacrossmultipleneuralconditionsviaeegdatasetconstructionandi",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on router or mixture-of-experts terms; not an fMRI caption decoder (speech recognition, intracranial or EEG speech, or methods text)"
+  },
+  {
+   "pid": "sdrecon-takagi2023",
+   "key": "t:sdrecon-takagi2023",
+   "title": "High-resolution image reconstruction with latent diffusion models from human brain activity",
+   "year": 2022,
+   "via": [
+    "target_citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "linear maps to an image latent and a caption-text embedding (two targets); cited by the target",
+   "first_public": "2022-11",
+   "design": "one fMRI encoder or linear map trained against image and text targets together, fixed weighting"
+  },
+  {
+   "pid": "braincap-ferrante2023",
+   "key": "t:braincap-ferrante2023",
+   "title": "Brain captioning: Decoding human brain activity into images and text",
+   "year": 2023,
+   "via": [
+    "target_citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "linear map to a captioner input space; cited by the target",
+   "first_public": "2023-05",
+   "design": "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator"
+  },
+  {
+   "pid": "unibrain-mai2023",
+   "key": "t:unibrain-mai2023",
+   "title": "UniBrain: Unify image reconstruction and captioning all in one diffusion model from human brain activity",
+   "year": 2023,
+   "via": [
+    "target_citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "multi-modal conditions (image and text) from fMRI; cited by the target",
+   "first_public": "2023-08",
+   "design": "one fMRI encoder or linear map trained against image and text targets together, fixed weighting"
+  },
+  {
+   "pid": "arxiv-2312.03700",
+   "key": "t:onellm-han2024",
+   "title": "OneLLM: One framework to align all modalities with language",
+   "year": 2023,
+   "via": [
+    "target_citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "OneLLM: universal projection module of image-text pretrained experts mixed by a per-sample soft router; NSD fMRI captioning (read); cited by the target",
+   "first_public": "2023-12",
+   "design": "per-sample router over shared projection experts (image-text pretrained), one alignment target"
+  },
+  {
+   "pid": "arxiv-2404.07202",
+   "key": "t:arxiv-2404.07202",
+   "title": "UMBRAE: Unified Multimodal Brain Decoding",
+   "year": 2024,
+   "via": [
+    "target_citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "fMRI aligned to MLLM image features (read); cited by the target",
+   "first_public": "2024-04",
+   "design": "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator"
+  },
+  {
+   "pid": "arxiv-2502.15786",
+   "key": "t:arxiv-2502.15786",
+   "title": "MindLLM: A Subject-Agnostic and Versatile Model for fMRI-to-Text Decoding",
+   "year": 2025,
+   "via": [
+    "target_citation"
+   ],
+   "snippet": "",
+   "decision": "concurrent",
+   "reason": "concurrent; cited by the target",
+   "first_public": "2025-02",
+   "design": null
+  },
+  {
+   "pid": "arxiv-2403.11207",
+   "key": "t:arxiv-2403.11207",
+   "title": "MindEye2: Shared-Subject Models Enable fMRI-To-Image With 1 Hour of Data",
+   "year": 2024,
+   "via": [
+    "independent_check"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "shared-subject map to CLIP image space; captions from it; meets the rule, not in the collection, labelled from its abstract",
+   "first_public": "2024-03",
+   "design": "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator"
+  },
+  {
+   "pid": "arxiv-2404.19438",
+   "key": "t:arxiv-2404.19438",
+   "title": "Neuro-Vision to Language: Enhancing Brain Recording-based Visual Reconstruction and Language Interaction",
+   "year": 2024,
+   "via": [
+    "independent_check"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "one extractor aligned to visual embeddings, LLM interaction; meets the rule, not in the collection, labelled from its abstract",
+   "first_public": "2024-04",
+   "design": "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator"
+  },
+  {
+   "pid": "arxiv-2405.18812",
+   "key": "t:arxiv-2405.18812",
+   "title": "MindSemantix: Deciphering Brain Visual Experiences with a Brain-Language Model",
+   "year": 2024,
+   "via": [
+    "independent_check"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "brain-language model captioning from one brain embedding; meets the rule, not in the collection, labelled from its abstract",
+   "first_public": "2024-05",
+   "design": "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator"
+  },
+  {
+   "pid": "arxiv-2309.15729",
+   "key": "t:arxiv-2309.15729",
+   "title": "MindGPT: Interpreting What You See with Non-invasive Brain Recordings",
+   "year": 2023,
+   "via": [
+    "independent_check"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "visually guided neural encoder with cross-attention into a language model; meets the rule, not in the collection, labelled from its abstract",
+   "first_public": "2023-09",
+   "design": "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator"
+  }
+ ],
+ "usual_approach": {
+  "design": "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator",
+  "n": 9,
+  "tier": "confirmed",
+  "population_unique": 14,
+  "tier_detail": "each of the 14 prior studies labelled by its decoding design (unique studies); UMBRAE, BrainChat, MindFormer, DC-LDM and OneLLM read at the passage that states the design",
+  "pids": [
+   "arxiv-2405.17720",
+   "doi-10.1002-hbm.25603",
+   "doi-10.1101-2024.02.16.580578-vldm",
+   "braincap-ferrante2023",
+   "arxiv-2404.07202",
+   "arxiv-2403.11207",
+   "arxiv-2404.19438",
+   "arxiv-2405.18812",
+   "arxiv-2309.15729"
+  ],
+  "note": "one feature space 9 of 14; image and text targets on one encoder 3 of 14; iterative text optimisation 1 of 14; per-sample router over shared projection experts 1 of 14 (OneLLM); router over projectors each aligned to a different target modality 0 of 14"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2404.07202",
+   "role": "sota",
+   "loc": "Table 1, Table 3, Sec. 4.3",
+   "quote": "UMBRAE-S1 57.63 38.02 25.00 16.76 18.41 42.15 51.93 11.83 66.44 72.12"
+  },
+  {
+   "pid": "arxiv-2406.07584",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "fMRI encoder and brain decoder using fMRI-image contrastive loss, fMRI-text contrastive loss, and caption loss."
+  },
+  {
+   "pid": "arxiv-2405.17720",
+   "role": "prior",
+   "loc": "Sec. 1; Table 4",
+   "quote": "MindFormer utilizes the IP-adapter"
+  },
+  {
+   "pid": "doi-10.1002-hbm.25603",
+   "role": "prior",
+   "loc": "Sec. 2.3, Fig. 2",
+   "quote": "the corresponding outputs of the two channels are weighted by the transfer factor (α) to “Language-Decoder.”"
+  },
+  {
+   "pid": "arxiv-2502.15786",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "MindLLM (Ours) 61.75 42.84 29.86 21.24 19.54 45.82 60.97 11.79"
+  },
+  {
+   "pid": "arxiv-2606.30319",
+   "role": "sota",
+   "loc": "Table 2; Sec. 4",
+   "quote": "BrainJanus 63.20 44.10 31.25 22.45 20.21 46.91 62.37 13.10 42.12 94.8%"
+  },
+  {
+   "pid": "arxiv-2312.03700",
+   "role": "prior",
+   "loc": "Sec. 3.1; Table 6d",
+   "quote": "we propose a dynamic modality router R to control each expert’s contribution and increase the model capacity."
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": []
+ },
+ "prior_population": {
+  "window": "prior = first public before 2024-11; [concurrent] 2024-11 to 2025-11 (target first public 2025-05); [later] after 2025-11",
+  "decisions": {
+   "exclude": 57,
+   "include": 14,
+   "concurrent": 2,
+   "target": 1,
+   "later": 4,
+   "merged": 2
+  },
+  "prior_unique": 14,
+  "designs": {
+   "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator": 9,
+   "one fMRI encoder or linear map trained against image and text targets together, fixed weighting": 3,
+   "decoded semantic features with iterative text optimisation by a masked language model": 1,
+   "per-sample router over shared projection experts (image-text pretrained), one alignment target": 1,
+   "modality-specific brain projectors fused by a per-sample router": 0
+  }
+ },
+ "designs": {
+  "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator": 9,
+  "one fMRI encoder or linear map trained against image and text targets together, fixed weighting": 3,
+  "decoded semantic features with iterative text optimisation by a masked language model": 1,
+  "per-sample router over shared projection experts (image-text pretrained), one alignment target": 1,
+  "modality-specific brain projectors fused by a per-sample router": 0
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2606.30319",
+  "year": 2026,
+  "timing": "later",
+  "metric": "NSD brain captioning against COCO captions, 8-subject training, test subjects 1, 2, 5 and 7; BLEU-4 (CIDEr 62.37)",
+  "value": 22.45,
+  "unit": "BLEU-4"
+ },
+ "recall_sample_decisions": {
+  "terms": "router, gating network, mixture of experts or MoE near fMRI, EEG, MEG, ECoG or brain (main text, whole collection)",
+  "sampled": 30,
+  "same_design": 0,
+  "note": "Sampled hits are audio-visual speech recognisers with expert projectors, intracranial or EEG speech decoders and methods papers; none routes between modality-specific brain projectors of a caption decoder. The only brain-decoder routing design among all hits is BrainStack (EEG, first public 2026-01, later). OneLLM, which routes fMRI through projection experts, is outside the collection and was added from the target citations."
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 15,
+  "fulltext_only_folders": 53,
+  "usual_approach": {
+   "design": "fMRI mapped to one pretrained feature space (image, caption or adapter embedding), then a caption generator",
+   "n": 6,
+   "tier": "confirmed",
+   "population_unique": 10
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2606.30319",
+   "year": 2026,
+   "timing": "later",
+   "metric": "NSD brain captioning against COCO captions, cross-subject training (8 subjects); BLEU-4 (CIDEr 62.37)",
+   "value": 22.45,
+   "unit": "BLEU-4"
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-2405.17720",
+   "arxiv-2406.07584",
+   "doi-10.1002-hbm.25603"
+  ],
+  "unread": 9,
+  "confirmed_unique": 10,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "decoding-the-multimodal-mind-generalizable-brain-to-text-translation-via-multimodal-alignment-and-adaptive-routing"
+ ]
+}
