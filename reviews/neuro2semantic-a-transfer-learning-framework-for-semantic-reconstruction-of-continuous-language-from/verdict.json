@@ -1,0 +1,12 @@
+{
+ "short": "No shared measure: BERTScore 0.195 against 0.032 for its own low-data re-run of Tang et al.; the embedding-inversion route follows BP-GPT (2024), and no brain-free control is run.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "text generated from intracranial recordings of listened continuous speech, about 30 minutes of data, three stereotactic-EEG patients, sentence-level BERTScore and BLEU",
+  "paper": "BERTScore 0.195, BLEU 0.079, in-domain test over six story folds (Table 1) [@shams2025neuro2semantic]",
+  "prior_best": "BERTScore 0.032, BLEU 0.064 for the authors' re-run of the Tang et al. decoder on the same recordings (Table 1) [@tang2023semantic]; no earlier intracranial decoder of listened speech generated words (two phone recognizers [@moses2016neural; @abdelaziz2019neural])",
+  "today": "no later system reports on these recordings; on ZuCo reading EEG, another task and signal, BrainMosaic's re-run of the decoder reaches BERT-F1 0.4296 against 0.4640 for BrainMosaic on the SR subset [@li2026assembling] [later]",
+  "basis": "The only matched comparison is the authors' own low-data re-run of an fMRI decoder, so the paper sets the first value on its task rather than beating a published result."
+ },
+ "position": "The headline shares no measure with earlier work: on about 30 minutes of listening data from three stereotactic-EEG patients it reaches BERTScore 0.195 against 0.032 for its own re-run of the Tang et al. fMRI decoder on the same recordings (Table 1) [@shams2025neuro2semantic; @tang2023semantic], the 2 intracranial decoders among 15 earlier listened-speech text decoders recognize phones only (Appendix), and no later system reports on these recordings; on ZuCo reading EEG, another task, it trails BrainMosaic, BERT-F1 0.4296 against 0.4640 (SR subset) [@li2026assembling]. The generator (M07), a Vec2Text corrector fine-tuned on brain-derived embeddings, and the training target (M02) are standard: BP-GPT already aligned fMRI of listened stories contrastively to a text representation decoded by a generator trained to invert it [@chen2024bpgpt], after MapGuide [@zhao2024mapguide]; new are only the off-the-shelf embedding and inverter. The strongest confound: the corrector is fine-tuned on earlier sentences of the test conversation, and no shuffled-input or brain-free run is reported."
+}

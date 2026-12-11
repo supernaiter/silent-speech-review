@@ -1,0 +1,76 @@
+{
+ "slug": "neuro2semantic-a-transfer-learning-framework-for-semantic-reconstruction-of-continuous-language-from",
+ "target": "isca-shams25-neuro2sem",
+ "first_public": "2025-05",
+ "window": "prior = first public before 2024-11; [concurrent] 2024-11 to 2025-11; [later] after 2025-11",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "passive listening to naturalistic podcast-like conversations (Mesgarani group stimuli), about 30 minutes"
+  },
+  "M02": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "listened-speech-brain-text-generation-route",
+     "slot_of_table": "M07",
+     "inclusion_rule": "same population as the M07 topic; design compared: the training target of the decoder (tokens or phones, word features, speech latents, or a pretrained text embedding)",
+     "metric": "whether the decoder is trained toward a pretrained sentence or text embedding"
+    }
+   ]
+  },
+  "M03": {
+   "class": "inherited",
+   "lineage": "adapter trained from scratch, pretrained Vec2Text corrector fine-tuned; per-subject or pooled training not stated"
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "perceived speech (listening)"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "clinical stereotactic EEG, responsive electrodes selected as in Mischler et al. 2024"
+  },
+  "M06": {
+   "class": "inherited",
+   "lineage": "high-gamma (70-150 Hz) Hilbert envelope at 100 Hz into an LSTM adapter"
+  },
+  "M07": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "listened-speech-brain-text-generation-route",
+     "inclusion_rule": "Decoders that generate a word, character or phone sequence (open output, not a choice among a fixed set of sentences or segments) from brain recordings of any kind (scalp EEG, MEG, fMRI, fNIRS, ECoG, sEEG, intracortical) while participants listen to spoken language. Boundary: reading, typing, attempted, overt and imagined speech, visual or video stimuli, acoustic reconstruction, closed-set sentence or segment identification, encoding-only and mapping studies, datasets without a decoder, reviews and surveys are excluded; versions and further reports of one study are merged. Design compared: the route by which text is produced: neural features into a text generator or recognizer; language-model candidates scored against the recording; a speech-model latent then a recognizer; a generator steered toward a regressed text embedding; or a predicted sentence embedding inverted to text (frozen or fine-tuned inverter).",
+     "pattern": "non-invasive brain-to-text keywords OR intracranial + perception + language keywords (ledger)",
+     "design_field": "per-study labels",
+     "fulltext_pattern": "vec2text | text-embedding-ada | ada-002 | embedding inversion | invert ... embeddings | inversion model",
+     "metric": "BERTScore / BLEU of generated text"
+    }
+   ]
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "free sentence text"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "none (offline)"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "none (offline)"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "stimulus transcripts split into sentences"
+  },
+  "M12": {
+   "class": "inherited",
+   "lineage": "BERTScore and BLEU against a re-run of Tang et al. 2023 and a random control; points raised under claims"
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "inpatient epilepsy monitoring, offline"
+  }
+ }
+}
