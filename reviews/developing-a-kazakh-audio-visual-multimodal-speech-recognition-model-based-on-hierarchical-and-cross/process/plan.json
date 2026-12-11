@@ -1,0 +1,43 @@
+{
+ "target": "mdpi-info17-756-kazakh-avsr",
+ "first_public": "2026-08",
+ "changed": {
+  "M06": [
+   {
+    "topic": "avsr-multi-level-fusion-with-cross-level-memory",
+    "inclusion_rule": "AVSR decoders (audio plus lip or face video, text output), versions merged, target excluded, dated against 2026-08; labelled for multi-level cross-modal fusion and for a memory of all earlier fusion levels. Boundary: single-point fusion, score fusion, dense connections inside one modality, viseme or phoneme memory banks, related-work mentions and reference entries do not count.",
+    "pattern": "audio[- ]visual speech recognition|audiovisual speech recognition|\\bavsr\\b",
+    "design_field": "ProcessingStep.architecture",
+    "metric": "WER / CER"
+   }
+  ]
+ },
+ "incidental": {
+  "M03": [
+   {
+    "topic": "cross-lingual-encoder-transfer-to-video-speech",
+    "inclusion_rule": "The 32 prior cross-lingual lip-reading, VSR and AVSR decoders, labelled by visual-encoder initialisation (speech-pretrained transfer vs other); ImageNet initialisation is not speech pre-training.",
+    "reuse": "components/M03/cross-lingual-encoder-transfer-to-video-speech.json, slug-suffixed keys only",
+    "metric": "CER / word accuracy"
+   }
+  ]
+ },
+ "standard_slots": {
+  "M01": "ordinary voiced speech in public video",
+  "M02": "transcripts with joint CTC/attention",
+  "M04": "overt speech",
+  "M05": "camera plus microphone",
+  "M08": "text",
+  "M12": "speaker-disjoint split, five seeds",
+  "M13": "GPU, offline"
+ },
+ "not_reported": [
+  "M07",
+  "M11"
+ ],
+ "not_applicable": [
+  "M09",
+  "M10"
+ ],
+ "standing": "first of its kind (Kazakh AVSR); closest prior QazLip (102-noun lip reading)"
+}

@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced Kazakh speech in social-media video"
+  ],
+  "field": "Ordinary voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Same training-time action as other AVSR corpora built from public video.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Character transcripts, joint CTC/attention"
+  ],
+  "field": "Transcripts, CTC and/or attention",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No supervision beyond transcripts; BPE with 2,000 units is worse than 40 characters (Table 8).",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "ImageNet ViT for lips; English HuBERT_BASE, partly frozen"
+  ],
+  "field": "Speech-pretrained visual encoder transferred, of 32",
+  "n": 17,
+  "matched": 17,
+  "matched_tier": "confirmed (32 prior cross-lingual decoders)",
+  "verdict": "behind",
+  "note": "The visual branch gets no speech pre-training; English-only pre-training beat target-language pre-training on five languages [@zinonos2023crosslingual].",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Overt speech, audio plus lip video"
+  ],
+  "field": "Same",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Usual AVSR use-time action.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "One camera (lip crops) and one microphone"
+  ],
+  "field": "Face camera plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "In-the-wild video from YouTube and TikTok; synchronisation error capped at 40 ms.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Three-level cross-attention with memory of all earlier levels"
+  ],
+  "field": "One fusion stage, of 235",
+  "n": 230,
+  "matched": 230,
+  "matched_tier": "pattern match (unique studies, keyword matches read at the matching passage)",
+  "verdict": "ahead",
+  "note": "5 of 235 earlier decoders fuse at several depths [@hu2018dense; @wang2024mlca; @rouditchenko2024whisperflamingo]; none keeps a memory of all earlier fusion levels.",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "Decoding settings not stated"
+  ],
+  "field": "Beam search, often with an LM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Decoding settings are absent from Sec. 2.4 and Table 3.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Kazakh characters"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Open-vocabulary text, about 42,000 word types.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Transcript source not described"
+  ],
+  "field": "Manual or verified transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Sec. 4.3 says text and media were sourced from social media streams; no transcription protocol.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Speaker-disjoint split, five seeds, babble noise only"
+  ],
+  "field": "One test split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Five seeds with SD; robustness shown for babble only, without external baselines.",
+  "sota": "[@kurmetkan2026kazakh] 43.1% WER (only system on this corpus)"
+ },
+ "M13": {
+  "choice": [
+   "One A100; no latency reported"
+  ],
+  "field": "GPU, offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Authors rule out autonomous deployment (Sec. 4.3).",
+  "sota": "–"
+ }
+}
