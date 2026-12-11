@@ -367,6 +367,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | --- | --- | --- |
 | Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 | Sec. 4 |
 
+## lip-reading-phoneme-versus-viseme-word-units
+
+- Table: [`lip-reading-phoneme-versus-viseme-word-units.csv`](lip-reading-phoneme-versus-viseme-word-units.csv) (3268 slot-filled, 253 pattern match, usual design in 1, 2 read in full)
+- Inclusion rule: Lip-reading decoders in the one filtered population; a decoder has the design when its own experiment recognises words from the same visual data with phoneme units and with viseme units and compares them. Boundary: viseme maps compared only among themselves, phoneme-versus-viseme classification without word recognition, viseme against whole-word units, and lexical simulations without a recogniser are recorded as related designs. One filtered lip-reading decoder population (the record names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; non-decoders removed by a checked list and a recognizer-term filter; versions merged by key and real title; target excluded), dated against 2016-04 (Image and Vision Computing, online April 2016): 134 prior with text (before 2015-10), 12 [concurrent] (2015-10 to 2016-10), 718 [later], 1 date unresolved. Lip-reading decoders the target cites that the collection lacks (21, among them Hazen 2006, Goldschen et al. 1994, Luettin and Thacker 1997, Yu 2008, Pei et al. 2013) are listed as prior decoders without text and get no design label; Hilder et al. 2010 is excluded (viseme clustering, no recogniser).
+- Used in: [Visual Units and Confusion Modelling for Automatic Lip-reading](../../reviews/visual-units-and-confusion-modelling-for-automatic-lip-reading/)
+
 ## lipreading-data-driven-visual-class-grouping
 
 - Table: [`lipreading-data-driven-visual-class-grouping.csv`](lipreading-data-driven-visual-class-grouping.csv) (0 confirmed, 0 candidates read, 0 unread)
