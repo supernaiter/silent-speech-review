@@ -75,7 +75,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`imagined-speech-detection-label-timing.csv`](imagined-speech-detection-label-timing.csv) (234 slot-filled, 22 pattern match, usual design in 2, 3 read in full)
 - Inclusion rule: Same population as M06 neural-speech-event-detection, restricted for the design count to detectors of imagined speech. Design compared: where the imagined-speech timing labels come from: copied or averaged from a paired overt or heard condition; paced by a visual stimulus during imagery; cue-locked windows. Boundary: overt, attempted and perceived detectors take labels from audio or task timing and are not classified here.
-- Used in: [Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects](../../reviews/imagined-speech-event-detection-from-electrocorticography-and-its-transfer-between-speech-modes-and/)
+- Used in: [Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects](../../reviews/imagined-speech-event-detection-from-electrocorticography-and-its-transfer-between-speech-modes-and/), [The Nested Hierarchy of Overt, Mouthed, and Imagined Speech Activity Evident in Intracranial Recordings](../../reviews/the-nested-hierarchy-of-overt-mouthed-and-imagined-speech-activity-evident-in-intracranial-recording/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
