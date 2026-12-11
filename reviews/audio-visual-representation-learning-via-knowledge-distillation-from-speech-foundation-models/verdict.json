@@ -1,0 +1,12 @@
+{
+ "short": "Best transcript-free lip reader on LRS3 with 30 h of labels when it appeared (33.2% vs 40.5% WER), now passed; the gain comes from teachers trained on far more audio and shrinks as video data grow.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 visual speech recognition WER, pre-training without transcripts on LRS3 (433 h) or LRS3+VoxCeleb2 (1,759 h), 30 h labelled, no external language model",
+  "paper": "33.2% (Large, 433 h) and 30.2% (Large, 1,759 h) [@zhang2025distill]",
+  "prior_best": "40.5% (Large, 433 h) and 30.8% (Large, 1,759 h), AV-data2vec [@lian2023avdata2vec]",
+  "today": "23.7% (Large, 1,759 h, 30 h), USR 2.0 [@haliassos2026usr2] [later]",
+  "basis": "Same split, labelled and unlabelled hours, model size and metric; the paper's teachers add audio outside these hours, and the lead is 7.3 points at 433 h but 0.6 points at 1,759 h."
+ },
+ "position": "At publication this was the best lip reader pre-trained without transcripts on LRS3 with 30 h of labels: 33.2% WER against 40.5% for AV-data2vec (Large, 433 h unlabelled) and 30.2% against 30.8% with 1,759 h [@zhang2025distill; @lian2023avdata2vec]; today USR 2.0 reaches 23.7% in the 1,759 h setting without any outside speech model [@haliassos2026usr2] [later]. The teachers carry the gain (training-only supervision, ahead): WavLM alone gives 33.3% (Table 3), 7.2 points below the best earlier result and 22.1 below Lip2Vec, which also distils a frozen speech model<!--calc-->. The design is not new: 3 of 19 earlier self-supervised lip-reading encoders regress a frozen speech model's features (Appendix); the loss changes are standard. The strongest confound is data: the teachers bring 94,000 h of audio and over 200,000 h of proprietary transcribed speech, and the student sees whole faces while AV-data2vec and Lip2Vec see mouth crops, which the paper's own ablation values at 2.8 to 3.8 points (Table 5)<!--calc-->. The lead shrinks to 0.6 points with 1,759 h of unlabelled video and is gone with 433 h of labels (26.2% against Lip2Vec's 26.0%): outside audio substitutes for audio-visual data rather than adding to it<!--calc-->."
+}

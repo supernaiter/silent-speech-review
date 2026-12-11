@@ -1,0 +1,39 @@
+{
+ "target": "arxiv-2502.05766",
+ "first_public": "2025-02",
+ "window": "prior before 2024-08-09; [concurrent] 2024-08-09 to 2025-08-09; [later] after",
+ "changed": [
+  "M02",
+  "M03"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "voiced LRS3 and VoxCeleb2-English video",
+  "M04": "voiced speech; video, audio or both at test",
+  "M05": "whole-face video (authors' earlier choice) plus Mel filterbanks",
+  "M06": "3D-CNN ResNet-18 visual front end, feed-forward audio front end, channel concatenation, Transformer encoder and decoder",
+  "M07": "decoding settings not stated",
+  "M08": "subword text, 1,000 units",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "LRS3 test; 1,000-utterance validation split; constructed noisy test sets",
+  "M12": "one WER per cell",
+  "M13": "8 A100 GPUs, 5.3 to 10.3 days pretraining"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "audio-visual-self-supervised-pretraining-for-lip-reading",
+   "inclusion_rule": "Topic table rule kept: lip-reading systems whose visual encoder is pre-trained with a self-supervised objective on unlabelled video or audio-visual data and evaluated on visual-only recognition; every work the target cites decided in addition; re-dated to the target's window.",
+   "design_field": "pretraining objective: unit prediction, regression to teacher or audio features, contrastive, pixel reconstruction",
+   "metric": "LRS3 VSR WER at matched unlabelled / labelled hours and model size, no LM"
+  },
+  {
+   "slot": "M02",
+   "topic": "frozen-speech-model-teachers-for-lip-reading-pretraining",
+   "inclusion_rule": "Same population, classified by the source of the pretraining targets: built during pretraining from the same audio-visual corpus, a frozen speech model trained elsewhere, raw acoustic features, or contrastive pairing; and by student input (visual only or audio-visual) and teacher count.",
+   "design_field": "teacher source; student modality; number of teachers",
+   "metric": "LRS3 VSR WER at matched hours"
+  }
+ ]
+}
