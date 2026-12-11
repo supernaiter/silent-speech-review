@@ -1259,6 +1259,464 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Cross-Modal Bottleneck Fusion for Noise Robust Audio-Visual Speech Recognition | 2026 |  |
 | On Robustness to Missing Video for Audiovisual Speech Recognition | 2022 |  |
 
+## avsr-modality-grouped-sparse-experts
+
+- Table: [`avsr-modality-grouped-sparse-experts.csv`](avsr-modality-grouped-sparse-experts.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: AVSR decoders of one filtered population (349 unique AVSR studies by title or record text; the target and 33 surveys, corpora, datasets, benchmarks or perception studies excluded by title, leaving 315), classified by whether the main text uses sparse expert layers (mixture of experts, routed experts), expert groups tied to a modality and a learned router, and by how it weights the two streams (concatenation, cross-attention, reliability or stream weighting, modality dropping); dated against 2025-02. Boundary: a mixture-of-experts keyword match counts as a design only after its passage is read; grant names, related-work mentions and citations of the target are excluded; expert-group models outside speech recognition that the target cites (vision-language V/T-MoE and similar) are named as antecedents, not counted; versions count once.
+- Used in: [MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition](../../reviews/mohave-mixture-of-hierarchical-audio-visual-experts-for-robust-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Restoring Speaking Lips from Occlusion for Audio-Visual Speech Recognition | 2024 |  |
+| Visual Hallucination Elevates Speech Recognition |  |  |
+| Hearing Lips in Noise: Universal Viseme-Phoneme Mapping and Transfer for Robust Audio-Visual Speech Recognition | 2023 |  |
+| VHASR: A Multimodal Speech Recognition System With Vision Hotwords | 2024 |  |
+| AudioVSR: Enhancing Video Speech Recognition with Audio Data | 2024 |  |
+| MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens | 2025 |  |
+| Robust Audio-Visual Speech Recognition in Noisy Clinical Environments | 2025 |  |
+| Recognition of Isolated Words using Zernike and MFCC features for Audio Visual Speech Recognition |  |  |
+| Deep Multimodal Learning for Audio-Visual Speech Recognition |  |  |
+| Audio Visual Speech Recognition using Deep Recurrent Neural Networks (2016) |  |  |
+| Lip Reading Sentences in the Wild | 2017 |  |
+| arxiv-1611.06986 |  |  |
+| Auxiliary Multimodal LSTM for Audio-visual Speech Recognition and Lipreading (ICASSP 2017) |  |  |
+| Deep Multimodal Representation Learning from Temporal Data (CVPRW 2017) |  |  |
+| End-to-End Audiovisual Speech Recognition | 2018 |  |
+| Resource aware design of a deep convolutional-recurrent neural network for speech recognition through audio-visual sensor fusion |  |  |
+| arxiv-1804.11127 |  |  |
+| arxiv-1807.07860 |  |  |
+| Deep Audio-Visual Speech Recognition |  |  |
+| Audio-Visual Speech Recognition With A Hybrid CTC/Attention Architecture |  |  |
+| arxiv-1810.03414 |  |  |
+| Modality Attention for End-to-End Audio-visual Speech Recognition |  |  |
+| An Empirical Analysis of Deep Audio-Visual Models for Speech Recognition |  |  |
+| Investigating the Lombard Effect Influence on End-to-End Audio-Visual Speech Recognition |  |  |
+| Recurrent Neural Network Transducer for Audio-Visual Speech Recognition |  |  |
+| arxiv-1912.08639 |  |  |
+| Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset | 2020 |  |
+| How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition |  |  |
+| Audio-visual Multi-channel Recognition of Overlapped Speech |  |  |
+| Should we hard-code the recurrence concept or learn it instead? Exploring the Transformer architecture for Audio-Visual Speech Recognition |  |  |
+| Multimodal Integration for Large-Vocabulary Audio-Visual Speech Recognition |  |  |
+| AV Taris: Online Audio-Visual Speech Recognition |  |  |
+| End-to-End Audio-Visual Speech Recognition with Conformers | 2021 |  |
+| Fusing information streams in end-to-end audio-visual speech recognition |  |  |
+| Large-vocabulary Audio-visual Speech Recognition in Noisy Environments |  |  |
+| Audio-Visual Speech Recognition is Worth 32x32x8 Voxels |  |  |
+| Robust Self-Supervised Audio-Visual Speech Recognition |  |  |
+| Recent Progress in the CUHK Dysarthric Speech Recognition System |  |  |
+| Transformer-Based Video Front-Ends for Audio-Visual Speech Recognition for Single and Multi-Person Video |  |  |
+| Learning Contextually Fused Audio-visual Representations for Audio-visual Speech Recognition |  |  |
+| Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition |  |  |
+| Kaggle Competition: Cantonese Audio-Visual Speech Recognition for In-car Commands |  |  |
+| Visual Context-driven Audio Feature Enhancement for Robust End-to-End Audio-Visual Speech Recognition |  |  |
+| Predict-and-Update Network: Audio-Visual Speech Recognition Inspired by Human Speech Perception |  |  |
+| arxiv-2210.13326 |  |  |
+| Streaming Audio-Visual Speech Recognition with Alignment Regularization |  |  |
+| VATLM: Visual-Audio-Text Pre-Training with Unified Masked Prediction for Speech Representation Learning |  |  |
+| Self-Supervised Audio-Visual Speech Representations Learning by Multimodal Self-Distillation | 2022 |  |
+| Leveraging Modality-specific Representations for Audio-visual Speech Recognition via Reinforcement Learning |  |  |
+| ReVISE: Self-Supervised Speech Resynthesis with Visual Input for Universal and Generalized Speech Enhancement |  |  |
+| AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations |  |  |
+| Conformers are All You Need for Visual Speech Recognition |  |  |
+| The NPU-ASLP System for Audio-Visual Speech Recognition in MISP 2022 Challenge |  |  |
+| Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring |  |  |
+| Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition |  |  |
+| Prompting the Hidden Talent of Web-Scale Speech Models for Zero-Shot Task Generalization |  |  |
+| OpenSR: Open-Modality Speech Recognition via Maintaining Multi-Modality Alignment |  |  |
+| Hearing Lips in Noise: Universal Viseme-Phoneme Mapping and Transfer for Robust Audio-Visual Speech Recognition |  |  |
+| MIR-GAN: Refining Frame-Level Modality-Invariant Representations with Adversarial Network for Audio-Visual Speech Recognition |  |  |
+| Leveraging Visemes for Better Visual Speech Representation and Lip Reading |  |  |
+| A Unified Framework for Modality-Agnostic Deepfakes Detection |  |  |
+| Improving Audio-Visual Speech Recognition by Lip-Subword Correlation Based Visual Pre-training and Cross-Modal Fusion Encoder |  |  |
+| AV-CPL: Continuous Pseudo-Labeling for Audio-Visual Speech Recognition |  |  |
+| Intuitive Multilingual Audio-Visual Speech Recognition with a Single-Trained Model |  |  |
+| Do VSR Models Generalize Beyond LRS3? |  |  |
+| Hourglass-AVSR: Down-Up Sampling-based Computational Efficiency Model for Audio-Visual Speech Recognition |  |  |
+| On Robustness to Missing Video for Audiovisual Speech Recognition | 2022 |  |
+| Self-Supervised Adaptive AV Fusion Module for Pre-Trained ASR Models |  |  |
+| MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition |  |  |
+| Multichannel AV-wav2vec2: A Framework for Learning Multichannel Multi-Modal Speech Representation |  |  |
+| LCB-net: Long-Context Biasing for Audio-Visual Speech Recognition |  |  |
+| Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation |  |  |
+| Computation and Parameter Efficient Multi-Modal Fusion Transformer for Cued Speech Recognition |  |  |
+| It's Never Too Late: Fusing Acoustic Information into Large Language Models for Automatic Speech Recognition |  |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition |  |  |
+| XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception |  |  |
+| Learn2Talk: 3D Talking Face Learns from 2D Talking Face |  |  |
+| Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer |  |  |
+| ViSpeR: Multilingual Audio-Visual Speech Recognition |  |  |
+| Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation |  |  |
+| CNVSRC 2023: The First Chinese Continuous Visual Speech Recognition Challenge |  |  |
+| MSRS: Training Multimodal Speech Recognition Models from Scratch with Sparse Mask Optimization |  |  |
+| arxiv-2407.01034 | 2024 |  |
+| Learning Video Temporal Dynamics with Cross-Modal Attention for Robust Audio-Visual Speech Recognition |  |  |
+| Tailored Design of Audio-Visual Speech Recognition Models using Branchformers |  |  |
+| SynesLM: A Unified Approach for Audio-visual Speech Recognition and Translation via Language Model and Synthetic Data |  |  |
+| Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition |  |  |
+| DCIM-AVSR: Efficient Audio-Visual Speech Recognition via Dual Conformer Interaction Module |  |  |
+| Large Language Models are Strong Audio-Visual Speech Recognition Learners |  |  |
+| Robust Audiovisual Speech Recognition Models with Mixture-of-Experts | 2024 |  |
+| ALIGNVSR: Audio-Visual Cross-Modal Alignment for Visual Speech Recognition | 2024 |  |
+| Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs | 2024 |  |
+| Uncovering the Visual Contribution in Audio-Visual Speech Recognition |  |  |
+| Enhancing Audiovisual Speech Recognition through Bifocal Preference Optimization | 2024 |  |
+| Listening and Seeing Again: Generative Error Correction for Audio-Visual Speech Recognition |  |  |
+| mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition |  |  |
+| Adapter-Based Multi-Agent AVSR Extension for Pre-Trained ASR Models |  |  |
+| Audio-Visual Representation Learning via Knowledge Distillation from Speech Foundation Models |  |  |
+| NaturalL2S: End-to-End High-quality Multispeaker Lip-to-Speech Synthesis with Differential Digital Signal Processing |  |  |
+| Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations |  |  |
+| Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs |  |  |
+| MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens |  |  |
+| VALLR: Visual ASR Language Model for Lip Reading |  |  |
+| Visual-Aware Speech Recognition for Noisy Scenarios |  |  |
+| Multi-Task Corrupted Prediction for Learning Robust Audio-Visual Speech Representation |  |  |
+| CoGenAV: Versatile Audio-Visual Representation Learning via Contrastive-Generative Synchronization |  |  |
+| The Multimodal Information Based Speech Processing (MISP) 2025 Challenge: Audio-Visual Diarization and Recognition |  |  |
+| Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach |  |  |
+| RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Modeling | 2026 |  |
+| RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Modeling | 2025 |  |
+| CNVSRC 2024: The Second Chinese Continuous Visual Speech Recognition Challenge |  |  |
+| Cocktail-Party Audio-Visual Speech Recognition |  |  |
+| ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition |  |  |
+| ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition | 2025 |  |
+| Real-Time Audio-Visual Speech Enhancement Using Pre-trained Visual Representations |  |  |
+| AD-AVSR: Asymmetric Dual-stream Enhancement for Robust Audio-Visual Speech Recognition |  |  |
+| Improving Noise Robust Audio-Visual Speech Recognition via Router-Gated Cross-Modal Feature Fusion |  |  |
+| Towards Inclusive Communication: A Unified Framework for Generating Spoken Language from Sign, Lip, and Audio |  |  |
+| Interpreting the Role of Visemes in Audio-Visual Speech Recognition | 2025 |  |
+| Interpreting the Role of Visemes in Audio-Visual Speech Recognition |  |  |
+| From Coarse to Fine: Recursive Audio-Visual Semantic Enhancement for Speech Separation |  |  |
+| MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition | 2025 |  |
+| Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses | 2025 |  |
+| Mitigating Attention Sinks and Massive Activations in Audio-Visual Speech Recognition with LLMs | 2025 |  |
+| Mitigating Attention Sinks and Massive Activations in Audio-Visual Speech Recognition with LLMs | 2025 |  |
+| MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition |  |  |
+| arxiv-2510.10069 | 2026 |  |
+| SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations | 2025 |  |
+| Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses |  |  |
+| Mitigating Attention Sinks and Massive Activations in Audio-Visual Speech Recognition with LLMs |  |  |
+| Adapting Speech Foundation Models for Unified Multimodal Speech Recognition with Large Language Models |  |  |
+| Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models | 2025 |  |
+| Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models |  |  |
+| Scalable Frameworks for Real-World Audio-Visual Speech Recognition |  |  |
+| Scalable Frameworks for Real-World Audio-Visual Speech Recognition | 2025 |  |
+| Purification Before Fusion: Toward Mask-Free Speech Enhancement for Robust Audio-Visual Speech Recognition |  |  |
+| OCR-Enhanced Multimodal ASR Can Read While Listening |  |  |
+| Cross-Modal Bottleneck Fusion for Noise Robust Audio-Visual Speech Recognition | 2026 |  |
+| Cross-Modal Bottleneck Fusion For Noise Robust Audio-Visual Speech Recognition |  |  |
+| SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis | 2026 |  |
+| Pay Attention to CTC: Fast and Robust Pseudo-Labelling for Unified Speech Recognition | 2026 |  |
+| The USTC-NERCSLIP Systems for the CHiME-9 MCoRec Challenge | 2026 |  |
+| Robust LLM-based AVSR with Sparse Modality Alignment and Visual Unit-Guided Refinement | 2026 |  |
+| Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning | 2026 |  |
+| Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning | 2026 |  |
+| Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition | 2026 |  |
+| The USTC-NERCSLIP Systems for the CHiME-9 MCoRec Challenge |  |  |
+| Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment and Visual Unit-Guided Refinement |  |  |
+| Bootstrapping Audiovisual Speech Recognition in Zero-AV-Resource Scenarios | 2026 |  |
+| Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition |  |  |
+| HumanOmni-Speaker: Identifying Who said What and When |  |  |
+| VisG AV-HuBERT: Viseme-Guided AV-HuBERT | 2026 |  |
+| VisG AV-HuBERT: Viseme-Guided AV-HuBERT |  |  |
+| VisG AV-HuBERT: Viseme-Guided AV-HuBERT | 2026 |  |
+| Delayed Commitment for Representation Readiness in Stage-wise Audio-Visual Learning | 2026 |  |
+| Delayed Commitment for Representation Readiness in Stage-wise Audio-Visual Learning |  |  |
+| Delayed Perceptual Commitment: Representation Readiness in Stage-wise Audio-Visual Learning | 2026 |  |
+| M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition | 2026 |  |
+| Assessing True Generalisability of Audio-Visual Speech Recognisers | 2026 |  |
+| The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders? | 2026 |  |
+| VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition | 2026 |  |
+| Head-Pose-Aware Visual Speech Recognition with FiLM Modulation | 2026 |  |
+| M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition |  |  |
+| Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition | 2026 |  |
+| Assessing True Generalisability of Audio-Visual Speech Recognisers | 2026 |  |
+| Assessing True Generalisability of Audio-Visual Speech Recognisers | 2026 |  |
+| The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders? |  |  |
+| The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders? | 2026 |  |
+| VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition | 2026 |  |
+| VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition | 2026 |  |
+| A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR | 2026 |  |
+| UBG-Net: An Uncertainty-aware Bayesian Gating Network for Robust Audio-Visual Speech Recognition | 2026 |  |
+| Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition | 2026 |  |
+| DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs | 2026 |  |
+| UBG-Net: An Uncertainty-aware Bayesian Gating Network for Robust Audio-Visual Speech Recognition | 2026 |  |
+| UBG-Net: An Uncertainty-aware Bayesian Gating Network for Robust Audio-Visual Speech Recognition | 2026 |  |
+| Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition |  |  |
+| Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition | 2026 |  |
+| DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs | 2026 |  |
+| DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs | 2026 |  |
+| Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition | 2026 |  |
+| From Speech to Interaction: Analyzing Multimodal Systems in Cocktail-Party Scenarios | 2026 |  |
+| From Speech to Interaction: Analyzing Multimodal Systems in Cocktail-Party Scenarios | 2026 |  |
+| Whisper-Aware LLM: Self-Supervised Uncertainty Learning for Robust Whispered Speech Recognition | 2026 |  |
+| Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition |  |  |
+| Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition | 2026 |  |
+| NAVIR: Neuromorphic Audio-Visual Speech Recognition for Robust Human-Robot Interaction on Edge Hardware | 2026 |  |
+| arxiv-2609.10394 |  |  |
+| Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition | 2026 |  |
+| NAVIR: Neuromorphic Audio-Visual Speech Recognition for Robust Human–Robot Interaction on Edge Hardware |  |  |
+| NAVIR: Neuromorphic Audio-Visual Speech Recognition for Robust Human-Robot Interaction on Edge Hardware | 2026 |  |
+| Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKAVS | 2026 |  |
+| Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKA VS | 2026 |  |
+| Pose Adaptive Dynamic FiLM Modulation for Visual Speech Recognition | 2026 |  |
+| Improving Audiovisual Speech Recognition through Synthetic Visual Data Augmentation | 2025 |  |
+| Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing | 2026 |  |
+| Investigating the role of luminance boundaries in visual and audiovisual speech recognition using line drawn faces | 2001 |  |
+| Audio-Visual Efficient Conformer for Robust Speech Recognition | 2023 |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | 2024 |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | 2024 |  |
+| Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring | 2023 |  |
+| Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring | 2023 |  |
+| Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring | 2023 |  |
+| Discriminative Multi-Modality Speech Recognition | 2020 |  |
+| Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations | 2025 |  |
+| ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations | 2024 |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | 2024 |  |
+| ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations | 2024 |  |
+| A Cascade Gray-Stereo Visual Feature Extraction Method For Visual and Audio-Visual Speech Recognition | 2017 |  |
+| Lipreading and Audiovisual Speech Recognition across the Adult Lifespan: Implications for Audiovisual Integration | 2016 |  |
+| Bluetooth Coupling in Hearing Aids: Effect on Audiovisual Speech Recognition and Quality Rating of Compressed Speech in Older Individuals with Sloping Hearing Loss | 2022 |  |
+| A Deep Neural Network Model of Audiovisual Speech Recognition Reports the McGurk Effect | 2025 |  |
+| Recurrent Neural Network Transducer for Audio-Visual Speech Recognition | 2019 |  |
+| Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring | 2023 |  |
+| Large Language Models are Strong Audio-Visual Speech Recognition Learners | 2025 |  |
+| Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture | 2018 |  |
+| Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition | 2009 |  |
+| Robust Audio-Visual Speech Recognition Under Noisy Audio-Video Conditions | 2014 |  |
+| Deep Audio-Visual Speech Recognition | 2019 |  |
+| Information Theoretic Feature Extraction for Audio-Visual Speech Recognition | 2009 |  |
+| On the Soft Fusion of Probability Mass Functions for Multimodal Speech Processing | 2011 |  |
+| The Effect of Sound Localization on Auditory-Only and Audiovisual Speech Recognition in a Simulated Multitalker Environment | 2023 |  |
+| Deep Learning-Based Audio-Visual Speech Recognition for Bosnian Digits | 2024 |  |
+| Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition |  |  |
+| MultiAVSR: Robust Speech Recognition via Supervised Multi-Task Audio-Visual Learning | 2025 |  |
+| Integration of Audio video Speech Recognition using LSTM and Feed Forward Convolutional Neural Network | 2021 |  |
+| Robust Audio-Visual Speech Recognition Using Noise-Resilient Attention and Dynamic Feature Fusion | 2026 |  |
+| Robust Audio-Visual Speech Recognition Using Noise-Resilient Attention and Dynamic Feature Fusion | 2026 |  |
+| Towards Adaptive and Generalisable Audio-Visual Speech Recognition | 2026 |  |
+| Stream weight optimization of speech and lip image sequence for audio-visual speech recognition |  |  |
+| Adaptive AVSR: Integrating Speaker and Environmental Embeddings for Robust Audio-Visual Speech Recognition | 2026 |  |
+| MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment | 2026 |  |
+| The Role of Multisensory Temporal Covariation in Audiovisual Speech Recognition in Noise | 2019 |  |
+| Multisensory Integration-Attention Trade-Off in Cochlear-Implanted Deaf Individuals | 2021 |  |
+| MultiAVSR: Robust Speech Recognition via Supervised Multi-Task Audio–Visual Learning | 2025 |  |
+| Generative Adversarial Networks (GANs) for Audio-Visual Speech Recognition in Artificial Intelligence IoT | 2023 |  |
+| Reliability-Based Large-Vocabulary Audio-Visual Speech Recognition | 2022 |  |
+| Noise-Robust Multimodal Audio-Visual Speech Recognition System for Speech-Based Interaction Applications | 2022 |  |
+| Multimodal Sensor-Input Architecture with Deep Learning for Audio-Visual Speech Recognition in Wild | 2023 |  |
+| Future Speech Interfaces with Sensors and Machine Intelligence | 2023 |  |
+| Improving Speech Recognition Performance in Noisy Environments by Enhancing Lip Reading Accuracy | 2023 |  |
+| Improvement of Acoustic Models Fused with Lip Visual Information for Low-Resource Speech | 2023 |  |
+| Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devices | 2023 |  |
+| The self-advantage in visual speech processing enhances audiovisual speech recognition in noise | 2015 |  |
+| A deep neural network model of audiovisual speech recognition reports the McGurk effect | 2025 |  |
+| Audio-Visual Speech Recognition with a Hybrid SVM-HMM System | 2008 |  |
+| Multipose Audio-Visual Speech Recognition | 2012 |  |
+| Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect | 2012 |  |
+| Adaptive Decision Fusion for Audio-Visual Speech Recognition | 2008 |  |
+| Intermodal Timing Cues for Audio-Visual Speech Recognition | 2004 |  |
+| Multimodal Integration in Audio-Visual Speech Recognition: How Far Are We From Human-Level Robustness? | 2024 |  |
+| Intermodal timing cues for audio-visual speech recognition | 2004 |  |
+| Spanish Lipreading in Realistic Scenarios: the LLEER project | 2022 |  |
+| Towards Parameter-Efficient Non-Autoregressive Spanish Audio-Visual Speech Recognition | 2024 |  |
+| Towards Parameter-Efficient Non-Autoregressive Spanish Audio-Visual Speech Recognition | 2024 |  |
+| Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations | 2025 |  |
+| KanAVNet: A CNN-BiLSTM-CTC-Based Audio-Visual Speech Recognition System for Kannada to Assist the Hearing Impaired | 2026 |  |
+| Missingness-resilient Video-enhanced Multimodal Disfluency Detection | 2024 |  |
+| LipGER: Visually-Conditioned Generative Error Correction for Robust Automatic Speech Recognition | 2024 |  |
+| Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | 2024 |  |
+| Can Real-Time Lipreading Improve Speech Recognition? A Systematic Exploration Using Human-Robot Interaction Data | 2025 |  |
+| MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment | 2026 |  |
+| Using Twin-HMM-Based Audio-Visual Speech Enhancement as a Front-End for Robust Audio-Visual Speech Recognition | 2013 |  |
+| Using Twin-HMM-Based Audio-Visual Speech Enhancement as a Front-End for Robust Audio-Visual Speech Recognition |  |  |
+| Dynamic Stream Weight Estimation in Coupled-HMM-based Audio-visual Speech Recognition using Multimodal Trajectory Models | 2014 |  |
+| Dynamic Stream Weight Estimation in Coupled-HMM-based Audio-visual Speech Recognition Using Multilayer Perceptrons |  |  |
+| Turbo Decoders for Audio-visual Continuous Speech Recognition | 2017 |  |
+| Turbo Decoders for Audio-visual Continuous Speech Recognition | 2017 |  |
+| Audio visual speech recognition and segmental master slave HMM |  |  |
+| VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition | 2026 |  |
+| Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach | 2025 |  |
+| Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach | 2025 |  |
+| Speaker-Targeted Audio-Visual Models for Speech Recognition in Cocktail-Party Environments | 2016 |  |
+| CNVSRC 2023: The First Chinese Continuous Visual Speech Recognition Challenge | 2024 |  |
+| Audio-Visual Multilevel Fusion for Speech and Speaker Recognition | 2008 |  |
+| Tackling Missing Modalities in Audio-Visual Representation Learning Using Masked Autoencoders | 2024 |  |
+| 3D lip-tracking for audio-visual speech recognition in real applications | 2004 |  |
+| Development and testing of new combined visual speech parameterization | 2007 |  |
+| Evaluation of an Automatically Obtained Shape and Appearance Model For Automatic Audio Visual Speech Recognition |  |  |
+| Towards Adaptive and Generalisable Audio-Visual Speech Recognition | 2026 |  |
+| Towards Adaptive and Generalisable Audio-Visual Speech Recognition | 2026 |  |
+| Fused HMM-Adaptation of Multi-Stream HMMs for Audio-Visual Speech Recognition | 2007 |  |
+| Weighting and Normalisation of Synchronous HMMs for Audio-Visual Speech Recognition | 2007 |  |
+| MSRS: Training Multimodal Speech Recognition Models from Scratch with Sparse Mask Optimization | 2024 |  |
+| isca-gabbay18_interspeech |  |  |
+| AVATAR: Unconstrained Audiovisual Speech Recognition | 2022 |  |
+| AVATAR: Unconstrained Audiovisual Speech Recognition | 2022 |  |
+| An Audio-Visual Speech Recognition Framework based on Articulatory Features | 2007 |  |
+| An audio-visual speech recognition framework based on articulatory features | 2007 |  |
+| The Multimodal Information Based Speech Processing (MISP) 2025 Challenge: Audio-Visual Diarization and Recognition | 2025 |  |
+| Dynamic Stream Weighting for Turbo-Decoding-Based Audiovisual ASR | 2016 |  |
+| LipGER: Visually-Conditioned Generative Error Correction for Robust Automatic Speech Recognition | 2024 |  |
+| LipGER: Visually-Conditioned Generative Error Correction for Robust Automatic Speech Recognition | 2024 |  |
+| Lip-Reading from Parametric Lip Contours for Audio-Visual Speech Recognition |  |  |
+| Real-time Outer Lip Contour Tracking for HCI Applications | 2005 |  |
+| Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system |  |  |
+| A hybrid ANN/HMM audio-visual speech recognition system | 2001 |  |
+| Comparing Audio- and A-Posteriori-Probability-Based Stream Confidence Measures for Audio-Visual Speech Recognition |  |  |
+| DCT-based video features for audio-visual speech recognition |  |  |
+| Investigating the role of the Lombard reflex in visual and audiovisual speech recognition | 2010 |  |
+| Visual Context-driven Audio Feature Enhancement for Robust End-to-End Audio-Visual Speech Recognition | 2022 |  |
+| Visual Context-driven Audio Feature Enhancement for Robust End-to-End Audio-Visual Speech Recognition | 2022 |  |
+| Optimizing Latency for Online Video Captioning Using Audio-Visual Transformers | 2021 |  |
+| isca-huang05e_interspeech |  |  |
+| Combined Discriminative Training for Multi-Stream HMM-based Audio-Visual Speech Recognition | 2009 |  |
+| Combined Discriminative Training for Multi-Stream HMM-based Audio-Visual Speech Recognition | 2009 |  |
+| isca-huang09b_interspeech |  |  |
+| Combined Discriminative Training for Multi-Stream HMM-based Audio-Visual Speech Recognition | 2009 |  |
+| Language-Guided Contrastive Audio-Visual Masked Autoencoder with Automatically Generated Audio | 2025 |  |
+| DAVIS: Driver’s Audio-Visual Speech Recognition | 2022 |  |
+| DAVIS: Driver’s Audio-Visual Speech Recognition |  |  |
+| The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders? | 2026 |  |
+| Incorporating visual information for spoken term detection | 2015 |  |
+| isca-karpov10 |  |  |
+| Viseme-Dependent Weight Optimization for CHMM-Based Audio-Visual Speech Recognition | 2010 |  |
+| Viseme-Dependent Weight Optimization for CHMM-Based Audio-Visual Speech Recognition | 2010 |  |
+| Audio-Visual Signal Processing in a Multimodal Assisted Living Environment | 2014 |  |
+| Speech Estimation in Non-Stationary Noise Environments Using Timing Structures between Mouth Movements and Sound Signals | 2010 |  |
+| AVCap: Leveraging Audio-Visual Features as Text Tokens for Captioning | 2024 |  |
+| Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition | 2026 |  |
+| isca-kolossa09_avsp |  |  |
+| Efficient Manycore CHMM Speech Recognition for Audiovisual and Multistream Data | 2010 |  |
+| Efficient Manycore CHMM Speech Recognition for Audiovisual and Multistream Data | 2010 |  |
+| Inventory-Based Audio-Visual Speech Enhancement | 2012 |  |
+| Effects of Natural Variability in Cross-Modal Temporal Correlations on Audiovisual Speech Recognition Benefit |  |  |
+| An Efﬁcient and Noise-Robust Audiovisual Encoder for Audiovisual Speech Recognition | 2023 |  |
+| An Efficient and Noise-Robust Audiovisual Encoder for Audiovisual Speech Recognition |  |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| Efficient Noise-Robust Hybrid Audiovisual Encoder with Joint Distillation and Pruning for Audiovisual Speech Recognition | 2025 |  |
+| Efficient Noise-Robust Hybrid Audiovisual Encoder with Joint Distillation and Pruning for Audiovisual Speech Recognition |  |  |
+| Towards Adaptive and Generalisable Audio-Visual Speech Recognition | 2026 |  |
+| Assessing True Generalisability of Audio-Visual Speech Recognisers | 2026 |  |
+| Exploiting Visual Features using Bayesian Gated Neural Networks for Disordered Speech Recognition | 2019 |  |
+| isca-liu19j_interspeech |  |  |
+| Exploiting Cross-Domain Visual Feature Generation for Disordered Speech Recognition | 2020 |  |
+| Lip Graph Assisted Audio-Visual Speech Recognition Using Bidirectional Synchronous Fusion | 2020 |  |
+| Lip Graph Assisted Audio-Visual Speech Recognition Using Bidirectional Synchronous Fusion |  |  |
+| Visual Voice Mail to Text on the iPhone/iPad | 2011 |  |
+| An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition |  |  |
+| A link between cepstral shrinking and the weighted product rule in audio-visual speech recognition |  |  |
+| Problems associated with current area-based visual speech feature extraction techniques | 2005 |  |
+| A Unified Approach to Multi-Pose Audio-Visual ASR | 2007 |  |
+| Pseudo Labels-based Neural Speech Enhancement for the AVSR Task in the MISP-Meeting Challenge | 2025 |  |
+| Pseudo Labels-based Neural Speech Enhancement for the AVSR Task in the MISP-Meeting Challenge | 2025 |  |
+| Investigating the Lombard Effect Inﬂuence on End-to-End Audio-Visual Speech Recognition | 2019 |  |
+| isca-ma19b_interspeech |  |  |
+| Streaming Audio-Visual Speech Recognition with Alignment Regularization | 2023 |  |
+| Streaming Audio-Visual Speech Recognition with Alignment Regularization | 2023 |  |
+| Does elderly speech recognition in noise benefit from spectral and visual cues? | 2014 |  |
+| Unified Audio-Visual Modeling for Recognizing Which Face Spoke When and What in Multi-Talker Overlapped Speech | 2025 |  |
+| Unified Audio-Visual Modeling for Recognizing Which Face Spoke When and What in Multi-Talker Overlapped Speech and Video | 2025 |  |
+| Unified Audio-Visual Modeling to Recognize Which Face Spoke When and What in Scenarios with On- and Off-Screen Participants | 2026 |  |
+| Efficient Likelihood Computation in Multi-Stream HMM based Audio-Visual Speech Recognition | 2004 |  |
+| Audiovisual speech recognition using multiscale nonlinear image decomposition |  |  |
+| Investigating the role of luminance boundaries in visual and audiovisual speech recognition using line drawn faces | 2001 |  |
+| Investigating the role of luminance boundaries in visual and audiovisual speech recognition using line drawn faces | 2001 |  |
+| Open-Domain Audio-Visual Speech Recognition: A Deep Learning Approach | 2016 |  |
+| Open-Domain Audio-Visual Speech Recognition: A Deep Learning Approach |  |  |
+| Cross-lingual Data Selection Using Clip-level Acoustic Similarity for Enhancing Low-resource Audiovisual | 2025 |  |
+| Audio-visual speech recognition using MCE-based HMMs and model-dependent stream weights |  |  |
+| Can Audio-Visual Speech Recognition outperform Acoustically Enhanced Speech Recognition in Automotive Environments? | 2011 |  |
+| Can Audio-Visual Speech Recognition outperform Acoustically Enhanced Speech Recognition in Automotive Environment? | 2011 |  |
+| Cocktail-Party Audio-Visual Speech Recognition | 2025 |  |
+| Cocktail-Party Audio-Visual Speech Recognition | 2025 |  |
+| ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition | 2025 |  |
+| ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition | 2025 |  |
+| Integration of Deep Bottleneck Features for Audio-Visual Speech Recognition | 2015 |  |
+| Integration of Deep Bottleneck Features for Audio-Visual Speech Recognition |  |  |
+| The NJU-AALAB Systems for the CHiME-9 MCoRec Challenge | 2026 |  |
+| Lip segmentation using adaptive color space training | 2008 |  |
+| Stream confidence estimation for audio-visual speech recognition |  |  |
+| Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans |  |  |
+| Audio-Visual Speech Recognition in Challenging Environments |  |  |
+| End-to-end audio-visual speech recognition for overlapping speech | 2021 |  |
+| End-to-end audio-visual speech recognition for overlapping speech |  |  |
+| End-to-end multi-talker audio-visual ASR using an active speaker attention module | 2022 |  |
+| Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | 2024 |  |
+| Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | 2024 |  |
+| Speaker Adaptive Audio-Visual Fusion for the Open-Vocabulary Section of AVICAR | 2018 |  |
+| Speaker Adaptive Audio-Visual Fusion for the Open-Vocabulary Section of AVICAR | 2018 |  |
+| Transformer-Based Video Front-Ends for Audio-Visual Speech Recognition for Single and Multi-Person | 2022 |  |
+| Transformer-Based Video Front-Ends for Audio-Visual Speech Recognition for Single and Multi-Person Video | 2022 |  |
+| A New Posterior Based Audio-Visual Integration Method for Robust Speech Recognition | 2005 |  |
+| Audio-visual Integration for Robust Speech Recognition Using Maximum Weighted Stream Posteriors | 2007 |  |
+| Audio-visual Integration for Robust Speech Recognition Using Maximum Weighted Stream Posteriors | 2007 |  |
+| Robust Self-Supervised Audio-Visual Speech Recognition | 2022 |  |
+| Robust Self-Supervised Audio-Visual Speech Recognition | 2022 |  |
+| Adaptive AVSR: Integrating Speaker and Environmental Embeddings for Robust Audio-Visual Speech Recognition | 2026 |  |
+| Adaptive AVSR: Integrating Speaker and Environmental Embeddings for Robust Audio-Visual Speech Recognition | 2026 |  |
+| Should we hard-code the recurrence concept or learn it instead ? Exploring the Transformer architecture for Audio-Visual Speech Recognition | 2020 |  |
+| isca-sterpu20_interspeech |  |  |
+| Semi-supervised Cross-domain Visual Feature Learning for Audio-Visual Broadcast Speech Transcription | 2018 |  |
+| isca-su18b_interspeech |  |  |
+| Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment and Visual Unit-Guided Refinement | 2026 |  |
+| The SUSTech AILab System Description for CHiME-9 MCoRec Challenge | 2026 |  |
+| Audio-Visual Speech Recognition Using Bimodal-Trained Bottleneck Features for a Person with Severe Hearing Loss | 2016 |  |
+| Audio-Visual Speech Recognition Using Bimodal-Trained Bottleneck Features for a Person with Severe Hearing Loss |  |  |
+| A Robust Audio-visual Speech Recognition Using Audio-visual Voice Activity Detection | 2010 |  |
+| HMM-based visual speech recognition using intensity and location normalization | 1998 |  |
+| INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION | 1997 |  |
+| An agent-based framework for auditory-visual speech investigation | 2005 |  |
+| Fusion Architectures for Word-based Audiovisual Speech Recognition | 2020 |  |
+| Fusion Architectures for Word-based Audiovisual Speech Recognition |  |  |
+| The role of audio-visual integration in the time course of phonetic encoding in self-supervised | 2025 |  |
+| Medium vocabulary continuous audio-visual speech recognition |  |  |
+| An Extension 2DPCA based Visual Feature Extraction Method for Audio-Visual Speech Recognition | 2007 |  |
+| An Extension 2DPCA based Visual Feature Extraction Method for Audio- Visual Speech Recognition | 2007 |  |
+| isca-wu07d_interspeech |  |  |
+| Audio-Visual Multi-Talker Speech Recognition in A Cocktail Party | 2021 |  |
+| Speech Pattern Discovery using Audio-Visual Fusion and Canonical Correlation Analysis | 2012 |  |
+| An Improved End-to-End Audio-Visual Speech Recognition Model | 2023 |  |
+| An Improved End-to-End Audio-Visual Speech Recognition Model |  |  |
+| Visually-Adaptive Guided Robust Speech Recognition with Parameter-Efficient Adaptation | 2025 |  |
+| Visually-Adaptive Guided Robust Speech Recognition with Parameter-Efficient Adaptation | 2025 |  |
+| Speech Recognition on TV Series with Video-Guided Post-ASR Correction | 2026 |  |
+| AFL-Net: Integrating Audio, Facial, and Lip Modalities with a Two-step Cross-attention for Robust Speaker Recognition | 2024 |  |
+| Two-Layered Audio-Visual Integration in Voice Activity Detection and Automatic Speech Recognition | 2010 |  |
+| Audio-visual Multi-channel Recognition of Overlapped Speech | 2020 |  |
+| Audio-Visual Multi-channel Recognition of Overlapped Speech | 2020 |  |
+| isca-zhou21_interspeech |  |  |
+| MultiAVSR: Robust Speech Recognition via Supervised Multi-Task Audio–Visual Learning | 2025 |  |
+| Multi-Angle Lipreading with Angle Classification-Based Feature Extraction and Its Application to Audio-Visual Speech Recognition | 2021 |  |
+| Developing a Kazakh Audio-Visual Multimodal Speech Recognition Model Based on Hierarchical and Cross-Modal Attention | 2026 |  |
+| Research on Robust Audio-Visual Speech Recognition Algorithms | 2023 |  |
+| Attention-Guided Audio-Visual Fusion Model for Noise-Robust Speech Recognition | 2026 |  |
+| A Multimodal Sensor Fusion Architecture for Audio-Visual Speech Recognition | 2007 |  |
+| Audio-visual speech recognition (JSALT 2000 summer workshop final report) | 2000 |  |
+| Estimation of speech acoustics from visual speech features: A comparison of linear and non-linear models | 1999 |  |
+| Audio-visual recognition of spectrally reduced speech | 2001 |  |
+| AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES | 1999 |  |
+| The Role of Multisensory Temporal Covariation in Audiovisual Speech Recognition in Noise | 2019 |  |
+| Dynamical predictive coding with reservoir computing performs noise-robust multi-sensory speech recognition | 2024 |  |
+| Relationships Between Hearing Status, Cognitive Abilities, and Reliance on Visual and Contextual Cues | 2024 |  |
+| A Deep Neural Network Model of Audiovisual Speech Recognition Reports the McGurk Effect | 2025 |  |
+| A deep neural network model of audiovisual speech recognition reports the McGurk effect | 2026 |  |
+| A deep neural network model of audiovisual speech recognition reports the McGurk effect | 2026 |  |
+| Lipreading and Audiovisual Speech Recognition across the Adult Lifespan | 2017 |  |
+| Lipreading and Audiovisual Speech Recognition across the Adult Lifespan: Implications for Audiovisual Integration | 2016 |  |
+| Reliability-Based Large-Vocabulary Audio-Visual Speech Recognition | 2022 |  |
+| Noise-Robust Multimodal Audio-Visual Speech Recognition System for Speech-Based Interaction Applications | 2022 |  |
+| Multimodal Sensor-Input Architecture with Deep Learning for Audio-Visual Speech Recognition in Wild | 2023 |  |
+| Multimodal Sensor-Input Architecture with Deep Learning for Audio-Visual Speech Recognition in Wild | 2023 |  |
+| Improving Speech Recognition Performance in Noisy Environments by Enhancing Lip Reading Accuracy | 2023 |  |
+| Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devices | 2023 |  |
+| Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devic | 2023 |  |
+| Audio-visual speech and gesture recognition by sensors of mobile devices | 2023 |  |
+| Early evoked brain activity underlies auditory and audiovisual speech recognition deficits in schizophrenia | 2021 |  |
+| The Natural Statistics of Audiovisual Speech | 2009 |  |
+| Robust Audio-Visual Speech Recognition Using Noise-Resilient Attention and Dynamic Feature Fusion | 2026 |  |
+
 ## avsr-reliability-and-synchrony-gated-fusion
 
 - Table: [`avsr-reliability-and-synchrony-gated-fusion.csv`](avsr-reliability-and-synchrony-gated-fusion.csv) (7345 slot-filled, 349 pattern match, usual design in 142, 5 read in full)
