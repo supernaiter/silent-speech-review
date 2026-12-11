@@ -2779,6 +2779,30 @@
    "role": "target",
    "loc": "Sec. III",
    "quote": "This randomization process was repeated 60 times per participant to obtain an approximation of the chance level."
+  },
+  {
+   "pid": "doi-10.1101-2024.08.21.608927",
+   "role": "prior",
+   "loc": "Sec. 3, Fig. 6",
+   "quote": "Both the TERs of overt and covert speech were not significantly lower than when Gaussian noise was used as input, according to the permutation test."
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "role": "prior",
+   "loc": "Results, mimed speech",
+   "quote": "by first dynamically time-warping the spectrogram of the synthesized mimed speech to match the temporal profile of the audible sentence"
+  },
+  {
+   "pid": "arxiv-2107-07064-dal",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "When classifying four words, the average accuracy of the DAL was 48.41%."
+  },
+  {
+   "pid": "doi-10.1101-2024.08.21.608927",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "accurate content (42 .2% TER, below the 50.0% chance level, (p < 0.05)"
   }
  ],
  "prior_screen": {
@@ -2891,6 +2915,7 @@
   "direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning",
   "mistr-multi-modal-ieeg-to-speech-synthesis-with-transformer-based-prosody-prediction-and-neural-phas",
   "speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional",
+  "synthesizing-intelligible-utterances-from-eeg-of-imagined-speech",
   "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework",
   "towards-voice-reconstruction-from-eeg-during-imagined-speech"
  ],
@@ -4016,5 +4041,187 @@
   "found": 5,
   "recall": 1.0,
   "missed": []
- }
+ },
+ "inclusion_rule_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": "The non-overt synthesis population defined in prior_time_tally (prior before 2024-10). Design compared: whether synthesized output is scored against a decoder-level null (shuffled or random-sentence alignment, chance from non-speech data, noise input, baseline control through the same warping). Boundary: a chance level for a listener test alone, or for an unseen item only, does not count as a decoder-level null; listener tests counted separately with their number of options.",
+ "prior_time_tally_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": {
+  "cutoff": "prior before 2024-10",
+  "population": "Acoustic speech synthesis or reconstruction from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) made while the person produced speech without an audible track: imagined, covert or mimed. Boundary: overt-only synthesizers, attempted speech by paralysed participants (Guenther 2009, Metzger 2023, Wairagkar 2024), perception-only reconstruction, text or class decoders, analysis studies without a decoder, overviews and data sets are excluded; versions count once. target first public 2025-04 (Frontiers in Neuroscience, published 2025-04-17; no preprint): prior before 2024-10, [concurrent] 2024-10 to 2025-10, [later] after 2025-10.",
+  "prior_unique": 6,
+  "prior": {
+   "doi-10.3389-fneng.2014.00014": {
+    "first_public": "2014-05",
+    "signal": "ECoG",
+    "mode": "covert",
+    "mapping": "regression (linear, overt-trained)",
+    "reference": "overt recording of the same item, output time-warped (DTW)",
+    "null": "yes: baseline control through the same DTW"
+   },
+   "doi-10.1038-s41586-019-1119-1": {
+    "first_public": "2018-11",
+    "signal": "ECoG",
+    "mode": "mimed",
+    "mapping": "regression (bLSTM)",
+    "reference": "audible production of the same sentence, output time-warped (DTW)",
+    "null": "yes: DTW to a randomly selected sentence; shuffled electrodes"
+   },
+   "isca-clayton20_interspeech": {
+    "first_public": "2020-10",
+    "signal": "scalp EEG",
+    "mode": "imagined, heard, spoken",
+    "mapping": "regression (dense network)",
+    "reference": "not stated for non-overt trials",
+    "null": "no decoder-level null for the regression"
+   },
+   "doi-10.1038-s42003-021-02578-0": {
+    "first_public": "2020-12",
+    "signal": "sEEG",
+    "mode": "imagined",
+    "mapping": "regression (overt-trained, real time)",
+    "reference": "overt recording, time-warped correlation",
+    "null": "yes: chance level 0.17"
+   },
+   "arxiv-2301.07173": {
+    "first_public": "2023-01",
+    "signal": "scalp EEG",
+    "mode": "imagined",
+    "mapping": "adversarial generator to mel",
+    "reference": "spoken recording of the same item, output time-warped (DTW)",
+    "null": "no decoder-level null (chance cited for the unseen word only)"
+   },
+   "doi-10.1101-2024.08.21.608927": {
+    "first_public": "2024-08",
+    "signal": "ECoG",
+    "mode": "covert",
+    "mapping": "regression (Transformer to log-mel, pretrained vocoder)",
+    "reference": "audio of the same sentence, timing from karaoke-like highlighting",
+    "null": "yes: Gaussian-noise input, permutation test, dictation chance 50.0%"
+   }
+  },
+  "screened_outside_population": [
+   {
+    "pid": "doi-10.1371-journal.pone.0008218",
+    "decision": "exclude",
+    "reason": "attempted speech by a locked-in participant (Guenther 2009)"
+   },
+   {
+    "pid": "doi-10.1371-journal.pone.0166872",
+    "decision": "exclude",
+    "reason": "analysis study without a decoder (Brumberg 2016); DTW of covert to overt ECoG power, read at that passage"
+   },
+   {
+    "pid": "pmc-11106343-ecogtransformer",
+    "decision": "exclude",
+    "reason": "covert ECoG decoded to text, not to audio (Komeiji 2024, Scientific Reports)"
+   },
+   {
+    "pid": "arxiv-2312.05814",
+    "decision": "exclude",
+    "reason": "overview and embedding analysis on the NeuroTalk recordings; no new synthesis score"
+   },
+   {
+    "pid": "pmc-10826467-avatarnp",
+    "decision": "exclude",
+    "reason": "silently attempted speech by a paralysed participant"
+   },
+   {
+    "pid": "doi-10.1101-2024.08.14.607690",
+    "decision": "exclude",
+    "reason": "attempted vocalised speech with ALS; versions pmc-11370360-instvoice, pmc-12369848-voice-synth-np"
+   },
+   {
+    "pid": "arxiv-1908.05743-eegasr",
+    "decision": "exclude",
+    "reason": "overt and listening EEG only"
+   },
+   {
+    "pid": "arxiv-2301-07173-neurotalk",
+    "decision": "merged",
+    "reason": "version of arxiv-2301.07173 (also doi-10.1609-aaai.v37i5.25745)"
+   },
+   {
+    "pid": "pmc-8460739-realtimesynth",
+    "decision": "merged",
+    "reason": "version of doi-10.1038-s42003-021-02578-0"
+   },
+   {
+    "pid": "pmc-9714519-speechsynth",
+    "decision": "merged",
+    "reason": "version of doi-10.1038-s41586-019-1119-1"
+   },
+   {
+    "pid": "pmc-12009324-vocalmind",
+    "decision": "exclude",
+    "reason": "[concurrent] data set (2025-04), sEEG vocalized, mimed and imagined"
+   },
+   {
+    "pid": "isca-rastogi25-imagsent",
+    "decision": "exclude",
+    "reason": "[concurrent] imagined-speech EEG to text tokens, no audio"
+   },
+   {
+    "pid": "arxiv-2501.10402",
+    "decision": "exclude",
+    "reason": "[concurrent] listened-speech EEG (perception)"
+   },
+   {
+    "pid": "arxiv-2510.27247",
+    "decision": "later",
+    "reason": "first public 2025-10-31; overt, whispered and imagined EEG"
+   },
+   {
+    "pid": "arxiv-2512.22146",
+    "decision": "later",
+    "reason": "first public 2025-12; imagined-speech EEG to voice (versions arxiv-2512-22146-eegvoice, arxiv-2512-22146-eeg2voice, arxiv-2512.22146-e2voice)"
+   }
+  ],
+  "tier": "pattern match, designs checked in text",
+  "design_counts": [
+   {
+    "design": "decoder-level null",
+    "n": 4,
+    "of": 6,
+    "pids": [
+     "doi-10.3389-fneng.2014.00014",
+     "doi-10.1038-s41586-019-1119-1",
+     "doi-10.1038-s42003-021-02578-0",
+     "doi-10.1101-2024.08.21.608927"
+    ]
+   },
+   {
+    "design": "no decoder-level null",
+    "n": 2,
+    "of": 6,
+    "pids": [
+     "isca-clayton20_interspeech",
+     "arxiv-2301.07173"
+    ]
+   },
+   {
+    "design": "listener test",
+    "n": 2,
+    "of": 6,
+    "pids": [
+     "doi-10.1038-s41586-019-1119-1",
+     "doi-10.1101-2024.08.21.608927"
+    ]
+   }
+  ]
+ },
+ "usual_approach_at_target_time_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": {
+  "design": "decoder-level null",
+  "n": 4,
+  "population_unique": 6,
+  "tier": "confirmed",
+  "note": "designs checked in text for all 6"
+ },
+ "state_of_the_art_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": {
+  "pid": "doi-10.1101-2024.08.21.608927",
+  "year": 2024,
+  "first_public": "2024-08",
+  "metric": "covert ECoG to speech, 13 participants, dictation token error rate against a 50.0% chance level and a Gaussian-noise-input null (permutation test); best participant (js16); group-level TER not below the noise-input null",
+  "value": 42.2,
+  "unit": "% TER",
+  "timing": "prior"
+ },
+ "target_design_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": "four-option listener identification by 24 listeners and MOS; spectrogram and MFCC similarity to a training-set reference after DTW; no decoder-level null, no shuffled-EEG input, no classification baseline"
 }

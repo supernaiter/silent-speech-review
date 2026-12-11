@@ -2573,6 +2573,54 @@
    "role": "sota",
    "loc": "Sec. III-A; Sec. III-D",
    "quote": "overt speech recordings were used as ground truth (GT) for"
+  },
+  {
+   "pid": "arxiv-2301.07173",
+   "role": "prior",
+   "loc": "Sec. Method",
+   "quote": "DTW was applied to match the alignment of EEG during spoken/imagined speech and the target spoken voice"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0166872",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "dynamic time warping was used to match the covert condition ECoG broadband power to that of the overt condition"
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "role": "prior",
+   "loc": "Results, mimed speech",
+   "quote": "by first dynamically time-warping the spectrogram of the synthesized mimed speech to match the temporal profile of the audible sentence"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.21.608927",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "utilizing a “Karaoke-like text highlighting” technique that aided participants in reading the text aloud or silently"
+  },
+  {
+   "pid": "arxiv-2512.22146",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "without dynamic time warping (DTW) or explicit temporal alignment"
+  },
+  {
+   "pid": "doi-10.1038-srep25803",
+   "role": "prior",
+   "loc": "Methods, Classification",
+   "quote": "to deal with speech temporal irregularities, we incorporated time alignment in the kernel computation"
+  },
+  {
+   "pid": "arxiv-2107-07064-dal",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "to use EEG features of overt speech to decode imagined speech-based EEG signals with an autoencoder"
+  },
+  {
+   "pid": "arxiv-2301.07173",
+   "role": "prior",
+   "loc": "Sec. Introduction",
+   "quote": "the domain adaptation method to link the imagined speech EEG, spoken speech EEG, and the spoken speech audio"
   }
  ],
  "prior_screen": {
@@ -2660,6 +2708,258 @@
   "known_item_recall": null
  },
  "used_by": [
+  "synthesizing-intelligible-utterances-from-eeg-of-imagined-speech",
   "towards-voice-reconstruction-from-eeg-during-imagined-speech"
+ ],
+ "inclusion_rule_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": "The non-overt synthesis population defined in prior_time_tally (prior before 2024-10). Design compared: how a training or scoring reference is built for trials without audio: the overt recording of the same item with the output time-warped to it, protocol timing, or alignment in the neural input (imagined recording warped onto the same trial's overt recording, which is in register with the audio). Boundary: class labels and text are other references; a neural-to-neural warp used only for analysis does not count as a decoder design.",
+ "prior_time_tally_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": {
+  "cutoff": "prior before 2024-10",
+  "population": "Acoustic speech synthesis or reconstruction from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) made while the person produced speech without an audible track: imagined, covert or mimed. Boundary: overt-only synthesizers, attempted speech by paralysed participants (Guenther 2009, Metzger 2023, Wairagkar 2024), perception-only reconstruction, text or class decoders, analysis studies without a decoder, overviews and data sets are excluded; versions count once. target first public 2025-04 (Frontiers in Neuroscience, published 2025-04-17; no preprint): prior before 2024-10, [concurrent] 2024-10 to 2025-10, [later] after 2025-10.",
+  "prior_unique": 6,
+  "prior": {
+   "doi-10.3389-fneng.2014.00014": {
+    "first_public": "2014-05",
+    "signal": "ECoG",
+    "mode": "covert",
+    "mapping": "regression (linear, overt-trained)",
+    "reference": "overt recording of the same item, output time-warped (DTW)",
+    "null": "yes: baseline control through the same DTW"
+   },
+   "doi-10.1038-s41586-019-1119-1": {
+    "first_public": "2018-11",
+    "signal": "ECoG",
+    "mode": "mimed",
+    "mapping": "regression (bLSTM)",
+    "reference": "audible production of the same sentence, output time-warped (DTW)",
+    "null": "yes: DTW to a randomly selected sentence; shuffled electrodes"
+   },
+   "isca-clayton20_interspeech": {
+    "first_public": "2020-10",
+    "signal": "scalp EEG",
+    "mode": "imagined, heard, spoken",
+    "mapping": "regression (dense network)",
+    "reference": "not stated for non-overt trials",
+    "null": "no decoder-level null for the regression"
+   },
+   "doi-10.1038-s42003-021-02578-0": {
+    "first_public": "2020-12",
+    "signal": "sEEG",
+    "mode": "imagined",
+    "mapping": "regression (overt-trained, real time)",
+    "reference": "overt recording, time-warped correlation",
+    "null": "yes: chance level 0.17"
+   },
+   "arxiv-2301.07173": {
+    "first_public": "2023-01",
+    "signal": "scalp EEG",
+    "mode": "imagined",
+    "mapping": "adversarial generator to mel",
+    "reference": "spoken recording of the same item, output time-warped (DTW)",
+    "null": "no decoder-level null (chance cited for the unseen word only)"
+   },
+   "doi-10.1101-2024.08.21.608927": {
+    "first_public": "2024-08",
+    "signal": "ECoG",
+    "mode": "covert",
+    "mapping": "regression (Transformer to log-mel, pretrained vocoder)",
+    "reference": "audio of the same sentence, timing from karaoke-like highlighting",
+    "null": "yes: Gaussian-noise input, permutation test, dictation chance 50.0%"
+   }
+  },
+  "screened_outside_population": [
+   {
+    "pid": "doi-10.1371-journal.pone.0008218",
+    "decision": "exclude",
+    "reason": "attempted speech by a locked-in participant (Guenther 2009)"
+   },
+   {
+    "pid": "doi-10.1371-journal.pone.0166872",
+    "decision": "exclude",
+    "reason": "analysis study without a decoder (Brumberg 2016); DTW of covert to overt ECoG power, read at that passage"
+   },
+   {
+    "pid": "pmc-11106343-ecogtransformer",
+    "decision": "exclude",
+    "reason": "covert ECoG decoded to text, not to audio (Komeiji 2024, Scientific Reports)"
+   },
+   {
+    "pid": "arxiv-2312.05814",
+    "decision": "exclude",
+    "reason": "overview and embedding analysis on the NeuroTalk recordings; no new synthesis score"
+   },
+   {
+    "pid": "pmc-10826467-avatarnp",
+    "decision": "exclude",
+    "reason": "silently attempted speech by a paralysed participant"
+   },
+   {
+    "pid": "doi-10.1101-2024.08.14.607690",
+    "decision": "exclude",
+    "reason": "attempted vocalised speech with ALS; versions pmc-11370360-instvoice, pmc-12369848-voice-synth-np"
+   },
+   {
+    "pid": "arxiv-1908.05743-eegasr",
+    "decision": "exclude",
+    "reason": "overt and listening EEG only"
+   },
+   {
+    "pid": "arxiv-2301-07173-neurotalk",
+    "decision": "merged",
+    "reason": "version of arxiv-2301.07173 (also doi-10.1609-aaai.v37i5.25745)"
+   },
+   {
+    "pid": "pmc-8460739-realtimesynth",
+    "decision": "merged",
+    "reason": "version of doi-10.1038-s42003-021-02578-0"
+   },
+   {
+    "pid": "pmc-9714519-speechsynth",
+    "decision": "merged",
+    "reason": "version of doi-10.1038-s41586-019-1119-1"
+   },
+   {
+    "pid": "pmc-12009324-vocalmind",
+    "decision": "exclude",
+    "reason": "[concurrent] data set (2025-04), sEEG vocalized, mimed and imagined"
+   },
+   {
+    "pid": "isca-rastogi25-imagsent",
+    "decision": "exclude",
+    "reason": "[concurrent] imagined-speech EEG to text tokens, no audio"
+   },
+   {
+    "pid": "arxiv-2501.10402",
+    "decision": "exclude",
+    "reason": "[concurrent] listened-speech EEG (perception)"
+   },
+   {
+    "pid": "arxiv-2510.27247",
+    "decision": "later",
+    "reason": "first public 2025-10-31; overt, whispered and imagined EEG"
+   },
+   {
+    "pid": "arxiv-2512.22146",
+    "decision": "later",
+    "reason": "first public 2025-12; imagined-speech EEG to voice (versions arxiv-2512-22146-eegvoice, arxiv-2512-22146-eeg2voice, arxiv-2512.22146-e2voice)"
+   },
+   {
+    "pid": "doi-10.1038-srep25803",
+    "decision": "exclude",
+    "reason": "imagined-word classifier with DTW kernel, no audio synthesis (Martin 2016)"
+   }
+  ],
+  "tier": "pattern match, designs checked in text",
+  "design_counts": [
+   {
+    "design": "overt-trained decoder; non-overt output scored after DTW to the overt recording",
+    "n": 3,
+    "of": 6,
+    "pids": [
+     "doi-10.3389-fneng.2014.00014",
+     "doi-10.1038-s41586-019-1119-1",
+     "doi-10.1038-s42003-021-02578-0"
+    ]
+   },
+   {
+    "design": "output DTW to the spoken recording as the training target",
+    "n": 1,
+    "of": 6,
+    "pids": [
+     "arxiv-2301.07173"
+    ]
+   },
+   {
+    "design": "protocol timing (cued highlighting) with the sentence audio",
+    "n": 1,
+    "of": 6,
+    "pids": [
+     "doi-10.1101-2024.08.21.608927"
+    ]
+   },
+   {
+    "design": "reference not stated",
+    "n": 1,
+    "of": 6,
+    "pids": [
+     "isca-clayton20_interspeech"
+    ]
+   },
+   {
+    "design": "imagined recording warped onto the same trial's overt neural recording",
+    "n": 0,
+    "of": 6,
+    "pids": []
+   }
+  ]
+ },
+ "usual_approach_at_target_time_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": {
+  "design": "overt-trained decoder; non-overt output scored after DTW to the overt recording",
+  "n": 3,
+  "population_unique": 6,
+  "tier": "confirmed",
+  "note": "designs checked in text for all 6"
+ },
+ "state_of_the_art_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": {
+  "pid": "arxiv-2512.22146",
+  "year": 2025,
+  "first_public": "2025-12",
+  "metric": "imagined-speech EEG to voice without DTW or explicit alignment, timing fixed by the protocol; ten trained classes, 10 subjects, ASR CER",
+  "value": 0.271,
+  "unit": "CER",
+  "timing": "later"
+ },
+ "recall_sample_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": {
+  "search": "whole collection, main text: a sentence containing DTW or dynamic time warping, a non-overt term (imagined, covert, inner, mimed, silent), an overt term (overt, vocalized, spoken, audible) and a neural term (EEG, ECoG, sEEG, MEG, neural, brain, cortical)",
+  "unique_studies": 4,
+  "hits": [
+   {
+    "pid": "arxiv-2301.07173",
+    "versions": [
+     "arxiv-2301-07173-neurotalk"
+    ],
+    "design": "output mel warped to the spoken voice; same-design check negative"
+   },
+   {
+    "pid": "doi-10.1371-journal.pone.0166872",
+    "versions": [
+     "pmc-5119784-cortprog",
+     "pmc-5119784-spatio"
+    ],
+    "design": "covert ECoG power warped to overt ECoG power in an analysis, no decoder"
+   },
+   {
+    "pid": "oa-W2913918387",
+    "design": "describes Martin 2014 output warping; not a decoder of its own"
+   },
+   {
+    "pid": "pmc-12043648-eegsynth",
+    "versions": [
+     "pmc-12043648-eeg-utterance-synth",
+     "pmc-12043648-ets",
+     "pmc-12043648-synthutt"
+    ],
+    "design": "target"
+   }
+  ],
+  "records": 10
+ },
+ "target_design_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": "imagined EEG warped by DTW onto the same trial's overt EEG after XI-model denoising; the audio recorded with the overt trial becomes the imagined trial's target",
+ "part_precedents_synthesizing-intelligible-utterances-from-eeg-of-imagined-speech": [
+  {
+   "pid": "doi-10.1371-journal.pone.0166872",
+   "part": "covert ECoG power warped onto overt ECoG power (analysis)"
+  },
+  {
+   "pid": "doi-10.1038-srep25803",
+   "part": "DTW realignment of ECoG trials in an imagined-word classifier"
+  },
+  {
+   "pid": "arxiv-2107-07064-dal",
+   "part": "overt-speech EEG features to decode imagined EEG"
+  },
+  {
+   "pid": "arxiv-2301.07173",
+   "part": "domain adaptation linking imagined EEG, spoken EEG and spoken audio"
+  }
  ]
 }
