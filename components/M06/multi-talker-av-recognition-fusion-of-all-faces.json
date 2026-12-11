@@ -27,6 +27,7 @@
   "missed": []
  },
  "used_by": [
+  "end-to-end-audio-visual-speech-recognition-for-overlapping-speech",
   "unified-audio-visual-modeling-for-recognizing-which-face-spoke-when-and-what-in-multi-talker-overlap"
  ],
  "design_counts": {
@@ -1638,5 +1639,230 @@
   "unread": 1,
   "confirmed_unique": 16,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_end-to-end-audio-visual-speech-recognition-for-overlapping-speech": "Audio-visual speech recognizers whose test input contains two or more simultaneous talkers and that transcribe at least one of them as a named talker, with visual input from the talkers (lips, face position or identity), merged by real title, plus every decoder the target cites; dated against the target's first public date 2021-08. Classified by whether one model is trained on the mixture with a label sequence for every talker (joint multi-talker recognition) or recognition runs once per talker, conditioned on that talker's face or location, with the other talkers treated as interference or separated away (per-talker recognition). Boundary: separation or enhancement scored only with an external recognizer, separation without transcription, recognition in non-speech noise, multi-person video with one talker at a time, audio-only multi-talker recognizers and datasets are excluded.",
+ "dated_population_end-to-end-audio-visual-speech-recognition-for-overlapping-speech": {
+  "cutoffs": "target first public 2021-08 (Interspeech 2021, 30 August to 3 September 2021; no preprint found); prior before 2021-02, [concurrent] 2021-02 to 2022-02, [later] after",
+  "included_prior": 8,
+  "included_concurrent": 1,
+  "included_later": 12,
+  "prior": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp",
+   "isca-chao16-spktarget",
+   "arxiv-1904.08248",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571",
+   "arxiv-2011.07755"
+  ],
+  "concurrent": [
+   "isca-wu21e-cocktail"
+  ],
+  "later": [
+   "arxiv-2204.01977",
+   "isca-rose22-activespeaker",
+   "arxiv-2303.06341",
+   "isca-li24v-multichannelav",
+   "arxiv-2505.13971",
+   "arxiv-2506.02178",
+   "isca-makishima25b-unifiedav",
+   "arxiv-2603.21664",
+   "arxiv-2603-01415-mcorec",
+   "isca-njuaalab-chime9",
+   "isca-sustech-chime9",
+   "isca-makishima26b_interspeech"
+  ],
+  "note": "every candidate of this topic table keeps its include or exclude decision; widened title and main-text terms (competing or simultaneous speaker, interfering or target speaker, separation challenge, two-talker, overlapped speech, multi-talker, cocktail) over all records up to 2021 added Nakadai 2003, Shao 2006, Barker 2007 and Pasa 2019; Yu et al. 2020 journal version (arXiv 2011.07755) has no record in the collection and is counted from its arXiv abstract; Afouras 2018 (The Conversation) and Gabbay 2018 are enhancement scored with an external recognizer and are excluded; Abdelaziz 2013 uses babble and white noise, excluded"
+ },
+ "target_reference_decisions_end-to-end-audio-visual-speech-recognition-for-overlapping-speech": [
+  {
+   "ref": "[3] Tripathi et al. 2020, end-to-end multi-talker overlapping speech recognition",
+   "decision": "exclude",
+   "reason": "audio-only multi-talker recognizer; base of the target's model"
+  },
+  {
+   "ref": "[4] Afouras et al. 2018; [5] Petridis et al. 2018; [6] Makino et al. 2019",
+   "decision": "exclude",
+   "reason": "single-talker audio-visual recognition"
+  },
+  {
+   "ref": "[7] Kanda et al. 2020; [8] Chang et al. 2020; [9] Lu et al. 2020",
+   "decision": "exclude",
+   "reason": "audio-only multi-talker recognizers"
+  },
+  {
+   "ref": "[10]-[13] separation work incl. Ephrat et al. 2018",
+   "decision": "exclude",
+   "reason": "separation without transcription"
+  },
+  {
+   "ref": "[14] Yu et al. 2020, audio-visual multi-channel recognition of overlapped speech",
+   "decision": "include",
+   "pid": "arxiv-2005.08571",
+   "reason": "target-speaker recognizer on overlapped speech"
+  },
+  {
+   "ref": "[15] Chao et al. 2016, speaker-targeted audio-visual models",
+   "decision": "include",
+   "pid": "isca-chao16-spktarget",
+   "reason": "target-speaker recognizer on two-speaker mixtures"
+  },
+  {
+   "ref": "[16] Chung et al. 2019, audio-visual synchronisation",
+   "decision": "exclude",
+   "reason": "no recognizer"
+  },
+  {
+   "ref": "[17] Braga et al. 2020, end-to-end multi-person audio/visual ASR",
+   "decision": "exclude",
+   "reason": "multi-person video with one talker at a time (non-overlapping speech); source of the face-attention mechanism"
+  },
+  {
+   "ref": "[20] Shillingford et al. 2018, large-scale visual speech recognition",
+   "decision": "exclude",
+   "reason": "single-talker lip reading"
+  }
+ ],
+ "design_counts_end-to-end-audio-visual-speech-recognition-for-overlapping-speech": {
+  "prior_population": 8,
+  "per_talker_recognition": 8,
+  "conditioned_on_lips": 7,
+  "conditioned_on_face_location_and_identity": 1,
+  "joint_multi_talker_model_with_one_label_sequence_per_talker": 0,
+  "note": "per-study labels from the matching passages: Shao 2006 and Barker 2007 recognize the GRID target against a masker; Chao 2016 feeds the target's mouth pixels; Pasa 2019 enhances then recognizes the target's phones; Yu 2020 (LRS2), Yu 2020 (multi-channel) and its journal version steer separation by the target's lips; Nakadai 2003 separates three talkers by direction and attributes recognition results by face localization and face recognition. None trains one model with a label sequence per talker. Wu 2021 [concurrent] does."
+ },
+ "usual_approach_end-to-end-audio-visual-speech-recognition-for-overlapping-speech": {
+  "design": "per-talker recognition: one recognition pass per talker, conditioned on that talker's lips or face location, other talkers treated as interference or separated away",
+  "n": 8,
+  "tier": "pattern match",
+  "population_unique": 8,
+  "pids": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp",
+   "isca-chao16-spktarget",
+   "arxiv-1904.08248",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571",
+   "arxiv-2011.07755"
+  ],
+  "note": "joint multi-talker model with one label sequence per talker: 0 of 8 prior; 1 [concurrent] (Wu 2021)"
+ },
+ "state_of_the_art_end-to-end-audio-visual-speech-recognition-for-overlapping-speech": {
+  "pid": "isca-rose22-activespeaker",
+  "year": 2022,
+  "timing": "later",
+  "confirmed_in_text": true,
+  "metric": "WER on a rebuilt two-talker simulated YouTube overlap test set (3601 utterances), transformer-transducer encoders with a visual context attention module; the 2021 audio-visual multi-talker design with LSTM encoders scores 17.4 there",
+  "value": 14.1,
+  "unit": "% WER"
+ },
+ "read_fulltext_end-to-end-audio-visual-speech-recognition-for-overlapping-speech": [
+  {
+   "pid": "isca-chao16-spktarget",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The visual features are raw pixel values of the mouth ROI images of the target speaker whose speech the system is expected to recognize"
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "The system uses the visual information to bias the separation network to directly estimate the TF mask of the target speaker"
+  },
+  {
+   "pid": "arxiv-2005.08571",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "tract the lip embeddings from the lip region of the target speaker"
+  },
+  {
+   "pid": "isca-rose22-activespeaker",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "MultiTalker Audio Overlap 17.8 MultiTalker A/V Overlap 14.5 MultiTalker VCAM A/V Overlap 14.1"
+  },
+  {
+   "pid": "avsp-nakadai03-humanoidavsr",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "This paper presents improvement of recognition of three simultaneous speeches for a humanoid robot with a pair of microphones"
+  },
+  {
+   "pid": "isca-shao06_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "estimating stream weights for a multistream audio-visual speech recogniser in the context of a simultaneous speaker task"
+  },
+  {
+   "pid": "isca-barker07_avsp",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the visual signal is used in the model-driven stage improving the ability of the decoder to distinguish"
+  },
+  {
+   "pid": "arxiv-1904.08248",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "recognizing the phonetic transcription of the utterance spoken by target speaker from single-channel audio of several people talking simultaneously"
+  }
+ ],
+ "read_concurrent_end-to-end-audio-visual-speech-recognition-for-overlapping-speech": [
+  {
+   "pid": "isca-wu21e-cocktail",
+   "loc": "Abstract",
+   "quote": "we have explored the in- corporating of visual modality into the end-to-end multi-talker speech recognition task"
+  }
+ ],
+ "known_item_recall_end-to-end-audio-visual-speech-recognition-for-overlapping-speech": {
+  "seeds": "the 8 earlier studies of the final population (7 with a record in the collection) and the target's two cited overlapped-speech recognizers",
+  "first_terms_found": 3,
+  "seeds_in_wiki": 7,
+  "widened_terms_found": 7,
+  "recall": 1.0,
+  "recall_first_terms": 0.43,
+  "missed": [],
+  "note": "the first term set found Chao 2016 and both Yu 2020 papers; the widened terms add Nakadai 2003, Shao 2006, Barker 2007 and Pasa 2019"
+ },
+ "fulltext_step_end-to-end-audio-visual-speech-recognition-for-overlapping-speech": {
+  "pattern": "title: overlapped/overlapping speech, multi-talker, multi-speaker, multi-person, multi-party, cocktail, active speaker, diarization, who spoke/said, which face, speaker-attributed, serialized output, target speaker, mixture, separation, together with an audio-visual, lip, face or video term; plus main text (reference lists removed) with 3 or more multi-talker terms, an audio-visual term and an error-rate term; plus the target reference list",
+  "result": "101 unique matching studies, every one decided; widened terms: 164 records up to 2021, decisions in widened_search; 8 included studies are prior to the target, 1 [concurrent]"
+ },
+ "tally_end-to-end-audio-visual-speech-recognition-for-overlapping-speech": {
+  "population_prior": 8,
+  "per_talker_prior": 8,
+  "joint_multi_talker_prior": 0,
+  "concurrent": 1,
+  "later": 12,
+  "read": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp",
+   "isca-chao16-spktarget",
+   "arxiv-1904.08248",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571",
+   "isca-rose22-activespeaker"
+  ],
+  "known_item_recall": 1.0
+ },
+ "widened_search_end-to-end-audio-visual-speech-recognition-for-overlapping-speech": {
+  "terms": "title, or main text with 3 or more matches and an audio-visual and a recognition-accuracy term: competing speaker, simultaneous speaker/talker/speech, separation challenge, two-talker, interfering speaker, target speaker, overlapped/overlapping speech, multi-talker, cocktail",
+  "records_up_to_2021": 164,
+  "decisions": {
+   "avsp-nakadai03-humanoidavsr": "include, per-talker recognition after direction-based separation, face localization and recognition",
+   "isca-shao06_interspeech": "include, target-speaker multistream recognizer, GRID simultaneous speakers",
+   "isca-barker07_avsp": "include, target-speaker fragment decoding with video, audio-visual Pascal Speech Separation Challenge",
+   "arxiv-1904.08248": "include, target-speaker enhancement plus phone recognition, mixed GRID and TCD-TIMIT",
+   "isca-afouras18-conversation": "exclude, enhancement scored with an external recognizer",
+   "isca-gabbay18-visualenhance": "exclude, enhancement",
+   "isca-ochiai19_interspeech": "exclude, target speech extraction",
+   "isca-abdelaziz13-twinhmm": "exclude, babble and white noise",
+   "isca-raj05_interspeech": "exclude, audio-only",
+   "isca-coy05_interspeech": "exclude, audio-only",
+   "isca-ganesh16_interspeech": "exclude, perception study",
+   "other": "perception, neural, separation-only, synthesis and single-talker records excluded"
+  }
  }
 }
