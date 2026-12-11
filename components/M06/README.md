@@ -3427,6 +3427,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading, VSR or AVSR decoders of the one filtered population (ledger names optical-camera input and lip reading, VSR or AVSR; non-decoders removed), classified by the visual front end their full text names: bottleneck features, deep autoencoder, learned deep features (CNN, DBN, autoencoder, DNN), a neural network on pixel input, hand-crafted features (DCT, PCA, AAM, HOG, LBP), and hand-crafted features injected into a hidden or bottleneck layer during training or trained to be complementary to them. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); versions count once; dated against 2016-03; bottleneck features computed from PCA, LBP or scattering inputs are not pixel input; priors found by citation tracking outside this population (Sui et al. ICASSP 2015, target ref. [8]; Takashima et al. 2015) are named and read separately.
 - Used in: [Deep Complementary Bottleneck Features for Visual Speech Recognition](../../reviews/deep-complementary-bottleneck-features-for-visual-speech-recognition/), [Integration of Deep Bottleneck Features for Audio-Visual Speech Recognition](../../reviews/integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition/)
 
+## diffusion-latent-targets-in-neural-speech-synthesis
+
+- Table: [`diffusion-latent-targets-in-neural-speech-synthesis.csv`](diffusion-latent-targets-in-neural-speech-synthesis.csv) (7345 slot-filled, 218 pattern match, usual design in 3, 6 read in full)
+- Inclusion rule: Speech-audio synthesis or reconstruction from neural recordings (scalp EEG, MEG, fMRI, ECoG, sEEG, intracortical), any task (produced, attempted, imagined or heard speech), keyword population of 218 unique studies whose main text was checked for diffusion-model terms. Design compared: whether a diffusion model generates the audio, and whether neural activity is mapped into an intermediate latent of a frozen diffusion model at a chosen reverse step. Boundary: diffusion named only in references, reviews or as future work does not count; versions merged by title; usual approach counted on the intracortical synthesis decoders first public before 2026-01 (target first public 2026-07, bioRxiv v1).
+- Used in: [Diffusion Latent Representations for Neural Decoding](../../reviews/diffusion-latent-representations-for-neural-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data | 2024 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| doi-10.1038-s41586-025-09127-3 |  |  |
+| Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus | 2021 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Brain2voice 2.0: High-performance voice synthesis brain-computer interface | 2026 |  |
+| Diffusion Latent Representations for Neural Decoding | 2026 |  |
+| Artificial speech synthesizer control by brain-computer interface | 2009 |  |
+| An instantaneous voice-synthesis neuroprosthesis | 2025 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2025 |  |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+
 ## diffusion-model-eeg-decoding
 
 - Table: [`diffusion-model-eeg-decoding.csv`](diffusion-model-eeg-decoding.csv) (7345 slot-filled, 13 pattern match, usual design in 3, 3 read in full)
