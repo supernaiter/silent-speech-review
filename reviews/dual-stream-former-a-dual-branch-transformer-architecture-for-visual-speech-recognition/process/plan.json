@@ -1,0 +1,46 @@
+{
+ "slug": "dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition",
+ "pid": "doi-10.3390-ai6090222",
+ "first_public": "2025-09",
+ "window": "prior before 2025-03-09; [concurrent] 2025-03-09 to 2026-03-09; [later] after",
+ "scope_note": "Isolated-word visual speech recognition on a self-recorded 185-word, 40-speaker English corpus; Video Swin front end with Conformer encoder and CTC/attention decoder.",
+ "changed": {
+  "M06": "Video Swin-B front end with 12-layer Conformer and transformer decoder, hybrid CTC/attention; front ends compared with the back end fixed"
+ },
+ "incidental": {
+  "M12": "headline on the validation split used for tuning; separate ten-speaker test; p-values and intervals inconsistent with a participant-wise test; phoneme-group values inconsistent"
+ },
+ "inherited": {
+  "M01": "self-recorded overt word repetition",
+  "M02": "character labels with CTC/attention (Ma et al. 2021 recipe)",
+  "M03": "supervised from scratch",
+  "M04": "pre-cut clips, offline",
+  "M05": "grayscale mouth crops",
+  "M07": "joint CTC/attention beam search, no language model",
+  "M08": "character string",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "prompted labels",
+  "M13": "offline, parameters and training time"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "word-lipreading-window-attention-visual-encoder",
+   "reuse": "components/M06/word-lipreading-window-attention-visual-encoder.json (append-only, slug-suffixed keys)",
+   "inclusion_rule": "Word-level LRW / LRW-1000 decoders plus cited word-level decoders, re-dated to 2025-09-09; target classified by front end only.",
+   "pattern": "topic table",
+   "design_field": "visual front end",
+   "metric": "top-1 accuracy (public benchmarks); target reports CER only"
+  },
+  {
+   "slot": "M12",
+   "topic": "self-recorded-word-lipreading-test-separation",
+   "reuse": "components/M12/self-recorded-word-lipreading-test-separation.json (append-only, slug-suffixed keys)",
+   "inclusion_rule": "Self-recorded closed-word camera lip-reading classifiers first public 2016-01 to 2024-10, labelled by data division.",
+   "pattern": "topic table",
+   "design_field": "data division",
+   "metric": "accuracy / CER"
+  }
+ ]
+}
