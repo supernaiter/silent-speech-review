@@ -1,0 +1,43 @@
+{
+ "target": "isca-heckmann02_icslp",
+ "first_public": "2002-09",
+ "window": "prior before 2002-03; [concurrent] 2002-03 to 2003-03; [later] after 2003-03",
+ "setting": "visual-only and audio-visual speech recognizers with mouth-video input (one population for all slots)",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "recorded voiced speech of one female speaker reading Numbers95 prompts",
+  "M02": "phoneme labels for MLP training on the labelled half of the corpus",
+  "M03": "one MLP per stream; fusion parameter c set per noise scenario for minimal WER, as in the group's 2001 hand-set runs",
+  "M04": "voiced speech, audio and video",
+  "M05": "microphone and 78 x 64 mouth region at 50 frames/s, helmet, face markers, constant lamp",
+  "M07": "30-number dictionary, continuous number strings",
+  "M08": "word sequence",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "AVNB-Laurie, 516 training and 192 test utterances",
+  "M13": "not reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "visual-dct-coefficient-selection",
+   "inclusion_rule": "Visual-only or audio-visual recognizers of the filtered lip-reading decoder population first public before 2002-03, labelled by visual feature family and, for DCT front ends, by the coefficient selection rule; boundary: related-work mentions do not count, shape plus appearance counts as appearance, versions merged.",
+   "pattern": "population of topic table M06/appearance-feature-mean-removal-and-roi-shift",
+   "design_field": "visual features; DCT selection rule",
+   "metric": "video-only WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "appearance-vs-shape-feature-comparison-protocol",
+   "inclusion_rule": "Same population; each classified decoder labelled by whether it compares appearance and shape features on the same speakers and recordings; boundary: comparisons only cited, appearance-versus-appearance and cross-corpus comparisons do not count.",
+   "pattern": "same population",
+   "design_field": "feature comparison protocol",
+   "metric": "video-only accuracy or WER on matched recordings"
+  }
+ ]
+}
