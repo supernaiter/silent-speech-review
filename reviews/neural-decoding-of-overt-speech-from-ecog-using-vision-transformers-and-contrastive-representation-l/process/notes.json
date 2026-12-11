@@ -1,0 +1,697 @@
+{
+ "target": {
+  "pid": "arxiv-2512.04618",
+  "title": "Neural Decoding of Overt Speech from ECoG Using Vision Transformers and Contrastive Representation Learning",
+  "authors": [
+   "Ben Ticha, Mohamed Baha",
+   "Ran, Xingchen",
+   "Saldanha, Guillaume",
+   "Le Godais, Gaël",
+   "Roussel, Philémon",
+   "Aubert, Marc",
+   "Fontanell, Amina",
+   "Costecalde, Thomas",
+   "Struber, Lucas",
+   "Karakas, Serpil",
+   "Zhang, Shaomin",
+   "Kahane, Philippe",
+   "Charvet, Guillaume",
+   "Chabardès, Stéphan",
+   "Yvert, Blaise"
+  ],
+  "venue": "arXiv preprint",
+  "first_public": "2025-12",
+  "version": "arXiv 2512.04618v1",
+  "read": {
+   "text": true,
+   "pdf": "Tables 1-2 from text; figures not needed for claims",
+   "code": null
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "First speech decoding from a fully implantable wireless epidural recorder (WIMAGINE), as the authors put it.",
+   "quote": "To our knowledge this presents a first attempt to decode speech from a fully implantable and wireless epidural recording system offering perspectives for long-term use.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "t2",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "Conclusion widens the claim to epidural recordings in general.",
+   "quote": "Furthermore, it is to our knowledge the first attempt to decode speech from epidural neural recordings.",
+   "loc": "Sec. IV (conclusion)"
+  },
+  {
+   "id": "t3",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "CLIN: tetraplegic participant of a motor BCI trial, WIMAGINE over hand motor and somatosensory cortex; implanted 2019; data from two sessions (2021, 2022).",
+   "quote": "CLIN was implanted in 2019 and the data gathered for this study was recorded across two different sessions. One in 2021 and the other in 2022.",
+   "loc": "Sec. II.A"
+  },
+  {
+   "id": "t4",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "CLIN recorded on the 32 most ventral electrodes at 585.6 Hz; P5 has a 9x8 subdural grid recorded at 30 kHz.",
+   "quote": "",
+   "loc": "Sec. II.B",
+   "value": "32",
+   "unit": "electrodes",
+   "quote_sha1": "b0ace54d57489cdb5a16ef86777dcd37ee561d2b"
+  },
+  {
+   "id": "t5",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "P5: epileptic patient with a 9x8 subdural ECoG grid.",
+   "quote": "",
+   "loc": "Sec. II.A",
+   "quote_sha1": "a20e48feb5281a67792345ca1038d25c84556b8e"
+  },
+  {
+   "id": "t6",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Dataset sizes: P5 634 sentences, CLIN 1332 sentences.",
+   "quote": "The P5 dataset contained 634 sentences comprising 28 repetitions per sequence of vowels and 5 repetitions per complete sentence. On the other side CLIN dataset contained 1332 sentences comprising 63 repetitions per sequence of vowels and 8 repetitions per complete sentence.",
+   "loc": "Sec. II.B",
+   "value": "634; 1332",
+   "unit": "sentences"
+  },
+  {
+   "id": "t7",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Best setup (ViT+CLIP+Aug+TL): PCC 0.564 (P5), 0.570 (CLIN); MCD 3.777 (P5), 3.814 (CLIN); vowel F1 0.43 (P5), 0.29 (CLIN).",
+   "quote": "ViT+CLIP+Aug+TL 0.564±0.109 0.570±0.100 3.777±0.736 3.814±0.689 0.43 0.29",
+   "loc": "Table 2",
+   "value": "0.564; 0.570; 3.777; 3.814; 0.43; 0.29",
+   "unit": "PCC; MCD; F1",
+   "condition": "10-fold CV, mean ± SD over test sentences; PCC over 29 acoustic parameters incl. silences"
+  },
+  {
+   "id": "t8",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "CNN baseline: PCC 0.426 (P5), 0.532 (CLIN); MCD 4.362, 3.973; F1 0.12, 0.15.",
+   "quote": "CNN 0.426±0.109 0.532±0.084 4.362±0.682 3.973±0.571 0.12 0.15",
+   "loc": "Table 2",
+   "value": "0.426; 0.532; 4.362; 3.973; 0.12; 0.15"
+  },
+  {
+   "id": "t9",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "ViT: PCC 0.479 (P5), 0.546 (CLIN); MCD 4.119, 3.869; F1 0.16, 0.20.",
+   "quote": "ViT 0.479±0.114 0.546±0.095 4.119±0.526 3.869±0.642 0.16 0.20",
+   "loc": "Table 2",
+   "value": "0.479; 0.546; 4.119; 3.869; 0.16; 0.20"
+  },
+  {
+   "id": "t10",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "number",
+   "slot": "M02",
+   "text": "ViT+CLIP: PCC 0.518 (P5), 0.557 (CLIN); MCD 3.929, 3.886; F1 0.14, 0.20.",
+   "quote": "ViT+CLIP 0.518±0.100 0.557±0.089 3.929±0.650 3.886±0.636 0.14 0.20",
+   "loc": "Table 2",
+   "value": "0.518; 0.557; 3.929; 3.886; 0.14; 0.20"
+  },
+  {
+   "id": "t11",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "number",
+   "slot": "M02",
+   "text": "CNN+CLIP: PCC 0.482 (P5), 0.551 (CLIN); MCD 4.194, 3.996; F1 0.13, 0.18.",
+   "quote": "",
+   "loc": "Table 2",
+   "value": "0.482; 0.551; 4.194; 3.996; 0.13; 0.18",
+   "quote_sha1": "392c756067d3bf5e88e66b3b7e22a90fb6aaed79"
+  },
+  {
+   "id": "t12",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "ViT+CLIP+Aug: PCC 0.529 (P5), 0.563 (CLIN); MCD 3.926, 3.836; F1 0.29, 0.26.",
+   "quote": "ViT+CLIP+Aug 0.529±0.105 0.563±0.100 3.926±0.686 3.836±0.686 0.29 0.26",
+   "loc": "Table 2",
+   "value": "0.529; 0.563; 3.926; 3.836; 0.29; 0.26"
+  },
+  {
+   "id": "t13",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M02",
+   "text": "Authors report that CLIP lowered F1 for ViT on P5 and raised MCD on CLIN.",
+   "quote": "the MCD decreased on P5 (to 3.929 ± 0.636) but showed a slight increase on CLIN. The F1 score improved with the CNN setup, slightly dropped for ViT on P5, and remained stable for CLIN.",
+   "loc": "Sec. III.B"
+  },
+  {
+   "id": "t14",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M02",
+   "text": "CLIP loss, previously used for classification of perceived speech from M/EEG, is incorporated into a continuous regression.",
+   "quote": "In our case where the task is generative, we incorporated the CLIP training into a continuous regression process.",
+   "loc": "Sec. IV"
+  },
+  {
+   "id": "t15",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M02",
+   "text": "CLIP loss trains the encoder only; projector discarded at inference; positives are the target acoustic vector and a noisy copy.",
+   "quote": "",
+   "loc": "Sec. II.H",
+   "quote_sha1": "1319fbaec68d302b24a32dec148605815ec33d0f"
+  },
+  {
+   "id": "t16",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Augmentation re-maps an ECoG trial onto the audio of another repetition by DTW, after the same group's earlier paper; training set multiplied by 4.",
+   "quote": "",
+   "loc": "Sec. II.I",
+   "quote_sha1": "9308e6bfea3d4eb45a70e2f3cafef3a1242f18b8"
+  },
+  {
+   "id": "t16b",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Augmentation method credited to Ben Ticha et al. [33]; limited to a factor of 4.",
+   "quote": "",
+   "loc": "Sec. II.I",
+   "value": "4",
+   "quote_sha1": "d56af51e0891d7e8f87cfe69ee852039ff75622f"
+  },
+  {
+   "id": "t17",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Transfer learning across the two participants: only the first projection layer is participant-specific.",
+   "quote": "However, in the ViT setup, only the first projection layer is patient-specific, and the remainder is shared.",
+   "loc": "Sec. III.D"
+  },
+  {
+   "id": "t18",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Transfer learning raised P5 PCC from 0.529 to 0.564, MCD 3.926 to 3.777, F1 0.29 to 0.43; CLIN gains modest.",
+   "quote": "Transfer learning improved all metrics, especially for P5: PCC rose to 0.564 ± 0.109 (from 0.529 ± 0.105), MCD decreased to 3.777 ± 0.736 (from 3.926 ± 0.686) (Figure 7), and the F1 score increased from 0.29 to 0.43. Improvements on CLIN were more modest but consistent.",
+   "loc": "Sec. III.D"
+  },
+  {
+   "id": "t19",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Authors claim the ViT outperforms the CNN across all metrics and both datasets.",
+   "quote": "",
+   "loc": "Sec. III.A",
+   "quote_sha1": "2ad0185b4f066545859664a808395d48dd73b9e0"
+  },
+  {
+   "id": "t20",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "The CNN is three 2D convolution layers over the electrode grid at each time step; both encoders feed a 3-layer bi-LSTM.",
+   "quote": "The CNN consists of three layers of 2D convolutions.",
+   "loc": "Sec. II.F"
+  },
+  {
+   "id": "t21",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Text gives P5 MCD for ViT vs CNN as 0.4119 ± 0.726 vs 0.4362 ± 0.682, unlike Table 2 (4.119 ± 0.526 vs 4.362 ± 0.682).",
+   "quote": "The ViT also demonstrated lower MCD (0.4119 ± 0.726 vs. 0.4362 ± 0.682) and higher F1 score (0.16 vs. 0.12).",
+   "loc": "Sec. III.A"
+  },
+  {
+   "id": "t22",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Text names the Wilcoxon rank sum test; the Figure 4 caption names the signed-rank test.",
+   "quote": "",
+   "loc": "Sec. III.A",
+   "quote_sha1": "d26680a5431655cd6e611f040f9b25a8ecb7f8d1"
+  },
+  {
+   "id": "t23",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Figure 4 caption names the Wilcoxon signed-rank test.",
+   "quote": "",
+   "loc": "Fig. 4 caption",
+   "quote_sha1": "0e060dd2b92ea830fe2592bbd54442b9dd42f741"
+  },
+  {
+   "id": "t24",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors concede that PCC and MCD include silences and are governed by speech/non-speech succession.",
+   "quote": "It is possible that this is due to the fact that the PCC and MCD scores were computed over the whole sentences or vowel sequences, including silences.",
+   "loc": "Sec. IV"
+  },
+  {
+   "id": "t25",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Vowel F1: each decoded vowel assigned to the corpus vowel with least MCD; chance tested with 10 shuffled-target trainings.",
+   "quote": "",
+   "loc": "Sec. III.E",
+   "quote_sha1": "74346c21301dc980bee9ec1c04becd6953a9de85"
+  },
+  {
+   "id": "t26",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Intro states that no earlier work showed intelligible speech from ECoG by direct regression of acoustic coefficients.",
+   "quote": "However, there has yet been no demonstration of intelligible speech reconstruction from ECoG signals through a direct decoding pipeline regressing acoustic coefficients of speech directly from brain signals.",
+   "loc": "Sec. I"
+  },
+  {
+   "id": "t27",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Acoustic contamination analysis on all blocks, none contaminated after Bonferroni correction.",
+   "quote": "",
+   "loc": "Table 1 caption",
+   "quote_sha1": "4a738edf1f8f0d2e081fb47d36524cd089af29ef"
+  },
+  {
+   "id": "t28",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "10-fold cross-validation, 72/18/10 split.",
+   "quote": "",
+   "loc": "Sec. II.K",
+   "value": "10",
+   "quote_sha1": "0cca970de3355486218e1395ac7fe3b89844b37e"
+  },
+  {
+   "id": "t29",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M05",
+   "text": "Authors note CLIN electrodes were few and not over the main speech motor areas.",
+   "quote": "",
+   "loc": "Sec. IV (conclusion)",
+   "quote_sha1": "a6ba1d709b267afee0070ca84ba2a1b2c579d05a"
+  },
+  {
+   "id": "t30",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Output: 25 Mel-cepstral, 2 aperiodicity and F0 features, voiced/unvoiced, WORLD vocoder; 29-dimensional target.",
+   "quote": "",
+   "loc": "Sec. II.D",
+   "quote_sha1": "1265ba14758bdc04e4d203012266244fec44d4ea"
+  },
+  {
+   "id": "t31",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Transformer encoders were previously used for ECoG speech by the same group and others.",
+   "quote": "Previously, a ViT was employed for speech decoding in an encoder-decoder configuration, analogous to our own approach, for a classification task [48] or a regression task [49], [50].",
+   "loc": "Sec. IV"
+  },
+  {
+   "id": "t32",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No listening test, STOI or other intelligibility measure of the reconstructed audio is reported.",
+   "quote": "",
+   "loc": "Sec. II.L, III"
+  },
+  {
+   "id": "t33",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "Chance level of the vowel F1 score is not given as a number; the shuffled-label values appear only in Fig. 8.",
+   "quote": "",
+   "loc": "Sec. III.E, Fig. 8"
+  },
+  {
+   "id": "t34",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No comparison with the group's own earlier linear decoders on P5, nor with any earlier decoder on these data.",
+   "quote": "",
+   "loc": "Sec. III, Table 2"
+  },
+  {
+   "id": "t35",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M04",
+   "text": "Overt reading of vowel sequences and short French sentences from the BY2014 corpus.",
+   "quote": "",
+   "loc": "Sec. II.B",
+   "quote_sha1": "f39d2c80311b8629eace009e8434a79c696ec6bf"
+  },
+  {
+   "id": "t36",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M03",
+   "text": "Training-set size is not matched when crediting transfer learning: the transferred model is also trained on the other participant's data.",
+   "quote": "",
+   "loc": "Sec. III.D"
+  },
+  {
+   "id": "t37",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Text gives P5 ViT+CLIP MCD SD 0.636; Table 2 gives 0.650.",
+   "quote": "",
+   "loc": "Sec. III.B",
+   "quote_sha1": "6dff4edca47e478606e4646f96feeb0f1baa2f2f"
+  },
+  {
+   "id": "t38",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors: whole-sentence PCC and MCD are governed by speech/non-speech succession.",
+   "quote": "In this case these scores are largely governed by the succession of speech and non-speech intervals, and less by the precise content of the speech-only intervals.",
+   "loc": "Sec. IV"
+  },
+  {
+   "id": "t39",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Split: 72/18/10 per fold; test sets do not overlap; repetitions of a sentence are not stated to be kept together.",
+   "quote": "Thus, 10% of the dataset was predicted at each fold without any overlapping between test sets.",
+   "loc": "Sec. II.K"
+  },
+  {
+   "id": "t40",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "The paper does not state whether repetitions of a test sentence or vowel sequence are excluded from the training and validation sets of that fold.",
+   "quote": "",
+   "loc": "Sec. II.K"
+  },
+  {
+   "id": "t41",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Authors read the ViT result as support for transformer-based architectures.",
+   "quote": "",
+   "loc": "Sec. IV",
+   "quote_sha1": "990c5924ff3c1367d5a4ef530dbb1ec6a46b14eb"
+  },
+  {
+   "id": "t42",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Decoding is sentence-by-sentence with a bidirectional LSTM (non-causal, offline).",
+   "quote": "decoder scheme addressing all sentences one by one globally (sentence-by-sentence decoding)",
+   "loc": "Sec. II.E"
+  },
+  {
+   "id": "t43",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors concede that a speech BCI would ideally use a causal decoder.",
+   "quote": "as a speech BCI would ideally use a causal decoder suitable for real-time applications",
+   "loc": "Sec. IV"
+  },
+  {
+   "id": "t44",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "P5 saliency maps weight the superior temporal gyrus and vSMC.",
+   "quote": "",
+   "loc": "Sec. III.F",
+   "quote_sha1": "1a5ed822bc0db8c72c20aef312bd948ccbb462e9"
+  },
+  {
+   "id": "t45",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Corpus contains four fixed vowel sequences, each repeated many times.",
+   "quote": "containing four sequences of vowels",
+   "loc": "Sec. II.B"
+  },
+  {
+   "id": "t46",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Each decoded vowel is labelled by the corpus vowel with least MCD.",
+   "quote": "The vowel in the original corpus delivering the least MCD score is considered as the vowel decoded.",
+   "loc": "Sec. II.L"
+  },
+  {
+   "id": "t47",
+   "paper": "arxiv-2512.04618",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "Abstract frames streaming direct regression as the current challenge.",
+   "quote": "A current challenge is to reconstruct speech in a streaming mode by directly regressing cortical signals into acoustic speech.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "c9",
+   "paper": "doi-10.3389-fnhum.2023.1124065",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Best linear Mel-cepstrum decoding on P5: PLS, -100 ms delay, median 0.47.",
+   "quote": "100 ms of delay ( median = 0.47 ± 0.09), which corresponded",
+   "loc": "Sec. 3.2",
+   "value": "0.47",
+   "unit": "median Pearson r",
+   "condition": "P5, PLS 12 components, 210 ms context, -100 ms delay"
+  },
+  {
+   "id": "c10",
+   "paper": "doi-10.1088-1741-2552-ace8be",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Berezutskaya 2023: classifiers 92-100% (chance 8%) on 12 words; listeners 58-66% (chance 50%).",
+   "quote": "machine learning classifiers reached an accuracy of 92%–100% (chance level 8%) in identifying individual words, whereas behavioral judgments indicated that perceptual quality of reconstructed words was considerably lower and provided an average accuracy of 58%–66% (chance level 50%).",
+   "loc": "Discussion",
+   "value": "92; 100; 8; 58; 66; 50; 12",
+   "unit": "%"
+  },
+  {
+   "id": "c11",
+   "paper": "doi-10.1088-1741-2552-ace8be",
+   "role": "prior",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors of Berezutskaya 2023 urge caution because of the 12-word set.",
+   "quote": "should be interpreted with some caution",
+   "loc": "Discussion"
+  },
+  {
+   "id": "c12",
+   "paper": "cited:10.1109/EMBC53108.2024.10781877",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "EMBC 2024 abstract (PubMed 40039596): ViT vs CNN and DTW augmentation on two overt-speech ECoG datasets; authors include Costecalde, Struber, Charvet (Clinatec WIMAGINE team). Text not openly available; placement of the datasets not stated in the abstract.",
+   "quote": "On two ECoG datasets obtained in participants performing an overt speech task, we found that ViT-encoding outperforms CNN-encoding to predict produced speech offline and that DTW-based data augmentation also improves decoding performance.",
+   "loc": "Abstract (PubMed)"
+  },
+  {
+   "id": "c1",
+   "paper": "doi-10.1038-s42256-024-00824-8",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Best ECoG acoustic regression: mean spectrogram PCC 0.806 (non-causal ResNet), 0.797 causal, 48 participants; Swin 0.792/0.798.",
+   "quote": "Our results show that ResNet outperformed the other models, providing the highest PCC across N = 48 participants (mean PCC = 0.806 and 0.797 for non-causal and causal, respectively), closely followed by Swin (mean PCC = 0.792 and 0.798 for non-causal and causal, respectively) (Fig. 2a).",
+   "loc": "Results, Fig. 2a",
+   "value": "0.806; 0.797; 0.792; 0.798; 48",
+   "unit": "PCC",
+   "condition": "spectrogram PCC, 48 ECoG participants, word production task"
+  },
+  {
+   "id": "c2",
+   "paper": "doi-10.3389-fnhum.2023.1124065",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Same group, same participant P5, BY2014 sentences: direct linear decoding of Mel cepstrum, median correlation 0.45 (linear) and 0.46 (ridge, PLS); F0 0.63.",
+   "quote": "",
+   "loc": "Sec. 3, Fig. 2C",
+   "value": "0.45; 0.46",
+   "unit": "median Pearson r",
+   "condition": "P5, per-sentence median, Mel cepstral coefficients only",
+   "quote_sha1": "300bd08fb7c1281839b040193308ab06ac9fdba9"
+  },
+  {
+   "id": "c3",
+   "paper": "doi-10.3389-fnhum.2023.1124065",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Linear decoders on P5 stayed below intelligibility.",
+   "quote": "",
+   "loc": "Abstract",
+   "quote_sha1": "54f03687fa9ae2aa327b8ad7ceb3972cf106567e"
+  },
+  {
+   "id": "c4",
+   "paper": "doi-10.1088-1741-2552-ace8be",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Direct reconstruction from sensorimotor ECoG produces intelligible speech; word decoding 92-100%, chance 8%.",
+   "quote": "vidual word decoding in reconstructed speech achieves 92%–100% accuracy (chance level is 8%); (3) direct reconstruction from sensorimotor brain activity produces intelligible speech.",
+   "loc": "Abstract",
+   "value": "92; 100; 8",
+   "unit": "%"
+  },
+  {
+   "id": "c5",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M02",
+   "text": "Défossez et al. align brain representations with speech representations through a CLIP contrastive loss (perceived speech, M/EEG).",
+   "quote": "that maximally align with these speech representations with a contrastive loss (CLIP: Radford et al. [80]).",
+   "loc": "Sec. 2 (Approach)"
+  },
+  {
+   "id": "c6",
+   "paper": "pmc-11226700-ecogevent",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "Ghent speech event detection: epilepsy patients acutely implanted with subdural or epidural grids.",
+   "quote": "All participants were epilepsy patients who were acutely implanted with subdural or epidural grids and/or depth electrodes as part of their clinical workup.",
+   "loc": "Methods, Participants"
+  },
+  {
+   "id": "c7",
+   "paper": "doi-10.1038-s41586-023-06443-4",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Metzger 2023 initialized an ECoG decoder from an earlier participant, replacing first and last layers for electrode and class counts.",
+   "quote": "To maximize data efficiency, we used transfer learning between our participants; we initialized the decoder using weights from our previous work, and we replaced the first and last layers to account for differences in the number of electrodes and number of classes being predicted, respectively.",
+   "loc": "Methods (code-word decoder)"
+  },
+  {
+   "id": "c8",
+   "paper": "doi-10.1101-2024.08.21.608927",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Komeiji et al. 2024: Transformer decoder from ECoG to log-mel spectrograms with pretrained vocoder, 13 participants.",
+   "quote": "we used a pre-trained neural vocoder, Parallel WaveGAN, to convert the log-mel spectrograms output by the Transformer decoder, which was trained on ECoG signals, into high-quality audio signals.",
+   "loc": "Abstract",
+   "value": "13"
+  }
+ ],
+ "cited_wiki_ids": {
+  "M06": [
+   "doi-10.1088-1741-2552-ace8be",
+   "doi-10.1038-s42256-024-00824-8",
+   "doi-10.1101-2024.03.11.584533",
+   "doi-10.1038-s41598-024-62230-9"
+  ],
+  "M02": [
+   "arxiv-2208.12266-natmi"
+  ],
+  "M05": [
+   "pmc-12369848-voice-synth-np"
+  ]
+ },
+ "questions": [],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}
