@@ -40,6 +40,43 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Reconstitution de la parole par imagerie ultrasonore et video de l appareil vocal (doctoral thesis, Hueber) |  |  |
 | Decoding spoken words using local field potentials recorded from the cortical surface |  |  |
 
+## brain-to-text-decoder-memory-footprint
+
+- Table: [`brain-to-text-decoder-memory-footprint.csv`](brain-to-text-decoder-memory-footprint.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Text decoders (sentence output) from intracortical attempted-speech recordings of the Brain-to-Text participants (T12, Willett 2023, the '24 data; T15, Card 2024, the '25 data), any decoder design, online or offline. Excluded: voice synthesis and cursor control from the same recordings, handwriting decoders, reviews. Versions of one study count once. Timing by first-public month against the target (arXiv v1, 2026-03): prior before 2025-09, [concurrent] 2025-09 to 2026-09, [later] after 2026-09. Decoders the target cites that the keyword search missed (Card 2024, Feng 2024) are added as cited known items. Design compared: whether the paper reports the host (CPU) memory its text decoder needs, and how much; GPU memory of the neural encoder alone does not count.
+- Used in: [LightBeam: An accurate and memory-efficient CTC decoder for speech neuroprostheses](../../reviews/lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis |  |  |
+| iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding | 2026 |  |
+| iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text |  |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring | 2026 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| Diffusion Latent Representations for Neural Decoding | 2026 |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Long-term independent use of an intracortical brain–computer interface for speech and cursor control | 2026 |  |
+| pmc-11328962-rapidcal |  |  |
+| arxiv-2406.11568 |  |  |
+| arxiv-2501.06326 |  |  |
+| arxiv-2501.09459 |  |  |
+
 ## imagined-speech-eeg-online-operation
 
 - Table: [`imagined-speech-eeg-online-operation.csv`](imagined-speech-eeg-online-operation.csv) (6075 slot-filled, 445 pattern match, usual design in 110, 1 read in full)

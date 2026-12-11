@@ -672,6 +672,41 @@
    "role": "prior",
    "loc": "Sec. 5.1",
    "quote": "further reduces WER to 5.10%, outperforming the prior 5.68%"
+  },
+  {
+   "pid": "arxiv-2507.02800",
+   "role": "prior",
+   "loc": "Table 1; Sec. 4.2",
+   "quote": "Time-Masked Causal Transformer12.17±0.22 8.18±0.22 5.68w/ Llama 3.1 8B",
+   "used_by": "lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses"
+  },
+  {
+   "pid": "arxiv-2412.17227",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 5",
+   "quote": "a 5-gram hypothesis generating stage, followed by a large language model",
+   "used_by": "lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "role": "prior",
+   "loc": "Sec. 3, Eq. 4",
+   "quote": "In our experiments,Prescorer comes from Llama 3.2-1B",
+   "used_by": "lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses"
+  },
+  {
+   "pid": "arxiv-2511.21740",
+   "role": "sota",
+   "loc": "Sec. 5.1; App. H",
+   "quote": "On the ’25 public leaderboard,BIT Cascaded + Ensembleleads with 1.76% WER",
+   "used_by": "lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses"
+  },
+  {
+   "pid": "arxiv-2603.14002",
+   "role": "target",
+   "loc": "Sec. 3.4.2; Table 3",
+   "quote": "No LLM first-pass rescore 17.17 †±0.058.31 †±0.07",
+   "used_by": "lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses"
   }
  ],
  "known_item_recall": {
@@ -996,6 +1031,371 @@
   "recall": 0.65
  },
  "used_by": [
+  "lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses",
   "mas-bit-a-multi-agent-system-for-end-to-end-brain-to-text-decoding"
- ]
+ ],
+ "inclusion_rule_lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses": "Text decoders (sentence output) from intracortical attempted-speech recordings of the Brain-to-Text participants (T12, Willett 2023, the '24 data; T15, Card 2024, the '25 data), any decoder design, online or offline. Excluded: voice synthesis and cursor control from the same recordings, handwriting decoders, reviews. Versions of one study count once. Timing by first-public month against the target (arXiv v1, 2026-03): prior before 2025-09, [concurrent] 2025-09 to 2026-09, [later] after 2026-09. Decoders the target cites that the keyword search missed (Card 2024, Feng 2024) are added as cited known items. Boundary: the population is restricted to intracortical phoneme-CTC, open-vocabulary decoders on these recordings because the design question (an LLM inside a phoneme-level CTC search with a word lexicon) only arises there; the closest prior outside it, a non-invasive word-level decoder that adds Llama 3.2-1B scores inside its beam search (arXiv 2505.13446, 2025-05), and delayed fusion in subword ASR (arXiv 2501.09258) are named as deciding priors. Design compared: where the language model enters at use time: n-gram or WFST first pass alone, an LLM after the first pass (n-best rescoring or merging of hypotheses), an LLM inside the first-pass beam search, or an end-to-end LLM decoder.",
+ "prior_time_tally_lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses": {
+  "cutoff": "target first public 2026-03 (arXiv v1, 14 Mar 2026); prior = first public before 2025-09; [concurrent] 2025-09 to 2026-09; [later] after 2026-09",
+  "population": "9 prior decoders (versions merged by real title), each labelled from its text",
+  "studies": [
+   {
+    "key": "willett2023",
+    "pids": [
+     "doi-10.1038-s41586-023-06377-x"
+    ],
+    "first_public": "2023-01",
+    "label": "n-gram first pass (Kaldi trigram online); offline improved second-pass language model, the 5-gram + OPT baseline per Lessons Sec. 5"
+   },
+   {
+    "key": "benster2024",
+    "pids": [
+     "arxiv-2403.05583"
+    ],
+    "first_public": "2024-03",
+    "label": "n-gram first pass, LLM merges ensemble outputs after it"
+   },
+   {
+    "key": "feng2024",
+    "pids": [
+     "arxiv-2406.11568",
+     "isca-feng24-invasive",
+     "isca-feng24-ibrainllm"
+    ],
+    "first_public": "2024-06",
+    "label": "end-to-end LLM decoder, no n-gram"
+   },
+   {
+    "key": "card2024",
+    "pids": [
+     "pmc-11328962-rapidcal",
+     "doi-10.1056-nejmoa2314132"
+    ],
+    "first_public": "2024-08",
+    "label": "n-gram first pass, two further language models over the word sequence after it (not named in the main text)"
+   },
+   {
+    "key": "li2024",
+    "pids": [
+     "arxiv-2411.10657"
+    ],
+    "first_public": "2024-11",
+    "label": "n-gram first pass, LLM rescoring and merging after it"
+   },
+   {
+    "key": "willett2024lessons",
+    "pids": [
+     "arxiv-2412.17227"
+    ],
+    "first_public": "2024-12",
+    "label": "5-gram first pass, OPT rescoring and LLM merging after it"
+   },
+   {
+    "key": "lamprou2025",
+    "pids": [
+     "arxiv-2501.06326"
+    ],
+    "first_public": "2025-01",
+    "label": "benchmark n-gram pipeline, LLM substituted at its end"
+   },
+   {
+    "key": "fiedler2025",
+    "pids": [
+     "arxiv-2501.09459"
+    ],
+    "first_public": "2025-01",
+    "label": "n-gram first pass only (3-gram)"
+   },
+   {
+    "key": "feghhi2025tmt",
+    "pids": [
+     "arxiv-2507.02800"
+    ],
+    "first_public": "2025-07",
+    "label": "n-gram first pass, OPT rescoring and Llama merging after it"
+   }
+  ],
+  "concurrent": [
+   "arxiv-2511.21740",
+   "doi-10.64898-2026.02.27.708564",
+   "doi-10.1088-1741-2552.ae8576",
+   "arxiv-2603.13321",
+   "arxiv-2603.18299",
+   "arxiv-2603.20246",
+   "arxiv-2604.16441",
+   "arxiv-2604.16441-iphoneme",
+   "arxiv-2605.00025",
+   "arxiv-2605.00025-modal",
+   "arxiv-2605.24313",
+   "isca-odyssey2026-24",
+   "doi-10.64898-2026.06.02.729705",
+   "pmc-13251988-deepems",
+   "arxiv-2607.26751",
+   "arxiv-2607-26751-phonchar",
+   "arxiv-2607.26751-convmamba",
+   "doi-10.64898-2026.07.08.737343",
+   "doi-10.64898-2026.07.23.739430",
+   "pmc-13483768-gennp",
+   "arxiv-2609.33538"
+  ],
+  "date_unresolved": [
+   "pmc-13375540-ltbci",
+   "pmc-12871243-xbrain"
+  ],
+  "excluded_from_prior": {
+   "arxiv-2311.03611": "handwriting decoder"
+  },
+  "design_counts": [
+   {
+    "design": "n-gram or WFST first pass, further language-model rescoring or LLM merging only after it",
+    "n": 7
+   },
+   {
+    "design": "n-gram or WFST first pass only",
+    "n": 1
+   },
+   {
+    "design": "end-to-end LLM decoder",
+    "n": 1
+   },
+   {
+    "design": "LLM inside the first-pass beam search",
+    "n": 0
+   }
+  ]
+ },
+ "usual_approach_at_target_time_lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses": {
+  "design": "n-gram or WFST first pass, further language-model rescoring or LLM merging only after it",
+  "n": 7,
+  "matched": 7,
+  "population": 9,
+  "tier": "confirmed",
+  "note": "n-gram first pass in 8 of 9; 0 of 9 place an LLM inside the first-pass search; outside the population, arXiv 2505.13446 (non-invasive, word-level) does"
+ },
+ "state_of_the_art_lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses": {
+  "pid": "arxiv-2511.21740",
+  "year": 2026,
+  "timing": "concurrent",
+  "metric": "WER, B2T '25 public holdout, 29 encoders merged by fine-tuned GPT-4, one merged submission (in arXiv v3, 2026-02-28, before the target); on B2T '24 the best published value is the target's own 5.01% (10-seed mean)",
+  "value": 1.76,
+  "unit": "%"
+ },
+ "known_item_recall_lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses": {
+  "seeds": [
+   "doi-10.1038-s41586-023-06377-x",
+   "pmc-11328962-rapidcal",
+   "arxiv-2507.02800",
+   "arxiv-2511.21740",
+   "arxiv-2406.11568",
+   "arxiv-2403.05583",
+   "arxiv-2412.17227"
+  ],
+  "seeds_in_wiki": 7,
+  "found": 5,
+  "recall": 0.71,
+  "missed": [
+   "pmc-11328962-rapidcal",
+   "arxiv-2406.11568"
+  ],
+  "basis": "decoders on the benchmark recordings cited by the target (refs 2, 4, 6, 11, 12, 14, 22); the two missed are added as known items"
+ },
+ "candidate_decisions_lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses": {
+  "arxiv-2403.05583": {
+   "decision": "include",
+   "reason": "prior, first public 2024-03"
+  },
+  "arxiv-2411.10657": {
+   "decision": "include",
+   "reason": "prior, first public 2024-11"
+  },
+  "arxiv-2412.17227": {
+   "decision": "include",
+   "reason": "prior, first public 2024-12"
+  },
+  "arxiv-2507.02800": {
+   "decision": "include",
+   "reason": "prior, first public 2025-07"
+  },
+  "arxiv-2511.21740": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2025-11"
+  },
+  "arxiv-2603.13321": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-03"
+  },
+  "arxiv-2603.14002": {
+   "decision": "include",
+   "reason": "target (all versions)"
+  },
+  "arxiv-2603.14002-lightbeam": {
+   "decision": "include",
+   "reason": "target (all versions)"
+  },
+  "arxiv-2603.18299": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-03"
+  },
+  "arxiv-2604.16441": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-04"
+  },
+  "arxiv-2604.16441-iphoneme": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-04"
+  },
+  "arxiv-2605.00025": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-05"
+  },
+  "arxiv-2605.00025-modal": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-05"
+  },
+  "arxiv-2605.24313": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-05"
+  },
+  "arxiv-2607-26751-phonchar": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-07"
+  },
+  "arxiv-2607.26751": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-07"
+  },
+  "arxiv-2607.26751-convmamba": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-07"
+  },
+  "arxiv-2609.33538": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-09"
+  },
+  "doi-10.1038-s41586-023-06377-x": {
+   "decision": "include",
+   "reason": "prior, first public 2023-01"
+  },
+  "doi-10.1088-1741-2552.add0e5": {
+   "decision": "exclude",
+   "reason": "cursor control from speech cortex, no text decoder"
+  },
+  "doi-10.1101-2024.08.14.607690": {
+   "decision": "exclude",
+   "reason": "voice synthesis, no text decoder"
+  },
+  "doi-10.1101-2024.11.12.623096": {
+   "decision": "exclude",
+   "reason": "cursor control from speech cortex, no text decoder"
+  },
+  "doi-10.64898-2026.06.02.729705": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-06"
+  },
+  "doi-10.64898-2026.07.08.737343": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-07"
+  },
+  "isca-feghhi26_interspeech": {
+   "decision": "include",
+   "reason": "target (all versions)"
+  },
+  "isca-odyssey2026-24": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-05"
+  },
+  "pmc-12369848-voice-synth-np": {
+   "decision": "exclude",
+   "reason": "voice synthesis, no text decoder"
+  },
+  "pmc-13375540-ltbci": {
+   "decision": "include",
+   "reason": "date unresolved"
+  },
+  "pmc-11328962-rapidcal": {
+   "decision": "include",
+   "reason": "prior, first public 2024-08"
+  },
+  "arxiv-2311.03611": {
+   "decision": "exclude",
+   "reason": "handwriting decoder (participant T5), not the speech recordings"
+  },
+  "pmc-pmc11086983": {
+   "decision": "exclude",
+   "reason": "handwriting decoder (participant T5), not the speech recordings"
+  },
+  "arxiv-2406.11568": {
+   "decision": "include",
+   "reason": "prior, first public 2024-06"
+  },
+  "isca-feng24-ibrainllm": {
+   "decision": "include",
+   "reason": "prior, first public 2024-06"
+  },
+  "isca-feng24-invasive": {
+   "decision": "include",
+   "reason": "prior, first public 2024-06"
+  },
+  "arxiv-2501.06326": {
+   "decision": "include",
+   "reason": "prior, first public 2025-01"
+  },
+  "doi-10.64898-2026.02.27.708564": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-02"
+  },
+  "doi-10.1088-1741-2552.ae8576": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-02"
+  },
+  "arxiv-2603.20246": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-03"
+  },
+  "doi-10.64898-2026.07.23.739430": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-07"
+  },
+  "pmc-13483768-gennp": {
+   "decision": "include",
+   "reason": "[concurrent], first public 2026-07"
+  },
+  "pmc-12871243-xbrain": {
+   "decision": "include",
+   "reason": "date unresolved"
+  },
+  "arxiv-2501.09459": {
+   "decision": "include",
+   "reason": "prior, first public 2025-01"
+  }
+ },
+ "tally_lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses": {
+  "population_unique": 9,
+  "usual_approach": {
+   "design": "n-gram or WFST first pass, further language-model rescoring or LLM merging only after it",
+   "n": 7,
+   "matched": 7,
+   "population": 9,
+   "tier": "confirmed",
+   "note": "n-gram first pass in 8 of 9; 0 of 9 place an LLM inside the first-pass search; outside the population, arXiv 2505.13446 (non-invasive, word-level) does"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2511.21740",
+   "year": 2026,
+   "timing": "concurrent",
+   "metric": "WER, B2T '25 public holdout, 29 encoders merged by fine-tuned GPT-4, one merged submission (in arXiv v3, 2026-02-28, before the target); on B2T '24 the best published value is the target's own 5.01% (10-seed mean)",
+   "value": 1.76,
+   "unit": "%"
+  },
+  "read_prior": [
+   "arxiv-2412.17227",
+   "arxiv-2505.13446",
+   "arxiv-2507.02800"
+  ],
+  "known_item_recall": 0.71,
+  "counts": {
+   "string_match_unique": 19,
+   "slot_filled_unique": 119
+  }
+ }
 }

@@ -542,7 +542,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`brain-to-text-benchmark-use-time-language-model.csv`](brain-to-text-benchmark-use-time-language-model.csv) (119 slot-filled, 19 pattern match, usual design in 15, 3 read in full)
 - Inclusion rule: Text decoders (sentence output) from intracortical attempted-speech recordings of the Brain-to-Text benchmark participants: the '24 T12 data (Willett 2023) and the '25 T15 data (Card 2024), any decoder design, online or offline. Excluded: voice synthesis and cursor control from the same recordings, reviews, and studies matched only by full text that do not use the benchmark recordings. Versions of one study count once. Timing by first-public month against the target (2026-11): prior before 2026-05, [concurrent] 2026-05 to 2027-05. Design compared: language information applied at use time outside the neural decoder: an n-gram or WFST graph with a lexicon, external LLM rescoring or LLM merging of several hypotheses, or none (the decoder's own language model only). Boundary: a study counts under every design its full text names (upper bound).
-- Used in: [MAS-BIT: A multi-agent system for end-to-end brain-to-text decoding](../../reviews/mas-bit-a-multi-agent-system-for-end-to-end-brain-to-text-decoding/)
+- Used in: [LightBeam: An accurate and memory-efficient CTC decoder for speech neuroprostheses](../../reviews/lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses/), [MAS-BIT: A multi-agent system for end-to-end brain-to-text decoding](../../reviews/mas-bit-a-multi-agent-system-for-end-to-end-brain-to-text-decoding/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
