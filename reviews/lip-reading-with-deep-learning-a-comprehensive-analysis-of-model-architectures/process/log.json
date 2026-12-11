@@ -1,6 +1,6 @@
 {
  "slug": "lip-reading-with-deep-learning-a-comprehensive-analysis-of-model-architectures",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,28 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-11T10:06:24+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-11T10:11:02+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "10 accepted, 1 accepted in part, 0 rejected.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-11T10:13:38+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 41 found, 0 missing, 6 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-self-recorded-word-lipreading-attention": "ok",
+  "topic counts M12-self-recorded-word-lipreading-test-separation": "ok"
+ },
  "inputs": {
   "notes_sha256": "bc9697f2f881f254ce720f8d8e97fd3dd89f36918d3ce5103741b41219d2fe36",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +59,6 @@
  },
  "body_chars": {
   "draft": 13714,
-  "final": null
+  "final": 14921
  }
 }
