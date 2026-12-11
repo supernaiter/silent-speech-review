@@ -1,0 +1,1752 @@
+{
+ "topic": "emg-to-speech-cross-speaker-pooled-training",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)(electromyogra|\\bs?EMG\\b).*(speech synthesis|to[- ]speech|voicing|vocoder).*(cross[- ]?(subject|speaker)|multi[- ](subject|speaker)|speaker[- ]independent|pooled)|(cross[- ]?(subject|speaker)|multi[- ](subject|speaker)).*(electromyogra|\\bs?EMG\\b).*(speech synthesis|to[- ]speech|voicing)",
+ "scope": "ledger",
+ "fulltext_pattern": "(EMG-to-Speech|sEMG-to-Speech|ETS model|EMG-based speech synthesis|voicing silent speech)[^.]{0,200}(cross[- ]speaker|cross[- ]subject|multi[- ]speaker model|single[- ]speaker model)|(cross[- ]speaker|cross[- ]subject)[^.]{0,200}(EMG-to-Speech|sEMG-to-Speech|ETS)",
+ "inclusion_rule": "Surface-EMG speech synthesis systems (EMG to audible speech, or to speech features or units for a synthesizer) classified by training pool: per-speaker or single-speaker models versus one model trained on pooled real EMG of several speakers, with or without later adaptation. Boundary: recognition-only, classification, speech-to-EMG, other signals and reviews excluded; synthetic EMG of extra speakers added to one real speaker counts as single-speaker; versions of one study count once; cited studies outside the collection are added by DOI.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 18,
+  "string_match_unique": 13,
+  "fulltext_only_folders": 61
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=paired_audio",
+    "n": 6,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.26092-elib.5498",
+     "arxiv-2506.11862",
+     "arxiv-2602.01879",
+     "arxiv-2602.06460",
+     "isca-scheck23_interspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=phoneme_label",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.01879",
+     "arxiv-2602.06460"
+    ]
+   },
+   {
+    "design": "adaptation=other",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2506.11862"
+    ]
+   },
+   {
+    "design": "TrainingRun.initialization=fine-tuning initializes from the full eight-channel pretrained model.",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.06460"
+    ]
+   },
+   {
+    "design": "supervision_kind=self_supervised",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.26092-elib.5498"
+    ]
+   },
+   {
+    "design": "adaptation=joint",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.26092-elib.5498"
+    ]
+   },
+   {
+    "design": "adaptation=machine_finetuning",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.26092-elib.5498"
+    ]
+   },
+   {
+    "design": "supervision_kind=gesture_label",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-wu24k_interspeech"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": null,
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [
+  "pmc-8150766-ieegmultibranch",
+  "rs-10911750-xsadapt",
+  "pmc-12488916-tlseeg",
+  "arxiv-2609-31997-meglm",
+  "arxiv-2509.24302",
+  "arxiv-2603-12279-icbci",
+  "doi-10.1088-1741-2552.ae8576",
+  "pmc-12635066-eeg-handwrite",
+  "doi-10.3389-fnhum.2025.1484470",
+  "doi-10.12688-openresafrica.16257.3",
+  "pmc-7266639-hyperalign",
+  "doi-10.64898-2025.11.30.691403",
+  "doi-10.1101-2022.09.29.509744",
+  "arxiv-2609.21288",
+  "arxiv-2510.19832",
+  "arxiv-2609.31997",
+  "pmc-13075076-tongue-mi-wheelchair",
+  "isca-belfrouh26-xcalib",
+  "doi-10.1038-s41467-025-63825-0",
+  "rs-10911750-handwrieeg",
+  "pmc-6153351-stgspont",
+  "rs-10911750-eeg-handwriting-trie",
+  "pmc-12488916-distdecode",
+  "doi-10.1371-journal.pcbi.1004288",
+  "pmc-12635066-lowlat",
+  "pmc-10119295-speechconv",
+  "doi-10.12688-openresafrica-16257.3",
+  "arxiv-2609.31997-lmfmeg",
+  "pmc-12488916-distdec",
+  "pmc-11802819-stochovf"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2407.21345",
+   "key": "t:towardsemgtospeechwithanecklaceformfactor",
+   "title": "Towards EMG-to-Speech with a Necklace Form Factor",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2407.21345 | arxiv_id=2407.21345v1 | title=Towards EMG-to-Speech with a Necklace Form Factor | venue=arXiv preprint (UC Berkeley) | task_family=isolated_word_recognition | extra.Task.target=11-word voiced EMG classification (heed/had/hood/tail/kale/doe/goat/aba/ada/aga/aka) + EMG→WavLM linear mapping feasibility; multi-speaker + cross-speaker settings | production_labels=ordinary_voiced_speech | sensor_hardware=dry-electrode neckband: 10 equally-spaced 3D-printed electroless gold-plated electrodes (2cm² surface, 3cm pitch), ESI 55.1kΩ/-95° @50Hz, DC offset -13.3±14.1mV, on elastic velcro band; differential vs wet mastoid reference | intrusiveness=skin_contact | sensor_hardware=3 wet Ag/AgCl electrodes around lips (2 left upper/lower, 1 right) as benchmark comparison; shared reference on right mastoid; WANDmini module 2.5×2.5cm, 3.8g, behind neck | sensor_hardware=voiced acoustics sampled 44100Hz, synchronous with EMG → aligned modalities | Cohort.demographics=2 native male English speakers (Speaker 1 & 2); CPHS 2018-09-11395 | Dataset.collection_protocol=11 words × 10 reps × 2 speakers; 1.5s window kept per utterance → 5min30s total; 13ch EMG (10 dry neck + 3 wet face) @1kHz + audio @44.1kHz aligned | Dataset.content_inventory=minimal-pair word set isolating vowel ([hid]/[hæd]/[hUd]), plosive place ([aba]/[ada]/[aga], [doU]/[goUt], [theIl]/[kheIl]), and voicing/aspiration ([aga]/[akha]) | split_protocol=random_utterance | DataPartition.split_axes=10 random 80/20 train-test splits pooled across 2 speakers (multi-speaker); separate cross-speaker run: train all of speaker 1 → test speaker 2 | extra.Protocol.evaluation_target=RF max-depth-32 word accuracy (mean + 95% CI over 10 splits) per channel subset {10 neck, 13 all, 3 face}; electrode-count ablation 1-10; confusion matrices; EMG↔WavLM linear-regression Pearson r | system_name=neck-only: 10 dry neckband channels | system_name=all: 10 neck + 3 wet face channels | system_name=face-only: 3 wet lip channels | Representation.windowing=two reps: (a) openSMILE-style 20-stat time-domain vector per channel concat; (b) STFT spectrogram (100-sample segments, 50 overlap, 128 FFT points) → 10ch×129freq flattened 1290-d for correlation | technical_essence=per-channel statistics: max/min/range/positions/mean/quad/std/var/kurtosis/skew/percentiles/peaks/slope/rise/fall/zcr/mcr → concatenated utterance vector | technical_essence=random forest (max depth 32) on statistical feature vectors; 10 random 80/20 splits; cross-speaker variant | technical_essence=linear regression WavLM→flattened EMG spectrogram (1290 dims); r≥0.5 dims counted vs 0.0% r",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "arxiv-2412.13387",
+   "key": "t:deepspeechsynthesisfrommultimodalarticulatoryrepresentations",
+   "title": "Deep Speech Synthesis from Multimodal Articulatory Representations",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "speech_reconstruction | extra.Task.target=synthesize acoustic waveforms end-to-end from articulatory signals (EMA/rtMRI/sEMG) via a multimodal pretrained encoder-decoder, improving low-resource single-speaker articulatory synthesis incl. silent-articulation EMG | production_labels=silent_articulation, ordinary_voiced_speech | Cohort.demographics=HPRC 8 speakers (EMA); 110 English speakers (LibriTTS speech pre-train); single-speaker MRI dataset; single-speaker EMG (silent articulation) dataset | modalities=surface_emg, magnetic_tracking, other | sensor_hardware=EMA 12ch@100Hz (HPRC); rtMRI 310 pixels/frame@83.3fps with 170 x-y annotated points; sEMG 8ch@1000Hz; audio 44.1kHz->16kHz | Session.session_timing=EMG: participants silently articulated sentences without vocalization; MRI dataset 11min/236 utterances; HPRC 7.9h | Dataset.collection_protocol=EMA 85/5/10 split -> 10935/643/1287 utt; MRI 200-11-25 split (gibberish test omitted); 2000-frame subsets for low-resource | Representation.transformation_definition=each modality -> unimodal 1D-conv encoder -> modality-invariant pooling f -> shared multimodal encoder g (deep feature loss aligns feature spaces across modalities) | system_name=Multimodal encoder-decoder + HiFi-CAR articulatory vocoder | ProcessingStep.architecture=unimodal 1D-conv encoders -> pooling layer -> residual conv blocks -> six-layer Transformer -> HiFi-CAR autoregressive TCN decoder (pretrained LibriTTS HiFi-GAN vocoder weights), L1 + deep-feature loss | extra.Protocol.evaluation_target=ASR CER/WER (Whisper Large), MCD, SpeechBERTScore, 5-scale MOS (100 ratings/model); tri/bi/unimodal ablations vs prior vocoder baseline | Study.negative_findings=MRI audio noisier than EMA/EMG recordings; EMG much noisier than EMA; single-speaker only, multi-speaker left to future work | claim=multimodal pretraining improves MRI-to-speech WER 33.4% vs 69.5% prior baseline (-36% relat",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "arxiv-2506.02098",
+   "key": "t:libribrainover50hoursofwithinsubjectmegtoimprovespeechdecodingmethodsatscale",
+   "title": "LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "arxiv-2506.11862",
+   "key": "t:confidencebasedselftrainingforemgtospeechleveragingsyntheticemgforrobustmodeling",
+   "title": "Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2506.11862v2 | title=Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling | authors=Xiaodan Chen, Xiaoxue Gao, Mathias Quoy, Alexandre Pitti, Nancy F. Chen | venue=arXiv preprint (cs.SD) | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=overcome paired EMG-speech data scarcity by generating time-aligned synthetic EMG via a pre-trained speech-to-EMG generator and filtering with phoneme-level confidence self-training (CoM2S) to improve voiced EMG-to-speech | task_family=speech_reconstruction | task_encoding=natural_utterance | target_population=speech_impairment | intended_use_cases=speech_restoration | tested_population=healthy_volunteers | dataset_id=Libri-EMG (synthetic multi-speaker EMG-speech) + real voiced EMG-speech from Gaddy & Klein [7] | Dataset.content_inventory={'libri_emg': {'speakers': 1532, 'utterances': 3514, 'hours': 8.3, 'kind': 'synthetic_via_generator'}, 'real_source_[8]': {'speakers': 1, 'utterances': 7065, 'hours': 15.2}, 'validation_utterances': 200, 'test_utterances': 198, 'test_split': {'real': 99, 'synthetic': 99}} | Dataset.counts_by_unit={'synthetic_speakers': 1532, 'synthetic_utterances': 3514, 'real_speakers': 1, 'real_utterances': 7065} | Dataset.data_license=authors state Libri-EMG and code will be released open-access | observed_quantities=muscle_activity | sensor_hardware=8-electrode surface EMG setup (synthetic data aligned to 8-channel configuration) | intrusiveness=skin_contact | SystemConfiguration.system_lifecycle=implemented_evaluated | system_boundary=V-ETS: 8-channel sEMG -> 3 conv blocks + 6 transformer layers -> MFCC -> waveform; session embeddings compensate electrode-configuration variation | decoder_route=direct_signal_to_audio | technical_essence=transformer-based V-ETS (3 conv blocks + 6 transformer layers, session embedding, MFCC output); CoM2S self-training filters generator-produced synthetic EMG by phoneme-level confidence (optimal loss<0.5) | ProcessingStep.hyperparameters={'conv_blocks': 3, 'transformer_layers': 6, 'electrodes': 8, 'confidence_threshold_phoneme_loss': 0.5, 'mix_proportion': '1:1 real:synthetic'} | technical_essence=pre-trained speech-to-EMG generator [21] conditioned on speaker-independent Soft speech-content features via voice conversion; generates time-aligned synthetic EMG over 1532 LibriSpeech speakers | supervision_kind=paired_audio | TrainingRun.augmentation=self-training: baseline generates pseudo-labels for synthetic inputs; confidence filter at phoneme-loss<0.5 keeps ~0.5h of 5.4h raw synthetic; 1:1 real/synthetic mixes scaled to ~16h | vocabulary_regime=open_vocabulary | EvaluationProtocol.temporal_accounting=fixed test set 198 utt (99 real + 99 synthetic); validation 200 real utt; human eval 10 raters, 5-point MOS, 20-sample transcription WER | claim=Scaling mixed real+synthetic training from ~3.2h to ~16h cuts WER 23.85->18.03 (-24.4% relative), confusion 29.80->25.45, phoneme accuracy 74.19->77.59 | evidence_relation=supported_within_scope | claim=Libri-EMG contributes 8.3h open-access time-aligned EMG-speech across 1532 speakers, expanding multi-speaker EMG resources | claim=CoM2S V-ETS outperforms the best published voiced WER of 23.3% (achieves 18.03% at ~16h) | techni",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "arxiv-2508.13576",
+   "key": "t:endtoendaudiovisuallearningforcochlearimplantsoundcodingsimulationsinnoisyenviro",
+   "title": "End-to-End Audio-Visual Learning for Cochlear Implant Sound Coding Simulations in Noisy Environments",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "arxiv-2508.18127",
+   "key": "t:anintroductiontosilentparalinguistics",
+   "title": "An Introduction to Silent Paralinguistics",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "'emotion', 'stress', 'pain', 'confidence']}, 'biosignal_modalities': ['EEG', 'fNIRS', 'ECoG', 'intracortical signals', 'EMG', 'video', 'ultrasound', 'EMA', 'PMA', 'EGG'], 'excluded_modality_note': 'fMRI is mentioned as potentially relevant but excluded from wearable/mobile focus because of size and cost.', 'proposed_sp_routes': {'direct': 'biosignal features -> biosignal-based paralinguistic model -> paralinguistic cues, combined with acoustic features predicted from biosignals -> expressive speech synthesis', 'indirect': 'biosignal features -> biosignal-to-acoustic features -> acoustic-based paralinguistic model -> acoustic features plus paralinguistic information -> expressive speech synthesis'}, 'tables': {'table_i': {'prior_survey_rows': 18, 'coverage_axes': ['SSI', 'computational paralinguistics', 'speech recognition', 'voice conversion/speech synthesis'], 'current_work_row_year': 2025}, 'table_ii': {'reported_rows': 12, 'scope': 'computational paralinguistics from biosignals recorded during audible speech', 'modalities': ['EMG', 'EGG', 'EMA', 'ultrasound'], 'reported_metric_values': False}, 'table_iii': {'reported_rows': 3, 'scope': 'studies specifically framed as Silent Paralinguistics', 'studies': [{'study': 'Diener et al. 2020', 'input': 'EMG', 'features': 'time-domain features including MAV and RMS, among others, plus recurrent-autoencoder deep features', 'methods': ['LDA', 'Random Forest', 'LSTM-RNN', 'SVM'], 'data': 'EMG-UKA', 'mode': ['audible', 'silent', 'whispered'], 'outputs': ['speaker identity', 'speaking mode']}, {'study': 'Vojtech et al. 2021', 'input': 'EMG', 'features': 'MFCC', 'methods': ['HMM', 'GMM', 'decision tree', 'maximum-likelihood linear regression', 'FNN'], 'data': 'self-recorded', 'mode': ['silent'], 'outputs': ['text', 'speech', 'stress']}, {'study': 'Wairagkar et al. 2025', 'input': 'intracortical spike-band signals', 'features': 'spike-band power', 'methods': ['Transformer encoder', 'LPCNet vocoder'], 'data': 'self-recorded', 'mode': ['silent'], 'outputs': ['speech', 'speaking speed', 'question intonation', 'pitch']}]}}, 'reported_numeric_context_not_new_results': {'fNIRS_depth_sensitivity': {'value': 0.75, 'unit': 'mm below the brain surface', 'qualifier': 'about', 'evidence': 'ev-p3'}, 'ECoG_broadband_gamma_band': {'range': [70, 170], 'unit': 'Hz', 'evidence': 'ev-p6'}, 'EMG_filter_examples': {'high_pass_hz': [15, 28], 'low_pass_hz': [400, 450], 'scope': 'reported preprocessing examples in the survey; not one unified protocol', 'evidence': 'ev-p5'}, 'prior_EMG_UKA_sample_description': 'The paper describes the summarized Diener et al. 2020 work as involving eight speakers and 63 sessions.'}, 'new_empirical_evaluation_by_this_paper': False, 'pooled_performance_estimate': None} | Synthesis.heterogeneity={'differences': 'Reviewed work spans modalities, signal representations, tasks, corpora, and prediction targets; Table II concerns audible speech whereas Table III lists a small set of silent-speech SP studies.', 'comparability': 'No pooled or matched performance estimate is reported by this survey.', 'scope': 'A narrative synthesis, not a systematic/meta-analytic comparison.'} | ConceptualModel.constructs={'input': 'speech-related biosignal features during silent articulation', 'steps': ['biosignal-based paralinguistic inference', 'biosignal-to-acoustic feature conversion', 'integration of cues with acoustic features', 'expressive speech synthesis'], 'output': 'expressive audible speech'} | ConceptualModel.assumptions=The proposed route assumes biosignals carry information useful for estimating paralinguistic states and traits, and that predicted paralinguistic cues can be combined with acoustic features for synthesis. This framework is proposed and not tested in this survey. | ConceptualModel.predictions=If inferred biosignal paralinguistic cues are incorporated into speech synthesis, the resulting speech could express paralinguistic characteristics; the article presents this as an objective/proposal, not an observed outcome. | ConceptualModel.validation_needed=Validate biosignal paralinguistic inference and cue-conditioned synthesis against suitable ground truth during silent articulation; the paper highlights that silent-speech F0 ground truth and prosody retention remain unresolved. | ConceptualModel.constructs={'input': 'speech-related biosignal features during silent articulation', 'steps': ['biosignal-to-acoustic feature conversion', 'acoustic-based paralinguistic inference', 'integration of paralinguistic information with acoustic features', 'expressive speech synthesis'], 'output': 'expressive audible speech'} | ConceptualModel.assumptions=The indirect route assumes biosignal-derived acoustic features can serve as input to an acoustic paralinguistic model and that its predicted cues can be integrated with synthesized speech features; no route is evaluated in this paper. | ConceptualModel.predictions=Using acoustic rather than biosignal paralinguistic modeling after biosignal-to-acoustic conversion is an alternative proposed route; the paper reports no comparative result between routes. | ConceptualModel.validation_needed=Compare direct and indirect pipelines under specified silent-articulation conditions with grounded paralinguistic labels and speech-quality evaluation; such a comparison is not performed in the survey. | author_claimed_contribution=The authors propose the research field of Silent Paralinguistics to predict paralinguistic information from speech-related biosignals during silent articulation and integrate it into reconstructed audible voice. | claim=Silent Paralinguistics is proposed as a framework that extends silent speech processing beyond textual content to paralinguistic information and expressive speech. This paper defines and surveys the area; it does not demonstrate a new SP model. | Claim.claim_scope=Conceptual definition and narrative survey of prior work; no new model evaluation or quantitative outcome in this article. | author_claimed_contribution=The survey identifies potential clinical, mental-health, private human-human, and silent human-machine applications for Silent Paralinguistics. | Claim.claim_scope=Potential use cases discussed conceptually, not evaluated deployments or demonstrated clinical effects. | extra.Limitation.limitation=Ground truth for F0 is unavailable for silent speech, and preservation of prosody during silent speech remains unclear. The authors suggest facial images/videos as a possible source of paralinguistic labels but describe it as future work. | technical_limits=Without validated silent-speech labels, evaluation of F0, prosody, and paralinguistic inference is limited; proposed facial/video labeling is not evaluated in this paper. | extra.Limitation.limitation=The authors report that MNGU0 and the cited Grosz study each include only one speaker and one language; only EMG-UKA and two cited studies include biosignal data during silent speech, and existing datasets predominantly use read material rather than natural conversation and emotional expression. | generalization_gap=Sparse single-speaker/single-language and read-sentence corpora constrain assessment of multi-speaker, cross-language, emotional, and natural-conversation generalization. | extra.Limitation.limitation=The authors state th",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2509.24302",
+   "key": "t:leaflanguageeegalignedfoundationmodelforbraincomputerinterfaces",
+   "title": "LEAF: Language-EEG Aligned Foundation Model for Brain-Computer Interfaces",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "arxiv-2510.19832",
+   "key": "t:lowlatencyneuralinferenceonanedgedeviceforrealtimehandwritingrecognitionfromeegs",
+   "title": "Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "arxiv-2602.01879",
+   "key": "t:speakingwithoutsoundmultispeakersilentspeechvoicingwithfacialinputsonly",
+   "title": "Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rxiv-2602.01879 | arxiv_id=2602.01879v1 | source_url=https://arxiv.org/pdf/2602.01879v1 | title=Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only | authors=Jaejun Lee, Yoori Oh, Kyogu Lee | venue=ICASSP 2025 presentation | abstract=Multi-speaker speech generation uses silent EMG for linguistic content and target face images for speaker identity; a pitch-flattening module is proposed. | task_family=speech_reconstruction | intended_use_cases=speech_restoration, assistive_text_entry, other | target_population=speech_impairment, other | scope_limits=Speech synthesis from silent or voiced EMG content paired with a target face image; only a single-speaker EMG dataset is used, with mult",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "arxiv-2602.06460",
+   "key": "t:emgtospeechwithfewerchannels",
+   "title": "EMG-to-Speech with Fewer Channels",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2602.06460 | paper_version=arXiv 2602.06460v1; 5 pages | title=EMG-to-Speech with Fewer Channels | authors=Injune Hwang, Jaejun Lee, Kyogu Lee | abstract=Systematic analysis of eight-channel sEMG contributions to speech synthesis and phoneme classification, plus full-channel pretraining and reduced-channel fine-tuning with random channel dropout. | question=How do individual and combined sEMG channels affect speech synthesis and phoneme recognition, and can channel-dropout pretraining/fine-tuning mitigate reduced-channel degradation? | task_family=speech_reconstruction | task_encoding=natural_utterance | extra.Task.scope=The paper frames the objective as silent EMG-to-speech; the tables do not separately state the source articulation mode for every reported evaluation value. | task_family=phoneme_or_character_classification | population_description=Single speaker from the Gaddy corpus; demographic/clinical description is not provided in this paper. | dataset_id=Gaddy eight-channel sEMG corpus | dataset_description=Approximately 20 h total, with 16 h open-vocabulary and 4 h closed-vocabulary recordings; the experiment excludes the closed-vocabulary portion. Each utterance is paired with audio and time-aligned phoneme/word transcriptions. | Dataset.counts_by_unit={'open_vocabulary_hours': 16, 'closed_vocabulary_hours': 4} | observed_quantities=muscle_activity | sensor_hardware=Eight surface EMG channels at the face/neck: 1 left cheek above mouth; 2 left chin corner; 3 below chin/back 3 cm; 4 left of Adam’s apple; 5 right mid-jaw; 6 right lower cheek; 7 right cheek near nose; 8 posterior right cheek near ear. | production_labels=silent_articulation | acoustic_mode=no_vocalization | production_labels=ordinary_voiced_speech | technical_essence=Convolutional and Transformer sequence encoder; two linear projections predict mel spectrograms and phoneme labels. Training objectives combine mel reconstruction and phoneme classification. Fewer-channel variants preserve architecture apart from the first convolution input width. | model_family=cnn, transformer | decoder_route=direct_signal_to_audio | technical_essence=HiFi-GAN converts predicted mel spectrograms to waveforms. | technical_essence=Whisper medium transcribes synthesized waveforms for WER evaluation; outputs are compared against corpus ground-truth text. | system_name=Gaddy-framework EMG-to-speech encoder with HiFi-GAN vocoder and Whisper-medium evaluation | system_boundary=Offline benchmark pipeline: sEMG input, mel-spectrogram reconstruction, waveform vocoding, ASR-based WER evaluation; no live user-facing deployment test is reported. | supervision_kind=paired_audio, phoneme_label | TrainingRun.training_objective=Mel-spectrogram reconstruction and phoneme classification losses; full-channel pretraining may use random channel masking during training. | TrainingRun.initialization=Fine-tuning initializes from the full eight-channel pretrained model. | TrainingRun.initialization=Reduced-channel comparator trained from scratch, as described in the reported comparison. | TrainingRun.augmentation=Random independent Bernoulli channel mask per training utterance; p ∈ {0, 0.125, 0.25}; no masking at inference. | EvaluationProtocol.experimental_design={'channel_ablation': 'greedy backward elimination and exhaustive 70 four-channel subset evaluation', 'transcription': 'synthesized waveform -> Whisper medium -> comparison with ground-truth text', 'split': 'paper refers to standard preprocessing/codebase; exact test split and aggregation details are not specified in the article'} | vocabulary_regime=open_vocabulary | EvaluationProtocol.experimental_design={'input': 'EMG encoder output directly; synthesis and ASR stages bypassed', 'variants': 'all eight possible single-channel removals (seven-channel subsets)', 'category_exclusion': 'phoneme categories under 3000 samples (~2%) omitted'} | EvaluationProtocol.exclusion_policy={'excluded_categories': ['affricates', 'glides', 'postalveolars', 'glottals', 'labiovelars', 'palatals'], 'threshold': 'fewer than 3000 samples, about 2% of corpus'} | author_claimed_contribution=Channel value is not purely additive: exhaustive combinations reveal complementary channel interactions that are not captured by greedy elimination alone. | claim=Greedy backward elimination removes channels 6,7,8,5,4,1; remaining 2 and 3 are most critical by that path. Individual-removal damage ranking is 3,2,7,1,5,4,8,6. | author_claimed_contribution=Fine-tuning from full eight-channel pretraining with randomized channel dropout improves reduced-channel speech synthesis for four to six channels versus training from scratch. | technical_limits=Evidence is from a single-speaker corpus; cross-speaker generalization, clinical effectiveness, and population-level sensor placement are not tested here. This is a scope limitation, not a reported participant comparison. | technical_limits=Exact test split, WER normalization/aggregation, and raw experiment reproduction are not specified in the article text; plotted Figure 2/3 coordinates were not digitized. | code_url=https://github.com/SPJune/SS_by_Channel | expert_take_short=This paper provides useful channel-selection and fine-tuning evidence on a single-speaker EMG-to-speech benchmark, including exhaustive four-channel subsets and phoneme-category effects. The results support sensor-aware training for research prototypes, not cross-speaker or clinical readiness; WER/PER comparability is limited by incompletely stated evaluation protocol details. | Observati",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "arxiv-2602.23003-scataad",
+   "key": "t:scatteringtransformforauditoryattentiondecoding",
+   "title": "Scattering Transform for Auditory Attention Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "arxiv-2603-12279-icbci",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2603.11877",
+   "key": "t:silentspeechinterfacesintheeraoflargelanguagemodelsacomprehensivetaxonomyandsyst",
+   "title": "Silent Speech Interfaces in the Era of Large Language Models: A Comprehensive Taxonomy and Systematic Review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "; primary sources not independently rechecked in this extraction'} | Synthesis.heterogeneity={'modalities': ['neural', 'sEMG', 'articulatory', 'ultrasound', 'video', 'acoustic/RF'], 'tasks': ['recognition', 'speech synthesis', 'classification', 'command/text entry'], 'metrics': 'WER/CER/PER/accuracy/MCD/MOS/PESQ/MSE and others with differing definitions/units', 'datasets/populations/splits': 'heterogeneous and incompletely stated in summary tables', 'cross-study pooling': 'not performed/reported'} | ConceptualModel.constructs=cortical intent (brain), neural command, muscular articulation, anatomical deformation, air-pressure sound, SSI interception before acoustic sound | ConceptualModel.assumptions=The review frames SSI modalities as sensing different points on a neuro-muscular-articulatory continuum; modality placement is a conceptual taxonomy, not a single empirical validation. | ConceptualModel.validation_needed=Comparative claims require aligned tasks, participants, datasets, metric definitions and evaluation protocols; the review tables are heterogeneous. | evaluator_chain=Table II reports recognition/decoding results from different primary studies; per-row references, denominators, splits, scoring and uncertainty are not harmonized in this review table. | EvaluationProtocol.experimental_design={'table_or_figure': 'Recognition benchmark rows', 'review-level synthesis': 'secondary descriptive compilation', 'primary-study protocol': 'not independently verified here'} | EvaluationProtocol.metric_denominator={'per-study denominator and aggregation': 'not harmonized/reported in this review table', 'primary paper details': 'not verified in this extraction'} | EvaluationProtocol.statistical_plan={'cross-study inferential test or pooled estimate': 'not reported', 'per-primary-study uncertainty': 'not consistently summarized in the review table'} | evaluator_chain=Table III reports articulation-to-acoustic results using different datasets and perceptual/signal/recognition metrics; the review does not supply common conditions or pooled analysis. | EvaluationProtocol.experimental_design={'table_or_figure': 'Direct synthesis benchmark rows', 'review-level",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2603.12279",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review of Neural Mechanisms, Hardware, Algorithms, Evaluation, Clinical Pathways and Future Directions",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2605.24524",
+   "key": "t:whatareweactuallydecodingsourceattributionfornoninvasivebraintolanguageretrieval",
+   "title": "What Are We Actually Decoding? Source Attribution for Non-Invasive Brain-to-Language Retrieval",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "arxiv-2605.24524-srcattr",
+   "key": "t:whatareweactuallydecodingsourceattributionfornoninvasivebraintolanguageretrieval",
+   "title": "What Are We Actually Decoding? Source Attribution for Non-Invasive Brain-to-Language Retrieval",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "arxiv-2606-09667-xmask",
+   "key": "t:crossmodalmaskingforrobustsilentspeechsynthesisusingsemgandlipreading",
+   "title": "Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading | authors=del Blanco, Gimeno-Gomez, Navas, Martinez-Hinarejos, Hernaez | venue=arXiv 2606.09667 (IEEE TASLP submission) | Study.research_objective=masked multimodal silent-speech synthesis jointly using sEMG + lipreading: modality masking during training; -14pp WER vs strongest unimodal in multi-speaker, robust to degradation/low-bitrate and temporary sensor failure, ~76% phone acc / ~40% WER | Study.study_design=controlled_experiment | dataset_id=paired sEMG + lip-video silent-speech corpus (multi-speaker) | task_family=speech_reconstruction | production_labels=silent_articulation | extra.Production.scope_note=silently articulated speech sensed by sEMG and lip video; synthesis (not recognition) target | modalities=surface_emg, optical_camera | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=joint sEMG+lip encoder with modality masking in training; degrades gracefully under modality dropout/low bitrate | Dataset.counts_by_unit=multi-speaker paired recordings | tested_population=healthy_volunteers | multimodal phone acc / WER | sEMG-only WER | lip-only WER /",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "arxiv-2609-31997-meglm",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodingfrommeg",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "arxiv-2609.21288",
+   "key": "t:multisubjectpretrainingenablesshortcalibrationpersonalizationforclosedcorpussurf",
+   "title": "Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "closed-corpus EMG decoding to text, no speech synthesis"
+  },
+  {
+   "pid": "arxiv-2609.31997",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodingfrommeg",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "arxiv-2609.31997-lmfmeg",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodingfrommeg",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "arxiv-2610.00397",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditionalflowmatc",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "arxiv-2610.00397-neurotoken-aad",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditionalflowmatc",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "doi-10.1002-lio2.70559",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1002-lio2.70559 | title=Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | authors=Kaushal, Comstock, Belafsky, Ramirez-Aristizabal, Miller | venue=Laryngoscope Investigative Otolaryngology | review_state=source_checked | task_family=speech_reconstruction | task_encoding=attempted_utterance | production_labels=silent_articulation | body_sites=face, jaw, neck | observed_quantities=muscle_activity | intrusiveness=skin_contact | technical_essence=First own-voice sEMG speech-restoration pipeline post-laryngectomy: one patient + one healthy reference silently articulate 499 date/time phrases over a 20-electrode face/jaw/neck montage; a decoder maps sEMG to speaker-independent speech tokens fed to a public token-to-speech stack and re-rendered in the patient's pre-surgical voice — human listeners score 20.2% WER (patient) and 14.9% WER (reference), and 9/20 electrodes capture ~95% of signal | target_population=laryngectomy | population_description=1 TL patient + 1 healthy ref + 5 transcribers | decoder_route=direct_signal_to_audio | Noninvasive sEMG pipeline restores intelligible own-voice speech post-laryngectomy: 20.2% patient WER via speaker-independent tokens and public TTS, ~half electrodes suffice",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-025-63825-0",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-025-65499-0",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-24972-y",
+   "key": "p:doi-10.1038-s41598-025-24972-y",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.ae8576",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech brain computer interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "doi-10.1101-2022.09.29.509744",
+   "key": "t:semanticreconstructionofcontinuouslanguagefromnoninvasivebrainrecordings",
+   "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "key": "t:sessionindependentnonaudiblespeechrecognitionusingsurfaceelectromyography",
+   "title": "Session Independent Non-Audible Speech Recognition Using Surface Electromyography",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "EMG speech recognition, no synthesis"
+  },
+  {
+   "pid": "doi-10.12688-openresafrica-16257.3",
+   "key": "t:eegbasedinnerspeechdecodingusingphaselockingandspatialfeatureswithadualbranchdee",
+   "title": "EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "doi-10.12688-openresafrica.16257.3",
+   "key": "t:eegbasedinnerspeechdecodingusingphaselockingandspatialfeatureswithadualbranchdee",
+   "title": "EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pcbi.1004288",
+   "key": "p:doi-10.1371-journal.pcbi.1004288",
+   "title": null,
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2026.0170136",
+   "key": "t:eegbasedimaginedspeechdecodingareview",
+   "title": "EEG-Based Imagined-Speech Decoding: A Review",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.21437-odyssey.2026-19",
+   "key": "t:adaptivephonewiseweightedlossforsilentspeechrestorationincontinuousspanish",
+   "title": "Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t | Study.research_objective=does adaptive phone-aware weighting of frame loss improve silent speech restoration across EMG and lipreading? | acoustic_mode=no_vocalization | extra.Production.scope_note=silent mouthed speech; audible paired recordings used only as aligned reference via DTW | intrusiveness=skin_contact | observed_quantities=muscle_activity | Acquisition.sensor_geometry=8 bipolar surface EMG sensors over neck and facial muscles | Acquisition.temporal_resolution=2048 Hz sEMG; audio 16 kHz | Acquisition.signal_quality=3rd-order Butterworth HPF 2Hz, notch 50Hz Q=30, sign-inversion augmentation p=0.5 | intrusiveness=external_noncontact | observed_quantities=position, shape | Acquisition.temporal_resolution=30 fps 1280x720, frames repeated to match 16ms audio target | Acquisition.signal_bandwidth={'camera': 'Intel RealSense D415', 'crop': '96x96 grayscale mouth patch via RetinaFace + 68 landmarks + similarity transform', 'augmentation': 'random 88x88 crop'} | system_name=EMG-to-speech (1D-ResNet + E-Branchformer + dual heads) | SystemConfiguration.component_versions=1D ResNet frontend -> 512->256 proj -> 12-layer E-Branchformer -> mel head (80-band) + phone head (29 phones + silence) | system_name=lip-to-speech (3D-Conv+2D-ResNet + E-Branchformer + dual heads) | SystemConfiguration.component_versions=3D conv + 2D ResNet frontend -> 512->256 -> 12-layer E-Branchformer -> mel + phone heads; optional pretraining of frontend or whole encoder (203h Spanish lipreading, WER 51%) | custom_fitting=standard_adjustment | system_boundary=EMG signal -> mel + phones -> HiFTNet vocoder -> waveform | model_family=transformer, cnn | ProcessingStep.architecture=Ladapt[i]=(wT P[i])Lbase[i]; Lbase=0.167 L1 - 0.5 phone CE; +LSC spectral convergence; DTW alignment for silent utterances | representation_kind=80-band mel spectrogram frames (16ms hop target; 11.6ms stated frame duration) + frame phone labels via MFA | Representation.transformation_definition=signal -> conv/ResNet frontend -> 256-d features -> E-Branchformer -> mel frames + phone logits; mel -> HiFTNet -> audio | TrainingRun.training_objective=adaptive phone-weighted L1 + CE + spectral convergence vs baseline unweighted; AdamW lr 2.5e-4, warmup 500 batches, halving patience 5; video 10 epochs, EMG 30 | TrainingRun.selection_data=single-speaker models on ReSSInt silent sentences, 70-sentence core train + extra text-independent utterances | TrainingRun.optimization=pretrained Spanish lipreading weights (203h, 51% WER) for frontend-only or whole encoder; EMG always from scratch | EvaluationProtocol.experimental_design={'evaluation': 'silent test utterances -> synthesized audio -> Whisper Large-V3 transcription -> CER; bootstrap 10000 iterations for mean and SE', 'speaker_identity': 'ECAPA-TDNN cosine speaker similarity; Pearson corr with CER', 'phone_analysis': 'per-phone F1 differential baseline vs adaptive by articulation manner, speakers 001/003'} | EvaluationProtocol.metric_denominator={'primary': 'CER (character error rate) on Whisper transcription', 'aux': ['speaker similarity cosine', 'per-phone F1 differential']} | vocabulary_regime=open_vocabulary | target_unit=audio_signal | dataset_id=ReSSInt (Spanish laryngectomy-oriented SSI corpus) | Dataset.counts_by_unit={'paired_sentences': 100, 'dev': 10, 'test': 20, 'train_core': 70, 'speakers': 6, 'sessions_per_speaker': '1-3', 'emg_channels': 8} | dataset_description=audible (a: audio+video+sEMG) and silent (s: video+sEMG) mouthed; paired a+s same prompt same session; sentence recordings for laryngeal group used; some video files missing/corrupted | Cohort.demographics={'sex': '3M/3F', 'ages': '29,29,51,46,45,61', 'group': 'laryngeal speakers (post-laryngectomy also in corpus)'} | Cohort.recruitment=ReSSInt participants; sessions 1-3 per speaker; studio quiet indoor | Reference.reference_kind=reconstructed_signal | Claim.claim_scope=adaptive phone-wise loss improves CER in most speakers for both modalities: EMG avg 63.7->61.0; lip scratch 60.8->57.2, frontend 58.1->55.8, entire 28.8->27.1 | Claim.claim_scope=lipreading CER gain: scratch +3.2, frontend +2.3, entire +1.7 %CER — benefit shrinks with stronger initialization; suited to low-resource settings | Claim.claim_scope=001: plosive/fricative gains, nasal degradation; 003: broad gains incl vowels; semivowels no gain; no correlation with per-phone training frame counts — implicit speaker adaptation | Claim.claim_scope=speaker similarity EMG 0.309 vs lipreading 0.256; entire-pretrained lipreading 0.383; 005 excluded from initial lipreading eval (unintelligible from scratch) | Claim.claim_scope=Pearson r=-0.758 p<0.001 between speaker similarity and CER: better voice matching supports clearer speech | FailureMode.failure_mechanism=adaptive loss degrades CER for some speakers (004 EMG 76.3->77.6; 006 EMG 83.7->88.5; 002/004 lip pretrained settings) — phone weighting interacts with speaker-specific articulation | FailureMode.failure_mechanism=speaker 005 scratch lipreading produced unintelligible speech (CER ~96.8 baseline); resolved by full pretraining | extra.Limitation.limitation=language-agnostic claim tested only on Spanish; behavior in multi-speaker training unexplored; large-data regime untested | extra.Limitation.limitation=sensitive to architecture choices (encode",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "key": "t:personalizingmyoelectricsilentspeechinterfacesviacrossspeakertrainingandvoicetim",
+   "title": "Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi:10.26092/elib/5498 | title=Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control | authors=Kevin Scheck | venue=University of Bremen cumulative dissertation (SuUB repository) | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=enable EMG-to-speech in personal voices, remove speaker-specific training, and reach real-time low-latency synthesis for deployable myoelect",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2025.1484470",
+   "key": "t:stochasticityasasolutionforoverfittinganewmodelandcomparativestudyonnoninvasivee",
+   "title": "Stochasticity as a solution for overfitting-A new model and comparative study on non-invasive EEG prospects",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "doi-10.48550-arxiv.2407.21345",
+   "key": "t:towardsemgtospeechwithanecklaceformfactor",
+   "title": "Towards EMG-to-Speech with a Necklace Form Factor",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards EMG-to-Speech with a Necklace Form Factor | authors=P. Wu; R. Kaveh; R. Nautiyal; C. Zhang; A. Guo; A. Kachinthaya; T. Mishra; B. Yu; A.W. Black; R. Muller; G.K. Anumanchipalli | venue=Interspeech 2024 | Study.research_objective=neckband dry-electrode EMG decoding | Study.study_design=controlled_experiment | Study.unit_of_analysis=per-utterance word classification | task_family=isolated_word_recognition | extra.Task.scope=EMG-to-speech wearable | elicitation=instructed_content | production_instruction=speak prompted words aloud | Cohort.demographics=multi-speaker subjects | dataset_description=neckband EMG word recordings | observed_quantities=muscle_activity | Representation.tran",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "doi-10.64898-2025.11.30.691403",
+   "key": "t:representationalignmentandgenerationacomprehensivesurveyoffoundationmodelsfornon",
+   "title": "Representation, Alignment, and Generation: A Comprehensive Survey of Foundation Models for Non-Invasive Brain Decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.27.708564",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech Brain Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "doi-10.64898-2026.06.09.731046",
+   "key": "t:hearinglipsandseeingvoicesafterfiftyyearsalargescalemcgurkillusiondatasetforaudi",
+   "title": "Hearing Lips and Seeing Voices After Fifty Years: A Large-Scale McGurk Illusion Dataset for Audiovisual Speech Research",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "isca-belfrouh26-xcalib",
+   "key": "t:rapidcalibrationforcrosssubjectimaginedspeechdecodingtowardrestoringcommunicatio",
+   "title": "Rapid Calibration for Cross-Subject Imagined Speech Decoding Toward Restoring Communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "isca-belfrouh26_odyssey",
+   "key": "t:rapidcalibrationforcrosssubjectimaginedspeechdecodingtowardrestoringcommunicatio",
+   "title": "Rapid Calibration for Cross-Subject Imagined Speech Decoding Toward Restoring Communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "isca-kausar26_interspeech",
+   "key": "t:diseneegnetdisentanglingeegfeaturesviasufficientinformationbottleneckandadversar",
+   "title": "DisenEEG-Net: Disentangling EEG features via sufficient information bottleneck and adversarial learning for cross-subject auditory attention detection",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "isca-scheck23_interspeech",
+   "key": "t:steganspeechtoelectromyographysignalconversionusinggenerativeadversarialnetworks",
+   "title": "STE-GAN: Speech-to-Electromyography Signal Conversion using Generative Adversarial Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=STE-GAN: Speech-to-Electromyography Signal Conversion using Generative Adversarial Networks | system_name=STE-GAN: vocoder-style GAN (HiFi-GAN/CARGAN-derived) generating 8ch EMG@800Hz from speech; generator conditioned on speaker-independent VC content reps (HuBERT-Soft units or MFCCs) + EMG session id; MSD+MPD discriminators; losses incl. MTD (multi-time-dom",
+   "decision": "exclude",
+   "reason": "speech-to-EMG direction"
+  },
+  {
+   "pid": "isca-scheck25_interspeech",
+   "key": "t:diffmvetsdiffusionbasedmultivoiceelectromyographytospeechconversionusingspeakeri",
+   "title": "DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets | venue=Proc. Interspeech 2025 | intended_use_cases=speech_restoration | task_family=speech_reconstruction | Study.study_design=system_proposal | Study.negative_findings=most ETS systems need the EMG wearers own speech for training — impossible for voice-prosthesis users; applying acoustic VC (YourTTS) to ETS output worsens CER | population_description=single 23-year-old male proficient non-native English speaker with German accent, no impairments; EMG-Vox S1/S3/S4 used for pretraining; ethics-approved | dataset_description=10,185 utterances / 10:19h total: silent 6626 (06:34h) + audible 3559 (03:45h); 8749 train / 480 valid / 956 test; 20 sessions x154 VCTK sentences; train utts 1 audible + 2 silent recs, test 1+1; first 10 sessions repeated in latter 10 | split_protocol=sentence_holdout | DataPartition.split_axes=test sentences identical across VCTK speakers; session-level (20 sessions, sentences of first 10 repeated in latter 10) | modalities=surface_emg, microphone | Session.session_timing=20 recording sessions; 154 sentences per session from one VCTK speaker; sessions 1-10 sentences repeated in 11-20 | ProductionCondition.activity_origin=overt_articulation | elicitation=instructed_content | production_labels=silent_articulation, ordinary_voiced_speech | production_instruction=read VCTK sentences silently and audibly; EMG evaluated only on silent-speech signals | representation_kind=soft speech units + phoneme probabilities predicted from EMG (DTW-aligned to GT speech frames: cost = l_feat*||c-c_hat||2 - l_P*b^T log p_hat, l=0.5); z-normalized mel for Direct-ETS baseline | technical_essence=EMG encoder (Gaddy&Klein ResNet+transformer + 128-dim session embedding) -> soft units; prior encoder + diffusion decoder (6 DiT blocks, d512, 8 heads, rel-dist100) conditioned on speaker embedding s (ConvNeXtV2 1D 512ch attn-pool ~6M); speaker-conditional BigVGAN w/ MLP+SiLU scale-shift cond layers in residual blocks, 128-bin mel 64/10ms, 2.5M steps, HiFi losses; inference X1~N(Xbar,I) then reverse diffusion | TrainingRun.optimization=EMG encoders lr 3e-4, 200-frame slices, batch up to 8000 frames; pretrained on EMG-Vox S1/S3/S4 audible+silent; VC/vocoder trained on VCTK + LibriTTS-R clean100/360 16kHz, test sentences+speakers excluded | target_unit=audio_signal | vocabulary_regime=open_vocabulary | EvaluationProtocol.experimental_design=silent-EMG ETS eval: CER via Distil-Whisper-v3 transcripts, SBS precision (WavLM-L L14), speaker cosine similarity CS-S (own voice) and CS-O (20 LibriTTS-R test-clean voices, 800 pairs); nMOS/sMOS 10 raters 5-Likert, Mann-Whitney U; targets: same-speaker vs auxiliary VCTK speakers vs StyleTTS2 synthetic | claim=DiffMV-ETS is the first multi-voice ETS trained with speaker-independent targets; it beats baselines on SBS/cosine similarity and nMOS/sMOS (synthetic-target model best: nMOS 3.0 sMOS 3.5, CS-O .842, CER 45.8) — synthetic speech can replace same-speaker audio for ETS training | technical_limits=CER ~46-52% still high — intelligibility limited; single EMG speaker; accent mismatch raises CER (Toucan-Ger 50.3, p<.05); CS-S drops with synthetic targets | generalization_gap=one speaker, one accent; multi-speaker silent-EMG voice conversion untested | Dataset.content_inventory=speech targets: same-speaker audio (Noisereduce V3), a",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "isca-wu24k_interspeech",
+   "key": "t:towardsemgtospeechwithanecklaceformfactor",
+   "title": "Towards EMG-to-Speech with a Necklace Form Factor",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards EMG-to-Speech with a Necklace Form Factor | system_name=wireless dry-electrode neckband EMG: 10 gold-plated 3D-printed electrodes (2cm², 3cm pitch) + WANDmini (13/64ch, right-mastoid ref, 1kSps 15-bit, 100mVpp, BLE 2Mbps, 46mW, 44h) + face-electrode baseline; EMG statistics vectors → random-forest (depth 32) word classifier + SSL-representation correlation probes | task_family=isolated_word_recognition | task_encoding=natural_utterance | intended_use_cases=assistive_text_entry, speech_restoration, private_communication | modalities=surface_emg, microphone | observed_quantities=muscle_activity, air_acoustics | intrusiveness=skin_contact | body_sites=neck, face, ear | representation_kind=per-utterance EMG statistics vectors + time-frequency spectrograms (50Hz update); 1.5s windows around utterance | decoder_route=closed_set_classification | elicitation=instructed_content | supervision_kind=gesture_label, paired_audio | tested_population=healthy_volunteers | dataset_description=2 speakers × 11 words × 10 reps = 220 utterances; minimal-pair vocab (heed/had/hood, aba/ada/aga/aka, kale/theIl/kheIl, doU/goUt); 13ch neck+face dry EMG @1kHz + audio | split_protocol=random_utterance | Study.study_design=controlled_experiment | Study.research_objective=replace adhesive facial EMG arrays with a discreet comfortable dry neckband while preserving speech decoding accuracy | claim=neckband-only dry EMG reaches 93.9% mean (95% CI 92.7–95.0) 11-word multi-speaker voiced accuracy over 13 channels; ≤2 neck electrodes markedly degrade accuracy — >2 needed; neck-only confusions match",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "oa-W2975100131",
+   "key": "t:towardanimaginedspeechbasedbraincomputerinterfaceusingeegsignals",
+   "title": "Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "openresafrica-16257-3",
+   "key": "t:eegbasedinnerspeechdecodingusingphaselockingandspatialfeatureswithadualbranchdee",
+   "title": "EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "openresafrica-16257-innerspeech",
+   "key": "t:eegbasedinnerspeechdecodingusingphaselockingandspatialfeatureswithadualbranchdee",
+   "title": "EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-10119295-speechconv",
+   "key": "t:encodingofspeechinconvolutionallayersandthebrainstembasedonlanguageexperience",
+   "title": "Encoding of speech in convolutional layers and the brain stem based on language experience",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-11802819-bruteextratree",
+   "key": "t:stochasticityasasolutionforoverfittinganewmodelandcomparativestudyonnoninvasivee",
+   "title": "Stochasticity as a solution for overfitting—A new model and comparative study on non-invasive EEG prospects",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-11802819-stochovf",
+   "key": "t:stochasticityasasolutionforoverfittingnoninvasiveeegimaginedspeech",
+   "title": "Stochasticity as a solution for overfitting: non-invasive EEG imagined speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-12452802-aac_access",
+   "key": "t:supportingeffectivealternativeaccessforindividualswithphysicaldisabilitiesstateo",
+   "title": "Supporting effective alternative access for individuals with physical disabilities: state of the science, emerging technologies, and future directions",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-12488916-distdec",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-12488916-distdecode",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-12488916-disttl",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-12488916-tlseeg",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-12488916-transfersp",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-12635066-eeg-handwrite",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwritingrecognitionfromeegsigna",
+   "title": "A low-latency neural inference framework for real-time handwriting recognition from EEG signals on an edge device",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-12635066-eeghandw",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwritingrecognitionfromeegsigna",
+   "title": "A low-latency neural inference framework for real-time handwriting recognition from EEG signals",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-12635066-lowlat",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwriting",
+   "title": "A low-latency neural inference framework for real-time handwriting",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-12658044-word-meg",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-12658044-worddec",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-13075076-tongue-mi-wheelchair",
+   "key": "t:electroencephalographybasedbraincomputerinterfacesystemusingtonguemovementimager",
+   "title": "Electroencephalography-Based Brain–Computer Interface System Using Tongue Movement Imagery for Wheelchair Control",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-13537912-laryngsemg",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | authors=UC Davis / CITRIS-affiliated authors (pilot) | venue=Laryngoscope Investigative Otolaryngology | Study.research_objective=feasibility of noninvasive own-voice speech restoration after total laryngectomy: 1 post-laryngectomy patient + 1 healthy reference silently articulated 499 dates/times; sEMG (20-electrode face/jaw/neck) decoded to speaker-independent speech tokens then token-to-speech; patient output re-rendered in own pre-surgical voice (~8min pre-op audio); WER 20.2% patient / 14.9% reference; ~half electrodes capture 95% signal | dataset_id=closed-vocabulary 499 date/time phrases, sEMG 20-electrode montage, 1 patient + 1 reference | task_family=sentence_recognition | elicitation=instructed_content | extra.Production.scope_note=silent articulation (mouthing, no phonation) — classic silent-speech sEMG | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=sEMG->speaker-independent speech tokens->public token-to-speech stack; own-voice re-render from ~8min pre-surgical audio | Dataset.counts_by_unit",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "pmc-13537912-semg-larynx",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13537912-semg-larynx | title=Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | authors=Naresh K. Kaushal, Daniel C. Comstock, Peter C. Belafsky, Adolfo Ramirez-Aristizabal, Lee M. Miller | venue=Laryngoscope Investigative Otolaryngology | review_state=source_checked | Study.research_objective=demonstrate feasibility of restoring intelligible own-voice speech after total laryngectomy from noninvasive facial sEMG | Study.unit_of_analysis=1 post-laryngectomy patient + 1 healthy reference; 499-utterance closed-vocab dates/times silently articulated; 20-electrode face/jaw/neck sEMG; decoder→HuBERT tokens→GSLM(Tacotron-2+WaveGlow) audio, patient voice re-rendered from ~8min pre-op audio; 5-listener WER evaluation | task_encoding=attempted_utterance | task_family=speech_reconstruction | target_population=laryngectomy | intended_use_cases=speech_restoration | production_labels=silent_articulation | intrusiveness=skin_contact | Acquisition.sensor_geometry=20-electrode sEMG montage over face, jaw, neck; per-subject reduction → ~half electrodes capture 95% of muscle signal | representation_kind=speaker-independent HuBERT speech-token sequences predicted from sEMG (decoder per Gaddy & Klein; token output per CS-style) | ProcessingStep.architecture={'stages': ['20-electrode sEMG recording during silent articulation', 'per-subject electrode subset selection', 'sEMG→HuBERT-token decoder (Gaddy & Klein architecture)', 'GSLM Tacotron-2+WaveGlow unit-to-speech rendering', 'patient: voice matched to ~8 min pre-surgical audio']} | EvaluationProtocol.experimental_design=pilot N=2 (1 patient,1 reference); closed-vocab 499 dates/times; listener WER scoring by 5 human listeners; electrode-reduction analysis | EvaluationRun.execution_artifacts=intelligible own-voice output; WER 20.2% (CI 11.0-31.5) patient, 14.9% (CI 6.8-24.9) reference; ~half electrodes → 95% muscle signal; coordinated muscle activity despite no phonation | extra.Output.output_kind=audible speech waveform in the patient's own pre-surgical voice | Claim.claim_scope=noninvasive sEMG decoding to HuBERT tokens can restore intelligible own-voice speech after total laryngectomy (WER ~20%) | Claim.claim_scope=speaker-independent token decoding + voice re-rendering sidesteps the missing paired silent/voiced ground truth that prior healthy-speaker",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "pmc-13537912-semglar",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13537912-semglar | title=Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | authors=Lauren K. Wills, Sergey Stavisky, David Brandman | venue=Laryngoscope Investigative Otolaryngology | review_state=source_checked | Study.research_objective=restore intelligible own-voice speech after total laryngectomy by decoding silently-articulated sEMG -> speaker-independent HuBERT speech units -> GSLM audio, without paired voiced ground-truth | Study.unit_of_analysis=intelligibility of sEMG-synthesized audio rated by human transcribers on 499-item date/time corpus; per-subject informative-electrode dimensionality via PCA+SFS | task_encoding=natural_utterance | task_family=speech_reconstruction | target_population=laryngectomy, speech_impairment | tested_population=target_users, proxy_users | intended_use_cases=speech_restoration, private_communication | demonstrated_use_cases=speech_restoration | production_labels=silent_articulation | modalities=other, microphone | intrusiveness=skin_contact | Acquisition.sensor_geometry=20 active sEMG electrodes on face/jaw/neck, actiCHamp Plus @5kHz, earlobe ground; mouthing silently w/o phonation; prompt-onset sync | representation_kind=sEMG -> windowed-RMS channel features -> predicted HuBERT speech units -> GSLM unit-to-speech audio in the target own-voice | ProcessingStep.architecture={'stages': ['silent articulation -> 20ch sEMG (5kHz)', 'PCA intrinsic-dimensionality + greedy SFS channel selection', 'sEMG->HuBERT-unit decoder (speaker-independent tokens)', 'GSLM unit-to-speech -> synthesized own-voice audio', 'human transcriber intelligibility rating']} | EvaluationProtocol.experimental_design=pilot: 1 post-laryngectomy patient + 1 healthy reference; 499 date/time utterances silently articulated; 5 human transcribers score synthesized audio | EvaluationRun.execution_artifacts=feasibility result: sEMG->HuBERT->GSLM pipeline yields transcribable speech-like audio post-laryngectomy w/o paired voiced reference; PCA/SFS picks informative channels | extra.Output.output_kind=synthesized own-voice audio reconstructed only from silent sEMG (no vocal tract audio at inference) | Claim.claim_scope=noninvasive sEMG can restore intelligible own-voice speech after total laryngectomy even though no residual voice exists for paired training supervision | Claim.claim_scope=speaker-independent HuBERT tokens decouple articulatory sEMG decoding from voice identity — GSLM then renders the patient's own timbre | ex",
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system (population above; versions merged)"
+  },
+  {
+   "pid": "pmc-13648430-wholebrain-ecog",
+   "key": "t:towardawholebraininterfaceenabledbyhighresolutionsurfaceelectrophysiology",
+   "title": "Toward A Whole-Brain Interface Enabled by High-Resolution Surface Electrophysiology",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-5655781-cnneeg",
+   "key": "t:deeplearningwithconvolutionalneuralnetworksforeegdecodingandvisualization",
+   "title": "Deep learning with convolutional neural networks for EEG decoding and visualization.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-6008331-fingertap",
+   "key": "t:effectsofafingertappingfatiguingtaskonm1intracorticalinhibitionandcentraldriveto",
+   "title": "Effects of a Finger Tapping Fatiguing Task on M1-Intracortical Inhibition and Central Drive to the Muscle.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-6153351-stgspont",
+   "key": "t:spontaneousneuralactivityinthesuperiortemporalgyrusrecapitulatestuningforspeechf",
+   "title": "Spontaneous Neural Activity in the Superior Temporal Gyrus Recapitulates Tuning for Speech Features.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-6587927-p300var",
+   "key": "t:decodingp300variabilityusingconvolutionalneuralnetworks",
+   "title": "Decoding P300 Variability Using Convolutional Neural Networks",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-7266639-hyperalign",
+   "key": "t:hyperalignmentmodelingsharedinformationencodedinidiosyncraticcorticaltopographie",
+   "title": "Hyperalignment: Modeling shared information encoded in idiosyncratic cortical topographies",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-7711077-dynamodel",
+   "key": "t:dynamicmodelingofcommonbrainneuralactivityinmotorimagerytasks",
+   "title": "Dynamic Modeling of Common Brain Neural Activity in Motor Imagery Tasks",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "pmc-8150766-ieegmultibranch",
+   "key": "t:computeraidedintracranialeegsignalidentificationmethodbasedonamultibranchdeeplea",
+   "title": "Computer-Aided Intracranial EEG Signal Identification Method Based on a Multi-Branch Deep Learning Fusion Model and Clinical Validation",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "rs-10911750-eeg-handwriting-trie",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "rs-10911750-handwrieeg",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "rs-10911750-xsadapt",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a surface-EMG speech synthesis system (other signal or task)"
+  },
+  {
+   "pid": "doi-10.1109-isspit.2005.1577192",
+   "key": "pop:doi-10.1109-isspit.2005.1577192",
+   "title": "Lam et al. 2005",
+   "year": 2005,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; cited by the dissertation; outside the collection"
+  },
+  {
+   "pid": "isca-toth09_interspeech",
+   "key": "pop:isca-toth09_interspeech",
+   "title": "Toth et al. 2009",
+   "year": 2009,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; main text"
+  },
+  {
+   "pid": "isca-zahner14_interspeech",
+   "key": "pop:isca-zahner14_interspeech",
+   "title": "Zahner et al. 2014",
+   "year": 2014,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; main text"
+  },
+  {
+   "pid": "isca-diener15_interspeech",
+   "key": "pop:isca-diener15_interspeech",
+   "title": "Diener et al. 2015",
+   "year": 2015,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; main text"
+  },
+  {
+   "pid": "doi-10.1109-embc.2016.7590843",
+   "key": "pop:doi-10.1109-embc.2016.7590843",
+   "title": "Diener et al. 2016",
+   "year": 2016,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; cited by the dissertation as the first real-time EMG-to-speech system; outside the collection"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2738568",
+   "key": "pop:doi-10.1109-taslp-2017-2738568",
+   "title": "Janke and Diener 2017",
+   "year": 2017,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; main text"
+  },
+  {
+   "pid": "isca-diener18_interspeech",
+   "key": "pop:isca-diener18_interspeech",
+   "title": "Diener and Schultz 2018",
+   "year": 2018,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; main text"
+  },
+  {
+   "pid": "isca-diener20b_interspeech",
+   "key": "pop:isca-diener20b_interspeech",
+   "title": "Diener et al. 2020",
+   "year": 2020,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; main text"
+  },
+  {
+   "pid": "doi-10.18653-v1-2020.emnlp-main.445",
+   "key": "pop:doi-10.18653-v1-2020.emnlp-main.445",
+   "title": "Gaddy and Klein 2020",
+   "year": 2020,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; main text"
+  },
+  {
+   "pid": "doi-10.18653-v1-2021.acl-short.23",
+   "key": "pop:doi-10.18653-v1-2021.acl-short.23",
+   "title": "Gaddy and Klein 2021",
+   "year": 2021,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; main text"
+  },
+  {
+   "pid": "arxiv-2108.00190",
+   "key": "pop:arxiv-2108.00190",
+   "title": "Li et al. 2021 (tonal language)",
+   "year": 2021,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; main text"
+  },
+  {
+   "pid": "doi-10.1109-tim.2023.3273660",
+   "key": "pop:doi-10.1109-tim.2023.3273660",
+   "title": "Li et al. 2023",
+   "year": 2023,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; cited by the dissertation; outside the collection"
+  },
+  {
+   "pid": "doi-10.1109-icassp49357.2023.10097120",
+   "key": "pop:doi-10.1109-icassp49357.2023.10097120",
+   "title": "Scheck and Schultz 2023 (SU-E2S)",
+   "year": 2023,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; reprinted in the dissertation"
+  },
+  {
+   "pid": "doi-10.30420-456164039",
+   "key": "pop:doi-10.30420-456164039",
+   "title": "Scheck et al. 2023 (Stream-ETS)",
+   "year": 2023,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; reprinted in the dissertation"
+  },
+  {
+   "pid": "doi-10.30420-456164048",
+   "key": "pop:doi-10.30420-456164048",
+   "title": "Ren et al. 2023",
+   "year": 2023,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; reprinted in the dissertation"
+  },
+  {
+   "pid": "arxiv-2405.08021",
+   "key": "pop:arxiv-2405.08021",
+   "title": "Ren et al. 2024 (Diff-ETS)",
+   "year": 2024,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; main text"
+  },
+  {
+   "pid": "doi-10.1109-embc53108.2024.10781707",
+   "key": "pop:doi-10.1109-embc53108.2024.10781707",
+   "title": "Scheck et al. 2024 (EMG-Vox, 4 speakers)",
+   "year": 2024,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; reprinted in the dissertation"
+  },
+  {
+   "pid": "doi-10.1109-embc53108.2024.10781736",
+   "key": "pop:doi-10.1109-embc53108.2024.10781736",
+   "title": "Hou et al. 2024 (emg2vec)",
+   "year": 2024,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; reprinted in the dissertation"
+  },
+  {
+   "pid": "doi-10.1109-tim.2024.3449948",
+   "key": "pop:doi-10.1109-tim.2024.3449948",
+   "title": "Ullah and Kim 2024 (8 speakers)",
+   "year": 2024,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; cited by the dissertation; outside the collection"
+  },
+  {
+   "pid": "doi-10.21437-iberspeech.2024-17",
+   "key": "pop:doi-10.21437-iberspeech.2024-17",
+   "title": "Del Blanco et al. 2024 (3 speakers)",
+   "year": 2024,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; cited by the dissertation; outside the collection"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2024.101754",
+   "key": "pop:doi-10.1016-j.csl.2024.101754",
+   "title": "Sualiheen and Kim 2025 (EMGVox-GAN)",
+   "year": 2024,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; cited by the dissertation; outside the collection"
+  },
+  {
+   "pid": "doi-10.1038-s41593-025-01905-6",
+   "key": "pop:doi-10.1038-s41593-025-01905-6",
+   "title": "Littlejohn et al. 2025 (EMG transfer of a streaming model)",
+   "year": 2025,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; cited by the dissertation and by emg2speech; outside the collection"
+  },
+  {
+   "pid": "arxiv-2505.13814",
+   "key": "pop:arxiv-2505.13814",
+   "title": "Lee et al. 2025 (articulatory features)",
+   "year": 2025,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; main text"
+  },
+  {
+   "pid": "doi-10.1109-tnsre.2025.3576860",
+   "key": "pop:doi-10.1109-tnsre.2025.3576860",
+   "title": "Zeng et al. 2025 (11 speakers)",
+   "year": 2025,
+   "via": [
+    "population"
+   ],
+   "decision": "include",
+   "reason": "surface-EMG speech synthesis system; cited by the dissertation; outside the collection"
+  }
+ ],
+ "usual_approach": {
+  "design": "per-speaker or single-speaker model",
+  "n": 22,
+  "n_confirmed": 22,
+  "tier": "confirmed",
+  "population_unique": 28,
+  "pids": [
+   "doi-10.1109-taslp-2017-2738568",
+   "doi-10.18653-v1-2021.acl-short.23",
+   "arxiv-2405.08021",
+   "doi-10.1109-icassp49357.2023.10097120"
+  ],
+  "note": "labels per study over 28 prior systems: per- or single-speaker 22; pooled multi-speaker 4 (Scheck et al. 2024, 4 speakers; Ullah and Kim 2024, 8; Del Blanco et al. 2024, 3; Zeng et al. 2025, 11); unclassified 2"
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "role": "target",
+   "loc": "Scheck et al. 2025b, Table III",
+   "quote": "Single-Speaker 26.1 52.6 81.0 79.9 Cross-Speaker 22.6 49.5 38.9 59.7"
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "role": "prior",
+   "loc": "Scheck et al. 2024 (reprinted), Abstract",
+   "quote": "To the best of our knowledge, this is the first work to report that cross-speaker ETS models yielded better results than single-speaker models."
+  },
+  {
+   "pid": "arxiv-2602.01879",
+   "role": "prior",
+   "loc": "Sec. II-A",
+   "quote": "a single speaker [4]"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed": [],
+  "note": "surface-EMG synthesis systems cited by the MyoSound manuscript that are in the collection (Toth 2009, Janke 2017, Gaddy 2020, Gaddy 2021, Li 2021, Lee 2025), all in the population"
+ },
+ "population": {
+  "cutoff": "2025-07",
+  "definition": "Surface-EMG speech synthesis systems (EMG to audible speech, speech features or units for a synthesizer), first public before 2025-07 (target first public 2026-01); versions merged by title; cited studies outside the collection added by DOI and labelled from the citing text.",
+  "included_prior": [
+   {
+    "pid": "doi-10.1109-isspit.2005.1577192",
+    "first_public": "2005",
+    "study": "Lam et al. 2005",
+    "training_pool": "unclassified",
+    "synthesis": "unclassified",
+    "output_voice": "unclassified",
+    "basis": "cited by the dissertation; outside the collection"
+   },
+   {
+    "pid": "isca-toth09_interspeech",
+    "first_public": "2009",
+    "study": "Toth et al. 2009",
+    "training_pool": "per-speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "isca-zahner14_interspeech",
+    "first_public": "2014",
+    "study": "Zahner et al. 2014",
+    "training_pool": "per-speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "isca-diener15_interspeech",
+    "first_public": "2015",
+    "study": "Diener et al. 2015",
+    "training_pool": "per-speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "doi-10.1109-embc.2016.7590843",
+    "first_public": "2016-08",
+    "study": "Diener et al. 2016",
+    "training_pool": "per-speaker",
+    "synthesis": "causal",
+    "output_voice": "one voice",
+    "basis": "cited by the dissertation as the first real-time EMG-to-speech system; outside the collection"
+   },
+   {
+    "pid": "doi-10.1109-taslp-2017-2738568",
+    "first_public": "2017-08",
+    "study": "Janke and Diener 2017",
+    "training_pool": "per-speaker",
+    "synthesis": "causal",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "isca-diener18_interspeech",
+    "first_public": "2018-09",
+    "study": "Diener and Schultz 2018",
+    "training_pool": "per-speaker",
+    "synthesis": "causal",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "isca-diener20b_interspeech",
+    "first_public": "2020-10",
+    "study": "Diener et al. 2020",
+    "training_pool": "per-speaker",
+    "synthesis": "causal",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "doi-10.18653-v1-2020.emnlp-main.445",
+    "first_public": "2020-10",
+    "study": "Gaddy and Klein 2020",
+    "training_pool": "single speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "doi-10.18653-v1-2021.acl-short.23",
+    "first_public": "2021-06",
+    "study": "Gaddy and Klein 2021",
+    "training_pool": "single speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "arxiv-2108.00190",
+    "first_public": "2021-08",
+    "study": "Li et al. 2021 (tonal language)",
+    "training_pool": "per-speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "doi-10.1109-tim.2023.3273660",
+    "first_public": "2023-05",
+    "study": "Li et al. 2023",
+    "training_pool": "per-speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice (auxiliary speaker)",
+    "basis": "cited by the dissertation; outside the collection"
+   },
+   {
+    "pid": "doi-10.1109-icassp49357.2023.10097120",
+    "first_public": "2023-06",
+    "study": "Scheck and Schultz 2023 (SU-E2S)",
+    "training_pool": "single speaker",
+    "synthesis": "offline",
+    "output_voice": "selectable (reference audio)",
+    "basis": "reprinted in the dissertation"
+   },
+   {
+    "pid": "doi-10.30420-456164039",
+    "first_public": "2023-10",
+    "study": "Scheck et al. 2023 (Stream-ETS)",
+    "training_pool": "single speaker",
+    "synthesis": "causal",
+    "output_voice": "one voice",
+    "basis": "reprinted in the dissertation"
+   },
+   {
+    "pid": "doi-10.30420-456164048",
+    "first_public": "2023-10",
+    "study": "Ren et al. 2023",
+    "training_pool": "single speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "reprinted in the dissertation"
+   },
+   {
+    "pid": "arxiv-2405.08021",
+    "first_public": "2024-05",
+    "study": "Ren et al. 2024 (Diff-ETS)",
+    "training_pool": "single speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "doi-10.1109-embc53108.2024.10781707",
+    "first_public": "2024-07",
+    "study": "Scheck et al. 2024 (EMG-Vox, 4 speakers)",
+    "training_pool": "pooled multi-speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "reprinted in the dissertation"
+   },
+   {
+    "pid": "doi-10.1109-embc53108.2024.10781736",
+    "first_public": "2024-07",
+    "study": "Hou et al. 2024 (emg2vec)",
+    "training_pool": "single speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "reprinted in the dissertation"
+   },
+   {
+    "pid": "arxiv-2407.21345",
+    "first_public": "2024-07",
+    "study": "Wu et al. 2024 (necklace)",
+    "training_pool": "per-speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "doi-10.1109-tim.2024.3449948",
+    "first_public": "2024-08",
+    "study": "Ullah and Kim 2024 (8 speakers)",
+    "training_pool": "pooled multi-speaker",
+    "synthesis": "unclassified",
+    "output_voice": "one voice",
+    "basis": "cited by the dissertation; outside the collection"
+   },
+   {
+    "pid": "doi-10.21437-iberspeech.2024-17",
+    "first_public": "2024-11",
+    "study": "Del Blanco et al. 2024 (3 speakers)",
+    "training_pool": "pooled multi-speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "cited by the dissertation; outside the collection"
+   },
+   {
+    "pid": "arxiv-2412.13387",
+    "first_public": "2024-12",
+    "study": "Wu et al. 2024 (multimodal)",
+    "training_pool": "single speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "doi-10.1016-j.csl.2024.101754",
+    "first_public": "2024-12",
+    "study": "Sualiheen and Kim 2025 (EMGVox-GAN)",
+    "training_pool": "unclassified",
+    "synthesis": "unclassified",
+    "output_voice": "unclassified",
+    "basis": "cited by the dissertation; outside the collection"
+   },
+   {
+    "pid": "arxiv-2602.01879",
+    "first_public": "2025-03",
+    "study": "Lee et al. 2025 (face-image voice)",
+    "training_pool": "single speaker",
+    "synthesis": "offline",
+    "output_voice": "selectable (face image)",
+    "basis": "main text"
+   },
+   {
+    "pid": "doi-10.1038-s41593-025-01905-6",
+    "first_public": "2025-03",
+    "study": "Littlejohn et al. 2025 (EMG transfer of a streaming model)",
+    "training_pool": "single speaker",
+    "synthesis": "causal",
+    "output_voice": "one voice",
+    "basis": "cited by the dissertation and by emg2speech; outside the collection"
+   },
+   {
+    "pid": "arxiv-2505.13814",
+    "first_public": "2025-05",
+    "study": "Lee et al. 2025 (articulatory features)",
+    "training_pool": "single speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "arxiv-2506.11862",
+    "first_public": "2025-06",
+    "study": "CoM2S 2025 (synthetic multi-speaker EMG, one real speaker)",
+    "training_pool": "single speaker",
+    "synthesis": "offline",
+    "output_voice": "one voice",
+    "basis": "main text"
+   },
+   {
+    "pid": "doi-10.1109-tnsre.2025.3576860",
+    "first_public": "2025-06",
+    "study": "Zeng et al. 2025 (11 speakers)",
+    "training_pool": "pooled multi-speaker",
+    "synthesis": "offline",
+    "output_voice": "unclassified",
+    "basis": "cited by the dissertation; outside the collection"
+   }
+  ],
+  "n_prior": 28,
+  "training_pool_counts": {
+   "unclassified": 2,
+   "per-speaker": 10,
+   "single speaker": 12,
+   "pooled multi-speaker": 4
+  },
+  "synthesis_counts": {
+   "unclassified": 3,
+   "offline": 19,
+   "causal": 6
+  },
+  "output_voice_counts": {
+   "unclassified": 3,
+   "one voice": 22,
+   "one voice (auxiliary speaker)": 1,
+   "selectable (reference audio)": 1,
+   "selectable (face image)": 1
+  },
+  "causal_and_selectable_voice": 0,
+  "pooled_and_causal": 0,
+  "concurrent": [
+   {
+    "pid": "isca-scheck25_interspeech",
+    "first_public": "2025-08",
+    "note": "DiffMV-ETS, reprinted in the dissertation; single speaker, offline, selectable voice"
+   },
+   {
+    "pid": "arxiv-2510.23969",
+    "first_public": "2025-10",
+    "note": "emg2speech; causal, one voice"
+   },
+   {
+    "pid": "arxiv-2512.15729",
+    "first_public": "2025-12",
+    "note": "TinyMyo; offline"
+   },
+   {
+    "pid": "arxiv-2602.06460",
+    "first_public": "2026-02",
+    "note": "EMG-to-Speech with Fewer Channels; offline"
+   },
+   {
+    "pid": "arxiv-2606-09667-xmask",
+    "first_public": "2026-06",
+    "note": "Cross-modal masking; offline"
+   }
+  ],
+  "later": [
+   {
+    "pid": "arxiv-2609-36687-myocodec",
+    "first_public": "2026-09",
+    "note": "MyoCodec; causal with 100 ms lookahead"
+   },
+   {
+    "pid": "isca-lee26r_interspeech",
+    "first_public": "2026-09",
+    "note": "GETS; offline"
+   },
+   {
+    "pid": "doi-10.1002-lio2.70559",
+    "first_public": "2026-09",
+    "note": "laryngectomy pilot; offline"
+   }
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "doi-10.26092-elib.5498",
+  "year": 2026,
+  "metric": "CER, low-resource speakers, audible EMG, pooled non-causal model (MyoSound)",
+  "value": 38.9,
+  "unit": "%",
+  "timing": "target",
+  "confirmed_in_text": true,
+  "note": "no other study reports on MyoSound or EMG-Vox; pooled-training results on other corpora (Zeng et al. 2025, 11 speakers) use other metrics"
+ },
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 13,
+  "fulltext_only_folders": 61,
+  "usual_approach": {
+   "design": "per-speaker or single-speaker model",
+   "n": 22,
+   "tier": "confirmed",
+   "population_unique": 28
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.26092-elib.5498",
+   "year": 2026,
+   "metric": "CER, low-resource speakers, audible EMG, pooled non-causal model (MyoSound)",
+   "value": 38.9,
+   "unit": "%",
+   "timing": "target",
+   "confirmed_in_text": true,
+   "note": "no other study reports on MyoSound or EMG-Vox; pooled-training results on other corpora (Zeng et al. 2025, 11 speakers) use other metrics"
+  },
+  "read": 2,
+  "read_prior": [
+   "arxiv-2602.01879",
+   "doi-10.26092-elib.5498"
+  ],
+  "unread": 0,
+  "confirmed_unique": 34,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "personalizing-myoelectric-silent-speech-interfaces-via-cross-speaker-training-and-voice-timbre-contr"
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "target": "doi-10.26092-elib.5498",
+ "changed": [
+  "M03",
+  "M13"
+ ],
+ "incidental": [
+  "M08"
+ ],
+ "inherited": {
+  "M01": "Prompted reading, audible and silent, as in the group's EMG-Vox and Gaddy-style hybrid sessions.",
+  "M02": "Wearer's audible audio aligned to silent EMG by DTW (Gaddy and Klein 2020); text-to-speech targets appear only in the reprinted DiffMV-ETS study.",
+  "M04": "Silent or audible articulation plus a voice prompt.",
+  "M05": "8 bipolar facial and neck channels, as in earlier group corpora.",
+  "M06": "ResNet/CNN-Transformer encoder predicting soft speech units (SU-E2S lineage) with signal-level masking.",
+  "M07": "Open vocabulary, no lexicon or language model.",
+  "M09": "Offline evaluation, no confirmation stage.",
+  "M10": "No correction loop.",
+  "M11": "Book sentences with disjoint test sentences plus fixed broadcast-news test sentences.",
+  "M12": "ASR CER and Resemblyzer cosine similarity, per-speaker Wilcoxon tests."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "emg-to-speech-cross-speaker-pooled-training",
+   "inclusion_rule": "Surface-EMG speech synthesis systems classified by training pool: per- or single-speaker models versus one model on pooled real EMG of several speakers; recognition, speech-to-EMG, other signals and reviews excluded; synthetic extra-speaker EMG counts as single-speaker.",
+   "pattern": "EMG + synthesis + cross/multi-speaker",
+   "metric": "CER on the same speakers, pooled vs per-speaker"
+  },
+  {
+   "slot": "M13",
+   "topic": "streaming-voice-selectable-emg-to-speech",
+   "inclusion_rule": "Surface-EMG speech synthesis systems classified by causal (streaming) versus offline synthesis and by selectable versus single output voice.",
+   "pattern": "EMG + streaming/low-latency + synthesis",
+   "metric": "algorithmic latency (ms), voice similarity, CER"
+  },
+  {
+   "slot": "M08",
+   "topic": "biosignal-to-speech-voice-control",
+   "inclusion_rule": "published topic table; surface-EMG subset labelled at the target's time",
+   "pattern": "reuse",
+   "metric": "speaker cosine similarity"
+  }
+ ]
+}

@@ -1529,6 +1529,54 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include EMG speech recognizers that record silent (mouthed, non-audible, subvocal) speech together with audible or whispered speech from the same speakers and report a recognition measure on the silent EMG; classify each by how the silent recognizer uses the other mode: (A) mode-specific training only, (B) models, alignments or pooled training data from audible or whispered EMG (cross-modal testing, cross-modal labeling, mixed training), (C) signal-level mapping of silent EMG toward the other mode. Boundary: silent-only corpora, audible-only recognizers, EMG-to-speech synthesis without a recognition measure, speaking-mode classification, reviews and neuroscience studies are excluded; versions merged by title; every work the target cites is decided.
 - Used in: [Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition](../../reviews/impact-of-lack-of-acoustic-feedback-in-emg-based-silent-speech-recognition/)
 
+## emg-to-speech-cross-speaker-pooled-training
+
+- Table: [`emg-to-speech-cross-speaker-pooled-training.csv`](emg-to-speech-cross-speaker-pooled-training.csv) (1526 slot-filled, 13 pattern match, usual design in 22, 2 read in full)
+- Inclusion rule: Surface-EMG speech synthesis systems (EMG to audible speech, or to speech features or units for a synthesizer) classified by training pool: per-speaker or single-speaker models versus one model trained on pooled real EMG of several speakers, with or without later adaptation. Boundary: recognition-only, classification, speech-to-EMG, other signals and reviews excluded; synthetic EMG of extra speakers added to one real speaker counts as single-speaker; versions of one study count once; cited studies outside the collection are added by DOI.
+- Used in: [Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control](../../reviews/personalizing-myoelectric-silent-speech-interfaces-via-cross-speaker-training-and-voice-timbre-contr/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Towards EMG-to-Speech with a Necklace Form Factor | 2024 |  |
+| Deep Speech Synthesis from Multimodal Articulatory Representations | 2024 |  |
+| Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling | 2025 |  |
+| Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only | 2025 |  |
+| EMG-to-Speech with Fewer Channels |  |  |
+| Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish | 2026 |  |
+| Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control | 2026 |  |
+| Towards EMG-to-Speech with a Necklace Form Factor | 2024 |  |
+| DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets |  |  |
+| Towards EMG-to-Speech with a Necklace Form Factor |  |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2025 |  |
+| Lam et al. 2005 | 2005 |  |
+| Toth et al. 2009 | 2009 |  |
+| Zahner et al. 2014 | 2014 |  |
+| Diener et al. 2015 | 2015 |  |
+| Diener et al. 2016 | 2016 |  |
+| Janke and Diener 2017 | 2017 |  |
+| Diener and Schultz 2018 | 2018 |  |
+| Diener et al. 2020 | 2020 |  |
+| Gaddy and Klein 2020 | 2020 |  |
+| Gaddy and Klein 2021 | 2021 |  |
+| Li et al. 2021 (tonal language) | 2021 |  |
+| Li et al. 2023 | 2023 |  |
+| Scheck and Schultz 2023 (SU-E2S) | 2023 |  |
+| Scheck et al. 2023 (Stream-ETS) | 2023 |  |
+| Ren et al. 2023 | 2023 |  |
+| Ren et al. 2024 (Diff-ETS) | 2024 |  |
+| Scheck et al. 2024 (EMG-Vox, 4 speakers) | 2024 |  |
+| Hou et al. 2024 (emg2vec) | 2024 |  |
+| Ullah and Kim 2024 (8 speakers) | 2024 |  |
+| Del Blanco et al. 2024 (3 speakers) | 2024 |  |
+| Sualiheen and Kim 2025 (EMGVox-GAN) | 2024 |  |
+| Littlejohn et al. 2025 (EMG transfer of a streaming model) | 2025 |  |
+| Lee et al. 2025 (articulatory features) | 2025 |  |
+| Zeng et al. 2025 (11 speakers) | 2025 |  |
+
 ## few-shot-user-vocabulary-enrollment
 
 - Table: [`few-shot-user-vocabulary-enrollment.csv`](few-shot-user-vocabulary-enrollment.csv) (1526 slot-filled, 30 pattern match, usual design in 7, 3 read in full)
