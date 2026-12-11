@@ -1,0 +1,12 @@
+{
+ "short": "About 89% F1-macro for MEG speech detection, well above the 68% reference but below the 92-96% competition winners; its added branches gain less than the seed spread, and training data go unnamed.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LibriBrain 2025 speech detection (speech versus silence per time point, one listener, MEG during audiobook listening), F1-macro on the competition holdout",
+  "paper": "About 89% on the official online test server (paper, Sec. 3.2); 90.74% on the final-ranking holdout, Extended track [@elvers2026pnpl]",
+  "prior_best": "68.04%, organisers' reference model [@landau2025pnpl]",
+  "today": "92.18% Standard track, 95.6% Extended track, final-ranking holdout [@elvers2026pnpl]",
+  "basis": "The only score published more than six months earlier is the reference model; the competition's own final ranking, settled before the arXiv version, put the entry below the Standard- and Extended-track winners."
+ },
+ "position": "The system scores about 89% F1-macro on the competition's online test server (Sec. 3.2) [@li2026mebmspeech], far above the 68.04% of the organisers' published reference model, the earliest score on this task [@landau2025pnpl]; on the final-ranking holdout its team placed at 90.74% in the Extended track, below the Standard-track best of 92.18% and the Extended-track best of 95.6% [@elvers2026pnpl]. The decoder (M06) is standard: a recurrent stage giving a speech probability at every time point drove MEG voice-activity detection in NeuroVAD in 2020 [@dash2020neurovad], and the paper's ablation gives its new multi-scale and BiLSTM branches 0.17 points over the BrainMagic encoder alone, less than one seed standard deviation (Table 1)<!--calc-->. Keeping only the 204 gradiometers at 100 Hz (M05) is standard too, with NeuroVAD as precedent and no 306-channel run behind the claim of no loss (Sec. 1). The strongest overreach is \"strong generalization to unseen sessions\": checkpoints and thresholds are chosen on the reported sessions, and the training data go unnamed although the organisers list the team in the Extended track, whose entrants had to confirm data beyond LibriBrain [@elvers2026pnpl]. The first stated innovation, continuous probability decoding instead of framewise classification, is not scored against the framewise baseline (Sec. 3.2)."
+}
