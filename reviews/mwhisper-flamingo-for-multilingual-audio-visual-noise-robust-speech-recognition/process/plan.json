@@ -1,0 +1,32 @@
+{
+ "target": "arxiv-2502.01547",
+ "aliases": [],
+ "first_public": "2025-02",
+ "window": "prior before 2024-08; [concurrent] 2024-08 to 2025-08; [later] after 2025-08",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Voiced TED speech (MuAViC, 9 languages).",
+  "M02": "Native-script transcripts.",
+  "M04": "Voiced speech with added noise.",
+  "M05": "Lip crops and log-Mel audio.",
+  "M06": "Gated cross-attention fusion in the Whisper decoder, as Whisper-Flamingo; multilingual AV-HuBERT visual encoder, fine-tuned.",
+  "M07": "No external language model.",
+  "M08": "One model transcribing 9 languages.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "MuAViC test splits.",
+  "M12": "One run per setting; ablation on the small model and 5 languages.",
+  "M13": "651M / 1.39B parameters; 4 A6000 GPUs."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "pretrained-asr-initialisation-multilingual-avsr",
+   "metric": "clean MuAViC non-English average WER, AV, 1,141 h fine-tuning",
+   "inclusion_rule": "Multilingual VSR/AVSR decoders with text output that share or transfer a model across two or more languages (the setting of components/M12/multilingual-avsr-run-spread-and-zero-shot-baselines), dated against 2025-02; each prior study labelled by how its recognizer is initialised: from a large ASR model trained on transcribed audio (Whisper), from a self-supervised audio model, Whisper used only to label data or identify the language, or none of these. A second label records whether training withholds a whole modality (modality dropout) and where: before fusion into one encoder, or at the decoder's cross-attention."
+  }
+ ]
+}
