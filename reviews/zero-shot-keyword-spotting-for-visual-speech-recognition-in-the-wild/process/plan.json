@@ -1,0 +1,48 @@
+{
+ "target": "arxiv-1807-08469-zeroshotkws",
+ "versions": [
+  "arxiv-1807-08469-zeroshotkws",
+  "arxiv-1807.08469",
+  "eccv18-stafylakis_zskws",
+  "ecva-stafylakis18-zerokws"
+ ],
+ "first_public": "2018-07",
+ "window": "prior before 2018-01; [concurrent] 2018-01 to 2019-01; [later] after 2019-01",
+ "setting": "decoders taking lip or face video that spot, retrieve or localise a specified word or keyword, or recognise words unseen in training (one population for all slots)",
+ "changed": [
+  "M06",
+  "M02"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "voiced BBC broadcast speech (LRS2), video only",
+  "M03": "LRW-pretrained ResNet front end (same group lineage), fine-tuned on LRS2 pretrain words; curriculum backend",
+  "M04": "voiced speech, video only at use",
+  "M05": "single broadcast camera, face-tracked grayscale crops",
+  "M07": "no lexicon at use; queries of at least 6 phonemes",
+  "M08": "per video-keyword posterior and peak frame",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS2 official split, keyword split of the CMU dictionary",
+  "M12": "EER, MDR/FAR, Top-N, localisation within 2 frames",
+  "M13": "not reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "visual-keyword-spotting",
+   "inclusion_rule": "Decoders taking lip or face video that detect, retrieve or localise a specified word or keyword, or recognise words unseen in training, labelled by how the keyword is specified (fixed set, text query over recognizer output, text query without a recognizer, enrolled examples, synthesised examples); boundary: closed-set word identification on pre-cut clips, forced alignment, still-image grounding and passing mentions do not count; audio-only spotters excluded; versions once.",
+   "pattern": "topic table M06/visual-keyword-spotting plus study-record and main-text keyword checks and the target citations",
+   "design_field": "keyword specification",
+   "metric": "EER and ranking on LRS2 unseen keywords"
+  },
+  {
+   "slot": "M02",
+   "topic": "keyword-query-encoder-supervision",
+   "inclusion_rule": "Same population, labelled by the supervision that shapes the keyword representation (training-only phonetic targets, lexicon or letter-to-sound at search, phoneme query input, word-class labels) and use of keyword boundaries in training; front-end supervision alone does not count.",
+   "pattern": "same population",
+   "design_field": "query supervision",
+   "metric": "EER on LRS2 unseen keywords"
+  }
+ ]
+}
