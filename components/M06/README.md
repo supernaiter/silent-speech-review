@@ -1538,6 +1538,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Surface-EMG speech decoders (recognition or synthesis) whose full text states the analysis frame window and shift, classified by how the setting is chosen: one fixed setting for all speakers (short, 20-32 ms; long, 40 ms or more), a comparison of several settings, or a per-speaker setting chosen on held-out data. Boundary: EMG studies with no speech decoder, ultrasound or video systems whose window applies to the audio target, theses and reviews reporting other studies, and audio-side frame settings are excluded; versions count once.
 - Used in: [Towards a Practical Silent Speech Recognition System](../../reviews/towards-a-practical-silent-speech-recognition-system/)
 
+## emg-isolated-unit-recognizer-features-and-classifier
+
+- Table: [`emg-isolated-unit-recognizer-features-and-classifier.csv`](emg-isolated-unit-recognizer-features-and-classifier.csv) (7345 slot-filled, 238 pattern match, usual design in 3, 4 read in full)
+- Inclusion rule: Surface-EMG recognizers of isolated speech units (vowels, phones, words); design compared is the input unit (a segmented utterance record versus single short frames) and the classifier family; the dated population is first public before 2003-03, resolved from the papers themselves or from the descriptions in the target and in Betts and Jorgensen 2005. Boundary: EMG studies with no recognizer, reviews, EEG-only or acoustic-microphone systems excluded; versions once; the CHI 2003 extended abstract of the same vowel experiment is merged with the target.
+- Used in: [Speech Recognition Using EMG; Mime Speech Recognition](../../reviews/speech-recognition-using-emg-mime-speech-recognition/)
+
 ## emg-speech-encoder-input-and-sequence-model
 
 - Table: [`emg-speech-encoder-input-and-sequence-model.csv`](emg-speech-encoder-input-and-sequence-model.csv) (7345 slot-filled, 83 pattern match, usual design in 18, 3 read in full)

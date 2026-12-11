@@ -7644,7 +7644,8 @@
   "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech",
   "non-audible-murmur-nam-recognition",
   "non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin",
-  "speech-recognition-for-vocalized-and-subvocal-modes-of-production-using-surface-emg-signals-from-the"
+  "speech-recognition-for-vocalized-and-subvocal-modes-of-production-using-surface-emg-signals-from-the",
+  "speech-recognition-using-emg-mime-speech-recognition"
  ],
  "ledger_tally_doi-10.1109-icassp.2003.1200069": {
   "design_slot": "M04",
@@ -8433,5 +8434,117 @@
    "isca-manabe03_eurospeech",
    "ntrs-20030018896"
   ]
- }
+ },
+ "inclusion_rule_speech-recognition-using-emg-mime-speech-recognition": "Production mode of the surface-EMG recognizers first public before 2002-10 (the population used across slots); unvoiced-speech recognizers on other signals except lip video, from the topic table, as context. Boundary: as the topic table; imagined speech, voiced-only recognizers and reviews excluded; versions once.",
+ "filtered_population_speech-recognition-using-emg-mime-speech-recognition": {
+  "cutoff": "prior = first public before 2002-10 (first public 2003-04 through the CHI 2003 extended abstract of the same vowel experiment; Eurospeech 2003 version 2003-09); [concurrent] = 2002-10 to 2003-10; [later] = after 2003-10",
+  "setting": "One setting across slots: recognizers that output text or classes from speech-production signals measured on the speaker; usual-approach and behind counts use its surface-EMG subset (the task of the target); the production-mode check (M04) also covers every unvoiced-speech recognizer in the unvoiced-speech topic table. Same-group papers count as separate designs, but the group's CHI 2003 extended abstract reports the same vowel experiment and is merged with the target as an earlier report of one study; versions of one study count once.",
+  "prior_unique": 2,
+  "prior_pids": [
+   "isca-tatara02_icslp",
+   "Itoh, Takeda, Itakura, ASRU 2001, doi:10.1109/ASRU.2001.1034676 (described through isca-tatara02_icslp ref. [5])"
+  ],
+  "prior_design": {
+   "whispered speech, air microphone": 2,
+   "speech articulated without sound": 0
+  },
+  "emg_mode_check": {
+   "vocalized": 1,
+   "mode not stated or unresolved": 5,
+   "silent": 0
+  },
+  "emg_members": [
+   {
+    "id": "sugie-tsunoda-1985-tbme",
+    "first_public": "1985-07",
+    "source": "target reference [1], described in the target Sec. 3; doi:10.1109/TBME.1985.325564",
+    "speakers": "3 (as Betts and Jorgensen 2005 describe it)",
+    "channels": "3 facial sites",
+    "mode": "not stated in the target",
+    "recognizer": "binary muscle states and an automaton",
+    "task": "5 Japanese vowels, 64% average"
+   },
+   {
+    "id": "morse-obrien-1986-cbm",
+    "first_public": "1986",
+    "source": "described in Betts and Jorgensen 2005 ",
+    "speakers": "2",
+    "channels": "unresolved",
+    "mode": "unresolved",
+    "recognizer": "maximum likelihood",
+    "task": "words"
+   },
+   {
+    "id": "morse-1989-embs",
+    "first_public": "1989",
+    "source": "cited in Betts and Jorgensen 2005, not described",
+    "speakers": "unresolved",
+    "channels": "unresolved",
+    "mode": "unresolved",
+    "recognizer": "unresolved",
+    "task": "unresolved"
+   },
+   {
+    "id": "morse-1991-embs",
+    "first_public": "1991",
+    "source": "target reference [2], described in the target Sec. 3; doi:10.1109/IEMBS.1991.684800",
+    "speakers": "unresolved",
+    "channels": "4 (3 neck, 1 temple)",
+    "mode": "not stated in the target",
+    "recognizer": "frequency components and a neural network",
+    "task": "10 English words, 60%"
+   },
+   {
+    "id": "dtic-ada410037",
+    "first_public": "2001-10",
+    "source": "read; the July 2001 MBEC paper (target reference [3], doi:10.1007/BF02345373) uses the same recording",
+    "speakers": "2",
+    "channels": "5",
+    "mode": "vocalized; records segmented with the acoustic channel as trigger",
+    "recognizer": "LDA (MBEC) and per-word HMM (EMBS) on utterance records",
+    "task": "10 English digits"
+   },
+   {
+    "id": "chan-2002-bmes",
+    "first_public": "2002",
+    "source": "described in Betts and Jorgensen 2005 ",
+    "speakers": "unresolved",
+    "channels": "unresolved",
+    "mode": "vocalized, fused with an acoustic recognizer",
+    "recognizer": "evidence fusion; EMG recognizer unresolved",
+    "task": "words"
+   }
+  ],
+  "concurrent": [
+   "ntrs-20030018896 (Jorgensen, Lee and Agabon, IJCNN 2003, 2003-07, doi:10.1109/IJCNN.2003.1224072): sub-auditory words, neural network",
+   "manabe-chi-2003 (CHI 2003 extended abstract, 2003-04, doi:10.1145/765891.765996): same vowel experiment, merged with the target",
+   "doi-10.1109-icassp.2003.1200069 (NAM recognition, 2003-04)",
+   "isca-nakajima03_eurospeech (2003-09)",
+   "asru2003-heracleous-iterative-mllr-nam (2003-11)"
+  ],
+  "excluded": {
+   "dtic-ada410037": "EMG of vocalized speech",
+   "isca-wrench00_icslp": "articulatory data of voiced speech",
+   "isca-wenndt02_icslp": "whisper versus normal classification, no recognizer"
+  }
+ },
+ "usual_approach_at_target_time_speech-recognition-using-emg-mime-speech-recognition": {
+  "design": "vocalized speech or production mode unresolved",
+  "n": 1,
+  "tier": "confirmed (as read, or as the target, Denby et al. 2010 and Schultz and Wand 2010 describe it), unique studies",
+  "population_unique": 6,
+  "pids": [
+   "dtic-ada410037"
+  ],
+  "note": "6 prior sEMG recognizers: vocalized 1 (Chan et al. 2001), unresolved 5; other signals: whispered audio 2 of 2 (Itoh 2001, Tatara 2002)"
+ },
+ "state_of_the_art_speech-recognition-using-emg-mime-speech-recognition": {
+  "pid": "doi-10.1541-ieejeiss-138-828",
+  "year": 2016,
+  "metric": "five Japanese vowels from sEMG, 95% or more (Murakami et al. 2016, IEEJ Trans. EIS 136(12), as Watanabe et al. 2018 report it); Watanabe et al. themselves about 84% from four neck channels",
+  "value": 95,
+  "unit": "%",
+  "timing": "later"
+ },
+ "verdict_speech-recognition-using-emg-mime-speech-recognition": "standard: no prior recognizer in the population decodes speech articulated without sound, but the production mode of 5 of 6 earlier EMG recognizers, including the 1985 five-vowel study, is unresolved, and Jorgensen et al. 2003 decode sub-auditory EMG concurrently, so a first demonstration is not established"
 }
