@@ -1,0 +1,51 @@
+{
+ "target": "arxiv-2509.21964",
+ "all_pids": [
+  "arxiv-2509.21964"
+ ],
+ "changed": [
+  "M05",
+  "M12"
+ ],
+ "incidental": [
+  "M13"
+ ],
+ "inherited": {
+  "M01": "Cued articulation of isolated commands, vocalized and silent sessions recorded separately",
+  "M02": "Cue-derived class labels; no audio or text supervision",
+  "M03": "Per-condition models for one volunteer; no adaptation",
+  "M04": "Vocalized or silent articulation of eight commands",
+  "M06": "Hand-crafted time and frequency features over seven 200 ms windows into a Random Forest (EMG command-classification lineage)",
+  "M07": "None: closed eight-class decision",
+  "M08": "Class label",
+  "M09": "Offline study; no confirmation step",
+  "M10": "Offline study; no correction step",
+  "M11": "Prompt-synchronized labels"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "wearable-integrated-dry-emg-speech-sensing",
+   "inclusion_rule": "Surface-EMG closed-set classifiers of isolated words, phrases, sentences or commands (silent or voiced), first public before 2025-03, classified by electrode mounting: attached to the skin, finger-mounted and pressed during input, or worn in a device or garment, and whether every electrode including reference and ground is dry. Continuous recognizers, EMG-to-speech synthesis, EEG-led hybrids, non-EMG sensors and reviews excluded; versions once. The topic table rule is kept for its all-years counts.",
+   "pattern": "topic table pattern; fully-dry wording searched over the whole collection",
+   "design_field": "electrode mounting and reference type checked against each source text",
+   "metric": "silent command accuracy with vocabulary size and test separation"
+  },
+  {
+   "slot": "M12",
+   "topic": "wearable-sensor-word-test-split",
+   "inclusion_rule": "The same 23 earlier classifiers, classified by test separation: trials from the training recordings, held-out session after electrode repositioning, held-out speakers, or not resolved.",
+   "pattern": "topic table pattern",
+   "design_field": "test separation checked against each source text",
+   "metric": "accuracy on a held-out session"
+  },
+  {
+   "slot": "M13",
+   "topic": "wearable-speech-sensor-on-device-inference",
+   "inclusion_rule": "The same 23 earlier classifiers, classified by whether a system power figure in mW is reported and where decoding runs.",
+   "pattern": "topic table pattern; mW figures searched in each source text",
+   "design_field": "system power figure",
+   "metric": "system power (mW) with sampling rate and channel count"
+  }
+ ]
+}
