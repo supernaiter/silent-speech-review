@@ -1,0 +1,50 @@
+{
+ "target": "arxiv-2302.02141",
+ "pid_aliases": [
+  "doi-10.1109-tcsvt.2023.3282224"
+ ],
+ "changed": {
+  "M06": {
+   "what": "Bi-GRU over frame differences of 340 dlib lip-to-jaw angles beside a 3D-CNN lip stream, fused by cross-attention, pinyin-cascade decoder on CMLR",
+   "topics": [
+    {
+     "topic": "lip-landmark-geometric-stream",
+     "inclusion_rule": "GRID and CMLR sentence-level text decoders (GRID decision list of the topic table, CMLR decoders of the CMLR topic table, every GRID or CMLR decoder the target cites), versions merged; labelled by whether landmark coordinates or shape parameters enter the recognizer next to pixels. Landmarks used only to crop or align do not count.",
+     "pattern": "published M06/lip-landmark-geometric-stream population; GRID subset from M12/grid-sentence-lipreading-protocol; CMLR subset from M12/cmlr-lipreading-comparison-coverage",
+     "metric": "GRID WER, CMLR CER"
+    }
+   ]
+  }
+ },
+ "incidental": {
+  "M12": {
+   "what": "LipNet split on GRID but a 17.5% LipNet row and no lower earlier result; own 9/2-speaker CMLR split; cited CMLR results omitted",
+   "topics": [
+    {
+     "topic": "grid-sentence-lipreading-protocol",
+     "inclusion_rule": "GRID decoders with per-study split labels; condition: unseen-speaker result on LipNet's held-out speakers compared with LipNet's published figure and the lowest earlier result",
+     "metric": "GRID WER per split"
+    },
+    {
+     "topic": "cmlr-lipreading-comparison-coverage",
+     "inclusion_rule": "CMLR CER decoders dated against 2023-02; labels: run spread, unseen-speaker CER, lists the lowest earlier CER",
+     "metric": "CMLR CER"
+    }
+   ]
+  }
+ },
+ "inherited": {
+  "M01": "GRID and CMLR corpora",
+  "M02": "pinyin and character targets (CSSMCM lineage)",
+  "M03": "training from scratch per corpus",
+  "M04": "voiced speech video",
+  "M05": "mouth crops and dlib landmarks from the same face video",
+  "M07": "not stated",
+  "M08": "character text",
+  "M09": "none",
+  "M10": "none",
+  "M11": "corpus transcripts",
+  "M13": "not stated"
+ },
+ "window": "prior before 2022-08; concurrent 2022-08 to 2023-08"
+}
