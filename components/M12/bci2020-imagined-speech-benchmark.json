@@ -409,6 +409,24 @@
    "loc": "Sec. III",
    "quote": "Therefore we used validation dataset as a test dataset",
    "by": "decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach"
+  },
+  {
+   "pid": "isca-duraisamy25_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3; Table 3",
+   "quote": "We also implemented a cross-subject model with 15-fold validation"
+  },
+  {
+   "pid": "arxiv-2607.27268",
+   "role": "sota",
+   "loc": "Sec. 3.1; Table 3",
+   "quote": "all five models performed at the 20% chance level"
+  },
+  {
+   "pid": "isca-belfrouh26_odyssey",
+   "role": "sota",
+   "loc": "Sec. 3.1; Table 2",
+   "quote": "accuracy remains near the chance level of 20% for five classes"
   }
  ],
  "known_item_recall": {
@@ -465,7 +483,8 @@
   "eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding",
   "leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces",
   "neurottt-bridging-pretraining-downstream-task-misalignment-in-eeg-foundation-models-via-test-tim",
-  "rapid-calibration-for-cross-subject-imagined-speech-decoding-toward-restoring-communication"
+  "rapid-calibration-for-cross-subject-imagined-speech-decoding-toward-restoring-communication",
+  "subject-invariant-dynamic-graph-modeling-for-cross-subject-eeg-imagined-speech-decoding"
  ],
  "ledger_tally_neurottt-bridging-pretraining-downstream-task-misalignment-in-eeg-foundation-models-via-test-tim": {
   "design_slot": "M12",
@@ -1436,5 +1455,78 @@
    "arxiv-2504.03762"
   ],
   "note": "this review's own run of the topic keywords over the candidate list; missed items added from reference lists"
+ },
+ "prior_time_tally_subject-invariant-dynamic-graph-modeling-for-cross-subject-eeg-imagined-speech-decoding": {
+  "window": "prior = first public before 2026-03; [concurrent] 2026-03 to 2027-03; [later] after 2027-03 (target first public 2026-09, Interspeech 2026 proceedings; no earlier version found)",
+  "prior_unique": 7,
+  "design_counts": [
+   {
+    "design": "per-subject training and testing (within-subject folds or released test trials)",
+    "n": 6,
+    "of": 7,
+    "studies": [
+     "arxiv-2012.03632 (2020)",
+     "doi-10.1109-tnsre.2021.3096874 (2021)",
+     "pmc-9354666-bcicomp (competition 2021, report 2022)",
+     "pmc-11595501-hybriddl (2024)",
+     "doi-10.1016-j.imu.2024.101491 (2024)",
+     "arxiv-2509.26301 (2025-09; held-out subjects only for motor imagery)"
+    ]
+   },
+   {
+    "design": "held-out subjects (leave-one-subject-out)",
+    "n": 1,
+    "of": 7,
+    "studies": [
+     "isca-duraisamy25_interspeech (2025-08, same authors)"
+    ]
+   }
+  ],
+  "concurrent": [
+   "isca-belfrouh26_odyssey (2026-06, LOSO, 19.43-21.37%)",
+   "arxiv-2607.27268 (2026-07, LOSO, balanced accuracy 18.9-20.2%)",
+   "doi-10.21203-rs.3.rs-9694892-v1 (2026-05)",
+   "doi-10.1016-j.bspc.2026.109475 (2026-05, transfer with adaptation on the 15 subjects)",
+   "arxiv-2607.03844 (2026-07)",
+   "zenodo-mdrg (2026)",
+   "Adeika and Osuagwu, arXiv 2610.20954 (2026-10, LOSO 0.2063; within subject held-out block 0.3147)"
+  ],
+  "excluded": [
+   "doi-10.3389-fnhum.2022.898300 and pmc-9354666-bci2020 (versions of the competition report, merged)",
+   "duplicate records of the CNN-SNN, benchmark and calibration papers (merged by title)"
+  ],
+  "note": "Unique studies merged by title; labels assigned study by study from the evaluation sections. Of 7 prior studies on these recordings, 1 tests held-out subjects (the same authors, 2025). The target holds out subjects and is the first to place a subject-conditioned module inside that protocol."
+ },
+ "usual_approach_subject-invariant-dynamic-graph-modeling-for-cross-subject-eeg-imagined-speech-decoding": {
+  "design": "per-subject training and testing",
+  "n": 6,
+  "of": 7,
+  "tier": "confirmed",
+  "population_unique": 7,
+  "pids": [
+   "arxiv-2012.03632",
+   "doi-10.1109-tnsre.2021.3096874",
+   "pmc-9354666-bcicomp",
+   "pmc-11595501-hybriddl",
+   "doi-10.1016-j.imu.2024.101491",
+   "arxiv-2509.26301"
+  ]
+ },
+ "known_item_recall_subject-invariant-dynamic-graph-modeling-for-cross-subject-eeg-imagined-speech-decoding": {
+  "seeds": [
+   "isca-duraisamy25_interspeech",
+   "pmc-11595501-hybriddl"
+  ],
+  "found": 2,
+  "recall": 1.0,
+  "note": "decoders on these recordings cited by the target (refs. [13], [12])"
+ },
+ "state_of_the_art_subject-invariant-dynamic-graph-modeling-for-cross-subject-eeg-imagined-speech-decoding": {
+  "pid": "isca-duraisamy25_interspeech",
+  "year": 2025,
+  "timing": "prior",
+  "metric": "best earlier held-out-subject five-word accuracy on these recordings (BiLSTM, 42 channels, three bands), LOSO 15 folds",
+  "value": 25.62,
+  "unit": "% accuracy"
  }
 }
