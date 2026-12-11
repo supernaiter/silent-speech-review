@@ -1,0 +1,86 @@
+{
+ "slug": "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video",
+ "target": "arxiv-2103.00333",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "TaL corpus recording protocol: modal read prompts"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "Audio force-aligned phone targets for a visual bottleneck network, as in the authors' earlier ultrasound phone classification"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "articulatory-recognizer-speaker-adaptation",
+     "inclusion_rule": "Recognizers that decode text from non-acoustic speech signals (articulatory imaging, EMA, EMG, lip video, neural recordings) and apply speaker, session or speaking-mode adaptation of features or model (fMLLR/SAT, Procrustes normalization, unsupervised or test-time adaptation) and report an unadapted comparison. Boundary: acoustic-only ASR, synthesis without recognition and supervised retraining on the full target data are excluded; versions counted once.",
+     "pattern": "fMLLR|feature[- ]space MLLR|speaker[- ]adaptive training|Procrustes|unsupervised (speaker |session |domain )?adaptation|test[- ]time adaptation",
+     "design_field": "full-text regex: fmllr_sat, procrustes, unsupervised_adaptation, test_time_adaptation",
+     "metric": "WER on the mismatched condition, adapted vs unadapted"
+    }
+   ]
+  },
+  "M04": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "overt-to-silent-transfer",
+     "inclusion_rule": "Include studies that apply a decoder trained only on overt (or attempted overt) speech to silent speech (mouthed, silently articulated, inner or imagined speech) without retraining and report the results. Any signal qualifies (neural, EMG, ultrasound, video, etc.). Boundary: those that also train on silent data (such as methods that transfer audible-side targets) are included if they separately report an audible-training-only baseline condition. Exclude those that use an audible model only for time alignment or initialization of silent data. Exclude transfer between whispered and normal voice in acoustic speech. Exclude transfer from listening (perception) to inner speech. Exclude those that only analyse similarity of neural activity without applying a decoder. Exclude matches in reviews or citations only. Count different versions of the same study as one item.",
+     "pattern": "topic table pattern",
+     "design_field": "M05 modalities; include decisions",
+     "metric": "degradation from overt to silent test",
+     "verdict_basis": "ahead, first demonstration at this scale: sentence recognition, modal training, silent test, 82 speakers"
+    }
+   ]
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "TaL ultrasound plus lip video"
+  },
+  "M06": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "ultrasound-tongue-speech-recognition",
+     "inclusion_rule": "Include studies that recognize phones, words or sentences as text from ultrasound tongue images, with or without lip video, in silent or vocalized articulation, and report a recognition error or accuracy. Boundary: exclude ultrasound-to-speech synthesis without a recognition score, tongue contour tracking or clinical phonetics, reviews and surveys (counted in the pattern match but not as designs), and recognition from lips only; count versions once.",
+     "pattern": "topic table pattern",
+     "design_field": "model_family plus full-text regex",
+     "metric": "WER"
+    }
+   ]
+  },
+  "M07": {
+   "class": "inherited",
+   "note": "in-domain bigram LM on a superset of corpus prompts; raised in the claims section"
+  },
+  "M08": {
+   "class": "inherited"
+  },
+  "M09": {
+   "class": "inherited"
+  },
+  "M10": {
+   "class": "inherited"
+  },
+  "M11": {
+   "class": "inherited"
+  },
+  "M12": {
+   "class": "inherited",
+   "note": "speaker overlap between training and test; no repeated runs; no significance tests for WER; discussed in claims section using notes"
+  },
+  "M13": {
+   "class": "inherited"
+  }
+ },
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "continuous-sentence recognition from ultrasound and lip video, one model trained on modal speech of 82 speakers, tested on prompt-matched silent and modal TaL80 sets",
+  "paper": "70.21% silent vs 39.79% modal WER (fMLLR); 69.84% silent after unsupervised test-set adaptation",
+  "prior_best": null,
+  "today": "47.15% silent vs 26.87% voiced WER on a filtered 1,179-utterance TaL80 test set [@beeson2023silent]",
+  "basis": "No earlier study measured modal-to-silent transfer for sentence recognition beyond 8 speakers (Appendix); the same group's concurrent corpus paper tested read speech only, and the 2023 system uses a different, filtered test set and the best LM weight."
+ }
+}
