@@ -1,0 +1,12 @@
+{
+ "short": "Best reported Chinese-LiPS result (1.80% CER vs 2.58% before); a trained reasoning step carries the gain, but no audio-only fine-tuned control and its own test set is not held out.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Chinese-LiPS test set (speaker-disjoint, 21 speakers, 3,908 segments), Mandarin speech with slide video context, CER",
+  "paper": "1.80% CER, VASR (Qwen2.5-Omni-7B with LoRA, about 230 h including the Chinese-LiPS training set) [@tian2026seeing]",
+  "prior_best": "2.58% CER with lips, slide OCR and InternVL2 keywords; 2.99% with slides only; Whisper large-v2 fine-tuned on the 85.37 h training set [@zhao2025chineselips]",
+  "today": "1.80% CER [@tian2026seeing]; no later clean Chinese-LiPS result is lower",
+  "basis": "Same test set and metric; backbones and training data differ (Qwen2.5-Omni-7B and about 230 h against Whisper large-v2 and 85.37 h), and VASR uses no lip stream."
+ },
+ "position": "On the speaker-disjoint Chinese-LiPS test set VASR reaches 1.80% CER, 30% below the best earlier result, 2.58% from the dataset's own fine-tuned Whisper large-v2 with lips and slide text (2.99% without lips); no later clean Chinese-LiPS result is lower. The gain sits in the trained reasoning trace (M06), ahead by design: none of the 12 classified earlier recognisers using visual context beyond the lips trains one model to write a visual description, Pinyin and a disambiguation step before the transcript (Appendix), and removing it costs 0.85 and 1.64 CER points on two test sets. The visual input (M07) is standard, whole-frame features as in 7 of those 12 studies; with no audio-only model fine-tuned on the same 230 hours, the visual share of the drop from the untuned backbone's 22.45% is unmeasured. The 11.02% against 11.81% lead over Gemini 2.5 Pro on the authors' own test set carries little weight: Gemini helped select that set and wrote the training reasoning, and the set is drawn from the training datasets with no stated separation."
+}

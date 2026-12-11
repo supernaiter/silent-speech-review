@@ -1,0 +1,43 @@
+{
+ "target": "arxiv-2603-07263-cavsr",
+ "first_public": "2026-03",
+ "window": "prior before 2025-09; [concurrent] 2025-09 to 2026-09; [later] after 2026-09",
+ "setting": "speech recognisers with text output that use visual information other than the speaker's mouth or face; one population for both topics",
+ "changed": [
+  "M06",
+  "M07"
+ ],
+ "incidental": [
+  "M02",
+  "M11"
+ ],
+ "unchanged": {
+  "M01": "voiced media speech",
+  "M03": "LoRA on Qwen2.5-Omni-7B (backbone recipe)",
+  "M04": "voiced speech",
+  "M05": "audio plus video, no lip stream",
+  "M08": "text",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M12": "CER, one run each",
+  "M13": "7B, 16 A800"
+ },
+ "topics": [
+  {
+   "slot": "M07",
+   "topic": "non-lip-visual-context-speech-recognition",
+   "reuse": null,
+   "inclusion_rule": "recognisers feeding non-lip visual information (whole frames, scenes, slides, OCR, visual descriptions) into transcription, dated against 2026-03",
+   "metric": "Chinese-LiPS test CER"
+  },
+  {
+   "slot": "M06",
+   "topic": "reasoning-trace-before-transcript",
+   "reuse": null,
+   "inclusion_rule": "within that population, recognisers trained to generate intermediate text (visual description, phonetic sequence or reasoning) before the transcript in one model",
+   "metric": "Chinese-LiPS test CER; ablation with and without the trace"
+  }
+ ],
+ "m12": "table row; Table 2 baseline choice goes to the claims section",
+ "m11": "not reported: test-set separation; claims section"
+}
