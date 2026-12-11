@@ -1,0 +1,72 @@
+{
+ "slug": "neural-decoding-of-speech-using-deep-neural-ensembles",
+ "target": "doi-10.64898-2026.06.02.729705",
+ "aliases": [
+  "pmc-13251988-deepems"
+ ],
+ "first_public": "2026-06",
+ "window": "prior before 2025-12; concurrent 2025-12 to 2026-12; later after 2026-12",
+ "slots": {
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "closed-loop-intracranial-speech-decoder-ensembling",
+     "inclusion_rule": "Intracranial (ECoG, sEEG, intracortical) speech decoders that ran online or closed loop during the experiment and output speech units, words, sentences or synthesized speech, first public before 2025-12; labelled by how many independently trained decoders produce the online output (one decoder vs an ensemble combined at test time). Boundary: offline-only decoders, listening-only studies, cursor or non-speech BCIs, reviews and datasets excluded; versions of one study merged; candidates with an ensemble keyword were checked at the matching passage.",
+     "pattern": "intracranial + speech unit + (real-time|online|closed-loop) (ledger text)",
+     "design_field": "number of decoders combined online",
+     "metric": "online word error rate, 125,000-word vocabulary copy task"
+    }
+   ],
+   "note": "Pseudoensembling by test-time noise injection is discussed inside M06; offline ensemble merging is prior work (Benster 2024; Li 2024)."
+  },
+  "M13": {
+   "class": "changed",
+   "note": "Cloud distribution of the base decoders; online extra latency 5.25 s, optimized 2.09 s only in offline replay. No audit; matched null."
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "5-gram WFST + OPT-6.7B rescoring (Willett 2023); fine-tuned LLM merger and prompt format (Li et al. 2024)"
+  },
+  "M12": {
+   "class": "inherited",
+   "lineage": "online copy-task WER with interleaved blocks (Willett 2023; Card 2024)"
+  },
+  "M01": {
+   "class": "inherited",
+   "lineage": "attempted speech copy task (BrainGate2)"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "prompted sentences"
+  },
+  "M03": {
+   "class": "inherited",
+   "lineage": "CTC phoneme RNN, white noise and offsets, online recalibration (Card 2024)"
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "attempted vocalized or mouthed speech"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "Utah arrays, ventral precentral gyrus"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "phonemes to words"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "screen feedback"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "button end-of-sentence"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "participants with ALS and stroke"
+  }
+ }
+}
