@@ -1842,6 +1842,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Using the Electrocorticographic Speech Network to Control a Brain-Computer Interface | 2014 |  |
 | Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
 
+## perceived-phoneme-eeg-held-out-participant-test
+
+- Table: [`perceived-phoneme-eeg-held-out-participant-test.csv`](perceived-phoneme-eeg-held-out-participant-test.csv) (6960 slot-filled, 83 pattern match, usual design in 7, 9 read in full)
+- Inclusion rule: Decoders that classify heard isolated phonemes, syllables, vowels or phoneme categories from single trials of scalp EEG or MEG. Boundary: continuous or sentence-level heard speech, words, envelope tracking, auditory attention, imagined or produced speech without a heard condition, intracranial and fMRI recordings, datasets without a decoder result, neurophysiology without a classifier, reviews and models without recordings are excluded; a study with a heard condition among others is included; versions count once; works the target cites are screened by the same rule. Prior = first public before 2025-09; [concurrent] 2025-09 to 2026-09 (target arXiv v1 2026-03-22).
+- Used in: [CIPHER: Conformer-based Inference of Phonemes from High-density EEG Representations](../../reviews/cipher-conformer-based-inference-of-phonemes-from-high-density-eeg-representations/)
+
 ## perceived-speech-noninvasive-class-definition-and-test-partition
 
 - Table: [`perceived-speech-noninvasive-class-definition-and-test-partition.csv`](perceived-speech-noninvasive-class-definition-and-test-partition.csv) (6960 slot-filled, 581 pattern match, usual design in 9, 5 read in full)
