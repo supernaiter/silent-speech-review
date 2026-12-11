@@ -930,6 +930,17 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same population as M13/wireless-implanted-speech-bci; the design compared is the floor reported for decoding or selection accuracy: a chance level or shuffled or permutation null, and a false-positive (unintended selection) rate. Boundary: full-text pattern counts with the reference list removed (upper bounds; offline classification studies count); a study counts under every design it names.
 - Used in: [Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS](../../reviews/fully-implanted-brain-computer-interface-in-a-locked-in-patient-with-als/)
 
+## inner-speech-yes-no-class-order-and-control-site
+
+- Table: [`inner-speech-yes-no-class-order-and-control-site.csv`](inner-speech-yes-no-class-order-and-control-site.csv) (6960 slot-filled, 7 pattern match, usual design in 3, 3 read in full)
+- Inclusion rule: Decoders of inner, imagined or covert speech whose classes are the answers yes and no (thought, covertly rehearsed or repeated), any sensor, first public before 2025-07 (prior); 2025-07 to 2026-07 is [concurrent]. Versions once (a thesis chapter reproducing an article counts with the article); retracted articles are excluded. Boundary: studies whose own task is not yes or no and that only mention an earlier yes/no study, reviews, imagery tasks used as a code for yes or no (motor or spatial imagery) and datasets without a decoder are excluded. Design compared: whether the two classes are interleaved within a recording run or each recording holds one class; whether test data come from later blocks or sessions; whether a movement channel or a control recording is analysed.
+- Used in: [Remote optical decoding of inner speech in Broca's area via AI-based speckle pattern analysis](../../reviews/remote-optical-decoding-of-inner-speech-in-broca-s-area-via-ai-based-speckle-pattern-analysis/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Online classification of imagined speech using functional near-infrared spectroscopy signals |  |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+
 ## intracortical-communication-rate-benchmark
 
 - Table: [`intracortical-communication-rate-benchmark.csv`](intracortical-communication-rate-benchmark.csv) (6960 slot-filled, 33 pattern match, usual design in 5, 2 read in full)

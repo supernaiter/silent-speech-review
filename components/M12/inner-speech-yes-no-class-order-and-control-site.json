@@ -1,0 +1,604 @@
+{
+ "topic": "inner-speech-yes-no-class-order-and-control-site",
+ "slot": "M12",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(imagin|inner|covert|think)[^|]{0,80}\\byes\\b[^|]{0,20}\\bno\\b|\\byes\\b[^|]{0,20}\\bno\\b[^|]{0,80}(imagin|inner|covert|think)",
+ "scope": "ledger",
+ "fulltext_pattern": "(imagin|covert|inner|think|rehears)\\w*[^.]{0,120}[\"“‘']yes[\"”’']?\\s*(and|or|versus|vs\\.?|/)\\s*[\"“‘']?no\\b",
+ "inclusion_rule": "Decoders of inner, imagined or covert speech whose classes are the answers yes and no (thought, covertly rehearsed or repeated), any sensor, first public before 2025-07 (prior); 2025-07 to 2026-07 is [concurrent]. Versions once (a thesis chapter reproducing an article counts with the article); retracted articles are excluded. Boundary: studies whose own task is not yes or no and that only mention an earlier yes/no study, reviews, imagery tasks used as a code for yes or no (motor or spatial imagery) and datasets without a decoder are excluded. Design compared: whether the two classes are interleaved within a recording run or each recording holds one class; whether test data come from later blocks or sessions; whether a movement channel or a control recording is analysed.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8381,
+  "slot_filled_unique": 6960,
+  "string_match_folders": 9,
+  "string_match_unique": 7,
+  "fulltext_only_folders": 19
+ },
+ "ledger_tally": {
+  "design_slot": "M12",
+  "design_slot_fill": 0.932,
+  "sparse": false,
+  "design_values": [],
+  "pattern_counts": [],
+  "metric_pattern": "accuracy",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "5-class 96.65% macro-acc",
+   "value": 96.65,
+   "unit": "% macro-accuracy",
+   "raw": "5-class Wernicke decoding 96.65% acc / 0.97 F1 / 0.997 AUC @4s calibration, N=13",
+   "pid": "doi-10.21203-rs.3.rs-10789510-v1",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "95.7% accuracy (40-ms inputs, 10-fold CV, 3,180 s balanced)",
+   "value": 95.7,
+   "unit": "%",
+   "raw": "accuracy, 40-ms inputs, 10-fold CV, 3,180 s",
+   "pid": "preprint-rs-8703722",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "5-word DTW framework accuracy",
+   "value": 87.93,
+   "unit": "percent",
+   "raw": "87.93%",
+   "pid": "oa-W2975100131",
+   "year": 2019,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "avg hybrid online accuracy",
+   "value": 79,
+   "unit": "percent",
+   "raw": "79%",
+   "pid": "oa-W3088488915",
+   "year": 2018,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "4-word inner-speech classification accuracy (SVM 59.55 / kNN 56.08)",
+   "value": 59.55,
+   "unit": "percent",
+   "raw": "59.55% SVM, 56.08% kNN (4-class)",
+   "pid": "doi-10.1088-1741-2552-ad3f50",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-12460843-lingdecode",
+  "doi-10.1088-1741-2552-ad3f50",
+  "pmc-9663328-fmriconscious",
+  "pmc13254361-lisp300",
+  "pmc-10461632-namemd",
+  "arxiv-2003.09374",
+  "pmc-6174918-dsbci-review",
+  "doi-10.1016-j.isci.2018.09.016",
+  "pmc-6174918-dsbci",
+  "doi-10.21203-rs.3.rs-10789510-v1",
+  "pmc-10461632-noiseassist",
+  "pmc-5283652-clisfnirs",
+  "pmc-6174918-directspeech",
+  "pmc-12460843-linguistic-neural-decoding",
+  "doi-10.3389-fnhum.2023.1186594",
+  "doi-10.1038-s42003-025-08511-z",
+  "essex-43322-tates-thesis",
+  "doi-10.1016-j.neubiorev.2022.104783",
+  "doi-10.1088-1741-2552-aa8235"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1809.00395",
+   "key": "t:onlineclassificationofimaginedspeechusingfunctionalnearinfraredspectroscopysigna",
+   "title": "Online classification of imagined speech using functional near-infrared spectroscopy signals",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "r-infrared spectroscopy signals | venue=Journal of Neural Engineering (2018) | Study.research_objective=Online 3-class (yes/no/rest) imagined-speech fNIRS BCI: 12 subj, ETG-4000 44ch@10Hz, HbO last-1500ms + RLDA retrained per block; 9/12 above chance final 3",
+   "decision": "include",
+   "reason": "prior (2018): online fNIRS decoder of covertly rehearsed yes or no plus rest; same study as thesis Ch. 5, counted once with oa-W3088488915",
+   "year_checked": 2018,
+   "design": {
+    "class_order": "interleaved (pseudorandom or random)",
+    "test": "online on later blocks or sessions"
+   },
+   "chronology": "prior"
+  },
+  {
+   "pid": "arxiv-2003.09374",
+   "key": "t:anoveldeeplearningarchitecturefordecodingimaginedspeechfromeeg",
+   "title": "A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "own task is not yes or no; mentions an earlier yes/no study"
+  },
+  {
+   "pid": "doi-10.1016-j.isci.2018.09.016",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review",
+   "year_checked": 2018
+  },
+  {
+   "pid": "doi-10.1016-j.neubiorev.2022.104783",
+   "key": "t:opportunitiespitfallsandtradeoffsindesigningprotocolsformeasuringtheneuralcorrel",
+   "title": "Opportunities, pitfalls and trade-offs in designing protocols for measuring the neural correlates of speech",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review of inner-speech measurement protocols",
+   "year_checked": 2022
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-08511-z",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review",
+   "year_checked": 2025
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aa8235",
+   "key": "p:doi-10.1088-1741-2552-aa8235",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "own task is not yes or no; mentions an earlier yes/no study"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad3f50",
+   "key": "t:exploringintertrialcoherenceforinnerspeechclassificationineegbasedbraincomputeri",
+   "title": "Exploring inter-trial coherence for inner speech classification in EEG-based brain-computer interface",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "own task is not yes or no; mentions an earlier yes/no study"
+  },
+  {
+   "pid": "doi-10.1088-2515-7647.ae869f",
+   "key": "t:remoteopticaldecodingofinnerspeechinbrocasareaviaaibasedspecklepatternanalysis",
+   "title": "Remote optical decoding of inner speech in Broca's area via AI-based speckle pattern analysis",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "spot on scalp over Broca's area -> defocused camera secondary-speckle video 1000 fps -> LV-MAE embeddings -> XGBoost -> yes/no inner-speech class | decoder_route=closed_set_classification | model_family=transformer, other | technical_essence=LV-MAE sel",
+   "decision": "exclude",
+   "reason": "target study",
+   "year_checked": 2026
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10789510-v1",
+   "key": "t:noncontactopticaldecodingofmultiplecorticallanguageandauditoryresponsestatesinwe",
+   "title": "Non-contact optical decoding of multiple cortical language and auditory response states in Wernicke's area",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "[later] same-group decoder of heard-speech and music states",
+   "year_checked": 2026
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-8703722-v1",
+   "key": "t:remoteopticaldecodingofinnerspeechinbrocasareaviaaibasedspecklepatternanalysis",
+   "title": "Remote Optical Decoding of Inner Speech in Broca’s Area via AI-based Speckle Pattern Analysis",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "_noncontact | technical_essence=CONTACTLESS optical BCI: laser speckle-pattern dynamics over Broca's area decode binary inner speech (silent \"yes\"/\"no\") — self-supervised conv-LSTM + lightweight classifier adaptation on millions of video frames from 10 volunteers; AUC 0",
+   "decision": "exclude",
+   "reason": "target study (preprint)",
+   "year_checked": 2026
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9141990-v1",
+   "key": "t:contactlessopticaldecodingofcorticallanguageresponsesviaregiontransferablespeckl",
+   "title": "Contactless optical decoding of cortical language responses via region-transferable speckle dynamics",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ordings across inner-speech and comprehension paradigms; fluent English, unfamiliar Swedish | Dataset.content_inventory=inner-speech: binary yes/no covert; comprehension: continuous intelligible English vs incomprehensible Swedish speech; forehead control recordings",
+   "decision": "exclude",
+   "reason": "[concurrent] same-group decoder of heard-speech states; reuses the yes/no recordings only for pretraining",
+   "year_checked": 2026
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1186594",
+   "key": "t:multiclassclassificationofimaginedspeecheegusingnoiseassistedmultivariateempiric",
+   "title": "Multiclass classification of imagined speech EEG using noise-assisted multivariate empirical mode decomposition and multireceptive field convolutional neural network",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "own task is not yes or no; mentions an earlier yes/no study",
+   "year_checked": 2023
+  },
+  {
+   "pid": "essex-43322-tates-thesis",
+   "key": "t:researchingtheviabilityofspeechimageryasabciparadigm",
+   "title": "Researching The Viability of Speech Imagery as a BCI Paradigm",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "2026, not prior; describes an earlier yes/no study",
+   "year_checked": 2026
+  },
+  {
+   "pid": "figshare-30133477-eeg-imagined",
+   "key": "t:aneegimaginedspeechdatasetforbciapplicationswithbinaryandnumericalstimuli",
+   "title": "An EEG Imagined Speech Dataset for BCI Applications with Binary and Numerical Stimuli",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "taset_resource | Study.research_objective=release imagined-speech EEG dataset for BCI research | Study.unit_of_analysis=imagined-speech EEG trials: Spanish Yes/No + One/Two/Three | task_encoding=imagined_utterance | task_family=isolated_word_recognition | target_population=speech_i",
+   "decision": "exclude",
+   "reason": "2026 EEG yes/no dataset, not prior",
+   "year_checked": 2026
+  },
+  {
+   "pid": "oa-W2975100131",
+   "key": "t:towardanimaginedspeechbasedbraincomputerinterfaceusingeegsignals",
+   "title": "Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals",
+   "year": 2019,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "Hearing Research Group), White Rose eTheses 24588 | task_family=isolated_word_recognition | extra.Task.target=classify imagined words (/ba/, /ka/, Right, Left, Up, Down, Yes, No, Sad, Happy, Help set; 5-word subset) vs each other and vs non-speech/silence from EEG | production_labels=instructed_i",
+   "decision": "exclude",
+   "reason": "five imagined command words, not yes or no (read for its analysis of block recording order)",
+   "year_checked": 2019
+  },
+  {
+   "pid": "oa-W3088488915",
+   "key": "t:developmentofahybridbcibasedonimaginedspeechusingeegandfnirsphdthesis",
+   "title": "Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis)",
+   "year": 2018,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "EG/fNIRS); ~80 online trials per session; no knowledge of next trial type | Dataset.collection_protocol=own collection: yes/no/rest imagined-speech trials with yes in UPPERCASE / no lowercase cues; ~60-80 trials per class | Representation.windowing=AR-model",
+   "decision": "include",
+   "reason": "prior: thesis holding three yes/no studies, each with trials in pseudorandom order: offline EEG (Ch. 3, IEEE/ACM TASLP 2017), online EEG (Ch. 4, Int. J. Neural Syst. 2017), online fNIRS and hybrid (Ch. 5-6, J. Neural Eng. 2019 and Brain-Computer Interfaces 2019)",
+   "year_checked": 2018,
+   "design": {
+    "class_order": "interleaved (pseudorandom or random)",
+    "test": "online on later blocks or sessions"
+   },
+   "chronology": "prior"
+  },
+  {
+   "pid": "pmc-10461632-namemd",
+   "key": "t:multiclassclassificationofimaginedspeecheegusingnoiseassistedmultivariateempiric",
+   "title": "Multiclass classification of imagined speech EEG using noise-assisted multivariate empirical mode decomposition and multireceptive field convolutional neural network",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "own task is not yes or no; mentions an earlier yes/no study (version of fnhum 2023)",
+   "year_checked": 2023
+  },
+  {
+   "pid": "pmc-10461632-noiseassist",
+   "key": "t:multiclassclassificationofimaginedspeecheegusingnoiseassisted",
+   "title": "Multiclass classification of imagined speech EEG using noise-assisted",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "own task is not yes or no; mentions an earlier yes/no study (version of fnhum 2023)",
+   "year_checked": 2023
+  },
+  {
+   "pid": "pmc-12460843-lingdecode",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review (version)",
+   "year_checked": 2025
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review (version)",
+   "year_checked": 2025
+  },
+  {
+   "pid": "pmc-13642280-megsensors",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s/no spontaneous+intended speech corpus | task_family=isolated_word_recognition | extra.Production.scope_note=intended (imagined) + overt cued yes/no responses decoded from MEG | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameter",
+   "decision": "exclude",
+   "reason": "2026 MEG intended yes/no decoder, not prior",
+   "year_checked": 2026
+  },
+  {
+   "pid": "pmc-5283652-clisfnirs",
+   "key": "t:braincomputerinterfacebasedcommunicationinthecompletelylockedinstate",
+   "title": "Brain-Computer Interface-Based Communication in the Completely Locked-In State",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "fNIRS yes/no decoder in locked-in patients; retracted 2019 (PLOS Biology 17(12): e3000607); not counted",
+   "year_checked": 2017
+  },
+  {
+   "pid": "pmc-6174918-directspeech",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review (version)",
+   "year_checked": 2018
+  },
+  {
+   "pid": "pmc-6174918-dsbci",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review (version)",
+   "year_checked": 2018
+  },
+  {
+   "pid": "pmc-6174918-dsbci-review",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review (version)",
+   "year_checked": 2018
+  },
+  {
+   "pid": "pmc-9663328-fmriconscious",
+   "key": "t:useoffunctionalmagneticresonanceimagingtoassesscognitionandconsciousnessinsevere",
+   "title": "Use of functional magnetic resonance imaging to assess cognition and consciousness in severe Guillain-Barre syndrome",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "fMRI motor or spatial imagery used to answer questions; not inner speech of yes or no",
+   "year_checked": 2023
+  },
+  {
+   "pid": "pmc13254361-lisp300",
+   "key": "t:anintelligenteegbasedensembleframeworkforcommunicationassistanceinlockedinsyndro",
+   "title": "An intelligent EEG-based ensemble framework for communication assistance in Locked-In Syndrome patients",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "2026, own task is P300 communication; mentions earlier yes/no work",
+   "year_checked": 2026
+  },
+  {
+   "pid": "preprint-rs-8703722",
+   "key": "t:remoteopticaldecodingofinnerspeechinbrocasareaviaaibasedspecklepatternanalysis",
+   "title": "Remote Optical Decoding of Inner Speech in Broca’s Area via AI-based Speckle Pattern Analysis",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ary inner speech from remote optical speckle-pattern dynamics over Broca’s area with minimal calibration | claim=binary inner speech (\"yes\"/\"no\") is decodable contactless from speckle-pattern dynamics over Broca’s area at 95.7% accuracy / 0.97 AUC on 40-ms window",
+   "decision": "exclude",
+   "reason": "target study (preprint)",
+   "year_checked": 2026
+  }
+ ],
+ "read_fulltext": [
+  {
+   "pid": "oa-W3088488915",
+   "role": "prior",
+   "loc": "Sec. 4.3.4; Ch. 4 abstract",
+   "quote": "The trials were presented in pseudorandom order such that equal numbers of yes and no responses were acquired."
+  },
+  {
+   "pid": "arxiv-1809.00395",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "Each online block consisted of 24 trials, 8 trials per class, presented in a pseudorandom order."
+  },
+  {
+   "pid": "oa-W2975100131",
+   "role": "prior",
+   "loc": "Sec. 5.3.3, Table 5.5",
+   "quote": "having each word recorded in one separate block leads to a high temporal correlation in EEG patterns across different words"
+  },
+  {
+   "pid": "oa-W3088488915",
+   "role": "sota",
+   "loc": "Ch. 4 abstract",
+   "quote": "The online classification of yes vs. no yielded an average accuracy of 69.3%±14.1"
+  },
+  {
+   "pid": "oa-W3088488915",
+   "role": "prior",
+   "loc": "Sec. 3.3.4",
+   "quote": "Each session was comprised of 90 trials divided equally into “yes”, “no” and rest trials presented in pseudorandom order."
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "missed": []
+ },
+ "usual_approach": {
+  "design": "yes and no trials interleaved in pseudorandom order",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 5,
+  "pids": [
+   "oa-W3088488915",
+   "arxiv-1809.00395"
+  ],
+  "basis": "prior_tally: 3 distinct studies with source text (one group), all interleaved; 2 studies without source text unclassified"
+ },
+ "prior_tally": {
+  "population": 5,
+  "with_source_text": 3,
+  "design_counts": [
+   {
+    "design": "classes interleaved within each run (pseudorandom order)",
+    "n": 3,
+    "of": 3,
+    "names": [
+     "Rezazadeh Sereshkeh et al. 2017 offline EEG (thesis Ch. 3)",
+     "Rezazadeh Sereshkeh et al. 2017 online EEG (thesis Ch. 4)",
+     "Rezazadeh Sereshkeh et al. 2018/2019 online fNIRS and hybrid (thesis Ch. 5-6)"
+    ]
+   },
+   {
+    "design": "one class per recording (class-blocked)",
+    "n": 0,
+    "of": 3
+   },
+   {
+    "design": "test on later blocks or sessions",
+    "n": 2,
+    "of": 3
+   },
+   {
+    "design": "EMG and motor-region removal analysis",
+    "n": 1,
+    "of": 3
+   },
+   {
+    "design": "unclassified (no source text): Gallegos-Ayala et al. 2014, about 76% online in one patient; Hwang et al. 2016, about 76% offline",
+    "n": 2,
+    "of": 5
+   }
+  ],
+  "excluded": "Chaudhary et al. 2017 (PLOS Biology), retracted 2019",
+  "block_order_evidence": "Alsaleh 2019 (prior, five imagined words): recording each word in its own block raises within-block accuracy (71.65%) over mixed blocks (62.94%) and is attributed to temporal correlation"
+ },
+ "state_of_the_art": {
+  "pid": "oa-W3088488915",
+  "year": 2017,
+  "metric": "binary yes versus no covert repetition, scalp EEG, online test in a later session, trials in pseudorandom order, 12 participants, chance 50%",
+  "value": 69.3,
+  "unit": "% accuracy",
+  "timing": "prior",
+  "note": "higher earlier yes/no figures, about 76% from fNIRS (Gallegos-Ayala et al. 2014, one patient online; Hwang et al. 2016, offline), are reported in the thesis; the 2017 PLOS Biology fNIRS study is retracted"
+ },
+ "tally": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 7,
+  "fulltext_only_folders": 19,
+  "usual_approach": {
+   "design": "yes and no trials interleaved in pseudorandom order",
+   "n": 3,
+   "tier": "confirmed",
+   "population_unique": 5
+  },
+  "state_of_the_art": {
+   "pid": "oa-W3088488915",
+   "year": 2017,
+   "metric": "binary yes versus no covert repetition, scalp EEG, online test in a later session, trials in pseudorandom order, 12 participants, chance 50%",
+   "value": 69.3,
+   "unit": "% accuracy",
+   "timing": "prior",
+   "note": "higher earlier yes/no figures, about 76% from fNIRS (Gallegos-Ayala et al. 2014, one patient online; Hwang et al. 2016, offline), are reported in the thesis; the 2017 PLOS Biology fNIRS study is retracted"
+  },
+  "read": 3,
+  "read_prior": [
+   "arxiv-1809.00395",
+   "oa-W2975100131",
+   "oa-W3088488915"
+  ],
+  "unread": 0,
+  "confirmed_unique": 2,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "remote-optical-decoding-of-inner-speech-in-broca-s-area-via-ai-based-speckle-pattern-analysis"
+ ]
+}

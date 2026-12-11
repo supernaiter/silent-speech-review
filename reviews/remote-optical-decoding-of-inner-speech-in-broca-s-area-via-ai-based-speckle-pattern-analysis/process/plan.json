@@ -1,0 +1,48 @@
+{
+ "target": "doi-10.1088-2515-7647.ae869f",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "silent repetition of yes or no throughout 20 s recordings (morning); answer after a beep (midday)",
+  "M02": "class labels; unlabelled pretraining data",
+  "M03": "LOSO self-supervised pretraining on nine participants plus per-participant calibration (same lineage as same-group 2025 ConvLSTM work)",
+  "M04": "inner speech of yes or no",
+  "M07": "none",
+  "M08": "binary label",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "instructed word of each recording",
+  "M13": "laboratory, head support, 532 nm laser, eye protection"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "inner-speech-decoder-sensor-type",
+   "inclusion_rule": "Decoders or decoding analyses of inner, imagined or covert speech content (task-evoked inner speech, instructed speech imagery, thought yes or no answers) from any sensor, first public in 2024 or earlier (prior); 2025 entries are listed separately because their month is unresolved against the ±6-month window (2025-07 to 2026-07 is [concurrent]); 2026 entries are [concurrent] or [later]. Versions of one study count once (merged by title). Boundary: reviews, surveys, perspectives and theory papers, behavioural or audio-visual studies without a neural decoder, silent-articulation decoders (lip, tongue, muscle) and studies with no decoding result are excluded; the target and its preprint versions are excluded from the count. Design compared: sensor placement (implanted electrodes; on-scalp or on-skin contact sensors such as EEG, fNIRS and EMG; scanner-based fMRI or MEG; remote sensing at a distance from the head).",
+   "pattern": "task_evoked_inner_speech|instructed_imagery|spontaneous_inner_speech|think(ing)? .?yes",
+   "fulltext_pattern": "(secondary|defocused|laser) speckle|speckle[- ]pattern (analysis|video|dynamics)|remote photonic",
+   "design_field": "modalities",
+   "metric": "accuracy, higher better"
+  },
+  {
+   "slot": "M06",
+   "topic": "inner-speech-yes-no-decoder-features",
+   "inclusion_rule": "Same population as the M12 topic on yes/no inner-speech decoders (three prior works). Design compared: the feature extractor and classifier, and whether a representation is pretrained on other participants without labels.",
+   "design_field": "features and classifier",
+   "metric": "accuracy, higher better"
+  },
+  {
+   "slot": "M12",
+   "topic": "inner-speech-yes-no-class-order-and-control-site",
+   "inclusion_rule": "Decoders of inner, imagined or covert speech whose classes are the answers yes and no (thought, covertly rehearsed or repeated), any sensor, first public before 2025-07 (prior); 2025-07 to 2026-07 is [concurrent]. Versions once. Boundary: studies whose own task is not yes or no and that only mention an earlier yes/no study, reviews, imagery tasks used as a code for yes or no (motor or spatial imagery) and datasets without a decoder are excluded. Design compared: whether the two classes are interleaved within a recording run or each recording holds one class; whether test data come from later blocks or sessions; whether a movement channel or a control recording is analysed.",
+   "pattern": "(imagin|inner|covert|think)[^|]{0,80}\\byes\\b[^|]{0,20}\\bno\\b",
+   "design_field": "class order, test separation, control recording",
+   "metric": "accuracy, higher better"
+  }
+ ]
+}
