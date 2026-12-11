@@ -3403,7 +3403,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`du-in-seeg-word-classifier-architecture.csv`](du-in-seeg-word-classifier-architecture.csv) (7345 slot-filled, 6 pattern match, usual design in 3, 3 read in full)
 - Inclusion rule: Decoders evaluated on the Du-IN sEEG 61-word reading task with per-subject models; design compared: decoder architecture and whether it is pretrained on unlabelled recordings of the same subject. Boundary: models re-run as baselines inside another paper are not separate studies; reviews and papers that only cite the dataset are excluded; versions merged by title.
-- Used in: [NeuroSketch: A Practical Design Recipe for Neural Decoding](../../reviews/neurosketch-a-practical-design-recipe-for-neural-decoding/)
+- Used in: [BrainStratify: Coarse-to-Fine Disentanglement of Intracranial Neural Dynamics](../../reviews/brainstratify-coarse-to-fine-disentanglement-of-intracranial-neural-dynamics/), [NeuroSketch: A Practical Design Recipe for Neural Decoding](../../reviews/neurosketch-a-practical-design-recipe-for-neural-decoding/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

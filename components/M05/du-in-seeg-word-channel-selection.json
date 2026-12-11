@@ -1,0 +1,527 @@
+{
+ "topic": "du-in-seeg-word-channel-selection",
+ "slot": "M05",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "Du-IN|61[- ]word|61 (Chinese|Mandarin) words",
+ "scope": "ledger",
+ "fulltext_pattern": "Du-IN",
+ "inclusion_rule": "Decoders evaluated on the Du-IN sEEG 61-word reading task with per-subject models; design compared: how the channel subset is chosen (supervised ranking on labelled trials, unsupervised grouping, or the dataset's fixed subset) and from which data. Boundary: channel-selection baselines re-run inside another paper are not separate studies; reviews and papers that only cite the dataset are excluded; versions merged by title.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8898,
+  "slot_filled_unique": 7329,
+  "string_match_folders": 6,
+  "string_match_unique": 6,
+  "fulltext_only_folders": 11
+ },
+ "ledger_tally": {
+  "design_slot": "M05",
+  "design_slot_fill": 0.989,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "Acquisition.sensor_geometry=seeg depth electrodes (open datasets) + epidural ecog (collected)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2505.20480"
+    ]
+   },
+   {
+    "design": "sensor_hardware=stereo-electroencephalography (seeg) depth electrodes (du-in public corpus)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2509.24700"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "acc|top-1|61",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "angrick listener ident acc",
+   "value": 80,
+   "unit": "percent",
+   "raw": "80",
+   "pid": "arxiv-2603.12279",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "invasive median multiclass accuracy",
+   "value": 77.7,
+   "unit": "percent",
+   "raw": "77.7% (IQR 61.4-93.2), N=82 comparable",
+   "pid": "pmc-13383455-b2srev",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "top-1 accuracy subj-01 (%)",
+   "value": 76.24,
+   "unit": "percent",
+   "raw": "subj-01 76.24±2.62%",
+   "pid": "arxiv-2509.24700",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "top1 accuracy",
+   "value": 62.7,
+   "unit": "percent",
+   "raw": "61-word top-1 accuracy",
+   "pid": "arxiv-2405.11459",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "initial accuracy",
+   "value": 59.54,
+   "unit": "percent",
+   "raw": "Mean initial accuracy (speaking)",
+   "pid": "arxiv-2603.12628-ub2t",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "BrainStack SOTA accuracy",
+   "value": 41.87,
+   "unit": "percent",
+   "raw": "BrainStack avg word-level accuracy (24-way)",
+   "pid": "arxiv-2601.21148",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "SEMKEY retrieval accuracy",
+   "value": 29.56,
+   "unit": "percent",
+   "raw": "SEMKEY 10-way retrieval accuracy (no TF)",
+   "pid": "arxiv-2603.03312",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "SVM accuracy (SMN+LAN)",
+   "value": 11,
+   "unit": "percent",
+   "raw": "11%",
+   "pid": "doi-10.1101-2024.07.18.604038",
+   "year": 2024,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "doi-10.1186-s12911-026-03552-8",
+  "pmc-12460843-linguistic-neural-decoding",
+  "pmc-13383455-b2srev",
+  "pmc-12460843-lingdecode",
+  "doi-10.1038-s42003-025-08511-z",
+  "arxiv-2603.12279",
+  "arxiv-2601.21148",
+  "arxiv-2603.12628-ub2t",
+  "arxiv-2603-12279-icbci",
+  "pmc-13383455-b2s",
+  "arxiv-2603.03312"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2405.11459",
+   "key": "t:duindiscreteunitsguidedmaskmodelingfordecodingspeechfromintracranialneuralsignal",
+   "title": "Du-IN: Discrete units-guided mask modeling for decoding speech from Intracranial Neural signals",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=10.48550/arXiv.2405.11459 | title=Du-IN: Discrete units-guided mask modeling for decoding speech from Intracranial Neural signals | authors=Hui Zheng, Hai-Teng",
+   "decision": "include",
+   "reason": "prior (2024-05): top 10 channels ranked by learned spatial weights, chosen on the training set (supervised)"
+  },
+  {
+   "pid": "arxiv-2505.20480",
+   "key": "t:brainstratifycoarsetofinedisentanglementofintracranialneuraldynamics",
+   "title": "BrainStratify: Coarse-to-Fine Disentanglement of Intracranial Neural Dynamics",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "annel-selection efficiency | task_encoding=natural_utterance | task_family=isolated_word_recognition | extra.Task.scope=61-word CLS and 49-syllable CTC decoding from sEEG/ECoG (incl. overt word reading); genuine neural language decoding, not stimu",
+   "decision": "include",
+   "reason": "target (2025-05): evaluated on the 61-word task"
+  },
+  {
+   "pid": "arxiv-2509.24700",
+   "key": "t:arobustmultiscaleframeworkwithtesttimeadaptationforseegbasedspeechdecoding",
+   "title": "A Robust Multi-Scale Framework with Test-Time Adaptation for sEEG-Based Speech Decoding",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "k_encoding=natural_utterance | target_population=speech_impairment | intended_use_cases=speech_restoration | dataset_id=DU-IN public sEEG spoken-word benchmark (61 Mandarin words) | Dataset.content_inventory={'subjects': 12, 'words': 61, 'langua",
+   "decision": "include",
+   "reason": "concurrent (2025-09): evaluated on the 61-word task"
+  },
+  {
+   "pid": "arxiv-2512.09524",
+   "key": "t:neurosketchapracticaldesignrecipeforneuraldecoding",
+   "title": "NeuroSketch: A Practical Design Recipe for Neural Decoding",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "_inner_speech, speech_restoration | tested_population=healthy_volunteers, other | Dataset.content_inventory=8 datasets: Du-IN speech EEG; Chisco 125ch/3subj/45x150 trials 5s read+3.3s imagined speech 6681 Chinese sentences 39 categories w/ verba",
+   "decision": "include",
+   "reason": "later (2025-12): the dataset's 10 channels per subject"
+  },
+  {
+   "pid": "arxiv-2601.21148",
+   "key": "t:brainstackneuromoewithfunctionallyguidedexpertroutingforeegbasedlanguagedecoding",
+   "title": "BrainStack: Neuro-MoE with Functionally Guided Expert Routing for EEG-Based Language Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "scalp EEG; the Du-IN recordings are not evaluated"
+  },
+  {
+   "pid": "arxiv-2603-12279-icbci",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2603.03312",
+   "key": "t:escapingthebleutrapasignalgroundedframeworkwithdecoupledsemanticguidanceforeegto",
+   "title": "Escaping the BLEU Trap: A Signal-Grounded Framework with Decoupled Semantic Guidance for EEG-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "EEG-to-text decoder; cites Du-IN only"
+  },
+  {
+   "pid": "arxiv-2603.12279",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review of Neural Mechanisms, Hardware, Algorithms, Evaluation, Clinical Pathways and Future Directions",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2603.12628-ub2t",
+   "key": "t:towardsunifiedbraintotextdecodingacrossspeechproductionandperception",
+   "title": "Towards unified brain-to-text decoding across speech production and perception",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "own intracranial recordings; cites Du-IN only"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-08511-z",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1101-2024.07.18.604038",
+   "key": "t:howdoweimagineaspeechatriplenetworkmodelforsituationallysimulatedinnerspeech",
+   "title": "How do we imagine a speech? A triple network model for situationally simulated inner speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r TR=2.16s 68 slices 2mm voxels (Bimodal dataset) | Session.session_timing=10 sessions, each a contextual backdrop with 61 words/trials; word 3s + 1.5s ISI; story order randomized | Dataset.collection_protocol=Kaiser et al. 2022 fMRI dataset of si",
+   "decision": "exclude",
+   "reason": "imagined-speech network study; not the Du-IN task"
+  },
+  {
+   "pid": "doi-10.1186-s12911-026-03552-8",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "systematic review"
+  },
+  {
+   "pid": "isca-wong15_interspeech",
+   "key": "t:developmentofacantonesedysarthricspeechcorpus",
+   "title": "Development of a Cantonese Dysarthric Speech Corpus",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "om 11 dysarthric subjects + 2.5 h from 5 controls collected; target 100 dysarthric patients and >=30 controls; Task 1 = 61 word prompts (HKCAT 49 words + 12 extra), Task 2 = 23 short sentences covering all Cantonese initials/finals/lexical tones (",
+   "decision": "exclude",
+   "reason": "dysarthric speech corpus; not a neural decoder"
+  },
+  {
+   "pid": "pmc-12460843-lingdecode",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "pmc-13383455-b2s",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "systematic review"
+  },
+  {
+   "pid": "pmc-13383455-b2srev",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "systematic review"
+  },
+  {
+   "pid": "biorxiv-10.1101-2024.10.16.618686",
+   "key": "t:duinv2unleashingthepowerofvectorquantizationfordecodingcognitivestatesfromintracranialneuralsignals",
+   "title": "Du-IN-v2: Unleashing the Power of Vector Quantization for Decoding Cognitive States from Intracranial Neural Signals",
+   "year": 2024,
+   "via": [
+    "citation search"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-10), same group, 61-word task; top 10 channels chosen on the training set; outside the collection"
+  }
+ ],
+ "usual_approach": {
+  "design": "supervised ranking: top 10 channels by learned spatial weights, chosen on the training set",
+  "n": 2,
+  "tier": "confirmed",
+  "population_unique": 2,
+  "pids": [
+   "arxiv-2405.11459",
+   "biorxiv-10.1101-2024.10.16.618686"
+  ],
+  "note": "Both prior decoders on the task; the [later] NeuroSketch uses the dataset's 10 channels. The count describes this task only. Label-free channel grouping before the target, named from its comparisons: PopT connectivity from a spatial-context pretrained model (arXiv 2406.03044, 2024-06, prior). The forecasting methods DUET (arXiv 2412.10859, 2024-12, within the [concurrent] window) and CCM are also run by the target. Supervised single-channel ranking: BrainBERT (2023)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2505.20480",
+   "role": "target",
+   "loc": "Table 2; Sec. 3.2",
+   "quote": "BrainStra.-Coarse % 11.33 57.79±4.16"
+  },
+  {
+   "pid": "arxiv-2405.11459",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "we utilize these top 10 channels (selected according to train-set) for both pre-training and downstream evaluation."
+  },
+  {
+   "pid": "biorxiv-10.1101-2024.10.16.618686",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "we utilize these top 10 channels (selected according to train-set) for both pre-training and downstream evaluation."
+  },
+  {
+   "pid": "biorxiv-10.1101-2024.10.16.618686",
+   "role": "sota",
+   "loc": "Sec. 1; Table 2",
+   "quote": "Du-IN-v2 achieves top-1 accuracy of 64.53% on the 61-word classification task"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": []
+ },
+ "target_time_population": {
+  "target_first_public": "2025-05",
+  "population": "Decoders evaluated on the Du-IN sEEG word-reading recordings (12 subjects, 61 Mandarin words, per-subject models); 17 candidate records merged by title into 12 studies, plus Du-IN-v2 from the same group (bioRxiv, outside the collection): 13 studies; 4 included for this target (target, 2 prior, 1 [concurrent]) and 1 [later]; 8 excluded (3 reviews; 5 that cite the dataset without evaluating on it or are not decoders). Window from the target's first public date 2025-05-26: prior before 2024-11-26; [concurrent] 2024-11-26 to 2025-11-26; [later] after 2025-11-26.",
+  "decisions": [
+   {
+    "pid": "arxiv-2405.11459",
+    "first_public": "2024-05",
+    "timing": "prior",
+    "decision": "include",
+    "channel_selection": "top 10 channels ranked by learned spatial weights, chosen on the training set (supervised)",
+    "decoder": "region-level encoder, one-codebook VQ-VAE then mask-modelling pretraining per subject"
+   },
+   {
+    "pid": "biorxiv-10.1101-2024.10.16.618686",
+    "first_public": "2024-10",
+    "timing": "prior",
+    "decision": "include",
+    "channel_selection": "top 10 channels chosen on the training set (supervised)",
+    "decoder": "region-level encoder, Decoupling Product Quantization with 4 codexes, then mask-modelling pretraining per subject",
+    "note": "same group; not cited by the target; read from the bioRxiv v1 PDF (posted 2024-10-18)"
+   },
+   {
+    "pid": "arxiv-2505.20480",
+    "first_public": "2025-05",
+    "timing": "target",
+    "decision": "include"
+   },
+   {
+    "pid": "arxiv-2509.24700",
+    "first_public": "2025-09",
+    "timing": "concurrent",
+    "decision": "include",
+    "note": "MDM-Tent; per-subject results only"
+   },
+   {
+    "pid": "arxiv-2512.09524",
+    "first_public": "2025-12",
+    "timing": "later",
+    "decision": "include",
+    "channel_selection": "the dataset's 10 channels per subject",
+    "decoder": "supervised 2D CNN, 65.2%"
+   },
+   {
+    "pid": "arxiv-2601.21148",
+    "decision": "exclude",
+    "reason": "scalp EEG; the Du-IN recordings are not evaluated"
+   },
+   {
+    "pid": "arxiv-2603.03312",
+    "decision": "exclude",
+    "reason": "EEG-to-text decoder; cites Du-IN only"
+   },
+   {
+    "pid": "arxiv-2603.12628-ub2t",
+    "decision": "exclude",
+    "reason": "own intracranial recordings; cites Du-IN only"
+   },
+   {
+    "pid": "doi-10.1101-2024.07.18.604038",
+    "decision": "exclude",
+    "reason": "imagined-speech network study; not the Du-IN task"
+   },
+   {
+    "pid": "isca-wong15_interspeech",
+    "decision": "exclude",
+    "reason": "dysarthric speech corpus; not a neural decoder"
+   },
+   {
+    "pid": "arxiv-2603-12279-icbci; arxiv-2603.12279",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "doi-10.1038-s42003-025-08511-z; pmc-12460843-lingdecode; pmc-12460843-linguistic-neural-decoding",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "doi-10.1186-s12911-026-03552-8; pmc-13383455-b2s; pmc-13383455-b2srev",
+    "decision": "exclude",
+    "reason": "systematic review"
+   }
+  ],
+  "cited_by_target": "Decoders the target cites (Moses et al. 2021, Metzger et al. 2023, Willett et al. 2023, Fan et al. 2023, Feng et al. 2023, H2DiLR, BrainBERT, PopT, LaBraM, CBraMod, EEG-Conformer) report no 61-word result of their own and are excluded; those run as baselines inside the target are not separate studies. PopT (arXiv 2406.03044, 2024-06), cited by the target, derives channel connectivity from a model pretrained with a spatial-context task on Brain Treebank listening data; it is a perception study outside this population.",
+  "label_free_precedents": [
+   "PopT (arXiv 2406.03044, 2024-06, prior): channel connectivity from a spatial-context pretrained model; listening data",
+   "DUET (arXiv 2412.10859, 2024-12, [concurrent] window): correlation-based channel clustering for forecasting",
+   "CCM: channel clustering for forecasting, run by the target",
+   "BrainBERT (arXiv 2302.14367, 2023, prior): single-channel ranking by decoding"
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "biorxiv-10.1101-2024.10.16.618686",
+  "year": 2024,
+  "timing": "prior",
+  "metric": "61-word top-1 accuracy, Du-IN sEEG, supervised top-10 channels from the training set, per-subject pretrained decoder, 80/10/10, six seeds",
+  "value": 64.53,
+  "unit": "% accuracy",
+  "note": "With the target's decoder, supervised top-10 channels give 66.35% and BrainStratify-Coarse groups 66.44%; no later study changes the channel choice on this task."
+ },
+ "tally": {
+  "slot_filled_unique": 7329,
+  "string_match_unique": 6,
+  "fulltext_only_folders": 11,
+  "usual_approach": {
+   "design": "supervised ranking: top 10 channels by learned spatial weights, chosen on the training set",
+   "n": 2,
+   "tier": "confirmed",
+   "population_unique": 2
+  },
+  "state_of_the_art": {
+   "pid": "biorxiv-10.1101-2024.10.16.618686",
+   "year": 2024,
+   "timing": "prior",
+   "metric": "61-word top-1 accuracy, Du-IN sEEG, supervised top-10 channels from the training set, per-subject pretrained decoder, 80/10/10, six seeds",
+   "value": 64.53,
+   "unit": "% accuracy",
+   "note": "With the target's decoder, supervised top-10 channels give 66.35% and BrainStratify-Coarse groups 66.44%; no later study changes the channel choice on this task."
+  },
+  "read": 3,
+  "read_prior": [
+   "arxiv-2405.11459",
+   "biorxiv-10.1101-2024.10.16.618686"
+  ],
+  "unread": 0,
+  "confirmed_unique": 5,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "brainstratify-coarse-to-fine-disentanglement-of-intracranial-neural-dynamics"
+ ]
+}

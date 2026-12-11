@@ -1,0 +1,40 @@
+{
+ "slug": "brainstratify-coarse-to-fine-disentanglement-of-intracranial-neural-dynamics",
+ "target_pid": "arxiv-2505.20480",
+ "first_public": "2025-05",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "public sEEG datasets (Du-IN word reading, Brain Treebank listening) plus one new epidural ECoG participant",
+  "M02": "class labels; syllable sequences",
+  "M03": "per-subject self-supervised pretraining (Du-IN lineage)",
+  "M04": "overt reading; ECoG word reading; listening",
+  "M07": "closed set; syllable CTC without a language model",
+  "M08": "word label; syllable sequence",
+  "M11": "prompt identity",
+  "M12": "Du-IN protocol: 80/10/10, six seeds",
+  "M13": "offline GPU training"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "du-in-seeg-word-classifier-architecture",
+   "reuse": "components/M06/du-in-seeg-word-classifier-architecture.json (slug-suffixed keys only)",
+   "inclusion_rule": "Decoders evaluated on the Du-IN sEEG 61-word reading task with per-subject models; design compared: how pretraining quantizes neural tokens (one codebook or several product-quantized codexes) and whether the encoder is pretrained on unlabelled recordings of the same subject. Boundary: models re-run as baselines inside another paper are not separate studies; reviews and papers that only cite the dataset are excluded; versions merged by title.",
+   "metric": "61-word top-1 accuracy (%)",
+   "better": "higher"
+  },
+  {
+   "slot": "M05",
+   "topic": "du-in-seeg-word-channel-selection",
+   "inclusion_rule": "Decoders evaluated on the Du-IN sEEG 61-word reading task with per-subject models; design compared: how the channel subset is chosen (supervised ranking on labelled trials, unsupervised grouping, or the dataset's fixed subset) and from which data. Boundary: channel-selection baselines re-run inside another paper are not separate studies; reviews and papers that only cite the dataset are excluded; versions merged by title.",
+   "pattern": "Du-IN|61[- ]word|61 (Chinese|Mandarin) words",
+   "fulltext_pattern": "Du-IN",
+   "metric": "61-word top-1 accuracy (%)",
+   "better": "higher"
+  }
+ ]
+}
