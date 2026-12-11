@@ -1,0 +1,805 @@
+{
+ "topic": "pretrained-tts-adaptation-for-video-to-speech",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "movie dubbing|video dubbing|automated video dubbing|visual text-to-speech|Visual TTS mel|text-to-video alignment|text-aware video-to-speech|title=LipVoicer|VTP text|guided by lip reading",
+ "scope": "ledger",
+ "fulltext_pattern": "(frozen|freez\\w*|kept fixed|off-the-shelf|pre-?trained)[^.]{0,60}(TTS|text-to-speech|speech synthesi[sz]er|decoder|vocoder|speech generator)|(TTS|text-to-speech|decoder)[^.]{0,40}(frozen|kept fixed)",
+ "inclusion_rule": "Studies that synthesize a speech waveform from lip or face video together with text (a given script or text predicted by a lip reader), from components/M06/text-and-video-to-speech-decoder plus systems that the read priors cite; labelled per study for whether the speech generator is pre-trained elsewhere and kept frozen or adapted, whether durations come from lip-text alignment, and whether the text comes from a lip reader. Boundary: video-only synthesizers, talking-head generation, recognition and lip-to-text plus TTS cascades run without video timing are excluded; versions once. A keyword scan over the 205-candidate video-to-speech population (main text) checks for pre-trained or frozen speech generators.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 11,
+  "string_match_unique": 9,
+  "fulltext_only_folders": 0,
+  "keyword_scan_population_unique": 205,
+  "keyword_scan_matches_unique": 18,
+  "prior": 16,
+  "prior_with_source_text": 7,
+  "prior_without_source_text": 9,
+  "concurrent": 1
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "pattern_counts": [
+   {
+    "design": "pre-trained or frozen speech generator keyword",
+    "n": 18,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2107.12003",
+     "arxiv-2205.02058",
+     "arxiv-2209.00642",
+     "arxiv-2305.15403",
+     "arxiv-2306.15464-v2apretrain",
+     "arxiv-2307.16584-av2acascade",
+     "arxiv-2403.01087",
+     "arxiv-2411.19486",
+     "arxiv-2511.22229",
+     "arxiv-2512.14083",
+     "arxiv-2512.14083-scalableavsr",
+     "arxiv-2602.11477",
+     "arxiv-2602.11477-sldl2s",
+     "arxiv-2603.14267",
+     "arxiv-2604.15923",
+     "doi-10.3390-s26134175",
+     "isca-ghosh26b-lipadapt",
+     "isca-ghosh26b_interspeech"
+    ]
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "pid": "arxiv-1805.09313",
+   "key": "p:arxiv-1805.09313",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "arxiv-1906.06337",
+   "key": "p:arxiv-1906.06337",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "arxiv-2306.03258",
+   "key": "t:lipvoicergeneratingspeechfromsilentvideosguidedbylipreading",
+   "title": "LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2306.03258 | title=LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading | Study.research_objective=Diffusion lip-to-speech w/ pre-t",
+   "decision": "include",
+   "reason": "text and video both condition speech synthesis"
+  },
+  {
+   "pid": "arxiv-2307.01233",
+   "key": "t:robustl2sspeakerspecificliptospeechsynthesisexploitingselfsupervisedrepresentati",
+   "title": "RobustL2S: Speaker-Specific Lip-to-Speech Synthesis exploiting Self-Supervised Representations",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "arxiv-2312.06613",
+   "key": "p:arxiv-2312.06613",
+   "title": null,
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "key": "t:towardsaccurateliptospeechsynthesisinthewild",
+   "title": "Towards Accurate Lip-to-Speech Synthesis in-the-Wild",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "vs VCA-GAN/SVTS/Multi-task L2S/Lip2Wav/Lip-to-Text+TTS baseline; GT-text ceiling | system_boundary=silent lip video -> VTP text + visual feats -> Visual TTS mel -> BigVGAN waveform; no text needed at inference; speaker voice cloned from short refe",
+   "decision": "include",
+   "reason": "text and video both condition speech synthesis"
+  },
+  {
+   "pid": "arxiv-2511.22229",
+   "key": "t:vspeechlmavisualspeechlanguagemodelforvisualtexttospeechtask",
+   "title": "VSpeechLM: A Visual Speech Language Model for Visual Text-to-Speech Task",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=10.1145/3743093.3771012 | title=VSpeechLM: A Visual Speech Language Model for Visual Text-to-Speech Task | authors=Yuyue Wang, Xin Cheng, Yihan Wu, Xihua Wang, Jinchuan Tian | venue=ACM MMAsia 2025 (arXiv 2511.22229) |",
+   "decision": "include",
+   "reason": "text and video both condition speech synthesis"
+  },
+  {
+   "pid": "arxiv-2512.14083",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "arxiv-2512.14083-scalableavsr",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "arxiv-2601.14777",
+   "key": "t:funcineforgeaunifieddatasettoolkitandmodelforzeroshotmoviedubbingindiversecinema",
+   "title": "FunCineForge: A Unified Dataset Toolkit and Model for Zero-Shot Movie Dubbing in Diverse Cinematic Scenes",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arXiv:2601.14777 | title=FunCineForge: A Unified Dataset Toolkit and Model for Zero-Shot Movie Dubbing in Diverse Cinematic Scenes | authors=Jiaxuan Liu, Yang, et al. | venue=arXiv 2601.14777 | review_state=source_checked",
+   "decision": "include",
+   "reason": "text and video both condition speech synthesis"
+  },
+  {
+   "pid": "arxiv-2602.11477",
+   "key": "t:sldl2shierarchicalsubspacelatentdiffusionforhighfidelityliptospeechsynthesis",
+   "title": "SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "of mel/SSL-token intermediates; latent semantic loss enforces content consistency at latent level | claim=L2S supports video dubbing, robust communication in challenging acoustic environments, and assistive technology for dysphonia/aphonia | technical_",
+   "decision": "exclude",
+   "reason": "video-to-speech without text conditioning; ledger mentions dubbing only as an application"
+  },
+  {
+   "pid": "arxiv-2603.14267",
+   "key": "t:diflowdubberdiscreteflowmatchingforautomatedvideodubbingviacrossmodalalignmentan",
+   "title": "DiFlowDubber: Discrete Flow Matching for Automated Video Dubbing via Cross-Modal Alignment and Synchronization",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arXiv:2603.14267 | title=DiFlowDubber: Discrete Flow Matching for Automated Video Dubbing via Cross-Modal Alignment and Synchronization | authors=Ngoc-Son Nguyen, Thanh V. T. Tran, Jeongsoo Choi, Hieu-Nghia Hu",
+   "decision": "include",
+   "reason": "text and video both condition speech synthesis"
+  },
+  {
+   "pid": "arxiv-2604.15923",
+   "key": "t:hierarchicalcodecdiffusionforvideotospeechgeneration",
+   "title": "Hierarchical Codec Diffusion for Video-to-Speech Generation",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "arxiv-2610.01012",
+   "key": "t:watchyourspeechtextawarevideotospeechsynthesiswithtextualconditioning",
+   "title": "Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv/2610.01012 | title=Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning | authors=Gunwoo Lee, Yoori Oh, Yoseob Han | venue=arXiv 2610.01012v1 | review_stat",
+   "decision": "include",
+   "reason": "text and video both condition speech synthesis"
+  },
+  {
+   "pid": "arxiv-2610.01012-wys",
+   "key": "t:watchyourspeechtextawarevideotospeechsynthesiswithtextualconditioning",
+   "title": "Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2610.01012-wys | title=Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning | authors=Gunwoo Lee, Yoori Oh, Yoseob Han | venue=arXiv:2610.01012 | review_state=",
+   "decision": "include",
+   "reason": "text and video both condition speech synthesis"
+  },
+  {
+   "pid": "isca-agelfors98_icslp",
+   "key": "t:syntheticfacesasalipreadingsupport",
+   "title": "Synthetic faces as a lipreading support",
+   "year": 1998,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-beskow06_visprosody",
+   "key": "t:visualcorrelatestoprominenceinseveralexpressivemodes",
+   "title": "Visual correlates to prominence in several expressive modes",
+   "year": 2006,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-elisei01-vidtalkhead",
+   "key": "t:creatingandcontrollingvideorealistictalkingheads",
+   "title": "Creating and controlling video-realistic talking heads",
+   "year": 2001,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-fagel04_massy",
+   "key": "t:videorealisticsyntheticspeechwithaparametricvisualspeechsynthesizer",
+   "title": "Video-realistic synthetic speech with a parametric visual speech synthesizer",
+   "year": 2004,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-ghosh26b-lipadapt",
+   "key": "t:lipadaptertexttovideoalignmentisallyouneedforliptospeech",
+   "title": "LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | authors=Souvik Ghosh, C. V. Jawahar (IIIT Hyderabad), Vinay Namboodiri (U. Bath) |",
+   "decision": "include",
+   "reason": "text and video both condition speech synthesis"
+  },
+  {
+   "pid": "isca-ghosh26b_interspeech",
+   "key": "t:lipadaptertexttovideoalignmentisallyouneedforliptospeech",
+   "title": "LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-ghosh26b_interspeech | title=LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | authors=Souvik Ghosh, C. V. Jawahar, Vinay Namboodiri | venue=Interspeech 2026 | re",
+   "decision": "include",
+   "reason": "text and video both condition speech synthesis"
+  },
+  {
+   "pid": "isca-karpov09_avasync",
+   "key": "t:audiovisualspeechasynchronymodelinginatalkinghead",
+   "title": "Audio-Visual Speech Asynchrony Modeling in a Talking Head",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-karpov09_interspeech",
+   "key": "t:audiovisualspeechasynchronymodelinginatalkinghead",
+   "title": "Audio-Visual Speech Asynchrony Modeling in a Talking Head",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-liu09_avsp",
+   "key": "t:animagebasedtalkingheadsystem",
+   "title": "An image-based talking head system",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-mattheyses10_avsp",
+   "key": "t:optimizedphotorealisticaudiovisualspeechsynthesisusingactiveappearancemodeling",
+   "title": "Optimized photorealistic audiovisual speech synthesis using active appearance modeling",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "parameter trajectory / phoneme segment in synthesized video | task_family=speech_reconstruction | extra.Task.scope=audiovisual text-to-speech: synthesize synchronized audio+video of talking mouth from text via unit selection | elicitation=self_chosen_content |",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-mattheyses10_interspeech",
+   "key": "t:activeappearancemodelsforphotorealisticvisualspeechsynthesis",
+   "title": "Active Appearance Models for Photorealistic Visual Speech Synthesis",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-mattheyses11_avsp",
+   "key": "t:auditoryandphotorealisticaudiovisualspeechsynthesisfordutch",
+   "title": "Auditory and photo-realistic audiovisual speech synthesis for Dutch",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-menezes25-radaropg",
+   "key": "t:multimodalsilentrecognitionofphonemesusingradarandoptopalatographicsilentspeechi",
+   "title": "Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-menezes25_interspeech",
+   "key": "t:multimodalsilentrecognitionofphonemesusingradarandoptopalatographicsilentspeechi",
+   "title": "Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-musti11_avsp",
+   "key": "t:introducingvisualtargetcostwithinanacousticvisualunitselectionspeechsynthesizer",
+   "title": "Introducing visual target cost within an acoustic-visual unit-selection speech synthesizer",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-robert07_interspeech",
+   "key": "t:aphoneticconcatenativeapproachoflabialcoarticulation",
+   "title": "A phonetic concatenative approach of labial coarticulation",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-schabus12_interspeech",
+   "key": "t:speakeradaptivevisualspeechsynthesisinthehmmframework",
+   "title": "Speaker-adaptive visual speech synthesis in the HMM-framework",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-tamura99_eurospeech",
+   "key": "t:texttoaudiovisualspeechsynthesisbasedonparametergenerationfromhmm",
+   "title": "Text-to-audio-visual speech synthesis based on parameter generation from HMM",
+   "year": 1999,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-taylor16_interspeech",
+   "key": "p:isca-taylor16_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-terissi18_frescorpus",
+   "key": "t:afrenchspanishmultimodalspeechcommunicationcorpusincorporatingacousticdatafacial",
+   "title": "A French-Spanish Multimodal Speech Communication Corpus Incorporating Acoustic Data, Facial, Hands and Arms Gestures Information",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-thangthai15_avsp",
+   "key": "t:hmmbasedvisualspeechsynthesisusingdynamicvisemes",
+   "title": "HMM-based visual speech synthesis using dynamic visemes",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "isca-wang10d_interspeech",
+   "key": "t:synthesizingphotorealtalkingheadviatrajectoryguidedsampleselection",
+   "title": "Synthesizing Photo-Real Talking Head via Trajectory-Guided Sample Selection",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  },
+  {
+   "pid": "oa-W2257285929",
+   "key": "t:amultimodalsensorfusionarchitectureforaudiovisualspeechrecognition",
+   "title": "A Multimodal Sensor Fusion Architecture for Audio-Visual Speech Recognition",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "talking-head synthesis, recognition, or dubbing mentioned only as an application"
+  }
+ ],
+ "population_decisions": [
+  {
+   "pid": "arxiv-2306.03258",
+   "first_public": "2023-06",
+   "decision": "include, prior",
+   "design": "video-conditioned diffusion trained for the task; lip-reader text through a guiding ASR classifier"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "first_public": "2023-10",
+   "decision": "include, prior (same group as the target)",
+   "design": "lip-reader text and lip features into a visual TTS trained for the task; video-query-to-text attention sets phoneme durations"
+  },
+  {
+   "pid": "arxiv-2504.20629",
+   "first_public": "2025-04",
+   "decision": "include, prior (source outside the collection: arXiv v1)",
+   "design": "cross-attention of audio-video queries over text in a flow-matching DiT trained for the task; lip-reader text at inference; no explicit durations"
+  },
+  {
+   "pid": "arxiv-2511.22229",
+   "first_public": "2025-11",
+   "decision": "include, prior",
+   "design": "script given; per-frame phoneme aligner into a speech language model initialised from pretrained weights and trained jointly; frozen-decoder variant tested as an ablation (829% WER, Table 3)"
+  },
+  {
+   "pid": "arxiv-2601.14777",
+   "first_public": "2026-01",
+   "decision": "include, prior",
+   "design": "movie dubbing from script and video; multimodal LLM plus flow matching"
+  },
+  {
+   "pid": "arxiv-2602.01908",
+   "first_public": "2026-02",
+   "decision": "include, prior",
+   "design": "LipVoicer-style diffusion trained for the task; lip-reader text through classifier guidance"
+  },
+  {
+   "pid": "arxiv-2603.14267",
+   "first_public": "2026-03-15",
+   "decision": "include, prior (arXiv v1 15 Mar 2026, 6 months 12 days before the target)",
+   "design": "script given; pre-trained TTS adapted for dubbing, Synchronizer replaces the duration predictor, MAS durations, parts of the TTS frozen"
+  },
+  {
+   "pid": "cite:neuraldubber2021",
+   "decision": "include, prior, no source text in the collection",
+   "design": "dubbing from script and video"
+  },
+  {
+   "pid": "cite:visualtts2021",
+   "decision": "include, prior, no source text in the collection (arXiv:2110.03342)",
+   "design": "visual TTS from script and lip video"
+  },
+  {
+   "pid": "cite:hpmdubbing2023",
+   "decision": "include, prior, no source text in the collection",
+   "design": "dubbing from script and video"
+  },
+  {
+   "pid": "cite:dsuavo2023",
+   "decision": "include, prior, no source text in the collection (arXiv:2306.17005)",
+   "design": "voice-over from script and lip video with a pre-trained unit vocoder"
+  },
+  {
+   "pid": "cite:styledubber2024",
+   "decision": "include, prior, no source text in the collection",
+   "design": "dubbing from script and video"
+  },
+  {
+   "pid": "cite:speaker2dubber2024",
+   "decision": "include, prior, no source text in the collection (cited in DiFlowDubber Sec. 1)",
+   "design": "dubbing from script; TTS pre-training then adaptation of the phoneme encoder"
+  },
+  {
+   "pid": "cite:produbber2025",
+   "decision": "include, prior, no source text in the collection (cited in DiFlowDubber Sec. 1)",
+   "design": "dubbing from script; acoustic pre-training then adaptation with a duration predictor"
+  },
+  {
+   "pid": "cite:emodubber2025",
+   "decision": "include, prior, no source text in the collection",
+   "design": "dubbing from script and video"
+  },
+  {
+   "pid": "cite:voicecraftdub2025",
+   "decision": "include, prior, no source text in the collection (cited in arxiv-2604.15923)",
+   "design": "dubbing from script; pretrained autoregressive TTS adapted to visual context"
+  },
+  {
+   "pid": "arxiv-2610.01012",
+   "first_public": "2026-10",
+   "decision": "include, [concurrent] (version: arxiv-2610.01012-wys)",
+   "design": "lip-reader text as learned input, attention fusion, flow matching"
+  },
+  {
+   "pid": "isca-ghosh26b-lipadapt",
+   "first_public": "2026-09-27",
+   "decision": "target (version: isca-ghosh26b_interspeech)",
+   "design": "lip-reader text aligned to lip embeddings by MAS; durations drive a pre-trained ZMM-TTS (frozen, or Text2Vec lightly fine-tuned)"
+  },
+  {
+   "pid": "arxiv-2209.00642",
+   "first_public": "2022-09",
+   "decision": "exclude (video-only synthesizer); its lip-to-text plus TTS cascade is a baseline only, with no video timing",
+   "design": "cascade baseline: lip-to-text then multi-speaker TTS"
+  },
+  {
+   "pid": "video-only baselines cited by the target (V2SFlow, DiffV2S, Intelligible L2S, VCA-GAN, Multitask L2S)",
+   "decision": "exclude: no text conditioning"
+  },
+  {
+   "pid": "30 talking-head, recognition and corpus candidates of this table, arxiv-2602.11477, arxiv-2604.15923",
+   "decision": "exclude, as decided in this table"
+  }
+ ],
+ "keyword_scan_decisions": [
+  {
+   "pid": "arxiv-2107.12003",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": " synthesizes a face image given speech segments as input. In Face2Speech [5], a pre-trained multi-speaker TTS system synthesizes speech given speaker embeddings extracte"
+  },
+  {
+   "pid": "arxiv-2205.02058",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": "s- ing a combination of comparative and adversarial losses. We employ a version pre-trained on LibriTTS [42] for 1 million it- erations. Note that it is used only "
+  },
+  {
+   "pid": "arxiv-2209.00642",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": "d segment of the audio. We apply a ReLU-activated fully-connected layer to this pre-trained speaker embedding input𝑉 before feeding it to the decoder. 3.2.5 Speech Decoder. Our final step is to train "
+  },
+  {
+   "pid": "arxiv-2305.15403",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": "ng on intermediate texts or auxiliary multi- task training. In contrast, with a pre-trained A VHu- bert encoder and a randomly initialized decoder, A V-TranSpeech is efficient in learning contextual r"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": "as the temporal module, followed by a conformer-based decoder. We then employ a pre-trained neural vocoder1, HiFiGAN [49], trained on LibriTTS [36], to generate the predicted waveforms from the mel sp"
+  },
+  {
+   "pid": "arxiv-2307.16584-av2acascade",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": "ing Audio-visual-to-audio model Green modules are trainable, purple modules are pre-trained and frozen temporal features to be fed to the decoder. The decoder has the same architecture as in the video"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": "further improve speech quality, as done in most of the TTS networks, we adopt a pre-trained neural vocoder model BigVGAN [14], to synthesize the speech from the melsp"
+  },
+  {
+   "pid": "arxiv-2411.19486",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": "adopt the same learning rate schedule as in [6]. The SSL visual encoder is kept frozen during training and the speech decoder is trained for 400k steps with a batch size of 384 seconds "
+  },
+  {
+   "pid": "arxiv-2511.22229",
+   "decision": "include, prior: pre-trained speech LM jointly trained; frozen-decoder ablation",
+   "match": "ng three settings: (a) Ours: Our full pipeline, where VSpeechLM decoder is both pretrained and adapted through VisualTTS training; (b) w/o pretraining: VisualTTS training without d"
+  },
+  {
+   "pid": "arxiv-2512.14083",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": "d the scoring module. All baseline models are initialized from their respective pretrained checkpoints and then fine-tuned using the same decoder architecture and training configurations as our model."
+  },
+  {
+   "pid": "arxiv-2512.14083-scalableavsr",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": "d the scoring module. All baseline models are initialized from their respective pretrained checkpoints and then fine-tuned using the same decoder architecture and training configurations as our model."
+  },
+  {
+   "pid": "arxiv-2602.11477",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": " semantic content as the target la- tents. To achieve this, we use a separately pre-trained seman- tic decoder, Ds(·), which is trained in an auto-encoder setup (with a c"
+  },
+  {
+   "pid": "arxiv-2602.11477-sldl2s",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": " semantic content as the target la- tents. To achieve this, we use a separately pre-trained seman- tic decoder,Ds(·), which is trained in an auto-encoder setup (with a co"
+  },
+  {
+   "pid": "arxiv-2603.14267",
+   "decision": "include, [concurrent]: pre-trained TTS adapted, script given",
+   "match": "tioned affect and precise lip synchroniza- tion. A natural solution is to adapt pre-trained TTS mod- els for video dubbing while preserving their original "
+  },
+  {
+   "pid": "arxiv-2604.15923",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": "eatures into continuous mel-spectrogram space, while VoiceCraft-Dub [50] adapts pretrained autoregres- sive discrete text-to-speech models [39] to incorporate vi- sual context. However, both "
+  },
+  {
+   "pid": "doi-10.3390-s26134175",
+   "decision": "exclude: names a pre-trained vocoder, encoder, speaker model, semantic decoder or other component, not a pre-trained speech generator adapted to video, or is not a synthesizer",
+   "match": "oising and coarse-grained enhancement. The noisy waveform y is processed by the pre-trained discriminative encoder–decoder network, and the enhanced waveform s 1 is transformed by ST"
+  },
+  {
+   "pid": "isca-ghosh26b-lipadapt",
+   "decision": "target",
+   "match": "e LipAdapter, a generic and efficient modular framework that adapts an existing frozen pre-trained Text-to-Speech model into a lip-synchronized speech generator. LipAdapter bridges the modularity gap "
+  },
+  {
+   "pid": "isca-ghosh26b_interspeech",
+   "decision": "target version",
+   "match": "e LipAdapter, a generic and efficient modular framework that adapts an existing frozen pre-trained Text-to-Speech model into a lip-synchronized speech generator. LipAdapter bridges the modularity gap "
+  }
+ ],
+ "usual_approach": {
+  "design": "speech generator trained or jointly fine-tuned end to end for the task",
+  "n": 6,
+  "tier": "confirmed",
+  "population_unique": 7,
+  "pids": [
+   "arxiv-2306.03258",
+   "arxiv-2403.01087",
+   "arxiv-2504.20629",
+   "arxiv-2511.22229",
+   "arxiv-2601.14777",
+   "arxiv-2602.01908"
+  ],
+  "note": "16 prior studies: 7 with source text; 6 train or jointly fine-tune the generator end to end, 1 (DiFlowDubber) adapts a partly frozen pre-trained TTS with MAS durations from a script; 4 take lip-reader text at inference; 0 drive a pre-trained TTS with lip-reader text; 9 dubbing or voice-over systems known by name work from a script"
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-ghosh26b-lipadapt",
+   "role": "target",
+   "loc": "Secs. 2, 4.4; Tables 4-6",
+   "quote": "adapts an existing frozen pre-trained Text-to-Speech model into a lip-synchronized speech generator"
+  },
+  {
+   "pid": "arxiv-2511.22229",
+   "role": "prior",
+   "loc": "Sec. 4.1; Table 3",
+   "quote": "(c) w/o adapting 829 2.86 1.49 80.92"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "role": "prior",
+   "loc": "Secs. 3.2, 3.2.2",
+   "quote": "the text-to-video alignment net-\nwork already determines the duration of each phoneme"
+  },
+  {
+   "pid": "arxiv-2209.00642",
+   "role": "prior",
+   "loc": "Sec. 4; Table 3",
+   "quote": "convert the\npredicted text transcripts to speech using a multi-speaker TTS\nmodel [24]"
+  },
+  {
+   "pid": "arxiv-2306.03258",
+   "role": "prior",
+   "loc": "Sec. 5; Tables 4, 7",
+   "quote": "Ma et al. (2023) 19.1% 21.4% 0.92"
+  },
+  {
+   "pid": "arxiv-2603.14267",
+   "role": "prior",
+   "loc": "Secs. 1, 3.2, 3.4.2, 3.4.3",
+   "quote": "which replaces the duration predictor of the TTS model and"
+  },
+  {
+   "pid": "arxiv-2602.11477",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "LipVoicer\n400\n2.4540\n2.6598\n0.7132\n20.62"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-2602.11477",
+  "year": 2026,
+  "metric": "LRS3 WER of LipVoicer re-scored with AUTO-AVSR (LipVoicer's own table: 21.4%; target 21.2% with Whisper-Large)",
+  "value": 20.62,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "known_item_recall": {
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": [],
+  "seeds": [
+   "arxiv-2603.14267",
+   "arxiv-2511.22229"
+  ]
+ },
+ "deciding_priors_note": "Target first public 2026-09-27. Deciding priors read: DiFlowDubber 2026-03-15 (pre-trained TTS partly frozen, Synchronizer replaces its duration predictor, lip-phoneme attention to MAS durations; script given), Hegde et al. 2023 (same group; lip-reader text, durations from video-text attention, decoder trained for the task), VSpeechLM 2025-11 (frozen decoder with only the aligner adapted fails at 829% WER), Hegde et al. 2022 (same group; lip-to-text plus TTS cascade without video timing), LipVoicer 2023 (lip-reader text at inference). The target combines the DiFlowDubber mechanism with lip-reader text; verdict standard.",
+ "used_by": [
+  "lipadapter-text-to-video-alignment-is-all-you-need-for-lip-to-speech"
+ ]
+}

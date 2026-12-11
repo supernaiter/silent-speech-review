@@ -6159,6 +6159,24 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Visual and audio-visual speech recognizers with text output (the 740-study lip-reading and AVSR population, versions merged by record key, target excluded), classified by whether the weights of a pretrained audio speech recognizer decode video-derived features (lip reading) or features fused into that recognizer (audio-visual recognition), the recognizer kept frozen or fine-tuned. Boundary: an ASR used only as teacher, pseudo-labeller, scorer or separate audio branch is excluded; a pretrained text LLM decoder is counted apart; known prior designs outside the population are added (u-HuBERT, AVFormer).
 - Used in: [CoGenAV: Versatile Audio-Visual Representation Learning via Contrastive-Generative Synchronization](../../reviews/cogenav-versatile-audio-visual-representation-learning-via-contrastive-generative-synchronization/)
 
+## pretrained-tts-adaptation-for-video-to-speech
+
+- Table: [`pretrained-tts-adaptation-for-video-to-speech.csv`](pretrained-tts-adaptation-for-video-to-speech.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Studies that synthesize a speech waveform from lip or face video together with text (a given script or text predicted by a lip reader), from components/M06/text-and-video-to-speech-decoder plus systems that the read priors cite; labelled per study for whether the speech generator is pre-trained elsewhere and kept frozen or adapted, whether durations come from lip-text alignment, and whether the text comes from a lip reader. Boundary: video-only synthesizers, talking-head generation, recognition and lip-to-text plus TTS cascades run without video timing are excluded; versions once. A keyword scan over the 205-candidate video-to-speech population (main text) checks for pre-trained or frozen speech generators.
+- Used in: [LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech](../../reviews/lipadapter-text-to-video-alignment-is-all-you-need-for-lip-to-speech/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading |  |  |
+| Towards Accurate Lip-to-Speech Synthesis in-the-Wild | 2023 |  |
+| VSpeechLM: A Visual Speech Language Model for Visual Text-to-Speech Task | 2025 |  |
+| FunCineForge: A Unified Dataset Toolkit and Model for Zero-Shot Movie Dubbing in Diverse Cinematic Scenes | 2026 |  |
+| DiFlowDubber: Discrete Flow Matching for Automated Video Dubbing via Cross-Modal Alignment and Synchronization | 2026 |  |
+| Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning | 2026 |  |
+| Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning | 2026 |  |
+| LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | 2026 |  |
+| LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | 2026 |  |
+
 ## radar-ssr-input-representation
 
 - Table: [`radar-ssr-input-representation.csv`](radar-ssr-input-representation.csv) (7345 slot-filled, 32 pattern match, usual design in 21, 5 read in full)
