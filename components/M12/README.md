@@ -460,7 +460,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`dvs-lip-benchmark.csv`](dvs-lip-benchmark.csv) (6960 slot-filled, 6 pattern match, usual design in 6, 4 read in full)
 - Inclusion rule: Studies that report a recognition result on the DVS-Lip event-camera lip-reading dataset (100 isolated words, 40 speakers, speaker-disjoint 30/10 train/test split). Boundary: other event datasets (EventLRW, LIPSFUS, private recordings) are excluded unless DVS-Lip is also reported; versions of one study count once.
-- Used in: [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](../../reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/)
+- Used in: [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](../../reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/), [TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading](../../reviews/tvta-trajectory-aware-viseme-guided-temporal-aggregation-for-event-based-lip-reading/)
 
 ## eeg-acoustic-feature-regression-test-condition
 

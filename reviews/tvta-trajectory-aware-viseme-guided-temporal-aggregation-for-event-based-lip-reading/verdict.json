@@ -1,12 +1,12 @@
 {
- "short": "Level with the best DVS-Lip event lip reader (77.49% vs 77.06%); the 0.43-point lead is smaller than its own student-teacher gap, and settings were chosen on the test split.",
+ "short": "Below the best prior DVS-Lip event lip reader (77.49% vs EventLip's 79.85%, omitted from its table); its claimed lead over HFR-Lip is 0.43 points, inside its own student-teacher gap.",
  "standing": {
-  "at_publication": "level with the best",
+  "at_publication": "below the best",
   "task": "isolated-word lip reading from event-camera streams, DVS-Lip official speaker-disjoint test split (100 words), overall word accuracy",
   "paper": "77.49% (student branch; teacher 76.82%)",
-  "prior_best": "77.06% HFR-Lip [@zhang2025hfrlip], as listed in Table 1 of the paper",
-  "today": "77.49% [@zheng2026tvta]",
-  "basis": "The 0.43-point lead over the best prior is smaller than the 0.67-point gap between the paper's own student and teacher and rests on settings chosen by test accuracy; no later DVS-Lip accuracy exceeds it."
+  "prior_best": "79.85% EventLip [@zhang2025eventlip] (ACM MM 2025, abstract)",
+  "today": "79.85% EventLip [@zhang2025eventlip]",
+  "basis": "EventLip, published in October 2025 and cited by the paper but absent from its Table 1, reports 79.85%; the paper leads only the best entry of its own table, HFR-Lip at 77.06%, by 0.43 points."
  },
- "position": "At publication the paper's 77.49% word accuracy on the DVS-Lip speaker-disjoint test split [@zheng2026tvta] was level with the best prior result, 77.06% for HFR-Lip [@zhang2025hfrlip] as listed in its own Table 1, and 77.49% is still the highest DVS-Lip accuracy reported today. Its three changes are all standard against the field: per-location temporal modelling before pooling with viseme-guided pooling (M06), viseme sequences as extra training targets (M02), and an averaged-weight teacher (M03). The claim of surpassing the state of the art (Sec. 5) does not hold as stated: the 0.43-point lead is smaller than the 0.67-point gap between the paper's own student and teacher, the teacher (76.82%) sits below HFR-Lip, and every loss weight and module choice was picked on the test split (Tables 3–7). Calling temporal modelling before spatial compression underexplored (Sec. 2.2) overstates the gap, since earlier event lip readers already process time at each location [@tan2022mstp; @dampfhoffer2024sgru]. Table 1 also omits two event lip readers the paper cites [@zhang2025eventlip; @ju2026triplane]."
+ "position": "At publication the paper's 77.49% DVS-Lip word accuracy [@zheng2026tvta] was 2.36 points below the best prior result, 79.85% for EventLip [@zhang2025eventlip], which the paper cites but leaves out of Table 1; it is 0.43 points above the best entry in its own table, HFR-Lip at 77.06% [@zhang2025hfrlip], and EventLip's 79.85% remains the best DVS-Lip accuracy today. Its three changes, per-location temporal modelling with viseme-guided pooling (M06), viseme training targets (M02) and an averaged-weight teacher (M03), are standard. The claim of surpassing the state of the art (Sec. 5) is false against a system the authors cite. Even within Table 1 the lead over HFR-Lip is smaller than the 0.67-point gap between the paper's own student and teacher, and every loss weight and module choice is reported on the test split with no validation data named (Sec. 4.1; Tables 3–7). Calling temporal modelling before pooling underexplored (Sec. 2.2) overstates the gap: short-range versions are standard [@tan2022mstp; @dampfhoffer2024sgru], and only the full-length per-location model is new."
 }
