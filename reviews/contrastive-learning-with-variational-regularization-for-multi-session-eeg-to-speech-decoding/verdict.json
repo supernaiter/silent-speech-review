@@ -1,0 +1,12 @@
+{
+ "short": "No shared benchmark: on one listener, CER falls from 0.968 to 0.948 against the authors' own baseline; both stay near 1.0. Cross-session positives are new, but no shuffled-EEG floor or reruns.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "speech reconstruction from single-listener listening EEG on SpREAD, evaluation set (432 samples), ASR character error rate",
+  "paper": "CER 0.948 (proposed) vs 0.968 (own VTN baseline)",
+  "prior_best": null,
+  "today": null,
+  "basis": "The only earlier SpREAD result is the authors' own dataset report, which pooled all sessions with the same Transformer baseline and is not quantified in the target (Sec. II); the only like-for-like comparison is the re-run baseline (0.968), and both values are close to the CER of 1.0 that an empty output would give."
+ },
+ "position": "On the single-listener SpREAD corpus the decoder [@mizuno2026contrastive] lowers the character error rate (CER) of speech reconstructed from listening EEG from 0.968 to 0.948 against its own Transformer baseline (Table I); an earlier SpREAD result exists only in the authors' dataset report, unquantified here (§II), so there is no shared measure at release or today; both values lie within 0.06 of the 1.0 an empty transcript would score. The change is training-only supervision (M02): positives from repeated EEG responses to one utterance in different sessions, plus a KL term on a side branch that bypasses the decoder (Fig. 1). None of 11 classified earlier EEG heard-speech regression decoders forms positives from repeated responses, though two use EEG-speech contrastive losses [@fan2025dmf2mel] [@bollens2025] (Appendix); with one listener and no repeated training runs reported the component is standard, not ahead. The session-invariance claim holds at the encoder (session probe 2.08% against 2.2% chance, Table III); the claim that this yields speech content does not, because the 0.020 CER gain sits at the floor with no floor control. The speaker-identity \"trend\" is not supported: speaker similarity falls below the baseline (0.176 against 0.190, Table I)."
+}

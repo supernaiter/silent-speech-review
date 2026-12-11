@@ -1,0 +1,34 @@
+{
+ "target": "arxiv-2608.16360",
+ "first_public": "2026-08",
+ "window": "prior = first public before 2026-02; [concurrent] 2026-02 to 2027-02; [later] after 2027-02 (target arXiv v1 2026-08-17)",
+ "changed": [
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "passive listening to repeated Japanese utterances (SpREAD corpus)",
+  "M03": "one model per participant trained from scratch with VTN settings; HiFi-GAN trained on the corpus speech",
+  "M04": "passive listening",
+  "M05": "64-channel BioSemi scalp EEG, 1-40 Hz",
+  "M06": "VTN Transformer sequence-to-sequence mel decoder, as in the same group's 2024 model",
+  "M07": "none",
+  "M08": "80-band log-mel and HiFi-GAN waveform",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "stimulus speech as reference; text-grouped split",
+  "M13": "offline laboratory recordings"
+ },
+ "setting": "one population: neural-network decoders that regress a continuous acoustic feature of heard speech from scalp EEG (the inclusion rule of the published M06/M12 EEG acoustic-regression tables), re-dated to this target's window, plus works the target cites",
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "eeg-heard-speech-decoder-cross-trial-contrastive-objective",
+   "inclusion_rule": "Neural-network decoders that regress a continuous acoustic feature of heard speech (envelope, mel spectrogram, MFCC or waveform) from scalp EEG recorded during listening; classified by the training-only representation objective added to the regression loss: none, cross-modal EEG-speech contrastive or KL term, nuisance (subject or session) invariance, or contrastive positives formed from repeated EEG responses to the same stimulus. Boundary: linear decoders, match-mismatch and attention classifiers without a regressed output, intracranial, MEG and fMRI, imagery and production tasks, text output, datasets and reviews are excluded; versions of one study are merged by title; works the target cites are screened by the same rule.",
+   "design_field": "training objective",
+   "metric": "none shared (SpREAD CER is reported only by the target)"
+  }
+ ]
+}
