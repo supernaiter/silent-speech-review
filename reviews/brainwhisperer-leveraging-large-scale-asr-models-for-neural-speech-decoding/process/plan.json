@@ -1,0 +1,43 @@
+{
+ "target": "arxiv-2603.13321",
+ "first_public": "2026-03",
+ "window": "prior before 2025-09; [concurrent] 2025-09 to 2026-09; [later] after 2026-09",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M07",
+  "M13"
+ ],
+ "unchanged": {
+  "M01": "cued attempted sentences (Willett 2023, Card 2024, Kunz 2025 recordings)",
+  "M02": "phoneme CTC and text-token cross-entropy, as in the CTC-plus-decoder lineage",
+  "M04": "attempted speech",
+  "M05": "Utah arrays, 256 channels, benchmark recordings",
+  "M08": "sentence text",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "benchmark sentence labels; hidden competition labels",
+  "M12": "one value per cell, test and hidden competition split, no seed spread"
+ },
+ "setting": "one population for both topics: sentence text decoders from the intracortical attempted-speech recordings of the Brain-to-Text benchmark participants (T12 '24 data, T15 '25 data); any-signal precedents are checked for novelty",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "pretrained-speech-model-in-brain-to-text-benchmark-decoder",
+   "inclusion_rule": "Sentence text decoders from intracortical attempted-speech recordings of participants T12 (Willett 2023, Brain-to-Text '24) or T15 (Card 2024, Brain-to-Text '25), any decoder design, online or offline. Excluded: voice synthesis or cursor control from the same recordings, handwriting BCIs, inner-speech-only decoders, reviews, and studies matched only by full text that do not use these recordings. Versions of one study count once. Design compared: whether the decoder reuses a model pretrained on speech audio (an ASR encoder, or an ASR encoder-decoder that generates text), a pretrained text language model as decoder, or only networks trained from scratch on neural data with an external n-gram or WFST language model. Novelty check: full-text pattern for Whisper, wav2vec 2.0 or HuBERT used with neural signals, any signal.",
+   "design_field": "ProcessingStep.architecture",
+   "metric": "corpus WER on held-out or hidden competition sentences",
+   "better": "lower"
+  },
+  {
+   "slot": "M03",
+   "topic": "multi-participant-training-on-brain-to-text-benchmark",
+   "inclusion_rule": "The same population. Design compared: one model trained on labelled data pooled across participants (with participant-, session- or day-specific input layers) versus one model per participant (per-day input layers within one participant); cross-participant self-supervised pretraining is a third label. Boundary: fine-tuning a model from another participant counts as pooled; versions of one study count once.",
+   "design_field": "TrainingRun",
+   "metric": "WER change from pooled training on a fixed participant's test set",
+   "better": "lower"
+  }
+ ]
+}
