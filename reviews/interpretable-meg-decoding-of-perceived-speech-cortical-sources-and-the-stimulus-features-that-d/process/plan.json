@@ -1,0 +1,30 @@
+{
+ "target": "arxiv-2608.01481-megmasc",
+ "first_public": "2026-08",
+ "window": "prior before 2026-02; concurrent 2026-02 to 2027-02",
+ "changed": {
+  "M06": {
+   "what": "spatial front end of the Défossez-style MEG-to-wav2vec retrieval decoder: spherical-harmonic spatial attention instead of planar Fourier attention, 25 subject-specific branches instead of 270 channels, trainable per-branch temporal filters; learned weights converted into cortical source maps and spectra",
+   "topic": "noninvasive-perception-decoder-spatial-front-end",
+   "reuse": "population of components/M06/noninvasive-perceived-word-decoder-architecture.json, re-dated; new topic file",
+   "design_compared": "spatial front end and whether learned weights are mapped to cortical sources and spectra",
+   "metric": "Top-1 / Top-10 segment retrieval on MEG-MASC"
+  }
+ },
+ "incidental": {},
+ "unchanged": {
+  "M01": "listening to narrative stories (MEG-MASC)",
+  "M02": "Défossez lineage: contrastive alignment to frozen wav2vec 2.0 audio features",
+  "M03": "multi-participant training with subject-specific layers, six seeds",
+  "M04": "perception only",
+  "M05": "208-channel MEG, ICA-cleaned, 100 Hz",
+  "M07": "closed bank of 1,005 held-out audio windows, no language model",
+  "M08": "ranked audio segments",
+  "M09": "none",
+  "M10": "none",
+  "M11": "fixed-stride 3 s audio windows, 150 ms MEG lag",
+  "M12": "Top-1/Top-10, six seeds, held-out story pieces, same participants; paired occlusion with participant sign-flip tests",
+  "M13": "laboratory MEG"
+ },
+ "inclusion_rule": "Decoders of words, speech segments or sentences from scalp EEG or MEG during language perception (listening or reading); production-only tasks, reviews, datasets without a decoder, neurophysiology, acoustic reconstruction, sub-word units, spellers, intracranial and other signals excluded; versions merged."
+}

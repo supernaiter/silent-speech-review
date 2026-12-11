@@ -1,0 +1,12 @@
+{
+ "short": "No shared measure: 39.75% top-1 among 1,005 MEG-MASC windows vs a prior 41.3% on another bank. Its source-mapped front end is new and 20x smaller; retrieval leans on silence and loudness.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Retrieval of the heard 3 s speech segment from listening MEG on MEG-MASC (27 listeners), Top-1 over a closed candidate bank of held-out audio",
+  "paper": "39.75 ± 0.34% Top-1 among 1,005 fixed-stride windows, six seeds",
+  "prior_best": "41.3% Top-1 among 1,363 word-onset-aligned segments [@defossez2023decoding]",
+  "today": "44.4% R@1 among 1,464 word-onset-locked windows, [concurrent] [@zhang2026decoding]",
+  "basis": "Candidate banks and window alignment differ in all three, and no study reports the target's 1,005-window fixed-stride protocol, so the figures are not ranked."
+ },
+ "position": "On MEG-MASC segment retrieval the paper [@semenkov2026interpretable] reaches 39.75% Top-1 among 1,005 fixed-stride 3 s windows over six seeds (Abstract), with no shared measure against earlier work: the best prior figure is 41.3% Top-1 among 1,363 word-onset-aligned segments [@defossez2023decoding], and the best figure today is 44.4% among 1,464 onset-locked windows from a [concurrent] study [@zhang2026decoding]. The one changed component, the spatial front end (M06), is ahead by design: none of 35 earlier EEG/MEG perception decoders maps a deep decoder's front-end weights to cortical sources and spectra or uses a spherical-harmonic basis (Appendix). Its measured gains are thin: about one point over planar attention from one seed-42 run per variant (Fig. 12), and a 20-fold parameter saving against an unretrained specification (Appendix C). The main overreach is the reading of what drives retrieval: silence (+75.62 rank positions) and high loudness (+60.77) dominate the occlusion effects, against +12.80 for fricatives (Sec. 4.5), which indicates that retrieval rests mostly on the energy and pause structure of the audio."
+}
