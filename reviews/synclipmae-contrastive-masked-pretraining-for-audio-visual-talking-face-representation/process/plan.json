@@ -1,0 +1,46 @@
+{
+ "slug": "synclipmae-contrastive-masked-pretraining-for-audio-visual-talking-face-representation",
+ "pid": "arxiv-2510.10069",
+ "first_public": "2025-10",
+ "window": "prior before 2025-04; [concurrent] 2025-04 to 2026-04; [later] after 2026-04",
+ "scope_note": "Talking-face pretraining paper with four downstream tasks; reviewed as a lip-reading (visual speech recognition) component paper; synchronisation, emotion/action and dubbing results are outside the speech-decoding comparison.",
+ "changed": {
+  "M03": "self-supervised pretraining of a Sapiens-initialised ViT on 758 h of talking-face video: pixel masked autoencoding with two masking views plus frame-level audio-to-vocal-motion InfoNCE against frozen wav2vec 2.0 tokens; three factor tokens per frame"
+ },
+ "incidental": {
+  "M11": "VSR references are Whisper transcripts; Hallo3 and HDTF test sets are 100 random clips from corpora also used for pretraining",
+  "M12": "gains of 0.13-0.76 points without spread; zero-shot sets drawn from pretraining corpora"
+ },
+ "inherited": {
+  "M01": "voiced talking-face corpora (HDTF, VFHQ, Hallo3 for VSR)",
+  "M02": "Whisper Turbo transcripts as labels (automatic-label lineage of Auto-AVSR)",
+  "M04": "voiced speech",
+  "M05": "RGB face video 512x512 at 25 fps",
+  "M06": "Auto-AVSR Conformer encoder and Transformer decoder on vocal-motion tokens",
+  "M07": "hybrid CTC/attention decoding as in Auto-AVSR; LM use not stated",
+  "M08": "English subword text",
+  "M09": "not applicable (offline)",
+  "M10": "not applicable (offline)",
+  "M13": "128 GPUs for 15 days of pretraining"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "audio-visual-self-supervised-pretraining-for-lip-reading",
+   "reuse": null,
+   "inclusion_rule": "Lip-reading systems whose visual encoder is pre-trained with a self-supervised objective on unlabelled video or audio-visual data (no transcripts or word labels) and then evaluated on visual-only speech recognition, classified by pretraining objective: masked prediction of audio-derived discrete units, regression to teacher or audio features, audio-visual or visual contrastive learning, pixel-level masked reconstruction. Boundary: AVSR-only evaluation, label-supervised contrastive training, auxiliary losses during supervised training, reuse of a released checkpoint without a new objective, and tongue-ultrasound input are excluded; versions merge by title.",
+   "pattern": "self[_ -]?supervised|masked (prediction|autoencod|frame|cluster)|contrastive pre-?train|unlabel+ed (video|data)",
+   "design_field": "supervision_kind; design labels assigned per study",
+   "metric": "visual-only WER (LRS3/LRS2) or word accuracy (LRW)"
+  },
+  {
+   "slot": "M11",
+   "topic": "self-supervised-lip-reading-test-protocol",
+   "reuse": null,
+   "inclusion_rule": "The same 20 prior self-supervised lip-reading encoders as the M03 topic, classified by test protocol: the official test split of a public lip-reading benchmark with human-made transcripts (LRS2, LRS3, LRW, GRID, CMLR, CAS-VSR) versus self-made random splits scored against machine transcripts. Boundary: a study counts as public-benchmark if any visual-only result uses such a split.",
+   "pattern": "LRS3|LRS2|LRW|GRID|CMLR",
+   "design_field": "benchmark and test split",
+   "metric": "LRS3 visual-only WER"
+  }
+ ]
+}

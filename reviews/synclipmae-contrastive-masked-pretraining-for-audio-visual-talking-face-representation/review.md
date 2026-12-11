@@ -1,0 +1,82 @@
+# SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations
+
+Zeyu Ling, Xiaodong Gu, Jiangnan Tang, Changqing Zou. arXiv preprint, 2025. [doi:10.48550/arXiv.2510.10069](https://doi.org/10.48550/arXiv.2510.10069) [arXiv:2510.10069](https://arxiv.org/abs/2510.10069)
+
+## Verdict
+
+SyncLipMAE's lip-reading headline [[1]](#ref-1) has no shared measure with the field: 7.37, 5.99 and 5.78% WER on the authors' own VFHQ, Hallo3 and HDTF clips against 8.13, 6.23 and 5.91% for Auto-AVSR [[2]](#ref-2) as run by the authors (Table 6), with no LRS3 result, where the best visual-only WER was 12.8% with non-public data [[3]](#ref-3) and 16.9% on public data [[4]](#ref-4) at publication and is 17.6% on public data without an external language model today [[5]](#ref-5). The changed component, M03, is ahead by design: none of 19 earlier self-supervised lip-reading encoders learns by reconstructing face pixels (Appendix), but no experiment isolates what the objective does for recognition (Table 8). The test protocol, M11, is behind: all 19 earlier studies use a public benchmark's official split with human transcripts (Appendix), this paper 100 random clips from corpora it pre-trained on, scored against Whisper transcripts (Sec. 5). With leads of 0.13 to 0.76 points, no run spread and an unstated baseline condition, the state-of-the-art claim for visual speech recognition (Abstract) does not hold as stated (Table 6). The authors themselves aim it at dubbing and synchronisation "rather than word recognition" (Sec. 2), which is what the evidence supports.
+
+## Against the field, component by component
+
+### M03 Training: pixel masked reconstruction tied to frame-level audio-visual contrast
+
+**Usual approach:** 15 of 19 earlier self-supervised lip-reading encoders predict audio-derived units, as AV-HuBERT does [[6]](#ref-6), or regress teacher or audio features; 4 are contrastive, among them synchronisation embeddings transferred to LRW [[7]](#ref-7) and global-local audio-visual contrast transferred to LRW and LRS2 [[8]](#ref-8); none reconstructs pixels (Appendix). SyncLipMAE instead reconstructs face pixels and adds a per-frame InfoNCE against frozen wav2vec 2.0 tokens (Sec. 3).
+
+**State of the art:** USR 2.0 [[5]](#ref-5) (2026), 17.6% LRS3 visual-only WER on public data; AV-HuBERT had 26.9% with 433 h of labels and self-training [[6]](#ref-6) (2022). With no LRS3 row, SyncLipMAE's gap to either is unknown.
+
+The encoder starts from Sapiens-0.3B weights, sees 758 hours of 512×512 faces (Sec. 5, Appendix A) and feeds Auto-AVSR's head (Sec. 4.3). Every ablation is scored on synchronisation alone (Table 8); no lip-reading row separates the objective from the Sapiens initialisation, the input or in-domain head training. Verdict: ahead by design; the closest contrastive designs [[7]](#ref-7), [[8]](#ref-8) were read and neither reconstructs pixels.
+
+### M11 Reference construction: Whisper transcripts and random clip splits
+
+**Usual approach:** all 19 earlier self-supervised lip-reading encoders test on a public benchmark's official split with human transcripts, LRS3 for AV-HuBERT [[6]](#ref-6), LRW for Perfect Match [[7]](#ref-7) (Appendix); Auto-AVSR, whose head is adopted here, reports 19.1% on LRS3 [[2]](#ref-2). SyncLipMAE uses VFHQ's released partition and 100 random clips each of Hallo3 and HDTF, scored against Whisper Turbo transcripts (Sec. 5).
+
+**State of the art:** LRS3 visual-only WER of 12.8% with non-public data [[3]](#ref-3) (2023) and 16.9% on public data [[4]](#ref-4) (2023) at publication; 17.6% today [[5]](#ref-5) (2026).
+
+The remaining Hallo3 and HDTF clips go to pretraining, and one head is trained on the training splits of all three sets (Sec. 5); with clips cut from shared source videos, seen speakers in the test sets are likely<!--calc-->. Version 1 did not name the reference source (v1 Sec. 5). Verdict: behind the best comparable work: AV-HuBERT and Auto-AVSR, both read, test on LRS3 with human transcripts (Appendix).
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Voiced talking-face video, 758 h pretraining | Voiced read or broadcast speech (LRS3, LRS2, VoxCeleb2) | – | standard |
+| M02 Training-only supervision | Whisper Turbo transcripts of the original audio as VSR labels | Human transcripts; ASR labels for extra data | – | standard |
+| M03 Training and adaptation | Pixel masked reconstruction plus per-frame audio-visual InfoNCE; Sapiens initialisation | Masked prediction of audio-derived units or regression to teacher or audio features (15) | 17.6% LRS3 visual-only WER, public data [[5]](#ref-5) | ahead |
+| M04 Use-time action | Voiced speech | Voiced speech | – | standard |
+| M05 Sensors | Full-face RGB video, 512x512 at 25 fps | Mouth crop video | – | standard |
+| M06 Processing and decoding | Auto-AVSR Conformer encoder and Transformer decoder on vocal-motion tokens | Conformer or Transformer encoder with CTC/attention decoder | – | standard |
+| M07 Lexicon and LM | Not stated | Beam search, with or without an external language model | – | not reported |
+| M08 Output | English subword text | Text | – | standard |
+| M09 Confirmation | None (offline) | None | – | not applicable |
+| M10 Correction | None (offline) | None | – | not applicable |
+| M11 Reference construction | Whisper transcripts; 100 random clips (Hallo3, HDTF), VFHQ partition | Official test split of a public benchmark with human-made transcripts (19) | – | behind |
+| M12 Evaluation | One WER per system; leads 0.13-0.76 points | One WER per system | – | standard |
+| M13 Device and cost | 128 GPUs for about 15 days of pretraining; 0.3B-parameter encoder | Parameter count or GPU hours, when given | – | standard |
+
+## Where the claims outrun the evidence
+
+- The leads over Auto-AVSR are 0.76, 0.24 and 0.13 points (Sec. 5), 9.3%, 3.9% and 2.2% relative<!--calc-->, with no run spread or word counts. Neither version says whether Auto-AVSR was retrained on the Whisper-labelled splits or used as released (Sec. 5).
+- AV-HuBERT is the LRS3-fine-tuned checkpoint (Sec. 5) facing a head trained on the test corpora; its 6.9 to 10.6 point deficit (Table 6)<!--calc--> is domain shift.
+- The "zero-shot" test claims gains "on datasets it has never been trained on" (Appendix C), yet CelebV-HQ, CelebV-Text and RAVDESS are in the pretraining mixture (Sec. 5, Table 7); the leads there are 0.34, 0.61 and 0.03 points (Table 15)<!--calc-->.
+- The version 1 PDF header reads "Published as a conference paper at ICLR 2026" [[1]](#ref-1); OpenReview lists the submission (forum HgdXXylDjs) as rejected.
+
+## What the field needs next
+
+- M11: LRS3 results with the Auto-AVSR head trained on LRS3's 433 labelled hours.
+- M03: a lip-reading ablation on fixed data and head: Sapiens alone, reconstruction alone, contrast alone, both.
+- M12: speaker-disjoint splits with human transcripts, word counts and repeated runs.
+
+## Questions for the authors
+
+- Was Auto-AVSR fine-tuned on the Whisper-labelled VFHQ, Hallo3 and HDTF training splits, or evaluated from a released LRS3 checkpoint?
+- How many words and speakers does each test set hold, and do test speakers appear in pretraining or head training?
+- With CelebV-HQ, CelebV-Text and RAVDESS in pretraining, in what sense is Table 15 zero-shot?
+- What WER do SyncLipMAE tokens give on the LRS3 test set?
+
+## Appendix: literature search
+
+- Dating against 2025-10 (arXiv v1, 11 Oct 2025): prior before 2025-04, [concurrent] 2025-04 to 2026-04. Versions merge by title (LiRA, LipSound2, ES3 and Pan et al. 2022 each have two records). Reviews, label-supervised contrastive training, auxiliary losses during supervised training, reuse of released checkpoints and audio-visual-only evaluation are excluded.
+- M03, audio-visual-self-supervised-pretraining-for-lip-reading. Inclusion rule: lip-reading systems whose visual encoder is pre-trained with a self-supervised objective on unlabelled video or audio-visual data and then evaluated on visual-only recognition, classified by objective. Counts: 1,526 unique studies slot-filled for M03; 123 unique keyword matches, 4 more from a text-wide recall sample, 4 added from citations; 146 candidate records (130 unique), 26 records (22 unique) included: 19 prior studies, 1 [concurrent] study and the target's two records. Design labels among the 19 prior: masked prediction of audio-derived units 7, regression to teacher or audio features 8, contrastive 4, pixel masked reconstruction 0; usual approach 15 of 19 (confirmed). Recall sample: 4 studies outside the keyword matches name a masked autoencoder near lip reading; none pre-trains a lip-reading encoder by pixel reconstruction (a review, a VideoMAE baseline in a [concurrent] study, an AVSR adapter loss). Known-item recall of the keywords 0.8 (4 of 5; RAVEn added from citations). Read: [[6]](#ref-6), [[7]](#ref-7), [[8]](#ref-8) (prior), [[5]](#ref-5) (state of the art).
+- M11, self-supervised-lip-reading-test-protocol. Inclusion rule: the same 19 prior studies, classified by test protocol: official test split of a public lip-reading benchmark with human-made transcripts (LRS3, LRS2, LRW, GRID, CMLR, CAS-VSR) versus self-made random splits scored against machine transcripts. Counts: public-benchmark split 19 of 19, self-made splits only 0 of 19 (confirmed). Read: [[6]](#ref-6), [[2]](#ref-2) (prior), [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5) (state of the art).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Ling, Z., Gu, X., Tang, J., Zou, C. “SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations.” *arXiv preprint*, 2025. doi:[10.48550/arXiv.2510.10069](https://doi.org/10.48550/arXiv.2510.10069). arXiv:[2510.10069](https://arxiv.org/abs/2510.10069). Text read: v2 (6 Jan 2026), compared with v1 (11 Oct 2025). [wiki: arxiv-2510.10069](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2510.10069/article.md) [wiki: arxiv-2510.10069-synclipmae](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2510.10069-synclipmae/article.md)
+2. <a id="ref-2"></a>Ma, P., Haliassos, A., Fernandez-Lopez, A., Chen, H., Petridis, S., Pantic, M. “Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels.” *IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, 2023. doi:[10.1109/icassp49357.2023.10096889](https://doi.org/10.1109/icassp49357.2023.10096889). arXiv:[2303.14307](https://arxiv.org/abs/2303.14307). Prior; the VSR head and the stronger baseline used by the target. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/auto-avsr-audio-visual-speech-recognition-with-automatic-labels) [wiki: arxiv-2303.14307](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2303.14307/article.md)
+3. <a id="ref-3"></a>Chang, O., Liao, H., Serdyuk, D., Shah, A., Siohan, O. “Conformer is All You Need for Visual Speech Recognition.” *IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, 2024. doi:[10.1109/icassp48485.2024.10446532](https://doi.org/10.1109/icassp48485.2024.10446532). arXiv:[2302.10915](https://arxiv.org/abs/2302.10915). Prior; best LRS3 visual-only WER at the target's time (non-public data). arXiv title: Conformers are All You Need for Visual Speech Recognition. [wiki: arxiv-2302.10915](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2302.10915/article.md)
+4. <a id="ref-4"></a>Liu, X., Lakomkin, E., Vougioukas, K., Ma, P., Chen, H., Xie, R. “SynthVSR: Scaling Up Visual Speech Recognition With Synthetic Supervision.” *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 2023. doi:[10.1109/cvpr52729.2023.01803](https://doi.org/10.1109/cvpr52729.2023.01803). arXiv:[2303.17200](https://arxiv.org/abs/2303.17200). Prior; best public-data LRS3 visual-only WER at the target's time. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision) [wiki: arxiv-2303.17200](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2303.17200/article.md) [wiki: cvf23-liu_synthvsr](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/cvf23-liu_synthvsr/article.md)
+5. <a id="ref-5"></a>Haliassos, A., Mira, R., Petridis, S. “Pay Attention to CTC: Fast and Robust Pseudo-Labelling for Unified Speech Recognition.” *International Conference on Learning Representations (ICLR)*, 2026. doi:[10.48550/arXiv.2602.19316](https://doi.org/10.48550/arXiv.2602.19316). arXiv:[2602.19316](https://arxiv.org/abs/2602.19316). [concurrent]; best public-data LRS3 visual-only WER without an external language model. [concurrent] [wiki: arxiv-2602.19316](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2602.19316/article.md)
+6. <a id="ref-6"></a>Shi, B., Hsu, W., Lakhotia, K., Mohamed, A. “Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction.” *International Conference on Learning Representations (ICLR)*, 2022. doi:[10.48550/arXiv.2201.02184](https://doi.org/10.48550/arXiv.2201.02184). arXiv:[2201.02184](https://arxiv.org/abs/2201.02184). Prior; typical design of the usual approach. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction) [wiki: arxiv-2201.02184](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2201.02184/article.md)
+7. <a id="ref-7"></a>Chung, S., Chung, J. S., Kang, H. “Perfect Match: Improved Cross-modal Embeddings for Audio-visual Synchronisation.” *IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, 2019. doi:[10.1109/icassp.2019.8682524](https://doi.org/10.1109/icassp.2019.8682524). arXiv:[1809.08001](https://arxiv.org/abs/1809.08001). Prior; contrastive synchronisation embeddings transferred to lip reading. [wiki: arxiv-1809.08001](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-1809.08001/article.md)
+8. <a id="ref-8"></a>Ma, S., Zeng, Z., McDuff, D., Song, Y. “Contrastive Learning of Global-Local Video Representations.” *Advances in Neural Information Processing Systems (NeurIPS)*, 2021. doi:[10.48550/arXiv.2104.05418](https://doi.org/10.48550/arXiv.2104.05418). arXiv:[2104.05418](https://arxiv.org/abs/2104.05418). Prior; audio-visual contrastive pretraining transferred to LRW and LRS2 lip reading. [wiki: arxiv-2104.05418](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2104.05418/article.md)
