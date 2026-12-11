@@ -2584,6 +2584,27 @@
    "loc": "Sec. 3.2",
    "quote": "After a little practice, a 100% digit recognition rate could be achieved in this way, irrespective of whether digits were pronounced silently or aloud.",
    "added_by": "silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface"
+  },
+  {
+   "pid": "doi-10.5220-0002814100220031",
+   "role": "prior",
+   "loc": "Sec. 2; Sec. 3",
+   "quote": "silent speech of seven male speakers and one female speaker",
+   "by": "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video"
+  },
+  {
+   "pid": "arxiv-1802.06399",
+   "role": "prior",
+   "loc": "Sec. 2; Sec. 4",
+   "quote": "testing on silent speech results in a 8.5%",
+   "by": "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video"
+  },
+  {
+   "pid": "arxiv-2011.09804",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "discard silent, spontaneous, whispered, and other shared prompts",
+   "by": "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video"
   }
  ],
  "tally_by": {
@@ -3497,5 +3518,141 @@
    }
   },
   "known_item_recall": 1.0
+ },
+ "decisions_silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video": {
+  "dtic-ada410037": "exclude: vocalized speech only",
+  "isca-manabe03_eurospeech": "exclude: trained and tested on mime speech",
+  "isca-tao14_interspeech": "exclude: whispered and neutral speech, no silent test",
+  "arxiv-2212.02047": "later (2022-12)",
+  "isca-toth09_interspeech": "include, prior (2009-09)"
+ },
+ "usual_approach_at_target_time_silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video": {
+  "design": "decoder trained on overt speech applied to silent speech without retraining, reported as a degradation",
+  "n": 11,
+  "tier": "confirmed (include decisions in this table), unique prior studies",
+  "population_unique": 11,
+  "cutoff": "prior = first public before 2020-08 (target first public 2021-02, arXiv v1); [concurrent] = 2020-08 to 2021-08; [later] = after 2021-08. Versions of one study are merged; same-group papers count as separate studies.",
+  "members": [
+   {
+    "id": "isca-florescu10",
+    "first_public": "2010-09",
+    "signal": "ultrasound + lip video",
+    "task": "isolated words, DTW",
+    "speakers": "4"
+   },
+   {
+    "id": "doi-10.5220-0002814100220031",
+    "first_public": "2010-01",
+    "signal": "surface EMG",
+    "task": "continuous read sentences, HMM, 108-word test vocabulary",
+    "speakers": "8"
+   },
+   {
+    "id": "doi-10.5220-0003169702950300",
+    "first_public": "2011-01",
+    "signal": "surface EMG",
+    "task": "continuous read sentences, cross-modal testing",
+    "speakers": "session-level study"
+   },
+   {
+    "id": "pmc-4034498-overtcovert",
+    "first_public": "2014-05",
+    "signal": "ECoG",
+    "task": "spectrotemporal feature decoding, not recognition to text",
+    "speakers": "patients"
+   },
+   {
+    "id": "doi-10.1109-taslp-2017-2738568",
+    "first_public": "2016",
+    "signal": "surface EMG",
+    "task": "EMG-to-speech synthesis",
+    "speakers": "few"
+   },
+   {
+    "id": "arxiv-1802.06399",
+    "first_public": "2018-02",
+    "signal": "lip video",
+    "task": "10 digits or 10 phrases, classification",
+    "speakers": "53 (digits), 39 (phrases)"
+   },
+   {
+    "id": "doi-10.1038-s41586-019-1119-1",
+    "first_public": "2019-04",
+    "signal": "ECoG",
+    "task": "speech synthesis, mimed sentences",
+    "speakers": "1"
+   },
+   {
+    "id": "doi-10.1109-asru.2005.1566521",
+    "first_public": "2005-11",
+    "signal": "surface EMG",
+    "task": "isolated words, audible on non-audible",
+    "speakers": "speaker-dependent"
+   },
+   {
+    "id": "isca-toth09_interspeech",
+    "first_public": "2009-09",
+    "signal": "surface EMG",
+    "task": "EMG-to-speech synthesis, audible training, silent test",
+    "speakers": "few"
+   },
+   {
+    "id": "doi-10.1016-j.csl.2015.09.008",
+    "first_public": "2015-04",
+    "signal": "ultrasound + lip video",
+    "task": "conversion to speech, modal training, silent test",
+    "speakers": "2"
+   },
+   {
+    "id": "doi-10.1145-3290605.3300376",
+    "first_public": "2019-05",
+    "signal": "ultrasound",
+    "task": "voiced-trained ultrasound-to-speech applied to silent commands",
+    "speakers": "single user"
+   }
+  ],
+  "design_split": {
+   "overt-trained baseline beside silent-trained models": [
+    "doi-10.1109-asru.2005.1566521",
+    "isca-florescu10",
+    "doi-10.5220-0002814100220031",
+    "arxiv-1802.06399"
+   ],
+   "overt-only training": [
+    "isca-toth09_interspeech",
+    "pmc-4034498-overtcovert",
+    "doi-10.1016-j.csl.2015.09.008",
+    "doi-10.1038-s41586-019-1119-1",
+    "doi-10.1145-3290605.3300376"
+   ],
+   "not resolved": [
+    "doi-10.5220-0003169702950300",
+    "doi-10.1109-taslp-2017-2738568"
+   ]
+  },
+  "concurrent": [
+   "arxiv-2010.02960",
+   "TaLNet (AAAI 2021, doi:10.1609/aaai.v35i16.17693; no source text in the collection)",
+   "arxiv-2011.09804"
+  ],
+  "note": "None of the 11 prior studies tests continuous-sentence recognition to text with more than 8 speakers; the largest prior cohort (53 participants) classifies 10 digits or 10 phrases. Concurrent: Gaddy and Klein 2020 (one speaker, EMG) and the same group's TaL corpus paper (2020-11), which tests read speech only."
+ },
+ "state_of_the_art_silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video": {
+  "pid": "isca-beeson23_interspeech",
+  "year": 2023,
+  "metric": "silent-speech WER, TaL80 multi-speaker, trained on voiced speech, fMLLR, filtered test set of 1,179 utterances",
+  "value": 47.15,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "verdict_silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video": {
+  "verdict": "ahead",
+  "rule": "c, first demonstration at this scale",
+  "closest_priors": [
+   "doi-10.5220-0002814100220031",
+   "arxiv-1802.06399",
+   "isca-florescu10"
+  ]
  }
 }

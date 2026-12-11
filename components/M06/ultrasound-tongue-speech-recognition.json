@@ -776,6 +776,13 @@
    "loc": "Abstract; Table 2",
    "quote": "state-of-the-art value of 6.45% using Discrete cosine trans",
    "added_by": "feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2011.09804",
+   "role": "prior",
+   "loc": "Sec. 3.1; Table 4",
+   "quote": "Tongue+Lips 25.09% 49.12% 59.20%",
+   "by": "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video"
   }
  ],
  "known_item_recall": {
@@ -1385,5 +1392,130 @@
   "unread": 48,
   "confirmed_unique": 0,
   "known_item_recall": 0.67
+ },
+ "decisions_silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video": {
+  "cutoff": "prior = first public before 2020-08 (target first public 2021-02, arXiv v1); [concurrent] = 2020-08 to 2021-08; [later] = after 2021-08. Versions of one study are merged; same-group papers count as separate studies.",
+  "prior_included": [
+   {
+    "pid": "isca-hueber07_interspeech",
+    "first_public": "2007-08",
+    "decoder": "gmm_hmm"
+   },
+   {
+    "pid": "isca-hueber08b_interspeech",
+    "first_public": "2008-09",
+    "decoder": "gmm_hmm"
+   },
+   {
+    "pid": "isca-hueber09_interspeech",
+    "first_public": "2009-09",
+    "decoder": "gmm_hmm"
+   },
+   {
+    "pid": "doi-10.1016-j.specom.2009.11.004",
+    "first_public": "2009-11",
+    "decoder": "gmm_hmm"
+   },
+   {
+    "pid": "isca-florescu10",
+    "first_public": "2010-09",
+    "decoder": "dtw"
+   },
+   {
+    "pid": "isca-hueber11-usmapping",
+    "first_public": "2011-08",
+    "decoder": "gmm_hmm"
+   },
+   {
+    "pid": "conf-icphs2011-cai-visual-speech-recognition",
+    "first_public": "2011-08",
+    "decoder": "gmm_hmm"
+   },
+   {
+    "pid": "isca-cai11-lightssi",
+    "first_public": "2011-08",
+    "decoder": "gmm_hmm"
+   },
+   {
+    "pid": "issp2011-denby-portable-ssi",
+    "first_public": "2011-06",
+    "decoder": "gmm_hmm"
+   },
+   {
+    "pid": "doi-10.1016-j.csl.2015.09.008",
+    "first_public": "2016-03",
+    "decoder": "gmm_hmm"
+   },
+   {
+    "pid": "icassp2017-tatulli-multimodal-cnn-vsr",
+    "first_public": "2017-03",
+    "decoder": "gmm_hmm (CNN image features)"
+   },
+   {
+    "pid": "doi-10.1016-j.specom.2018.02.002",
+    "first_public": "2017-09",
+    "decoder": "dnn_hmm"
+   },
+   {
+    "pid": "isca-toth18_interspeech",
+    "first_public": "2018-09",
+    "decoder": "dnn_hmm"
+   },
+   {
+    "pid": "arxiv-1903.00888",
+    "first_public": "2019-03",
+    "decoder": "dnn_hmm"
+   },
+   {
+    "pid": "doi-10.1145-3290605.3300376",
+    "first_public": "2019-05",
+    "decoder": "ultrasound-to-audio then an external recognizer"
+   },
+   {
+    "pid": "iscslp2016-liu-dct-autoencoder",
+    "first_public": "2016-10",
+    "decoder": "dnn_hmm (no source text in the collection; decoder as stated in the cited title)"
+   }
+  ],
+  "concurrent_included": [
+   "isca-kimura20_interspeech",
+   "arxiv-2011.09804"
+  ],
+  "changed_from_earlier_decisions": {
+   "icassp2017-tatulli-multimodal-cnn-vsr": "include (it was the target of the table's earlier review)"
+  },
+  "added": {
+   "doi-10.1145-3290605.3300376": "cited by the target as [10]",
+   "iscslp2016-liu-dct-autoencoder": "cited by the target as [12]; no source text",
+   "arxiv-2011.09804": "same-group corpus paper, concurrent"
+  }
+ },
+ "usual_approach_at_target_time_silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video": {
+  "design": "GMM-HMM on compressed ultrasound and lip features",
+  "n": 10,
+  "tier": "include decisions, unique prior studies",
+  "population_unique": 16,
+  "other_designs": {
+   "dnn_hmm": 4,
+   "dtw": 1,
+   "external recognizer on synthesized audio": 1
+  },
+  "from_2016_on": {
+   "population": 6,
+   "dnn_hmm": 4,
+   "gmm_hmm": 1,
+   "external recognizer": 1
+  },
+  "usual_at_target_time": "DNN-HMM",
+  "cutoff": "prior = first public before 2020-08 (target first public 2021-02, arXiv v1); [concurrent] = 2020-08 to 2021-08; [later] = after 2021-08. Versions of one study are merged; same-group papers count as separate studies."
+ },
+ "state_of_the_art_silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video": {
+  "pid": "isca-beeson23_interspeech",
+  "year": 2023,
+  "metric": "silent-speech WER, TaL80 multi-speaker, voiced training, fMLLR, filtered test set",
+  "value": 47.15,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
  }
 }
