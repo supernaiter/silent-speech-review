@@ -1,0 +1,62 @@
+{
+ "target": "arxiv-2309.08535",
+ "first_public": "2023-09",
+ "window": "prior before 2023-03; [concurrent] 2023-03 to 2024-03",
+ "setting": "machine text decoders of lip video or audio-visual speech recognising continuous speech in a language other than English",
+ "slots": {
+  "M02": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "asr-labels-for-non-english-lip-reading",
+     "inclusion_rule": "Machine text decoders of lip video or audio-visual speech recognising continuous non-English speech, first public before 2023-03, labelled by the source of their target-language training labels (human-provided vs speech-recogniser transcripts of the video's own audio). Boundary: isolated-unit classification, lip-to-speech, perception studies, surveys and English-only decoders excluded; automatic transcripts of added English video count as English labels.",
+     "pattern": "lip-reading/VSR/AVSR terms AND a non-English language or corpus name",
+     "metric": "mTEDx visual-only WER per language"
+    }
+   ]
+  },
+  "M01": {
+   "class": "inherited",
+   "lineage": "found voiced talking-face video (mTEDx, VoxCeleb2, AVSpeech)"
+  },
+  "M03": {
+   "class": "inherited",
+   "lineage": "English-pretrained Auto-AVSR lip reader fine-tuned per language, as in Kim et al. 2023"
+  },
+  "M04": {
+   "class": "inherited"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "96x96 mouth crops, Auto-AVSR preprocessing"
+  },
+  "M06": {
+   "class": "inherited",
+   "lineage": "ResNet-18 + Conformer encoder, Transformer decoder, joint CTC/attention"
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "beam 40, no external language model"
+  },
+  "M08": {
+   "class": "inherited"
+  },
+  "M09": {
+   "class": "not_applicable"
+  },
+  "M10": {
+   "class": "not_applicable"
+  },
+  "M11": {
+   "class": "inherited",
+   "note": "human mTEDx test transcripts; labelling WER measured only on re-labelled mTEDx"
+  },
+  "M12": {
+   "class": "inherited",
+   "note": "one run per row; leads exceed the known spread"
+  },
+  "M13": {
+   "class": "inherited"
+  }
+ }
+}
