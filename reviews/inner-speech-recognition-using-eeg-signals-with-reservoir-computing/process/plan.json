@@ -1,0 +1,45 @@
+{
+ "target": "kyutech-neuro157-innerspeech",
+ "versions": [
+  "kyutech-neuro157-innerspeech",
+  "oa-W7172561507"
+ ],
+ "first_public": "2025-06",
+ "window": "prior before 2024-12; concurrent 2024-12 to 2025-12; later after 2025-12",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "cued silent repetition of six command words (challenge recordings)",
+  "M02": "class labels only",
+  "M03": "random 90/10 split; pooling across participants and sessions not stated",
+  "M04": "offline, six commands, ten participants, inner-speech sessions",
+  "M05": "headset and channels not stated in the article; later thesis: Emotiv Flex 2, 32 channels, 128 Hz",
+  "M07": "none, closed set",
+  "M08": "six-class label",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "trials as distributed by the organisers",
+  "M13": "offline; training and testing times; no code"
+ },
+ "population": "Decoders evaluated on the ABC 2025 Silent Speech Decoding Challenge recordings (native Arabic silent speech dataset, six commands, ten participants), any decoder; versions merged; the challenge overview and reviews excluded. For the reservoir topic, additionally every speech decoder from neural signals whose classifier is a reservoir, across the collection and the works the target cites.",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "speech-neural-decoder-reservoir-computing",
+   "inclusion_rule": "Decoders of speech (imagined, inner, overt or heard) from neural signals whose classifier or encoder is a reservoir (echo state network, liquid state machine, or other fixed random recurrent network with a trained readout); plus every decoder evaluated on the same challenge recordings for the usual design. Boundary: reservoirs named only in related work or reference lists, reservoirs on audio or video, non-speech EEG tasks and reviews are excluded; versions count once.",
+   "pattern": "index: reservoir, echo state, liquid state machine, ESN; main text: reservoir computing, echo state network, liquid state machine",
+   "metric": "accuracy (higher), six commands"
+  },
+  {
+   "slot": "M12",
+   "topic": "arabic-ssdc-inner-speech-eeg-evaluation",
+   "inclusion_rule": "Decoders evaluated on the challenge recordings (native Arabic silent speech dataset). Design compared: the test split (random trial split, held-out session, held-out participant), whether selection data are separate from test data, and whether chance or a significance test is reported. Boundary: the challenge overview, reviews and other Arabic EEG datasets are excluded.",
+   "pattern": "index: native arabic, SSDC, silent speech decoding challenge; main text: same",
+   "metric": "accuracy (higher), six commands, within the same split"
+  }
+ ]
+}
