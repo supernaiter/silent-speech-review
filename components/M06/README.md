@@ -3254,6 +3254,44 @@ Topics searched for this component across the whole field, and the confirmed pap
 | LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
 | LipLearner: Customizable Silent Speech Interactions on Mobile Devices |  |  |
 
+## language-conditioned-neural-foundation-decoder
+
+- Table: [`language-conditioned-neural-foundation-decoder.csv`](language-conditioned-neural-foundation-decoder.csv) (7345 slot-filled, 62 pattern match, usual design in 7, 3 read in full)
+- Inclusion rule: Speech or language decoders from EEG, MEG or intracranial recordings that start from a checkpoint pretrained on large neural corpora (a neural foundation model), classified by how the class or text output is produced: a per-task head, a pretrained language model that generates text, or an instruction-conditioned query transformer that matches neural embeddings to text embeddings of class names. Boundary: speech-audio or video foundation models, reviews, surveys, data platforms and decoders trained from scratch are excluded; versions of one study count once; studies first public from 2026-02 on are concurrent or later and are not counted as prior.
+- Used in: [EEG-PRIME: Prototype-Aligned Representation Learning with Multi-Level Conditioning for EEG Decoding](../../reviews/eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Du-IN: Discrete units-guided mask modeling for decoding speech from Intracranial Neural signals | 2024 |  |
+| On Creating A Brain-To-Text Decoder |  |  |
+| Pretraining Large Brain Language Model for Active BCI: Silent Speech |  |  |
+| BrainStratify: Coarse-to-Fine Disentanglement of Intracranial Neural Dynamics | 2025 |  |
+| Towards Unified Neural Decoding with Brain Functional Network Modeling |  |  |
+| NeuroTTT: bridging the gap from pretraining to downstream tasks for EEG foundation models | 2025 |  |
+| LEAF: Language-EEG Aligned Foundation Model for Brain-Computer Interfaces |  |  |
+| NeuroTTT: Bridging Pretraining-Downstream Task Misalignment in EEG Foundation Models via Test-Time Training |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| BrainStack: Neuro-MoE with Functionally Guided Expert Routing for EEG-Based Language Decoding | 2026 |  |
+| MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training |  |  |
+| Hierarchic-EEG2Text: Assessing EEG-To-Text Decoding across Hierarchical Abstraction Levels | 2026 |  |
+| Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding | 2026 |  |
+| Does EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding | 2026 |  |
+| Is EEG-to-Text Feasible in Real-World Scenarios? An In-Depth Analysis Using a Neuropsychology-Inspired Benchmark | 2026 |  |
+| COFETT: Re-examining EEG-to-Text Feasibility with a Teacher-Forcing-Free Benchmark | 2026 |  |
+| Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception | 2026 |  |
+| Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception | 2026 |  |
+| Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding | 2026 |  |
+| Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding | 2026 |  |
+| EEG-PRIME: Prototype-Aligned Representation Learning with Multi-Level Conditioning for EEG Decoding |  |  |
+| Cross-Subject Generalization in Decoding Perceived Speech from Non-Invasive Brain Recordings | 2026 |  |
+| The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100 | 2026 |  |
+| Brain-to-Text Decoding with Brain Atlases and Brain Foundation Models | 2026 |  |
+| MEG-GPT: A transformer-based foundation model for magnetoencephalography data | 2026 |  |
+| Subject-Invariant Dynamic Graph Modeling for Cross-Subject EEG Imagined Speech Decoding | 2026 |  |
+| BaRISTA: Brain Scale Informed Spatiotemporal Representation of Human Intracranial Neural Activity | 2025 |  |
+| Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models | 2026 |  |
+| Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models | 2026 |  |
+
 ## lexical-tone-decoding
 
 - Table: [`lexical-tone-decoding.csv`](lexical-tone-decoding.csv) (7345 slot-filled, 0 pattern match, usual design in 2, 7 read in full)

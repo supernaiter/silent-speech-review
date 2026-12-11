@@ -1,0 +1,46 @@
+{
+ "target": "arxiv-2608.13072",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Benchmark recordings; pretraining on nine public EEG corpora including two imagined- or inner-speech sets.",
+  "M02": "Class-label text embeddings and subject identities supervise training; same scheme as LEAF.",
+  "M04": "Covert-speech trials of the 2020 BCI Competition Track 3 data, offline.",
+  "M05": "Scalp EEG interpolated to a 65-channel 10-10 template, as in LEAF.",
+  "M07": "Frozen sentence-encoder embeddings of class-label strings; no lexicon or language model.",
+  "M08": "Closed-set class labels.",
+  "M09": "Offline; no confirmation stage.",
+  "M10": "Offline; no correction stage.",
+  "M11": "Corpus labels.",
+  "M13": "Parameter counts and GPUs given; no inference cost."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "language-conditioned-neural-foundation-decoder",
+   "inclusion_rule": "Speech or language decoders from EEG, MEG or intracranial recordings that start from a pretrained neural checkpoint, classified by how the output is produced (per-task head, pretrained language model generating text, or instruction-conditioned query transformer matching text embeddings of class names). Boundary: audio or video foundation models, reviews, platforms and decoders trained from scratch excluded; versions once; first public from 2026-02 on is concurrent or later.",
+   "pattern": "neural foundation-model pattern of the M03 topic table plus LEAF, language-aligned, instruction tuning, Q-Former",
+   "design_field": "per-study design labels; main-text keyword counts for text-label prototypes, instruction conditioning and language models",
+   "metric": "balanced accuracy on BCIC-Speech (higher)"
+  },
+  {
+   "slot": "M03",
+   "topic": "neural-foundation-model-speech-transfer",
+   "reuse": "components/M03/neural-foundation-model-speech-transfer.json",
+   "inclusion_rule": "as in the topic table; training designs labelled per prior study for this review",
+   "metric": "balanced accuracy (higher)"
+  },
+  {
+   "slot": "M12",
+   "topic": "bci2020-imagined-speech-benchmark",
+   "reuse": "components/M12/bci2020-imagined-speech-benchmark.json",
+   "inclusion_rule": "as in the topic table; names BCIC-Speech and BCIC2020-3 added",
+   "metric": "five-class balanced accuracy or accuracy (higher)"
+  }
+ ]
+}
