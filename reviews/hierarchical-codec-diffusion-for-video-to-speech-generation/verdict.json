@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best video-to-speech systems on LRS3 in 2026 (29.41% WER, trained without LRS3); its discrete codec diffusion was already in the authors' uncited ImaginTalk.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "Speech generated from silent LRS3 video alone (no audio reference, no text), ASR WER and UTMOS; the target is trained on VoxCeleb2 only",
+  "paper": "WER 29.41%, UTMOS 3.84 (Table 1)",
+  "prior_best": "Faces-to-Voices 30.37% WER and UTMOS 3.99 in the same table, 30.45% and 4.031 in its own paper (Whisper Medium) [@kim2025faces]; V2SFlow-V 28.5% on the SVTS split [@choi2025v2sflow]",
+  "today": "Faces-to-Voices 29.14% when video-only systems are re-scored with Auto-AVSR (AlignDiT 29.67%, V2SFlow-V 29.61%) [@lee2026wys]; the target is not in that table",
+  "basis": "The 0.96-point lead in the target's own table is smaller than the 1.31-point spread of Faces-to-Voices across three scorings, the recognizer size is not stated, UTMOS is lower, and on LRS2 Faces-to-Voices has the lower WER."
+ },
+ "position": "On LRS3 from video alone, HiCoDiT [@ye2026hicodit] stood level with the best prior system at publication: 29.41% WER against 30.37% for Faces-to-Voices [@kim2025faces] in its own Table 1, with lower UTMOS (3.84 against 3.99), while V2SFlow-V reported 28.5% on another split [@choi2025v2sflow]; a [concurrent] one-recognizer table puts video-only systems at 29.14% to 29.67% [@lee2026wys], so no clear lead stands today. The decoder (M06) is standard: masked discrete diffusion over 12-level MaskGCT codec tokens from face video, with channel and temporal adaptive normalization, is already ImaginTalk [@ye2025shushing] by the same first and last authors, uncited, so the claim in Section 2 of the first such model trained from scratch does not hold. The new element, lips and identity on codec levels 1-2 and emotion on 3-12, is absent from ImaginTalk and Metis [@wang2025metis] (Appendix), and its ablation lowers WER by 1.24 points on LRS3 and 4.58 on LRS2, one run each, with conditioning placement changed at once (Sec. 5.4). Matching LRS3-trained systems after training only on VoxCeleb2 is its real strength. Leading intelligibility fails on LRS2, where Faces-to-Voices has the lower WER (38.09% against 39.99%, Table 2)."
+}

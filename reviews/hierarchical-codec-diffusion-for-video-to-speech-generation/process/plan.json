@@ -1,0 +1,36 @@
+{
+ "target": "arxiv-2604.15923",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "other_slots": {
+  "M01": "VoxCeleb2 overt speech video with paired audio (261.5 h, 3,438 speakers)",
+  "M02": "Paired codec tokens; GE2E identity alignment and ground-truth acoustic conditions during training",
+  "M03": "One training run, 200k iterations; seeds and selection data not stated",
+  "M04": "Overt speech video, audio muted at test",
+  "M05": "AV-HuBERT lip features, ArcFace identity, Poster2 expression",
+  "M07": "No language model; optional audio identity guidance",
+  "M08": "MaskGCT codec decoder to waveform",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "LRS2, LRS3 and CinePile references, test only",
+  "M13": "No runtime or hardware reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "video-to-speech-one-to-many-decoder",
+   "inclusion_rule": "Topic table population (video-to-speech, audio muted at test). For this review: codec-token generation from silent video; a study is included when its generator outputs neural-codec tokens or latents from video alone; text-input dubbing and audio-visual enhancement excluded; keyword screen over the main text, then each match labelled from the paper.",
+   "metric": "LRS3 WER and UTMOS, video only"
+  },
+  {
+   "slot": "M12",
+   "topic": "video-to-speech-output-evaluation",
+   "inclusion_rule": "Topic table population; for this review, how LRS3 WER is scored (named recognizer, test-set size) by the systems compared.",
+   "metric": "LRS3 WER under one recognizer"
+  }
+ ]
+}
