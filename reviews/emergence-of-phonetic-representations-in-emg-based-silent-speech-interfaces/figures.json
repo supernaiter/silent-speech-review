@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Silent and vocalized reading, one speaker"
+     ],
+     "field": "Reading tasks",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged 2020 corpus [@gaddy2020digital]."
+    },
+    "M02": {
+     "choice": [
+      "Mel regression, phone cross-entropy, or both"
+     ],
+     "field": "Acoustic targets; auxiliary phone loss in a minority",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Mixed loss from [@gaddy2021improved], credited in §3."
+    },
+    "M03": {
+     "choice": [
+      "Contrastive masked pretraining taken from emg2vec"
+     ],
+     "field": "Training from scratch on the target corpus",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Pretrained features probe at the level of random initialization (Table 1)."
+    },
+    "M04": {
+     "choice": [
+      "Silent and vocalized EMG, test mode unstated"
+     ],
+     "field": "Silent or covert test",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Probe test utterances not specified."
+    },
+    "M05": {
+     "choice": [
+      "8-channel facial surface EMG"
+     ],
+     "field": "Surface EMG",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged hardware; one speaker."
+    },
+    "M06": {
+     "choice": [
+      "Linear phone and mel probes per layer across four objectives"
+     ],
+     "field": "No analysis of learned representations against speech units",
+     "n": 93,
+     "matched": 86,
+     "verdict": "ahead",
+     "note": "First for EMG decoders; the layer-wise probe itself comes from audio and lip-video work [@belinkov2017analyzing] [@shi2022avhubert]."
+    },
+    "M07": {
+     "choice": [
+      "No language model"
+     ],
+     "field": "No language model",
+     "matched": null,
+     "verdict": "na",
+     "note": "Probes and synthesis use no lexicon."
+    },
+    "M08": {
+     "choice": [
+      "Mel spectrogram, vocoder unstated"
+     ],
+     "field": "Audio output",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Vocoder and recognizer checkpoint not named."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Forced-aligned phones, DTW transfer to silent"
+     ],
+     "field": "Within-corpus splits",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Probe train and test split not stated."
+    },
+    "M12": {
+     "choice": [
+      "Probe accuracy and Wav2Vec2 WER, one run each"
+     ],
+     "field": "One run per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Table 1 and Table 2 give different values for the same layer."
+    },
+    "M13": {
+     "choice": [
+      "Laboratory, offline"
+     ],
+     "field": "Laboratory, offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No latency result."
+    }
+   }
+  }
+ ]
+}

@@ -3936,6 +3936,179 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Surface-EMG closed-set classifiers of isolated words, phrases, syllables, letters or commands, first public before 2025-11; the design compared is the classifier family: hand-crafted feature vectors with a classical or shallow classifier (HMM, SVM, LDA, DTW, naive Bayes, LVQ, random forest, small feed-forward network) versus a learned deep network on raw or spectral input. Boundary: same population as the M05 topic; a study comparing both counts as both compared.
 - Used in: [EMG Based Silent Speech Recognition](../../reviews/emg-based-silent-speech-recognition/)
 
+## emg-decoder-learned-representation-analysis
+
+- Table: [`emg-decoder-learned-representation-analysis.csv`](emg-decoder-learned-representation-analysis.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Surface-EMG speech decoders (recognition of phones, words or sentences; EMG-to-speech synthesis; phone, articulatory-feature or prosody decoding from articulatory EMG), any year, versions merged by title; design compared: whether and how the paper analyses the trained model's learned representations against speech units (unit-labelled projection, clustering, probing classifiers, layer-wise or cross-objective comparison). Boundary: EEG-only, gesture or prosthesis EMG, speech-to-EMG generation, affect or speaker-attribute decoding, physiology, surveys and corpora without a decoder are excluded; analysis of output predictions (confusions of a phone head) is counted separately from analysis of hidden representations.
+- Used in: [Emergence of Phonetic Representations in EMG-based Silent Speech Interfaces](../../reviews/emergence-of-phonetic-representations-in-emg-based-silent-speech-interfaces/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Digital Voicing of Silent Speech |  |  |
+| An Improved Model for Voicing Silent Speech |  |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language |  |  |
+| Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface |  |  |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion |  |  |
+| Towards EMG-to-Speech with a Necklace Form Factor | 2024 |  |
+| Geometry of orofacial neuromuscular signals: speech articulation decoding using surface electromyography | 2024 |  |
+| Deep Speech Synthesis from Multimodal Articulatory Representations | 2024 |  |
+| AVE Speech: A Comprehensive Multi-Modal Dataset for Speech Recognition Integrating Audio, Visual, and Electromyographic Signals | 2025 |  |
+| Non-invasive electromyographic speech neuroprosthesis: a geometric perspective | 2026 |  |
+| Wireless Silent Speech Interface Using Multi-Channel Textile EMG Sensors Integrated into Headphones |  |  |
+| Articulatory Feature Prediction from Surface EMG during Speech Production | 2025 |  |
+| Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling | 2025 |  |
+| A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations | 2025 |  |
+| From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach |  |  |
+| A Parallel Ultra-Low Power Silent Speech Interface based on a Wearable, Fully-dry EMG Neckband |  |  |
+| emg2speech: synthesizing speech from electromyography using self-supervised speech models | 2026 |  |
+| CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding | 2025 |  |
+| CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding | 2025 |  |
+| Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only | 2025 |  |
+| EMG-to-Speech with Fewer Channels |  |  |
+| SilentWear: an Ultra-Low Power Wearable System for EMG-based Silent Speech Recognition | 2026 |  |
+| Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading | 2026 |  |
+| A 1000-hour EEG–EMG–audio dataset of Japanese speech production |  |  |
+| Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading |  |  |
+| Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition |  |  |
+| MyoCodec: A Streaming Neural Codec for Electromyography | 2026 |  |
+| Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding | 2026 |  |
+| MYOCODEC: A Streaming Neural Codec for Electromyography | 2026 |  |
+| Soft Active Electromyography Interface for Machine Learning-Enabled Silent Speech Recognition | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| A silent speech interface with machine learning recognition model using microneedle array electrodes and polymer-based strain sensors |  |  |
+| Modeling Coarticulation in EMG-based Continuous Speech Recognition |  |  |
+| An epidermal sEMG tattoo-like patch as a new human–machine interface for patients with loss of voice |  |  |
+| All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics |  |  |
+| doi-10.1044-2021_jslhr-20-00257 | 2021 |  |
+| Towards optimizing electrode configurations for silent speech recognition based on high-density surface electromyography | 2021 |  |
+| Comparison of Classifiers for EMG based Speech Recognition | 2020 |  |
+| Pattern Recognition of Facial Electromyography (FEMG) Signal for Aceh Language Speech using Naïve Bayes and Learning Vector Quantization (LVQ) |  |  |
+| A Fusion of EMG and IMU for an Augmentative Speech Detection and Recognition System |  |  |
+| Session Independent Non-Audible Speech Recognition Using Surface Electromyography | 2005 |  |
+| doi-10.1109-icassp.2006.1660093 |  |  |
+| Continuous Electromyographic Speech Recognition with a Multi-Stream Decoding Architecture | 2007 |  |
+| Multimodal Data Fusion of Electromyography and Acoustic Signals for Thai Syllable Recognition | 2020 |  |
+| EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals | 2017 |  |
+| Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy | 2017 |  |
+| Wireless Silent Speech Interface Using Multichannel Textile EMG Sensors Integrated into Headphones |  |  |
+| Decoding Silent Speech Based on High-Density Surface Electromyogram Using Spatiotemporal Neural Network |  |  |
+| Myo-Speech: A System for Recognizing Word Utterances of the Speech Impaired | 2022 |  |
+| Detecting Nasal Vowels in Speech Interfaces Based on Surface Electromyography | 2015 |  |
+| Can we decode phonetic features in inner speech using surface electromyography? | 2020 |  |
+| doi-10.1541-ieejeiss-138-828 | 2018 |  |
+| Subvocal Speech Recognition via Close-Talk Microphone and Surface Electromyogram Using Deep Learning | 2017 |  |
+| Digital Voicing of Silent Speech |  |  |
+| An Improved Model for Voicing Silent Speech |  |  |
+| doi-10.18653-v1-2025.acl-short.56 |  |  |
+| Metric-Based Few-Shot Learning Framework for User-Defined Vocabulary Registration in Electromyography-Based Silent Speech Interfaces | 2026 |  |
+| Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition | 2025 |  |
+| Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Audio Framework | 2026 |  |
+| doi-10.21437-interspeech.2023-1881 |  |  |
+| EMG Based Silent Speech Recognition | 2026 |  |
+| Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control | 2026 |  |
+| A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient |  |  |
+| Towards Evaluating Pitch-Related Phonation Function in Speech Communication Using High-Density Surface Electromyography | 2022 |  |
+| Frame-Based Phone Classification Using EMG Signals | 2023 |  |
+| Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities | 2020 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language |  |  |
+| Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments | 2024 |  |
+| Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study | 2025 |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model | 2025 |  |
+| doi-10.3390-vibration5040041 | 2022 |  |
+| Towards EMG-to-Speech with a Necklace Form Factor | 2024 |  |
+| Geometry of orofacial neuromuscular signals: speech articulation decoding using surface electromyography | 2024 |  |
+| Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography | 2008 |  |
+| A Spectral Mapping Method for EMG-based Recognition of Silent Speech | 2010 |  |
+| Session-Independent EMG-Based Speech Recognition | 2011 |  |
+| Towards a Silent Speech Interface for Portuguese: Surface Electromyography and the nasality challenge | 2010 |  |
+| doi-10.5220-0004252400890096 | 2013 |  |
+| Silent Speech Recognition by Surface Electromyography | 2016 |  |
+| Hidden Markov Model Classification of Myoelectric Signals in Speech | 2001 |  |
+| Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish | 2026 |  |
+| Disordered Speech Recognition Using Acoustic and sEMG Signals | 2009 |  |
+| isca-deng09_interspeech |  |  |
+| Towards a Practical Silent Speech Recognition System | 2014 |  |
+| Towards a Practical Silent Speech Recognition System |  |  |
+| Codebook Clustering for Unit Selection based EMG-to-Speech Conversion |  |  |
+| Investigating Objective Intelligibility in Real-Time EMG-to-Speech Conversion |  |  |
+| CSL-EMG Array: An Open Access Corpus for EMG-to-Speech Conversion |  |  |
+| Enhancing Multimodal Silent Speech Interfaces with Feature Selection |  |  |
+| TAP-ETS: Time Aligned Phoneme Guiding for EMG-to-Speech Synthesis | 2026 |  |
+| Impact of Different Feedback Mechanisms in EMG-based Speech Recognition |  |  |
+| Neural network prediction of lip shape from muscle EMG in Japanese speech |  |  |
+| A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations | 2025 |  |
+| A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations | 2025 |  |
+| Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition |  |  |
+| Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition | 2010 |  |
+| Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition | 2010 |  |
+| Towards Continuous Speech Recognition Using Surface Electromyography | 2006 |  |
+| Articulatory Feature Prediction from Surface EMG during Speech Production | 2025 |  |
+| Articulatory Feature Prediction from Surface EMG during Speech Production |  |  |
+| GETS: Guiding EMG-to-Speech Synthesis via Silent Speech Recognition | 2026 |  |
+| Enhancing EMG-to-Speech via Silent-Voiced Representation Alignment | 2026 |  |
+| Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography | 2023 |  |
+| Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography |  |  |
+| Speech Recognition Using EMG; Mime Speech Recognition |  |  |
+| Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face | 2008 |  |
+| isca-meltzner08_interspeech |  |  |
+| Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face | 2008 |  |
+| Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face | 2008 |  |
+| The MUTE Silent Speech Recognition System | 2013 |  |
+| The MUTE Silent Speech Recognition System |  |  |
+| Perceived naturalness of electrolaryngeal speech produced using sEMG-controlled vs. manual pitch control | 2016 |  |
+| Perceived naturalness of electrolaryngeal speech produced using sEMG-controlled vs. manual pitch modulation |  |  |
+| Multi resolution discriminative models for subvocalic speech recognition |  |  |
+| Multi resolution discriminative models for subvocalic speech recognition | 2010 |  |
+| Multi Resolution Discriminative Models for Subvocalic Speech Recognition | 2010 |  |
+| Spanish Phone Confusion Analysis for EMG-Based Silent Speech Interfaces | 2023 |  |
+| Spanish Phone Confusion Analysis for EMG-Based Silent Speech Interfaces |  |  |
+| DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets |  |  |
+| Mutual Information analysis for feature and sensor subset selection in surface electromyography based speech recognition |  |  |
+| Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition | 2010 |  |
+| BioKIT - real-time decoder for biosignal processing | 2014 |  |
+| isca-toth09_interspeech |  |  |
+| Emergence of Phonetic Representations in EMG-based Silent Speech Interfaces | 2026 |  |
+| Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography | 2006 |  |
+| Wavelet-based Front-End for Electromyographic Speech Recognition | 2007 |  |
+| Wavelet-based Front-End for Electromyographic Speech Recognition | 2007 |  |
+| isca-wand09_interspeech |  |  |
+| Investigations on Speaking Mode Discrepancies in EMG-based Speech Recognition |  |  |
+| Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation |  |  |
+| The EMG-UKA Corpus for Electromyographic Speech Processing |  |  |
+| Deep Neural Network Frontend for Continuous EMG-based Speech Recognition |  |  |
+| Domain-Adversarial Training for Session Independent EMG-based Speech Recognition |  |  |
+| Towards EMG-to-Speech with a Necklace Form Factor |  |  |
+| Conversion from Facial Myoelectric Signals to Speech: A Unit Selection Approach |  |  |
+| A Continuous Silent Speech Recognition System for AlterEgo, a Silent Speech Interface | 2019 |  |
+| Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments | 2024 |  |
+| Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments | 2024 |  |
+| Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study | 2025 |  |
+| Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study | 2025 |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model | 2025 |  |
+| Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model | 2025 |  |
+| An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin | 2025 |  |
+| An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin | 2025 |  |
+| An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin | 2025 |  |
+| An in-sensor communication electronic textile for imperceptible and ultrarobust silent speech | 2026 |  |
+| An in-sensor communication electronic textile for imperceptible and ultrarobust silent speech communication | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2025 |  |
+| Detecting Nasal Vowels in Speech Interfaces Based on Surface Electromyography | 2015 |  |
+| Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities | 2020 |  |
+| An epidermal sEMG tattoo-like patch as a new human-machine interface for patients with loss of voice | 2020 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language | 2022 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language | 2022 |  |
+| A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient | 2022 |  |
+| Prediction of Voice Fundamental Frequency and Intensity from Surface Electromyographic Signals of the Face and Neck | 2022 |  |
+| Can we decode phonetic features in inner speech using surface electromyography? | 2020 |  |
+| Decoding Silent Speech Based on High-Density Surface Electromyogram Using Spatiotemporal Neural Network | 2023 |  |
+
 ## emg-feature-window-parameters
 
 - Table: [`emg-feature-window-parameters.csv`](emg-feature-window-parameters.csv) (7345 slot-filled, 126 pattern match, usual design in 16, 7 read in full)
