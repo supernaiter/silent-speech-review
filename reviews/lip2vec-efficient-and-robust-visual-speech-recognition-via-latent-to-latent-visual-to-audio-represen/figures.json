@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Found voiced talking-face video: LRS3, VoxCeleb2-en"
+     ],
+     "field": "Recorded or found voiced video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No new recording."
+    },
+    "M02": {
+     "choice": [
+      "No lip-video text; targets from a frozen wav2vec 2.0 on paired audio"
+     ],
+     "field": "Video-text labels; audio-derived targets common in pre-training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Text-free lip reading shown before (u-HuBERT, Afouras et al.)."
+    },
+    "M03": {
+     "choice": [
+      "Frozen encoder and recogniser; mapping trained with progressive audio masking"
+     ],
+     "field": "Self-supervised pre-training, then fine-tuning with text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Masking schedule needed: 75.2% without, 31.2% with."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech, video only at test"
+     ],
+     "field": "Voiced speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No audio at test."
+    },
+    "M05": {
+     "choice": [
+      "Mouth crops from LRS3 landmarks; 5-point detector on VoxCeleb2"
+     ],
+     "field": "Mouth crops",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Inherited preprocessing."
+    },
+    "M06": {
+     "choice": [
+      "Video latents mapped into a frozen wav2vec 2.0, decoded by its CTC head"
+     ],
+     "field": "Text decoder trained from video-text pairs; 380 of 382 prior",
+     "n": 382,
+     "matched": 380,
+     "verdict": "ahead",
+     "note": "Ahead by design: latent mapping into a frozen recogniser; result lead only for Large encoder with 433 h."
+    },
+    "M07": {
+     "choice": [
+      "CTC over 32 characters, no language model"
+     ],
+     "field": "Beam search, optional language model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No language model on any side of the main comparison."
+    },
+    "M08": {
+     "choice": [
+      "English text, characters"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Text output."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Human LRS3 transcripts; Whisper labels for VoxCeleb2, two folds filtered by wav2vec 2.0"
+     ],
+     "field": "Human test transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "VoxCeleb2 folds selected by the decoder's own recogniser; best model trails on the unfiltered fold."
+    },
+    "M12": {
+     "choice": [
+      "WER, one run per row"
+     ],
+     "field": "One WER per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Large 433 h lead exceeds the 0.2-0.5 point spread; the 30 h lead does not."
+    },
+    "M13": {
+     "choice": [
+      "0.07-0.09 s per 100 frames on one A100"
+     ],
+     "field": "Hardware stated or omitted",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Speed comes from CTC decoding."
+    }
+   }
+  }
+ ]
+}
