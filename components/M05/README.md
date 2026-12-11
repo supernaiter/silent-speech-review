@@ -169,6 +169,18 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Towards optimizing electrode configurations for silent speech recognition based on high-density surface electromyography | 2021 | Abstract |
 | Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition | 2010 | Abstract |
 
+## emg-with-mechanical-sensor-fusion-for-silent-speech
+
+- Table: [`emg-with-mechanical-sensor-fusion-for-silent-speech.csv`](emg-with-mechanical-sensor-fusion-for-silent-speech.csv) (7329 slot-filled, 22 pattern match, usual design in 2, 2 read in full)
+- Inclusion rule: Silent-speech recognizers (words, letters, phrases or sentences) whose hardware records surface EMG together with a mechanical channel (strain, pressure, piezoelectric, accelerometer or IMU), classified by whether the mechanical channel enters the recognizer as an input. Boundary: strain-only, accelerometer-only, radar and RF wearables without EMG are excluded; reviews, datasets without a decoder, EEG studies and EMG-only decoders are excluded; versions count once; works the target cites are included when they meet the rule even without source text in the collection; first public within six months of 2025-11 is concurrent.
+- Used in: [A silent speech interface with machine learning recognition model using microneedle array electrodes and polymer-based strain sensors](../../reviews/a-silent-speech-interface-with-machine-learning-recognition-model-using-microneedle-array-electrodes/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A silent speech interface with machine learning recognition model using microneedle array electrodes and polymer-based strain sensors |  |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| A Fusion of EMG and IMU for an Augmentative Speech Detection and Recognition System | 2024 |  |
+
 ## emotion-related-vocal-tract-shape-deviation
 
 - Table: [`emotion-related-vocal-tract-shape-deviation.csv`](emotion-related-vocal-tract-shape-deviation.csv) (7329 slot-filled, 88 pattern match, usual design in 14, 1 read in full)
@@ -459,6 +471,33 @@ Topics searched for this component across the whole field, and the confirmed pap
 | NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals | 2020 |  |
 | The Brain's Bitter Lesson: Scaling Speech Decoding With Self-Supervised Learning | 2024 |  |
 | Benchmarking Non-Invasive Speech BCIs: Lessons Learned from the 2025 PNPL Competition | 2026 |  |
+
+## microneedle-emg-electrodes-for-speech-decoding
+
+- Table: [`microneedle-emg-electrodes-for-speech-decoding.csv`](microneedle-emg-electrodes-for-speech-decoding.csv) (7329 slot-filled, 3 pattern match, usual design in 11, 3 read in full)
+- Inclusion rule: Speech decoders (silent, attempted, imagined or voiced; any vocabulary; words or sentences) whose source text mentions microneedles, classified by whether the decoder records surface EMG through skin-penetrating microneedle electrodes. Boundary: intracortical microneedle arrays are a different sensor (brain, not skin) and do not count as skin-penetrating EMG; works that cite microneedles only in the introduction or reference list, reviews, non-speech devices and neural probes are excluded; versions count once; first public within six months of 2025-11 is concurrent.
+- Used in: [A silent speech interface with machine learning recognition model using microneedle array electrodes and polymer-based strain sensors](../../reviews/a-silent-speech-interface-with-machine-learning-recognition-model-using-microneedle-array-electrodes/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition |  |  |
+| Soft Active Electromyography Interface for Machine Learning-Enabled Silent Speech Recognition | 2026 |  |
+| A silent speech interface with machine learning recognition model using microneedle array electrodes and polymer-based strain sensors |  |  |
+| Towards optimizing electrode configurations for silent speech recognition based on high-density surface electromyography | 2021 |  |
+| Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition | 2025 |  |
+| Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex |  |  |
+| Decoding Speech With Integrated Hybrid Signals Recorded From the Human | 2018 |  |
+| Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex | 2018 |  |
+| An epidermal sEMG tattoo-like patch as a new human-machine interface for patients with loss of voice | 2020 |  |
+| An epidermal sEMG tattoo-like patch as a new human-machine interface for patients with loss of voice | 2020 |  |
+| Meltzner 2018, sEMG sensors on face and neck | 2018 |  |
+| Wang 2021, tattoo-like electrodes | 2021 |  |
+| Tang 2025, textile EMG in headphones | 2025 |  |
+| Gaddy and Klein 2020, EMG electrodes | 2020 |  |
+| Gaddy and Klein 2021, same data | 2021 |  |
+| Kapur 2018, AlterEgo | 2018 |  |
+| Wang 2020, high-density sEMG | 2020 |  |
+| Shafiq 2024, EMG plus IMU | 2024 |  |
 
 ## multi-view-camera-input
 
