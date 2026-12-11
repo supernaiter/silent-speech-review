@@ -1,0 +1,12 @@
+{
+ "short": "First Whisper CER for silent Spanish speech synthesis on ReSSInt (27.1% lip, 61.0% sEMG); the phone-weighted loss is new, but its 1.7-3.6 point gains sit within unpaired error bars from one run.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "silent-speech synthesis from sEMG or lip video, ReSSInt Spanish sentences, six laryngeal speakers, text-independent 20-sentence test, Whisper Large-V3 CER",
+  "paper": "27.1% CER (lip video, fully pretrained encoder, adaptive loss); 61.0% CER (sEMG, from scratch)",
+  "prior_best": "no matched prior; same-group sEMG-to-speech 37.2-40.9% CER on three of the speakers with a Conformer recognizer and a 10-sentence test [@delblanco2024mono], lower than this paper's 46.9-65.8% on those speakers",
+  "today": "27.1% CER, this paper [@delblanco2026phonewise]; the concurrent same-corpus study reports WER only (40.5% fused sEMG and lip) [@delblanco2026xmask]",
+  "basis": "No earlier or later work reports Whisper CER on the ReSSInt 20-sentence silent test; the 2024 sEMG system differs in recognizer, test sentences and training length."
+ },
+ "position": "No earlier result shares this paper's measure: it sets the first Whisper character error rate (CER) for silent-speech synthesis on the Spanish ReSSInt sentences, 27.1% from lip video with a pretrained encoder and 61.0% from sEMG [@delblanco2026phonewise]; on three of these speakers its sEMG figures (46.9 to 65.8%) are higher than the 37.2 to 40.9% of the group's earlier system, which used another recognizer and test set [@delblanco2024mono], and today the only other result on these sentences is in word error rate [@delblanco2026xmask]<!--calc-->. The one changed component, training (M03), is ahead by design: none of 10 earlier production decoders that weight their loss by class or difficulty weights a synthesis loss frame by frame by its phone, or recomputes class weights from the running per-class error (Appendix). The evidence that it helps is weak: the four pooled gains are 1.7 to 3.6 CER points, each below twice the combined standard errors of Table 2 (an unpaired comparison; the paper gives no paired test), from one training run per row, and 6 of 24 speaker-condition cells get worse<!--calc-->. The claim that the benefit shrinks with pretraining fails in relative terms: the relative gain is 5.9% from scratch (5.3% with the 3.2 points stated in Sec. 6) and 5.9% with the encoder pretrained<!--calc-->."
+}

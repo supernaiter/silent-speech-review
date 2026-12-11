@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Paired audible and silent Spanish sentences, six laryngeal speakers"
+     ],
+     "field": "Recorded articulation with paired audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "ReSSInt corpus; 70 training sentences per speaker."
+    },
+    "M02": {
+     "choice": [
+      "DTW-transferred mel targets and frame-level phone labels"
+     ],
+     "field": "Paired-audio targets with auxiliary phone loss",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Lineage of [@gaddy2021improved]."
+    },
+    "M03": {
+     "choice": [
+      "Per-phone loss weights recomputed each epoch from running per-phone error"
+     ],
+     "field": "Fixed class weights or focal loss in classifiers (of 10 prior)",
+     "n": 10,
+     "matched": 8,
+     "verdict": "ahead",
+     "note": "No earlier synthesis loss weighted per phone (Appendix); gains within unpaired error bars."
+    },
+    "M04": {
+     "choice": [
+      "Silent articulation"
+     ],
+     "field": "Silent or overt articulation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Test on silent utterances only."
+    },
+    "M05": {
+     "choice": [
+      "Eight bipolar sEMG channels or mouth video at 30 fps"
+     ],
+     "field": "Sensor per study",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Two single-signal models; no fusion."
+    },
+    "M06": {
+     "choice": [
+      "ResNet front end, 12-layer E-Branchformer, mel and phone heads"
+     ],
+     "field": "Encoder with regression head",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Shared core for both signals."
+    },
+    "M07": {
+     "choice": [
+      "None in synthesis"
+     ],
+     "field": "Lexicon or language model in recognition",
+     "matched": null,
+     "verdict": "na",
+     "note": "Whisper only scores outputs."
+    },
+    "M08": {
+     "choice": [
+      "80-band mel spectrogram, frozen HiFTNet"
+     ],
+     "field": "Spectrogram plus neural vocoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio output."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "No live use."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "No live use."
+    },
+    "M11": {
+     "choice": [
+      "Reference text and same-session audible audio; forced-aligned phones"
+     ],
+     "field": "Corpus references",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Montreal Forced Aligner labels."
+    },
+    "M12": {
+     "choice": [
+      "Whisper Large-V3 CER, bootstrap errors, one run per row"
+     ],
+     "field": "ASR-scored intelligibility",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Gains below twice the combined standard errors; no seeds or paired test."
+    },
+    "M13": {
+     "choice": [
+      "Laboratory amplifier and RealSense camera"
+     ],
+     "field": "Laboratory equipment",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No wearable or latency data."
+    }
+   }
+  }
+ ]
+}
