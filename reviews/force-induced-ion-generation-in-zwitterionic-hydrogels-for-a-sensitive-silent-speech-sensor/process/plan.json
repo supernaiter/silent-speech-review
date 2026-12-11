@@ -1,0 +1,57 @@
+{
+ "target": "doi-10.1038-s41467-023-35893-7",
+ "all_pids": [
+  "doi-10.1038-s41467-023-35893-7",
+  "pmc-9839672-silentsensor"
+ ],
+ "skip_check": "System paper: a throat-worn sensor with a real-time recognizer reporting 95% average accuracy on 26 instructions; not a survey, dataset or tool. Proceed.",
+ "changed": {
+  "M04": "Use-time action is tongue movement timed as Morse dots and dashes, read at the throat; letters are entered one Morse sequence at a time.",
+  "M05": "One zwitterionic PCBMA hydrogel pressure sensor (ionic resistance) on the throat, wireless board."
+ },
+ "incidental": {
+  "M12": "The 26 x 90 accuracy test names no participants or split; the 12-volunteer universality test has no number; noise, dark and motion tests use five instructions x ten repeats. These undo the claims of superior accuracy, universality and robustness."
+ },
+ "inherited": {
+  "M01": "No model training (rule-based)",
+  "M02": "None",
+  "M03": "Per-user threshold set at precommissioning",
+  "M06": "Threshold, smoothing, peak-slope and peak-width rule; Morse lookup",
+  "M07": "None (Morse table)",
+  "M08": "Letters",
+  "M09": "Display only",
+  "M10": "None described",
+  "M11": "Prompted instruction",
+  "M13": "Wireless throat device, Bluetooth, MATLAB GUI"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "skin-strain-sensor-channel-count",
+   "reuse": "components/M05/skin-strain-sensor-channel-count.json",
+   "inclusion_rule": "Closed-set classifiers of words, letters, phrases or commands from wearable non-acoustic sensors on the face or neck (surface EMG, skin-mounted strain, pressure, piezoelectric or triboelectric sensors, accelerometers, ionic hydrogels), silent or voiced; continuous recognizers, synthesis, implanted or intraoral sensors, imaging probes, contactless radar, non-decoders and reviews excluded; versions merged by title. Design compared: sensing principle, channel count and placement.",
+   "design_field": "sensing principle and channel count (from each study's methods)",
+   "metric": "closed-set accuracy (%)"
+  },
+  {
+   "slot": "M04",
+   "topic": "speech-or-motor-spelling-action",
+   "reuse": "components/M04/speech-or-motor-spelling-action.json",
+   "inclusion_rule": "(published) Text entry by spelling in any signal type; design compared is the user action that selects each letter; added for this review: binary or Morse code switch, and a whole-collection main-text search for Morse code.",
+   "design_field": "user action per letter",
+   "metric": "letter accuracy; characters per minute"
+  }
+ ],
+ "named_papers": [
+  "doi-10.3390-s22010299 (prior, M05)",
+  "pmc-13006734-strainssi (later, state of the art, M05/M12)",
+  "isca-holzrichter09_interspeech (prior, M04 proposal)",
+  "doi-10.1186-1475-925x-10-31 (prior survey, M04)",
+  "doi-10.1145-3491102.3502015 (prior, M04, silent letter spelling)"
+ ],
+ "verdicts_planned": {
+  "M04": "standard",
+  "M05": "standard",
+  "M12": "not_reported"
+ }
+}
