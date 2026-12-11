@@ -1,0 +1,53 @@
+{
+ "target": [
+  "arxiv-2506.07572"
+ ],
+ "first_public": "2025-06",
+ "window": {
+  "prior": "before 2024-12",
+  "concurrent": "2024-12 to 2025-12",
+  "later": "after 2025-12"
+ },
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "CMLR news-broadcast sentences and GRID read sentences, existing corpora.",
+  "M02": "Sentence transcripts; frame-level word labels from forced alignment of the training audio; speaker identity labels. Reviewed under M03 where they feed the objective.",
+  "M04": "Offline recognition of pre-cut sentence clips.",
+  "M05": "160x80 mouth crops located with a DLib face detector.",
+  "M06": "3D-CNN, BiGRU, 6-layer Transformer and attention GRU seq2seq (pinyin then characters for CMLR), the group's LipFormer and LCSNet lineage.",
+  "M07": "No language model or lexicon at decoding.",
+  "M08": "Words (GRID) and Chinese characters via pinyin (CMLR).",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Corpus transcripts.",
+  "M13": "Offline; no compute or training cost reported."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "lipreading-visual-text-contrastive-objective",
+   "reuse": null,
+   "inclusion_rule": "Lip-reading and visual or audio-visual speech recognition decoders (lip or face video in, text out) whose training objective contrasts or aligns visual features with text, word or linguistic embeddings (InfoNCE or another contrastive loss, CLIP-style matching, frame-level video-text similarity). Boundary: audio-visual contrastive or self-supervised pretraining without text, contrastive decoding at inference, speech synthesis, cued-speech and sign-language decoders counted separately, related-work mentions and surveys excluded; versions merged by title; dated against 2025-06.",
+   "metric": "unseen-speaker CMLR CER and GRID WER"
+  },
+  {
+   "slot": "M03",
+   "topic": "adversarial-speaker-removal-from-signal-encoder",
+   "reuse": "components/M03/adversarial-speaker-removal-from-signal-encoder.json",
+   "inclusion_rule": "Published rule (non-acoustic speech decoders whose encoder is trained against a speaker, subject or session classifier), dated against 2025-06, versions merged by title.",
+   "metric": "unseen-speaker GRID WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "cmlr-lipreading-comparison-coverage",
+   "reuse": "components/M12/cmlr-lipreading-comparison-coverage.json",
+   "inclusion_rule": "Published rule (lip-reading decoders reporting CMLR CER), dated against 2025-06.",
+   "metric": "CMLR CER, seen (official) and unseen splits"
+  }
+ ]
+}

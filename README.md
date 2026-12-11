@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **585 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **586 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (46) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (250) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (214) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (19) · [Other sensors](#other-sensors) (12)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (46) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (250) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (215) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (19) · [Other sensors](#other-sensors) (12)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 563; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 564; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
@@ -503,6 +503,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2025 | [Interpreting the Role of Visemes in Audio-Visual Speech Recognition](reviews/interpreting-the-role-of-visemes-in-audio-visual-speech-recognition/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource](reviews/landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource/) | Isolated-word visual speech recognition (lip reading) with a landmark-graph stream fused into a pixel front-end | 500 English words (closed set) | LRW-ID: 20 held-out test speakers disjoint from training; following earlier LRW-ID settings they also form the validation set | Not stated (broadcast clips) | Offline | LRW-ID one-third training: 86.65% vs 85.75% DC-TCN (no spread); LRW 91.69%, below 93.2% / 95.0% (word boundary) of earlier LRW-only work |
 | 2025 | [Large Language Models are Strong Audio-Visual Speech Recognition Learners](reviews/large-language-models-are-strong-audio-visual-speech-recognition-learners/) | Sentence-level ASR, VSR and AVSR on LRS3 with a frozen LLM decoder | Open vocabulary (English) | Not stated | Not stated | Not stated | LRS3 WER 0.77% AVSR and 0.79% ASR at 1,756 h; 25.3% VSR at 433 h (Table I) |
+| 2025 | [Learning Speaker-Invariant Visual Features for Lipreading](reviews/learning-speaker-invariant-visual-features-for-lipreading/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Lightweight Operations for Visual Speech Recognition](reviews/lightweight-operations-for-visual-speech-recognition/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Lip Reading Using Convolutional Neural Networks](reviews/lip-reading-using-convolutional-neural-networks/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Lip Reading with Deep Learning: A Comprehensive Analysis of Model Architectures](reviews/lip-reading-with-deep-learning-a-comprehensive-analysis-of-model-architectures/) |  |  | Not stated | Not stated | Not stated |  |
