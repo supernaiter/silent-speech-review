@@ -1,0 +1,12 @@
+{
+ "short": "Ridge decoder reaches METEOR 0.144 on one subject and three new stories, with no matched predecessor; the direct Llama decoder does not beat its zero-fMRI control and no ridge null is given.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "story-level reconstruction of heard narratives from fMRI, subject UTS03 (S3) of the Tang et al. listening data, METEOR",
+  "paper": "METEOR 0.144 with one fixed configuration, 0.149 with the configuration picked per test story, averaged over three held-out stories (buck, quietfire, cautioneating) [@suvakovic2026capacity]",
+  "prior_best": "METEOR 0.2180 on the standard test story for the same subject [@ye2023brainllm]; 0.1703 for the source decoder [@tang2023semantic]",
+  "today": "METEOR 0.2180 on the standard test story [@ye2023brainllm]; no result on the paper's three stories",
+  "basis": "The paper scores three stories that no other study scored and omits the dataset's standard test story, so its values have no matched comparison; the best value on the standard story for the same subject is BrainLLM's."
+ },
+ "position": "On subject UTS03 the improved ridge decoder [@suvakovic2026capacity] reaches METEOR 0.144 with one fixed configuration (0.149 with the configuration picked per test story) on three stories no other study scored, so it has no shared measure at publication or today; on the dataset's standard test story the same subject was already at 0.1703 with the decoder it improves [@tang2023semantic] and at 0.2180 with BrainLLM [@ye2023brainllm]. The direct route (M06), gated cross-attention into a frozen Llama-3.2-1B, is behind: it does not beat its own zero-fMRI control (§4.2), whereas three earlier decoders of the same recordings beat a brain-free or permuted-input reference [@tang2023semantic; @ye2023brainllm; @zhao2024mapguide]. The proposal-model swap (M07) is standard: 10 of 13 earlier fMRI language decoders already use a pretrained neural language model (Appendix). Its blind control is a useful warning, stated by the authors (§5), but permuted and noise inputs were in use before [@ye2023brainllm; @jo2025noise]. Evaluation (M12) is behind and undoes the claimed stronger linear baseline: one subject per pipeline, a headline chosen on the test stories, and no brain-free null for the ridge outputs."
+}

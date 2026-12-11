@@ -1,0 +1,91 @@
+{
+ "target": "arxiv-2607.12079",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "passive story listening, LeBel et al. / Tang et al. 2023 dataset"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "none beyond story transcripts"
+  },
+  "M03": {
+   "class": "inherited",
+   "lineage": "per-subject bootstrap ridge encoding model (Tang et al. 2023); GPU port changes run time only"
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "perceived speech"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "3T BOLD voxels; selected voxel count raised from 10,000 (Tang et al. 2023) to 15,000"
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "fmri-language-decoder-with-pretrained-language-model",
+     "inclusion_rule": "fMRI decoders of language stimuli (heard, read or imagined words, sentences or stories) whose output is multi-word language: generated word sequences, language-model candidates selected by a brain model, or retrieval of sentences or captions, first public before 2026-01 (prior); 2026-01 to 2027-01 is [concurrent] (target first public 2026-07). Boundary: decoders of image- or video-evoked activity into captions are excluded (non-linguistic stimuli); EEG, MEG and intracranial decoders are excluded; encoding-only and neuroscience studies, commentaries, reviews, theses and datasets are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule.",
+     "pattern": "fMRI or BOLD with language/text decoding, reconstruction or generation terms (study records) plus main-text fMRI-near-decoding-of-language phrases",
+     "design_labels": [
+      "candidates scored by a brain model",
+      "language model conditioned on brain features",
+      "retrieval of fixed sentences or captions",
+      "gated cross-attention into a frozen language model"
+     ],
+     "metric": "story-level METEOR on the dataset test story; decoding above a brain-free reference"
+    }
+   ]
+  },
+  "M07": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "fmri-language-decoder-use-time-language-model",
+     "inclusion_rule": "fMRI decoders of language stimuli (heard, read or imagined words, sentences or stories) whose output is multi-word language: generated word sequences, language-model candidates selected by a brain model, or retrieval of sentences or captions, first public before 2026-01 (prior); 2026-01 to 2027-01 is [concurrent] (target first public 2026-07). Boundary: decoders of image- or video-evoked activity into captions are excluded (non-linguistic stimuli); EEG, MEG and intracranial decoders are excluded; encoding-only and neuroscience studies, commentaries, reviews, theses and datasets are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule.",
+     "pattern": "same population",
+     "design_labels": [
+      "pretrained neural language model at decoding time",
+      "none"
+     ],
+     "metric": "METEOR / BLEU-1 change from the proposal model"
+    }
+   ]
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "word sequence; one word per 2-s window for the LLM route"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "offline"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "offline"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "story transcripts"
+  },
+  "M12": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "fmri-language-decoder-brain-free-control",
+     "inclusion_rule": "fMRI decoders of language stimuli (heard, read or imagined words, sentences or stories) whose output is multi-word language: generated word sequences, language-model candidates selected by a brain model, or retrieval of sentences or captions, first public before 2026-01 (prior); 2026-01 to 2027-01 is [concurrent] (target first public 2026-07). Boundary: decoders of image- or video-evoked activity into captions are excluded (non-linguistic stimuli); EEG, MEG and intracranial decoders are excluded; encoding-only and neuroscience studies, commentaries, reviews, theses and datasets are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule.",
+     "pattern": "same population",
+     "design_labels": [
+      "brain-free or permuted-input reference with all subjects reported"
+     ],
+     "metric": "decoder versus brain-free reference"
+    }
+   ]
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "laboratory fMRI; GPU training speed-up"
+  }
+ }
+}
