@@ -1,0 +1,102 @@
+# TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading
+
+Jingrong Zheng, Hongwei Ren, Xiangqian Wu. arXiv preprint, 2026. [arXiv:2607.08236](https://arxiv.org/abs/2607.08236)
+
+## Verdict
+
+At publication the paper's 77.49% word accuracy on the DVS-Lip speaker-disjoint test split [[1]](#ref-1) was level with the best prior result, 77.06% for HFR-Lip [[2]](#ref-2) as listed in its own Table 1, and 77.49% is still the highest DVS-Lip accuracy reported today. Its three changes are all standard against the field: per-location temporal modelling before pooling with viseme-guided pooling (M06), viseme sequences as extra training targets (M02), and an averaged-weight teacher (M03). The claim of surpassing the state of the art (Sec. 5) does not hold as stated: the 0.43-point lead is smaller than the 0.67-point gap between the paper's own student and teacher, the teacher (76.82%) sits below HFR-Lip, and every loss weight and module choice was picked on the test split (Tables 3–7)<!--calc-->. Calling temporal modelling before spatial compression underexplored (Sec. 2.2) overstates the gap, since earlier event lip readers already process time at each location [[3]](#ref-3), [[4]](#ref-4). Table 1 also omits two event lip readers the paper cites [[5]](#ref-5), [[6]](#ref-6).
+
+## Against the field, component by component
+
+### M06 Processing: temporal modelling before spatial pooling
+
+**Usual approach:** 5 of the 7 earlier event-camera lip-reading decoders pool each frame spatially, then run a Bi-GRU or temporal convolution and average over time [[3]](#ref-3), [[4]](#ref-4), [[7]](#ref-7), [[8]](#ref-8), [[9]](#ref-9) (Appendix). The paper runs a bidirectional Mamba along time at each location before weighted pooling, then blends mean and CTC-steered attention pooling.
+
+**State of the art:** this paper, 77.49% DVS-Lip accuracy (2026); best prior 77.06% [[2]](#ref-2) (2025, Table 1); best prior read at source 75.3% [[4]](#ref-4) (2024).
+
+Local temporal processing before pooling is not new: 4 of the 6 classified earlier decoders do it through 3D temporal kernels [[3]](#ref-3), [[9]](#ref-9), [[4]](#ref-4) or leaky spiking neurons with state at every location [[4]](#ref-4), [[8]](#ref-8). None of the 6 runs a full-length sequence model per location (Appendix), which is the real departure. Its gain is small: 0.63 points alone and 0.76 points on top of DropPath and the teacher (Table 2)<!--calc-->. The viseme-guided pooling carries more, 1.62 points alone and 0.95 points as the last step<!--calc-->. Each is one test-split run. Verdict: standard.
+
+### M02 Training-only supervision: viseme sequence targets
+
+**Usual approach:** earlier event lip readers train on word labels only, classifying the time-averaged recurrent output [[4]](#ref-4); EventLip [[5]](#ref-5) added viseme-aware soft labels (Sec. 1). The paper adds CTC on viseme strings from a dictionary and EventLip's table (Sec. 3.3).
+
+**State of the art:** – (as of 2026)
+
+Learned viseme structure is shown on one decoded word in 12 segments (Fig. 6), with no viseme error. Verdict: standard.
+
+### M03 Training: averaged-weight teacher
+
+**Usual approach:** one network trained with event augmentation, here taken from SGRU (Sec. 4.2); the teacher follows Mean Teacher and DINO (Sec. 3.4).
+
+**State of the art:** – (as of 2026)
+
+The teacher adds 0.82 points, and the KL weight alone moves the student by 0.65 to 1.11 points (Table 4)<!--calc-->. Robustness to perturbation (Sec. 5) is not tested: the test input is a clean centre crop (Sec. 4.2). Verdict: standard.
+
+### M12 Evaluation: the DVS-Lip lead
+
+**Usual approach:** the 4 earlier DVS-Lip studies read report word accuracy on the official split with one run each [[3]](#ref-3), [[8]](#ref-8), [[7]](#ref-7), [[4]](#ref-4) (Appendix); the paper matches.
+
+**State of the art:** this paper, 77.49% (2026); prior 77.06% [[2]](#ref-2) (2025); OT-CFM [[10]](#ref-10) [concurrent] reports 22.3% WER, not accuracy (2026).
+
+This undoes "surpassing previous state-of-the-art methods" (Sec. 5). The lead is 0.43 points, 0.6% relative, while the teacher of the same run is 0.24 points below HFR-Lip<!--calc-->. Tables 3–7 score every setting on the 4,975 test samples and the headline is the best cell; no validation data are named (Sec. 4.1). With the GRU segment model (77.27%) the lead is 0.21 points; with a CTC ratio of 0.5 (76.34%) it is gone<!--calc-->. Verdict: standard; the protocol matches the field, the claim outruns it.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Word classification on DVS-Lip | Supervised corpus training | – | standard |
+| M02 Training-only supervision | Word labels plus viseme CTC targets | Word labels; EventLip adds viseme soft labels | – | standard |
+| M03 Training and adaptation | EMA teacher, KL consistency | One network with augmentation | – | standard |
+| M04 Use-time action | Spoken isolated words | Overt speech | – | standard |
+| M05 Sensors | DAVIS-346 events, polarity voxels | DVS-Lip camera events | – | standard |
+| M06 Processing and decoding | Per-location Mamba before pooling; viseme-guided pooling | Spatial pooling before the sequence model (5 of 7) | 77.49% (this paper); prior 77.06% [[2]](#ref-2) | standard |
+| M07 Lexicon and LM | None | No language model | – | not applicable |
+| M08 Output | One of 100 words | Word class | – | standard |
+| M09 Confirmation | None | Mostly absent | – | not applicable |
+| M10 Correction | None | Mostly absent | – | not applicable |
+| M11 Reference construction | DVS-Lip word labels; visemes from a fixed table | Corpus labels | – | standard |
+| M12 Evaluation | Acc1/Acc2/overall, official split, one run | Word accuracy on the official split, one run (4 of 4) | 77.49% (this paper); prior 77.06% [[2]](#ref-2) | standard |
+| M13 Device and cost | One RTX 3090 GPU; no deployment hardware | Offline lab system | – | standard |
+
+## Where the claims outrun the evidence
+
+- Sec. 4.3 calls the 67.23% Acc1 "close to the best previously reported result", yet it is the highest Acc1 in Table 1; EventLip [[5]](#ref-5) and the triplane network [[6]](#ref-6), cited in Sec. 1, have no row there.
+- "Remains underexplored" (Sec. 2.2): 3D-kernel and spiking event lip readers already model time per location before pooling [[3]](#ref-3), [[8]](#ref-8).
+- "Meaningful viseme-aware structure" (Sec. 4.3) rests on one word (Fig. 6).
+- Robustness "under strong event perturbations" (Sec. 5) is argued from training curves (Fig. 5), not a perturbed test set.
+
+## What the field needs next
+
+- M12: seeded repeats and a validation split from the training speakers, so sub-point DVS-Lip leads can be judged.
+- M06: swap the per-location Mamba for a temporal convolution of equal receptive field to separate full-length modelling from locality.
+- M02: report viseme error and test the CTC targets on continuous event speech, the authors' stated next step (Sec. 5).
+
+## Questions for the authors
+
+- Which data selected the loss weights, segment ratio and segment model?
+- What is the seed-to-seed spread of the full model?
+- Which result is the "best previously reported" Acc1, and why are EventLip and the triplane network absent from Table 1?
+- Are the HFR-Lip and STCNet values copied from their papers or re-run?
+
+## Appendix: literature search
+
+**M06 event-lip-temporal-aggregation.** Inclusion rule: decoders that recognise speech from lip event streams recorded by an event camera, visual-only or audio-visual; the design compared is where temporal modelling sits relative to spatial pooling; event-camera face studies without speech recognition, speech enhancement, frame-video lip readers that only cite event work, and reviews are excluded; versions count once. Candidates: 11 unique studies by keyword matches in the main-text records, 14 further records by keyword matches in the paper texts (all decided), and 1 known item added (LIPSFUS); slot-filled base 7,345. Included: 7 earlier decoders with source text [[3]](#ref-3), [[9]](#ref-9), [[11]](#ref-11), [[8]](#ref-8), [[7]](#ref-7), [[4]](#ref-4), [[12]](#ref-12), 1 [concurrent] [[10]](#ref-10) and the target; 7 works cited by the target have no source text in the collection (MSTP++, SSE-Net, E-Mamba, STCNet, EventLip, HFR-Lip; the triplane network is date unresolved). Usual design (confirmed, per-study labels): spatial pooling before the sequence-level temporal model, 5 of 7; no sequence model 1; not classified 1 (the audio-visual spiking network). Local temporal processing before pooling: 4 of the 6 classified; full-length sequence model at each location: 0 of 6. Read in full: the 6 classified decoders. Known-item recall 0.83 (5 of 6; LIPSFUS missed).
+
+**M12 dvs-lip-benchmark.** Inclusion rule: studies reporting a recognition result on DVS-Lip (100 isolated words, 40 speakers, speaker-disjoint 30/10 split); other event datasets excluded unless DVS-Lip is also reported; versions count once. Keyword matches: 6 unique studies (pattern match tier); slot-filled base 6,960. Included: 4 earlier studies with source text, all word accuracy on the official split with no seeds or intervals (confirmed); 1 [concurrent] reporting WER; the audio-visual spiking network excluded (audio-augmented set). Values for HFR-Lip, STCNet, MSTP++, SSE-Net and E-Mamba are as listed in Table 1 of the target. Known-item recall 1.0 (4 of 4).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [tvta-trajectory-aware-viseme-guided-temporal-aggregation-for-event-based-lip-reading.bib](tvta-trajectory-aware-viseme-guided-temporal-aggregation-for-event-based-lip-reading.bib).
+
+1. <a id="ref-1"></a>Zheng, J., Ren, H., Wu, X. “TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading.” *arXiv preprint*, 2026. arXiv:[2607.08236](https://arxiv.org/abs/2607.08236). [wiki: arxiv-2607-08236-tvta](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2607-08236-tvta/article.md) [wiki: arxiv-2607.08236](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2607.08236/article.md) [wiki: arxiv-2607.08236-tvta](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2607.08236-tvta/article.md)
+2. <a id="ref-2"></a>Zhang, Y., Liu, X., Zhou, J., Liu, Y., Tan, H. “Semantics-Aware High-Frequency Enhancement for Event-Based Lip-Reading.” *Information Sciences*, 2026, 123026. doi:[10.1016/j.ins.2025.123026](https://doi.org/10.1016/j.ins.2025.123026).
+3. <a id="ref-3"></a>Tan, G., Wang, Y., Han, H., Cao, Y., Wu, F., Zha, Z. “Multi-grained Spatio-Temporal Features Perceived Network for Event-based Lip-Reading.” *Proc. IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 2022, 20094–20103. doi:[10.1109/CVPR52688.2022.01946](https://doi.org/10.1109/CVPR52688.2022.01946). [wiki: cvf-tan22-dvs-lip-mstp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/cvf-tan22-dvs-lip-mstp/article.md) [wiki: cvf22-tan_eventlip](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/cvf22-tan_eventlip/article.md)
+4. <a id="ref-4"></a>Dampfhoffer, M., Mesquida, T. “Neuromorphic Lip-Reading with Signed Spiking Gated Recurrent Units.” *Proc. IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)*, 2024, 2141–2151. doi:[10.1109/CVPRW63382.2024.00219](https://doi.org/10.1109/CVPRW63382.2024.00219). [wiki: cea-4613773-sgrulip](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/cea-4613773-sgrulip/article.md)
+5. <a id="ref-5"></a>Zhang, X., Sun, J., Zhang, C., Yue, X., Xiao, T., Cai, S., et al. “EventLip: Enhancing Event-Based Lip Reading via Frequency-Aware Spatiotemporal Hypergraph Modeling.” *Proc. 33rd ACM International Conference on Multimedia*, 2025. doi:[10.1145/3746027.3755404](https://doi.org/10.1145/3746027.3755404).
+6. <a id="ref-6"></a>Ju, H., Zheng, Z., Zheng, X., Chen, W., Wang, L., Wang, D., et al. “Event-based Lip Reading with Triplane Fusion Network.” *ACM Transactions on Multimedia Computing, Communications and Applications*, 2026. <https://api.semanticscholar.org/CorpusID:285971819>
+7. <a id="ref-7"></a>Zhang, W., Wang, J., Luo, Y., Yu, L., Yu, W., He, Z., et al. “MTGA: Multi-View Temporal Granularity Aligned Aggregation for Event-Based Lip-Reading.” *Proc. AAAI Conference on Artificial Intelligence*, 2025, 39(10), 10176–10184. doi:[10.1609/aaai.v39i10.33104](https://doi.org/10.1609/aaai.v39i10.33104). arXiv:[2404.11979](https://arxiv.org/abs/2404.11979). [wiki: arxiv-2404.11979](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2404.11979/article.md)
+8. <a id="ref-8"></a>Bulzomi, H., Schweiker, M., Gruel, A., Martinet, J. “End-to-end Neuromorphic Lip Reading.” *Proc. IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)*, 2023. doi:[10.1109/CVPRW59228.2023.00431](https://doi.org/10.1109/CVPRW59228.2023.00431). [wiki: hal-4183135-neurolip](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/hal-4183135-neurolip/article.md)
+9. <a id="ref-9"></a>Kanamaru, T., Arakane, T., Saitoh, T. “Isolated single sound lip-reading using a frame-based camera and event-based camera.” *Frontiers in Artificial Intelligence*, 2023, 5, 1070964. doi:[10.3389/frai.2022.1070964](https://doi.org/10.3389/frai.2022.1070964). [wiki: doi-10.3389-frai.2022.1070964](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3389-frai.2022.1070964/article.md) [wiki: pmc-9874941-eventcam](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-9874941-eventcam/article.md)
+10. <a id="ref-10"></a>Chen, L., Fang, J., Liu, H., Xu, C., Chen, J., Li, X., et al. “A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR.” *Computer Vision – ECCV 2026, Lecture Notes in Computer Science*, 2026, 133–151. doi:[10.1007/978-3-032-37281-9_8](https://doi.org/10.1007/978-3-032-37281-9_8). arXiv:[2606.31225](https://arxiv.org/abs/2606.31225). [concurrent] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr) [wiki: arxiv-2606-31225-otcfm](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2606-31225-otcfm/article.md) [wiki: arxiv-2606.31225](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2606.31225/article.md)
+11. <a id="ref-11"></a>Rios-Navarro, A., Piñero-Fuentes, E., Canas-Moreno, S., Javed, A., Harkin, J., Linares-Barranco, A. “LIPSFUS: A neuromorphic dataset for audio-visual sensory fusion of lip reading.” *arXiv preprint*, 2023. arXiv:[2304.01080](https://arxiv.org/abs/2304.01080). [wiki: arxiv-2304.01080](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2304.01080/article.md)
+12. <a id="ref-12"></a>Liu, Q., Wang, J., Wang, Y., Yang, X., Pan, G., Li, H. “Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition.” *arXiv preprint*, 2024. arXiv:[2408.16564](https://arxiv.org/abs/2408.16564). [wiki: arxiv-2408.16564](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2408.16564/article.md)
