@@ -1,0 +1,191 @@
+{
+ "topic": "avsr-stream-weight-selection-data",
+ "slot": "M12",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": null,
+ "scope": "population of M06/avsr-stream-fusion-and-weighting (this review)",
+ "fulltext_pattern": "held[- ]out|development (set|data)|validation (set|data)|evaluation (set|session|data)|tuning (set|data)|cross[- ]validation|on the test (set|data)|training data of noisy|segments of noise",
+ "inclusion_rule": "The 27 prior stream-weighted audio-visual recognizers of the M06 population of this review (dated before 2008-03), labelled by the data on which the stream weights were chosen, from keyword matches read at the matching passage: data separate from the scored test (development, held-out or training data, or other noise segments), the scored test set itself, or not stated in the matched passages. Boundary: versions count once; a weight that is learned jointly with the model counts as separate data only when the text says so.",
+ "counts": {
+  "slot_filled_unique": 27,
+  "string_match_unique": 27,
+  "population_unique": 27,
+  "separate_data": 5,
+  "test_set": 3,
+  "unclassified": 19
+ },
+ "usual_approach": {
+  "design": "selection data not stated",
+  "n": 19,
+  "tier": "pattern match",
+  "population_unique": 27,
+  "pids": [
+   "isca-duchnowski94_icslp",
+   "isca-meier97_avsp",
+   "isca-heckmann00_icslp",
+   "doi-10.21437-icslp.2000-468",
+   "oa-W3099202502"
+  ],
+  "note": "27 prior stream-weighted recognizers: not stated 19, separate data 5 (5 of the 8 that state it), the scored test set 3; Gurbuz 2001 counts as separate data for its Set 2 only"
+ },
+ "decisions": {
+  "isca-duchnowski94_icslp": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-matthews96_icslp": {
+   "decision": "include",
+   "label": "test set"
+  },
+  "isca-meier97_avsp": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-dupont98_icslp": {
+   "decision": "include",
+   "label": "separate data"
+  },
+  "isca-heckmann00_icslp": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-miyajima00_icslp": {
+   "decision": "include",
+   "label": "separate data"
+  },
+  "doi-10.21437-icslp.2000-468": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-potamianos00c_icslp": {
+   "decision": "include",
+   "label": "separate data"
+  },
+  "oa-W3099202502": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-gurbuz01_eurospeech": {
+   "decision": "include",
+   "label": "separate data"
+  },
+  "isca-heckmann01-annhmm": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-heckmann01_eurospeech": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-patterson01-noisefusion": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-berthommier01-srs": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-wiggers02_icslp": {
+   "decision": "include",
+   "label": "test set"
+  },
+  "isca-liu02_icslp": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-lucey02_icslp": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-heckmann02_icslp": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-potamianos03_eurospeech": {
+   "decision": "include",
+   "label": "separate data"
+  },
+  "oa-W1607796654": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-seymour05_postfusion": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-barker07-avsfd": {
+   "decision": "include",
+   "label": "test set"
+  },
+  "isca-dean07-mshmm": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-dean07-fhmm": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-seymour07-mwsp": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "isca-wu07d-2dpca": {
+   "decision": "include",
+   "label": "not stated"
+  },
+  "oa-W2257285929": {
+   "decision": "include",
+   "label": "not stated"
+  }
+ },
+ "state_of_the_art": {
+  "pid": "doi-10.3390-s22155501",
+  "year": 2022,
+  "metric": "LRS2 test under additive noise (-9 to 9 dB and clean), hybrid recognizer, average WER: learned BLSTM-DFN fusion 16.09 vs oracle dynamic stream weights 17.10 vs audio-only 27.83 (Table 4); different task (large vocabulary), no later result on the target condition",
+  "value": 16.09,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-gurbuz01_eurospeech",
+   "role": "prior",
+   "loc": "Sec. 3; Sec. 4.1",
+   "quote": "These values were then used with differ-\nent segments of noise added to the same speech samples."
+  },
+  {
+   "pid": "isca-miyajima00_icslp",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "Different values of stream weights are estimated for each\nsignal-to-noise ratio (SNR) using training data of noisy"
+  },
+  {
+   "pid": "isca-dupont98_icslp",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "was optimized on the development set for each of the test"
+  },
+  {
+   "pid": "isca-potamianos03_eurospeech",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "Each database is split into three sets, one for training HMMs, a\nheld-out set for optimizing parameter"
+  },
+  {
+   "pid": "isca-barker07-avsfd",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "the optimum stream weight was found by hand-tuning at each SNR using the test set"
+  },
+  {
+   "pid": "doi-10.3390-s22155501",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "OW 30.33 26.47 15.41 21.25 13.66 11.66 10.45 7.54 17.10"
+  }
+ ],
+ "used_by": [
+  "audio-visual-voice-command-recognition-in-noisy-conditions"
+ ]
+}
