@@ -1,0 +1,1169 @@
+{
+ "topic": "noninvasive-auxiliary-alignment-to-speech-or-text-features",
+ "slot": "M02",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "contrastive, InfoNCE, CLIP-style or triplet loss within 200 characters of wav2vec, HuBERT, Whisper, BERT, GPT, word2vec, GloVe, fastText, word/text/sentence embedding, language model, speech or audio representation, or Mel, in the main text of scalp-EEG or MEG papers",
+ "scope": "main-text keyword search of scalp-EEG and MEG studies",
+ "fulltext_pattern": "(contrastive|InfoNCE|CLIP[- ]style|CLIP loss|triplet loss) near (wav2vec|HuBERT|Whisper|BERT|GPT|word2vec|GloVe|fastText|word/text/sentence embedding|language model|speech/audio representation|Mel)",
+ "inclusion_rule": "Scalp-EEG or MEG decoders of speech or language that, during training only, align the brain latent with representations from another modality (a pretrained speech model, acoustic features, or text or word embeddings) through a contrastive, distribution-matching or similar alignment loss; first public before 2024-12 (the target is 2025-06; [concurrent] 2024-12 to 2025-12). Boundary: related-work mentions, speech models refined with brain data, and keyword hits without an alignment objective are excluded; versions of one study count once.",
+ "counts": {
+  "scanned_folders": 2150,
+  "scanned_unique": 1654,
+  "slot_filled_folders": 6,
+  "slot_filled_unique": 6,
+  "string_match_folders": 90,
+  "string_match_unique": 60,
+  "fulltext_only_folders": 90
+ },
+ "ledger_tally": {
+  "design_slot": "M02",
+  "sparse": true,
+  "design_values": [
+   {
+    "design": "contrastive alignment with a pretrained speech-model latent",
+    "n": 2,
+    "tier": "confirmed",
+    "pids": [
+     "arxiv-2208.12266-natmi",
+     "arxiv-2407.07595"
+    ]
+   },
+   {
+    "design": "contrastive alignment with word embeddings",
+    "n": 1,
+    "tier": "confirmed",
+    "pids": [
+     "arxiv-2309.07701"
+    ]
+   },
+   {
+    "design": "acoustic-level and speech-encoder alignment plus text supervision",
+    "n": 1,
+    "tier": "confirmed",
+    "pids": [
+     "arxiv-2406.01512"
+    ]
+   },
+   {
+    "design": "alignment between EEG conditions, model latents in an ablation only",
+    "n": 1,
+    "tier": "confirmed",
+    "pids": [
+     "arxiv-2309.16457"
+    ]
+   },
+   {
+    "design": "text and speech-model features both as contrastive targets of a closed-set classifier",
+    "n": 0,
+    "tier": "confirmed",
+    "pids": []
+   }
+  ]
+ },
+ "usual_approach": {
+  "design": "contrastive alignment with a pretrained speech-model latent",
+  "n": 2,
+  "tier": "confirmed",
+  "pids": [
+   "arxiv-2208.12266-natmi",
+   "arxiv-2407.07595"
+  ],
+  "population_unique": 5,
+  "note": "5 earlier EEG/MEG decoders with an auxiliary alignment, of 60 keyword-matched unique studies (main text) among 1,654 unique EEG/MEG studies; 2 excluded priors; all others concurrent or later; 0 unclassified."
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2607.25626-eegalign",
+  "year": 2026,
+  "metric": "closed-set sentence classification among 101 candidates from reading-aloud scalp EEG (ChineseEEG-2), joint text (BGE-M3) and wav2vec 2.0 contrastive alignment; different dataset and class set, not matched",
+  "value": 82.37,
+  "unit": "% top-1",
+  "timing": "later"
+ },
+ "outside_priors": {
+  "note": "Not matched by the contrastive-loss keyword pattern (distribution-matching and input-feature designs fall outside it): Wang et al. 2024, ICASSP Workshops, doi:10.1109/ICASSPW62465.2024.10625969, uses speech SSL features and text embeddings together as inputs of an EEG match-mismatch classifier (not a training-only target). Same group, [concurrent]: SACM, arXiv 2505.19652, sEEG-audio contrastive matching for Chinese, intracranial and outside the population."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2506.12817",
+   "role": "target",
+   "loc": "Sec. 4.3-4.4; Table 2",
+   "quote": "one EEGNet model is used to extract"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "trained with a contrastive objective to predict the representations of the audio waveform learnt by wav2vec 2.0"
+  },
+  {
+   "pid": "arxiv-2607.25626-eegalign",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "82.37%Top-1 accuracy on Reading Aloud EEG"
+  },
+  {
+   "pid": "arxiv-2406.01512",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "we employ a symmetric contrastive loss inspired by CLIP [13] between the predicted (M 1) and ground-truth (M 2) Mel spectrograms"
+  }
+ ],
+ "sota_candidates": [
+  {
+   "metric": "101-sentence closed-set top-1, reading-aloud EEG",
+   "value": 82.37,
+   "unit": "%",
+   "pid": "arxiv-2607.25626-eegalign",
+   "year": 2026,
+   "tier": "text-verified"
+  },
+  {
+   "metric": "segment identification top-1, listening MEG",
+   "value": 41,
+   "unit": "%",
+   "pid": "arxiv-2208.12266-natmi",
+   "year": 2023,
+   "tier": "text-verified"
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "key": "t:decodingspeechperceptionfromnoninvasivebrainrecordings",
+   "title": "Decoding speech perception from non-invasive brain recordings",
+   "year": "2022-08",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "include",
+   "reason": "contrastive alignment of MEG/EEG latents with a pretrained speech-model latent (wav2vec 2.0); listening"
+  },
+  {
+   "pid": "arxiv-2309.07701",
+   "key": "t:semanticreconstructionofcontinuouslanguagefrommegsignals",
+   "title": "Semantic reconstruction of continuous language from MEG signals",
+   "year": "2023-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "include",
+   "reason": "contrastive alignment of MEG latents with word embeddings; listening"
+  },
+  {
+   "pid": "arxiv-2309.16457",
+   "key": "t:sisdsleepinterpreterthroughawakeguidedcrosssubjectsemanticde",
+   "title": "SI-SD: Sleep Interpreter through awake-guided cross-subject Semantic Decoding",
+   "year": "2023-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "include",
+   "reason": "contrastive alignment between EEG conditions; speech- and image-model latents only in an ablation; sleep"
+  },
+  {
+   "pid": "arxiv-2406.01512",
+   "key": "t:madmultialignmentmegtotextdecoding",
+   "title": "MAD: Multi-Alignment MEG-to-Text Decoding",
+   "year": "2024-06",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "include",
+   "reason": "acoustic alignment (contrastive to Mel spectrograms, MMD to a speech encoder) plus text supervision; MEG listening"
+  },
+  {
+   "pid": "arxiv-2407.07595",
+   "key": "t:scalinglawinneuraldatanoninvasivespeechdecodingwith175hourso",
+   "title": "Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data",
+   "year": "2024-07",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "include",
+   "reason": "contrastive alignment of EEG latents with pretrained speech-model latents (wav2vec 2.0, Whisper, Encodec)"
+  },
+  {
+   "pid": "arxiv-2412.06695",
+   "key": "t:towardsbrainpassageretrievalaninvestigationofeegqueryreprese",
+   "title": "Towards Brain Passage Retrieval -- An Investigation of EEG Query Representations",
+   "year": "2024-12",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "arxiv-2501.06326",
+   "key": "t:oncreatingabraintotextdecoder",
+   "title": "On Creating A Brain-To-Text Decoder",
+   "year": "2025-01",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "arxiv-2505.10356",
+   "key": "t:decodingthemultimodalmindgeneralizablebraintotexttranslation",
+   "title": "Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing",
+   "year": "2025-05",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "key": "t:unlockingnoninvasivebraintotext",
+   "title": "Unlocking Non-Invasive Brain-to-Text",
+   "year": "2025-05",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "arxiv-2506.02098",
+   "key": "t:libribrainover50hoursofwithinsubjectmegtoimprovespeechdecodi",
+   "title": "LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale",
+   "year": "2025-06",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "arxiv-2506.12817",
+   "key": "t:magnetoencephalographymegbasednoninvasivechinesespeechdecodi",
+   "title": "Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding",
+   "year": "2025-06",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "target",
+   "reason": "target and its journal version"
+  },
+  {
+   "pid": "arxiv-2507-07526-dmf2mel",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectro",
+   "title": "DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction",
+   "year": "2025-07",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "arxiv-2507.07526",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectro",
+   "title": "DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction",
+   "year": "2025-07",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "arxiv-2509.24302",
+   "key": "t:leaflanguageeegalignedfoundationmodelforbraincomputerinterfa",
+   "title": "LEAF: Language-EEG Aligned Foundation Model for Brain-Computer Interfaces",
+   "year": "2025-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "arxiv-2510.08059",
+   "key": "t:mitigatingsubjectdependencyineegdecodingwithsubjectspecificl",
+   "title": "Mitigating Subject Dependency in EEG Decoding with Subject-Specific Low-Rank Adapters",
+   "year": "2025-10",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "arxiv-2510.24733",
+   "key": "t:decodingnoninvasivebrainactivitywithnoveldeeplearningapproac",
+   "title": "Decoding non-invasive brain activity with novel deep-learning approaches",
+   "year": "2025-10",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "arxiv-2511.04691",
+   "key": "t:apennyforyourthoughtsdecodingspeechfrominexpensivebrainsigna",
+   "title": "A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals",
+   "year": "2025-11",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "arxiv-2601.13866",
+   "key": "t:audiooutperformstextforvisualdecoding",
+   "title": "Audio Outperforms Text for Visual Decoding",
+   "year": "2026-01",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2602.02494",
+   "key": "t:megxldataefficientbraintotextvialongcontextpretraining",
+   "title": "MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training",
+   "year": "2026-02",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2603.03312",
+   "key": "t:escapingthebleutrapasignalgroundedframeworkwithdecoupledsema",
+   "title": "Escaping the BLEU Trap: A Signal-Grounded Framework with Decoupled Semantic Guidance for EEG-to-Text Decoding",
+   "year": "2026-03",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2603.17109",
+   "key": "t:senseefficienteegtotextviaprivacypreservingsemanticretrieval",
+   "title": "SENSE: Efficient EEG-to-Text via Privacy-Preserving Semantic Retrieval",
+   "year": "2026-03",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2603.17109-sense",
+   "key": "t:senseefficienteegtotextviaprivacypreservingsemanticretrieval",
+   "title": "SENSE: Efficient EEG-to-Text via Privacy-Preserving Semantic Retrieval",
+   "year": "2026-03",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2604.16370",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding",
+   "year": "2026-04",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2604.16370-bcliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding",
+   "year": "2026-04",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2605-08075-zeromeg",
+   "key": "t:zeroshotimaginedspeechdecodingviaimaginedtolistenedmegmappin",
+   "title": "Zero-Shot Imagined Speech Decoding via Imagined-to-Listened MEG Mapping",
+   "year": "2026-05",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2605-31173-mindvoice",
+   "key": "t:mindvoicereconstructingintelligiblespeechfromnoninvasiveneur",
+   "title": "MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals with Pretrained Priors",
+   "year": "2026-05",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2605.08075",
+   "key": "t:zeroshotimaginedspeechdecodingviaimaginedtolistenedmegmappin",
+   "title": "Zero-Shot Imagined Speech Decoding via Imagined-to-Listened MEG Mapping",
+   "year": "2026-05",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2605.08075-i2lmeg",
+   "key": "t:imaginedspeechdecodingviaimaginedtolistenedmegmapping",
+   "title": "Imagined Speech Decoding via Imagined-to-Listened MEG Mapping",
+   "year": "2026-05",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2605.17503-rag",
+   "key": "t:ragbasedeegtotexttranslationusingdeeplearningandllms",
+   "title": "RAG-Based EEG-to-Text Translation Using Deep Learning and LLMs",
+   "year": "2026-05",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2605.24524",
+   "key": "t:whatareweactuallydecodingsourceattributionfornoninvasivebrai",
+   "title": "What Are We Actually Decoding? Source Attribution for Non-Invasive Brain-to-Language Retrieval",
+   "year": "2026-05",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2605.24524-srcattr",
+   "key": "t:whatareweactuallydecodingsourceattributionfornoninvasivebrai",
+   "title": "What Are We Actually Decoding? Source Attribution for Non-Invasive Brain-to-Language Retrieval",
+   "year": "2026-05",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2605.31173-mindvoice",
+   "key": "t:mindvoicereconstructingintelligiblespeechfromnoninvasiveneur",
+   "title": "MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals with Pretrained Priors",
+   "year": "2026-05",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2607-27268-eegfm",
+   "key": "t:doeegfoundationmodelstransfertospeechabenchmarkonovertandima",
+   "title": "Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding",
+   "year": "2026-07",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2607-27268-eegfmspeech",
+   "key": "t:doeseegfoundationmodelstransfertospeechabenchmarkonovertandi",
+   "title": "Does EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding",
+   "year": "2026-07",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2607.12071",
+   "key": "t:beyondparalleltrackinginteractivemultifeaturefusiondrivessem",
+   "title": "Beyond Parallel Tracking: Interactive Multi-Feature Fusion Drives Semantic Reconstruction from Non-invasive Brain Recordings",
+   "year": "2026-07",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2607.12071-xattnfuse",
+   "key": "t:beyondparalleltrackinginteractivemultifeaturefusiondrivessem",
+   "title": "Beyond Parallel Tracking: Interactive Multi-Feature Fusion Drives Semantic Reconstruction from Non-invasive Brain Recordings",
+   "year": "2026-07",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2607.25626-eegalign",
+   "key": "t:jointtextaudioalignmentforeegtotextdecodinginchinesespeechpr",
+   "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+   "year": "2026-07",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2607.27268-eegf",
+   "key": "t:doeegfoundationmodelstransfertospeechabenchmarkonovertandima",
+   "title": "Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding",
+   "year": "2026-07",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2608-18114-natsent",
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasivebrainrecord",
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "year": "2026-08",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2608-20186-silentread",
+   "key": "t:decodingsilentreadingfromnoninvasiveeeg",
+   "title": "Decoding silent reading from non-invasive EEG",
+   "year": "2026-08",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2608.01481-megmasc",
+   "key": "t:interpretablemegdecodingofperceivedspeechcorticalsourcesandt",
+   "title": "Interpretable MEG Decoding of Perceived Speech: Cortical Sources and the Stimulus Features That Drive Retrieval",
+   "year": "2026-08",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2608.13072",
+   "key": "t:eegprimeprototypealignedrepresentationlearningwithmultilevel",
+   "title": "EEG-PRIME: Prototype-Aligned Representation Learning with Multi-Level Conditioning for EEG Decoding",
+   "year": "2026-08",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2608.14250-rimi",
+   "key": "t:whyperformancemetricsoverpromiseinauditoryattentiondecodinga",
+   "title": "Why Performance Metrics Overpromise in Auditory Attention Decoding: an Information-Theoretic Reappraisal",
+   "year": "2026-08",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2608.16360",
+   "key": "t:contrastivelearningwithvariationalregularizationformultisess",
+   "title": "Contrastive Learning with Variational Regularization for Multi-Session EEG-to-Speech Decoding",
+   "year": "2026-08",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2608.18114",
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasivebrainrecord",
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "year": "2026-08",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2608.18114-brain2qwerty2",
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasivebrainrecord",
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "year": "2026-08",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2608.20186-silentread",
+   "key": "t:decodingsilentreadingfromnoninvasiveeeg",
+   "title": "Decoding silent reading from non-invasive EEG",
+   "year": "2026-08",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2608.22420",
+   "key": "t:crosssubjectgeneralizationindecodingperceivedspeechfromnonin",
+   "title": "Cross-Subject Generalization in Decoding Perceived Speech from Non-Invasive Brain Recordings",
+   "year": "2026-08",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609-31997-meglm",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodi",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609-36736-bcreview",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609-40359-shortcuts",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609-40359-timingshort",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609.10296",
+   "key": "t:thesemanticbottleneckleveragingsemanticrepresentationsfornon",
+   "title": "The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609.24095",
+   "key": "t:hdndhierarchicaldynamicneuraldecodingformultilingualwordchar",
+   "title": "HDND: Hierarchical Dynamic Neural Decoding for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609.24095-hdnd",
+   "key": "t:hdndformultilingualwordcharacterretrievalfromnoninvasivebrai",
+   "title": "HDND for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609.31997",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodi",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609.31997-lmfmeg",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodi",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "key": "t:sensesemanticneuralspeechsynthesisfrombraindynamicsviaspatia",
+   "title": "SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph Encoding",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609.40359",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "arxiv-2609.40359-b2t-shortcuts",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": "2026-09",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-025-65499-0",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-08511-z",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdee",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae1ea2",
+   "key": "t:magnetoencephalographymegbasednoninvasivechinesespeechdecodi",
+   "title": "Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "target",
+   "reason": "target and its journal version"
+  },
+  {
+   "pid": "doi-10.1101-2025.10.13.682161",
+   "key": "t:towardsdecodinginnerspeechfromeegandmeg",
+   "title": "Towards decoding inner speech from EEG and MEG",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9365678-v1",
+   "key": "t:semanticawaredecodingofcovertinnerspeechamultimodaleegemgaud",
+   "title": "Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Audio Framework",
+   "year": "2026",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-g34v7",
+   "key": "t:anovelmachinelearningmodelfornoninvasiveeegbasedinnerspeecht",
+   "title": "A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS",
+   "year": "2026",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-g34v7_v2",
+   "key": "t:anovelmachinelearningmodelfornoninvasiveeegbasedinnerspeecht",
+   "title": "A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS",
+   "year": "2026",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1838064",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfromn",
+   "title": "The current status of foundation models in decoding inner speech from non-invasive brain signals: a mini review",
+   "year": "2026",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2026.1899770",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: semantic compression for EEG-to-text decoding",
+   "year": "2026",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "doi-10.64898-2025.11.30.691403",
+   "key": "t:representationalignmentandgenerationacomprehensivesurveyoffo",
+   "title": "Representation, Alignment, and Generation: A Comprehensive Survey of Foundation Models for Non-Invasive Brain Decoding",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "isca-li24l-brainssr",
+   "key": "t:refiningselfsupervisedlearntspeechrepresentationusingbrainac",
+   "title": "Refining Self-Supervised Learnt Speech Representation using Brain Activations",
+   "year": "2024",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "brain data used to refine a speech model; not a brain decoder (hit in the reference list)"
+  },
+  {
+   "pid": "isca-shams25-neuro2sem",
+   "key": "t:neuro2semanticatransferlearningframeworkforsemanticreconstru",
+   "title": "Neuro2Semantic: A Transfer Learning Framework for Semantic Reconstruction of Continuous Language",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "isca-shin26-eegxtr",
+   "key": "t:breakingshortcutlearningforcrosstrialeegguidedtargetspeechex",
+   "title": "Breaking Shortcut Learning for Cross-Trial EEG-Guided Target Speech Extraction via Two-Stage Training",
+   "year": "2026",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "oa-W7132988407",
+   "key": "t:trainingacovertspeechbraincomputerinterfacethroughthepassive",
+   "title": "Training a Covert Speech Brain-Computer Interface Through the Passive Perception of Speech",
+   "year": "2022",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "keyword hit on contrastive speech units in a neuroscience passage; no contrastive training objective"
+  },
+  {
+   "pid": "osf-g34v7-istals",
+   "key": "t:anovelmachinelearningmodelfornoninvasiveeegbasedinnerspeecht",
+   "title": "A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS",
+   "year": "2026",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "pmc-12213581-llmeeg",
+   "key": "t:bridgingneuroscienceandaiasurveyonlargelanguagemodelsforneur",
+   "title": "Bridging neuroscience and AI: a survey on large language models for neurological signal interpretation",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "pmc-12329020-contrastaad",
+   "key": "t:contrastiverepresentationlearningwithtransformersforrobustau",
+   "title": "Contrastive representation learning with transformers for robust auditory",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "pmc-12460843-lingdecode",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdee",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdee",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "pmc-12658044-word-meg",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "pmc-12658044-worddec",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "pmc-13254259-fm-is-review",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfromn",
+   "title": "The current status of foundation models in decoding inner speech from non-invasive brain signals: a mini review",
+   "year": "2026",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "pmc-13254259-foundinner",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfrom",
+   "title": "The current status of foundation models in decoding inner speech from",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "pmc-13346406-lingbrain",
+   "key": "t:linguisticsandhumanbrainaperspectiveofcomputationalneuroscie",
+   "title": "Linguistics and human brain: a perspective of computational neuroscience",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "pmc-13461706-braincliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: semantic compression for EEG-to-text decoding",
+   "year": "2026",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "pmc-13461706-cliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: semantic compression for EEG-to-text decoding",
+   "year": "2026",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "scirep-13646-eegcontrast",
+   "key": "t:contrastiverepresentationlearningwithtransformersforrobustau",
+   "title": "Contrastive representation learning with transformers for robust auditory EEG decoding",
+   "year": "2025",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (first public 2024-12 to 2025-12)"
+  },
+  {
+   "pid": "uef-20261375-listenss",
+   "key": "t:decodinglistenedspeechfromraweegsignalsusingsubjectindepende",
+   "title": "Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models",
+   "year": "2026",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  },
+  {
+   "pid": "uef-kapoor26_thesis",
+   "key": "t:decodinglistenedspeechfromraweegsignalsusingsubjectindepende",
+   "title": "Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models",
+   "year": "2026",
+   "via": [
+    "keyword match"
+   ],
+   "decision": "exclude",
+   "reason": "later (first public after 2025-12)"
+  }
+ ],
+ "decision_counts": {
+  "include": 5,
+  "concurrent (first public 2024-12 to 2025-12)": 25,
+  "target": 2,
+  "later (first public after 2025-12)": 56,
+  "brain data used to refine a speech model; not a brain decoder (hit in the reference list)": 1,
+  "keyword hit on contrastive speech units in a neuroscience passage; no contrastive training objective": 1
+ },
+ "known_item_recall": {
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "seeds": [
+   "arxiv-2208.12266-natmi",
+   "arxiv-2406.01512",
+   "arxiv-2407.07595"
+  ]
+ },
+ "used_by": [
+  "magnetoencephalography-meg-based-non-invasive-chinese-speech-decoding"
+ ],
+ "tally": {
+  "slot_filled_unique": 6,
+  "string_match_unique": 60,
+  "fulltext_only_folders": 90,
+  "usual_approach": {
+   "design": "contrastive alignment with a pretrained speech-model latent",
+   "n": 2,
+   "tier": "confirmed",
+   "population_unique": 5
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2607.25626-eegalign",
+   "year": 2026,
+   "metric": "closed-set sentence classification among 101 candidates from reading-aloud scalp EEG (ChineseEEG-2), joint text (BGE-M3) and wav2vec 2.0 contrastive alignment; different dataset and class set, not matched",
+   "value": 82.37,
+   "unit": "% top-1",
+   "timing": "later"
+  },
+  "read": 4,
+  "read_prior": [
+   "arxiv-2208.12266-natmi",
+   "arxiv-2406.01512"
+  ],
+  "unread": 2,
+  "confirmed_unique": 5,
+  "known_item_recall": 1.0
+ }
+}

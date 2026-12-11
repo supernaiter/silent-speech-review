@@ -6441,6 +6441,7 @@
   "prior_excluded": 147
  },
  "used_by": [
+  "magnetoencephalography-meg-based-non-invasive-chinese-speech-decoding",
   "neural-decoding-of-spontaneous-overt-and-intended-speech",
   "scaling-law-in-neural-data-non-invasive-speech-decoding-with-175-hours-of-eeg-data"
  ],
@@ -6540,5 +6541,108 @@
   "unit": "% accuracy",
   "timing": "later"
  },
- "deciding_priors_note__neural-decoding-of-spontaneous-overt-and-intended-speech": "Behind against the best comparable work: 3 of 25 prior studies decode a window that closes before articulation, the closest being Voigtlaender et al. 2023 (MEG, content decoded several seconds before speech onset, cue assignment reversed across sessions); the same laboratory's earlier jaw-motion study recorded articulator movement; the target's intended window ends at acoustic onset with no articulator signal."
+ "deciding_priors_note__neural-decoding-of-spontaneous-overt-and-intended-speech": "Behind against the best comparable work: 3 of 25 prior studies decode a window that closes before articulation, the closest being Voigtlaender et al. 2023 (MEG, content decoded several seconds before speech onset, cue assignment reversed across sessions); the same laboratory's earlier jaw-motion study recorded articulator movement; the target's intended window ends at acoustic onset with no articulator signal.",
+ "population_magnetoencephalography-meg-based-non-invasive-chinese-speech-decoding": {
+  "cutoff": "prior before 2024-12 (target first public 2025-06)",
+  "base": "the 20 prior studies of this table (first public before 2024-01) plus studies first public 2024-01 to 2024-11 decided below; candidates of this table first public 2024-01 to 2024-11 that are not listed were excluded for the reasons already recorded (imagined, perception, no decoder, review)",
+  "added_include": [
+   {
+    "pids": [
+     "arxiv-2407.07595"
+    ],
+    "first_public": "2024-07",
+    "signal": "EEG",
+    "design": "decoding from the muscle reference alone as a contamination test",
+    "note": "EMG-regression removal and a contamination check"
+   },
+   {
+    "pids": [
+     "doi-10.1101-2024.05.09.591996"
+    ],
+    "first_public": "2024-05",
+    "signal": "EEG",
+    "design": "decoding from the muscle reference alone as a contamination test",
+    "note": "electrode contributions tested against EMG"
+   },
+   {
+    "pids": [
+     "isca-kwon24_interspeech"
+    ],
+    "first_public": "2024-09",
+    "signal": "MEG",
+    "design": "artifact removal only"
+   },
+   {
+    "pids": [
+     "pmc-12379578-spont-intend",
+     "pmc-12379578-intentsp"
+    ],
+    "first_public": "2024",
+    "signal": "MEG",
+    "design": "artifact removal only"
+   },
+   {
+    "pids": [
+     "arxiv-2411.09243",
+     "arxiv-2411-09243-unifieddec",
+     "arxiv-2411-09243-unifpar"
+    ],
+    "first_public": "2024-11",
+    "signal": "EEG",
+    "design": "artifact removal only"
+   },
+   {
+    "pids": [
+     "iber24-megphone"
+    ],
+    "first_public": "2024-11",
+    "signal": "MEG",
+    "design": "none stated",
+    "note": "raises myographic artifacts as an open question; no control"
+   }
+  ],
+  "added_exclude": {
+   "doi-10.3390-s24134125": "EEG-EMG mixed sensor by design",
+   "isca-bras24-articeeg": "articulated EEG used to train an imagined-speech decoder",
+   "isca-bras24_interspeech": "articulated EEG used to train an imagined-speech decoder",
+   "doi-10.21437-interspeech.2024-1289": "thesis version of the imagined-speech study above",
+   "doi-10.3390-brainsci14090895": "perception task with button presses",
+   "pmc-11188989-als-meg": "patient detection, not speech content",
+   "pmc-11188989-alsmeg": "patient detection, not speech content"
+  },
+  "population_unique": 26
+ },
+ "usual_approach_at_target_time_magnetoencephalography-meg-based-non-invasive-chinese-speech-decoding": {
+  "design": "no muscle-contamination control stated",
+  "n": 12,
+  "tier": "confirmed",
+  "population_unique": 26,
+  "note": "26 prior articulated-speech EEG or MEG decoders before 2024-12: none stated 12 (6 of them from one MEG group, Dash, Wang and colleagues; Dash 2020 recorded a jaw-motion reference but reports no contamination test, so it stays under none stated), artifact removal only 8, decoding window before articulation 3, EMG-only decoder as a modality comparison 1, muscle-reference contamination test 2; 0 unclassified. The target states none."
+ },
+ "read_fulltext_magnetoencephalography-meg-based-non-invasive-chinese-speech-decoding": [
+  {
+   "pid": "arxiv-2506.12817",
+   "role": "target",
+   "loc": "Sec. 3.3",
+   "quote": "by a 70-170 Hz bandpass"
+  },
+  {
+   "pid": "pmc-7154084-megphrases",
+   "role": "prior",
+   "loc": "Discussion",
+   "quote": "One may argue that the articulatory (jaw) motion artifact that remained in the brain signals after denoising also contributed to the higher decoding accuracy during speech production than imagination"
+  },
+  {
+   "pid": "doi-10.1101-2024.05.09.591996",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "We found that electrode-wise contributions to the decoding cannot be explained by their mutual information with electromyography (EMG)."
+  },
+  {
+   "pid": "arxiv-2407.07595",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "the EEG signal linearly predicted from the EMG signals (EOG, and upper and lower orbicularis oris EMG) was removed from the EEG"
+  }
+ ]
 }

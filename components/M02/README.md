@@ -1212,6 +1212,20 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Audiovisual Speech Recognition With a Cochlear Implant and Increased Perceptual and Cognitive Demands | 2020 |  |
 | Robust Audio-Visual Speech Recognition Using Noise-Resilient Attention and Dynamic Feature Fusion | 2026 |  |
 
+## noninvasive-auxiliary-alignment-to-speech-or-text-features
+
+- Table: [`noninvasive-auxiliary-alignment-to-speech-or-text-features.csv`](noninvasive-auxiliary-alignment-to-speech-or-text-features.csv) (6 slot-filled, 60 pattern match, usual design in 2, 4 read in full)
+- Inclusion rule: Scalp-EEG or MEG decoders of speech or language that, during training only, align the brain latent with representations from another modality (a pretrained speech model, acoustic features, or text or word embeddings) through a contrastive, distribution-matching or similar alignment loss; first public before 2024-12 (the target is 2025-06; [concurrent] 2024-12 to 2025-12). Boundary: related-work mentions, speech models refined with brain data, and keyword hits without an alignment objective are excluded; versions of one study count once.
+- Used in: [Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding](../../reviews/magnetoencephalography-meg-based-non-invasive-chinese-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding speech perception from non-invasive brain recordings | 2022-08 |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023-09 |  |
+| SI-SD: Sleep Interpreter through awake-guided cross-subject Semantic Decoding | 2023-09 |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024-06 |  |
+| Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data | 2024-07 |  |
+
 ## noninvasive-listened-sentence-text-decoding-target
 
 - Table: [`noninvasive-listened-sentence-text-decoding-target.csv`](noninvasive-listened-sentence-text-decoding-target.csv) (0 confirmed, 0 candidates read, 0 unread)

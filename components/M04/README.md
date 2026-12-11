@@ -229,6 +229,25 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that record neural activity (scalp EEG, MEG, ECoG, sEEG or intracortical) while people produce Mandarin speech units (tones, vowels, syllables, characters, words or sentences) overtly, silently (mouthed or attempted) or in imagery, and run a decoder on it (a dataset paper counts when it reports a decoding check). Labelled by which production conditions were recorded and whether auditory feedback was masked during overt speech. Boundary: perception, listening or silent-reading studies, reviews, handwriting decoders, analyses with no decoder, and decoders run only on another group's public data are excluded; versions and re-analyses of one recording count once. Prior = first public before 2026-01; [concurrent] = 2026-01 to 2027-01. Masked-feedback precedents in any language and signal are searched separately in the main text of every paper.
 - Used in: [Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization](../../reviews/decoding-chinese-speech-across-multiple-neural-conditions-via-eeg/)
 
+## mandarin-speech-production-decoder-recording-type
+
+- Table: [`mandarin-speech-production-decoder-recording-type.csv`](mandarin-speech-production-decoder-recording-type.csv) (5595 slot-filled, 183 pattern match, usual design in 5, 3 read in full)
+- Inclusion rule: Decoders run on neural recordings (scalp EEG, MEG, ECoG, sEEG or intracortical) made while people produce Mandarin speech units overtly, silently or in imagery; first public before 2024-12 (target 2025-06; [concurrent] 2024-12 to 2025-12). Labelled by recording type and production condition. Boundary: perception, listening or silent-reading studies, reviews, handwriting decoders, analyses without a decoder, and decoders run only on another group's public data are excluded; versions count once.
+- Used in: [Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding](../../reviews/magnetoencephalography-meg-based-non-invasive-chinese-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Du-IN: Discrete units-guided mask modeling for decoding speech from Intracranial Neural signals | 2024 |  |
+| The LightGBM-based classification algorithm for Chinese characters speech imagery BCI system | 2022 |  |
+| doi-10.1007-s40846-023-00798-9 | 2023 |  |
+| Investigation of contributions from cortical and subcortical brain structures for speech decoding |  |  |
+| doi-10.1101-2024.03.16.585337 |  |  |
+| Classify Imaginary Mandarin Tones with Cortical EEG Signals | 2020 |  |
+| Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography |  |  |
+| Decoding and synthesizing tonal language speech from brain activity | 2023 |  |
+| Chisco: An EEG-based BCI dataset for decoding of imagined speech | 2024 |  |
+| Acoustic Inspired Brain-to-Sentence Decoder for Logosyllabic Language | 2025 |  |
+
 ## neural-articulator-movement-classification
 
 - Table: [`neural-articulator-movement-classification.csv`](neural-articulator-movement-classification.csv) (5595 slot-filled, 79 pattern match, usual design in 2, 4 read in full)
