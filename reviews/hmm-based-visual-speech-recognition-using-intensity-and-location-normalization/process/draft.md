@@ -1,0 +1,83 @@
+# HMM-based visual speech recognition using intensity and location normalization
+
+Oscar Vanegas, Akiji Tanaka, Keiichi Tokuda, Tadashi Kitamura. ICSLP 1998. [doi:10.21437/ICSLP.1998-270](https://doi.org/10.21437/ICSLP.1998-270)
+
+## Verdict
+
+On Tulips1 speaker-independent four-word lip-reading (leave one speaker out, 96 test utterances), the paper's 94.8% [[1]](#ref-1) was the best result when it appeared, above the 90.6% of the best earlier system, Luettin et al.'s shape-and-intensity HMM [[2]](#ref-2), and no later Tulips1 result under the same protocol in the Appendix population exceeds it: 91.7% [[3]](#ref-3), 92.7% [[4]](#ref-4). The component that carries the gain is training (M03), and it is ahead by design: the mouth-region shift of every training utterance is re-estimated by the word models' own likelihood between Baum-Welch passes, which none of the 12 earlier recognizers in the Appendix does; 6 of them place the mouth with a separate tracker, finder or image normalization [[2]](#ref-2), [[5]](#ref-5), [[6]](#ref-6). The second change, per-utterance mean-intensity subtraction (M06), is standard: grey-level normalization against lighting was already in 4 of the 12 [[7]](#ref-7), [[5]](#ref-5), and it gives no significant gain on DCT features (Sec. 4.1). The lead over earlier work is 4 utterances<!--calc-->, from the best of several block sizes and iteration counts scored on the same test speakers, so it shows the method is competitive, not that it is better.
+
+## Against the field, component by component
+
+### M03 Training: lip location re-estimated with the word models
+
+**Usual approach:** 6 of the 12 earlier recognizers normalize mouth position with a separate front end (shape-model tracking, mouth-corner finding, template fitting, geometric normalization), and the other 6 state no position normalization; 0 of 12 choose the region by the recognizer's likelihood (Appendix). Luettin et al. track lip contours [[2]](#ref-2), Meier et al. crop from tracked mouth corners [[5]](#ref-5), Gray et al. normalize Tulips1 images for translation, scale and rotation [[6]](#ref-6).
+
+**State of the art:** On Tulips1 under the same protocol, the best result then and in the Appendix population today is the paper's 94.8%, repeated by the group in 2000 [[8]](#ref-8); the best by others is 92.7% (2007) [[4]](#ref-4).
+
+The paper treats lip position as a per-utterance latent variable, as speaker-adaptive training treats speaker transforms. The same group's journal version separates the two parts on 5×5 blocks: test-time search alone moves 86.5% to 87.5%, one utterance; training iterations bring 92.7% and then 94.8% [[8]](#ref-8). The gain is therefore in training, and the M2VTS ten-digit result there (74.5%, 35.7% error reduction) repeats it on a second corpus [[8]](#ref-8). Verdict: ahead by design. Its limits are the authors' own: translation only, rotation and scale left for later (Sec. 5), one shift per utterance (Sec. 3), and no benefit for 2D-DCT features (Sec. 4.2).
+
+### M06 Processing: per-utterance mean-intensity subtraction
+
+**Usual approach:** 4 of the 12 earlier recognizers normalize grey levels or colour against lighting before feature extraction: histogram fitting and adaptive histogram normalization [[7]](#ref-7), grey-value distribution matching [[5]](#ref-5), and two others (Appendix). The paper's version is a CMN analogue: subtract the utterance's mean intensity from every pixel (Sec. 2).
+
+**State of the art:** The best earlier Tulips1 system (1996, 90.6%) uses shape-model features and delta parameters with no explicit intensity step [[2]](#ref-2); the paper's own DCT features reach 89.6% without the step (Sec. 4.1).
+
+The step lifts subsampled pixels from 78.1% to 86.5% at 5×5 and to 88.5% at 20×5 (Fig. 1; Sec. 4.1); the authors note it leaves lighting direction untouched (Sec. 2) and does not reach DCT coefficients other than (0,0) (Sec. 4.1). It fixes a weakness of raw pixels. Verdict: standard.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Tulips1 recordings of voiced digits | Recorded voiced speech | – | standard |
+| M02 Training-only supervision | Word labels | Word or unit labels | – | standard |
+| M03 Training and adaptation | Lip-region shift re-estimated by word-model likelihood | Mouth placed by a separate tracker or finder (6) | 94.8%, Tulips1, same method [[8]](#ref-8); other groups 92.7% [[4]](#ref-4) | ahead |
+| M04 Use-time action | Voiced speech, visual stream only | Voiced speech | – | standard |
+| M05 Sensors | Grey-level mouth video, 100x75 pixels, 30 frames/s | Mouth-region video | – | standard |
+| M06 Processing and decoding | Mean-intensity subtraction; pixels or 2D-DCT; word HMMs | No explicit grey-level step (8) | 90.6% without explicit normalization [[2]](#ref-2) | standard |
+| M07 Lexicon and LM | Closed set of 4 words | Closed vocabulary | – | standard |
+| M08 Output | Isolated word | Word label | – | standard |
+| M09 Confirmation | None (offline) | None | – | not applicable |
+| M10 Correction | None (offline) | None | – | not applicable |
+| M11 Reference construction | Tulips1, 12 speakers x 4 digits x 2 | Small isolated-word corpora | – | standard |
+| M12 Evaluation | Word accuracy, leave one speaker out, 96 test utterances | Same protocol on Tulips1 | – | standard |
+| M13 Device and cost | Search cost per word model not given | Not reported in this era | – | not reported |
+
+## Where the claims outrun the evidence
+
+- "The effectiveness of the proposed normalization technique can be confirmed" from other methods being "about 90%" (Sec. 4.2) rests on 91 against 87 correct of 96<!--calc-->. The 95% interval of 91/96 is 88.4% to 97.8%<!--calc-->, which contains 90.6%. Block size, feature type and the stopping iteration were all picked on the leave-one-speaker-out scores (Figs. 1-4); no held-out speakers fix them in advance.
+- The 76% error reduction (Sec. 4.2) is against 5×5 pixel blocks without normalization, the weakest starting point in Fig. 1 (78.1%); against the paper's own unnormalized DCT system at 89.6% (Sec. 4.1) the reduction is 50%<!--calc-->.
+- Eq. 2 fills shifted-in pixels by wrap-around because Tulips1 stores only the mouth area, so shifted candidate regions are partly synthetic (Sec. 3).
+
+## What the field needs next
+
+- M03: the likelihood-driven shift search against a tracker-normalized region on the same features, with block size and iteration count fixed on held-out speakers.
+- M03: joint estimation of scale and rotation, announced by the authors (Sec. 5), on a corpus with free head motion.
+- M06: mean subtraction against histogram equalization under varied lighting direction.
+
+## Questions for the authors
+
+- How were block size, feature type and the number of training iterations chosen, and how does 5×5 at a fixed iteration count perform when the count is set on training speakers only?
+- What fraction of selected shifts reach into the wrapped area of Eq. 2, and how large are the selected shifts?
+- How does the ICSP 1998 report of the same normalizations [[9]](#ref-9) differ in data or results?
+
+## Appendix: literature search
+
+- M03, likelihood-driven-lip-roi-location-normalization. Inclusion rule: visual or audio-visual speech recognizers that take mouth video and output words or speech units; perception, therapy, synthesis, speaker-identification and localization-only studies removed; versions merged by title; recognizers the target cites added; target excluded. Dated against 1998-11: prior before 1998-06, [concurrent] 1998-06 to 1999-05. Each prior labelled for (a) translation normalization of the mouth region by a separate front end and (b) a region chosen by the recognizer's likelihood. Counts: keyword population 1,114 unique studies of all years (pattern match), 1,526 with the training slot filled (slot-filled). Prior population 13: 11 in the collection plus Gray et al. 1996 [[6]](#ref-6) and Movellan and Chadderdon 1996 [[10]](#ref-10), the latter unclassified. Of the 12 classified: (b) 0; (a) 6 (Chandramohan 1996, Luettin 1996, Meier 1997, Potamianos 1997, Vogt 1997, Gray 1996); no position normalization 6. Keyword check over all years and all main texts ("location normalization", "normalized training", lip or mouth position with likelihood): 27 matches, 1 prior (Duchnowski 1994, a lip locator announced, not a likelihood search) [[7]](#ref-7), 0 prior designs; later designs are the same group's. [Concurrent] included 4, among them the same group's ICSP report [[9]](#ref-9). Read in full or at the matching passage: [[2]](#ref-2), [[5]](#ref-5), [[7]](#ref-7), [[6]](#ref-6) (pages 751-753). Known-item recall 1.0 (3 of 3).
+- Tulips1 results under leave-one-speaker-out, for the standing: prior 90.6% [[2]](#ref-2), about 90% for Movellan and Chadderdon as cited by the target; later 91.7% [[3]](#ref-3), 92.71% from hand-marked mouth corners [[11]](#ref-11), 92.7% [[4]](#ref-4), 94.8% by the same group [[8]](#ref-8). One later study uses an 80:10:10 random split and is not compared.
+- M06, lip-image-intensity-normalization. Inclusion rule: same population, each prior labelled for an explicit grey-level or illumination normalization of the mouth image before feature extraction; delta features and illumination-robust feature choices without such a step do not count. Counts: keyword population 1,114 unique studies (pattern match), 7,345 with the processing slot filled (slot-filled). Of the 12 classified priors: 4 (Duchnowski 1994, Chandramohan 1996, Meier 1997, Vogt 1997). Read: [[7]](#ref-7), [[5]](#ref-5), [[2]](#ref-2).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [hmm-based-visual-speech-recognition-using-intensity-and-location-normalization.bib](hmm-based-visual-speech-recognition-using-intensity-and-location-normalization.bib).
+
+1. <a id="ref-1"></a>Vanegas, O., Tanaka, A., Tokuda, K., Kitamura, T. “HMM-based visual speech recognition using intensity and location normalization.” *5th International Conference on Spoken Language Processing (ICSLP 98)*, 1998. doi:[10.21437/ICSLP.1998-270](https://doi.org/10.21437/ICSLP.1998-270). Target. [wiki: isca-vanegas98_icslp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-vanegas98_icslp/article.md)
+2. <a id="ref-2"></a>Luettin, J., Thacker, N. A., Beet, S. W. “Speechreading using shape and intensity information.” *Fourth International Conference on Spoken Language Processing (ICSLP 96)*, 1996, 58–61. doi:[10.21437/ICSLP.1996-15](https://doi.org/10.21437/ICSLP.1996-15). Prior; 90.6% on Tulips1, leave-one-speaker-out. [wiki: isca-luettin96_icslp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-luettin96_icslp/article.md)
+3. <a id="ref-3"></a>Movellan, J. R., Mineiro, P. “A Diffusion Network Approach to Visual Speech Recognition.” *Auditory-Visual Speech Processing (AVSP 99)*, 1999. <https://www.isca-archive.org/avsp_1999/movellan99_avsp.html> Later; 91.7% on Tulips1, same protocol. [later] [wiki: isca-movellan99_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-movellan99_avsp/article.md) [wiki: avsp99-movellan99_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/avsp99-movellan99_avsp/article.md)
+4. <a id="ref-4"></a>Makkook, M. A. “A Multimodal Sensor Fusion Architecture for Audio-Visual Speech Recognition.” *MASc thesis, University of Waterloo*, 2007. <http://hdl.handle.net/10012/3065> Later; 92.7% on Tulips1, leave-one-speaker-out. [later] [wiki: oa-W2257285929](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/oa-W2257285929/article.md)
+5. <a id="ref-5"></a>Meier, U., Stiefelhagen, R., Yang, J. “Preprocessing of Visual Speech under Real World Conditions.” *ESCA Workshop on Audio-Visual Speech Processing (AVSP 97)*, 1997. <https://www.isca-archive.org/avsp_1997/meier97_avsp.html> Prior; mouth-corner cropping and grey-value distribution matching. [wiki: isca-meier97_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-meier97_avsp/article.md)
+6. <a id="ref-6"></a>Gray, M. S., Movellan, J. R., Sejnowski, T. J. “Dynamic Features for Visual Speechreading: A Systematic Comparison.” *Advances in Neural Information Processing Systems 9*, 1997, 751–757. <https://papers.nips.cc/paper_files/paper/1996/hash/84438b7aae55a0638073ef798e50b4ef-Abstract.html> Prior; translation, scale and rotation normalization of Tulips1 images.
+7. <a id="ref-7"></a>Duchnowski, P., Meier, U., Waibel, A. “See me, hear me: integrating automatic speech recognition and lip-reading.” *Third International Conference on Spoken Language Processing (ICSLP 94)*, 1994. doi:[10.21437/ICSLP.1994-139](https://doi.org/10.21437/ICSLP.1994-139). Prior; histogram normalization of lip images. [wiki: isca-duchnowski94_icslp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-duchnowski94_icslp/article.md)
+8. <a id="ref-8"></a>Vanegas, O., Tokuda, K., Kitamura, T. “Lip Location Normalized Training for Visual Speech Recognition.” *IEICE Transactions on Information and Systems*, 2000, E83-D(11), 1969–1977. <https://nitech.repo.nii.ac.jp/record/4893/files/E83-D_1969.pdf> Later, same group; Tulips1 and M2VTS. [later] [wiki: w1502046690-nitech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/w1502046690-nitech/article.md)
+9. <a id="ref-9"></a>Tanaka, A., Vanegas, O., Tokuda, K., Kitamura, T. “Intensity/location normalization for automatic lipreading.” *ICSP '98, Fourth International Conference on Signal Processing*, 1998, 920–923. doi:[10.1109/ICOSP.1998.770762](https://doi.org/10.1109/ICOSP.1998.770762). Concurrent, same group. [concurrent]
+10. <a id="ref-10"></a>Movellan, J. R., Chadderdon, G. “Channel Separability in the Audio-Visual Integration of Speech: A Bayesian Approach.” *Speechreading by Humans and Machines (Stork, Hennecke, eds.), Springer*, 1996, 473–487. doi:[10.1007/978-3-662-13015-5_36](https://doi.org/10.1007/978-3-662-13015-5_36). Prior; cited by the target as reference [3].
+11. <a id="ref-11"></a>Baldwin, J. F., Martin, T. P., Saeed, M. “Automatic Computer Lip-Reading using Fuzzy Set Theory.” *Auditory-Visual Speech Processing (AVSP 99)*, 1999. <https://www.isca-archive.org/avsp_1999/baldwin99_avsp.html> Later; 92.71% on Tulips1 from hand-marked mouth corners. [later] [wiki: isca-baldwin99_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-baldwin99_avsp/article.md)

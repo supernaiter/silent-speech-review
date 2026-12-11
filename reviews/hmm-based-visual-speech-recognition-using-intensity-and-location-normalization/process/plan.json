@@ -1,0 +1,42 @@
+{
+ "target": "isca-vanegas98_icslp",
+ "first_public": "1998-11",
+ "window": "prior before 1998-05; [concurrent] 1998-05 to 1999-05; [later] after 1999-05",
+ "setting": "visual-only or audio-visual speech recognition from mouth video (decoders that output words or units); one population for all slots",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Tulips1 recordings (voiced digits)",
+  "M02": "word labels",
+  "M04": "voiced speech, visual stream only",
+  "M05": "grey-level mouth-region video, 100x75 pixels, 30 frames/s (Tulips1)",
+  "M07": "closed set of 4 words, no language model",
+  "M08": "isolated word label",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "Tulips1, 12 speakers x 4 digits x 2",
+  "M12": "word accuracy, leave-one-speaker-out, 96 test utterances",
+  "M13": "no cost reported beyond a sub-optimal search to save computation"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "likelihood-driven-lip-roi-location-normalization",
+   "inclusion_rule": "Visual or audio-visual speech recognizers that take mouth video and output words or speech units (perception studies, synthesis, speaker identification, face or lip localization without a recognizer, databases without a recognizer removed; versions merged by title; recognizers the target cites added; target excluded), dated against 1998-11, each labelled for (a) any translation normalization of the mouth region before recognition and (b) a mouth-region position chosen by the recognizer's own likelihood, during training jointly with model re-estimation or at test per word model. Boundary: a separate lip tracker, lip finder or template fit counts for (a) only; hand-cropped regions count for neither.",
+   "pattern": "lip[- ]?read|speechread|visual speech recogni|audio[- ]?visual speech recogni|audiovisual speech recogni",
+   "design_field": "main-text wording: location normalization, normalized training, lip position chosen by likelihood; lip tracker, lip finder, mouth corners",
+   "metric": "word accuracy (%) on Tulips1, speaker-independent leave-one-speaker-out; higher is better"
+  },
+  {
+   "slot": "M06",
+   "topic": "lip-image-intensity-normalization",
+   "inclusion_rule": "Same population as the M03 topic, each labelled for a grey-level or illumination normalization of the mouth image before feature extraction (mean subtraction, histogram fitting or equalization, grey-value distribution matching, colour transforms against brightness). Boundary: delta features and illumination-robust feature choices without an explicit normalization step do not count.",
+   "pattern": "lip[- ]?read|speechread|visual speech recogni|audio[- ]?visual speech recogni|audiovisual speech recogni",
+   "design_field": "main-text wording: histogram, illumination, grey value, brightness, intensity normalization",
+   "metric": "word accuracy (%) on Tulips1, leave-one-speaker-out"
+  }
+ ]
+}
