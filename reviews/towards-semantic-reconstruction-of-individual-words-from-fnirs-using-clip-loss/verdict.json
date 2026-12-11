@@ -1,0 +1,12 @@
+{
+ "short": "First single-trial fNIRS word-retrieval result (top-5 0.15 over 50 words, chance 0.10); the contrastive gain (0.01-0.11) fails on the largest dataset and is shown only on words seen in training.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "single-trial top-5 word retrieval over the 50-word Cao fNIRS vocabulary, 7 subjects, chance 0.10; the shared earlier test is averaged-trial pairwise matching on the same data (chance 0.50)",
+  "paper": "0.15 top-5 (contrastive Bi-LSTM, GloVe-50, Table 1); averaged-trial matching 0.59 (ridge with T5 within and between; contrastive with T5 on held-out categories, p = 0.055); contrastive 0.55 within and between",
+  "prior_best": "no earlier single-trial retrieval; averaged-trial matching means 0.51 within, 0.55 between, 0.52 held-out category [@cao2021brain]; per-subject results only, up to 0.80 between-category, for the 2025 recurrent decoders [@possomurillo2025rnn]",
+  "today": "no later result on these data",
+  "basis": "No earlier or later study scores single-trial retrieval on these datasets; on the shared averaged-trial test the paper's best means come from its ridge baseline, and the contrastive decoder does not exceed Cao's between-category value."
+ },
+ "position": "The headline, single-trial top-5 retrieval of 0.15 over the 50 Cao words against 0.10 chance [@possomurillo2026clip], is the first such fNIRS result, still unmatched; on the averaged-trial matching test shared with earlier work (chance 0.50), Cao et al. report means of 0.51 within-category, 0.55 between-category and 0.52 on held-out categories [@cao2021brain]<!--calc-->, and the paper's 0.59 means come from its ridge baseline with T5 targets (within, between) and, at p = 0.055, from the contrastive decoder on held-out categories. The contrastive decoder's 0.55 within and between does not exceed Cao's between-category value. The changed component, the training objective (M06), is standard: the CLIP loss comes from EEG and MEG decoders [@dascoli2024words; @defossez2023decoding], and although none of 12 earlier fNIRS language decoders trains contrastively (Appendix), its retrieval lead over squared error ranges from 0.01 to 0.11 and is not significant on the 20-subject Zinszer data<!--calc-->. The main overreach is in evaluation (M12): every single-trial test word was also a training word, so the gain is shown where the task reduces to classification over the training vocabulary. \"Most robust\" rests on one split per subject, which the authors call split-sensitive (Sec. 3.3)."
+}

@@ -1,0 +1,1906 @@
+{
+ "topic": "fnirs-language-decoder-training-objective",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "modalities=[^|]*\\bfnirs\\b",
+ "scope": "ledger",
+ "fulltext_pattern": "(fNIRS|near[- ]infrared spectroscopy|diffuse optical)[^.]{0,250}(contrastive|CLIP[- ]?(loss|style|objective)|InfoNCE|word embedding|GloVe|semantic (vector|space))|(contrastive|CLIP[- ]?(loss|style|objective)|InfoNCE|word embedding|GloVe)[^.]{0,250}(fNIRS|near[- ]infrared spectroscopy)",
+ "inclusion_rule": "Decoders of language content (words, sentences, speech segments, phonemes, or semantic categories of words) from fNIRS or diffuse optical signals, alone or combined with EEG, under any task (perceived, imagined, covert or overt), including decoders the target cites that are outside the collection; first public before 2026-04 for the prior population; versions and further reports (thesis, journal) of one study merged. Excluded: reviews, datasets without a decoder, group-level activation or connectivity studies, attention decoding, environmental-sound or movie-clip identification, motor or mental-arithmetic BCIs, and binary communication via non-language mental tasks. Design compared: the decoder's training objective, either classification into fixed classes, regression onto a pretrained embedding (ridge or MSE), similarity-based matching without a trained regressor, or contrastive alignment to embeddings.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 55,
+  "string_match_unique": 45,
+  "fulltext_only_folders": 3
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "technical_essence=structured survey of bci hardware",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2309.01848"
+    ]
+   },
+   {
+    "design": "technical_essence=paradigms",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2309.01848"
+    ]
+   },
+   {
+    "design": "technical_essence=ux error correction",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2309.01848"
+    ]
+   },
+   {
+    "design": "technical_essence=and metaverse integration paths",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2309.01848"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture={'approaches': ['adaptive_decoding'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1080-02688697.2026.2682817"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='closed_loop_neuromodulation']}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1080-02688697.2026.2682817"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture=gingerale activation likelihood estimation with cluster-level fwe correction",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.3390-brainsci15121299"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": null,
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [
+  "pmc-12929526-bci-neurorehab",
+  "pmc-7290129-emotionvoice",
+  "arxiv-2610-07120-fnirsclip"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1809.00395",
+   "key": "t:onlineclassificationofimaginedspeechusingfunctionalnearinfraredspectroscopysigna",
+   "title": "Online classification of imagined speech using functional near-infrared spectroscopy signals",
+   "year": null,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "include",
+   "reason": "prior; imagined yes/no/rest, regularized LDA, online blocks",
+   "first_public": "2018-09",
+   "design": "classification",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "arxiv-2309.01848",
+   "key": "t:ahumancentricmetaverseenabledbybraincomputerinterfaceasurvey",
+   "title": "A Human-Centric Metaverse Enabled by Brain-Computer Interface: A Survey",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "research_of_inner_speech | language=not applicable (survey) | Cohort.demographics=survey of literature, no new cohort | modalities=scalp_eeg, fnirs, meg, fmri, ecog | body_sites=scalp, cortex | dataset_description=literature corpus (references across sections) | Data",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "arxiv-2408.05361",
+   "key": "t:mindgptadvancinghumanaiinteractionwithnoninvasivefnirsbasedimaginedspeechdecodin",
+   "title": "MindGPT: Advancing Human-AI Interaction with Non-Invasive fNIRS-Based Imagined Speech Decoding",
+   "year": null,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "include",
+   "reason": "prior; ridge regression to sentence embeddings, then 3-sentence classification",
+   "first_public": "2024-08",
+   "design": "regression onto embedding",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "arxiv-2408.05362",
+   "key": "t:mindspeechcontinuousimaginedspeechdecodingusinghighdensityfnirsandprompttuningfo",
+   "title": "MindSpeech: Continuous Imagined Speech Decoding using High-Density fNIRS and Prompt Tuning for Advanced Human-AI Interaction",
+   "year": null,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "include",
+   "reason": "prior; MSE pretraining to LLM embeddings, prompt tuning; held-out participant and trials",
+   "first_public": "2024-08",
+   "design": "regression onto embedding",
+   "test_items": "held out"
+  },
+  {
+   "pid": "arxiv-2609-36736-bcreview",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ve+non-invasive) | extra.Production.scope_note=speech, language and communicative intent decoding across speech modes | modalities=intracortical_microelectrode, ecog, scalp_eeg, meg, fnirs, fmri | SystemConfiguration.system_lifecycle=proposed_only | ProcessingStep.hyperparameters=survey scope: signal acquis",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "arxiv-2610-07120-fnirsclip",
+   "key": "t:towardssemanticreconstructionofindividualwordsfromfnirsusingcliploss",
+   "title": "Towards Semantic Reconstruction of Individual Words from fNIRS Using CLIP Loss",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "target; excluded from the prior count",
+   "first_public": "2026-10",
+   "design": "contrastive alignment to embeddings",
+   "test_items": "both"
+  },
+  {
+   "pid": "doi-10.1007-s10548-022-00904-1",
+   "key": "t:functionallocalizationofaudiovisualspeechusingnearinfraredspectroscopy",
+   "title": "Functional localization of audiovisual speech using near infrared spectroscopy",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "g plus fNIRS during auditory-only, visual-only lipreading, and AV conditions with multi-talker babble at −6/−9 dB SNR | modalities=fnirs, optical_camera, microphone | body_sites=scalp, cortex | intrusiveness=skin_contact | sensor_hardware=fNIRS optode arra",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.1007-s10548-023-00959-8",
+   "key": "t:thedevelopmentofcorticalresponsestotheintegrationofaudiovisualspeechininfancy",
+   "title": "The Development of Cortical Responses to the Integration of Audiovisual Speech in Infancy",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ecked | task_family=sentence_recognition | task_encoding=natural_utterance | production_labels=ordinary_voiced_speech | modalities=fnirs, optical_camera, microphone | body_sites=cortex, scalp, lips, face, ear | observed_quantities=neural_activity, blood_fl",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.1007-s11571-022-09924-w",
+   "key": "t:howdoesthehumanbrainprocessnoisyspeechinreallifeinsightsfromthesecondpersonneuro",
+   "title": "How does the human brain process noisy speech in real life? Insights from the second-person neuroscience perspective",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "peech-in-noise mechanisms; hyperscanning studies of speaker-listener coupling vs comprehension and social interaction | modalities=scalp_eeg, fnirs, fmri, other | body_sites=scalp, cortex | sensor_hardware=dual-/multi-brain hyperscanning of speaker + listener (EEG/fN",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "doi-10.1016-j.bandl.2026.105833",
+   "key": "t:neuraltrackingofsurprisalinspanishenglishbilingualchildrenduringnaturalisticheri",
+   "title": "Neural tracking of surprisal in Spanish-English bilingual children during naturalistic heritage language listening",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "task_family=semantic_or_intent_decoding | task_encoding=natural_utterance | production_labels=ordinary_voiced_speech | modalities=fnirs, microphone | body_sites=cortex, scalp, ear | observed_quantities=neural_activity, blood_flow, air_acoustics | intrusiv",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2023.120190",
+   "key": "t:mappingcorticalactivationsunderlyingcovertandovertlanguageproductionusinghighden",
+   "title": "Mapping cortical activations underlying covert and overt language production using high-density diffuse optical tomography",
+   "year": 2023,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41467-018-04819-z",
+   "key": "t:neuralmechanismsforselectivelytuningintothetargetspeakerinanaturalisticnoisysitu",
+   "title": "Neural mechanisms for selectively tuning in to the target speaker in a naturalistic noisy situation",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "istener and two speakers during naturalistic multi-speaker conversations; video-coded timing/content of communication | modalities=fnirs, optical_camera | body_sites=scalp, cortex | intrusiveness=skin_contact | sensor_hardware=fNIRS hyperscanning array ove",
+   "decision": "exclude",
+   "reason": "attention or speaker-selection study"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-04967-0",
+   "key": "t:simultaneouseegandfnirsrecordingsforsemanticdecodingofimaginedanimalsandtools",
+   "title": "Simultaneous EEG and fNIRS recordings for semantic decoding of imagined animals and tools",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r_intent_decoding | task_encoding=imagined_utterance | production_labels=task_evoked_inner_speech, instructed_imagery | modalities=scalp_eeg, fnirs | body_sites=scalp, cortex | observed_quantities=neural_activity, blood_flow | intrusiveness=skin_contact | technical_e",
+   "decision": "exclude",
+   "reason": "dataset without a decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-05654-w",
+   "key": "t:anfnirsdatasetformultimodalspeechcomprehensioninnormalhearingindividualsandcochl",
+   "title": "An fNIRS dataset for Multimodal Speech Comprehension in Normal Hearing Individuals and Cochlear Implant Users",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "dataset without a decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-96121-4",
+   "key": "t:effectsofmultisensorysimultaneityjudgmenttrainingonthecomprehensionandcorticalpr",
+   "title": "Effects of multisensory simultaneity judgment training on the comprehension and cortical processing of speech in noise: a randomized controlled trial",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s with feedback (training) plus TBW and word-recognition-in-noise measurements and fNIRS recordings across three days | modalities=fnirs, optical_camera, microphone | body_sites=scalp, cortex | intrusiveness=skin_contact | sensor_hardware=fNIRS over tempor",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.1073-pnas.2505086122",
+   "key": "t:dynamicfunctionalconnectivityfollowingcochlearimplantationpredictingspeechoutcom",
+   "title": "Dynamic functional connectivity following cochlear implantation: Predicting speech outcomes and exploring brain network dynamics",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.1080-02688697.2026.2682817",
+   "key": "t:braincomputerinterfacesandneuroprostheticsinthenexteraofneurosurgery",
+   "title": "Brain–computer interfaces and neuroprosthetics in the next era of neurosurgery",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r | production_labels=attempted_speech, ordinary_voiced_speech | ProductionCondition.activity_origin=attempted_speech | modalities=intracortical_microelectrode, ecog, fnirs, other | Acquisition.signal_quality=non-invasive (low risk, limited spatial resolution) → semi-invasive ECoG → fully in",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "doi-10.1093-cercor.bhaf084",
+   "key": "t:crossmodalfunctionalplasticityaftercochlearimplantation",
+   "title": "Cross-modal functional plasticity after cochlear implantation",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.1097-aud.0000000000001709",
+   "key": "t:visualanalogoftemporalenvelopebenefitsspeechprocessingincochlearimplantusersapil",
+   "title": "Visual analog of temporal envelope benefits speech processing in cochlear implant users: A pilot fNIRS study on the associations between audiovisual benefit, listening environment, and peripheral neural health",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ory=Harvard/IEEE sentences in quiet and multiple noise levels; sphere size synchronized to sentence temporal envelope | modalities=fnirs, optical_camera | intrusiveness=skin_contact | sensor_hardware=fNIRS + envelope-synced visual sphere (75% modulation de",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.1117-1.NPh.13.3.035009",
+   "key": "t:singlesubjectdetectionofspeechnetworkactivationusingfunctionalnearinfraredspectr",
+   "title": "Single-subject detection of speech network activation using functional near-infrared spectroscopy",
+   "year": 2026,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.1117-1.nph.12.1.015002",
+   "key": "p:doi-10.1117-1.nph.12.1.015002",
+   "title": null,
+   "year": null,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "sound-category, visual or movie-clip decoding, not language content"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.974",
+   "key": "t:multimodalfnirseegsensorfusionreviewofdatadrivenmethodsandperspectivefornaturali",
+   "title": "Multimodal fNIRS–EEG sensor fusion: Review of data-driven methods and perspective for naturalistic brain imaging",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "synthetic realistic HD-fNIRS–EEG dataset with known ground truth, built to counter scarcity of public multimodal data | modalities=fnirs, scalp_eeg | body_sites=scalp, cortex | intrusiveness=skin_contact | sensor_hardware=wearable fiberless CW fNIRS/HD-DOT",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "doi-10.1177-2331216518786850",
+   "key": "t:corticalspeechprocessinginpostlinguallydeafadultcochlearimplantusersasrevealedby",
+   "title": "Cortical Speech Processing in Postlingually Deaf Adult Cochlear Implant Users, as Revealed by Functional Near-Infrared Spectroscopy",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "g auditory-speech and visual-speech (silent lipreading-style) stimuli; CNC words and CUNY sentences behavioral scores | modalities=fnirs, optical_camera, microphone | body_sites=scalp, cortex | intrusiveness=skin_contact | sensor_hardware=fNIRS Easycap mon",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.1186-s12911-026-03552-8",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ted_population=target_users | intended_use_cases=speech_restoration | demonstrated_use_cases=research_of_inner_speech | modalities=scalp_eeg, meg, fmri, fnirs, ecog, intracortical_microelectrode | Dataset.content_inventory=115 studies (2019-2025) incl. preprints/peer-reviewed;",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-fyxqa_v1",
+   "key": "t:auditoryandvisualspeechevokedactivationofthesuperiortemporalgyruscontralateralto",
+   "title": "Auditory- and visual-speech evoked activation of the superior temporal gyrus contralateral to the cochlear implant predicts speech understanding outcomes",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.3389-fmed.2025.1646364",
+   "key": "t:fnirsvseeginaudiologicaldiagnosticsnovelapproachestorecordingbrainresponsestoaud",
+   "title": "fNIRS vs. EEG in audiological diagnostics: novel approaches to recording brain responses to auditory stimulation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "clicks (brainstem/transient) vs slow complex warbles (sustained cortical) recorded by both modalities simultaneously | modalities=scalp_eeg, fnirs | body_sites=scalp, cortex | intrusiveness=skin_contact | sensor_hardware=simultaneous scalp EEG + fNIRS optode montage",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2020.00308",
+   "key": "t:thebenefitofcrossmodalreorganizationonspeechperceptioninpediatriccochlearimplant",
+   "title": "The Benefit of Cross-Modal Reorganization on Speech Perception in Pediatric Cochlear Implant Recipients Revealed Using Functional Near-Infrared Spectroscopy",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ber Sentences — 90 male-speaker sentences in auditory + visual formats + non-speech noise conditions; ~11-min runs ×2 | modalities=fnirs, optical_camera | body_sites=cortex, lips | intrusiveness=external_noncontact | sensor_hardware=fNIRS optode array over",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1757752",
+   "key": "t:towardsanunderstandingofsomatosensoryperturbationoncovertspeechproductionafuncti",
+   "title": "Towards an understanding of somatosensory perturbation on covert speech production: a functional near infrared spectroscopy study",
+   "year": 2026,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1838064",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfromnoninvasivebrainsigna",
+   "title": "The current status of foundation models in decoding inner speech from non-invasive brain signals: a mini review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "pus/Google Scholar, 2022-2025; operational FM definition = large-scale pretraining + SSL + downstream transferability | modalities=scalp_eeg, meg, fmri, fnirs | observed_quantities=neural_activity, blood_flow | sensor_hardware=surveyed modalities only (no hardware run): EEG, ME",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2016.00429",
+   "key": "t:automaticspeechrecognitionfromneuralsignalsafocusedreview",
+   "title": "Automatic Speech Recognition from Neural Signals: A Focused Review",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ition | task_encoding=natural_utterance | production_labels=silent_articulation, attempted_speech, instructed_imagery | modalities=scalp_eeg, meg, ecog, intracortical_microelectrode, fnirs, fmri | body_sites=scalp, cortex | observed_quantities=neural_activity, blood_flow | technical_essence=Focused review o",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2018.00695",
+   "key": "t:speechrecognitionviafnirsbasedbrainsignals",
+   "title": "Speech Recognition via fNIRS Based Brain Signals",
+   "year": 2018,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "include",
+   "reason": "prior; story-segment identification, logistic regression",
+   "first_public": "2018-10",
+   "design": "classification",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "doi-10.3389-fnrgo.2026.1696865",
+   "key": "t:hybrideegfnirsphonemeclassificationbasedonimaginedandperceivedspeech",
+   "title": "Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tested_population=healthy_volunteers | Cohort.demographics=22 right-handed adults, imagined + perceived speech trials | modalities=scalp_eeg, fnirs | body_sites=scalp, cortex | intrusiveness=skin_contact | Acquisition.sensor_geometry=concurrent EEG + fNIRS over speec",
+   "decision": "include",
+   "reason": "prior; hybrid EEG-fNIRS phoneme classification, MLP; cited by the target",
+   "first_public": "2026-02",
+   "design": "classification",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "doi-10.3389-fpsyt.2021.644052",
+   "key": "t:monitoringprocessesandtheirneuronalcorrelatesasthebasisofauditoryverbalhallucina",
+   "title": "Monitoring Processes and Their Neuronal Correlates as the Basis of Auditory Verbal Hallucinations in a Non-clinical Sample",
+   "year": 2021,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs,fmri",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.3390-brainsci10030148",
+   "key": "t:thebraindifferentiallypreparesinnerandovertspeechproductionelectrophysiologicala",
+   "title": "The Brain Differentially Prepares Inner and Overt Speech Production: Electrophysiological and Hemodynamic Evidence",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rd_recognition | task_encoding=task_evoked_inner | production_labels=ordinary_voiced_speech, task_evoked_inner_speech | modalities=scalp_eeg, fnirs | body_sites=scalp, cortex | observed_quantities=neural_activity, blood_flow | intrusiveness=skin_contact | technical_e",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.3390-brainsci10120939",
+   "key": "t:innerversusovertspeechproductiondoesthismakeadifferenceinthedevelopingbrain",
+   "title": "Inner versus Overt Speech Production: Does This Make a Difference in the Developing Brain?",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "state=source_checked | task_encoding=natural_utterance | production_labels=ordinary_voiced_speech, instructed_imagery | modalities=scalp_eeg, fnirs | body_sites=scalp, cortex | observed_quantities=neural_activity, blood_flow | intrusiveness=skin_contact | technical_e",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.3390-brainsci15050451",
+   "key": "t:theneuralmechanismsofprivatespeechinsecondlanguagelearnersoralproductionanfnirss",
+   "title": "The Neural Mechanisms of Private Speech in Second Language Learners' Oral Production: An fNIRS Study",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "doi-10.3390-brainsci15121299",
+   "key": "t:nonverbalcommunicationprocessingindeafadultsanactivationlikelihoodestimationmeta",
+   "title": "Nonverbal Communication Processing in Deaf Adults: An Activation Likelihood Estimation Meta-Analysis",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "roimaging studies (fMRI/PET/EEG/fNIRS over 22y) using sign language, speechreading/lipreading, written-language tasks | modalities=fmri, other, scalp_eeg, fnirs | body_sites=scalp, cortex | intrusiveness=external_noncontact | sensor_hardware=task-based neuroimaging contrasts vs c",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "doi-10.3390-s18092989",
+   "key": "t:classificationofovertandcovertspeechfornearinfraredspectroscopybasedbraincompute",
+   "title": "Classification of Overt and Covert Speech for Near-Infrared Spectroscopy-Based Brain Computer Interface",
+   "year": 2018,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "include",
+   "reason": "prior; overt vs covert words, SVM",
+   "first_public": "2018-09",
+   "design": "classification",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "doi-10.3390-s26103212",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ated_use_cases=research_of_inner_speech | production_labels=instructed_imagery, silent_articulation, attempted_speech | modalities=scalp_eeg, ecog, meg, fmri, fnirs | Dataset.content_inventory=surveyed imagined-speech corpora (KaraOne, ASU, EEG-fNIRS, Mandarin multimodal, TOL, ...) w",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "doi-10.64898-2025.11.30.691403",
+   "key": "t:representationalignmentandgenerationacomprehensivesurveyoffoundationmodelsfornon",
+   "title": "Representation, Alignment, and Generation: A Comprehensive Survey of Foundation Models for Non-Invasive Brain Decoding",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ideo, speech/audio, reading/language, multi-modal; includes EEG Imagined Speech Dataset covering real+imagined speech | modalities=scalp_eeg, meg, fmri, fnirs | body_sites=scalp, cortex | intrusiveness=external_noncontact | sensor_hardware=fMRI, EEG, MEG, fNIRS non-invasive neu",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "doi-10.7507-1001-5515.202107018",
+   "key": "t:keytechnologyofbraincomputerinteractionbasedonspeechimagery",
+   "title": "[Key technology of brain-computer interaction based on speech imagery] 基于言语想象的脑机交互关键技术",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "l participants; authors flag need for speech-impaired/patient participants and transfer learning for patient decoders | modalities=scalp_eeg, ecog, intracortical_microelectrode, fnirs, meg | body_sites=cortex, scalp | sensor_hardware=reviewed hardware families: invasive neurotrophic/microelectrode arra",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "oa-W3088488915",
+   "key": "t:developmentofahybridbcibasedonimaginedspeechusingeegandfnirsphdthesis",
+   "title": "Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis)",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "mographics=12 non-disabled participants (10 of 12 exceeded chance); thesis cohort across EEG, fNIRS and hybrid phases | modalities=scalp_eeg, fnirs | sensor_hardware=62-electrode EEG; fNIRS optodes (Mayer-wave 0.1Hz removal, 1500ms baseline); EMG-artifact removal in",
+   "decision": "include",
+   "reason": "prior; thesis report of the imagined-speech EEG-fNIRS study; merged with arxiv-1809.00395",
+   "first_public": "2018",
+   "design": "classification",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "osf-fyxqa-stgci",
+   "key": "t:auditoryandvisualspeechevokedactivationofthesuperiortemporalgyruscontralateralto",
+   "title": "Auditory- and visual-speech evoked activation of the superior temporal gyrus contralateral to the cochlear implant predicts speech understanding outcomes",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-10068270-cifc",
+   "key": "t:crossmodalfunctionalconnectivitysupportsspeechunderstandingincochlearimplantuser",
+   "title": "Cross-modal functional connectivity supports speech understanding in cochlear implant users",
+   "year": 2023,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-10272438-cifnirs",
+   "key": "t:corticalresponsescorrelatewithspeechperformanceinprelinguallydeafcochlearimplant",
+   "title": "Cortical responses correlate with speech performance in pre-lingually deaf cochlear implant children",
+   "year": 2023,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-10863375-fnirsci",
+   "key": "t:motorprocessinginchildrenwithcochlearimplantsasassessedbyfunctionalnearinfrareds",
+   "title": "Motor Processing in Children With Cochlear Implants as Assessed by Functional Near-Infrared Spectroscopy",
+   "year": 2024,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-10950764-speechimgrev",
+   "key": "t:keytechnologyofbraincomputerinteractionbasedonspeechimagery",
+   "title": "Key technology of brain-computer interaction based on speech imagery",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "overing neural mechanisms, experimental paradigms, imagery material selection, signal processing and decoding methods | modalities=scalp_eeg, intracortical_microelectrode, ecog, fnirs | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=survey of speech-imagery",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-11069306-fnirsnatural",
+   "key": "t:mappingbrainfunctioninadultsandyoungchildrenduringnaturalisticviewingwithhighden",
+   "title": "Mapping brain function in adults and young children during naturalistic viewing with high-density diffuse optical tomography",
+   "year": 2024,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-11154148-crossmodalci",
+   "key": "t:crossmodalplasticityinchildrenwithcochlearimplantconvergingevidencefromeegandfun",
+   "title": "Cross-modal plasticity in children with cochlear implant: converging evidence from EEG and functional near-infrared spectroscopy",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ask_family=semantic_or_intent_decoding | extra.Production.scope_note=cross-modal plasticity cochlear implant children | modalities=scalp_eeg, fnirs | SystemConfiguration.system_lifecycle=implemented_evaluated | Dataset.counts_by_unit=n=26 participants | tested_popula",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-11210937-aslfnirs",
+   "key": "t:impactofaslexposureonspokenphonemicdiscriminationinadultciusersafunctionalnearin",
+   "title": "Impact of ASL Exposure on Spoken Phonemic Discrimination in Adult CI Users: A Functional Near-Infrared Spectroscopy Study",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "honeme_or_character_classification | extra.Production.scope_note=ASL exposure spoken phonemic discrimination CI fNIRS | modalities=fnirs, microphone | SystemConfiguration.system_lifecycle=implemented_evaluated | Dataset.counts_by_unit=n=131 participants |",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-11388405-fnirsconsc",
+   "key": "t:functionalnearinfraredspectroscopyanoveltoolfordetectingcons",
+   "title": "Functional near-infrared spectroscopy: A novel tool for detecting cons",
+   "year": 2023,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-11408581-fnirsspeechnoise",
+   "key": "t:neuroplasticityofspeechinnoiseprocessinginolderadultsassessedbyfunctionalnearinf",
+   "title": "Neuroplasticity of Speech-in-Noise Processing in Older Adults Assessed by Functional Near-Infrared Spectroscopy (fNIRS)",
+   "year": 2024,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-11635154-fnirsci",
+   "key": "t:fnirschangesinthemiddletemporalandoccipitalcorticesafteracochlearimplant",
+   "title": "fNIRS Changes in the Middle Temporal and Occipital Cortices After a Cochlear Implant",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-11755382-hddot",
+   "key": "t:multisensorynaturalisticdecodingwithhighdensitydiffuseoptical",
+   "title": "Multisensory naturalistic decoding with high-density diffuse optical",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "sound-category, visual or movie-clip decoding, not language content"
+  },
+  {
+   "pid": "pmc-11762274-uhdot",
+   "key": "t:ultrahighdensityimagingarraysindiffuseopticaltomography",
+   "title": "Ultra high density imaging arrays in diffuse optical tomography",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-11993746-eeg-fnirs-semantic",
+   "key": "t:simultaneouseegandfnirsrecordingsforsemanticdecodingofimaginedanimalsandtools",
+   "title": "Simultaneous EEG and fNIRS recordings for semantic decoding of imagined animals and tools",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e; ethics approved 25 Oct 2018 | intended_use_cases=assistive_text_entry | production_labels=task_evoked_inner_speech | modalities=scalp_eeg, fnirs | Acquisition.sensor_geometry=BioSemi ActiveTwo EEG — 64 electrodes 10–20 + earlobe references, 2048 Hz, with GSR and r",
+   "decision": "exclude",
+   "reason": "dataset without a decoder"
+  },
+  {
+   "pid": "pmc-12000426-avsj-train",
+   "key": "t:effectsofmultisensorysimultaneityjudgmenttrainingonthecomprehensionandcorticalpr",
+   "title": "Effects of multisensory simultaneity judgment training on the comprehension and cortical processing of speech in noise: a randomized controlled trial",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-12110657-fnirs-private",
+   "key": "t:theneuralmechanismsofprivatespeechinsecondlanguagelearnersoralproductionanfnirss",
+   "title": "The Neural Mechanisms of Private Speech in Second Language Learners’ Oral Production: An fNIRS Study",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-12297453-fnirs-ci",
+   "key": "t:anfnirsdatasetformultimodalspeechcomprehensioninnormalhearingindividualsandcochl",
+   "title": "An fNIRS dataset for Multimodal Speech Comprehension in Normal Hearing Individuals and Cochlear Implant Users",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ration, assistive_text_entry | demonstrated_use_cases=assistive_text_entry | production_labels=ordinary_voiced_speech | modalities=fnirs, optical_camera | Acquisition.sensor_geometry=FOIRE-3000 continuous-wave system, 16 sources × 16 detectors at 780/805/8",
+   "decision": "exclude",
+   "reason": "dataset without a decoder"
+  },
+  {
+   "pid": "pmc-12324318-phasor",
+   "key": "t:phasordiagramsclockoscillatoryhemodynamicswitchingbetweenovert",
+   "title": "Phasor diagrams clock oscillatory hemodynamic switching between overt",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-12330856-cikid",
+   "key": "t:imagingthedevelopingbrainwithnearinfraredspectroscopyincochlearimplantedchildren",
+   "title": "Imaging the developing brain with near-infrared spectroscopy in cochlear implanted children",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-12425163-cifnirs",
+   "key": "t:linkingbrainactivationtoclinicaloutcomesanfnirsstudyincochlearimplantusersandnor",
+   "title": "Linking brain activation to clinical outcomes: an fNIRS study in cochlear implant users and normal hearing individuals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed pre/postlingual deafness | intended_use_cases=speech_restoration, other | production_labels=ordinary_voiced_speech | modalities=fnirs, optical_camera | Acquisition.sensor_geometry=Shimadzu fNIRS 16 sources x 16 detectors; 35 channels + 3 short over temp",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-12425163-fnirs-ci",
+   "key": "t:linkingbrainactivationtoclinicaloutcomesanfnirsstudyincochlearimplantusersandnor",
+   "title": "Linking brain activation to clinical outcomes: an fNIRS study in cochlear implant users and normal hearing individuals.",
+   "year": 2026,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "try | production_labels=instructed_imagery, attempted_speech, ordinary_voiced_speech, task_evoked_inner_speech, other | modalities=scalp_eeg, meg, fmri, fnirs, ecog, intracortical_microelectrode | Acquisition.sensor_geometry=Surveyed recording families split by invasiveness: no",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-12521986-fnirsaware",
+   "key": "t:sensitiveandspecificfnirsbasedapproachforawarenessdetection",
+   "title": "Sensitive and specific fNIRS-based approach for awareness detection",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-12526594-tsfnet",
+   "key": "t:tsfnettemporalspatialfusionnetworkforhybridbraincomputerinterface",
+   "title": "TSFNet: Temporal-Spatial Fusion Network for Hybrid Brain-Computer Interface",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ly=intermediate_signal_processing | tested_population=healthy_volunteers | production_labels=task_evoked_inner_speech | modalities=scalp_eeg, fnirs | Acquisition.sensor_geometry=A: 30ch EEG@1000Hz + 36ch fNIRS (14 src/16 det)@12.5Hz; B: 28ch EEG@1000->200Hz + 36ch fN",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-12617279-fnirs-ha-child",
+   "key": "t:howcannearinfraredspectroscopybeinformativeaboutthebrainactivationofchildrenusin",
+   "title": "How can near infrared spectroscopy be informative about the brain activation of children using a hearing implant? Preliminary case-control findings.",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-12730276-nvcomm",
+   "key": "t:nonverbalcommunicationprocessingindeafadultsanactivationlikelihoodestimationmeta",
+   "title": "Nonverbal Communication Processing in Deaf Adults: An Activation Likelihood Estimation Meta-Analysis",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tic_mode=no_vocalization | production_labels=silent_articulation | tested_population=target_users, healthy_volunteers | modalities=fmri, scalp_eeg, meg, fnirs | representation_kind=ALE convergence map of activation foci across included studies | ProcessingStep.architecture=Acti",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-12876175-fnirshear",
+   "key": "t:anarrativereviewoffunctionalnearinfraredspectroscopyfnirsapplicationsinhearinglo",
+   "title": "A narrative review of functional near-infrared spectroscopy (fNIRS) applications in hearing loss, tinnitus and vestibular disorders.",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-12929526-bci-neurorehab",
+   "key": "t:currentstatusandfutureprospectsofbraincomputerinterfacesinthefieldofneurological",
+   "title": "Current status and future prospects of brain-computer interfaces in the field of neurological disease rehabilitation",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-12929534-fnirs",
+   "key": "t:hybrideegfnirsphonemeclassificationbasedonimaginedandperceivedspeech",
+   "title": "Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "27 recruited right-handed (14F/13M); 22 analyzed after exclusions | production_labels=task_evoked_inner_speech, other | modalities=scalp_eeg, fnirs | Acquisition.sensor_geometry=45 EEG electrodes (10-5) + 18 long/8 short fNIRS channels (30mm) | Acquisition.signal_qua",
+   "decision": "include",
+   "reason": "prior; version of doi-10.3389-fnrgo.2026.1696865",
+   "first_public": "2026-02",
+   "design": "classification",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "pmc-12929534-hybrideegfnirs",
+   "key": "t:hybrideegfnirsphonemeclassificationbasedonimaginedandperceivedspeech",
+   "title": "Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "toration | demonstrated_use_cases=assistive_text_entry | production_labels=instructed_imagery, ordinary_voiced_speech | modalities=scalp_eeg, fnirs | intrusiveness=skin_contact | Acquisition.sensor_geometry=EEG cap + fNIRS optodes with short-distance channels for art",
+   "decision": "include",
+   "reason": "prior; version of doi-10.3389-fnrgo.2026.1696865",
+   "first_public": "2026-02",
+   "design": "classification",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "pmc-13191437-somato",
+   "key": "t:towardsanunderstandingofsomatosensoryperturbationoncovertspeechproductionafuncti",
+   "title": "Towards an understanding of somatosensory perturbation on covert speech production: a functional near infrared spectroscopy study",
+   "year": 2026,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-13191437-somatpert",
+   "key": "t:towardsanunderstandingofsomatosensoryperturbationoncovertspeechproduction",
+   "title": "Towards an understanding of somatosensory perturbation on covert speech production",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-13204091-fnirshl",
+   "key": "t:functionalnearinfraredspectroscopyinhearinglossasystematicreviewofcorticalrespon",
+   "title": "Functional Near-Infrared Spectroscopy in Hearing Loss: A Systematic Review of Cortical Responses in Distinct Clinical Populations.",
+   "year": 2026,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-13211074-isbcirev",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain-Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "que -> 296 screened) | extra.Production.scope_note=imagined/covert/inner/silent speech only — overt excluded by scope | modalities=scalp_eeg, ecog, intracortical_microelectrode, meg, fmri, fnirs | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=PRISMA 2020 selection log",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-13254259-fm-is-review",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfromnoninvasivebrainsigna",
+   "title": "The current status of foundation models in decoding inner speech from non-invasive brain signals: a mini review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "assistive_text_entry, research_of_inner_speech | production_labels=spontaneous_inner_speech, task_evoked_inner_speech | modalities=fmri, scalp_eeg, meg, fnirs | intrusiveness=external_noncontact | Acquisition.sensor_geometry=non-invasive neuroimaging across modalities; IS datas",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-13283033-fnirscovert",
+   "key": "t:earlydetectionofcovertconsciousnesswithfunctionalnearinfraredspectroscopy",
+   "title": "Early Detection of Covert Consciousness With Functional Near-Infrared Spectroscopy",
+   "year": 2025,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-13383455-b2s",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tive_text_entry | production_labels=attempted_speech, instructed_imagery, ordinary_voiced_speech, silent_articulation | modalities=ecog, intracortical_microelectrode, scalp_eeg, meg, fmri, fnirs, other | Acquisition.sensor_geometry=review spans implanted (sEEG/ECoG/microelectrode arrays — strong SNR, HGA for real",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-13406005-neurosteer",
+   "key": "t:closingthelooponthecocktailpartyeffectfromattentiondecodingtoneurosteeredselecti",
+   "title": "Closing the Loop on the Cocktail Party Effect: From Attention Decoding to Neuro-Steered Selective Hearing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "vironment, assistive_text_entry | demonstrated_use_cases=noisy_environment | production_labels=ordinary_voiced_speech | modalities=scalp_eeg, meg, fnirs, fmri, ecog | Acquisition.sensor_geometry=Roadmap spans intracranial recordings (proof of principle) through scalp EEG",
+   "decision": "exclude",
+   "reason": "attention or speaker-selection study"
+  },
+  {
+   "pid": "pmc-2944670-bciat",
+   "key": "t:combiningbraincomputerinterfacesandassistivetechnologiesstateoftheartandchalleng",
+   "title": "Combining brain–computer interfaces and assistive technologies: state-of-the-art and challenges",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "se_cases=assistive_text_entry, device_control, other | production_labels=instructed_imagery, task_evoked_inner_speech | modalities=scalp_eeg, meg, fmri, fnirs, other | Acquisition.sensor_geometry=Predominantly non-invasive scalp EEG; implantable alternatives and MEG/fMRI/NIRS a",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-5026156-fnirsspeech",
+   "key": "t:speechevokedactivationinadulttemporalcortexmeasuredusingfunctionalnearinfraredsp",
+   "title": "Speech-evoked activation in adult temporal cortex measured using functional near-infrared spectroscopy (fNIRS): Are the measurements reliable?",
+   "year": 2016,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-5283652-clisfnirs",
+   "key": "t:braincomputerinterfacebasedcommunicationinthecompletelylockedinstate",
+   "title": "Brain-Computer Interface-Based Communication in the Completely Locked-In State",
+   "year": 2017,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "include",
+   "reason": "prior; covert yes/no answers in the completely locked-in state, SVM",
+   "first_public": "2017-01",
+   "design": "classification",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "pmc-5422466-fnirs-coop",
+   "key": "t:whencooperationwasefficientorinefficientfunctionalnearinfraredspectroscopyeviden",
+   "title": "When Cooperation Was Efficient or Inefficient. Functional Near-Infrared Spectroscopy Evidence.",
+   "year": 2017,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-5435907-mi-fmirs",
+   "key": "t:comparisonofbrainactivationduringmotorimageryandmotormovementusingfnirs",
+   "title": "Comparison of Brain Activation during Motor Imagery and Motor Movement Using fNIRS.",
+   "year": 2017,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-5505730-langconn",
+   "key": "t:connectivityinlanguageareasofthebrainincochlearimplantusersasrevealedbyfnirs",
+   "title": "Connectivity in language areas of the brain in cochlear implant users as revealed by fNIRS",
+   "year": 2016,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-5522881-hybrid-bci",
+   "key": "t:hybridbraincomputerinterfacetechniquesforimprovedclassificationaccuracyandincrea",
+   "title": "Hybrid Brain-Computer Interface Techniques for Improved Classification Accuracy and Increased Number of Commands: A Review.",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e_note=Hybrid Brain-Computer Interface Techniques for Improved Classification Accuracy and Increased Number of Comman | modalities=scalp_eeg, fnirs | SystemConfiguration.system_lifecycle=implemented_evaluated | Dataset.counts_by_unit=not reported | metric",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-5522881-hybridbci",
+   "key": "t:hybridbraincomputerinterfacetechniquesforimprovedclassificationaccuracyandincrea",
+   "title": "Hybrid brain–computer interface techniques for improved classification accuracy and increased number of commands: a review",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ended_use_cases=device_control, assistive_text_entry | production_labels=instructed_imagery, task_evoked_inner_speech | modalities=scalp_eeg, fnirs, other | Acquisition.sensor_geometry=EEG plus fNIRS (cortical hemodynamics), EOG (eye movement artifact/signal), EMG (m",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-5599227-fnirscnn",
+   "key": "t:convolutionalneuralnetworkforhighaccuracyfunctionalnearinfraredspectroscopyinabr",
+   "title": "Convolutional neural network for high-accuracy functional near-infrared spectroscopy in a brain-computer interface: three-class classification of rest, right-, and left-hand motor execution.",
+   "year": 2018,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-5605645-eegfnirs-hyb",
+   "key": "t:enhancingperformanceofahybrideegfnirssystemusingchannelselectionandearlytemporal",
+   "title": "Enhancing Performance of a Hybrid EEG-fNIRS System Using Channel Selection and Early Temporal Features.",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "olled_experiment | task_family=command_selection | extra.Production.scope_note=hybrid EEG-fNIRS BCI channel selection | modalities=scalp_eeg, fnirs | SystemConfiguration.system_lifecycle=implemented_evaluated | Dataset.counts_by_unit=not reported | metric",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-5763342-perceptualnarrow",
+   "key": "t:perceptualnarrowingtowardsadultfacesisacrossculturalphenomenonininfancyabehavior",
+   "title": "Perceptual narrowing towards adult faces is a cross‐cultural phenomenon in infancy: a behavioral and near‐infrared spectroscopy study with Japanese infants",
+   "year": 2018,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-5810421-eegnirsds",
+   "key": "t:simultaneousacquisitionofeegandnirsduringcognitivetasksforanopenaccessdataset",
+   "title": "Simultaneous acquisition of EEG and NIRS during cognitive tasks for an open access dataset.",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "fic data | Study.study_design=dataset_resource | extra.Production.scope_note=brain-to-text and neural speech decoding | modalities=scalp_eeg, fnirs | SystemConfiguration.system_lifecycle=implemented_evaluated | Dataset.counts_by_unit=not reported | metric",
+   "decision": "exclude",
+   "reason": "dataset without a decoder"
+  },
+  {
+   "pid": "pmc-5829061-eegfnirs",
+   "key": "t:aternaryhybrideegnirsbraincomputerinterfacefortheclassificationofbrainactivation",
+   "title": "A Ternary Hybrid EEG-NIRS Brain-Computer Interface for the Classification of Brain Activation Patterns during Mental Arithmetic, Motor Imagery, and Idle State.",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ics | Study.study_design=controlled_experiment | extra.Production.scope_note=brain-to-text and neural speech decoding | modalities=scalp_eeg, fnirs | SystemConfiguration.system_lifecycle=implemented_evaluated | Dataset.counts_by_unit=not reported | metric",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-5864853-narrativenirs",
+   "key": "t:narrativediscourseinyoungandolderadultsbehavioralandnirsanalyses",
+   "title": "Narrative Discourse in Young and Older Adults: Behavioral and NIRS Analyses",
+   "year": 2018,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-6174918-dsbci-review",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ical microelectrode participants | intended_use_cases=speech_restoration | production_labels=task_evoked_inner_speech | modalities=scalp_eeg, ecog, intracortical_microelectrode, fmri, fnirs, meg | Acquisition.sensor_geometry=Signal modalities catalogued: noninvasive EEG, fMRI, fNIRS, MEG vs invasive ECoG/ste",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-6189799-fnirs-speech",
+   "key": "t:speechrecognitionviafnirsbasedbrainsignals",
+   "title": "Speech Recognition via fNIRS Based Brain Signals",
+   "year": 2018,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "include",
+   "reason": "prior; version of doi-10.3389-fnins.2018.00695",
+   "first_public": "2018-10",
+   "design": "classification",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "pmc-6189799-fnirsspeech",
+   "key": "t:speechrecognitionviafnirsbasedbrainsignals",
+   "title": "Speech Recognition via fNIRS Based Brain Signals.",
+   "year": 2018,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "include",
+   "reason": "prior; version of doi-10.3389-fnins.2018.00695",
+   "first_public": "2018-10",
+   "design": "classification",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "pmc-6212489-initialdip",
+   "key": "t:existenceofinitialdipforbcianillusionorreality",
+   "title": "Existence of Initial Dip for BCI: An Illusion or Reality.",
+   "year": 2018,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-6533110-hddot",
+   "key": "t:highdensitydiffuseopticaltomographyforimaginghumanbrainfunction",
+   "title": "High-density diffuse optical tomography for imaging human brain function.",
+   "year": 2019,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-6668456-hddot",
+   "key": "t:mappingbrainfunctionduringnaturalisticviewingusinghighdensitydiffuseopticaltomog",
+   "title": "Mapping brain function during naturalistic viewing using high-density diffuse optical tomography.",
+   "year": 2019,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "sound-category, visual or movie-clip decoding, not language content"
+  },
+  {
+   "pid": "pmc-6786756-frontsilent",
+   "key": "t:visualinputsdecreasebrainactivityinfrontalareasduringsilentlipreading",
+   "title": "Visual inputs decrease brain activity in frontal areas during silent lipreading",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tation=instructed_content | extra.Production.scope_note=silent lipreading vs visual input: frontal fNIRS deactivation | modalities=fnirs, optical_camera | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=fNIRS fro",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-7139369-innerprep",
+   "key": "t:thebraindifferentiallypreparesinnerandovertspeechproduction",
+   "title": "The Brain Differentially Prepares Inner and Overt Speech Production",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ation=instructed_content | extra.Production.scope_note=inner vs overt speech preparation compared within participants | modalities=scalp_eeg, fnirs | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=ERP + hemodynamic markers",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-7290129-emotionvoice",
+   "key": "t:humandiscriminationandcategorizationofemotionsinvoices",
+   "title": "Human Discrimination and Categorization of Emotions in Voices",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-7364176-fnirsrev",
+   "key": "t:functionalnearinfraredspectroscopyanditsclinicalapplicationinthefieldofneuroscie",
+   "title": "Functional Near-Infrared Spectroscopy and Its Clinical Application in the Field of Neuroscience: Advances and Future Directions",
+   "year": 2020,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-7511756-dldhemo",
+   "key": "t:trackingchangesinfrontallobehemodynamicresponseinindividualadultswithdevelopment",
+   "title": "Tracking Changes in Frontal Lobe Hemodynamic Response in Individual Adults With Developmental Language Disorder Following HD tDCS Enhanced Phonological Working Memory Training: An fNIRS Feasibility Study",
+   "year": 2020,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-7762104-childinnerspeech",
+   "key": "t:innerversusovertspeechproductiondoesthismakeadifferenceinthedevelopingbrain",
+   "title": "Inner versus Overt Speech Production: Does This Make a Difference in the Developing Brain?",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rs | intended_use_cases=research_of_inner_speech | production_labels=task_evoked_inner_speech, ordinary_voiced_speech | modalities=scalp_eeg, fnirs | intrusiveness=external_noncontact | Acquisition.sensor_geometry=simultaneous scalp EEG (12 left-hemisphere ROIs) + bi",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-7811232-walkingstroke",
+   "key": "t:brainactivityduringrealtimewalkingandwithwalkinginterventionsafterstrokeasystema",
+   "title": "Brain activity during real-time walking and with walking interventions after stroke: a systematic review",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y during real-time walking and with walking int | extra.Production.scope_note=brain activity real-time walking stroke | modalities=fnirs, scalp_eeg | SystemConfiguration.system_lifecycle=implemented_evaluated | Dataset.counts_by_unit=n=10 participants | te",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-7815930-consumerpref",
+   "key": "t:decodingthreedifferentpreferencelevelsofconsumersusingconvolutionalneuralnetwork",
+   "title": "Decoding Three Different Preference Levels of Consumers Using Convolutional Neural Network: A Functional Near-Infrared Spectroscopy Study",
+   "year": 2020,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-7868728-opticalnf",
+   "key": "t:opticalbrainimaginganditsapplicationtoneurofeedback",
+   "title": "Optical brain imaging and its application to neurofeedback",
+   "year": 2021,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-8006181-dotvisualdecode",
+   "key": "t:decodingvisualinformationfromhighdensitydiffuseopticaltomographyneuroimagingdata",
+   "title": "Decoding visual information from high-density diffuse optical tomography neuroimaging data",
+   "year": 2021,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "sound-category, visual or movie-clip decoding, not language content"
+  },
+  {
+   "pid": "pmc-8113416-fnirssoundcat",
+   "key": "t:decodingmultiplesoundcategoriesintheauditorycortexbyneuralnetworksanfnirsstudy",
+   "title": "Decoding Multiple Sound-Categories in the Auditory Cortex by Neural Networks: An fNIRS Study",
+   "year": 2021,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "sound-category, visual or movie-clip decoding, not language content"
+  },
+  {
+   "pid": "pmc-8121150-fnirssleep",
+   "key": "t:vectorphaseanalysisapproachforsleepstageclassificationafunctionalnearinfraredspe",
+   "title": "Vector Phase Analysis Approach for Sleep Stage Classification: A Functional Near-Infrared Spectroscopy-Based Passive Brain-Computer Interface",
+   "year": 2021,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-8200331-fnrsgroup",
+   "key": "t:grouplevelcorticalfunctionalconnectivitypatternsusingfnirs",
+   "title": "Group-level cortical functional connectivity patterns using fNIRS",
+   "year": 2021,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-8336758-nirbmi",
+   "key": "t:bridgingthelastmillimetergapofbrainmachineinterfacesvianearinfraredwirelesspower",
+   "title": "Bridging the\"Last Millimeter\" Gap of Brain-Machine Interfaces via Near-Infrared Wireless Power Transfer and Data Communications",
+   "year": 2021,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-8534036-fnirsbci",
+   "key": "t:braincomputerinterfacingusingfunctionalnearinfraredspectroscopyfnirs",
+   "title": "Brain-Computer Interfacing Using Functional Near-Infrared Spectroscopy (fNIRS)",
+   "year": 2021,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-8659988-fnirsfinger",
+   "key": "t:classificationofindividualfingermovementsfromrighthandusingfnirssignals",
+   "title": "Classification of Individual Finger Movements from Right Hand Using fNIRS Signals",
+   "year": 2021,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc-9086783-eegimgspeech",
+   "key": "t:astateoftheartreviewofeegbasedimaginedspeechdecoding",
+   "title": "A state-of-the-art review of EEG-based imagined speech decoding",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "her | demonstrated_use_cases=assistive_text_entry, device_control, other | production_labels=task_evoked_inner_speech | modalities=scalp_eeg, ecog, fnirs, fmri, meg | Acquisition.sensor_geometry=Scalp EEG dominates for safety/temporal resolution (Broca/Wernicke+sensorimoto",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-9334437-fnirsav",
+   "key": "t:functionallocalizationofaudiovisualspeechusingnearinfraredspectroscopy",
+   "title": "Functional localization of audiovisual speech using near infrared spectroscopy",
+   "year": 2022,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-9371171-fnirseeg",
+   "key": "t:concurrentfnirsandeegforbrainfunctioninvestigationasystematicmethodologyfocusedr",
+   "title": "Concurrent fNIRS and EEG for Brain Function Investigation: A Systematic, Methodology-Focused Review",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "amily=intermediate_signal_processing | extra.Production.scope_note=primary N-review: concurrent fNIRS-EEG methodology | modalities=fnirs, scalp_eeg | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=systematic rev",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-9496692-fnirsreorg",
+   "key": "t:theeffectsofcorticalreorganizationandapplicationsoffunctional",
+   "title": "The Effects of Cortical Reorganization and Applications of Functional",
+   "year": 2022,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "pmc-9505443-swalloweco",
+   "key": "t:canswallowingcerebralneurophysiologybeevaluatedduringecologicalfoodintakeconditi",
+   "title": "Can Swallowing Cerebral Neurophysiology Be Evaluated during Ecological Food Intake Conditions? A Systematic Literature Review",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=intermediate_signal_processing | extra.Production.scope_note=primary N-review: ecological swallowing neurophysiology | modalities=scalp_eeg, fnirs, meg | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=systematic review |",
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-pmc10620514",
+   "key": "t:twosecondsdecreasingencodingtimefortwochoicefunctionalnearinfraredspectroscopybr",
+   "title": "Two (seconds): decreasing encoding time for two-choice functional near-infrared spectroscopy brain-computer interface communication",
+   "year": 2023,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "non-language BCI or recording study"
+  },
+  {
+   "pid": "pmc13592032-fsnirs",
+   "key": "t:neuraltrackingofsurprisalinspanishenglishbilingualchildrenduringnaturalisticheri",
+   "title": "Neural tracking of surprisal in Spanish-English bilingual children during naturalistic heritage language listening",
+   "year": 2026,
+   "via": [
+    "sensor field"
+   ],
+   "snippet": "modalities=fnirs",
+   "decision": "exclude",
+   "reason": "group-level activation, connectivity or clinical study without a language decoder"
+  },
+  {
+   "pid": "ext-zinszer2017-neurophotonics",
+   "key": "t:decodingsemanticrepresentationsfromfunctionalnearinfraredspectroscopysignals",
+   "title": "Decoding semantic representations from functional near-infrared spectroscopy signals",
+   "year": 2018,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; cited by the target as [7]; representational similarity analysis of 8 perceived words; DOI 10.1117/1.NPh.5.1.011003",
+   "first_public": "2017-08",
+   "design": "similarity-based matching",
+   "test_items": "closed set (held-out participants)"
+  },
+  {
+   "pid": "ext-cao2021-aaai",
+   "key": "t:braindecodingusingfnirs",
+   "title": "Brain decoding using fNIRS",
+   "year": 2021,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; cited by the target as [11]; ridge regression to GloVe, leave-two-words-out matching; DOI 10.1609/aaai.v35i14.17493",
+   "first_public": "2021-05",
+   "design": "regression onto embedding",
+   "test_items": "held out (leave-two-out and leave-one-category)"
+  },
+  {
+   "pid": "ext-cooney2021-tbme",
+   "key": "t:abimodaldeeplearningarchitectureforeegfnirsdecodingofovertandimaginedspeech",
+   "title": "A bimodal deep learning architecture for EEG-fNIRS decoding of overt and imagined speech",
+   "year": 2021,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; cited by the target as [9]; EEG-fNIRS word classification",
+   "first_public": "2021-12",
+   "design": "classification",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "ext-rybar2021-jne",
+   "key": "t:decodingofsemanticcategoriesofimaginedconceptsofanimalsandtoolsinfnirs",
+   "title": "Decoding of semantic categories of imagined concepts of animals and tools in fNIRS",
+   "year": 2021,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; cited by the target as [10]; two-category classification",
+   "first_public": "2021",
+   "design": "classification",
+   "test_items": "closed set"
+  },
+  {
+   "pid": "ext-possomurillo2025-isbi",
+   "key": "t:semanticreconstructionfromfnirsusingrecurrentneuralnetworks",
+   "title": "Semantic reconstruction from fNIRS using recurrent neural networks",
+   "year": 2025,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; same group; cited by the target as [13]; recurrent networks regressing onto GloVe under squared error, leave-two-out matching; DOI 10.1109/ISBI60581.2025.10981123",
+   "first_public": "2025-04",
+   "design": "regression onto embedding",
+   "test_items": "held out"
+  }
+ ],
+ "usual_approach": {
+  "design": "classification into fixed classes",
+  "n": 7,
+  "n_confirmed": 7,
+  "tier": "confirmed",
+  "tier_detail": "screened study by study: 12 prior studies (7 in the collection, 5 outside it from the target reference list)",
+  "population_unique": 12,
+  "pids": [
+   "arxiv-1809.00395",
+   "doi-10.3389-fnins.2018.00695",
+   "doi-10.3390-s18092989",
+   "pmc-5283652-clisfnirs",
+   "doi-10.3389-fnrgo.2026.1696865"
+  ],
+  "note": "Classification 7 of 12; regression onto a pretrained embedding 4 (Cao 2021, Posso-Murillo 2025, MindGPT, MindSpeech); similarity matching 1 (Zinszer); contrastive alignment 0."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2408.05361",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "The predicted embeddings from ridge regression is then fed into a logistic regression classifier to output the predicted identity of the sentence."
+  },
+  {
+   "pid": "arxiv-2408.05362",
+   "role": "prior",
+   "loc": "Sec. 2.5.3",
+   "quote": "The pretraining loss computes the mean squared error (MSE) loss between the brain encoding model's predicted embeddings and the mean value of the ground truth continuation text embeddings."
+  },
+  {
+   "pid": "pmc-12658044-worddec",
+   "role": "prior",
+   "loc": "Methods, Objective",
+   "quote": "Following, we rely on contrastive learning to map the brain responses to the word embedding space."
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "loc": "Fig. 2 legend",
+   "quote": "Replacing the regression loss with a CLIP loss [80] improves reconstruction in the same subject, still using the mel-spectrogram as the speech representation."
+  },
+  {
+   "pid": "arxiv-2610-07120-fnirsclip",
+   "role": "sota",
+   "loc": "Table 1; Sec. 3.3",
+   "quote": "Bi-LSTM (CLIP) with GloVe-50 is the strongest decoder on two of the datasets."
+  },
+  {
+   "pid": "ext-cao2021-aaai",
+   "role": "prior",
+   "loc": "Table 5; Table 10",
+   "quote": "Table 5: Matching score of cross-category decoding."
+  },
+  {
+   "pid": "ext-zinszer2017-neurophotonics",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "Between-subjects decoding is performed with a leave-one-subject-out cross-validation procedure"
+  },
+  {
+   "pid": "ext-possomurillo2025-isbi",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "ERNN achieved an 80% matching score for subject 2"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": [],
+  "note": "found after adding every collection entry recorded with an fNIRS sensor"
+ },
+ "screen_towards-semantic-reconstruction-of-individual-words-from-fnirs-using-clip-loss": {
+  "window": "prior = first public before 2026-04; [concurrent] 2026-04 to 2027-04 (target first public 2026-10, arXiv v1); [later] after 2027-04",
+  "population_rule": "one population for both topics (see inclusion_rule)",
+  "candidates_decided": 128,
+  "included_prior_unique": 12,
+  "versions_merged": {
+   "arxiv-1809.00395": [
+    "oa-W3088488915"
+   ],
+   "doi-10.3389-fnins.2018.00695": [
+    "pmc-6189799-fnirs-speech",
+    "pmc-6189799-fnirsspeech"
+   ],
+   "doi-10.3389-fnrgo.2026.1696865": [
+    "pmc-12929534-fnirs",
+    "pmc-12929534-hybrideegfnirs"
+   ]
+  },
+  "labels": [
+   {
+    "study": "Sereshkeh et al. 2019 (online 2018, with thesis report)",
+    "objective": "classification",
+    "test": "closed set"
+   },
+   {
+    "study": "Liu and Ayaz 2018",
+    "objective": "classification",
+    "test": "closed set"
+   },
+   {
+    "study": "overt and covert word fNIRS BCI 2018",
+    "objective": "classification",
+    "test": "closed set"
+   },
+   {
+    "study": "Chaudhary et al. 2017, locked-in yes/no",
+    "objective": "classification",
+    "test": "closed set"
+   },
+   {
+    "study": "Cooney et al. 2021",
+    "objective": "classification",
+    "test": "closed set"
+   },
+   {
+    "study": "Rybar et al. 2021",
+    "objective": "classification",
+    "test": "closed set"
+   },
+   {
+    "study": "Hons et al. 2026",
+    "objective": "classification",
+    "test": "closed set"
+   },
+   {
+    "study": "MindGPT 2024",
+    "objective": "ridge regression onto sentence embeddings, then classification",
+    "test": "closed set"
+   },
+   {
+    "study": "MindSpeech 2024",
+    "objective": "MSE regression onto language-model embeddings, then prompt tuning",
+    "test": "held-out trials, text generation"
+   },
+   {
+    "study": "Cao et al. 2021",
+    "objective": "ridge regression onto GloVe",
+    "test": "leave-two-words-out and leave-one-category"
+   },
+   {
+    "study": "Posso-Murillo et al. 2025",
+    "objective": "recurrent network, squared error onto GloVe",
+    "test": "leave-two-words-out"
+   },
+   {
+    "study": "Zinszer et al. 2017",
+    "objective": "representational similarity matching",
+    "test": "closed set, held-out participants"
+   }
+  ]
+ },
+ "prior_time_tally_towards-semantic-reconstruction-of-individual-words-from-fnirs-using-clip-loss": {
+  "window": "prior = first public before 2026-04; [concurrent] 2026-04 to 2027-04 (target first public 2026-10, arXiv v1); [later] after 2027-04",
+  "population_prior_unique": 12,
+  "design_counts": [
+   {
+    "design": "classification into fixed classes",
+    "n": 7,
+    "of": 12
+   },
+   {
+    "design": "regression onto a pretrained embedding (ridge or MSE)",
+    "n": 4,
+    "of": 12
+   },
+   {
+    "design": "representational similarity matching",
+    "n": 1,
+    "of": 12
+   },
+   {
+    "design": "contrastive alignment to embeddings",
+    "n": 0,
+    "of": 12
+   }
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2610-07120-fnirsclip",
+  "year": 2026,
+  "timing": "target",
+  "metric": "single-trial top-5 word retrieval over the 50-word Cao fNIRS vocabulary, 7 subjects, chance 0.10, test words seen in training; no earlier or later study reports this protocol",
+  "value": 0.15,
+  "unit": "top-5 accuracy"
+ },
+ "deciding_priors_note_towards-semantic-reconstruction-of-individual-words-from-fnirs-using-clip-loss": "Whole-collection keyword scan for fNIRS or diffuse optical signals within 250 characters of contrastive, CLIP, InfoNCE, word embedding or GloVe (main text): 3 folders, the target, one review and one emotion-voice study; none trains a contrastive fNIRS decoder. Deciding priors read: MindGPT (ridge), MindSpeech (MSE); cross-signal contrastive word and speech decoders: d Ascoli et al. (EEG/MEG words), Defossez et al. (MEG/EEG speech). Cao et al. 2021 read at the methods and Tables 5 and 10; Posso-Murillo et al. 2025 at the abstract.",
+ "recall_sample_read_towards-semantic-reconstruction-of-individual-words-from-fnirs-using-clip-loss": "All 3 keyword-scan folders read at the matching passage: none is an fNIRS decoder trained with a contrastive objective.",
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 45,
+  "fulltext_only_folders": 3,
+  "usual_approach": {
+   "design": "classification into fixed classes",
+   "n": 7,
+   "tier": "confirmed",
+   "population_unique": 12
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2610-07120-fnirsclip",
+   "year": 2026,
+   "timing": "target",
+   "metric": "single-trial top-5 word retrieval over the 50-word Cao fNIRS vocabulary, 7 subjects, chance 0.10, test words seen in training; no earlier or later study reports this protocol",
+   "value": 0.15,
+   "unit": "top-5 accuracy"
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-2208.12266-natmi",
+   "arxiv-2408.05361",
+   "arxiv-2408.05362",
+   "pmc-12658044-worddec"
+  ],
+  "unread": 1,
+  "confirmed_unique": 13,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "towards-semantic-reconstruction-of-individual-words-from-fnirs-using-clip-loss"
+ ]
+}

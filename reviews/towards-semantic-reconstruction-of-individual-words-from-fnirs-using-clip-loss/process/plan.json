@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-2610-07120-fnirsclip",
+ "first_public": "2026-10",
+ "window": "prior before 2026-04; concurrent 2026-04 to 2027-04; later after 2027-04",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "perceived word, image with spoken name, as in Cao et al. 2021 and Zinszer et al. 2018",
+  "M02": "pretrained GloVe-50 or context-free T5 word embeddings as regression or contrastive targets (Cao et al. 2021; d'Ascoli et al.)",
+  "M03": "per-subject training; validation top-k selects the configuration",
+  "M04": "word perception, offline",
+  "M05": "public fNIRS datasets (22, 44 and 24+18 channels); HbO only, 1 s window 6.5-7.5 s after onset",
+  "M07": "none at use time; task vocabulary supplied",
+  "M08": "continuous embedding ranked against the task vocabulary",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "presented word and its pretrained embedding",
+  "M13": "offline; healthy participants; 5-20 per dataset"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "fnirs-language-decoder-training-objective",
+   "inclusion_rule": "Decoders of language content (words, sentences, speech segments, phonemes, or semantic categories of words) from fNIRS or diffuse optical signals, alone or combined with EEG, under any task (perceived, imagined, covert or overt), including decoders the target cites that are outside the collection; first public before 2026-04 for the prior population; versions and further reports (thesis, journal) of one study merged. Excluded: reviews, datasets without a decoder, group-level activation or connectivity studies, attention decoding, environmental-sound or movie-clip identification, motor or mental-arithmetic BCIs, and binary communication via non-language mental tasks. Design compared: the decoder's training objective, either classification into fixed classes, regression onto a pretrained embedding (ridge or MSE), similarity-based matching without a trained regressor, or contrastive alignment to embeddings.",
+   "pattern": "modalities=[^|]*\\bfnirs\\b",
+   "design_field": "technical_essence|architecture",
+   "metric": "matching score / top-k retrieval"
+  },
+  {
+   "slot": "M12",
+   "topic": "fnirs-language-decoder-test-vocabulary",
+   "inclusion_rule": "Same population and window as the M06 topic. Design compared: whether the reported test items were seen in training (closed class set, or retrieval over training words) or held out (leave-two-words-out, held-out categories or unseen sentences).",
+   "pattern": "same as M06",
+   "design_field": "split",
+   "metric": "matching score / top-k retrieval"
+  }
+ ]
+}

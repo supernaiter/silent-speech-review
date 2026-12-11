@@ -2840,6 +2840,33 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding concept representations in aphasia after stroke | 2025 |  |
 | Simultaneously uncovering the patterns of brain regions involved in different story reading subprocesses | 2014 |  |
 
+## fnirs-language-decoder-training-objective
+
+- Table: [`fnirs-language-decoder-training-objective.csv`](fnirs-language-decoder-training-objective.csv) (7345 slot-filled, 45 pattern match, usual design in 7, 5 read in full)
+- Inclusion rule: Decoders of language content (words, sentences, speech segments, phonemes, or semantic categories of words) from fNIRS or diffuse optical signals, alone or combined with EEG, under any task (perceived, imagined, covert or overt), including decoders the target cites that are outside the collection; first public before 2026-04 for the prior population; versions and further reports (thesis, journal) of one study merged. Excluded: reviews, datasets without a decoder, group-level activation or connectivity studies, attention decoding, environmental-sound or movie-clip identification, motor or mental-arithmetic BCIs, and binary communication via non-language mental tasks. Design compared: the decoder's training objective, either classification into fixed classes, regression onto a pretrained embedding (ridge or MSE), similarity-based matching without a trained regressor, or contrastive alignment to embeddings.
+- Used in: [Towards semantic reconstruction of individual words from fNIRS using CLIP loss](../../reviews/towards-semantic-reconstruction-of-individual-words-from-fnirs-using-clip-loss/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Online classification of imagined speech using functional near-infrared spectroscopy signals |  |  |
+| MindGPT: Advancing Human-AI Interaction with Non-Invasive fNIRS-Based Imagined Speech Decoding |  |  |
+| MindSpeech: Continuous Imagined Speech Decoding using High-Density fNIRS and Prompt Tuning for Advanced Human-AI Interaction |  |  |
+| Towards Semantic Reconstruction of Individual Words from fNIRS Using CLIP Loss | 2026 |  |
+| Speech Recognition via fNIRS Based Brain Signals | 2018 |  |
+| Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech | 2026 |  |
+| Classification of Overt and Covert Speech for Near-Infrared Spectroscopy-Based Brain Computer Interface | 2018 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech | 2026 |  |
+| Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech | 2026 |  |
+| Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
+| Speech Recognition via fNIRS Based Brain Signals | 2018 |  |
+| Speech Recognition via fNIRS Based Brain Signals. | 2018 |  |
+| Decoding semantic representations from functional near-infrared spectroscopy signals | 2018 |  |
+| Brain decoding using fNIRS | 2021 |  |
+| A bimodal deep learning architecture for EEG-fNIRS decoding of overt and imagined speech | 2021 |  |
+| Decoding of semantic categories of imagined concepts of animals and tools in fNIRS | 2021 |  |
+| Semantic reconstruction from fNIRS using recurrent neural networks | 2025 |  |
+
 ## generative-text-decoder-vsr
 
 - Table: [`generative-text-decoder-vsr.csv`](generative-text-decoder-vsr.csv) (7345 slot-filled, 740 pattern match, usual design in 131, 2 read in full)
