@@ -1,0 +1,77 @@
+{
+ "slug": "silent-speech-recognition-using-visual-cascading-fusion-of-tongue-lip-movements-based-on-pre-trained",
+ "target": "doi-10.1186-s13636-025-00403-8",
+ "slots": {
+  "M01": {
+   "class": "incidental",
+   "note": "articulation mode of training data not stated"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "transcript labels; AV-HuBERT-style cluster targets"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "ultrasound-tongue-self-supervised-pretraining",
+     "inclusion_rule": "Self-supervised pre-training on unlabelled ultrasound tongue images (with or without lips) before supervised fine-tuning for a speech or articulation task; synchronisation as end task, paired lip-to-tongue prediction, augmentation-only masking and natural-image encoders excluded; versions once.",
+     "pattern": "(?s)^(?=.*(ultrasound|\\bUTI\\b))(?=.*(self-supervis|masked|mask(ed)? model|contrastive|HuBERT|pretext))",
+     "design_field": "include decisions per study",
+     "metric": "gain from pre-training (none reported)"
+    }
+   ]
+  },
+  "M04": {
+   "class": "incidental",
+   "note": "silent or audible test articulation not stated"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "TaL and SSR7000 ultrasound plus lip video; own Mandarin corpus"
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "tongue-lip-image-fusion-for-recognition",
+     "inclusion_rule": "Text recognition from ultrasound tongue images together with lip video, silent or audible, with a recognition score; classify how the two streams are combined. Ultrasound-only or lips-only recognizers, synthesis without its own recognition score, enhancement, synchronisation, tracking, phonetics and reviews excluded; versions once.",
+     "pattern": "(?s)^(?=.*(ultrasound|\\bUTI\\b))(?=.*\\blip)",
+     "design_field": "fusion label per study from method sections",
+     "metric": "WER on TaL1 speaker-dependent"
+    }
+   ]
+  },
+  "M07": {
+   "class": "incidental",
+   "note": "4-gram LM text not stated"
+  },
+  "M08": {
+   "class": "inherited"
+  },
+  "M09": {
+   "class": "inherited"
+  },
+  "M10": {
+   "class": "inherited"
+  },
+  "M11": {
+   "class": "inherited"
+  },
+  "M12": {
+   "class": "incidental",
+   "note": "comparisons across protocols; swapped baseline values; named conclusion undone: improvement on all modalities"
+  },
+  "M13": {
+   "class": "inherited"
+  }
+ },
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "speaker-dependent sentence recognition from ultrasound tongue images plus lip video on TaL1 (one speaker), WER",
+  "paper": "23.34% WER, mean of five cross-validation folds, fold SD 10.13, 4-gram LM",
+  "prior_best": "25.09% WER, leave-one-session-out over days 2-6, errors pooled, in-domain bigram LM, read audible speech [@ribeiro2021tal]",
+  "today": null,
+  "basis": "The 1.75-point gap lies inside the standard error of the five-fold mean (about 4.5 points) and crosses split, error pooling, language model and an unstated speaking mode; no later study reports TaL1 speaker-dependent tongue-plus-lip WER. On multi-speaker TaL80 (all speakers trained) the paper reaches 56.76%, above earlier audible results of 39.79% [@ribeiro2021] and 26.87% [@beeson2023silent] on fixed test sets."
+ }
+}
