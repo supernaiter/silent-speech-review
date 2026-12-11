@@ -4,25 +4,25 @@ Mohammed Salah Al-Radhi, Géza Németh, Branislav Gerazov. Proc. Interspeech 202
 
 ## Verdict
 
-At publication, MiSTR's mean Mel-spectrogram correlation of 0.91 on the public Dutch sEEG word dataset [[1]](#ref-1) was level with, not above, the uncited NeuroIncept decoder's 0.9179 [[2]](#ref-2), and a [later] decoder reports 0.9349 [[3]](#ref-3); both use an 80/20 split against MiSTR's tenfold cross-validation. The released code computes pitch, energy and the coupling term from each frame's own audio, test folds included, so the 0.91 is not a brain-only number and the features (M06) are behind the three earlier neural-only decoders on this dataset (Appendix). The phase step (M08) is standard: the released code is a refined Griffin-Lim loop, a family used by 6 of 26 classified earlier decoders (Appendix). The evaluation (M12) is behind: 18 of 22 classified earlier decoders score against a null (Appendix), MiSTR has none and no listener test, and two baseline MCDs equal another study's 80/20-split means [[4]](#ref-4). On this dataset correlation mostly reflects speech versus silence [[5]](#ref-5), so the intelligibility claim is unsupported.
+MiSTR's mean Mel-spectrogram correlation of 0.91 on the public Dutch sEEG word dataset [[1]](#ref-1) had no matched prior: the uncited NeuroIncept reported 0.9179 [[2]](#ref-2) and a later re-run of it 0.9050, both on 80/20 splits with neural-only input, while MiSTR used tenfold cross-validation with audio-derived inputs; a [later] decoder reports 0.9349 (80:20) [[3]](#ref-3). The released code, offered for reproduction, computes pitch, energy and the coupling term from each frame's own audio, test folds included, so as released the 0.91 is not a brain-only number and the features (M06) are behind the three earlier neural-only decoders on this dataset (Appendix). The phase step (M08) is standard: the released code is a refined Griffin-Lim loop, used by 6 of 26 classified earlier decoders (Appendix). The evaluation (M12) is behind: 18 of 22 classified earlier decoders score against a null (Appendix), MiSTR has none and no listener test, and two baseline MCDs equal another study's 80/20-split means [[4]](#ref-4). The dataset authors found their correlations mostly driven by speech versus silence [[5]](#ref-5), so correlation alone does not support the intelligibility claim.
 
 ## Against the field, component by component
 
 ### M06 Processing: wavelet, coupling and "prosodic" inputs
 
-**Usual approach:** Of 29 earlier intracranial speech-synthesis decoders (Appendix), 20 feed high-gamma power, one extracted by Gabor wavelets [[6]](#ref-6); none of the 24 with a classified feature uses phase-amplitude coupling (Appendix). MiSTR adds wavelet energies, theta-gamma coupling and five "prosodic" features (§2.1).
+**Usual approach:** Of 29 earlier intracranial speech-synthesis decoders (Appendix), 20 feed high-gamma power, one extracted by Gabor wavelets [[6]](#ref-6); none of the 24 with a classified feature uses phase-amplitude coupling (Appendix). MiSTR adds wavelet energies, coupling and five "prosodic" features (§2.1).
 
-**State of the art:** On this dataset, NeuroIncept reached mean PCC 0.9179 from high gamma, 80-20 split (2025) [[2]](#ref-2); a WaveNet decoder now reaches 0.9349, 80:20 split (2026) [[3]](#ref-3) [later]. MiSTR's 0.91 is level with the first and below the second.
+**State of the art:** On this dataset, NeuroIncept reached mean PCC 0.9179 from high gamma, 80-20 split (2025) [[2]](#ref-2); a WaveNet decoder now reaches 0.9349, 80:20 split (2026) [[3]](#ref-3) [later]. Neither split matches MiSTR's tenfold protocol.
 
-The paper says its input "captures both neural and acoustic aspects of speech production" (§2.1.3) without naming the source. In the released code, pitch (DIO, not the Harvest of §2.1.3), RMS energy, shimmer and the coupling term are computed on the participant's audio frames and concatenated with the iEEG features for every frame, test folds included (src/neural_signal_encoder.py:123–149, 228–232). Audio energy marks speech against silence, which drives correlation here [[5]](#ref-5). The three earlier decoders on this dataset use neural input only [[5]](#ref-5), [[4]](#ref-4), [[2]](#ref-2), a condition MiSTR does not meet. The Transformer sees sequences of length one (src/spectrogram_mapper_transformer.py:91), and no ablation isolates any input, so the 0.04 gain over the encoder-decoder baseline belongs to no component<!--calc-->. Verdict: behind the best comparable work, read in full [[2]](#ref-2).
+§2.1.3 defines energy as "the root mean square (RMS) of the neural signal" and §1 speaks of prosody "from speech-related neural activity"; in the released code, pitch (DIO, not the Harvest of §2.1.3), RMS energy, shimmer and the coupling term are computed on the participant's audio frames and concatenated with the iEEG features for every frame, test folds included (src/neural_signal_encoder.py:123–149, 228–232). Audio energy marks speech against silence, which drove the dataset authors' correlations [[5]](#ref-5). The three earlier decoders on this dataset use neural input only [[5]](#ref-5), [[4]](#ref-4), [[2]](#ref-2), a condition MiSTR does not meet. The Transformer sees sequences of length one (src/spectrogram_mapper_transformer.py:91), and no ablation isolates any input, so the 0.04 gain over the encoder-decoder baseline belongs to no component<!--calc-->. Verdict: behind the best comparable work, read in full [[2]](#ref-2).
 
 ### M08 Output: IHPR phase reconstruction
 
 **Usual approach:** Of 26 earlier decoders with a classified waveform step (Appendix), 11 use a pretrained neural vocoder and 6 a Griffin-Lim inversion. MiSTR proposes harmonic-constrained iterative phase reconstruction (§2.3).
 
-**State of the art:** On this dataset an FC-DNN with WaveGlow reached a mean MCD of 4.55 dB, per-speaker 80/20 split (2024) [[4]](#ref-4); Table 1 omits that row.
+**State of the art:** On this dataset an FC-DNN with WaveGlow reached a mean MCD of 4.55 dB, per-speaker 80/20 split (2024) [[4]](#ref-4); MiSTR's 3.92 is lower but under another split, with audio-derived inputs, and MCD precedes the phase step.
 
-The released reconstructor is a "refined Griffin-Lim algorithm" (src/harmonic_phase_reconstructor.py:78): ten iterations from a random phase offset, no f0 or harmonic weights. The HNR gain, 12.7 against 11.1 dB (+1.6 dB, 14%)<!--calc-->, compares full systems and does not isolate the phase step. Verdict: standard.
+The released reconstructor is a "refined Griffin-Lim algorithm" (src/harmonic_phase_reconstructor.py:78): ten iterations from a random phase offset, no f0 or harmonic weights, and the training script writes its audio through the dataset toolbox's Griffin-Lim, not IHPR (src/spectrogram_mapper_transformer.py:142). The HNR gain, 12.7 against 11.1 dB (+1.6 dB, 14%)<!--calc-->, compares full systems and does not isolate the phase step. Verdict: standard.
 
 ### M12 Evaluation: no null, mixed protocols
 
@@ -41,9 +41,9 @@ Table 1's regression (5.39) and 3D-CNN (5.04) MCDs are the means of [[4]](#ref-4
 | M03 Training and adaptation | Tenfold CV; code normalizes on all frames | Training-fold normalization | – | not reported |
 | M04 Use-time action | Overt speech | Overt speech production | – | standard |
 | M05 Sensors | Clinical sEEG, 1024 Hz | Clinical ECoG or sEEG | – | standard |
-| M06 Processing and decoding | Wavelet, coupling, audio-derived prosody; Transformer | High gamma, of 29 earlier (20) | PCC 0.9349, same dataset, 80:20 [[3]](#ref-3) | behind |
+| M06 Processing and decoding | Wavelet, coupling, audio-derived prosody; Transformer | High gamma, of 29 earlier (20) | – | behind |
 | M07 Lexicon and LM | None | No language model | – | standard |
-| M08 Output | IHPR (code: refined Griffin-Lim) | Neural vocoder, of 26 (11) | MCD 4.55 dB, same dataset, 80/20 [[4]](#ref-4) | standard |
+| M08 Output | IHPR (code: refined Griffin-Lim) | Neural vocoder, of 26 (11) | – | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Audio of 100 Dutch words | Recorded speech of the same trials | – | standard |
@@ -52,16 +52,14 @@ Table 1's regression (5.39) and 3D-CNN (5.04) MCDs are the means of [[4]](#ref-4
 
 ## Where the claims outrun the evidence
 
-- "State-of-the-art speech intelligibility" (Abstract) has no listener measure and does not exceed 0.9179 [[2]](#ref-2).
-- "Acoustic aspects" (§2.1.3) does not say they come from the target audio, test frames included (src/neural_signal_encoder.py:228–232).
-- "Outperforms all baselines across all evaluation metrics" (§4) conflicts with Table 1's MCD (3.92 against 3.90), which the authors themselves note.
+- "State-of-the-art speech intelligibility" (Abstract) has no listener measure and no matched comparison with 0.9179 [[2]](#ref-2).
+- §2.1.3 computes energy from "the neural signal"; the code computes it, pitch and coupling from the audio, test frames included (src/neural_signal_encoder.py:123–149, 228–232).
+- "Outperforms all baselines across all evaluation metrics" (§4) conflicts with Table 1's MCD (3.92 against 3.90), as the authors note.
 - §3.1 says "continuous and isolated speech"; the dataset holds 100 single words per participant [[5]](#ref-5).
-- "Clinically viable" (§5) rests on offline overt words (§3.1).
 
 ## What the field needs next
 
 - M06: rerun with iEEG-only inputs and fold-internal normalization, and report the change from 0.91.
-- M06: ablate wavelet and coupling features against high gamma on NeuroIncept's split [[2]](#ref-2).
 - M08: IHPR against WaveGlow on identical spectrograms [[4]](#ref-4).
 - M12: circular-shift chance [[5]](#ref-5) and listener identification.
 
@@ -69,7 +67,7 @@ Table 1's regression (5.39) and 3D-CNN (5.04) MCDs are the means of [[4]](#ref-4
 
 - Did the Table 1 runs use audio-derived prosody features at test time?
 - Which baseline rows were re-run, and where do the Seq2Seq values come from?
-- Is F0 estimated from iEEG or audio, and by Harvest or DIO?
+- Which reconstructor produced the Table 1 audio, IHPR or Griffin-Lim?
 
 ## Appendix: literature search
 
@@ -83,7 +81,7 @@ Population for all three topics: human decoders that reconstruct speech acoustic
 
 Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
 
-1. <a id="ref-1"></a>Al-Radhi, M. S., Németh, G., Gerazov, B. “MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruction.” *Proc. Interspeech 2025*, 2025. doi:[10.21437/Interspeech.2025-1334](https://doi.org/10.21437/Interspeech.2025-1334). arXiv:[2508.03166](https://arxiv.org/abs/2508.03166). Target. Read as arXiv 2508.03166v1 with the public code (commit e389793). [wiki: arxiv-2508.03166](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2508.03166/article.md) [wiki: isca-alradhi25_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-alradhi25_interspeech/article.md) [wiki: isca-alradhi25-mistr](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-alradhi25-mistr/article.md)
+1. <a id="ref-1"></a>Al-Radhi, M. S., Németh, G., Gerazov, B. “MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruction.” *Proc. Interspeech 2025*, 2025, 2930–2934. doi:[10.21437/Interspeech.2025-1334](https://doi.org/10.21437/Interspeech.2025-1334). arXiv:[2508.03166](https://arxiv.org/abs/2508.03166). Target. Read as arXiv 2508.03166v1 with the public code (commit e389793). [wiki: arxiv-2508.03166](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2508.03166/article.md) [wiki: isca-alradhi25_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-alradhi25_interspeech/article.md) [wiki: isca-alradhi25-mistr](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-alradhi25-mistr/article.md)
 2. <a id="ref-2"></a>Khanday, O. M., Pérez-Córdoba, J. L., Mir, M. Y., Najar, A. A., Gonzalez-Lopez, J. A. “NeuroIncept Decoder for High-Fidelity Speech Reconstruction from Neural Activity.” *Proc. IEEE ICASSP 2025*, 2025. doi:[10.1109/ICASSP49660.2025.10888547](https://doi.org/10.1109/ICASSP49660.2025.10888547). arXiv:[2501.03757](https://arxiv.org/abs/2501.03757).
 3. <a id="ref-3"></a>Buragohain, R., Maheshwari, S., Nathwani, K. “Exploiting EEG-based Gamma-Band Time Frequency Feature in WaveNet Decoder Framework for High-Fidelity Speech Reconstruction.” *Proc. Interspeech 2026*, 2026, 4796–4800. doi:[10.21437/Interspeech.2026-377](https://doi.org/10.21437/Interspeech.2026-377). [later] [wiki: isca-buragohain26_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-buragohain26_interspeech/article.md)
 4. <a id="ref-4"></a>Arthur, F. V., Csapó, T. G. “Speech synthesis from intracranial stereotactic Electroencephalography using a neural vocoder.” *Infocommunications Journal*, 2024, 16(1), 47–55. doi:[10.36244/ICJ.2024.1.6](https://doi.org/10.36244/ICJ.2024.1.6). [wiki: doi-10.36244-icj.2024.1.6](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.36244-icj.2024.1.6/article.md)
