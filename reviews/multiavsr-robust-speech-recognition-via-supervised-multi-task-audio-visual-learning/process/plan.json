@@ -1,0 +1,41 @@
+{
+ "target": "doi-10.20944-preprints202505.0540.v1",
+ "aliases": [
+  "doi-10.3390-electronics14122310",
+  "mdpi-e14122310_multiavsr"
+ ],
+ "first_public": "2025-05",
+ "window": "prior before 2024-11; [concurrent] 2024-11 to 2025-11; [later] after 2025-11",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Voiced speech: LRS3 TED talks, LRS2 BBC, VoxCeleb2 interviews.",
+  "M02": "Human transcripts for LRS2/LRS3; Whisper large-v3 transcripts for 1,307 h of VoxCeleb2, as Auto-AVSR.",
+  "M04": "Voiced speech; NOISEX babble added to audio in training.",
+  "M05": "88x88 grayscale lip crops and raw waveform.",
+  "M06": "Auto-AVSR Conformer with one encoder shared across modalities and MLP fusion; evaluated under M03.",
+  "M07": "External transformer LM from Ma et al. 2022, weight 0.2 chosen on LRS3 test.",
+  "M08": "Open-vocabulary English sentences.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "LRS3 test (0.9 h), WildVSR (4.8 h).",
+  "M12": "One run per cell; LM weight ablated on test data.",
+  "M13": "274M parameters; 8 A100; 47 exaFLOPs estimated."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "modality-dropout-training",
+   "metric": "LRS3 VSR WER at matched hours (438, 661, about 1,970 h), no LM",
+   "inclusion_rule": "Studies in the VSR/AVSR population dated against 2025-05 that train one set of weights for audio-only, video-only and audio-visual input, labelled by method (modality dropout or summed per-task losses) and supervision (supervised only, self-supervised pre-training, pseudo-labels during training)."
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs3-visual-only-wer",
+   "metric": "LRS3 VSR WER, public data under 3,000 h, with and without LM",
+   "inclusion_rule": "Published rule (LRS3 visual-only WER), dated against 2025-05; standing class: public audio-visual data under 3,000 h."
+  }
+ ]
+}
