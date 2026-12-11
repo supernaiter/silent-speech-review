@@ -1,0 +1,68 @@
+Evaluator: a language model separate from the writer
+
+Target: arXiv:2609.31997 v1 (25 Sep 2026), wiki pid arxiv-2609-31997-meglm. Checked against the target text, the concurrent decoder arXiv:2605.08075 v1 (8 May 2026), the same group's dataset paper arXiv:2512.03458 v1, MAD arXiv:2406.01512, Moses 2021 (pmc-8972947-nejmspeech), Herff 2015 (pmc-4464168-brain2text15), Lévy arXiv:2502.17480, Crossref and the arXiv API.
+
+Verified correct: every Table 1 value (14.17/46.96, 4.12/18.41, 1.44/7.45; 7.05/31.14, 3.93/18.69, 1.26/6.71); α optima 0.94/0.95 (Fig. 2A) and 0.42/0.75 (Fig. 2B-C, B = 3, k = 10); wav2vec 2.0 layer 6, GPT-2 layer 8, cosine anneal 0.8 to 0.2 over 15 epochs; 13 musicians, two 27-s poems; the SmolLM statement has no numbers. Own arithmetic: 10.05, 3.12, 28.55, 12.45 points, 1/76 = 1.32%, 2 × 27 s = 54 s are all right. The [concurrent] label for arXiv:2605.08075 is right (8 May 2026 vs 25 Sep 2026, about 4.5 months). All DOIs resolve to the stated titles (Interspeech 2010-716 pp. 2702-2705; Nat Neurosci 29(10) 2438-2444; Nat Commun 16, 10521; Cell 188(17) 4658-4673.e17), and the arXiv ids match.
+
+## Findings
+
+1. **major — Standing: the concurrent comparator is the target's rerun, and its own paper reports far higher accuracy; `standing` contradicts the prose.**
+   Text at fault: verdict.json `"at_publication": "no shared measure"` alongside Verdict "against 1.44% and 1.26% for the only other result on it, the same group's [concurrent] decoder [[2]] ... That decoder sits below this paper's own shuffled-pairing control"; `basis` "Same participants, stimuli, mappings and leave-one-subject-out folds ... the like-for-like margin"; table M06 cell "14.17% (this paper) vs 1.44% [[2]], same data".
+   Evidence: arXiv:2605.08075 Table 3 (appendix) reports its listened decoder at R@1 0.091, R@5 0.351, R@10 0.541 (BERT + Wav2Vec2), on 76 content words, using 1-s windows (−200 to +800 ms) at forced-aligned onsets (Sec. 2.4). The target's "Previous [11]" row gives 1.44% top-1 and 7.45% top-5. So the 1.44% is the target's re-evaluation of that decoder under the target's own (unstated) vocabulary and scoring. It is not the result [2] reports, and it falls 6-7 times below that result. The review uses this 1.44% as "the only other result" and as evidence that the earlier decoder sits below the shuffled control. That presents the concurrent work as weaker than it reported. A field `at_publication` of "no shared measure" also cannot sit beside a Verdict that compares against a "matched" figure. The review itself asks whether the earlier decoder was rerun on the new vocabulary (Questions), so it cannot also call the comparison like-for-like.
+   Fix: set `at_publication` to "first word-decoding result on this set (no prior); against the [concurrent] decoder, the target's rerun gives 1.44%/1.26% top-1, while [2] itself reports listened R@1 9.1% (R@5 35.1%) on 76 content words, a different vocabulary and windowing". Drop "like-for-like" from `basis`. In the Verdict, replace "That decoder sits below ..." with a sentence that names the gap between the rerun and the self-reported figure and treats the 14.17% vs 9.1% comparison as unmatched (vocabulary differs). Set the M06 cell to "–", or name both figures with their vocabularies. Add the 9.1% to the first "claims outrun" bullet.
+
+2. **major — The memorisation confound is asserted as fact, marked as arithmetic, and the paper's own LLM-only control is ignored.**
+   Text at fault: Verdict "and is confounded: ... a text GPT-2 likely predicts from memory<!--calc-->"; M07 "The language model probably knows the text: ... teacher-forced accuracy rises until α is close to 1 (optima 0.94 and 0.95, Fig. 2A), as recall of the poem would give<!--calc-->"; `short` "confounded by a famous 1823 poem GPT-2 likely knows".
+   Evidence: (a) `<!--calc-->` is for the review's own arithmetic. Both of these are inferences, not calculations. (b) Teacher-forced accuracy rising towards α ≈ 1 is what any competent next-word model gives when it sees the true history; the paper explains it this way (Sec. 3, "With the correct history, the language model dominates ranking"). It does not tell memorisation apart from ordinary prediction. (c) The paper has a partial test that the review leaves out. An "LLM only" beam search runs GPT-2 alone over the full vocabulary (Sec. 2.4). Listened MEG stays above it "at every α", and mapped imagined MEG beats it only "in a window near the optimum" (Sec. 3). On Fig. 2C's 4-10% axis, that puts free-running GPT-2 at roughly the 7-9% level, which does not fit a model that recites the poem. The poem's identity (A Visit from St. Nicholas, 1823) and the matching "when out on" line are real, and the missing unseen-text test is a fair point (the authors themselves limit to "two poems" and "not to unseen stimuli", Sec. 4). But "is confounded" overstates it.
+   Fix: remove both misplaced `<!--calc-->` markers. Word the point as a hypothesis ("may partly reflect GPT-2's exposure to a famous 1823 poem"). Acknowledge that the LLM-only beam baseline stays below listened MEG at every α, which limits how much recall can explain. Ask for GPT-2 perplexity on the excerpts, or a reworded-text control. In `short`, change "confounded by" to "possibly inflated by".
+
+3. **major — M07 "standard" rests on precedents the review does not name; its own count makes the design look rare.**
+   Text at fault: M07 "**Usual approach:** non-invasive decoders that use a language model at inference ... [[7]] or add its probabilities to decoder logits with a grid-searched weight (5, character model) [[5]]; intracortical inner-speech decoders use an n-gram model [[8]]"; Appendix "weighted fusion of decoder and language-model scores 1 [[5]]" of 235.
+   Evidence: on the review's own main-text keyword count, weighted fusion appears in 1 of 235 non-invasive studies, so inside the declared population the design is not "usual". The verdict is still right, but because of earlier brain decoders across signals that the target itself cites. Moses et al. 2021 (NEJM, target ref [1]) combined word-classifier probabilities over a closed 50-word vocabulary with next-word probabilities from a natural-language model in a Viterbi decoder. That is the closest prior design: closed-vocabulary word scores fused with an LM. Herff et al. 2015 (Front. Neurosci.) combined ECoG phone models with an n-gram model in Viterbi. Willett et al. 2023 (target ref [2]) used an n-gram model with large-language-model rescoring. Gating LM scoring to the decoder's top-k candidates is ordinary beam or n-best pruning. The writer was asked about M07 standard vs earlier LM rescoring of brain decoders; the review answers this only implicitly.
+   Fix: add one sentence to Usual approach. Name Moses 2021 (and Herff 2015 or Willett 2023) as earlier fusion of neural word or phone scores with an LM. Say that "standard" counts precedents across signals, as the setting rule allows, and that the non-invasive population alone has one weighted-fusion study. Add the cited work(s) to References as prior.
+
+4. **major — M02 "the field uses one at a time" is contradicted by a prior in the writer's own audit, and by the concurrent decoder.**
+   Text at fault: Verdict "the training targets (M02) combine two frozen-representation targets the field uses one at a time [[3]], [[4]]".
+   Evidence: MAD (Yang et al., arXiv:2406.01512, June 2024; MEG, listening, GWilliams) aligns MEG "with both low-level acoustic and high-level semantic speech features". It is marked "include" in this review's M02 audit (there it is wrongly labelled "[concurrent]"; it is 27 months before the target). The [concurrent] decoder [2] also concatenated BERT and Wav2Vec2 targets, as the M02 section itself says. Combined acoustic and semantic alignment therefore predates the target. That supports "standard", but the sentence as written is false.
+   Fix: "combine an acoustic and a contextual-language target, as earlier MEG decoders already did [MAD 2024], and as the [concurrent] decoder did by concatenation [[2]]". Add MAD as a prior reference. Correct the audit label to prior.
+
+5. **minor — Memorisation is said to bear on the "direction" of the main result.**
+   Text at fault: "the memorisation confound goes further, because it bears on the direction of the main result."
+   Evidence: with any informative prior, reliability weighting predicts the reported direction: a larger optimal α and a larger relative gain when MEG is weaker. The review argues this itself one paragraph earlier, and its relative-gain arithmetic shows that a halved baseline alone doubles the relative gain. Memorisation would change the magnitude and generality of the gain, not its sign.
+   Fix: "bears on the size of the gain and on whether it transfers to unseen text".
+
+6. **minor — The dataset's provenance is wrong, and the same group's earlier paper is missing.**
+   Text at fault: Appendix "Standing: the paired poem MEG set was introduced by [[2]] (target Sec. 1)".
+   Evidence: the dataset was first published in Maghsoudi, Rezaeizadeh & Shamma, "A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses", Asilomar 2025 / arXiv:2512.03458 (target ref [5]). That paper states "we present a ... MEG dataset" with the two St. Nicholas excerpts, 27 s, 10 trials each (Sec. II). It did 8-way condition classification (50.7%) and imagery-to-listening mapping, with no word decoding. So "no earlier study decodes words from this set" holds, but this same-group prior should be named. It also reports that participants rehearsed reciting the poem excerpts before recording, which is relevant to the imagined condition.
+   Fix: name arXiv:2512.03458 as the prior that introduced the set (no word decoding; cited by the target as ref. 5).
+
+7. **minor — The z-scoring is misdescribed.**
+   Text at fault: "The paper z-scores MEG and GPT-2 scores over the MEG top-k words".
+   Evidence: Sec. 2.3: "we independently z-score each set of scores across the vocabulary at every word position".
+   Fix: "z-scores each score set across the vocabulary at every position, then interpolates them with weight α inside the MEG top-k set".
+
+8. **minor — Garbled parenthesis.**
+   Text at fault: "with a grid-searched weight (5, character model) [[5]]".
+   Evidence: Lévy et al. (arXiv:2502.17480, Methods): "a language model weight of 5 found using a grid search", beam 30, character-level model. As written, "(5, ...)" reads like a citation number.
+   Fix: "with a grid-searched weight of 5 on a character-level model [[5]]".
+
+9. **minor — The JSON has a process note, an inference phrased as process, and wrong or empty fields.**
+   Text at fault: <slug>.json `verification_status.open_items`: "Figure-only values (alpha optima) are taken from the figure labels in the text layer." and "That GPT-2 has seen the 1823 poem is the reviewer's inference"; `en.speaker` "Not stated"; `en.task`, `vocabulary`, `key_result`, `limitations` empty.
+   Evidence: "text layer" is a process note, which the rules ban in JSON. The participants are stated: 13 trained musicians, cross-subject LOSO (Sec. 2.1, Sec. 4).
+   Fix: drop the figure-label item. Rephrase the second item as an open question about the paper ("No unseen-text or perplexity control for GPT-2 on the poem"). Set speaker to "Cross-subject (LOSO), 13 participants", vocabulary to "Closed; size not stated", and fill task, key_result and limitations (the authors' Sec. 4 list).
+
+10. **minor — linkedin.txt carries over findings 1 and 2.**
+    Text at fault: "against 1.44% and 1.26% for the same group's concurrent decoder. ... so the real neural margin is about 10 and 3 points." and "A prior that already knows the answer helps most where neural evidence is weakest."
+    Evidence: see findings 1 and 2. The concurrent paper reports 9.1% R@1 listened on its own 76-word vocabulary. The last sentence states the review's hypothesis as fact, and the paper's LLM-only baseline argues against a prior that "already knows the answer". The 10/3-point arithmetic is correct, and "margin over its own shuffled-pairing control" is a fair description; "real neural margin" next to the comparator suggests the comparator is the floor.
+    Fix: "against 1.44% and 1.26% when the authors rerun the same group's concurrent decoder (that paper reports 9.1% top-1 for listened speech on its own 76-word set). Over the new decoder's own shuffled-pairing control the margin is about 10 and 3 points." Replace the last sentence with "If GPT-2 partly remembers the poem, the gain would be largest exactly where neural evidence is weakest; the paper's GPT-2-only baseline limits but does not rule this out."
+
+11. **minor — The d'Ascoli reference gives the journal title next to an arXiv id whose v1 has a different title.**
+    Text at fault: ref 4 "Towards decoding individual words from non-invasive brain recordings ... arXiv:2412.17829 ... arXiv v1 Dec 2024".
+    Evidence: arXiv:2412.17829 v1 (11 Dec 2024) is titled "Decoding individual words from non-invasive brain recordings across 723 participants". The id is right; only the version title differs.
+    Fix: add 'preprint title "Decoding individual words from non-invasive brain recordings across 723 participants"' to the note.
+
+12. **minor — Typography.**
+    Text at fault: "in 2010 [[6]](#ref-6).  The language model" (double space). The body is about 6,900 characters after citation collapsing, close to the 7,000 cap. Fixes 1-4 should replace text rather than add to it.
+    Fix: single space; keep the net length within the cap.
+
+Count: 12 findings (4 major, 8 minor).
