@@ -25,14 +25,14 @@
  },
  "M03": {
   "choice": [
-   "ImageNet ViT for lips; English HuBERT_BASE, partly frozen"
+   "ImageNet ViT lips; English HuBERT_BASE"
   ],
   "field": "Speech-pretrained visual encoder transferred, of 32",
   "n": 17,
   "matched": 17,
   "matched_tier": "confirmed (32 prior cross-lingual decoders)",
   "verdict": "behind",
-  "note": "The visual branch gets no speech pre-training; English-only pre-training beat target-language pre-training on five languages [@zinonos2023crosslingual].",
+  "note": "No speech pre-training for the lip branch; the paper's AV-HuBERT row changes encoder and fusion together, so it does not test this choice.",
   "sota": "–"
  },
  "M04": {
@@ -61,14 +61,14 @@
  },
  "M06": {
   "choice": [
-   "Three-level cross-attention with memory of all earlier levels"
+   "Three-level bidirectional cross-attention, memory of earlier levels"
   ],
   "field": "One fusion stage, of 235",
-  "n": 230,
-  "matched": 230,
+  "n": 228,
+  "matched": 228,
   "matched_tier": "pattern match (unique studies, keyword matches read at the matching passage)",
-  "verdict": "ahead",
-  "note": "5 of 235 earlier decoders fuse at several depths [@hu2018dense; @wang2024mlca; @rouditchenko2024whisperflamingo]; none keeps a memory of all earlier fusion levels.",
+  "verdict": "standard",
+  "note": "7 of 235 earlier decoders fuse at several depths; CMFE [@dai2023cmfe] already pools all early fusion layers into one visual memory; the memory is not tested in isolation.",
   "sota": "–"
  },
  "M07": {
@@ -133,7 +133,7 @@
  },
  "M12": {
   "choice": [
-   "Speaker-disjoint split, five seeds, babble noise only"
+   "Speaker-disjoint split, five seeds, babble only"
   ],
   "field": "One test split",
   "n": null,
@@ -141,7 +141,7 @@
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
   "note": "Five seeds with SD; robustness shown for babble only, without external baselines.",
-  "sota": "[@kurmetkan2026kazakh] 43.1% WER (only system on this corpus)"
+  "sota": "–"
  },
  "M13": {
   "choice": [

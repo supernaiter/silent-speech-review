@@ -6007,6 +6007,7 @@
  },
  "used_by": [
   "a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit",
+  "developing-a-kazakh-audio-visual-multimodal-speech-recognition-model-based-on-hierarchical-and-cross",
   "lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear"
  ],
  "inclusion_rule_a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit": "The cross-lingual decoder population of the M02 entry for this target (32 prior studies, merged by real title), classified by how the target-language model is initialised: an encoder trained on another language (mostly English) or on external multilingual video and then fine-tuned on the target language, against joint multilingual training, synthetic data, domain adaptation or bilingual training without such an initialisation. Boundary: transfer described only in related work does not count; a study counts once under the design of its own experiments. The two prior studies without source text (Kondo and Tamura 2024; MultiVSR 2025) are classified by the target's own account of them (Sec. 2), so this denominator is 32 while M02 and M12 classify 30.",
@@ -6154,5 +6155,112 @@
    "quote": "LipSound2 0.36 1.43 0.28 1.21"
   }
  ],
- "deciding_priors_note_lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear": "Target first public 2025-09. Deciding priors: LipSound2 (first public 2021-12) pretrains its video-to-speech model on multilingual VoxCeleb2 and fine-tunes it on Mandarin CMLR, tested on unseen speakers; Learning Cross-Lingual Visual Speech Representations (2023-03) compares English-only, multilingual and Mandarin-only pretraining for Mandarin recognition. Transfer into Mandarin is therefore prior design; the target's component is credited on its matched-split result."
+ "deciding_priors_note_lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear": "Target first public 2025-09. Deciding priors: LipSound2 (first public 2021-12) pretrains its video-to-speech model on multilingual VoxCeleb2 and fine-tunes it on Mandarin CMLR, tested on unseen speakers; Learning Cross-Lingual Visual Speech Representations (2023-03) compares English-only, multilingual and Mandarin-only pretraining for Mandarin recognition. Transfer into Mandarin is therefore prior design; the target's component is credited on its matched-split result.",
+ "inclusion_rule_developing-a-kazakh-audio-visual-multimodal-speech-recognition-model-based-on-hierarchical-and-cross": "Population: the 32 lip-reading, VSR and AVSR decoders with text output whose own experiments share or transfer a model across two or more languages, as dated in the M02 topic table romanized-and-automatic-label-supervision-multilingual-avsr (first public 2019 to 2025-04, all before 2026-02 and so prior to this target, first public 2026-08); each labelled by how the visual encoder of the target-language model is initialised: trained on English or other external video (supervised or self-supervised) and then fine-tuned on the target language, against joint multilingual training, synthetic data or training on the target language alone. Boundary: transfer described only in related work does not count; an image-classification (ImageNet) initialisation is not speech pre-training; versions merged. [Concurrent] for this target (2026-02 to 2027-02): arxiv-2609.28988 (Korean, English-initialised Conformer) and doi-10.21437-interspeech.2026-1163 (date unresolved).",
+ "dated_population_developing-a-kazakh-audio-visual-multimodal-speech-recognition-model-based-on-hierarchical-and-cross": {
+  "target_first_public": "2026-08",
+  "prior": "before 2026-02",
+  "concurrent": "2026-02 to 2027-02",
+  "prior_n": 32,
+  "concurrent_n": 1,
+  "date_unresolved_n": 1,
+  "source": "components/M02/romanized-and-automatic-label-supervision-multilingual-avsr.json dated_population for the transliteration review (latest prior first public 2025-04)"
+ },
+ "design_counts_developing-a-kazakh-audio-visual-multimodal-speech-recognition-model-based-on-hierarchical-and-cross": {
+  "population_prior": 32,
+  "speech_pretrained_visual_encoder_transferred": 17,
+  "transfer_pids": [
+   "arxiv-2109.06692",
+   "doi-10.1109-tnnls.2022.3191677",
+   "arxiv-2202.13084",
+   "arxiv-2202.13403",
+   "ib22-vsr-sat",
+   "arxiv-2303.00628",
+   "arxiv-2303.09455",
+   "doi-10.3390-app13116521",
+   "arxiv-2308.09311",
+   "arxiv-2309.08535",
+   "arxiv-2407.06606",
+   "in24-interleaved-av",
+   "acl-2024emnlp858-audiovsr",
+   "arxiv-2403.14402",
+   "arxiv-2502.10447",
+   "arxiv-2503.06273",
+   "kondo-tamura-2024-sigul"
+  ],
+  "other_designs": 15,
+  "imagenet_only_visual_initialisation": 0,
+  "target_design": "ImageNet-pretrained ViT-B/16 on lip crops, no speech pre-training of the visual branch; audio branch English HuBERT_BASE with lower layers frozen"
+ },
+ "usual_approach_developing-a-kazakh-audio-visual-multimodal-speech-recognition-model-based-on-hierarchical-and-cross": {
+  "design": "visual encoder pre-trained on English or external speech video, then fine-tuned on the target language",
+  "n": 17,
+  "tier": "confirmed",
+  "population_unique": 32
+ },
+ "state_of_the_art_developing-a-kazakh-audio-visual-multimodal-speech-recognition-model-based-on-hierarchical-and-cross": {
+  "pid": "arxiv-2303.09455",
+  "year": 2023,
+  "timing": "prior",
+  "metric": "transfer evidence, not the target task: Mandarin CMLR visual-only CER after English-only self-supervised pre-training (1,333 h) vs Mandarin-only pre-training (65 h); no result on Kazakh AVSR besides the target",
+  "value": 16.2,
+  "unit": "% CER"
+ },
+ "read_fulltext_developing-a-kazakh-audio-visual-multimodal-speech-recognition-model-based-on-hierarchical-and-cross": [
+  {
+   "pid": "arxiv-2303.09455",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "English-Only 28.5 39.0 41.6 44.8 35.9 16.2"
+  },
+  {
+   "pid": "arxiv-2303.09455",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Monolingual 28.5 76.9 43.5 71.9 47.2 22.6"
+  },
+  {
+   "pid": "arxiv-2303.09455",
+   "role": "prior",
+   "loc": "Table 1; Sec. 5.2",
+   "quote": "Multilingual RE 32.8 35.1 38.7 43.3 32.8 15.9"
+  },
+  {
+   "pid": "arxiv-2109.06692",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "D3D[2] LRW pretrained 54%"
+  },
+  {
+   "pid": "arxiv-2109.06692",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "D3D[2] none 49%"
+  },
+  {
+   "pid": "mdpi-info17-756-kazakh-avsr",
+   "role": "target",
+   "loc": "Sec. 2.4",
+   "quote": "employing English-trained lip-reading models risks introducing subtle inductive biases toward English visemes"
+  }
+ ],
+ "verdict_developing-a-kazakh-audio-visual-multimodal-speech-recognition-model-based-on-hierarchical-and-cross": {
+  "M03": "behind",
+  "rule": "design judgment; population limited to studies first public by 2025-04; 17 of 32 prior cross-lingual decoders transfer a speech-pretrained visual encoder, a condition the target does not meet; best comparable prior read: English-only pre-training lowers Mandarin CER from 22.6 to 16.2 and Spanish from 47.2 to 35.9 against target-language-only pre-training (arxiv-2303.09455, Table 1); yardstick: best comparable work; at equal hours multilingual pre-training edges out English-only (15.9 vs 16.2 zh), so language mismatch costs a little once hours match; the target AV-HuBERT row (49.1% WER) changes encoder and fusion together and does not isolate the visual initialisation"
+ },
+ "used_by_developing-a-kazakh-audio-visual-multimodal-speech-recognition-model-based-on-hierarchical-and-cross": [
+  "developing-a-kazakh-audio-visual-multimodal-speech-recognition-model-based-on-hierarchical-and-cross"
+ ],
+ "known_item_recall_developing-a-kazakh-audio-visual-multimodal-speech-recognition-model-based-on-hierarchical-and-cross": {
+  "seeds": [
+   "arxiv-2303.09455",
+   "arxiv-2109.06692",
+   "arxiv-2303.00628",
+   "arxiv-2403.14402"
+  ],
+  "found": 4,
+  "recall": 1.0,
+  "missed": [],
+  "note": "cross-lingual lip-reading decoders known independently of the keyword search (cross-lingual pre-training, LRWR, MuAViC, XLAVS-R): 4 of 4 in the 32 prior studies"
+ }
 }

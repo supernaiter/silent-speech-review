@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced Kazakh speech in social-media video"
+     ],
+     "field": "Ordinary voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same training-time action as other AVSR corpora built from public video."
+    },
+    "M02": {
+     "choice": [
+      "Character transcripts, joint CTC/attention"
+     ],
+     "field": "Transcripts, CTC and/or attention",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No supervision beyond transcripts; BPE with 2,000 units is worse than 40 characters (Table 8)."
+    },
+    "M03": {
+     "choice": [
+      "ImageNet ViT lips; English HuBERT_BASE"
+     ],
+     "field": "Speech-pretrained visual encoder transferred, of 32",
+     "n": 17,
+     "matched": 17,
+     "verdict": "behind",
+     "note": "No speech pre-training for the lip branch; the paper's AV-HuBERT row changes encoder and fusion together, so it does not test this choice."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech, audio plus lip video"
+     ],
+     "field": "Same",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Usual AVSR use-time action."
+    },
+    "M05": {
+     "choice": [
+      "One camera (lip crops) and one microphone"
+     ],
+     "field": "Face camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "In-the-wild video from YouTube and TikTok; synchronisation error capped at 40 ms."
+    },
+    "M06": {
+     "choice": [
+      "Three-level bidirectional cross-attention, memory of earlier levels"
+     ],
+     "field": "One fusion stage, of 235",
+     "n": 228,
+     "matched": 228,
+     "verdict": "standard",
+     "note": "7 of 235 earlier decoders fuse at several depths; CMFE [@dai2023cmfe] already pools all early fusion layers into one visual memory; the memory is not tested in isolation."
+    },
+    "M07": {
+     "choice": [
+      "Decoding settings not stated"
+     ],
+     "field": "Beam search, often with an LM",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Decoding settings are absent from Sec. 2.4 and Table 3."
+    },
+    "M08": {
+     "choice": [
+      "Kazakh characters"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Open-vocabulary text, about 42,000 word types."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Transcript source not described"
+     ],
+     "field": "Manual or verified transcripts",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Sec. 4.3 says text and media were sourced from social media streams; no transcription protocol."
+    },
+    "M12": {
+     "choice": [
+      "Speaker-disjoint split, five seeds, babble only"
+     ],
+     "field": "One test split",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Five seeds with SD; robustness shown for babble only, without external baselines."
+    },
+    "M13": {
+     "choice": [
+      "One A100; no latency reported"
+     ],
+     "field": "GPU, offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Authors rule out autonomous deployment (Sec. 4.3)."
+    }
+   }
+  }
+ ]
+}
