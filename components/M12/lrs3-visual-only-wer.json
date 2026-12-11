@@ -4369,6 +4369,36 @@
    "loc": "Table 2",
    "quote": "USR 2.0 ✓ 23.7 2.3 2.2",
    "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "prior",
+   "loc": "Table 3 and caption",
+   "quote": "Reported scores have a standard deviation smaller than 0.5.",
+   "by": "multiavsr-robust-speech-recognition-via-supervised-multi-task-audio-visual-learning"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 7",
+   "quote": "USR 2.0 656 2,649 ✗ ✓ 17.6 0.9 0.8",
+   "by": "multiavsr-robust-speech-recognition-via-supervised-multi-task-audio-visual-learning",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2510.22961",
+   "role": "sota",
+   "loc": "Sec. 1; LRS3 table",
+   "quote": "achieves word error rates of 20.9%, 0.84%, and 0.69% for",
+   "by": "multiavsr-robust-speech-recognition-via-supervised-multi-task-audio-visual-learning",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "role": "prior",
+   "loc": "Sec. 5.2",
+   "quote": "improving VSR performance from 22.3% to 21.5%",
+   "by": "multiavsr-robust-speech-recognition-via-supervised-multi-task-audio-visual-learning"
   }
  ],
  "known_item_recall": {
@@ -4427,6 +4457,7 @@
   "av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ",
   "jointly-learning-visual-and-auditory-speech-representations-from-raw-data",
   "learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction",
+  "multiavsr-robust-speech-recognition-via-supervised-multi-task-audio-visual-learning",
   "pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition",
   "speech-recognition-models-are-strong-lip-readers",
   "syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat",
@@ -5484,5 +5515,74 @@
    "arxiv-2303.17200",
    "arxiv-2303.14307"
   ]
+ },
+ "inclusion_rule_multiavsr-robust-speech-recognition-via-supervised-multi-task-audio-visual-learning": "Published rule (LRS3 visual-only WER, any training regime), dated against 2025-05-08 (prior before 2024-11-08); for the standing, the comparison class is public audio-visual data under 3,000 total hours (human and automatic transcripts counted), with and without an external language model. Boundary: proprietary data, LLM decoders (Llama-AVSR) and synthetic video are outside the class; studies trained or tested on a subset of LRS3 (Lip2Text) are excluded; values copied from other papers count only after the source passage is read.",
+ "standing_multiavsr-robust-speech-recognition-via-supervised-multi-task-audio-visual-learning": {
+  "task": "LRS3 VSR WER, public data under 3,000 h",
+  "prior_no_lm": {
+   "arxiv-2411.02256": "USR Large 22.3 (1,759 h: 433 labelled, 1,326 unlabelled; one model)",
+   "arxiv-2406.12233": "SyncVSR 23.4 (1,992 h; base-size model)",
+   "arxiv-2212.06246": "RAVEn-Large w/ self-training 24.4 (1,759 h; SyncVSR Table 3)",
+   "arxiv-2303.14307": "Auto-AVSR 24.6 (1,759 h; target Table 2)",
+   "arxiv-2211.11275": "VATLM-Large 26.2",
+   "arxiv-2201.02184": "AV-HuBERT-Large 26.9"
+  },
+  "prior_with_lm": {
+   "arxiv-2411.02256": "USR Large 21.5 (1,759 h)",
+   "arxiv-2406.12233": "SyncVSR 21.5 (1,992 h)",
+   "arxiv-2212.06246": "RAVEn-Large 23.1 (1,759 h)",
+   "arxiv-2303.14307": "Auto-AVSR 23.5 (1,902 h)"
+  },
+  "concurrent": {
+   "arxiv-2510.22961": "UASR-LLM-L 20.9 with 1,759 labelled hours, 21.4 with 433 labelled (7B LLM decoder)"
+  },
+  "later": {
+   "arxiv-2602.19316": "USR 2.0 Large 21.5 (1,759 h); Huge 17.6 at 3,305 h (656 labelled, 2,649 unlabelled), no external LM"
+  },
+  "excluded": {
+   "doi-10.21203-rs.3.rs-3852300-v1": "Lip2Text 17.38: trained on a subpart of LRS3, comparison table mixes GRID and LRW",
+   "arxiv-2409.12319": "Llama-AVSR 24.0: LLM decoder (AV-HuBERT video encoder)",
+   "arxiv-2303.14307 (3,448 h)": "Auto-AVSR 19.1: above 3,000 h"
+  },
+  "scan": "sota candidates of this topic table below 23.4% checked by year and hours: none prior in the class; run spread stated by SyncVSR: standard deviation smaller than 0.5"
+ },
+ "state_of_the_art_multiavsr-robust-speech-recognition-via-supervised-multi-task-audio-visual-learning": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 VSR WER, public data: USR 2.0 Large 21.5 at 1,759 h; Huge 17.6 at 3,305 h without external LM",
+  "value": 17.6,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true,
+  "at_target_time": {
+   "pid": "arxiv-2411.02256",
+   "metric": "USR Large, 1,759 h, no LM (21.5 with LM); SyncVSR 23.4 at 1,992 h",
+   "value": 22.3,
+   "unit": "% WER",
+   "timing": "prior"
+  }
+ },
+ "known_item_recall_multiavsr-robust-speech-recognition-via-supervised-multi-task-audio-visual-learning": {
+  "seeds": [
+   "arxiv-2303.14307",
+   "arxiv-2411.02256",
+   "arxiv-2212.06246",
+   "arxiv-2201.02184",
+   "arxiv-2207.07036",
+   "arxiv-2211.11275",
+   "arxiv-2201.10439",
+   "arxiv-2303.17200",
+   "arxiv-2406.12233",
+   "arxiv-2102.06657",
+   "arxiv-2302.10915",
+   "arxiv-2110.07603",
+   "arxiv-2307.04552",
+   "arxiv-1911.04890",
+   "arxiv-2202.13084"
+  ],
+  "found": 15,
+  "recall": 1.0,
+  "missed": [],
+  "note": "seeds: LRS3 lip-reading systems the target cites that the collection holds"
  }
 }
