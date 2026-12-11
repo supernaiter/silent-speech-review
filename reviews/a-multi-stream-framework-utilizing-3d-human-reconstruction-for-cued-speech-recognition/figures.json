@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "French, British and Mandarin cued sentences"
+     ],
+     "field": "Cued speech sentences",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Three existing corpora; no new recordings."
+    },
+    "M02": {
+     "choice": [
+      "Phoneme sequences only"
+     ],
+     "field": "Phoneme labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No frame-level labels; same as the CTC-based priors."
+    },
+    "M03": {
+     "choice": [
+      "CTC plus short-term CTC and KL losses"
+     ],
+     "field": "HMM or one final-layer loss",
+     "n": 15,
+     "matched": 10,
+     "verdict": "ahead",
+     "note": "Carries most of the matched French lead: 19.25% with CTC alone, 8.35% with both auxiliary losses; nearest earlier designs are CMML and FedCSR auxiliary CTC terms."
+    },
+    "M04": {
+     "choice": [
+      "Recorded cuers"
+     ],
+     "field": "Recorded cuers",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Single cuer for French and British, four cuers for Mandarin."
+    },
+    "M05": {
+     "choice": [
+      "RGB video"
+     ],
+     "field": "RGB video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No extra sensor; pose is estimated from the video."
+    },
+    "M06": {
+     "choice": [
+      "Upper-body crop; pose graph with joint rotations"
+     ],
+     "field": "Segmented hand and lip regions",
+     "n": 15,
+     "matched": 15,
+     "verdict": "ahead",
+     "note": "Ahead by design; the crop is never compared with a region-cropped model, and the pose stream adds 0.75 to 2.25 points."
+    },
+    "M07": {
+     "choice": [
+      "No lexicon or language model"
+     ],
+     "field": "No lexicon or language model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Phoneme output decoded without language knowledge."
+    },
+    "M08": {
+     "choice": [
+      "Phoneme sequence"
+     ],
+     "field": "Phoneme sequence",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No word or sentence output."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline recognition study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline recognition study."
+    },
+    "M11": {
+     "choice": [
+      "Corpus transcriptions"
+     ],
+     "field": "Corpus transcriptions",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Labels as distributed with each corpus."
+    },
+    "M12": {
+     "choice": [
+      "Mandarin split over videos, sentence overlap not stated; runs not stated"
+     ],
+     "field": "Sentence-disjoint Mandarin split",
+     "n": 3,
+     "matched": 2,
+     "verdict": "missing",
+     "note": "Split disjointness and runs not stated; the first held-out-cuer claim is preceded by FedCSR (32.6%), which the paper beats at 28.63%."
+    },
+    "M13": {
+     "choice": [
+      "Two pose extractors per frame; cost not given"
+     ],
+     "field": "Not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No latency or per-frame cost for the two pose extractors."
+    }
+   }
+  }
+ ]
+}

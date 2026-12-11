@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "French, British and Mandarin cued sentences"
+  ],
+  "field": "Cued speech sentences",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Three existing corpora; no new recordings.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Phoneme sequences only"
+  ],
+  "field": "Phoneme labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No frame-level labels; same as the CTC-based priors.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "CTC plus short-term CTC and KL losses"
+  ],
+  "field": "HMM or one final-layer loss",
+  "n": 15,
+  "matched": 10,
+  "matched_tier": "confirmed (unique studies, filtered, prior)",
+  "verdict": "ahead",
+  "note": "Carries most of the matched French lead: 19.25% with CTC alone, 8.35% with both auxiliary losses; nearest earlier designs are CMML and FedCSR auxiliary CTC terms.",
+  "sota": "8.35% PER, CSF22 [@papadimitriou2025multistream]"
+ },
+ "M04": {
+  "choice": [
+   "Recorded cuers"
+  ],
+  "field": "Recorded cuers",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Single cuer for French and British, four cuers for Mandarin.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "RGB video"
+  ],
+  "field": "RGB video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No extra sensor; pose is estimated from the video.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Upper-body crop; pose graph with joint rotations"
+  ],
+  "field": "Segmented hand and lip regions",
+  "n": 15,
+  "matched": 15,
+  "matched_tier": "confirmed (unique studies, filtered, prior)",
+  "verdict": "ahead",
+  "note": "Ahead by design; the crop is never compared with a region-cropped model, and the pose stream adds 0.75 to 2.25 points.",
+  "sota": "8.35% PER, CSF22 [@papadimitriou2025multistream]"
+ },
+ "M07": {
+  "choice": [
+   "No lexicon or language model"
+  ],
+  "field": "No lexicon or language model",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Phoneme output decoded without language knowledge.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Phoneme sequence"
+  ],
+  "field": "Phoneme sequence",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No word or sentence output.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline recognition study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline recognition study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Corpus transcriptions"
+  ],
+  "field": "Corpus transcriptions",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Labels as distributed with each corpus.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Mandarin split over videos, sentence overlap not stated; runs not stated"
+  ],
+  "field": "Sentence-disjoint Mandarin split",
+  "n": 3,
+  "matched": 2,
+  "matched_tier": "confirmed (unique studies, filtered, prior)",
+  "verdict": "not_reported",
+  "note": "Split disjointness and runs not stated; the first held-out-cuer claim is preceded by FedCSR (32.6%), which the paper beats at 28.63%.",
+  "sota": "14.8% CER multi-cuer, 32.6% held-out cuers [@zhang2023fedcsr]"
+ },
+ "M13": {
+  "choice": [
+   "Two pose extractors per frame; cost not given"
+  ],
+  "field": "Not reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "No latency or per-frame cost for the two pose extractors.",
+  "sota": "–"
+ }
+}
