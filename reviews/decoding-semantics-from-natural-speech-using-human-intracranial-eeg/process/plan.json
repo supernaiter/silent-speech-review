@@ -1,0 +1,40 @@
+{
+ "target": "pmc-11844374-semieeg",
+ "first_public": "2025-02",
+ "window": "prior before 2024-08; concurrent 2024-08 to 2025-08; later after 2025-08",
+ "changed": [
+  "M04",
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "same as use: overt spontaneous speech; no separate training-time task",
+  "M02": "none beyond word labels; word2vec clusters as class labels",
+  "M03": "per-participant training, 5-fold cross-validation",
+  "M05": "clinical sEEG depth electrodes, 1908 bipolar channels in 14 participants, six band envelopes",
+  "M07": "pretrained word2vec vocabulary filters the words",
+  "M08": "one of 10 participant-specific semantic clusters per word",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "WhisperX transcripts, manually corrected, word onsets",
+  "M13": "offline; epilepsy monitoring participants with normal speech"
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "intracranial-word-meaning-decoding-task",
+   "inclusion_rule": "Decoders that classify or regress the meaning of individual words (semantic category, semantic domain, or a word-embedding target) from intracranial recordings (ECoG, sEEG, depth or cortical microelectrodes) under any task; versions merged. Excluded: encoding-only analyses (embedding to neural activity), reviews, decoders of word identity, phonemes or acoustics without a semantic label, sentence-level text generation, perception of non-linguistic objects or images. Design compared: the task during which word meaning is decoded: listening or reading (comprehension), covert judgment of presented words, cued overt production (naming, reading aloud), or spontaneous production in unscripted conversation.",
+   "pattern": "full-text scan: intracranial term and semantic/word-embedding near decod/classif, or natural/spontaneous conversation",
+   "design_field": "task",
+   "metric": "multi-class semantic accuracy vs chance"
+  },
+  {
+   "slot": "M06",
+   "topic": "intracranial-word-meaning-decoding-label",
+   "inclusion_rule": "Same population and window as the M04 topic. Design compared: the semantic label decoded: experimenter-defined categories (for example abstract vs concrete, animate vs inanimate), clusters derived from pretrained word embeddings, or regression onto the embedding itself.",
+   "pattern": "same as M04",
+   "design_field": "label",
+   "metric": "multi-class semantic accuracy vs chance"
+  }
+ ]
+}
