@@ -49,6 +49,37 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Neural (ECoG, sEEG, intracortical, EEG, MEG) studies of covert, imagined, mimed, inner or silent speech that decode or reconstruct speech and state how the covert ground truth is constructed. Design of interest: a continuous acoustic reconstruction scored against the same participant's overt recording of the same text, time-aligned (e.g. DTW). Boundary: class-label references, heard-stimulus references in perception studies and text-only references are other designs; acoustic whisper or NAM conversion is not neural; versions of one study count once.
 - Used in: [Decoding spectrotemporal features of overt and covert speech from the human cortex](../../reviews/decoding-spectrotemporal-features-of-overt-and-covert-speech-from-the-human-cortex/)
 
+## german-language-lip-reading
+
+- Table: [`german-language-lip-reading.csv`](german-language-lip-reading.csv) (0 slot-filled, 61 pattern match, usual design in 6, 7 read in full)
+- Inclusion rule: Machine lip-reading recognizers (visual-only or audio-visual; visemes, words, keywords or sentences) trained or tested on German speech video and reporting a recognition result, merged by real title; dated against the target's first public month 2022-01 (prior before 2021-07, [concurrent] 2021-07 to 2022-07, [later] after 2022-07). Boundary: perception and neuroscience studies, clinical speech-in-noise test material, synthesis and dubbing, surveys, visual language identification, and corpora of other languages that only name German in related work are excluded; multilingual systems count when they report a German result; the target's four versions are excluded.
+- Used in: [Development and evaluation of a deep learning algorithm for German word recognition from lip movements](../../reviews/development-and-evaluation-of-a-deep-learning-algorithm-for-german-word-recognition-from-lip-movements/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Seeing wake words: Audio-visual Keyword Spotting |  |  |
+| A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning |  |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation |  |  |
+| Intuitive Multilingual Audio-Visual Speech Recognition with a Single-Trained Model |  |  |
+| Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer |  |  |
+| Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations |  |  |
+| Transfer Learning from Visual Speech Recognition to Mouthing Recognition in German Sign Language |  |  |
+| Viseme Recognition Using Multiple Feature Matching |  |  |
+| A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning | 2022 |  |
+| Two-stage visual speech recognition for intensive care patients | 2022 |  |
+| Two-stage visual speech recognition for intensive care patients | 2023 |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation | 2023 |  |
+| Two-stage visual speech recognition for intensive care patients | 2023 |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| Speech Recognition Models are Strong Lip-readers | 2024 |  |
+| Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations | 2025 |  |
+| Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations | 2025 |  |
+| See me, hear me: integrating automatic speech recognition and lip-reading | 1994 |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | 1997 |  |
+| Neural Architectures for Sensor Fusion in Speech Recognition | 1997 |  |
+| AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES | 1999 |  |
+| isca-shdaifat05_interspeech | 2005 |  |
+
 ## imagined-speech-acoustic-reference
 
 - Table: [`imagined-speech-acoustic-reference.csv`](imagined-speech-acoustic-reference.csv) (234 slot-filled, 179 pattern match, usual design in 3, 3 read in full)

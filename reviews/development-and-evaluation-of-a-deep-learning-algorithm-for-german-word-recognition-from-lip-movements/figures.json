@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced German speech, YouTube"
+     ],
+     "field": "Voiced speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M02": {
+     "choice": [
+      "Vosk recognizer labels; test hand-checked"
+     ],
+     "field": "Labels aligned from the audio track",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in LRW [@chung2016lrw]; training-label errors unmeasured."
+    },
+    "M03": {
+     "choice": [
+      "From scratch; best validation epoch"
+     ],
+     "field": "Training on the target corpus",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Epoch chosen on the compared set."
+    },
+    "M04": {
+     "choice": [
+      "Word clips cut at audio-derived boundaries, padded to 28 frames"
+     ],
+     "field": "Pre-segmented words",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Boundaries need the audio track."
+    },
+    "M05": {
+     "choice": [
+      "Lip crop 150x100; 90x90 face compared"
+     ],
+     "field": "Mouth crop, of 172 decoders before 2019-09",
+     "n": 172,
+     "matched": 133,
+     "verdict": "standard",
+     "note": "Face gap confounded by resolution [@zhang2020roi]."
+    },
+    "M06": {
+     "choice": [
+      "Small 3D CNN (8-32 kernels) plus two bidirectional GRUs"
+     ],
+     "field": "3D convolutions with a recurrent back end",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LipNet design [@assael2016lipnet], smaller than word-level front ends of its time."
+    },
+    "M07": {
+     "choice": [
+      "None; 18-word closed set"
+     ],
+     "field": "None for word classification",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M08": {
+     "choice": [
+      "One of 18 words"
+     ],
+     "field": "Word class",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None in offline studies",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None in offline studies",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "38,391 clips, 18 words, 32 speakers; unreleased"
+     ],
+     "field": "Laboratory recordings, of 7 prior German recognizers",
+     "n": 7,
+     "matched": 6,
+     "verdict": "standard",
+     "note": "Seven earlier German recognizers, three closed-set word classifiers [@krone1997neural; @shdaifat2005system]."
+    },
+    "M12": {
+     "choice": [
+      "Seen 87.3%, unseen 62.61%; one run"
+     ],
+     "field": "One value per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Seen-speaker split by clip."
+    },
+    "M13": {
+     "choice": [
+      "Four V100 GPUs"
+     ],
+     "field": "Compute rarely reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Training hardware stated."
+    }
+   }
+  }
+ ]
+}
