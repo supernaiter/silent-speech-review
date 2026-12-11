@@ -1,0 +1,470 @@
+{
+ "topic": "ultrasound-tongue-self-supervised-pretraining",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*(ultrasound|\\bUTI\\b))(?=.*(self-supervis|masked|mask(ed)? model|contrastive|HuBERT|pretext))",
+ "scope": "ledger",
+ "fulltext_pattern": "(ultrasound|tongue).{0,150}(self-supervis|masked (auto|model|predict)|mask modeling|HuBERT)",
+ "inclusion_rule": "Include studies that pre-train an encoder on unlabelled ultrasound tongue images, with or without lip video, by a self-supervised objective (masked prediction or masked reconstruction, contrastive or clustering targets) before supervised fine-tuning for a speech or articulation task. Boundary: exclude synchronisation models whose pretext task is the end task, lip-to-ultrasound prediction trained on paired data, augmentation-only masking, encoders pre-trained only on non-ultrasound images, reviews and other signals; count versions once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 9,
+  "string_match_unique": 9,
+  "fulltext_only_folders": 7
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "TrainingRun.optimization=pre-train adamw b1=0.9 b2=0.95",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization=bs=512",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization=wd=0.05",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization=lr=6e-4",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization=100 epochs + 40 warmup",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization=~10h; fine-tune adamw b2=0.999",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization=bs=128",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization=lr=5e-4",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization=early stopping max 50 epochs",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966"
+    ]
+   },
+   {
+    "design": "TrainingRun.augmentation=random crop + horizontal flip (both stages)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "\\bWER\\b|word error|accuracy",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "0.0597",
+   "value": 0.0597,
+   "unit": "WER",
+   "raw": "unseen-speaker WER 0.0597/CER 0.0227",
+   "pid": "isca-wen26d_interspeech",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "PandaGPT dysarthria Accuracy",
+   "value": 0.6546,
+   "unit": "ratio",
+   "raw": "0.6546",
+   "pid": "arxiv-2509.13145",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER %",
+   "value": 4.2,
+   "unit": null,
+   "raw": "stroke-patient strain system 4.2% WER, +55% satisfaction in 5 patients (as cited)",
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (%)",
+   "value": 15.8,
+   "unit": "%",
+   "raw": "15.8",
+   "pid": "arxiv-2608.00803",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "best avg WER, speaker-dependent TaL1, tongue+lip fusion, 1018 utt (STD 10.13)",
+   "value": 23.34,
+   "unit": "wer_percent",
+   "raw": "23.34%",
+   "pid": "doi-10.1186-s13636-025-00403-8",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Top-1 word accuracy",
+   "value": 67.3,
+   "unit": "percent",
+   "raw": "67.3",
+   "pid": "arxiv-2512.16518",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "ablation accuracy CE only",
+   "value": 82.62,
+   "unit": "%",
+   "raw": "CE-only ablation 82.62%",
+   "pid": "doi-10.1109-ojemb.2024.3374966",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "control accuracy",
+   "value": 91.7,
+   "unit": "%",
+   "raw": "91.7",
+   "pid": "arxiv-2105.15162",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "arxiv-2608.17983",
+  "pmc-10427153-fusbi",
+  "isca-zhang26y-sonispeech",
+  "arxiv-2608.00803",
+  "arxiv-2008.09586",
+  "doi-10.1109-taslp.2021.3066303",
+  "arxiv-2105.15162"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2008.09586",
+   "key": "p:arxiv-2008.09586",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input"
+  },
+  {
+   "pid": "arxiv-2105.15162",
+   "key": "t:automaticaudiovisualsynchronisationforultrasoundtongueimaging",
+   "title": "Automatic audiovisual synchronisation for ultrasound tongue imaging",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "synchronisation is the end task"
+  },
+  {
+   "pid": "arxiv-2106.11769",
+   "key": "t:improvingultrasoundtongueimagereconstructionfromlipimagesusingselfsupervisedlear",
+   "title": "Improving Ultrasound Tongue Image Reconstruction from Lip Images Using Self-supervised Learning and Attention Mechanism",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2106.11769 | title=Improving Ultrasound Tongue Image Reconstruction from Lip Images Using Self-supervised",
+   "decision": "exclude",
+   "reason": "lip-to-ultrasound prediction trained on paired data, no fine-tuning stage"
+  },
+  {
+   "pid": "arxiv-2509.13145",
+   "key": "t:utillmapersonalizedarticulatoryspeechtherapyassistancesystembasedonmultimodallar",
+   "title": "UTI-LLM: A Personalized Articulatory-Speech Therapy Assistance System Based on Multimodal Large Language Model",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2509.13145 | title=UTI-LLM: A Personalized Articulatory-Speech Therapy Assistance System Based on Multimo",
+   "decision": "exclude",
+   "reason": "encoder pre-trained on natural images (CLIP), not on ultrasound"
+  },
+  {
+   "pid": "arxiv-2512.16518",
+   "key": "t:posterrecognizinghiddenintheearprivatekeyforreliablesilentspeechinterfaceusingmu",
+   "title": "Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2512.16518 | arxiv_id=2512.16518v1 | title=Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable",
+   "decision": "exclude",
+   "reason": "in-ear acoustic sensing, no ultrasound imaging"
+  },
+  {
+   "pid": "arxiv-2608.00803",
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldatasetforwearablesilentspeechinterfa",
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "acoustic sensing glasses, no ultrasound imaging"
+  },
+  {
+   "pid": "arxiv-2608.17983",
+   "key": "t:dualcotraincrossdatasetultrasoundtonguesegmentationunderextremedatascarcity",
+   "title": "DUALCO-TRAIN: CROSS-DATASET ULTRASOUND TONGUE SEGMENTATION UNDER EXTREME DATA SCARCITY",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "contour segmentation"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "key": "t:sensingtechnologiesforsilentspeechinterfaces",
+   "title": "Sensing technologies for silent speech interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Sensing technologies for silent speech interfaces | needs_manual_check=cited metrics are secondhand: values summar",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1109-ojemb.2024.3374966",
+   "key": "s:Xu 2024",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "venue=IEEE Open Journal of Engineering in Medicine and Biology | needs_manual_check=accepted author version processed; f",
+   "decision": "include",
+   "study": "Xu 2024",
+   "first_public": "2024-03",
+   "timing": "prior",
+   "design": "masked image modelling pre-training (random, vertical or horizontal masks) on ultrasound images, then supervised classification of tongue images",
+   "reason": "self-supervised pre-training on ultrasound tongue images"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2021.3066303",
+   "key": "t:anoverviewofdeeplearningbasedaudiovisualspeechenhancementandseparation",
+   "title": "An Overview of Deep-Learning-Based Audio-Visual Speech Enhancement and Separation",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, no ultrasound"
+  },
+  {
+   "pid": "doi-10.1186-s13636-025-00403-8",
+   "key": "t:silentspeechrecognitionusingvisualcascadingfusionoftonguelipmovementsbasedonpret",
+   "title": "Silent speech recognition using visual cascading fusion of tongue-lip movements based on pre-trained and fine-tuned model",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1186-s13636-025-00403-8 | doi=10.1186/s13636-025-00403-8 | title=Silent speech recognition using visual",
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "isca-eshky19_interspeech",
+   "key": "t:synchronisingaudioandultrasoundbylearningcrossmodalembeddings",
+   "title": "Synchronising audio and ultrasound by learning cross-modal embeddings",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Synchronising audio and ultrasound by learning cross-modal embeddings | system_name=UltraSync: ~200ms windows of 5",
+   "decision": "exclude",
+   "reason": "synchronisation is the end task"
+  },
+  {
+   "pid": "isca-ibrahimov26-tongueroi",
+   "key": "t:ontheroleofthetongueregioninultrasoundtoacousticmapping",
+   "title": "On the Role of the Tongue Region in Ultrasound-to-Acoustic Mapping",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=On the Role of the Tongue Region in Ultrasound-to-Acoustic Mapping | authors=Ibrahim Ibrahimov, Gabor Gosztolya, C",
+   "decision": "exclude",
+   "reason": "ultrasound-to-acoustic mapping without self-supervised pre-training"
+  },
+  {
+   "pid": "isca-wen26d_interspeech",
+   "key": "t:towardsrobustultrasoundbasedsilentspeechrecognitionlearningphysicsawareandcontex",
+   "title": "Towards Robust Ultrasound-based Silent Speech Recognition: Learning Physics-Aware and Context-Rich Representations",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-wen26d_interspeech | title=Towards Robust Ultrasound-based Silent Speech Recognition: Learning Physics-Awa",
+   "decision": "exclude",
+   "reason": "temporal masking used as augmentation, not as pre-training ([later])"
+  },
+  {
+   "pid": "isca-zhang26y-sonispeech",
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldatasetforwearablesilentspeechinterfa",
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "acoustic sensing glasses, no ultrasound imaging"
+  },
+  {
+   "pid": "pmc-10427153-fusbi",
+   "key": "t:theemergenceoffunctionalultrasoundfornoninvasivebraincomputerinterfaces",
+   "title": "The Emergence of Functional Ultrasound for Noninvasive Brain-Computer Interfaces",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "functional ultrasound of the brain"
+  },
+  {
+   "pid": "doi-10.1587-transinf.2021edp7090",
+   "key": "s:Wang 2021",
+   "title": "Representation Learning of Tongue Dynamics for a Silent Speech Interface",
+   "via": [
+    "added"
+   ],
+   "decision": "exclude",
+   "first_public": "2021-12",
+   "timing": "prior",
+   "reason": "representation learning on unlabelled ultrasound tongue images by a 3D CNN, without a supervised fine-tuning stage; found by a follow-up search on representation learning, unsupervised and autoencoder terms"
+  }
+ ],
+ "usual_approach": {
+  "design": "masked image modelling on ultrasound tongue images before supervised fine-tuning",
+  "n": 1,
+  "tier": "confirmed",
+  "population_unique": 1,
+  "pids": [
+   "doi-10.1109-ojemb.2024.3374966"
+  ],
+  "note": "1 prior study in this topic (Xu et al. 2024, tongue-image classification). Among the 19 prior tongue-plus-lip recognizers of the M06 topic none pre-trains a deep encoder by masked prediction; 4 learn image features without labels by autoencoders (Liu 2016 from its title, Ji 2018, Li 2019, Kimura 2020 using such features). Masked cluster prediction on lip video dates from 2022 (AV-HuBERT). [concurrent] 0; [later] 0. Wang et al. 2021 learned representations of unlabelled tongue images without fine-tuning (excluded).",
+  "cutoff": "prior = first public before 2024-10 (target first public 2025-04, online publication); [concurrent] = 2024-10 to 2025-10; [later] = after 2025-10. Versions of one study are merged by title; same-group papers count as separate studies."
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1109-ojemb.2024.3374966",
+   "role": "prior",
+   "loc": "Abstract; Sec. II-III",
+   "quote": "we present a pre-training method based on mask modeling specifically designed for ultrasound data"
+  },
+  {
+   "pid": "arxiv-1903.00888",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we explore unsupervised convolutional network architecture for the feature extraction in the ultrasound tongue image"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "missed": []
+ },
+ "state_of_the_art": null,
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 9,
+  "fulltext_only_folders": 7,
+  "usual_approach": {
+   "design": "masked image modelling on ultrasound tongue images before supervised fine-tuning",
+   "n": 1,
+   "tier": "confirmed",
+   "population_unique": 1
+  },
+  "state_of_the_art": {
+   "metric": "0.0597",
+   "value": 0.0597,
+   "unit": "WER",
+   "raw": "unseen-speaker WER 0.0597/CER 0.0227",
+   "pid": "isca-wen26d_interspeech",
+   "year": 2026,
+   "tier": "ledger only",
+   "source": "ledger candidate, not yet confirmed"
+  },
+  "read": 2,
+  "read_prior": [
+   "arxiv-1903.00888",
+   "doi-10.1109-ojemb.2024.3374966"
+  ],
+  "unread": 0,
+  "confirmed_unique": 1,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "silent-speech-recognition-using-visual-cascading-fusion-of-tongue-lip-movements-based-on-pre-trained"
+ ]
+}

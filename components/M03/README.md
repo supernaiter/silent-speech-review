@@ -2874,6 +2874,16 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The 165-study video-to-speech population of components/M06/video-to-speech-synthesis, classified from the full text (reference list removed) by the training corpora and scale it names: GRID, LRW, LRS3, VoxCeleb2 audio-visual data, a corpus size of 1,000 hours or more, and model-size scaling. Boundary: a study counts under every corpus its text names, including related-work and evaluation-only mentions (upper bound); audio-only pre-training corpora are not counted; versions once.
 - Used in: [Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis](../../reviews/learning-individual-speaking-styles-for-accurate-lip-to-speech-synthesis/), [SVTS: Scalable Video-to-Speech Synthesis](../../reviews/svts-scalable-video-to-speech-synthesis/)
 
+## ultrasound-tongue-self-supervised-pretraining
+
+- Table: [`ultrasound-tongue-self-supervised-pretraining.csv`](ultrasound-tongue-self-supervised-pretraining.csv) (1526 slot-filled, 9 pattern match, usual design in 1, 2 read in full)
+- Inclusion rule: Include studies that pre-train an encoder on unlabelled ultrasound tongue images, with or without lip video, by a self-supervised objective (masked prediction or masked reconstruction, contrastive or clustering targets) before supervised fine-tuning for a speech or articulation task. Boundary: exclude synchronisation models whose pretext task is the end task, lip-to-ultrasound prediction trained on paired data, augmentation-only masking, encoders pre-trained only on non-ultrasound images, reviews and other signals; count versions once.
+- Used in: [Silent speech recognition using visual cascading fusion of tongue-lip movements based on pre-trained and fine-tuned model](../../reviews/silent-speech-recognition-using-visual-cascading-fusion-of-tongue-lip-movements-based-on-pre-trained/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.1109-ojemb.2024.3374966 | 2024 |  |
+
 ## unlabeled-test-time-adaptation
 
 - Table: [`unlabeled-test-time-adaptation.csv`](unlabeled-test-time-adaptation.csv) (1526 slot-filled, 26 pattern match, usual design in 11, 2 read in full)

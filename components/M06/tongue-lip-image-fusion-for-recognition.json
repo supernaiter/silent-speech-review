@@ -1,0 +1,5331 @@
+{
+ "topic": "tongue-lip-image-fusion-for-recognition",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*(ultrasound|\\bUTI\\b))(?=.*\\blip)",
+ "scope": "ledger",
+ "fulltext_pattern": "(ultrasound|tongue).{0,120}\\blips?\\b.{0,120}(recogni|WER|word error)",
+ "inclusion_rule": "Include studies that recognize phones, words or sentences as text from ultrasound tongue images together with lip video (frontal or profile), silent or audible articulation, and report a recognition error or accuracy; classify how the two image streams are combined. Boundary: exclude ultrasound-only or lips-only recognizers, articulatory-to-acoustic synthesis without a recognition score of its own, speech enhancement, synchronisation, contour tracking, phonetics and clinical studies, reviews, and studies with no ultrasound tongue input; count versions once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 76,
+  "string_match_unique": 65,
+  "fulltext_only_folders": 318
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "technical_essence=dct-30 visual features (benchmark) or deep autoencoder features of dim k",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1709.06818"
+    ]
+   },
+   {
+    "design": "technical_essence=kaldi flat-start mono/tri + lda/mllt + sat-fmllr + tdnn, bigram lm",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2011.09804"
+    ]
+   },
+   {
+    "design": "technical_essence=3dcnn encoder (512-d) per modality; concat for t+l",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2011.09804"
+    ]
+   },
+   {
+    "design": "technical_essence=ultrasync offset prediction",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2011.09804"
+    ]
+   },
+   {
+    "design": "technical_essence=45ms step",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2011.09804"
+    ]
+   },
+   {
+    "design": "technical_essence=25 candidates",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2011.09804"
+    ]
+   },
+   {
+    "design": "technical_essence=unsupervised fine-tune on baseline decode output per test set",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2103.00333"
+    ]
+   },
+   {
+    "design": "technical_essence=kaldi mono/triphone + lda/mllt + sat-fmllr + tdnn acoustic model, bigram lm",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2103.00333"
+    ]
+   },
+   {
+    "design": "technical_essence=fc bottleneck extractor on uti+video frames",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2103.00333"
+    ]
+   },
+   {
+    "design": "technical_essence=cosine-distance 1-nn leave-one-out on fc#1/fc#2 swish|linear embeddings",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2106.04552"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "\\bWER\\b|word error|phone (accuracy|recognition)|recognition accuracy",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "sEMG silent-speech recognition WER as low as 3% (limited vocabulary, speaker-dependent, from reviewed study)",
+   "value": 0.03,
+   "unit": null,
+   "raw": "WERs as low as 3%",
+   "pid": "doi-10.1109-access.2020.3026579",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER",
+   "value": 0.2696,
+   "unit": null,
+   "raw": "WER=0.2696",
+   "pid": "arxiv-2603.11877",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "transcription WER 25-word pool",
+   "value": 0.31,
+   "unit": null,
+   "raw": "31%",
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "speaker-wise WER LSE slope",
+   "value": 0.81,
+   "unit": "1",
+   "raw": "0.81",
+   "pid": "arxiv-2304.05574",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T4 WER a dep TaL1",
+   "value": 3.42,
+   "unit": "%",
+   "raw": "3.42",
+   "pid": "arxiv-2011.09804",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Voicing Silent Speech closed-vocabulary WER",
+   "value": 3.6,
+   "unit": "percent",
+   "raw": "WER of 3.6%",
+   "pid": "doi-10.3390-s21041399",
+   "year": 2021,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER %",
+   "value": 4.2,
+   "unit": null,
+   "raw": "stroke-patient strain system 4.2% WER, +55% satisfaction in 5 patients (as cited)",
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "6.4% WER achieved with deep learning (vs 17.4% 2010 baseline)",
+   "value": 6.4,
+   "unit": "percent",
+   "raw": "WER with deep learning on identical SSC features/decoding",
+   "pid": "doi-10.1016-j.specom.2018.02.002",
+   "year": 2018,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Ji WER GMM",
+   "value": 6.45,
+   "unit": "percent",
+   "raw": "Ji et al. WER for GMM (Table 2)",
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "GRID unseen WER 8.6→7.3 (UBM_PH); Korean 4.60→4.20; 15/10% rel",
+   "value": 7.3,
+   "unit": "%",
+   "raw": "GRID unseen-speaker WER: baseline 8.6 → 7.7 (GMM-UBM) / 7.6 (TS) / 7.3 (PH); Korean 4.60→4.20; ~15/10% relative gains",
+   "pid": "isca-kandala19_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "isca-baldwin99_avsp",
+  "isca-zheng23b-usenhance",
+  "isca-seneviratne19_interspeech",
+  "pmc-6080691-smcortex",
+  "isca-youssef10_interspeech",
+  "arxiv-2307.02471",
+  "l2w2010-badin-visual-articulatory-feedback",
+  "doi-10.1016-j.isci.2018.09.016",
+  "isca-berry14_interspeech",
+  "isca-hu05b_interspeech",
+  "isca-toutios12_interspeech",
+  "isca-ore07_interspeech",
+  "isca-wand17_interspeech",
+  "isca-sivaraman15_interspeech",
+  "doi-10.3389-fnins.2011.00065",
+  "pmc-10923813-dialogsupp",
+  "doi-10.21437-speechprosody.2008-25",
+  "pmc-13075076-tongue-mi-wheelchair",
+  "isca-kim17g_dcca",
+  "doi-10.1038-s41586-021-04270-z",
+  "pmc-11393141-7t-phoneme",
+  "issp2011-hueber-ema-silent",
+  "arxiv-1708.01565",
+  "isca-kim17g_ssr",
+  "isca-kim14_interspeech",
+  "isca-smith25b-brainstem",
+  "isca-wu23k_interspeech",
+  "isca-zhu15_interspeech",
+  "pmc-5083024-tonguemri",
+  "doi-10.1038-s41593-026-02456-0"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1201.4080",
+   "key": "t:progressinanimationofanemacontrolledtonguemodelforacousticvisualspeechsynthesis",
+   "title": "Progress in Animation of an EMA-Controlled Tongue Model for Acoustic-Visual Speech Synthesis",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, fmri, microphone, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-1411.4114",
+   "key": "t:definitionofvisualspeechelementandresearchonamethodofextractingfeaturevectorfork",
+   "title": "Definition of Visual Speech Element and Research on a Method of Extracting Feature Vector for Korean Lip-Reading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-1601.08188",
+   "key": "t:lipreadingwithlongshorttermmemoryicassp2016",
+   "title": "Lipreading with Long Short-Term Memory (ICASSP 2016)",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-1612.06114",
+   "key": "t:arealtimeframeworkforvisualfeedbackofarticulatorydatausingstatisticalshapemodels",
+   "title": "A real-time framework for visual feedback of articulatory data using statistical shape models",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-1704.08028",
+   "key": "t:towardsestimatingtheupperboundofvisualspeechrecognitionthevisuallipreadingfeasib",
+   "title": "Towards Estimating the Upper Bound of Visual-Speech Recognition: The Visual Lip-Reading Feasibility Database (FG 2017)",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-1708.01565",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtrainingwandschmidhube",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training (Wand & Schmidhuber)",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-1709.06818",
+   "key": "s:Ji 2018",
+   "title": "Updating the silent speech challenge benchmark with deep learning",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-1709.06818 | title=Updating the silent speech challenge benchmark with deep learning | venue=INTERSPEECH",
+   "decision": "include",
+   "study": "Ji 2018",
+   "first_public": "2017-09",
+   "timing": "prior",
+   "fusion": "per-stream features combined",
+   "features": "DCT or autoencoder",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "arxiv-1807.00619",
+   "key": "t:harnessingaiforspeechreconstructionusingmultiviewsilentvideofeed",
+   "title": "Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-1905.01974",
+   "key": "t:anoveltaskorientedtextcorpusinsilentspeechrecognitionanditsnaturallanguagegenera",
+   "title": "A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: none recorded); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-1908.02590",
+   "key": "p:arxiv-1908.02590",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2006.12594",
+   "key": "t:articulatorywavenetautoregressivemodelforacoustictoarticulatoryinversion",
+   "title": "Articulatory-WaveNet: Autoregressive Model For Acoustic-to-Articulatory Inversion",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2009.02110",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2011.09804",
+   "key": "s:Ribeiro 2021 TaL",
+   "title": "TaL: a synchronised multi-speaker corpus of ultrasound tongue imaging, audio, and lip videos",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2011.09804 | title=TaL: a synchronised multi-speaker corpus of ultrasound tongue imaging, audio, and lip",
+   "decision": "include",
+   "study": "Ribeiro 2021 TaL",
+   "first_public": "2020-11",
+   "timing": "prior",
+   "fusion": "per-stream DCT features",
+   "features": "DCT",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "arxiv-2103.00333",
+   "key": "s:Ribeiro 2021 silent vs modal",
+   "title": "Silent versus modal multi-speaker speech recognition from ultrasound and video",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2103.00333 | title=Silent versus modal multi-speaker speech recognition from ultrasound and video | venue",
+   "decision": "include",
+   "study": "Ribeiro 2021 silent vs modal",
+   "first_public": "2021-02",
+   "timing": "prior",
+   "fusion": "per-stream bottleneck features",
+   "features": "supervised CNN per stream",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "arxiv-2105.15162",
+   "key": "t:automaticaudiovisualsynchronisationforultrasoundtongueimaging",
+   "title": "Automatic audiovisual synchronisation for ultrasound tongue imaging",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2105.15162 | title=Automatic audiovisual synchronisation for ultrasound tongue imaging | venue=Interspeec",
+   "decision": "exclude",
+   "reason": "audio-ultrasound synchronisation, no recognition"
+  },
+  {
+   "pid": "arxiv-2106.04552",
+   "key": "t:neuralspeakerembeddingsforultrasoundbasedsilentspeechinterfaces",
+   "title": "Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2106.04552 | title=Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces | venue=Inters",
+   "decision": "exclude",
+   "reason": "speaker embeddings for ultrasound-to-speech, ultrasound only"
+  },
+  {
+   "pid": "arxiv-2106.11769",
+   "key": "t:improvingultrasoundtongueimagereconstructionfromlipimagesusingselfsupervisedlear",
+   "title": "Improving Ultrasound Tongue Image Reconstruction from Lip Images Using Self-supervised Learning and Attention Mechanism",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2106.11769 | title=Improving Ultrasound Tongue Image Reconstruction from Lip Images Using Self-supervised",
+   "decision": "exclude",
+   "reason": "lip-to-ultrasound image prediction, no recognition"
+  },
+  {
+   "pid": "arxiv-2203.17072",
+   "key": "t:manipulationoforalcancerspeechusingneuralarticulatorysynthesis",
+   "title": "Manipulation of oral cancer speech using neural articulatory synthesis",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2205.13755",
+   "key": "t:acoustictoarticulatoryspeechinversionwithmultitasklearning",
+   "title": "Acoustic-to-articulatory Speech Inversion with Multi-task Learning",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2206.07327",
+   "key": "t:exploitingcrossdomainandcrosslingualultrasoundtongueimagingfeaturesforelderlyand",
+   "title": "Exploiting Cross-domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "acoustic speech recognition with ultrasound features, ultrasound only"
+  },
+  {
+   "pid": "arxiv-2210.11723",
+   "key": "t:evidenceofvocaltractarticulationinselfsupervisedlearningofspeech",
+   "title": "Evidence of Vocal Tract Articulation in Self-Supervised Learning of Speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2210.15173",
+   "key": "t:articulationganunsupervisedmodelingofarticulatorylearning",
+   "title": "Articulation GAN: Unsupervised Modeling of Articulatory Learning",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2302.06774",
+   "key": "t:speakerindependentacoustictoarticulatoryspeechinversion",
+   "title": "Speaker-Independent Acoustic-to-Articulatory Speech Inversion",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2304.05574",
+   "key": "t:speechreconstructionfromsilenttongueandliparticulationbypseudotargetgenerationan",
+   "title": "Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation and Domain Adversarial Training",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2304.05574 | title=Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generat",
+   "decision": "exclude",
+   "reason": "speech synthesis from tongue and lips, no recognizer of its own"
+  },
+  {
+   "pid": "arxiv-2305.14933",
+   "key": "t:incorporatingultrasoundtongueimagesforaudiovisualspeechenhancementthroughknowled",
+   "title": "Incorporating Ultrasound Tongue Images for Audio-Visual Speech Enhancement through Knowledge Distillation",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2305.14933 | title=Incorporating Ultrasound Tongue Images for Audio-Visual Speech Enhancement through Kno",
+   "decision": "exclude",
+   "reason": "audio-visual speech enhancement"
+  },
+  {
+   "pid": "arxiv-2306.08314",
+   "key": "t:automatedspeakerindependentvisualspeechrecognitionacomprehensivesurvey",
+   "title": "Automated Speaker Independent Visual Speech Recognition: A Comprehensive Survey",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2306.12789",
+   "key": "t:russianassimilatorypalatalizationisincompleteneutralization",
+   "title": "Russian assimilatory palatalization is incomplete neutralization",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2307.02471",
+   "key": "t:deepspeechsynthesisfrommribasedarticulatoryrepresentations",
+   "title": "Deep Speech Synthesis from MRI-Based Articulatory Representations",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2309.10455",
+   "key": "t:incorporatingultrasoundtongueimagesforaudiovisualspeechenhancement",
+   "title": "Incorporating Ultrasound Tongue Images for Audio-Visual Speech Enhancement",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2309.10455 | title=Incorporating Ultrasound Tongue Images for Audio-Visual Speech Enhancement | authors=R",
+   "decision": "exclude",
+   "reason": "audio-visual speech enhancement"
+  },
+  {
+   "pid": "arxiv-2310.16287",
+   "key": "t:towardsstreamingspeechtoavatarsynthesis",
+   "title": "Towards Streaming Speech-to-Avatar Synthesis",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2312.09572",
+   "key": "t:iruwbradarbasedcontactlesssilentspeechrecognitionofvowelsconsonantswordsandphras",
+   "title": "IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: strain_sensor); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2406.17329",
+   "key": "t:speakerindependentacoustictoarticulatoryinversionthroughmultichannelattentiondis",
+   "title": "Speaker-Independent Acoustic-to-Articulatory Inversion through Multi-Channel Attention Discriminator",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2408.04363",
+   "key": "t:simulatingarticulatorytrajectorieswithphonologicalfeatureinterpolation",
+   "title": "Simulating articulatory trajectories with phonological feature interpolation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2504.13308",
+   "key": "t:acoustictoarticulatoryinversionofspeechdatadrivenapproacheschallengesapplication",
+   "title": "Acoustic to Articulatory Inversion of Speech; Data Driven Approaches, Challenges, Applications, and Future Scope",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review of articulatory inversion"
+  },
+  {
+   "pid": "arxiv-2509.04507-dualstg",
+   "key": "t:fromsilentsignalstonaturallanguageadualstagetransformerllmapproach",
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach | authors=Nithyashree Sivasubramani",
+   "decision": "exclude",
+   "reason": "EMG data (Digital Voicing), no ultrasound"
+  },
+  {
+   "pid": "arxiv-2509.23225",
+   "key": "t:ultraunetrealtimeultrasoundtonguesegmentationfordiverselinguisticandimagingcondi",
+   "title": "UltraUNet: Real-Time Ultrasound Tongue Segmentation for Diverse Linguistic and Imaging Conditions",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2509.23225 | title=UltraUNet: Real-Time Ultrasound Tongue Segmentation for Diverse Linguistic and Imaging",
+   "decision": "exclude",
+   "reason": "contour segmentation"
+  },
+  {
+   "pid": "arxiv-2510.18629",
+   "key": "t:dynamicalmodelparametersfromultrasoundtonguekinematics",
+   "title": "Dynamical model parameters from ultrasound tongue kinematics",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2510.18629 | title=Dynamical model parameters from ultrasound tongue kinematics | authors=Sam Kirkham, Pa",
+   "decision": "exclude",
+   "reason": "tongue kinematics"
+  },
+  {
+   "pid": "arxiv-2511.07955",
+   "key": "t:speechemotionrecognitionwithphonationexcitationinformationandarticulatorykinemat",
+   "title": "Speech Emotion Recognition with Phonation Excitation Information and Articulatory Kinematics",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, vibration_sensor, microphone, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2603.10324",
+   "key": "t:nasovoceanosemountedlowaudibilityspeechinterfaceforalwaysavailablespeechinteract",
+   "title": "NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: none recorded); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-2603.11877",
+   "key": "t:silentspeechinterfacesintheeraoflargelanguagemodelsacomprehensivetaxonomyandsyst",
+   "title": "Silent Speech Interfaces in the Era of Large Language Models: A Comprehensive Taxonomy and Systematic Review",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2603.11877 | arxiv_id=2603.11877v1 | source_url=https://arxiv.org/pdf/2603.11877v1 | title=Silent Speech",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2603.17543",
+   "key": "t:auroramodelofformanttotongueinversionfordidacticandclinicalapplications",
+   "title": "AURORA Model of Formant-to-Tongue Inversion for Didactic and Clinical Applications",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.17543 | title=AURORA Model of Formant-to-Tongue Inversion for Didactic and Clinical Applications | a",
+   "decision": "exclude",
+   "reason": "formant-to-tongue inversion"
+  },
+  {
+   "pid": "conf-icphs2011-cai-visual-speech-recognition",
+   "key": "s:Cai 2011 ICPhS",
+   "title": "A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface",
+   "year": 2011,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=conf:icphs2011/cai_visual_speech_recognition | title=A Visual Speech Recognition System for an Ultrasound-based",
+   "decision": "include",
+   "study": "Cai 2011 ICPhS",
+   "first_public": "2011-08",
+   "timing": "prior",
+   "fusion": "per-stream features concatenated",
+   "features": "PCA or DCT",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "conf-issp2008-hueber-acquisition",
+   "key": "t:acquisitionofultrasoundvideoandacousticspeechdataforasilentspeechinterfaceapplic",
+   "title": "Acquisition of Ultrasound, Video and Acoustic Speech Data for a Silent-Speech Interface Application",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=conf:issp2008/hueber_acquisition | title=Acquisition of Ultrasound, Video and Acoustic Speech Data for a Silent",
+   "decision": "exclude",
+   "reason": "acquisition system, no recognition score"
+  },
+  {
+   "pid": "doi-10.1007-978-3-030-05587-5_16",
+   "key": "t:determiningtheoptimalnumberofmegtrialsamachinelearningandspeechdecodingperspecti",
+   "title": "Determining the Optimal Number of MEG Trials: A Machine Learning and Speech Decoding Perspective",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: meg, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "key": "t:decodingsilentspeechamachinelearningperspectiveondatamethodsandframeworks",
+   "title": "Decoding silent speech: a machine learning perspective on data, methods, and frameworks",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi:10.1007/s00521-024-10456-z | title=Decoding silent speech: a machine learning perspective on data, methods,",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1007-s10548-024-01034-6",
+   "key": "p:doi-10.1007-s10548-024-01034-6",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2015.02.003",
+   "key": "t:datadrivenarticulatorysynthesiswithdeepneuralnetworks",
+   "title": "Data driven articulatory synthesis with deep neural networks",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2015.09.008",
+   "key": "s:Hueber and Bailly 2016",
+   "title": "Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM",
+   "year": 2016,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi:10.1016/j.csl.2015.09.008 | title=Statistical Conversion of Silent Articulation into Audible Speech using F",
+   "decision": "include",
+   "study": "Hueber and Bailly 2016",
+   "first_public": "2015-04",
+   "timing": "prior",
+   "fusion": "per-stream features",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "doi-10.1016-j.isci.2018.09.016",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: none recorded); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "key": "t:silentspeechinterfaces",
+   "title": "Silent speech interfaces",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "venue=Speech Communication | doi=10.1016/j.specom.2009.08.002 | title=Silent speech interfaces | authors=B. Denby, T. Sc",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.11.004",
+   "key": "s:Hueber 2010",
+   "title": "Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips | intended",
+   "decision": "include",
+   "study": "Hueber 2010",
+   "first_public": "2009-11",
+   "timing": "prior",
+   "fusion": "per-stream features concatenated (feature fusion)",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2018.02.002",
+   "key": "s:Ji 2018",
+   "title": "Updating the Silent Speech Challenge benchmark with deep learning",
+   "year": 2018,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Updating the Silent Speech Challenge benchmark with deep learning | authors=Yan Ji; Licheng Liu; Hongcui Wang; Zhi",
+   "decision": "include",
+   "study": "Ji 2018",
+   "first_public": "2017-09",
+   "timing": "prior",
+   "fusion": "per-stream features combined",
+   "features": "DCT or autoencoder",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2020.07.001",
+   "key": "p:doi-10.1016-j.specom.2020.07.001",
+   "title": null,
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Speech Communication 123, 83-97 (2020) | needs_manual_check=Fig.1/2/3 headset photos + marker config, Tables 1-2 m",
+   "decision": "exclude",
+   "reason": "headset accuracy study"
+  },
+  {
+   "pid": "doi-10.1038-nature11897",
+   "key": "p:doi-10.1038-nature11897",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1038-nature12935",
+   "key": "p:doi-10.1038-nature12935",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "key": "p:doi-10.1038-s41586-019-1119-1",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1038-s41586-021-04270-z",
+   "key": "p:doi-10.1038-s41586-021-04270-z",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1038-s41593-026-02456-0",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1038-s41597-026-07237-9",
+   "key": "t:saitemaatridimensionalelectromagneticarticulographydatabaseformandarinwithdivers",
+   "title": "SAIT-EMA: A Tridimensional Electromagnetic Articulography Database for Mandarin with Diverse Language Backgrounds",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1038-s41597-026-07704-3",
+   "key": "t:amultimodalspeechproductiondatasetwithtimealignedarticulographyeegaudioandvocalt",
+   "title": "A multimodal speech-production dataset with time-aligned articulography, EEG, audio, and vocal-tract anatomy",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg, other, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1038-s41598-018-26801-x",
+   "key": "t:reallifespeechproductionandperceptionhaveasharedpremotorcorticalsubstrate",
+   "title": "Real-life speech production and perception have a shared premotor-cortical substrate",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1038-s41598-019-50834-5",
+   "key": "t:classificationofarticulatormovementsandmovementdirectionfromsensorimotorcortexac",
+   "title": "Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-07842-9",
+   "key": "t:silentspeechcommandwordrecognitionusingsteppedfrequencycontinuouswaveradar",
+   "title": "Silent speech command word recognition using stepped frequency continuous wave radar",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: radar); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1038-s42003-019-0360-3",
+   "key": "t:humanmotorcortexreliesonsparseandactionspecificactivationduringlaughingsmilingan",
+   "title": "Human motor cortex relies on sparse and action-specific activation during laughing, smiling and speech production",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "key": "t:sensingtechnologiesforsilentspeechinterfaces",
+   "title": "Sensing technologies for silent speech interfaces",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Sensing technologies for silent speech interfaces | needs_manual_check=cited metrics are secondhand: values summar",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1044-1092-4388-2013-12-0030",
+   "key": "p:doi-10.1044-1092-4388-2013-12-0030",
+   "title": null,
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1044-2015_jslhr-s-14-0112",
+   "key": "t:anoptimalsetoffleshpointsontongueandlipsforspeechmovementclassification",
+   "title": "An Optimal Set of Flesh Points on Tongue and Lips for Speech-Movement Classification",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1044-2023_jslhr-22-00319",
+   "key": "t:magtrackawearabletonguemotiontrackingsystemforsilentspeechinterfaces",
+   "title": "MagTrack: A Wearable Tongue Motion Tracking System for Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1073-pnas.2002887117",
+   "key": "t:visionperceptuallyrestoresauditoryspectraldynamicsinspeech",
+   "title": "Vision perceptually restores auditory spectral dynamics in speech",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1073-pnas.2002887117 | doi=10.1073/pnas.2002887117 | title=Vision perceptually restores auditory spectra",
+   "decision": "exclude",
+   "reason": "perception study"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adf50e",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.adf50e",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.ae4cca",
+   "key": "t:acrossspeakerarticulatoryreconstructionfromsensorimotorcortexforgeneralizablebra",
+   "title": "Across-speaker articulatory reconstruction from sensorimotor cortex for generalizable brain-computer interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1101-2025.10.08.680888",
+   "key": "p:doi-10.1101-2025.10.08.680888",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3026579",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Silent Speech Interfaces for Speech Restoration: A Review | venue=IEEE Access 8:177995-178026 | intended_use_cases",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1109-access.2023.3344177",
+   "key": "p:doi-10.1109-access.2023.3344177",
+   "title": null,
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: radar); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2009.4960405",
+   "key": "t:voiceconversionforvarioustypesofbodytransmittedspeech",
+   "title": "Voice conversion for various types of body transmitted speech",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: vibration_sensor, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2010.5495712",
+   "key": "t:reconstructingthefulltonguecontourfromemaxraymicrobeam",
+   "title": "Reconstructing the Full Tongue Contour from EMA/X-ray Microbeam",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "tongue contour reconstruction"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472852",
+   "key": "t:lipreadingwithlongshorttermmemory",
+   "title": "Lipreading with Long Short-Term Memory",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1109-slt48900.2021.9383619",
+   "key": "s:Ribeiro 2021 TaL",
+   "title": "TaL: A Synchronised Multi-Speaker Corpus of Ultrasound Tongue Imaging, Audio, and Lip Videos",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi:10.1109/SLT48900.2021.9383619 | title=TaL: A Synchronised Multi-Speaker Corpus of Ultrasound Tongue Imaging",
+   "decision": "include",
+   "study": "Ribeiro 2021 TaL",
+   "first_public": "2020-11",
+   "timing": "prior",
+   "fusion": "per-stream DCT features",
+   "features": "DCT",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2758999",
+   "key": "t:speakerindependentsilentspeechrecognitionfromfleshpointarticulatorymovementsusin",
+   "title": "Speaker-Independent Silent Speech Recognition from Flesh-Point Articulatory Movements Using an LSTM Neural Network",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2015.2464702",
+   "key": "t:speakeradaptiveacousticarticulatoryinversionusingcascadedgaussianmixtureregressi",
+   "title": "Speaker-Adaptive Acoustic-Articulatory Inversion using Cascaded Gaussian Mixture Regression",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2651398",
+   "key": "t:acousticarticulatorymappingforspeakeradaptationthejointgaussianmixtureregression",
+   "title": "Acoustic-Articulatory Mapping for Speaker Adaptation: The Joint Gaussian Mixture Regression (J-GMR)",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2752365",
+   "key": "t:biosignalbasedspokencommunicationasurvey",
+   "title": "Biosignal-based Spoken Communication: A Survey",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: none recorded); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.ado9576",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearablemotioncaptureandspe",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.adz9968",
+   "key": "t:realtimedecodingoffullspectrumchineseusingbraincomputerinterface",
+   "title": "Real-time decoding of full-spectrum Chinese using brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1145-3411764.3445430",
+   "key": "t:acceptabilityofspeechandsilentspeechinputmethodsinprivateandpublic",
+   "title": "Acceptability of Speech and Silent Speech Input Methods in Private and Public",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1145-3491102.3502015",
+   "key": "p:doi-10.1145-3491102.3502015",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: electropalatography); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1155-s1110865702206046",
+   "key": "p:doi-10.1155-s1110865702206046",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera, magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1177-00238309241270741",
+   "key": "t:importanceofvisualsupportthroughlipreadingintheidentificationofwordsinspanishlan",
+   "title": "Importance of Visual Support Through Lipreading in the Identification of Words in Spanish Language",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1186-s13636-025-00403-8",
+   "key": "t:silentspeechrecognitionusingvisualcascadingfusionoftonguelipmovementsbasedonpret",
+   "title": "Silent speech recognition using visual cascading fusion of tongue-lip movements based on pre-trained and fine-tuned model",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1186-s13636-025-00403-8 | doi=10.1186/s13636-025-00403-8 | title=Silent speech recognition using visual",
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "doi-10.1371-journal-pone-0127040",
+   "key": "p:doi-10.1371-journal-pone-0127040",
+   "title": null,
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: surface_emg); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1371-journal.pcbi.1005119",
+   "key": "t:realtimecontrolofanarticulatorybasedspeechsynthesizerforbraincomputerinterfaces",
+   "title": "Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.1371-journal.pcbi.1011244",
+   "key": "p:doi-10.1371-journal.pcbi.1011244",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.14232-phd.11818",
+   "key": "p:doi-10.14232-phd.11818",
+   "title": null,
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "thesis on ultrasound-to-speech, ultrasound only"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v35i16.17693",
+   "key": "p:doi-10.1609-aaai.v35i16.17693",
+   "title": null,
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "venue=AAAI 2021 (v35i16) | needs_manual_check=Table 2 per-speaker-count grid partially captured (1/9/25/75 spk rows), MU",
+   "decision": "exclude",
+   "reason": "speech synthesis from tongue and lips (TaLNet), no recognizer of its own"
+  },
+  {
+   "pid": "doi-10.18653-v1-w15-5114",
+   "key": "t:determininganoptimalsetoffleshpointsontonguelipsandjawforcontinuoussilentspeechr",
+   "title": "Determining an Optimal Set of Flesh Points on Tongue, Lips, and Jaw for Continuous Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.18653-v1-w19-1703",
+   "key": "t:permanentmagneticarticulographpmavselectromagneticarticulographemainarticulation",
+   "title": "Permanent Magnetic Articulograph (PMA) vs Electromagnetic Articulograph (EMA) in Articulation-to-Speech Synthesis for Silent Speech Interface",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.20517-ss.2026.38",
+   "key": "t:biointegratedsystemsforsilentspeechrecognitionfromadvancedbioplatformstomedicala",
+   "title": "Bio-integrated systems for silent speech recognition: from advanced bioplatforms to medical applications",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: none recorded); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-3200600-v1",
+   "key": "t:decodingsingleandpairedphonemesusing7tfunctionalmri",
+   "title": "Decoding single and paired phonemes using 7T functional MRI",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2009-224",
+   "key": "t:technologiesforprocessingbodyconductedspeechdetectedwithnonaudiblemurmurmicropho",
+   "title": "Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: vibration_sensor); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2011-239",
+   "key": "t:statisticalmappingbetweenarticulatoryandacousticdataforanultrasoundbasedsilentsp",
+   "title": "Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface",
+   "year": 2011,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi:10.21437/Interspeech.2011-239 | title=Statistical Mapping between Articulatory and Acoustic Data for an Ult",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic mapping, no recognition"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2011-316",
+   "key": "t:announcingtheelectromagneticarticulographyday1subsetofthemngu0articulatorycorpus",
+   "title": "Announcing the Electromagnetic Articulography (Day 1) Subset of the mngu0 Articulatory Corpus",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, optical_camera, microphone, fmri); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2012-225",
+   "key": "t:continuousarticulatorytoacousticmappingusingphonebasedtrajectoryhmmforasilentspe",
+   "title": "Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.21437/Interspeech.2012-225 | title=Continuous Articulatory-to-Acoustic Mapping using Phone-based Traject",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic mapping, no recognition"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2013-176",
+   "key": "t:realtimecontrolofa2danimationmodelofthevocaltractusingoptopalatography",
+   "title": "Real-time control of a 2D animation model of the vocal tract using optopalatography",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2014-449",
+   "key": "t:robustarticulatoryspeechsynthesisusingdeepneuralnetworksforbciapplications",
+   "title": "Robust Articulatory Speech Synthesis using Deep Neural Networks for BCI Applications",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2021-1466",
+   "key": "t:neuralspeakerembeddingsforultrasoundbasedsilentspeechinterfaces",
+   "title": "Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speaker embeddings, ultrasound only"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2021-23",
+   "key": "s:Ribeiro 2021 silent vs modal",
+   "title": "Silent versus Modal Multi-Speaker Speech Recognition from Ultrasound and Video",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi:10.21437/Interspeech.2021-23 | title=Silent versus Modal Multi-Speaker Speech Recognition from Ultrasound a",
+   "decision": "include",
+   "study": "Ribeiro 2021 silent vs modal",
+   "first_public": "2021-02",
+   "timing": "prior",
+   "fusion": "per-stream bottleneck features",
+   "features": "supervised CNN per stream",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2023-1966",
+   "key": "s:Beeson 2023",
+   "title": "Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video | intended_use",
+   "decision": "include",
+   "study": "Beeson 2023",
+   "first_public": "2023-08",
+   "timing": "prior",
+   "fusion": "per-stream point coordinates combined into one vector",
+   "features": "pose-estimation points",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "doi-10.21437-speechprosody.2008-25",
+   "key": "t:predictingf0andvoicingfromnamcapturedwhisperedspeech",
+   "title": "Predicting F0 and voicing from NAM-captured whispered speech",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: vibration_sensor); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "key": "t:personalizingmyoelectricsilentspeechinterfacesviacrossspeakertrainingandvoicetim",
+   "title": "Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: surface_emg, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.3115-v1-w14-1906",
+   "key": "t:preliminarytestofarealtimeinteractivesilentspeechinterfacebasedonelectromagnetic",
+   "title": "Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2020.538619",
+   "key": "t:electrophysiologicaldynamicsofvisualspeechprocessingandtheroleoforofacialeffecto",
+   "title": "Electrophysiological Dynamics of Visual Speech Processing and the Role of Orofacial Effectors for Cross-Modal Predictions",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2021.711886",
+   "key": "t:astudyofwordcomplexityunderconditionsofnonexperimentalnaturalovertspeechproducti",
+   "title": "A Study of Word Complexity Under Conditions of Non-experimental, Natural Overt Speech Production Using ECoG",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog, microphone, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2011.00065",
+   "key": "p:doi-10.3389-fnins.2011.00065",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: intracortical_microelectrode); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2014.00812",
+   "key": "t:thedevelopmentofsensorimotorinfluencesintheaudiovisualspeechdomainsomecriticalqu",
+   "title": "The development of sensorimotor influences in the audiovisual speech domain: some critical questions",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.3390-ai6090222",
+   "key": "t:dualstreamformeradualbranchtransformerarchitectureforvisualspeechrecognition",
+   "title": "Dual-Stream Former: A Dual-Branch Transformer Architecture for Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: none recorded); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.3390-brainsci14090895",
+   "key": "t:transcranialmagneticstimulationfacilitatesneuralspeechdecoding",
+   "title": "Transcranial Magnetic Stimulation Facilitates Neural Speech Decoding",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.3390-diagnostics12112811",
+   "key": "p:doi-10.3390-diagnostics12112811",
+   "title": null,
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "clinical ultrasound"
+  },
+  {
+   "pid": "doi-10.3390-s16111812",
+   "key": "t:towardscontactlesssilentspeechrecognitionbasedondetectionofactiveandvisibleartic",
+   "title": "Towards Contactless Silent Speech Recognition Based on Detection of Active and Visible Articulators Using IR-UWB Radar",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: radar); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.3390-s21041399",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.3390-s21041399 | doi=10.3390/s21041399 | title=Biosignal Sensors and Deep Learning-Based Speech Recognit",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.3390-s22031133",
+   "key": "t:beyondtheedgemarkerlessposeestimationofspeecharticulatorsfromultrasoundandcamera",
+   "title": "Beyond the Edge: Markerless Pose Estimation of Speech Articulators from Ultrasound and Camera Images Using DeepLabCut",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi:10.3390/s22031133 | title=Beyond the Edge: Markerless Pose Estimation of Speech Articulators from Ultrasoun",
+   "decision": "exclude",
+   "reason": "pose estimation, no recognition"
+  },
+  {
+   "pid": "doi-10.3390-s22166056",
+   "key": "p:doi-10.3390-s22166056",
+   "title": null,
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.3390-s23041971",
+   "key": "t:futurespeechinterfaceswithsensorsandmachineintelligence",
+   "title": "Future Speech Interfaces with Sensors and Machine Intelligence",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s23041971 | title=Future Speech Interfaces with Sensors and Machine Intelligence | authors=Gros, Mi",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.34133-cbsystems.0257",
+   "key": "t:acousticinspiredbraintosentencedecoderforlogosyllabiclanguage",
+   "title": "Acoustic Inspired Brain-to-Sentence Decoder for Logosyllabic Language",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.5772-16622",
+   "key": "t:towardsaugmentativespeechcommunication",
+   "title": "Towards Augmentative Speech Communication",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.5772-36466",
+   "key": "t:automaticvisualspeechrecognition",
+   "title": "Automatic Visual Speech Recognition",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "doi-10.63317-2b659u3p6oeh",
+   "key": "s:Kimura 2022 SSR7000",
+   "title": "SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition | intended_us",
+   "decision": "include",
+   "study": "Kimura 2022 SSR7000",
+   "first_public": "2022-06",
+   "timing": "prior",
+   "fusion": "per-stream features stacked",
+   "features": "DCT",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "icassp2007-hueber-eigentongue-ssi",
+   "key": "t:eigentonguefeatureextractionforanultrasoundbasedsilentspeechinterface",
+   "title": "Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=conf/icassp2007/hueber-eigentongue-ssi | title=Eigentongue Feature Extraction for an Ultrasound-Based Silent Sp",
+   "decision": "exclude",
+   "reason": "feature extraction study, ultrasound only, no recognition score"
+  },
+  {
+   "pid": "icassp2017-tatulli-multimodal-cnn-vsr",
+   "key": "s:Tatulli 2017",
+   "title": "Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=conf/icassp2017/tatulli-multimodal-cnn-vsr | title=Feature Extraction Using Multimodal Convolutional Neural Net",
+   "decision": "include",
+   "study": "Tatulli 2017",
+   "first_public": "2017-03",
+   "timing": "prior",
+   "fusion": "jointly learned CNN with a fusion layer over both image streams (plus 2-stream HMM)",
+   "features": "supervised CNN",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "icphs2007-hueber-ouisper",
+   "key": "t:ouispercorpusbasedsynthesisdrivenbyarticulatorydata",
+   "title": "Ouisper: Corpus Based Synthesis Driven by Articulatory Data",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=icphs2007:hueber_ouisper | title=Ouisper: Corpus Based Synthesis Driven by Articulatory Data | authors=Thomas H",
+   "decision": "exclude",
+   "reason": "synthesis corpus, no recognition score"
+  },
+  {
+   "pid": "icphs2015-schaeffler-silentprep",
+   "key": "t:complexpatternsinsilentspeechpreparationpreparingforfastresponsemightbedifferent",
+   "title": "Complex patterns in silent speech preparation: Preparing for fast response might be different to preparing for fast speech in a reaction time experiment",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca:icphs2015-schaeffler-silentprep | title=Complex patterns in silent speech preparation: Preparing for fast",
+   "decision": "exclude",
+   "reason": "phonetics"
+  },
+  {
+   "pid": "intech2011_avsr",
+   "key": "t:automaticvisualspeechrecognition",
+   "title": "Automatic Visual Speech Recognition",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-ahmadi13_interspeech",
+   "key": "t:humanmouthstatedetectionusinglowfrequencyultrasound",
+   "title": "Human Mouth State Detection Using Low Frequency Ultrasound",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Human Mouth State Detection Using Low Frequency Ultrasound | system_name=LFUS mouth-state detector: Avisoft ultras",
+   "decision": "exclude",
+   "reason": "low-frequency ultrasound mouth-state sensing, not tongue imaging"
+  },
+  {
+   "pid": "isca-ananthakrishnan09_interspeech",
+   "key": "t:insearchofnonuniquenessintheacoustictoarticulatorymapping",
+   "title": "In search of Non-uniqueness in the Acoustic-to-Articulatory Mapping",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-ananthakrishnan10_interspeech",
+   "key": "t:predictingunseenarticulationsfrommultispeakerarticulatorymodels",
+   "title": "Predicting Unseen Articulations from Multi-speaker Articulatory Models",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "isca-aryal15_interspeech",
+   "key": "t:articulatorybasedconversionofforeignaccentswithdeepneuralnetworks",
+   "title": "Articulatory-based conversion of foreign accents with deep neural networks",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-badin08_interspeech",
+   "key": "t:canyoureadtonguemovements",
+   "title": "Can you \"read tongue movements\"?",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-badin08_tongueread",
+   "key": "t:canyoureadtonguemovements",
+   "title": "Can you \"read tongue movements\"?",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-badin13_interspeech",
+   "key": "t:developmentandimplementationoffiducialmarkersforvocaltractmriimagingandspeechart",
+   "title": "Development and implementation of fiducial markers for vocal tract MRI imaging and speech articulatory modelling",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri, magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-badino17_interspeech",
+   "key": "p:isca-badino17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-baldwin99_avsp",
+   "key": "p:isca-baldwin99_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-beeson23-articssr",
+   "key": "s:Beeson 2023",
+   "title": "Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video | authors=Bees",
+   "decision": "include",
+   "study": "Beeson 2023",
+   "first_public": "2023-08",
+   "timing": "prior",
+   "fusion": "per-stream point coordinates combined into one vector",
+   "features": "pose-estimation points",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-beeson23_interspeech",
+   "key": "s:Beeson 2023",
+   "title": "Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video | system_name=",
+   "decision": "include",
+   "study": "Beeson 2023",
+   "first_public": "2023-08",
+   "timing": "prior",
+   "fusion": "per-stream point coordinates combined into one vector",
+   "features": "pose-estimation points",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-benitez14_interspeech",
+   "key": "t:arealtimemristudyofarticulatorysettinginsecondlanguagespeech",
+   "title": "A real-time MRI study of articulatory setting in second language speech",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-berry14_interspeech",
+   "key": "t:acousticandkinematiccharacteristicsofvowelproductionthroughavirtualvocaltractind",
+   "title": "Acoustic and kinematic characteristics of vowel production through a virtual vocal tract in dysarthria",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-birkholz11_interspeech",
+   "key": "t:combinedopticaldistancesensingandelectropalatographytomeasurearticulation",
+   "title": "Combined optical distance sensing and electropalatography to measure articulation",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-bocquelet14_interspeech",
+   "key": "t:robustarticulatoryspeechsynthesisusingdeepneuralnetworksforbciapplications",
+   "title": "Robust articulatory speech synthesis using deep neural networks for BCI applications",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-bocquelet15-dnnsynth",
+   "key": "t:realtimecontrolofadnnbasedarticulatorysynthesizerforsilentspeechconversionapilot",
+   "title": "Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a Pilot Study",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory synthesis from EMA"
+  },
+  {
+   "pid": "isca-bocquelet15_interspeech",
+   "key": "t:realtimecontrolofadnnbasedarticulatorysynthesizerforsilentspeechconversionapilot",
+   "title": "Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a pilot study",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-buech22_interspeech",
+   "key": "t:ema2wavdoingarticulationbypraat",
+   "title": "ema2wav: doing articulation by Praat",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-bukmaier14_interspeech",
+   "key": "t:synchronicvariationinthearticulationandtheacousticsofthepolishthreewayplacedisti",
+   "title": "Synchronic variation in the articulation and the acoustics of the Polish three-way place distinction in sibilants and its implications for diachronic change",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-cai11-lightssi",
+   "key": "s:Cai 2011 Interspeech",
+   "title": "Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "study": "Cai 2011 Interspeech",
+   "first_public": "2011-08",
+   "timing": "prior",
+   "fusion": "per-stream features concatenated",
+   "features": "PCA or DCT",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-cai11_interspeech",
+   "key": "s:Cai 2011 Interspeech",
+   "title": "Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface Employing a Language Model",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface Employing a Langu",
+   "decision": "include",
+   "study": "Cai 2011 Interspeech",
+   "first_public": "2011-08",
+   "timing": "prior",
+   "fusion": "per-stream features concatenated",
+   "features": "PCA or DCT",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-cao17_interspeech",
+   "key": "p:isca-cao17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-cao21-laryngectomy",
+   "key": "t:investigatingspeechreconstructionforlaryngectomeesforsilentspeechinterfaces",
+   "title": "Investigating Speech Reconstruction for Laryngectomees for Silent Speech Interfaces",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: surface_emg, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-cao21_interspeech",
+   "key": "p:isca-cao21_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-cao22b-ssaugment",
+   "key": "t:dataaugmentationforendtoendsilentspeechrecognitionforlaryngectomees",
+   "title": "Data Augmentation for End-to-end Silent Speech Recognition for Laryngectomees",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: surface_emg); keyword match in main text only"
+  },
+  {
+   "pid": "isca-cao22b_interspeech",
+   "key": "t:dataaugmentationforendtoendsilentspeechrecognitionforlaryngectomees",
+   "title": "Data Augmentation for End-to-End Silent Speech Recognition for Laryngectomees",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-chawah14_interspeech",
+   "key": "t:aneducationalplatformtocapturevisualizeandanalyzeraresinging",
+   "title": "An educational platform to capture, visualize and analyze rare singing",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/chawah14-interspeech | title=An educational platform to capture, visualize and analyze rare singing | auth",
+   "decision": "exclude",
+   "reason": "singing capture platform"
+  },
+  {
+   "pid": "isca-csapo17-us2speech",
+   "key": "t:dnnbasedultrasoundtospeechconversionforasilentspeechinterface",
+   "title": "DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "ultrasound-to-speech synthesis, ultrasound only"
+  },
+  {
+   "pid": "isca-csapo17_interspeech",
+   "key": "t:dnnbasedultrasoundtospeechconversionforasilentspeechinterface",
+   "title": "DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | system_name=DNN ultrasound-to-speech con",
+   "decision": "exclude",
+   "reason": "ultrasound-to-speech synthesis, ultrasound only"
+  },
+  {
+   "pid": "isca-csapo17_ussynth",
+   "key": "t:dnnbasedultrasoundtospeechconversionforasilentspeechinterface",
+   "title": "DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface",
+   "year": 2017,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-csapo17_ussynth | title=DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | authors=",
+   "decision": "exclude",
+   "reason": "ultrasound-to-speech synthesis, ultrasound only"
+  },
+  {
+   "pid": "isca-csapo17_ustospeech",
+   "key": "t:dnnbasedultrasoundtospeechconversionforasilentspeechinterface",
+   "title": "DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "ultrasound-to-speech synthesis, ultrasound only"
+  },
+  {
+   "pid": "isca-czap00_icslp",
+   "key": "t:liprepresentationbyimageellipse",
+   "title": "Lip representation by image ellipse",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-dang02_icslp",
+   "key": "t:investigationofcoarticulationbasedonelectromagneticarticulographicdata",
+   "title": "Investigation of coarticulation based on electromagnetic articulographic data",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-dang05_interspeech",
+   "key": "t:investigationandmodelingofcoarticulationduringspeech",
+   "title": "Investigation and Modeling of Coarticulation during Speech",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-douros19b_interspeech",
+   "key": "p:isca-douros19b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-engwall05b_interspeech",
+   "key": "t:introducingvisualcuesinacoustictoarticulatoryinversion",
+   "title": "Introducing visual cues in acoustic-to-articulatory inversion",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, optical_camera, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-engwall99_eurospeech",
+   "key": "t:modelingofthevocaltractinthreedimensions",
+   "title": "Modeling of the vocal tract in three dimensions",
+   "year": 1999,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Modeling of the vocal tract in three dimensions | authors=Olov Engwall | venue=Proc. Eurospeech 1999, Budapest | d",
+   "decision": "exclude",
+   "reason": "vocal tract modelling"
+  },
+  {
+   "pid": "isca-eshky19_interspeech",
+   "key": "t:synchronisingaudioandultrasoundbylearningcrossmodalembeddings",
+   "title": "Synchronising audio and ultrasound by learning cross-modal embeddings",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Synchronising audio and ultrasound by learning cross-modal embeddings | system_name=UltraSync: ~200ms windows of 5",
+   "decision": "exclude",
+   "reason": "audio-ultrasound synchronisation, no recognition"
+  },
+  {
+   "pid": "isca-fagel03_avsp",
+   "key": "t:twoarticulationmodelsforaudiovisualspeechsynthesisdescriptionanddetermination",
+   "title": "Two Articulation Models for Audiovisual Speech Synthesis - Description and Determination",
+   "year": 2003,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, optical_camera, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-florescu10",
+   "key": "s:Florescu 2010",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "system_name=Ultraspeech portable ultrasound+video SSI (helmet-stabilized probe) | system_name=Fixed table-mounted ultras",
+   "decision": "include",
+   "study": "Florescu 2010",
+   "first_public": "2010-09",
+   "timing": "prior",
+   "fusion": "per-stream decision fusion (DTW)",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-florescu10-silentvocal",
+   "key": "s:Florescu 2010",
+   "title": "Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "study": "Florescu 2010",
+   "first_public": "2010-09",
+   "timing": "prior",
+   "fusion": "per-stream decision fusion (DTW)",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-florescu10_interspeech",
+   "key": "s:Florescu 2010",
+   "title": "Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca:florescu10_interspeech | title=Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Spe",
+   "decision": "include",
+   "study": "Florescu 2010",
+   "first_public": "2010-09",
+   "timing": "prior",
+   "fusion": "per-stream decision fusion (DTW)",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-fontecave06_interspeech",
+   "key": "t:semiautomaticextractionofvocaltractmovementsfromcineradiographicdata",
+   "title": "Semi-Automatic Extraction of Vocal Tract Movements from Cineradiographic Data",
+   "year": 2006,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-frankel00_icslp",
+   "key": "t:anautomaticspeechrecognitionsystemusingneuralnetworksandlineardynamicmodelstorec",
+   "title": "An automatic speech recognition system using neural networks and linear dynamic models to recover and model articulatory traces",
+   "year": 2000,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-gao00c_icslp",
+   "key": "t:towardsrobustlipreading",
+   "title": "Towards robust lipreading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-goecke01-avcorr",
+   "key": "t:analysisofaudiovideocorrelationinvowelsinaustralianenglish",
+   "title": "Analysis of audio-video correlation in vowels in Australian English",
+   "year": 2001,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-grauwinkel07_internal",
+   "key": "t:visualinformationandredundancyconveyedbyinternalarticulator",
+   "title": "Visual Information and Redundancy Conveyed by Internal Articulator ",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-grauwinkel07_interspeech",
+   "key": "t:visualinformationandredundancyconveyedbyinternalarticulatordynamicsinsyntheticau",
+   "title": "Visual Information and Redundancy Conveyed by Internal Articulator Dynamics in Synthetic Audiovisual Speech",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-green13_interspeech",
+   "key": "t:smashatoolforarticulatorydataprocessingandanalysis",
+   "title": "SMASH: A Tool for Articulatory Data Processing and Analysis",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-harrington98_icslp",
+   "key": "t:anelectropalatographickinematicandacousticanalysisofsupralaryngealcorrelatesofwo",
+   "title": "An electropalatographic, kinematic, and acoustic analysis of supralaryngeal correlates of word-level prominence contrasts in English",
+   "year": 1998,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: electropalatography); keyword match in main text only"
+  },
+  {
+   "pid": "isca-hermes25_interspeech",
+   "key": "t:acousticsimilaritiesarticulatoryuniquenessspeechproductionmechanismsinindividual",
+   "title": "Acoustic similarities, articulatory uniqueness: Speech production mechanisms in individuals with congenital lip paralysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-hofe11-mvoca",
+   "key": "t:speechsynthesisparametergenerationfortheassistivesilentspeechinterfacemvoca",
+   "title": "Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-hofe11_interspeech",
+   "key": "t:speechsynthesisparametergenerationfortheassistivesilentspeechinterfacemvoca",
+   "title": "Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-hu05b_interspeech",
+   "key": "t:tonguekinematicsindiphthongproductioninningbochinese",
+   "title": "Tongue Kinematics in Diphthong Production in Ningbo Chinese",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-hu23b-xdomainus",
+   "key": "t:exploitingcrossdomainandcrosslingualultrasoundtongueimagingfeaturesforelderlyand",
+   "title": "Exploiting Cross-Domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "acoustic speech recognition with ultrasound features, ultrasound only"
+  },
+  {
+   "pid": "isca-huckvale13b_interspeech",
+   "key": "t:learningtoimitateadultspeechwiththeklairvirtualinfant",
+   "title": "Learning to imitate adult speech with the KLAIR virtual infant",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-hueber07-uscont",
+   "key": "s:Hueber 2007",
+   "title": "Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips | authors=Hueber, De",
+   "decision": "include",
+   "study": "Hueber 2007",
+   "first_public": "2007-08",
+   "timing": "prior",
+   "fusion": "per-stream features combined (EigenTongue and EigenLips vector)",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-hueber07_interspeech",
+   "key": "s:Hueber 2007",
+   "title": "Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/hueber07-interspeech | title=Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the",
+   "decision": "include",
+   "study": "Hueber 2007",
+   "first_public": "2007-08",
+   "timing": "prior",
+   "fusion": "per-stream features combined (EigenTongue and EigenLips vector)",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-hueber07_ssiphone",
+   "key": "s:Hueber 2007",
+   "title": "Continuous-Speech Phone Recognition   from Ultrasound and Optical Images of the Tongue and Lips",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-hueber07_ssiphone | title=Continuous-Speech Phone Recognition   from Ultrasound and Optical Images of the",
+   "decision": "include",
+   "study": "Hueber 2007",
+   "first_public": "2007-08",
+   "timing": "prior",
+   "fusion": "per-stream features combined (EigenTongue and EigenLips vector)",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-hueber08_interspeech",
+   "key": "s:Hueber 2008 segmental vocoder",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=phonetic vocoder driven by visual observation of ton",
+   "decision": "include",
+   "study": "Hueber 2008 segmental vocoder",
+   "first_public": "2008-09",
+   "timing": "prior",
+   "fusion": "per-stream features concatenated into a single vector",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-hueber08_segvocoder",
+   "key": "s:Hueber 2008 segmental vocoder",
+   "title": "Towards a Segmental Vocoder Driven by Ultrasound and Optical Images of the Tongue and Lips",
+   "year": 2008,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-hueber08_segvocoder | title=Towards a Segmental Vocoder Driven by Ultrasound and Optical Images of the Ton",
+   "decision": "include",
+   "study": "Hueber 2008 segmental vocoder",
+   "first_public": "2008-09",
+   "timing": "prior",
+   "fusion": "per-stream features concatenated into a single vector",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-hueber08b-usphone",
+   "key": "s:Hueber 2008 phone recognition",
+   "title": "Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "study": "Hueber 2008 phone recognition",
+   "first_public": "2008-09",
+   "timing": "prior",
+   "fusion": "per-stream features combined",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-hueber08b_interspeech",
+   "key": "s:Hueber 2008 phone recognition",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=evaluate visual phone recognition robustness on larg",
+   "decision": "include",
+   "study": "Hueber 2008 phone recognition",
+   "first_public": "2008-09",
+   "timing": "prior",
+   "fusion": "per-stream features combined",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-hueber08b_phonerec",
+   "key": "s:Hueber 2008 phone recognition",
+   "title": "Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface",
+   "year": 2008,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-hueber08b_phonerec | title=Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Spee",
+   "decision": "include",
+   "study": "Hueber 2008 phone recognition",
+   "first_public": "2008-09",
+   "timing": "prior",
+   "fusion": "per-stream features combined",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-hueber09_cdms",
+   "key": "s:Hueber 2009",
+   "title": "Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-hueber09_cdms | title=Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultra",
+   "decision": "include",
+   "study": "Hueber 2009",
+   "first_public": "2009-09",
+   "timing": "prior",
+   "fusion": "per-stream features; multi-stream HMM against feature concatenation",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-hueber09_interspeech",
+   "key": "s:Hueber 2009",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=improve visuo-phonetic decoding stage of an ultrasou",
+   "decision": "include",
+   "study": "Hueber 2009",
+   "first_public": "2009-09",
+   "timing": "prior",
+   "fusion": "per-stream features; multi-stream HMM against feature concatenation",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-hueber09_mshmm",
+   "key": "s:Hueber 2009",
+   "title": "Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-hueber09_mshmm | title=Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultr",
+   "decision": "include",
+   "study": "Hueber 2009",
+   "first_public": "2009-09",
+   "timing": "prior",
+   "fusion": "per-stream features; multi-stream HMM against feature concatenation",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-hueber11-usmapping",
+   "key": "t:statisticalmappingbetweenarticulatoryandacousticdataforanultrasoundbasedsilentsp",
+   "title": "Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic mapping, no recognition"
+  },
+  {
+   "pid": "isca-hueber11_interspeech",
+   "key": "t:statisticalmappingbetweenarticulatoryandacousticdataforanultrasoundbasedsilentsp",
+   "title": "Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | syste",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic mapping, no recognition"
+  },
+  {
+   "pid": "isca-hueber12b_interspeech",
+   "key": "t:crossspeakeracoustictoarticulatoryinversionusingphonebasedtrajectoryhmmforpronun",
+   "title": "Cross-speaker Acoustic-to-Articulatory Inversion using Phone-based Trajectory HMM for Pronunciation Training",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-hueber13_interspeech",
+   "key": "t:ultraspeechplayerintuitivevisualizationofultrasoundarticulatorydataforspeechther",
+   "title": "Ultraspeech-player: Intuitive visualization of ultrasound articulatory data for speech therapy and pronunciation training",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Ultraspeech-player: Intuitive visualization of ultrasound articulatory data for speech therapy and pronunciation t",
+   "decision": "exclude",
+   "reason": "visualisation tool"
+  },
+  {
+   "pid": "isca-hueber13b_interspeech",
+   "key": "t:speakeradaptationofanacousticarticulatoryinversionmodelusingcascadedgaussianmixt",
+   "title": "Speaker Adaptation of an Acoustic-Articulatory Inversion Model using Cascaded Gaussian Mixture Regressions",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-hueber13g_interspeech",
+   "key": "t:speakeradaptationofanacousticarticulatoryinversionmodelusingcascadedgaussianmixt",
+   "title": "Speaker Adaptation of an Acoustic-Articulatory Inversion Model using Cascaded Gaussian Mixture Regressions",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-iribe11_interspeech",
+   "key": "t:generatinganimatedpronunciationfromspeechthrougharticulatoryfeatureextraction",
+   "title": "Generating Animated Pronunciation from Speech through Articulatory Feature Extraction",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-ishi11_avsp",
+   "key": "t:speechdrivenlipmotiongenerationforteleoperatedhumanoidrobots",
+   "title": "Speech-driven lip motion generation for tele-operated humanoid robots",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone, magnetic_tracking, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-ishi12_interspeech",
+   "key": "t:evaluationofaformantbasedspeechdrivenlipmotiongeneration",
+   "title": "Evaluation of a formant-based speech-driven lip motion generation",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-james16_rtema",
+   "key": "t:arealtimeframeworkforvisualfeedbackofarticulatorydatausingstatisticalshapemodels",
+   "title": "A real-time framework for visual feedback of articulatory data using statistical shape models",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-jaumardhakoun16_interspeech",
+   "key": "t:anarticulatorybasedsingingvoicesynthesisusingtongueandlipsimaging",
+   "title": "An Articulatory-Based Singing Voice Synthesis Using Tongue and Lips Imaging",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=An Articulatory-Based Singing Voice Synthesis Using Tongue and Lips Imaging | task_family=speech_reconstruction |",
+   "decision": "exclude",
+   "reason": "singing voice synthesis"
+  },
+  {
+   "pid": "isca-kandala19-vivectors",
+   "key": "t:speakeradaptationforlipreadingusingvisualidentityvectors",
+   "title": "Speaker Adaptation for Lip-reading Using Visual Identity Vectors",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-kandala19_interspeech",
+   "key": "t:speakeradaptationforlipreadingusingvisualidentityvectors",
+   "title": "Speaker Adaptation for Lip-reading Using Visual Identity Vectors",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-kim10c_interspeech",
+   "key": "t:astudyofinterplaybetweenarticulatorymovementandprosodiccharacteristicsinemotiona",
+   "title": "A Study of Interplay between Articulatory Movement and Prosodic Characteristics in Emotional Speech Production",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-kim11h_interspeech",
+   "key": "t:anexploratorystudyoftherelationsbetweenperceivedemotionstrengthandarticulatoryki",
+   "title": "An Exploratory Study of the Relations between Perceived Emotion Strength and Articulatory Kinematics",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-kim14_interspeech",
+   "key": "t:estimationofthemovementtrajectoriesofnoncrucialarticulatorsbasedonthedetectionof",
+   "title": "Estimation of the movement trajectories of non-crucial articulators based on the detection of crucial moments and physiological constraints",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-kim17g-deepcca",
+   "key": "t:multiviewrepresentationlearningviadeepccaforsilentspeechrecognition",
+   "title": "Multiview Representation Learning via Deep CCA for Silent Speech Recognition",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: electropalatography, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-kim17g_dcca",
+   "key": "t:multiviewrepresentationlearningviadeepccaforsilentspeechrecognition",
+   "title": "Multiview Representation Learning via Deep CCA for Silent Speech Recognition",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: electropalatography, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-kim17g_interspeech",
+   "key": "t:multiviewrepresentationlearningviadeepccaforsilentspeechrecognition",
+   "title": "Multiview Representation Learning via Deep CCA for Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-kim17g_ssr",
+   "key": "t:multiviewrepresentationlearningviadeepccaforsilentspeechrecognition",
+   "title": "Multiview Representation Learning via Deep CCA for Silent Speech Recognition",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: electropalatography, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-kimura20_interspeech",
+   "key": "s:Kimura 2020",
+   "title": "End-to-End Deep Learning Speech Recognition Model for Silent Speech Challenge",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=End-to-End Deep Learning Speech Recognition Model for Silent Speech Challenge | system_name=ESPnet hybrid CTC/atte",
+   "decision": "include",
+   "study": "Kimura 2020",
+   "first_public": "2020-10",
+   "timing": "prior",
+   "fusion": "per-stream DCT or autoencoder features as network input",
+   "features": "DCT or autoencoder",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-king19_rprotrusion",
+   "key": "t:thecontributionoflipprotrusiontoangloenglishrevidencefromhyperandnonhyperarticul",
+   "title": "The Contribution of Lip Protrusion to Anglo-English /r/: Evidence from Hyper- and Non-Hyperarticulated Speech",
+   "year": 2019,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-king19_rprotrusion | title=The Contribution of Lip Protrusion to Anglo-English /r/: Evidence from Hyper- a",
+   "decision": "exclude",
+   "reason": "phonetics"
+  },
+  {
+   "pid": "isca-kjellstrom06_interspeech",
+   "key": "t:reconstructingtonguemovementsfromaudioandvideo",
+   "title": "Reconstructing Tongue Movements from Audio and Video",
+   "year": 2006,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-labrunie16_interspeech",
+   "key": "t:trackingcontoursoforofacialarticulatorsfromrealtimemriofspeech",
+   "title": "Tracking contours of orofacial articulators from real-time MRI of speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-lee05c_interspeech",
+   "key": "t:anarticulatorystudyofemotionalspeechproduction",
+   "title": "An Articulatory Study of Emotional Speech Production",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-li12c_interspeech",
+   "key": "t:crosslinguisticcomparisonofmandarinandenglishemaarticulatorydata",
+   "title": "Cross Linguistic Comparison of Mandarin and English EMA Articulatory Data",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-ling10b_interspeech",
+   "key": "t:hmmbasedtexttoarticulatorymovementpredictionandanalysisofcriticalarticulators",
+   "title": "HMM-based Text-to-Articulatory-Movement Prediction and Analysis of Critical Articulators",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-ling11_interspeech",
+   "key": "t:featurespacetransformtyinginunifiedacousticarticulatorymodellingforarticulatoryc",
+   "title": "Feature-Space Transform Tying in Unified Acoustic-Articulatory Modelling for Articulatory Control of HMM-based Speech Synthesis",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-liu16g_interspeech",
+   "key": "t:articulatorytoacousticconversionwithcascadedpredictionofspectralandexcitationfea",
+   "title": "Articulatory-to-Acoustic Conversion with Cascaded Prediction of Spectral and Excitation Features Using Neural Networks",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-lu09_3dtalk",
+   "key": "t:fromexperimentstoarticulatorymotionathreedimensionaltalkingheadmodel",
+   "title": "From experiments to articulatory motion—A three dimensional talking head model",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri, optical_camera, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-lu09_interspeech",
+   "key": "t:fromexperimentstoarticulatorymotionathreedimensionaltalkingheadmodel",
+   "title": "From experiments to articulatory motion — A three dimensional talking head model",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-maguer17_interspeech",
+   "key": "p:isca-maguer17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-maguer17_tongue",
+   "key": "t:anhmmdnncomparisonforsynchronizedtexttospeechandtonguemotionsynthesis",
+   "title": "An HMM/DNN Comparison for Synchronized Text-to-speech and Tongue Motion Synthesis",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-mcloughlin14_interspeech",
+   "key": "t:theuseoflowfrequencyultrasoundforvoiceactivitydetection",
+   "title": "The Use of Low-Frequency Ultrasound for Voice Activity Detection",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The Use of Low-Frequency Ultrasound for Voice Activity Detection | system_name=Active LF-ultrasonic VAD: tweeter+t",
+   "decision": "exclude",
+   "reason": "low-frequency ultrasound voice activity detection, not tongue imaging"
+  },
+  {
+   "pid": "isca-ore07_interspeech",
+   "key": "t:scorefusionforarticulatoryfeaturedetection",
+   "title": "Score Fusion for Articulatory Feature Detection",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-ouni12_interspeech",
+   "key": "t:visarticoavisualizationtoolforarticulatorydata",
+   "title": "VisArtico: a visualization tool for articulatory data",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other, fmri); keyword match in main text only"
+  },
+  {
+   "pid": "isca-ouni13_interspeech",
+   "key": "t:visualizingarticulatorydatawithvisartico",
+   "title": "Visualizing articulatory data with VisArtico",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-parida15_interspeech",
+   "key": "t:estimationoftheairtissueboundariesofthevocaltractinthemidsagittalplanefromelectr",
+   "title": "Estimation of the air-tissue boundaries of the vocal tract in the mid-sagittal plane from electromagnetic articulograph data",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, fmri); keyword match in main text only"
+  },
+  {
+   "pid": "isca-patil17b_beatbox",
+   "key": "t:comparisonofbasicbeatboxingarticulationsbetweenexpertandnoviceartistsusingrealti",
+   "title": "Comparison of Basic Beatboxing Articulations Between Expert and Novice Artists using Real-Time Magnetic Resonance Imaging",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "isca-preu13_interspeech",
+   "key": "t:realtimecontrolofa2danimationmodelofthevocaltractusingoptopalatography",
+   "title": "Real-time control of a 2D animation model of the vocal tract using optopalatography",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-rasilo11_interspeech",
+   "key": "t:methodforspeechinversionwithlargescalestatisticalevaluation",
+   "title": "Method for Speech Inversion with Large Scale Statistical Evaluation",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-ribeiro21-silentus",
+   "key": "s:Ribeiro 2021 silent vs modal",
+   "title": "Silent versus modal multi-speaker speech recognition from ultrasound and video",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "study": "Ribeiro 2021 silent vs modal",
+   "first_public": "2021-02",
+   "timing": "prior",
+   "fusion": "per-stream bottleneck features",
+   "features": "supervised CNN per stream",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-ribeiro21_interspeech",
+   "key": "s:Ribeiro 2021 silent vs modal",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "venue=Interspeech 2021 | task_family=sentence_recognition | vocabulary_regime=closed_lexicon | scope_limits=feature extr",
+   "decision": "include",
+   "study": "Ribeiro 2021 silent vs modal",
+   "first_public": "2021-02",
+   "timing": "prior",
+   "fusion": "per-stream bottleneck features",
+   "features": "supervised CNN per stream",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "isca-richmond06_interspeech",
+   "key": "t:atrajectorymixturedensitynetworkfortheacousticarticulatoryinversionmapping",
+   "title": "A trajectory mixture density network for the acoustic-articulatory inversion mapping",
+   "year": 2006,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-richmond07_interspeech",
+   "key": "t:amultitasklearningperspectiveonacousticarticulatoryinversion",
+   "title": "A Multitask Learning Perspective on Acoustic-Articulatory Inversion",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-richmond11_interspeech",
+   "key": "t:announcingtheelectromagneticarticulographyday1subsetofthemngu0articulatorycorpus",
+   "title": "Announcing the Electromagnetic Articulography (Day 1) Subset of the mngu0 Articulatory Corpus",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-richmond11_mngu0",
+   "key": "t:announcingtheelectromagneticarticulographyday1subsetofthemngu0articulatorycorpus",
+   "title": "Announcing the Electromagnetic Articulography (Day 1) Subset of the mngu0 Articulatory Corpus",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera, microphone, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-rochetcapellan05_interspeech",
+   "key": "t:thelabialcoronaleffectandcvcvstabilityduringreiterantspeechproductionanacoustica",
+   "title": "The Labial-Coronal effect and CVCV stability during reiterant speech production: An acoustic analysis",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-rochetcapellan05b_interspeech",
+   "key": "t:thelabialcoronaleffectandcvcvstabilityduringreiterantspeechproductionanarticulat",
+   "title": "The Labial-Coronal effect and CVCV stability during reiterant speech production: An articulatory analysis",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-rong14_interspeech",
+   "key": "t:parameterizationofarticulatorypatterninspeakerswithals",
+   "title": "Parameterization of articulatory pattern in speakers with ALS",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-s18_rtmraug",
+   "key": "t:automaticvisualaugmentationforconcatenationbasedsynthesizedarticulatoryvideosfro",
+   "title": "Automatic Visual Augmentation for Concatenation Based Synthesized Articulatory Videos from Real-time MRI Data for Spoken Language Training",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-sage25_interspeech",
+   "key": "t:visualfeaturesoftheoralregioninpolishsibilantsproducedbychildrenwithvarioussibil",
+   "title": "Visual features of the oral region in Polish sibilants produced by children with various sibilance patterns",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-scobbie13_interspeech",
+   "key": "t:theedinburghspeechproductionfacilitydoubletalkcorpus",
+   "title": "The Edinburgh Speech Production Facility DoubleTalk Corpus",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/scobbie13-interspeech | title=The Edinburgh Speech Production Facility DoubleTalk Corpus | authors=James M",
+   "decision": "exclude",
+   "reason": "corpus description, no recognition"
+  },
+  {
+   "pid": "isca-seneviratne19_interspeech",
+   "key": "t:multicorpusacoustictoarticulatoryspeechinversion",
+   "title": "Multi-corpus Acoustic-to-articulatory Speech Inversion",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-shah18b-gannam",
+   "key": "t:effectivenessofgenerativeadversarialnetworkfornonaudiblemurmurtowhisperspeechcon",
+   "title": "Effectiveness of Generative Adversarial Network for Non-Audible Murmur-to-Whisper Speech Conversion",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: contact_microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-shah18b_interspeech",
+   "key": "t:effectivenessofgenerativeadversarialnetworkfornonaudiblemurmurtowhisperspeechcon",
+   "title": "Effectiveness of Generative Adversarial Network for Non-Audible Murmur-to-Whisper Speech Conversion",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: contact_microphone, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-shahrebabaki19_interspeech",
+   "key": "p:isca-shahrebabaki19_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-shandiz21-usspeaker",
+   "key": "t:neuralspeakerembeddingsforultrasoundbasedsilentspeechinterfaces",
+   "title": "Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speaker embeddings, ultrasound only"
+  },
+  {
+   "pid": "isca-shandiz21_interspeech",
+   "key": "t:neuralspeakerembeddingsforultrasoundbasedsilentspeechinterfaces",
+   "title": "Neural Speaker Embeddings for Ultrasound-Based Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speaker embeddings, ultrasound only"
+  },
+  {
+   "pid": "isca-silva13_interspeech",
+   "key": "t:towardsasystematicandquantitativeanalysisofvocaltractdata",
+   "title": "Towards a Systematic and Quantitative Analysis of Vocal Tract Data",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-silva99_eurospeech",
+   "key": "t:onimprovingthedecisionalgorithmforarticulatorycodebooksearch",
+   "title": "On improving the decision algorithm for articulatory codebook search",
+   "year": 1999,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-singampalli07_interspeech",
+   "key": "t:statisticalidentificationofcriticaldependentandredundantarticulators",
+   "title": "Statistical identification of critical, dependent and redundant articulators",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, electropalatography, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-sivaraman15_interspeech",
+   "key": "t:analysisofcoarticulatedspeechusingestimatedarticulatorytrajectories",
+   "title": "Analysis of coarticulated speech using estimated articulatory trajectories",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-smith25b-brainstem",
+   "key": "t:exploratoryanalysisofbrainstemfmridataduringsustainedphonation",
+   "title": "Exploratory Analysis of Brainstem fMRI Data During Sustained Phonation",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "isca-sorensen17b_rtmri",
+   "key": "t:testretestrepeatabilityofarticulatorystrategiesusingrealtimemagneticresonanceima",
+   "title": "Test-retest repeatability of articulatory strategies using real-time magnetic resonance imaging",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-sorokin05_interspeech",
+   "key": "t:speechinversionandresynthesis",
+   "title": "Speech Inversion and Re-Synthesis",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-stella13_interspeech",
+   "key": "t:electromagneticarticulographywithag500andag501",
+   "title": "Electromagnetic Articulography with AG500 and AG501",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-sun22b_interspeech",
+   "key": "p:isca-sun22b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-takemoto19_interspeech",
+   "key": "t:speechorgancontourextractionusingrealtimemriandmachinelearningmethod",
+   "title": "Speech Organ Contour Extraction using Real-Time MRI and Machine Learning Method",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "isca-teplansky20_interspeech",
+   "key": "t:tongueandlipmotionpatternsinalaryngealspeech",
+   "title": "Tongue and Lip Motion Patterns in Alaryngeal Speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-tepperman09_interspeech",
+   "key": "t:anarticulatoryanalysisofphonologicaltransferusingrealtimemri",
+   "title": "An Articulatory Analysis of Phonological Transfer Using Real-Time MRI",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-toda09_interspeech",
+   "key": "t:technologiesforprocessingbodyconductedspeechdetectedwithnonaudiblemurmurmicropho",
+   "title": "Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-toutios11b_interspeech",
+   "key": "t:predictingtonguepositionsfromacousticsandfacialfeatures",
+   "title": "Predicting Tongue Positions from Acoustics and Facial Features",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-toutios12_interspeech",
+   "key": "t:articulatoryvcvsynthesisfromemadata",
+   "title": "Articulatory VCV Synthesis from EMA Data",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-toutios13_interspeech",
+   "key": "t:articulatorysynthesisoffrenchconnectedspeechfromemadata",
+   "title": "Articulatory Synthesis of French Connected Speech from EMA Data",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-vilain98_icslp",
+   "key": "t:coarticulationanddegreesoffreedomintheelaborationofanewarticulatoryplantgentiane",
+   "title": "Coarticulation and degrees of freedom in the elaboration of a new articulatory plant: GENTIANE",
+   "year": 1998,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-walsh05_avsp",
+   "key": "t:anagentbasedframeworkforauditoryvisualspeechinvestigation",
+   "title": "An agent-based framework for auditory-visual speech investigation",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wand17-domainadv",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtraining",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wand17_dalip",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtraining",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wand17_interspeech",
+   "key": "p:isca-wand17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wand17_lipread",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtraining",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wang09i_artic3d",
+   "key": "t:evaluationofexternalandinternalarticulatordynamicsforpronunciationlearning",
+   "title": "Evaluation of External and Internal Articulator Dynamics for Pronunciation Learning",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera, other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wang11c_interspeech",
+   "key": "t:quantifyingarticulatorydistinctivenessofvowels",
+   "title": "Quantifying Articulatory Distinctiveness of Vowels",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wang12e-wholeword",
+   "key": "t:wholewordrecognitionfromarticulatorymovementsforsilentspeechinterfaces",
+   "title": "Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "EMA recognition, not ultrasound plus lips"
+  },
+  {
+   "pid": "isca-wang12e_interspeech",
+   "key": "t:wholewordrecognitionfromarticulatorymovementsforsilentspeechinterfaces",
+   "title": "Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wang14b_interspeech",
+   "key": "t:contributionoftonguelateraltoconsonantproduction",
+   "title": "Contribution of tongue lateral to consonant production",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wang14g-crossspeaker",
+   "key": "t:acrossspeakerarticulatorynormalizationforspeakerindependentsilentspeechrecogniti",
+   "title": "Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wang14g_interspeech",
+   "key": "t:acrossspeakerarticulatorynormalizationforspeakerindependentsilentspeechrecogniti",
+   "title": "Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wang15g-spkindep",
+   "key": "t:speakerindependentsilentspeechrecognitionwithacrossspeakerarticulatorynormalizat",
+   "title": "Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wang15g_interspeech",
+   "key": "t:speakerindependentsilentspeechrecognitionwithacrossspeakerarticulatorynormalizat",
+   "title": "Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wang16d_als",
+   "key": "t:towardsautomaticdetectionofamyotrophiclateralsclerosisfromspeechacousticandartic",
+   "title": "Towards Automatic Detection of Amyotrophic Lateral Sclerosis from Speech Acoustic and Articulatory Samples",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-watson98b_icslp",
+   "key": "t:akinematicanalysisofnewzealandandaustralianenglishvowelspaces",
+   "title": "A kinematic analysis of New Zealand and Australian English vowel spaces",
+   "year": 1998,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wong13_interspeech",
+   "key": "t:observationsofperseverativecoarticulationinlateralapproximantsusingmri",
+   "title": "Observations of perseverative coarticulation in lateral approximants using MRI",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-wu23k_interspeech",
+   "key": "t:deepspeechsynthesisfrommribasedarticulatoryrepresentations",
+   "title": "Deep Speech Synthesis from MRI-Based Articulatory Representations",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "isca-yan23_interspeech",
+   "key": "t:combininglanguagecorporainajapaneseelectromagneticarticulographydatabaseforacous",
+   "title": "Combining language corpora in a Japanese electromagnetic articulography database for acoustic-to-articulatory inversion",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-yi16_ematone",
+   "key": "t:interactionbetweenlexicaltoneandintonationanemastudy",
+   "title": "Interaction between lexical tone and intonation: an EMA study",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-ying17_lchan",
+   "key": "t:temporaldynamicsoflateralchannelformationinl3demadatafromaustralianenglish",
+   "title": "Temporal Dynamics of Lateral Channel Formation in /l/: 3D EMA Data from Australian English",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "isca-youssef09_interspeech",
+   "key": "t:acoustictoarticulatoryinversionusingspeechrecognitionandtrajectoryformationbased",
+   "title": "Acoustic-to-articulatory inversion using speech recognition and trajectory formation based on phoneme hidden Markov models",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-youssef10_avsp",
+   "key": "t:acoustictoarticulatoryinversioninspeechbasedonstatisticalmodels",
+   "title": "Acoustic-to-articulatory inversion in speech based on statistical models",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-youssef10_interspeech",
+   "key": "t:cantongueberecoveredfromfacetheanswerofdatadrivenstatisticalmodels",
+   "title": "Can tongue be recovered from face? The answer of data-driven statistical models",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-youssef11_interspeech",
+   "key": "t:towardamultispeakervisualarticulatoryfeedbacksystem",
+   "title": "Toward a multi-speaker visual articulatory feedback system",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "isca-zheng23b-usenhance",
+   "key": "t:incorporatingultrasoundtongueimagesforaudiovisualspeechenhancementthroughknowled",
+   "title": "Incorporating Ultrasound Tongue Images for Audio-Visual Speech Enhancement through Knowledge Distillation",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual speech enhancement"
+  },
+  {
+   "pid": "isca-zhu15_interspeech",
+   "key": "t:articulatorymovementpredictionusingdeepbidirectionallongshorttermmemorybasedrecu",
+   "title": "Articulatory Movement Prediction Using Deep Bidirectional Long Short-Term Memory Based Recurrent Neural Networks and Word/Phone Embeddings",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone, magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "issp2011-ben-youssef-speaker-indep-feedback",
+   "key": "t:towardaspeakerindependentvisualarticulatoryfeedbacksystem",
+   "title": "Toward a speaker-independent visual articulatory feedback system",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone); keyword match in main text only"
+  },
+  {
+   "pid": "issp2011-denby-portable-ssi",
+   "key": "s:Denby 2011",
+   "title": "Towards a Practical Silent Speech Interface Based on Vocal Tract Imaging",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=issp2011:denby_portable_ssi | title=Towards a Practical Silent Speech Interface Based on Vocal Tract Imaging |",
+   "decision": "include",
+   "study": "Denby 2011",
+   "first_public": "2011-06",
+   "timing": "prior",
+   "fusion": "per-stream EigenTongues and EigenLips",
+   "features": "PCA",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "issp2011-hueber-ema-silent",
+   "key": "t:differencesinarticulatorystrategiesbetweensilentwhisperedandnormalspeechapilotst",
+   "title": "Differences in articulatory strategies between silent, whispered and normal speech? A pilot study using electromagnetic articulography",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "jiang-2007-vissimilarity",
+   "key": "t:similaritystructureinvisualspeechperceptionandopticalphoneticsignals",
+   "title": "Similarity structure in visual speech perception and optical phonetic signals",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "l2w2010-badin-visual-articulatory-feedback",
+   "key": "t:visualarticulatoryfeedbackforphoneticcorrectioninsecondlanguagelearning",
+   "title": "Visual articulatory feedback for phonetic correction in second language learning",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "lrec22-ssr7000",
+   "key": "s:Kimura 2022 SSR7000",
+   "title": "SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=lrec22-ssr7000 | title=SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech",
+   "decision": "include",
+   "study": "Kimura 2022 SSR7000",
+   "first_public": "2022-06",
+   "timing": "prior",
+   "fusion": "per-stream features stacked",
+   "features": "DCT",
+   "reason": "tongue ultrasound plus lip video recognizer with a recognition score"
+  },
+  {
+   "pid": "natneuro-02456-motordyn",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "nature-02456-motor-dyn",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "oa-W2778189107",
+   "key": "t:whatwasithinkingusingmultivoxelpatternanalysistoidentifysharedneuralrepresentati",
+   "title": "What Was I Thinking? Using Multi-Voxel Pattern Analysis to Identify Shared Neural Representations Between External and Internal Speech",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "oa-W2975100131",
+   "key": "t:towardanimaginedspeechbasedbraincomputerinterfaceusingeegsignals",
+   "title": "Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg); keyword match in main text only"
+  },
+  {
+   "pid": "oa-W762097417",
+   "key": "t:explorationoflipshapemeasuresandtheirassociationwithtonguecontactpatterns",
+   "title": "Exploration of Lip Shape Measures and their Association with Tongue Contact Patterns",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: electropalatography); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-10462094-driftmanifold",
+   "key": "t:flexibleregulationofrepresentationsonadriftingmanifoldenableslongtermstabledecod",
+   "title": "Flexible regulation of representations on a drifting manifold enables long-term stable decoding",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-10826467-avatarnp",
+   "key": "t:ahighperformanceneuroprosthesisforspeechdecodingandavatarcontrol",
+   "title": "A high-performance neuroprosthesis for speech decoding and avatar control",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-10923813-dialogsupp",
+   "key": "t:speechinducedsuppressionduringnaturaldialogues",
+   "title": "Speech-induced suppression during natural dialogues",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11012824-cleftprenatal",
+   "key": "t:diagnosticmethodsfortheprenataldetectionofcleftlipandpalateasystematicreview",
+   "title": "Diagnostic Methods for the Prenatal Detection of Cleft Lip and Palate: A Systematic Review",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Diagnostic Methods for the Prenatal Detection of Cleft Lip and Palate: A Systematic Review | authors=Baeza-Pagador",
+   "decision": "exclude",
+   "reason": "clinical review"
+  },
+  {
+   "pid": "pmc-11027130-betakin",
+   "key": "t:decodingkinematicinformationfrombetabandmotorrhythmsofspeech",
+   "title": "Decoding kinematic information from beta-band motor rhythms of speech",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11027130-betakinem",
+   "key": "t:decodingkinematicinformationfrombetabandmotorrhythmsofspeechmotorcortexamethodol",
+   "title": "Decoding kinematic information from beta-band motor rhythms of speech motor cortex: a methodological/analytic approach using concurrent speech movement tracking and magnetoencephalography",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: meg, microphone, other); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11204283-lip-mocap",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearablemotioncaptureandspe",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-11204283-lip-mocap | title=A data-efficient and easy-to-use lip language interface based on wearable motion",
+   "decision": "exclude",
+   "reason": "motion capture of lips, no ultrasound"
+  },
+  {
+   "pid": "pmc-11204283-liplang-wearable",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearablemotioncaptureandspe",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11204283-wearlip",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearable",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11204283-wearlipiface",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonweara",
+   "title": "A data-efficient and easy-to-use lip language interface based on weara",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11335121-prosodyparkinson",
+   "key": "t:prosodymatterspreservedprominencemarkingstrategiesinpeoplewithparkinsonsdiseasei",
+   "title": "Prosody matters: Preserved prominence marking strategies in people with Parkinsons disease independent of motor status",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11393141-7t-phoneme",
+   "key": "t:decodingsingleandpairedphonemesusing7tfunctionalmri",
+   "title": "Decoding Single and Paired Phonemes Using 7T Functional MRI",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11393141-7tfmri",
+   "key": "t:decodingsingleandpairedphonemesusing7tfunctionalmri",
+   "title": "Decoding Single and Paired Phonemes Using 7T Functional MRI",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11427891-perisylvian",
+   "key": "t:speechlanguageperformanceandcomorbiddisordersinchildrenwithperisylviansyndromein",
+   "title": "Speech-language performance and comorbid disorders in children with perisylvian syndrome induced by viral encephalitis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11430724-tmsdecode",
+   "key": "t:transcranialmagneticstimulationfacilitatesneuralspeechdecoding",
+   "title": "Transcranial Magnetic Stimulation Facilitates Neural Speech Decoding",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg, other); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11430724-tmsfacil",
+   "key": "t:transcranialmagneticstimulationfacilitatesneuralspeechdecoding",
+   "title": "Transcranial Magnetic Stimulation Facilitates Neural Speech Decoding",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11547047-stimlength",
+   "key": "t:theimpactofstimuluslengthintongueandlipmovementpatternstabilityinamyotrophiclate",
+   "title": "The Impact of Stimulus Length in Tongue and Lip Movement Pattern Stability in Amyotrophic Lateral Sclerosis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-11631897-mirrortooth",
+   "key": "t:mirrorsandtoothachescommonplacemanipulationsofnonauditoryfeedbackavailabilitycha",
+   "title": "Mirrors and toothaches: commonplace manipulations of non-auditory feedback availability change perceived speech intelligibility",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-12038182-logo",
+   "key": "t:acousticinspiredbraintosentencedecoderforlogosyllabiclanguage",
+   "title": "Acoustic Inspired Brain-to-Sentence Decoder for Logosyllabic Language",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-12038182-seeg-mandarin",
+   "key": "t:acousticinspiredbraintosentencedecoderforlogosyllabiclanguage",
+   "title": "Acoustic Inspired Brain-to-Sentence Decoder for Logosyllabic Language",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-12337102-sharedmotor",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotor",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-12337102-sharedpercept",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-12338490-stopsp",
+   "key": "t:inhibitorycontrolofspeechproductioninthehumanpremotorfrontalcortex",
+   "title": "Inhibitory control of speech production in the human premotor frontal cortex",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-12517167-phnet",
+   "key": "t:sharedphonologicalnetworksinfrontalandtemporalcortexforlanguageproductionandcomp",
+   "title": "Shared phonological networks in frontal and temporal cortex for language production and comprehension",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-12517167-phononet",
+   "key": "t:sharedphonologicalnetworksinfrontalandtemporalcortexforlanguageproductionandcomp",
+   "title": "Shared phonological networks in frontal and temporal cortex for language production and comprehension",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-12588286-chinesebci",
+   "key": "t:realtimedecodingoffullspectrumchineseusingbraincomputerinterface",
+   "title": "Real-time decoding of full-spectrum Chinese using brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-12588286-cnfullspec",
+   "key": "t:realtimedecodingoffullspectrumchineseusingbraincomputerinterface",
+   "title": "Real-time decoding of full-spectrum Chinese using brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-12588286-cnrtbc",
+   "key": "t:realtimedecodingoffullspectrumchineseusingbraincomputerinterface",
+   "title": "Real-time decoding of full-spectrum Chinese using brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-12588286-fullspec",
+   "key": "t:realtimedecodingoffullspectrumchineseusingbraincomputerinterface",
+   "title": "Real-time decoding of full-spectrum Chinese using brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-12588286-mandarin-ecog",
+   "key": "t:realtimedecodingoffullspectrumchineseusingbraincomputerinterface",
+   "title": "Real-time decoding of full-spectrum Chinese using brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-13006734-strainssi",
+   "key": "t:softmultiaxialstrainmappinginterfacewithaidrivendecodingforsilentspeechinnoisyen",
+   "title": "Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noisy Environments",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: strain_sensor); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-13075076-tongue-mi-wheelchair",
+   "key": "t:electroencephalographybasedbraincomputerinterfacesystemusingtonguemovementimager",
+   "title": "Electroencephalography-Based Brain–Computer Interface System Using Tongue Movement Imagery for Wheelchair Control",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-13276358-saitema",
+   "key": "t:saitemaatridimensionalelectromagneticarticulographydatabasefor",
+   "title": "SAIT-EMA: A Tridimensional Electromagnetic Articulography Database for",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: electropalatography); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-13493936-dbs",
+   "key": "t:frequencydependenteffectsofmotorthalamusdeepbrainstimulationonspeechandswallowin",
+   "title": "Frequency-dependent effects of motor thalamus deep brain stimulation on speech and swallowing",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: surface_emg, other); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-13493936-thaldbs",
+   "key": "t:frequencydependenteffectsofmotorthalamusdeepbrainstimulationonspeechandswallowin",
+   "title": "Frequency-dependent effects of motor thalamus deep brain stimulation on speech and swallowing",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: intramuscular_emg, ecog, other); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-13524925-mmdataset",
+   "key": "t:amultimodalspeechproductiondatasetwithtimealignedarticulographyeegaudioandvocalt",
+   "title": "A multimodal speech-production dataset with time-aligned articulography, EEG, audio, and vocal-tract anatomy",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg, optical_camera, microphone, other); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-13524925-mmds",
+   "key": "t:amultimodalspeechproductiondatasetwithtimealignedarticulographyeegaudioandvocalt",
+   "title": "A multimodal speech-production dataset with time-aligned articulography, EEG, audio, and vocal-tract anatomy",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking, scalp_eeg, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-2667381-cortint",
+   "key": "t:twocorticalmechanismssupporttheintegrationofvisualandauditoryspeech",
+   "title": "Two cortical mechanisms support the integration of visual and auditory speech",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-2667381-twomech",
+   "key": "t:twocorticalmechanismssupporttheintegrationofvisualandauditoryspeech",
+   "title": "Two cortical mechanisms support the integration of visual and auditory speech",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-3096823-phoneme-intracortical",
+   "key": "t:classificationofintendedphonemeproductionfromchronicintracorticalmicroelectroder",
+   "title": "Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: intracortical_microelectrode); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-3096823-phonintent",
+   "key": "t:classificationofintendedphonemeproductionfromchronicintracortic",
+   "title": "Classification of intended phoneme production from chronic intracortic",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: intracortical_microelectrode); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-4000028-bilatsm",
+   "key": "t:sensorymotortransformationsforspeechoccurbilaterally",
+   "title": "Sensory-motor transformations for speech occur bilaterally",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog, microphone, optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-4020972-44phon",
+   "key": "t:electrocorticographiccorrelatesofovertarticulationof44englishphonemes",
+   "title": "Electrocorticographic correlates of overt articulation of 44 English phonemes",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-4466523-emgnasal",
+   "key": "t:detectingnasalvowelsinspeechinterfacesbasedonsurfaceelectromyography",
+   "title": "Detecting Nasal Vowels in Speech Interfaces Based on Surface Electromyography",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: surface_emg, other); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-4809489-vocal",
+   "key": "t:highresolutionnoninvasiveimagingofuppervocaltractarticulatorscompatible",
+   "title": "High-Resolution, Non-Invasive Imaging of Upper Vocal Tract Articulators Compatible",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-4955603-alslips",
+   "key": "t:speechinalslongitudinalchangesinlipsandjawmovementsandvowelacoustics",
+   "title": "Speech in ALS: Longitudinal Changes in Lips and Jaw Movements and Vowel Acoustics",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-5083024-tonguemri",
+   "key": "t:analysisofspeechandtonguemotioninnormalandpostglossectomysp",
+   "title": "Analysis of speech and tongue motion in normal and post-glossectomy sp",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: magnetic_tracking); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-5134471-contactless",
+   "key": "t:towardscontactlesssilentspeechrecognitionbasedondetectionofac",
+   "title": "Towards Contactless Silent Speech Recognition Based on Detection of Ac",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-5134471-iruwb",
+   "key": "t:towardscontactlesssilentspeechrecognitionbasedondetectionofactiveandvisibleartic",
+   "title": "Towards contactless silent speech recognition based on detection of active and visible articulators using IR-UWB radar",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: radar); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-5368248-tongue-meg",
+   "key": "t:corticalmechanismsoftonguesensorimotorfunctionsinhumansareviewofthemagnetoenceph",
+   "title": "Cortical Mechanisms of Tongue Sensorimotor Functions in Humans: A Review of the Magnetoencephalography Approach.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: meg); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-5405238-langmap4d",
+   "key": "t:threeandfourdimensionalmappingofspeechandlanguageinpatientswithepilepsy",
+   "title": "Three- and four-dimensional mapping of speech and language in patients with epilepsy",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-5800526-whisperrec",
+   "key": "t:recognizingwhisperedspeechproducedbyanindividualwithsurgically",
+   "title": "Recognizing Whispered Speech Produced by an Individual with Surgically",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: microphone); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-5808730-vocalfmri",
+   "key": "t:functionalandquantitativemrimappingofsomatomotorrepresentationsofhumansupralaryn",
+   "title": "Functional and Quantitative MRI Mapping of Somatomotor Representations of Human Supralaryngeal Vocal Tract.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-5864145-vsmcvowel",
+   "key": "t:humansensorimotorcortexcontrolofdirectlymeasuredvocaltractmovementsduringvowelpr",
+   "title": "Human Sensorimotor Cortex Control of Directly Measured Vocal Tract Movements during Vowel Production",
+   "year": 2018,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-5864145-vsmcvowel | title=Human Sensorimotor Cortex Control of Directly Measured Vocal Tract Movements duri",
+   "decision": "exclude",
+   "reason": "neural recording study"
+  },
+  {
+   "pid": "pmc-5995900-premotorspeech",
+   "key": "t:reallifespeechproductionandperceptionhaveasharedpremotorcorticalsubstrate",
+   "title": "Real-life speech production and perception have a shared premotor-cortical substrate.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: fmri); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-5995900-reallife",
+   "key": "t:reallifespeechproductionandperceptionhaveasharedpremotorcorticalsubstrate",
+   "title": "Real-life speech production and perception have a shared premotor-cortical substrate",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-6005717-audmotor",
+   "key": "t:aninteractivemodelofauditorymotorspeechperception",
+   "title": "An interactive model of auditory-motor speech perception",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-6080691-smcortex",
+   "key": "t:spatialtemporaldynamicsofthesensorimotorcortexsustainedandtransientactivity",
+   "title": "Spatial-Temporal Dynamics of the Sensorimotor Cortex: Sustained and Transient Activity.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-6174918-directspeech",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: intracortical_microelectrode, scalp_eeg); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-6174918-dsbci",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg, meg, fmri, ecog, intracortical_microelectrode); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-6174918-dsbci-review",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg, ecog, intracortical_microelectrode, fmri, fnirs, meg); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-6377164-langorigin",
+   "key": "t:wheredidlanguagecomefromprecursormechanismsinnonhumanprimates",
+   "title": "Where did language come from? Precursor mechanisms in nonhuman primates.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-6435746-sparsemotor",
+   "key": "t:humanmotorcortexreliesonsparseandactionspecificactivationduringlaughingsmilingan",
+   "title": "Human motor cortex relies on sparse and action-specific activation during laughing, smiling and speech production.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-6775133-artic",
+   "key": "t:classificationofarticulatormovementsandmovementdirectionfromsensorimotorcortexac",
+   "title": "Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-6775133-articulclass",
+   "key": "t:classificationofarticulatormovementsandmovementdirectionfromse",
+   "title": "Classification of Articulator Movements and Movement Direction from Se",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-6775133-smcartic",
+   "key": "t:classificationofarticulatormovementsandmovementdirectionfromsensorimotorcortexac",
+   "title": "Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-6876632-megtrials",
+   "key": "t:determiningtheoptimalnumberofmegtrialsamachinelearningand",
+   "title": "Determining the Optimal Number of MEG Trials: A Machine Learning and",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: meg); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-7066132-phonatory",
+   "key": "t:phonatoryandarticulatoryrepresentationsofspeechproductionincorticalmotorareas",
+   "title": "Phonatory and articulatory representations of speech production in cortical motor areas",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-7653187-elecdyn",
+   "key": "t:electrophysiologicaldynamicsofvisualspeechprocessingandtherole",
+   "title": "Electrophysiological Dynamics of Visual Speech Processing and the Role",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-7922488-biosigspeech",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: scalp_eeg); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-8854223-ecognaturalspeech",
+   "key": "t:astudyofwordcomplexityunderconditionsofnonexperimentalnaturalovertspeechproducti",
+   "title": "A Study of Word Complexity Under Conditions of Non-experimental, Natural Overt Speech Production Using ECoG",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-8913675-sfcw-radar",
+   "key": "t:silentspeechcommandwordrecognitionusingsteppedfrequencycontinuouswaveradar",
+   "title": "Silent speech command word recognition using stepped frequency continuous wave radar",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: radar, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-9273948-megtrack",
+   "key": "t:speechkinematicsandcoordinationmeasuredwithanmegcompatiblespeechtrackingsystem",
+   "title": "Speech Kinematics and Coordination Measured With an MEG-Compatible Speech Tracking System",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: meg); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-9648159-signlang",
+   "key": "t:newperspectivesontheneurobiologyofsignlanguages",
+   "title": "New Perspectives on the Neurobiology of Sign Languages",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: other); keyword match in main text only"
+  },
+  {
+   "pid": "pmc-9689563-utitrack",
+   "key": "t:tonguecontourtrackingandsegmentationinlingualultrasoundforspeechrecognitionarevi",
+   "title": "Tongue Contour Tracking and Segmentation in Lingual Ultrasound for Speech Recognition: A Review",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "contour tracking"
+  },
+  {
+   "pid": "pmc-9714519-speechsynth",
+   "key": "t:speechsynthesisfromneuraldecodingofspokensentences",
+   "title": "Speech synthesis from neural decoding of spoken sentences",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: ecog); keyword match in main text only"
+  },
+  {
+   "pid": "qmu-balchtomes-2024-ema-coreg",
+   "key": "t:improvingultrasoundposeestimationaccuracybytrainingoncoregisteredemadata",
+   "title": "Improving ultrasound pose estimation accuracy by training on co-registered EMA data",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=qmu:balchtomes-2024-ema-coreg | title=Improving ultrasound pose estimation accuracy by training on co-registere",
+   "decision": "exclude",
+   "reason": "pose estimation"
+  },
+  {
+   "pid": "qmu-palo-2019-prespeech",
+   "key": "t:measuringprespeecharticulation",
+   "title": "Measuring Pre-Speech Articulation",
+   "year": 2019,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=qmu:palo-2019-prespeech | title=Measuring Pre-Speech Articulation | venue=QMU PhD thesis | review_state=source_",
+   "decision": "exclude",
+   "reason": "phonetics"
+  },
+  {
+   "pid": "rosenblum-2002-visspeech",
+   "key": "t:visualspeechinformationforfacerecognition",
+   "title": "Visual speech information for face recognition",
+   "year": 2002,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "w-2246823171",
+   "key": "t:silentcommunicationwhisperedspeechtoclearspeechconversion",
+   "title": "Silent Communication: whispered speech-to-clear speech conversion",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: contact_microphone, microphone); keyword match in main text only"
+  },
+  {
+   "pid": "w2812118123-iasiss",
+   "key": "t:lipreadingviadeepneuralnetworksusinghybridvisualfeatures",
+   "title": "Lip-Reading via Deep Neural Networks Using Hybrid Visual Features",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no ultrasound tongue input in the study (modalities: optical_camera); keyword match in main text only"
+  },
+  {
+   "pid": "arxiv-1903.00888",
+   "title": "Li 2019",
+   "via": [
+    "added"
+   ],
+   "decision": "include",
+   "study": "Li 2019",
+   "first_public": "2019-03",
+   "timing": "prior",
+   "fusion": "per-stream features concatenated",
+   "features": "denoising convolutional autoencoder",
+   "reason": "tongue ultrasound plus lip video recognizer; listed in the ultrasound recognition topic table, lips not named in its record",
+   "key": "s:Li 2019"
+  },
+  {
+   "pid": "iscslp2016-liu-dct-autoencoder",
+   "title": "Comparison of DCT and autoencoder-based features for DNN-HMM multimodal silent speech recognition (Liu et al., ISCSLP 2016)",
+   "via": [
+    "added"
+   ],
+   "decision": "include",
+   "study": "Liu 2016",
+   "first_public": "2016-10",
+   "timing": "prior",
+   "fusion": "not resolved (no source text)",
+   "features": "DCT or autoencoder (from the title)",
+   "reason": "listed in the ultrasound recognition topic table; no source text in the collection",
+   "key": "s:Liu 2016"
+  },
+  {
+   "pid": "doi-10.3390-s23042071",
+   "key": "s:Yu 2023",
+   "title": "Improvement of Acoustic Models Fused with Lip Visual Information for Low-Resource Speech",
+   "via": [
+    "added"
+   ],
+   "decision": "exclude",
+   "first_public": "2023-02",
+   "timing": "prior",
+   "reason": "same-group prior; audio plus lip video fusion, no tongue input"
+  }
+ ],
+ "usual_approach": {
+  "design": "per-stream tongue and lip features combined after separate extraction (concatenation, stacking, multi-stream HMM or decision fusion)",
+  "n": 17,
+  "tier": "confirmed",
+  "population_unique": 19,
+  "pids": [
+   "isca-hueber07_interspeech",
+   "doi-10.1016-j.specom.2009.11.004",
+   "doi-10.1016-j.specom.2018.02.002",
+   "arxiv-2011.09804",
+   "doi-10.63317-2b659u3p6oeh",
+   "isca-beeson23_interspeech"
+  ],
+  "other_designs": {
+   "jointly learned CNN fusion over both image streams": 1,
+   "not resolved (no source text)": 1
+  },
+  "note": "19 prior unique tongue-plus-lip recognizers; per-stream features combined 17; jointly learned CNN fusion layer 1 (Tatulli 2017); not resolved 1 (Liu 2016, no source text). Image features: PCA 10, DCT or autoencoder 5 (autoencoder in 4, one known from its title only), supervised CNN 2, pose-estimation points 1, mixed PCA/DCT counted under PCA. [concurrent] 0; [later] 0. Fusion layer placement in Tatulli 2017: after the fully connected layers; no prior study fuses at image or early convolution level.",
+  "cutoff": "prior = first public before 2024-10 (target first public 2025-04, online publication); [concurrent] = 2024-10 to 2025-10; [later] = after 2025-10. Versions of one study are merged by title; same-group papers count as separate studies."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2011.09804",
+   "role": "sota",
+   "loc": "Sec. 3.1; Table 4",
+   "quote": "Tongue+Lips 25.09% 49.12% 59.20%"
+  },
+  {
+   "pid": "icassp2017-tatulli-multimodal-cnn-vsr",
+   "role": "prior",
+   "loc": "Sec. 2.3; Sec. 4",
+   "quote": "Importantly, it includes a fusion layer combining the ultrasound and video modalities"
+  },
+  {
+   "pid": "doi-10.63317-2b659u3p6oeh",
+   "role": "prior",
+   "loc": "Sec. 2.1; Sec. 3.3.4; Sec. 4.1",
+   "quote": "results of 17.6% CER and 37.6% WER"
+  },
+  {
+   "pid": "arxiv-2103.00333",
+   "role": "prior",
+   "loc": "Sec. 3.1-3.3; Table 1",
+   "quote": "modal 33.33 29.59 34.39 (+1.06) 30.84 (+1.25)"
+  },
+  {
+   "pid": "isca-beeson23_interspeech",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "Ribeiro et al. (2021) 39.34 39.79 77.79 70.21"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed": []
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2011.09804",
+  "year": 2021,
+  "metric": "TaL1 speaker-dependent WER, tongue plus lips, read audible speech, leave-one-session-out over days 2-6, errors pooled, in-domain bigram LM",
+  "value": 25.09,
+  "unit": "%",
+  "timing": "prior",
+  "confirmed_in_text": true
+ },
+ "decisions_note": "prior = first public before 2024-10 (target first public 2025-04, online publication); [concurrent] = 2024-10 to 2025-10; [later] = after 2025-10. Versions of one study are merged by title; same-group papers count as separate studies.",
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 65,
+  "fulltext_only_folders": 318,
+  "usual_approach": {
+   "design": "per-stream tongue and lip features combined after separate extraction (concatenation, stacking, multi-stream HMM or decision fusion)",
+   "n": 17,
+   "tier": "confirmed",
+   "population_unique": 19
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2011.09804",
+   "year": 2021,
+   "metric": "TaL1 speaker-dependent WER, tongue plus lips, read audible speech, leave-one-session-out over days 2-6, errors pooled, in-domain bigram LM",
+   "value": 25.09,
+   "unit": "%",
+   "timing": "prior",
+   "confirmed_in_text": true
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-2103.00333",
+   "doi-10.63317-2b659u3p6oeh",
+   "icassp2017-tatulli-multimodal-cnn-vsr",
+   "isca-beeson23_interspeech"
+  ],
+  "unread": 0,
+  "confirmed_unique": 19,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "silent-speech-recognition-using-visual-cascading-fusion-of-tongue-lip-movements-based-on-pre-trained"
+ ]
+}
