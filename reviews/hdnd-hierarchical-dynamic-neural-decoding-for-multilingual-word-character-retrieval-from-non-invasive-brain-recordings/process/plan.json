@@ -1,0 +1,45 @@
+{
+ "target": "arxiv-2609.24095",
+ "aliases": [
+  "arxiv-2609.24095-hdnd"
+ ],
+ "first_public": "2026-09",
+ "window": "prior = first public before 2026-03; [concurrent] 2026-03 to 2027-03 (target first public 2026-09-21, arXiv:2609.24095v1); [later] after 2027-03",
+ "setting": "Decoders of words, speech segments or sentences from scalp EEG or MEG recorded during language perception (listening or reading). Design questions: refinement of a trained neural prediction with intermediate-depth or multi-resolution features (M06); an auxiliary written-form training target (M02). Novelty checks scan all signals.",
+ "changed": [
+  "M06",
+  "M02"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Listening, silent reading (RSVP and sentences) and reading aloud in public datasets.",
+  "M03": "Two-stage: d'Ascoli backbone trained per condition with subject layers, then frozen; refinement head trained with a frequency-weighted retrieval loss, KL anchor and pairing term.",
+  "M04": "Perception, plus reading aloud in ChineseEEG2.0-R.",
+  "M05": "Seven public EEG and MEG datasets, 63 to 298 sensors.",
+  "M07": "250 most frequent lexical units per condition; no language model.",
+  "M08": "Ranked lexical units; sentence and speech-segment retrieval as secondary endpoints.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Dataset transcripts, word onsets and language-specific segmentation.",
+  "M12": "Participant-averaged balanced top-10 among 250, SEM across participants, one backbone per condition.",
+  "M13": "Laboratory EEG and MEG, offline."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "noninvasive-perceived-word-decoder-architecture",
+   "inclusion_rule": "The topic population (perception decoders of words, speech segments or sentences from scalp EEG or MEG; production-only tasks, acoustic reconstruction, sub-word units, spellers, reviews and other signals excluded; versions merged). Design question: refinement of a trained neural prediction with features from intermediate encoder depths or several temporal resolutions. Cross-signal novelty scan over the whole collection.",
+   "pattern": "topic pattern of this table (reused); main-text keyword matches for pyramid, multi-scale, multi-resolution, intermediate layer or feature, residual refinement, frozen backbone",
+   "design": "decoder family; refinement with intermediate-depth or multi-resolution features",
+   "metric": "participant-averaged balanced top-10 among the 250 most frequent words"
+  },
+  {
+   "slot": "M02",
+   "topic": "noninvasive-perceived-word-training-target",
+   "inclusion_rule": "The M06 population. Design question: an auxiliary target describing the written form (characters, letters, character n-grams, spelling) beside the main target. Cross-signal and production studies scanned for the novelty check.",
+   "pattern": "topic pattern of this table (reused); main-text keyword matches for character or letter n-grams, character-level or orthographic targets or losses, fastText",
+   "design": "training target type; written-form auxiliary target",
+   "metric": "balanced top-10 among 250 on reading conditions"
+  }
+ ]
+}
