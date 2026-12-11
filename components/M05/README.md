@@ -396,6 +396,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that classify imagined, covert or inner speech from scalp EEG (same population as the M06 imagined-speech EEG table); the design compared is the acquisition hardware: a consumer-grade, low-channel or wireless headset (Emotiv, OpenBCI, Muse, Unicorn, NeuroSky) against a research-grade wired amplifier named in the text. Boundary: reviews are counted as pattern matches but are not deciding priors; intracranial recordings are excluded; versions count once.
 - Used in: [Toward Practical BCI: A Real-time Wireless Imagined Speech EEG Decoding System](../../reviews/toward-practical-bci-a-real-time-wireless-imagined-speech-eeg-decoding-system/)
 
+## imagined-speech-eeg-electrode-subset-selection
+
+- Table: [`imagined-speech-eeg-electrode-subset-selection.csv`](imagined-speech-eeg-electrode-subset-selection.csv) (7329 slot-filled, 8 pattern match, usual design in 4, 5 read in full)
+- Inclusion rule: Scalp-EEG decoders of imagined, covert or inner speech items (phonemes, vowels, words or commands, or imagined speech against rest) that the target cites (its Introduction, Methods and Results; refs. 9-12, 15, 16, 18, 20-22, 24-27, 32-34, 36), all first public before 2026-02-10 (prior; target first public 2026-08-10, window +-6 months); versions merged by title. Boundary: simulations on synthetic EEG (ref. 15), intracranial recordings (ref. 22), connectivity analyses without a decoder (ref. 13), reviews (refs. 2-8, 35) and non-speech EEG or non-EEG work (refs. 14, 17, 19, 23, 28-31, 37) are excluded; cited decoders absent from the collection are counted as unclassified. Design compared: the electrode set fed to the decoder (full montage of the device; a-priori anatomical subset; data-driven channel selection), and for data-driven selection whether it is kept off the scored data. Boundary justification: the comparison is with the earlier decoders the target itself builds on and cites; counts describe that cited set, not the whole field, and are stated as such in the review.
+- Used in: [Decoding imagined speech: role of electrode localization and subject-specific classification](../../reviews/decoding-imagined-speech-role-of-electrode-localization-and-subject-specific-classification/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Imagined Speech State Classification for Robust Brain-Computer Interface |  |  |
+| Imagined Speech Classification Using EEG and Deep Learning | 2023 |  |
+| Ensemble-based feature engineering mechanism to decode imagined speech from brain signals |  |  |
+| Evaluation of an English language phoneme-based imagined speech brain computer interface with low-cost electroencephalography | 2023 |  |
+| Imagined Speech Classification Using EEG and Deep Learning |  |  |
+| Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features |  |  |
+| Imagined Speech Classification Using EEG and Deep Learning | 2023 |  |
+| Imagined Speech Classification Using EEG and Deep Learning | 2023 |  |
+| Evaluation of an English language phoneme-based imagined speech brain computer interface with low-cost electroencephalography | 2023 |  |
+| Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning | 2024 |  |
+| Decoding imagined speech from EEG data: a hybrid deep learning approach to capturing spatial and temporal features | 2024 |  |
+| Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features | 2024 |  |
+
 ## imagined-speech-eeg-emg-derivation
 
 - Table: [`imagined-speech-eeg-emg-derivation.csv`](imagined-speech-eeg-emg-derivation.csv) (7329 slot-filled, 167 pattern match, usual design in 71, 4 read in full)
