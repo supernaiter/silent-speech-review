@@ -1,0 +1,40 @@
+{
+ "target": "doi-10.64388-irev9i6-1713196",
+ "first_public": "2025-12",
+ "prior_before": "2025-06",
+ "changed": {
+  "M06": [
+   {
+    "topic": "grid-sentence-lipreading-network-family",
+    "inclusion_rule": "GRID text-output lip-reading decoders (visual-only, or audio-visual with lip video at test), first public 2016-01 to 2025-05 (prior to the target, first public 2025-12; [concurrent] 2025-06 to 2026-06), each labelled by the method passage that defines its recognition network: 3D-convolution front-end (3D, (2+1)D or 3D-plus-2D stack) followed by a bidirectional recurrent back-end (BiLSTM or BiGRU) trained with CTC (alone or with attention), or another design. Boundary: speech synthesis, enhancement, studies that only mention GRID, the Lombard GRID corpus and pre-2016 HMM systems are excluded; versions merged; the population is the GRID decoder set of the topic table M12/grid-sentence-lipreading-protocol (33 decoders to 2024-07) extended to 2025-05.",
+    "pattern": "(?s)^(?=.*modalities=[^|]*optical_camera)(?=.*(?-i:GRID)|.*grid (audio-?visual )?(corpus|dataset))(?=.*(lip[- ]?read|visual speech recognition|\\bvsr\\b|sentence_recognition))",
+    "design_field": "network family from the method passage",
+    "metric": "GRID unseen-speaker WER",
+    "better": "lower"
+   }
+  ]
+ },
+ "incidental": {
+  "M12": [
+   {
+    "topic": "grid-sentence-lipreading-protocol",
+    "inclusion_rule": "Population and dating as in M06/grid-sentence-lipreading-network-family (35 prior GRID text decoders, first public 2016-01 to 2025-05). For this review the comparison is with the earlier decoders of the same network family that evaluate on LipNet's held-out speakers (1, 2, 20 and 22) and set published GRID results beside their own; the deciding ones were read at the split and comparison-table passages. No design count is given for this slot.",
+    "metric": "GRID unseen-speaker WER",
+    "better": "lower"
+   }
+  ]
+ },
+ "inherited": {
+  "M01": "GRID read sentences",
+  "M02": "GRID transcripts",
+  "M03": "supervised training (LipNet lineage)",
+  "M04": "voiced speech video",
+  "M05": "mouth crop",
+  "M07": "not reported",
+  "M08": "characters (LipNet lineage)",
+  "M09": "not applicable",
+  "M10": "not applicable",
+  "M11": "GRID transcripts",
+  "M13": "offline evaluation"
+ }
+}
