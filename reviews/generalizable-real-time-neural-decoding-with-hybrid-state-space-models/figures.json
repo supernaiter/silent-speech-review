@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Cued attempted sentences (T12, 24 sessions)"
+     ],
+     "field": "Cued attempted sentences",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Public recordings."
+    },
+    "M02": {
+     "choice": [
+      "Phoneme CTC labels"
+     ],
+     "field": "Phoneme CTC labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "From sentence text."
+    },
+    "M03": {
+     "choice": [
+      "Spike-count reconstruction phase, then CTC; same participant only"
+     ],
+     "field": "Supervised training on the participant's sentences, of 4 prior",
+     "n": 8995,
+     "matched": 4,
+     "verdict": "standard",
+     "note": "No single-phase result; robust without noise augmentation."
+    },
+    "M04": {
+     "choice": [
+      "Attempted speech"
+     ],
+     "field": "Attempted speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same task as the source study."
+    },
+    "M05": {
+     "choice": [
+      "Four 64-channel arrays; spike counts (v1), plus spike band power (v2)"
+     ],
+     "field": "Threshold crossings plus spike band power",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Fewer input features in v1."
+    },
+    "M06": {
+     "choice": [
+      "Per-bin attention tokenizer feeding a causal GRU"
+     ],
+     "field": "GRU over overlapping windows, of 4 prior",
+     "n": 8995,
+     "matched": 4,
+     "verdict": "standard",
+     "note": "Gain shown only against an in-house GRU."
+    },
+    "M07": {
+     "choice": [
+      "None (phoneme output scored)"
+     ],
+     "field": "n-gram decoding with language-model rescoring",
+     "matched": null,
+     "verdict": "na",
+     "note": "Phoneme-level study."
+    },
+    "M08": {
+     "choice": [
+      "Phoneme sequence"
+     ],
+     "field": "Phoneme sequence scored before the language model, then sentence text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "PER only."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Confirmation step",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Correction loop",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Benchmark labels; evaluation split not stated"
+     ],
+     "field": "Benchmark validation or holdout split",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Split, sentence count and days not given."
+    },
+    "M12": {
+     "choice": [
+      "Mean of 3 seeds, SD below 0.1% (v2); baselines untuned"
+     ],
+     "field": "Mean over seeds",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Only POSSM's schedule swept; no test for speech."
+    },
+    "M13": {
+     "choice": [
+      "32M parameters (causal); latency measured on reaching only"
+     ],
+     "field": "Parameter counts, rarely latency",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No speech latency."
+    }
+   }
+  }
+ ]
+}

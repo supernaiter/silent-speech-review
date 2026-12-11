@@ -1115,6 +1115,23 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech decoders of any signal whose ledger names both an imagined/inner/covert speech condition and an overt/attempted/vocalized condition; the design compared is how the non-target condition enters training: separate detectors or classifiers per mode, a speech-mode classifier, pooled training of both modes as targets, or the non-target speech condition labelled as silence/rest so the decoder learns to emit nothing. Boundary: generic silence or blank tokens in CTC and rest classes without a second speech behaviour do not count as the target design; full-text pattern counts (reference list removed) are upper bounds; versions once.
 - Used in: [Inner speech in motor cortex and implications for speech neuroprostheses](../../reviews/inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses/)
 
+## intracortical-attempted-speech-encoder-training
+
+- Table: [`intracortical-attempted-speech-encoder-training.csv`](intracortical-attempted-speech-encoder-training.csv) (1526 slot-filled, 29 pattern match, usual design in 4, 4 read in full)
+- Inclusion rule: Phoneme or sentence decoders trained and scored on the T12 attempted-speech recordings (Willett et al. 2023; Brain-to-Text '24 data), any metric, online or offline. Excluded: other participants, inner-speech-only and error-signal analyses, voice synthesis, non-invasive, lip-reading and EEG work, reviews. Versions of one study count once (merged by title). Timing by first-public month against the target (arXiv v1, 2025-06): prior before 2024-12; [concurrent] 2024-12 to 2025-12; [later] after 2025-12. Design compared: how the encoder is trained before or besides the CTC phoneme objective: supervised on the participant's labelled sentences only, a self-supervised reconstruction phase on the same recordings, or pretraining on other participants or species; and whether noise augmentation is required.
+- Used in: [Generalizable, real-time neural decoding with hybrid state-space models](../../reviews/generalizable-real-time-neural-decoding-with-hybrid-state-space-models/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+
 ## intracortical-speech-cross-session-adaptation
 
 - Table: [`intracortical-speech-cross-session-adaptation.csv`](intracortical-speech-cross-session-adaptation.csv) (1526 slot-filled, 37 pattern match, usual design in 3, 7 read in full)
