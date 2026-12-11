@@ -14,6 +14,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | M2SILENT: Enabling Multi-user Silent Speech Interactions via Multi-directional Speakers in Shared Spaces |  | Sec. 5 |
 | Multimodal Speech Recognition with Ultrasonic Sensors |  | Sec. 5.1 |
 
+## arabic-ssdc-inner-speech-eeg-evaluation
+
+- Table: [`arabic-ssdc-inner-speech-eeg-evaluation.csv`](arabic-ssdc-inner-speech-eeg-evaluation.csv) (6960 slot-filled, 4 pattern match, usual design in 2, 5 read in full)
+- Inclusion rule: Decoders evaluated on the ABC 2025 Silent Speech Decoding Challenge recordings (native Arabic silent speech dataset; six commands, ten participants). Design compared: the test split (random trial split, held-out session, held-out participant), whether selection data are separate from test data, and whether chance or a significance test is reported. Boundary: the challenge overview, reviews, and other Arabic EEG datasets (ArEEG) are excluded; versions count once. prior = first public before 2024-12; [concurrent] 2024-12 to 2025-12 (target first public 2025-06, version of record); [later] after 2025-12
+- Used in: [Inner Speech Recognition Using EEG Signals with Reservoir Computing](../../reviews/inner-speech-recognition-using-eeg-signals-with-reservoir-computing/)
+
 ## articulated-speech-noninvasive-muscle-artifact-control
 
 - Table: [`articulated-speech-noninvasive-muscle-artifact-control.csv`](articulated-speech-noninvasive-muscle-artifact-control.csv) (6960 slot-filled, 407 pattern match, usual design in 11, 4 read in full)

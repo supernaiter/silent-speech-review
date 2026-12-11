@@ -1,0 +1,365 @@
+{
+ "topic": "arabic-ssdc-inner-speech-eeg-evaluation",
+ "slot": "M12",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?i)native arabic|\\bSSDC\\b|silent speech decoding challenge",
+ "scope": "ledger",
+ "fulltext_pattern": "(?i)native arabic silent speech|silent speech decoding challenge|\\bSSDC\\b",
+ "inclusion_rule": "Decoders evaluated on the ABC 2025 Silent Speech Decoding Challenge recordings (native Arabic silent speech dataset; six commands, ten participants). Design compared: the test split (random trial split, held-out session, held-out participant), whether selection data are separate from test data, and whether chance or a significance test is reported. Boundary: the challenge overview, reviews, and other Arabic EEG datasets (ArEEG) are excluded; versions count once. prior = first public before 2024-12; [concurrent] 2024-12 to 2025-12 (target first public 2025-06, version of record); [later] after 2025-12",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8381,
+  "slot_filled_unique": 6960,
+  "string_match_folders": 5,
+  "string_match_unique": 4,
+  "fulltext_only_folders": 3
+ },
+ "ledger_tally": {
+  "design_slot": "M12",
+  "design_slot_fill": 0.932,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "EvaluationProtocol.temporal_accounting=accuracy+f1 averaged over 5 repeats",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "kyutech-neuro157-innerspeech"
+    ]
+   },
+   {
+    "design": "EvaluationProtocol.temporal_accounting=reservoir-size sweep",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "kyutech-neuro157-innerspeech"
+    ]
+   },
+   {
+    "design": "EvaluationProtocol.temporal_accounting=uni vs bidirectional",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "kyutech-neuro157-innerspeech"
+    ]
+   },
+   {
+    "design": "EvaluationProtocol.temporal_accounting=training-time comparison vs drnn/bilstm",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "kyutech-neuro157-innerspeech"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "(?i)acc",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "Acc.",
+   "value": 99.8,
+   "unit": "percent",
+   "raw": "Acc.=99.8%",
+   "pid": "arxiv-2603.11877",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Best classifier accuracy ~28% (8 pts above 20% chance) across 13 ML classifiers",
+   "value": 28,
+   "unit": "%",
+   "raw": "The best performance reaches 28%, which is 8% above random chance",
+   "pid": "doi-10.1038-s41597-025-05387-w",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "best class acc % (Left)",
+   "value": 24.14,
+   "unit": null,
+   "raw": "24.14",
+   "pid": "doi-10.18997-0002002144",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "accuracy % per config",
+   "value": 18.94,
+   "unit": "percent",
+   "raw": "best bidir-600 acc 18.94/F1 19.02; uni-600 17.22; RC train 2.85s vs BiLSTM 0.64s/DRNN",
+   "pid": "kyutech-neuro157-innerspeech",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "0.79",
+   "value": 0.79,
+   "unit": "accuracy",
+   "raw": "fNIRS cognitive-classification accuracy range upper bound ~0.67-0.79 (Table 1)",
+   "pid": "pmc-13254259-fm-is-review",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-13254259-fm-is-review",
+  "pmc-13254259-foundinner",
+  "arxiv-2603.11877"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2603.11877",
+   "key": "t:silentspeechinterfacesintheeraoflargelanguagemodelsacomprehensivetaxonomyandsyst",
+   "title": "Silent Speech Interfaces in the Era of Large Language Models: A Comprehensive Taxonomy and Systematic Review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: review"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-05387-w",
+   "key": "t:areeganopenaccessarabicinnerspeecheegdataset",
+   "title": "ArEEG: an Open-Access Arabic Inner Speech EEG Dataset",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "pulation | model_family=svm, linear_model, cnn | population_description=12 healthy adults, 7 male/5 female, aged 17-25, native Arabic speakers | Best classifier accuracy ~28% (8 pts above 20% chance) across 13 ML classifiers",
+   "decision": "exclude: different Arabic inner-speech EEG dataset (ArEEG)"
+  },
+  {
+   "pid": "doi-10.18997-0002002144",
+   "key": "p:doi-10.18997-0002002144",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "logy doctoral thesis, Sept 2025; author Arie Rachmad Syulistyo (22899014), supervisor Prof. Hakaru Tamukoh; chapter 5 = SSDC submission at 7th Int. Conf. on Activity and Behavior Computing (ABC) 2025 | task_family=command_selection | task_encod",
+   "decision": "include: later thesis chapter, same study (merged)"
+  },
+  {
+   "pid": "isca-ouni07-pharyngeal",
+   "key": "t:arabicpharyngealsinvisualspeech",
+   "title": "Arabic Pharyngeals in Visual Speech",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ance | task_family=phoneme_or_character_classification | tested_population=healthy_volunteers | Cohort.demographics=Ten native Arabic speakers, all Tunisian students aged 23-29 (4 female, 6 male), normal hearing; living in Tunis for several years | moda",
+   "decision": "exclude: visual speech, not EEG"
+  },
+  {
+   "pid": "kyutech-neuro157-innerspeech",
+   "key": "t:innerspeechrecognitionusingeegsignalswithreservoircomputing",
+   "title": "Inner Speech Recognition Using EEG Signals with Reservoir Computing",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "l | tested_population=healthy_volunteers | observed_quantities=neural_activity | sensor_hardware=EEG (bandpass 1-40Hz), native Arabic silent speech dataset (SSDC) | intrusiveness=skin_contact | ProcessingStep.architecture=bandpass 1-40Hz, per-feature no",
+   "decision": "include: target"
+  },
+  {
+   "pid": "oa-W7172561507",
+   "key": "t:innerspeechrecognitionusingeegsignalswithreservoircomputing",
+   "title": "Inner Speech Recognition Using EEG Signals with Reservoir Computing",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "200/400/500/600 | production_labels=instructed_imagery | production_labels=ordinary_voiced_speech | Cohort.recruitment=native Arabic speakers | Dataset.collection_protocol=Silent Speech Decoding Challenge (SSDC) Arabic EEG dataset | Acquisition.signal_",
+   "decision": "include: target (merged)"
+  },
+  {
+   "pid": "pmc-13254259-fm-is-review",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfromnoninvasivebrainsigna",
+   "title": "The current status of foundation models in decoding inner speech from non-invasive brain signals: a mini review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: review"
+  },
+  {
+   "pid": "pmc-13254259-foundinner",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfrom",
+   "title": "The current status of foundation models in decoding inner speech from",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: review (version)"
+  },
+  {
+   "pid": "jstage-ijabc-2025-115",
+   "key": "t:nativearabiceegbasedsilentspeechdecodingusingdeeplearningtechniques",
+   "title": "Native Arabic EEG-based Silent Speech Decoding Using Deep Learning Techniques",
+   "year": 2025,
+   "via": [
+    "challenge issue"
+   ],
+   "decision": "include (concurrent): split held-out participant and subject-wise challenge tests"
+  },
+  {
+   "pid": "jstage-ijabc-2025-116",
+   "key": "t:developmentofaneegbasedsilentspeechrecognitionmodelonthenativearabicsilentspeechdatasetusinglightbertarchitecture",
+   "title": "Development of an EEG-Based Silent Speech Recognition Model on the Native Arabic Silent Speech Dataset Using Light BERT Architecture",
+   "year": 2025,
+   "via": [
+    "challenge issue"
+   ],
+   "decision": "include (concurrent): split per subject, eight subjects"
+  },
+  {
+   "pid": "jstage-ijabc-2025-118",
+   "key": "t:anovelhybridaimodelforsilentspeechdecodingchallengewitheegdata",
+   "title": "A Novel Hybrid AI model for Silent Speech Decoding Challenge with EEG Data",
+   "year": 2025,
+   "via": [
+    "challenge issue"
+   ],
+   "decision": "include (concurrent): split held-out fourth session per participant; held-out participants"
+  },
+  {
+   "pid": "doi-10.1109-abc64332.2025.11118350",
+   "key": "t:enhancingsilentspeechdecodingusingeegandgradientboostingclassifiersacomparativeanalysisofxgboostandlightgbmonanativearabicsilentspeechdataset",
+   "title": "Enhancing Silent Speech Decoding Using EEG and Gradient Boosting Classifiers: A Comparative Analysis of XGBoost and LightGBM on a Native Arabic Silent Speech Dataset",
+   "year": 2025,
+   "via": [
+    "challenge issue"
+   ],
+   "decision": "include (concurrent): split unclassified"
+  },
+  {
+   "pid": "doi-10.1109-abc64332.2025.11118578",
+   "key": "t:eegbasedarabicsilentspeechclassificationusingnativearabicsilentspeechdatasetahybridmodelcombiningrandomforestandsvm",
+   "title": "EEG-based Arabic Silent Speech Classification Using Native Arabic Silent Speech Dataset: A Hybrid Model Combining Random Forest and SVM",
+   "year": 2025,
+   "via": [
+    "challenge issue"
+   ],
+   "decision": "include (concurrent): split unclassified"
+  },
+  {
+   "pid": "jstage-ijabc-2025-104",
+   "key": "t:summaryofthesilentspeechdecodingchallengeusingeegdataforarabicinnerspeechrecognition",
+   "title": "Summary of the Silent Speech Decoding Challenge Using EEG Data for Arabic Inner Speech Recognition",
+   "year": 2025,
+   "via": [
+    "challenge issue"
+   ],
+   "decision": "include as results source: organizer-scored unseen test for all final submissions (Tables 2 and 3); no decoder of its own"
+  }
+ ],
+ "usual_approach": {
+  "design": "organizer-scored held-out session (subject-wise) and two unseen subjects (cross-subject)",
+  "n": 5,
+  "n_confirmed": 5,
+  "tier": "confirmed",
+  "tier_detail": "challenge protocol (overview Sec. 3.2) applied to the final submissions in Table 3; the target's own article uses a random trial split",
+  "population_unique": 5,
+  "pids": [
+   "jstage-ijabc-2025-115",
+   "jstage-ijabc-2025-116",
+   "jstage-ijabc-2025-118",
+   "doi-10.1109-abc64332.2025.11118350",
+   "kyutech-neuro157-innerspeech"
+  ]
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-1804.10322",
+   "role": "prior",
+   "loc": "Abstract; Table 2",
+   "quote": "We obtained an excellent classification rate of 83.2% with the RNN when considering all 64 electrodes."
+  },
+  {
+   "pid": "jstage-ijabc-2025-118",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Our proposed model achieved an average F1-score, recall, precision and test accuracy of 48.90%, 48.97%, 50.00% and 49.97% respectively, for intersession classification."
+  },
+  {
+   "pid": "jstage-ijabc-2025-115",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Our best-performing model, LSTM, achieved an accuracy of 19.57% and 22.79% under cross-subject evaluation and subject-wise evaluation, respectively."
+  },
+  {
+   "pid": "jstage-ijabc-2025-116",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The average accuracy and F1 score across all eight subjects were 0.165 and 0.137, respectively."
+  },
+  {
+   "pid": "arxiv-2412.17824",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The dataset is collected on a Spanish cohort of ten subjects while uttering four words"
+  },
+  {
+   "pid": "jstage-ijabc-2025-104",
+   "role": "sota",
+   "loc": "Table 3; Sec. 3.2",
+   "quote": "130 Native Arabic LSTM 16.95 16.68"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "jstage-ijabc-2025-104",
+  "year": 2025,
+  "timing": "concurrent",
+  "metric": "six commands, organizers' unseen test, cross-subject (two unseen subjects), best entry LSTM; reservoir entry 16.53%, CNN-GRU and BERT entries 0; chance 16.67%",
+  "value": 16.95,
+  "unit": "% accuracy"
+ },
+ "known_item_recall": null,
+ "prior_time_tally_inner-speech-recognition-using-eeg-signals-with-reservoir-computing": {
+  "window": "prior = first public before 2024-12; [concurrent] 2024-12 to 2025-12 (target first public 2025-06, version of record); [later] after 2025-12",
+  "population_prior_unique": 0,
+  "note": "No decoder on these recordings is first public before 2024-12; the reference the target gives for the dataset (arXiv 2412.17824) reports a Spanish four-word dataset."
+ },
+ "tally": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 4,
+  "fulltext_only_folders": 3,
+  "usual_approach": {
+   "design": "held-out session or held-out participant test (challenge protocol)",
+   "n": 2,
+   "tier": "confirmed",
+   "population_unique": 3
+  },
+  "state_of_the_art": {
+   "pid": "jstage-ijabc-2025-118",
+   "year": 2025,
+   "timing": "concurrent",
+   "metric": "six commands, challenge recordings, per-participant model trained on three inner-speech sessions and tested on the fourth (inter-session), 1D CNN + GRU; not the target's random trial split",
+   "value": 49.97,
+   "unit": "% accuracy"
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-1804.10322",
+   "arxiv-2412.17824",
+   "jstage-ijabc-2025-115",
+   "jstage-ijabc-2025-116"
+  ],
+  "unread": 14,
+  "confirmed_unique": 0,
+  "known_item_recall": null
+ },
+ "used_by": [
+  "inner-speech-recognition-using-eeg-signals-with-reservoir-computing"
+ ]
+}

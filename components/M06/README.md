@@ -5875,6 +5875,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that fit forward encoding models (TRF, mTRF, linear or nonlinear regression from time-varying speech features to a recorded biosignal: EEG, MEG, ECoG, EMG, fMRI) and evaluate them on held-out data, classified by the predictor feature space (acoustic, phonetic/phoneme, articulatory). Boundary: pure decoding (signal to features) studies, source-localisation forward models and acoustic-only articulatory inversion are excluded when read; a study can use several feature spaces; versions count once.
 - Used in: [Comparison of sEMG Encoding Accuracy Across Speech Modes Using Articulatory and Phoneme Features](../../reviews/comparison-of-semg-encoding-accuracy-across-speech-modes-using-articulatory-and-phoneme-features/)
 
+## speech-neural-decoder-reservoir-computing
+
+- Table: [`speech-neural-decoder-reservoir-computing.csv`](speech-neural-decoder-reservoir-computing.csv) (7345 slot-filled, 4 pattern match, usual design in 5, 5 read in full)
+- Inclusion rule: Decoders of speech (imagined, inner, overt or heard) from neural signals whose classifier or encoder is a reservoir (echo state network, liquid state machine, or other fixed random recurrent network with a trained readout); for the usual design, every decoder evaluated on the same challenge recordings. Boundary: reservoirs named only in related work or reference lists, reservoirs on audio or video, non-speech EEG tasks and reviews are excluded; versions count once. prior = first public before 2024-12; [concurrent] 2024-12 to 2025-12 (target first public 2025-06, version of record); [later] after 2025-12
+- Used in: [Inner Speech Recognition Using EEG Signals with Reservoir Computing](../../reviews/inner-speech-recognition-using-eeg-signals-with-reservoir-computing/)
+
 ## speech-signal-verification-model
 
 - Table: [`speech-signal-verification-model.csv`](speech-signal-verification-model.csv) (7345 slot-filled, 75 pattern match, usual design in 37, 4 read in full)
