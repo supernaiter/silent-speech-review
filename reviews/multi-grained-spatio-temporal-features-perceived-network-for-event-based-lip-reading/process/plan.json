@@ -1,0 +1,41 @@
+{
+ "target": "cvf-tan22-dvs-lip-mstp",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "word classification training on the new corpus",
+  "M02": "word labels only",
+  "M03": "one network per configuration, crop and flip augmentation",
+  "M04": "spoken isolated words",
+  "M07": "closed-vocabulary classifier, no language model",
+  "M08": "word class",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "word boundaries from forced alignment of the simultaneous audio",
+  "M12": "word accuracy on a speaker-disjoint split, LRW-style",
+  "M13": "offline GPU study"
+ },
+ "topics": [
+  {
+   "new": false,
+   "slot": "M05",
+   "topic": "event-camera-lip-reading",
+   "inclusion_rule": "as published: lip reading or visual/audio-visual speech recognition whose visual input is an event stream; for this review each study is labelled earlier / concurrent / later against 2022-06 and by whether the events come from live speakers or from re-recorded video",
+   "pattern": "published topic pattern",
+   "design_field": "per-study labels: event source (live speaker vs replayed video)",
+   "metric": "word accuracy on DVS-Lip"
+  },
+  {
+   "new": false,
+   "slot": "M06",
+   "topic": "event-lip-temporal-aggregation",
+   "inclusion_rule": "as published: decoders that recognise speech from lip event streams recorded by an event camera; for this review the design compared is the number of event-frame rates fed to the network",
+   "pattern": "published topic pattern plus full-text recall pattern",
+   "design_field": "per-study labels: single-rate vs multi-rate event frames",
+   "metric": "word accuracy on DVS-Lip"
+  }
+ ]
+}
