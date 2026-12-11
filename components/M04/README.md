@@ -242,6 +242,17 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Neural BCI studies (intracortical, ECoG, sEEG, EEG, MEG) whose ledger names the recording modality together with a text output, a text error rate or a text-entry rate (characters or words per minute); the design compared is the user action that drives text at use time (attempted handwriting, attempted or overt speech, imagined or inner speech, cursor or keyboard selection, evoked-potential spelling, speech perception). Boundary: a study counts under every action its full text names (upper bound, related-work mentions included); reviews count as pattern matches; versions counted once.
 - Used in: [High-performance brain-to-text communication via handwriting](../../reviews/high-performance-brain-to-text-communication-via-handwriting/), [High performance communication by people with paralysis using an intracortical brain-computer interface](../../reviews/high-performance-communication-by-people-with-paralysis-using-an-intracortical-brain-computer-interf/)
 
+## noninvasive-inner-speech-identical-cue-self-generated-words
+
+- Table: [`noninvasive-inner-speech-identical-cue-self-generated-words.csv`](noninvasive-inner-speech-identical-cue-self-generated-words.csv) (5595 slot-filled, 3 pattern match, usual design in 1, 6 read in full)
+- Inclusion rule: Decoders of inner, imagined or covert speech items (words, syllables, phrases) from non-invasive brain recordings (EEG, MEG, OPM-MEG, fMRI, fNIRS) in which the cues are identical across classes, so that the item is fixed in advance or chosen by the participant and reported afterwards; candidates from keyword matches (self-generated or generative inner speech, identical or neutral cues, freely chosen words) in the main text of the whole collection, plus the decoders the target cites; versions merged by real title. Design compared: identical cues with self-generated or pre-assigned items, against a word-specific cue (written, heard or pictured) before the imagery window. Boundary: reviews and descriptions of other studies are excluded. prior = first public before 2023-10; [concurrent] 2023-10 to 2024-10 (target first public 2024-04, the first author's DPhil thesis in Oxford ORA; preprint 2025-10); [later] after 2024-10.
+- Used in: [Towards decoding inner speech from EEG and MEG](../../reviews/towards-decoding-inner-speech-from-eeg-and-meg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A note on decoding elicited and self-generated inner speech |  |  |
+| Towards decoding inner speech from EEG and MEG | 2025 |  |
+
 ## noninvasive-text-production-action
 
 - Table: [`noninvasive-text-production-action.csv`](noninvasive-text-production-action.csv) (5595 slot-filled, 1458 pattern match, usual design in 784, 3 read in full)

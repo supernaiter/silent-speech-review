@@ -526,6 +526,54 @@ Topics searched for this component across the whole field, and the confirmed pap
 | doi-10.5220-0003769603700373 | 2012 |  |
 | Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
 
+## noninvasive-word-decoding-opm-modality-comparison
+
+- Table: [`noninvasive-word-decoding-opm-modality-comparison.csv`](noninvasive-word-decoding-opm-modality-comparison.csv) (7329 slot-filled, 11 pattern match, usual design in 6, 4 read in full)
+- Inclusion rule: Decoders of words, phrases, sentences or speech content (heard, read, imagined, attempted, overt or typed language) from non-invasive brain recordings (scalp EEG, SQUID MEG, OPM-MEG), drawn from keyword matches for optically pumped magnetometers in the main text of the whole collection, plus the decoders the target cites; versions merged by real title. Design compared: OPM-MEG as decoder input; the same participants recorded with two or more non-invasive brain modalities and decoded on the same task. Boundary: reviews, dataset descriptors without a decoder, non-language BCIs (visual-evoked spellers, motor imagery, auditory attention, awareness detection) and magnetometers that sense muscles rather than the brain are excluded. prior = first public before 2023-10; [concurrent] 2023-10 to 2024-10 (target first public 2024-04, the first author's DPhil thesis in Oxford ORA; preprint 2025-10); [later] after 2024-10.
+- Used in: [Towards decoding inner speech from EEG and MEG](../../reviews/towards-decoding-inner-speech-from-eeg-and-meg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| Brain-to-Text Decoding: A Non-invasive Approach via Typing |  |  |
+| Decoding silent reading from non-invasive EEG | 2026 |  |
+| Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings |  |  |
+| Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings | 2026 |  |
+| Decoding silent reading from non-invasive EEG |  |  |
+| Decoding silent reading from non-invasive EEG | 2026 |  |
+| Noninvasive decoding of typed sentences from human brain activity | 2026 |  |
+| Neural Decoding of Spontaneous Overt and Intended Speech | 2025 |  |
+| Towards decoding inner speech from EEG and MEG | 2025 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| Enhanced Neural Decoding with Optically Pumped Magnetometer MEG Using Multivariate Pattern Analysis | 2026 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals | 2020 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Magnetoencephalography Signals | 2020 |  |
+| Temporal Response Function-Driven Representational Similarity Analysis for Speech Perception Decoding | 2026 |  |
+| NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals | 2020 |  |
+| Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication | 2026 |  |
+| Neural Speech Decoding for Amyotrophic Lateral Sclerosis |  |  |
+| Neural Decoding of Spontaneous Overt and Intended Speech | 2025 |  |
+| Locked-in syndrome, a condition resulting from brain damage or late-stage amyotrophic lateral sclerosis | 2024 |  |
+| Neural Decoding of Spontaneous Overt and Intended Speech | 2024 |  |
+| Neural Decoding of Spontaneous Overt and Intended Speech | 2024 |  |
+| Temporal Response Function-Driven Representational Similarity Analysis for Speech Perception Decoding with MEG and EEG | 2026 |  |
+| Temporal Response Function-Driven Representational Similarity Analysis | 2025 |  |
+| Noninvasive decoding of typed sentences from human brain activity | 2026 |  |
+| Noninvasive decoding of typed sentences from human brain activity | 2026 |  |
+| Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication | 2026 |  |
+| Optimal sensor set for MEG-based spontaneous and intended speech decod | 2025 |  |
+| Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication | 2026 |  |
+| Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication | 2026 |  |
+| Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication | 2026 |  |
+| Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication | 2026 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals | 2020 |  |
+| NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals | 2020 |  |
+| Enhanced Neural Decoding with Optically Pumped Magnetometer MEG Using Multivariate Pattern Analysis | 2026 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| Decoding word and category-specific spatiotemporal representations from MEG and EEG | 2011 |  |
+| Decoding N400m Evoked Component: A Tutorial on Multivariate Pattern Analysis for OP-MEG Data | 2024 |  |
+
 ## perceived-speech-noninvasive-decoding-sensor
 
 - Table: [`perceived-speech-noninvasive-decoding-sensor.csv`](perceived-speech-noninvasive-decoding-sensor.csv) (7329 slot-filled, 581 pattern match, usual design in 9, 3 read in full)
