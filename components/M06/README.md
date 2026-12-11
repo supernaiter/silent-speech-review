@@ -4261,7 +4261,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`cued-speech-pose-feature-representation.csv`](cued-speech-pose-feature-representation.csv) (7345 slot-filled, 44 pattern match, usual design in 12, 3 read in full)
 - Inclusion rule: Systems classified by the pose representation they feed the recogniser: no multi-joint pose features (hand position alone does not count); 2D or 3D landmark coordinates; joint-rotation parameters from a body or hand model. Population: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables or words) first public before 2025-02; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2025-08 is concurrent.
-- Used in: [A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition](../../reviews/a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition/)
+- Used in: [A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition](../../reviews/a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition/), [Multistream Neural Architectures for Cued Speech Recognition Using a Pre-trained Visual Feature Extractor and Constrained CTC Decoding](../../reviews/multistream-neural-architectures-for-cued-speech-recognition-using-a-pre-trained-visual-feature-extr/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
