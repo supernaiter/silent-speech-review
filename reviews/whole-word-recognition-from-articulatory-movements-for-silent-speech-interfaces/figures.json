@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Prompted repetitions of one 25-word phonetically balanced list, one session"
+     ],
+     "field": "Prompted read words or sentences",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Each speaker repeats the same list (§3.1)."
+    },
+    "M02": {
+     "choice": [
+      "Word labels from manual segmentation"
+     ],
+     "field": "Prompt or transcript labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No audio used in training."
+    },
+    "M03": {
+     "choice": [
+      "Speaker-dependent SVM per speaker"
+     ],
+     "field": "Speaker-dependent training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No cross-speaker test (§4)."
+    },
+    "M04": {
+     "choice": [
+      "Speaking mode not stated"
+     ],
+     "field": "Spoken aloud or mouthed, stated",
+     "matched": null,
+     "verdict": "missing",
+     "note": "§3.1 says \"talking\"; the 2013 follow-up asked for habitual loudness."
+    },
+    "M05": {
+     "choice": [
+      "AG500 EMA, 4 tongue and 2 lip sensors, y and z only"
+     ],
+     "field": "EMA coil tracking",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Jaw sensors recorded, unused (§3.1)."
+    },
+    "M06": {
+     "choice": [
+      "Sliding variable-width window over SVM word probabilities, one threshold"
+     ],
+     "field": "HMM recognizer; DTW in 2 magnet recognizers; fixed-width vector classifiers in 2 of the group's",
+     "n": 8,
+     "matched": 3,
+     "verdict": "standard",
+     "note": "Algorithm from the group's ICASSP 2012 paper (§1)."
+    },
+    "M07": {
+     "choice": [
+      "Closed 25-word vocabulary, no language model"
+     ],
+     "field": "Closed vocabulary",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No grammar or silence model."
+    },
+    "M08": {
+     "choice": [
+      "Word labels and prerecorded audio playback"
+     ],
+     "field": "Text or stored audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Playback after recognition (§2.2)."
+    },
+    "M09": {
+     "choice": [
+      "None; offline simulation"
+     ],
+     "field": "None in offline recognizers",
+     "matched": null,
+     "verdict": "na",
+     "note": "Recorded data only."
+    },
+    "M10": {
+     "choice": [
+      "None; offline simulation"
+     ],
+     "field": "None in offline recognizers",
+     "matched": null,
+     "verdict": "na",
+     "note": "Recorded data only."
+    },
+    "M11": {
+     "choice": [
+      "Manual word segmentation as reference, 100 ms tolerance"
+     ],
+     "field": "Prompt labels with manual endpoints",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Tolerance against 370-608 ms words (§2.2)."
+    },
+    "M12": {
+     "choice": [
+      "Leave-one-sequence-out within each of 10 speakers; misses and false positives reported apart"
+     ],
+     "field": "Offline within-speaker scoring of recorded data",
+     "n": 3,
+     "matched": 3,
+     "verdict": "standard",
+     "note": "False positives not folded into an error rate (§4)."
+    },
+    "M13": {
+     "choice": [
+      "786 ms CPU time per word on a 3.1 GHz PC, recorded data"
+     ],
+     "field": "Offline scoring of recorded data",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No live test."
+    }
+   }
+  }
+ ]
+}
