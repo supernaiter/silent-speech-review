@@ -561,6 +561,46 @@ Topics searched for this component across the whole field, and the confirmed pap
 | pmc-9396306-cientrain |  |  |
 | pmc-9874229-bimodal |  |  |
 
+## eeg-to-text-noise-input-control
+
+- Table: [`eeg-to-text-noise-input-control.csv`](eeg-to-text-noise-input-control.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Brain-signal language decoders (scalp EEG, MEG, fMRI, fNIRS, ECoG, sEEG, intracortical) with multi-word output, whether the language was read, heard, produced, attempted or imagined; versions merged by title. Excluded: isolated-unit decoders, acoustic reconstruction, selection-based spelling, studies without a language decoder, reviews, datasets, non-brain signals. Design compared: how test outputs are produced and controlled (teacher-forced versus free-running output, noise-input control, and both on one decoder); data-augmentation noise is not an input control. prior = first public before 2023-11; [concurrent] 2023-11 to 2024-11 (target first public 2024-05, arXiv v1); [later] after 2024-11.
+- Used in: [Evaluating EEG-to-text models through noise-based performance analysis](../../reviews/evaluating-eeg-to-text-models-through-noise-based-performance-analysis/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| Improving EEG based Continuous Speech Recognition | 2019 |  |
+| On Neural Phone Recognition of Mixed-Source ECoG Signals | 2019 |  |
+| Continuous Speech Recognition using EEG and Video |  |  |
+| EEG based Continuous Speech Recognition using Transformers | 2020 |  |
+| Continuous Silent Speech Recognition using EEG |  |  |
+| Improving EEG based continuous speech recognition using GAN | 2020 |  |
+| Understanding effect of speech perception in EEG based speech recognition systems | 2020 |  |
+| Constrained Variational Autoencoder for improving EEG based Speech Recognition Systems | 2020 |  |
+| Brain2Word: Decoding Brain Activity for Language Generation | 2020 |  |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| Decoding speech perception from non-invasive brain recordings | 2023 |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| A dual-channel language decoding from brain activity with progressive transfer training | 2021 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| doi-10.1038-s41593-020-0608-8 |  |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| Real-time classification of auditory sentences using evoked cortical activity in humans | 2018 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2020 |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2022 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| doi-10.3389-fnins.2015.00217 |  |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Magnetoencephalography Signals | 2020 |  |
+| Towards a Speaker Independent Speech-BCI Using Speaker Adaptation |  |  |
+| Simultaneously uncovering the patterns of brain regions involved in different story reading subprocesses | 2014 |  |
+| Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
+| Speech Recognition via fNIRS Based Brain Signals | 2018 |  |
+
 ## emg-decoder-speaker-and-session-count
 
 - Table: [`emg-decoder-speaker-and-session-count.csv`](emg-decoder-speaker-and-session-count.csv) (6960 slot-filled, 126 pattern match, usual design in 80, 5 read in full)
