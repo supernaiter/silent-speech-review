@@ -1,0 +1,45 @@
+{
+ "target": "arxiv-2504.15792",
+ "changed": [
+  "M11"
+ ],
+ "incidental": [
+  "M02",
+  "M05"
+ ],
+ "inherited": {
+  "M01": "Voiced speech from web video.",
+  "M03": "Training from scratch on the target corpus.",
+  "M04": "Pre-segmented word clips.",
+  "M06": "LipNet-type 3D convolutions plus bidirectional GRUs.",
+  "M07": "None (closed set).",
+  "M08": "Word class.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M12": "Accuracy, one run per configuration.",
+  "M13": "GPU hardware stated."
+ },
+ "topics": [
+  {
+   "slot": "M11",
+   "topic": "german-language-lip-reading",
+   "reuse": null,
+   "inclusion_rule": "Machine lip-reading recognizers (visual-only or audio-visual; visemes, words, keywords or sentences) trained or tested on German speech video and reporting a recognition result, merged by real title; dated against the target's first public month 2022-01 (prior before 2021-07, [concurrent] 2021-07 to 2022-07, [later] after 2022-07). Boundary: perception and neuroscience studies, clinical speech-in-noise test material, synthesis and dubbing, surveys, visual language identification, and corpora of other languages that only name German in related work are excluded; multilingual systems count when they report a German result; the target's four versions are excluded.",
+   "metric": "closed-set German word accuracy"
+  },
+  {
+   "slot": "M05",
+   "topic": "visual-speech-roi-selection",
+   "reuse": "components/M05/visual-speech-roi-selection.json",
+   "inclusion_rule": "Published rule kept (visual or audio-visual speech recognition decoders classified by the facial region fed to the visual front end, and whether they compare regions). For this review dated against 2022-01 (prior before 2021-07): the topic table's classification of 172 prior decoders before 2019-09 is used as it stands, and the interval 2019-09 to 2021-07 adds the deciding prior Zhang et al. 2020 (face against mouth on LRW and LRW-1000 with one network) and the target's own cited face-crop prior; lip-to-speech synthesis excluded.",
+   "metric": "word accuracy or WER, face against mouth input"
+  },
+  {
+   "slot": "M02",
+   "topic": "word labels from a speech recognizer",
+   "reuse": null,
+   "inclusion_rule": "Compared with the named web and broadcast corpora (LRW, LSVSR, GLips); no count.",
+   "metric": "none"
+  }
+ ]
+}
