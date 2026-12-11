@@ -1,0 +1,44 @@
+{
+ "target": "arxiv-2602.19395",
+ "aliases": [],
+ "first_public": "2026-02",
+ "window": "prior = first public before 2025-08; [concurrent] 2025-08 to 2026-08; [later] after 2026-08 (target first public 2026-02, arXiv 2602.19395)",
+ "setting": "One population for both counted slots: neural networks that regress a continuous speech representation (envelope, mel spectrogram or waveform) from scalp EEG recorded during listening; linear decoders, classifiers, encoding models, imagined or produced speech, MEG, fMRI and intracranial recordings excluded. Novelty of the prior-plus-evidence principle is also judged against fields the target itself credits (Kalman filters in motor BCIs).",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Listening to narrated stories (SparrKULee / ICASSP 2023 challenge corpus).",
+  "M02": "Stimulus envelope as target; ground-truth past envelope fed to the forecaster during training.",
+  "M03": "One subject-independent model trained from scratch.",
+  "M04": "Perception only.",
+  "M05": "64-channel scalp EEG, 85 subjects, 64 Hz.",
+  "M07": "No lexicon or language model.",
+  "M08": "Speech envelope.",
+  "M09": "None.",
+  "M10": "None.",
+  "M11": "Stimulus envelope; Pearson r per subject.",
+  "M13": "Offline GPU study."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "eeg-speech-regression-network-output-feedback",
+   "inclusion_rule": "Neural networks that regress a continuous speech representation (envelope, mel spectrogram or waveform) from scalp EEG during listening; boundary cases: match/mismatch and attention classifiers, linear decoders, encoding models, imagined or produced speech, MEG/fMRI/intracranial excluded; versions merged.",
+   "pattern": "EEG AND (speech envelope|envelope reconstruction|mel spectrogram|stimulus reconstruction) AND (network terms)",
+   "design_field": "output feedback: direct mapping / earlier predictions fed back / separate forecaster with learned gate",
+   "metric": "mean of per-subject Pearson r"
+  },
+  {
+   "slot": "M12",
+   "topic": "eeg-speech-regression-network-test-subjects",
+   "inclusion_rule": "The M06 population.",
+   "pattern": "same as M06",
+   "design_field": "test subjects: unseen in training vs training subjects only",
+   "metric": "Pearson r on held-out subjects"
+  }
+ ]
+}

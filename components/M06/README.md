@@ -3179,6 +3179,37 @@ Topics searched for this component across the whole field, and the confirmed pap
 | pmc-9396306-cientrain |  |  |
 | pmc-9874229-bimodal |  |  |
 
+## eeg-speech-regression-network-output-feedback
+
+- Table: [`eeg-speech-regression-network-output-feedback.csv`](eeg-speech-regression-network-output-feedback.csv) (7345 slot-filled, 31 pattern match, usual design in 10, 3 read in full)
+- Inclusion rule: Neural networks that regress a continuous speech representation (envelope, mel spectrogram or waveform) from scalp EEG recorded while participants listen to speech. Boundary: linear backward decoders, match/mismatch and attention classifiers without a speech regression output, encoding models, imagined or produced speech, MEG, fMRI and intracranial recordings, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged. prior = first public before 2025-08; [concurrent] 2025-08 to 2026-08; [later] after 2026-08 (target first public 2026-02, arXiv 2602.19395).
+- Used in: [DECAF: Dynamic Envelope Context-Aware Fusion for Speech-Envelope Reconstruction from EEG](../../reviews/decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| SSM2Mel: state space model to reconstruct mel spectrogram from the EEG | 2025 |  |
+| Subject Disentanglement Neural Network for Speech Envelope Reconstruction from EEG | 2025 |  |
+| SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG |  |  |
+| DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction | 2025 |  |
+| DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction |  |  |
+| Contrastive Learning with Variational Regularization for Multi-Session EEG-to-Speech Decoding | 2026 |  |
+| NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching | 2026 |  |
+| Decoding speech information from EEG data with 4-, 7- and 11-month-old infants: Using convolutional neural network, mutual information-based and backward linear models | 2023 |  |
+| Comparison of Two-Talker Attention Decoding from EEG with Nonlinear Neural Networks and Linear Methods | 2019 |  |
+| Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2023 |  |
+| ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG Signals | 2024 |  |
+| Decoding speech information from EEG data with 4-, 7- and 11-month-old infants: Using convolutional neural network, mutual information-based and backward linear models | 2022 |  |
+| Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | 2024 |  |
+| Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | 2024 |  |
+| ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG | 2024 |  |
+| ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG Signals | 2024 |  |
+| Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2022 |  |
+| Contrastive representation learning with transformers for robust auditory EEG decoding | 2025 |  |
+| Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models | 2026 |  |
+| Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models | 2026 |  |
+| EEG-Based Short-Time Auditory Attention Detection Using Multi-Task Deep Learning | 2020 |  |
+
 ## eeg-text-decoder-language-model-conditioning
 
 - Table: [`eeg-text-decoder-language-model-conditioning.csv`](eeg-text-decoder-language-model-conditioning.csv) (7345 slot-filled, 688 pattern match, usual design in 11, 3 read in full)

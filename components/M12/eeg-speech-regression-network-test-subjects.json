@@ -1,0 +1,2168 @@
+{
+ "topic": "eeg-speech-regression-network-test-subjects",
+ "slot": "M12",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?is)^(?=.*(\\bEEG\\b|scalp_eeg|electroenceph))(?=.*(speech envelope|envelope reconstruction|mel.?spectrogram|stimulus reconstruction|speech feature regression|envelope regression))(?=.*(\\bcnn\\b|transformer|neural network|lstm|\\brnn\\b|\\bgru\\b|deep|convolution|wavenet|mamba|state space))",
+ "scope": "ledger",
+ "fulltext_pattern": "(?i)(previous predictions|output context layer|autoregressive prior|past envelope|teacher forcing)",
+ "inclusion_rule": "Neural networks that regress a continuous speech representation (envelope or mel spectrogram) from scalp EEG and are evaluated on the KU Leuven story corpus (SparrKULee) or the ICASSP auditory EEG challenge data derived from it, the benchmark the target names; this benchmark defines a held-out-subjects test set, so the boundary keeps the test-subject question comparable. Other corpora, classifiers, MEG, fMRI and intracranial recordings excluded; versions merged. prior = first public before 2025-08; [concurrent] 2025-08 to 2026-08; [later] after 2026-08 (target first public 2026-02).",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 41,
+  "string_match_unique": 31,
+  "fulltext_only_folders": 102
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "model_family=cnn",
+    "n": 8,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.01247",
+     "arxiv-2602.19395",
+     "arxiv-2609.31992",
+     "arxiv-2406.08644",
+     "doi-10.1177-23312165241282872"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.05751",
+     "arxiv-2609.31992",
+     "scirep-13646-eegcontrast",
+     "doi-10.1609-aaai.v37i5.25745",
+     "arxiv-2111.01457"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.19395",
+     "arxiv-2609.31992",
+     "pmc-12788694-semantic-sharpen",
+     "doi-10.36244-icj.2024.1.6",
+     "isca-li24ga-eeg2mel"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=generate",
+    "n": 6,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.05751",
+     "uef-20261375-listenss",
+     "arxiv-2406.08644",
+     "doi-10.36244-icj.2024.1.6",
+     "arxiv-2301.07173"
+    ]
+   },
+   {
+    "design": "model_family=rnn",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.01247",
+     "arxiv-2602.19395",
+     "arxiv-2609.31992",
+     "arxiv-2406.08644",
+     "doi-10.1609-aaai.v37i5.25745"
+    ]
+   },
+   {
+    "design": "model_family=transformer",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.19395",
+     "arxiv-2604.05751",
+     "arxiv-2608.16360",
+     "doi-10.1177-23312165241282872",
+     "arxiv-2508.03166"
+    ]
+   },
+   {
+    "design": "model_family=other",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.31992",
+     "isca-li24ga-eeg2mel",
+     "doi-10.1609-aaai.v37i5.25745",
+     "arxiv-2508.03166"
+    ]
+   },
+   {
+    "design": "model_family=linear_model",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.19395",
+     "arxiv-2609.31992",
+     "doi-10.1101-2022.04.05.487183",
+     "doi-10.1038-s41598-019-47795-0"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.05751",
+     "doi-10.1609-aaai.v37i5.25745"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture=linear_model",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.jneumeth.2023.110036",
+     "doi-10.1088-1741-2552-ace73f"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "(?i)pearson|correlation",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "Pearson/RMSE main metrics",
+   "value": 2,
+   "unit": "metrics",
+   "raw": "Pearson correlation and RMSE as principal R/P metrics",
+   "pid": "doi-10.1088-1741-2552-ace73f",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Pearson correlation between flattened spectrograms",
+   "value": 0.954,
+   "unit": "ratio",
+   "raw": "0.954",
+   "pid": "arxiv-2602.01247",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "PC (Pearson correlation between Mel spectrograms)",
+   "value": 0.91,
+   "unit": "ratio",
+   "raw": "0.91",
+   "pid": "arxiv-2508.03166",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "PC (Pearson correlation)",
+   "value": 0.91,
+   "unit": "ratio",
+   "raw": "0.91",
+   "pid": "arxiv-2604.05751",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "max Pearson correlation",
+   "value": 0.8,
+   "unit": "correlation",
+   "raw": "0.8",
+   "pid": "arxiv-2111.01457",
+   "year": 2022,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "best per-patient spectrogram correlation",
+   "value": 0.8,
+   "unit": "Pearson r",
+   "raw": "best patient r5=0.80±0.10",
+   "pid": "doi-10.1109-embc46164.2021.9629711",
+   "year": 2021,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "PCC",
+   "value": 0.282,
+   "unit": "dimensionless_correlation",
+   "raw": "0.282±0.15",
+   "pid": "arxiv-2608.16360",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Deep non-linear decoding lifts EEG speech-envelope reconstruction 52% over linear models (r 0.19), and subject-specific fine-tuning adds another ~34% (r 0.25)",
+   "value": 0.19,
+   "unit": "pearson_r",
+   "raw": "subject-independent r=0.19, +52% over linear; fine-tuned 0.25",
+   "pid": "doi-10.1038-s41598-022-27332-2",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "envelope Pearson r",
+   "value": 0.1762,
+   "unit": "Pearson r",
+   "raw": "envelope corr 0.1992 seen / 0.1301 unseen -> 0.1762; linear 0.105/0.096 -> 0.102; winner 0.1895/0.0976 -> 0.1589; sig p=0.001",
+   "pid": "scirep-13646-eegcontrast",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "benchmark comparison",
+   "value": 0.17,
+   "unit": "pearson_r",
+   "raw": "DECAF mean Pearson vs HappyQuokka 0.162, mTRF 0.106",
+   "pid": "arxiv-2602.19395",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-11537972-langneurons",
+  "arxiv-2608.14250-rimi",
+  "doi-10.1109-tpami.2018.2889052",
+  "cvf-prajwal22-subword-vtp",
+  "arxiv-2003.03983",
+  "arxiv-2411.02256",
+  "arxiv-2608.20186",
+  "arxiv-2203.07996",
+  "arxiv-2209.01768",
+  "pmc-12488916-transfersp",
+  "arxiv-2609.31997-lmfmeg",
+  "arxiv-2607.18749-cofett",
+  "cvf-hong23-wol",
+  "arxiv-2609-36736-bcreview",
+  "pmc-8659639-viseme2word",
+  "pmc-11351572-iad-dtw",
+  "doi-10.18653-v1-2022.acl-long.308",
+  "arxiv-2312.02512",
+  "doi-10.1038-s41593-023-01304-9",
+  "arxiv-2606.20696",
+  "arxiv-2507.06060",
+  "ieee-9272286-vislrs2",
+  "pmc-12488916-distdec",
+  "pmc-9963439-lipnoise",
+  "pmc-12460843-lingdecode",
+  "arxiv-2005.03846",
+  "arxiv-2609.31997",
+  "isca-yang23w-e2eavsr",
+  "doi-10.1038-s41467-025-63825-0",
+  "pmc-11304553-fmri-semrec"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "acl-emnlp24-vspll",
+   "key": "t:wherevisualspeechmeetslanguagevspllmframeworkforefficientandcontextawarevisualsp",
+   "title": "Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-1806.06053",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-1908.05743-eegasr",
+   "key": "t:stateoftheartspeechrecognitionusingeegandtowardsdecodingofspeechspectrumfromeeg",
+   "title": "State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2003.03983",
+   "key": "t:pseudoconvolutionalpolicygradientforsequencetosequencelipreading",
+   "title": "Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2005.03846",
+   "key": "t:synchronousbidirectionallearningformultilinguallipreading",
+   "title": "Synchronous Bidirectional Learning for Multilingual Lip Reading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2005.08209",
+   "key": "t:learningindividualspeakingstylesforaccurateliptospeechsynthesis",
+   "title": "Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2110.07603",
+   "key": "t:subwordlevellipreadingwithvisualattention",
+   "title": "Sub-word Level Lip Reading With Visual Attention",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2111.01457",
+   "key": "t:synthesizingspeechfromintracranialdepthelectrodesusinganencoderdecoderframework",
+   "title": "Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2111.01457 | doi=10.51628/001c.57524 | title=Synthesizing Speech from Intracranial Depth Electrodes using",
+   "decision": "exclude",
+   "reason": "intracranial recordings, speech production"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "key": "t:lipsound2selfsupervisedpretrainingforliptospeechreconstructionandlipreading",
+   "title": "LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2203.07996",
+   "key": "t:leveragingunimodalselfsupervisedlearningformultimodalaudiovisualspeechrecognitio",
+   "title": "Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2209.01768",
+   "key": "t:predictandupdatenetworkaudiovisualspeechrecognitioninspiredbyhumanspeechpercepti",
+   "title": "Predict-and-Update Network: Audio-Visual Speech Recognition Inspired by Human Speech Perception",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2301-07173-neurotalk",
+   "key": "t:neurotalktowardsvoicereconstructionfromeegduringimaginedspeech",
+   "title": "NeuroTalk: Towards Voice Reconstruction from EEG during Imagined Speech",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2301-07173-neurotalk | title=NeuroTalk: Towards Voice Reconstruction from EEG during Imagined Speech | au",
+   "decision": "exclude",
+   "reason": "imagined speech, not listening"
+  },
+  {
+   "pid": "arxiv-2301.07173",
+   "key": "t:towardsvoicereconstructionfromeegduringimaginedspeech",
+   "title": "Towards Voice Reconstruction from EEG during Imagined Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2301.07173 | title=Towards Voice Reconstruction from EEG during Imagined Speech | venue=AAAI conference;",
+   "decision": "exclude",
+   "reason": "imagined speech, not listening"
+  },
+  {
+   "pid": "arxiv-2303.08536",
+   "key": "t:watchorlistenrobustaudiovisualspeechrecognitionwithvisualcorruptionmodelingandre",
+   "title": "Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "key": "t:largescaleunsupervisedaudiopretrainingforvideotospeechsynthesis",
+   "title": "Large-scale unsupervised audio pre-training for video-to-speech synthesis",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2307.16584-av2acascade",
+   "key": "t:audiovisualvideotospeechsynthesiswithsynthesizedinputaudio",
+   "title": "Audio-visual video-to-speech synthesis with synthesized input audio",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2310.14946",
+   "key": "t:intuitivemultilingualaudiovisualspeechrecognitionwithasingletrainedmodel",
+   "title": "Intuitive Multilingual Audio-Visual Speech Recognition with a Single-Trained Model",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2311.09889",
+   "key": "t:brainllmgenerativelanguagedecodingfrombrainrecordings",
+   "title": "BrainLLM: Generative Language Decoding from Brain Recordings",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2312.02512",
+   "key": "t:av2avdirectaudiovisualspeechtoaudiovisualspeechtranslationwithunifiedaudiovisual",
+   "title": "AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2402.15151",
+   "key": "t:wherevisualspeechmeetslanguagevspllmframeworkforefficientandcontextawarevisualsp",
+   "title": "Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2403.01748",
+   "key": "t:neuspeechdecodeneuralsignalasspeech",
+   "title": "NeuSpeech: Decode Neural signal as Speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2406.01512",
+   "key": "t:madmultialignmentmegtotextdecoding",
+   "title": "MAD: Multi-Alignment MEG-to-Text Decoding",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2406.08644",
+   "key": "t:towardfullyendtoendlistenedspeechdecodingfromeegsignals",
+   "title": "Toward Fully-End-to-End Listened Speech Decoding from EEG Signals",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2406.08644 | title=Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | authors=Jihwan Lee",
+   "decision": "exclude",
+   "reason": "network regressor evaluated on another corpus (outside this benchmark boundary)"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "key": "t:unifiedspeechrecognitionasinglemodelforauditoryvisualandaudiovisualinputs",
+   "title": "Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2412.06695",
+   "key": "t:towardsbrainpassageretrievalaninvestigationofeegqueryrepresentations",
+   "title": "Towards Brain Passage Retrieval -- An Investigation of EEG Query Representations",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2501-10402-ssm2mel",
+   "key": "t:ssm2melstatespacemodeltoreconstructmelspectrogramfromtheeeg",
+   "title": "SSM2Mel: state space model to reconstruct mel spectrogram from the EEG",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501-10402-ssm2mel | title=SSM2Mel: state space model to reconstruct mel spectrogram from the EEG | autho",
+   "decision": "include",
+   "study_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "ssm2mel",
+   "first_public_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "2025-01",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "prior",
+   "design_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "no output feedback (state-space layers act on EEG features)",
+   "unseen_subject_test_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "no unseen-subject test reported"
+  },
+  {
+   "pid": "arxiv-2501.06326",
+   "key": "t:oncreatingabraintotextdecoder",
+   "title": "On Creating A Brain-To-Text Decoder",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2501.08693-sdnnet",
+   "key": "t:subjectdisentanglementneuralnetworkforspeechenvelopereconstructionfromeeg",
+   "title": "Subject Disentanglement Neural Network for Speech Envelope Reconstruction from EEG",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501.08693-sdnnet | title=Subject Disentanglement Neural Network for Speech Envelope Reconstruction from",
+   "decision": "exclude",
+   "reason": "network regressor evaluated on another corpus (outside this benchmark boundary)"
+  },
+  {
+   "pid": "arxiv-2501.10402",
+   "key": "t:ssm2melstatespacemodeltoreconstructmelspectrogramfromtheeeg",
+   "title": "SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501.10402 | title=SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG | venue=worksho",
+   "decision": "include",
+   "study_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "ssm2mel",
+   "first_public_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "2025-01",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "prior",
+   "design_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "no output feedback (state-space layers act on EEG features)",
+   "unseen_subject_test_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "no unseen-subject test reported"
+  },
+  {
+   "pid": "arxiv-2506.00854",
+   "key": "t:eeg2textcnanexploratorystudyofopenvocabularychinesetexteegalignmentvialargelangu",
+   "title": "EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2507-07526-dmf2mel",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectrogramreconstruction",
+   "title": "DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2507-07526-dmf2mel | title=DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram re",
+   "decision": "include",
+   "study_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "dmf2mel",
+   "first_public_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "2025-07",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "prior",
+   "design_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "no output feedback",
+   "unseen_subject_test_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "held-out-subjects test"
+  },
+  {
+   "pid": "arxiv-2507.06060",
+   "key": "p:arxiv-2507.06060",
+   "title": null,
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2507.07526",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectrogramreconstruction",
+   "title": "DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2507.07526 | title=DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruc",
+   "decision": "include",
+   "study_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "dmf2mel",
+   "first_public_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "2025-07",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "prior",
+   "design_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "no output feedback",
+   "unseen_subject_test_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "held-out-subjects test"
+  },
+  {
+   "pid": "arxiv-2508.03166",
+   "key": "t:mistrmultimodalieegtospeechsynthesiswithtransformerbasedprosodypredictionandneur",
+   "title": "MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruction",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruct",
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "arxiv-2510.10069",
+   "key": "p:arxiv-2510.10069",
+   "title": null,
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2510.10069-synclipmae",
+   "key": "t:synclipmaecontrastivemaskedpretrainingforaudiovisualtalkingfacerepresentations",
+   "title": "SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2512.13247",
+   "key": "t:starcasterspatiotemporalautoregressivevideodiffusionforidentityandviewawaretalki",
+   "title": "STARCaster: Spatio-Temporal AutoRegressive Video Diffusion for Identity- and View-Aware Talking Portraits",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2602.01247",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2602.01247 | paper_version=2602.01247v1 | title=Mechanistic Interpretability of Brain-to-Speech Models Ac",
+   "decision": "exclude",
+   "reason": "intracranial brain-to-speech interpretability"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "key": "t:payattentiontoctcfastandrobustpseudolabellingforunifiedspeechrecognition",
+   "title": "Pay Attention to CTC: Fast and Robust Pseudo-Labelling for Unified Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2602.19395",
+   "key": "t:decafdynamicenvelopecontextawarefusionforspeechenvelopereconstructionfromeeg",
+   "title": "DECAF: Dynamic Envelope Context-Aware Fusion for Speech-Envelope Reconstruction from EEG",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arXiv:2602.19395 | title=DECAF: Dynamic Envelope Context-Aware Fusion for Speech-Envelope Reconstruction from E",
+   "decision": "exclude",
+   "reason": "target",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "target"
+  },
+  {
+   "pid": "arxiv-2603.03312",
+   "key": "t:escapingthebleutrapasignalgroundedframeworkwithdecoupledsemanticguidanceforeegto",
+   "title": "Escaping the BLEU Trap: A Signal-Grounded Framework with Decoupled Semantic Guidance for EEG-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2604.05751",
+   "key": "t:braintospeechprosodyfeatureengineeringandtransformerbasedreconstruction",
+   "title": "Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2604.05751 | paper_version=arXiv:2604.05751v1; Springer edited-volume chapter PDF | title=Brain-to-Speech",
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "arxiv-2605.17503",
+   "key": "t:ragbasedeegtotexttranslationusingdeeplearningandllms",
+   "title": "RAG-based EEG-to-Text Translation Using Deep Learning and LLMs",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2605.17503-rag",
+   "key": "t:ragbasedeegtotexttranslationusingdeeplearningandllms",
+   "title": "RAG-Based EEG-to-Text Translation Using Deep Learning and LLMs",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2606-20696-mindalign",
+   "key": "t:mindaligndecodinginnerspeechfromfmrisignalsviamultimodalembeddingalignmentunderl",
+   "title": "MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding Alignment under Limited Data",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2606.20696",
+   "key": "t:mindaligndecodinginnerspeechfromfmrisignalsviamultimodalembeddingalignmentunderl",
+   "title": "MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding Alignment under Limited Data",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2606.20696-mindalign",
+   "key": "t:mindaligndecodinginnerspeechfromfmrisignalsviamultimodalembeddingalignmentunderl",
+   "title": "MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding Alignment under Limited Data",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2607.18614-markovaad",
+   "key": "t:endtoendmarkovstatesequencelearningforauditoryattentiondecoding",
+   "title": "End-to-End Markov State Sequence Learning for Auditory Attention Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2607.18614-markovaad | title=End-to-End Markov State Sequence Learning for Auditory Attention Decoding |",
+   "decision": "exclude",
+   "reason": "attention-state classification"
+  },
+  {
+   "pid": "arxiv-2607.18749",
+   "key": "t:iseegtotextfeasibleinrealworldscenariosanindepthanalysisusinganeuropsychologyins",
+   "title": "Is EEG-to-Text Feasible in Real-World Scenarios? An In-Depth Analysis Using a Neuropsychology-Inspired Benchmark",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2607.18749-cofett",
+   "key": "t:cofettreexaminingeegtotextfeasibilitywithateacherforcingfreebenchmark",
+   "title": "COFETT: Re-examining EEG-to-Text Feasibility with a Teacher-Forcing-Free Benchmark",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2608-20186-silentread",
+   "key": "t:decodingsilentreadingfromnoninvasiveeeg",
+   "title": "Decoding silent reading from non-invasive EEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2608.14250-rimi",
+   "key": "t:whyperformancemetricsoverpromiseinauditoryattentiondecodinganinformationtheoreti",
+   "title": "Why Performance Metrics Overpromise in Auditory Attention Decoding: an Information-Theoretic Reappraisal",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2608.16360",
+   "key": "t:contrastivelearningwithvariationalregularizationformultisessioneegtospeechdecodi",
+   "title": "Contrastive Learning with Variational Regularization for Multi-Session EEG-to-Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.16360 | paper_version=arXiv:2608.16360v1 [eess.AS], 17 Aug 2026 | title=Contrastive Learning with Va",
+   "decision": "exclude",
+   "reason": "network regressor evaluated on another corpus (outside this benchmark boundary)"
+  },
+  {
+   "pid": "arxiv-2608.20186",
+   "key": "t:decodingsilentreadingfromnoninvasiveeeg",
+   "title": "Decoding silent reading from non-invasive EEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2608.20186-silentread",
+   "key": "t:decodingsilentreadingfromnoninvasiveeeg",
+   "title": "Decoding silent reading from non-invasive EEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2609-31997-meglm",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodingfrommeg",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2609-36736-bcreview",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2609-36736-speechbcirev",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2609.31992",
+   "key": "t:mechanisticinterpretabilityrevealssharedcausalsubspacesinbraintospeechdecoders",
+   "title": "Mechanistic Interpretability Reveals Shared Causal Subspaces in Brain-to-Speech Decoders",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.31992 | paper_version=arXiv:2609.31992v1 [cs.LG], 25 Sep 2026 (PDF, 5 pages) | title=Mechanistic Int",
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "arxiv-2609.31997",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodingfrommeg",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2609.31997-lmfmeg",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodingfrommeg",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "key": "t:sensesemanticneuralspeechsynthesisfrombraindynamicsviaspatialgraphencoding",
+   "title": "SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph Encoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "arxiv-2610.00397-neurotoken-aad",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditionalflowmatc",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2610.00397-neurotoken-aad | title=NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via",
+   "decision": "exclude",
+   "reason": "network regressor evaluated on another corpus (outside this benchmark boundary)"
+  },
+  {
+   "pid": "cvf-hong23-avrelscore",
+   "key": "t:watchorlistenrobustaudiovisualspeechrecognitionwithvisualcorruptionmodelingandre",
+   "title": "Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "cvf-hong23-watchlisten",
+   "key": "t:watchorlistenrobustaudiovisualspeechrecognitionwithvisualcorruptionmodelingandre",
+   "title": "Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "cvf-hong23-wol",
+   "key": "t:watchorlistenrobustaudiovisualspeechrecognitionwithvisualcorruptionmodelingandre",
+   "title": "Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "cvf-prajwal20-lip2wav",
+   "key": "t:learningindividualspeakingstylesforaccurateliptospeechsynthesis",
+   "title": "Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "cvf-prajwal22-subword-vtp",
+   "key": "t:subwordlevellipreadingwithvisualattention",
+   "title": "Sub-word Level Lip Reading With Visual Attention",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "cvf-xu20-aemsr",
+   "key": "t:discriminativemultimodalityspeechrecognition",
+   "title": "Discriminative Multi-modality Speech Recognition",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "cvf-xu20-msr",
+   "key": "t:discriminativemultimodalityspeechrecognition",
+   "title": "Discriminative Multi-Modality Speech Recognition",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "cvf24-choi_av2av",
+   "key": "t:av2avdirectaudiovisualspeechtoaudiovisualspeechtranslationwithunifiedaudiovisual",
+   "title": "A V2A V: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "cvpr22-prajwal",
+   "key": "t:subwordlevellipreadingwithvisualattention",
+   "title": "Sub-word Level Lip Reading With Visual Attention",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.1016-j.isci.2023.106257",
+   "key": "t:hierarchicallynestednetworksoptimizetheanalysisofaudiovisualspeech",
+   "title": "Hierarchically nested networks optimize the analysis of audiovisual speech",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.1016-j.jneumeth.2023.110036",
+   "key": "t:decodingspeechinformationfromeegdatawith47and11montholdinfantsusingconvolutional",
+   "title": "Decoding speech information from EEG data with 4-, 7- and 11-month-old infants: Using convolutional neural network, mutual information-based and backward linear models",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.jneumeth.2023.110036 | title=Decoding speech information from EEG data with 4-, 7- and 11-month-old i",
+   "decision": "exclude",
+   "reason": "network regressor evaluated on another corpus (outside this benchmark boundary)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-025-63825-0",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.1038-s41593-023-01304-9",
+   "key": "t:semanticreconstructionofcontinuouslanguagefromnoninvasivebrainrecordings",
+   "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-019-47795-0",
+   "key": "t:comparisonoftwotalkerattentiondecodingfromeegwithnonlinearneuralnetworksandlinea",
+   "title": "Comparison of Two-Talker Attention Decoding from EEG with Nonlinear Neural Networks and Linear Methods",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s41598-019-47795-0 | title=Comparison of Two-Talker Attention Decoding from EEG with Nonlinear Neural N",
+   "decision": "exclude",
+   "reason": "network regressor evaluated on another corpus (outside this benchmark boundary)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-27332-2",
+   "key": "t:decodingofthespeechenvelopefromeegusingthevlaaideepneuralnetwork",
+   "title": "Decoding of the speech envelope from EEG using the VLAAI deep neural network",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41598-022-27332-2 | title=Decoding of the speech envelope from EEG using the VLAAI deep neural net",
+   "decision": "include",
+   "study_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "vlaai",
+   "first_public_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "2022-09",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "prior",
+   "design_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "output context layer feeds earlier predictions into the current output",
+   "unseen_subject_test_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "26 held-out subjects and a second corpus"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-29587-x",
+   "key": "t:evaluatingeegtotextmodelsthroughnoisebasedperformanceanalysis",
+   "title": "Evaluating EEG-to-text models through noise-based performance analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-08511-z",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace73f",
+   "key": "t:relatingeegtocontinuousspeechusingdeepneuralnetworksareview",
+   "title": "Relating EEG to continuous speech using deep neural networks: a review",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1088/1741-2552/ace73f | title=Relating EEG to continuous speech using deep neural networks: a review | autho",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad663c",
+   "key": "t:iterativealignmentdiscoveryofspeechassociatedneuralactivity",
+   "title": "Iterative alignment discovery of speech-associated neural activity",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.1101-2022.04.05.487183",
+   "key": "t:speechproductioninintracranialelectroencephalographyibidsdataset",
+   "title": "Speech Production in Intracranial Electroencephalography: iBIDS Dataset",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1101/2022.04.05.487183 | title=Speech Production in Intracranial Electroencephalography: iBIDS Dataset | aut",
+   "decision": "exclude",
+   "reason": "intracranial dataset, production"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3040906",
+   "key": "t:lipreadingsentencesusingdeeplearningwithonlyvisualcues",
+   "title": "Lip Reading Sentences Using Deep Learning With Only Visual Cues",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.1109-cvpr52729.2023.01801",
+   "key": "t:watchorlistenrobustaudiovisualspeechrecognitionwithvisualcorruptionmodelingandre",
+   "title": "Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.1109-embc46164.2021.9629711",
+   "key": "t:speechsynthesisfromstereotacticeegusinganelectrodeshaftdependentmultiinputconvol",
+   "title": "Speech Synthesis from Stereotactic EEG using an Electrode Shaft Dependent Multi-Input Convolutional Neural Network Approach",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1109/embc46164.2021.9629711 | title=Speech Synthesis from Stereotactic EEG using an Electrode Shaft Dependen",
+   "decision": "exclude",
+   "reason": "intracranial recordings, speech production"
+  },
+  {
+   "pid": "doi-10.1109-tnnls.2022.3191677",
+   "key": "t:lipsound2selfsupervisedpretrainingforliptospeechreconstructionandlipreading",
+   "title": "LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.1109-tpami.2018.2889052",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.1177-23312165241282872",
+   "key": "t:adtnetworkanovelnonlinearmethodfordecodingspeechenvelopesfromeegsignals",
+   "title": "ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG Signals",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1177-23312165241282872 | title=ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From",
+   "decision": "include",
+   "study_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "adt",
+   "first_public_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "2024-10",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "prior",
+   "design_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "no output feedback",
+   "unseen_subject_test_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "DTU listeners unseen in training"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3003588",
+   "key": "t:sensorysharpeningandsemanticpredictionerrorsunifycompetingmodelsofpredictiveproc",
+   "title": "Sensory sharpening and semantic prediction errors unify competing models of predictive processing in human speech comprehension",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1371-journal.pbio.3003588 | title=Sensory sharpening and semantic prediction errors unify competing mode",
+   "decision": "exclude",
+   "reason": "neurophysiology study, no network decoder"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v35i16.17693",
+   "key": "p:doi-10.1609-aaai.v35i16.17693",
+   "title": null,
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v37i5.25745",
+   "key": "t:towardsvoicereconstructionfromeegduringimaginedspeech",
+   "title": "Towards Voice Reconstruction from EEG during Imagined Speech",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.1609/aaai.v37i5.25745 | title=Towards Voice Reconstruction from EEG during Imagined Speech | authors=You",
+   "decision": "exclude",
+   "reason": "imagined speech, not listening"
+  },
+  {
+   "pid": "doi-10.18653-v1-2022.acl-long.308",
+   "key": "t:leveragingunimodalselfsupervisedlearningformultimodalaudiovisualspeechrecognitio",
+   "title": "Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-a6qfw",
+   "key": "t:decodingspeechinformationfromeegdatawith47and11montholdinfantsusingconvolutional",
+   "title": "Decoding speech information from EEG data with 4-, 7- and 11-month-old infants: Using convolutional neural network, mutual information-based and backward linear models",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.31234-osf.io-a6qfw | title=Decoding speech information from EEG data with 4-, 7- and 11-month-old infant",
+   "decision": "exclude",
+   "reason": "network regressor evaluated on another corpus (outside this benchmark boundary)"
+  },
+  {
+   "pid": "doi-10.3390-s21237890",
+   "key": "t:aneffectiveconversionofvisemestowordsforhighperformanceautomaticlipreading",
+   "title": "An Effective Conversion of Visemes to Words for High-Performance Automatic Lipreading",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.3390-s23042053",
+   "key": "t:improvingspeechrecognitionperformanceinnoisyenvironmentsbyenhancinglipreadingacc",
+   "title": "Improving Speech Recognition Performance in Noisy Environments by Enhancing Lip Reading Accuracy",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.36244-icj.2024.1.6",
+   "key": "t:speechsynthesisfromintracranialstereotacticelectroencephalographyusinganeuralvoc",
+   "title": "Speech synthesis from intracranial stereotactic Electroencephalography using a neural vocoder",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.36244-icj.2024.1.6 | doi=10.36244/icj.2024.1.6 | title=Speech synthesis from intracranial stereotactic E",
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "doi-10.64898-2025.11.30.691403",
+   "key": "t:representationalignmentandgenerationacomprehensivesurveyoffoundationmodelsfornon",
+   "title": "Representation, Alignment, and Generation: A Comprehensive Survey of Foundation Models for Non-Invasive Brain Decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.08.737343",
+   "key": "t:diffusionlatentrepresentationsforneuraldecoding",
+   "title": "Diffusion Latent Representations for Neural Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "ieee-9272286-vislrs2",
+   "key": "t:lipreadingsentencesusingdeeplearningwithonlyvisualcues",
+   "title": "Lip Reading Sentences Using Deep Learning With Only Visual Cues",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "isca-afouras18b-deeplip",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "isca-afouras18b_deeplipread",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: A Comparison of Models and an Online Application",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "isca-afouras18b_interspeech",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "isca-alradhi25_interspeech",
+   "key": "t:mistrmultimodalieegtospeechsynthesiswithtransformerbasedprosodypredictionandneur",
+   "title": "MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruction",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-alradhi25_interspeech | title=MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody P",
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "isca-li24ga-eeg2mel",
+   "key": "t:crossattentionguidedwavenetforeegtomelspectrogramreconstruction",
+   "title": "Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | venue=Interspeech 2024 | Study.research",
+   "decision": "include",
+   "study_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "li2024wavenet",
+   "first_public_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "2024-09",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "prior",
+   "design_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "no output feedback",
+   "unseen_subject_test_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "held-out-subjects test set"
+  },
+  {
+   "pid": "isca-li24ga_interspeech",
+   "key": "t:crossattentionguidedwavenetforeegtomelspectrogramreconstruction",
+   "title": "Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-li24ga_interspeech | title=Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | auth",
+   "decision": "include",
+   "study_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "li2024wavenet",
+   "first_public_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "2024-09",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "prior",
+   "design_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "no output feedback",
+   "unseen_subject_test_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "held-out-subjects test set"
+  },
+  {
+   "pid": "isca-monesi21_interspeech",
+   "key": "t:extractingdifferentlevelsofspeechinformationfromeegusinganlstmbasedmodel",
+   "title": "Extracting Different Levels of Speech Information from EEG Using an LSTM-Based Model",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-monesi21_interspeech | title=Extracting Different Levels of Speech Information from EEG Using an LSTM-Base",
+   "decision": "exclude",
+   "reason": "match/mismatch classification, no speech regression output"
+  },
+  {
+   "pid": "isca-qiu23_interspeech",
+   "key": "t:exploringauditoryattentiondecodingusingspeakerfeatures",
+   "title": "Exploring Auditory Attention Decoding using Speaker Features",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-qiu23_interspeech | title=Exploring Auditory Attention Decoding using Speaker Features | authors=Yichen Qi",
+   "decision": "exclude",
+   "reason": "attention classification from speaker features"
+  },
+  {
+   "pid": "isca-udupa21_interspeech",
+   "key": "p:isca-udupa21_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "isca-yang23w-e2eavsr",
+   "key": "t:animprovedendtoendaudiovisualspeechrecognitionmodel",
+   "title": "An Improved End-to-End Audio-Visual Speech Recognition Model",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "isca-yang23w_interspeech",
+   "key": "t:animprovedendtoendaudiovisualspeechrecognitionmodel",
+   "title": "An Improved End-to-End Audio-Visual Speech Recognition Model",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "oa-W1607796654",
+   "key": "t:automaticlipreadinginthedutchlanguage",
+   "title": "Automatic Lipreading in the Dutch Language",
+   "year": 2003,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-11304553-fmri-semrec",
+   "key": "t:semanticreconstructionofcontinuouslanguagefromnoninvasivebrainrecordings",
+   "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-11351572-iad-dtw",
+   "key": "t:iterativealignmentdiscoveryofspeechassociatedneuralactivity",
+   "title": "Iterative alignment discovery of speech-associated neural activity",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-11351572-iaddtw",
+   "key": "t:iterativealignmentdiscoveryofspeechassociatedneuralactivity",
+   "title": "Iterative alignment discovery of speech-associated neural activity",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-11489951-adt",
+   "key": "t:adtnetworkanovelnonlinearmethodfordecodingspeechenvelopesfromeeg",
+   "title": "ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "study_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "adt",
+   "first_public_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "2024-10",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "prior",
+   "design_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "no output feedback",
+   "unseen_subject_test_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "DTU listeners unseen in training"
+  },
+  {
+   "pid": "pmc-11489951-adt-envelope",
+   "key": "t:adtnetworkanovelnonlinearmethodfordecodingspeechenvelopesfromeegsignals",
+   "title": "ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG Signals",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-11489951-adt-envelope | title=ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG",
+   "decision": "include",
+   "study_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "adt",
+   "first_public_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "2024-10",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "prior",
+   "design_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "no output feedback",
+   "unseen_subject_test_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "DTU listeners unseen in training"
+  },
+  {
+   "pid": "pmc-11537972-langneurons",
+   "key": "t:naturallanguageinstructionsinducecompositionalgeneralizationinnetworksofneurons",
+   "title": "Natural language instructions induce compositional generalization in networks of neurons",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-11581396-whisper-eeg-context",
+   "key": "t:deeplearningmodelsrevealhowcontextandlistenerattentionshapeelectrophysiologicalc",
+   "title": "Deep-learning models reveal how context and listener attention shape electrophysiological correlates of speech-to-language transformation",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11581396-whisper-eeg-context | title=Deep-learning models reveal how context and listener attention shape e",
+   "decision": "exclude",
+   "reason": "encoding model (speech model to EEG), not a decoder"
+  },
+  {
+   "pid": "pmc-12460843-lingdecode",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-12488916-distdec",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-12488916-distdecode",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-12488916-disttl",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-12488916-tlseeg",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-12488916-transfersp",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-12621941-lfadsbias",
+   "key": "t:improvedinterpretabilityinlfadsmodelsusingalearnedcontextdependentpertrialbias",
+   "title": "Improved interpretability in LFADS models using a learned, context-dependent per-trial bias",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-12770527-eegnoise",
+   "key": "t:evaluatingeegtotextmodelsthroughnoisebasedperformanceanalysis",
+   "title": "Evaluating EEG-to-text models through noise-based performance analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-12770527-eegtotext",
+   "key": "t:evaluatingeegtotextmodelsthroughnoisebasedperformanceanalysis",
+   "title": "Evaluating EEG-to-text models through noise-based performance analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-12788694-semantic-sharpen",
+   "key": "t:sensorysharpeningandsemanticpredictionerrorsunifycompetingmodelsofpredictiveproc",
+   "title": "Sensory sharpening and semantic prediction errors unify competing models of predictive processing in human speech comprehension",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Sensory sharpening and semantic prediction errors unify competing models of predictive processing in human speech",
+   "decision": "exclude",
+   "reason": "neurophysiology study, no network decoder"
+  },
+  {
+   "pid": "pmc-7451990-kalman",
+   "key": "t:modelingtimevaryingbrainnetworkswithaselftuningoptimizedkalmanfilter",
+   "title": "Modeling time-varying brain networks with a self-tuning optimized Kalman filter",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-8659639-vis2word",
+   "key": "t:aneffectiveconversionofvisemestowordsforhighperformanceautomaticlipreading",
+   "title": "An Effective Conversion of Visemes to Words for High-Performance Automatic Lipreading",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-8659639-viseme2word",
+   "key": "t:aneffectiveconversionofvisemestowordsforhighperformanceautomaticlipreading",
+   "title": "An Effective Conversion of Visemes to Words for High-Performance Automatic Lipreading",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-8659639-visemeword",
+   "key": "t:aneffectiveconversionofvisemestowordsforhighperformanceautom",
+   "title": "An Effective Conversion of Visemes to Words for High-Performance Autom",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-9842721-vlaai",
+   "key": "t:decodingofthespeechenvelopefromeegusingthevlaaideepneuralnetwork",
+   "title": "Decoding of the speech envelope from EEG using the VLAAI deep neural network",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Decoding of the speech envelope from EEG using the VLAAI deep neural network | venue=J. Neural Eng. | Study.resear",
+   "decision": "include",
+   "study_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "vlaai",
+   "first_public_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "2022-09",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "prior",
+   "design_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "output context layer feeds earlier predictions into the current output",
+   "unseen_subject_test_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "26 held-out subjects and a second corpus"
+  },
+  {
+   "pid": "pmc-9963439-avsrnoisy",
+   "key": "t:improvingspeechrecognitionperformanceinnoisyenvironmentsbyenhancinglipreadingacc",
+   "title": "Improving Speech Recognition Performance in Noisy Environments by Enhancing Lip Reading Accuracy",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc-9963439-lipnoise",
+   "key": "t:improvingspeechrecognitionperformanceinnoisyenvironmentsbyenha",
+   "title": "Improving Speech Recognition Performance in Noisy Environments by Enha",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "keyword match on prior-related terms outside EEG speech regression during listening (lip reading, text or MEG/fMRI/intracranial decoding, reviews)"
+  },
+  {
+   "pid": "pmc13325525-surprisal",
+   "key": "t:quantifyingtheinfluenceoflexicalsurprisalonacousticspeechencodingwhilecontrollin",
+   "title": "Quantifying the influence of lexical surprisal on acoustic speech encoding while controlling for within-speaker variability",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13325525-surprisal | title=Quantifying the influence of lexical surprisal on acoustic speech encoding while",
+   "decision": "exclude",
+   "reason": "neurophysiology study, no network decoder"
+  },
+  {
+   "pid": "scirep-13646-eegcontrast",
+   "key": "t:contrastiverepresentationlearningwithtransformersforrobustauditoryeegdecoding",
+   "title": "Contrastive representation learning with transformers for robust auditory EEG decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=scirep-13646-eegcontrast | title=Contrastive representation learning with transformers for robust auditory EEG",
+   "decision": "include",
+   "study_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "bollens",
+   "first_public_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "2024-10",
+   "timing_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "prior",
+   "design_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "no output feedback",
+   "unseen_subject_test_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "official held-out-subjects test set"
+  },
+  {
+   "pid": "uef-20261375-listenss",
+   "key": "t:decodinglistenedspeechfromraweegsignalsusingsubjectindependentembeddingsandpretr",
+   "title": "Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models | venue=",
+   "decision": "exclude",
+   "reason": "network regressor evaluated on another corpus (outside this benchmark boundary)"
+  },
+  {
+   "pid": "uef-kapoor26_thesis",
+   "key": "t:decodinglistenedspeechfromraweegsignalsusingsubjectindependentembeddingsandpretr",
+   "title": "Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=uef-kapoor26_thesis | title=Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings",
+   "decision": "exclude",
+   "reason": "network regressor evaluated on another corpus (outside this benchmark boundary)"
+  },
+  {
+   "pid": "isca-zhang20t_interspeech",
+   "key": "t:eegbasedshorttimeauditoryattentiondetectionusingmultitaskdeeplearning",
+   "title": "EEG-Based Short-Time Auditory Attention Detection Using Multi-Task Deep Learning",
+   "year": 2020,
+   "via": [
+    "topic table"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "network regressor evaluated on another corpus (outside this benchmark boundary)"
+  }
+ ],
+ "usual_approach": {
+  "tier": "pattern match",
+  "tier_detail": "keyword set on the main text, screened study by study; unique studies; benchmark boundary",
+  "population_unique": 7,
+  "design": "test on subjects unseen in training (held-out subjects or a second corpus)",
+  "n": 6,
+  "pids": [
+   "scirep-13646-eegcontrast",
+   "pmc-9842721-vlaai",
+   "doi-10.1177-23312165241282872",
+   "arxiv-2507.07526",
+   "isca-li24ga_interspeech"
+  ],
+  "note": "Of 7 prior regressors on this benchmark (6 in the collection, HappyQuokka without source text), 6 test unseen subjects (VLAAI, ADT, the contrastive transformer, the cross-attention WaveNet, DMF2Mel, HappyQuokka); SSM2Mel reports none."
+ },
+ "read_fulltext": [
+  {
+   "pid": "scirep-13646-eegcontrast",
+   "role": "sota",
+   "loc": "Results, Regression",
+   "quote": "Our final model scores a regression score of 0.1992 for the seen subjects and a value of 0.1301 for the unseen subjects",
+   "by": "decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg"
+  },
+  {
+   "pid": "scirep-13646-eegcontrast",
+   "role": "prior",
+   "loc": "Methods, Dataset",
+   "quote": "The test set consists of two parts: held-out stories and held-out subjects.",
+   "by": "decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg"
+  },
+  {
+   "pid": "pmc-9842721-vlaai",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the VLAAI network was evaluated on a holdout dataset of 26 subjects and a publicly available unseen dataset to test generalization for unseen subjects",
+   "by": "decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg"
+  },
+  {
+   "pid": "pmc-11489951-adt-envelope",
+   "role": "prior",
+   "loc": "Results, Experiment 2",
+   "quote": "The average reconstruction score for the ADT network is 0.167, slightly higher than 0.152 for Happyquokka and 0.151 for CNN, but not significantly different.",
+   "by": "decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed": []
+ },
+ "prior_time_tally_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": {
+  "window": "prior = first public before 2025-08; [concurrent] 2025-08 to 2026-08; [later] after 2026-08 (target first public 2026-02, arXiv 2602.19395)",
+  "population_prior_unique": 7,
+  "design_counts": [
+   {
+    "design": "unseen-subject test",
+    "n": 6,
+    "of": 7
+   },
+   {
+    "design": "training subjects only",
+    "n": 1,
+    "of": 7
+   }
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "scirep-13646-eegcontrast",
+  "year": 2025,
+  "timing": "prior",
+  "metric": "Pearson r on the official ICASSP 2023 regression test set, held-out subjects (seen subjects 0.1992; challenge winner 0.0976 on held-out subjects)",
+  "value": 0.1301,
+  "unit": "Pearson r"
+ },
+ "state_of_the_art_selection_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": "Best earlier value on the held-out-subjects part of the benchmark the target names; read at the matching passage.",
+ "used_by": [
+  "decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg"
+ ],
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 31,
+  "fulltext_only_folders": 102,
+  "usual_approach": {
+   "design": "direct mapping from an EEG window to the speech representation, no feedback of earlier predictions",
+   "n": 10,
+   "tier": "pattern match",
+   "population_unique": 11
+  },
+  "state_of_the_art": {
+   "pid": "pmc-11489951-adt-envelope",
+   "year": 2024,
+   "timing": "prior",
+   "metric": "mean of per-subject envelope-reconstruction Pearson r, SparrKULee per-recording 80/10/10 split, subject-independent model; HappyQuokka retrained in the same pipeline 0.159",
+   "value": 0.168,
+   "unit": "Pearson r"
+  },
+  "read": 3,
+  "read_prior": [
+   "pmc-11489951-adt-envelope",
+   "pmc-9842721-vlaai",
+   "scirep-13646-eegcontrast"
+  ],
+  "unread": 0,
+  "confirmed_unique": 15,
+  "known_item_recall": 1.0
+ },
+ "studies_without_source_text_decaf-dynamic-envelope-context-aware-fusion-for-speech-envelope-reconstruction-from-eeg": {
+  "included": [
+   {
+    "study": "Piao et al. 2023 (HappyQuokka; cited by the target)",
+    "timing": "prior",
+    "unseen_subject_test": "official held-out-subjects test set (0.0976, per Bollens et al. 2025)"
+   }
+  ]
+ }
+}

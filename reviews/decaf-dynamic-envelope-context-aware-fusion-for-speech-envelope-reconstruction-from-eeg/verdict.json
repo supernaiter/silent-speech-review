@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best earlier result (r 0.170 vs 0.168), not a new best; the gain over HappyQuokka comes with extra EEG context, and listeners unseen in training are not tested.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "subject-independent speech-envelope regression from 64-channel EEG on held-out speech of SparrKULee training subjects (ICASSP 2023 Task 2 data, challenge public split), mean of per-subject Pearson r, baselines retrained by the authors",
+  "paper": "0.170 Pearson r [@thakkar2026decaf]",
+  "prior_best": "0.168 Pearson r, ADT on SparrKULee with a per-recording 80/10/10 split, HappyQuokka retrained 0.159 [@liu2024adt]",
+  "today": "0.170 Pearson r, no later result under this condition; official challenge test set, seen subjects: 0.1992 [@bollens2025] (different split)",
+  "basis": "Same corpus, subject-independent models, mean of per-subject r and a retrained HappyQuokka on both sides (0.159 vs 0.162); window lengths and the exact test segments differ, so a 0.002 difference is a tie."
+ },
+ "position": "At first public (February 2026) DECAF's mean Pearson r of 0.170 on held-out speech of SparrKULee training subjects [@thakkar2026decaf] was level with, not above, the 0.168 of the earlier ADT network on the same corpus [@liu2024adt]. The changed decoder (M06) is standard: refining the output with earlier outputs was in VLAAI's within-segment output context [@accou2023]; carrying a prior across windows through a forecaster and gate is new, but its gain is not isolated. The 0.008 lead over the retrained HappyQuokka comes with 3.5 s of extra EEG context for DECAF. Evaluation (M12) is behind: 6 of 7 earlier regressors on this benchmark test unseen listeners, DECAF does not, and both models drop HappyQuokka's subject conditioner. The online-ready framing is unsupported."
+}
