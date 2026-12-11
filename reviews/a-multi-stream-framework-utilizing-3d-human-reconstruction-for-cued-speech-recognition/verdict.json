@@ -1,0 +1,12 @@
+{
+ "short": "New best on French cued speech (8.35% vs 22.5% phoneme error); its British and Mandarin leads rest on mismatched splits, and its 'first' held-out-cuer result was not the first.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "French cued speech recognition, CSF22 official split (108 test sentences, one professional cuer), phoneme error rate (PER), no lexicon or language model",
+  "paper": "8.35% PER",
+  "prior_best": "22.5% PER (77.5% phone accuracy, CTC phonetic decoder) [@sankar2023dynamics]",
+  "today": "8.35% PER, this paper [@papadimitriou2025multistream]; the [concurrent] same-group Conformer system reaches 11.25% [@papadimitriou2025conformer]",
+  "basis": "Same corpus and the same 108 test sentences (979 + 108 = 1,087 sentences); the paper's own Table 2 instead compares with 20.7% from CSF18 and 25.8%, so the matched lead is 14.15 points rather than 12.35. British and Mandarin comparisons use different splits and are not counted."
+ },
+ "position": "On the French CSF22 test set (108 sentences, one cuer) the paper's 8.35% phoneme error rate (PER) (Papadimitriou 2025) was a new best against 22.5% for the best earlier system on the same sentences (Sankar 2023), and it is still the lowest among the works compared (Appendix), below the authors' [concurrent] Conformer system at 11.25% (Papadimitriou 2025). The lead comes from the training objective (M03): two auxiliary losses carried over from sign-language recognition (Min 2021) take the fused system from 19.25% to 8.35% (Table 1); none of the 15 earlier recognisers uses such a loss (Appendix). Whole upper-body input and joint rotations in the pose stream (M06) are ahead by design, absent from all 15 (Appendix), but the crop is never compared with a region-cropped model and the pose stream adds only 0.75 to 2.25 points (Sec. 4). The British and Mandarin leads are not matched (M12): the 3.50% Mandarin PER uses a split over videos, while all three earlier systems on that corpus split by sentence (Liu 2023; Liu 2024; Zhang 2023), and the \"first\" cuer-independent result comes after FedCSR's 32.6% on held-out cuers (Zhang 2023)."
+}
