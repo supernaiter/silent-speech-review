@@ -3476,6 +3476,55 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "decoding-covert-speech-from-eeg-using-a-functional-areas-spatio-temporal-transformer",
   "eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech"
- ]
+ ],
+ "inclusion_rule_decoding-covert-speech-from-eeg-using-a-functional-areas-spatio-temporal-transformer": "Scalp-EEG decoders that classify imagined, covert or inner speech into a closed set of words, syllables or commands; design compared: channels grouped by scalp region and encoded by separate region-specific encoders whose outputs are fused, versus one encoder over all channels; precedents from any EEG task count for novelty, as do decoders the target cites. Boundary: channel selection or attention weights over one encoder do not count; graph layers over all channels do not count unless nodes are pooled per region. prior = first public before 2024-10; [concurrent] 2024-10 to 2025-10 (target first public 2025-04, arXiv v1); [later] after 2025-10.",
+ "fulltext_pattern_decoding-covert-speech-from-eeg-using-a-functional-areas-spatio-temporal-transformer": "(region\\w*[- ](specific|wise) (encoder|transformer|branch|convolution|CNN)|regional (encoders?|branches|tokens?)|(group|partition|divid)\\w* (the )?(\\d+ )?(eeg )?(channels|electrodes) into (\\d+|two|three|four|five|six|seven|eight|nine|ten) (groups|regions|brain regions|areas)|local-global-graph|LGGNet)",
+ "recall_sample_read_decoding-covert-speech-from-eeg-using-a-functional-areas-spatio-temporal-transformer": {
+  "keyword_matches_unique": 6,
+  "labels": [
+   {
+    "pid": "arxiv-2504.03762",
+    "label": "target"
+   },
+   {
+    "pid": "arxiv-2506.12055",
+    "label": "later; multi-task neural decoding, not a closed-set imagined-speech EEG decoder"
+   },
+   {
+    "pid": "pmc-11226700-ecogevent",
+    "label": "ECoG event detection; excluded (not scalp EEG); versions: doi-10.1038-s42003-024-06518-6"
+   },
+   {
+    "pid": "osf-g34v7-istals",
+    "label": "later (2026) inner-speech EEG decoder"
+   },
+   {
+    "pid": "pmc-12541055-cire",
+    "label": "later (2025) speech-intention EEG dataset"
+   },
+   {
+    "pid": "pmc-8376245-microstimsomato",
+    "label": "excluded; somatosensory microstimulation"
+   }
+  ],
+  "prior_imagined_speech_eeg_with_design": 0
+ },
+ "usual_approach_decoding-covert-speech-from-eeg-using-a-functional-areas-spatio-temporal-transformer": {
+  "design": "one encoder over all channels",
+  "n": null,
+  "tier": "no design count",
+  "note": "No prior imagined-speech EEG decoder among the keyword matches groups channels into region-specific encoders; the design itself comes from the authors' general EEG models (LGGNet, TSception), cited by the target."
+ },
+ "known_item_recall_decoding-covert-speech-from-eeg-using-a-functional-areas-spatio-temporal-transformer": {
+  "seeds": [
+   "arxiv-2504.03762",
+   "pmc-8791746-persian"
+  ],
+  "found": 2,
+  "recall": 1.0,
+  "missed": []
+ },
+ "deciding_priors_decoding-covert-speech-from-eeg-using-a-functional-areas-spatio-temporal-transformer": "LGGNet (Ding et al., first public 2021) and TSception (Ding et al., first public 2021), both by the same group and cited by the target, already encode channels by scalp region or hemisphere; TSception is also the target's strongest baseline on both datasets."
 }
