@@ -1,0 +1,12 @@
+{
+ "short": "First speech decoded from real-time MRI with pitch taken from the images (5.51 dB MCD), but no vocoder resynthesis anchor and no pitch measure; later systems reach PESQ 2.07.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "speech decoded from USC-TIMIT midsagittal rtMRI with per-speaker models, scored against the recorded speech",
+  "paper": "5.51 dB mean MCD over four speakers (4.95-5.84 per speaker); STOI 0.43, PESQ 1.75 [@yu2021reconstructing]",
+  "prior_best": "4.02 dB mean MCD (4.40 and 4.51 dB on F2 and M2) with the spectral envelope from the MRI and the recorded excitation [@csapo2020speaker]",
+  "today": "PESQ 2.07 on speaker M3 with the same route and a fine-tuned vocoder, 102.6% WER [@otani2023speech]; 4.5-11.1% dWER on read speech of held-out speakers of another corpus [@otani2026speaker]",
+  "basis": "The only earlier learned MRI mapping reused the recorded excitation and the earlier physical simulation fixed F0 by rule, so no earlier number shares the condition; the later same-speaker result uses another split and enhanced references."
+ },
+ "position": "At first public this was the first speech decoded from real-time MRI whose excitation, not only its spectral envelope, came from the images (Appendix), at 5.51 dB mean MCD over four USC-TIMIT speakers [@yu2021reconstructing], against 4.40 and 4.51 dB on two of the same speakers for the only earlier learned mapping, which kept the recorded excitation [@csapo2020speaker]; today the same route with a fine-tuned vocoder reaches PESQ 2.07 on speaker M3 (target 1.81), at 102.6% WER [@otani2023speech]. The output route (M08) is ahead as a first demonstration for MRI, though the design, a mel target rendered by WaveGlow with pitch inside the spectrum, is the group's ultrasound system [@csapo2020waveglow]. The network comparison (M06) is standard: the three variants differ by 0.07 dB MCD<!--calc-->, which the authors themselves call negligible (Sec. IV). The strongest confound is the missing resynthesis of the true mel spectrum through the same vocoder, so the STOI of 0.43 and PESQ of 1.75 (Table IV) cannot be split between the MRI mapping, the vocoder and the noisy scanner references. The pitch claim rests on one spectrogram (Fig. 3) and is never measured (Tables II-IV)."
+}
