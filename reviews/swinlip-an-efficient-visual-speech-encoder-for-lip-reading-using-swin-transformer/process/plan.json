@@ -1,0 +1,43 @@
+{
+ "target": "arxiv-2505.04394",
+ "first_public": "2024-12",
+ "changed": [
+  "M06",
+  "M13"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRW, LRW-1000, LRS2, LRS3 benchmark video",
+  "M02": "word labels; CTC for sentences",
+  "M03": "training from scratch; LRS2/LRS3 validation sets in training",
+  "M04": "pre-cut clips; causal encoder variant with a non-causal back end",
+  "M05": "grayscale mouth crops",
+  "M07": "word-boundary input in headline word-level results",
+  "M08": "word class or transcript",
+  "M09": "none",
+  "M10": "none",
+  "M11": "benchmark labels"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "word-lipreading-window-attention-visual-encoder",
+   "inclusion_rule": "LRW / LRW-1000 word-level decoders, classified by visual front end (3D conv + ResNet, other CNN, transformer, windowed attention)",
+   "metric": "LRW-1000 and LRW top-1, word-boundary condition matched"
+  },
+  {
+   "slot": "M13",
+   "topic": "word-lipreading-encoder-compute-reporting",
+   "inclusion_rule": "same population, classified by reported inference cost",
+   "metric": "GFLOPs at LRW top-1"
+  },
+  {
+   "slot": "M12",
+   "topic": "word-lipreading-baseline-and-run-spread",
+   "inclusion_rule": "same population, classified by run spread",
+   "metric": "one value vs mean and spread over seeds"
+  }
+ ]
+}
