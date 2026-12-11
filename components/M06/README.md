@@ -490,6 +490,32 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Visual or audio-visual speech recognition (text output from lip video or lip event streams) and the decoders they use. The design compared is the text decoder: CTC, attention encoder-decoder, hybrid CTC/attention, LLM decoder, or an iterative generative decoder (diffusion, flow matching) that produces the transcript. Boundary: diffusion or flow models that generate speech audio or lip video (video-to-speech, data synthesis such as LipGen or SynthVSR) are not text decoders and count under their recognizer; versions of one study count once.
 - Used in: [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../../reviews/cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/), [Large Language Models are Strong Audio-Visual Speech Recognition Learners](../../reviews/large-language-models-are-strong-audio-visual-speech-recognition-learners/), [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](../../reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/), [MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens](../../reviews/mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens/), [Speech Recognition Models are Strong Lip-readers](../../reviews/speech-recognition-models-are-strong-lip-readers/)
 
+## handwriting-bci-trajectory-decoder
+
+- Table: [`handwriting-bci-trajectory-decoder.csv`](handwriting-bci-trajectory-decoder.csv) (7345 slot-filled, 32 pattern match, usual design in 2, 3 read in full)
+- Inclusion rule: Decoders that turn recorded neural activity (any signal: intracortical, ECoG, EEG) during attempted or imagined handwriting into characters, text or pen trajectories, first public before 2024-01 (target first public 2024-07 as a medRxiv preprint: prior before 2024-01, [concurrent] 2024-01 to 2025-01, [later] after 2025-01). Reviews, surveys, typing and speech decoders and non-neural work are excluded; versions of one study count once. Design compared: the decoder's training objective and output: point-wise regression of pen kinematics, alignment-free sequence loss (CTC) for characters, or a loss tolerant to shape and time distortion for continuous trajectories. Boundary: DTW-based losses in speech decoders (Rabbani et al., ECoG voice activity, 2024-08) are named, not counted.
+- Used in: [Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication](../../reviews/decoding-handwriting-trajectories-from-intracortical-brain-signals-for-brain-to-text-communication/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication |  |  |
+| Generalizable, real-time neural decoding with hybrid state-space models | 2025 |  |
+| Handwriting Imagery EEG Classification based on Convolutional Neural Networks |  |  |
+| Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals | 2025 |  |
+| Cortical representation of multidimensional handwriting movement and implications for neuroprostheses | 2026 |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| Neural Spelling: A Spell-Based BCI System for Language Neural Decoding | 2026 |  |
+| Temporal-spatial cross attention network for recognizing imagined characters | 2024 |  |
+| Human motor cortex encodes complex handwriting through a sequence of stable neural states | 2025 |  |
+| Cross-brain transfer of high-performance intracortical speech and handwriting BCIs | 2026 |  |
+| An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin single vowels | 2026 |  |
+| Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | 2026 |  |
+| Online recognition of handwritten characters from scalp-recorded brain activities during handwriting | 2021 |  |
+| Handwritten character classification from EEG through continuous kinematic decoding | 2024 |  |
+| Tripathi et al., IEEE Trans. Instrum. Meas. 73:2515313 (2024) | 2024 |  |
+| Ding et al., Research Square preprint 5350539 (2024) | 2024 |  |
+| Jiang et al., arXiv 2501.17489 (2025) | 2025 |  |
+
 ## heard-speech-reconstruction-target-representation
 
 - Table: [`heard-speech-reconstruction-target-representation.csv`](heard-speech-reconstruction-target-representation.csv) (7345 slot-filled, 64 pattern match, usual design in 24, 4 read in full)
