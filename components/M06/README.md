@@ -4151,6 +4151,31 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading decoders (word or sentence level, video only at test) whose ledger names homophenes, visemes, visually similar words or one-to-many mapping; classified by the full-text mechanism named for the ambiguity: multi-head memory, audio memory, viseme intermediate units, language model, audio supervision. Boundary: full-text counts are mentions (pattern match, upper bounds, related work included); surveys, datasets and perception studies excluded from the dated population; versions count once.
 - Used in: [Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading](../../reviews/distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading/)
 
+## imagined-speech-eeg-attention-branch-fusion
+
+- Table: [`imagined-speech-eeg-attention-branch-fusion.csv`](imagined-speech-eeg-attention-branch-fusion.csv) (7345 slot-filled, 55 pattern match, usual design in 5, 11 read in full)
+- Inclusion rule: Scalp-EEG classifiers of imagined, inner or covert speech that contain an attention or transformer layer, labelled by how temporal and spatial information meet: one stream with attention after convolution, separate branches fused by sum or concatenation, or branches coupled by cross-attention. Boundary: attention terms only in related work or references do not count; heard-speech regression, EEG-to-text, intracranial and MEG decoders, reviews and theses are excluded; versions count once. Dated against 2025-10 at month granularity (prior before 2025-04; FAST, 2025-04-02, is concurrent by month and 21 days outside the window by day). A design with the same coupling outside the population (TSCA-Net, intracortical) is named as the cross-signal precedent.
+- Used in: [STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition](../../reviews/stcca-spatial-temporal-coupled-cross-attention-through-hierarchical-network-for-eeg-based-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| EEG-Transformer | 2021 |  |
+| ADNN (version of arxiv-2112-06922-adnn) | 2021 |  |
+| Chisco | 2024 |  |
+| EDoRA adapters on EEG Conformer | 2024 |  |
+| FAST | 2025 |  |
+| STCCA (target) | 2025 |  |
+| Pretraining Large Brain Language Model for Active BCI: Silent Speech | 2025 |  |
+| CAM-Net | 2025 |  |
+| EEG-based Speech Decoding Based on Multi-mode Joint Modeling | 2025 |  |
+| EEGNet vs spectro-temporal Transformer | 2025 |  |
+| EEG imagined speech preprocessing and deep learning classification | 2026 |  |
+| Silent EEG classification using cross-fusion adaptive graph convolution network (Li et al., BSPC 2024; reference 11 of the target) | 2024 |  |
+| Decoding Bilingual EEG Signals With Complex Semantics Using Adaptive Graph Attention Convolutional Network (Li et al., IEEE TNSRE 2024; reference 12 of the target) | 2024 |  |
+| Datta et al. 2021, convolutional attention network for silently spoken words | 2021 |  |
+| Stochasticity as a solution for overfitting (Radwan et al.) | 2025 |  |
+| CBraMod | 2024 |  |
+
 ## imagined-speech-eeg-connectivity-feature-decoder
 
 - Table: [`imagined-speech-eeg-connectivity-feature-decoder.csv`](imagined-speech-eeg-connectivity-feature-decoder.csv) (7345 slot-filled, 21 pattern match, usual design in 3, 1 read in full)

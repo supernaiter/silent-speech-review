@@ -1,0 +1,1110 @@
+{
+ "topic": "imagined-speech-eeg-attention-branch-fusion",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "self-attention|multi-head attention|transformer encoder|cross-attention|attention mechanism/module/layer/block (at least two mentions)",
+ "scope": "main text of every study with an EEG term and an imagined, inner or covert speech term",
+ "fulltext_pattern": "cross[- ]attention",
+ "inclusion_rule": "Scalp-EEG classifiers of imagined, inner or covert speech that contain an attention or transformer layer, labelled by how temporal and spatial information meet: one stream with attention after convolution, separate branches fused by sum or concatenation, or branches coupled by cross-attention. Boundary: attention terms only in related work or references do not count; heard-speech regression, EEG-to-text, intracranial and MEG decoders, reviews and theses are excluded; versions count once. Dated against 2025-10 at month granularity (prior before 2025-04; FAST, 2025-04-02, is concurrent by month and 21 days outside the window by day). A design with the same coupling outside the population (TSCA-Net, intracortical) is named as the cross-signal precedent.",
+ "counts": {
+  "scanned_unique": 7388,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 72,
+  "string_match_unique": 55,
+  "fulltext_only_folders": 0
+ },
+ "candidates": [
+  {
+   "pid": "arxiv-2112.09239",
+   "key": "lee2021eegtransformer",
+   "title": "EEG-Transformer",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2021-12); EEGNet-style convolution followed by a self-attention module, one stream",
+   "label": "one stream: convolution then self-attention"
+  },
+  {
+   "pid": "arxiv-2112.06922",
+   "key": "lee2021adnn",
+   "title": "ADNN (version of arxiv-2112-06922-adnn)",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2021-12); attention module added to a CNN, one stream",
+   "label": "one stream: convolution then attention"
+  },
+  {
+   "pid": "arxiv-2112-06922-adnn",
+   "key": "lee2021adnn",
+   "title": "ADNN (merged with arxiv-2112.06922)",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of arxiv-2112.06922, counted once"
+  },
+  {
+   "pid": "pmc-11582579-chisco",
+   "key": "zhang2024chisco",
+   "title": "Chisco",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-11); EEGNet then transformer encoder in sequence",
+   "label": "one stream: convolution then transformer encoder"
+  },
+  {
+   "pid": "doi-10.1038-s41597-024-04114-1",
+   "key": "zhang2024chisco",
+   "title": "Chisco (journal page)",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of pmc-11582579-chisco, counted once"
+  },
+  {
+   "pid": "arxiv-2412.17818",
+   "key": "lotey2024edora",
+   "title": "EDoRA adapters on EEG Conformer",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-12); EEG Conformer (convolution then transformer encoder) adapted to speech imagery",
+   "label": "one stream: convolution then transformer encoder"
+  },
+  {
+   "pid": "arxiv-2504.03762",
+   "key": "jiang2025fast",
+   "title": "FAST",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "concurrent (2025-04-02, six months before the target by month); functional-area convolutional tokenizers, spatial projection, then transformer over the tokens",
+   "label": "spatial tokenization then self-attention in sequence"
+  },
+  {
+   "pid": "pmc-12610093-stcca",
+   "key": "dong2025stcca",
+   "title": "STCCA (target)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "target",
+   "label": "parallel temporal and spatial branches coupled by bidirectional cross-attention"
+  },
+  {
+   "pid": "doi-10.3390-s25216541",
+   "key": "dong2025stcca",
+   "title": "STCCA (target, publisher version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of the target"
+  },
+  {
+   "pid": "arxiv-2504.21214",
+   "key": "",
+   "title": "Pretraining Large Brain Language Model for Active BCI: Silent Speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "concurrent (2025-04-29); conformer backbone, one stream",
+   "label": "one stream"
+  },
+  {
+   "pid": "pmc-12236229-camnet",
+   "key": "",
+   "title": "CAM-Net",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "concurrent (2025-06); channel attention with BiLSTM, one stream",
+   "label": "one stream: channel attention"
+  },
+  {
+   "pid": "pmc-pmc12236229",
+   "key": "",
+   "title": "CAM-Net (version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of pmc-12236229-camnet"
+  },
+  {
+   "pid": "isca-li25j_interspeech",
+   "key": "",
+   "title": "EEG-based Speech Decoding Based on Multi-mode Joint Modeling",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "concurrent (2025-08)",
+   "label": "not classified for fusion"
+  },
+  {
+   "pid": "isca-li25j-multimode",
+   "key": "",
+   "title": "(version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of isca-li25j_interspeech"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2025.1668935",
+   "key": "",
+   "title": "EEGNet vs spectro-temporal Transformer",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "concurrent (2025-09)",
+   "label": "one stream"
+  },
+  {
+   "pid": "pmc-12589180-egx",
+   "key": "",
+   "title": "(version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of doi-10.3389-fnhum.2025.1668935"
+  },
+  {
+   "pid": "pmc-12589180-innersp",
+   "key": "",
+   "title": "(version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of doi-10.3389-fnhum.2025.1668935"
+  },
+  {
+   "pid": "fhn-41209398-eegnet",
+   "key": "",
+   "title": "(version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of doi-10.3389-fnhum.2025.1668935"
+  },
+  {
+   "pid": "pmc-13039726-imdl",
+   "key": "",
+   "title": "EEG imagined speech preprocessing and deep learning classification",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "concurrent (published 2026-03); CNN-BiLSTM selected over transformer",
+   "label": "one stream"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae54d0",
+   "key": "",
+   "title": "Large-scale training data enhances silent speech decoding with around-ear EEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "later (2026), mouthed silent speech with conformer encoder"
+  },
+  {
+   "pid": "arxiv-2511.10935-catnet",
+   "key": "",
+   "title": "CAT-Net",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (2025-11), EEG-EMG fusion of tones: cross-attention between modalities"
+  },
+  {
+   "pid": "arxiv-2511.07936",
+   "key": "",
+   "title": "Toward Practical BCI (wireless imagined speech)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (2025-11), attention only named in related work"
+  },
+  {
+   "pid": "arxiv-2511-07936-wirelessimg",
+   "key": "",
+   "title": "(version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of arxiv-2511.07936"
+  },
+  {
+   "pid": "arxiv-2511-07936-rtlwireless",
+   "key": "",
+   "title": "(version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of arxiv-2511.07936"
+  },
+  {
+   "pid": "arxiv-2511.18294",
+   "key": "",
+   "title": "MultiDiffNet",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "concurrent (2025-11), diffusion framework; attention only in related work"
+  },
+  {
+   "pid": "arxiv-2511-18294-multidiff",
+   "key": "",
+   "title": "(version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of arxiv-2511.18294"
+  },
+  {
+   "pid": "arxiv-2511.18294-multidiff",
+   "key": "",
+   "title": "(version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of arxiv-2511.18294"
+  },
+  {
+   "pid": "pmc-13453738-chineseds",
+   "key": "",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "later (2026)"
+  },
+  {
+   "pid": "arxiv-2512.09524",
+   "key": "",
+   "title": "NeuroSketch",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "general decoding design recipe, not an imagined-speech classifier"
+  },
+  {
+   "pid": "arxiv-2510.24733",
+   "key": "",
+   "title": "Decoding non-invasive brain activity with novel deep-learning approaches",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "doctoral thesis on MEG and EEG decoding, no imagined-speech EEG classifier with attention"
+  },
+  {
+   "pid": "isca-li24ga_interspeech",
+   "key": "li2024wavenet",
+   "title": "Cross-Attention-Guided WaveNet",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "prior, heard-speech EEG to mel regression; cross-attention between reconstruction stages; named as the closest cross-attention EEG speech decoder outside the population"
+  },
+  {
+   "pid": "arxiv-2507.07526",
+   "key": "",
+   "title": "DMF2Mel",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "decodes heard speech (regression), not imagined-speech classification"
+  },
+  {
+   "pid": "arxiv-2507-07526-dmf2mel",
+   "key": "",
+   "title": "DMF2Mel",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "decodes heard speech (regression), not imagined-speech classification"
+  },
+  {
+   "pid": "arxiv-2501.10402",
+   "key": "",
+   "title": "SSM2Mel",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "decodes heard speech (regression), not imagined-speech classification"
+  },
+  {
+   "pid": "arxiv-2501-10402-ssm2mel",
+   "key": "",
+   "title": "SSM2Mel",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "decodes heard speech (regression), not imagined-speech classification"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "key": "",
+   "title": "EEG to mel (heard speech)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "decodes heard speech (regression), not imagined-speech classification"
+  },
+  {
+   "pid": "pmc-11106343-covert",
+   "key": "",
+   "title": "ECoG covert speech transformer",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "pmc-11106343-coverttransf",
+   "key": "",
+   "title": "(version)",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "pmc-11106343-ecogtransformer",
+   "key": "",
+   "title": "(version)",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "doi-10.1101-2024.02.05.578911",
+   "key": "",
+   "title": "(version)",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-62230-9",
+   "key": "",
+   "title": "(version)",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "arxiv-2405.11459",
+   "key": "",
+   "title": "Du-IN",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "key": "",
+   "title": "Transformer-based neural speech decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "arxiv-2509.24700",
+   "key": "",
+   "title": "sEEG multi-scale",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "arxiv-2111.01457",
+   "key": "",
+   "title": "Depth electrodes encoder-decoder",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.21.608927",
+   "key": "",
+   "title": "ECoG imagined speech synthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "tel-5219015-ecogthesis",
+   "key": "",
+   "title": "ECoG thesis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "arxiv-2603.12279",
+   "key": "",
+   "title": "Intracranial speech BCI review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-12213581-llmeeg",
+   "key": "",
+   "title": "survey",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "doi-10.3389-fninf.2025.1561401",
+   "key": "",
+   "title": "survey",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-08511-z",
+   "key": "",
+   "title": "review",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-12460843-lingdecode",
+   "key": "",
+   "title": "review",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "",
+   "title": "review",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "pmc-7283463-eegbcirev",
+   "key": "",
+   "title": "review",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "doi-10.64898-2025.11.30.691403",
+   "key": "",
+   "title": "survey",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "arxiv-2508.18127",
+   "key": "",
+   "title": "An Introduction to Silent Paralinguistics",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review or survey"
+  },
+  {
+   "pid": "arxiv-2502.17465",
+   "key": "",
+   "title": "EEG-to-text",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "EEG-to-text or reading, not imagined-speech classification"
+  },
+  {
+   "pid": "arxiv-2501.06326",
+   "key": "",
+   "title": "On Creating A Brain-To-Text Decoder",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "EEG-to-text or reading, not imagined-speech classification"
+  },
+  {
+   "pid": "arxiv-2506.00854",
+   "key": "",
+   "title": "EEG2TEXT-CN",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "EEG-to-text or reading, not imagined-speech classification"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "key": "",
+   "title": "Unlocking Non-Invasive Brain-to-Text",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "EEG-to-text or reading, not imagined-speech classification"
+  },
+  {
+   "pid": "arxiv-2412.06695",
+   "key": "",
+   "title": "Brain passage retrieval",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "EEG-to-text or reading, not imagined-speech classification"
+  },
+  {
+   "pid": "arxiv-2405.02165",
+   "key": "",
+   "title": "EEG2TEXT",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "EEG-to-text or reading, not imagined-speech classification"
+  },
+  {
+   "pid": "pmc-12770527-eegnoise",
+   "key": "",
+   "title": "EEG-to-text noise analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "EEG-to-text or reading, not imagined-speech classification"
+  },
+  {
+   "pid": "pmc-12770527-eegtotext",
+   "key": "",
+   "title": "(version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "EEG-to-text or reading, not imagined-speech classification"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-29587-x",
+   "key": "",
+   "title": "(version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "EEG-to-text or reading, not imagined-speech classification"
+  },
+  {
+   "pid": "arxiv-2501.09700",
+   "key": "",
+   "title": "Cueless EEG imagined speech identification",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "subject identification, not speech classification"
+  },
+  {
+   "pid": "arxiv-2501-09700-cueless",
+   "key": "",
+   "title": "(version)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "subject identification, not speech classification"
+  },
+  {
+   "pid": "pmc-12764841-rehanet",
+   "key": "",
+   "title": "ReHA-Net",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "artifact removal, not a speech classifier"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-28855-0",
+   "key": "",
+   "title": "ReHA-Net",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "artifact removal, not a speech classifier"
+  },
+  {
+   "pid": "arxiv-2405.08021",
+   "key": "",
+   "title": "Diff-ETS",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "EMG to speech"
+  },
+  {
+   "pid": "arxiv-2602.02494",
+   "key": "",
+   "title": "MEG-XL",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "MEG, later"
+  },
+  {
+   "pid": "doi-10.14232-phd.11818",
+   "key": "",
+   "title": "thesis on silent speech interfaces",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "ultrasound and video silent speech thesis, no EEG classifier"
+  },
+  {
+   "pid": "arxiv-2402.15011",
+   "key": "",
+   "title": "A Conversational Brain-Artificial Intelligence Interface",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "not an imagined-speech EEG classifier with attention"
+  },
+  {
+   "pid": "openresafrica-16257-innerspeech",
+   "key": "",
+   "title": "Dual-branch PLV and CSP model",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "later (v1 2025-11); branches fused by concatenation; other dataset"
+  },
+  {
+   "pid": "",
+   "key": "",
+   "title": "Silent EEG classification using cross-fusion adaptive graph convolution network (Li et al., BSPC 2024; reference 11 of the target)",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior; silent-reading EEG graph network cited by the target; unclassified"
+  },
+  {
+   "pid": "",
+   "key": "",
+   "title": "Decoding Bilingual EEG Signals With Complex Semantics Using Adaptive Graph Attention Convolutional Network (Li et al., IEEE TNSRE 2024; reference 12 of the target)",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior; graph attention network on silent bilingual EEG; unclassified"
+  },
+  {
+   "pid": "",
+   "key": "",
+   "title": "Datta et al. 2021, convolutional attention network for silently spoken words",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior; cited in the collection by pmc-11595501; unclassified"
+  },
+  {
+   "pid": "pmc-11802819-stochovf",
+   "key": "radwan2025stochasticity",
+   "title": "Stochasticity as a solution for overfitting (Radwan et al.)",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2025-01); conformer feature extractor before the classifier, one stream",
+   "label": "one stream: conformer"
+  },
+  {
+   "pid": "arxiv-2412.07236",
+   "key": "wang2024cbramod",
+   "title": "CBraMod",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "include",
+   "reason": "prior (2024-12-10); parallel spatial and temporal attention concatenated (\"Then we concatenate the outputs of S-Attention and T-Attention as follows:\", Sec. 2, arXiv HTML v1); imagined speech (BCIC2020-3) among downstream tasks",
+   "label": "parallel branches fused by concatenation"
+  },
+  {
+   "pid": "pmc-11224314-imgchars",
+   "key": "xu2024tscanet",
+   "title": "TSCA-Net: Temporal-spatial cross attention network for recognizing imagined characters",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "prior (2024-07) outside the population: intracortical spiking, imagined handwriting; separate temporal and spatial modules coupled by cross-attention in both directions, the design precedent across signals"
+  },
+  {
+   "pid": "",
+   "key": "",
+   "title": "D-FaST (Chen et al., IEEE TCDS 2024), re-run baseline of the target",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "cognitive-signal decoder outside the population; frequency, spatial and temporal attention fused by concatenation per the target (Sec. 3.3)"
+  }
+ ],
+ "window": {
+  "first_public": "2025-10",
+  "prior": "before 2025-04",
+  "concurrent": "2025-04 to 2026-04",
+  "later": "after 2026-04"
+ },
+ "population": {
+  "prior_classified": 6,
+  "prior_unclassified": 3,
+  "prior_unclassified_titles": [
+   "Li et al. 2024 cross-fusion adaptive graph convolution network (silent reading EEG), reference 11 of the target",
+   "Li et al. 2024 adaptive graph attention convolutional network (bilingual silent EEG), reference 12 of the target",
+   "Datta et al. 2021 convolutional attention network for silently spoken words"
+  ],
+  "design_precedent_outside_population": "TSCA-Net (pmc-11224314-imgchars, 2024-07): intracortical imagined handwriting, temporal and spatial modules coupled by cross-attention",
+  "prior_designs": {
+   "one stream, convolution then attention or transformer": 5,
+   "parallel branches fused by sum or concatenation": 1,
+   "branches coupled by cross-attention": 0
+  },
+  "concurrent_classified": 6,
+  "concurrent_cross_attention": 0
+ },
+ "usual_approach": {
+  "design": "one stream: convolutional features followed by self-attention or a transformer encoder",
+  "n": 5,
+  "tier": "confirmed",
+  "population_unique": 6,
+  "pids": [
+   "arxiv-2112.09239",
+   "arxiv-2112.06922",
+   "pmc-11582579-chisco",
+   "arxiv-2412.17818",
+   "pmc-11802819-stochovf",
+   "arxiv-2412.07236"
+  ],
+  "note": "5 of 6 classified prior attention-equipped imagined-speech EEG classifiers apply attention in one stream; CBraMod runs parallel spatial and temporal attention fused by concatenation; 0 of 6 couple branches by cross-attention; 3 prior unclassified. Outside the population, TSCA-Net (2024-07, intracortical imagined handwriting) already couples temporal and spatial modules by cross-attention; CAT-WaveNet (2024) uses cross-attention in heard-speech mel regression."
+ },
+ "sota_candidates": [
+  {
+   "metric": "four Thinking Out Loud words, pooled conditions, per-subject 4-fold CV, BiLSTM",
+   "value": 36.1,
+   "unit": "% accuracy",
+   "pid": "arxiv-2210.06472",
+   "year": 2022,
+   "tier": "text-verified"
+  },
+  {
+   "metric": "four inner-speech words, Thinking Out Loud, per-subject 10-fold CV with per-subject MRMR selection (other trial pool)",
+   "value": 81.13,
+   "unit": "% accuracy",
+   "pid": "arxiv-2412.17824",
+   "year": 2024,
+   "tier": "text-verified"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-2210.06472",
+  "year": 2022,
+  "metric": "four Thinking Out Loud words, pronounced, inner and visualized trials pooled (inferred from fold sizes), per-subject 4-fold CV, BiLSTM on raw data",
+  "value": 36.1,
+  "unit": "% accuracy",
+  "timing": "prior"
+ },
+ "read_fulltext": [
+  {
+   "pid": "pmc-12610093-stcca",
+   "role": "target",
+   "loc": "Sec. 2.4",
+   "quote": "In this direction, temporal features act as query to focus on spatial patterns"
+  },
+  {
+   "pid": "arxiv-2112.09239",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "Furthermore, we applied the self-attention module to decoding EEG to improve the performance and lower the number of parameters."
+  },
+  {
+   "pid": "arxiv-2112.06922",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "Our proposed attention-based deep neural networks, called ADNN, could classify various words robustly by adding the attention module."
+  },
+  {
+   "pid": "pmc-11582579-chisco",
+   "role": "prior",
+   "loc": "Fig. 9",
+   "quote": "First, EEGNet was employed to extract primary EEG features from the preprocessed EEG data."
+  },
+  {
+   "pid": "arxiv-2412.17818",
+   "role": "prior",
+   "loc": "Fig. 2",
+   "quote": "Feature Extractor ClassifierTransformer Encoder EEG Conformer"
+  },
+  {
+   "pid": "arxiv-2504.03762",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "The model begins with a series of brain functional area convolutional tokenizers designed to extract spatially sensitive features from the data."
+  },
+  {
+   "pid": "isca-li24ga_interspeech",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "leverages a cross-attention-guided WaveNet"
+  },
+  {
+   "pid": "arxiv-2412.17824",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "generated an overall accuracy of 81.13%  and an F1 score of 81.12% in the classification of four inner speech words using surface EEG signals"
+  },
+  {
+   "pid": "arxiv-2210.06472",
+   "role": "sota",
+   "loc": "Sec. 5.2",
+   "quote": "The mean accuracy considering all the subjects is 36.1%."
+  },
+  {
+   "pid": "pmc-11802819-stochovf",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "the data is first fed to a feature extraction model such as a conformer"
+  },
+  {
+   "pid": "pmc-11224314-imgchars",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The TSCross is introduced to learn the correlations between the temporal and spatial features."
+  }
+ ],
+ "recall_sample_check": {
+  "scope": "main text of every study in the collection, reference list removed",
+  "terms": "cross-attention, cross attention",
+  "result": "19 studies with an EEG term and an imagined, inner or covert speech term carry the term; among imagined-speech EEG classifiers only the target uses it; the others are heard-speech mel regression (CAT-WaveNet, DMF2Mel), EEG-EMG tone fusion (CAT-Net, 2025-11), EEG-fNIRS fusion (TSFNet, 2025-10), MEG-to-text, surveys and dataset papers"
+ },
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 3,
+  "recall": 0.75,
+  "missed": [
+   "arxiv-2504.03762"
+  ],
+  "seeds": [
+   "arxiv-2112.09239",
+   "arxiv-2112.06922",
+   "pmc-11582579-chisco",
+   "arxiv-2504.03762"
+  ],
+  "note": "FAST: covert-speech EEG transformer, 2025-04-02, missed by the attention keywords"
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 55,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "one stream: convolutional features followed by self-attention or a transformer encoder",
+   "n": 5,
+   "tier": "confirmed",
+   "population_unique": 6
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2210.06472",
+   "year": 2022,
+   "metric": "four Thinking Out Loud words, pronounced, inner and visualized trials pooled (inferred from fold sizes), per-subject 4-fold CV, BiLSTM on raw data",
+   "value": 36.1,
+   "unit": "% accuracy",
+   "timing": "prior"
+  },
+  "read": 11,
+  "read_prior": [
+   "arxiv-2112.06922",
+   "arxiv-2112.09239",
+   "arxiv-2412.17818",
+   "arxiv-2504.03762",
+   "isca-li24ga_interspeech",
+   "pmc-11224314-imgchars",
+   "pmc-11582579-chisco",
+   "pmc-11802819-stochovf"
+  ],
+  "unread": 0,
+  "confirmed_unique": 9,
+  "known_item_recall": 0.75
+ },
+ "used_by": [
+  "stcca-spatial-temporal-coupled-cross-attention-through-hierarchical-network-for-eeg-based-speech-recognition"
+ ]
+}

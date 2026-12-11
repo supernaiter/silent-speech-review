@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Cued silent imagination; Dataset I also holds pronounced and visualized trials"
+     ],
+     "field": "Cued imagined speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Training trials follow the same pooled set as the test."
+    },
+    "M02": {
+     "choice": [
+      "Class labels only"
+     ],
+     "field": "Class labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No auxiliary target."
+    },
+    "M03": {
+     "choice": [
+      "Per-subject supervised training, Adam, 200 epochs, no named selection data"
+     ],
+     "field": "Per-subject supervised training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No validation set or seeds stated."
+    },
+    "M04": {
+     "choice": [
+      "Dataset I: pronounced, inner and visualized trials pooled as one four-class task"
+     ],
+     "field": "Inner-speech trials only; of 5 prior Thinking Out Loud decoders",
+     "n": 5,
+     "matched": 4,
+     "verdict": "behind",
+     "note": "Four read priors decode inner-speech trials alone; the target mixes in pronounced and visualized trials."
+    },
+    "M05": {
+     "choice": [
+      "128-, 62- and 32-channel scalp EEG; 5% channel dropout costs about 14 points"
+     ],
+     "field": "Scalp EEG caps",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Large loss under channel dropout."
+    },
+    "M06": {
+     "choice": [
+      "Parallel temporal and spatial convolution branches coupled by bidirectional cross-attention, then multi-head self-attention"
+     ],
+     "field": "One stream, attention after feature extraction; of 6 prior attention decoders",
+     "n": 6,
+     "matched": 5,
+     "verdict": "ahead",
+     "note": "Ahead on the matched pooled-condition result (45.45% vs 36.1%); the coupling itself was in TSCA-Net (intracortical, 2024), and the gain over the best re-run baseline is inside fold spread."
+    },
+    "M07": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Closed-set classification."
+    },
+    "M08": {
+     "choice": [
+      "One class per trial (4, 11 or 10 classes)"
+     ],
+     "field": "Class label",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Cue labels"
+     ],
+     "field": "Cue labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "Per-subject random stratified 5-fold CV; Wilcoxon test with unstated unit; LOSO on Dataset I"
+     ],
+     "field": "Within-subject k-fold cross-validation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Significance holds on per-subject means only for Dataset I; LOSO accuracies of 27.50-30.37% sit near four-class chance."
+    },
+    "M13": {
+     "choice": [
+      "Offline; code released; 7.155 M parameters"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Authors state the offline limitation."
+    }
+   }
+  }
+ ]
+}
