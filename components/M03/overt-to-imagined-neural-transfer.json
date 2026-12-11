@@ -4706,6 +4706,41 @@
    "loc": "Sec. 1; Sec. 5.1",
    "quote": "Our work is a novel attempt to improve imagined speech EEG recognition by constructing a feature extraction module that utilizes inter-phasal information during the training phase to strengthen single phase unit discrimination.",
    "used_by": "eeg-based-speech-decoding-based-on-multi-mode-joint-modeling"
+  },
+  {
+   "pid": "doi-10.1038-srep25803",
+   "role": "prior",
+   "loc": "Abstract; Results",
+   "quote": "Classification accuracy reached 88.3% for one classification pair in a subject with extensive left temporal coverage",
+   "used_by": "word-classification-across-speech-modes-from-low-density-electrocorticography-signals"
+  },
+  {
+   "pid": "doi-10.1038-s41562-024-01867-y",
+   "role": "prior",
+   "loc": "Results; Fig. 6",
+   "quote": "we quantified generalizability of our models across neural activity of different language processes",
+   "used_by": "word-classification-across-speech-modes-from-low-density-electrocorticography-signals"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-62230-9",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "whereas the model trained on overt speech achieved a TER of 46.3%",
+   "used_by": "word-classification-across-speech-modes-from-low-density-electrocorticography-signals"
+  },
+  {
+   "pid": "doi-10.1101-2024.10.04.616375",
+   "role": "sota",
+   "loc": "Results; Fig. 3B-D, 3E",
+   "quote": "The inner speech online brain-to-text decoder achieved a 24%, 14% and 33% Word Error Rate for participants T12, T15 and T16 respectively",
+   "used_by": "word-classification-across-speech-modes-from-low-density-electrocorticography-signals"
+  },
+  {
+   "pid": "doi-10.1101-2022.08.04.502829",
+   "role": "prior",
+   "loc": "Results B; Fig. 10",
+   "quote": "All multi-channel WM and CM models performed significantly better than chance-level",
+   "used_by": "word-classification-across-speech-modes-from-low-density-electrocorticography-signals"
   }
  ],
  "known_item_recall": {
@@ -4934,7 +4969,8 @@
   "eeg-based-speech-decoding-based-on-multi-mode-joint-modeling",
   "feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech",
   "from-pronounced-to-imagined-improving-speech-decoding-with-multi-condition-eeg-data",
-  "towards-voice-reconstruction-from-eeg-during-imagined-speech"
+  "towards-voice-reconstruction-from-eeg-during-imagined-speech",
+  "word-classification-across-speech-modes-from-low-density-electrocorticography-signals"
  ],
  "inclusion_rule_feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech": "Decoders of imagined, covert or inner speech from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) in studies that also record an overt condition; design compared: how overt data enter the imagined decoder (none; an overt-trained model applied to imagined trials; overt data used in imagined training). Boundary: reviews, theses, datasets without a decoder, perception-only and speaker-identification studies excluded; attempted speech by paralysed users is not overt speech; versions once; prior = first public before 2023-08.",
  "at_target_time_feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech": {
@@ -6346,5 +6382,303 @@
   ],
   "missed": [],
   "note": "seeds = works the target cites on decoding across speech modes or on imagined vowels that have a record in the collection; the WMCnet paper has none and is counted by citation"
+ },
+ "inclusion_rule_word-classification-across-speech-modes-from-low-density-electrocorticography-signals": "Decoders (classification or reconstruction) of imagined, covert or inner speech from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) in studies that also record an overt, attempted or mouthed condition. Design compared: how data from another speech mode enter the imagined decoder: none (imagined trials only), a model trained on another mode applied to imagined trials, or other-mode data used in imagined training (shared features, joint or pooled training, transfer, fine-tuning). Boundary: reviews, datasets without an imagined-speech decoder, perception-only and speech-mode classification studies, speaker identification and studies without a neural overt or attempted condition are excluded; attempted speech by participants with dysarthria counts as the overt condition; versions counted once; prior = first public before 2025-08-02, [concurrent] 2025-08-02 to 2026-08-02.",
+ "at_target_time_word-classification-across-speech-modes-from-low-density-electrocorticography-signals": {
+  "cutoff": "prior = first public before 2025-08-02 (target published online 2026-02-02, no earlier version); [concurrent] 2025-08-02 to 2026-08-02",
+  "population_unique": 45,
+  "population_unique_ledger": 42,
+  "basis": "the 2025-02-17 population of this topic table (40 unique studies), extended with a screen of every 2025 candidate in this table dated 2025-02-17 to 2025-08-01 and with the works the target cites",
+  "design_counts": [
+   {
+    "design": "overt_model_applied_to_imagined",
+    "n": 7,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1038-s42003-021-02578-0",
+     "doi-10.3389-fneng.2014.00014",
+     "doi-10.1101-2022.08.04.502829",
+     "arxiv-2212.02047",
+     "doi-10.1101-2024.02.05.578911",
+     "doi-10.1038-s41562-024-01867-y",
+     "doi-10.1038-s42003-024-06518-6"
+    ],
+    "named_by_citation": [
+     {
+      "doi": "10.1109/SMC53654.2022.9945447",
+      "title": "Improving Silent Speech BCI Training Procedures Through Transfer from Overt to Silent Speech",
+      "venue": "IEEE SMC 2022, pp. 2650-2656",
+      "first_public": "2022-10",
+      "signal": "scalp EEG",
+      "via": "cited in the published review of Lee et al. 2022 and by later works in this topic; not cited by this target; no source text in the collection",
+      "timing": "prior"
+     }
+    ],
+    "n_with_named_by_citation": 8
+   },
+   {
+    "design": "overt_data_in_imagined_training",
+    "n": 10,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2011.02195",
+     "arxiv-2107-07064-dal",
+     "arxiv-2301-07173-neurotalk",
+     "arxiv-2312.05814",
+     "isca-bras24-articeeg",
+     "arxiv-2502-04132-covtr",
+     "doi-10.1101-2024.10.04.616375",
+     "doi-10.3389-fnins.2025.1565848",
+     "doi-10.3389-fninf.2025.1583428",
+     "doi-10.1101-2025.05.27.656311"
+    ],
+    "named_by_citation": [
+     {
+      "arxiv": "1612.05369",
+      "title": "Neural networks based EEG-Speech Models",
+      "first_public": "2016-12",
+      "signal": "scalp EEG",
+      "via": "cited by pmc-9268757-eeg-cnn-imagined; no record in the collection",
+      "timing": "prior",
+      "design_note": "NES-B and NES-G add spoken-speech EEG to imagined phoneme classification"
+     },
+     {
+      "doi": "10.1109/OJSP.2025.3528368",
+      "title": "Harnessing the Multi-Phasal Nature of Speech-EEG for Enhancing Imagined Speech Recognition",
+      "venue": "IEEE Open Journal of Signal Processing 6:78-88",
+      "first_public": "2025-01",
+      "signal": "scalp EEG",
+      "via": "cited by Li et al. 2025 (EEG-based speech decoding based on multi-mode joint modeling) as its WMCnet baseline; not cited by this target; no record in the collection",
+      "timing": "prior",
+      "design_note": "common representation learned across speech phases, then a single-phase classifier"
+     }
+    ],
+    "n_with_named_by_citation": 12
+   },
+   {
+    "design": "imagined_trials_only",
+    "n": 24,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2112.09239",
+     "doi-10.1007-s10916-018-1137-9",
+     "doi-10.1007-s13534-020-00152-x",
+     "doi-10.1007-s41133-016-0001-z",
+     "doi-10.1038-srep25803",
+     "doi-10.1088-1741-2560-8-4-046028",
+     "doi-10.1101-2022.05.30.494046",
+     "doi-10.1109-tbme.2021.3132861",
+     "doi-10.3389-fnhum.2014.00125",
+     "doi-10.3389-fnins.2016.00175",
+     "isca-clayton20_interspeech",
+     "pmc-6974026-vowelcvc",
+     "rs-31374711-coverteegltj",
+     "doi-10.3389-frsip.2022.760643",
+     "biorxiv-2022.05.24.492109",
+     "pmc-3701859-ecognetwork",
+     "doi-10.1101-2021.01.26.428315",
+     "doi-10.1101-2024.08.21.608927",
+     "doi-10.1101-2024.05.09.591996",
+     "pmc-9268757-eeg-cnn-imagined",
+     "doi-10.3389-fnins.2020.00290",
+     "isca-dash20_interspeech",
+     "arxiv-2501.14790",
+     "pmc-12009324-vocalmind"
+    ]
+   },
+   {
+    "design": "other_cross_decoding",
+    "n": 1,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1101-2022.09.30.510259-vocalmeg"
+    ]
+   }
+  ],
+  "screen_added": [
+   {
+    "pid": "doi-10.1101-2024.10.04.616375",
+    "year_month": "2024-10",
+    "decision": "include",
+    "design": "overt_data_in_imagined_training",
+    "reason": "cited by the target (Cell 2025 version); bioRxiv 2024-10; intracortical; attempted-speech decoder applied to inner speech offline, and attempted plus inner-speech data pooled for online inner-speech decoding"
+   },
+   {
+    "pid": "doi-10.3389-fnins.2025.1565848",
+    "year_month": "2025-04",
+    "decision": "include",
+    "design": "overt_data_in_imagined_training",
+    "reason": "EEG; spoken-speech EEG used in training to align imagined-speech EEG with speech"
+   },
+   {
+    "pid": "doi-10.1101-2025.05.27.656311",
+    "year_month": "2025-05",
+    "decision": "include",
+    "design": "overt_data_in_imagined_training",
+    "reason": "high-density ECoG; one decoding framework for imagined and produced syllables with cross-modal generalization"
+   },
+   {
+    "pid": "doi-10.3389-fninf.2025.1583428",
+    "year_month": "2025-06",
+    "decision": "include",
+    "design": "overt_data_in_imagined_training",
+    "reason": "EEG; pronounced-speech data added to imagined-speech training"
+   },
+   {
+    "pid": "pmc-12009324-vocalmind",
+    "year_month": "2025-04",
+    "decision": "include",
+    "design": "imagined_trials_only",
+    "reason": "sEEG dataset with vocalized, mimed and imagined decoding baselines, each mode cross-validated separately"
+   },
+   {
+    "pid": "pmc-11842755-bcilearning",
+    "year_month": "2025-02",
+    "decision": "exclude",
+    "reason": "cited by the target; overt repetitions used only to time the imagery, no overt neural condition decoded"
+   },
+   {
+    "pid": "arxiv-2505.15355",
+    "year_month": "2025-05",
+    "decision": "exclude",
+    "reason": "MEG perception and production, no imagined condition"
+   },
+   {
+    "pid": "pmc-12174370-eegdataset",
+    "year_month": "2025-06",
+    "decision": "exclude",
+    "reason": "overt-speech EEG dataset, no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-12337102-sharedpercept",
+    "year_month": "2025-07",
+    "decision": "exclude",
+    "reason": "attempted speech, reading and listening in participants with anarthria; no imagined condition"
+   },
+   {
+    "pid": "pmc-11964755-bise",
+    "year_month": "2025-04",
+    "decision": "exclude",
+    "reason": "imagined-spelling dataset without overt condition"
+   },
+   {
+    "pid": "doi-10.1523-ENEURO.0297-24.2025",
+    "year_month": "2025-01",
+    "decision": "exclude",
+    "reason": "event-related analysis of inner speech, no decoder"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-adab21",
+    "year_month": "2025-01",
+    "decision": "exclude",
+    "reason": "overt-speech decoding only"
+   },
+   {
+    "pid": "pmc-11829918-speechmode",
+    "year_month": "2025",
+    "decision": "exclude",
+    "reason": "loud and whispered speech, no imagined condition"
+   },
+   {
+    "pid": "pmc-12038182-seeg-mandarin",
+    "year_month": "2025",
+    "decision": "exclude",
+    "reason": "overt-speech decoding only"
+   },
+   {
+    "pid": "lirias-90c2-ecogmode",
+    "year_month": "2025-07",
+    "decision": "exclude",
+    "reason": "same group and dataset; speech-mode classification, not imagined content"
+   },
+   {
+    "pid": "kyutech-neuro157-innerspeech",
+    "year_month": "2025",
+    "decision": "exclude",
+    "reason": "inner-speech EEG classification without an overt condition"
+   },
+   {
+    "pid": "doi-10.1016-j.dib.2025.112258",
+    "year_month": "2025",
+    "decision": "exclude",
+    "reason": "dataset without decoder"
+   },
+   {
+    "pid": "doi-10.1016-j.cell.2025.06.015",
+    "year_month": "2025-08",
+    "decision": "merged",
+    "reason": "journal version of doi-10.1101-2024.10.04.616375"
+   },
+   {
+    "pid": "doi-10.1038-s41598-025-18537-2",
+    "year_month": "2025-09",
+    "decision": "exclude",
+    "reason": "[concurrent]"
+   },
+   {
+    "pid": "rs-7306546-seeg-innerspeech",
+    "year_month": "2025-09",
+    "decision": "exclude",
+    "reason": "[concurrent]"
+   },
+   {
+    "pid": "isca-li25j_interspeech",
+    "year_month": "2025-08",
+    "decision": "exclude",
+    "reason": "[concurrent]"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ae3a1b",
+    "year_month": "2026-02",
+    "decision": "exclude",
+    "reason": "the target"
+   }
+  ],
+  "reviews_and_other_excluded": "2025 reviews and surveys (doi-10.3390-brainsci15040336, doi-10.7717-peerj-cs.2938, doi-10.3389-fnhum.2025.1637174, doi-10.1038-s42003-025-08511-z and versions) and listening, memory or audiovisual studies without an imagined-speech decoder excluded",
+  "date_unresolved": [
+   "doi-10.1162-nol_a_00088",
+   "doi-10.1038-s41597-023-02286-w",
+   "doi-10.3389-fnhum.2023.1298129",
+   "doi-10.3724-sp.j.1042.2023.00608",
+   "pmc-10256166-tonal-synth",
+   "pmc-10561542-ecogsylphon"
+  ],
+  "date_unresolved_unique": 6,
+  "perception_as_source": {
+   "note": "earlier word classifiers trained on a listening phase and tested on imagined or internal speech, among the 45",
+   "pids": [
+    "doi-10.1038-s41562-024-01867-y"
+   ]
+  }
+ },
+ "usual_approach_word-classification-across-speech-modes-from-low-density-electrocorticography-signals": {
+  "design": "imagined trials only; other speech modes analysed separately",
+  "n": 24,
+  "tier": "pattern match",
+  "population_unique": 45
+ },
+ "state_of_the_art_word-classification-across-speech-modes-from-low-density-electrocorticography-signals": {
+  "pid": "doi-10.1101-2024.10.04.616375",
+  "year": 2024,
+  "metric": "intracortical arrays, three participants with dysarthria: online inner-speech sentence decoding, 50-word vocabulary, decoder trained on about 1 h of inner speech plus earlier attempted-speech data, WER T12 / T15 / T16; an attempted-speech decoder alone decodes inner speech above chance offline (Fig. 3E)",
+  "value": "24% / 14% / 33% WER",
+  "timing": "prior",
+  "note": "closest prior on clinical ECoG: Komeiji et al. 2024, 16 participants, overt-trained Transformer TER 46.3% vs covert-trained 46.6% on covert speech of eight sentences"
+ },
+ "known_item_recall_word-classification-across-speech-modes-from-low-density-electrocorticography-signals": {
+  "seeds_in_wiki": 7,
+  "found": 7,
+  "recall": 1.0,
+  "seeds": [
+   "doi-10.3389-fneng.2014.00014",
+   "doi-10.1038-s42003-021-02578-0",
+   "doi-10.1101-2024.02.05.578911",
+   "doi-10.1101-2022.08.04.502829",
+   "doi-10.1038-s42003-024-06518-6",
+   "doi-10.1038-s41562-024-01867-y",
+   "doi-10.1101-2024.10.04.616375"
+  ],
+  "missed": [],
+  "note": "seeds = works the target cites on decoding or detecting imagined speech with another speech mode that have a record in the collection; all seven are in the population (Kunz et al. through the screen of cited works)"
  }
 }
