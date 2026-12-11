@@ -4254,7 +4254,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`grid-sentence-lipreading-network-family.csv`](grid-sentence-lipreading-network-family.csv) (7345 slot-filled, 93 pattern match, usual design in 14, 7 read in full)
 - Inclusion rule: GRID text-output lip-reading decoders (visual-only, or audio-visual with lip video at test), first public 2016-01 to 2025-05 (prior to the target, first public 2025-12; [concurrent] 2025-06 to 2026-06), each labelled by the method passage that defines its recognition network: 3D-convolution front-end (3D, (2+1)D or 3D-plus-2D stack) followed by a bidirectional recurrent back-end (BiLSTM or BiGRU) trained with CTC (alone or with attention), or another design. Boundary: speech synthesis, enhancement, studies that only mention GRID, the Lombard GRID corpus and pre-2016 HMM systems are excluded; versions merged; word-level GRID classifiers, HMM recognisers and audio-visual recognisers that output text stay in; the population is the GRID decoder set of the topic table M12/grid-sentence-lipreading-protocol (33 decoders to 2024-07) extended to 2025-05.
-- Used in: [Vision-Based Silent Speech Recognition Using Hybrid 3D-CNN and Bi-LSTM Architecture](../../reviews/vision-based-silent-speech-recognition-using-hybrid-3d-cnn-and-bi-lstm-architecture/)
+- Used in: [Lip Reading Model – Convert Silent Video to Text](../../reviews/lip-reading-model-convert-silent-video-to-text/), [Vision-Based Silent Speech Recognition Using Hybrid 3D-CNN and Bi-LSTM Architecture](../../reviews/vision-based-silent-speech-recognition-using-hybrid-3d-cnn-and-bi-lstm-architecture/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -4292,6 +4292,9 @@ Topics searched for this component across the whole field, and the confirmed pap
 | A Novel Task-Oriented Approach Toward Automated Lip-Reading System Implementation | 2021 |  |
 | Lip reading of Sentence with combined model of long short-term memory network and temporal convolutional network | 2023 |  |
 | doi-10.54105-ijdm.a1632.04010524 |  |  |
+| LipSound: Neural Mel-spectrogram Reconstruction for Lip Reading |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading |  |  |
+| LipSyncNet: A Novel Deep Learning Approach for Visual Speech Recognition in Audio-Challenged Situations | 2024 |  |
 
 ## handwriting-bci-trajectory-decoder
 
