@@ -10534,6 +10534,7 @@
  },
  "used_by": [
   "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition",
+  "from-hype-to-insight-rethinking-large-language-model-integration-in-visual-speech-recognition",
   "large-language-models-are-strong-audio-visual-speech-recognition-learners",
   "lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr",
   "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens",
@@ -11128,5 +11129,151 @@
    "arxiv-2207.07036"
   ],
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_from-hype-to-insight-rethinking-large-language-model-integration-in-visual-speech-recognition": "Sentence-level lip-video or audio-visual recognizers with text output (767 unique studies), classified by text decoder: trained CTC, attention or hybrid decoder; pretrained LLM decoder fed visual features; and, among LLM-decoder designs, whether LLM size, labelled hours, LoRA use or the visual encoder is varied under fixed other settings. Boundary: LLM error correction of an audio hypothesis, EMG systems, perception studies and Llama mentions without an LLM decoder are excluded; versions once.",
+ "dated_pattern_counts_from-hype-to-insight-rethinking-large-language-model-integration-in-visual-speech-recognition": {
+  "cutoffs": "first public relative to the target (2025-09, arXiv v1): prior before 2025-03, [concurrent] 2025-03 to 2026-03, [later] after 2026-03; month from the arXiv id, else year (2025 and 2026 without a month: date unresolved); versions grouped by study key; target excluded; keyword matches in the main text (reference list removed), related-work mentions included (upper bounds)",
+  "population_unique": 767,
+  "bins": {
+   "prior": 514,
+   "concurrent": 65,
+   "later": 31,
+   "date_unresolved": 84,
+   "undated": 73
+  },
+  "population_rule": "VSR/AVSR keyword population of this topic (lip reading, VSR or AVSR with WER, CER or accuracy) restricted to sentence-level recognition (LRS2, LRS3, sentence-level, continuous or open-vocabulary named)",
+  "counts": {
+   "prior": {
+    "attention_seq2seq": 198,
+    "ctc": 193,
+    "hybrid_ctc_attention": 91,
+    "llm_decoder_keyword": 13,
+    "llm_size_keyword": 2,
+    "semantic_metric_keyword": 104
+   },
+   "concurrent": {
+    "llm_decoder_keyword": 25,
+    "llm_size_keyword": 16,
+    "hybrid_ctc_attention": 30
+   },
+   "later": {
+    "llm_decoder_keyword": 17,
+    "llm_size_keyword": 5
+   }
+  },
+  "prior_llm_decoder_classified": {
+   "arxiv-2402.15151": "include: VSP-LLM, LLM decoder on AV-HuBERT features; labelled hours varied (30 and 433)",
+   "arxiv-2409.00986": "include: LLM-based lip reading adapted per speaker",
+   "arxiv-2409.12319": "include: Llama-AVSR; LLM size (TinyLlama, Llama3.1-8B), LoRA placement, visual encoder (AV-HuBERT, RAVEn) and labelled hours (30, 433, 1,756) varied on VSR",
+   "isca-ghosh24b-lipger": "exclude: LLM corrects an audio ASR hypothesis",
+   "arxiv-2501.04038": "exclude: LLM corrects audio-visual hypotheses",
+   "arxiv-2402.05457": "exclude: audio-only error correction",
+   "arxiv-2403.05583": "exclude: EMG silent speech",
+   "arxiv-2406.10082": "exclude: Whisper decoder, no LLM",
+   "arxiv-2502.05766": "exclude: no LLM decoder",
+   "arxiv-2502.10447": "exclude: no LLM decoder",
+   "isca-fecher12-facecover": "exclude: perception study",
+   "pmc-9137424-facemask2": "exclude: perception study",
+   "w4286832101-facemasks": "exclude: perception study"
+  },
+  "prior_llm_decoder_designs": 3,
+  "prior_llm_size_varied": 1,
+  "concurrent_llm_size_read": {
+   "arxiv-2506.02012": "Qwen2.5 7B to 32B on Mandarin CNVSRC.Single, CER falls with size"
+  }
+ },
+ "usual_approach_from-hype-to-insight-rethinking-large-language-model-integration-in-visual-speech-recognition": {
+  "design": "a trained CTC, attention or hybrid CTC/attention decoder (mention counts overlap: attention 198, CTC 193, hybrid 91 of 514 prior studies); a pretrained LLM decoder through a projection with LoRA or QLoRA in 3 prior designs, one of which varies LLM size (Llama-AVSR)",
+  "n": 198,
+  "tier": "pattern match",
+  "population_unique": 514,
+  "pids": [
+   "arxiv-2402.15151",
+   "arxiv-2409.00986",
+   "arxiv-2409.12319"
+  ],
+  "note": "prior studies (before 2025-03); mentions included (upper bound)"
+ },
+ "state_of_the_art_from-hype-to-insight-rethinking-large-language-model-integration-in-visual-speech-recognition": {
+  "pid": "arxiv-2605.28456",
+  "year": 2026,
+  "metric": "LRS3 visual-only WER, AV-HuBERT encoder, diffusion LLM decoder, 1,759 / 433 h",
+  "value": 21.9,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "known_item_recall_from-hype-to-insight-rethinking-large-language-model-integration-in-visual-speech-recognition": {
+  "seeds": [
+   "arxiv-2402.15151",
+   "arxiv-2409.12319",
+   "arxiv-2503.11315",
+   "isca-prajwal24-lipreaders",
+   "arxiv-2406.10082",
+   "arxiv-2503.21408"
+  ],
+  "found": 6,
+  "recall": 1.0,
+  "note": "lip-video decoders with an LLM or speech-model decoder that the target cites"
+ },
+ "cited_decisions_from-hype-to-insight-rethinking-large-language-model-integration-in-visual-speech-recognition": {
+  "in_population": [
+   "[1] Fung et al. (arxiv-2311.14063)",
+   "[2] Chang et al. (arxiv-2302.10915)",
+   "[3] AV-HuBERT (arxiv-2201.02184)",
+   "[4] RAVEn (arxiv-2212.06246)",
+   "[6] Auto-AVSR (arxiv-2303.14307)",
+   "[7] MMS-LLaMA (arxiv-2503.11315, concurrent)",
+   "[10] VSP-LLM (arxiv-2402.15151)",
+   "[11] Llama-AVSR (arxiv-2409.12319)",
+   "[16] Prajwal et al. (isca-prajwal24-lipreaders)",
+   "[19] Afouras et al. (arxiv-1809.02108)",
+   "[29] Whisper-Flamingo (arxiv-2406.10082)",
+   "[32] VALLR (arxiv-2503.21408, concurrent)"
+  ],
+  "not_in_collection": [
+   "[5] BRAVEn, values from the target's Table 1"
+  ],
+  "excluded": [
+   "[14] LRS3 and [15] WildVSR: datasets or benchmarks",
+   "[8], [9]: multimodal LLM surveys and vision models",
+   "[12], [13]: LoRA, QLoRA",
+   "[17], [18], [26]-[28]: LLM reports",
+   "[20]: face detector",
+   "[21]-[25]: metrics",
+   "[30], [31]: vision transformers"
+  ]
+ },
+ "tally_from-hype-to-insight-rethinking-large-language-model-integration-in-visual-speech-recognition": {
+  "population_unique": 514,
+  "usual_approach": {
+   "design": "a trained CTC, attention or hybrid CTC/attention decoder (mention counts overlap: attention 198, CTC 193, hybrid 91 of 514 prior studies); a pretrained LLM decoder through a projection with LoRA or QLoRA in 3 prior designs, one of which varies LLM size (Llama-AVSR)",
+   "n": 198,
+   "tier": "pattern match",
+   "population_unique": 514,
+   "pids": [
+    "arxiv-2402.15151",
+    "arxiv-2409.00986",
+    "arxiv-2409.12319"
+   ],
+   "note": "prior studies (before 2025-03); mentions included (upper bound)"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2605.28456",
+   "year": 2026,
+   "metric": "LRS3 visual-only WER, AV-HuBERT encoder, diffusion LLM decoder, 1,759 / 433 h",
+   "value": 21.9,
+   "unit": "% WER",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": [
+   "arxiv-2402.15151",
+   "arxiv-2409.12319",
+   "isca-prajwal24-lipreaders",
+   "arxiv-2506.02012",
+   "arxiv-2602.19316",
+   "arxiv-2605.28456"
+  ]
  }
 }
