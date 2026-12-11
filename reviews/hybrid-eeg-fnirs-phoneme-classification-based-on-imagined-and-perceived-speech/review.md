@@ -1,0 +1,94 @@
+# Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech
+
+Manuel Hons, Silvia Erika Kober, Selina Christin Wriessnegger, Guilherme Wood. Frontiers in Neuroergonomics 7:1696865, 2026. [doi:10.3389/fnrgo.2026.1696865](https://doi.org/10.3389/fnrgo.2026.1696865)
+
+## Verdict
+
+At publication the 77.29% four-phoneme within-subject accuracy [[1]](#ref-1) sat below the 96.4% of Jahangiri and Sepulveda on four covert syllables under the same protocol type, one class per run and random within-subject folds [[2]](#ref-2), and far above the 34.29% of the best earlier four-class hybrid EEG–fNIRS decoder, which interleaved its classes [[3]](#ref-3); no later hybrid EEG–fNIRS speech decoder exists (Appendix). The hybrid recording (M05) is standard and adds nothing: 77.29% hybrid against 79.74% for EEG alone (p = 0.12) and 27.75% for fNIRS alone (Table 2), as the authors concede (§ 4.3). The feature ranking and MLP (M06) are standard. The evaluation (M12) is behind and undoes the headline: each block holds 20 trials of one phoneme (§ 2.3) and the 80/20 split draws test trials from those same blocks (§ 2.7), whereas 5 of the 8 cited decoders with available methods interleave classes (Appendix). The claim to have outperformed comparable studies (§ 4.2, § 6) is therefore not supported.
+
+## Against the field, component by component
+
+### M05 Sensors: simultaneous EEG and fNIRS
+
+**Usual approach:** of the 3 earlier hybrid EEG–fNIRS speech decoders, the 2 with available methods interleave all classes and fuse separate EEG and fNIRS classifiers or subnetworks [[4]](#ref-4), [[3]](#ref-3); the third is a conference paper [[5]](#ref-5) (Appendix). The paper adds phoneme classes and a listening condition, which neither of those 2 used (Appendix).
+
+**State of the art:** Cooney et al. (2022), 34.29% on four imagined words or word pairs (chance 25%), 1.59 points above EEG alone [[3]](#ref-3); Rezazadeh Sereshkeh et al. (2019), 68.9% on yes, no and rest [[4]](#ref-4). No later hybrid speech decoder exists (Appendix).
+
+Both earlier studies gained from fusion; this one loses 2.45 points for imagined and 0.74 for perceived phonemes<!--calc-->. Its fNIRS alone reaches 27.75%, against 63.6% for fNIRS alone with 15 s trials in the ternary study [[4]](#ref-4). The authors trace this to 5 s trials and 2–4 s rests and recommend at least 10 s (§ 4.3, § 5). Verdict: standard.
+
+### M06 Processing: mutual-information ranking and an MLP
+
+**Usual approach:** the 2 earlier hybrid speech decoders with available methods fuse at decision level [[4]](#ref-4) or inside a two-branch CNN [[3]](#ref-3) (Appendix). The paper concatenates 243 features and ranks them by mutual information on training data (§ 2.6), a scheme it credits to Deligani et al. [[6]](#ref-6).
+
+**State of the art:** fusion gains of more than 5 points on three classes (2019) [[4]](#ref-4) and 1.59 points on four (2022) [[3]](#ref-3).
+
+The ranking keeps fNIRS at 5.40% of selected hybrid features and EEG gamma at 84.36% (§ 3.1), so the hybrid model is an EEG gamma-power model. Verdict: standard.
+
+### M12 Evaluation: class order and test split
+
+**Usual approach:** 5 of the 8 cited decoders with available methods interleave classes within each block or run [[7]](#ref-7), [[8]](#ref-8), [[4]](#ref-4), [[9]](#ref-9), [[3]](#ref-3); the 2 that record one class per run and split trials at random [[2]](#ref-2), [[10]](#ref-10) report the two highest accuracies in the set, 96.4% and 85.66% (Appendix).
+
+**State of the art:** with interleaved classes and nested cross-validation, 34.29% on four imagined classes (2022) [[3]](#ref-3); with random trial order, 49.0% on three imagined vowels (2018) [[7]](#ref-7) and a [concurrent] 60.22% best-pair average on binary phoneme pairs, chance 50% (2025) [[11]](#ref-11).
+
+Nguyen et al. report the decisive control: block-recorded words decoded well, randomly ordered ones at chance [[7]](#ref-7). Here each phoneme-task pair fills four 20-trial blocks (§ 2.3), so a random 80/20 split leaves about 16 trials of each test trial's own block in training<!--calc-->. Gamma power at 30–70 Hz, the band most exposed to muscle activity, carries 84.36% of the selected features (§ 3.1), the recorded EMG went unused (§ 2.4.1), and the authors warn that PO8 may reflect visual cue processing (§ 4.4). Block drift, muscle and visual differences predict this pattern without phoneme imagery<!--calc-->. Verdict: behind the best comparable work, met by 5 earlier studies that interleave classes; the best one read is Cooney et al. [[3]](#ref-3), the closest hybrid four-class design.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Visual cue; imagery at 1 Hz for 5 s; listening | Cued trials | – | standard |
+| M02 Training-only supervision | Class labels only | Class labels | – | standard |
+| M03 Training and adaptation | Per-subject models; pooled-subject variant | Per-subject classifiers | – | standard |
+| M04 Use-time action | Four phonemes, imagined and heard, in single-phoneme blocks | Imagined phonemes or syllables | – | standard |
+| M05 Sensors | 45-channel EEG; 18 fNIRS + 8 short channels | Interleaved classes; EEG and fNIRS fused (2) | [[3]](#ref-3) (2022): 34.29%, four classes, interleaved | standard |
+| M06 Processing and decoding | Band power and mean Hb; mutual-information ranking; MLP | Per-modality classifiers or subnetworks fused | – | standard |
+| M07 Lexicon and LM | None | None | – | not applicable |
+| M08 Output | One of four phoneme labels | Class label | – | standard |
+| M09 Confirmation | Offline | Offline | – | not applicable |
+| M10 Correction | Offline | Offline | – | not applicable |
+| M11 Reference construction | Cue identity as label | Cue identity | – | standard |
+| M12 Evaluation | Random 80/20 split of single-phoneme blocks | Classes interleaved within each block or run (5) | [[3]](#ref-3) (2022): 34.29%, four classes, interleaved | behind |
+| M13 Device and cost | Offline; scikit-learn MLP | Offline | – | not applicable |
+
+## Where the claims outrun the evidence
+
+- § 4.2 gives improvements of 8.52% and 44.68% over 70.45% and 34.29%; the stated numbers give 6.84 and 43.00 points<!--calc-->.
+- Cooney et al.'s hybrid accuracy is 32.21% in § 1 (one task) and 34.29% in § 4.2 (their mean) [[3]](#ref-3).
+- Sarmiento et al.'s result is set aside as binary (§ 4.2), but their pairwise CNNs vote to one five-class decision [[10]](#ref-10), so 85.66% over five vowels is a multiclass accuracy above the paper's 77.29% over four phonemes.
+- § 3 reports fNIRS beta coefficients lifting hybrid accuracy to 80.16% (+2.87, p = 0.10); § 4.3 calls them worse.
+- Pooled perceived-speech EEG accuracy: 67.69% in Table 2, 77.69% in § 4.5.
+- The § 4.5 claim about cross-subject decoding of perceived speech rests on a split that keeps each test participant's other trials in training.
+
+## What the field needs next
+
+- M12: rerun the released data (OSF) with whole blocks held out and a within-block label-permutation null; the drop from 77.29% measures block identity.
+- M04: interleave phonemes within each block, as both earlier hybrid studies did.
+- M06: repeat the ranking without gamma power or with the EMG regressed out.
+
+## Questions for the authors
+
+- What is the accuracy when the two sessions are split, training on day 1 and testing on day 2?
+- Does the recorded cervical EMG differ between phonemes in the 30–70 Hz band?
+- Was the 80/20 split drawn once per participant, and with which seed?
+
+## Appendix: literature search
+
+- **M05 / imagined-speech-hybrid-eeg-fnirs-decoder** (also used for M06). Inclusion rule: decoders that classify speech items (imagined, covert, overt or perceived phonemes, syllables, words or phrases) from simultaneously recorded scalp EEG and fNIRS, first public before 2025-08 (prior); 2025-08 to 2026-08 is [concurrent]; versions once, a thesis chapter counting with its article; task-versus-rest or workload classification (word generation versus baseline, mental arithmetic, motor imagery), datasets without a decoder, single-modality decoders and reviews are excluded; hybrid speech decoders cited by the target are included without available text. Collection counts: 7,329 studies with the slot filled; 41 unique studies from the record keyword pattern and 104 further entries from the main-text pattern; all 157 candidate entries given an include or exclude decision. Prior population: 3 (Rezazadeh Sereshkeh et al. 2019b [[12]](#ref-12), read as the thesis chapter [[4]](#ref-4); Cooney et al. 2022 [[3]](#ref-3); Preedapirat and Wongsawat 2022 [[5]](#ref-5), unclassified). Design counts (confirmed, 2 with available text): classes interleaved within each block 2 of 2; four or more speech classes 1 of 2; phoneme classes 0 of 2; perceived-speech condition 0 of 2; decision-level fusion 1 of 2; feature-level fusion in one network 1 of 2. Usual design: interleaved speech classes with separate EEG and fNIRS classifiers or subnetworks fused, 2 of 3. No [concurrent] or [later] hybrid speech decoder among the candidates. Known-item recall 1.0 (2 seeds). Read in full: [[3]](#ref-3), [[4]](#ref-4).
+- **M12 / imagined-speech-class-order-and-test-split.** Inclusion rule: decoders of imagined or covert speech items from scalp EEG, fNIRS or both that the target cites (§ 1, § 4.2–4.3), first public before 2025-08; versions once; perception-only decoders (Kim et al. 2014; Moinnereau et al. 2018), intracranial (Martin et al. 2016), MEG (Orpella et al. 2022), fMRI and a dataset cited for a channel finding (Nieto et al. 2022) excluded. Collection counts: 6,960 studies with the slot filled; 7 unique studies from the record keyword pattern plus 2 cited studies added by identifier; every candidate given a decision. Prior population: 15 (8 with available text; 7 unclassified: DaSalla et al. 2009, Matsumoto and Hori 2014, Rezazadeh Sereshkeh et al. 2017, Lee et al. 2020, Sharon et al. 2020, Preedapirat and Wongsawat 2022, Guo and Chen 2023). Design counts (confirmed, of 8): classes interleaved within each block or run 5; one class per block or run 2; order not stated 1 (Chengaiyan et al. 2020); random trial split or k-fold within subject 5; later blocks held out 2; held-out subjects 1; one class per block with a random split, the target's design, 2. Usual design: classes interleaved, 5 of 8. [concurrent]: Zhu et al. 2025, phonemes in random order [[11]](#ref-11). Deciding prior outside the population: Porbadnigk et al. 2009, as reported by Nguyen et al. [[7]](#ref-7). Known-item recall 1.0 (8 seeds). Read in full or at the matching passage: [[7]](#ref-7), [[3]](#ref-3), [[4]](#ref-4), [[10]](#ref-10), [[2]](#ref-2), [[8]](#ref-8), [[9]](#ref-9), [[11]](#ref-11).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Hons, M., Kober, S. E., Wriessnegger, S. C., Wood, G. “Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech.” *Frontiers in Neuroergonomics*, 2026, 7, 1696865. doi:[10.3389/fnrgo.2026.1696865](https://doi.org/10.3389/fnrgo.2026.1696865). Target; received 2025-09-01, accepted 2026-01-20, published 2026-02-10 (PMC12929534) [wiki: doi-10.3389-fnrgo.2026.1696865](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3389-fnrgo.2026.1696865/article.md) [wiki: pmc-12929534-fnirs](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-12929534-fnirs/article.md) [wiki: pmc-12929534-hybrideegfnirs](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-12929534-hybrideegfnirs/article.md)
+2. <a id="ref-2"></a>Jahangiri, A., Sepulveda, F. “The Relative Contribution of High-Gamma Linguistic Processing Stages of Word Production, and Motor Imagery of Articulation in Class Separability of Covert Speech Tasks in EEG Data.” *Journal of Medical Systems*, 2019, 43, 20. doi:[10.1007/s10916-018-1137-9](https://doi.org/10.1007/s10916-018-1137-9). [wiki: doi-10.1007-s10916-018-1137-9](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1007-s10916-018-1137-9/article.md) [wiki: pmc-6299054-highgammastage](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-6299054-highgammastage/article.md)
+3. <a id="ref-3"></a>Cooney, C., Folli, R., Coyle, D. “A Bimodal Deep Learning Architecture for EEG-fNIRS Decoding of Overt and Imagined Speech.” *IEEE Transactions on Biomedical Engineering*, 2022, 69(6), 1983–1994. doi:[10.1109/TBME.2021.3132861](https://doi.org/10.1109/TBME.2021.3132861). [wiki: doi-10.1109-tbme.2021.3132861](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-tbme.2021.3132861/article.md)
+4. <a id="ref-4"></a>Rezazadeh Sereshkeh, A. “Development of a Hybrid Brain-Computer Interface Based on Imagined Speech Using Electroencephalography and Near-Infrared Spectroscopy.” *University of Toronto*, 2018. <http://hdl.handle.net/1807/97898> [wiki: oa-W3088488915](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/oa-W3088488915/article.md)
+5. <a id="ref-5"></a>Preedapirat, S., Wongsawat, Y. “Significant Neurophysiological Features for fNIRS-EEG Brain-Computer Interfacing of Imagined Speech.” *37th International Technical Conference on Circuits/Systems, Computers and Communications (ITC-CSCC)*, 2022, 1–4. doi:[10.1109/ITC-CSCC55581.2022.9894920](https://doi.org/10.1109/ITC-CSCC55581.2022.9894920).
+6. <a id="ref-6"></a>Deligani, R. J., Borgheai, S. B., McLinden, J., Shahriari, Y. “Multimodal fusion of EEG-fNIRS: a mutual information-based hybrid classification framework.” *Biomedical Optics Express*, 2021, 12, 1635. doi:[10.1364/BOE.413666](https://doi.org/10.1364/BOE.413666).
+7. <a id="ref-7"></a>Nguyen, C. H., Karavas, G. K., Artemiadis, P. “Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features.” *Journal of Neural Engineering*, 2018, 15, 016002. doi:[10.1088/1741-2552/aa8235](https://doi.org/10.1088/1741-2552/aa8235). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features) [wiki: doi-10.1088-1741-2552-aa8235](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2552-aa8235/article.md)
+8. <a id="ref-8"></a>Rezazadeh Sereshkeh, A., Yousefi, R., Wong, A. T., Chau, T. “Online classification of imagined speech using functional near-infrared spectroscopy signals.” *Journal of Neural Engineering*, 2019, 16, 016005. doi:[10.1088/1741-2552/aae4b9](https://doi.org/10.1088/1741-2552/aae4b9). arXiv:[1809.00395](https://arxiv.org/abs/1809.00395). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/online-classification-of-imagined-speech-using-functional-near-infrared-spectroscopy-signals) [wiki: arxiv-1809.00395](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-1809.00395/article.md)
+9. <a id="ref-9"></a>Panachakel, J. T., Ganesan, R. A. “Decoding Imagined Speech From EEG Using Transfer Learning.” *IEEE Access*, 2021, 9, 135371–135383. doi:[10.1109/ACCESS.2021.3116196](https://doi.org/10.1109/ACCESS.2021.3116196). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/decoding-imagined-speech-from-eeg-using-transfer-learning) [wiki: doi-10.1109-access.2021.3116196](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-access.2021.3116196/article.md)
+10. <a id="ref-10"></a>Sarmiento, L. C., Villamizar, S., López, O., Collazos, A. C., Sarmiento, J., Rodríguez, J. B. “Recognition of EEG Signals from Imagined Vowels Using Deep Learning Methods.” *Sensors*, 2021, 21, 6503. doi:[10.3390/s21196503](https://doi.org/10.3390/s21196503). [wiki: pmc-8512781-vowels](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-8512781-vowels/article.md) [wiki: doi-10.3390-s21196503](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3390-s21196503/article.md)
+11. <a id="ref-11"></a>Zhu, Z., Patel, R., Kelly, M., Garrison-Hooks, E., Cho, Y., Carlson, T. “EEG-based Neural Representation and Decoding of Imagined Phonemes.” *2025 IEEE International Conference on Systems, Man, and Cybernetics (SMC)*, 2025, 6899–6904. doi:[10.1109/SMC58881.2025.11342466](https://doi.org/10.1109/SMC58881.2025.11342466). [concurrent] [wiki: ucl-smc25-1960-phonemes](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/ucl-smc25-1960-phonemes/article.md) [wiki: doi-10.1109-smc58881.2025.11342466](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-smc58881.2025.11342466/article.md)
+12. <a id="ref-12"></a>Rezazadeh Sereshkeh, A., Yousefi, R., Wong, A. T., Rudzicz, F., Chau, T. “Development of a ternary hybrid fNIRS-EEG brain-computer interface based on imagined speech.” *Brain-Computer Interfaces*, 2019, 6, 128–140. doi:[10.1080/2326263X.2019.1698928](https://doi.org/10.1080/2326263X.2019.1698928).
