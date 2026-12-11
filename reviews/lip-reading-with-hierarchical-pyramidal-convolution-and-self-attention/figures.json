@@ -1,0 +1,105 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": "LRW broadcast word clips",
+     "field": "As in the benchmark",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark recordings."
+    },
+    "M02": {
+     "choice": "Word labels only",
+     "field": "Word labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No auxiliary targets."
+    },
+    "M03": {
+     "choice": "From scratch with the MS-TCN recipe",
+     "field": "As in [@martinez2020tcn]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Training recipe of the baseline (Sec. 4)."
+    },
+    "M04": {
+     "choice": "Overt speech video, visual only",
+     "field": "As in LRW",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio unused."
+    },
+    "M05": {
+     "choice": "Grey-scale mouth crops",
+     "field": "As in [@martinez2020tcn]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Pre-processing of the baseline."
+    },
+    "M06": {
+     "choice": "Kernel pyramid (3, 5, 7, 9) with hierarchical links in each ResNet-18 block; self-attention added to the average over time",
+     "field": "Single-scale spatial kernels, of 29 prior LRW decoders",
+     "n": 29,
+     "matched": 25,
+     "verdict": "ahead",
+     "note": "Front end ahead by result: +1.15 points without word boundaries (arXiv version) and +0.78 with them (Interspeech version) on the same recipe. Multi-scale front ends existed (4/29 studies, 3 designs); the hierarchical link follows Res2Net. Self-attention consensus standard: learned weighting over time in 10/29, a learned weighted average in Zhao et al. 2020; no gain with boundaries."
+    },
+    "M07": {
+     "choice": "No lexicon or LM; word boundaries only in control rows N5-N8",
+     "field": "As in [@martinez2020tcn]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Headline without boundary input."
+    },
+    "M08": {
+     "choice": "One of 500 words",
+     "field": "As in the benchmark",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Closed vocabulary."
+    },
+    "M09": {
+     "choice": "Offline",
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline classification."
+    },
+    "M10": {
+     "choice": "Offline",
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline classification."
+    },
+    "M11": {
+     "choice": "Benchmark labels and splits",
+     "field": "As in the benchmark",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Official splits."
+    },
+    "M12": {
+     "choice": "Top-1 on the LRW test set, one value per system",
+     "field": "Single value per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No run count; baseline equals the published 85.3%; checkpoint selection not stated."
+    },
+    "M13": {
+     "choice": "Not reported",
+     "field": "–",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No parameter count or FLOPs for the larger kernels."
+    }
+   }
+  }
+ ]
+}

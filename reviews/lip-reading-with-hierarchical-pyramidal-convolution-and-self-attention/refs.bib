@@ -1,4 +1,4 @@
-% Entry order = reference numbers [1]-[23] in lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention.md. UTF-8.
+% Entry order = reference numbers [1]-[22] in lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention.md. UTF-8.
 
 @inproceedings{chen2021hpconv,
   author = {Chen, Hang and Du, Jun and Hu, Yu and Dai, Li-Rong and Yin, Bao-Cai and Lee, Chin-Hui},
@@ -21,7 +21,7 @@
   doi = {10.1109/ICASSP40776.2020.9053841},
   eprint = {2001.08702},
   archivePrefix = {arXiv},
-  note = {Prior; multi-scale TCN back end.}
+  note = {Prior; 3D convolution, ResNet-18 and multi-scale TCN, 85.3% on LRW without word boundaries; the baseline the target modifies.}
 }
 
 @inproceedings{ma2021dctcn,
@@ -33,7 +33,7 @@
   doi = {10.1109/WACV48630.2021.00290},
   eprint = {2009.14233},
   archivePrefix = {arXiv},
-  note = {Prior; dense temporal back end with one dilation per layer, the closest earlier design.}
+  note = {Densely connected TCN back end, 88.36% on LRW without word boundaries.}
 }
 
 @inproceedings{ma2021towards,
@@ -45,7 +45,7 @@
   doi = {10.1109/ICASSP39728.2021.9415063},
   eprint = {2007.06504},
   archivePrefix = {arXiv},
-  note = {Prior; LRW word classification 88.5% and 36.4 M-parameter ResNet-18 MS-TCN.}
+  note = {Distilled ResNet-18 and MS-TCN, 87.9% single model on LRW without word boundaries.}
 }
 
 @inproceedings{ahn2024syncvsr,
@@ -57,7 +57,7 @@
   doi = {10.21437/Interspeech.2024-432},
   eprint = {2406.12233},
   archivePrefix = {arXiv},
-  note = {Prior; single-corpus results, three runs.}
+  note = {Audio-token targets from the pretrained vq-wav2vec, 93.2% / 95.0% on LRW without / with word boundaries, mean of three seeds; lists Ma et al. 2022 at 90.4% without audio targets.}
 }
 
 @inproceedings{zhao2020mutual,
@@ -68,7 +68,8 @@
   pages = {420-427},
   doi = {10.1109/FG47880.2020.00133},
   eprint = {2003.06439},
-  archivePrefix = {arXiv}
+  archivePrefix = {arXiv},
+  note = {Prior; learned frame weights and a weighted average of back-end outputs with a mutual-information objective, 84.41% on LRW; not cited by the target.}
 }
 
 @inproceedings{weng2019twostream,
@@ -79,7 +80,7 @@
   doi = {10.48550/arXiv.1905.02540},
   eprint = {1905.02540},
   archivePrefix = {arXiv},
-  note = {Two 3D streams on frames and optical flow with Kinetics pre-training, 84.07% on LRW.}
+  note = {Prior; two-stream I3D front end built from 3D Inception modules, 84.07% on LRW; the target's [14].}
 }
 
 @inproceedings{wang2019multigrained,
@@ -89,7 +90,8 @@
   year = {2019},
   eprint = {1908.11618},
   archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/1908.11618}
+  url = {https://arxiv.org/abs/1908.11618},
+  note = {Prior; fine- and medium-grained front-end branches with a temporal-attention ConvLSTM, 83.34% on LRW; the target's [22].}
 }
 
 @inproceedings{stafylakis2017resnetlstm,
@@ -101,7 +103,7 @@
   doi = {10.21437/Interspeech.2017-85},
   eprint = {1703.04105},
   archivePrefix = {arXiv},
-  note = {Concurrent; 3D-convolution, ResNet and BLSTM on LRW.}
+  note = {Prior; 3D convolution, ResNet and BLSTM on LRW, 83.0%; the target's [20].}
 }
 
 @misc{weng2019importance,
@@ -112,7 +114,7 @@
   doi = {10.48550/arXiv.1903.09616},
   eprint = {1903.09616},
   archivePrefix = {arXiv},
-  note = {Same first author, separate study: the same two-stream I3D and two-round pre-training, with RGB input and a Bi-GRU back end.}
+  note = {Prior; same first author and I3D Inception front end as the two-stream BMVC paper, counted as the same multi-scale design.}
 }
 
 @misc{xiao2018fpa,
@@ -123,7 +125,7 @@
   eprint = {1810.06178},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/1810.06178},
-  note = {Prior; pixel-level spatio-temporal attention mask in LipNet's front-end on GRID.}
+  note = {Prior; spatiotemporal feature-pyramid attention in the front end, evaluated on GRID and LRW.}
 }
 
 @article{gao2021res2net,
@@ -137,18 +139,7 @@
   doi = {10.1109/TPAMI.2019.2938758},
   eprint = {1904.01169},
   archivePrefix = {arXiv},
-  note = {General vision; hierarchical residual-like connections inside one residual block.}
-}
-
-@misc{duta2020pyconv,
-  author = {Duta, Ionut Cosmin and Liu, Li and Zhu, Fan and Shao, Ling},
-  title = {{Pyramidal Convolution: Rethinking Convolutional Neural Networks for Visual Recognition}},
-  howpublished = {arXiv preprint},
-  year = {2020},
-  eprint = {2006.11538},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2006.11538},
-  note = {General vision; the pyramidal convolution the target builds on (its [25]).}
+  note = {Prior; general vision; hierarchical residual-like connections inside one residual block; not cited by the target.}
 }
 
 @article{stafylakis2018pushing,
@@ -161,7 +152,7 @@
   doi = {10.1016/j.cviu.2018.10.003},
   eprint = {1811.01194},
   archivePrefix = {arXiv},
-  note = {Target.}
+  note = {Prior; ResNet and BiLSTM with word-boundary indicators, 88.08% on LRW with boundaries, 84.33% without.}
 }
 
 @misc{walawalkar2018empirical,
@@ -172,7 +163,7 @@
   doi = {10.48550/arXiv.1812.09336},
   eprint = {1812.09336},
   archivePrefix = {arXiv},
-  note = {Prior; empirical comparison of attention, ResNet-34 backbone and noise on LRW.}
+  note = {Prior; learned per-time-step weights before the word classifier on LRW.}
 }
 
 @inproceedings{luo2020synchronous,
@@ -183,7 +174,7 @@
   eprint = {2005.03846},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2005.03846},
-  note = {Phoneme-sequence targets for word-level lip reading.}
+  note = {Prior; self-attention encoder weighting time steps, 87.32% on LRW with LRW-1000 added to training and phoneme-sequence scoring.}
 }
 
 @inproceedings{chung2016lrw,
@@ -192,7 +183,7 @@
   booktitle = {Asian Conference on Computer Vision (ACCV) 2016, LNCS 10111},
   year = {2017},
   doi = {10.1007/978-3-319-54184-6_6},
-  note = {Prior; subtitle-aligned word labels from broadcast video.}
+  note = {Prior; the LRW benchmark; the target's [16].}
 }
 
 @inproceedings{wand2016lstm,
@@ -204,7 +195,7 @@
   doi = {10.1109/ICASSP.2016.7472852},
   eprint = {1601.08188},
   archivePrefix = {arXiv},
-  note = {Same group; the lipreader and the development/evaluation speaker protocol the target reuses.}
+  note = {Prior; LSTM lipreader on GRID, in the front-end topic table.}
 }
 
 @misc{assael2016lipnet,
@@ -215,7 +206,7 @@
   eprint = {1611.01599},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/1611.01599},
-  note = {Prior; 3D-CNN, bidirectional GRU and CTC on GRID with both splits defined.}
+  note = {Prior; sentence-level lipreader on GRID with a spatiotemporal convolution front end, in the front-end topic table.}
 }
 
 @inproceedings{chung2017lip,
@@ -227,7 +218,7 @@
   doi = {10.1109/CVPR.2017.367},
   eprint = {1611.05358},
   archivePrefix = {arXiv},
-  note = {CNN visual encoder, LSTM and attention; cited by the target as [4].}
+  note = {Prior; attention encoder-decoder, fine-tuned as a word classifier on LRW; the target's [18].}
 }
 
 @inproceedings{petridis2017e2evsr,
@@ -239,7 +230,7 @@
   doi = {10.1109/ICASSP.2017.7952625},
   eprint = {1701.05847},
   archivePrefix = {arXiv},
-  note = {Prior; two visual streams (raw and difference mouth images) fused by a BLSTM.}
+  note = {Prior; end-to-end visual speech recognition with two streams, in the front-end topic table.}
 }
 
 @inproceedings{petridis2018e2e,
@@ -250,7 +241,7 @@
   doi = {10.1109/ICASSP.2018.8461326},
   eprint = {1802.06424},
   archivePrefix = {arXiv},
-  note = {Prior; the only earlier audio-visual LRW system.}
+  note = {Prior; end-to-end audio-visual recognition on LRW with a ResNet front end; the target's [13].}
 }
 
 @inproceedings{yang2019lrw1000,
@@ -261,5 +252,6 @@
   pages = {1-8},
   doi = {10.1109/FG.2019.8756582},
   eprint = {1810.06990},
-  archivePrefix = {arXiv}
+  archivePrefix = {arXiv},
+  note = {Prior; LRW-1000 benchmark with 3D DenseNet and 3D+2D front ends; the target's [17].}
 }
