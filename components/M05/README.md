@@ -798,6 +798,50 @@ Topics searched for this component across the whole field, and the confirmed pap
 | The Brain's Bitter Lesson: Scaling Speech Decoding With Self-Supervised Learning | 2024 |  |
 | Benchmarking Non-Invasive Speech BCIs: Lessons Learned from the 2025 PNPL Competition | 2026 |  |
 
+## meg-speech-production-sensor-set
+
+- Table: [`meg-speech-production-sensor-set.csv`](meg-speech-production-sensor-set.csv) (7329 slot-filled, 157 pattern match, usual design in 15, 7 read in full)
+- Inclusion rule: Decoders of produced, attempted, intended, imagined or covert speech (speech units, words, phrases, speech activity, articulator kinematics or speech audio) from MEG, alone or with EEG, first public before 2026-03 (target first public 2026-09; [concurrent] 2026-03 to 2027-03). Boundary: perception-only decoding (listening, reading, lip reading), typing, mental-task classification in which speech is one task class among non-speech tasks, analyses without a decoder, reviews and non-speech tasks are excluded; versions of one study are merged by real title; works the target cites are decided too, and those without source text are kept as unclassified.
+- Used in: [Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication](../../reviews/optimal-sensor-set-for-meg-based-spontaneous-and-intended-speech-decoding-toward-practical-commu/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding Phone Pairs from MEG Signals Across Speech Modalities | 2025 |  |
+| Transfer Learning from ImageNet for MEG-Based Decoding of Imagined Speech |  |  |
+| Transfer Learning from ImageNet for MEG-Based Decoding of Imagined Speech | 2026 |  |
+| MEG-to-MEG Transfer Learning and Cross-Task Speech/Silence Detection with Limited Data | 2026 |  |
+| Determining the Optimal Number of MEG Trials: A Machine Learning and Speech Decoding Perspective | 2018 |  |
+| Neural Decoding of Spontaneous Overt and Intended Speech | 2025 |  |
+| Neural representations of the content and production of human vocalization | 2023 |  |
+| Temporally structured motor and auditory representations in covert syllable production | 2026 |  |
+| Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding | 2025 |  |
+| Speech imagery decoding as a window to speech planning and production | 2022 |  |
+| Neural representations of the content and production of human vocalization | 2022 |  |
+| Towards decoding inner speech from EEG and MEG | 2025 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals | 2020 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Magnetoencephalography Signals | 2020 |  |
+| NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals | 2020 |  |
+| Phone Pair Classification During Speech Production Using MEG Recordings | 2024 |  |
+| Towards a Speaker Independent Speech-BCI Using Speaker Adaptation |  |  |
+| Neural Speech Decoding for Amyotrophic Lateral Sclerosis |  |  |
+| Direct Speech Synthesis from Non-Invasive, Neuromagnetic Signals | 2024 |  |
+| Neural representations of the content and production of human vocalization | 2023 |  |
+| Neural Decoding of Spontaneous Overt and Intended Speech | 2024 |  |
+| Neural Decoding of Spontaneous Overt and Intended Speech | 2024 |  |
+| Temporally structured motor and auditory representations in covert syllable production | 2026 |  |
+| Temporally structured motor and auditory representations in covert syllable production | 2026 |  |
+| Temporally structured motor and auditory representations in covert syllable production | 2026 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals | 2020 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| Temporally structured motor and auditory representations in covert syllable production | 2026 |  |
+| Brain wave recognition of words | 1997 |  |
+| Decoding kinematic information from beta-band motor rhythms of speech motor cortex: a methodological/analytic approach using concurrent speech movement tracking and magnetoencephalography | 2024 |  |
+| The Time Course of Language Production as Revealed by Pattern Classification | 2020 |  |
+| Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding | 2025 |  |
+| Determining the Optimal Number of MEG Trials: A Machine Learning and | 2019 |  |
+
 ## multi-view-camera-input
 
 - Table: [`multi-view-camera-input.csv`](multi-view-camera-input.csv) (7329 slot-filled, 787 pattern match, usual design in 693, 4 read in full)
