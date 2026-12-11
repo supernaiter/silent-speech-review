@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "LRW and LRW-1000 videos, overt speech"
+     ],
+     "field": "LRW / LRW-1000 lineage",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from the LRW / LRW-1000 lineage."
+    },
+    "M02": {
+     "choice": [
+      "Word labels only"
+     ],
+     "field": "Word labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from the LRW / LRW-1000 lineage."
+    },
+    "M03": {
+     "choice": [
+      "AdamW, 120 epochs, mixup, time masking (LRW only), label smoothing, from scratch"
+     ],
+     "field": "Recipe of [@ma2022training]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Recipe taken from the recipe study; label smoothing 0.95 as printed; time masking dropped on LRW-1000."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech; audio unused"
+     ],
+     "field": "LRW / LRW-1000 lineage",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from the LRW / LRW-1000 lineage."
+    },
+    "M05": {
+     "choice": [
+      "Grayscale 88x88 mouth crops"
+     ],
+     "field": "LRW / LRW-1000 lineage",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from the LRW / LRW-1000 lineage."
+    },
+    "M06": {
+     "choice": [
+      "Six Transformer encoder layers before a DC-TCN back end"
+     ],
+     "field": "No self-attention combined with a TCN, prior n=126",
+     "n": 126,
+     "matched": 122,
+     "verdict": "ahead",
+     "note": "Ahead by the LRW-1000 result (60.72 vs 58.17), credit shared with the recipe; design precedents LiRA and Koumparoulis and Potamianos."
+    },
+    "M07": {
+     "choice": [
+      "Word-boundary indicator at test"
+     ],
+     "field": "Boundary-indicator lineage [@feng2020learn], [@ma2022training]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Boundary input kept; baselines with and without boundaries are mixed in Tables 1-2."
+    },
+    "M08": {
+     "choice": [
+      "One word class (500 or 1,000)"
+     ],
+     "field": "LRW / LRW-1000 lineage",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from the LRW / LRW-1000 lineage."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Not applicable (offline)",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Not applicable (offline)",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Dataset word labels"
+     ],
+     "field": "LRW / LRW-1000 lineage",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from the LRW / LRW-1000 lineage."
+    },
+    "M12": {
+     "choice": [
+      "Top-1 per model; one value each; configuration split not named"
+     ],
+     "field": "One value per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Baseline below its source recipe; discussed under claims."
+    },
+    "M13": {
+     "choice": [
+      "No parameter or FLOP count"
+     ],
+     "field": "Parameters and FLOPs reported by comparable back-end papers [@park2025swinlip], [@lee2025td3net]",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Size of the six added layers not given; computational efficiency claimed (Sec. IV-C)."
+    }
+   }
+  }
+ ]
+}
