@@ -1,0 +1,61 @@
+Evaluator: a language model separate from the writer
+
+# Evaluation: Neural decoding of speech using deep neural ensembles (Yoon et al., bioRxiv v1, 2026-06-04)
+
+Sources checked: target v1 PDF text (wiki doi-10.64898-2026.06.02.729705, sc_text.txt; same v1 as pmc-13251988-deepems); Card 2024 NEJM text; Card et al. "Long-term independent use..." (wiki pmc-13375540-ibciterm / doi-10.1038-s41591-026-04414-6, and bioRxiv API record for 10.1101/2025.06.26.661591 v1, posted 2025-07-07); Zhang et al. arXiv 2511.21740 v1 PDF and v5 text; Jude 2025 bioRxiv text; Metzger 2023, Silva 2024 texts; Crossref for 8 DOIs. Version check: the wiki source is the target article itself (v1), as extra.json states.
+
+## Findings
+
+1. **major: Standing compares across participants, not on a matched condition.**
+   Text: Verdict sentence 1, "was below the best online large-vocabulary result, 2.5% for another participant with one decoder [2] ... today the online reference is still 2.5%"; verdict.json `standing.at_publication: "below the best"`, `prior_best: "2.5% ... T15"`; M06 table State-of-the-art cell "Online 2.5% WER, 125,000 words, one decoder".
+   Evidence: 26.0% is T12 (bilateral arrays, left arrays with lost spiking activity; Results, "due to loss of spiking activity in the left hemisphere arrays over time"); 2.5% is T15, four left arrays, final 5 sessions (Card 2024 Results). Same task and metric, but different data: participant and array yield dominate online WER, which the target itself states in the Introduction ("decoding performance can vary due to individual differences ... yield and cortical coverage of the implanted arrays"). Rule 1 requires same task, data, split, metric. The only matched comparison is the paper's own interleaved rerun of the prior state-of-the-art pipeline in the same participant and sessions (33.7% to 26.0%; Discussion, "relative to the previous state-of-the-art method demonstrated in real-time 3,4,6,7"). T12's 23.8% (Willett 2023) is left arrays only, 2022, and is not matched either.
+   Fix: set `at_publication` to "no shared measure"; `task` "online 125,000-word copy task in T12 with bilateral arrays"; `prior_best` null (or name the in-session rerun of the prior pipeline, 33.7%, as the only matched anchor); move the other-participant figures into `basis` as context, labelled as different participants. Rewrite Verdict sentence 1 accordingly, e.g. "No earlier result shares this participant and array condition; against the prior best pipeline rerun in the same sessions the ensemble cut word errors from 33.7% to 26.0% [1]; other participants reach far lower error online (under 1% word error for T15 [new ref])." Set the M06 State-of-the-art table cell to "–" (rule 4: different condition). Change `short` ("far from the best 2.5%") to match.
+
+2. **major: The strongest prior online result is missing, from the standing and from the M06 population.**
+   Text: "today the online reference is still 2.5%"; `today: "2.5% [@card2024accurate]"`; Appendix "open-vocabulary sentence output, 6 of 18".
+   Evidence: Card et al., "Long-term independent use of an intracortical brain-computer interface for speech and cursor control", bioRxiv 10.1101/2025.06.26.661591 v1 posted 2025-07-07 (abstract: "attempted speech was consistently decoded with over 99% word accuracy (125,000 word vocabulary)"); published Nature Medicine 2026, doi:10.1038/s41591-026-04414-6 ("a new state-of-the-art word accuracy of 99.2% in a prompted word copy task (125,000-word vocabulary)"). It is in the wiki (pmc-13375540-ibciterm and aliases), is 11 months before the target (prior, outside the ±6-month window), is cited by the target as ref. 5, and is an online open-vocabulary sentence decoder that the M06 audit does not list as a candidate at all. Text search of it finds no ensemble of independently trained decoders, so it joins the one-decoder group.
+   Fix: add it to the M06 audit as a prior (single decoder), making the counts one decoder 14 of 19, ensembles 5 of 19, open-vocabulary sentence decoders 7 of 19 (none with an ensemble); update Verdict ("none of the 7 earlier ..."), the M06 Usual-approach line, slots.json (n 19, matched 14) and extra.json. Use it as the context figure for "today" (99.2% word accuracy, T15, different participant) rather than 2.5%.
+
+3. **major: The merger confound is overstated; the paper's own offline controls partly answer it.**
+   Text: Verdict "The gain is not shown to come from ensembling alone, since only the ensemble arm adds a merger LLM fine-tuned on 3,162 labelled sentences."; claims section "part of the 7.7-point gain may be the merger's".
+   Evidence: Fig. 5 and Results ("Design considerations"): a non-LLM heuristic merger, ROVER ("word position-wise voting"), with no fine-tuning, "consistently improved upon the baseline across all four participants". The pseudoensemble (Fig. 4) passes one decoder's noise-perturbed hypotheses through the same kind of fine-tuned merger and gains less (9.4-17.0% relative) than ten independent decoders (23.1-35.0%), which isolates part of the independent-decoder contribution. The confound stands only for the online comparison (GPT 4.1 mini merger vs one decoder's rescored output) and for the exact control the review asks for (one decoder's own n-best list through the merger).
+   Fix: narrow to the online arm: "Online, the ensemble arm alone adds a merger fine-tuned on 3,162 sentences; offline, an untrained voting merger (ROVER) also beats the baseline in all four datasets and the noise pseudoensemble with the same merger type gains less than independent decoders (Fig. 4, 5), so most of the gain is ensembling, but the online split is not measured." Keep the "What the field needs next" item 1.
+
+4. **major: M13 "standard" contradicts its own usual-approach line and ignores the authors' first-of-kind claim.**
+   Text: M13 "Usual approach: online speech decoders run on local computers ... the paper moves the base decoders to 20 cloud virtual machines." then "Verdict: standard."; Verdict "Cloud execution (M13) is standard".
+   Evidence: SKILL step 4: `standard` = matches the usual approach or the difference is not supported well enough to call. The review itself says the paper departs from the usual approach. The authors claim "the first closed-loop demonstration of a cloud-based BCI" (Discussion; notes t15), which the review neither tests nor credits. No prior cloud-run closed-loop speech BCI is named.
+   Fix: hunt counterexamples for closed-loop BCIs with cloud-hosted decoding (any signal; e.g. EEG BCIs with cloud processing). If none is found among online speech decoders, M13 is `ahead` by first demonstration (online speech decoding with cloud-hosted decoders), with the 5.25 s online delay as the cost; if one is found, name it and add the authors' "first ... cloud-based BCI" sentence to "Where the claims outrun the evidence". Either way the Verdict sentence must give the reason, not "standard".
+
+5. **minor: The optimized 2.09 s uses a different merger whose accuracy is not reported.**
+   Text: M13 "The optimized 2.09 s, 1.76 s slower than the optimized baseline, comes from an offline replay (Fig. 3c), not from use."
+   Evidence: the optimization replaces the remote GPT 4.1 mini merger by "three Qwen3-4B fine-tuning checkpoints on a local GPU (NVIDIA RTX 3090)" and a different phoneme-to-word decoder (Results); no WER is given for that optimized pipeline in the replay. The authors also state the replay was run "under more suboptimal network conditions" (Fig. 3c caption; Methods, VPN throttled to 20 Mbps), which should be credited to them.
+   Fix: add "with a smaller local merger (Qwen3-4B) whose word error rate in the replay is not given, so the 2.09 s is not paired with the 26.0% accuracy"; add a question for the authors asking that WER. Also, "the reference is the paper's own optimized single decoder (2026)" makes the target its own state of the art; write "no shared latency measure for final-sentence output" and stop there.
+
+6. **minor: The M06 `ahead` holds, but the capability must be stated at its true width.**
+   Text: Verdict "ahead as a first demonstration: none of the 6 earlier online open-vocabulary sentence decoders combined independently trained decoders".
+   Evidence: online sentence output from ensembles existed before at small vocabularies: Metzger 2022 spelled sentences online with 10 averaged classifiers (1,152-word vocabulary), and Silva 2024 decoded phrases/sentences online with a 10-model ensemble feeding a 5-gram LM ("we averaged predictions across the ten models"). So the first demonstration is hypothesis-level merging of independently trained decoders' sentences over a 125,000-word vocabulary, online. The M06 body sentence ("New is merging whole sentences over an open vocabulary online") is right; the Verdict sentence should match it and say that the repetition is offline (3 participants, 4 datasets, 5 seeds) while online is one participant.
+   Fix: Verdict: "ahead as the first online merging of whole-sentence hypotheses from independently trained decoders over a 125,000-word vocabulary; small-vocabulary sentence decoders averaged classifier ensembles online before [5], [9]".
+
+7. **minor: "none stating an ensemble" is literally false for Jude 2025.**
+   Text: Appendix "open-vocabulary sentence output, 6 of 18, none stating an ensemble [...] [14]".
+   Evidence: Jude 2025 Methods: "This resulted in a cross-session ensemble decoder that was relatively robust to nonstationarities ... (resulting in the reported online error rates in Fig. 3b)"; it is one RNN with per-session input layers, not independently trained decoders.
+   Fix: "none combining independently trained decoders ([14] calls one RNN with per-session input layers a 'cross-session ensemble decoder')".
+
+8. **minor: An open item in extra.json is resolvable and reads as a process note.**
+   Text: verification_status.open_items "Whether the pseudo-ensemble leaderboard entry already appeared in the first arXiv version of Zhang et al. (2025-11) is not established".
+   Evidence: arXiv 2511.21740v1 PDF already contains the leaderboard rows 6.67% (RNN baseline), 4.42% (RNN-TTA + Pseudo-Ensemble) and 3.09% (RNN + Ensemble). The body claim "It was public before the preprint" and the label "Prior by first version (2025-11)" therefore hold.
+   Fix: replace the open item with the fact (entry present in v1, 2025-11); ref 8 note can say "leaderboard table as in v1".
+
+9. **minor: Li et al. venue.**
+   Text: ref 7 "*arXiv preprint*, 2024".
+   Evidence: the target cites it as J. Neural Eng. 22, 056026 (2025) (target ref. 28).
+   Fix: keep arXiv 2411.10657 as first public and add "published in Journal of Neural Engineering, 2025, 22, 056026".
+
+10. **minor: Authorship of the Science Advances paper and internal keys.**
+    Text: ref 15 "Qian, Y., Liu, C., Yu, P., ..." (correct); M06 audit candidates "versions merged under wu2025".
+    Evidence: the PMC first page (pmc-12588286-fullspec) and Crossref list Youkun Qian as first author (Wu, Jinsong last); the wiki manifest of doi-10.1126-sciadv.adz9968 wrongly lists "Wenjing Wu, Yiqun Cao, Dong Ni". Published Nov 2025, 7 months before the target: prior, correctly labelled.
+    Fix: keep Qian in the reference; rename the audit merge key to qian2025 so the topic table does not carry the wrong first author. Similarly Kunz 2025 second author is "Abramovich Krasa, B." per Crossref (ref 13 shows "Krasa, B. A.").
+
+Checked and correct: 33.7%/26.0% (p<0.01), 35.5%/26.8% replay, 29.2% single checkpoint, 3,162 sentences, 20 cloud VMs, 80 ms partial updates, 5.25 s extra online delay (Fig. 3a), 2.09 s and 1.76 s (Fig. 3c; 0.33 s calc correct), 23.1-35.0% and 9.4-17.0% relative offline, five seeds, 25% threshold (Introduction) vs "minimally functional" (Discussion), Card 2024 2.5% over the final 5 sessions, Zhang 6.67/4.42/3.09% on the B2T '25 holdout, Moses 2021 and Metzger 2022 cited by the target (refs 1 and 61). Prior labels for Luo 2025, Silva 2025, Jude 2025, Qian 2025 are right. No banned words or slot codes before the Appendix; body 5,317 characters without the table; no M12 section; DOIs checked against Crossref match titles.
+
+Count: 10 findings (4 major, 6 minor).
