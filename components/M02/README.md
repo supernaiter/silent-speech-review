@@ -540,6 +540,17 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding Imagined Speech Based on Deep Metric Learning for Intuitive BCI Communication | 2021 |  |
 | Toward Imagined Speech based Smart Communication System: Potential Applications on Metaverse Conditions | 2021 |  |
 
+## in-training-pseudo-label-targets
+
+- Table: [`in-training-pseudo-label-targets.csv`](in-training-pseudo-label-targets.csv) (31 slot-filled, 1048 pattern match, usual design in 2, 4 read in full)
+- Inclusion rule: VSR/AVSR studies that make text pseudo-labels for unlabelled video during training with a teacher that tracks the student, labelled by how the targets are built: CTC targets only; CTC and autoregressive attention targets supervised separately; attention targets produced by feeding the teacher CTC output to the decoder. Boundary: feature-regression teachers (self-supervised targets, not text) and citations without the design are excluded; one offline labelling round by a frozen audio model is a different design (counted under the asr-transcribed-unlabelled-video-training topic).
+- Used in: [Pay Attention to CTC: Fast and Robust Pseudo-Labelling for Unified Speech Recognition](../../reviews/pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| arxiv-2309.17395 | 2023 | Sec. 3 |
+| arxiv-2411.02256 | 2024 | Sec. 2 |
+
 ## intermediate-ctc-supervision-avsr
 
 - Table: [`intermediate-ctc-supervision-avsr.csv`](intermediate-ctc-supervision-avsr.csv) (31 slot-filled, 404 pattern match, usual design in 137, 5 read in full)

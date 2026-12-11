@@ -4427,6 +4427,7 @@
   "av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ",
   "jointly-learning-visual-and-auditory-speech-representations-from-raw-data",
   "learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction",
+  "pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition",
   "speech-recognition-models-are-strong-lip-readers",
   "syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat",
   "synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision",
@@ -5407,5 +5408,81 @@
    "arxiv-2602.19316"
   ],
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition": "Published rule (LRS3 visual-only WER, any training regime), dated against 2025-10; for the standing, the comparison class is public audio-visual data with no external language model, with labelled and unlabelled hours, synthetic video and shared parameters stated per value. Boundary: values quoted from other papers count only after the source passage is read.",
+ "dated_counts_pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition": {
+  "cutoffs": "prior before 2025-04, [concurrent] 2025-04 to 2026-04, [later] after 2026-04; month from the arXiv id, else the year of any version (unresolved when the year overlaps the window)",
+  "population": "VSR/AVSR studies (index text or title names lip reading, VSR, AVSR or audio-visual speech recognition), 1,048 unique without the target",
+  "prior_naming_lrs3": 172,
+  "concurrent_naming_lrs3": 44,
+  "later_naming_lrs3": 25,
+  "undated_naming_lrs3": 38,
+  "scan": "concurrent and later LRS3 studies scanned for visual-only WER values below 17.6%: none with public data and no external LM; DLLM-VSR [later] uses the target encoder and reports 19.5% with LRS3-only labels"
+ },
+ "state_of_the_art_pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 VSR WER, one Huge model, 656 h labelled (LRS2+LRS3) and 2,649 h unlabelled public data, no external LM; best prior without LM: SynthVSR 18.2% (16.9% with LM, 3,068 labelled plus 3,652 synthetic hours); non-public 100,000 h: LP Conformer 12.8%",
+  "value": 17.6,
+  "unit": "% WER",
+  "timing": "target",
+  "confirmed_in_text": true
+ },
+ "best_prior_pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition": [
+  {
+   "pid": "arxiv-2303.17200",
+   "value": 18.2,
+   "unit": "% WER",
+   "condition": "SynthVSR Large, no LM, 3,068 h labelled incl. ASR-transcribed video, 3,652 h synthetic"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "value": 21.5,
+   "unit": "% WER",
+   "condition": "USR Large, with LM, 433 h labelled, 1,326 h unlabelled (target Table 7)"
+  }
+ ],
+ "read_fulltext_pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition": [
+  {
+   "pid": "arxiv-2303.17200",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "SynthVSR Conformer-LARGE ✗ 3,068 - 3,652 18.2"
+  },
+  {
+   "pid": "arxiv-2605.28456-dllmvsr",
+   "role": "sota",
+   "loc": "Sec. 4",
+   "quote": "Integrating this encoder into our framework yields 19.5% WER"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 7",
+   "quote": "USR 2.0 656 2,649 ✗ ✓ 17.6 0.9 0.8"
+  }
+ ],
+ "tally_pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 258,
+  "state_of_the_art": {
+   "pid": "arxiv-2602.19316",
+   "year": 2026,
+   "metric": "LRS3 VSR WER, one Huge model, 656 h labelled (LRS2+LRS3) and 2,649 h unlabelled public data, no external LM; best prior without LM: SynthVSR 18.2% (16.9% with LM, 3,068 labelled plus 3,652 synthetic hours); non-public 100,000 h: LP Conformer 12.8%",
+   "value": 17.6,
+   "unit": "% WER",
+   "timing": "target",
+   "confirmed_in_text": true
+  },
+  "read": [
+   "arxiv-2303.17200",
+   "arxiv-2605.28456-dllmvsr"
+  ],
+  "known_item_recall": 1.0,
+  "known_items": [
+   "arxiv-2411.02256",
+   "arxiv-2303.17200",
+   "arxiv-2303.14307"
+  ]
  }
 }
