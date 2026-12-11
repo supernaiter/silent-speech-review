@@ -805,6 +805,33 @@
     "ledger"
    ],
    "snippet": "title=A real-time speech-driven talking head using active appearance models | authors=Barry-John Theobald; Nicholas Wilk"
+  },
+  {
+   "pid": "arxiv-2308.15256",
+   "key": "t:lettherebesoundreconstructinghighqualityspeechfromsilentvideos",
+   "title": "Let There Be Sound: Reconstructing High Quality Speech from Silent Videos",
+   "year": 2023,
+   "via": [
+    "topic check"
+   ]
+  },
+  {
+   "pid": "arxiv-2412.18836",
+   "key": "t:mri2speechspeechsynthesisfromarticulatorymovementsrecordedbyrealtimemri",
+   "title": "MRI2Speech: Speech Synthesis from Articulatory Movements Recorded by Real-time MRI",
+   "year": 2024,
+   "via": [
+    "target reference list"
+   ]
+  },
+  {
+   "pid": "isca-otani26_interspeech",
+   "key": "t:speakerindependentspeechsynthesisfromrealtimemriarticulatorydata",
+   "title": "Speaker-Independent Speech Synthesis from Real-time MRI Articulatory Data",
+   "year": 2026,
+   "via": [
+    "target"
+   ]
   }
  ],
  "usual_approach": {
@@ -845,6 +872,30 @@
    "role": "sota",
    "loc": "Table I; Table III",
    "quote": "V2SFlow-V 3.780 28.5 0.664 0.251 8.09"
+  },
+  {
+   "pid": "isca-shandiz21-usspeaker",
+   "role": "prior",
+   "loc": "Abstract; Sec. 4; Sec. 5.3",
+   "quote": "we also found that the embedding vectors generalize nicely to unseen speakers"
+  },
+  {
+   "pid": "arxiv-2308.07787-diffv2s",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3",
+   "quote": "the rich speaker embedding information can be produced solely from input visual information"
+  },
+  {
+   "pid": "arxiv-2411.19486",
+   "role": "prior",
+   "loc": "Sec. II-B; Table III",
+   "quote": "To train this speaker encoder, we apply a cosine similarity loss"
+  },
+  {
+   "pid": "isca-otani26_interspeech",
+   "role": "target",
+   "loc": "Sec. 3",
+   "quote": "The MRI-derived speaker representation is trained to align with the audio-derived representation via a cosine similarity loss"
   }
  ],
  "known_item_recall": {
@@ -893,6 +944,429 @@
  },
  "used_by": [
   "neural-speaker-embeddings-for-ultrasound-based-silent-speech-interfaces",
-  "speaker-disentanglement-in-video-to-speech-conversion"
- ]
+  "speaker-disentanglement-in-video-to-speech-conversion",
+  "speaker-independent-speech-synthesis-from-real-time-mri-articulatory-data"
+ ],
+ "inclusion_rule_speaker-independent-speech-synthesis-from-real-time-mri-articulatory-data": "Systems that synthesize speech audio from a non-acoustic speech signal (articulatory imaging including rtMRI, EMA/PMA, EMG, lip or face video) with one model shared across speakers and a speaker representation fed to the decoder, classified by where that representation comes from at use time: reference audio of the speaker, a speaker label, or the input signal itself (video, face image, ultrasound, MRI). Boundary: recognition-only systems, enhancement or separation with audio input, conversion from acoustic input and synthesis without any speaker representation are excluded; the rtMRI systems the target cites are added; versions count once; prior = first public before 2026-03.",
+ "population_decisions_speaker-independent-speech-synthesis-from-real-time-mri-articulatory-data": [
+  {
+   "pid": "arxiv-1907.00818",
+   "decision": "exclude",
+   "reason": "diarization"
+  },
+  {
+   "pid": "arxiv-2005.08209",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2020-05",
+   "design": "reference audio",
+   "note": "Lip2Wav multi-speaker variant"
+  },
+  {
+   "pid": "arxiv-2011.09804",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2020-11",
+   "design": "reference audio",
+   "note": "TaL, Kaldi x-vectors"
+  },
+  {
+   "pid": "arxiv-2104.09482",
+   "decision": "exclude",
+   "reason": "recognition"
+  },
+  {
+   "pid": "arxiv-2105.09652-spkdisent",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2021-05",
+   "design": "reference audio",
+   "note": "discrete identity or speaker embedding"
+  },
+  {
+   "pid": "arxiv-2106.04552",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2021-06",
+   "design": "derived from the input signal",
+   "note": "ultrasound x-vector network"
+  },
+  {
+   "pid": "arxiv-2202.09081-vcvts",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2022-02",
+   "design": "reference audio",
+   "note": "speaker encoder on reference speech"
+  },
+  {
+   "pid": "arxiv-2205.02058",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2022-05",
+   "design": "reference audio",
+   "note": "speaker encoder on a random clip of the speaker"
+  },
+  {
+   "pid": "arxiv-2205.07180",
+   "decision": "exclude",
+   "reason": "speaker embedding learning, no synthesis"
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "decision": "exclude",
+   "reason": "representation learning, no synthesis"
+  },
+  {
+   "pid": "arxiv-2208.13259",
+   "decision": "exclude",
+   "reason": "language model for ASR"
+  },
+  {
+   "pid": "arxiv-2209.00642",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2022-09",
+   "design": "reference audio",
+   "note": "identity network on a voice sample"
+  },
+  {
+   "pid": "arxiv-2303.00502",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2023-03",
+   "design": "speaker label",
+   "note": "one-hot speaker embedding"
+  },
+  {
+   "pid": "arxiv-2305.14359",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2023-05",
+   "design": "derived from the input signal",
+   "note": "face image of the speaker"
+  },
+  {
+   "pid": "arxiv-2305.19603",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2023-05",
+   "design": "reference audio",
+   "note": "d-vector from a speech segment"
+  },
+  {
+   "pid": "arxiv-2308.07787-diffv2s",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2023-08",
+   "design": "derived from the input signal",
+   "note": "vision-guided speaker embedding, cosine loss to the audio embedding"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2023-10",
+   "design": "reference audio",
+   "note": "identity network on a speech segment of the target speaker"
+  },
+  {
+   "pid": "arxiv-2411.19486",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2024-11",
+   "design": "derived from the input signal",
+   "note": "speaker embedding predicted from video"
+  },
+  {
+   "pid": "arxiv-2501.01518",
+   "decision": "exclude",
+   "reason": "separation with audio input"
+  },
+  {
+   "pid": "arxiv-2503.05223",
+   "decision": "exclude",
+   "reason": "synthesis without a speaker representation"
+  },
+  {
+   "pid": "arxiv-2503.16956",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2025-03",
+   "design": "derived from the input signal",
+   "note": "speaker characteristics estimated from the silent video"
+  },
+  {
+   "pid": "arxiv-2505.13971",
+   "decision": "exclude",
+   "reason": "diarization challenge"
+  },
+  {
+   "pid": "arxiv-2509.25670",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2025-09",
+   "design": "reference audio",
+   "note": "pre-trained speaker verification model"
+  },
+  {
+   "pid": "arxiv-2602.01879",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2026-02",
+   "design": "derived from the input signal",
+   "note": "EMG; speaker embedding from a face image"
+  },
+  {
+   "pid": "arxiv-2602.01908",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2026-02",
+   "design": "derived from the input signal",
+   "note": "face image-based speaker identity"
+  },
+  {
+   "pid": "arxiv-2602.01908-lipsody",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2026-02",
+   "design": "derived from the input signal",
+   "note": "same study as arxiv-2602.01908"
+  },
+  {
+   "pid": "arxiv-2602.11477",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2026-02",
+   "design": "unclassified",
+   "note": "source of the speaker embedding not stated in the text"
+  },
+  {
+   "pid": "arxiv-2602.11477-sldl2s",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2026-02",
+   "design": "unclassified",
+   "note": "same study as arxiv-2602.11477"
+  },
+  {
+   "pid": "arxiv-2604.15923",
+   "decision": "include",
+   "timing": "concurrent",
+   "first_public": "2026-04",
+   "design": "unclassified",
+   "note": "concurrent"
+  },
+  {
+   "pid": "cvf-kim25-facesvoices",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2025-03",
+   "design": "derived from the input signal",
+   "note": "same study as arxiv-2503.16956"
+  },
+  {
+   "pid": "cvf-niu23-slts",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2023-03",
+   "design": "speaker label",
+   "note": "same study as arxiv-2303.00502"
+  },
+  {
+   "pid": "cvf23-choi_diffv2s",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2023-08",
+   "design": "derived from the input signal",
+   "note": "same study as arxiv-2308.07787"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2758999",
+   "decision": "exclude",
+   "reason": "recognition"
+  },
+  {
+   "pid": "doi-10.14232-phd.11818",
+   "decision": "exclude",
+   "reason": "thesis version of the ultrasound speaker-embedding study"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v35i16.17693",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2021-02",
+   "design": "reference audio",
+   "note": "TaLNet, x-vector"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2021-1466",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2021-06",
+   "design": "derived from the input signal",
+   "note": "same study as arxiv-2106.04552"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2026-2081",
+   "decision": "exclude",
+   "reason": "audio-visual recognition"
+  },
+  {
+   "pid": "isca-afouras19_lipsconcealed",
+   "decision": "exclude",
+   "reason": "enhancement with audio input"
+  },
+  {
+   "pid": "isca-botelho21_interspeech",
+   "decision": "exclude",
+   "reason": "apnea detection"
+  },
+  {
+   "pid": "isca-gabbay18_interspeech",
+   "decision": "exclude",
+   "reason": "enhancement with audio input"
+  },
+  {
+   "pid": "isca-geng25b_interspeech",
+   "decision": "exclude",
+   "reason": "voice conversion from acoustic input"
+  },
+  {
+   "pid": "isca-gogate25_interspeech",
+   "decision": "exclude",
+   "reason": "enhancement with audio input"
+  },
+  {
+   "pid": "isca-kandala19-vivectors",
+   "decision": "exclude",
+   "reason": "lip-reading recognition (signal-derived speaker vector, no synthesis)"
+  },
+  {
+   "pid": "isca-kandala19_interspeech",
+   "decision": "exclude",
+   "reason": "lip-reading recognition (signal-derived speaker vector, no synthesis)"
+  },
+  {
+   "pid": "isca-li13d_interspeech",
+   "decision": "exclude",
+   "reason": "speaker verification"
+  },
+  {
+   "pid": "isca-liang25d_interspeech",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2025-08",
+   "design": "reference audio",
+   "note": "reference speaker embedding"
+  },
+  {
+   "pid": "isca-ming13_avsp",
+   "decision": "exclude",
+   "reason": "acoustic-to-visual mapping"
+  },
+  {
+   "pid": "isca-ribeiro19_usdiarize",
+   "decision": "exclude",
+   "reason": "diarization"
+  },
+  {
+   "pid": "isca-scheck25_interspeech",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2025-08",
+   "design": "reference audio",
+   "note": "EMG; reference audio of the target voice"
+  },
+  {
+   "pid": "isca-shandiz21-usspeaker",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2021-06",
+   "design": "derived from the input signal",
+   "note": "same study as arxiv-2106.04552"
+  },
+  {
+   "pid": "isca-shandiz21_interspeech",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2021-06",
+   "design": "derived from the input signal",
+   "note": "same study as arxiv-2106.04552"
+  },
+  {
+   "pid": "isca-simic26_interspeech",
+   "decision": "exclude",
+   "reason": "audio-visual recognition"
+  },
+  {
+   "pid": "isca-theobald07_avsp",
+   "decision": "exclude",
+   "reason": "talking head"
+  },
+  {
+   "pid": "arxiv-2308.15256",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2023-08",
+   "design": "speaker label",
+   "note": "speaker identity through an embedding table"
+  },
+  {
+   "pid": "arxiv-2412.18836",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2024-12",
+   "design": "speaker label",
+   "note": "rtMRI; speaker-conditioned duration predictor, output in the LJSpeech voice"
+  },
+  {
+   "pid": "isca-otani26_interspeech",
+   "decision": "include",
+   "timing": "target",
+   "first_public": "2026-09",
+   "design": "derived from the input signal",
+   "note": "target; rtMRI"
+  }
+ ],
+ "dated_counts_speaker-independent-speech-synthesis-from-real-time-mri-articulatory-data": {
+  "prior_systems": 23,
+  "classified": 22,
+  "by_design": {
+   "reference audio": 12,
+   "derived from the input signal": 7,
+   "speaker label": 3,
+   "unclassified": 1
+  },
+  "candidate_records": 56,
+  "included_records": 33,
+  "excluded_records": 23,
+  "note": "Input-derived speaker representations before the target: ultrasound (2021), face image (2023, 2026 x2), lip or face video (2023, 2024, 2025). V2SFlow trains a time-pooled video speaker encoder with a cosine loss to a frozen speaker-verification embedding."
+ },
+ "usual_approach_at_target_time_speaker-independent-speech-synthesis-from-real-time-mri-articulatory-data": {
+  "design": "speaker embedding from reference audio of the speaker",
+  "n": 12,
+  "tier": "confirmed",
+  "population_unique": 22
+ },
+ "state_of_the_art_speaker-independent-speech-synthesis-from-real-time-mri-articulatory-data": {
+  "pid": "arxiv-2411.19486",
+  "year": 2024,
+  "metric": "SECS on LRS3 unseen speakers, speaker embedding predicted from lip video (other signal and corpus)",
+  "value": 0.664,
+  "unit": "SECS",
+  "timing": "prior"
+ },
+ "deciding_priors_note_speaker-independent-speech-synthesis-from-real-time-mri-articulatory-data": "Signal-derived speaker representation fed to a speech decoder: Shandiz et al. 2021 (ultrasound x-vector network, read), DiffV2S 2023 (vision-guided embedding, read) and V2SFlow 2024 (time-pooled speaker encoder trained by cosine loss to a frozen speaker-verification embedding, the target design; ablation without it, read). No rtMRI system before the target derives the speaker representation from the MRI.",
+ "known_item_recall_speaker-independent-speech-synthesis-from-real-time-mri-articulatory-data": {
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "seeds": [
+   "isca-shandiz21-usspeaker",
+   "arxiv-2308.07787-diffv2s",
+   "arxiv-2411.19486"
+  ],
+  "missed": []
+ }
 }
