@@ -1,0 +1,46 @@
+{
+ "target": "arxiv-2012.14360",
+ "pids": [
+  "arxiv-2012.14360",
+  "isca-chen21k-hpc",
+  "isca-chen21k_interspeech"
+ ],
+ "first_public": "2020-12",
+ "window": "prior before 2020-06; [concurrent] 2020-06 to 2021-06; [later] after 2021-06",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "LRW broadcast word clips",
+  "M02": "Word labels only",
+  "M03": "From scratch with the MS-TCN recipe",
+  "M04": "Overt speech video, visual only",
+  "M05": "Grey-scale mouth crops",
+  "M07": "No lexicon or LM; word boundaries only in control rows N5-N8",
+  "M08": "One of 500 words",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Benchmark labels and splits",
+  "M12": "Top-1 on the LRW test set, one value per system",
+  "M13": "Not reported"
+ },
+ "topics": [
+  {
+   "topic": "word-lipreading-visual-frontend",
+   "slot": "M06",
+   "reuse": "components/M06/word-lipreading-visual-frontend.json",
+   "inclusion_rule": "LRW / LRW-1000 word-level decoders of the filtered lip-reading population, each prior study labelled by whether its front end processes the mouth image at several spatial scales and whether kernel groups are linked hierarchically inside a residual block; back-end multi-scale kernels and related-work mentions do not count.",
+   "pattern": "multi-scale, pyramid, inception, res2net, multi-grained, kernel sizes",
+   "metric": "LRW top-1 accuracy without word boundaries"
+  },
+  {
+   "topic": "word-lipreading-temporal-frame-weighting",
+   "slot": "M06",
+   "reuse": "components/M06/word-lipreading-temporal-frame-weighting.json",
+   "inclusion_rule": "The same decoders, each prior study labelled by whether its LRW model learns weights over time steps (attention decoder, self-attention, attention pooling or a learned weighted average), names such weighting only, or names none; spatial or channel attention does not count.",
+   "pattern": "temporal attention, attention pooling, frame weights, key frames, self-attention, attention mechanism",
+   "metric": "LRW top-1 accuracy, with and without word boundaries"
+  }
+ ]
+}

@@ -2455,6 +2455,46 @@
    "quote": "a second-round pre-training on the large-scale video dataset",
    "by": "multi-grained-spatio-temporal-modeling-for-lip-reading",
    "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-1905.02540",
+   "role": "prior",
+   "loc": "Sec. 3.1.3",
+   "quote": "a series of 3D inception modules (the 3D extension of the 2D inception [42] module)",
+   "by": "lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1908.11618",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we ﬁrst extract both frame-level ﬁne-grained features and short-term medium-grained features by the visual front-end",
+   "by": "lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1810.06178",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the input features are downsampled for 3 times in both the spatial and temporal dimensions to construct spatiotemporal feature pyramids",
+   "by": "lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2001.08702",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Multi-Scale TCN (Ours) ResNet18∗ 85.3 41.4",
+   "by": "lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SyncVSR Transformer 157 93.2 ± 0.1 95.0 ± 0.0 58.2 ± 0.0",
+   "by": "lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -2497,6 +2537,7 @@
   "discriminative-multi-modality-speech-recognition",
   "learn-an-effective-lip-reading-model-without-pains",
   "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading",
+  "lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention",
   "multi-grained-spatio-temporal-modeling-for-lip-reading"
  ],
  "tally": {
@@ -3532,5 +3573,891 @@
   "unit": "%",
   "timing": "later"
  },
- "inclusion_rule_multi-grained-spatio-temporal-modeling-for-lip-reading": "Published rule kept. For this review: the 12 prior and 8 [concurrent] LRW / LRW-1000 word-level decoders of the shared population, classified by term search for 3D convolution with a ResNet trunk, a named 3D DenseNet, and parallel branches or streams (two-branch, two-stream, dual or multi-stream, parallel 2D / 3D); every parallel-branch hit read and classified as parallel visual branches used, audio-visual streams, or mention. The same parallel 2D / 3D branch term search and a learned mask-fusion term search run over all 179 prior decoders of the shared population. Boundary: audio and video streams are not parallel visual branches; an attention mask inside one front end is not branch fusion; versions once; the target excluded."
+ "inclusion_rule_multi-grained-spatio-temporal-modeling-for-lip-reading": "Published rule kept. For this review: the 12 prior and 8 [concurrent] LRW / LRW-1000 word-level decoders of the shared population, classified by term search for 3D convolution with a ResNet trunk, a named 3D DenseNet, and parallel branches or streams (two-branch, two-stream, dual or multi-stream, parallel 2D / 3D); every parallel-branch hit read and classified as parallel visual branches used, audio-visual streams, or mention. The same parallel 2D / 3D branch term search and a learned mask-fusion term search run over all 179 prior decoders of the shared population. Boundary: audio and video streams are not parallel visual branches; an attention mask inside one front end is not branch fusion; versions once; the target excluded.",
+ "inclusion_rule_lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention": "Same topic, for this review: the same 100 LRW / LRW-1000 decoders dated against 2020-12, each prior study classified on reading of its multi-scale keyword matches by whether its front end processes the mouth image at several spatial scales (parallel kernels of different sizes, a feature pyramid, or parallel branches of different granularity), and whether kernel groups are linked hierarchically inside a residual block (pyramidal convolution, Res2Net-style). Boundary: multi-scale kernels in the temporal back end (MS-TCN, dual temporal convolution) do not count; related-work mentions do not count.",
+ "dated_pattern_counts_lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention": {
+  "cutoffs": "first public relative to the target (2020-12, arXiv:2012.14360v1, 28 Dec 2020; Interspeech 2021 version 2021-08): prior before 2020-06-28, [concurrent] 2020-06-28 to 2021-06-28, [later] after; day from the arXiv v1 date where it decides the side (arXiv:2006.08599v1, 12 Jun 2020, prior), else month from the arXiv id or the venue (Interspeech ids dated 09 of their year; Xu et al. CVPR 2020 dated by arXiv 2005.05592v1, 2020-05); one filtered population of lip-reading, VSR and AVSR decoders named in title or component records, titles naming surveys, datasets, perception, neuroimaging, enhancement or separation without recognition, synthesis, talking heads, forgery, synchronisation and keyword spotting removed, decoder studies with dataset titles added on reading, versions merged by real title, all three records of the target excluded; the topic subset is its LRW / LRW-1000 word-level decoders plus every LRW decoder the target cites (Liu et al. 2020 added on citation); keyword counts cover main texts with reference lists cut and are upper bounds; design counts are labelled as classified",
+  "population": 100,
+  "status": {
+   "prior": 29,
+   "concurrent": 9,
+   "later": 62
+  },
+  "design_regex": {
+   "multiscale": "pyramid(al)? conv|pyconv|multi-?scale (conv|kernel|spatial|feature|front)|(different|multiple|various|varying) (kernel|filter|receptive)[- ]?(sizes|scales)|kernel sizes of|inception|res2net|hierarchical (residual|pyramid)|feature pyramid|multi-?grained",
+   "pyconv_res2net": "pyramid(al)? conv|pyconv|res2net|hierarchical[- ]residual",
+   "3d_conv_and_resnet": "3d conv|3-d conv|spatio-?temporal conv|\\bc3d\\b|conv3d|3d cnn AND resnet|residual network"
+  },
+  "counts": {
+   "prior": {
+    "multiscale": 8,
+    "pyconv_res2net": 0,
+    "3d_conv_and_resnet": 23
+   },
+   "concurrent": {
+    "multiscale": 5,
+    "pyconv_res2net": 0,
+    "3d_conv_and_resnet": 9
+   }
+  },
+  "pids": {
+   "prior": {
+    "multiscale": [
+     "arxiv-1810.06178",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.02540",
+     "arxiv-1908.11618",
+     "arxiv-2001.08702",
+     "arxiv-2005.03846",
+     "arxiv-2005.10903"
+    ]
+   },
+   "concurrent": {
+    "multiscale": [
+     "arxiv-2007.06504",
+     "arxiv-2009.14233",
+     "arxiv-2011.07557",
+     "arxiv-2104.05418",
+     "doi-10.3390-jimaging7050091"
+    ]
+   }
+  },
+  "classified_on_reading": {
+   "prior_population": 29,
+   "multiscale_keyword_matches": 8,
+   "used_in_front_end": 4,
+   "distinct_designs": 3,
+   "design_note": "arxiv-1903.09616 and arxiv-1905.02540 share the I3D Inception front end (same first author), counted as one design",
+   "used_pids": {
+    "arxiv-1810.06178": "spatiotemporal feature pyramid (three downsampled levels) in the front end",
+    "arxiv-1903.09616": "I3D front end of 3D Inception modules (parallel kernels of several sizes)",
+    "arxiv-1905.02540": "I3D front end of 3D Inception modules (parallel kernels of several sizes)",
+    "arxiv-1908.11618": "fine-grained and medium-grained front-end branches combined"
+   },
+   "not_front_end": {
+    "arxiv-1904.04817": "Inception-ResNet named in related work",
+    "arxiv-2001.08702": "multi-scale kernels in the temporal back end only",
+    "arxiv-2005.03846": "mentions the multi-grained model in related work",
+    "arxiv-2005.10903": "two temporal kernel sizes in the back end only"
+   },
+   "kernel_pyramid_with_hierarchical_links": 0,
+   "concurrent": "5 keyword matches, none a multi-scale spatial front end on reading (reference-list or table mentions, multi-scale TCN)"
+  },
+  "whole_population_pyconv_res2net": {
+   "population": 609,
+   "prior": 0,
+   "concurrent": 0,
+   "later": [
+    "arxiv-2108.03543",
+    "arxiv-2207.05692",
+    "arxiv-2508.07233"
+   ]
+  }
+ },
+ "usual_approach_lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention": {
+  "design": "single-scale 2D kernels in a ResNet trunk after a 3D convolution",
+  "n": 25,
+  "tier": "confirmed",
+  "population_unique": 29,
+  "pids": [
+   "arxiv-2001.08702",
+   "arxiv-1811.01194",
+   "isca-stafylakis17-resnetlstm",
+   "arxiv-1802.06424"
+  ],
+  "note": "25 of 29 prior LRW / LRW-1000 decoders use no multi-scale spatial processing (21 without keyword matches, 4 matches outside the front end on reading); 3D convolution with a ResNet named in 23 of 29 (keyword matches, upper bound); multi-scale spatial front ends 4 of 29 studies, 3 distinct designs; kernel pyramid with hierarchical links 0 of 29"
+ },
+ "state_of_the_art_lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "metric": "LRW top-1 accuracy, visual only at test, no word-boundary input, trained on LRW video (157 h) with audio-token targets, mean of three seeds (95.0% with word boundaries)",
+  "value": 93.2,
+  "unit": "%",
+  "timing": "later"
+ },
+ "candidates_lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention": [
+  {
+   "pid": "arxiv-1611.05358",
+   "title": "Lip Reading Sentences in the Wild",
+   "first_public": "2016-11",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "used: attention decoder selects the relevant period of the visual sequence",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-1703.04105",
+   "title": "Combining Residual Networks with LSTMs for Lipreading (Interspeech 2017)",
+   "first_public": "2017-03",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "mention only: related-work mention",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-1710.11201",
+   "title": "Deep word embeddings for visual speech recognition",
+   "first_public": "2017-10",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "mention only: related-work mention",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "title": "End-to-End Audiovisual Speech Recognition",
+   "first_public": "2018-02",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "mention only: related-work mention",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "title": "Lip Reading Using Convolutional Auto Encoders as Feature Extractor",
+   "first_public": "2018-05",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "none named",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-1806.06053",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "first_public": "2018-06",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "used: Transformer self-attention encoder over time",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-1810.06178",
+   "title": "3D Feature Pyramid Attention Module for Robust Visual Speech Recognition",
+   "first_public": "2018-10",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "used: spatiotemporal soft attention mask aimed at key frames",
+   "multiscale_front_end": "used: spatiotemporal feature pyramid (three downsampled levels) in the front end"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "title": "LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild",
+   "first_public": "2018-10",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "none named",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-1811.01194",
+   "title": "Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs",
+   "first_public": "2018-11",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "mention only: mention; boundary indicators instead",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-1812.09336",
+   "title": "An Empirical Analysis of Deep Audio-Visual Models for Speech Recognition",
+   "first_public": "2018-12",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "used: learned weight per time step multiplies features before the classifier",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-1903.09616",
+   "title": "On the Importance of Video Action Recognition for Visual Lipreading",
+   "first_public": "2019-03",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "none named",
+   "multiscale_front_end": "used: I3D front end of 3D Inception modules (parallel kernels of several sizes)"
+  },
+  {
+   "pid": "arxiv-1904.04817",
+   "title": "Learning from Videos with Deep Convolutional LSTM Networks",
+   "first_public": "2019-04",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "mention only: attention decoder used on LRS2 only, LSTM on LRW",
+   "multiscale_front_end": "not in the front end: Inception-ResNet named in related work"
+  },
+  {
+   "pid": "arxiv-1905.02540",
+   "title": "Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading",
+   "first_public": "2019-05",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "none named",
+   "multiscale_front_end": "used: I3D front end of 3D Inception modules (parallel kernels of several sizes)"
+  },
+  {
+   "pid": "arxiv-1905.03968",
+   "title": "MobiVSR: A Visual Speech Recognition Solution for Mobile Devices",
+   "first_public": "2019-05",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "none named",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-1908.11618",
+   "title": "Multi-Grained Spatio-temporal Modeling for Lip-reading",
+   "first_public": "2019-08",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "used: temporal attention on the ConvLSTM input selects frames",
+   "multiscale_front_end": "used: fine-grained and medium-grained front-end branches combined"
+  },
+  {
+   "pid": "arxiv-1911.06095",
+   "title": "Towards Pose-invariant Lip-Reading",
+   "first_public": "2019-11",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "none named",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-2001.08702",
+   "title": "Lipreading using Temporal Convolutional Networks",
+   "first_public": "2020-01",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "none named",
+   "multiscale_front_end": "not in the front end: multi-scale kernels in the temporal back end only"
+  },
+  {
+   "pid": "arxiv-2003.03206",
+   "title": "Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recogn",
+   "first_public": "2020-03",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "mention only: spatial-channel attention (CBAM), not over time",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-2003.03983",
+   "title": "Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading",
+   "first_public": "2020-03",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "used: attention decoder over input time steps",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-2003.05709",
+   "title": "Deformation Flow Based Two-Stream Network for Lip Reading",
+   "first_public": "2020-03",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "mention only: mention of key frames only",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-2003.06439",
+   "title": "Mutual Information Maximization for Effective Lip Reading",
+   "first_public": "2020-03",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "used: learned frame weights, weighted average of back-end outputs replaces the plain average",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-2005.03846",
+   "title": "Synchronous Bidirectional Learning for Multilingual Lip Reading",
+   "first_public": "2020-05",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "used: self-attention blocks weight time steps to form the final representation",
+   "multiscale_front_end": "not in the front end: mentions the multi-grained model in related work"
+  },
+  {
+   "pid": "arxiv-2005.10903",
+   "title": "SpotFast Networks with Memory Augmented Lateral Transformers for Lipreading",
+   "first_public": "2020-05",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "none named",
+   "multiscale_front_end": "not in the front end: two temporal kernel sizes in the back end only"
+  },
+  {
+   "pid": "arxiv-2006.08599",
+   "title": "\"Notic My Speech\" -- Blending Speech Patterns With Multimedia",
+   "first_public": "2020-05",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "used: temporal attention learns the importance of frames (view-temporal attention)",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "cvf-xu20-aemsr",
+   "title": "Discriminative Multi-modality Speech Recognition",
+   "first_public": "2020-05",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "mention only: self-attention in the sentence model; LRW word model is P3D-based",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "cvf-zhang19-stfcsl",
+   "title": "Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading",
+   "first_public": "2019-10",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "used: local self-attention over time",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "doi-10.1007-978-3-319-54184-6_6",
+   "title": "Lip Reading in the Wild",
+   "first_public": "2016-11",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "mention only: term matches filter weights, not frames",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "isca-thangthai17-dnnsdt",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "first_public": "2017-09",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "none named",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "title": "Lip Reading with Hahn Convolutional Neural Networks",
+   "first_public": "2019-04",
+   "timing": "prior",
+   "decision": "include",
+   "frame_weighting": "none named",
+   "multiscale_front_end": "none named"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "title": "Towards Practical Lipreading with Distilled and Efficient Models",
+   "first_public": "2020-07",
+   "timing": "concurrent",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2009.14233",
+   "title": "Lip-reading with Densely Connected Temporal Convolutional Networks",
+   "first_public": "2020-09",
+   "timing": "concurrent",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2011.07557",
+   "title": "Learn an Effective Lip Reading Model without Pains",
+   "first_public": "2020-11",
+   "timing": "concurrent",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2102.06657",
+   "title": "End-to-End Audio-Visual Speech Recognition with Conformers",
+   "first_public": "2021-02",
+   "timing": "concurrent",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2104.05418",
+   "title": "Contrastive Learning of Global-Local Video Representations",
+   "first_public": "2021-04",
+   "timing": "concurrent",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2106.09171",
+   "title": "LiRA: Learning Visual Speech Representations from Audio through Self-supervision",
+   "first_public": "2021-06",
+   "timing": "concurrent",
+   "decision": "include"
+  },
+  {
+   "pid": "cvf-ren21-master-kd",
+   "title": "Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading",
+   "first_public": "2021-06",
+   "timing": "concurrent",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.3390-jimaging7050091",
+   "title": "Lip Reading by Alternating between Spatiotemporal and Spatial Convolutions",
+   "first_public": "2021-05",
+   "timing": "concurrent",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-liu20r-lipgraph",
+   "title": "Lip Graph Assisted Audio-Visual Speech Recognition Using Bidirectional Synchronous Fusion",
+   "first_public": "2020-09",
+   "timing": "concurrent",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2108.03543",
+   "title": "Spatio-Temporal Attention Mechanism and Knowledge Distillation for Lip Reading",
+   "first_public": "2021-08",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2111.01740",
+   "title": "Personalized One-Shot Lipreading for an ALS Patient",
+   "first_public": "2021-11",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2202.07428",
+   "title": "Learning Contextually Fused Audio-visual Representations for Audio-visual Speech Recogniti",
+   "first_public": "2022-02",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "first_public": "2022-02",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2203.07996",
+   "title": "Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognitio",
+   "first_public": "2022-03",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2204.01265",
+   "title": "Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Vid",
+   "first_public": "2022-04",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2204.01725",
+   "title": "Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading",
+   "first_public": "2022-04",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2207.05692",
+   "title": "Lip-Listening: Mixing Senses to Understand Lips using Cross Modality Knowledge Distillatio",
+   "first_public": "2022-07",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "title": "Speaker-adaptive Lip Reading with User-dependent Padding",
+   "first_public": "2022-08",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2209.01383",
+   "title": "Training Strategies for Improved Lip-reading",
+   "first_public": "2022-09",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2211.10883",
+   "title": "Audio-visual video face hallucination with frequency supervision and cross modality suppor",
+   "first_public": "2022-11",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "first_public": "2023-01",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2302.05907",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "first_public": "2023-02",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2302.08102",
+   "title": "Prompt Tuning of Deep Neural Networks for Speaker-adaptive Visual Speech Recognition",
+   "first_public": "2023-02",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2303.08536",
+   "title": "Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling an",
+   "first_public": "2023-03",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "title": "Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels",
+   "first_public": "2023-03",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2305.04542",
+   "title": "Multi-Temporal Lip-Audio Memory for Visual Speech Recognition",
+   "first_public": "2023-05",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2308.08488",
+   "title": "Improving Audio-Visual Speech Recognition by Lip-Subword Correlation Based Visual Pre-trai",
+   "first_public": "2023-08",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2308.09311",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge ",
+   "first_public": "2023-08",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2310-04858-romanian",
+   "title": "End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibi",
+   "first_public": "2023-10",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2310.05058",
+   "title": "Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading",
+   "first_public": "2023-10",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2402.11520",
+   "title": "Cross-Attention Fusion of Visual and Geometric Features for Large Vocabulary Arabic Liprea",
+   "first_public": "2024-02",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "title": "Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer",
+   "first_public": "2024-05",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token S",
+   "first_public": "2024-06",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "title": "Tailored Design of Audio-Visual Speech Recognition Models using Branchformers",
+   "first_public": "2024-07",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2408.16564",
+   "title": "Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition",
+   "first_public": "2024-08",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2409.00481",
+   "title": "DCIM-AVSR: Efficient Audio-Visual Speech Recognition via Dual Conformer Interaction Module",
+   "first_public": "2024-09",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2409.05307",
+   "title": "RAL: Redundancy-Aware Lipreading Model Based on Differential Learning with Symmetric Views",
+   "first_public": "2024-09",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "title": "Uncovering the Visual Contribution in Audio-Visual Speech Recognition",
+   "first_public": "2024-12",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2501.04204",
+   "title": "LipGen: Viseme-Guided Lip Video Generation for Enhancing Visual Speech Recognition",
+   "first_public": "2025-01",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2502.04834",
+   "title": "Lightweight Operations for Visual Speech Recognition",
+   "first_public": "2025-02",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "title": "SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer",
+   "first_public": "2025-05",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2505.13784",
+   "title": "Transfer Learning from Visual Speech Recognition to Mouthing Recognition in German Sign La",
+   "first_public": "2025-05",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2506.16073",
+   "title": "TD3Net: A temporal densely connected multi-dilated convolutional network for lipreading",
+   "first_public": "2025-06",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2507.18863",
+   "title": "Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconst",
+   "first_public": "2025-07",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2508.02460",
+   "title": "InfoSyncNet: Information Synchronization Temporal Convolutional Network for Visual Speech ",
+   "first_public": "2025-08",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2508.07233",
+   "title": "Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resour",
+   "first_public": "2025-08",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2508.13576",
+   "title": "End-to-End Audio-Visual Learning for Cochlear Implant Sound Coding Simulations in Noisy En",
+   "first_public": "2025-08",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2508.17894",
+   "title": "Designing Practical Models for Isolated Word Visual Speech Recognition",
+   "first_public": "2025-08",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2606-00751-filmhp",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "first_public": "2026-06",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2606-07259-genvsr",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "first_public": "2026-06",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2607-08236-tvta",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "first_public": "2026-07",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "cmc-nestlipgnn",
+   "title": "NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Le",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2024.01506156",
+   "title": "Text Extraction and Translation Through Lip Reading using Deep Learning",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10510743-v1",
+   "title": "CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11207165-v1",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-3852300-v1",
+   "title": "Lip2Text: Sentence-Level Lipreading on English Speakers Using the Deep Learning Approach",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.22452-mjcs.vol38no4.4",
+   "title": "LIPCOORDNET: A Dual-Stream Deep Learning Architecture for Visual Speech Recognition Using ",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.28991-esj-2024-08-06-024",
+   "title": "SlowFast-TCN: A Deep Learning Approach for Visual Speech Recognition",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.3390-e27111121",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series ",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.3390-s22103732",
+   "title": "Learning the Relative Dynamic Features for Word-Level Lipreading",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.3390-s23042053",
+   "title": "Improving Speech Recognition Performance in Noisy Environments by Enhancing Lip Reading Ac",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.3390-s23042284",
+   "title": "Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devices",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.3390-s25082366",
+   "title": "A Novel Approach for Visual Speech Recognition Using the Partition-Time Masking and Swin T",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "hal-3326002-frontal",
+   "title": "Robust Face Frontalization For Visual Speech Recognition",
+   "first_public": "2021-08",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "ieee-9777678-dmclr",
+   "title": "Using Lip Reading Recognition to Predict Daily Mandarin Conversation",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "ijraset-77475-deeplip",
+   "title": "DeepLip: A Hybrid CNN-RNN-LSTM Framework for End-to-End Visual Speech Recognition using CT",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "interspeech-2023-969-pov",
+   "title": "Another Point of View on Visual Speech Recognition",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-wu21e_interspeech",
+   "title": "Audio-Visual Multi-Talker Speech Recognition in A Cocktail Party",
+   "first_public": "2021-09",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-yang23w-e2eavsr",
+   "title": "An Improved End-to-End Audio-Visual Speech Recognition Model",
+   "first_public": "2023-09",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "mdpi-math11071733",
+   "title": "Research on Robust Audio-Visual Speech Recognition Algorithms",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "stj-13-1-18-assamese-lip",
+   "title": "Analysis of Lip Reading of Assamese Digits using Deep Learning",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2012.14360",
+   "decision": "exclude",
+   "reason": "target (arXiv version)"
+  },
+  {
+   "pid": "isca-chen21k-hpc",
+   "decision": "exclude",
+   "reason": "target (Interspeech version)"
+  },
+  {
+   "pid": "isca-chen21k_interspeech",
+   "decision": "exclude",
+   "reason": "target (Interspeech version, second record)"
+  }
+ ],
+ "known_item_recall_lip-reading-with-hierarchical-pyramidal-convolution-and-self-attention": {
+  "items": 11,
+  "found_by_search": 10,
+  "recall": 0.91,
+  "missed": [
+   "isca-liu20r-lipgraph (component records do not name LRW; added on citation)"
+  ],
+  "note": "LRW decoders cited by the target (Table 1 and Sec. 1) that are in the collection"
+ }
 }

@@ -1,0 +1,641 @@
+{
+ "target": {
+  "pid": "arxiv-2012.14360",
+  "pids": [
+   "arxiv-2012.14360",
+   "isca-chen21k-hpc",
+   "isca-chen21k_interspeech"
+  ],
+  "title": "Lip-reading with Hierarchical Pyramidal Convolution and Self-Attention",
+  "authors": [
+   "Chen, Hang",
+   "Du, Jun",
+   "Hu, Yu",
+   "Dai, Li-Rong",
+   "Lee, Chin-Hui",
+   "Yin, Bao-Cai"
+  ],
+  "venue": "arXiv:2012.14360 (v1, 28 Dec 2020); later version: Interspeech 2021, pp. 3001-3005, as \"Automatic Lip-Reading with Hierarchical Pyramidal Convolution and Self-Attention for Image Sequences with No Word Boundaries\", doi:10.21437/Interspeech.2021-723",
+  "first_public": "2020-12",
+  "version": "arXiv v1 (2012.14360v1); Interspeech 2021 version read for Table 2 rows N7-N8",
+  "read": {
+   "text": true,
+   "pdf": "Table 1, Table 2 from the text; Figs. 5-7 values not stated in the text",
+   "code": null,
+   "external": {
+    "arxiv-1904.01169": {
+     "url": "https://arxiv.org/abs/1904.01169",
+     "retrieved": "2026-12-11",
+     "part": "abstract"
+    },
+    "arxiv-2006.11538": {
+     "url": "https://arxiv.org/abs/2006.11538",
+     "retrieved": "2026-12-11",
+     "part": "abstract"
+    }
+   }
+  },
+  "cited_decoders": {
+   "M06": [
+    "arxiv-1802.06424",
+    "arxiv-1905.02540",
+    "arxiv-2001.08702",
+    "doi-10.1007-978-3-319-54184-6_6",
+    "arxiv-1611.05358",
+    "arxiv-1810.06990",
+    "isca-stafylakis17-resnetlstm",
+    "arxiv-1811.01194",
+    "arxiv-1908.11618",
+    "cvf-xu20-aemsr",
+    "isca-liu20r-lipgraph"
+   ]
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Headline: 86.83% LRW top-1, 1.53 points above the stated state of the art",
+   "value": "86.83",
+   "unit": "% top-1",
+   "condition": "LRW test set (25,000 clips, 500 words), visual only, no word-boundary input, trained on LRW only, top-1 accuracy, one value per system",
+   "quote": "posed model has achieved 86.83% accuracy, yielding 1.53% absolute improvement over the current state-of-the-art",
+   "loc": "Abstract"
+  },
+  {
+   "id": "t2",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Baseline (3D conv + ResNet-18 + MS-TCN, average consensus) 85.3%",
+   "value": "85.3",
+   "unit": "% top-1",
+   "condition": "LRW test set (25,000 clips, 500 words), visual only, no word-boundary input, trained on LRW only, top-1 accuracy, one value per system",
+   "quote": "baseline ResNet-18 Average F 85.3",
+   "loc": "Table 2"
+  },
+  {
+   "id": "t3",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Self-attention consensus only (N1) 86.47%",
+   "value": "86.47",
+   "unit": "% top-1",
+   "condition": "LRW test set (25,000 clips, 500 words), visual only, no word-boundary input, trained on LRW only, top-1 accuracy, one value per system",
+   "quote": "N1 ResNet-18 Self-attention F 86.47",
+   "loc": "Table 2"
+  },
+  {
+   "id": "t4",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "PyConv front end only (N2) 85.88%",
+   "value": "85.88",
+   "unit": "% top-1",
+   "condition": "LRW test set (25,000 clips, 500 words), visual only, no word-boundary input, trained on LRW only, top-1 accuracy, one value per system",
+   "quote": "N2 Py-ResNet-18 Average F 85.88",
+   "loc": "Table 2"
+  },
+  {
+   "id": "t5",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "HPConv front end only (N3) 86.45%",
+   "value": "86.45",
+   "unit": "% top-1",
+   "condition": "LRW test set (25,000 clips, 500 words), visual only, no word-boundary input, trained on LRW only, top-1 accuracy, one value per system",
+   "quote": "N3 HP-ResNet-18 Average F 86.45",
+   "loc": "Table 2"
+  },
+  {
+   "id": "t6",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "HPConv + self-attention (N4) 86.83%",
+   "value": "86.83",
+   "unit": "% top-1",
+   "condition": "LRW test set (25,000 clips, 500 words), visual only, no word-boundary input, trained on LRW only, top-1 accuracy, one value per system",
+   "quote": "N4 (Our) HP-ResNet-18 Self-attention F 86.83",
+   "loc": "Table 2"
+  },
+  {
+   "id": "t7",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "With LRW word boundaries: average consensus 88.60%, self-attention 88.59%",
+   "value": "88.60",
+   "unit": "% top-1",
+   "condition": "LRW test, visual only, word boundaries given (retrained baseline and N1)",
+   "quote": "N5 ResNet-18 Average T 88.60 N6 ResNet-18 Self-attention T 88.59",
+   "loc": "Table 2"
+  },
+  {
+   "id": "t8",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors concede the self-attention consensus does nothing once manual word boundaries are used",
+   "quote": "self-attention based consensus basically does not work",
+   "loc": "Sec. 4.2"
+  },
+  {
+   "id": "t9",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors read the attention as a learned soft word boundary, less accurate than the manual one",
+   "quote": "It does the similar thing as manual word boundary, but not as accurate.",
+   "loc": "Sec. 4.2"
+  },
+  {
+   "id": "t10",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Novelty claim: first to bring multi-scale processing into the front end and to change the consensus for word-level lip reading",
+   "quote": "processing into the frontend and proposing changes in consensus for word-level lip-reading",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t11",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Claims the state of the art by a wide margin",
+   "quote": "by a wide margin on LRW",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t12",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "HPConv claimed to benefit the model much more than PyConv",
+   "quote": "HPConv beniﬁts the model much more than the PyConv",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "t13",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Hierarchical connection between adjacent pyramid levels is the main novelty of HPConv",
+   "quote": "between adjacent layers of the pyramid",
+   "loc": "Sec. 3.1"
+  },
+  {
+   "id": "t14",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Kernel sizes 3, 5, 7, 9 in four pyramid levels, replacing the second convolution of every ResNet-18 basic block",
+   "value": "4",
+   "unit": "pyramid levels",
+   "quote": "5, 7, 9 as default in our experiments",
+   "loc": "Sec. 3.1"
+  },
+  {
+   "id": "t15",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Self-attention consensus: 8 heads, dk = dv = 64, added to the average",
+   "value": "8",
+   "unit": "heads",
+   "quote": "In this work we employ N = 8 heads",
+   "loc": "Sec. 3.2"
+  },
+  {
+   "id": "t16",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "All models trained with the baseline recipe of Martinez et al.",
+   "quote": "all models following the same method as the baseline",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t17",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Average over time steps called the most popular consensus",
+   "quote": "The most popular consensus method currently is to average over all the time steps",
+   "loc": "Sec. 3.2"
+  },
+  {
+   "id": "t18",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Target Table 1 lists Wang 2019 [22] with average consensus at 83.3%",
+   "value": "83.3",
+   "unit": "% top-1",
+   "quote": "",
+   "loc": "Table 1",
+   "quote_sha1": "a9536e1f9b3788b3d410a17c9abbc499ab23efb2"
+  },
+  {
+   "id": "t19",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Target Table 1 lists the two-stream I3D front end [14] at 84.07%",
+   "value": "84.07",
+   "unit": "% top-1",
+   "quote": "",
+   "loc": "Table 1",
+   "quote_sha1": "4fce7076b9c0587c90ef8f74e87c720aff6908ba"
+  },
+  {
+   "id": "u1",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "Number of training runs or seeds per system, and any spread",
+   "quote": "",
+   "loc": "Secs. 4-4.2, Table 2"
+  },
+  {
+   "id": "u2",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "Whether the 85.3% baseline was retrained or copied from Martinez et al. (it equals the published value)",
+   "quote": "",
+   "loc": "Sec. 4, Table 2"
+  },
+  {
+   "id": "u3",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M13",
+   "text": "Parameter count, FLOPs or run time of HP-ResNet-18 versus ResNet-18",
+   "quote": "",
+   "loc": "Secs. 3-4"
+  },
+  {
+   "id": "u4",
+   "paper": "arxiv-2012.14360",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "Which split selected checkpoints and the kernel set",
+   "quote": "",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "i1",
+   "paper": "isca-chen21k-hpc",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Interspeech version: HPConv with word boundaries 89.38% (average and self-attention alike)",
+   "value": "89.38",
+   "unit": "% top-1",
+   "condition": "LRW test, visual only, word boundaries given",
+   "quote": "N7 HP-ResNet-18 Average T 89.38 N8 HP-ResNet-18 Self-attention T 89.38",
+   "loc": "Table 2 (Interspeech 2021 version)"
+  },
+  {
+   "id": "i2",
+   "paper": "isca-chen21k-hpc",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Interspeech version states N6, N7 and N8 are all better than N5, although N6 (88.59) is below N5 (88.60)",
+   "quote": "we can see N6, N7 and N8 are all better than N5",
+   "loc": "Sec. 3 (Interspeech 2021 version)"
+  },
+  {
+   "id": "i3",
+   "paper": "isca-chen21k-hpc",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Interspeech version keeps the claim of the best performance on LRW",
+   "quote": "attaining the best performance on LRW",
+   "loc": "Sec. 3 (Interspeech 2021 version)"
+  },
+  {
+   "id": "p1",
+   "paper": "arxiv-2001.08702",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "MS-TCN baseline (Martinez et al., Jan 2020): 85.3% LRW, the best prior value under the same condition",
+   "value": "85.3",
+   "unit": "% top-1",
+   "condition": "LRW test set (25,000 clips, 500 words), visual only, no word-boundary input, trained on LRW only, top-1 accuracy, one value per system",
+   "quote": "Multi-Scale TCN (Ours) ResNet18∗ 85.3 41.4",
+   "loc": "Table 1"
+  },
+  {
+   "id": "p2",
+   "paper": "arxiv-2003.06439",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Zhao et al. (Mar 2020): an extra LSTM assigns a weight to every frame and the sequence representation is the weighted average of the back-end outputs",
+   "quote": "the ﬁnal global representation is obtained as the weighted average of the outputs Z",
+   "loc": "Sec. III-C"
+  },
+  {
+   "id": "p3",
+   "paper": "arxiv-2003.06439",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Zhao et al.: adding the learned frame weighting (GMIM) to the LMIM model raises LRW from 83.33% to 84.41%",
+   "value": "84.41",
+   "unit": "% top-1",
+   "condition": "LRW test, visual only, no word-boundary input",
+   "quote": "Baseline+LMIM 83.33% The Proposed GLMIM 84.41%",
+   "loc": "Table III"
+  },
+  {
+   "id": "p4",
+   "paper": "arxiv-1812.09336",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Walawalkar et al. (Dec 2018): a learned weight per time step multiplies the features before the classifier on LRW, about 4 points gain for video only",
+   "value": "4",
+   "unit": "points",
+   "quote": "improves the performance by around 4% for the video only model",
+   "loc": "Sec. 1, Sec. 4.1"
+  },
+  {
+   "id": "p5",
+   "paper": "arxiv-1812.09336",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Walawalkar et al.: the attention weighs time-step feature vectors",
+   "quote": "This attention is used to weigh the importance of time-step feature vectors",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "p6",
+   "paper": "arxiv-2005.03846",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Luo et al. (May 2020): self-attention blocks weight time steps to form the final encoder representation on LRW",
+   "quote": "self-attention blocks are used to weight the patterns at different time steps in the visual sequence",
+   "loc": "Sec. 3.1"
+  },
+  {
+   "id": "p7",
+   "paper": "arxiv-2005.03846",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Luo et al.: 87.32% on LRW, trained with LRW-1000 added and scored as 1 - WER over phoneme sequences",
+   "value": "87.32",
+   "unit": "%",
+   "condition": "LRW test, training on LRW + LRW-1000, phoneme-sequence decoding, Acc = 1 - WER",
+   "quote": "Ours (SBL-All-Flag) Decoding 87.32% 56.85%",
+   "loc": "Table 5"
+  },
+  {
+   "id": "p8",
+   "paper": "arxiv-2005.03846",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Luo et al.: accuracy is computed from phoneme sequences",
+   "quote": "WER is computed by comparing the predicted and ground truth phoneme sequence",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "p9",
+   "paper": "arxiv-1811.01194",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M07",
+   "text": "Stafylakis et al. (Nov 2018): 11.92% LRW error with word-boundary indicator variables, 15.67% without",
+   "value": "11.92",
+   "unit": "% error",
+   "condition": "LRW test, visual only, ResNet + BiLSTM",
+   "quote": "V15 Indicator variables 11.92 V16 Not used 15.67",
+   "loc": "Table 6"
+  },
+  {
+   "id": "p10",
+   "paper": "arxiv-1905.02540",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Weng and Kitani (May 2019): I3D front end built from 3D Inception modules, i.e. parallel branches with several kernel sizes",
+   "quote": "a series of 3D inception modules (the 3D extension of the 2D inception [42] module)",
+   "loc": "Sec. 3.1.3"
+  },
+  {
+   "id": "p11",
+   "paper": "arxiv-1905.02540",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Weng and Kitani: 84.07% on LRW test",
+   "value": "84.07",
+   "unit": "% top-1",
+   "quote": "",
+   "loc": "Table 1",
+   "quote_sha1": "313a27bd89379933f0faa6c127f8ab44eb8436bb"
+  },
+  {
+   "id": "p12",
+   "paper": "arxiv-1908.11618",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Wang (Aug 2019): front end extracts fine-grained and medium-grained features, combined; back end ConvLSTM with temporal attention",
+   "quote": "we ﬁrst extract both frame-level ﬁne-grained features and short-term medium-grained features by the visual front-end",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p13",
+   "paper": "arxiv-1908.11618",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Wang: bidirectional ConvLSTM augmented with temporal attention",
+   "quote": "",
+   "loc": "Abstract",
+   "quote_sha1": "161ddecf15ce7852f10883b6a77f352ce08503d5"
+  },
+  {
+   "id": "p14",
+   "paper": "arxiv-1810.06178",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Xiao (Oct 2018): spatiotemporal feature pyramid in the front end produces an attention mask",
+   "quote": "the input features are downsampled for 3 times in both the spatial and temporal dimensions to construct spatiotemporal feature pyramids",
+   "loc": "Abstract"
+  },
+  {
+   "id": "c1",
+   "paper": "arxiv-2007.06504",
+   "role": "concurrent",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Ma et al. (Jul 2020, [concurrent]): distilled ResNet-18 + MS-TCN student 87.9% on LRW, single model",
+   "value": "87.9",
+   "unit": "% top-1",
+   "condition": "LRW test set (25,000 clips, 500 words), visual only, no word-boundary input, trained on LRW only, top-1 accuracy, one value per system; self-distillation",
+   "quote": "ResNet-18 + MS-TCN - Student 3 87.9",
+   "loc": "Table 1"
+  },
+  {
+   "id": "c2",
+   "paper": "arxiv-2009.14233",
+   "role": "concurrent",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Ma et al. (Sep 2020, [concurrent]): DC-TCN 88.36% on LRW",
+   "value": "88.36",
+   "unit": "% top-1",
+   "condition": "LRW test set (25,000 clips, 500 words), visual only, no word-boundary input, trained on LRW only, top-1 accuracy, one value per system",
+   "quote": "Our ﬁnal model achieves 88.36 % accuracy",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "s1",
+   "paper": "arxiv-2406.12233",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "SyncVSR (2024, [later]): 93.2% without and 95.0% with word boundaries on LRW, mean of three seeds (sd 0.1 without)",
+   "value": "93.2",
+   "unit": "% top-1",
+   "condition": "LRW test, visual only, trained on LRW video (157 h) with audio-token targets",
+   "quote": "SyncVSR Transformer 157 93.2 ± 0.1 95.0 ± 0.0 58.2 ± 0.0",
+   "loc": "Table 1"
+  },
+  {
+   "id": "s2",
+   "paper": "arxiv-2406.12233",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "SyncVSR metrics are the average of three random seeds",
+   "quote": "metrics were obtained from the average of three random seeds.",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "s3",
+   "paper": "arxiv-2406.12233",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "SyncVSR: WB marks word-boundary use",
+   "quote": "WB implies the usage of word boundary",
+   "loc": "Table 1 caption"
+  },
+  {
+   "id": "s4",
+   "paper": "arxiv-2406.12233",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "SyncVSR Table 1 lists Training Strategy (Ma et al. 2022, DC-TCN, LRW video only, no audio-token targets) at 90.4% without and 92.1% with word boundaries",
+   "value": "90.4",
+   "unit": "% top-1",
+   "condition": "LRW test, visual only, LRW video (157 h), no audio-token targets",
+   "quote": "Training Strategy [31] DC-TCN 157 90.4 92.1",
+   "loc": "Table 1"
+  },
+  {
+   "id": "s5",
+   "paper": "arxiv-2406.12233",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "SyncVSR targets are quantized acoustic tokens from the pretrained vq-wav2vec",
+   "quote": "quantized acoustic tokens from vq-wav2vec [49]",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "p15",
+   "paper": "arxiv-2003.06439",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Zhao et al. read the learned weights as key-frame selection without boundary input; the 84.41% row combines the weighting with a global mutual-information objective",
+   "quote": "Without sending any additional word boundary information, we observed that the model has learned the key frames precisely",
+   "loc": "Sec. IV-E"
+  },
+  {
+   "id": "x1",
+   "paper": "arxiv-1904.01169",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Res2Net (Apr 2019, general vision): hierarchical residual-like connections between channel groups within one residual block",
+   "quote": "by constructing hierarchical residual-like connections within one single residual block",
+   "loc": "Abstract"
+  },
+  {
+   "id": "x2",
+   "paper": "arxiv-2006.11538",
+   "role": "concurrent",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "PyConv (Jun 2020): a pyramid of kernels of varying size and depth inside one convolution",
+   "quote": "PyConv contains a pyramid of kernels, where each level involves different types of filters with varying size and depth",
+   "loc": "Abstract"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Does the Interspeech version add results beyond the arXiv version?",
+   "answer": "Yes: Table 2 adds N7 and N8 (HPConv with word boundaries, 89.38% each); N1-N6 are unchanged.",
+   "entry_ids": [
+    "i1",
+    "i2"
+   ]
+  },
+  {
+   "q": "Did any prior LRW decoder replace average pooling over time with learned frame weights?",
+   "answer": "Yes: Zhao et al. 2020 (learned weighted average, 84.41%) and Walawalkar et al. 2018 (learned per-time-step weights, about 4 points).",
+   "entry_ids": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ]
+  }
+ ],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}
