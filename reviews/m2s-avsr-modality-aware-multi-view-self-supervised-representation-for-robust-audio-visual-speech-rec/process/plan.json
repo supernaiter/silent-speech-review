@@ -1,0 +1,39 @@
+{
+ "slug": "m2s-avsr-modality-aware-multi-view-self-supervised-representation-for-robust-audio-visual-speech-rec",
+ "pid": "arxiv-2606-05763-m2savsr",
+ "first_public": "2026-06",
+ "changed": {
+  "M06": "frame-level quality gate and audio-visual synchrony gate scaling Whisper-Flamingo visual cross-attention",
+  "M03": "multi-view self-supervised visual encoder trained on real and synthesised views (from the authors' ICME 2025 paper)"
+ },
+ "incidental": {},
+ "inherited": {
+  "M01": "LRS3, VoxCeleb2, MISP2021 voiced speech",
+  "M02": "transcripts",
+  "M04": "voiced speech",
+  "M05": "mouth video and microphone; far-field arrays on MISP2021 and the new corpus",
+  "M07": "beam search, ROVER as in MISP2021 systems",
+  "M08": "text",
+  "M11": "public splits",
+  "M12": "one run per cell",
+  "M13": "parameter count only"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "AVSR recognisers classified by fusion design: concatenation, cross-attention, per-frame or per-token reliability weighting, synchrony-regulated fusion, gated cross-attention into a Whisper decoder; non-recognisers and reviews excluded.",
+   "pattern": "audio[- ]visual speech recognition|audiovisual speech recognition|\\bavsr\\b",
+   "metric": "MISP2021-AVSR test CER; LRS3 WER at 0 dB LRS3 babble"
+  },
+  {
+   "slot": "M03",
+   "topic": "lip-video-view-synthesis-training",
+   "reuse": null,
+   "inclusion_rule": "Lip-reading and AVSR recognisers classified by how training handles head pose: synthesised views, frontalisation, real multi-camera data, real-synthetic consistency losses.",
+   "pattern": "avsr|lip reading|visual speech recognition",
+   "metric": "LRS3 WER under view perturbation (synthesised), noisy WER"
+  }
+ ]
+}

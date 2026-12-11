@@ -1,0 +1,12 @@
+{
+ "short": "Best MISP2021 audio-visual result at publication (21.95% against 22.13% CER, one system); the lead is from one run each, against a model without Whisper pretraining.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "MISP2021-AVSR test, far-field audio and video, utterance level, CER",
+  "paper": "21.95% one system; 18.82% with ROVER (Table IV)",
+  "prior_best": "22.13% one system, 21.53% with ROVER [@dai2024modalbias]",
+  "today": "21.95% / 18.82% (this paper); no later MISP2021 test result",
+  "basis": "Same test set and metric, one run each, so the 0.18-point single-system lead is not separated from run variation; the prior used 1,000 h without extra data, M2S-AVSR starts from Whisper pretraining; ROVER members are unnamed. Under 0-dB LRS3 babble at 433 h it has 3.00% against 5.6% for Whisper-Flamingo [@rouditchenko2024whisperflamingo] on the same noise file; MMS-Llama (NoiseX) and the authors' [concurrent] AVUR-LLM [@su2026avur] (MUSAN babble, 1.7%) report lower values under other noise."
+ },
+ "position": "At publication M2S-AVSR [@su2026m2savsr] set the best MISP2021-AVSR test result, 21.95% CER for one system against 22.13% [@dai2024modalbias] and 18.82% against 21.53% with ROVER (Table IV), and it still stands (Appendix); the one-system lead is 0.18 points, one run each, over a system without Whisper's pretraining. The gain is carried by M06, a per-frame gate from visual quality and audio-visual synchrony on Whisper-Flamingo's visual cross-attention: ahead by matched result under the Whisper-Flamingo noise protocol, 2.84% 0-dB LRS3-babble WER against 5.43% for the ungated encoder and 5.57% for Whisper-Flamingo on the same data (Tables III, VI); none of 241 earlier AVSR recognisers gates visual injection by a synchrony distance (Appendix). M03, the multi-view encoder from the authors' 2025 paper [@su2025multiview], is standard: it moves noisy WER by 0.12 points and 15-degree WER by 1.11 (Table VI). Unsupported remain most of the noisy gain credited to a gate computed from the visual representation (Sec. III-C1) and the unnamed ROVER members."
+}
