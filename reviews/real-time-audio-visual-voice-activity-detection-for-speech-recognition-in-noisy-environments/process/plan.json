@@ -1,0 +1,42 @@
+{
+ "target": "isca-ishi10_avsp",
+ "first_public": "2010-09",
+ "window": "prior before 2010-03; concurrent 2010-03 to 2011-03; later after 2011-03",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "voiced speech for threshold setting and pretrained acoustic models",
+  "M02": "none; no visual model is trained",
+  "M03": "fixed lip-motion threshold 0.004 set from several speakers; pretrained male/female HMMs and speech/noise GMMs (ATRASR lineage, Ishi et al. 2008)",
+  "M04": "natural voiced Japanese keywords and sentences read from slides",
+  "M05": "web camera 640x480 at about 26 fps and a directional microphone at about 1 m",
+  "M07": "finite-state grammar of about 1000 shopping-mall keywords",
+  "M08": "recognised word sequence",
+  "M09": "none",
+  "M10": "none",
+  "M11": "prompted keywords as reference; no reference speech intervals",
+  "M13": "live run on one PC per chain; about 700 ms visual latency"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "non-acoustic-speech-activity-detection",
+   "inclusion_rule": "Systems that detect speech versus non-speech from lip or face video, alone or fused with audio, where the visual branch takes part in the decision; first public before 2010-03 for the prior population; versions merged; works the target cites included. Excluded: acoustic-only detectors, other sensors, synchrony detection, audio-visual recognisers without a speech activity detector, perception studies, corpora. Design compared: how the visual cue enters the decision (audio-visual fusion detector, visual-only detector, visual gate on the acoustic detector of a live recogniser, visual detector driving separation).",
+   "pattern": "published topic table pattern (speech activity terms with a non-acoustic modality)",
+   "design_field": "architecture|technical_essence",
+   "metric": "frame-level detection accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "non-acoustic-speech-activity-evaluation-protocol",
+   "inclusion_rule": "Same population and window as the M06 topic. Design compared: whether the detector output is scored against reference speech/non-speech labels (frames or segments) or judged only through a downstream task or functional success rates.",
+   "pattern": "same as M06",
+   "design_field": "evaluation_target",
+   "metric": "frame-level detection accuracy or error"
+  }
+ ]
+}
