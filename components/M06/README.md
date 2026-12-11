@@ -3881,6 +3881,70 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: AVSR decoders of the shared lip-reading/AVSR population (decoder rule of the published LRS2 overlapped-speech review: surveys, editorials, perception, sign-language, voice-activity, visual-only, separation-only and synthesis studies removed; versions merged by title; target excluded), dated by first public month against 2026-07: prior before 2026-01, [concurrent] 2026-01 to 2026-12. 273 unique studies: prior 231, [concurrent] 38, date unresolved 4 (year 2026 only). Classified by the fusion design the text names: reliability or dynamic stream weights, gated fusion, fusion driven by estimated feature or observation uncertainty (uncertainty compensation, missing-data likelihoods, uncertainty-aware fusion weights), a Bayesian posterior over fusion or gating weights, and learned per-frame mean and variance of the fused features. Boundary: uncertainty and Bayesian hits decided one by one (design used / mention or reference only); dynamic Bayesian network (graphical model) mentions are not a weight posterior; reliability and gating counts are mentions.
 - Used in: [UBG-Net: An Uncertainty-aware Bayesian Gating Network for Robust Audio-Visual Speech Recognition](../../reviews/ubg-net-an-uncertainty-aware-bayesian-gating-network-for-robust-audio-visual-speech-recognition/)
 
+## avsr-visual-feature-selection-and-reduction
+
+- Table: [`avsr-visual-feature-selection-and-reduction.csv`](avsr-visual-feature-selection-and-reduction.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Lip-reading or audio-visual speech recognizers whose visual features are computed from mouth-region pixels (subsampled grey levels, DCT, PCA or eigenlips, AAM appearance, ICA on optical flow), dated against 2009-06, each labelled for how the visual feature vector is reduced before the recognizer: supervised projection (LDA, HiLDA, LDA plus MLLT), unsupervised truncation or projection (highest-energy, zig-zag, low-frequency or masked DCT, top principal components, subsampling), class mutual-information ranking without a redundancy term, or mutual-information selection with a redundancy penalty. Boundary: lip-contour or geometric-only features, perception, synthesis, tracking, corpus, speaker-identification studies and overviews excluded; versions merged by title; decoders the target cites added with the design the target attributes to them; target excluded.
+- Used in: [Information Theoretic Feature Extraction for Audio-Visual Speech Recognition](../../reviews/information-theoretic-feature-extraction-for-audio-visual-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition | 2009 |  |
+| Stream weight optimization of speech and lip image sequence for audio-visual speech recognition |  |  |
+| Audio-Visual Speech Recognition with a Hybrid SVM-HMM System | 2008 |  |
+| Adaptive Decision Fusion for Audio-Visual Speech Recognition | 2008 |  |
+| Audio-visual voice command recognition in noisy conditions | 2008 |  |
+| Development and Testing of New Combined Visual Speech Parameterization | 2007 |  |
+| isca-cox08_avsp |  |  |
+| Fused HMM-Adaptation of Multi-Stream HMMs for Audio-Visual Speech Recognition | 2007 |  |
+| Weighting and Normalisation of Synchronous HMMs for Audio-Visual Speech Recognition | 2007 |  |
+| See me, hear me: integrating automatic speech recognition and lip-reading |  |  |
+| Using the multi-stream approach for continuous audio-visual speech recognition: experiments on the M2VTS database | 1998 |  |
+| An Audio-Visual Speech Recognition Framework based on Articulatory Features | 2007 |  |
+| Towards robust lipreading |  |  |
+| DCT-based video features for audio-visual speech recognition |  |  |
+| isca-hilder09_avsp |  |  |
+| isca-huang05e_interspeech |  |  |
+| isca-huang09b_interspeech |  |  |
+| Audio-visual phoneme classification for pronunciation training applications | 2007 |  |
+| isca-kolossa09_avsp |  |  |
+| isca-lan09_avsp |  |  |
+| An Efficient Lipreading Method Using the Symmetry of Lip |  |  |
+| An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition |  |  |
+| A link between cepstral shrinking and the weighted product rule in audio-visual speech recognition |  |  |
+| Problems associated with current area-based visual speech feature extraction techniques | 2005 |  |
+| A Unified Approach to Multi-Pose Audio-Visual ASR | 2007 |  |
+| An Extended Pose-Invariant Lipreading System | 2007 |  |
+| Continuous Pose-Invariant Lipreading | 2008 |  |
+| Patch-based analysis of visual speech from multiple views | 2008 |  |
+| Speechreading using shape and intensity information |  |  |
+| Efficient Likelihood Computation in Multi-Stream HMM based Audio-Visual Speech Recognition | 2004 |  |
+| Audiovisual speech recognition using multiscale nonlinear image decomposition |  |  |
+| isca-matthews98_avsp |  |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | 1997 |  |
+| Audio-visual speech recognition using MCE-based HMMs and model-dependent stream weights |  |  |
+| Stream confidence estimation for audio-visual speech recognition |  |  |
+| AUTOMATIC SPEECHREADING OF IMPAIRED SPEECH | 2001 |  |
+| Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans |  |  |
+| Audio-Visual Speech Recognition in Challenging Environments |  |  |
+| Exploiting lower face symmetry in appearance-based automatic speechreading | 2005 |  |
+| Mutual information based visual feature selection for lipreading | 2004 |  |
+| Audio-visual Integration for Robust Speech Recognition Using Maximum Weighted Stream Posteriors | 2007 |  |
+| HMM-based visual speech recognition using intensity and location normalization | 1998 |  |
+| Medium vocabulary continuous audio-visual speech recognition |  |  |
+| An Extension 2DPCA based Visual Feature Extraction Method for Audio- Visual Speech Recognition | 2007 |  |
+| A Multimodal Sensor Fusion Architecture for Audio-Visual Speech Recognition | 2007 |  |
+| Audio-visual speech recognition (JSALT 2000 summer workshop final report) | 2000 |  |
+| AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES | 1999 |  |
+| Multistream Articulatory Feature-Based Models for Visual Speech Recognition | 2009 |  |
+| Dictionary-Based Lip Reading Classification | 2006 |  |
+| Lip Location Normalized Training for Visual Speech Recognition | 2000 |  |
+| An image transform approach for HMM based automatic lipreading | 1998 |  |
+| Feature analysis for automatic speechreading | 2001 |  |
+| Moving-talker, speaker-independent feature study and baseline results using the CUAVE multimodal speech corpus | 2002 |  |
+| Mutual information eigenlips for audio-visual speech recognition | 2006 |  |
+| Relevant Feature Selection for Audio-Visual Speech Recognition | 2007 |  |
+
 ## brain-region-grouped-multi-view-encoder
 
 - Table: [`brain-region-grouped-multi-view-encoder.csv`](brain-region-grouped-multi-view-encoder.csv) (7345 slot-filled, 688 pattern match, usual design in 32, 2 read in full)
