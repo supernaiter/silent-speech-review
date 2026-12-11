@@ -5040,7 +5040,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`event-lip-temporal-aggregation.csv`](event-lip-temporal-aggregation.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Decoders that recognise speech (words, sentences or sounds) from lip event streams recorded by an event camera, visual-only or audio-visual. The design compared is where temporal modelling sits relative to spatial pooling. Boundary: event cameras used for faces without speech recognition (action units, facial analysis, speaker identity), speech enhancement, frame-video lip readers that only cite event work, and reviews are excluded; versions of one study count once.
-- Used in: [TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading](../../reviews/tvta-trajectory-aware-viseme-guided-temporal-aggregation-for-event-based-lip-reading/)
+- Used in: [Multi-grained Spatio-Temporal Features Perceived Network for Event-based Lip-Reading](../../reviews/multi-grained-spatio-temporal-features-perceived-network-for-event-based-lip-reading/), [TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading](../../reviews/tvta-trajectory-aware-viseme-guided-temporal-aggregation-for-event-based-lip-reading/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
