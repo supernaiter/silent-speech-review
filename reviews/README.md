@@ -367,6 +367,7 @@ Each paper judged component by component against the usual approach and the stat
 - [Adaptation for Soft Whisper Recognition Using a Throat Microphone](adaptation-for-soft-whisper-recognition-using-a-throat-microphone/) (2004). Paired-channel training data and stacked adaptation are standard; the evaluation is behind: quiet room only, about 420 test words, recipe chosen on test.
 - [Accurate Hidden Markov Models for Non-Audible Murmur (NAM) Recognition Based on Iterative Supervised Adaptation](accurate-hidden-markov-models-for-non-audible-murmur-nam-recognition-based-on-iterative-supervised-a/) (2003). Below retraining when published (88.62% vs 90.83% word accuracy on murmur dictation) with a sixth of the data; repeating the adaptation pass is the real gain; best today 93.9%.
 - [Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin](non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin/) (2003). Skin-contact NAM microphone, murmur mode and HMM re-estimation are standard: one speaker; the noise-immunity claim contradicts the paper's own Table 1.
+- [Continuous Speech Recognition Using Articulatory Data](continuous-speech-recognition-using-articulatory-data/) (2000). First continuous-sentence recognizer helped by measured tongue, velum and palate data (about 6% fewer errors); later work on its corpus cut errors 25%. Crude PCA fusion understates the gain.
 
 ## Itemized summaries
 
