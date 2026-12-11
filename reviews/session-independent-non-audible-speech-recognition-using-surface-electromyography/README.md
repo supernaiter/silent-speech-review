@@ -161,7 +161,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Speech Recognition Using EMG; Mime Speech Recognition](../speech-recognition-using-emg-mime-speech-recognition/) (2003). Highest five-vowel EMG accuracy of its day (above 95% on silent Japanese vowels) but not on a shared measure with the 1985 system, and matched later; noise and full-recognition claims are untested.
 - [A Wireless Brain-Machine Interface for Real-Time Speech Synthesis](../a-wireless-brain-machine-interface-for-real-time-speech-synthesis/) (2009). Closed-loop formant decoding and F1/F2 output are standard: gesture-driven formant synthesis came first; one user learns vowels; hit rate lacks a chance level; no speech measured.
 - [Decoding spoken words using local field potentials recorded from the cortical surface](../decoding-spoken-words-using-local-field-potentials-recorded-from-the-cortical-surface/) (2010). Micro-ECoG closed-set word decoding departs from 2009 intracortical formant decoding and clinical grids but stays standard: one patient, one split, selection on test data.
-- [Continuous Speech Recognition Using Articulatory Data](../continuous-speech-recognition-using-articulatory-data/) (2000). First continuous-sentence recognizer helped by measured tongue, velum and palate data (about 6% fewer errors); later work on its corpus cut errors 25%. Crude PCA fusion understates the gain.
+- [EEG classification of imagined syllable rhythm using Hilbert spectrum methods](../eeg-classification-of-imagined-syllable-rhythm-using-hilbert-spectrum-methods/) (2010). First held-out decoding of imagined syllable rhythm from EEG (58% for three rhythms, chance 33%); its borrowed Hilbert-spectrum features beat simpler methods on only one hand-picked subject.
 
 ---
 
