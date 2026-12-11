@@ -1,0 +1,12 @@
+{
+ "short": "Best LRS3 result under joint audio and video corruption at release (4.9% against 5.1% N-WER), but the gain from combining the author's methods is 0.1-0.2 points from one run each.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 AVSR, video with object occlusion and visual noise, babble/speech/music/natural audio noise at -10 to 10 dB, N-WER averaged over noise types and SNRs (CAV2vec protocol)",
+  "paper": "4.9% N-WER (CAV-MoHAVE, Table 6.1); with dual-hypothesis LLM correction 3.4% WER on LRS3 and 7.9% on LRS2 under the DualHyp protocol (Tables 6.2, 6.3)",
+  "prior_best": "5.1% N-WER, CAV2vec [@kim2025cav2vec]",
+  "today": "4.9% N-WER (this dissertation); no later result on the protocol",
+  "basis": "Same test set, corruption protocol and metric; the 0.2-point lead over CAV2vec and 0.1 over MoHAVE are one run each, with a 681M-parameter expert decoder in place of a 152M dense one; the DualHyp protocol has only the [concurrent] DualHyp paper (10.5% LRS3, 13.2% LRS2) as an earlier result [@kim2026dualhyp]."
+ },
+ "position": "On LRS3 with occluded, noisy video and four audio noise types at −10 to 10 dB, the dissertation's CAV-MoHAVE [@kim2025scalable] reaches 4.9% N-WER against 5.1% for the best prior result, the author's own CAV2vec [@kim2025cav2vec], and no later study reports this protocol (Appendix); with a dual-hypothesis LLM pass it reports 3.4% WER on LRS3 and 7.9% on LRS2 under a related protocol (Tables 6.2, 6.3). Chapters 3 to 5 republish three of the author's papers: the corrupted-prediction pretraining (M03) and the hierarchical expert decoder (M06) are standard here because both appeared months earlier [@kim2025cav2vec; @kim2025mohave], while LLM composition of hypotheses from separate recognisers (M07) is ahead, absent from all 245 earlier AVSR studies (Appendix) and shared only with the [concurrent] DualHyp paper [@kim2026dualhyp]. The new Chapter 6 claim that the two lower levels are complementary rests on 0.1 to 0.2 points from one run each (Table 6.1). On a strong head, most of the LRS2 gain comes from one-list correction, not from the second list."
+}
