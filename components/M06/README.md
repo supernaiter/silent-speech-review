@@ -1225,6 +1225,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Audiovisual Speech Recognition With a Cochlear Implant and Increased Perceptual and Cognitive Demands | 2020 |  |
 | Robust Audio-Visual Speech Recognition Using Noise-Resilient Attention and Dynamic Feature Fusion | 2026 |  |
 
+## avsr-sampled-hypothesis-voting
+
+- Table: [`avsr-sampled-hypothesis-voting.csv`](avsr-sampled-hypothesis-voting.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: AVSR decoders of the shared lip-reading/AVSR population (decoder rule of the published LRS2 overlapped-speech review: surveys, editorials, perception, sign-language, voice-activity, visual-only, separation-only and synthesis studies removed; versions merged by title; target excluded), dated by first public month against 2026-07: prior before 2026-01, [concurrent] 2026-01 to 2026-12. 273 unique studies: prior 231, [concurrent] 38, date unresolved 4 (year 2026 only). Classified by how a system turns several hypotheses into one transcript at test time: sampling one stochastic model several times (Monte Carlo dropout or weight sampling) and selecting among the samples, or combining the outputs of separately built recognisers (ROVER, majority voting, system combination). Boundary: Monte Carlo sampling used only in training, ROVER cited or reported for other teams, and length normalisation by vote are excluded; N-best rescoring of one beam is not counted.
+- Used in: [UBG-Net: An Uncertainty-aware Bayesian Gating Network for Robust Audio-Visual Speech Recognition](../../reviews/ubg-net-an-uncertainty-aware-bayesian-gating-network-for-robust-audio-visual-speech-recognition/)
+
 ## avsr-stream-fusion-and-weighting
 
 - Table: [`avsr-stream-fusion-and-weighting.csv`](avsr-stream-fusion-and-weighting.csv) (7345 slot-filled, 349 pattern match, usual design in 26, 5 read in full)
@@ -1702,6 +1708,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devices | 2023 |  |
 | Audio-visual speech and gesture recognition by sensors of mobile devices | 2023 |  |
 | Robust Audio-Visual Speech Recognition Using Noise-Resilient Attention and Dynamic Feature Fusion | 2026 |  |
+
+## avsr-uncertainty-driven-fusion
+
+- Table: [`avsr-uncertainty-driven-fusion.csv`](avsr-uncertainty-driven-fusion.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: AVSR decoders of the shared lip-reading/AVSR population (decoder rule of the published LRS2 overlapped-speech review: surveys, editorials, perception, sign-language, voice-activity, visual-only, separation-only and synthesis studies removed; versions merged by title; target excluded), dated by first public month against 2026-07: prior before 2026-01, [concurrent] 2026-01 to 2026-12. 273 unique studies: prior 231, [concurrent] 38, date unresolved 4 (year 2026 only). Classified by the fusion design the text names: reliability or dynamic stream weights, gated fusion, fusion driven by estimated feature or observation uncertainty (uncertainty compensation, missing-data likelihoods, uncertainty-aware fusion weights), a Bayesian posterior over fusion or gating weights, and learned per-frame mean and variance of the fused features. Boundary: uncertainty and Bayesian hits decided one by one (design used / mention or reference only); dynamic Bayesian network (graphical model) mentions are not a weight posterior; reliability and gating counts are mentions.
+- Used in: [UBG-Net: An Uncertainty-aware Bayesian Gating Network for Robust Audio-Visual Speech Recognition](../../reviews/ubg-net-an-uncertainty-aware-bayesian-gating-network-for-robust-audio-visual-speech-recognition/)
 
 ## brain-region-grouped-multi-view-encoder
 
