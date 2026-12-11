@@ -12,81 +12,95 @@
   "M11",
   "M12"
  ],
- "unchanged": {
-  "M01": "Two-stage training (frozen first stage plus second-stage mel refiner) and DiT/FastSpeech2 backbone taken from prior flow-matching TTS and L2S post-training lineages.",
-  "M04": "Silent talking-face/lip video as the only use-time input, taken from the standard video-to-speech (lip-to-speech) lineage.",
-  "M05": "Optical camera with 96x96 grayscale lip crops, dlib 68-landmark alignment, 16 kHz audio and 80-bin mel front end taken from the CN-CVS visual-speech processing lineage.",
-  "M07": "Speaker-embedding conditioning with no output LM, lexicon or beam search, taken from the biosignal-to-speech voice-control lineage.",
-  "M08": "HiFi-GAN neural vocoder turning refined mel spectrograms into waveform, taken from the neural-vocoder L2S lineage.",
-  "M09": "No presentation, confirmation or commit step; the absent interaction step is taken from the one-shot video-to-speech synthesis lineage.",
-  "M10": "No correction or re-entry step; the absence is taken from the one-shot video-to-speech synthesis lineage.",
-  "M13": "Offline two-4090 training and research-only CN-CVS Mandarin scope with dialects/accents deferred to future work, taken from the standard academic L2S setup."
+ "inherited": {
+  "M01": "CN-CVS speech video with paired audio for training, as in other video-to-speech work.",
+  "M04": "Overt talking-face video with audio muted at test, the standard video-to-speech setting.",
+  "M05": "Camera video, 96x96 grayscale lip crops after dlib alignment; 16 kHz audio and 80-bin mel spectrograms.",
+  "M07": "Speaker-embedding conditioning, no lexicon, language model or beam search.",
+  "M08": "HiFi-GAN vocoder turning refined mel spectrograms into a waveform.",
+  "M09": "Offline synthesis; no presentation or confirmation step.",
+  "M10": "Offline synthesis; no correction step.",
+  "M13": "Offline training on two GPUs; Mandarin CN-CVS only, dialects left to future work."
  },
  "topics": [
   {
    "slot": "M02",
-   "reuse": "components/M02/ssl-speech-unit-target.json",
    "topic": "ssl-speech-unit-target",
-   "inclusion_rule": "Include studies that synthesize speech from a non-acoustic speech signal and train the signal encoder to predict self-supervised speech representations (HuBERT units, soft units, ContentVec, wav2vec features) derived from paired or aligned audio, instead of or besides spectral targets. Boundary: exclude recognition-only studies, targets the model generates itself, and acoustic-input conversion; count versions once.",
+   "inclusion_rule": "Speech synthesized from a non-acoustic signal with the encoder trained to predict self-supervised speech representations from paired audio; recognition-only studies, self-generated targets and acoustic-input conversion excluded; versions counted once.",
    "pattern": "(?s)^(?=.*?(to-speech|speech synthesis|synthesi[sz]ed speech|voicing|vocoder|speech reconstruction))(?=.*?(hubert|soft (speech )?unit|speech unit|contentvec|wav2vec|self-supervised speech))",
    "metric_pattern": "\\bWER\\b|word error",
    "better": "lower",
-   "design_regex_added": [
-    "asr_finetuned_ssl_target",
-    "hubert_unit_target",
-    "f0_target"
-   ]
+   "design_regex": {
+    "hubert_unit_target": "HuBERT",
+    "f0_target": "\\bF0\\b|pitch (contour|target|predictor)",
+    "asr_finetuned_ssl_target": "ASR-fine-?tuned|fine-?tuned (for|on) ASR|w2v2-ft"
+   },
+   "dating": "prior: first public before 2025-03; concurrent: 2025-03 to 2026-03; later: after 2026-03",
+   "topic_table": "components/M02/ssl-speech-unit-target.json"
   },
   {
    "slot": "M03",
    "topic": "cross-lingual-encoder-transfer-to-video-speech",
-   "inclusion_rule": "Include lip-reading, visual speech recognition and video-to-speech studies whose ledger names a non-English target language (Mandarin, Chinese, German, Korean, Spanish and others) or a multilingual or cross-lingual setting, and classify from the full text (reference list removed) whether the visual encoder is pretrained on English or other external data and then transferred, is an AV-HuBERT-family encoder, or is trained from scratch. Boundary: a study counts under every design its text names (upper bound; related-work mentions included); audio-only encoders excluded; versions counted once.",
+   "inclusion_rule": "Lip-reading, visual speech recognition and video-to-speech studies that name a non-English target language or a multilingual or cross-lingual setting; designs compared: visual encoder trained from scratch, transferred from English or other-language pretraining, or AV-HuBERT-family; audio-only encoders excluded; versions counted once.",
    "pattern": "(?s)^(?=.*(modalities=optical_camera|lip ?reading|lipreading|visual speech|lip-to-speech|video-to-speech|lip video))(?=.*\\b(mandarin|chinese|cantonese|german|korean|japanese|spanish|french|portuguese|italian|arabic|russian|turkish|persian|hindi|multilingual|cross-lingual|non-english)\\b)",
    "metric_pattern": "\\bCER\\b|character error rate|\\bTER\\b|tone error rate",
    "better": "lower",
    "metric": "CER/TER (character/tone error rate) of the target-language synthesis, lower is better",
-   "design_regex": [
-    "avhubert_encoder",
-    "english_pretrained_transfer",
-    "target_language_only"
-   ]
+   "design_regex": {
+    "avhubert_encoder": "AV-?HuBERT",
+    "english_or_crosslingual_transfer": "cross-?lingual|transferability|transfer(red|ring)? (learning )?from English|English[- ](only )?pre-?train|pre-?trained (only )?on (English|LRS3|LRS2|VoxCeleb2)|multi-?lingual (audio-visual )?(pre-?train|data)",
+    "from_scratch": "from scratch|randomly initiali[sz]ed|random initiali[sz]ation"
+   },
+   "dating": "prior: first public before 2025-03; concurrent: 2025-03 to 2026-03; later: after 2026-03",
+   "topic_table": "components/M03/cross-lingual-encoder-transfer-to-video-speech.json"
   },
   {
    "slot": "M06",
-   "reuse": "components/M06/video-to-speech-one-to-many-decoder.json",
    "topic": "video-to-speech-one-to-many-decoder",
-   "inclusion_rule": "Include the video-to-speech population of components/M06/video-to-speech-synthesis (speech waveform synthesized from talking-face or lip video, audio muted at test) and classify, from the full text with the reference list removed, how the acoustic decoder handles the one-to-many mapping: explicit pitch or energy (variance) predictors, flow-based decoders (normalizing flow, flow matching, rectified flow), diffusion decoders, adversarial training with a discriminator, and self-supervised speech-unit conditioning. Boundary: a study counts under every design its text names (upper bound; related-work mentions included); audio-visual enhancement with noisy audio at test, talking-head generation and video-to-text-to-TTS pipelines excluded; versions counted once.",
+   "inclusion_rule": "Video-to-speech studies (speech synthesized from talking-face or lip video, audio muted at test), compared by decoder design; enhancement with noisy audio at test, talking-head generation and video-to-text-to-speech pipelines excluded; versions counted once.",
    "pattern": "(?s)^(?=.*(modalities=optical_camera|lip video|mouth video|face video|silent video|lip movements))(?=.*(task_family=speech_reconstruction|lip-to-speech|lip to speech|video-to-speech|video to speech|speech reconstruction from|synthesi[sz]ed speech|vocoder))",
    "metric_pattern": "WER|word error",
-   "better": "lower"
+   "better": "lower",
+   "design_regex": {
+    "adversarial_training": "adversarial|discriminator",
+    "flow_decoder": "flow[- ]matching|rectified flow|normali[sz]ing flow|flow-based (decoder|model|generat)",
+    "pitch_predictor": "(pitch|F0) (predictor|encoder|prediction|contour prediction)|predict(s|ed|ing)? (the )?(F0|pitch)",
+    "lexical_tone": "lexical tones?|tonal language|tone error",
+    "mandarin_or_chinese": "Mandarin|Chinese (speech|lip|dataset|corpus)|CMLR|CN-CVS"
+   },
+   "dating": "prior: first public before 2025-03; concurrent: 2025-03 to 2026-03; later: after 2026-03",
+   "topic_table": "components/M06/video-to-speech-one-to-many-decoder.json"
   },
   {
    "slot": "M11",
    "topic": "asr-retranscribed-evaluation-reference",
-   "inclusion_rule": "Include the video-to-speech population of components/M06 (speech waveform synthesized from talking-face or lip video, audio muted at test) and classify from the full text (reference list removed) how the text reference for ASR-scored intelligibility is built: ASR transcripts of the real audio used as the reference (re-transcription), and whether the ASR error on the real test audio is reported beside the systems. Boundary: a study counts under every design its text names (upper bound); audio-visual enhancement, talking-head generation and text-only lip reading excluded; versions counted once.",
+   "inclusion_rule": "The M06 video-to-speech population, compared by how the text reference for scoring the output is built and whether the recognizer's error on real test audio is reported; versions counted once.",
    "pattern": "(?s)^(?=.*(modalities=optical_camera|lip video|mouth video|face video|silent video|lip movements))(?=.*(task_family=speech_reconstruction|lip-to-speech|lip to speech|video-to-speech|video to speech|speech reconstruction from|synthesi[sz]ed speech|vocoder))",
    "metric_pattern": "\\bCER\\b|character error rate|\\bTER\\b|tone error rate",
    "better": "lower",
    "metric": "CER/TER (character/tone error rate) computed against ASR-retranscribed references, lower is better",
-   "design_regex": [
-    "gt_audio_asr_error",
-    "asr_transcript_as_reference"
-   ]
+   "design_regex": {
+    "asr_transcript_reference": "re-?transcri|ASR transcri\\w+ of the (real|ground[- ]truth|original)|reference (text|transcript)s? (is|are) (the )?ASR|transcri\\w+ predicted from the (corresponding )?(real|original) audio",
+    "real_audio_asr_error": "(ground[- ]truth|real|original|clean|natural) (audio|speech)[^.]{0,80}(WER|CER|word error)|(WER|CER|word error)[^.]{0,80}(ground[- ]truth|real|original) (audio|speech)"
+   },
+   "dating": "prior: first public before 2025-03; concurrent: 2025-03 to 2026-03; later: after 2026-03",
+   "topic_table": "components/M11/asr-retranscribed-evaluation-reference.json"
   },
   {
    "slot": "M12",
-   "reuse": "components/M12/video-to-speech-output-evaluation.json",
    "topic": "video-to-speech-output-evaluation",
-   "inclusion_rule": "Include studies that synthesize a speech waveform from talking-face or lip video (the population of the M06 video-to-speech-synthesis table) and compare how the synthesized speech is evaluated: human listener or opinion tests, ASR word error on the synthesized speech, and tests on speakers unseen in training. Boundary: audio-visual enhancement with noisy audio at test, talking-head generation, text-only lip reading and video-to-text-to-TTS pipelines excluded; a study counts under every protocol its full text names (upper bound, related-work mentions included); versions counted once.",
+   "inclusion_rule": "The same video-to-speech population, compared by the evaluation protocols its main text names.",
    "pattern": "(?s)^(?=.*(modalities=optical_camera|lip video|mouth video|face video|silent video|lip movements))(?=.*(task_family=speech_reconstruction|lip-to-speech|lip to speech|video-to-speech|video to speech|speech reconstruction from|synthesi[sz]ed speech|vocoder))",
    "metric_pattern": "wer|word error",
    "better": "lower",
-   "metric": "listener test, ASR error on output, unseen speakers"
+   "metric": "listener test, ASR error on output, unseen speakers",
+   "design_regex": {
+    "listener_test": "\\bMOS\\b|mean opinion|listening test|listeners|subjective (evaluation|test)",
+    "asr_on_output": "\\bWER\\b|\\bCER\\b|word error rate|character error rate",
+    "repeated_runs": "random seeds|different seeds|\\b(three|five|ten|3|5|10) (independent |random )?(runs|seeds|trials)|averaged over (\\w+ )?runs"
+   },
+   "dating": "prior: first public before 2025-03; concurrent: 2025-03 to 2026-03; later: after 2026-03",
+   "topic_table": "components/M12/video-to-speech-output-evaluation.json"
   }
- ],
- "plan_changes_from_draft": [
-  "M03 and M11 topics rebuilt on visual-speech populations with full-text design patterns",
-  "M02 audit built from the published table (missing in prep)",
-  "FlowW2N comparator dropped; FA-GAN and V2SFlow added"
  ]
 }
