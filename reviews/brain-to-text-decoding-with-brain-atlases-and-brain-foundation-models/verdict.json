@@ -1,0 +1,12 @@
+{
+ "short": "Below BrainLLM's Narratives score (0.128 vs 0.138 BLEU-1, larger LLM, random split). Atlas region means beat PCA only when PCA lacks warm-up, and an earlier decoder already used them.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "Narratives listening fMRI, generation of the perceived text segment after a text prompt, BLEU-1",
+  "paper": "0.1282 (frozen foundation encoder) and 0.1276 (atlas region means), frozen GPT-2 small, 27 subjects, five stories, temporal 60/20/20 split",
+  "prior_best": "0.1375 for BrainLLM with Llama-2 7B, 28 participants, random 3:1:1 split [@ye2025generative]",
+  "today": "0.1375 [@ye2025generative]; no later Narratives result under the prompt-continuation protocol",
+  "basis": "BrainLLM is the only earlier Narratives result under the prompt-continuation protocol; UniCoRN and PredFT report Narratives BLEU-1 without a prompt over multi-TR windows, which is not comparable. BrainLLM splits neighbouring TRs at random and has another brain-free floor (0.0953 vs 0.1154), so the gap is not a like-for-like ranking."
+ },
+ "position": "At publication (2026-05) the paper's best Narratives score, 0.1282 BLEU-1 with a frozen GPT-2 small decoder (0.1276 for atlas region means alone) [@akama2026brain], stood below the 0.1375 that BrainLLM reported with Llama-2 7B [@ye2025generative], and it still does today; that ranking is not like-for-like, because BrainLLM splits neighbouring TRs at random while the paper splits by time, and the brain-free floors differ (0.0953 vs 0.1154). The changed input stage (M06), 424 atlas region means instead of PCA, is standard: an earlier fMRI-to-text decoder already fed atlas region means to a frozen LLM [@hmamouche2024multimodal], and the paper's gain over PCA is not significant once PCA training gets BrainLLM's warm-up (Table 3). What it adds is a matched comparison of atlas means and PCA in the BrainLLM pipeline, showing that region means let the smallest decoder use the brain signal without warm-up. The frozen foundation encoder (M03) is standard and adds no significant gain (0.1282 vs 0.1276, Table 1); the claim that expert-driven compression is \"a more effective design choice\" is not supported."
+}

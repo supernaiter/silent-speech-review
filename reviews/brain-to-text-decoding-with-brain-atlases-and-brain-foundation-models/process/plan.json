@@ -1,0 +1,43 @@
+{
+ "target": "cmcl-2026-akama-brain2text",
+ "first_public": "2026-05",
+ "window": "prior before 2025-11; [concurrent] 2025-11 to 2026-11; [later] after 2026-11",
+ "changed": [
+  "M06",
+  "M03"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "passive listening to five Narratives stories, 27 subjects",
+  "M02": "stimulus text continuation",
+  "M04": "passive listening",
+  "M05": "3T fMRI, TR 1.5 s",
+  "M07": "frozen GPT-2 small, as in BrainLLM",
+  "M08": "generated continuation",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "stimulus transcript",
+  "M12": "brain-free and random-input controls, Wilcoxon over subjects",
+  "M13": "offline"
+ },
+ "setting": "one population for both topics: fMRI language decoders with multi-word output (published fMRI language-decoder table), versions merged; novelty for M03 also checked against language decoders of any signal",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "fmri-text-decoder-voxel-feature-reduction",
+   "design_compared": "atlas ROI means vs PCA vs voxel selection vs learned encoder over the volume",
+   "metric": "BLEU-1 on Narratives",
+   "better": "higher",
+   "inclusion_rule": "see audit"
+  },
+  {
+   "slot": "M03",
+   "topic": "brain-encoder-self-supervised-pretraining-for-text-decoding",
+   "reuse": "components/M03/brain-encoder-self-supervised-pretraining-for-text-decoding.json",
+   "design_compared": "label-free pre-trained brain encoder (frozen foundation model) vs encoder trained only on the task",
+   "metric": "BLEU-1 on Narratives",
+   "better": "higher",
+   "inclusion_rule": "as published; this review's window and fMRI population under slug keys"
+  }
+ ]
+}
