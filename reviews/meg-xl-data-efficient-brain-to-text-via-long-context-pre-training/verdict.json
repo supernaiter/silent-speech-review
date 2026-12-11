@@ -1,0 +1,12 @@
+{
+ "short": "Best low-data MEG word decoding on multi-subject corpora at release (54.9% vs about 44% supervised, Armeni); below supervised on deep single-subject data; no no-brain control on overlapping windows.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "listening-MEG word retrieval, top-10 balanced accuracy over the 50 most frequent words, 13% of training data, multi-subject corpora MEG-MASC and Armeni (random 80:10:10 split of 50-word sequences)",
+  "paper": "47.0% MEG-MASC, 54.9% Armeni; 57.3% on the single-subject LibriBrain",
+  "prior_best": "about 22% MEG-MASC and 44% Armeni for the target's re-run of the supervised decoder [@dascoli2025] (Fig. 3), and about 64% on LibriBrain, where it stays ahead; best foundation model LaBraM 33.2% and 26.3% [@jiang2024labram]",
+  "today": "no later result under this condition; on different data, LibriBrain100 [@mantegna2026libribrain] gives MEG-XL 0.478 vs 0.328 supervised on 32 shallow subjects and 0.585 vs 0.739 on the deep subject",
+  "basis": "Table 1 and Fig. 3 compare all models on the same corpora, split, metric and seeds; the supervised values are read from Fig. 3 and are approximate."
+ },
+ "position": "At first public, MEG-XL [@jayalath2026megxl] set the best result on its multi-subject listening-MEG corpora with 13% of the training data: 47.0% and 54.9% top-10 balanced accuracy over 50 words on MEG-MASC and Armeni, against about 22% and 44% for the authors' re-run of the supervised decoder of d'Ascoli et al. [@dascoli2025] (Fig. 3) and 33.2% and 26.3% for the best foundation model, LaBraM [@jiang2024labram] (Table 1); on the deep single-subject LibriBrain it stays below the supervised decoder (57.3% against about 64%), and no later work reports this condition. The changed component, pre-training (M03), is ahead by result on the multi-subject corpora; 33 of 36 earlier perception decoders train the brain encoder on the task alone and none pre-trains on other recordings (Appendix). The evaluation (M12) is behind: 6 of 36 earlier decoders ran a no-brain input control [@jayalath2025unlocking] and MEG-XL runs none, while it reads overlapping 3-second windows jointly, the input on which the d'Ascoli decoder scores 22.0% with no brain signal against 22.3% on real MEG in a [later] test [@jayalath2026shortcuts]. The gain over foundation models fed the same input format holds; whether the absolute \"47–57% against a 20% random baseline\" (Sec. 3.1) comes from the brain is, by inference, open."
+}

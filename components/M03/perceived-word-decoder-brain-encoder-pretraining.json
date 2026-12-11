@@ -1,0 +1,432 @@
+{
+ "topic": "perceived-word-decoder-brain-encoder-pretraining",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*\\b(fmri|bold|meg|scalp_eeg|eeg|fnirs|ecog|seeg|intracortical|utah array|microelectrode array|magnetoencephalograph\\w*|electroencephalograph\\w*|electrocorticograph\\w*|stereo-?eeg|intracranial|brain|cortical|cortex|neuroprosthe\\w*)\\b)(?=.*(semantic_or_intent_decoding|spelling_text_entry|\\bto text\\b|machine translation|brain-to-text|eeg-to-text|meg-to-text|fmri-to-text|brain2text|language decod\\w*|text decod\\w*|decod\\w* (of )?(continuous |natural |perceived |the |spoken |attempted |imagined |read )?(language|text|sentences?|phrases?|word sequences?|stories|story|narratives?|semantics?|meaning)|(sentence|phrase|word sequence|text)[- ](level )?(decod\\w*|classif\\w*|recogni\\w*|generation|output)|output_types=text|output_kind=[^|]*text|language reconstruction|reconstruct\\w* (continuous |perceived )?(language|text|sentences)|open-vocabulary|text generation|speech recogni\\w*|word error rate|\\bWER\\b))",
+ "scope": "ledger",
+ "inclusion_rule": "Decoders of words, speech segments or sentences from scalp EEG or MEG recorded while participants perceive language (listening or reading), any decoder type; production-only tasks, reviews, datasets without a decoder, neurophysiology without a language decoder, acoustic or envelope reconstruction, sub-word units only, spellers and other signals excluded; versions merged. Population: the 39 prior perception decoders of this topic table's screen at 2026-05 plus the works the target cites that decode words (LibriBrain baseline, DeWave and Ridge and Parker Jones 2024 from the 2025-05 screen), re-dated to the target window. Design compared: whether the brain encoder is pre-trained with a self-supervised objective before supervised word or text decoding, on the task recordings or on other recordings; a pretrained speech or language model on the stimulus or output side does not count. prior = first public before 2025-08-02; [concurrent] 2025-08-02 to 2026-08-02 (target first public 2026-02-02, arXiv:2602.02494v1); [later] after 2026-08-02",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 863,
+  "string_match_unique": 688,
+  "fulltext_only_folders": 21
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=other",
+    "n": 22,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.16739",
+     "arxiv-2608.25204",
+     "arxiv-2609-02887-commbci",
+     "arxiv-2609.03231",
+     "arxiv-2609.29820"
+    ]
+   },
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 19,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2502.05762",
+     "arxiv-2605.00025",
+     "arxiv-2607-26751-phonchar",
+     "arxiv-2607.25626",
+     "arxiv-2608-18114-natsent"
+    ]
+   },
+   {
+    "design": "supervision_kind=paired_audio",
+    "n": 15,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2601.13866",
+     "arxiv-2606.30319",
+     "arxiv-2607.25626",
+     "arxiv-2608.01623",
+     "arxiv-2609-33538-jevres"
+    ]
+   },
+   {
+    "design": "supervision_kind=phoneme_label",
+    "n": 13,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.00025",
+     "arxiv-2607-26751-phonchar",
+     "arxiv-2609.04455",
+     "arxiv-2609.33538",
+     "doi-10.21203-rs.3.rs-9916752.v1"
+    ]
+   },
+   {
+    "design": "supervision_kind=self_supervised",
+    "n": 9,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2601.13866",
+     "arxiv-2605.00025",
+     "arxiv-2606.30319",
+     "arxiv-2608.01623",
+     "arxiv-2609.03231"
+    ]
+   },
+   {
+    "design": "adaptation=machine_finetuning",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.25204",
+     "arxiv-2609.03231",
+     "arxiv-2609.04455",
+     "arxiv-2609.30832",
+     "arxiv-2402.15011"
+    ]
+   },
+   {
+    "design": "supervision_kind=gesture_label",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1038-s41467-026-70536-7",
+     "doi-10.1038-s41593-026-02303-2",
+     "doi-10.1109-tbme.2026.3691322",
+     "arxiv-2512.09524",
+     "isca-saha19_interspeech"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization={'optimizer': 'adamw'",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607.05165",
+     "arxiv-2609.21436",
+     "arxiv-2608.20186",
+     "arxiv-2609.10296"
+    ]
+   },
+   {
+    "design": "adaptation=none",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.33538",
+     "arxiv-2406.11568",
+     "arxiv-2609.10296"
+    ]
+   },
+   {
+    "design": "adaptation=joint",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.04455",
+     "arxiv-2609.21436",
+     "arxiv-2506.13835"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "self_supervised_pretraining",
+    "n": 39,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2602.20932",
+     "arxiv-2603-18299-align",
+     "arxiv-2603.11877",
+     "arxiv-2605.24313",
+     "arxiv-2607-27268-eegfm"
+    ]
+   },
+   {
+    "design": "masked_signal_reconstruction",
+    "n": 37,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2603.17109",
+     "arxiv-2604.16370-bcliplm",
+     "arxiv-2606.14120-faconformer",
+     "arxiv-2607.18749-cofett",
+     "arxiv-2607.25626-eegalign"
+    ]
+   },
+   {
+    "design": "other_task_brain_data",
+    "n": 3,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.31234-osf.io-g34v7",
+     "arxiv-2403.01748",
+     "arxiv-2504.21214"
+    ]
+   }
+  ],
+  "metric_pattern": "BLEU",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "S2 MapGuide bleupos",
+   "value": 95.91,
+   "unit": "score",
+   "raw": "95.91",
+   "pid": "arxiv-2403.17516",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Speech2Text BLEU-1",
+   "value": 90.28,
+   "unit": "percent",
+   "raw": "90.28",
+   "pid": "arxiv-2410.20916",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "brain-to-caption benchmark",
+   "value": 63.2,
+   "unit": "BLEU1_pct",
+   "raw": "BrainJanus COCO-GT BLEU1 vs MindLLM 61.75",
+   "pid": "arxiv-2606.30319",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "BLEU1 56.79",
+   "value": 56.79,
+   "unit": "bleu1",
+   "raw": "subj01 BLEU-1 for direct semantic decoding",
+   "pid": "arxiv-2503.22697",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Schoffelen session BLEU-1",
+   "value": 53.16,
+   "unit": "percent",
+   "raw": "53.16",
+   "pid": "arxiv-2403.01748",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "BLEU-1",
+   "value": 45.2,
+   "unit": "percent",
+   "raw": "45.2%",
+   "pid": "osf-g34v7-istals",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "+40.2% BLEU-1",
+   "value": 40.2,
+   "unit": "pct_improvement",
+   "raw": "BLEU-1 improvement over prior classification SOTA",
+   "pid": "arxiv-2311.09889",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "CER 29.0±0.5 on Garnett Dream, BLEU 0.710",
+   "value": 29.0,
+   "unit": "percent",
+   "raw": "29. 0 ± 0.5 (Garnett Dream)",
+   "pid": "doi-10.21203-rs.3.rs-10426644-v1",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "word-level BLEU-1",
+   "value": 21.93,
+   "unit": "percent",
+   "raw": "DELTA word-level BLEU-1",
+   "pid": "arxiv-2511.21746",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "BLEU-1",
+   "value": 15.58,
+   "unit": null,
+   "raw": "15.58",
+   "pid": "arxiv-2607.12071",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "screen": {
+  "window": "prior = first public before 2025-08-02; [concurrent] 2025-08-02 to 2026-08-02 (target first public 2026-02-02, arXiv:2602.02494v1); [later] after 2026-08-02",
+  "included_prior_unique": 36,
+  "included_prior": [
+   "arxiv-1908.05743-eegasr",
+   "arxiv-2006.01261-eegsep",
+   "arxiv-2009.02816",
+   "arxiv-2105.14787",
+   "arxiv-2112.02690",
+   "arxiv-2208.12266-natmi",
+   "arxiv-2309.07701",
+   "arxiv-2309.14030",
+   "arxiv-2309.16457",
+   "arxiv-2312.10987",
+   "arxiv-2403.01748",
+   "arxiv-2405.02165",
+   "arxiv-2406.01512",
+   "arxiv-2407.07595",
+   "arxiv-2410.19986",
+   "arxiv-2410.20916",
+   "arxiv-2412.06695",
+   "arxiv-2501.04359",
+   "arxiv-2501.06326",
+   "arxiv-2502.17465",
+   "arxiv-2505.13446",
+   "arxiv-2506.00854",
+   "arxiv-2506.02098",
+   "doi-10.1101-2023.06.22.546174-megcov",
+   "doi-10.7554-eLife.56972",
+   "isca-monesi21_interspeech",
+   "isca-soman23_interspeech",
+   "osf-6ng2k",
+   "pmc-10913025-eegsem",
+   "pmc-12658044-word-meg",
+   "pmc-12770527-eegnoise",
+   "pmc-23179-invariance",
+   "pmc-25146-brainwave",
+   "pmc-4319403-bilingual",
+   "pmc-6865374-worddecode",
+   "arxiv-2402.17433"
+  ],
+  "included_concurrent": [
+   "arxiv-2510.08059",
+   "arxiv-2511.04691",
+   "arxiv-2511.21746",
+   "arxiv-2602.20932",
+   "arxiv-2603.03312",
+   "arxiv-2604.16370"
+  ],
+  "target": "arxiv-2602.02494",
+  "note": "Decisions follow the perception screens of this table (2026-05 and 2025-05 windows); the LibriBrain dataset paper is included because its Table 5 reports a word classifier (top-10 balanced accuracy over 250 words). Six [concurrent] decoders and the target are outside the prior count. CET-MAE (arXiv 2402.17433, absent from the collection, cited by the included EEG2TEXT-CN study) is appended and included."
+ },
+ "prior_time_tally": {
+  "window": "prior = first public before 2025-08-02; [concurrent] 2025-08-02 to 2026-08-02 (target first public 2026-02-02, arXiv:2602.02494v1); [later] after 2026-08-02",
+  "population_prior_unique": 36,
+  "design_counts": [
+   {
+    "design": "brain encoder trained only with the supervised task objective",
+    "n": 33,
+    "of": 36,
+    "tier": "pattern match, unique studies"
+   },
+   {
+    "design": "self-supervised pre-training of the brain encoder on the task recordings",
+    "n": 3,
+    "of": 36,
+    "pids": [
+     "arxiv-2405.02165",
+     "arxiv-2309.14030",
+     "arxiv-2402.17433"
+    ],
+    "tier": "pattern match, unique studies; EEG2TEXT read"
+   },
+   {
+    "design": "self-supervised pre-training on unlabelled recordings from other datasets or participants",
+    "n": 0,
+    "of": 36,
+    "tier": "pattern match, unique studies"
+   }
+  ],
+  "outside_population": "Self-supervised MEG or EEG foundation models without a word decoder (Brain's Bitter Lesson 2024, LaBraM 2024, BIOT 2023, EEGPT 2024, BrainOmni 2025) are the target's Table 1 baselines, each re-trained by the target on its word task."
+ },
+ "usual_approach": {
+  "design": "brain encoder trained only with the supervised task objective",
+  "n": 33,
+  "tier": "pattern match",
+  "population_unique": 36,
+  "note": "3 of 36 prior perception word or text decoders pre-train the brain encoder self-supervised, all on the task EEG (EEG2TEXT, DeWave, CET-MAE); none on other recordings.",
+  "pids": [
+   "arxiv-2208.12266-natmi",
+   "pmc-12658044-word-meg",
+   "arxiv-2506.02098",
+   "arxiv-2505.13446",
+   "arxiv-2112.02690"
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2602.02494",
+  "year": 2026,
+  "timing": "target",
+  "metric": "top-10 balanced accuracy over 50 words at 13% of training data, MEG-MASC and Armeni; re-run supervised d'Ascoli decoder about 22% and 44% (Fig. 3)",
+  "value": 54.9,
+  "unit": "% (Armeni; 47.0% MEG-MASC)"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2405.02165",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "we propose a self-supervised pre-training of the convolutional transformer model for parameter initialization",
+   "by": "meg-xl-data-efficient-brain-to-text-via-long-context-pre-training"
+  },
+  {
+   "pid": "arxiv-2608.25204",
+   "role": "sota",
+   "loc": "Appendix E.1, Fig. 14",
+   "quote": "On deep Subject 0 data, the supervised model performs better",
+   "by": "meg-xl-data-efficient-brain-to-text-via-long-context-pre-training"
+  },
+  {
+   "pid": "arxiv-2602.02494",
+   "role": "target",
+   "loc": "Fig. 3 caption",
+   "quote": "MEG-XL consistently outperforms its randomly initialised counterpart, confirming that the gains stem from learned priors rather than architecture alone"
+  },
+  {
+   "pid": "arxiv-2602.02494",
+   "role": "sota",
+   "loc": "Table 1; Fig. 3",
+   "quote": "On LibriBrain, a deep single-subject dataset, both methods perform similarly until approximately 2.5"
+  },
+  {
+   "pid": "pmc-12658044-word-meg",
+   "role": "prior",
+   "loc": "Methods, Transformer",
+   "quote": "each word of the sentence is fed to the CNN independently, and the outputs are stacked to form the input sequence of the transformer",
+   "by": "meg-xl-data-efficient-brain-to-text-via-long-context-pre-training"
+  }
+ ],
+ "known_item_recall": {
+  "seeds": [
+   "pmc-12658044-word-meg",
+   "arxiv-2506.02098",
+   "arxiv-2505.13446",
+   "pmc-12770527-eegnoise",
+   "arxiv-2309.14030"
+  ],
+  "found": 5,
+  "recall": 1.0,
+  "note": "word decoders the target cites; all five in the prior population"
+ },
+ "note": "Keyword query and counts are those of the topic table brain-encoder-self-supervised-pretraining-for-text-decoding; the population and design decisions are for this target's date.",
+ "state_of_the_art_later": {
+  "pid": "arxiv-2608.25204",
+  "year": 2026,
+  "timing": "later",
+  "metric": "LibriBrain100 (different data), balanced top-10, chance 0.2: MEG-XL 0.478 vs supervised 0.328 on 32 shallow subjects; 0.585 vs 0.739 on deep Subject 0",
+  "value": 0.478,
+  "unit": "balanced top-10 accuracy"
+ },
+ "used_by": [
+  "meg-xl-data-efficient-brain-to-text-via-long-context-pre-training"
+ ]
+}
