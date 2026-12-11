@@ -8,6 +8,35 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include the video-to-speech population of components/M06 (speech waveform synthesized from talking-face or lip video, audio muted at test) and classify from the full text (reference list removed) how the text reference for ASR-scored intelligibility is built: ASR transcripts of the real audio used as the reference (re-transcription), and whether the ASR error on the real test audio is reported beside the systems. Boundary: a study counts under every design its text names (upper bound); audio-visual enhancement, talking-head generation and text-only lip reading excluded; versions counted once.
 - Used in: [LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning](../../reviews/lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear/), [RobustL2S: Speaker-Specific Lip-to-Speech Synthesis exploiting Self-Supervised Representations](../../reviews/robustl2s-speaker-specific-lip-to-speech-synthesis-exploiting-self-supervised-representations/), [SVTS: Scalable Video-to-Speech Synthesis](../../reviews/svts-scalable-video-to-speech-synthesis/)
 
+## brain-concept-label-granularity
+
+- Table: [`brain-concept-label-granularity.csv`](brain-concept-label-granularity.csv) (234 slot-filled, 93 pattern match, usual design in 11, 3 read in full)
+- Inclusion rule: EEG or MEG classifiers of the identity or semantic category of words or object concepts, elicited during reading, listening, viewing or concept imagery; imagined or overt speech-item classifiers, multi-word text generators, phonetic categorization, perception studies without a classifier, reviews and datasets excluded. Labelled by the number of semantic levels at which classification is run (one level vs two or more, e.g. category and exemplar).
+- Used in: [Hierarchic-EEG2Text: Assessing EEG-To-Text Decoding across Hierarchical Abstraction Levels](../../reviews/hierarchic-eeg2text-assessing-eeg-to-text-decoding-across-hierarchical-abstraction-levels/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| SI-SD: Sleep Interpreter through awake-guided cross-subject Semantic Decoding | 2023 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Using data from cue presentations results in grossly overestimating semantic BCI performance | 2024 |  |
+| Shared and modality-specific brain regions that mediate auditory and visual word comprehension | 2020 |  |
+| Decoding the Mind: Neural Differences and Semantic Representation in Perception and Imagination Across Modalities | 2024 |  |
+| Semantic categorization of naming responses based on pre-articulatory EEG | 2023 |  |
+| Decoding Semantics from Dynamic Brain Activation Patterns: From Trials to Task in EEG | 2024 |  |
+| Brain wave recognition of words | 1997 |  |
+| ICA-Based Imagined Conceptual Words Classification on EEG Signals | 2017 |  |
+| How are visual words represented? Insights from EEG-based visual word decoding, feature derivation and image reconstruction | 2019 |  |
+| A multivariate comparison of electroencephalogram and functional magnetic resonance imaging to electrocorticogram using visual object representations in humans | 2022 |  |
+| Kaneshiro et al., A representational similarity analysis of the dynamics of object processing using single-trial EEG classification | 2015 |  |
+| Zhu et al., EEG-ImageNet | 2024 |  |
+| Carlson et al., Representational dynamics of object vision (MEG) | 2013 |  |
+| Cichy et al., Resolving human object recognition in space and time (MEG) | 2014 |  |
+| Spampinato et al., Deep learning human mind for automated visual classification | 2017 |  |
+| Tirupattur et al., ThoughtViz | 2018 |  |
+| Singh et al., EEG2IMAGE | 2023 |  |
+| Song et al., Decoding natural images from EEG for object recognition (NICE) | 2023 |  |
+| Singh et al., Learning robust deep visual representations from EEG brain recordings | 2024 |  |
+
 ## conversational-av-speech-test-corpus
 
 - Table: [`conversational-av-speech-test-corpus.csv`](conversational-av-speech-test-corpus.csv) (234 slot-filled, 59 pattern match, usual design in 16, 2 read in full)
