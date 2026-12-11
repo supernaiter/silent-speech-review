@@ -1,0 +1,537 @@
+{
+ "topic": "uxtd-held-out-speaker-gap",
+ "slot": "M12",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)modalities=[^|]*ultrasound_imaging.*(UXTD|UltraSuite|Ultrax Typically|child speech)",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Recognizers trained and tested on UXTD ultrasound (UltraSuite) that report both seen-speaker and held-out-speaker results, first public before 2026-03; each labelled by whether the held-out-speaker result is lower than the seen-speaker result of the same system; synthesis, diarization, synchronisation and corpus papers excluded; UXTD recognizers cited by the target without source text kept as not determinable.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8381,
+  "slot_filled_unique": 6960,
+  "string_match_folders": 22,
+  "string_match_unique": 18,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M12",
+  "design_slot_fill": 0.932,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "evaluation_mode=offline",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966",
+     "doi-10.21437-interspeech.2018-1736",
+     "doi-10.21437-interspeech.2023-1966",
+     "isca-eshky19_interspeech"
+    ]
+   },
+   {
+    "design": "EvaluationRun.execution_stage=executed",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-wen26d_interspeech",
+     "isca-ibrahimov25_interspeech",
+     "isca-ribeiro19_usdiarize",
+     "isca-eshky18_ultrasuite"
+    ]
+   },
+   {
+    "design": "metric_value=0.75",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966",
+     "arxiv-1907.00818",
+     "arxiv-2103.00324"
+    ]
+   },
+   {
+    "design": "metric_value=100",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2509.23225",
+     "doi-10.1109-ojemb.2024.3374966",
+     "arxiv-2105.15162"
+    ]
+   },
+   {
+    "design": "metric_value=58",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-ojemb.2024.3374966",
+     "isca-ribeiro19_usdiarize",
+     "isca-eshky18_ultrasuite"
+    ]
+   },
+   {
+    "design": "metric_value=0.4",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1907.00818",
+     "arxiv-2107.02003"
+    ]
+   },
+   {
+    "design": "metric_value=0.8",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.17983",
+     "arxiv-1907.00818"
+    ]
+   },
+   {
+    "design": "metric_value=0.72",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1907.00818",
+     "arxiv-2103.00324"
+    ]
+   },
+   {
+    "design": "metric_value=0.74",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.17983",
+     "arxiv-1907.00818"
+    ]
+   },
+   {
+    "design": "metric_value=0.79",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.17983",
+     "arxiv-1907.00818"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": null,
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1907.00818",
+   "key": "t:ultrasoundtongueimagingfordiarizationandalignmentofchildspeechtherapysessions",
+   "title": "Ultrasound tongue imaging for diarization and alignment of child speech therapy sessions",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "g | Cohort.demographics=typically developing children (UXTD) | Cohort.demographics=speech-disordered children (UXSSD) | modalities=ultrasound_imaging, microphone | sensor_hardware=AAA ultrasound ~121fps 135deg + audio | dataset_description=Ultrasuite UXTD+UXSSD therapy sessions; eval: 120 utt diarization (60+60), 398 utt alignment (199+199) | dataset_description=PF-STAR children speech corpus 7.4h, 86 speakers (GMM/NN training + init) | split_protocol=sentence_holdout | DataPartition.partition_membership=per-utterance eval sets; training Ultrasuite+PF-STAR | representation_kind=mfcc i-vectors / PLDA, +f0 | representation_kind=8 UTI frames (center + 3 L/R neighbors + speaker mean) -> CNN embedding | representation_kind=ETA ultrasound-derived speaking-activity features | technical_essence=HMM-GMM diarization w/ VAD, i-vector/PLDA + f0 + ETA, semi-supervised retrain | technical_essence=HMM/GMM & NN acoustic models for forced word alignment | technical_essence=system combination: posterior interpolation alpha of PFstar-aug and UTI-aug models | extra.Output.output_kind=speaker turns / word boundaries | extra.Configuration.configuration_scope=PLDA i-vectors mfcc(+f0) | extra.Configuration.configuration_scope=HMM-GMM mfcc(+f0) | extra.Configuration.configuration_scope=HMM-GMM+f0+ETA | extra.Configuration.configuration_scope=HMM-GMM+f0+ETA+semi-sup | extra.Configuration.configuration_scope=baseline no diarization | extra.Configuration.configuration_scope=baseline GMM Ultrasuite | extra.Configuration.configuration_scope=USuite+PFstar | extra.Configuration.configuration_scope=combination a=0.6 | e",
+   "decision": "exclude",
+   "reason": "diarization or synchronisation"
+  },
+  {
+   "pid": "arxiv-1907.01413",
+   "key": "t:speakerindependentclassificationofphoneticsegmentsfromrawultrasoundinchildspeech",
+   "title": "Speaker-independent classification of phonetic segments from raw ultrasound in child speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n=instructed_content | Cohort.demographics=58 children (Ultrasuite UXTD); age/gender correlation w/ accuracy analyzed | modalities=ultrasound_imaging | sensor_hardware=AAA ultrasound ~121fps 135deg FOV | dataset_description=Ultrasuite UXTD (58 children, apa/eepee/opo utterances); ~2000-3000 examples/class, avg 185/speaker; 4 place classes | split_protocol=s",
+   "decision": "include",
+   "period": "prior",
+   "first_public": "2019-05",
+   "study": "Ribeiro et al. 2019",
+   "design": "held-out-speaker result lower than seen-speaker result"
+  },
+  {
+   "pid": "arxiv-2008.02470",
+   "key": "t:quantificationoftransducermisalignmentinultrasoundtongueimaging",
+   "title": "Quantification of Transducer Misalignment in Ultrasound Tongue Imaging",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "arian) | Cohort.demographics=UltraSuite/UXTD speakers (Scottish English children & adults; hand-selected spk for viz) | modalities=ultrasound_imaging | sensor_hardware=Micro (Articulate Instruments) UTI at 81.67fps, transducer fixed under chin by stabilization headset | dataset_description=Hungarian children dataset: repeated utterance recordings (2 repetitions, utt1-81/82-162) | dataset_description=UltraSuite public corpus (UXTD subset analyzed; matrices for all speakers on GitHub) | split_protocol=session_holdout | DataPartition.partition_membership=repetition1 utt 1-81 vs repetition2 utt 82-162 | split_protocol=subject_holdout | DataPartition.partition_membership=per-speaker utterance sessions analyzed individually | representation_kind=per-utterance temporal mean UTI frame (articulator-average image) | technical_essence=pairwise MSE / SSIM / CW-SSIM matrices across utterance mean images; rows vs repetitions expose misalignment/corruption | technical_essence=stabilization approaches (HATS, Palatron, headsets, UltraFit, orientation tracking) | extra.Output.output_kind=misalignment metric matrices + flags | extra.Configuration.configuration_scope=UltraSuite spk 0160 (misaligned) | extra.Configuration.configuration_scope=UltraSuite spk 0161 | extra.Configuration.configuration_scope=UltraSuite spk 03F (corrupted: gel loss) | extra.Configuration.configuration_scope=UltraSuite spk 04M (misaligned) | extra.Configuration.configuration_scope=UltraSuite spk 14M (well aligned) | EvaluationProtocol.statistical_plan={'metrics': 'MSE / SSIM / CW-SSIM mean+std across utteranc",
+   "decision": "exclude",
+   "reason": "not a recognizer of linguistic units (phonetics, tracking, visualisation, inversion or therapy tool)"
+  },
+  {
+   "pid": "arxiv-2101.11245",
+   "key": "t:convolutionalneuralnetworkbasedageestimationusingbmodeultrasoundtongueimage",
+   "title": "Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "en: 20 (4F/16M), mean 8y4m (6y1m-13y4m) | Cohort.demographics=UXTD TD children: 58 (31F/27M), mean 9y3m (5y8m-12y10m) | modalities=ultrasound_imaging | sensor_hardware=B-mode UTI, frames 63x412 raw (412 returns x 63 scan lines) | dataset_description=UPX: UltraSuite SSD children UTI frames + age labels. | dataset_description=UXTD: UltraSuite TD children UTI frames + age labels. | split_protocol=random_utterance | DataPartition.partition_membership=80% train / 20% validation | representation_kind=single UTI frame 63x412 -> age (years) regression | technical_essence=CNN regression to age; conv layers attend contour+tendon+tongue-root regions (keract viz) | extra.Output.output_kind=estimated age (MSE loss) | extra.Configuration.configuration_scope=CNN, no augmentation | extra.Configuration.configuration_scope=CNN, rotation<=5deg | extra.Configuration.configuration_scope=rotation<=10 | extra.Configuration.configuration_scope=rotation<=15 | extra.Configuration.configuration_scope=rotation<=20 | extra.Configuration.configuration_scope=gauss noise 0.01 | extra.Configuration.configuration_scope=gauss noise 0.1 | extra.Configuration.configuration_scope=gauss noise 0.2 | extra.Configuration.configuration_scope=gauss noise 0.5 | extra.Configuration.configuration_scope=CNN+rot5 on UXTD | extra.Configuration.configuration_scope=mean-age baseline | EvaluationProtocol.statistical_plan={'metrics': 'validation MSE (abstract reports MAE label)'} | Claim.claim_scope=UTI frames carry age information: UXTD val error 2.03 vs mean-age 3.64; UPX harder 4.87 vs 5.35 (SSD children slower convergence). | T3 val MSE none (UXTD) | T3 val MSE r5 (UXTD) | T3 val MSE r10 (UXTD) | T3 val MSE r15 (UXTD) | T3 val MSE r20 (UXTD) | T3 val MSE n01 (UXTD) | T3 val MSE n1 (UXTD) | T3 val MSE n2 (UXTD) | T3 val MSE n5 (UXTD) | UXTD val err (MSE/MAE label conflict) | UXTD mean-age baseline | UPX train MSE | UPX val err | UPX mean-age baseline",
+   "decision": "exclude",
+   "reason": "not a recognizer of linguistic units (phonetics, tracking, visualisation, inversion or therapy tool)"
+  },
+  {
+   "pid": "arxiv-2103.00324",
+   "key": "t:exploitingultrasoundtongueimagingfortheautomaticdetectionofspeecharticulationerr",
+   "title": "Exploiting ultrasound tongue imaging for the automatic detection of speech articulation errors",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ers; e.g. spk 04M treated for velar fronting | Cohort.demographics=TaL80 adult native English speakers (pre-training) | modalities=ultrasound_imaging, microphone | sensor_hardware=UltraSuite/Ultrax UTI ~120fps 135deg FOV; TaL Micro UTI ~80fps 92deg FOV (842 returns/64 lines); + audio | dataset_description=UXTD: 58 child spk TD; train 40/val 5/test 13 spk; 8302 training samples. | dataset_description=UXSSD: disordered child speech, velar + rhotic samples w/ SLT annotations (Krippendorff alpha recorded). | dataset_description=TaL80: 81 adult spk, 81193 samples for pre-training. | split_protocol=subject_holdout | DataPartition.partition_membership=40 train / 5 val speakers (random from 45 non-annotated) | DataPartition.partition_membership=13 speakers w/ annotated word boundaries (disjoint from train) | representation_kind=phone-level segments w/ UTI frames + audio features | technical_essence=DNN classifier for error vs correct per articulation place | extra.Output.output_kind=binary error/correct decision per segment | extra.Configuration.configuration_scope=audio, UXTD train | extra.Configuration.configuration_scope=audio, UXTD+TaL joint | extra.Configuration.configuration_scope=audio, joint + fine-tune | extra.Configuration.configuration_scope=ultrasound, UXTD train | extra.Configuration.configuration_scope=ultrasound, joint | extra.Configuration.configuration_scope=ultrasound, joint + fine-tune | extra.Configuration.configuration_scope=audio+ultrasound, UXTD | extra.Configuration.configuration_scope=audio+ultrasound, joint | extra.Configuration.configuration_scope=audio+ultra",
+   "decision": "exclude",
+   "reason": "articulation-error detection with audio"
+  },
+  {
+   "pid": "arxiv-2105.15162",
+   "key": "t:automaticaudiovisualsynchronisationforultrasoundtongueimaging",
+   "title": "Automatic audiovisual synchronisation for ultrasound tongue imaging",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ecordings | Cohort.demographics=10 expert evaluators: 4 SLT, 6 speech scientists; native/non-native English, dialects | modalities=ultrasound_imaging, microphone | sensor_hardware=Micro system (Cleft 80-170fps varied), Sonix RP (UXTD ~120fps), Ultrasonix (TaL ~80fps); audio 22.05/48KHz | dataset_description=UXTD (UltraSuite): child typically-developing, research lab, metal headset, consistent settings, correct hardware sync | dataset_description=UXSSD: 8 children, speech sound disorder | dataset_description=UPX: 20 children, SSD | dataset_description=TaL1: 1 adult, hemi-anechoic chamber, UltraFit headset | dataset_description=TaL80: 81 adults, ~80min recordings, hemi-anechoic chamber | dataset_description=Cleft (new resource): 29 children w/ cleft lip&palate, hospital env, AAA headset or handheld, varied UTI settings (80-170fps), poor hardware sync; 1441 utterances (303 words, 576 non-words, 470 sentences, 92 non-speech) | representation_kind=UTI frame sequence + aligned audio track | technical_essence=SyncNet-style CNN on UTI+audio; predicts sync offset exploiting cross-modal correlation | extra.Output.output_kind=predicted sync offset | extra.Configuration.configuration_scope=sync model trained multi-domain (UltraSuite+TaL) | EvaluationProtocol.statistical_plan={'metrics': 'accuracy % at hard (-125,+45ms) / soft (-185,+90ms) error boundaries; discrepancy mean±sd ms; held-out in-domain'} | EvaluationProtocol.statistical_plan={'metrics': '2AFC error-detection accuracy %, 95% binomial CI, 10 experts, 600 samples'} | EvaluationProtocol.statistical_plan={'metrics': 'preference % model vs hardware sync, 95% CI, binomial test p; 50 Cleft + 10 control utterances each'} | Claim.claim_scope=Model correctly syncs 92.4% (hard) / 96.0% (soft) of held-out in-domain utterances; adult > child data. | Claim.claim_scope=Experts prefer model output over hardware sync on out-of-domain Cleft 79.3% of time (p=1.81e-25). | T9 hard uxtd | T9 soft uxtd | T9 hard uxssd | T9 soft uxssd | T9 hard upx | T9 soft upx | T9 hard suite | T9 soft suite | T9 hard tal1 | T9 soft ta",
+   "decision": "exclude",
+   "reason": "diarization or synchronisation"
+  },
+  {
+   "pid": "arxiv-2107.02003",
+   "key": "t:speechsynthesisfromtextandultrasoundtongueimagebasedarticulatoryinput",
+   "title": "Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "h_reconstruction | intended_use_cases=speech_restoration | Cohort.demographics=UltraSuite-TaL: 4M+4F English speakers | modalities=ultrasound_imaging, microphone | sensor_hardware=\"Micro\" UTI midsagittal 81.5fps; audio 48kHz; scanline->64x128; ULT-PCA resampled 200Hz. | dataset_description=UltraSuite-TaL: ~200 sentences/speaker; 85% train/10% dev/5% test per speaker. | split_protocol=sentence_holdout | DataPartition.p",
+   "decision": "exclude",
+   "reason": "synthesis or enhancement without a recognizer"
+  },
+  {
+   "pid": "arxiv-2107.05550",
+   "key": "t:extendingtexttospeechsynthesiswitharticulatorymovementpredictionusingultrasoundt",
+   "title": "Extending Text-to-Speech Synthesis with Articulatory Movement Prediction using Ultrasound Tongue Imaging",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ssistive_text_entry, other | Cohort.demographics=4M (03mn,04me,05ms,07me) + 4F (01fi,02fe,06fe,09fe) English speakers | modalities=ultrasound_imaging, microphone | sensor_hardware=\"Micro\" UTI (Articulate Instruments), midsagittal, 81.5 fps; raw scanline 64x842 -> 64x128 bicubic; resampled 200Hz (5ms sync). | dataset_description=UltraSuite-TaL80: ~200 sentences/speaker, ~15min each, 85-10-5 train/val/test. | split_protocol=sentence_holdout | DataPartition.p",
+   "decision": "exclude",
+   "reason": "synthesis or enhancement without a recognizer"
+  },
+  {
+   "pid": "arxiv-2402.17482",
+   "key": "t:automatedclassificationofphoneticsegmentsinchildspeechusingrawultrasoundimaging",
+   "title": "Automated Classification of Phonetic Segments in Child Speech Using Raw Ultrasound Imaging",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=speech_restoration | production_instruction=Type A (semantically unrelated words) and type B (non-words) utterances. | modalities=ultrasound_imaging | sensor_hardware=Ultrasound tongue imaging (UXTD; raw scan-line data -> 600x480x3 PNG). | dataset_description=UXTD (UltraSuite, Eshky et al. 2018), subset used by Ribeiro 2019/Xiong 2022; type A + B utterances from nine children; raw scan lines -> 600x480x3 PNG; 4 phonetic classes. | DataPartition.split_generation={'scenario': 'speaker-dependent — trained/tested on same child'} | DataPartition.split_generation={'scenario': 'multi-speaker — trained on multiple children'} | DataPartition.split_generation={'scenario': 'speaker-independent — generalisation to unseen speaker'} | ProcessingStep.hyperparameters={'out': '600x480x3 PNG from raw scan-line data'} | ProcessingStep.hyperparameters={'descriptor': 'LBP (local binary patterns)'} | TrainingRun.training_objective={'stages': '3 stages: (1) UTI-only DNN/CNN; (2) pretrained ResNet50/Inception V3; (3) FusionNet image+texture', 'n_models': 5} | TrainingRun.optimization={'optimizer': 'SGD', 'lr': 0.001, 'epochs': 50, 'mini_batch': 32} | extra.Configuration.configuration_scope={'arch': 'visual UTI branch + LBP texture FC branch -> fused -> classification layer'} | system_name=Inception V3 | system_name=FusionNet (UTI + LBP texture fusion) | EvaluationProtocol.statistical_plan={'metric': 'accuracy %', 'comparison': 'vs Ribeiro et al. 2019 on same UXTD subset'} | EvaluationProtocol.statistical_plan={'metric': 'precision %', 'scenarios': 'dependent / multi-speaker / inde",
+   "decision": "include",
+   "period": "prior",
+   "first_public": "2024-02",
+   "study": "Al Ani et al. 2024",
+   "design": "held-out-speaker result lower than seen-speaker result"
+  },
+  {
+   "pid": "arxiv-2506.03831",
+   "key": "t:conformerbasedultrasoundtospeechconversion",
+   "title": "Conformer-based Ultrasound-to-Speech Conversion",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nt | production_instruction=UltraSuite-TaL80 read sentences; 24 shared read sentences incl. test set 005xaud-014xaud. | modalities=ultrasound_imaging | Acquisition.temporal_resolution={'frame_rate_fps': 81.5} | sensor_hardware=Articulate Instruments \"Micro\" ultrasound system, simultaneous audio. | dataset_description=UltraSuite-TaL80 subset: 4 speakers (01fi/02fe/03mn/04me), all recordings used: 204, 141, 193, 190 utterances respectively; UTI scanline data 64x842 resized to 64x128, normalized [-1,1]. | Dataset.counts_by_unit={'01fi': 204, '02fe': 141, '03mn': 193, '04me': 190, 'shared_test_sentences': 10} | Cohort.demographics={'sex': '2 female, 2 male', 'source': 'UltraSuite-TaL80'} | Cohort.demographics={'sex': '14 female, 13 male', 'age': '20-55', 'note': 'non-native English listeners'} | D",
+   "decision": "exclude",
+   "reason": "synthesis or enhancement without a recognizer"
+  },
+  {
+   "pid": "arxiv-2509.23225",
+   "key": "t:ultraunetrealtimeultrasoundtonguesegmentationfordiverselinguisticandimagingcondi",
+   "title": "UltraUNet: Real-Time Ultrasound Tongue Segmentation for Diverse Linguistic and Imaging Conditions",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "perSonic Imagine Aixplorer scanner, SC6-1 convex probe, midsagittal placement beneath chin between hyoid and mandible | modalities=ultrasound_imaging | sensor_hardware=Different ultrasound imaging system (unspecified, distinct contrast/resolution/intensity distribution), collected by Ultrax project | dataset_description=MTID: 1,611 annotated UTI images, 13 healthy Mandarin-speaking adults (7M/6F, 24-36y), HK PolyU, IRB HSEARS20240327011; used for training+evaluation. | dataset_description=UXTD: 2,116 annotated UTI images, 58 typically developing English-speaking children (31F/27M, 5-12y); used for training+evaluation. | dataset_description=UPX: ~100-120 images from 20 children (16M/4F, 6-13y) with speech sound disorders; test only. | dataset_description=UX2020: ~100-120 images, 37 English-speaking children (11F/26M, 5-12y) with SSD, hospital SLT collection; test only. | dataset_description=UXSSD: ~100-120 images, 8 children (2F/6M, 5-10y) with SSD; test only. | dataset_description=Cleft: ~100-120 images, 29 English-speaking children (11F/18M, 7-11y) with cleft lip and palate; test only. | dataset_description=TaL1: single professional male voice talent, 6 recording sessions, UTI + lip video; test only. | dataset_description=CTID: Cantonese-speaking participants collected under MTID-like conditions, IRB HSEARS20240306010; test only. | Dataset.counts_by_unit={'mtid_images': 1611, 'mtid_speakers': 13, 'uxtd_images': 2116, 'uxtd_speakers': 58, 'test_datasets': 6, 'test_images_each': '100-120', 'total_datasets': 8} | Cohort.demographics={'sex': '7M/6F', 'age': '24-36y', 'language': 'Mandarin', 'status': 'healthy, no neurological/speech/hearing impairment'} | Cohort.demographics={'sex': '31F/27M', 'age': '5-12y', 'language': 'English', 'status': 'typically developing'} | Cohort.demographics={'populations': 'children with SSD (UPX/UX2020/UXSSD), cleft lip and palate (Cleft), professional adult voice talent (TaL1), Cantonese speakers (CTID)'} | Annotation.annotation_procedure=Pixel-wise tongue-contour labels via custom annotation tool under supervision of a trained sonographer. | Representation.transformation_definition=UTI frames resized to 224x224, pixel intensities normalized; histogram matching applied to unseen datasets in cross-dataset experiments (not in ablation). | ProcessingStep.hyperparameters={'architecture': 'UNet-based denoiser', 'train_images': '>40,000 unannotated UXTD+MTID images', 'optimizer': 'Adam', 'lr': 0.001, 'epochs': 10, 'split': '80/20', 'purpose': 'reconstruct clean images from corrupted inputs at varied SNR; used to generate augmented training samples'} | ProcessingStep.hyperparameters={'strategies': ['point spread function blur', 'speckle noise', 'denoising', 'horizontal flipping'], 'note': 'denoising mutually exclusive with PSF and speckle'} | ProcessingStep.hyperparameters={'framework': 'PyTorch + CUDA', 'hardware': 'RTX3060 + Intel i5-11400', 'epochs': 50, 'scheduler': 'cosine annealing to emax=50', 'loss': 'combined Dice + Focal loss', 'repetitions': 'each model trained 3 times, averaged'} | EvaluationProtocol.statistical_plan={'split': '80/10/10 train/val/test per dataset', 'report': 'mean+-std over 3 training runs', 'train_sets': ['MTID', 'UXTD']} | EvaluationProtocol.statistical_plan={'exp1': 'train+val on MTID, test on 7 other datasets', 'exp2': 'train+val on UXTD, test on 7 other datasets', 'preprocessing': 'histogram matching to unseen datasets', 'runs': 3} | EvaluationProtocol.statistical_plan={'exp2': 'train+val on UXTD, test on 7 other datasets (Cleft, CTID, MTID, TaL1, UPX, UX2020, UXSSD)', 'runs': 3, 'histogram_matching': True} | EvaluationProtocol.statistical_plan={'fps_measurement': 'input tensors (1,1,224,224) continuously for 10 seconds', 'also': 'GFLOPs and parameter count'} | EvaluationProtocol.statistical_plan={'train_test': ['UXTD->MTID', 'MTID->UXTD'], 'histogram_matching': False, 'factors': ['PSF', 'speckle noise', 'denoising', 'horizontal flipping']} | EvaluationProtocol.exclusion_policy={'qa': 'frames with excessive motion artifacts or incomplete tongue visualization excluded (MTID)'} | Claim.claim_scope=UltraUNet achieves best single-dataset segmentation (avg Dice 0.855, MSD 0.993px) among 10 architectures on MTID+UXTD held-out splits. | Claim.claim_scope=250 FPS at 224x224 on RTX3060 — fastest of compared models; suitable for real-time clinical workflows (4.454M params, 6.005 GFLOPs). | Claim.claim_type=generalization | Claim.claim_scope=Cross-dataset generalization to 7 unseen datasets: best average Dice in both experiments (0.734 train-MTID, 0.761 train-UXTD) and best average MSD in Exp2 (2.464; second in Exp1 at 3.380 behind FCN-ResNet50 2.729). | Claim.claim_scope=Best augmentation combo = PSF + speckle + denoising + horizontal flip (MSD 2.68 UXTD-test / 4.91 MTID-test, Dice 0.70). | extra.Limitation.limitation=Low SNR, speckle noise, imaging-condition variability are inherent UTI challenges; model accuracy still drops on unseen datasets (Dice 0.73-0.76 vs 0.855 same-dataset). | extra.Limitation.limitation=Cross-dataset degradation is dataset-specific (e.g. Dice 0.529 on TaL1, 0.271 IrisNet on MTID in Exp2); qualitative figures show contour errors on hard cases. | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.053, 'per_dataset': {'MTID': 1.018, 'UXTD': 0.969}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.008, 'per_dataset': {'MTID': 0.861, 'UXTD': 0.848}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.039, 'per_dataset': {'MTID': 1.012, 'UXTD': 1.008}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.008, 'per_dataset': {'MTID': 0.86, 'UXTD': 0.846}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.083, 'per_dataset': {'MTID': 1.039, 'UXTD': 1.105}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.008, 'per_dataset': {'MTID': 0.858, 'UXTD': 0.844}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.092, 'per_dataset': {'MTID': 1.245, 'UXTD': 1.117}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.003, 'per_dataset': {'MTID': 0.831, 'UXTD': 0.831}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.13, 'per_dataset': {'MTID': 1.147, 'UXTD': 0.952}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.002, 'per_dataset': {'MTID': 0.839, 'UXTD': 0.842}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.845, 'per_dataset': {'MTID': 2.309, 'UXTD': 1.108}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.085, 'per_dataset': {'MTID': 0.716, 'UXTD': 0.832}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.117, 'per_dataset': {'MTID': 1.304, 'UXTD': 1.14}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.011, 'per_dataset': {'MTID': 0.831, 'UXTD': 0.839}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.072, 'per_dataset': {'MTID': 1.149, 'UXTD': 1.046}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.002, 'per_dataset': {'MTID': 0.838, 'UXTD': 0.838}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.142, 'per_dataset': {'MTID': 1.282, 'UXTD': 1.035}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.003, 'per_dataset': {'MTID': 0.838, 'UXTD': 0.842}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.05, 'per_dataset': {'MTID': 0.986, 'UXTD': 1.001}} | aggregation={'statistic': 'mean', 'over': 'MTID+UXTD held-out splits, 3 runs', 'sd': 0.009, 'per_dataset': {'MTID': 0.86, 'UXTD': 0.845}} | extra.Configuration.configuration_scope={'gflops': 6.005, 'params_m': 4.454, 'architecture': 'lightweight UNet encoder-decoder; SE blocks deeper layers; GroupNorm; summation skip connections; 1x1-conv mask'} | extra.Configuration.configuration_scope={'gflops': 36.943, 'params_m': 31.036, 'architecture': 'baseline segmentation architecture'} | system_name=Attention UNet | extra.Configuration.configuration_scope={'gflops': 50.994, 'params_m': 34.877, 'architecture': 'baseline segmentation architecture'} | system_name=ResNet-50 (FCN) | extra.Configuration.configuration_scope={'gflops': 26.526, 'params_m': 32.94, 'architecture': 'baseline segmentation architecture'} | extra.Configuration.configuration_scope={'gflops': 12.378, 'params_m': 59.09, 'architecture': 'baseline segmentation architecture'} | extra.Configuration.configuration_scope={'gflops': 1.106, 'params_m': 13.341, 'architecture': 'baseline segmentation architecture'} | extra.Configuration.configuration_scope={'gflops': 30.719, 'params_m': 29.443, 'architecture': 'baseline segmentation architecture'} | system_name=Squeeze UNet | extra.Configuration.configuration_scope={'gflops': 1.601, 'params_m': 2.502, 'architecture': 'baseline segmentation architecture'} | extra.Configuration.configuration_scope={'gflops': 6.116, 'params_m': 27.165, 'architecture': 'baseline segmentation architecture'} | extra.Configuration.configuration_scope={'gflops': 50.187, 'params_m': 34.744, 'architecture': 'baseline segmentation architecture'} | aggregation={'statistic': 'mean', 'over': '7 unseen test datasets, 3 runs', 'per_dataset': {'Cleft': 3.609, 'CTID': 1.216, 'TaL1': 8.83, 'UPX': 2.173, 'UX2020': 1.988, 'UXSSD': 1.691, 'UXTD': 4.151}} | aggregation={'statistic': 'mean', 'over': '7 unseen test datasets, 3 runs', 'per_dataset': {'Cleft': 7.833, 'CTID': 1.235, 'TaL1': 26.005, 'UPX': 2.124, 'UX2020': 3.387, 'UXSSD': 1.335, 'UXTD': 4.044}} | aggregation={'statistic': 'mean', 'over': '7 unseen test datasets, 3 runs', 'per_dataset': {'Cleft': 5.706, 'CTID': 1.246, 'TaL1': 16.369, 'UPX': 3.289, 'UX2020': 6.66, 'UXSSD': 1.716, 'UXTD': 4.543}} | aggregation={'statistic': 'mean', 'over': '7 unseen test datasets, 3 runs', 'per_dataset': {'Cleft': 2.371, 'CTID': 1.259, 'TaL1': 5.083, 'UPX': 2.561, 'UX2020': 2.191, 'UXSSD': 1.29, 'UXTD': 4.35}} | aggregation={'statistic': 'mean', 'over': '7 unseen test datasets, 3 runs', 'per_dataset': {'Cleft': 2.989, 'CTID': 1.178, 'TaL1': 5.754, 'UPX': 4.292, 'UX2020': 3.994, 'UXSSD': 5.744, 'UXTD': 7.677}} | aggregation={'statistic': 'mean', 'over': '7 unseen test datasets, 3 runs', 'per_dataset': {'Cleft': 26.783, 'CTID': 11.799, 'TaL1': 21.065, 'UPX': 13.723, 'UX2020': 31.921, 'UXSSD': 17.922, 'UXTD': 17.685}} | aggregation={'statistic': 'mean', 'over': '7 unseen test datasets, 3 runs', 'per_dataset': {'Cleft': 3.353, 'CTID': 1.241, 'TaL1': 12.414, 'UPX': 3.223, 'UX2020': 3.235, 'UXSSD': 2.863, 'UXTD': 5.296}} | aggregation={'st",
+   "decision": "exclude",
+   "reason": "not a recognizer of linguistic units (phonetics, tracking, visualisation, inversion or therapy tool)"
+  },
+  {
+   "pid": "arxiv-2608.17983",
+   "key": "t:dualcotraincrossdatasetultrasoundtonguesegmentationunderextremedatascarcity",
+   "title": "DUALCO-TRAIN: CROSS-DATASET ULTRASOUND TONGUE SEGMENTATION UNDER EXTREME DATA SCARCITY",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ra.Task.target=tongue contour in ultrasound frames | extra.Task.output_kind=binary segmentation mask / tongue contour | modalities=ultrasound_imaging | observed_quantities=shape, position | sensor_hardware=clinical/research ultrasound systems; heterogeneous probes/transducers across the 8 datasets (models not listed in this paper) | target_population=general_population, other | ProcessingStep.architecture=UltraUNet (lightweight U-Net variant with squeeze-and-excitation blocks and selective group normalization) | ProcessingStep.architecture=Pix2Pix-style conditional GAN; 2-channel input (contour mask + Gaussian noise) → single-channel ultrasound image; PatchGAN discriminator on concatenated mask/image/noise | supervision_kind=self_supervised, other | adaptation=machine_finetuning | ProcessingStep.hyperparameters=source pretrain: Lsup=0.8·focal+0.2·dice (focal α=0.25 γ=2.0, dice smooth 1.0); AdamW lr=1e-4 wd=2e-4, grad clip 1.5, early stop on EMA loss patience 60; 20 epochs × 80 steps, batch 2, strong paired aug (images + contour heatmaps); adaptation: EMA λ=0.99, pseudo-mask threshold 0.5, w_clean=0.7 w_synth=1.0 w_noisy=0.3, 20 epochs; GAN pretrain 30 ep bs 8 lr 1e-4, L_G=L_adv+10·L1+8·Lperc (VGG19), label smoothing 0.9/0.0, disc noise σ=0.02; periodic GAN FT every 4 seg epochs for 2 ep (lr G 1e-5 / D 1e-4, λp=20, noise 0.05); synthetic pool top-50% area, 1000/epoch w/ replacement; deform/move/rotate p=0.6/0.3/0.4, artifact p=0.10, cond noise 0.1, speckle p=0.3 σ=0.05, PSF blur p=0.3 σ 0.1–0.7, gain/bias+dilation disabled | dataset_description=one of 8 held-out test UTI datasets; 200 annotated frames, 224×224; legacy MTID pool has 1,611 images | Dataset.counts_by_unit={'annotated_frames': 200} | dataset_description=one of 8 held-out test UTI datasets; 200 annotated frames, 224×224 | dataset_description=legacy MTID pool, 1,611 images (UltraUNet benchmark [4]) | dataset_description=legacy UXTD pool, 2,116 images (UltraUNet benchmark [4]) | split_protocol=site_holdout | Annotation.annotation_procedure=independent re-annotation of 50 images per dataset by a second annotator | Annotation.annotation_procedure=re-annotation of 15 images per dataset by a trained clinical sonographer who trained both annotators | Annotation.annotation_procedure=annotations produced with VGG Image Annotator (VIA) [27] | EvaluationProtocol.experimental_design={'design': 'all models evaluated on the held-out 200-image annotated test set of the target dataset; predictions thresholded 0.5; largest connected component retained; MSD skeletonized-mask (primary) + Dice; 12/56 ordered transfer pairs spanning domain-shift range; 3 random seeds; same protocol for 6 methods'} | EvaluationProtocol.statistical_plan={'plan': 'Friedman test across 6 methods x 12 pairs for Dice and MSD; post-hoc pairwise Wilcoxon signed-rank with Bonferroni correction alpha=0.01'} | EvaluationProtocol.experimental_design={'design': 'source segmenter trained on N in {1,3,5,10,20,50,100,200,500,1000,Nmax} subset of legacy pool; plain pretrained checkpoint vs full dual co-training; 4 transfer configurations; 3 seeds; mean+/-sd reported'} | code_url=https://github.com/AlisherMyrgyyassov/dual-co-train | Risk.mitigation=ethics approval: Human Subjects Ethics Sub-Committee HK PolyU HSEARS20240327011 & HSEARS20240306010; funding RGC GRF 15217224 + RISA; Generative AI used only for minor language editing per disclosure | question=Can a source-free, low-label adaptation framework (pseudo-label refinement + QC + segmentation-guided GAN co-training) correct and generalize an UltraUNet pretrained on only 5 labeled images across 8 heterogeneous UTI datasets? | claim=full dual co-training achieves best average Dice (0.760) and lowest MSD (2.412 px) of six methods across 12 transfer pairs; best Dice in 10/12 pairs; Wilcoxon+Bonferroni significant over all five baselines on both metrics | claim=source-free co-training does not merely preserve but can correct and generalize a highly constrained (5-shot) source model under domain shift | claim=framework reaches ~asymptotic Dice with 10–50 labeled source images (e.g., 0.713@N=5 ≈ baseline 0.716@N=1611 on MTID→MTID; 0.639@N=1 vs baseline peak 0.640@N=200 on UXTD→MTID) | claim=pseudo-label QC is the most critical component (largest Dice drop to 0.735 avg when removed); EMA especially stabilizes severe-shift transfers (UX2020→TaL1 Dice 0.716→0.622, MSD 3.403→7.292) | extra.Limitation.limitation=faithful benchmarking vs external SFDA methods is difficult (different backbones/losses/schedules, tuned for larger models); several tested baselines performed poorly under extreme label scarcity and were excluded | extra.Limitation.limitation=same-dataset ceiling (0.755–0.778 Dice) not far above cross-dataset ceilings; likely reflects inter-rater annotation variability across annotator sets rather than model capacity | aggregation={'statistic': 'per-frame descriptive metric; aggregation across frames not further defined', 'over': '200 frames', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=3.517)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=2.334)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=3.660)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=1.456)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=0.676)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=0.272)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=2.347)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=2.989)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=1.084)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=2.684)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=2.607)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=2.674)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=0.828)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=0.286)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=0.120)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=1.858)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=1.325)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=0.852)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=1.020)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=0.909)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=0.148)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=3.631)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=1.792)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'mean±sd (sd=1.103)', 'over': 're-annotated images', 'weighting': 'not reported'} | aggregation={'statistic': 'reported table value; each transfer experiment repeated 3 times with different random seeds (§4.1); aggregation across seeds not explicitly defined for this table', 'over': '3 random seeds', 'weighting': 'not reported'} | aggregation={'statistic': 'mean over the 12 transfer pairs (Average row)', 'over': '12 transfer pairs', 'weighting': 'equal'} | aggregation={'statistic': 'mean over 3 random seeds (std plotted as bands; quoted values are means)', 'over': '3 random seeds', 'weighting': 'not reported'} | aggregation={'statistic': 'Friedman test statistic across 6 methods × 12 pairs', 'over': '12 transfer pairs', 'weighting': 'equal'} | privacy_threats=data_storage, third_party_processing, other | safety_considerations=human-subjects research approved; consent/ethics per HK PolyU sub-committee; annotated corpora include clinical (cleft) data | FG% | Speckle SNR | Norm. Grad. | Norm. Lap. | Inter-rater MSD (px) A1 vs A2 | Inter-rater MSD (px) A1 vs S | Inter-rater MSD (px) A2 vs S | Dice | MSD (px) | Dice (average over 12 pairs) | MSD (px) (average over 12 pairs) | Dice (ablation) | MSD (px) (ablation) | Dice (ablation avg) | MSD (px) (ablation avg) | Dice (source-size scaling, MTID(Legacy)→MTID ours at N=5) | Dice (source-size scaling, MTID(Legacy)→MTID baseline at N=1611 (full set)) | Dice (source-size scaling, UXTD(Legacy)→MTID ours at N=1) | Dice (source-size scaling, UXTD(Legacy)→MTID baseline peak at N=200) | Dice (source-size scaling, MTID(Legacy)→MTID final Dice (within-dataset)) | Dice (source-size scaling, UXTD(Legacy)→UXTD final Dice (within-dataset)) | Dice (source-size scaling, MTID(Legacy)→UXTD final Dice (cross-dataset)) | Dice (source-size scaling, UXTD(Legacy)→MTID final Dice (cross-dataset)) | Friedman χ² (Dice), df=5, p<0.001 | Friedman χ² (MSD), df=5, p<0.001",
+   "decision": "exclude",
+   "reason": "not a recognizer of linguistic units (phonetics, tracking, visualisation, inversion or therapy tool)"
+  },
+  {
+   "pid": "doi-10.1109-ojemb.2024.3374966",
+   "key": "p:doi-10.1109-ojemb.2024.3374966",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ant), randomly mixed | Dataset.collection_protocol=5-fold cross-validation on mixed set: 824 train / 206 val per fold | modalities=ultrasound_imaging | Acquisition.temporal_resolution=high frame rate 60 fps (as stated for UTI) | Acquisition.spatial_resolution=model input 256x256; BUSI ~500x500 px | ProcessingStep.hyperparameters={'mask_strategies': ['random patch', 'vertical', 'horizontal'], 'patch_unit': '16x16 px', 'mask_ratio': 0.75, 'input_size': '256x256', 'classification_head': 'linear'} | ProcessingStep.hyperparameters={'losses': ['cross_entropy', 'focal_loss', 'GHM-C']} | TrainingRun.training_objective=pre-train: reconstruct masked patches; fine-tune: 4-way (UTI) / 3-way (BUSI-BUI) classification | TrainingRun.optimization=pre-train AdamW b1=0.9 b2=0.95, bs=512, wd=0.05, lr=6e-4, 100 epochs + 40 warmup, ~10h; fine-tune AdamW b2=0.999, bs=128, lr=5e-4, wd=0.05, early stopping max 50 epochs | TrainingRun.augmentation=random crop + horizontal flip (both stages) | TrainingRun.training_hardware=8x NVIDIA A40 GPUs | compute_dependency=fixed_external | extra.Configuration.configuration_scope=SSL pre-train + fine-tune pipeline; no deployment hardware | extra.Protocol.population=UXTD 58 children; BUSI women 25-75 | extra.Protocol.evaluation_target=classification accuracy per setting + BUSI-BUI F1/recall/precision | extra.Protocol.split=UTI 6:2:2 train/val/test; subject-dependent/multi/independent/adaptive variants; BUSI-BUI 5-fold CV | Claim.claim_scope=vs baselines Raw+DNN/PCA+DCT/CNN/SimCLR/SimSiam/USCL/HiCo/ViT-scratch on same splits | extra.Limitation.limitation=low SNR and speckle/artifacts create hard examples; class imbalance possible | extra.Limitation.limitation=masked pixels inferable from correlated neighbors — reconstruction may be easier than for natural images | FailureMode.failure_stage=representation | FailureMode.failure_mechanism=low SNR of ultrasound data | UTI subject-dependent accuracy | UTI multi-subject accuracy | UTI subject-independent accuracy | UTI subject-adaptive accuracy | UTI mean accuracy (patch) | BUSI-BUI mean accuracy (patch) | HiCo UTI mean (best baseline) | SimSiam UTI mean | gain over HiCo (subject-dependent) | gain over HiCo (subject-independent) | mean gain vs second-best (subject-adaptive) | F1 (vertical) | precision (vertical) | ablation accuracy CE only | ablation accuracy all losses | UXTD speakers | labeled UTI examples | unlabeled UTI frames | BUSI image count | BUI image count | mask ratio | pre-train ep",
+   "decision": "include",
+   "period": "prior",
+   "first_public": "2024-03",
+   "study": "Xu et al. 2024",
+   "design": "held-out-speaker result lower than seen-speaker result"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2018-1736",
+   "key": "t:ultrasuitearepositoryofultrasoundandacousticdatafromchildspeechtherapysessions",
+   "title": "UltraSuite: A Repository of Ultrasound and Acoustic Data from Child Speech Therapy Sessions",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "A Repository of Ultrasound and Acoustic Data from Child Speech Therapy Sessions | Study.study_design=dataset_resource | modalities=ultrasound_imaging, microphone | observed_quantities=shape, air_acoustics, position | intrusiveness=skin_contact | ProductionCondition.activity_origin=overt_articulation | production_labels=ordinary_voiced_speech, other | representation_kind=per-utterance tuple: prompt.txt + wav 22.05kHz + ult (63 scanlines x 412 pts x 8bit @~121.5fps) + param (scanline angle 0.038deg, fps, audio sync offset); naming <idx><typeID> e.g. 005C; sessions labeled Suit/BL/Therapy/Mid/Post/Maint | technical_essence=speaker labelling via HMM decode + label-merge post-processing (<100ms gap, <50ms drop); phone alignment trained on UXTD-train + PF-STAR; utterances discarded if audio too short/unrelated; prompt text standardised (whitespace, proper nouns,",
+   "decision": "exclude",
+   "reason": "corpus description"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2023-1966",
+   "key": "t:silentspeechrecognitionwitharticulatorpositionsestimatedfromtongueultrasoundandl",
+   "title": "Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rt.demographics=82 speakers of English; majority British accent variety (BEEP lexicon chosen); otherwise not detailed | modalities=ultrasound_imaging, optical_camera | observed_quantities=position, shape | intrusiveness=external_noncontact | sensor_hardware=TaL: B-mode ultrasound probe submental (sagittal tongue) + frontal camera; raw US scanline converted to video via UltraSuite Tools, downsampled 80→60Hz to match lip video / DLC input | body_sites=chin, tongue, face | elicitation=instructed_cont",
+   "decision": "exclude",
+   "reason": "not a UXTD recognizer with seen and held-out results"
+  },
+  {
+   "pid": "doi-10.3390-s22031133",
+   "key": "t:beyondtheedgemarkerlessposeestimationofspeecharticulatorsfromultrasoundandcamera",
+   "title": "Beyond the Edge: Markerless Pose Estimation of Speech Articulators from Ultrasound and Camera Images Using DeepLabCut",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| task_encoding=natural_utterance | task_family=intermediate_signal_processing | target_population=general_population | modalities=ultrasound_imaging | body_sites=tongue, jaw, neck | intrusiveness=external_noncontact | modalities=optical_camera | modalities=magnetic_tracking | body_sites=tongue, lips, jaw | system_boundary=ultrasound + front lip video (TaL/UltraSuite corpora) -> DeepLabCut transfer-learned keypoint model -> 11 tongue-surface + lip/jaw/hyoid keypoints -> contours & kin",
+   "decision": "exclude",
+   "reason": "not a recognizer of linguistic units (phonetics, tracking, visualisation, inversion or therapy tool)"
+  },
+  {
+   "pid": "isca-eshky18-ultrasuite",
+   "key": "t:ultrasuitearepositoryofultrasoundandacousticdatafromchildspeechtherapysessions",
+   "title": "UltraSuite: A Repository of Ultrasound and Acoustic Data from Child Speech Therapy Sessions",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "om child speech therapy | Study.study_design=dataset_resource | extra.Production.scope_note=ultrasound speech dataset | modalities=ultrasound_imaging, microphone | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=UltraSuite ultrasound+acoustic repository | tested_population=target_users",
+   "decision": "exclude",
+   "reason": "corpus description"
+  },
+  {
+   "pid": "isca-eshky18_ultrasuite",
+   "key": "t:ultrasuitearepositoryofultrasoundandacousticdatafromchildspeechtherapysessions",
+   "title": "UltraSuite: A Repository of Ultrasound and Acoustic Data from Child Speech Therapy Sessions",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| target_population=speech_impairment | tested_population=target_users | intended_use_cases=speech_restoration, other | modalities=ultrasound_imaging, microphone | Acquisition.sensor_geometry=submental ultrasound probe, midsagittal tongue view, headset-stabilized; ~121 fps, 412 points/scanline; synchronized audio | representation_kind=per-utterance tuple: audio + 2D ultrasound frames + parametric data + annotations (converted from AAA format) | ProcessingStep.architecture={'stages': ['record therapy sessions in AAA proprietary format', 'convert to standardized 4-file-per-utterance tuples', 'ship manual+automatic annotations and processing/visualization tools', 'release UXTD, UXSSD, UPX collections']} | EvaluationProtocol.experimental_design=three collections: UXTD 58 typically-developing (11/2011-10/2012), UXSSD 8 SSD (12/2011-07/2014), UPX 20 SSD; utterance totals 4619/3845/5992 | EvaluationRun.execution_artifacts=repository released with annotations + tools under CC-BY-NC data / Apache code license | extra.Output.output_kind=open standardized ultrasound-acoustic child-speech corpus filling public data scarcity | Claim.claim_scope=public articulatory-imaging child-speech data is scarce; UltraSuite provides it | Claim.claim_scope=uniform format + annotations + tools invite community contribution and reuse | extra.Li",
+   "decision": "exclude",
+   "reason": "corpus description"
+  },
+  {
+   "pid": "isca-eshky19_interspeech",
+   "key": "t:synchronisingaudioandultrasoundbylearningcrossmodalembeddings",
+   "title": "Synchronising audio and ultrasound by learning cross-modal embeddings",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "→ audio-ultrasound offset estimate | task_encoding=natural_utterance | intended_use_cases=assistive_text_entry, other | modalities=ultrasound_imaging, microphone | observed_quantities=shape, position, air_acoustics | intrusiveness=external_noncontact | representation_kind=low-dimensional cross-modal embedding vectors (v,a) with Euclidean distance contrastive objective; 5 UTI frames + 20 MFCC frames per ~200ms input | supervision_kind=self_supervised, paired_audio | dataset_description=UltraSuite repository (UXTD + UXSSD + UPX): child-therapy ultrasound+audio, 13,815 utterances / 86 identities; UTI 63x412 @~121.5fps, audio 22.05kHz; 1,149,368 samples (63.9h) split for train/val/test | split_protocol=subject_holdout | Study.study_design=controlled_experiment | Study.research_objective=automatically correct audio-ultrasound synchronisation failures in child speech therapy recordings via self-supervised cross-modal embedding learning | claim=the self-supervised two-stream net correc",
+   "decision": "exclude",
+   "reason": "diarization or synchronisation"
+  },
+  {
+   "pid": "isca-ibrahimov25_interspeech",
+   "key": "t:conformerbasedultrasoundtospeechconversion",
+   "title": "Conformer-based Ultrasound-to-Speech Conversion",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "peech_restoration | production_labels=ordinary_voiced_speech | ProductionCondition.activity_origin=overt_articulation | modalities=ultrasound_imaging | Acquisition.signal_quality=ultrasound tongue imaging (UTI) video of tongue movements during speech | Dataset.content_inventory=UltraSuite-TaL80 ultrasound tongue-imaging corpus, 4 speakers, speaker-specific splits | EvaluationProtocol.experimental_design=sp",
+   "decision": "exclude",
+   "reason": "synthesis or enhancement without a recognizer"
+  },
+  {
+   "pid": "isca-ribeiro19_usdiarize",
+   "key": "t:ultrasoundtongueimagingfordiarizationandalignmentofchildspeechtherapysessions",
+   "title": "Ultrasound Tongue Imaging for Diarization and Alignment of Child Speech Therapy Sessions",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "se_cases=speech_restoration, assistive_text_entry, other | production_labels=ordinary_voiced_speech, attempted_speech | modalities=ultrasound_imaging, microphone | Acquisition.sensor_geometry=B-mode midsagittal ultrasound 63x412 raw frame (~121fps, 135-degree FOV) synchronized with audio | representation_kind=estimated tongue activity (ETA) = mean temporal variance of echo returns over sliding window; CNN low-dimensional US-image embedding; 20 MFCC + 3 f0 audio features | ProcessingStep.architecture={'stages': ['ETA signal from ultrasound echo-return variance', 'diarization: VAD / PLDA i-vector / 5-state ergodic HMM-GMM (1000 Gaussians) with f0+ETA', 'word alignment: acoustic GMM / NN acoustic model augmented with CNN US embeddings', 'semi-supervised retraining on UPX hypotheses']} | extra.Protocol.population=UXTD 58 typically developing + UXSSD 8 SSD + UPX 20 SSD children; PF-STAR 7.4h/86 speakers for UBM | EvaluationProtocol.experimental_design=diarization: Prec/Rec/F1 (child speech), DER, Conf vs VAD/PLDA/HMM-GMM baselines (100ms collar, pyannote); alignment: F1 + WER vs GMM/USuite/system-combination baselines | EvaluationRun.execution_artifacts=disordered diarization F1 .68->.85 (HMM-GMM+f0+ETA), DER 47.6->24.0; TD alignment WER 37.18->28.68 (combo a=0.6), disordered 71.19->58.14 (a=0.7) | extra.Output.output_kind=child/therapist turn boundaries + time-aligned target words | Claim.claim_scope=ultrasound tongue activity adds child-specific articulatory evidence that improves diarization over audio-only, especially for disordered speech with frequent therapist intervention | Claim.claim_scope=CNN US-image embeddings augment acoustic models, improving word alignment WER over audio-only baselines | extra.Limitation.limitation=therapy audio has therapist-child dialogue overlap, extraneous child speech, mispronunciations, and prompts that are not literal transcriptions | extra.Limitation.status=acknowledged | disordered diarization gains | alignment WER improvements | semi-supervised extension | UltraSuite cohort scale",
+   "decision": "exclude",
+   "reason": "diarization or synchronisation"
+  },
+  {
+   "pid": "isca-wen26d_interspeech",
+   "key": "t:towardsrobustultrasoundbasedsilentspeechrecognitionlearningphysicsawareandcontex",
+   "title": "Towards Robust Ultrasound-based Silent Speech Recognition: Learning Physics-Aware and Context-Rich Representations",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y_environment, speech_restoration | demonstrated_use_cases=speech_restoration | production_labels=silent_articulation | modalities=ultrasound_imaging | intrusiveness=skin_contact | Acquisition.sensor_geometry=UXTD UTI videos, 58 typically-developing children speakers; sentence/word/phoneme tiers; Type-A word-level subset used | representation_kind=UTI frame sequences → temporal-clustered compact sequences; physics-aware augmented views (spatial shift, speckle noise, probe displacement); masked temporal segments | ProcessingStep.architecture={'stages': ['temporal clustering downsampling', 'physics-aware augmentation: ±5% shift + N(0,0.01) noise + frame masking p=0.3', 'hybrid 3D-CNN + bidirectional recurrent layers', 'CTC word decoding']} | EvaluationProtocol.experimental_design=WER/CER overlap vs unseen-speaker vs ST-GRU/ST-LSTM/ST-Transformer re-implemented under same settings; augmentation ablation | EvaluationRun.execution_artifacts=Overlap WER 0.1595/CER 0.1009 vs best baseline ST-LSTM 0.2512/0.1497 (36.5% rel); Unseen 0.0597/0.0227; ablation shows CNN+aug each contribute | extra.Output.output_kind=word-level transcription from silent UTI video + WER/CER | Claim.claim_scope=physics-aware augmentation + hybrid 3DCNN-BiRNN beats ST-GRU/LSTM/Transformer UTI SSR in overlap and unseen-speaker settings (36.5% rel WER drop) | Claim.claim_scope=modeling physical acquisition consistency (speckle/probe-shift augmentation) and structural completeness (temporal clustering+masking) is essential for robust UTI-SSR | extra.Limitation.limitation=UXTD is child-speech word-level (58 children); unseen protocol only 8 test speakers; word-level decoding, not sentences | ex",
+   "decision": "exclude",
+   "reason": "target",
+   "period": "target"
+  },
+  {
+   "pid": "doi-10.1109-icassp43922.2022.9746804",
+   "key": "n:doi-10.1109-icassp43922.2022.9746804",
+   "title": "Improving the Classification of Phonetic Segments from Raw Ultrasound Using Self-Supervised Learning and Hard Example Mining",
+   "year": 2022,
+   "via": [
+    "cited by the target or a read paper; no source text"
+   ],
+   "decision": "include",
+   "period": "prior",
+   "first_public": "2022-05",
+   "study": "Xiong et al. 2022",
+   "design": "not determinable",
+   "source_text": false
+  },
+  {
+   "pid": "doi-10.1109-icassp49357.2023.10095156",
+   "key": "n:doi-10.1109-icassp49357.2023.10095156",
+   "title": "Raw Ultrasound-Based Phonetic Segments Classification Via Mask Modeling",
+   "year": 2023,
+   "via": [
+    "cited by the target or a read paper; no source text"
+   ],
+   "decision": "include",
+   "period": "prior",
+   "first_public": "2023-06",
+   "study": "You et al. 2023",
+   "design": "not determinable",
+   "source_text": false
+  }
+ ],
+ "usual_approach": {
+  "design": "held-out-speaker result lower than seen-speaker result",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 3,
+  "pids": [
+   "arxiv-1907.01413",
+   "arxiv-2402.17482",
+   "doi-10.1109-ojemb.2024.3374966"
+  ],
+  "note": "3 prior UXTD recognizers with source text, all report seen and held-out speakers and all find held-out speakers harder (CNN raw with speaker mean 74.81% vs 67.00%; 92.12% vs 82.32% precision; 85.85% vs 85.18%). Xiong et al. 2022 and You et al. 2023 without source text; 5 prior in all."
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-wen26d_interspeech",
+   "role": "target",
+   "loc": "Table 1",
+   "quote": "Ours 0.1595 0.1009 0.0597 0.0227"
+  },
+  {
+   "pid": "arxiv-1907.01413",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Multi-speaker 71.61% 67.71% 72.28% 74.81% Independent 60.52% 55.76% 60.19% 67.00%"
+  },
+  {
+   "pid": "arxiv-1907.01413",
+   "role": "prior",
+   "loc": "Sec. 1.2",
+   "quote": "we use cross-validation to evaluate the performance of speaker-independent systems across all speakers, rather than using a small held out subset."
+  },
+  {
+   "pid": "arxiv-2402.17482",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "in a challenging speaker-independent scenario, the model successfully achieved a precision of 82.32%."
+  },
+  {
+   "pid": "arxiv-2402.17482",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "For the multispeaker scenario, the model demonstrated robust performance with a p recision of 92.12%."
+  },
+  {
+   "pid": "doi-10.1109-ojemb.2024.3374966",
+   "role": "sota",
+   "loc": "Table II",
+   "quote": "Our method (Vertical-masking) 85.00% 85.85% 85.18% 89.57%"
+  },
+  {
+   "pid": "doi-10.1109-ojemb.2024.3374966",
+   "role": "prior",
+   "loc": "Sec. IV",
+   "quote": "The UXTD dataset contains 58 speakers (31 female and 27 male), aged 5-12 years."
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "missed": []
+ },
+ "state_of_the_art": {
+  "pid": "doi-10.1109-ojemb.2024.3374966",
+  "year": 2024,
+  "metric": "UXTD held-out-speaker (subject-independent) 4-class phonetic-segment accuracy, vertical-masking pre-training; multi-subject 85.85%; a different task and unit from word recognition",
+  "value": 85.18,
+  "unit": "% accuracy",
+  "timing": "prior",
+  "confirmed_in_text": true
+ },
+ "used_by": [
+  "towards-robust-ultrasound-based-silent-speech-recognition-learning-physics-aware-and-context-rich-re"
+ ],
+ "tally": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 18,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "held-out-speaker result lower than seen-speaker result",
+   "n": 3,
+   "tier": "confirmed",
+   "population_unique": 3
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1109-ojemb.2024.3374966",
+   "year": 2024,
+   "metric": "UXTD held-out-speaker (subject-independent) 4-class phonetic-segment accuracy, vertical-masking pre-training; multi-subject 85.85%; a different task and unit from word recognition",
+   "value": 85.18,
+   "unit": "% accuracy",
+   "timing": "prior",
+   "confirmed_in_text": true
+  },
+  "read": 4,
+  "read_prior": [
+   "arxiv-1907.01413",
+   "arxiv-2402.17482",
+   "doi-10.1109-ojemb.2024.3374966"
+  ],
+  "unread": 0,
+  "confirmed_unique": 5,
+  "known_item_recall": 1.0
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Children saying UXTD Type-A word prompts, some multi-word"
+     ],
+     "field": "Read or prompted speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M02": {
+     "choice": [
+      "UXTD word transcripts as CTC targets"
+     ],
+     "field": "Human transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M03": {
+     "choice": [
+      "CTC training with random shifts, additive Gaussian noise and temporal masking"
+     ],
+     "field": "No input augmentation stated, among 25 earlier ultrasound recognizers",
+     "n": 25,
+     "matched": 21,
+     "verdict": "standard",
+     "note": "Combines time masking (earlier ultrasound recognizers) and spatial cropping precedents with additive Gaussian noise, which had no precedent among the 25."
+    },
+    "M04": {
+     "choice": [
+      "Voiced therapy-session speech; no silent test"
+     ],
+     "field": "Voiced articulation",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M05": {
+     "choice": [
+      "Midsagittal tongue ultrasound, about 121.5 fps, resized to 64 x 128"
+     ],
+     "field": "Midsagittal ultrasound tongue images",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M06": {
+     "choice": [
+      "k-means downsampling; 3D CNN, bidirectional GRU, CTC (its ST-GRU baseline)"
+     ],
+     "field": "HMM decoding of image features, among 25 earlier ultrasound recognizers",
+     "n": 25,
+     "matched": 17,
+     "verdict": "standard",
+     "note": "LipNet's lip-reading stack, used here as the ST-GRU baseline; none of 25 earlier ultrasound recognizers used it; downsampling not ablated."
+    },
+    "M07": {
+     "choice": [
+      "Decoding not stated"
+     ],
+     "field": "–",
+     "matched": null,
+     "verdict": "missing",
+     "note": ""
+    },
+    "M08": {
+     "choice": [
+      "Word text via character CTC"
+     ],
+     "field": "Phones, words or segment classes",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": ""
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": ""
+    },
+    "M11": {
+     "choice": [
+      "UXTD word annotations"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M12": {
+     "choice": [
+      "WER/CER on 8 random held-out children and on 10% of each child's utterances"
+     ],
+     "field": "Held-out speakers harder than seen, among 3 earlier UXTD recognizers (one by 0.67 points)",
+     "n": 3,
+     "matched": 3,
+     "verdict": "standard",
+     "note": "Here the held-out error (5.97% WER) is lower than the seen-speaker error (15.95%)."
+    },
+    "M13": {
+     "choice": [
+      "One GPU; no size or runtime"
+     ],
+     "field": "Offline evaluation",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    }
+   }
+  }
+ ]
+}

@@ -2767,6 +2767,20 @@ Topics searched for this component across the whole field, and the confirmed pap
 | 3d tongue motion visualization based on ultrasound image sequences | 2014 |  |
 | Improving ultrasound pose estimation accuracy by training on co-registered EMA data | 2024 |  |
 
+## uxtd-held-out-speaker-gap
+
+- Table: [`uxtd-held-out-speaker-gap.csv`](uxtd-held-out-speaker-gap.csv) (6960 slot-filled, 18 pattern match, usual design in 3, 4 read in full)
+- Inclusion rule: Recognizers trained and tested on UXTD ultrasound (UltraSuite) that report both seen-speaker and held-out-speaker results, first public before 2026-03; each labelled by whether the held-out-speaker result is lower than the seen-speaker result of the same system; synthesis, diarization, synchronisation and corpus papers excluded; UXTD recognizers cited by the target without source text kept as not determinable.
+- Used in: [Towards Robust Ultrasound-based Silent Speech Recognition: Learning Physics-Aware and Context-Rich Representations](../../reviews/towards-robust-ultrasound-based-silent-speech-recognition-learning-physics-aware-and-context-rich-re/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Speaker-independent classification of phonetic segments from raw ultrasound in child speech |  |  |
+| Automated Classification of Phonetic Segments in Child Speech Using Raw Ultrasound Imaging |  |  |
+| doi-10.1109-ojemb.2024.3374966 | 2024 |  |
+| Improving the Classification of Phonetic Segments from Raw Ultrasound Using Self-Supervised Learning and Hard Example Mining | 2022 |  |
+| Raw Ultrasound-Based Phonetic Segments Classification Via Mask Modeling | 2023 |  |
+
 ## video-to-speech-output-evaluation
 
 - Table: [`video-to-speech-output-evaluation.csv`](video-to-speech-output-evaluation.csv) (6960 slot-filled, 165 pattern match, usual design in 83, 5 read in full)
