@@ -721,6 +721,30 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
 | Decoding covert speech for intuitive control of brain-computer | 2019 |  |
 
+## perceived-speech-meg-input-normalization
+
+- Table: [`perceived-speech-meg-input-normalization.csv`](perceived-speech-meg-input-normalization.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Classifiers of perceived speech units (phonemes, phone pairs, phonetic features, syllables) or of speech activity (speech versus silence) from non-invasive MEG recorded while people listen to speech. Boundary: word-level, sentence and semantic decoders, segment retrieval, sound-category decoding, production, imagery and covert tasks, EEG-only and intracranial recordings, datasets with word-level baselines only, reviews and neurophysiology studies without a classifier are excluded; versions of one study are merged by title; every work the target cites is screened by the same rule. One population for M03 and M06.
+- Used in: [MEGConformer: Conformer-Based MEG Decoder for Robust Speech and Phoneme Classification](../../reviews/megconformer-conformer-based-meg-decoder-for-robust-speech-and-phoneme-classification/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding Phone Pairs from MEG Signals Across Speech Modalities | 2025 |  |
+| LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale | 2025 |  |
+| The 2025 PNPL Competition: Speech Detection and Phoneme Classification in the LibriBrain Dataset | 2025 |  |
+| MEGState: Phoneme Decoding from Magnetoencephalography Signals |  |  |
+| MEG-to-MEG Transfer Learning and Cross-Task Speech/Silence Detection with Limited Data | 2026 |  |
+| MEBM-Speech: Multi-scale Enhanced BrainMagic for Robust MEG Speech Detection | 2026 |  |
+| MEBM-Phoneme: Multi-scale Enhanced BrainMagic for End-to-End MEG Phoneme Classification | 2026 |  |
+| Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks |  |  |
+| Non-Invasive Brain-to-Text BCIs: Phoneme-Level Sentence Reconstruction from MEG | 2026 |  |
+| MEGConformer: Conformer-Based MEG Decoder for Robust Speech and Phoneme Classification | 2026 |  |
+| The Brain's Bitter Lesson: Scaling Speech Decoding With Self-Supervised Learning | 2024 |  |
+| Benchmarking Non-Invasive Speech BCIs: Lessons Learned from the 2025 PNPL Competition | 2026 |  |
+| Neural dynamics of phoneme sequences reveal position-invariant code for content and order | 2022 |  |
+| Introducing MEG-MASC a high-quality magneto-encephalography dataset |  |  |
+| Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks | 2021 |  |
+
 ## perceived-speech-noninvasive-cross-listener-training
 
 - Table: [`perceived-speech-noninvasive-cross-listener-training.csv`](perceived-speech-noninvasive-cross-listener-training.csv) (1526 slot-filled, 581 pattern match, usual design in 8, 5 read in full)

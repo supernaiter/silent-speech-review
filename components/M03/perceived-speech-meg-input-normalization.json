@@ -1,0 +1,1168 @@
+{
+ "topic": "perceived-speech-meg-input-normalization",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?is)^(?=.*\\b(meg|magnetoenceph))(?=.*(phonem|phone[- ]pair|phonetic feature|speech[- ]detection|speech/silence|speech vs|voice[- ]activity|syllable))(?=.*(listen|perceiv|perception|heard|auditory))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Classifiers of perceived speech units (phonemes, phone pairs, phonetic features, syllables) or of speech activity (speech versus silence) from non-invasive MEG recorded while people listen to speech. Boundary: word-level, sentence and semantic decoders, segment retrieval, sound-category decoding, production, imagery and covert tasks, EEG-only and intracranial recordings, datasets with word-level baselines only, reviews and neurophysiology studies without a classifier are excluded; versions of one study are merged by title; every work the target cites is screened by the same rule. One population for M03 and M06.",
+ "sota_candidates": [],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "screen": {
+  "window": "prior = first public before 2025-06; [concurrent] 2025-06 to 2026-06; [later] after 2026-06 (target first public 1 Dec 2025, arXiv:2512.01443v1)",
+  "records": 77,
+  "records_keyword_match": 54,
+  "records_added_by_screen": 23,
+  "included_records": 15,
+  "included_unique": 13,
+  "prior_unique": 5,
+  "concurrent_unique": 6,
+  "later_unique": 2,
+  "excluded_records": 62,
+  "unclassified": 0,
+  "groups": {
+   "BE21": {
+    "pids": [
+     "pmc-8360503-meg-subphonemic",
+     "doi-10.1162-nol_a_00034"
+    ],
+    "first_public": "2021-05",
+    "timing": "prior",
+    "architecture": "linear SVM per time point",
+    "normalization": "per-sensor z-score with baseline (prestimulus) statistics"
+   },
+   "GW22": {
+    "pids": [
+     "nosrc-gwilliams2022phoneme"
+    ],
+    "first_public": "2022-11",
+    "timing": "prior",
+    "architecture": "ridge (back-to-back) linear decoders of 31 phonetic features",
+    "normalization": "z-score with training-set statistics"
+   },
+   "MA23": {
+    "pids": [
+     "pmc-10695966-megmasz"
+    ],
+    "first_public": "2023-12",
+    "timing": "prior",
+    "architecture": "StandardScaler plus LDA decoding of phoneme voicing",
+    "normalization": "z-score with training-set statistics (StandardScaler)"
+   },
+   "JA24": {
+    "pids": [
+     "nosrc-arxiv-2406.04328"
+    ],
+    "first_public": "2024-06",
+    "timing": "prior",
+    "architecture": "SEANet-based convolutional encoder with self-supervised pretraining (speech detection, voicing)",
+    "normalization": "per-sensor standardisation over each batch of windows"
+   },
+   "ZU25": {
+    "pids": [
+     "arxiv-2505.15355"
+    ],
+    "first_public": "2025-05",
+    "timing": "prior",
+    "architecture": "Elastic Net best; SVM, LDA, feed-forward, CNN and BERT-based Transformer also tested; same group",
+    "normalization": "per-feature z-score within recording, subject, task and phone pair"
+   },
+   "LB25": {
+    "pids": [
+     "arxiv-2506.02098"
+    ],
+    "first_public": "2025-06",
+    "timing": "concurrent",
+    "architecture": "lightweight convolutional network (reference)",
+    "normalization": ""
+   },
+   "PC25": {
+    "pids": [
+     "arxiv-2506.10165"
+    ],
+    "first_public": "2025-06",
+    "timing": "concurrent",
+    "architecture": "reference models of the competition",
+    "normalization": ""
+   },
+   "TGT": {
+    "pids": [
+     "isca-zuazo26-megconf"
+    ],
+    "first_public": "2025-12",
+    "timing": "target",
+    "architecture": "Conformer on raw 306-channel windows",
+    "normalization": "per-window instance normalization"
+   },
+   "MS25": {
+    "pids": [
+     "arxiv-2512.17978"
+    ],
+    "first_public": "2025-12",
+    "timing": "concurrent",
+    "architecture": "sensor-wise state-space model with multi-resolution convolution (BrainWatson)",
+    "normalization": ""
+   },
+   "MM26": {
+    "pids": [
+     "arxiv-2602.18253"
+    ],
+    "first_public": "2026-02",
+    "timing": "concurrent",
+    "architecture": "MEGConformer transfer to 18 Spanish speakers; same group",
+    "normalization": ""
+   },
+   "MB26": {
+    "pids": [
+     "arxiv-2603-02255-mebm"
+    ],
+    "first_public": "2026-03",
+    "timing": "concurrent",
+    "architecture": "multi-scale BrainMagic (speech detection)",
+    "normalization": "per-segment normalization"
+   },
+   "MP26": {
+    "pids": [
+     "arxiv-2603.02254"
+    ],
+    "first_public": "2026-03",
+    "timing": "concurrent",
+    "architecture": "multi-scale BrainMagic (phoneme)",
+    "normalization": "per-session and per-averaged-sample normalization"
+   },
+   "EL26": {
+    "pids": [
+     "nosrc-elvers2026pnpl"
+    ],
+    "first_public": "2026-11",
+    "timing": "later",
+    "architecture": "competition retrospective (final rankings of all teams)",
+    "normalization": ""
+   },
+   "PR26": {
+    "pids": [
+     "doi-10.21203-rs.3.rs-9916752.v1"
+    ],
+    "first_public": "2026",
+    "timing": "later",
+    "architecture": "phoneme decoder feeding sentence reconstruction",
+    "normalization": ""
+   }
+  }
+ },
+ "candidates": [
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "key": "t:decodingspeechperceptionfromnoninvasivebrainrecordings",
+   "title": "Decoding speech perception from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:segment identification by contrastive retrieval, no speech-unit or speech-activity classes"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "key": "t:unlockingnoninvasivebraintotext",
+   "title": "Unlocking Non-Invasive Brain-to-Text",
+   "year": null,
+   "via": [
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:word classification and sentence decoding, no sub-word unit or speech-activity classes"
+  },
+  {
+   "pid": "arxiv-2505.15355",
+   "key": "t:decodingphonepairsfrommegsignalsacrossspeechmodalities",
+   "title": "Decoding Phone Pairs from MEG Signals Across Speech Modalities",
+   "year": 2025,
+   "via": [
+    "keyword"
+   ],
+   "decision": "include",
+   "group": "ZU25",
+   "first_public": "2025-05",
+   "timing": "prior",
+   "architecture": "Elastic Net best; SVM, LDA, feed-forward, CNN and BERT-based Transformer also tested; same group",
+   "normalization": "per-feature z-score within recording, subject, task and phone pair"
+  },
+  {
+   "pid": "arxiv-2506.02098",
+   "key": "t:libribrainover50hoursofwithinsubjectmegtoimprovespeechdecodingmethodsatscale",
+   "title": "LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale",
+   "year": 2025,
+   "via": [
+    "keyword",
+    "screen"
+   ],
+   "decision": "include",
+   "group": "LB25",
+   "first_public": "2025-06",
+   "timing": "concurrent",
+   "architecture": "lightweight convolutional network (reference)",
+   "normalization": ""
+  },
+  {
+   "pid": "arxiv-2506.10165",
+   "key": "t:the2025pnplcompetitionspeechdetectionandphonemeclassificationinthelibribraindataset",
+   "title": "The 2025 PNPL Competition: Speech Detection and Phoneme Classification in the LibriBrain Dataset",
+   "year": 2025,
+   "via": [
+    "keyword",
+    "screen"
+   ],
+   "decision": "include",
+   "group": "PC25",
+   "first_public": "2025-06",
+   "timing": "concurrent",
+   "architecture": "reference models of the competition",
+   "normalization": ""
+  },
+  {
+   "pid": "arxiv-2510.21038",
+   "key": "t:elementarymydearwatsonnoninvasiveneuralkeywordspottinginthelibribraindataset",
+   "title": "Elementary, My Dear Watson: Non-Invasive Neural Keyword Spotting in the LibriBrain Dataset",
+   "year": null,
+   "via": [
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:keyword spotting (word level), no sub-word unit or speech-activity classes"
+  },
+  {
+   "pid": "arxiv-2512.17978",
+   "key": "t:megstatephonemedecodingfrommagnetoencephalographysignals",
+   "title": "MEGState: Phoneme Decoding from Magnetoencephalography Signals",
+   "year": null,
+   "via": [
+    "keyword",
+    "screen"
+   ],
+   "decision": "include",
+   "group": "MS25",
+   "first_public": "2025-12",
+   "timing": "concurrent",
+   "architecture": "sensor-wise state-space model with multi-resolution convolution (BrainWatson)",
+   "normalization": ""
+  },
+  {
+   "pid": "arxiv-2602.02494",
+   "key": "t:megxldataefficientbraintotextvialongcontextpretraining",
+   "title": "MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training",
+   "year": null,
+   "via": [
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:word-level brain-to-text, no sub-word unit or speech-activity classes"
+  },
+  {
+   "pid": "arxiv-2602.18253",
+   "key": "t:megtomegtransferlearningandcrosstaskspeechsilencedetectionwithlimiteddata",
+   "title": "MEG-to-MEG Transfer Learning and Cross-Task Speech/Silence Detection with Limited Data",
+   "year": 2026,
+   "via": [
+    "keyword",
+    "screen"
+   ],
+   "decision": "include",
+   "group": "MM26",
+   "first_public": "2026-02",
+   "timing": "concurrent",
+   "architecture": "MEGConformer transfer to 18 Spanish speakers; same group",
+   "normalization": ""
+  },
+  {
+   "pid": "arxiv-2603-02255-mebm",
+   "key": "t:mebmspeechmultiscaleenhancedbrainmagicforrobustmegspeechdetection",
+   "title": "MEBM-Speech: Multi-scale Enhanced BrainMagic for Robust MEG Speech Detection",
+   "year": 2026,
+   "via": [
+    "keyword",
+    "screen"
+   ],
+   "decision": "include",
+   "group": "MB26",
+   "first_public": "2026-03",
+   "timing": "concurrent",
+   "architecture": "multi-scale BrainMagic (speech detection)",
+   "normalization": "per-segment normalization"
+  },
+  {
+   "pid": "arxiv-2603.02254",
+   "key": "t:mebmphonememultiscaleenhancedbrainmagicforendtoendmegphonemeclassification",
+   "title": "MEBM-Phoneme: Multi-scale Enhanced BrainMagic for End-to-End MEG Phoneme Classification",
+   "year": 2026,
+   "via": [
+    "keyword",
+    "screen"
+   ],
+   "decision": "include",
+   "group": "MP26",
+   "first_public": "2026-03",
+   "timing": "concurrent",
+   "architecture": "multi-scale BrainMagic (phoneme)",
+   "normalization": "per-session and per-averaged-sample normalization"
+  },
+  {
+   "pid": "arxiv-2608-25204-libribrain100",
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodingatscale",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "year": 2026,
+   "via": [
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:dataset paper with word-level baselines"
+  },
+  {
+   "pid": "arxiv-2608.25204",
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodingatscale",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "year": 2026,
+   "via": [
+    "keyword",
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:dataset paper with word-level baselines"
+  },
+  {
+   "pid": "arxiv-2608.25204-libribrain100",
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodingatscale",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "year": 2026,
+   "via": [
+    "keyword",
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:dataset paper with word-level baselines"
+  },
+  {
+   "pid": "arxiv-2609-02887-commbci",
+   "key": "t:acommonmeasureofcommunicationforspeechbraincomputerinterfaces",
+   "title": "A Common Measure of Communication for Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:communication measure, no decoder"
+  },
+  {
+   "pid": "arxiv-2609-03231-pnpl26",
+   "key": "t:the2026pnplcompetitionwordclassificationandefficientcrosssubjectgeneralisationinlibribrain100",
+   "title": "The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100",
+   "year": 2026,
+   "via": [
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:competition description for word classification"
+  },
+  {
+   "pid": "arxiv-2609-40359-shortcuts",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:word-level brain-to-text"
+  },
+  {
+   "pid": "arxiv-2609-40359-timingshort",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:word-level brain-to-text"
+  },
+  {
+   "pid": "arxiv-2609.03231",
+   "key": "t:the2026pnplcompetitionwordclassificationandefficientcrosssubjectgeneralisationinlibribrain100",
+   "title": "The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100",
+   "year": 2026,
+   "via": [
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:competition description for word classification"
+  },
+  {
+   "pid": "arxiv-2609.10296",
+   "key": "t:thesemanticbottleneckleveragingsemanticrepresentationsfornoninvasivespeechdecoding",
+   "title": "The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding",
+   "year": null,
+   "via": [
+    "keyword",
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:semantic and word decoding, no sub-word unit classifier"
+  },
+  {
+   "pid": "arxiv-2609.40359",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": null,
+   "via": [
+    "screen"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:word-level brain-to-text"
+  },
+  {
+   "pid": "doi-10.1016-j.isci.2023.106257",
+   "key": "t:hierarchicallynestednetworksoptimizetheanalysisofaudiovisualspeech",
+   "title": "Hierarchically nested networks optimize the analysis of audiovisual speech",
+   "year": 2023,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:oscillatory network analysis of audiovisual syllables, no classifier"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2021.117724",
+   "key": "t:neuralrepresentationsofimaginedspeechrevealedbyfrequencytaggedmagnetoencephalographyresponses",
+   "title": "Neural representations of imagined speech revealed by frequency-tagged magnetoencephalography responses",
+   "year": 2021,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-37421-1",
+   "key": "t:murhythmmotorauditorydelayinimaginedspeechmirrorsovertspeechtiming",
+   "title": "Mu rhythm motor-auditory delay in imagined speech mirrors overt speech timing",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "doi-10.1073-pnas.2536563123",
+   "key": "t:temporallystructuredmotorandauditoryrepresentationsincovertsyllableproduction",
+   "title": "Temporally structured motor and auditory representations in covert syllable production",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "doi-10.1101-395483",
+   "key": "t:hearingthroughlipreadingthebrainsynthesizesfeaturesofabsentspeech",
+   "title": "Hearing through lip-reading: the brain synthesizes features of absent speech",
+   "year": 2018,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "doi-10.1162-nol_a_00034",
+   "key": "t:neuraldecodingrevealsconcurrentphonemicandsubphonemicrepresentationsofspeechacrosstasks",
+   "title": "Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks",
+   "year": null,
+   "via": [
+    "screen"
+   ],
+   "decision": "include",
+   "group": "BE21",
+   "first_public": "2021-05",
+   "timing": "prior",
+   "architecture": "linear SVM per time point",
+   "normalization": "per-sensor z-score with baseline (prestimulus) statistics"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3000840",
+   "key": "t:corticaltrackingofspeechinnoiseaccountsforreadingstrategiesinchildren",
+   "title": "Cortical tracking of speech in noise accounts for reading strategies in children",
+   "year": 2020,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neural tracking analysis, no speech-unit classifier"
+  },
+  {
+   "pid": "doi-10.1523-JNEUROSCI.1234-24.2024",
+   "key": "t:challengesandapproachesinthestudyofneuralentrainment",
+   "title": "Challenges and Approaches in the Study of Neural Entrainment",
+   "year": 2024,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:review or perspective"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.1797-24.2025",
+   "key": "t:neocorticalandhippocampalthetaoscillationstrackaudiovisualintegrationandreplayofspeechmemories",
+   "title": "Neocortical and Hippocampal Theta Oscillations Track Audiovisual Integration and Replay of Speech Memories",
+   "year": 2025,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.2476-21.2022",
+   "key": "t:differentialauditoryandvisualphaselockingareobservedduringaudiovisualbenefitandsilentlipreadingforspeechperception",
+   "title": "Differential Auditory and Visual Phase-Locking Are Observed during Audio-Visual Benefit and Silent Lip-Reading for Speech Perception",
+   "year": 2022,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9916752.v1",
+   "key": "t:noninvasivebraintotextbcisphonemelevelsentencereconstructionfrommeg",
+   "title": "Non-Invasive Brain-to-Text BCIs: Phoneme-Level Sentence Reconstruction from MEG",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "include",
+   "group": "PR26",
+   "first_public": "2026",
+   "timing": "later",
+   "architecture": "phoneme decoder feeding sentence reconstruction",
+   "normalization": ""
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2019.00243",
+   "key": "t:topdownpredictionsoffamiliarityandcongruencyinaudiovisualspeechperceptionatneurallevel",
+   "title": "Top-Down Predictions of Familiarity and Congruency in Audio-Visual Speech Perception at Neural Level",
+   "year": 2019,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2020.00209",
+   "key": "t:betterphonologicalshorttermmemoryislinkedtoimprovedcorticalmemoryrepresentationsforwordformsandbetterwordlearning",
+   "title": "Better Phonological Short-Term Memory Is Linked to Improved Cortical Memory Representations for Word Forms and Better Word Learning",
+   "year": 2020,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology or encoding study, no speech-unit or speech-activity classifier"
+  },
+  {
+   "pid": "doi-10.3390-biology15131028",
+   "key": "t:temporalresponsefunctiondrivenrepresentationalsimilarityanalysisforspeechperceptiondecoding",
+   "title": "Temporal Response Function-Driven Representational Similarity Analysis for Speech Perception Decoding",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology or encoding study, no speech-unit or speech-activity classifier"
+  },
+  {
+   "pid": "doi-10.7507-1001-5515.202107018",
+   "key": "t:keytechnologyofbraincomputerinteractionbasedonspeechimagery",
+   "title": "[Key technology of brain-computer interaction based on speech imagery] 基于言语想象的脑机交互关键技术",
+   "year": 2022,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "iber24-megphone",
+   "key": "t:phonepairclassificationduringspeechproductionusingmegrecordings",
+   "title": "Phone Pair Classification During Speech Production Using MEG Recordings",
+   "year": 2024,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:speech production task, not perception"
+  },
+  {
+   "pid": "isca-cheng23e_interspeech",
+   "key": "t:similarhierarchicalrepresentationofspeechandothercomplexsoundsinthebrainanddeepresidualnetworksanmegstudy",
+   "title": "Similar Hierarchical Representation of Speech and Other Complex Sounds In the Brain and Deep Residual Networks: An MEG Study",
+   "year": 2023,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:sound-category decoding (speech among other sound classes), no speech-unit classes"
+  },
+  {
+   "pid": "isca-zuazo26-megconf",
+   "key": "t:megconformerconformerbasedmegdecoderforrobustspeechandphonemeclassification",
+   "title": "MEGConformer: Conformer-Based MEG Decoder for Robust Speech and Phoneme Classification",
+   "year": 2026,
+   "via": [
+    "keyword",
+    "screen"
+   ],
+   "decision": "include",
+   "group": "TGT",
+   "first_public": "2025-12",
+   "timing": "target",
+   "architecture": "Conformer on raw 306-channel windows",
+   "normalization": "per-window instance normalization"
+  },
+  {
+   "pid": "nosrc-arxiv-2406.04328",
+   "key": "t:thebrainsbitterlessonscalingspeechdecodingwithselfsupervisedlearning",
+   "title": "The Brain's Bitter Lesson: Scaling Speech Decoding With Self-Supervised Learning",
+   "year": 2024,
+   "via": [
+    "cited by included work"
+   ],
+   "decision": "include",
+   "group": "JA24",
+   "first_public": "2024-06",
+   "timing": "prior",
+   "architecture": "SEANet-based convolutional encoder with self-supervised pretraining (speech detection, voicing)",
+   "normalization": "per-sensor standardisation over each batch of windows"
+  },
+  {
+   "pid": "nosrc-elvers2026pnpl",
+   "key": "t:benchmarkingnoninvasivespeechbcislessonslearnedfromthe2025pnplcompetition",
+   "title": "Benchmarking Non-Invasive Speech BCIs: Lessons Learned from the 2025 PNPL Competition",
+   "year": 2026,
+   "via": [
+    "cited by included work"
+   ],
+   "decision": "include",
+   "group": "EL26",
+   "first_public": "2026-11",
+   "timing": "later",
+   "architecture": "competition retrospective (final rankings of all teams)",
+   "normalization": ""
+  },
+  {
+   "pid": "nosrc-gwilliams2022phoneme",
+   "key": "t:neuraldynamicsofphonemesequencesrevealpositioninvariantcodeforcontentandorder",
+   "title": "Neural dynamics of phoneme sequences reveal position-invariant code for content and order",
+   "year": 2022,
+   "via": [
+    "cited by included work"
+   ],
+   "decision": "include",
+   "group": "GW22",
+   "first_public": "2022-11",
+   "timing": "prior",
+   "architecture": "ridge (back-to-back) linear decoders of 31 phonetic features",
+   "normalization": "z-score with training-set statistics"
+  },
+  {
+   "pid": "oa-W138214614",
+   "key": "t:multilevelaudiovisualinteractionsinspeechandlanguageperception",
+   "title": "Multi-Level Audio-Visual Interactions in Speech and Language Perception",
+   "year": 2011,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "oa-W2597935424",
+   "key": "t:neurocognitivemechanismsofaudiovisualspeechperception",
+   "title": "Neurocognitive mechanisms of audiovisual speech perception",
+   "year": 2005,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "oa-W36894164",
+   "key": "t:corticalmechanismsofseeingandhearingspeech",
+   "title": "Cortical Mechanisms of Seeing and Hearing Speech",
+   "year": 2004,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology or encoding study, no speech-unit or speech-activity classifier"
+  },
+  {
+   "pid": "pmc-10695966-megmasz",
+   "key": "t:introducingmegmascahighqualitymagnetoencephalographydataset",
+   "title": "Introducing MEG-MASC a high-quality magneto-encephalography dataset",
+   "year": null,
+   "via": [
+    "screen"
+   ],
+   "decision": "include",
+   "group": "MA23",
+   "first_public": "2023-12",
+   "timing": "prior",
+   "architecture": "StandardScaler plus LDA decoding of phoneme voicing",
+   "normalization": "z-score with training-set statistics (StandardScaler)"
+  },
+  {
+   "pid": "pmc-11427950-motor-discrim",
+   "key": "t:leftmotorcortexcontributestoauditoryphonologicaldiscrimination",
+   "title": "Left motor cortex contributes to auditory phonological discrimination",
+   "year": 2024,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology or encoding study, no speech-unit or speech-activity classifier"
+  },
+  {
+   "pid": "pmc-11502806-aef-segmentation",
+   "key": "t:segmentationwindowofspeechinformationprocessinginthehumanauditorycortex",
+   "title": "Segmentation window of speech information processing in the human auditory cortex",
+   "year": 2024,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology or encoding study, no speech-unit or speech-activity classifier"
+  },
+  {
+   "pid": "pmc-12037164-silentgaze",
+   "key": "t:eyemovementsinsilentvisualspeechtrackunheardacousticsignalsandrelatetohearingstatus",
+   "title": "Eye Movements in Silent Visual Speech Track Unheard Acoustic Signals and Relate to Hearing Status",
+   "year": 2025,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "pmc-12096043-theta-avmem",
+   "key": "t:neocorticalandhippocampalthetaoscillationstrackaudiovisualintegrationandreplayofspeechmemories",
+   "title": "Neocortical and Hippocampal Theta Oscillations Track Audiovisual Integration and Replay of Speech Memories",
+   "year": 2025,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:review or perspective"
+  },
+  {
+   "pid": "pmc-12909796-mu",
+   "key": "t:murhythmmotorauditorydelayinimaginedspeechmirrorsovertspeechtiming",
+   "title": "Mu rhythm motor–auditory delay in imagined speech mirrors overt speech timing",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "pmc-13252100-earlycort",
+   "key": "t:veryearlycorticalauditoryresponsestospeechinhumans",
+   "title": "Very Early Cortical Auditory Responses to Speech in Humans",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology or encoding study, no speech-unit or speech-activity classifier"
+  },
+  {
+   "pid": "pmc-13446743-endog-rhythm",
+   "key": "t:endogenousauditoryandmotorbrainrhythmspredictindividualspeechtracking",
+   "title": "Endogenous auditory and motor brain rhythms predict individual speech tracking",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neural tracking analysis, no speech-unit classifier"
+  },
+  {
+   "pid": "pmc-13578806-covertsyll",
+   "key": "t:temporallystructuredmotorandauditoryrepresentationsincovertsyllableproduction",
+   "title": "Temporally structured motor and auditory representations in covert syllable production",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "pmc-13578806-covsyll",
+   "key": "t:temporallystructuredmotorandauditoryrepresentationsincovertsyllableproduction",
+   "title": "Temporally structured motor and auditory representations in covert syllable production",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "pmc-13578806-cvsyll",
+   "key": "t:temporallystructuredmotorandauditoryrepresentationsincovertsyllableproduction",
+   "title": "Temporally structured motor and auditory representations in covert syllable production",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "pmc-2832801-puretones",
+   "key": "t:lipreadingandcovertspeechproductionsimilarlymodulatehumanauditorycortexresponsestopuretones",
+   "title": "Lipreading and Covert Speech Production Similarly Modulate Human Auditory-Cortex Responses to Pure Tones",
+   "year": 2010,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "pmc-3127251-tempo",
+   "key": "t:linkingspeechperceptionandneurophysiologyspeechdecodingguidedbycascadedoscillatorslockedtotheinputrhythm",
+   "title": "Linking speech perception and neurophysiology: speech decoding guided by cascaded oscillators locked to the input rhythm",
+   "year": 2011,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neural tracking analysis, no speech-unit classifier"
+  },
+  {
+   "pid": "pmc-3158430-fwdmodels",
+   "key": "t:mentalimageryofspeechandmovementimplicatesthedynamicsofinternalforwardmodels",
+   "title": "Mental imagery of speech and movement implicates the dynamics of internal forward models",
+   "year": 2010,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "pmc-4900800-lipmeg",
+   "key": "t:lipmovementsentraintheobserverslowfrequencybrainoscillationstofacilitatespeechintelligibility",
+   "title": "Lip movements entrain the observers’ low-frequency brain oscillations to facilitate speech intelligibility",
+   "year": 2016,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "pmc-5193434-avasync-n100m",
+   "key": "t:impactofaudiovisualasynchronyonlipreadingeffectsneuromagneticandpsychophysicalstudy",
+   "title": "Impact of audio-visual asynchrony on lip-reading effects — neuromagnetic and psychophysical study",
+   "year": 2016,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "pmc-5462535-avspeech",
+   "key": "t:contributionsoflocalspeechencodingandfunctionalconnectivitytoaudiovisualspeechperception",
+   "title": "Contributions of local speech encoding and functional connectivity to audio-visual speech perception",
+   "year": 2017,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "pmc-5956463-visphonmap",
+   "key": "t:avisualcorticalnetworkforderivingphonologicalinformationfromintelligiblelipmovements",
+   "title": "A visual cortical network for deriving phonological information from intelligible lip movements",
+   "year": 2018,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "pmc-6174918-dsbci-review",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterface",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology or encoding study, no speech-unit or speech-activity classifier"
+  },
+  {
+   "pid": "pmc-8360503-meg-subphonemic",
+   "key": "t:neuraldecodingrevealsconcurrentphonemicandsubphonemicrepresentationsofspeechacrosstasks",
+   "title": "Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks",
+   "year": 2021,
+   "via": [
+    "keyword"
+   ],
+   "decision": "include",
+   "group": "BE21",
+   "first_public": "2021-05",
+   "timing": "prior",
+   "architecture": "linear SVM per time point",
+   "normalization": "per-sensor z-score with baseline (prestimulus) statistics"
+  },
+  {
+   "pid": "pmc-9351641-phaselock-lipreading",
+   "key": "t:differentialauditoryandvisualphaselockingareobservedduringaudiovisualbenefitandsilentlipreadingforspeechperception",
+   "title": "Differential Auditory and Visual Phase-Locking Are Observed during Audio-Visual Benefit and Silent Lip-Reading for Speech Perception",
+   "year": 2022,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology of audiovisual or lip-reading perception, no speech-unit classifier"
+  },
+  {
+   "pid": "pmc13168568-phonenc",
+   "key": "t:linguisticstructureandlanguagefamiliaritysharpenphonemeencodinginthebrain",
+   "title": "Linguistic structure and language familiarity sharpen phoneme encoding in the brain",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:neurophysiology or encoding study, no speech-unit or speech-activity classifier"
+  },
+  {
+   "pid": "pnas-2026-covert-syllable-meg",
+   "key": "t:temporallystructuredmotorandauditoryrepresentationsincovertsyllableproduction",
+   "title": "Temporally structured motor and auditory representations in covert syllable production",
+   "year": 2026,
+   "via": [
+    "keyword"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "ref-banville2025",
+   "key": "t:banville2025scalinglawsfordecodingimages",
+   "title": "Banville 2025: scaling laws for decoding images",
+   "year": 2025,
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:visual decoding"
+  },
+  {
+   "pid": "ref-benchetrit2024",
+   "key": "t:benchetrit2024realtimereconstructionofvisualperception",
+   "title": "Benchetrit 2024: real-time reconstruction of visual perception",
+   "year": 2024,
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:visual decoding"
+  },
+  {
+   "pid": "ref-dash2018trials",
+   "key": "t:dash2018optimalnumberofmegtrialsspeechdecoding",
+   "title": "Dash 2018: optimal number of MEG trials (speech decoding)",
+   "year": 2018,
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:production or imagined phrases, not perceived speech units"
+  },
+  {
+   "pid": "ref-dash2018wavelets",
+   "key": "t:dash2018overtspeechretrievalfromneuromagneticsignals",
+   "title": "Dash 2018: overt speech retrieval from neuromagnetic signals",
+   "year": 2018,
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:production or imagined phrases, not perceived speech units"
+  },
+  {
+   "pid": "ref-dash2019cnn",
+   "key": "t:dash2019decodingspeechfromsingletrialmegwithcnnsandtransferlearning",
+   "title": "Dash 2019: decoding speech from single-trial MEG with CNNs and transfer learning",
+   "year": 2019,
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:production or imagined phrases, not perceived speech units"
+  },
+  {
+   "pid": "ref-klimovichgray2023",
+   "key": "t:klimovichgray2023topdownsemanticprocessingindyslexia",
+   "title": "Klimovich-Gray 2023: top-down semantic processing in dyslexia",
+   "year": 2023,
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:encoding analysis, no speech-unit classifier"
+  },
+  {
+   "pid": "ref-nonmeg-15-16",
+   "key": "t:vlaaiandconvconcatneteegenvelopeandmelregression",
+   "title": "VLAAI and ConvConcatNet (EEG envelope and mel regression)",
+   "year": 2023,
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:scalp EEG regression, not MEG classification"
+  },
+  {
+   "pid": "ref-sarma2023megnet",
+   "key": "t:sarma2023megnetforcognitiveandmotorimageryclassification",
+   "title": "Sarma 2023: MEGNet for cognitive and motor imagery classification",
+   "year": 2023,
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "exclude:motor and cognitive imagery, no speech units"
+  }
+ ],
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": null,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 54,
+  "string_match_unique": 46,
+  "fulltext_only_folders": 0
+ },
+ "usual_approach": {
+  "design": "z-score with statistics pooled over a baseline, a training set, a batch or a recording",
+  "n": 5,
+  "tier": "confirmed",
+  "population_unique": 5,
+  "tier_detail": "all 5 prior studies read at the passage that states the normalization",
+  "pids": [
+   "pmc-8360503-meg-subphonemic",
+   "nosrc-gwilliams2022phoneme",
+   "pmc-10695966-megmasz",
+   "nosrc-arxiv-2406.04328",
+   "arxiv-2505.15355"
+  ],
+  "note": "Prior: baseline statistics (Beach 2021); training-set statistics (Gwilliams 2022; MEG-MASC StandardScaler); per-sensor batch statistics (Jayalath 2024); per-feature statistics within recording and phone pair (de Zuazo 2025). Per-window instance normalization 0 of 5 prior. [concurrent] MEBM-Speech and MEBM-Phoneme normalize each segment or averaged sample."
+ },
+ "prior_time_tally": {
+  "window": "prior = first public before 2025-06; [concurrent] 2025-06 to 2026-06; [later] after 2026-06 (target first public 1 Dec 2025, arXiv:2512.01443v1)",
+  "population_prior_unique": 5,
+  "design_counts": [
+   {
+    "design": "pooled-statistics z-score",
+    "n": 5,
+    "of": 5
+   },
+   {
+    "design": "per-window instance normalization",
+    "n": 0,
+    "of": 5
+   }
+  ]
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-zuazo26-megconf",
+   "role": "target",
+   "loc": "Sec. 6",
+   "quote": "outperforming batch (+17.8%) and layer normaliza-"
+  },
+  {
+   "pid": "arxiv-2505.15355",
+   "role": "prior",
+   "loc": "Sec. 2.6",
+   "quote": "This normalization involved subtracting the mean and dividing by the standard deviation for each feature"
+  },
+  {
+   "pid": "pmc-8360503-meg-subphonemic",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "data from each sensor were z -normalized for the subsequent multivariate analysis using the baseline mean and standard deviation"
+  },
+  {
+   "pid": "nosrc-arxiv-2406.04328",
+   "role": "prior",
+   "loc": "Sec. 3 (arXiv:2406.04328v1)",
+   "quote": "each batch of windows is standardised such that each sensor has zero mean and unit variance"
+  },
+  {
+   "pid": "nosrc-gwilliams2022phoneme",
+   "role": "prior",
+   "loc": "Methods (PMC9633780)",
+   "quote": "All decoders were fit on data normalised by the mean and standard deviation in the training set"
+  },
+  {
+   "pid": "arxiv-2603-02255-mebm",
+   "role": "sota",
+   "loc": "Sec. 3",
+   "quote": "Each 12-second segment was normalized separately"
+  },
+  {
+   "pid": "nosrc-elvers2026pnpl",
+   "role": "sota",
+   "loc": "Sec. 3.4.2",
+   "quote": "A third factor was instance-level normalisation, which was critical for holdout generalisation in the winning team"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "nosrc-elvers2026pnpl",
+  "year": 2026,
+  "timing": "later",
+  "metric": "LibriBrain 2025 Standard-track phoneme classification, F1-macro on the final-ranking holdout (39 classes, 100-trial averaged windows); this paper 73.6, BrainWatson (MEGState) 73; speech detection Standard track best 92.18 (Parameter Team)",
+  "value": 73.6,
+  "unit": "% F1-macro"
+ },
+ "used_by": [
+  "megconformer-conformer-based-meg-decoder-for-robust-speech-and-phoneme-classification"
+ ]
+}
