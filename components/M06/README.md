@@ -3936,6 +3936,34 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies whose ledger names both the English LRW benchmark (Lip Reading in the Wild, 500 words) and audio-visual recognition, classified by the audio input and the fusion design their full text names: raw waveform into a learned front end, or spectral features (MFCC, log-Mel, filterbank, spectrogram); concatenation followed by a recurrent fusion network, or attention/Transformer fusion; a pre-trained self-supervised or ASR front end. Boundary: LRW-1000 and other-language LRW variants are excluded; a study counts under every design its text names, related-work mentions included (upper bound); versions count once by key.
 - Used in: [End-to-End Audiovisual Speech Recognition](../../reviews/end-to-end-audiovisual-speech-recognition/), [Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs](../../reviews/pushing-the-boundaries-of-audiovisual-word-recognition-using-residual-networks-and-lstms/)
 
+## luleaa-inner-speech-word-set-decoder-family
+
+- Table: [`luleaa-inner-speech-word-set-decoder-family.csv`](luleaa-inner-speech-word-set-decoder-family.csv) (7345 slot-filled, 16 pattern match, usual design in 3, 5 read in full)
+- Inclusion rule: Word-level decoders evaluated on the Lulea eight-word social/numerical inner-speech recordings (OpenNeuro ds004196, separately recorded EEG and fMRI; ds006033, simultaneous EEG-fMRI), any modality and class subset; versions merged; dataset descriptors without a decoding result, reviews and analyses without a decoder excluded. Design compared: EEG decoder family: hand-crafted features with a shallow classifier; convolutional network; network with an attention or transformer layer (fusion-only attention counts). prior = first public before 2025-04; [concurrent] 2025-04 to 2026-04 (target first public 2025-10, version of record); [later] after 2026-04.
+- Used in: [Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer on bimodal EEG-fMRI data](../../reviews/deep-learning-for-inner-speech-recognition-a-pilot-comparative-study-of-eegnet-and-a-spectro-tempora/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI | 2024 |  |
+| Performance of data-driven inner speech decoding with same-task EEG-fMRI data fusion and bimodal models |  |  |
+| Bimodal pilot study on inner speech decoding reveals the potential of combining EEG and fMRI | 2022 |  |
+| Bimodal electroencephalography-functional magnetic resonance imaging dataset for inner-speech recognition | 2023 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2026 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2025 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2026 |  |
+| Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer on bimodal EEG-fMRI data | 2025 |  |
+| Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI |  |  |
+| Researching The Viability of Speech Imagery as a BCI Paradigm | 2026 |  |
+| Deep learning for inner speech recognition: EEGNet vs spectro-temporal Transformer on bimodal EEG-fMRI | 2025 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2026 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model |  |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model (v3; 2 approved with reservations) | 2026 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2026 |  |
+| Bimodal electroencephalography-functional magnetic resonance imaging dataset | 2023 |  |
+| Bimodal electroencephalography-functional magnetic resonance imaging dataset for inner-speech recognition | 2023 |  |
+| Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer on bimodal EEG-fMRI data | 2025 |  |
+| Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer | 2025 |  |
+
 ## mandarin-lipreading-phonetic-intermediate
 
 - Table: [`mandarin-lipreading-phonetic-intermediate.csv`](mandarin-lipreading-phonetic-intermediate.csv) (7345 slot-filled, 62 pattern match, usual design in 1, 7 read in full)

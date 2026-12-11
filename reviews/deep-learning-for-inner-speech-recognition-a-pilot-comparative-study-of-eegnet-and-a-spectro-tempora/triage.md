@@ -1,0 +1,14 @@
+# Triage of the independent evaluation (2026-12-11)
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accepted | Figure images (Europe PMC bundle) checked: Fig. 6 and Fig. 7 show eight word classes only; Fig. 6 diagonal 1.00 for six words, six 0.73 (0.27 as ten), ten 0.79 (0.21 as three); Fig. 7 recalls about 64-99%. The Fig. 6 alt text misreports the matrix. Fig. 5 image also differs from its alt text (EEGNet sub-02 about 850, sub-03 920; transformer sub-03 940), so per-participant counts are now 620-940. | Verdict rewritten (standing: label set undetermined; fixation/rest kept as one reading); M12 section; claims bullet 1; verdict.json short/standing/position; notes t8, t28, t40, t41; extra.json open_items |
+| 2 | accepted in part | Option (b): `behind` kept, resting on documented facts only (one stated class set in all three priors; the target's text and figures disagree; no chance level, stated by 2 of 3 priors). Qin's numeric 19.5% marked below 25% chance. "Words plus non-word events" dropped as the deciding design. The claim that the target is ahead on held-out participants is not a component verdict here; Qin's held-out test was for the fusion model. | M12 section, Appendix M12 line, M12 audit usual_approach and tally, slots M12 |
+| 3 | accepted | Abdalla v1 (7 Nov 2025) gives S-Ind 52% social, 53% numeric, and S-d 96.88% / 96.17%; v3 numbers removed. | M06 and M12 State of the art lines; notes a1, a1b (v1); refs (v1 DOI as primary); audits read_fulltext |
+| 4 | accepted | 22.19% is in bioRxiv v1 (Table A), not the 2023 descriptor. | New reference simistiraliwicki2022bimodal for every 22.19% use; descriptor kept for event codes, timing and participants |
+| 5 | accepted | Qin et al. Sec. 3: MTF images "processed by convolutional neural networks". | M06 usual approach, Appendix M06 counts (shallow 3, main in 2 and baseline in 1; convolutional 2), M06 audit, notes q1 |
+| 6 | accepted | Count removed from the M03 cell; precedent named (Qin et al., fusion model). | slots M03 |
+| 7 | accepted | Descriptor: the word stays on screen for the 2 s task period during which participants repeat it. | Claims bullet on the window |
+| 8 | accepted in part | Subject-label mismatch (Sec. 2 vs Fig. 5) kept; Status channel question added; M05 next step names trigger channels. Epoch totals from the Fig. 5 alt text (3,280 / 3,080) not used, because the image differs from the alt text. | Claims dataset bullet, Questions, What the field needs next |
+| 9 | accepted | LinkedIn text rewritten: label set unclear, no comparison with 22.19%, "two of three with chance stated"; link to the review page. | linkedin.txt |
+| 10 | accepted | Body trimmed (5,547 raw characters without the generated table; 6,772 by the gate). open_items rewritten without method description. | draft, extra.json |
