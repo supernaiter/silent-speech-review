@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced speech video (CMLR broadcast news, GRID)"
+  ],
+  "field": "Voiced speech corpora",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No participant action at training time.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Cross-entropy on characters / words, decayed weights per head"
+  ],
+  "field": "Cross-entropy on the next token",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Decayed head weights scored under M06.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Supervised training per corpus, Adam"
+  ],
+  "field": "Supervised training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech; video only at test"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Dlib mouth crops, 64x128"
+  ],
+  "field": "Mouth crops",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Encoder-decoder with two cascaded future-token heads"
+  ],
+  "field": "Next-token decoder; of 12 prior CMLR decoders",
+  "n": 12,
+  "matched": 12,
+  "matched_tier": "confirmed",
+  "verdict": "ahead",
+  "note": "First transfer to lip reading of a language-model and speech-recognition design; parallel heads give most of the gain.",
+  "sota": "[@ma2022visual] 10.7% CMLR CER video-only, LM, ten runs"
+ },
+ "M07": {
+  "choice": [
+   "3-gram reranking gated on visual confidence (gap below 0.3)"
+  ],
+  "field": "No language model stated; of 12 prior CMLR decoders",
+  "n": 12,
+  "matched": 9,
+  "matched_tier": "confirmed",
+  "verdict": "standard",
+  "note": "Gate new among the 12 but never tested alone.",
+  "sota": "[@sun2025vallrpin] 7.89% CMLR CER with LLM refinement"
+ },
+ "M08": {
+  "choice": [
+   "Characters (CMLR), words (GRID)"
+  ],
+  "field": "Characters / words",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline recognition.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline recognition.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Speaker condition and partition not named"
+  ],
+  "field": "Seen-speaker CMLR partition",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Unseen-speaker methods mixed into Table 1.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One result per system, no spread; omits four lower CMLR results"
+  ],
+  "field": "One result per system, no spread; of 12 prior CMLR decoders",
+  "n": 12,
+  "matched": 11,
+  "matched_tier": "confirmed",
+  "verdict": "standard",
+  "note": "Common omission, but it undoes the state-of-the-art claim.",
+  "sota": "[@ma2022visual] 9.1% CMLR CER, ten runs"
+ },
+ "M13": {
+  "choice": [
+   "Relative decoding speed only"
+  ],
+  "field": "Not reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No latency or parameter count.",
+  "sota": "–"
+ }
+}
