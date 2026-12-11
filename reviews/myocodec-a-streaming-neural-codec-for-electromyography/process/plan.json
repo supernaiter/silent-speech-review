@@ -1,0 +1,35 @@
+{
+ "target": "arxiv-2609-36687-myocodec",
+ "changed": [
+  "M06",
+  "M13"
+ ],
+ "incidental": [],
+ "other_slots": {
+  "M01": "Vocalized speech EMG (Gaddy corpus) for the speech task",
+  "M02": "Paired audio as speech-codec latents; auxiliary phoneme loss",
+  "M03": "Codec pretrained on 12 EMG corpora, frozen downstream",
+  "M04": "Vocalized; causal, 100 ms lookahead",
+  "M05": "8-channel face and neck sEMG",
+  "M07": "None",
+  "M08": "Speech-codec latent to waveform",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Corpus transcripts; Whisper scoring",
+  "M12": "One speaker, one run, split unstated"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "pretrained-emg-encoder-for-speech-synthesis",
+   "inclusion_rule": "Surface-EMG speech-synthesis studies and EMG representation models evaluated on such a task; design = how the EMG encoder is initialised before the speech task.",
+   "metric": "WER of synthesized speech, vocalized Gaddy EMG, Whisper large-v3"
+  },
+  {
+   "slot": "M13",
+   "topic": "causal-streaming-emg-to-speech",
+   "inclusion_rule": "Same population; design = causal, real-time or streaming synthesis versus offline.",
+   "metric": "algorithmic latency"
+  }
+ ]
+}

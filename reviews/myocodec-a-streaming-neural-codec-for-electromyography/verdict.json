@@ -1,0 +1,12 @@
+{
+ "short": "Causal EMG-to-speech at 21.12% WER with no matched earlier result (nearest: offline, scored differently, 12.6%); its lead over other EMG encoders is confounded by pretraining on that corpus.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "speech synthesized from vocalized surface EMG of the Gaddy corpus, WER with Whisper large-v3",
+  "paper": "21.12% WER, causal with 100 ms lookahead, test split unstated",
+  "prior_best": null,
+  "today": null,
+  "basis": "No earlier causal result exists on vocalized Gaddy EMG; the nearest offline figure, 12.6% (Lee et al. 2025 [@lee2025artic], original 99-utterance split, forced-alignment transcript references, ground truth 8.6%), differs in causality, split and references, and later Gaddy results use another recognizer."
+ },
+ "position": "On speech synthesized from vocalized Gaddy-corpus EMG, the paper's causal system reaches 21.12% WER with Whisper large-v3 (Table 5, 100 ms lookahead, split unstated) [@myocodec]; no earlier causal system was scored on this corpus, and the nearest offline figure, 12.6% for Gaddy's model retrained by the same first author on the original 99-utterance split against differently built references [@lee2025artic], is not a shared measure, then or today. The change that matters for speech, a frozen causal codec front end pretrained on twelve EMG corpora (M06), is standard: pretrained EMG encoders for speech synthesis already existed [@tinymyo] [@scheck2026diss] [@wu2024multimodal] and the same group had published an EMG codec [@biocodec]. Streaming (M13) is also standard: causal EMG-to-speech dates from 2017, and an earlier system reached under 20 ms algorithmic latency [@scheck2026diss], against 100 ms lookahead here. The paper's best evidence, a 6.65-point WER lead over TinyMyo under one shared causal decoder<!--calc-->, cannot be credited to the codec design: MyoCodec's pretraining included the Gaddy corpus (§2.3, Table 8), TinyMyo's included no speech EMG [@tinymyo]. The Table 5 row labelled Gaddy and Klein (38.49%) is their encoder feeding the paper's decoder, not their system."
+}
