@@ -2160,6 +2160,22 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Vowel decoding from single-trial speech-evoked electrophysiological responses: A feature-based machine learning approach | 2017 |  |
 | Sensorimotor Representation of Speech Perception. Cross-Decoding of Place | 2018 |  |
 
+## public-dutch-seeg-word-dataset-evaluation
+
+- Table: [`public-dutch-seeg-word-dataset-evaluation.csv`](public-dutch-seeg-word-dataset-evaluation.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders that reconstruct acoustic speech features (spectrogram or waveform) from the public Dutch sEEG word-production dataset (10 participants reading 100 words; Verwoert et al. 2022), classified by evaluation design (split, null reference, listener test) and, for M08, by whether audio is produced. Boundary: other Dutch sEEG recordings, metric-only studies, envelope reconstruction, classification and reviews are excluded; versions merged; prior = first public before 2026-03, concurrent 2026-03 to 2027-03.
+- Used in: [Exploiting EEG-based Gamma-Band Time Frequency Feature in WaveNet Decoder Framework for High-Fidelity Speech Reconstruction](../../reviews/exploiting-eeg-based-gamma-band-time-frequency-feature-in-wavenet-decoder-framework-for-high-fidelit/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruction |  |  |
+| Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction | 2026 |  |
+| Dataset of Speech Production in intracranial Electroencephalography | 2022 |  |
+| Speech Production in Intracranial Electroencephalography: iBIDS Dataset | 2022 |  |
+| Speech synthesis from intracranial stereotactic Electroencephalography using a neural vocoder | 2024 |  |
+| MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruction | 2025 |  |
+| Exploiting EEG-based Gamma-Band Time Frequency Feature in WaveNet Decoder Framework for High-Fidelity Speech Reconstruction | 2026 |  |
+
 ## quiet-speech-recognition-test-sentence-overlap
 
 - Table: [`quiet-speech-recognition-test-sentence-overlap.csv`](quiet-speech-recognition-test-sentence-overlap.csv) (6960 slot-filled, 177 pattern match, usual design in 4, 5 read in full)

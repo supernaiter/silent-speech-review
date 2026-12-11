@@ -4786,6 +4786,213 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that reconstruct speech acoustics from intracranial recordings made during overt, mouthed, attempted or imagined speech (the published intracranial-synthesis population pattern), classified by the neural-to-acoustic regression model their full text names: linear or regularized linear regression, recurrent network (LSTM/GRU), transformer, 3D convolution, DenseNet, unit selection. Boundary: a study counts under every design its full text names, including related-work mentions, so counts are upper bounds; heard-speech reconstruction and text-only decoders read out by TTS are outside the topic; versions of one study count once.
 - Used in: [Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices](../../reviews/generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co/), [Neural Decoding of Overt Speech from ECoG Using Vision Transformers and Contrastive Representation Learning](../../reviews/neural-decoding-of-overt-speech-from-ecog-using-vision-transformers-and-contrastive-representation-l/), [Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks](../../reviews/speech-synthesis-from-ecog-using-densely-connected-3d-convolutional-neural-networks/), [Towards Closed-Loop Speech Synthesis From Stereotactic EEG: A Unit Selection Approach](../../reviews/towards-closed-loop-speech-synthesis-from-stereotactic-eeg-a-unit-selection-approach/)
 
+## intracranial-synthesis-dilated-convolution-regressor
+
+- Table: [`intracranial-synthesis-dilated-convolution-regressor.csv`](intracranial-synthesis-dilated-convolution-regressor.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Studies matched by the published intracranial speech-synthesis population pattern (acoustic reconstruction from ECoG, sEEG, depth or intracortical recordings during speech), classified by whether the neural-to-acoustic regressor is a stack of dilated (causal) convolutions, a temporal convolutional network or a WaveNet-style gated residual stack. Boundary: WaveNet used only as a vocoder on predicted spectrograms does not count; heard-speech reconstruction, text decoders, scalp EEG/MEG, video and reviews that the pattern admits are labelled outside the boundary; versions of one study count once.
+- Used in: [Exploiting EEG-based Gamma-Band Time Frequency Feature in WaveNet Decoder Framework for High-Fidelity Speech Reconstruction](../../reviews/exploiting-eeg-based-gamma-band-time-frequency-feature-in-wavenet-decoder-framework-for-high-fidelit/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| A Study of Joint Effect on Denoising Techniques and Visual Cues to Improve Speech Intelligibility in Cochlear Implant Simulation |  |  |
+| Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework | 2022 |  |
+| Visual Context-driven Audio Feature Enhancement for Robust End-to-End Audio-Visual Speech Recognition |  |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks |  |  |
+| Speech inpainting: Context-based speech synthesis guided by video | 2023 |  |
+| arxiv-2310.04644 |  |  |
+| IMPROVING WHISPERED SPEECH RECOGNITION PERFORMANCE USING PSEUDO-WHISPERED BASED DATA AUGMENTATION | 2023 |  |
+| Neural Speech Embeddings for Speech Synthesis Based on Deep Generative Networks |  |  |
+| LiteVSR: Efficient Visual Speech Recognition by Learning from Speech Representations of Unlabeled Data |  |  |
+| BrainTalker: Low-Resource Brain-to-Speech Synthesis with Transfer Learning using Wav2Vec 2.0 | 2023 |  |
+| Towards Decoding Brain Activity During Passive Listening of Speech | 2024 |  |
+| Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion |  |  |
+| DCIM-AVSR: Efficient Audio-Visual Speech Recognition via Dual Conformer Interaction Module |  |  |
+| ArEEG_Words: Dataset for Envisioned Speech Recognition using EEG for Arabic Words | 2024 |  |
+| Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset | 2025 |  |
+| UniCUE: Unified Recognition and Generation Framework for Chinese Cued Speech Video-to-Speech Generation |  |  |
+| MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruction |  |  |
+| LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning | 2025 |  |
+| emg2speech: synthesizing speech from electromyography using self-supervised speech models | 2026 |  |
+| Reconstructing Unseen Sentences from Speech-related Biosignals for Open-vocabulary Neural Communication | 2025 |  |
+| arxiv-2512.04618 |  |  |
+| Purification Before Fusion: Toward Mask-Free Speech Enhancement for Robust Audio-Visual Speech Recognition |  |  |
+| Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes | 2026 |  |
+| Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes | 2026 |  |
+| Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes | 2026 |  |
+| EMG-to-Speech with Fewer Channels |  |  |
+| Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech |  |  |
+| Investigating Neural Representations of Vocalized, Mimed, and Imagined Speech | 2026 |  |
+| Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction | 2026 |  |
+| Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading | 2026 |  |
+| A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR | 2026 |  |
+| Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 |  |
+| Mechanistic Interpretability Reveals Shared Causal Subspaces in Brain-to-Speech Decoders |  |  |
+| Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 |  |
+| Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 |  |
+| Mechanistic Interpretability Reveals Shared Causal Subspaces in Brain-to-Speech Decoders | 2026 |  |
+| A silent speech system based on permanent magnet articulography and direct synthesis |  |  |
+| doi-10.1016-j.heares.2018.11.009 |  |  |
+| Exploring the acceptability of a lip-reading app in acute and critical care | 2026 |  |
+| Key considerations in designing a speech brain-computer interface | 2017 |  |
+| A Real-Time Silent Speech System for Voice Restoration after Total Laryngectomy | 2018 |  |
+| Silent speech interfaces | 2010 |  |
+| doi-10.1016-j.specom.2010.01.001 |  |  |
+| doi-10.1038-s41586-019-1119-1 |  |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| doi-10.1038-s41586-025-09127-3 |  |  |
+| A neural architecture for imagined and overt speech motor dynamics | 2026 |  |
+| Dataset of Speech Production in intracranial Electroencephalography | 2022 |  |
+| doi-10.1038-s41597-025-04741-2 |  |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| Towards reconstructing intelligible speech from the human auditory cortex | 2019 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| Decoding speech from spike-based neural population recordings in secondary auditory cortex of non-human primates | 2019 |  |
+| A neural speech decoding framework leveraging deep learning and speech synthesis | 2024 |  |
+| Sensing technologies for silent speech interfaces | 2026 |  |
+| Brain-to-speech decoding will require linguistic and pragmatic data | 2018 |  |
+| doi-10.1088-1741-2552-ab0c59 |  |  |
+| Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus | 2021 |  |
+| Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models | 2023 |  |
+| Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding | 2025 |  |
+| Speaker Responsibility for Synthetic Speech Derived from Neural Activity | 2022 |  |
+| Speech Production in Intracranial Electroencephalography: iBIDS Dataset | 2022 |  |
+| A Neural Speech Decoding Framework Leveraging Deep Learning and Speech Synthesis |  |  |
+| Speech Synthesis from Electrocorticogram During Imagined Speech Using a Transformer-Based Decoder and Pretrained Vocoder | 2024 |  |
+| Natural speech re-synthesis from direct cortical recordings using a pre-trained encoder-decoder framework |  |  |
+| Neural hierarchy for coding articulatory dynamics in speech imagery and production | 2025 |  |
+| Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks |  |  |
+| Silent Speech Interfaces for Speech Restoration: A Review |  |  |
+| Multimodal Corpus Design for Audio-Visual Speech Recognition in Vehicle Cabin | 2021 |  |
+| SilentWhisper: Enabling User-Independent Ultra-Low Volume Whispered Speech Recognition | 2025 |  |
+| Speech Synthesis from Stereotactic EEG using an Electrode Shaft Dependent Multi-Input Convolutional Neural Network Approach | 2021 |  |
+| Towards naturalistic speech decoding from intracranial brain data | 2022 |  |
+| Towards Closed-Loop Speech Synthesis From Stereotactic EEG: A Unit Selection Approach | 2022 |  |
+| Generating Intelligible Audio Speech from Visual Speech | 2017 |  |
+| Biosignal-based Spoken Communication: A Survey | 2017 |  |
+| Degradation levels of continuous speech affect neural speech tracking and alpha power differently | 2022 |  |
+| Restoring speech following total removal of the larynx by a learned transformation from sensor data to acoustics | 2017 |  |
+| The phase of cortical oscillations determines the perceptual fate of visual cues in naturalistic audiovisual speech | 2020 |  |
+| Decoding and synthesizing tonal language speech from brain activity | 2023 |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+| doi-10.1145-3544548.3580706 |  |  |
+| Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review | 2026 |  |
+| doi-10.1227-neu.0000000000003360_251 |  |  |
+| doi-10.1371-journal.pbio.1001251 |  |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Robust Articulatory Speech Synthesis using Deep Neural Networks for BCI Applications | 2014 |  |
+| Overt speech decoding from cortical activity: a comparison of different linear methods | 2023 |  |
+| doi-10.3389-fnhum.2023.1334742 |  |  |
+| Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 |  |
+| Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review | 2023 |  |
+| Speech synthesis from intracranial stereotactic Electroencephalography using a neural vocoder | 2024 |  |
+| The role of iconic gestures and mouth movements in face-to-face communication | 2021 |  |
+| Direct Speech Generation for a Silent Speech Interface based on Permanent Magnet Articulography | 2016 |  |
+| Dissociable frequency regimes in human temporal cortex integrate facial and acoustic cues during natural speech | 2026 |  |
+| High-fidelity neural speech reconstruction through an efficient acoustic-linguistic dual-pathway framework | 2026 |  |
+| #neural2speech: Decoding Speech and Language from the Human Brain | 2024 |  |
+| Direct Speech Synthesis from Non-audible Speech Biosignals: A Comparative Study | 2024 |  |
+| Ouisper: Corpus Based Synthesis Driven by Articulatory Data | 2007 |  |
+| Synthetic faces as a lipreading support | 1998 |  |
+| WhisperD: Dementia Speech Recognition and Filler Word Detection with Whisper |  |  |
+| MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction | 2025 |  |
+| MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruction | 2025 |  |
+| Hidden Markov models for visual speech synthesis with limited data | 2001 |  |
+| SIVHA, visual speech synthesis system | 1998 |  |
+| Robust articulatory speech synthesis using deep neural networks for BCI applications | 2014 |  |
+| Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a pilot study |  |  |
+| Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface Employing a Language Model |  |  |
+| Making a Thinking-Talking Head | 2007 |  |
+| Speech recognition with speech synthesis models by marginalising over decision tree leaves |  |  |
+| Effects of smiled speech on lips, larynx and acoustics | 2009 |  |
+| HMM Based Continuous EOG Recognition for Eye-input Speech Interface | 2012 |  |
+| Neural Responses to Speech-Specific Modulations Derived from a Spectro-Temporal Filter Bank |  |  |
+| The role of glottal pulse rate and vocal tract length in the perception of speaker identity | 2009 |  |
+| LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | 2026 |  |
+| Voice Source Waveform Analysis and Synthesis using Principal Component Analysis and Gaussian Mixture Modelling | 2009 |  |
+| Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA |  |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Towards a Segmental Vocoder Driven by Ultrasound and Optical Images of the Tongue and Lips | 2008 |  |
+| Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface | 2008 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface |  |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface |  |  |
+| Inventory-Based Audio-Visual Speech Enhancement | 2012 |  |
+| GETS: Guiding EMG-to-Speech Synthesis via Silent Speech Recognition | 2026 |  |
+| LightL2S: Ultra-Low Complexity Lip-to-Speech Synthesis for Multi-Speaker Scenarios | 2025 |  |
+| Towards Glottal Source Controllability in Expressive Speech Synthesis | 2012 |  |
+| Objective and perceptual evaluation of parameterizations of 3D motion captured speech data | 2008 |  |
+| Auditory and photo-realistic audiovisual speech synthesis for Dutch | 2011 |  |
+| Multimodal translation | 2001 |  |
+| One-Model Speech Recognition and Synthesis Based on Articulatory Movement HMMs | 2010 |  |
+| Speech Synthesis based on Articulatory-Movement HMMs with Voice-source Codebooks | 2011 |  |
+| Towards Sentence Level Imagined Speech Generation from EEG signals |  |  |
+| Lipreadability of a Synthetic Talking Face in Normal Hearing and Hearing-Impaired Listeners | 2003 |  |
+| Benefits of facial and textual information in understanding of vocoded speech | 2007 |  |
+| isca-toth09_interspeech |  |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces |  |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Emergence of Phonetic Representations in EMG-based Silent Speech Interfaces | 2026 |  |
+| Hush-Hush Speak: Speech Reconstruction Using Silent Videos |  |  |
+| Photo-realistic visual speech synthesis based on AAM features and an articulatory DBN model with constrained asynchrony | 2011 |  |
+| Speech Reconstruction from Human Auditory Cortex with Deep Neural Networks | 2015 |  |
+| Estimation of voice source and vocal tract parameters using combined subspace-based and amplitude spectrum-based algorithm | 1998 |  |
+| Multi-Angle Lipreading with Angle Classification-Based Feature Extraction and Its Application to Audio-Visual Speech Recognition | 2021 |  |
+| A neural architecture for imagined and overt speech motor dynamics | 2026 |  |
+| CerebroVoice: Bilingual sEEG Speech Dataset | 2026 |  |
+| Real-Time Lip Reading and Speech Synthesis Using CTC-CNN-BiLSTM Networks with Flask Deployment | 2024 |  |
+| Decoding and synthesizing tonal language speech from brain activity | 2023 |  |
+| Overt speech decoding from cortical activity: a comparison of different linear methods | 2023 |  |
+| Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models | 2023 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| A standardised test to evaluate audio-visual speech intelligibility in French | 2024 |  |
+| Integrated visual transformer and flash attention for lip-to-speech generation GAN | 2024 |  |
+| Subject-Agnostic Transformer-Based Neural Speech Decoding from Surface and Depth Electrode Signals | 2024 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface | 2024 |  |
+| Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech | 2024 |  |
+| LUMINA: Linguistic unified multimodal Indonesian natural audio-visual dataset | 2024 |  |
+| Using Automatic Speech Recognition to Measure the Intelligibility of Speech Synthesized from Brain Signals | 2023 |  |
+| Implanted cortical neuroprosthetics for speech and movement restoration | 2024 |  |
+| Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding | 2025 |  |
+| An instantaneous voice-synthesis neuroprosthesis | 2025 |  |
+| A Wearable AI-Driven Mask with Humidity-Sensing Respiratory Microphone for Non-Vocal Communication | 2025 |  |
+| Wearable intelligent throat enables natural speech in stroke patients with dysarthria | 2026 |  |
+| Utility of a Novel Mobile Lip-Reading Application for Patients After Total Laryngectomy | 2026 |  |
+| High-fidelity neural speech reconstruction through an efficient acoustic-linguistic dual-pathway framework | 2026 |  |
+| A neural speech decoding framework leveraging deep learning and speech synthesis | 2024 |  |
+| The evolution of speech communication devices for anarthria: a review | 2026 |  |
+| Human auditory cortex preferentially tracks speech over music without explicit attention | 2026 |  |
+| Encoding of speech modes and loudness in ventral precentral gyrus | 2026 |  |
+| Prior exposure to speech rapidly modulates cortical processing of high-level linguistic structure | 2025 |  |
+| Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review | 2026 |  |
+| Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review | 2026 |  |
+| Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Reconstructing Speech from Human Auditory Cortex | 2012 |  |
+| Reconstructing speech from human auditory cortex | 2012 |  |
+| Brain-Machine Interfaces for Real-time Speech Synthesis | 2011 |  |
+| Cognitive-motor brain-machine interfaces | 2013 |  |
+| Perceptual restoration of masked speech in human cortex | 2016 |  |
+| A Non-Invasive Brain-Computer Interface for Real-Time Speech Synthesis: The Importance of Multimodal Feedback | 2018 |  |
+| Towards reconstructing intelligible speech from the human auditory cortex | 2019 |  |
+| Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks | 2019 |  |
+| Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 |  |
+| Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Speech synthesis from neural decoding of spoken sentences | 2019 |  |
+| Two-stage visual speech recognition for intensive care patients | 2023 |  |
+| Multimodal Sensor-Input Architecture with Deep Learning for Audio-Visual Speech Recognition in Wild | 2023 |  |
+| Audio-visual speech and gesture recognition by sensors of mobile devices | 2023 |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+| Reconstruction of overt speech from Electrocorticographic (ECoG) data using deep neural networks | 2025 |  |
+
 ## intracranial-synthesis-intermediate-representation
 
 - Table: [`intracranial-synthesis-intermediate-representation.csv`](intracranial-synthesis-intermediate-representation.csv) (7345 slot-filled, 180 pattern match, usual design in 4, 5 read in full)
