@@ -1,0 +1,95 @@
+# A tissue-conductive acoustic sensor applied in speech recognition for privacy
+
+Panikos Heracleous, Yoshitaka Nakajima, Hiroshi Saruwatari, Kiyohiro Shikano. Joint sOc-EUSAI Conference 2005, Grenoble, October 2005, pp. 93-97. [doi:10.1145/1107548.1107577](https://doi.org/10.1145/1107548.1107577)
+
+## Verdict
+
+The paper's 93.9% word accuracy on speaker-dependent 20k-word Japanese murmur dictation (silicon NAM microphone, one male speaker, 48 test utterances) [[1]](#ref-1) was level with the best earlier result, 93.5% with a stethoscopic NAM microphone on 24 test utterances [[2]](#ref-2), and no later recognizer in the Appendix population reports more in this condition. Every experiment in it appeared a month earlier in the authors' two Interspeech 2005 papers [[3]](#ref-3) [[4]](#ref-4) [concurrent]. Decoding (M06) is ahead: keyword spotting on murmur, which none of 13 earlier body-conducted or whisper recognizers attempted (Appendix), shown on one speaker and 42 test utterances. The sensor comparison (M05) is standard: soft-silicone NAM recognition dates from February 2005 [[5]](#ref-5). The noise protocol (M12) is behind: 4 earlier recognizers record an air microphone in the same noise and this paper does not (Appendix), so the abstract's robustness claim rests on superimposed noise while live noise cuts accuracy from 83.7% to 53.3%. The Lombard explanation was already Takenae's [[5]](#ref-5), and the headphone test meant to confirm it uses a weaker model, so "decreased almost equally" compares a 29% relative loss with a 36% one<!--calc-->.
+
+## Against the field, component by component
+
+### M06 Processing and decoding: keyword spotting on murmur
+
+**Usual approach:** all 13 earlier recognizers of body-conducted or whispered speech decode whole utterances, from NAM dictation [[2]](#ref-2) [[6]](#ref-6) to throat-microphone soft whisper [[7]](#ref-7) (Appendix). The paper spots 25 keywords in unconstrained murmur with 43 monophone garbage models (Sec. 4), the filler design of Rose and Paul for normal speech [[8]](#ref-8).
+
+**State of the art:** the paper's 85.6% figure of merit, 2005, is still the only murmur value (Appendix); the nearest later system, a 2010 throat-microphone command recognizer [[9]](#ref-9) [later], decodes voiced commands with a word-loop grammar and no filler model.
+
+The test has 18 keyword and 24 non-keyword utterances from one speaker, and the 82.5% equal detection and rejection rate exists only after tuning the word insertion penalty on data the paper does not name (Sec. 4). Verdict ahead, as a first demonstration of a capability no earlier body-conducted recognizer showed; the same experiment in [[3]](#ref-3) [concurrent] does not take that away.
+
+### M12 Evaluation: noise test protocol
+
+**Usual approach:** 9 of 13 earlier recognizers test in noise; 4 record an air microphone in the same noise as the conducted sensor [[10]](#ref-10) [[11]](#ref-11) [[12]](#ref-12) [[5]](#ref-5) (Appendix). The paper compares superimposed with live noise and adds a headphone Lombard test, with no air microphone.
+
+**State of the art:** for murmur, Takenae 2005 [[5]](#ref-5) (prior, same laboratory) recorded NAM and close-talking microphones at once in the same four noises at 50-70 dBA: the NAM microphone led by 3.2 points at 60 dBA and 21.2 at 70 dBA.
+
+At 60 dBA superimposed noise costs 2.8 points and live noise 30.4<!--calc--> (Secs. 2.2-2.3), so "high robustness against noise" holds only for the digital protocol; the authors concede further investigation is necessary (Sec. 2.3). The headphone test (24 utterances per level) uses models adapted on 50 utterances by MLLR alone, not the 100-utterance models of the live test (Sec. 3). Verdict behind: the best of the 4 earlier works with an air-microphone reference is Takenae's [[5]](#ref-5), which also already traced the murmur loss in noise to the Lombard effect. The headphone test is new among the 13 earlier recognizers (Appendix), but unmatched.
+
+### M05 Sensors: soft-silicone NAM microphone
+
+**Usual approach:** 5 of 11 earlier body-conducted recognizers use the stethoscopic NAM microphone [[6]](#ref-6) [[2]](#ref-2), 1 the soft-silicone type [[5]](#ref-5), 4 a throat microphone and 1 an earplug (Appendix).
+
+**State of the art:** 93.9%, 2005, the paper's own result, first reported in [[3]](#ref-3) [concurrent].
+
+On the same 350 adaptation and 48 test utterances the silicon microphone reaches 93.9% against 88.9% (Sec. 2.1), 45% fewer word errors<!--calc-->, on one speaker. Verdict standard.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Read murmur sentences, one speaker per experiment | Read sentences, one speaker | – | standard |
+| M02 Training-only supervision | Sentence transcripts, supervised adaptation | Transcript labels | – | standard |
+| M03 Training and adaptation | Iterative MLLR+MAP; MLLR only for the Lombard test | Adaptation of normal-speech models | – | standard |
+| M04 Use-time action | Non-audible murmur; murmur under headphone noise at test | One speaking mode | – | standard |
+| M05 Sensors | Soft-silicone and stethoscopic NAM microphones | Stethoscopic NAM microphone (5) | 93.9%, SD 20k murmur dictation (this experiment) | standard |
+| M06 Processing and decoding | Tied-mixture HMMs in Julius; keyword spotter with 43 garbage models | Whole-utterance recognition (13) | – | ahead |
+| M07 Lexicon and LM | 20k newspaper trigram; 25-keyword grammar | Toolkit language model | – | standard |
+| M08 Output | Text; keyword hypotheses | Text | – | standard |
+| M09 Confirmation | None | None | – | not applicable |
+| M10 Correction | None | None | – | not applicable |
+| M11 Reference construction | Read prompt text | Prompt text | – | standard |
+| M12 Evaluation | Superimposed and live noise, headphone Lombard test, no air microphone | Air-microphone reference in the same noise (4) | NAM ahead of close-talking by 21.2 points at 70 dBA [[5]](#ref-5) | behind |
+| M13 Device and cost | Skin microphone behind the ear | Skin-contact microphone | – | standard |
+
+## Where the claims outrun the evidence
+
+- Robustness (Abstract; Sec. 1). Only superimposed noise supports it; live noise gives 53.3% at 60 dBA (Sec. 2.3), with no conventional microphone for comparison [[5]](#ref-5).
+- Lombard equality (Sec. 3). The live-noise and headphone tests start from 83.7% and 67.3% with different models and lose 36% and 29% at 60 dBA<!--calc-->; "decreased almost equally" is not shown.
+- Privacy (Abstract). No listening test shows the murmur is inaudible to bystanders, and Fig. 12 shows murmur turning voiced under noise.
+- Repeated results. All results appeared in [[3]](#ref-3) and [[4]](#ref-4), unmarked; the 60 dBA office-noise value is 47% here (Sec. 2.3) and 46.5% there.
+
+## What the field needs next
+
+- M12: murmur through a NAM and an air microphone at once in calibrated live noise, on several speakers.
+- M12: a headphone Lombard test with the same models and training data as the live-noise test.
+- M06: murmur keyword spotting on several speakers, with the insertion penalty set on held-out data.
+
+## Questions for the authors
+
+- Which speaker recorded the live-noise and Lombard test sets?
+- On which data was the word insertion penalty tuned (Sec. 4)?
+- What does a close-talking microphone score on the same live-noise murmur?
+
+## Appendix: literature search
+
+Population (all topics): the published 39-candidate population of the M05 sensor topic below, with the target and its Interspeech and SPECOM 2005 companion reports split into separate rows (41 rows, every one decided). Dated against first public 2005-10: prior before 2005-04, [concurrent] 2005-04 to 2006-04, [later] after. Included: 13 prior recognizers (11 with a body-conducted sensor, 2 whisper through air microphones), 4 [concurrent], 13 [later]; 10 excluded (enhancement, conversion, speaker recognition, mode classification, a one-page abstract, a compiling thesis, EMG). Graciarena 2003 [[10]](#ref-10), Itoh 2001 and Strand 2003 have no record in the collection and are labelled from the citing papers. Inclusion rule for the population: speech recognizers with text output whose test input is a skin-, bone- or tissue-conducted acoustic sensor in any speaking mode, or an acoustic recording of whisper or murmur, plus every recognizer the target cites.
+
+- M06 keyword-spotting-on-body-conducted-or-unvoiced-speech. Inclusion rule: the population above, labelled by decoding task (keyword spotting with filler or garbage models versus whole-utterance recognition; a closed command grammar without filler models is not keyword spotting). Slot-filled 7,345 unique studies; pattern match 39 candidates; prior 13, keyword spotting 0 of 13. Collection-wide main-text keyword scan for keyword or word spotting together with murmur, whisper, throat, bone-, body- or tissue-conducted or NAM terms: 44 studies, all decided; only the target, its Interspeech 2005 report and Cai 2010 [[9]](#ref-9) are body-conducted keyword systems. Deciding priors read: [[2]](#ref-2), [[7]](#ref-7), [[5]](#ref-5), [[11]](#ref-11).
+- M12 body-conducted-sensor-noise-test-protocol (topic table). Inclusion rule: published rule kept (123 unique studies, pattern match); for this review each of the 13 prior recognizers is labelled: noise tested 9, quiet only 3, not described 1; air microphone in the same noise as the conducted sensor 4; added and recorded noise side by side 2; headphone Lombard test 0. Read: [[5]](#ref-5), [[12]](#ref-12), [[11]](#ref-11), and [[4]](#ref-4) [concurrent]. Known-item recall over the target's cited recognizers 4 of 4; the table's earlier seed set gave 0.75.
+- M05 murmur-dictation-body-conducted-sensor-type (topic table). Inclusion rule: published rule kept, classified by sensor at test. Slot-filled 7,329 unique studies; pattern match 39 candidates; prior body-conducted 11: stethoscopic NAM 5, soft-silicone NAM 1, throat 2, throat with standard microphone 2, earplug with standard microphone 1. Read: [[2]](#ref-2), [[5]](#ref-5), [[3]](#ref-3) [concurrent].
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [a-tissue-conductive-acoustic-sensor-applied-in-speech-recognition-for-privacy.bib](a-tissue-conductive-acoustic-sensor-applied-in-speech-recognition-for-privacy.bib).
+
+1. <a id="ref-1"></a>Heracleous, P., Nakajima, Y., Saruwatari, H., Shikano, K. “A Tissue-Conductive Acoustic Sensor Applied in Speech Recognition for Privacy.” *Proc. Joint sOc-EUSAI Conference 2005 (Smart Objects and Ambient Intelligence)*, 2005, 93-97. doi:[10.1145/1107548.1107577](https://doi.org/10.1145/1107548.1107577). Target. [wiki: doi-10.1145-1107548.1107577](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1145-1107548.1107577/article.md) [wiki: naist-4824](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/naist-4824/article.md)
+2. <a id="ref-2"></a>Heracleous, P., Nakajima, Y., Lee, A., Saruwatari, H., Shikano, K. “Non-Audible Murmur (NAM) Speech Recognition Using a Stethoscopic NAM Microphone.” *Proc. INTERSPEECH 2004 - ICSLP*, 2004, 1469-1472. doi:[10.21437/Interspeech.2004-559](https://doi.org/10.21437/Interspeech.2004-559). Same group; 93.5% stethoscopic NAM dictation. [wiki: isca-heracleous04_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heracleous04_interspeech/article.md) [wiki: isca-heracleous04-interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heracleous04-interspeech/article.md)
+3. <a id="ref-3"></a>Heracleous, P., Kaino, T., Saruwatari, H., Shikano, K. “Applications of NAM Microphones in Speech Recognition for Privacy in Human-Machine Communication.” *Proc. INTERSPEECH 2005*, 2005, 3041-3044. doi:[10.21437/Interspeech.2005-149](https://doi.org/10.21437/Interspeech.2005-149). Same group; the 93.9% dictation result and the keyword spotter repeated in the target. [concurrent] [wiki: isca-heracleous05_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heracleous05_interspeech/article.md)
+4. <a id="ref-4"></a>Heracleous, P., Kaino, T., Saruwatari, H., Shikano, K. “Investigating the Role of the Lombard Reflex in Non-Audible Murmur (NAM) Recognition.” *Proc. INTERSPEECH 2005*, 2005, 2649-2652. doi:[10.21437/Interspeech.2005-251](https://doi.org/10.21437/Interspeech.2005-251). Same group; the noise and Lombard experiments repeated in the target. [concurrent] [wiki: isca-heracleous05b_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heracleous05b_interspeech/article.md)
+5. <a id="ref-5"></a>Takenae, K. “Non-Audible Murmur (NAM) Recognition in Noisy Environments.” *Master's thesis NAIST-IS-MT0351077, Nara Institute of Science and Technology*, 2005. <https://naist.repo.nii.ac.jp/record/5876/files/2005_1006.pdf> Same laboratory; NAM versus close-talking microphone in live noise. [wiki: naist-msc2005-takenae-nam-noise](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/naist-msc2005-takenae-nam-noise/article.md)
+6. <a id="ref-6"></a>Nakajima, Y., Kashioka, H., Campbell, N., Shikano, K. “Non-Audible Murmur (NAM) Recognition.” *IEICE Transactions on Information and Systems*, 2006, E89-D(1), 1-8. doi:[10.1093/ietisy/e89-d.1.1](https://doi.org/10.1093/ietisy/e89-d.1.1). Same group; stethoscopic NAM dictation; Japanese 2004 and English 2006 versions merged. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/non-audible-murmur-nam-recognition) [wiki: doi-10.1093-ietisy-e89-d.1.1](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1093-ietisy-e89-d.1.1/article.md) [wiki: ieice-e89d-nakajima-nam-2006](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/ieice-e89d-nakajima-nam-2006/article.md) [wiki: ieice2004-nakajima-nam-recognition](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/ieice2004-nakajima-nam-recognition/article.md)
+7. <a id="ref-7"></a>Jou, S., Schultz, T., Waibel, A. “Adaptation for Soft Whisper Recognition Using a Throat Microphone.” *Proc. INTERSPEECH 2004 - ICSLP*, 2004, 1493-1496. doi:[10.21437/Interspeech.2004-565](https://doi.org/10.21437/Interspeech.2004-565). Prior; throat-microphone soft whisper recognition of read sentences. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/adaptation-for-soft-whisper-recognition-using-a-throat-microphone) [wiki: isca-jou04_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-jou04_interspeech/article.md)
+8. <a id="ref-8"></a>Rose, R. C., Paul, D. B. “A Hidden Markov Model Based Keyword Recognition System.” *Proc. IEEE ICASSP 1990*, 1990, 129-132. doi:[10.1109/ICASSP.1990.115555](https://doi.org/10.1109/ICASSP.1990.115555). Prior, outside the population (normal speech); filler-model keyword spotting, cited by the target.
+9. <a id="ref-9"></a>Cai, J., Marini, S., Malarme, P., Grenez, F., Schoentgen, J. “An Analytic Modeling Approach to Enhancing Throat Microphone Speech Commands for Keyword Spotting.” *Proc. INTERSPEECH 2010*, 2010, 989-992. doi:[10.21437/Interspeech.2010-329](https://doi.org/10.21437/Interspeech.2010-329). Later; throat-microphone command recognition aimed at keyword spotting. [later] [wiki: isca-cai10_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-cai10_interspeech/article.md) [wiki: isca-cai10](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-cai10/article.md)
+10. <a id="ref-10"></a>Graciarena, M., Franco, H., Sonmez, K., Bratt, H. “Combining Standard and Throat Microphones for Robust Speech Recognition.” *IEEE Signal Processing Letters*, 2003, 10(3), 72-74. doi:[10.1109/LSP.2003.808549](https://doi.org/10.1109/LSP.2003.808549). Prior; labelled from its description in Graciarena 2004 and the target reference list.
+11. <a id="ref-11"></a>Graciarena, M., Franco, H., Myers, G., Cowan, C., Cesari, F., Abrash, V. “Combination of Standard and Throat Microphones for Robust Speech Recognition in Highly Noisy Environments.” *Proc. INTERSPEECH 2004 - ICSLP*, 2004, 809-812. doi:[10.21437/Interspeech.2004-302](https://doi.org/10.21437/Interspeech.2004-302). Prior; throat plus standard microphone, added and recorded noise. [wiki: isca-graciarena04_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-graciarena04_interspeech/article.md)
+12. <a id="ref-12"></a>Heracleous, P., Nakajima, Y., Lee, A., Saruwatari, H., Shikano, K. “Audible (Normal) Speech and Inaudible Murmur Recognition Using NAM Microphone.” *Proc. EUSIPCO 2004*, 2004, 329-332. <https://naist.repo.nii.ac.jp/records/4544> Same group; close-talking microphone baseline in TV-news and music noise. [wiki: naist-4544](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/naist-4544/article.md)
