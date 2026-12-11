@@ -1,0 +1,21 @@
+{
+ "target": "arxiv-2407.03563",
+ "changed": {
+  "M02": {
+   "topic": "avsr-video-temporal-pretext-targets",
+   "inclusion_rule": "AVSR decoders of the shared population (268 unique studies, first public 2024-07 (arXiv:2407.03563 v1, 4 Jul 2024): prior before 2024-01, [concurrent] 2024-01 to 2025-01, [later] after; month from the arXiv id or venue, else year (2024 without a month: [concurrent])) classified by training-only self-supervised targets on the visual stream about temporal structure: order of frames or of audio and video frames, playback direction, playback speed. Boundary: temporal modelling layers, test-time corruptions and recording playback do not count; contrastive or synchronisation alignment between audio and video is recorded as the closest design; the whole collection (all signal types, lip reading included) is searched for the same targets as counterexamples; versions merged; target excluded.",
+   "metric": "N-WER on noisy LRS3"
+  },
+  "M06": {
+   "topic": "avsr-stream-fusion-and-weighting",
+   "inclusion_rule": "AVSR decoders of the shared population classified by fusion design before the encoder or decoder: concatenation; cross-modal attention between the audio and visual streams (one-way or two-way); uses separated from mentions at the matching passage; decoder attention over an encoder output and modality-weighting attention excluded.",
+   "metric": "N-WER on noisy LRS3"
+  }
+ },
+ "incidental": {},
+ "inherited": {
+  "M03": "noise-augmented AV-HuBERT Large fine-tuning recipe (Shi et al. 2022; UniVPM)",
+  "M07": "AV-HuBERT sequence-to-sequence decoder",
+  "M12": "noisy-LRS3 protocol of Shi et al. 2022"
+ }
+}

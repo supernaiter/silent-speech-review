@@ -511,6 +511,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Relationships Between Hearing Status, Cognitive Abilities, and Reliance on Visual and Contextual Cues | 2024 |  |
 | Audio-visual speech and gesture recognition by sensors of mobile devices | 2023 |  |
 
+## avsr-video-temporal-pretext-targets
+
+- Table: [`avsr-video-temporal-pretext-targets.csv`](avsr-video-temporal-pretext-targets.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: AVSR decoders of the shared population (268 unique studies, first public 2024-07 (arXiv:2407.03563 v1, 4 Jul 2024): prior before 2024-01, [concurrent] 2024-01 to 2025-01, [later] after; month from the arXiv id or venue, else year (2024 without a month: [concurrent])) classified by training-only self-supervised targets on the visual stream about temporal structure: order of frames or of audio and video frames, playback direction, playback speed. Boundary: temporal modelling layers, test-time corruptions and recording playback do not count; contrastive or synchronisation alignment between audio and video is recorded as the closest design; the whole collection (all signal types, lip reading included) is searched for the same targets as counterexamples; versions merged; target excluded.
+- Used in: [Learning Video Temporal Dynamics with Cross-Modal Attention for Robust Audio-Visual Speech Recognition](../../reviews/learning-video-temporal-dynamics-with-cross-modal-attention-for-robust-audio-visual-speech-recogniti/)
+
 ## avsr-visual-stream-auxiliary-supervision
 
 - Table: [`avsr-visual-stream-auxiliary-supervision.csv`](avsr-visual-stream-auxiliary-supervision.csv) (31 slot-filled, 349 pattern match, usual design in 84, 7 read in full)

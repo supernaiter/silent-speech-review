@@ -128,12 +128,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
+- [Learning Video Temporal Dynamics with Cross-Modal Attention for Robust Audio-Visual Speech Recognition](../learning-video-temporal-dynamics-with-cross-modal-attention-for-robust-audio-visual-speech-recogniti/) (2024). Best noisy-LRS3 result at publication (4.6% vs 5.2% word error averaged over noise types) via video direction, speed and order targets; part of the lead may come from always-on training noise.
 - [Let There Be Sound: Reconstructing High Quality Speech from Silent Videos](../let-there-be-sound-reconstructing-high-quality-speech-from-silent-videos/) (2024). HuBERT-unit, pitch and energy targets and flow post-net are standard, after ReVISE and VCVTS; GRID WER 17.07% vs 17.62%; seen-speaker tests only (evaluation behind).
 - [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
 - [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/) (2024). In-encoder cross-attention fusion is standard: a prior in-encoder AVSR design exists, the gain is confounded with Inter-CTC, and the MISP2022 SOTA claim rests on ROVER, as the Abstract states.
 - [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (evaluation behind).
 - [SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization](../syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat/) (2024). SyncVSR's frame-level audio-token loss is standard: ASR character targets match it on LRW (93.1% vs 93.2%); its LRS3 lead shrinks to 2.0 points against same-size Auto-AVSR at 1,902 h.
-- [Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs](../unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs/) (2024). One model for ASR/VSR/AVSR and in-training EMA pseudo-labels are standard; it beats separate models on LRS3 VSR. The unqualified abstract SOTA claim is contradicted, as the body concedes.
 
 ---
 
