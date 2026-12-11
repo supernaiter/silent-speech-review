@@ -1,0 +1,72 @@
+{
+ "target": "arxiv-2512-20032-vallrpin",
+ "first_public": "2025-12",
+ "window": "prior before 2025-06; [concurrent] 2025-06 to 2026-06",
+ "setting": "Mandarin lip reading (text output from lip or face video, Mandarin corpus); like-for-like results on the CNVSRC-Multi development split with CNVSRC 2025 fixed-track data and on CMLR",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "note": "voiced speech corpora"
+  },
+  "M02": {
+   "class": "inherited",
+   "note": "transcripts; pinyin derived from text"
+  },
+  "M03": {
+   "class": "inherited",
+   "note": "supervised; LLM LoRA counted under M07"
+  },
+  "M04": {
+   "class": "inherited",
+   "note": "video only at test"
+  },
+  "M05": {
+   "class": "inherited",
+   "note": "RGB lip crops"
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "mandarin-lipreading-phonetic-intermediate",
+     "reuse": "components/M06/mandarin-lipreading-phonetic-intermediate.json",
+     "inclusion_rule": "Mandarin lip-reading decoders dated against 2025-12, classified by how pinyin or syllables enter training (cascade, parallel auxiliary target, none)",
+     "metric": "CER on CNVSRC-Multi and CMLR"
+    }
+   ]
+  },
+  "M07": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "llm-transcript-correction",
+     "reuse": "components/M07/llm-transcript-correction.json",
+     "inclusion_rule": "same Mandarin population, classified by use-time language stage (LLM decoder or rewriter, pinyin-to-character stage, ROVER, none); cross-signal LLM correction priors read",
+     "metric": "CER"
+    }
+   ]
+  },
+  "M08": {
+   "class": "inherited",
+   "note": "characters"
+  },
+  "M09": {
+   "class": "not_applicable"
+  },
+  "M10": {
+   "class": "not_applicable"
+  },
+  "M11": {
+   "class": "table_only",
+   "note": "test partition labelled Eval in v1, Dev in v2; validation part unstated"
+  },
+  "M12": {
+   "class": "table_only",
+   "note": "one number per system; ablations only on the self-collected set"
+  },
+  "M13": {
+   "class": "table_only",
+   "note": "no latency or cost for the 4B LLM"
+  }
+ }
+}

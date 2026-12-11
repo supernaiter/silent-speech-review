@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced speech video (CN-CVS, CNVSRC)"
+  ],
+  "field": "Voiced speech corpora",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No participant action at training time.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Character transcripts; toneless pinyin from text"
+  ],
+  "field": "Text labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Pinyin labels derived from transcripts.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Supervised training; LLM LoRA on own errors"
+  ],
+  "field": "Supervised training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "LLM tuning judged under M07.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech; video only at test"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "RGB lip crops"
+  ],
+  "field": "Mouth crops",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Parallel toneless-pinyin decoder, 397 units"
+  ],
+  "field": "Direct characters or words; of 43 prior",
+  "n": 43,
+  "matched": 38,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "Joint pinyin and character loss in [@xue2023lipformer].",
+  "sota": "[@ma2022visual] 8.0% CMLR CER, best of ten runs"
+ },
+ "M07": {
+  "choice": [
+   "Qwen3-4B with LoRA on N-best plus pinyin"
+  ],
+  "field": "No LLM stage; of 43 prior",
+  "n": 43,
+  "matched": 42,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "ahead",
+  "note": "Gain on the matched split.",
+  "sota": "[@liu2025leveraging] 38.18% CER, single-speaker set"
+ },
+ "M08": {
+  "choice": [
+   "Mandarin characters"
+  ],
+  "field": "Characters",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Held-out part of CNVSRC-Multi.Dev"
+  ],
+  "field": "Official test partitions",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "v1 header says Eval, v2 says Dev.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One CER per system; no spread"
+  ],
+  "field": "One number per system",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Self-collected set undescribed.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "No latency or cost of the 4B stage"
+  ],
+  "field": "Mostly not reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "LLM stage adds inference cost.",
+  "sota": "–"
+ }
+}

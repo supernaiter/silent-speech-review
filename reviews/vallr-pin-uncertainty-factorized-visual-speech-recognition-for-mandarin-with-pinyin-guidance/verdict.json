@@ -1,0 +1,12 @@
+{
+ "short": "Best published CER on the multi-speaker CNVSRC split under 2025 challenge data (28.39% vs a 31.91% baseline), via LLM rewriting of N-best lists; the test partition is a dev subset.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "multi-speaker Mandarin VSR, CNVSRC-Multi development split, CNVSRC 2025 fixed-track training data, CER",
+  "paper": "28.39% CER (v1 and v2 Table I); 7.89% CMLR added in v2",
+  "prior_best": "31.91% CNVSRC 2025 baseline as reported in Table I [@sun2025vallrpin]; CMLR 8.0% best of ten runs [@ma2022visual]",
+  "today": "28.39% [@sun2025vallrpin]; no later study in the Appendix population reports this split",
+  "basis": "No other published system uses the same split and training data; the CNVSRC 2024 winner's 34.29% is on the Eval partition with less data [@liu2025cnvsrc2024]."
+ },
+ "position": "At first public in December 2025, VALLR-Pin's 28.39% CER on the multi-speaker CNVSRC development split with CNVSRC 2025 fixed-track data was the best published figure there, 3.52 points below the 31.91% challenge baseline [@sun2025vallrpin]<!--calc-->, and no later study in the Appendix reports that split; the 7.89% CMLR result added in the second version is 0.11 points below the best of Ma et al.'s ten runs, 8.0% [@ma2022visual]<!--calc-->. The gain sits in the language stage (M07, ahead): a LoRA-tuned Qwen3-4B rewriting the N-best list with the predicted pinyin, which no earlier Mandarin lip-reading study in the Appendix has, though fine-tuned LLM correction existed for silent EMG [@benster2024crossmodal] and audio-visual recognition [@liu2025listening]. The parallel pinyin decoder (M06) is standard, since LipFormer already trained pinyin and characters jointly [@xue2023lipformer]. The weakest point is the test partition: Table I reuses CNVSRC 2024 validation numbers [@liu2025cnvsrc2024] under a column the first version labels \"Eval\", and both ablations use only an undescribed self-collected set. No run tests whether pinyin helps the LLM beyond the N-best list."
+}
