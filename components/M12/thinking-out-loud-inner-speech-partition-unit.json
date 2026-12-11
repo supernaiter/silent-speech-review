@@ -1854,7 +1854,8 @@
  "used_by": [
   "constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis",
   "eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea",
-  "inner-speech-classification-using-deep-learning-techniques-for-eeg-based-brain-computer-interfaces"
+  "inner-speech-classification-using-deep-learning-techniques-for-eeg-based-brain-computer-interfaces",
+  "stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr"
  ],
  "screen_constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis": {
   "population": "Decoders evaluated on the Thinking Out Loud four-word inner-speech recordings (Nieto et al., OpenNeuro ds003626), any decoder and any condition subset; versions merged by title; dataset descriptors, reviews, analyses without a word classifier and decoders on other recordings excluded. prior = first public before 2025-10-16; [concurrent] 2025-10-16 to 2026-10-16 (target published online 2026-04-16, no earlier version found); [later] after 2026-10-16. van den Berg et al. 2021 (EEGNet, cited by the target) is counted as prior from its description in later work, unclassified for partition. Design compared: the stated unit of the train/test partition: trials within each participant (k-fold on trials), held-out participants, or no stated unit (segments or samples may share a trial across train and test). Boundary: a study that states both a trial-level and a held-out-subject protocol counts under its first-reported headline.",
@@ -1967,5 +1968,124 @@
   "value": 25.2,
   "unit": "%"
  },
- "verdict_basis_eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea": "Not reported: the target states no fold-internal fitting of CSP, PCA, electrode choice or the trial sets of its phase average, and no participant grouping of its pooled folds. Of the 3 earlier decoders scoring each trial from its own features (Gasparini et al. 2022, Tasin et al. 2024, Radwan et al. 2025), Tasin et al. select features on each subject's data before the folds, so fewer than 3 meet a fold-internal fitting condition."
+ "verdict_basis_eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea": "Not reported: the target states no fold-internal fitting of CSP, PCA, electrode choice or the trial sets of its phase average, and no participant grouping of its pooled folds. Of the 3 earlier decoders scoring each trial from its own features (Gasparini et al. 2022, Tasin et al. 2024, Radwan et al. 2025), Tasin et al. select features on each subject's data before the folds, so fewer than 3 meet a fold-internal fitting condition.",
+ "screen_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": {
+  "window": "prior = first public before 2024-07-24; [concurrent] 2024-07-24 to 2025-07-24; [later] after 2025-07-24 (target published 2025-01-24, received 2024-08-21; no earlier version found)",
+  "population": "Decoders evaluated on the Thinking Out Loud four-word inner-speech recordings (Nieto et al., OpenNeuro ds003626), any decoder and any condition subset; versions merged by title; dataset descriptors, reviews, analyses without a word classifier and decoders on other recordings excluded. Candidate decisions in this table's candidate list are kept; every decoder the target cites is decided, and decoders without a record in the collection are added from the target's Sec. 1 or from the entries of Karakas 2026, Table 4, as recorded in this table. Same population as the M06 topic of this review.",
+  "design_compared": "how the reported score is obtained: averaged over repeated partitions (k-fold, leave-one-subject-out) or from one split; and whether any model choice is made on the reported test data.",
+  "included_prior": {
+   "(no record) van den Berg et al. 2021-09, doi:10.1109/ICHMS53169.2021.9582457": "EEGNet, per subject, 29.67% (target Sec. 1); convolutional network; cited by the target",
+   "arxiv-2210.06472": "Gasparini et al. 2022-10; BiLSTM headline 36.1% per subject, SVM and XGBoost also run; recurrent network; cited by the target",
+   "doi-10.21203-rs.3.rs-2287259-v1": "Wei et al. 2022-11; SVM on intrinsic mode functions; shallow classifier; not cited by the target",
+   "(no record) Merola et al. 2023-06, doi:10.1109/AIIoT58121.2023.10174580": "random forest, SVM and kNN on MATLAB-derived features (target Sec. 1); shallow classifier; cited by the target",
+   "(no record) Ng and Guan 2023-09, doi:10.1007/978-3-031-44237-7_13": "Siamese VAE with domain generalization, leave-one-subject-out (Karakas 2026 Table 4 entry); learned network; cited by the target in Sec. 1 only",
+   "(no record) Tyrrell and Kapourchali 2023-10, doi:10.1109/BSN58485.2023.10331182": "sparse coding with a CNN, hold-out (Karakas 2026 Table 4 entry); learned network; not cited by the target",
+   "doi-10.54254-2755-2721-42-20230786": "Sun 2024 (proceedings 2023); hybrid small-world network; not cited by the target",
+   "doi-10.1088-1741-2552-ad3f50": "Lopez-Bernal et al. 2024-04; inter-trial coherence features with SVM and kNN, 59.55%; shallow classifier; not cited by the target",
+   "(no record) Ng and Guan 2024-04, doi:10.1016/j.neunet.2024.106108": "meta-learning, leave-one-subject-out (Karakas 2026 Table 4 entry); learned network; not cited by the target"
+  },
+  "included_concurrent": {
+   "arxiv-2412.17824": "Tasin et al. 2024-12, stacked logistic regression, 81.13% (10-fold); concurrent",
+   "(no record) Abdulghani et al. 2024-10, doi:10.1109/ACCESS.2024.3474854": "multi-wavelet features with SVM, 68.2% on a public Spanish inner-speech dataset (target Sec. 1); concurrent; cited by the target"
+  },
+  "included_later": [
+   "doi-10.3390-s25216541 (STCCA, 2025-11)",
+   "doi-10.12688-openresafrica-16257.3 (dual-branch model; Thinking Out Loud in version 3, 2026-10)",
+   "arxiv-2601.21148 (BrainStack, 2026-01)",
+   "cogneuro-00725-degraph (2026-04)",
+   "doi-10.31796-ogummf.1871961 (Karakas, 2026-04)",
+   "doi-10.21203-rs.3.rs-8963357-v1 (2026-04)",
+   "doi-10.21203-rs.3.rs-9694892-v1 (Van Dyck and Van Hulle, 2026-05)",
+   "zenodo-imgspeech-baselines (Luporini, 2026-09)"
+  ],
+  "excluded": "the 98 candidates marked exclude in this table's candidate list, unchanged",
+  "same_group_priors": 0
+ },
+ "prior_time_tally_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": {
+  "window": "prior = first public before 2024-07-24; [concurrent] 2024-07-24 to 2025-07-24; [later] after 2025-07-24 (target published 2025-01-24, received 2024-08-21; no earlier version found)",
+  "population_prior_unique": 9,
+  "classified": 8,
+  "unclassified": [
+   "van den Berg et al. 2021 (no record)"
+  ],
+  "design_counts": [
+   {
+    "design": "score averaged over repeated partitions (k-fold or leave-one-subject-out)",
+    "n": 4,
+    "of": 9,
+    "studies": [
+     "Gasparini et al. 2022 (4-fold; nested for networks)",
+     "Lopez-Bernal et al. 2024 (5-fold)",
+     "Ng and Guan 2023 (leave-one-subject-out)",
+     "Ng and Guan 2024 (leave-one-subject-out)"
+    ]
+   },
+   {
+    "design": "one hold-out split",
+    "n": 2,
+    "of": 9,
+    "studies": [
+     "Merola et al. 2023",
+     "Tyrrell and Kapourchali 2023"
+    ]
+   },
+   {
+    "design": "partition unit not stated",
+    "n": 2,
+    "of": 9,
+    "studies": [
+     "Wei et al. 2022",
+     "Sun 2024"
+    ]
+   },
+   {
+    "design": "model chosen among many fits by its score on the reported test data",
+    "n": 0,
+    "of": 9
+   }
+  ],
+  "rule_of_three": "Behind, best comparable work: four read earlier imagined-speech EEG decoders average over repeated partitions, which the target does not: Gasparini et al. 2022 (same recordings, per-subject folds, nested for networks; best comparable, read), Lopez-Bernal et al. 2024 (same recordings, 5-fold, read), EEG-Transformer 2021 (5-fold, read) and the deep metric learning decoder 2021 (5-fold, read).",
+  "target": "one stratified train/test split per subject and one split holding out two of ten subjects; the reported BruteExtraTree accuracy is the best of 1,000-2,500 fits scored on the same test trials (Sec. 2.3; released code)"
+ },
+ "read_fulltext_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": [
+  {
+   "pid": "arxiv-2210.06472",
+   "role": "prior",
+   "loc": "Sec. 4; Sec. 4.2",
+   "quote": "each subject individually, using nested cross-validation."
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad3f50",
+   "role": "prior",
+   "loc": "Sec. 2.3.3",
+   "quote": "uated their accuracy using a 5-fold cross-validation"
+  },
+  {
+   "pid": "arxiv-2112.09239",
+   "role": "prior",
+   "loc": "Sec. II-C",
+   "quote": "was conducted through 5-fold cross-validation and 1000 epoch"
+  },
+  {
+   "pid": "doi-10.1109-tnsre.2021.3096874",
+   "role": "prior",
+   "loc": "Sec. II",
+   "quote": "We used 5-fold cross-validation,"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+   "role": "sota",
+   "loc": "Methods; Table 4",
+   "quote": "An outer 5-fold split is used to estimate generalization performance, while hyperparameters are selected within each outer training partition via an inner 5-fold"
+  }
+ ],
+ "state_of_the_art_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": {
+  "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+  "year": 2026,
+  "timing": "later",
+  "metric": "four-word balanced accuracy, subject-specific nested 5x5 cross-validation with hyperparameters chosen inside each outer training partition, chance 25%",
+  "value": 25.2,
+  "unit": "%"
+ },
+ "verdict_basis_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": "Behind, best comparable work: four read earlier imagined-speech EEG decoders average over repeated partitions, which the target does not: Gasparini et al. 2022 (same recordings, per-subject folds, nested for networks; best comparable, read), Lopez-Bernal et al. 2024 (same recordings, 5-fold, read), EEG-Transformer 2021 (5-fold, read) and the deep metric learning decoder 2021 (5-fold, read)."
 }

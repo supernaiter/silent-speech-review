@@ -1859,7 +1859,8 @@
   "constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis",
   "decoding-brain-signals-for-inner-speech-eeg-signal-sub-band-decomposition-and-machine-learning-appro",
   "eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea",
-  "inner-speech-classification-using-deep-learning-techniques-for-eeg-based-brain-computer-interfaces"
+  "inner-speech-classification-using-deep-learning-techniques-for-eeg-based-brain-computer-interfaces",
+  "stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr"
  ],
  "screen_constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis": {
   "population": "Decoders evaluated on the Thinking Out Loud four-word inner-speech recordings (Nieto et al., OpenNeuro ds003626), any decoder and any condition subset; versions merged by title; dataset descriptors, reviews, analyses without a word classifier and decoders on other recordings excluded. prior = first public before 2025-10-16; [concurrent] 2025-10-16 to 2026-10-16 (target published online 2026-04-16, no earlier version found); [later] after 2026-10-16. van den Berg et al. 2021 (EEGNet, cited by the target) is counted as prior from its description in later work, unclassified for partition. Design compared: decoder family: hand-crafted features with a shallow classifier (SVM, kNN, logistic regression, tree ensembles); convolutional or hybrid network; recurrent network; network with self-attention or transformer layers; and whether several classifiers are combined by voting, stacking or weighting. Boundary: baselines count only when they are the study's own runs.",
@@ -2126,5 +2127,125 @@
   "found": 2,
   "of": 2,
   "note": "decoders on these recordings cited by the target and present in the collection; five further cited decoders were added from the target's Table 4"
+ },
+ "screen_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": {
+  "window": "prior = first public before 2024-07-24; [concurrent] 2024-07-24 to 2025-07-24; [later] after 2025-07-24 (target published 2025-01-24, received 2024-08-21; no earlier version found)",
+  "population": "Decoders evaluated on the Thinking Out Loud four-word inner-speech recordings (Nieto et al., OpenNeuro ds003626), any decoder and any condition subset; versions merged by title; dataset descriptors, reviews, analyses without a word classifier and decoders on other recordings excluded. Candidate decisions in this table's candidate list are kept; every decoder the target cites is decided, and decoders without a record in the collection are added from the target's Sec. 1 or from the entries of Karakas 2026, Table 4, as recorded in this table.",
+  "design_compared": "decoder family (hand-crafted features with a shallow classifier; learned network), tree-based classifiers among the study's own runs, and selection of one fit among random restarts by test score.",
+  "included_prior": {
+   "(no record) van den Berg et al. 2021-09, doi:10.1109/ICHMS53169.2021.9582457": "EEGNet, per subject, 29.67% (target Sec. 1); convolutional network; cited by the target",
+   "arxiv-2210.06472": "Gasparini et al. 2022-10; BiLSTM headline 36.1% per subject, SVM and XGBoost also run; recurrent network; cited by the target",
+   "doi-10.21203-rs.3.rs-2287259-v1": "Wei et al. 2022-11; SVM on intrinsic mode functions; shallow classifier; not cited by the target",
+   "(no record) Merola et al. 2023-06, doi:10.1109/AIIoT58121.2023.10174580": "random forest, SVM and kNN on MATLAB-derived features (target Sec. 1); shallow classifier; cited by the target",
+   "(no record) Ng and Guan 2023-09, doi:10.1007/978-3-031-44237-7_13": "Siamese VAE with domain generalization, leave-one-subject-out (Karakas 2026 Table 4 entry); learned network; cited by the target in Sec. 1 only",
+   "(no record) Tyrrell and Kapourchali 2023-10, doi:10.1109/BSN58485.2023.10331182": "sparse coding with a CNN, hold-out (Karakas 2026 Table 4 entry); learned network; not cited by the target",
+   "doi-10.54254-2755-2721-42-20230786": "Sun 2024 (proceedings 2023); hybrid small-world network; not cited by the target",
+   "doi-10.1088-1741-2552-ad3f50": "Lopez-Bernal et al. 2024-04; inter-trial coherence features with SVM and kNN, 59.55%; shallow classifier; not cited by the target",
+   "(no record) Ng and Guan 2024-04, doi:10.1016/j.neunet.2024.106108": "meta-learning, leave-one-subject-out (Karakas 2026 Table 4 entry); learned network; not cited by the target"
+  },
+  "included_concurrent": {
+   "arxiv-2412.17824": "Tasin et al. 2024-12, stacked logistic regression, 81.13% (10-fold); concurrent",
+   "(no record) Abdulghani et al. 2024-10, doi:10.1109/ACCESS.2024.3474854": "multi-wavelet features with SVM, 68.2% on a public Spanish inner-speech dataset (target Sec. 1); concurrent; cited by the target"
+  },
+  "included_later": [
+   "doi-10.3390-s25216541 (STCCA, 2025-11)",
+   "doi-10.12688-openresafrica-16257.3 (dual-branch model; Thinking Out Loud in version 3, 2026-10)",
+   "arxiv-2601.21148 (BrainStack, 2026-01)",
+   "cogneuro-00725-degraph (2026-04)",
+   "doi-10.31796-ogummf.1871961 (Karakas, 2026-04)",
+   "doi-10.21203-rs.3.rs-8963357-v1 (2026-04)",
+   "doi-10.21203-rs.3.rs-9694892-v1 (Van Dyck and Van Hulle, 2026-05)",
+   "zenodo-imgspeech-baselines (Luporini, 2026-09)"
+  ],
+  "excluded": "the 98 candidates marked exclude in this table's candidate list (dataset descriptors, reviews, decoders on other recordings), unchanged",
+  "same_group_priors": 0
+ },
+ "target_reference_list_check_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": {
+  "note": "The target cites four decoders inside this population: van den Berg et al. 2021, Gasparini et al. 2022, Merola et al. 2023 and Ng and Guan 2023 (Introduction only), plus Abdulghani et al. 2024 [concurrent]. Its other references are the dataset descriptor (Nieto et al. 2022), reviews (Lopez-Bernal et al. 2022, McFarland and Wolpaw 2017, Mudgal et al. 2020, Ortiz-Rosario and Adeli 2013, Padfield et al. 2019, Wolpaw 2007, Zander and Kothe 2011), motor-imagery or P300 studies (Lun et al. 2022, Park et al. 2021, Medina-Julia et al. 2020, Schirrmeister et al. 2017), other EEG tasks (Das and Pachori 2021, Zahra et al. 2017, Montoya-Martinez et al. 2021) and a master's thesis with no record (Torquato Rollin and Buenrostro-Leiter 2022); all excluded. It does not cite Wei et al. 2022, Sun 2024, Tyrrell and Kapourchali 2023, Lopez-Bernal et al. 2024 or Ng and Guan 2024.",
+  "same_group_priors": 0
+ },
+ "prior_time_tally_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": {
+  "window": "prior = first public before 2024-07-24; [concurrent] 2024-07-24 to 2025-07-24; [later] after 2025-07-24 (target published 2025-01-24, received 2024-08-21; no earlier version found)",
+  "population_prior_unique": 9,
+  "classified": 9,
+  "design_counts": [
+   {
+    "design": "learned network (convolutional, recurrent, autoencoder or meta-learned)",
+    "n": 6,
+    "of": 9
+   },
+   {
+    "design": "hand-crafted features with a shallow classifier",
+    "n": 3,
+    "of": 9
+   },
+   {
+    "design": "tree-based classifier among the study's own runs (random forest, gradient boosting)",
+    "n": 2,
+    "of": 9
+   },
+   {
+    "design": "one classifier chosen among many random restarts by its score on the reported test data",
+    "n": 0,
+    "of": 9
+   }
+  ],
+  "target": "single ExtraTreeClassifier, best of 1,000-2,500 fits chosen by test accuracy, on raw or PCA/ICA/CSP/CAR+DWT features; twenty-odd scikit-learn classifiers and five deep networks as baselines"
+ },
+ "read_fulltext_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": [
+  {
+   "pid": "arxiv-2210.06472",
+   "role": "prior",
+   "loc": "Sec. 5; Table 3",
+   "quote": "mean accuracy considering all the subjects is 36.1%"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad3f50",
+   "role": "prior",
+   "loc": "Abstract; Sec. 2.3.2",
+   "quote": "methodology is 56.08% for kNN and 59.55% for SVM"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-2287259-v1",
+   "role": "prior",
+   "loc": "Table 6",
+   "quote": "Average 99.24 99.24 99.67 99.66"
+  },
+  {
+   "pid": "arxiv-2412.17824",
+   "role": "prior",
+   "loc": "Abstract; Sec. 2",
+   "quote": "generated an overall accuracy of 81.13%"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+   "role": "sota",
+   "loc": "Table 4; Methods",
+   "quote": "Nieto 2022 25.0 25.0 25.1 23.7 23.3 24.1 25.6 23.0 22.0 24.4 28.1 23.5 26.9 25.2 29.2"
+  },
+  {
+   "pid": "doi-10.12688-openresafrica-16257.3",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "90.23 ± 10.61%"
+  }
+ ],
+ "state_of_the_art_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": {
+  "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+  "year": 2026,
+  "timing": "later",
+  "metric": "four-word balanced accuracy, subject-specific nested 5x5 cross-validation, seven decoders, chance 25%",
+  "value": 25.2,
+  "unit": "%",
+  "note": "Highest per-participant figure without nested selection: 90.23% (dual-branch model, version 3, 5-fold, later). Best prior: 59.55% (Lopez-Bernal et al. 2024, 5-fold, per-word phase templates) with 99.24% (Wei et al. 2022) stated without a partition unit."
+ },
+ "known_item_recall_stochasticity-as-a-solution-for-overfitting-a-new-model-and-comparative-study-on-non-invasive-eeg-pr": {
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "seeds": [
+   "arxiv-2210.06472"
+  ],
+  "note": "decoders on these recordings cited by the target that have a record: Gasparini et al. 2022, found by the topic keywords; van den Berg et al. 2021, Merola et al. 2023 and Ng and Guan 2023 have no record"
  }
 }
