@@ -1,0 +1,40 @@
+{
+ "target": "isca-rastogi25-imagsent",
+ "first_public": "2025-08",
+ "window": "prior before 2025-02; [concurrent] 2025-02 to 2026-02; [later] after 2026-02",
+ "changed": [
+  "M06",
+  "M12"
+ ],
+ "incidental": [
+  "M04"
+ ],
+ "inherited": {
+  "M01": "Listen-then-imagine cued trials (public dataset).",
+  "M02": "Sentence text labels.",
+  "M03": "Masked EEG pretraining then fine-tuning, pooled subjects.",
+  "M05": "64-channel scalp EEG.",
+  "M07": "Pretrained Spanish BERT.",
+  "M08": "Text tokens.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Large Spanish Speech EEG dataset.",
+  "M13": "Offline."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "covert-speech-noninvasive-sentence-text-generation",
+   "inclusion_rule": "Decoders of scalp EEG or MEG recorded during covert language production at the sentence or phrase level: imagined or inner speech of sentences or phrases of three or more words, or silent reading of sentences, with an output that is text, tokens or a sentence class. Boundary: single words, syllables, vowels, two-word phrases and words composed into sentences are excluded; overt, mouthed or EMG-based silent articulation is excluded; simulated EEG, datasets without a sentence decoder, analyses without a decoder, reviews and theses are excluded; versions count once. Target first public 2025-08 (Interspeech 2025): prior = first public before 2025-02; [concurrent] 2025-02 to 2026-02; [later] after 2026-02. Design compared: the use-time output mapping, token generation (CTC or a sequence-to-sequence decoder, with or without a pretrained language model) versus closed-set classification of sentences or sentence categories.",
+   "pattern": "(?s)(scalp_eeg|\\beeg\\b|\\bmeg\\b|electroencephalogra|magnetoencephalogra).*(imagined|inner|covert|internal|unspoken|silent)[ _-]?(speech|reading|sentences?|phrases?)|(imagined|inner|covert|silent)[ _-]?(speech|reading|sentences?|phrases?).*(scalp_eeg|\\beeg\\b|\\bmeg\\b)",
+   "metric": "output mapping"
+  },
+  {
+   "slot": "M12",
+   "topic": "covert-speech-noninvasive-sentence-decoder-test",
+   "inclusion_rule": "Decoders of scalp EEG or MEG recorded during covert language production at the sentence or phrase level: imagined or inner speech of sentences or phrases of three or more words, or silent reading of sentences, with an output that is text, tokens or a sentence class. Boundary: single words, syllables, vowels, two-word phrases and words composed into sentences are excluded; overt, mouthed or EMG-based silent articulation is excluded; simulated EEG, datasets without a sentence decoder, analyses without a decoder, reviews and theses are excluded; versions count once. Target first public 2025-08 (Interspeech 2025): prior = first public before 2025-02; [concurrent] 2025-02 to 2026-02; [later] after 2026-02. Design compared: what the headline result is measured on: held-out trials of repeated sentences, sentences absent from training, a noise-input or leak-free control, or the training data.",
+   "pattern": "(?s)(scalp_eeg|\\beeg\\b|\\bmeg\\b|electroencephalogra|magnetoencephalogra).*(imagined|inner|covert|internal|unspoken|silent)[ _-]?(speech|reading|sentences?|phrases?)|(imagined|inner|covert|silent)[ _-]?(speech|reading|sentences?|phrases?).*(scalp_eeg|\\beeg\\b|\\bmeg\\b)",
+   "metric": "data the headline is measured on"
+  }
+ ]
+}
