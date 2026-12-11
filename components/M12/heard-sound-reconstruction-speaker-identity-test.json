@@ -1,0 +1,2414 @@
+{
+ "topic": "heard-sound-reconstruction-speaker-identity-test",
+ "slot": "M12",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "union of the keyword matches of components/M12/neural-speech-reconstruction-identification-test and components/M06/heard-speech-reconstruction-target-representation, plus index searches for fMRI sound or speech reconstruction and for speaker identity, similarity or gender terms near a neural-recording term",
+ "scope": "ledger",
+ "inclusion_rule": "Human studies that reconstruct an acoustic representation of heard speech or sound (spectrogram, modulation, acoustic features, vocoder parameters, or a pretrained latent decoded to audio) from neural recordings of any modality (ECoG, sEEG, intracortical, MEG, EEG, fMRI) and evaluate the reconstruction. Boundary: production, attempted, mimed or imagined speech, envelope-only tracking and attention decoding, segment or word classification and identification without an acoustic reconstruction, encoding-only studies, reviews, datasets and non-human recordings are excluded; versions of one study are merged by title; works the target cites are added.",
+ "counts": {
+  "scanned_unique": 7388,
+  "slot_filled_unique": 6960,
+  "string_match_folders": 263,
+  "string_match_unique": 204,
+  "fulltext_only_folders": 0
+ },
+ "usual_approach": {
+  "design": "correlation or pairwise identification without a speaker test",
+  "n": 9,
+  "tier": "pattern match",
+  "population_unique": 10,
+  "pids": [
+   "pmc-3269422-pasley",
+   "doi-10.1038-nature11020",
+   "isca-yang15c_interspeech",
+   "arxiv-1507.05869",
+   "pmc-5187421-restoration",
+   "doi-10.5075-epfl-thesis-7740",
+   "isca-clayton20_interspeech",
+   "doi-10.1109-embc48229.2022.9871301",
+   "pmc-12313072-natsound"
+  ],
+  "basis": "prior studies with source text (first public before 2023-08-28)"
+ },
+ "population": {
+  "window": "prior = first public before 2023-08-28; [concurrent] 2023-08-28 to 2024-08-28; [later] after 2024-08-28 (target first public as bioRxiv 10.1101/2024.02.27.582302 v1, 2024-02-28)",
+  "basis": "one population for both topics of this review: the keyword matches of the two earlier topic tables, the fMRI and speaker-identity keyword searches over the collection index, and the reconstruction studies the target cites; versions merged by title",
+  "candidate_keys": 263,
+  "prior_unique": 11,
+  "prior_with_source_text": 10,
+  "prior": {
+   "pasley2012": {
+    "pids": [
+     "pmc-3269422-pasley",
+     "pmc-3269422-speechrecon",
+     "doi-10.1371-journal.pbio.1001251"
+    ],
+    "first_public": "2012-01",
+    "sensor": "ECoG",
+    "target": "spectrogram and modulation energy",
+    "speaker_attribute_test": false,
+    "listener_test": false
+   },
+   "mesgarani2012": {
+    "pids": [
+     "doi-10.1038-nature11020"
+    ],
+    "first_public": "2012-04",
+    "sensor": "ECoG",
+    "target": "spectrogram",
+    "speaker_attribute_test": false,
+    "listener_test": false,
+    "note": "speaker identity of the attended talker decoded from neural responses (two talkers), not from the reconstruction"
+   },
+   "yang2015": {
+    "pids": [
+     "isca-yang15c_interspeech"
+    ],
+    "first_public": "2015-09",
+    "sensor": "ECoG",
+    "target": "spectrogram",
+    "speaker_attribute_test": false,
+    "listener_test": false
+   },
+   "faisal2015": {
+    "pids": [
+     "arxiv-1507.05869"
+    ],
+    "first_public": "2015-06",
+    "sensor": "MEG",
+    "target": "spectrogram",
+    "speaker_attribute_test": false,
+    "listener_test": false
+   },
+   "leonard2016": {
+    "pids": [
+     "pmc-5187421-restoration"
+    ],
+    "first_public": "2016-12",
+    "sensor": "ECoG",
+    "target": "spectrogram",
+    "speaker_attribute_test": false,
+    "listener_test": false
+   },
+   "martin2017": {
+    "pids": [
+     "doi-10.5075-epfl-thesis-7740"
+    ],
+    "first_public": "2017",
+    "sensor": "ECoG",
+    "target": "spectrogram and modulation",
+    "speaker_attribute_test": false,
+    "listener_test": false
+   },
+   "santoro2017": {
+    "pids": [],
+    "first_public": "2017-04",
+    "sensor": "fMRI",
+    "target": "spectrotemporal modulation",
+    "speaker_attribute_test": null,
+    "listener_test": null,
+    "note": "cited by the target; no source text in the collection; evaluation design unclassified"
+   },
+   "akbari2019": {
+    "pids": [
+     "doi-10.1038-s41598-018-37359-z",
+     "pmc-6351601-audrecon",
+     "pmc-6351601-intelligible"
+    ],
+    "first_public": "2018-06",
+    "sensor": "ECoG",
+    "target": "pretrained autoencoder code of vocoder parameters, decoded to audio",
+    "speaker_attribute_test": true,
+    "listener_test": true,
+    "note": "listener gender only (80% for the DNN-vocoder model)"
+   },
+   "clayton2020": {
+    "pids": [
+     "isca-clayton20_interspeech"
+    ],
+    "first_public": "2020-10",
+    "sensor": "EEG",
+    "target": "acoustic feature regression",
+    "speaker_attribute_test": false,
+    "listener_test": false
+   },
+   "berezutskaya2022": {
+    "pids": [
+     "doi-10.1109-embc48229.2022.9871301"
+    ],
+    "first_public": "2022-07",
+    "sensor": "ECoG",
+    "target": "compressed latent vector of a pretrained speech generator",
+    "speaker_attribute_test": false,
+    "listener_test": false
+   },
+   "park2023": {
+    "pids": [
+     "pmc-12313072-natsound",
+     "pmc-12313072-natsoundrecon"
+    ],
+    "first_public": "2023-06",
+    "sensor": "fMRI",
+    "target": "hierarchical DNN audio features decoded to audio by a generator",
+    "speaker_attribute_test": false,
+    "listener_test": true,
+    "note": "pairwise identification against a lure, objective and by listeners; no speaker test"
+   }
+  },
+  "concurrent_unique": 2,
+  "concurrent": {
+   "arxiv-2402.16996": "2024-02, ECoG/intracortical, heard speech, mel target",
+   "lee2024": "arxiv-2406.08644 / isca-lee24c_interspeech, 2024-06, EEG, listened speech to audio"
+  },
+  "later_unique": 9,
+  "later": {
+   "li2024eeg2mel": "isca-li24ga_interspeech / isca-li24ga-eeg2mel, 2024-09, EEG, mel",
+   "li2024ecog": "doi-10.1101-2024.12.16.628596, 2024-12, ECoG, wav2vec latent",
+   "arxiv-2501.04844": "2025-01, EEG, acoustic features",
+   "ssm2mel": "arxiv-2501.10402 / arxiv-2501-10402-ssm2mel, 2025-01, EEG, mel",
+   "dmf2mel": "arxiv-2507.07526 / arxiv-2507-07526-dmf2mel, 2025-07, EEG, mel",
+   "dualpath": "pmc-12962650-dualpath, 2026, ECoG",
+   "mindvoice": "arxiv-2605.31173-mindvoice / arxiv-2605-31173-mindvoice, 2026-05, EEG and MEG",
+   "kapoor2026": "uef-20261375-listenss / uef-kapoor26_thesis, 2026, EEG",
+   "mizuno2026": "arxiv-2608.16360, 2026-08, EEG, one listener, 18 speakers; speaker encoder cosine similarity and speaker probing accuracy"
+  }
+ },
+ "design_counts": {
+  "cutoff": "prior",
+  "population": 11,
+  "with_source_text": 10,
+  "speaker_attribute_test_on_reconstruction": {
+   "n": 1,
+   "of": 10,
+   "pids": [
+    "doi-10.1038-s41598-018-37359-z"
+   ],
+   "note": "Akbari 2019, listener gender only"
+  },
+  "speaker_identity_test_on_reconstruction": {
+   "n": 0,
+   "of": 10
+  },
+  "listener_judgment": {
+   "n": 2,
+   "of": 10,
+   "pids": [
+    "doi-10.1038-s41598-018-37359-z",
+    "pmc-12313072-natsound"
+   ]
+  },
+  "later_speaker_identity_tests": {
+   "n": 1,
+   "of": 9,
+   "pids": [
+    "arxiv-2608.16360"
+   ],
+   "note": "speaker probing of encoder states and speaker-encoder cosine similarity of reconstructions"
+  },
+  "tier": "pattern match",
+  "later_identification_on_reconstructions": {
+   "n": 0,
+   "of": 9
+  }
+ },
+ "recall_check": {
+  "terms": "speaker identity / identification / similarity / verification / discrimination, voice identity, gender, speaker embedding, talker identity, SECS; main text of every included study with source text",
+  "hits": {
+   "doi-10.1038-nature11020": "speaker identity decoded from ECoG responses, not from the reconstruction",
+   "doi-10.5075-epfl-thesis-7740": "background sentence",
+   "doi-10.1038-s41598-018-37359-z": "listener gender of reconstructions (80%)",
+   "isca-lee24c_interspeech": "background sentence",
+   "doi-10.1101-2024.12.16.628596": "citation",
+   "arxiv-2501.04844": "gender-neutral stimuli",
+   "uef-20261375-listenss": "speaker identity used as a conditioning input",
+   "arxiv-2605.31173-mindvoice": "background on voice cloning",
+   "arxiv-2608.16360": "speaker encoder cosine similarity and speaker probing accuracy, 18 speakers"
+  },
+  "result": "Among prior studies only Akbari 2019 tests a speaker attribute (gender) of reconstructions; none tests speaker identity. One later study (Mizuno 2026) tests speaker identity."
+ },
+ "known_item_recall": {
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": []
+ },
+ "target_designs": {
+  "speaker_attribute_test": true,
+  "speaker_identity_test": true,
+  "listener_test": true,
+  "note": "17-way linear classifier on latents decoded from fMRI (18 test stimuli); 9 listeners, same/different speaker discrimination; gender and age categorization"
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2608.16360",
+  "year": 2026,
+  "timing": "later",
+  "metric": "speaker probing accuracy, 18-way linear SVM on EEG encoder states while one participant listened to 18 speakers (chance 5.56%); 432 development utterances",
+  "value": "7.18% (baseline 5.32%)",
+  "unit": "% accuracy",
+  "note": "Different measure: speaker probing of EEG encoder states, not a test on reconstructed audio; no later matched test exists."
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1038-s41598-018-37359-z",
+   "role": "prior",
+   "loc": "Results, Subjective evaluation",
+   "quote": "The subjects also accurately reported the gender of the speaker significantly higher than chance for the DNN-vocoder system (80%",
+   "by": "reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings"
+  },
+  {
+   "pid": "pmc-12313072-natsound",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "Identification accuracy was calculated as the percentage of pairs where the reconstructed sound showed higher Pearson correlation to its original stimulus than to a lure candidate",
+   "by": "reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings"
+  },
+  {
+   "pid": "doi-10.1038-nature11020",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "was used to investigate the discriminability of the spoken words and speaker identity from electrocorticographic responses.",
+   "by": "reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings"
+  },
+  {
+   "pid": "doi-10.1109-embc48229.2022.9871301",
+   "role": "prior",
+   "loc": "Sec. II",
+   "quote": "This latent vector can be decoded from the brain activity.",
+   "by": "reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings"
+  },
+  {
+   "pid": "arxiv-1507.05869",
+   "role": "prior",
+   "loc": "Sec. III",
+   "quote": "spectrogram of test sounds in a cross-validation setting.",
+   "by": "reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings"
+  },
+  {
+   "pid": "arxiv-2608.16360",
+   "role": "sota",
+   "loc": "Sec. IV-C; Table I",
+   "quote": "chance level 1/18 ≈ 5.56%",
+   "by": "reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings"
+  },
+  {
+   "pid": "pmc-7803954-fmriid",
+   "role": "prior",
+   "loc": "Introduction; Methods",
+   "quote": "in a larger sample of subjects (N = 40) selected for their wide distribution of voice recognition abilities",
+   "by": "reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings"
+  }
+ ],
+ "deciding_priors_note": "Read: Akbari 2019 (heard ECoG, listener gender 80%), Park 2023 (fMRI natural sounds, pairwise identification, no speaker test), Mesgarani and Chang 2012 (speaker identity decoded from ECoG responses, not reconstructions), Berezutskaya 2022 (ECoG latent target), Faisal 2015 (MEG spectrogram reconstruction). Later: Mizuno 2026 (EEG speaker probing). Same group: Aglieri 2021 (fMRI speaker-identity classification without reconstruction).",
+ "candidates": [
+  {
+   "pid": "arxiv-1507.05869",
+   "title": "Kernel convolution model for decoding sounds from time-varying neural responses",
+   "year": 2015,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:kernelconvolutionmodelfordecodingsoundsfromtimevaryingneuralresponses"
+  },
+  {
+   "pid": "arxiv-2111.01457",
+   "title": "Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder ",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:synthesizingspeechfromintracranialdepthelectrodesusinganencoderdecoder"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "title": "Decoding speech perception from non-invasive brain recordings",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: heard speech, segment identification by contrastive matching, no acoustic reconstruction (cited by the target)",
+   "key": "t:decodingspeechperceptionfromnoninvasivebrainrecordings"
+  },
+  {
+   "pid": "arxiv-2301-07173-neurotalk",
+   "title": "NeuroTalk: Towards Voice Reconstruction from EEG during Imagined Speech",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:neurotalktowardsvoicereconstructionfromeegduringimaginedspeech"
+  },
+  {
+   "pid": "arxiv-2301.07173",
+   "title": "Towards Voice Reconstruction from EEG during Imagined Speech",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:towardsvoicereconstructionfromeegduringimaginedspeech"
+  },
+  {
+   "pid": "arxiv-2306.00489",
+   "title": "Speech inpainting: Context-based speech synthesis guided by video",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:speechinpaintingcontextbasedspeechsynthesisguidedbyvideo"
+  },
+  {
+   "pid": "arxiv-2312.05814",
+   "title": "Neural Speech Embeddings for Speech Synthesis Based on Deep Generative Networks",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:neuralspeechembeddingsforspeechsynthesisbasedondeepgenerativenetworks"
+  },
+  {
+   "pid": "arxiv-2312.13600",
+   "title": "BrainTalker: Low-Resource Brain-to-Speech Synthesis with Transfer Learning using",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: overt verbal responses decoded (production)",
+   "key": "t:braintalkerlowresourcebraintospeechsynthesiswithtransferlearningusing"
+  },
+  {
+   "pid": "arxiv-2402.16996",
+   "title": "Towards Decoding Brain Activity During Passive Listening of Speech",
+   "year": 2024,
+   "decision": "include",
+   "reason": "include: concurrent",
+   "key": "t:towardsdecodingbrainactivityduringpassivelisteningofspeech"
+  },
+  {
+   "pid": "arxiv-2405.11459",
+   "title": "Du-IN: Discrete units-guided mask modeling for decoding speech from Intracranial",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:duindiscreteunitsguidedmaskmodelingfordecodingspeechfromintracranial"
+  },
+  {
+   "pid": "arxiv-2406.01512",
+   "title": "MAD: Multi-Alignment MEG-to-Text Decoding",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:madmultialignmentmegtotextdecoding"
+  },
+  {
+   "pid": "arxiv-2406.08644",
+   "title": "Toward Fully-End-to-End Listened Speech Decoding from EEG Signals",
+   "year": 2024,
+   "decision": "include",
+   "reason": "include: concurrent",
+   "key": "t:towardfullyendtoendlistenedspeechdecodingfromeegsignals"
+  },
+  {
+   "pid": "arxiv-2407.07595",
+   "title": "Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG D",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:scalinglawinneuraldatanoninvasivespeechdecodingwith175hoursofeegd"
+  },
+  {
+   "pid": "arxiv-2501-10402-ssm2mel",
+   "title": "SSM2Mel: state space model to reconstruct mel spectrogram from the EEG",
+   "year": 2025,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:ssm2melstatespacemodeltoreconstructmelspectrogramfromtheeeg"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "title": "",
+   "year": null,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:arxiv250104844"
+  },
+  {
+   "pid": "arxiv-2501.08124",
+   "title": "Neural Speech Tracking in a Virtual Acoustic Environment: Audio-Visual Benefit f",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:neuralspeechtrackinginavirtualacousticenvironmentaudiovisualbenefitf"
+  },
+  {
+   "pid": "arxiv-2501.08693-sdnnet",
+   "title": "Subject Disentanglement Neural Network for Speech Envelope Reconstruction from E",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:subjectdisentanglementneuralnetworkforspeechenvelopereconstructionfrome"
+  },
+  {
+   "pid": "arxiv-2501.10402",
+   "title": "SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG",
+   "year": null,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:ssm2melstatespacemodeltoreconstructmelspectrogramfromtheeeg"
+  },
+  {
+   "pid": "arxiv-2506.06675",
+   "title": "Accurate analysis of the pitch pulse-based magnitude/phase structure of natural ",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:accurateanalysisofthepitchpulsebasedmagnitudephasestructureofnatural"
+  },
+  {
+   "pid": "arxiv-2507-07526-dmf2mel",
+   "title": "DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reco",
+   "year": 2025,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectrogramreco"
+  },
+  {
+   "pid": "arxiv-2507.07526",
+   "title": "DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reco",
+   "year": null,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectrogramreco"
+  },
+  {
+   "pid": "arxiv-2508.03166",
+   "title": "MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Predi",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:mistrmultimodalieegtospeechsynthesiswithtransformerbasedprosodypredi"
+  },
+  {
+   "pid": "arxiv-2508.18127",
+   "title": "An Introduction to Silent Paralinguistics",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:anintroductiontosilentparalinguistics"
+  },
+  {
+   "pid": "arxiv-2512-22146-eeg2voice",
+   "title": "EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:eegtovoicedecodingofspokenandimaginedspeechusingnoninvasiveeeg"
+  },
+  {
+   "pid": "arxiv-2512-22146-eegvoice",
+   "title": "EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:eegtovoicedecodingofspokenandimaginedspeechusingnoninvasiveeeg"
+  },
+  {
+   "pid": "arxiv-2512.22146",
+   "title": "EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:eegtovoicedecodingofspokenandimaginedspeechusingnoninvasiveeeg"
+  },
+  {
+   "pid": "arxiv-2512.22146-e2voice",
+   "title": "EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:eegtovoicedecodingofspokenandimaginedspeechusingnoninvasiveeeg"
+  },
+  {
+   "pid": "arxiv-2602-22597-vmi",
+   "title": "Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:relatingtheneuralrepresentationsofvocalizedmimedandimaginedspeech"
+  },
+  {
+   "pid": "arxiv-2602.01247",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes"
+  },
+  {
+   "pid": "arxiv-2602.01247-mib2s",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes"
+  },
+  {
+   "pid": "arxiv-2602.13447-msmsaad",
+   "title": "Sample-level EEG-based Selective Auditory Attention Decoding with Markov Switchi",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:sampleleveleegbasedselectiveauditoryattentiondecodingwithmarkovswitchi"
+  },
+  {
+   "pid": "arxiv-2602.19395",
+   "title": "DECAF: Dynamic Envelope Context-Aware Fusion for Speech-Envelope Reconstruction ",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:decafdynamicenvelopecontextawarefusionforspeechenvelopereconstruction"
+  },
+  {
+   "pid": "arxiv-2602.22597",
+   "title": "Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:relatingtheneuralrepresentationsofvocalizedmimedandimaginedspeech"
+  },
+  {
+   "pid": "arxiv-2602.22597-vmi",
+   "title": "Investigating Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:investigatingneuralrepresentationsofvocalizedmimedandimaginedspeech"
+  },
+  {
+   "pid": "arxiv-2603.26394-catcn",
+   "title": "CA-TCN: A Causal-Anticausal Temporal Convolutional Network for Direct Auditory A",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:catcnacausalanticausaltemporalconvolutionalnetworkfordirectauditorya"
+  },
+  {
+   "pid": "arxiv-2604.05751",
+   "title": "Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstructio",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:braintospeechprosodyfeatureengineeringandtransformerbasedreconstructio"
+  },
+  {
+   "pid": "arxiv-2605-31173-mindvoice",
+   "title": "MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals w",
+   "year": 2026,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:mindvoicereconstructingintelligiblespeechfromnoninvasiveneuralsignalsw"
+  },
+  {
+   "pid": "arxiv-2605.31173-mindvoice",
+   "title": "MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals w",
+   "year": 2026,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:mindvoicereconstructingintelligiblespeechfromnoninvasiveneuralsignalsw"
+  },
+  {
+   "pid": "arxiv-2606.01264",
+   "title": "A 1000-hour EEG–EMG–audio dataset of Japanese speech production",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: dataset",
+   "key": "t:a1000houreegemgaudiodatasetofjapanesespeechproduction"
+  },
+  {
+   "pid": "arxiv-2607.05165",
+   "title": "Physiological Noise Augmentation Improves Non-Invasive Brain-to-Speech",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:physiologicalnoiseaugmentationimprovesnoninvasivebraintospeech"
+  },
+  {
+   "pid": "arxiv-2608.01623",
+   "title": "SAGE: Switch-Aware EEG-Guided Soft Gating for Target Speaker Extraction with In-",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:sageswitchawareeegguidedsoftgatingfortargetspeakerextractionwithin"
+  },
+  {
+   "pid": "arxiv-2608.16360",
+   "title": "Contrastive Learning with Variational Regularization for Multi-Session EEG-to-Speech Decoding",
+   "year": 2026,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:contrastivelearningwithvariationalregularizationformultisessioneegtospeechdecoding"
+  },
+  {
+   "pid": "arxiv-2608.20198-asicaad",
+   "title": "A Resource-Efficient CNN-Based EEG Auditory Attention Decoding ASIC",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:aresourceefficientcnnbasedeegauditoryattentiondecodingasic"
+  },
+  {
+   "pid": "arxiv-2608.26998",
+   "title": "Virtual iEEG from Scalp EEG: Charting the Landscape of Source Imaging, Intracran",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:virtualieegfromscalpeegchartingthelandscapeofsourceimagingintracran"
+  },
+  {
+   "pid": "arxiv-2609-04455-b2snet",
+   "title": "Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text D",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:brain2speechnetfastandintelligiblebraintospeechsynthesiswithouttextd"
+  },
+  {
+   "pid": "arxiv-2609-31992-mechinterp",
+   "title": "Mechanistic Interpretability Reveals Shared Causal Subspaces in Brain-to-Speech ",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:mechanisticinterpretabilityrevealssharedcausalsubspacesinbraintospeech"
+  },
+  {
+   "pid": "arxiv-2609-36736-speechbcirev",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces"
+  },
+  {
+   "pid": "arxiv-2609.04455",
+   "title": "Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text D",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:brain2speechnetfastandintelligiblebraintospeechsynthesiswithouttextd"
+  },
+  {
+   "pid": "arxiv-2609.04455-brain2speech",
+   "title": "Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text D",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:brain2speechnetfastandintelligiblebraintospeechsynthesiswithouttextd"
+  },
+  {
+   "pid": "arxiv-2609.15490-msgmm",
+   "title": "Multiscale Gaussian-Mixture Modeling for HMM Post-Processing in Selective Audito",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:multiscalegaussianmixturemodelingforhmmpostprocessinginselectiveaudito"
+  },
+  {
+   "pid": "arxiv-2609.31992",
+   "title": "Mechanistic Interpretability Reveals Shared Causal Subspaces in Brain-to-Speech ",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:mechanisticinterpretabilityrevealssharedcausalsubspacesinbraintospeech"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "title": "SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph En",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:sensesemanticneuralspeechsynthesisfrombraindynamicsviaspatialgraphen"
+  },
+  {
+   "pid": "arxiv-2610.00397",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditio",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditio"
+  },
+  {
+   "pid": "arxiv-2610.00397-neurotoken-aad",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditio",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditio"
+  },
+  {
+   "pid": "arxiv-2610.04180-movaad",
+   "title": "MOV-AAD: A Large-Scale Multimodal Dataset for Auditory Attention Decoding During",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: dataset",
+   "key": "t:movaadalargescalemultimodaldatasetforauditoryattentiondecodingduring"
+  },
+  {
+   "pid": "arxiv-2610.09539-soundbubble",
+   "title": "A multi-scenario EEG dataset for auditory attention decoding in naturalistic mul",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: dataset",
+   "key": "t:amultiscenarioeegdatasetforauditoryattentiondecodinginnaturalisticmul"
+  },
+  {
+   "pid": "biorxiv-2024.09.10.610824",
+   "title": "Eye Movements in Silent Visual Speech track Unheard Acoustic Signals and Relate ",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:eyemovementsinsilentvisualspeechtrackunheardacousticsignalsandrelate"
+  },
+  {
+   "pid": "doi-10.1002-hbm.25415",
+   "title": "Selective attention modulates neural envelope tracking of informationally masked",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:selectiveattentionmodulatesneuralenvelopetrackingofinformationallymasked"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2025.116241",
+   "title": "Moving beyond the motor cortex: A brain-wide evaluation of target locations for ",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:movingbeyondthemotorcortexabrainwideevaluationoftargetlocationsfor"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2025.2111403",
+   "title": "The effect of perceived auditory feedback on speech Brain-Computer Interface dec",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:theeffectofperceivedauditoryfeedbackonspeechbraincomputerinterfacedec"
+  },
+  {
+   "pid": "doi-10.1016-j.crneur.2021.100015",
+   "title": "Visual speech cues recruit neural oscillations to optimise auditory perception: ",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:visualspeechcuesrecruitneuraloscillationstooptimiseauditoryperception"
+  },
+  {
+   "pid": "doi-10.1016-j.cub.2018.03.044",
+   "title": "A Visual Cortical Network for Deriving Phonological Information from Intelligibl",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:avisualcorticalnetworkforderivingphonologicalinformationfromintelligibl"
+  },
+  {
+   "pid": "doi-10.1016-j.dcn.2026.101816",
+   "title": "Neural encoding of infant-directed speech during infants' first year of life",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:neuralencodingofinfantdirectedspeechduringinfantsfirstyearoflife"
+  },
+  {
+   "pid": "doi-10.1016-j.jneumeth.2023.110036",
+   "title": "Decoding speech information from EEG data with 4-, 7- and 11-month-old infants: ",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:decodingspeechinformationfromeegdatawith47and11montholdinfants"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2020.117282",
+   "title": "Brain-informed speech separation (BISS) for enhancement of target speaker in mul",
+   "year": 2020,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:braininformedspeechseparationbissforenhancementoftargetspeakerinmul"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2023.120391",
+   "title": "A representation of abstract linguistic categories in the visual system underlie",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:arepresentationofabstractlinguisticcategoriesinthevisualsystemunderlie"
+  },
+  {
+   "pid": "doi-10.1016-j.nicl.2024.103695",
+   "title": "Entrainment of neural oscillations during language processing in Early-Stage sch",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:entrainmentofneuraloscillationsduringlanguageprocessinginearlystagesch"
+  },
+  {
+   "pid": "doi-10.1016-j.pneurobio.2025.102823",
+   "title": "Neural entrainment by speech in human auditory cortex revealed by intracranial r",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:neuralentrainmentbyspeechinhumanauditorycortexrevealedbyintracranialr"
+  },
+  {
+   "pid": "doi-10.1016-j.rlfa.2018.07.004",
+   "title": "A Real-Time Silent Speech System for Voice Restoration after Total Laryngectomy",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:arealtimesilentspeechsystemforvoicerestorationaftertotallaryngectomy"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "title": "Silent speech interfaces",
+   "year": 2010,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:silentspeechinterfaces"
+  },
+  {
+   "pid": "doi-10.1038-nature11020",
+   "title": "",
+   "year": null,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:doi101038nature11020"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06443-4",
+   "title": "A high-performance neuroprosthesis for speech decoding and avatar control",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:ahighperformanceneuroprosthesisforspeechdecodingandavatarcontrol"
+  },
+  {
+   "pid": "doi-10.1038-s41586-025-09127-3",
+   "title": "",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:doi101038s41586025091273"
+  },
+  {
+   "pid": "doi-10.1038-s41597-022-01542-9",
+   "title": "Dataset of Speech Production in intracranial Electroencephalography",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "exclude: dataset",
+   "key": "t:datasetofspeechproductioninintracranialelectroencephalography"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-04741-2",
+   "title": "",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:doi101038s41597025047412"
+  },
+  {
+   "pid": "doi-10.1038-s41598-018-37359-z",
+   "title": "Towards reconstructing intelligible speech from the human auditory cortex",
+   "year": 2019,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:towardsreconstructingintelligiblespeechfromthehumanauditorycortex"
+  },
+  {
+   "pid": "doi-10.1038-s41598-019-47795-0",
+   "title": "Comparison of Two-Talker Attention Decoding from EEG with Nonlinear Neural Netwo",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:comparisonoftwotalkerattentiondecodingfromeegwithnonlinearneuralnetwo"
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-27332-2",
+   "title": "Decoding of the speech envelope from EEG using the VLAAI deep neural network",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:decodingofthespeechenvelopefromeegusingthevlaaideepneuralnetwork"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-60277-2",
+   "title": "Online speech synthesis using a chronically implanted brain-computer interface i",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:onlinespeechsynthesisusingachronicallyimplantedbraincomputerinterfacei"
+  },
+  {
+   "pid": "doi-10.1038-s42003-019-0707-9",
+   "title": "Decoding speech from spike-based neural population recordings in secondary audit",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "exclude: non-human primate recordings",
+   "key": "t:decodingspeechfromspikebasedneuralpopulationrecordingsinsecondaryaudit"
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordi",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:realtimesynthesisofimaginedspeechprocessesfromminimallyinvasiverecordi"
+  },
+  {
+   "pid": "doi-10.1038-s42003-024-06913-z",
+   "title": "FMRI speech tracking in primary and non-primary auditory cortex while listening ",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:fmrispeechtrackinginprimaryandnonprimaryauditorycortexwhilelistening"
+  },
+  {
+   "pid": "doi-10.1038-s42256-024-00824-8",
+   "title": "A neural speech decoding framework leveraging deep learning and speech synthesis",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:aneuralspeechdecodingframeworkleveragingdeeplearningandspeechsynthesis"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "title": "Sensing technologies for silent speech interfaces",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:sensingtechnologiesforsilentspeechinterfaces"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aaab6f",
+   "title": "Real-time classification of auditory sentences using evoked cortical activity in",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:realtimeclassificationofauditorysentencesusingevokedcorticalactivityin"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ab0c59",
+   "title": "",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:doi10108817412552ab0c59"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace73f",
+   "title": "Relating EEG to continuous speech using deep neural networks: a review",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: review or perspective",
+   "key": "t:relatingeegtocontinuousspeechusingdeepneuralnetworksareview"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace8be",
+   "title": "Direct speech reconstruction from sensorimotor brain activity with optimized dee",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:directspeechreconstructionfromsensorimotorbrainactivitywithoptimizeddee"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "title": "Transformer-based neural speech decoding from surface and depth electrode signal",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:transformerbasedneuralspeechdecodingfromsurfaceanddepthelectrodesignal"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adf2de",
+   "title": "",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:doi10108817412552adf2de"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae1ea2",
+   "title": "Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:magnetoencephalographymegbasednoninvasivechinesespeechdecoding"
+  },
+  {
+   "pid": "doi-10.1093-braincomms-fcag261",
+   "title": "Cortical speech envelope tracking reflects lesion-symptom profiles in post-strok",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:corticalspeechenvelopetrackingreflectslesionsymptomprofilesinpoststrok"
+  },
+  {
+   "pid": "doi-10.1097-aud.0000000000001709",
+   "title": "Visual analog of temporal envelope benefits speech processing in cochlear implan",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:visualanalogoftemporalenvelopebenefitsspeechprocessingincochlearimplan"
+  },
+  {
+   "pid": "doi-10.1101-2022.04.05.487183",
+   "title": "Speech Production in Intracranial Electroencephalography: iBIDS Dataset",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "exclude: dataset",
+   "key": "t:speechproductioninintracranialelectroencephalographyibidsdataset"
+  },
+  {
+   "pid": "doi-10.1101-2022.06.07.495084",
+   "title": "Speech decoding from a small set of spatially segregated minimally invasive intr",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:speechdecodingfromasmallsetofspatiallysegregatedminimallyinvasiveintr"
+  },
+  {
+   "pid": "doi-10.1101-2023.09.16.558028",
+   "title": "A Neural Speech Decoding Framework Leveraging Deep Learning and Speech Synthesis",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:aneuralspeechdecodingframeworkleveragingdeeplearningandspeechsynthesis"
+  },
+  {
+   "pid": "doi-10.1101-2024.03.11.584533",
+   "title": "Subject-Agnostic Transformer-Based Neural Speech Decoding from Surface and Depth",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:subjectagnostictransformerbasedneuralspeechdecodingfromsurfaceanddepth"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.14.607690",
+   "title": "An instantaneous voice synthesis neuroprosthesis",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.21.608927",
+   "title": "Speech Synthesis from Electrocorticogram During Imagined Speech Using a Transfor",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:speechsynthesisfromelectrocorticogramduringimaginedspeechusingatransfor"
+  },
+  {
+   "pid": "doi-10.1101-2024.12.16.628596",
+   "title": "Natural speech re-synthesis from direct cortical recordings using a pre-trained ",
+   "year": null,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:naturalspeechresynthesisfromdirectcorticalrecordingsusingapretrained"
+  },
+  {
+   "pid": "doi-10.1101-2025.07.14.664754",
+   "title": "Cortical tracking of natural speech by children with developmental language diso",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:corticaltrackingofnaturalspeechbychildrenwithdevelopmentallanguagediso"
+  },
+  {
+   "pid": "doi-10.1101-395483",
+   "title": "Hearing through lip-reading: the brain synthesizes features of absent speech",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "exclude: silent lip-reading, envelope features",
+   "key": "t:hearingthroughlipreadingthebrainsynthesizesfeaturesofabsentspeech"
+  },
+  {
+   "pid": "doi-10.1101-478644",
+   "title": "Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Netwo",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:speechsynthesisfromecogusingdenselyconnected3dconvolutionalneuralnetwo"
+  },
+  {
+   "pid": "doi-10.1109-embc46164.2021.9629711",
+   "title": "Speech Synthesis from Stereotactic EEG using an Electrode Shaft Dependent Multi-",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:speechsynthesisfromstereotacticeegusinganelectrodeshaftdependentmulti"
+  },
+  {
+   "pid": "doi-10.1109-embc48229.2022.9871301",
+   "title": "Towards naturalistic speech decoding from intracranial brain data",
+   "year": 2022,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:towardsnaturalisticspeechdecodingfromintracranialbraindata"
+  },
+  {
+   "pid": "doi-10.1109-embc58623.2025.11253269",
+   "title": "Speech Envelope Reconstruction From Stereo EEG in a Speech Production Task",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:speechenvelopereconstructionfromstereoeeginaspeechproductiontask"
+  },
+  {
+   "pid": "doi-10.1109-icassp43922.2022.9747300",
+   "title": "Towards Closed-Loop Speech Synthesis From Stereotactic EEG: A Unit Selection App",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:towardsclosedloopspeechsynthesisfromstereotacticeegaunitselectionapp"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2716178",
+   "title": "Generating Intelligible Audio Speech from Visual Speech",
+   "year": 2017,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:generatingintelligibleaudiospeechfromvisualspeech"
+  },
+  {
+   "pid": "doi-10.1111-ejn.70083",
+   "title": "Speech Reception Threshold Estimation via EEG-Based Continuous Speech Envelope R",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:speechreceptionthresholdestimationviaeegbasedcontinuousspeechenveloper"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.aav6134",
+   "title": "Speaker-independent auditory attention decoding without access to clean speech s",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:speakerindependentauditoryattentiondecodingwithoutaccesstocleanspeechs"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.adh0478",
+   "title": "Decoding and synthesizing tonal language speech from brain activity",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:decodingandsynthesizingtonallanguagespeechfrombrainactivity"
+  },
+  {
+   "pid": "doi-10.1162-IMAG.a.146",
+   "title": "Improved evaluation of waveform reconstruction in speech decoding based on invas",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:improvedevaluationofwaveformreconstructioninspeechdecodingbasedoninvas"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.1348",
+   "title": "The role of high-amplitude bursts of high-gamma activity in naturalistic speech ",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:theroleofhighamplitudeburstsofhighgammaactivityinnaturalisticspeech"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.146",
+   "title": "",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:doi101162imaga146"
+  },
+  {
+   "pid": "doi-10.1177-23312165241282872",
+   "title": "ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG Sig",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:adtnetworkanovelnonlinearmethodfordecodingspeechenvelopesfromeegsig"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.1001251",
+   "title": "",
+   "year": null,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:doi101371journalpbio1001251"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3000840",
+   "title": "Cortical tracking of speech in noise accounts for reading strategies in children",
+   "year": 2020,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:corticaltrackingofspeechinnoiseaccountsforreadingstrategiesinchildren"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3002534",
+   "title": "Attention to audiovisual speech shapes neural processing through feedback-feedfo",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:attentiontoaudiovisualspeechshapesneuralprocessingthroughfeedbackfeedfo"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3003924",
+   "title": "Endogenous auditory and motor brain rhythms predict individual speech tracking",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:endogenousauditoryandmotorbrainrhythmspredictindividualspeechtracking"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0289288",
+   "title": "Continuous speech with pauses inserted between words increases cortical tracking",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:continuousspeechwithpausesinsertedbetweenwordsincreasescorticaltracking"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0313854",
+   "title": "Hearing and cognitive decline in aging differentially impact neural tracking of ",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:hearingandcognitivedeclineinagingdifferentiallyimpactneuraltrackingof"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0320519",
+   "title": "Anatomically distinct cortical tracking of music and speech by slow (1-8Hz) and ",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:anatomicallydistinctcorticaltrackingofmusicandspeechbyslow18hzand"
+  },
+  {
+   "pid": "doi-10.1523-ENEURO.0055-25.2025",
+   "title": "Eye Movements in Silent Visual Speech Track Unheard Acoustic Signals and Relate ",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:eyemovementsinsilentvisualspeechtrackunheardacousticsignalsandrelate"
+  },
+  {
+   "pid": "doi-10.1523-JNEUROSCI.1234-24.2024",
+   "title": "Challenges and Approaches in the Study of Neural Entrainment",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:challengesandapproachesinthestudyofneuralentrainment"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0041-26.2026",
+   "title": "Ocular Speech Tracking Persists in Blindness, but Its Dynamics and Oculo-Cerebra",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:ocularspeechtrackingpersistsinblindnessbutitsdynamicsandoculocerebra"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0069-26.2026",
+   "title": "Electrophysiological Indices of Hierarchical Speech Processing Differentially Re",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:electrophysiologicalindicesofhierarchicalspeechprocessingdifferentiallyre"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0272-25.2026",
+   "title": "Auditory Brainstem Encoding of Speech-in-Noise Predicts Word Identification, Nar",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:auditorybrainstemencodingofspeechinnoisepredictswordidentificationnar"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.1101-19.2019",
+   "title": "Lip-Reading Enables the Brain to Synthesize Auditory Features of Unknown Silent ",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "exclude: silent lip-reading, unheard speech features",
+   "key": "t:lipreadingenablesthebraintosynthesizeauditoryfeaturesofunknownsilent"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.1396-16.2016",
+   "title": "Eye Can Hear Clearly Now: Inverse Effectiveness in Natural Audiovisual Speech Pr",
+   "year": 2016,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:eyecanhearclearlynowinverseeffectivenessinnaturalaudiovisualspeechpr"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.2048-23.2024",
+   "title": "Impaired Cortical Tracking of Speech in Children with Developmental Language Dis",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:impairedcorticaltrackingofspeechinchildrenwithdevelopmentallanguagedis"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v37i5.25745",
+   "title": "Towards Voice Reconstruction from EEG during Imagined Speech",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:towardsvoicereconstructionfromeegduringimaginedspeech"
+  },
+  {
+   "pid": "doi-10.25560-81092",
+   "title": "Decoding Speech Comprehension from Continuous EEG recordings",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:decodingspeechcomprehensionfromcontinuouseegrecordings"
+  },
+  {
+   "pid": "doi-10.25777-he41-jj63",
+   "title": "Characterization and Decoding of Speech Representations From the Electrocorticog",
+   "year": 2015,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:characterizationanddecodingofspeechrepresentationsfromtheelectrocorticog"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-a6qfw",
+   "title": "Decoding speech information from EEG data with 4-, 7- and 11-month-old infants: ",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:decodingspeechinformationfromeegdatawith47and11montholdinfants"
+  },
+  {
+   "pid": "doi-10.3389-fneng.2014.00014",
+   "title": "Decoding spectrotemporal features of overt and covert speech from the human cort",
+   "year": 2014,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:decodingspectrotemporalfeaturesofovertandcovertspeechfromthehumancort"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1124065",
+   "title": "Overt speech decoding from cortical activity: a comparison of different linear m",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:overtspeechdecodingfromcorticalactivityacomparisonofdifferentlinearm"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1283206",
+   "title": "The effect of gaze on EEG measures of multisensory integration in a complex audi",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:theeffectofgazeoneegmeasuresofmultisensoryintegrationinacomplexaudi"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2025.1661010",
+   "title": "Differential electroencephalography responses in speech perception between nativ",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:differentialelectroencephalographyresponsesinspeechperceptionbetweennativ"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2016.00349",
+   "title": "Target Speaker Detection with Concealed EEG Around the Ear",
+   "year": 2016,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:targetspeakerdetectionwithconcealedeegaroundtheear"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2016.00429",
+   "title": "Automatic Speech Recognition from Neural Signals: A Focused Review",
+   "year": 2016,
+   "decision": "exclude",
+   "reason": "exclude: review or perspective",
+   "key": "t:automaticspeechrecognitionfromneuralsignalsafocusedreview"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2018.00422",
+   "title": "Decoding Inner Speech Using Electrocorticography: Progress and Challenges Toward",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:decodinginnerspeechusingelectrocorticographyprogressandchallengestoward"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2019.01267",
+   "title": "Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, ",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:generatingnaturalintelligiblespeechfrombrainactivityinmotorpremotor"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2022.869426",
+   "title": "Ear-EEG Measures of Auditory Attention to Continuous Speech",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:eareegmeasuresofauditoryattentiontocontinuousspeech"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2025.1565848",
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:synthesizingintelligibleutterancesfromeegofimaginedspeech"
+  },
+  {
+   "pid": "doi-10.3390-biology15131028",
+   "title": "Temporal Response Function-Driven Representational Similarity Analysis for Speec",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:temporalresponsefunctiondrivenrepresentationalsimilarityanalysisforspeec"
+  },
+  {
+   "pid": "doi-10.36244-icj.2024.1.6",
+   "title": "Speech synthesis from intracranial stereotactic Electroencephalography using a n",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:speechsynthesisfromintracranialstereotacticelectroencephalographyusingan"
+  },
+  {
+   "pid": "doi-10.5075-epfl-thesis-7740",
+   "title": "",
+   "year": 2017,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:doi105075epflthesis7740"
+  },
+  {
+   "pid": "doi-10.64898-2026.03.02.709171",
+   "title": "Dissociable frequency regimes in human temporal cortex integrate facial and acou",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:dissociablefrequencyregimesinhumantemporalcortexintegratefacialandacou"
+  },
+  {
+   "pid": "doi-10.64898-2026.06.30.735633",
+   "title": "Brain2voice 2.0: High-performance voice synthesis brain-computer interface",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:brain2voice20highperformancevoicesynthesisbraincomputerinterface"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.08.737343",
+   "title": "Diffusion Latent Representations for Neural Decoding",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:diffusionlatentrepresentationsforneuraldecoding"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.14.738583",
+   "title": "Articulatory timing and form support distinct neural benefits during audiovisual",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:articulatorytimingandformsupportdistinctneuralbenefitsduringaudiovisual"
+  },
+  {
+   "pid": "gatech-matthews-201212-phd",
+   "title": "Probabilistic Modeling of Neural Data for Analysis and Synthesis of Speech",
+   "year": 2012,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:probabilisticmodelingofneuraldataforanalysisandsynthesisofspeech"
+  },
+  {
+   "pid": "iber24-pma2speech",
+   "title": "Direct Speech Synthesis from Non-audible Speech Biosignals: A Comparative Study",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:directspeechsynthesisfromnonaudiblespeechbiosignalsacomparativestudy"
+  },
+  {
+   "pid": "ijcai-2026-402-hffnid",
+   "title": "HFFN-ID: A Hierarchical Feature Fusion Network with Bi-Phase Subject ID Modulati",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:hffnidahierarchicalfeaturefusionnetworkwithbiphasesubjectidmodulati"
+  },
+  {
+   "pid": "isca-alradhi25_interspeech",
+   "title": "MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Predi",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:mistrmultimodalieegtospeechsynthesiswithtransformerbasedprosodypredi"
+  },
+  {
+   "pid": "isca-angrick20_interspeech",
+   "title": "Speech Spectrogram Estimation from Intracranial Brain Activity using a Quantizat",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:speechspectrogramestimationfromintracranialbrainactivityusingaquantizat"
+  },
+  {
+   "pid": "isca-berthommier01-srs",
+   "title": "Audio-visual recognition of spectrally reduced speech",
+   "year": 2001,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:audiovisualrecognitionofspectrallyreducedspeech"
+  },
+  {
+   "pid": "isca-brumberg15_interspeech",
+   "title": "Temporal dynamics of the speech readiness potential, and its use in a neural dec",
+   "year": 2015,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:temporaldynamicsofthespeechreadinesspotentialanditsuseinaneuraldec"
+  },
+  {
+   "pid": "isca-buragohain26_interspeech",
+   "title": "Exploiting EEG-based Gamma-Band Time Frequency Feature in WaveNet Decoder Framew",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:exploitingeegbasedgammabandtimefrequencyfeatureinwavenetdecoderframew"
+  },
+  {
+   "pid": "isca-clayton20_interspeech",
+   "title": "Decoding imagined, heard, and spoken speech: classification and regression of EE",
+   "year": null,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:decodingimaginedheardandspokenspeechclassificationandregressionofee"
+  },
+  {
+   "pid": "isca-csapo23_interspeech",
+   "title": "Towards Ultrasound Tongue Image Prediction from EEG during Speech Production",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:towardsultrasoundtongueimagepredictionfromeegduringspeechproduction"
+  },
+  {
+   "pid": "isca-gaudrain09_interspeech",
+   "title": "The role of glottal pulse rate and vocal tract length in the perception of speak",
+   "year": 2009,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:theroleofglottalpulserateandvocaltractlengthintheperceptionofspeak"
+  },
+  {
+   "pid": "isca-geng25b_interspeech",
+   "title": "",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production sEEG voice conversion (later)",
+   "key": "t:iscageng25binterspeech"
+  },
+  {
+   "pid": "isca-ivucic25_interspeech",
+   "title": "Selective Auditory Attention Decoding in Naturalistic Conversations Using EEG-Ba",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:selectiveauditoryattentiondecodinginnaturalisticconversationsusingeegba"
+  },
+  {
+   "pid": "isca-kwon24_interspeech",
+   "title": "Direct Speech Synthesis from Non-Invasive, Neuromagnetic Signals",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: MEG during speech production",
+   "key": "t:directspeechsynthesisfromnoninvasiveneuromagneticsignals"
+  },
+  {
+   "pid": "isca-lee24c_interspeech",
+   "title": "Toward Fully-End-to-End Listened Speech Decoding from EEG Signals",
+   "year": null,
+   "decision": "include",
+   "reason": "include: concurrent",
+   "key": "t:towardfullyendtoendlistenedspeechdecodingfromeegsignals"
+  },
+  {
+   "pid": "isca-li23l_interspeech",
+   "title": "Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Elec",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:hybridsilentspeechinterfacethroughfusionofelectroencephalographyandelec"
+  },
+  {
+   "pid": "isca-li24ga-eeg2mel",
+   "title": "Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction",
+   "year": 2024,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:crossattentionguidedwavenetforeegtomelspectrogramreconstruction"
+  },
+  {
+   "pid": "isca-li24ga_interspeech",
+   "title": "Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction",
+   "year": 2024,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:crossattentionguidedwavenetforeegtomelspectrogramreconstruction"
+  },
+  {
+   "pid": "isca-macintyre23_interspeech",
+   "title": "Effects of spectral degradation on the cortical tracking of the speech envelope",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:effectsofspectraldegradationonthecorticaltrackingofthespeechenvelope"
+  },
+  {
+   "pid": "isca-maghsoudi26_interspeech",
+   "title": "Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:relatingtheneuralrepresentationsofvocalizedmimedandimaginedspeech"
+  },
+  {
+   "pid": "isca-puffay22_interspeech",
+   "title": "Relating the Fundamental Frequency of Speech with EEG Using a Dilated Convolutio",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:relatingthefundamentalfrequencyofspeechwitheegusingadilatedconvolutio"
+  },
+  {
+   "pid": "isca-qiu23_interspeech",
+   "title": "Exploring Auditory Attention Decoding using Speaker Features",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: attention decoding with speaker features, no acoustic reconstruction",
+   "key": "t:exploringauditoryattentiondecodingusingspeakerfeatures"
+  },
+  {
+   "pid": "isca-sadakata13_interspeech",
+   "title": "Composing auditory ERPs: Cross-linguistic comparison of auditory change complex ",
+   "year": 2013,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:composingauditoryerpscrosslinguisticcomparisonofauditorychangecomplex"
+  },
+  {
+   "pid": "isca-shams25_interspeech",
+   "title": "Neuro2Semantic: A Transfer Learning Framework for Semantic Reconstruction of Con",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:neuro2semanticatransferlearningframeworkforsemanticreconstructionofcon"
+  },
+  {
+   "pid": "isca-toth18_interspeech",
+   "title": "Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ul",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:multitasklearningofspeechrecognitionandspeechsynthesisparametersforul"
+  },
+  {
+   "pid": "isca-yan24b_interspeech",
+   "title": "Auditory Attention Decoding in Four-Talker Environment with EEG",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:auditoryattentiondecodinginfourtalkerenvironmentwitheeg"
+  },
+  {
+   "pid": "isca-yang15c_interspeech",
+   "title": "Speech Reconstruction from Human Auditory Cortex with Deep Neural Networks",
+   "year": 2015,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:speechreconstructionfromhumanauditorycortexwithdeepneuralnetworks"
+  },
+  {
+   "pid": "isca-zhang20t_interspeech",
+   "title": "EEG-based Short-time Auditory Attention Detection using Multi-task Deep Learning",
+   "year": 2020,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:eegbasedshorttimeauditoryattentiondetectionusingmultitaskdeeplearning"
+  },
+  {
+   "pid": "isca-zhou20_interspeech",
+   "title": "Neural Entrainment to Natural Speech Envelope Based on Subject Aligned EEG Signa",
+   "year": null,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:neuralentrainmenttonaturalspeechenvelopebasedonsubjectalignedeegsigna"
+  },
+  {
+   "pid": "jne-17-abb25e-acoustic",
+   "title": "Observation and assessment of acoustic contamination of electrophysiological bra",
+   "year": 2020,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:observationandassessmentofacousticcontaminationofelectrophysiologicalbra"
+  },
+  {
+   "pid": "natneuro-02456-motordyn",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics"
+  },
+  {
+   "pid": "oa-W2551678814",
+   "title": "Cognitive and Visual Speech Contributions to Speech Perception in Challenging Li",
+   "year": 2016,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:cognitiveandvisualspeechcontributionstospeechperceptioninchallengingli"
+  },
+  {
+   "pid": "oa-W2913918387",
+   "title": "Towards a Greater Understanding of the Neurophysiology of Natural Audiovisual Sp",
+   "year": 2016,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:towardsagreaterunderstandingoftheneurophysiologyofnaturalaudiovisualsp"
+  },
+  {
+   "pid": "openaccess_avsp_berthommier01",
+   "title": "Audio-visual recognition of spectrally reduced speech",
+   "year": 2001,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:audiovisualrecognitionofspectrallyreducedspeech"
+  },
+  {
+   "pid": "pmc-10256166-tonal-synth",
+   "title": "Decoding and synthesizing tonal language speech from brain activity",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:decodingandsynthesizingtonallanguagespeechfrombrainactivity"
+  },
+  {
+   "pid": "pmc-10326283-lineardecode",
+   "title": "Overt speech decoding from cortical activity: a comparison of different linear m",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:overtspeechdecodingfromcorticalactivityacomparisonofdifferentlinearm"
+  },
+  {
+   "pid": "pmc-10510111-berezutskaya",
+   "title": "Direct speech reconstruction from sensorimotor brain activity with optimized dee",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:directspeechreconstructionfromsensorimotorbrainactivitywithoptimizeddee"
+  },
+  {
+   "pid": "pmc-10980022-satrans-decode",
+   "title": "Subject-Agnostic Transformer-Based Neural Speech Decoding from Surface and Depth",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:subjectagnostictransformerbasedneuralspeechdecodingfromsurfaceanddepth"
+  },
+  {
+   "pid": "pmc-11053081-als-ecog-synth",
+   "title": "Online speech synthesis using a chronically implanted brain-computer interface i",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:onlinespeechsynthesisusingachronicallyimplantedbraincomputerinterfacei"
+  },
+  {
+   "pid": "pmc-11106343-ecogtransformer",
+   "title": "Feasibility of decoding covert speech in ECoG with a Transformer trained on over",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:feasibilityofdecodingcovertspeechinecogwithatransformertrainedonover"
+  },
+  {
+   "pid": "pmc-11226700-imagineddetect",
+   "title": "Imagined speech event detection from electrocorticography and its transfer betwe",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:imaginedspeecheventdetectionfromelectrocorticographyanditstransferbetwe"
+  },
+  {
+   "pid": "pmc-11328033-mask-tracking",
+   "title": "The impact of face masks on face-to-face neural tracking of speech: Auditory and",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:theimpactoffacemasksonfacetofaceneuraltrackingofspeechauditoryand"
+  },
+  {
+   "pid": "pmc-11351572-iad-dtw",
+   "title": "Iterative alignment discovery of speech-associated neural activity",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:iterativealignmentdiscoveryofspeechassociatedneuralactivity"
+  },
+  {
+   "pid": "pmc-11471778-crossfreq-language",
+   "title": "The structure and statistics of language jointly shape cross-frequency neural dy",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:thestructureandstatisticsoflanguagejointlyshapecrossfrequencyneuraldy"
+  },
+  {
+   "pid": "pmc-11489951-adt-envelope",
+   "title": "ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG Sig",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:adtnetworkanovelnonlinearmethodfordecodingspeechenvelopesfromeegsig"
+  },
+  {
+   "pid": "pmc-11502806-aef-segmentation",
+   "title": "Segmentation window of speech information processing in the human auditory corte",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:segmentationwindowofspeechinformationprocessinginthehumanauditorycorte"
+  },
+  {
+   "pid": "pmc-11680662-phonwordform",
+   "title": "Neural representation of phonological wordform in temporal cortex",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:neuralrepresentationofphonologicalwordformintemporalcortex"
+  },
+  {
+   "pid": "pmc-11773629-swintw",
+   "title": "Transformer-based neural speech decoding from surface and depth electrode signal",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:transformerbasedneuralspeechdecodingfromsurfaceanddepthelectrodesignal"
+  },
+  {
+   "pid": "pmc-12043648-eeg-utterance-synth",
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:synthesizingintelligibleutterancesfromeegofimaginedspeech"
+  },
+  {
+   "pid": "pmc-12043648-eegsynth",
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:synthesizingintelligibleutterancesfromeegofimaginedspeech"
+  },
+  {
+   "pid": "pmc-12043648-ets",
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:synthesizingintelligibleutterancesfromeegofimaginedspeech"
+  },
+  {
+   "pid": "pmc-12096043-theta-avmem",
+   "title": "Neocortical and Hippocampal Theta Oscillations Track Audiovisual Integration and",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:neocorticalandhippocampalthetaoscillationstrackaudiovisualintegrationand"
+  },
+  {
+   "pid": "pmc-12226714-podcastecog",
+   "title": "The \"Podcast\" ECoG dataset for modeling neural activity during natural language ",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: dataset",
+   "key": "t:thepodcastecogdatasetformodelingneuralactivityduringnaturallanguage"
+  },
+  {
+   "pid": "pmc-12313072-natsound",
+   "title": "Natural sounds can be reconstructed from human neuroimaging data using deep neur",
+   "year": 2025,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:naturalsoundscanbereconstructedfromhumanneuroimagingdatausingdeepneur"
+  },
+  {
+   "pid": "pmc-12313072-natsoundrecon",
+   "title": "Natural sounds can be reconstructed from human neuroimaging data using deep neur",
+   "year": 2025,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:naturalsoundscanbereconstructedfromhumanneuroimagingdatausingdeepneur"
+  },
+  {
+   "pid": "pmc-12337102-sharedpercept",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cort",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcort"
+  },
+  {
+   "pid": "pmc-12369848-voice-synth-np",
+   "title": "An instantaneous voice-synthesis neuroprosthesis",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis"
+  },
+  {
+   "pid": "pmc-12369848-voicesynth",
+   "title": "An instantaneous voice synthesis neuroprosthesis",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis"
+  },
+  {
+   "pid": "pmc-12434379-waveformmetric",
+   "title": "Improved evaluation of waveform reconstruction in speech decoding based on invas",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:improvedevaluationofwaveformreconstructioninspeechdecodingbasedoninvas"
+  },
+  {
+   "pid": "pmc-12434379-wavevalev",
+   "title": "Improved evaluation of waveform reconstruction in speech decoding based on invas",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:improvedevaluationofwaveformreconstructioninspeechdecodingbasedoninvas"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning"
+  },
+  {
+   "pid": "pmc-12480242-mimedecog",
+   "title": "Mimed speech as an intermediary state between overt and imagined speech producti",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:mimedspeechasanintermediarystatebetweenovertandimaginedspeechproducti"
+  },
+  {
+   "pid": "pmc-12644565-eareeg-aad",
+   "title": "A direct comparison of simultaneously recorded scalp, around-ear and in-ear EEG ",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:adirectcomparisonofsimultaneouslyrecordedscalparoundearandineareeg"
+  },
+  {
+   "pid": "pmc-12695901-meg-scans",
+   "title": "MEG-SCANS - A comprehensive magnetoencephalography speech dataset with Stories, ",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: dataset",
+   "key": "t:megscansacomprehensivemagnetoencephalographyspeechdatasetwithstories"
+  },
+  {
+   "pid": "pmc-12782554-voiceid",
+   "title": "Reconstructing voice identity from noninvasive auditory cortex recordings",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: the target itself",
+   "key": "t:reconstructingvoiceidentityfromnoninvasiveauditorycortexrecordings"
+  },
+  {
+   "pid": "pmc-12962650-dualpath",
+   "title": "High-fidelity neural speech reconstruction through an efficient acoustic-linguis",
+   "year": 2026,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:highfidelityneuralspeechreconstructionthroughanefficientacousticlinguis"
+  },
+  {
+   "pid": "pmc-12965882-nmidecode",
+   "title": "A neural speech decoding framework leveraging deep learning and speech synthesis",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:aneuralspeechdecodingframeworkleveragingdeeplearningandspeechsynthesis"
+  },
+  {
+   "pid": "pmc-13060832-seegtrack",
+   "title": "Human auditory cortex preferentially tracks speech over music without explicit a",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:humanauditorycortexpreferentiallytracksspeechovermusicwithoutexplicita"
+  },
+  {
+   "pid": "pmc-13155409-llm-att",
+   "title": "Large language models reveal the neural tracking of linguistic context in attend",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:largelanguagemodelsrevealtheneuraltrackingoflinguisticcontextinattend"
+  },
+  {
+   "pid": "pmc-13317629-fullstack",
+   "title": "Full-Stack Architectures for Intelligent Brain-Computer Interfaces",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:fullstackarchitecturesforintelligentbraincomputerinterfaces"
+  },
+  {
+   "pid": "pmc-13329805-megworddec",
+   "title": "Enhanced Time-Locked Decoding for Spoken Words but Not Environmental Sounds in N",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:enhancedtimelockeddecodingforspokenwordsbutnotenvironmentalsoundsinn"
+  },
+  {
+   "pid": "pmc-13397126-aphasia-tracking",
+   "title": "Cortical speech envelope tracking reflects lesion-symptom profiles in post-strok",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:corticalspeechenvelopetrackingreflectslesionsymptomprofilesinpoststrok"
+  },
+  {
+   "pid": "pmc-13406005-neurosteer",
+   "title": "Closing the Loop on the Cocktail Party Effect: From Attention Decoding to Neuro-",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:closingthelooponthecocktailpartyeffectfromattentiondecodingtoneuro"
+  },
+  {
+   "pid": "pmc-13446743-endog-rhythm",
+   "title": "Endogenous auditory and motor brain rhythms predict individual speech tracking",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:endogenousauditoryandmotorbrainrhythmspredictindividualspeechtracking"
+  },
+  {
+   "pid": "pmc-13504003-aad-persp",
+   "title": "From Selective Listening to Brain-Controlled Hearing: A Perspective on the Futur",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: review or perspective",
+   "key": "t:fromselectivelisteningtobraincontrolledhearingaperspectiveonthefutur"
+  },
+  {
+   "pid": "pmc-13507231-load-tracking",
+   "title": "Cognitive load weakens neural speech tracking without altering response timing",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:cognitiveloadweakensneuralspeechtrackingwithoutalteringresponsetiming"
+  },
+  {
+   "pid": "pmc-13522956-hgbursts",
+   "title": "The role of high-amplitude bursts of high-gamma activity in naturalistic speech ",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:theroleofhighamplitudeburstsofhighgammaactivityinnaturalisticspeech"
+  },
+  {
+   "pid": "pmc-13560466-hier-noise",
+   "title": "Electrophysiological Indices of Hierarchical Speech Processing Differentially Re",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:electrophysiologicalindicesofhierarchicalspeechprocessingdifferentiallyre"
+  },
+  {
+   "pid": "pmc-13633114-aadrt",
+   "title": "Real-time brain-controlled selective hearing enhances speech perception in multi",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:realtimebraincontrolledselectivehearingenhancesspeechperceptioninmulti"
+  },
+  {
+   "pid": "pmc-13633114-iiegaad",
+   "title": "Real-time brain-controlled selective hearing enhances speech perception in multi",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:realtimebraincontrolledselectivehearingenhancesspeechperceptioninmulti"
+  },
+  {
+   "pid": "pmc-13635214-ecogmand",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Lan",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: dataset",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallan"
+  },
+  {
+   "pid": "pmc-13635214-ecogtonal",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Lan",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: dataset",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallan"
+  },
+  {
+   "pid": "pmc-13635214-ecogtone",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Lan",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: dataset",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallan"
+  },
+  {
+   "pid": "pmc-13635214-tonalecog",
+   "title": "A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Lan",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: dataset",
+   "key": "t:afinegrainedspatiotemporalecogdatasetduringspeechperceptionintonallan"
+  },
+  {
+   "pid": "pmc-13641333-risetime",
+   "title": "EEG correlates of auditory rise time processing: A systematic review",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: review or perspective",
+   "key": "t:eegcorrelatesofauditoryrisetimeprocessingasystematicreview"
+  },
+  {
+   "pid": "pmc-3096823-phoneme-intracortical",
+   "title": "Classification of intended phoneme production from chronic intracortical microel",
+   "year": 2011,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:classificationofintendedphonemeproductionfromchronicintracorticalmicroel"
+  },
+  {
+   "pid": "pmc-3269422-pasley",
+   "title": "Reconstructing Speech from Human Auditory Cortex",
+   "year": 2012,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:reconstructingspeechfromhumanauditorycortex"
+  },
+  {
+   "pid": "pmc-3269422-speechrecon",
+   "title": "Reconstructing speech from human auditory cortex",
+   "year": 2012,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:reconstructingspeechfromhumanauditorycortex"
+  },
+  {
+   "pid": "pmc-4034498-overtcovert",
+   "title": "Decoding spectrotemporal features of overt and covert speech from the human cort",
+   "year": 2014,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:decodingspectrotemporalfeaturesofovertandcovertspeechfromthehumancort"
+  },
+  {
+   "pid": "pmc-4034498-spectemp",
+   "title": "Decoding spectrotemporal features of overt and covert speech from the",
+   "year": 2014,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:decodingspectrotemporalfeaturesofovertandcovertspeechfromthe"
+  },
+  {
+   "pid": "pmc-4786411-motorauditory",
+   "title": "The auditory representation of speech sounds in human motor cortex",
+   "year": 2016,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:theauditoryrepresentationofspeechsoundsinhumanmotorcortex"
+  },
+  {
+   "pid": "pmc-4961688-ceegrid",
+   "title": "Target speaker detection with concealed EEG around the ear",
+   "year": 2016,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:targetspeakerdetectionwithconcealedeegaroundtheear"
+  },
+  {
+   "pid": "pmc-5187421-restoration",
+   "title": "Perceptual restoration of masked speech in human cortex",
+   "year": 2016,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:perceptualrestorationofmaskedspeechinhumancortex"
+  },
+  {
+   "pid": "pmc-5462535-avspeech",
+   "title": "Contributions of local speech encoding and functional connectivity to audio-visu",
+   "year": 2017,
+   "decision": "exclude",
+   "reason": "exclude: heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)",
+   "key": "t:contributionsoflocalspeechencodingandfunctionalconnectivitytoaudiovisu"
+  },
+  {
+   "pid": "pmc-5624994-eeghier",
+   "title": "Characterizing Neural Entrainment to Hierarchical Linguistic Units using Electro",
+   "year": 2017,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:characterizingneuralentrainmenttohierarchicallinguisticunitsusingelectro"
+  },
+  {
+   "pid": "pmc-5878153-entrainment",
+   "title": "Speech Intelligibility Predicted from Neural Entrainment of the Speech Envelope",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:speechintelligibilitypredictedfromneuralentrainmentofthespeechenvelope"
+  },
+  {
+   "pid": "pmc-6021529-innerspeechreview",
+   "title": "Decoding Inner Speech Using Electrocorticography: Progress and Challenges Toward",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:decodinginnerspeechusingelectrocorticographyprogressandchallengestoward"
+  },
+  {
+   "pid": "pmc-6351601-audrecon",
+   "title": "Towards reconstructing intelligible speech from the human auditory cortex",
+   "year": 2019,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:towardsreconstructingintelligiblespeechfromthehumanauditorycortex"
+  },
+  {
+   "pid": "pmc-6351601-intelligible",
+   "title": "Towards reconstructing intelligible speech from the human auditory cortex",
+   "year": 2019,
+   "decision": "include",
+   "reason": "include: prior",
+   "key": "t:towardsreconstructingintelligiblespeechfromthehumanauditorycortex"
+  },
+  {
+   "pid": "pmc-6882773-b2speech",
+   "title": "Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, ",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:generatingnaturalintelligiblespeechfrombrainactivityinmotorpremotor"
+  },
+  {
+   "pid": "pmc-6882773-braintospeech",
+   "title": "Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, ",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:generatingnaturalintelligiblespeechfrombrainactivityinmotorpremotor"
+  },
+  {
+   "pid": "pmc-8460739-realtimesynth",
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordi",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:realtimesynthesisofimaginedspeechprocessesfromminimallyinvasiverecordi"
+  },
+  {
+   "pid": "pmc-9714519-speechsynth",
+   "title": "Speech synthesis from neural decoding of spoken sentences",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:speechsynthesisfromneuraldecodingofspokensentences"
+  },
+  {
+   "pid": "pmc13329805-wordenv",
+   "title": "Enhanced Time-Locked Decoding for Spoken Words but Not Environmental Sounds in N",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:enhancedtimelockeddecodingforspokenwordsbutnotenvironmentalsoundsinn"
+  },
+  {
+   "pid": "pmc13374923-switchstreams",
+   "title": "Competing speech streams are simultaneously represented in the human cortex duri",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:competingspeechstreamsaresimultaneouslyrepresentedinthehumancortexduri"
+  },
+  {
+   "pid": "pmc13456956-melodyecog",
+   "title": "Reconstruction of Imagined Melody with Relative Pitch Decoding in Electrocortico",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:reconstructionofimaginedmelodywithrelativepitchdecodinginelectrocortico"
+  },
+  {
+   "pid": "pmc13491566-rhythm",
+   "title": "Cortical Tracking of Speech Across Rhythm Classes in English-, French-, and Japa",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "exclude: envelope tracking or attention decoding, no acoustic reconstruction",
+   "key": "t:corticaltrackingofspeechacrossrhythmclassesinenglishfrenchandjapa"
+  },
+  {
+   "pid": "scirep-13646-eegcontrast",
+   "title": "Contrastive representation learning with transformers for robust auditory EEG de",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:contrastiverepresentationlearningwithtransformersforrobustauditoryeegde"
+  },
+  {
+   "pid": "tel-5219015-ecogthesis",
+   "title": "Reconstruction of overt speech from Electrocorticographic (ECoG) data using deep",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "exclude: production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "key": "t:reconstructionofovertspeechfromelectrocorticographicecogdatausingdeep"
+  },
+  {
+   "pid": "uef-20261375-listenss",
+   "title": "Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddin",
+   "year": 2026,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:decodinglistenedspeechfromraweegsignalsusingsubjectindependentembeddin"
+  },
+  {
+   "pid": "uef-kapoor26_thesis",
+   "title": "Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddin",
+   "year": 2026,
+   "decision": "include",
+   "reason": "include: later",
+   "key": "t:decodinglistenedspeechfromraweegsignalsusingsubjectindependentembeddin"
+  }
+ ],
+ "used_by": [
+  "reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings"
+ ],
+ "same_group_priors": {
+  "pmc-7803954-fmriid": "Aglieri et al. 2021 (Takerkart and Belin co-authors): speaker identity classified from fMRI response patterns, 3 speakers, N = 40; no reconstruction, so outside the reconstruction population; cited by the target"
+ }
+}

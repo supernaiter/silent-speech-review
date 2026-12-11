@@ -1,0 +1,39 @@
+{
+ "target": "pmc-12782554-voiceid",
+ "changed": [
+  "M06",
+  "M12"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Passive listening with a one-back task, as in fMRI listening studies.",
+  "M02": "Stimulus latent as target from an externally trained autoencoder.",
+  "M03": "Per-participant ridge regression.",
+  "M04": "Listening to brief voice clips.",
+  "M05": "fMRI at 3 T; non-invasive reconstruction lineage (MEG 2015, fMRI 2017, 2023).",
+  "M07": "No language model.",
+  "M08": "Griffin-Lim phase reconstruction.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Presented stimulus as reference, averaged repeats.",
+  "M13": "Laboratory scanner."
+ },
+ "topics": [
+  {
+   "slot": "M12",
+   "topic": "heard-sound-reconstruction-speaker-identity-test",
+   "reuse": null,
+   "inclusion_rule": "Human studies that reconstruct an acoustic representation of heard speech or sound (spectrogram, modulation, acoustic features, vocoder parameters, or a pretrained latent decoded to audio) from neural recordings of any modality (ECoG, sEEG, intracortical, MEG, EEG, fMRI) and evaluate the reconstruction. Boundary: production, attempted, mimed or imagined speech, envelope-only tracking and attention decoding, segment or word classification and identification without an acoustic reconstruction, encoding-only studies, reviews, datasets and non-human recordings are excluded; versions of one study are merged by title; works the target cites are added.",
+   "design_of_interest": "speaker attribute or identity tests on reconstructions",
+   "metric": "identification accuracy against chance"
+  },
+  {
+   "slot": "M06",
+   "topic": "heard-speech-reconstruction-target-representation",
+   "reuse": "components/M06/heard-speech-reconstruction-target-representation.json",
+   "inclusion_rule": "same population and rule as the M12 topic",
+   "design_of_interest": "reconstruction target: spectrogram-type versus pretrained latent decoded by a generator; recording modality",
+   "metric": "speaker identity of reconstructions"
+  }
+ ]
+}

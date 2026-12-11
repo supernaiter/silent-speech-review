@@ -819,6 +819,47 @@ Topics searched for this component across the whole field, and the confirmed pap
 | SilentMask: Mask-type Silent Speech Interface with Measurement of Mouth Movement | 2021 |  |
 | Feasibility Study on Vocal Command Recognition using a Face-Mask with Printed Strain Gauge toward Silent Speech Interaction | 2021 |  |
 
+## heard-sound-reconstruction-speaker-identity-test
+
+- Table: [`heard-sound-reconstruction-speaker-identity-test.csv`](heard-sound-reconstruction-speaker-identity-test.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Human studies that reconstruct an acoustic representation of heard speech or sound (spectrogram, modulation, acoustic features, vocoder parameters, or a pretrained latent decoded to audio) from neural recordings of any modality (ECoG, sEEG, intracortical, MEG, EEG, fMRI) and evaluate the reconstruction. Boundary: production, attempted, mimed or imagined speech, envelope-only tracking and attention decoding, segment or word classification and identification without an acoustic reconstruction, encoding-only studies, reviews, datasets and non-human recordings are excluded; versions of one study are merged by title; works the target cites are added.
+- Used in: [Reconstructing voice identity from noninvasive auditory cortex recordings](../../reviews/reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Kernel convolution model for decoding sounds from time-varying neural responses | 2015 |  |
+| Towards Decoding Brain Activity During Passive Listening of Speech | 2024 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| SSM2Mel: state space model to reconstruct mel spectrogram from the EEG | 2025 |  |
+| arxiv-2501.04844 |  |  |
+| SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG |  |  |
+| DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reco | 2025 |  |
+| DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reco |  |  |
+| MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals w | 2026 |  |
+| MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals w | 2026 |  |
+| Contrastive Learning with Variational Regularization for Multi-Session EEG-to-Speech Decoding | 2026 |  |
+| doi-10.1038-nature11020 |  |  |
+| Towards reconstructing intelligible speech from the human auditory cortex | 2019 |  |
+| Natural speech re-synthesis from direct cortical recordings using a pre-trained |  |  |
+| Towards naturalistic speech decoding from intracranial brain data | 2022 |  |
+| doi-10.1371-journal.pbio.1001251 |  |  |
+| doi-10.5075-epfl-thesis-7740 | 2017 |  |
+| Decoding imagined, heard, and spoken speech: classification and regression of EE |  |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals |  |  |
+| Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | 2024 |  |
+| Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | 2024 |  |
+| Speech Reconstruction from Human Auditory Cortex with Deep Neural Networks | 2015 |  |
+| Natural sounds can be reconstructed from human neuroimaging data using deep neur | 2025 |  |
+| Natural sounds can be reconstructed from human neuroimaging data using deep neur | 2025 |  |
+| High-fidelity neural speech reconstruction through an efficient acoustic-linguis | 2026 |  |
+| Reconstructing Speech from Human Auditory Cortex | 2012 |  |
+| Reconstructing speech from human auditory cortex | 2012 |  |
+| Perceptual restoration of masked speech in human cortex | 2016 |  |
+| Towards reconstructing intelligible speech from the human auditory cortex | 2019 |  |
+| Towards reconstructing intelligible speech from the human auditory cortex | 2019 |  |
+| Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddin | 2026 |  |
+| Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddin | 2026 |  |
+
 ## human-lipreader-baseline
 
 - Table: [`human-lipreader-baseline.csv`](human-lipreader-baseline.csv) (6960 slot-filled, 64 pattern match, usual design in 40, 116 read in full)
