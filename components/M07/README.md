@@ -759,6 +759,56 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Language, text or semantic decoding studies whose ledger names a non-invasive recording (fMRI/BOLD, fNIRS, MEG or scalp EEG): decoding words, sentences, stories or meaning from perceived, read, imagined or produced language. Boundary: encoding-only or activation-mapping studies and reviews are matched by the ledger pattern but are not deciding priors; versions of one study count once. The design compared is the use-time language prior: pretrained neural language model (GPT, BART, Llama), n-gram model, beam search; a model used only to produce training features also matches the pattern (upper bound).
 - Used in: [Confidence-Ordering Reversal under Contextual Priors in Neural Decoding](../../reviews/confidence-ordering-reversal-under-contextual-priors-in-neural-decoding/), [Semantic reconstruction of continuous language from non-invasive brain recordings](../../reviews/semantic-reconstruction-of-continuous-language-from-non-invasive-brain-recordings/)
 
+## noninvasive-perceived-speech-test-time-sentence-context
+
+- Table: [`noninvasive-perceived-speech-test-time-sentence-context.csv`](noninvasive-perceived-speech-test-time-sentence-context.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Same population as the M12 topic noninvasive-perceived-word-evaluation (decoders of words, speech segments or sentences from scalp EEG or MEG during perception of language). Design compared: what a decoder uses at test beyond the current window: nothing (each window, word or trial on its own), the whole sentence or passage recording as one input (sentence boundaries taken from the stimulus), or per-word outputs combined across a sentence (trained context model or beam search with a language model). Boundary: language-model priors used only in training and averaging over repeated presentations of the same item do not count as sentence context. prior = first public before 2025-11; [concurrent] 2025-11 to 2026-11 (target first public 2026-05, arXiv:2605.24524v1, 23 May 2026); [later] after 2026-11; year-only 2026 dates are date unresolved
+- Used in: [What Are We Actually Decoding? Source Attribution for Non-Invasive Brain-to-Language Retrieval](../../reviews/what-are-we-actually-decoding-source-attribution-for-non-invasive-brain-to-language-retrieval/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| arxiv-1908.05743-eegasr |  |  |
+| arxiv-2006.01261-eegsep |  |  |
+| arxiv-2009.02816 |  |  |
+| arxiv-2105.14787 |  |  |
+| arxiv-2112.02690 |  |  |
+| arxiv-2208.12266-natmi |  |  |
+| arxiv-2309.07701 |  |  |
+| arxiv-2309.16457 |  |  |
+| arxiv-2312.10987 |  |  |
+| arxiv-2403.01748 |  |  |
+| arxiv-2405.02165 |  |  |
+| arxiv-2406.01512 |  |  |
+| arxiv-2407.07595 |  |  |
+| arxiv-2410.20916 |  |  |
+| arxiv-2412.06695 |  |  |
+| arxiv-2501.04359 |  |  |
+| arxiv-2501.06326 |  |  |
+| arxiv-2502.17465 |  |  |
+| arxiv-2505.13446 |  |  |
+| arxiv-2506.00854 |  |  |
+| arxiv-2510.08059 |  |  |
+| arxiv-2511.04691 |  |  |
+| doi-10.1101-2023.06.22.546174-megcov |  |  |
+| doi-10.7554-eLife.56972 |  |  |
+| isca-monesi21_interspeech |  |  |
+| isca-soman23_interspeech |  |  |
+| osf-6ng2k |  |  |
+| pmc-10913025-eegsem |  |  |
+| pmc-12658044-word-meg |  |  |
+| pmc-12770527-eegnoise |  |  |
+| pmc-23179-invariance |  |  |
+| pmc-25146-brainwave |  |  |
+| pmc-4319403-bilingual |  |  |
+| pmc-6865374-worddecode |  |  |
+| cited-megformer |  |  |
+| DeWave: Discrete encoding of EEG waves for EEG-to-text translation |  |  |
+| UniCoRN: Unified cognitive signal reconstruction bridging cognitive signals and human language |  |  |
+| Aligning semantic in brain and language: a curriculum contrastive method for EEG-to-text generation |  |  |
+| BELT: bootstrapped EEG-to-language training by natural language supervision |  |  |
+| Towards linguistic neural representation learning and sentence retrieval from electroencephalogram recordings |  |  |
+| BrainECHO: semantic brain signal decoding through vector-quantized spectrogram reconstruction for Whisper-enhanced text generation |  |  |
+
 ## noninvasive-sentence-decoder-language-prior
 
 - Table: [`noninvasive-sentence-decoder-language-prior.csv`](noninvasive-sentence-decoder-language-prior.csv) (119 slot-filled, 111 pattern match, usual design in 13, 4 read in full)
