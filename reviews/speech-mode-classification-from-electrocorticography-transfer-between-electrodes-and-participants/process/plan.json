@@ -1,0 +1,48 @@
+{
+ "target": "lirias-90c2-ecogmode",
+ "versions_merged": [
+  "doi-10.1088-1741-2552-adf2de",
+  "rs-40695313-ecogmode"
+ ],
+ "first_public": "2025-07",
+ "window": "prior before 2025-01; [concurrent] 2025-01 to 2026-01; [later] after 2026-01",
+ "changed": [
+  "M03",
+  "M08"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Cued sentence and word trials; sentence modes randomised, word modes in blocks",
+  "M02": "None; audio used only to reject invalid trials",
+  "M04": "Speaking, listening, imagining, reading and mouthing, offline",
+  "M05": "Subdural and epidural ECoG, 892 electrodes in 29 participants",
+  "M06": "Shrinkage LDA on 7 band envelopes, per electrode or per participant",
+  "M07": "None",
+  "M09": "None",
+  "M10": "None",
+  "M11": "Labels from cue timing; silence is the second before a listening trial",
+  "M12": "10-fold cross-validation per participant; best electrode and best participant reported",
+  "M13": "Offline clinical recordings; data on request"
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "neural-speech-mode-classification",
+   "inclusion_rule": "see audit",
+   "pattern": "neural term AND (speech-event detection terms OR speech-mode discrimination terms)",
+   "scope": "slot records and source texts (reference lists removed)",
+   "metric": "accuracy (higher)",
+   "better": "higher"
+  },
+  {
+   "slot": "M03",
+   "topic": "neural-speech-mode-classifier-participant-transfer",
+   "inclusion_rule": "see audit",
+   "pattern": "same population as M08",
+   "scope": "same",
+   "metric": "accuracy or AUC on unseen participants (higher)",
+   "better": "higher"
+  }
+ ],
+ "setting_boundary": "One population for both topics: neural speech-state classifiers (speech versus silence, or among speech modes) from any neural signal, as published reviews count precedents from any signal."
+}
