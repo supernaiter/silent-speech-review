@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Cued attempted sentences; Kunz subset"
+     ],
+     "field": "Cued attempted speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark recordings plus a Kunz subset."
+    },
+    "M02": {
+     "choice": [
+      "Phoneme CTC at three depths"
+     ],
+     "field": "Phoneme CTC labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Auxiliary weight 0.3."
+    },
+    "M03": {
+     "choice": [
+      "Pooled Willett and Card labels; day and participant affine layers"
+     ],
+     "field": "One model per participant, 9 prior",
+     "n": 9,
+     "matched": 9,
+     "verdict": "ahead",
+     "note": "First pooled intracortical sentence decoder; gain confounded with hidden size."
+    },
+    "M04": {
+     "choice": [
+      "Attempted speech"
+     ],
+     "field": "Attempted speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark task."
+    },
+    "M05": {
+     "choice": [
+      "Utah arrays; 128 (T12, area 6v) and 256 (T15) channels"
+     ],
+     "field": "Intracortical arrays",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Area 44 channels dropped for T12."
+    },
+    "M06": {
+     "choice": [
+      "GRU with intermediate CTC heads fed back"
+     ],
+     "field": "Single final CTC loss, 9 prior",
+     "n": 9,
+     "matched": 9,
+     "verdict": "standard",
+     "note": "Design known in lip reading since 2023."
+    },
+    "M07": {
+     "choice": [
+      "5-gram WFST, OPT-125M rescoring"
+     ],
+     "field": "5-gram with large-LM rescoring",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Smaller rescorer than the benchmark OPT 6.7B."
+    },
+    "M08": {
+     "choice": [
+      "Sentence text"
+     ],
+     "field": "Text output",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Confirmation step",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Correction loop",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Benchmark sentence labels"
+     ],
+     "field": "Cued sentence text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Hidden competition labels."
+    },
+    "M12": {
+     "choice": [
+      "Official splits; five seeds for the CTC comparison"
+     ],
+     "field": "Held-out test sentences",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Willett competition baseline 11.06% matches a reproduced causal GRU, not the organisers 9.7%."
+    },
+    "M13": {
+     "choice": [
+      "Offline, no hardware stated"
+     ],
+     "field": "Laboratory",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No latency or device reported."
+    }
+   }
+  }
+ ]
+}

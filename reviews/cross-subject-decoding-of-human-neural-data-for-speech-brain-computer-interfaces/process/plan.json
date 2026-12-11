@@ -1,0 +1,46 @@
+{
+ "target": "doi-10.1088-1741-2552.ae8576",
+ "versions": [
+  "doi-10.64898-2026.02.27.708564"
+ ],
+ "first_public": "2026-03",
+ "window": "prior before 2025-09; [concurrent] 2025-09 to 2026-09; [later] after 2026-09",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M07",
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "cued attempted sentences (benchmark recordings)",
+  "M02": "phoneme CTC",
+  "M04": "attempted speech",
+  "M05": "Utah arrays",
+  "M08": "sentence text",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "benchmark labels",
+  "M13": "offline"
+ },
+ "setting": "sentence text decoders from the intracortical attempted-speech recordings of T12 and T15; any-signal precedents checked for novelty",
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "multi-participant-training-on-brain-to-text-benchmark",
+   "inclusion_rule": "reuse of the topic table; same population and design labels",
+   "design_field": "TrainingRun",
+   "metric": "WER and PER change from pooling on a fixed participant test set",
+   "better": "lower"
+  },
+  {
+   "slot": "M06",
+   "topic": "intermediate-ctc-with-prediction-feedback",
+   "inclusion_rule": "speech decoders from non-acoustic input with CTC losses on intermediate layers, labelled with or without feedback of intermediate predictions; usual approach on the nine earlier T12/T15 decoders",
+   "design_field": "ProcessingStep.architecture",
+   "metric": "WER on the '24 holdout",
+   "better": "lower"
+  }
+ ]
+}
