@@ -1786,6 +1786,25 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Using the Electrocorticographic Speech Network to Control a Brain-Computer Interface | 2014 |  |
 | Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
 
+## overt-speech-eeg-muscle-contamination-control
+
+- Table: [`overt-speech-eeg-muscle-contamination-control.csv`](overt-speech-eeg-muscle-contamination-control.csv) (6960 slot-filled, 56 pattern match, usual design in 4, 7 read in full)
+- Inclusion rule: Decoders that output a continuous acoustic or articulatory representation (MFCC, mel spectrogram, vocoder parameters, waveform or tongue images) from scalp EEG recorded while the participant speaks aloud, with the overt condition decoded. Boundary: perception-only (heard speech), imagined-only, mouthed or whispered-only decoders, intracranial, MEG and fMRI recordings, classifiers and text decoders whose acoustic features serve only as a training target, fusion decoders that report no EEG-only result, datasets without a decoder, reviews and neurophysiology without a decoder are excluded; versions of one study count once; works the target cites are screened by the same rule, also when the collection has no source text for them. Prior = first public before 2023-11; [concurrent] 2023-11 to 2024-11; [later] after 2024-11 (target bioRxiv v1 2024-05-23). One population for M08 and M12.
+- Used in: [Continuous and discrete decoding of overt speech with scalp electroencephalography (EEG)](../../reviews/continuous-and-discrete-decoding-of-overt-speech-with-scalp-electroencephalography-eeg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| NeuroTalk: Towards Voice Reconstruction from EEG during Imagined Speech | 2023 |  |
+| Towards Voice Reconstruction from EEG during Imagined Speech |  |  |
+| Towards Ultrasound Tongue Image prediction from EEG during speech production |  |  |
+| Towards Voice Reconstruction from EEG during Imagined Speech | 2023 |  |
+| Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset |  |  |
+| Towards Ultrasound Tongue Image Prediction from EEG during Speech Production |  |  |
+| Speech Synthesis Using EEG | 2020 |  |
+| Advancing Speech Synthesis using EEG | 2021 |  |
+| Predicting Different Acoustic Features from EEG and towards direct synthesis of Audio Waveform from EEG | 2020 |  |
+
 ## perceived-speech-noninvasive-class-definition-and-test-partition
 
 - Table: [`perceived-speech-noninvasive-class-definition-and-test-partition.csv`](perceived-speech-noninvasive-class-definition-and-test-partition.csv) (6960 slot-filled, 581 pattern match, usual design in 9, 5 read in full)
