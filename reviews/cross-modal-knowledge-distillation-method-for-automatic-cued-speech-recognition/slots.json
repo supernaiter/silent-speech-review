@@ -27,13 +27,13 @@
   "choice": [
    "BiLSTM student trained with CE or CTC plus a KL or cosine teacher term"
   ],
-  "field": "HMM training",
+  "field": "HMM training (4 of 6) or segment classifiers",
   "n": 6,
-  "matched": 6,
+  "matched": 4,
   "matched_tier": "confirmed (unique studies, filtered, prior)",
-  "verdict": "ahead",
-  "note": "Ahead by design for cued speech; CTC alone gives 77%, the teacher adds 2 points on French.",
-  "sota": "24.8% phoneme-level error, French one cuer [@liu2024ecocued]"
+  "verdict": "standard",
+  "note": "First neural sequence recogniser and first audio teacher among 6 earlier cued speech systems, but the design transfers lip-reading distillation; the CTC student alone gives 77%.",
+  "sota": "24.8% character (phoneme) error on another protocol (238 distinct sentences, 4:1) [@liu2024ecocued]"
  },
  "M04": {
   "choice": [
@@ -121,14 +121,14 @@
  },
  "M11": {
   "choice": [
-   "Text converted to phonemes by LIA_PHON and eSpeak"
+   "Teacher transcripts converted by LIA_PHON (French) and eSpeak (English); student references from the corpus transcriptions"
   ],
   "field": "Corpus transcriptions",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Automatic phonetisation.",
+  "note": "Automatic phonetisation for the teacher data only.",
   "sota": "–"
  },
  "M12": {
@@ -141,7 +141,7 @@
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "not_reported",
   "note": "The 2-point teacher gain is inside an estimated ±2.3-point interval.",
-  "sota": "24.8% error, 4:1 sentence-disjoint split [@liu2024ecocued]"
+  "sota": "–"
  },
  "M13": {
   "choice": [
@@ -152,7 +152,7 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "not_reported",
-  "note": "No training or inference cost for the 1,118-hour teacher.",
+  "note": "No training or inference cost for the 350-hour (French) and 1,118-hour (English) teachers.",
   "sota": "–"
  }
 }
