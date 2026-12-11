@@ -142,7 +142,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading and CTC decoding; 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
 - [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs and ImageNet weights were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
 - [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
-- [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/) (2020). Action-unit loss is ahead: no prior decoder regresses action units; gains hold over five LRS2 runs but are not tied to the units, and LRS2 errors stay far above pre-trained systems.
+- [Evaluation of Hyperparameter Optimization in Machine and Deep Learning Methods for Decoding Imagined Speech EEG](../evaluation-of-hyperparameter-optimization-in-machine-and-deep-learning-methods-for-decoding-imagined/) (2020). Below the best earlier six-word result on its dataset (24.9% vs a reported 33.6%); its 'nested' selection picks one setting across all test folds, a leak later shown to favour CNNs.
 
 ---
 
