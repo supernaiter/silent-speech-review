@@ -1610,6 +1610,32 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that report recognition or reconstruction results on the Silent Speech Challenge archive (single speaker, silent TIMIT training, 100 WSJ0 5k test sentences) or that test on the same 100 SSC sentences with a new recording. Boundary: exclude studies that only cite the SSC, surveys that restate its numbers (kept in the pattern match), and studies on other ultrasound corpora; count versions once.
 - Used in: [Denoising Convolutional Autoencoder Based B-mode Ultrasound Tongue Image Feature Extraction](../../reviews/denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction/), [Updating the Silent Speech Challenge benchmark with deep learning](../../reviews/updating-the-silent-speech-challenge-benchmark-with-deep-learning/)
 
+## spanish-avsr-benchmark-uncertainty-reporting
+
+- Table: [`spanish-avsr-benchmark-uncertainty-reporting.csv`](spanish-avsr-benchmark-uncertainty-reporting.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Visual or audio-visual speech recognisers first public before 2026-03 that report WER on the Spanish test sets of LIP-RTVE, CMU-MOSEAS or MuAViC (mTEDx-ES), merged by real title, plus every decoder the target cites; each is classified by whether its WER carries a 95% interval or a run spread. Boundary: translation-only systems, VLRF-only studies, own-test-set studies, datasets, toolkits, surveys and [concurrent] work are excluded.
+- Used in: [Improving Audiovisual Speech Recognition through Synthetic Visual Data Augmentation](../../reviews/improving-audiovisual-speech-recognition-through-synthetic-visual-data-augmentation/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Visual Speech Recognition for Multiple Languages in the Wild |  |  |
+| LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild |  |  |
+| Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish |  |  |
+| Comparing Speaker Adaptation Methods for Visual Speech Recognition for Continuous Spanish |  |  |
+| Comparison of Conventional Hybrid and CTC/Attention Decoders for Continuous Visual Speech Recognition |  |  |
+| Tailored Design of Audio-Visual Speech Recognition Models using Branchformers |  |  |
+| Towards Parameter-Efficient Non-Autoregressive Spanish Audio-Visual Speech Recognition |  |  |
+| Evaluation of End-to-End Continuous Spanish Lipreading in Different Data Conditions |  |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation |  |  |
+| Intuitive Multilingual Audio-Visual Speech Recognition with a Single-Trained Model |  |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge |  |  |
+| XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception |  |  |
+| Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer |  |  |
+| mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition |  |  |
+| MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition |  |  |
+| Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations |  |  |
+| Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses |  |  |
+
 ## speech-decoding-information-and-coverage-measure
 
 - Table: [`speech-decoding-information-and-coverage-measure.csv`](speech-decoding-information-and-coverage-measure.csv) (6960 slot-filled, 36 pattern match, usual design in 7, 4 read in full)

@@ -1,0 +1,523 @@
+{
+ "topic": "spanish-avsr-benchmark-uncertainty-reporting",
+ "slot": "M12",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "population: index records naming MuAViC, LIP-RTVE, CMU-MOSEAS or Spanish together with lip reading or AVSR, plus every decoder the target cites; design: confidence interval, ± or standard deviation, or seeds, in the main text, then decided per study",
+ "scope": "component records + main text",
+ "inclusion_rule": "Visual or audio-visual speech recognisers first public before 2026-03 that report WER on the Spanish test sets of LIP-RTVE, CMU-MOSEAS or MuAViC (mTEDx-ES), merged by real title, plus every decoder the target cites; each is classified by whether its WER carries a 95% interval or a run spread. Boundary: translation-only systems, VLRF-only studies, own-test-set studies, datasets, toolkits, surveys and [concurrent] work are excluded.",
+ "counts": {
+  "scanned_unique": 7388,
+  "string_match_unique": 33,
+  "slot_filled_unique": 33,
+  "note": "33 candidate studies after merging versions, every one decided: 17 included, 16 excluded"
+ },
+ "usual_approach": {
+  "design": "one WER per system, no interval or run spread",
+  "n": 9,
+  "tier": "pattern match",
+  "population_unique": 17,
+  "pids": [
+   "isca-anwar23-muavic",
+   "arxiv-2405.12983",
+   "arxiv-2502.01547"
+  ],
+  "note": "17 prior Spanish-benchmark recognisers: 9 report one WER per system, 8 give a 95% interval or run spread (all LIP-RTVE studies and the two strongest LIP-RTVE / CMU-MOSEAS systems)"
+ },
+ "design_counts": {
+  "prior_population": 17,
+  "WER with a 95% interval or run spread": 8,
+  "one WER per system, no interval or run spread": 9
+ },
+ "sota_candidates": [
+  {
+   "pid": "arxiv-2407.06606",
+   "year": 2024,
+   "metric": "LIP-RTVE AVSR WER, clean, 95% interval",
+   "value": 6.7,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "year": 2024,
+   "metric": "CMU-MOSEAS-es AVSR WER, clean, 95% interval",
+   "value": 13.0,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-2502.01547",
+   "year": 2025,
+   "metric": "MuAViC-es AVSR WER, clean, Whisper Medium backbone",
+   "value": 8.1,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "year": 2024,
+   "metric": "MuAViC-es AVSR WER, clean, 4,957 h",
+   "value": 8.2,
+   "unit": "%"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-2407.06606",
+  "year": 2024,
+  "metric": "Spanish AVSR WER, clean: LIP-RTVE 6.7 (±0.4) and CMU-MOSEAS-es 13.0 (±1.3), 361 h; MuAViC-es best 8.1 from arXiv:2502.01547 (no interval); no later result on these sets in the population",
+  "value": 6.7,
+  "unit": "% WER",
+  "timing": "prior"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2609.31961",
+   "role": "target",
+   "loc": "Table 5",
+   "quote": "Anwar et al. (monolingual)      17.6%                16.7%               15.9%"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "role": "sota",
+   "loc": "Table II",
+   "quote": "Ours (Conventional) A V 103.5M 361 LRW 13.0±1.3"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "role": "prior",
+   "loc": "Sec. IV",
+   "quote": "Reported results were evaluated by the well-known Word Error Rate (WER) with 95% confidence intervals using the bootstrap method"
+  },
+  {
+   "pid": "ib24-simt-avsr",
+   "role": "prior",
+   "loc": "Table 1 caption",
+   "quote": "Rates (WER) are presented with 95% bootstrapping confidence intervals."
+  },
+  {
+   "pid": "arxiv-2502.01547",
+   "role": "sota",
+   "loc": "Table I",
+   "quote": "mWhisper-Flamingo Medium 1.39B 1,141 A V 0.88 70.2 22.0 14.0 8.1"
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "arxiv-2202.13084",
+   "pids": [
+    "arxiv-2202.13084",
+    "doi-10.21203-rs.3.rs-1386805-v1"
+   ],
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "first_public": "2022-02",
+   "decision": "include",
+   "reason": "CMU-MOSEAS-es VSR; mean and standard deviation over ten runs",
+   "design": "WER with a 95% interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2311.12457",
+   "pids": [
+    "arxiv-2311.12457",
+    "lrec22-liprtve"
+   ],
+   "key": "t:liprtveanaudiovisualdatabaseforcontinuousspanishinthewild",
+   "title": "LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild",
+   "first_public": "2022-06",
+   "decision": "include",
+   "reason": "LIP-RTVE VSR baselines with 95% bootstrap intervals",
+   "design": "WER with a 95% interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2311.12480",
+   "pids": [
+    "arxiv-2311.12480",
+    "ib22-vsr-sat"
+   ],
+   "key": "t:speakeradaptedendtoendvisualspeechrecognitionforcontinuousspanish",
+   "title": "Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish",
+   "first_public": "2022-11",
+   "decision": "include",
+   "reason": "LIP-RTVE speaker-adapted VSR with intervals",
+   "design": "WER with a 95% interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "doi-10.3390-app13116521",
+   "pids": [
+    "doi-10.3390-app13116521",
+    "mdpi-app13116521_sa"
+   ],
+   "key": "t:comparingspeakeradaptationmethodsforvisualspeechrecognitionforcontinuousspanish",
+   "title": "Comparing Speaker Adaptation Methods for Visual Speech Recognition for Continuous Spanish",
+   "first_public": "2023-05",
+   "decision": "include",
+   "reason": "LIP-RTVE speaker adaptation with intervals",
+   "design": "WER with a 95% interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2402.13004",
+   "pids": [
+    "arxiv-2402.13004"
+   ],
+   "key": "t:comparisonofconventionalhybridandctcattentiondecodersforcontinuousvisualspeechre",
+   "title": "Comparison of Conventional Hybrid and CTC/Attention Decoders for Continuous Visual Speech Recognition",
+   "first_public": "2024-02",
+   "decision": "include",
+   "reason": "LIP-RTVE hybrid and CTC/attention decoders with 95% intervals",
+   "design": "WER with a 95% interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "pids": [
+    "arxiv-2407.06606"
+   ],
+   "key": "t:tailoreddesignofaudiovisualspeechrecognitionmodelsusingbranchformers",
+   "title": "Tailored Design of Audio-Visual Speech Recognition Models using Branchformers",
+   "first_public": "2024-07",
+   "decision": "include",
+   "reason": "LIP-RTVE, CMU-MOSEAS-es and MuAViC-es AVSR with 95% bootstrap intervals",
+   "design": "WER with a 95% interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "ib24-simt-avsr",
+   "pids": [
+    "ib24-simt-avsr",
+    "iber24-simtavsr"
+   ],
+   "key": "t:towardsparameterefficientnonautoregressivespanishaudiovisualspeechrecognition",
+   "title": "Towards Parameter-Efficient Non-Autoregressive Spanish Audio-Visual Speech Recognition",
+   "first_public": "2024-11",
+   "decision": "include",
+   "reason": "LIP-RTVE, CMU-MOSEAS-es and MuAViC-es AVSR with 95% bootstrap intervals",
+   "design": "WER with a 95% interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2502.00464",
+   "pids": [
+    "arxiv-2502.00464"
+   ],
+   "key": "t:evaluationofendtoendcontinuousspanishlipreadingindifferentdataconditions",
+   "title": "Evaluation of End-to-End Continuous Spanish Lipreading in Different Data Conditions",
+   "first_public": "2025-02",
+   "decision": "include",
+   "reason": "Spanish lipreading on LIP-RTVE and other sets with 95% intervals",
+   "design": "WER with a 95% interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "isca-anwar23-muavic",
+   "pids": [
+    "isca-anwar23-muavic",
+    "isca-anwar23_interspeech",
+    "arxiv-2303.00628"
+   ],
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "first_public": "2023-03",
+   "decision": "include",
+   "reason": "MuAViC-es AVSR, mono- and multilingual",
+   "design": "one WER per system, no interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2310.14946",
+   "pids": [
+    "arxiv-2310.14946"
+   ],
+   "key": "t:intuitivemultilingualaudiovisualspeechrecognitionwithasingletrainedmodel",
+   "title": "Intuitive Multilingual Audio-Visual Speech Recognition with a Single-Trained Model",
+   "first_public": "2023-10",
+   "decision": "include",
+   "reason": "MuAViC multilingual AVSR incl. Spanish",
+   "design": "one WER per system, no interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "cvf23-kim_lowres",
+   "pids": [
+    "cvf23-kim_lowres"
+   ],
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "first_public": "2023",
+   "decision": "include",
+   "reason": "mTEDx-ES (MuAViC-es source) VSR",
+   "design": "one WER per system, no interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2403.14402",
+   "pids": [
+    "arxiv-2403.14402"
+   ],
+   "key": "t:xlavsrcrosslingualaudiovisualspeechrepresentationlearningfornoiserobustspeechper",
+   "title": "XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception",
+   "first_public": "2024-03",
+   "decision": "include",
+   "reason": "MuAViC multilingual AVSR incl. Spanish",
+   "design": "one WER per system, no interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "pids": [
+    "arxiv-2405.12983"
+   ],
+   "key": "t:multilingualaudiovisualspeechrecognitionwithhybridctcrnntfastconformer",
+   "title": "Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer",
+   "first_public": "2024-05",
+   "decision": "include",
+   "reason": "MuAViC multilingual AVSR incl. Spanish",
+   "design": "one WER per system, no interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2502.01547",
+   "pids": [
+    "arxiv-2502.01547"
+   ],
+   "key": "t:mwhisperflamingoformultilingualaudiovisualnoiserobustspeechrecognition",
+   "title": "mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition",
+   "first_public": "2025-02",
+   "decision": "include",
+   "reason": "MuAViC multilingual AVSR incl. Spanish",
+   "design": "one WER per system, no interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "pids": [
+    "arxiv-2502.10447"
+   ],
+   "key": "t:mohavemixtureofhierarchicalaudiovisualexpertsforrobustspeechrecognition",
+   "title": "MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition",
+   "first_public": "2025-02",
+   "decision": "include",
+   "reason": "MuAViC multilingual AVSR incl. Spanish",
+   "design": "one WER per system, no interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2503.06273",
+   "pids": [
+    "arxiv-2503.06273",
+    "cvf-yeo25-zeroavsr",
+    "iccv25-yeo_zeroavsr"
+   ],
+   "key": "t:zeroavsrzeroshotaudiovisualspeechrecognitionwithllmsbylearninglanguageagnosticsp",
+   "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+   "first_public": "2025-03",
+   "decision": "include",
+   "reason": "MuAViC zero-shot AVSR incl. Spanish",
+   "design": "one WER per system, no interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2510.13281",
+   "pids": [
+    "arxiv-2510.13281"
+   ],
+   "key": "t:twoheadsarebetterthanoneaudiovisualspeecherrorcorrectionwithdualhypotheses",
+   "title": "Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses",
+   "first_public": "2025-10",
+   "decision": "include",
+   "reason": "noisy MuAViC AVSR incl. Spanish",
+   "design": "one WER per system, no interval or run spread",
+   "bin": "prior"
+  },
+  {
+   "pid": "acl-emnlp24-vspll",
+   "pids": [
+    "acl-emnlp24-vspll",
+    "arxiv-2402.15151"
+   ],
+   "key": "t:wherevisualspeechmeetslanguagevspllmframeworkforefficientandcontextawarevisualsp",
+   "title": "Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing",
+   "first_public": "2024-02",
+   "decision": "exclude",
+   "reason": "English-to-X translation, no Spanish recognition result"
+  },
+  {
+   "pid": "arxiv-2406.00038",
+   "pids": [
+    "arxiv-2406.00038"
+   ],
+   "key": "t:vispermultilingualaudiovisualspeechrecognition",
+   "title": "ViSpeR: Multilingual Audio-Visual Speech Recognition",
+   "first_public": "2024-05",
+   "decision": "exclude",
+   "reason": "own Spanish test sets, none of the three"
+  },
+  {
+   "pid": "in24-interleaved-av",
+   "pids": [
+    "in24-interleaved-av",
+    "isca-li24i_interspeech"
+   ],
+   "key": "t:interleavedaudioaudiovisualtransferlearningforavasrinlowresourcedlanguages",
+   "title": "Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages",
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2311.12468",
+   "pids": [
+    "arxiv-2311.12468",
+    "doi-10.21437-iberspeech.2021-47"
+   ],
+   "key": "t:analysisofvisualfeaturesforcontinuouslipreadinginspanish",
+   "title": "Analysis of Visual Features for Continuous Lipreading in Spanish",
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "VLRF only"
+  },
+  {
+   "pid": "eurasip-2024-25-vitaal",
+   "pids": [
+    "eurasip-2024-25-vitaal",
+    "doi-10.1186-s13636-024-00345-7"
+   ],
+   "key": "t:continuouslipreadingbasedonacoustictemporalalignments",
+   "title": "Continuous lipreading based on acoustic temporal alignments",
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "VLRF only"
+  },
+  {
+   "pid": "ib22-lleer",
+   "pids": [
+    "ib22-lleer"
+   ],
+   "key": "t:spanishlipreadinginrealisticscenariosthelleerproject",
+   "title": "Spanish Lipreading in Realistic Scenarios: the LLEER project",
+   "first_public": "2022",
+   "decision": "exclude",
+   "reason": "project description, no decoder results"
+  },
+  {
+   "pid": "ib24-liprtve-ext",
+   "pids": [
+    "ib24-liprtve-ext",
+    "iber24-liprtve"
+   ],
+   "key": "t:extendingliprtvetowardsalargescaleaudiovisualdatasetforcontinuousspanishinthewil",
+   "title": "Extending LIP-RTVE: Towards A Large-Scale Audio-Visual Dataset for Continuous Spanish in the Wild",
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "dataset extension, no WER on the three test sets"
+  },
+  {
+   "pid": "arxiv-2312.02512",
+   "pids": [
+    "arxiv-2312.02512",
+    "cvf24-choi_av2av"
+   ],
+   "key": "t:av2avdirectaudiovisualspeechtoaudiovisualspeechtranslationwithunifiedaudiovisual",
+   "title": "AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation",
+   "first_public": "2023-12",
+   "decision": "exclude",
+   "reason": "speech translation"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "pids": [
+    "arxiv-2406.10082",
+    "in24-whisperflamingo",
+    "isca-rouditchenko24_interspeech"
+   ],
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "first_public": "2024-06",
+   "decision": "exclude",
+   "reason": "English recognition; MuAViC used for translation only"
+  },
+  {
+   "pid": "arxiv-2512.14083",
+   "pids": [
+    "arxiv-2512.14083"
+   ],
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "first_public": "2025-12",
+   "decision": "exclude",
+   "reason": "thesis collecting MoHAVE and DualHyp results (versions)"
+  },
+  {
+   "pid": "arxiv-2205.10839",
+   "pids": [
+    "arxiv-2205.10839",
+    "arxiv-2205.10839-vsa-survey"
+   ],
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "first_public": "2022-05",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "arxiv-2402.13152",
+   "pids": [
+    "arxiv-2402.13152"
+   ],
+   "key": "t:annotheiaasemiautomaticannotationtoolkitforaudiovisualspeechtechnologies",
+   "title": "AnnoTheia: A Semi-Automatic Annotation Toolkit for Audio-Visual Speech Technologies",
+   "first_public": "2024-02",
+   "decision": "exclude",
+   "reason": "annotation toolkit"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "pids": [
+    "arxiv-2201.02184"
+   ],
+   "key": "t:learningaudiovisualspeechrepresentationbymaskedmultimodalclusterprediction",
+   "title": "Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction",
+   "first_public": "2022-01",
+   "decision": "exclude",
+   "reason": "cited by the target; English only"
+  },
+  {
+   "pid": "isca-a26-mtcavsr",
+   "pids": [
+    "isca-a26-mtcavsr",
+    "doi-10.21437-interspeech.2026-266"
+   ],
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "[concurrent] (Interspeech 2026)"
+  },
+  {
+   "pid": "isca-blanco26-phonewise",
+   "pids": [
+    "isca-blanco26-phonewise",
+    "doi-10.21437-odyssey.2026-19"
+   ],
+   "key": "t:adaptivephonewiseweightedlossforsilentspeechrestorationincontinuousspanish",
+   "title": "Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish",
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "[concurrent]; silent speech restoration, not recognition on the three test sets"
+  },
+  {
+   "pid": "arxiv-2603.08249",
+   "pids": [
+    "arxiv-2603.08249"
+   ],
+   "key": "t:bootstrappingaudiovisualspeechrecognitioninzeroavresourcescenarios",
+   "title": "Bootstrapping Audiovisual Speech Recognition in Zero-AV-Resource Scenarios",
+   "first_public": "2026-03",
+   "decision": "exclude",
+   "reason": "[concurrent]; same authors; Catalan only"
+  }
+ ],
+ "used_by": [
+  "improving-audiovisual-speech-recognition-through-synthetic-visual-data-augmentation"
+ ]
+}
