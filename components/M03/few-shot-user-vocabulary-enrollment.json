@@ -662,7 +662,8 @@
  },
  "used_by": [
   "decoding-imagined-speech-based-on-deep-metric-learning-for-intuitive-bci-communication",
-  "liplearner-customizable-silent-speech-interactions-on-mobile-devices"
+  "liplearner-customizable-silent-speech-interactions-on-mobile-devices",
+  "metric-based-few-shot-learning-framework-for-user-defined-vocabulary-registration-in-electromyograph"
  ],
  "usual_approach_decoding-imagined-speech-based-on-deep-metric-learning-for-intuitive-bci-communication": {
   "design": "fixed class set trained per subject; no class added to a trained decoder",
@@ -707,5 +708,796 @@
    "loc": "Abstract",
    "quote": "pre-training on data from all participants followed by participant-specific metric learning"
   }
- ]
+ ],
+ "inclusion_rule_metric-based-few-shot-learning-framework-for-user-defined-vocabulary-registration-in-electromyograph": "Word or command decoders from any non-acoustic signal (EMG, EEG, ECoG, intracortical, lip video, strain, acoustic sensing) whose main text either enrols vocabulary items after network training from a user's examples, tests words absent from training, or applies few-shot, one-shot or metric matching (Siamese, prototypical, triplet, PLDA on embeddings) to word classes. Design compared: how a word that the network was not trained on enters the decoder. Boundary: speaker identification and authentication enrolment, synthesis voice conditioning, pruning, reviews, perception-only and non-speech decoders are excluded; versions merged by title and counted once; prior = first public before 2026-01-23, [concurrent] 2026-01-23 to 2027-01-23.",
+ "population_metric-based-few-shot-learning-framework-for-user-defined-vocabulary-registration-in-electromyograph": {
+  "candidates": "the 38 folders of this topic table plus records whose title or summary matches few-shot, one-shot, Siamese, prototypical network, metric learning, triplet, meta-learning, user-defined, customizable or unseen-word terms (77 records), merged by title; plus the decoders the target cites and a main-text scan of all 34 surface-EMG records matching open-vocabulary, unseen-word, few-shot, one-shot, new-word, user-defined, prototypical or Siamese terms",
+  "design_labels": {
+   "A": "new words held out of network training, enrolled by matching a few examples in a frozen embedding (no network update)",
+   "B": "new words enrolled by training a linear classifier on a frozen encoder",
+   "D": "new words enrolled by fine-tuning network weights on the user's examples",
+   "C": "words absent from training handled without examples (sub-word units or open-vocabulary output)",
+   "E": "few-shot or metric matching on the word classes the network was trained on; no word added after training",
+   "F": "few-shot adaptation to a new user on the trained vocabulary"
+  },
+  "studies": [
+   {
+    "pids": [
+     "isca-walliczek06_interspeech"
+    ],
+    "title": "Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography",
+    "first_public": "2006-09",
+    "design": "C",
+    "timing": "prior",
+    "signal": "surface EMG",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-1710.11201"
+    ],
+    "title": "Deep word embeddings for visual speech recognition",
+    "first_public": "2017-10",
+    "design": "A",
+    "timing": "prior",
+    "signal": "lip video (voiced)",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2008.12487"
+    ],
+    "title": "Classification of Imagined Speech Using Siamese Neural Network",
+    "first_public": "2020-08",
+    "design": "E",
+    "timing": "prior",
+    "signal": "scalp EEG",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "doi-10.1109-tnsre.2021.3096874"
+    ],
+    "title": "Decoding Imagined Speech Based on Deep Metric Learning for Intuitive BCI Communication",
+    "first_public": "2021-07",
+    "design": "E",
+    "timing": "prior",
+    "signal": "scalp EEG",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "doi-10.1038-s41528-021-00119-7"
+    ],
+    "title": "All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics",
+    "first_public": "2021",
+    "design": "E",
+    "timing": "prior",
+    "signal": "surface EMG",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2111.01740"
+    ],
+    "title": "Personalized One-Shot Lipreading for an ALS Patient",
+    "first_public": "2021-11",
+    "design": "D",
+    "timing": "prior",
+    "signal": "lip video (mouthed)",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2302-05907-liplearner",
+     "arxiv-2302.05907",
+     "doi-10.1145-3544548.3581465"
+    ],
+    "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+    "first_public": "2023-02",
+    "design": "B",
+    "timing": "prior",
+    "signal": "lip video (silent)",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2301-07173-neurotalk",
+     "doi-10.1609-aaai.v37i5.25745"
+    ],
+    "title": "NeuroTalk: Towards Voice Reconstruction from EEG during Imagined Speech",
+    "first_public": "2023-01",
+    "design": "C",
+    "timing": "prior",
+    "signal": "scalp EEG",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2306.06410"
+    ],
+    "title": "OpenSR: Open-Modality Speech Recognition via Maintaining Multi-Modality Alignment",
+    "first_public": "2023-06",
+    "design": "C",
+    "timing": "prior",
+    "signal": "lip video",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2310.05058"
+    ],
+    "title": "Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading",
+    "first_public": "2023-10",
+    "design": "F",
+    "timing": "prior",
+    "signal": "lip video",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2311.15683"
+    ],
+    "title": "Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency",
+    "first_public": "2023-11",
+    "design": "D",
+    "timing": "prior",
+    "signal": "strain sensor",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2312.13600"
+    ],
+    "title": "BrainTalker: Low-Resource Brain-to-Speech Synthesis with Transfer Learning",
+    "first_public": "2023-12",
+    "design": "C",
+    "timing": "prior",
+    "signal": "ECoG",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "doi-10.3390-s24134125",
+     "pmc-11244127-eeg-emg-mouth",
+     "pmc-11244127-mouthmotion"
+    ],
+    "title": "Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments",
+    "first_public": "2024-06",
+    "design": "E",
+    "timing": "prior",
+    "signal": "EEG + surface EMG",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2409.00986"
+    ],
+    "title": "Personalized Lip Reading: Adapting to Your Unique Lip Movements with Vision and Language",
+    "first_public": "2024-09",
+    "design": "F",
+    "timing": "prior",
+    "signal": "lip video",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2411.18266"
+    ],
+    "title": "Wearable intelligent throat enables natural speech in stroke patients with dysarthria",
+    "first_public": "2024-11",
+    "design": "F",
+    "timing": "prior",
+    "signal": "strain sensor + carotid pulse",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "doi-10.3390-s25082624",
+     "pmc-12031478-emg-pzt-siltext"
+    ],
+    "title": "A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors",
+    "first_public": "2025-04",
+    "design": "E",
+    "timing": "prior",
+    "signal": "surface EMG + piezoelectric",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "doi-10.3390-s25196168",
+     "pmc-12526642-emg-eeg-ssi",
+     "pmc-12526642-emgeeg-snn"
+    ],
+    "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+    "first_public": "2025-10",
+    "design": "E",
+    "timing": "prior",
+    "signal": "surface EMG + EEG",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2603.18299-align"
+    ],
+    "title": "ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis",
+    "first_public": "2026-03",
+    "design": "F",
+    "timing": "concurrent",
+    "signal": "intracortical",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "doi-10.64898-2026.07.23.739430",
+     "pmc-13483768-gennp"
+    ],
+    "title": "A generalizable speech neuroprosthesis",
+    "first_public": "2026-07",
+    "design": "F",
+    "timing": "concurrent",
+    "signal": "intracortical",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "doi-10.21203-rs.3.rs-10426644-v1"
+    ],
+    "title": "Reconstructing the brain's language network from non-invasive EEG enables interpretable speech decoding",
+    "first_public": "2026",
+    "design": "F",
+    "timing": "concurrent",
+    "signal": "scalp EEG",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2609.28988-korlip",
+     "arxiv-2609-28988-korlip2",
+     "arxiv-2609-28988-krlip"
+    ],
+    "title": "Personalized Korean Lipreading as Visual Speech Recognition",
+    "first_public": "2026-09",
+    "design": "C",
+    "timing": "concurrent",
+    "signal": "lip video",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2010.06363"
+    ],
+    "decision": "exclude",
+    "reason": "speaker recognition, no vocabulary"
+   },
+   {
+    "pids": [
+     "arxiv-2210.13127"
+    ],
+    "decision": "exclude",
+    "reason": "speech enhancement, no word decoder"
+   },
+   {
+    "pids": [
+     "arxiv-2305.14359"
+    ],
+    "decision": "exclude",
+    "reason": "zero-shot voice conditioning for synthesis, no vocabulary enrolment"
+   },
+   {
+    "pids": [
+     "arxiv-2307.04552"
+    ],
+    "decision": "exclude",
+    "reason": "one-shot pruning, closed-vocabulary recognizer"
+   },
+   {
+    "pids": [
+     "arxiv-2401.03468"
+    ],
+    "decision": "exclude",
+    "reason": "representation learning, no vocabulary enrolment"
+   },
+   {
+    "pids": [
+     "arxiv-2502.13508"
+    ],
+    "decision": "exclude",
+    "reason": "acoustic speech instructions for robots"
+   },
+   {
+    "pids": [
+     "arxiv-2510.08059"
+    ],
+    "decision": "exclude",
+    "reason": "motor-imagery EEG, not speech"
+   },
+   {
+    "pids": [
+     "arxiv-2512.16518"
+    ],
+    "decision": "exclude",
+    "reason": "enrols users for authentication; word recognizer trained on its fixed classes"
+   },
+   {
+    "pids": [
+     "arxiv-2608.17983"
+    ],
+    "decision": "exclude",
+    "reason": "tongue contour segmentation, no word decoder"
+   },
+   {
+    "pids": [
+     "doi-10.1609-aaai.v35i18.17933"
+    ],
+    "decision": "exclude",
+    "reason": "facial-motion authentication"
+   },
+   {
+    "pids": [
+     "doi-10.3389-fnhum.2022.898300"
+    ],
+    "decision": "exclude",
+    "reason": "competition review"
+   },
+   {
+    "pids": [
+     "isca-lucey02_icslp"
+    ],
+    "decision": "exclude",
+    "reason": "audio-visual fusion theory"
+   },
+   {
+    "pids": [
+     "doi-10.11159-icbes22.141"
+    ],
+    "decision": "exclude",
+    "reason": "no few-shot or unseen-word test in the main text"
+   },
+   {
+    "pids": [
+     "arxiv-2212.02047"
+    ],
+    "decision": "exclude",
+    "reason": "no few-shot or unseen-word test in the main text"
+   },
+   {
+    "pids": [
+     "arxiv-2502.17829"
+    ],
+    "decision": "exclude",
+    "reason": "cross-subject test on a fixed sentence set; no vocabulary enrolment"
+   },
+   {
+    "pids": [
+     "arxiv-1708.01204"
+    ],
+    "decision": "exclude",
+    "reason": "no unseen-word test in the main text"
+   },
+   {
+    "pids": [
+     "arxiv-2006.01261-eegsep"
+    ],
+    "decision": "exclude",
+    "reason": "perception condition, no vocabulary enrolment"
+   },
+   {
+    "pids": [
+     "arxiv-2104.05418"
+    ],
+    "decision": "exclude",
+    "reason": "audio-visual representation learning"
+   },
+   {
+    "pids": [
+     "arxiv-2206.02050"
+    ],
+    "decision": "exclude",
+    "reason": "speaker-specific lip-to-speech, no vocabulary enrolment"
+   },
+   {
+    "pids": [
+     "arxiv-2207.01197"
+    ],
+    "decision": "exclude",
+    "reason": "not a word decoder"
+   },
+   {
+    "pids": [
+     "arxiv-2305.14203",
+     "isca-kashiwagi23-silentvsr",
+     "isca-kashiwagi23_interspeech"
+    ],
+    "decision": "exclude",
+    "reason": "metric learning between voiced and silent video on a fixed vocabulary"
+   },
+   {
+    "pids": [
+     "arxiv-2508.17894"
+    ],
+    "decision": "exclude",
+    "reason": "closed-vocabulary word recognizer"
+   },
+   {
+    "pids": [
+     "arxiv-2607.03844",
+     "arxiv-2607.03844-cnnsnn"
+    ],
+    "decision": "exclude",
+    "reason": "spiking network on fixed classes, [concurrent]"
+   },
+   {
+    "pids": [
+     "cvf-zhang24-es3",
+     "cvf24-zhang_es3"
+    ],
+    "decision": "exclude",
+    "reason": "self-supervised representation learning"
+   },
+   {
+    "pids": [
+     "doi-10.3390-s21206744"
+    ],
+    "decision": "exclude",
+    "reason": "Siamese network named only in related work"
+   },
+   {
+    "pids": [
+     "pmc-12658044-word-meg"
+    ],
+    "decision": "exclude",
+    "reason": "perceived words; unseen participants, not unseen words"
+   },
+   {
+    "pids": [
+     "pmc-11451764-angrick"
+    ],
+    "decision": "exclude",
+    "reason": "speech detection, no vocabulary"
+   },
+   {
+    "pids": [
+     "pmc-11077686-metasurface"
+    ],
+    "decision": "exclude",
+    "reason": "closed-vocabulary recognizer"
+   },
+   {
+    "pids": [
+     "arxiv-2407.18541"
+    ],
+    "decision": "exclude",
+    "reason": "synthesis, no vocabulary enrolment"
+   },
+   {
+    "pids": [
+     "doi-10.21203-rs.3.rs-10426456"
+    ],
+    "decision": "exclude",
+    "reason": "target"
+   },
+   {
+    "pids": [
+     "arxiv-2010.02960",
+     "doi-10.18653-v1-2020.emnlp-main.445"
+    ],
+    "title": "Digital Voicing of Silent Speech",
+    "first_public": "2020-10",
+    "design": "C",
+    "timing": "prior",
+    "signal": "surface EMG",
+    "decision": "include",
+    "via": "works the target cites and main-text scan of EMG records"
+   },
+   {
+    "pids": [
+     "arxiv-2106.01933",
+     "doi-10.18653-v1-2021.acl-short.23"
+    ],
+    "title": "An Improved Model for Voicing Silent Speech",
+    "first_public": "2021-06",
+    "design": "C",
+    "timing": "prior",
+    "signal": "surface EMG",
+    "decision": "include",
+    "via": "works the target cites and main-text scan of EMG records"
+   },
+   {
+    "pids": [
+     "arxiv-2403.05583"
+    ],
+    "title": "A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition",
+    "first_public": "2024-03",
+    "design": "C",
+    "timing": "prior",
+    "signal": "surface EMG",
+    "decision": "include",
+    "via": "works the target cites and main-text scan of EMG records"
+   },
+   {
+    "pids": [
+     "arxiv-2502.05762"
+    ],
+    "title": "Non-invasive electromyographic speech neuroprosthesis: a geometric perspective",
+    "first_public": "2025-02",
+    "design": "C",
+    "timing": "prior",
+    "signal": "surface EMG",
+    "decision": "include",
+    "via": "works the target cites and main-text scan of EMG records"
+   },
+   {
+    "pids": [
+     "isca-deng14b_interspeech",
+     "isca-deng14b-practicalssi"
+    ],
+    "title": "Towards a Practical Silent Speech Recognition System",
+    "first_public": "2014-09",
+    "design": "C",
+    "timing": "prior",
+    "signal": "surface EMG",
+    "decision": "include",
+    "via": "works the target cites and main-text scan of EMG records"
+   },
+   {
+    "pids": [
+     "isca-scheck25_interspeech"
+    ],
+    "title": "DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion",
+    "first_public": "2025-08",
+    "design": "C",
+    "timing": "prior",
+    "signal": "surface EMG",
+    "decision": "include",
+    "via": "works the target cites and main-text scan of EMG records"
+   },
+   {
+    "pids": [
+     "arxiv-2506.13835"
+    ],
+    "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+    "first_public": "2025-06",
+    "design": "F",
+    "timing": "prior",
+    "signal": "EEG + surface EMG",
+    "decision": "include",
+    "via": "works the target cites and main-text scan of EMG records"
+   },
+   {
+    "pids": [
+     "arxiv-2602.06460"
+    ],
+    "title": "EMG-to-Speech with Fewer Channels",
+    "first_public": "2026-02",
+    "design": "C",
+    "timing": "concurrent",
+    "signal": "surface EMG",
+    "decision": "include",
+    "via": "works the target cites and main-text scan of EMG records"
+   },
+   {
+    "pids": [
+     "arxiv-2609.21288"
+    ],
+    "title": "Multi-Subject Pretraining Enables Short-Calibration Personalization",
+    "first_public": "2026-09",
+    "design": "F",
+    "timing": "concurrent",
+    "signal": "surface EMG",
+    "decision": "include",
+    "via": "works the target cites and main-text scan of EMG records"
+   },
+   {
+    "pids": [
+     "arxiv-2505.13814",
+     "isca-lee25d-semgartic",
+     "isca-lee25d_interspeech"
+    ],
+    "decision": "exclude",
+    "reason": "articulatory-feature regression, not a word decoder"
+   },
+   {
+    "pids": [
+     "doi-10.1007-s00521-024-10456-z"
+    ],
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pids": [
+     "doi-10.3390-s21041399"
+    ],
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pids": [
+     "isca-scheck23_interspeech"
+    ],
+    "decision": "exclude",
+    "reason": "speech-to-EMG conversion, not a decoder"
+   },
+   {
+    "pids": [
+     "doi-10.1016-j.jvoice.2024.10.024"
+    ],
+    "decision": "exclude",
+    "reason": "not a silent-speech decoder"
+   },
+   {
+    "pids": [
+     "doi-10.1016-j.tics.2023.08.014"
+    ],
+    "decision": "exclude",
+    "reason": "review of inner speech"
+   },
+   {
+    "pids": [
+     "doi-10.18653-v1-2025.acl-short.56"
+    ],
+    "decision": "exclude",
+    "reason": "open vocabulary named only as a limitation"
+   },
+   {
+    "pids": [
+     "doi-10.1109-taslp-2017-2738568"
+    ],
+    "decision": "exclude",
+    "reason": "no unseen-word test named in the main text"
+   },
+   {
+    "pids": [
+     "isca-diener15_interspeech"
+    ],
+    "decision": "exclude",
+    "reason": "no unseen-word test named in the main text"
+   },
+   {
+    "pids": [
+     "isca-manabe03_eurospeech"
+    ],
+    "decision": "exclude",
+    "reason": "new words named only in the introduction"
+   },
+   {
+    "pids": [
+     "doi-10.1088-1741-2552-ae54d0"
+    ],
+    "decision": "exclude",
+    "reason": "EEG word classifier; open-vocabulary data used only for pretraining, [concurrent]"
+   },
+   {
+    "pids": [
+     "isca-blanco26-phonewise"
+    ],
+    "decision": "exclude",
+    "reason": "[concurrent]; not classified further"
+   }
+  ]
+ },
+ "at_target_time_metric-based-few-shot-learning-framework-for-user-defined-vocabulary-registration-in-electromyograph": {
+  "cutoff": "prior = first public before 2026-01-23 (target posted 2026-07-23, no earlier version); [concurrent] 2026-01-23 to 2027-01-23",
+  "population_unique_prior": 24,
+  "population_unique_concurrent": 6,
+  "excluded_unique": 42,
+  "design_counts_prior": {
+   "A": 1,
+   "B": 1,
+   "D": 2,
+   "C": 10,
+   "E": 6,
+   "F": 4
+  },
+  "emg_prior_unique": 12,
+  "emg_prior_new_word_from_examples": 0,
+  "new_word_from_examples_prior": 4,
+  "no_word_added_after_training_prior": 10,
+  "cited_by_target_without_record": [
+   "doi:10.1016/j.bspc.2025.108700 (Kanagachalam and Kim, first public 2025-09; EMG-to-speech synthesis per the target, Sec. 1)"
+  ],
+  "tier": "confirmed design counts (per-study decisions, unique studies)"
+ },
+ "usual_approach_metric-based-few-shot-learning-framework-for-user-defined-vocabulary-registration-in-electromyograph": {
+  "design": "words absent from training handled without examples (sub-word units or open-vocabulary output)",
+  "n": 10,
+  "tier": "confirmed (design counts, unique studies)",
+  "population_unique": 24,
+  "note": "largest single design over 24 prior unique studies: new words held out of network training, enrolled by matching a few examples in a frozen embedding (no network update) 1, new words enrolled by training a linear classifier on a frozen encoder 1, new words enrolled by fine-tuning network weights on the user's examples 2, words absent from training handled without examples (sub-word units or open-vocabulary output) 10, few-shot or metric matching on the word classes the network was trained on; no word added after training 6, few-shot adaptation to a new user on the trained vocabulary 4"
+ },
+ "state_of_the_art_metric-based-few-shot-learning-framework-for-user-defined-vocabulary-registration-in-electromyograph": {
+  "pid": "doi-10.21203-rs.3.rs-10426456",
+  "year": 2026,
+  "metric": "surface EMG, one-shot enrolment of 20 silently articulated words held out of network training, 20 participants, held-out sessions of the same sitting as queries; chance 5%",
+  "value": 82.85,
+  "unit": "% accuracy",
+  "timing": "target",
+  "closest_prior_other_signal": [
+   {
+    "pid": "arxiv-1710.11201",
+    "value": "43.8% top-1 error one-shot (150 unseen LRW words, voiced lip video)"
+   },
+   {
+    "pid": "arxiv-2302-05907-liplearner",
+    "value": "81.7% one-shot, 30 user-registered silent commands, lip video, live test"
+   }
+  ]
+ },
+ "read_fulltext_metric-based-few-shot-learning-framework-for-user-defined-vocabulary-registration-in-electromyograph": [
+  {
+   "pid": "doi-10.21203-rs.3.rs-10426456",
+   "role": "target",
+   "loc": "Abstract; Tables 1-2",
+   "quote": "The Prototypical network showed the most robust performance, achieving 82.85% and 90.17% accuracy in a 20-way classification task under the one-shot and three-shot settings"
+  },
+  {
+   "pid": "arxiv-1710.11201",
+   "role": "prior",
+   "loc": "Sec. 3.2; Table 4",
+   "quote": "we assume few instances for each of the 150 unseen words"
+  },
+  {
+   "pid": "arxiv-2302-05907-liplearner",
+   "role": "prior",
+   "loc": "Sec. 5.2; Sec. 8.2.2",
+   "quote": "we freeze the weights of the encoder model and only train the linear classifier"
+  },
+  {
+   "pid": "doi-10.3390-s25196168",
+   "role": "prior",
+   "loc": "Sec. 2.5",
+   "quote": "Moreover, adding new classes does not require retraining the network"
+  },
+  {
+   "pid": "isca-walliczek06_interspeech",
+   "role": "prior",
+   "loc": "Abstract; Sec. 5.2; Table 3",
+   "quote": "This allows the recognition of words not seen in the training set based on seen sub-word units."
+  },
+  {
+   "pid": "arxiv-2311.15683",
+   "role": "prior",
+   "loc": "Abstract; Sec. 2",
+   "quote": "demonstrating robust generalization with as few as 30 samples per class and maintaining a decoding accuracy of 90%"
+  },
+  {
+   "pid": "doi-10.3390-s25082624",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "During the few-shot training, reference samples were first selected from the experimental dataset"
+  },
+  {
+   "pid": "arxiv-2010.02960",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "vocabulary sentences from books"
+  },
+  {
+   "pid": "isca-deng14b_interspeech",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "the number of word not seen in its training set"
+  }
+ ],
+ "known_item_recall_metric-based-few-shot-learning-framework-for-user-defined-vocabulary-registration-in-electromyograph": {
+  "seeds_in_wiki": 3,
+  "found": 1,
+  "recall": 0.33,
+  "seeds": [
+   "doi-10.3390-s25196168",
+   "arxiv-2010.02960",
+   "arxiv-2106.01933"
+  ],
+  "missed": [
+   "arxiv-2010.02960",
+   "arxiv-2106.01933"
+  ],
+  "note": "seeds = decoders cited by the target that meet the inclusion rule and are in the collection; the keyword candidate set found 1 of 3, the citation screen and the EMG main-text scan added the other two"
+ },
+ "recall_sample_metric-based-few-shot-learning-framework-for-user-defined-vocabulary-registration-in-electromyograph": {
+  "scope": "main text (reference list removed) of every surface-EMG record in the collection",
+  "pattern": "open[- ]vocabulary|unseen words?|words? (not seen|unseen|absent) (in|during|from) (the )?training|few[- ]shot|one[- ]shot|new words?|user[- ]defined|prototypical|siamese",
+  "records_matched": 34,
+  "result": "no EMG record before the target enrols a word held out of training from user examples; the open-vocabulary and unseen-word EMG decoders found were added to the population as design C"
+ }
 }
