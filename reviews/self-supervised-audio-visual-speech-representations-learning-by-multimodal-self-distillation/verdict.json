@@ -1,0 +1,12 @@
+{
+ "short": "Best Base-size lip-reading result of its time on LRS3 with 30 h of labels (45.1% vs 47.7% WER), now well behind (36.0%); the gain fades with more labels and rests on one run per cell.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 test lip reading (VSR) WER, lip-region input, Base-size encoder, 433 h LRS3 unlabelled, 30 h labelled",
+  "paper": "45.1% (AV2vec, lip ROI) [@zhang2023av2vec]",
+  "prior_best": "47.7%, the authors' AV-HuBERT run without noise augmentation [@zhang2022lipsufficient]; 51.8% as published [@shi2022avhubert]",
+  "today": "36.0% USR with in-training pseudo-labels and a 512-wide Base encoder; 43.4% BRAVEn without pseudo-labels [@haliassos2024usr]",
+  "basis": "Same unlabelled and labelled hours and test set at Base size; AV-HuBERT Large reached 44.8% with the same data [@shi2022avhubert]; the paper's noise-matched baseline gives 47.1%, the [concurrent] AV-data2vec 45.2% [@lian2023avdata2vec] and USR 2.0 (2026) 36.2%."
+ },
+ "position": "On LRS3 lip reading with a Base encoder, 433 h of unlabelled and 30 h of labelled video and lip-region input, AV2vec's 45.1% WER [@zhang2023av2vec] was the best Base-size result when it appeared (AV-HuBERT Large reached 44.8% with the same data [@shi2022avhubert]), against 47.7% for the authors' own earlier AV-HuBERT run [@zhang2022lipsufficient] and 51.8% as published [@shi2022avhubert]; today USR reaches 36.0% with the same data, a narrower encoder and in-training pseudo-labels [@haliassos2024usr] [later]. The paper changes pre-training (M03), ahead by design: none of the 10 earlier audio-visual or visual-speech pre-training studies uses a momentum teacher (Appendix), and the single-modality objective is data2vec's [@baevski2022data2vec], as the authors credit; its 2.0-point lead over a noise-matched AV-HuBERT at 30 h rests on one run per cell. The gain stays in low-label lip reading: 0.4 points at 433 h labelled, clean ASR worse (6.1% against 5.7% at 30 h), as the authors concede, and the [concurrent] AV-data2vec reached 45.2% with the same data and size [@lian2023avdata2vec]. AV2vec-MLM, called best in the abstract, leads in noisy recognition but ties or trails AV2vec in lip reading, and its targets come from AV-HuBERT's 4th iteration. The claim that training time falls to \"less than one-fifth\" is an estimate (Sec. 4.2), not a measured run."
+}

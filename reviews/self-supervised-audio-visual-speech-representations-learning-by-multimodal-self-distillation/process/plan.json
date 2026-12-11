@@ -1,0 +1,37 @@
+{
+ "slug": "self-supervised-audio-visual-speech-representations-learning-by-multimodal-self-distillation",
+ "pid": "arxiv-2212.02782",
+ "first_public": "2022-12",
+ "window": "prior before 2022-06; [concurrent] 2022-06 to 2023-06; [later] after 2023-06 (arXiv v1 posted 2022-12-06)",
+ "scope_note": "Self-supervised audio-visual pre-training for LRS3 lip reading, ASR and AVSR, Base-size encoder, 433 h unlabelled, 30 h or 433 h labelled.",
+ "changed": {
+  "M03": "masked regression of layer-averaged latents from an EMA (momentum) teacher that sees clean audio and full video, in one shared audio-visual encoder; optional added cluster-prediction loss (AV2vec-MLM) with targets from AV-HuBERT's 4th iteration"
+ },
+ "incidental": {},
+ "inherited": {
+  "M01": "voiced LRS3 video",
+  "M02": "paired clean audio used in teacher targets",
+  "M04": "voiced speech",
+  "M05": "lip ROI or whole face (the authors' earlier study); filterbanks",
+  "M06": "3D-CNN ResNet plus 12-block Transformer encoder, 6-layer Transformer decoder (AV-HuBERT Base)",
+  "M07": "no language model stated",
+  "M08": "text",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS3 test split; MUSAN noise at five SNRs",
+  "M12": "LRS3 test WER, one run per configuration",
+  "M13": "8 A100 GPUs, about 8 days for 400k updates"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "self-supervised-pretraining",
+   "reuse": "components/M03/self-supervised-pretraining.json (slug-suffixed keys)",
+   "inclusion_rule": "Published rule: self-supervised or teacher-generated pre-training on unlabelled non-audio-only input before supervised fine-tuning for speech or text decoding; audio-only self-supervised ASR and checkpoint reuse without a new objective excluded; versions merged. Dated against 2022-12: prior before 2022-06, [concurrent] 2022-06 to 2023-06. One design label per in-scope study: contrastive; audio-target regression; frozen-teacher distillation; masked cluster prediction; momentum (EMA) teacher. The target's cited works enter the population.",
+   "pattern": "published",
+   "fulltext_pattern": "momentum encoder/teacher, EMA or slowly-evolving teacher within 300 characters of lip / visual speech / video / audio-visual",
+   "design_field": "per-study label from the pre-training passage",
+   "metric": "LRS3 VSR WER, Base, 433 h unlabelled, 30 h labelled"
+  }
+ ]
+}
