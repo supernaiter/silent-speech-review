@@ -5848,6 +5848,37 @@ Topics searched for this component across the whole field, and the confirmed pap
 | LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | 2026 |  |
 | LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | 2026 |  |
 
+## thinking-out-loud-inner-speech-decoder-family
+
+- Table: [`thinking-out-loud-inner-speech-decoder-family.csv`](thinking-out-loud-inner-speech-decoder-family.csv) (7345 slot-filled, 23 pattern match, usual design in 4, 5 read in full)
+- Inclusion rule: Decoders evaluated on the Thinking Out Loud four-word inner-speech recordings (Nieto et al., OpenNeuro ds003626), any decoder and any condition subset; versions merged by title; dataset descriptors, reviews, analyses without a word classifier and decoders on other recordings excluded. prior = first public before 2025-10-07; [concurrent] 2025-10-07 to 2026-10-07 (target first public 2026-04-07, Research Square v1); [later] after 2026-10-07. van den Berg et al. 2021 (EEGNet, cited by the target) has no source text and is counted as prior, unclassified for partition. Design compared: decoder family: hand-crafted features with a shallow classifier (SVM, kNN, logistic regression, tree ensembles); convolutional or hybrid network; recurrent network; network with self-attention or transformer layers; and whether several classifiers are combined by voting, stacking or weighting. Boundary: baselines count only when they are the study's own runs.
+- Used in: [Inner Speech Classification Using Deep Learning Techniques for EEG-Based Brain-Computer Interfaces](../../reviews/inner-speech-classification-using-deep-learning-techniques-for-eeg-based-brain-computer-interfaces/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Inner speech recognition through electroencephalographic signals |  |  |
+| Ensemble Machine Learning Model for Inner Speech Recognition: A Subject-Specific Investigation |  |  |
+| BrainStack: Neuro-MoE with Functionally Guided Expert Routing for EEG-Based Language Decoding | 2026 |  |
+| Constructing differential entropy feature graphs with prior knowledge for inner-speech EEG analysis using a pyramid GCN model | 2026 |  |
+| Exploring inter-trial coherence for inner speech classification in EEG-based brain-computer interface |  |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2026 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2026 |  |
+| Inner speech classification based on electroencephalography (EEG) signals and support vector machine (SVM) | 2022 |  |
+| The limits of imagined-speech decoding from EEG: A cross-dataset comparison and critical evaluation | 2026 |  |
+| Decoding Brain Signals for Inner Speech: EEG Signal Sub-Band Decomposition and Machine Learning Approach | 2026 |  |
+| Stochasticity as a solution for overfitting-A new model and comparative study on non-invasive EEG prospects | 2025 |  |
+| STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition | 2025 |  |
+| A hybrid neural network based on the small-world network for inner speech recognition | 2024 |  |
+| Researching The Viability of Speech Imagery as a BCI Paradigm | 2026 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2026 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model |  |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model (v3; 2 approved with reservations) | 2026 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2026 |  |
+| STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition | 2025 |  |
+| Imagined Speech detection with EEG and Deep Learning Models | 2026 |  |
+| Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG) |  |  |
+| Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG) | 2026 |  |
+
 ## tongue-lip-image-fusion-for-recognition
 
 - Table: [`tongue-lip-image-fusion-for-recognition.csv`](tongue-lip-image-fusion-for-recognition.csv) (7345 slot-filled, 65 pattern match, usual design in 17, 5 read in full)
