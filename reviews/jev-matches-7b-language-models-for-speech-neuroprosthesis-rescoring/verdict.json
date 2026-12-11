@@ -1,12 +1,12 @@
 {
- "short": "A hosted decision model rescores brain-to-text candidate lists about as well as 7B language models, cheaper but slower; its margin was set after the results and list reading has precedents.",
+ "short": "A hosted decision model rescores brain-to-text candidate lists about as well as 7B models on the paper's own lists, cheaper at one user's volume but slower; its margin was set after the results.",
  "standing": {
-  "at_publication": "level with the best",
-  "task": "rescoring identical cached 100-best lists for 978 held-out T15 validation sentences (Brain-to-Text '25 recordings), corpus WER, published and re-tuned decoder weight",
-  "paper": "7.46% (published weight), 6.93% (re-tuned) [@cina2026jev]",
-  "prior_best": "7.80% and 7.20% for OPT-6.7b, the reference pipeline's rescorer, on the same lists [@card2024]",
-  "today": "no later result on this split; full T15 systems reach a 10-seed mean of 2.36% on the hidden '25 private holdout with a different decoder [@feghhi2026lightbeam]",
-  "basis": "Paired differences against OPT-6.7b of -0.34 and -0.28 points have 95% intervals that include zero (Table 2), so the result is level, not better."
+  "at_publication": "no shared measure",
+  "task": "rescoring cached 3-gram 100-best lists for the paper's own 978-sentence half of the T15 validation split (Brain-to-Text '25 recordings), corpus WER",
+  "paper": "7.46% (published weight), 6.93% (re-tuned); the paper's own OPT-6.7b arm 7.80% and 7.20% [@cina2026jev]",
+  "prior_best": "6.67% on the hidden '25 public holdout for the same released RNN with the 5-gram stage [@zhang2025bit]; 7.00% private [@feghhi2026lightbeam]",
+  "today": "10-seed mean of 2.36% on the '25 private holdout with LLM merging of seed candidates [@feghhi2026lightbeam]",
+  "basis": "No prior system is scored on the paper's split or lists; the nearest published values use the 5-gram first pass on the hidden holdout."
  },
- "position": "On identical 100-best lists for 978 held-out T15 sentences, Jev's 7.46% word error at the published decoder weight (6.93% re-tuned) is level with the reference rescorer OPT-6.7b at 7.80% (7.20%), paired 95% intervals including zero (Table 2); no other study reports on this split (Appendix), and full T15 systems now reach a 10-seed mean of 2.36% on the hidden '25 private holdout with another decoder. The language-model component (M07) is standard: reading the whole list in one call is the design of 5 of 11 prior benchmark studies; the typed output is new but only matches, on one participant. Deployment (M13) is ahead: no prior benchmark study prices or times the language stage (Appendix); this one does, with a mixed answer, $0.069 per thousand sentences but 282 ms against 27 ms median (Table 4). The strongest overreach is \"matches\": the 0.20-point margin was fixed after the results (Sec. 4), and at the published setting neither 7B rescorer separates from no rescoring (Holm p = 0.070, Table 1)."
+ "position": "Jev's 7.46% word error at the published decoder weight (6.93% re-tuned) has no shared measure with prior work: on the paper's own 978-sentence half of the T15 validation split and 3-gram lists, its OPT-6.7b arm gives 7.80% (7.20%) with paired 95% intervals including zero (Table 2); the prior published value for the same released network with the 5-gram stage is 6.67% on the hidden '25 public holdout (7.00% private), and LightBeam now reports a 10-seed mean of 2.36% on the private holdout. The language-model component (M07) is standard: earlier benchmark systems merge several decoders' outputs with one generative LLM call, none selects from one decoder's n-best list (Appendix), and this new format only matches OPT-6.7b, on one participant. Deployment (M13) is standard: hosted LLM calls as the language stage predate it; the new money-cost accounting favours Jev only against an idle dedicated GPU, at 282 ms against 27 ms latency (Table 4). The strongest overreach is \"matches\": the 0.20-point margin was fixed after the results (Sec. 4), and at the published setting neither 7B rescorer separates from no rescoring (Holm p = 0.070, Table 1)."
 }
