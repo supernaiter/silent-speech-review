@@ -1,0 +1,12 @@
+{
+ "short": "Best result of its time on continuous M2VTS digits (1.2% clean error vs 2.6% before), but the gain comes from in-step fusion on a stronger acoustic model, not the asynchrony modelling of the title.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Multispeaker continuous French digit strings (M2VTS, 37 speakers, five jack-knife cuts), clean speech, audio-visual word error rate",
+  "paper": "1.2% WER (0.3 SD over five cuts), MODEL 1, Table I; 2.5% at 15 dB white noise with a weight tuned on same-noise development data (Sec. IV-E)",
+  "prior_best": "2.6% WER clean, MODEL 2 with Gaussian-mixture HMMs [@dupont1998multistream]",
+  "today": "1.2% from this paper; no later continuous M2VTS digit result (later M2VTS work uses isolated digits [@miyajima2000mce; @lucey2002cepstral])",
+  "basis": "Same corpus, task, five-cut jack-knife design and metric as the 1998 version; the clean gain follows the audio-only gain (3.4% to 1.4%)."
+ },
+ "position": "On multispeaker continuous French digit strings from M2VTS, the paper's clean audio-visual error of 1.2% WER (Table I) [@dupont2000avmodel] more than halves the 2.6% of the authors' own 1998 system [@dupont1998multistream], the one earlier result on this task (Appendix), and still stands (Appendix). The changed component, stream integration (M06), is ahead on that result, but the gain comes from in-step combination on a stronger acoustic model, not from the asynchrony modelling of the title: audio alone fell from 3.4% to 1.4% between versions, and with noise-robust features the in-step MODEL 1 beats both out-of-step variants (4.3% mean WER against 5.1% and 4.8%, Table II). Learning which out-of-step states to keep is new, since none of the 11 earlier audio-visual recognizers does it (Appendix), but it helps only with the weaker PLP features. The claim that earlier stream-independent systems addressed isolated words does not hold: 7 of the 11 recognize connected or continuous strings and 4 let the streams drift within a unit (Appendix) [@jourlin1997weights; @andreobrecht1997masterslave]."
+}
