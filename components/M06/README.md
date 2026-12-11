@@ -3760,7 +3760,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`non-acoustic-speech-activity-detection.csv`](non-acoustic-speech-activity-detection.csv) (7345 slot-filled, 119 pattern match, usual design in 74, 4 read in full)
 - Inclusion rule: Include studies that detect speech versus non-speech (or voiced/unvoiced, mouth open/closed as a VAD proxy, speech onset/endpoint) from a non-acoustic signal: lip/face video, ultrasound tongue imaging, ultrasonic Doppler, radar, EMG, EMA, EEG/MEG/ECoG. Boundary: audio-visual systems count when a visual-only or non-acoustic branch is evaluated; papers that only apply an acoustic VAD to their audio match the pattern and inflate the upper bound.
-- Used in: [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../../reviews/voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/)
+- Used in: [Real-time audio-visual voice activity detection for speech recognition in noisy environments](../../reviews/real-time-audio-visual-voice-activity-detection-for-speech-recognition-in-noisy-environments/), [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../../reviews/voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/)
 
 ## noninvasive-decoding-segmentation
 
