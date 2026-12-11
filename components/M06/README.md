@@ -1416,6 +1416,20 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: EEG decoding studies (classification, text or speech decoding) that train a denoising diffusion model as part of the decoder, either jointly with a classifier, as a feature learner, or to generate training samples. Boundary: diffusion used only to synthesize EEG with no decoding result, reviews, and 'diffusion' in a non-generative sense (drift-diffusion, diffusion MRI) are excluded; versions of one study count once.
 - Used in: [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../../reviews/diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/), [Lightweight Diffusion-based Framework for Online Imagined Speech Decoding in Aphasia](../../reviews/lightweight-diffusion-based-framework-for-online-imagined-speech-decoding-in-aphasia/), [MultiDiffNet: A Multi-Objective Diffusion Framework for Generalizable Brain Decoding](../../reviews/multidiffnet-a-multi-objective-diffusion-framework-for-generalizable-brain-decoding/)
 
+## du-in-seeg-word-classifier-architecture
+
+- Table: [`du-in-seeg-word-classifier-architecture.csv`](du-in-seeg-word-classifier-architecture.csv) (7345 slot-filled, 6 pattern match, usual design in 3, 3 read in full)
+- Inclusion rule: Decoders evaluated on the Du-IN sEEG 61-word reading task with per-subject models; design compared: decoder architecture and whether it is pretrained on unlabelled recordings of the same subject. Boundary: models re-run as baselines inside another paper are not separate studies; reviews and papers that only cite the dataset are excluded; versions merged by title.
+- Used in: [NeuroSketch: A Practical Design Recipe for Neural Decoding](../../reviews/neurosketch-a-practical-design-recipe-for-neural-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Du-IN: Discrete units-guided mask modeling for decoding speech from Intracranial Neural signals | 2024 |  |
+| BrainStratify: Coarse-to-Fine Disentanglement of Intracranial Neural Dynamics | 2025 |  |
+| A Robust Multi-Scale Framework with Test-Time Adaptation for sEEG-Based Speech Decoding | 2025 |  |
+| NeuroSketch: A Practical Design Recipe for Neural Decoding | 2025 |  |
+| Du-IN-v2: Unleashing the Power of Vector Quantization for Decoding Cognitive States from Intracranial Neural Signals | 2024 |  |
+
 ## eeg-acoustic-feature-regression-backbone
 
 - Table: [`eeg-acoustic-feature-regression-backbone.csv`](eeg-acoustic-feature-regression-backbone.csv) (7345 slot-filled, 116 pattern match, usual design in 6, 6 read in full)
