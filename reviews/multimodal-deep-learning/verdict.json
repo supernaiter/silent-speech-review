@@ -1,0 +1,12 @@
+{
+ "short": "Best visual-only AVLetters result when published (64.4% vs 58.85%), now well behind (81.85%); the lead comes from using audio only in training, and fusion helps only in heavy noise.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "AVLetters 26-letter classification, visual input at test, first two repetitions per speaker train and third test, accuracy",
+  "paper": "64.4% ± 2.4% (video deep autoencoder trained with audio reconstruction) [@ngiam2011multimodal]",
+  "prior_best": "58.85% local binary patterns with SVM [@zhao2009lipreading], as listed by the target and by [@mesbah2019hahn]",
+  "today": "81.85% CorrRNN, features learned from audio and video, video at training and test, same split [@yang2017corrrnn] [later]; on CUAVE (target split) 90.88% audio-visual at 0 dB [@yang2017corrrnn] and 96.9% clean [@cangea2017xflow]",
+  "basis": "Same corpus, split, input condition at test and metric; the 5.55-point lead exceeds the 2.4-point (2 s.d.) initialization spread the authors report. On CUAVE earlier values use other splits and noise types, so there is no shared measure at publication."
+ },
+ "position": "On visual-only AVLetters letter classification (third repetition tested), the video deep autoencoder trained with audio as a reconstruction target reached 64.4% ± 2.4% [@ngiam2011multimodal], 5.55 points above the best earlier result, 58.85% with local binary patterns [@zhao2009lipreading], and today trails CorrRNN's 81.85% under the same split and condition [@yang2017corrrnn] [later]<!--calc-->. The lead comes from using audio only during feature learning (ahead): the authors' ablation shows the network falls below the earlier best without it, and none of the 12 earlier AVLetters or CUAVE recognizers in the Appendix trains visual features this way. Unsupervised deep features by themselves are standard, since the video RBM (54.2%) stays below local binary patterns. Fusion helps only in 0 dB white noise, and the shared representation loses to the authors' own CCA baseline in both directions. On CUAVE there is no shared measure with earlier work (Table 1b); its odd/even speaker split became the later protocol [@cangea2017xflow]."
+}
