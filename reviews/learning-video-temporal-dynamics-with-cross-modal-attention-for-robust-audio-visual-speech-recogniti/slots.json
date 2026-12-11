@@ -13,26 +13,26 @@
  },
  "M02": {
   "choice": [
-   "Training-only video targets: playback direction, speed, audio-video order; clean-audio refinement"
+   "Video direction, speed and audio-video order targets; clean-audio refinement"
   ],
-  "field": "No temporal target on the visual stream (160 of 160 prior)",
+  "field": "No temporal target on the visual stream",
   "n": null,
   "matched": 160,
-  "matched_tier": "pattern match (unique studies)",
+  "matched_tier": "confirmed (unique studies, classified at the matching passage)",
   "verdict": "ahead",
-  "note": "No earlier AVSR decoder trains direction or speed targets; targets alone 14.6% to 12.5% (Table 3).",
+  "note": "First use in a speech decoder; 14.6% to 12.5% (Table 3).",
   "sota": "[@kim2025mohave] 4.2% N-WER with these losses (2025)"
  },
  "M03": {
   "choice": [
-   "Fine-tuning noise-augmented AV-HuBERT Large, 0 dB noise on every utterance"
+   "Noise-augmented AV-HuBERT Large, noise on every utterance"
   ],
   "field": "Fine-tuning a pre-trained audio-visual encoder",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Comparators add training noise with probability 0.25.",
+  "note": "Comparators use probability 0.25.",
   "sota": "–"
  },
  "M04": {
@@ -61,14 +61,14 @@
  },
  "M06": {
   "choice": [
-   "Audio-to-video and video-to-audio cross-attention before the encoder"
+   "Two-way cross-attention before the encoder"
   ],
-  "field": "Concatenation named, among 160 prior",
+  "field": "Concatenation; cross-modal attention in 8 of 160 prior",
   "n": null,
-  "matched": 88,
+  "matched": null,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
-  "note": "8 of 160 prior use cross-modal attention; removing it 12.2% to 13.0% (Table 4b).",
+  "note": "Removing it: 12.2% to 13.0% (Table 4b).",
   "sota": "[@kim2025mohave] 4.2% N-WER (2025)"
  },
  "M07": {
@@ -80,7 +80,7 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Unchanged from the backbone recipe.",
+  "note": "Backbone recipe.",
   "sota": "–"
  },
  "M08": {
@@ -133,14 +133,14 @@
  },
  "M12": {
   "choice": [
-   "Four noise types, five SNRs; ablations on MUSAN babble only; no repeated runs"
+   "Four noise types, five SNRs; babble-only ablations; no repeated runs"
   ],
   "field": "Stated-SNR noise, one value per condition",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Babble source differs across Table 1 rows; no run spread.",
+  "note": "Babble source mislabelled for AV-HuBERT.",
   "sota": "–"
  },
  "M13": {
@@ -152,7 +152,7 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Under 5% added parameters.",
+  "note": "Under 5% added.",
   "sota": "–"
  }
 }
