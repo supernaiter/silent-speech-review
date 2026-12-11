@@ -1,0 +1,12 @@
+{
+ "short": "Best typed-sentence decoding from non-invasive MEG at release (0.39 WER, 0.31 CER vs 32% CER for v1); gain mostly from 10x more recordings; LLM gain not domain-matched, no no-brain control.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "decoding typed sentences from non-invasive brain recordings (MEG), open vocabulary, averaged over participants",
+  "paper": "0.39 WER and 0.31 CER over nine participants with 10 h each; the v1-style n-gram pipeline on the same encoder 0.26 CER and 0.43 WER",
+  "prior_best": "32% CER with MEG, 20 participants with 0.93 h each, no WER reported [@levy2025]",
+  "today": "unchanged; no [concurrent] or [later] typed-sentence decoder; intracortical typing reaches 1.6% WER [@jude2026]",
+  "basis": "Cross-paper comparison on CER changes language, cohort and sentences; within the paper the v1 keystroke-locked encoder retrained on the new corpus falls from 0.39 to 0.23 CER and CER falls log-linearly with hours on a fixed test set."
+ },
+ "position": "At first public in August 2026, Brain2Qwerty v2 [@zhang2026b2q2] gave the best typed-sentence decoding from non-invasive recordings, 0.39 word error rate (WER) and 0.31 character error rate (CER) over nine typists, against 32% CER and no WER for Brain2Qwerty v1 with 0.93 h of MEG per participant [@levy2025]; no [concurrent] or [later] work in the Appendix decodes typed sentences. The gain is carried by the training recordings (M03, ahead): on the new corpus the v1 keystroke-locked encoder falls from 0.39 to 0.23 CER, and a v1-style n-gram pipeline reaches 0.26 CER and 0.43 WER (Fig. 3). The CTC encoder (M06) and the tuned language model reading MEG word tokens (M07) are standard among 26 earlier EEG or MEG sentence decoders (Appendix); the language model lowers WER from 0.43 to 0.39 but raises CER to 0.31, and it was tuned on in-domain sentences while the n-gram was trained on WikiText-103. The \"real-time\" wording overreaches: the model is non-causal, as the authors concede. With no no-brain baseline, the share of the 0.39 WER supplied by the tuned model's prior over generated sentences is unmeasured."
+}
