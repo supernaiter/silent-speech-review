@@ -205,6 +205,35 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same population as M05 body-conducted-sensor-with-air-microphone; design compared is whether quantitative noise tests expose the conducted sensor to the noise (noise physically present while recording, or noise recorded through both channels) or add noise digitally to the air channel only. Boundary: a paper naming both protocols is counted under each; qualitative field recordings do not count as a quantitative test.
 - Used in: [Adaptation for Soft Whisper Recognition Using a Throat Microphone](../../reviews/adaptation-for-soft-whisper-recognition-using-a-throat-microphone/), [NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction](../../reviews/nasovoce/), [Non-Audible Murmur (NAM) Recognition](../../reviews/non-audible-murmur-nam-recognition/), [Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin](../../reviews/non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin/)
 
+## brain-concept-decoding-chance-test
+
+- Table: [`brain-concept-decoding-chance-test.csv`](brain-concept-decoding-chance-test.csv) (6960 slot-filled, 93 pattern match, usual design in 7, 5 read in full)
+- Inclusion rule: EEG or MEG classifiers of the identity or semantic category of words or object concepts, elicited during reading, listening, viewing or concept imagery; imagined or overt speech-item classifiers, multi-word text generators, phonetic categorization, perception studies without a classifier, reviews and datasets excluded. Labelled by whether decoding accuracy is tested against chance with a statistical test (binomial, permutation, t-test or rank test).
+- Used in: [Hierarchic-EEG2Text: Assessing EEG-To-Text Decoding across Hierarchical Abstraction Levels](../../reviews/hierarchic-eeg2text-assessing-eeg-to-text-decoding-across-hierarchical-abstraction-levels/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| SI-SD: Sleep Interpreter through awake-guided cross-subject Semantic Decoding | 2023 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Using data from cue presentations results in grossly overestimating semantic BCI performance | 2024 |  |
+| Shared and modality-specific brain regions that mediate auditory and visual word comprehension | 2020 |  |
+| Decoding the Mind: Neural Differences and Semantic Representation in Perception and Imagination Across Modalities | 2024 |  |
+| Semantic categorization of naming responses based on pre-articulatory EEG | 2023 |  |
+| Decoding Semantics from Dynamic Brain Activation Patterns: From Trials to Task in EEG | 2024 |  |
+| Brain wave recognition of words | 1997 |  |
+| ICA-Based Imagined Conceptual Words Classification on EEG Signals | 2017 |  |
+| How are visual words represented? Insights from EEG-based visual word decoding, feature derivation and image reconstruction | 2019 |  |
+| A multivariate comparison of electroencephalogram and functional magnetic resonance imaging to electrocorticogram using visual object representations in humans | 2022 |  |
+| Kaneshiro et al., A representational similarity analysis of the dynamics of object processing using single-trial EEG classification | 2015 |  |
+| Zhu et al., EEG-ImageNet | 2024 |  |
+| Carlson et al., Representational dynamics of object vision (MEG) | 2013 |  |
+| Cichy et al., Resolving human object recognition in space and time (MEG) | 2014 |  |
+| Spampinato et al., Deep learning human mind for automated visual classification | 2017 |  |
+| Tirupattur et al., ThoughtViz | 2018 |  |
+| Singh et al., EEG2IMAGE | 2023 |  |
+| Song et al., Decoding natural images from EEG for object recognition (NICE) | 2023 |  |
+| Singh et al., Learning robust deep visual representations from EEG brain recordings | 2024 |  |
+
 ## brain-text-generation-test-controls
 
 - Table: [`brain-text-generation-test-controls.csv`](brain-text-generation-test-controls.csv) (6960 slot-filled, 688 pattern match, usual design in 23, 7 read in full)
