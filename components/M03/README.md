@@ -1198,6 +1198,50 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Setting above (closed-loop intracranial speech decoders); classified by calibration regime across days: decoder trained or refit in the session or on the day of use; trained on data accumulated over weeks or months and refit; or one frozen decoder (and frozen normalization) used online for a month or more. Boundary: offline stability analyses are noted but do not count as online use; non-speech BCIs (cursor, click) are named from the target's own citations, not counted.
 - Used in: [Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months](../../reviews/stable-decoding-from-a-speech-bci-enables-control-for-an-individual-with-als/)
 
+## intracranial-cross-patient-speech-decoder-training
+
+- Table: [`intracranial-cross-patient-speech-decoder-training.csv`](intracranial-cross-patient-speech-decoder-training.csv) (1526 slot-filled, 228 pattern match, usual design in 5, 9 read in full)
+- Inclusion rule: Human intracranial studies (ECoG, uECoG, sEEG, intracortical) that decode speech or language (units, words, sentences, acoustics, semantics, or speech events) with a decoder whose training uses data from more than one participant: pooled training, pretraining on other participants, transfer of a trained model, or alignment of participants' activity. Boundary: per-participant decoders that only average results over participants are excluded; pooling across sessions of one participant is excluded; group-level encoding statistics are excluded; non-intracranial work (fMRI, MEG, EEG) is outside the population and named separately when it holds the same design; versions of one study count once.
+- Used in: [Shared latent representations of speech production for cross-patient speech decoding](../../reviews/shared-latent-representations-of-speech-production-for-cross-patient-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| arxiv-2405.18639 |  |  |
+| Towards Unified Neural Decoding with Brain Functional Network Modeling |  |  |
+| NeuroSketch: A Practical Design Recipe for Neural Decoding | 2025 |  |
+| BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding |  |  |
+| Cross-Subject Semantic Decoding with Shared-Space Alignment for Generalized Neural Representation Learning | 2026 |  |
+| Cross-Subject Semantic Decoding with Shared-Space Alignment for Generalized Neural Representation Learning | 2026 |  |
+| Transfer learning via distributed brain recordings enables reliable speech decoding | 2025 |  |
+| Speech sequencing in the human precentral gyrus | 2025 |  |
+| Distinct neural processes link speech planning and execution | 2026 |  |
+| doi-10.1038-s41593-020-0608-8 |  |  |
+| Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects | 2024 |  |
+| Transformer-based neural speech decoding from surface and depth electrode signals | 2025 |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces | 2026 |  |
+| Subject-Agnostic Transformer-Based Neural Speech Decoding from Surface and Depth Electrode Signals | 2024 |  |
+| Cross-subject decoding of human neural data for speech Brain Computer Interfaces | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| Speech mode classification from electrocorticography: transfer between electrodes and participants | 2025 |  |
+| Machine translation of cortical activity to text with an encoder-decoder framework | 2020 |  |
+| Subject-Agnostic Transformer-Based Neural Speech Decoding from Surface and Depth Electrode Signals | 2024 |  |
+| Subject-Agnostic Transformer-Based Neural Speech Decoding from Surface | 2025 |  |
+| Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects | 2024 |  |
+| Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects | 2024 |  |
+| Transformer-based neural speech decoding from surface and depth electrodes | 2025 |  |
+| Transformer-based neural speech decoding from surface and depth electrode signals | 2025 |  |
+| Transfer learning via distributed brain recordings enables reliable speech decoding | 2025 |  |
+| Transfer learning via distributed brain recordings enables reliable speech decoding | 2025 |  |
+| Transfer learning via distributed brain recordings enables reliable speech decoding | 2025 |  |
+| Transfer learning via distributed brain recordings enables reliable speech decoding | 2025 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| Distinct neural processes link speech planning and execution | 2026 |  |
+| Speech mode classi | 2025 |  |
+| Single-neuronal elements of speech production in humans | 2024 |  |
+| Du-IN: Discrete units-guided mask modeling for decoding speech from Intracranial Neural signals | 2024 |  |
+| A cross-species neural foundation model for end-to-end speech decoding | 2025 |  |
+
 ## length-curriculum
 
 - Table: [`length-curriculum.csv`](length-curriculum.csv) (18 confirmed, 71 candidates read, 5 unread)

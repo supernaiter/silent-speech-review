@@ -1,0 +1,50 @@
+Evaluator: a language model separate from the writer
+
+Evaluation of the current work-dir files (after the writer's update that added Khanna 2024: 6 prior / 15 unique studies). Sources checked: target AIP text (wiki doi-10.1038-s41467-026-75455-1, sc_text.txt; the article itself, accepted version), Singh 2025 (wiki doi-10.1038-s41467-025-63825-0 and Crossref history), Du-IN (wiki arxiv-2405.11459), Fogg 2026 (wiki doi-10.64898-2026.07.23.739430), Boccato 2026 (wiki), SI-SD (wiki arxiv-2309.16457, excluded: scalp EEG), arXiv abstract of 2410.12866, Crossref for every DOI in the reference list.
+
+## Findings
+
+1. **major: the standing is circular, and the "first demonstration" basis for M03 is wrong.**
+   Text: "When it appeared in August 2025 this was a first of its kind (Appendix): one patient's speech decoder trained on other patients' intracranial recordings aligned to that patient … where the closest earlier pooling … only matched per-participant models"; M03: "Verdict: ahead, as a first demonstration in intracranial speech decoding (Appendix) that aligned data from other patients beat the patient's own decoder"; verdict.json `at_publication: "first of its kind"`.
+   Evidence: the "task" is defined by the paper's own design (alignment), so "first of its kind" holds by construction. The capability, other patients' data improving one patient's intracranial speech decoder, was already shown in Makin 2020 (prior; pretraining on participant b cut participant a's WER by about 17%, notes p1). The review cites this itself under State of the art and in `standing.prior_best`. The Verdict sentence names only Chen 2024 ("only matched"), which reads as though no earlier pooling had beaten a per-participant decoder. The (c) "first demonstration" route therefore does not apply. What remains is (a) by design: no prior study aligns participants' activity to a target before pooling.
+   Fix: base M03 `ahead` on rule (a), by design, and drop "first demonstration". In the first Verdict sentence, give Makin's 17% WER cut as the earlier cross-participant gain next to Chen. Set `standing.at_publication` to "no shared measure", or keep "first of its kind" but scope it explicitly to aligning activity before pooling, and say in the same sentence that cross-participant gains (Makin 2020) predate it. Update `short` to match ("First to align …", not a first cross-patient gain).
+
+2. **major: the prior population misses at least two multi-participant intracranial speech decoders, so "0 of 6" has the wrong denominator.**
+   Text: "of the 6 earlier ones that use more than one participant"; Appendix "Prior (first public before 2025-02): 6 studies"; slots.json M03 `n: 6`.
+   Evidence:
+   - **Du-IN** (Zheng et al., arXiv 2405.11459, May 2024; NeurIPS 2024; in the wiki, absent from the 510 candidates). It decodes 61 words from sEEG recorded while 12 subjects read words aloud. Its "Du-IN (poms)" variant is "pre-trained across multiple subjects" with "different spatial encoders for different subjects" and a shared transformer (Appendix, Tables 10-12). Multi-subject pretraining did not beat per-subject pretraining (59.18% against 62.70%).
+   - **H2DiLR** (Wu et al., arXiv 2410.12866, 13 Oct 2024; ICLR 2025; not in the wiki). It decodes Mandarin lexical tones from multi-subject sEEG with shared ("homogeneity") and subject-specific representations, a unified multi-subject decoder.
+
+   Neither aligns each participant to a target participant. In Du-IN, subject-specific input encoders feed a shared backbone, which belongs to the participant-specific input-layer family. For H2DiLR this is judged from its abstract only. So `ahead` by design survives, but the count does not. These two also add a "participant-specific input layer plus shared backbone" design (n = 2 with Yuan and Makin) that the Usual approach line should name. Wu 2025 (arXiv 2506.12055) is the same group's follow-up and is already listed as concurrent.
+   Fix: include both and make the denominator 8 (0 of 8). Add the design row and cite Du-IN in the Usual approach line, and update `n` in slots.json, the verdict.json basis and linkedin.txt ("none of eight").
+
+3. **major: the "today" line and the M03 state-of-the-art cell compare across tasks and metrics, and "largest" is unsupported.**
+   Text: "today the largest cross-patient gain is a decoder trained across six intracortical users with over 50% lower relative word error rate than per-user models [3]"; table M03 SOTA cell "[3] (2026, later): one model across six intracortical users, over 50% lower relative WER"; verdict.json `today`.
+   Evidence: Fogg 2026 (bioRxiv preprint, July 2026) is chronic intracortical, attempted-speech, large-vocabulary sentence decoding with a language model. The number is a relative WER reduction (51.1% offline mean, 55.9% closed loop). It sets a per-user projection network in front of a shared decoder; it does not use CCA alignment. Ranking it as "the largest" gain against a 9-way phoneme-accuracy gain from acute micro-ECoG mixes metric and condition. The rules allow state-of-the-art cells only for the same task and condition. Fogg's own background also cites a concurrent multi-user foundation model (Zhang et al., arXiv 2511.21740, about 20% relative WER, two users) and a later cross-brain transfer study (Levin et al., bioRxiv 2026-01). Neither appears in the concurrent or later lists.
+   Fix: write "Today, on a different task (intracortical sentence decoding), a jointly trained multi-user decoder reports a 51% mean relative WER reduction over per-user models (preprint) [3]", without "largest". Set the M03 SOTA cell to "–", or state the different task in the cell. Add Zhang 2025 [concurrent] and Levin 2026 [later] to the Appendix.
+
+4. minor: the quote is cut before its end. Text: "the first study, to our knowledge, to use neural activity aligned across human patients" (Discussion). Evidence: the source continues "for speech decoding." Fix: quote the full clause, including the preceding "While cross-patient speech decoding has been previously investigated using transfer learning", which also supports finding 1.
+
+5. minor: the "Weak reference" sentence overstates. Text: "Patients and settings differ, but the aligned 0.31 stays below them." Evidence: Duraivel 2023 per-patient values run from 20.92% to 42.96%; 0.31 is above S3 (20.92%) and below only the mean (about 36.6%). The target also reports balanced accuracy (Methods), while the 2023 values are accuracies. Fix: "the aligned 0.31 stays below their mean of about 36.6%<!--calc-->". Mention the metric difference in the same clause.
+
+6. minor: "real-time" is offline. Text: "The real-time patient-specific decoder sits at chance". Evidence: the section is titled "Cross-patient alignment improves speech decoding in a simulated real-time environment". Fix: "The simulated real-time (causal, offline) patient-specific decoder". Also credit the authors' own explanation ("likely due to our limited amount of data paired with the complex CTC-RNN decoding model", Results). As written, it reads as the review's finding.
+
+7. minor: the location for S3's data share is wrong. Text: "S3 has one third of the data of the others (Fig. 4e)". Evidence: Fig. 4e excludes S3 ("we chose to exclude S3"). The one-third statement is in the Results text beside Fig. 4b. Fix: cite "(Results, Fig. 4b)".
+
+8. minor: an inference is stated as fact. Text: "Gains with sparse sEEG [11] and small intracortical arrays [3] show this is a limit of the PCA-CCA pipeline, not of cross-patient decoding". Evidence: [11] is concurrent and [3] is later. Both use other designs (a shared recurrent encoder, per-user projections), tasks and metrics, so they suggest the point rather than show it. Fix: "suggest that the density requirement belongs to the PCA-CCA pipeline rather than to cross-patient decoding".
+
+9. minor: banned word "folders" before the References and in the JSON. Text: Appendix "230 further folders with main-text keyword matches; 510 candidate folders … 30 folders included"; extra.json and <slug>.json key `fulltext_only_folders`. Evidence: writer_lessons bans "folders" in published text and JSON. Fix: "records" or "entries" (e.g. "230 further entries with main-text keyword matches; 510 candidate entries … 30 entries included"). Rename the JSON key or drop it from the published JSON.
+
+10. minor: venue and status are out of date. Text: header "Nature Communications, 2026 (article in press)"; ref 1 "accepted 2026-07-01, article in press". Evidence: Crossref lists the article as published, first online 2026-07-16, *Nature Communications* 17, 8716. Fix: "Nature Communications 17, 8716 (2026)". Keep the bioRxiv first-public date of 2025-08-21; its ±6-month window and the prior cutoff of 2025-02 are correct.
+
+11. minor: linkedin.txt overstates the provenance. Text: "though the method comes from animal and fMRI work". Evidence: the CCA latent-alignment method comes from Safaie 2023 (animals). Tang and Huth use a different functional-alignment method on fMRI. Fix: "though latent alignment comes from animal work and functional alignment had been used across fMRI participants". After fixes 1-3, also change "none of six" to "none of eight".
+
+Checked and correct:
+- Numbers against the target: 0.19, 0.24, 0.31, 0.29 to 0.53, 68.5 min (Table S3), 87.1/88.4/79.4% PER, 25.3 h for 10% PER (Fig. S23), 6x12 grids and pitch under 3 mm, at most 52 sequences, 5% of target trials.
+- Own arithmetic: 29% relative gain, means without S3 of about 0.23 and 0.28, 36.6% mean.
+- Comparator values: Chen 0.837 against 0.831; Makin about 17%; Singh 57% to 45% PER; Duraivel 2024 38.3%; Fogg over 50%.
+- Labels: Singh 2025 is [concurrent] (received 2024-09-02, first online 2025-10-01; no earlier preprint found). Liu 2025 is [concurrent] (first online 2025-07-16). Boccato 2026 is [later].
+- Every DOI in the reference list matches its title, venue, volume and pages in Crossref.
+- Body length is within limits. `short` has no slot codes. No M12 section is raised.
+
+Count: 11 findings (3 major, 8 minor).
