@@ -1,0 +1,69 @@
+{
+ "slug": "two-heads-are-better-than-one-audio-visual-speech-error-correction-with-dual-hypotheses",
+ "target": "arxiv-2510-13281-twoheads",
+ "first_public": "2025-10",
+ "slots": {
+  "M07": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "avsr-separate-recognizer-hypothesis-composition",
+     "inclusion_rule": "AVSR and lip-reading decoders whose study record names audio-visual speech recognition (349 unique studies matched; target, 25 non-decoders and version duplicates excluded), each labelled by the use-time second pass it applies to recogniser output: none or an external language model; an LLM that corrects the N-best list of one recogniser (generative error correction), with or without audio or visual features; late or decision-level fusion of separately trained single-modality recognisers without an LLM; or an LLM that composes the N-best lists of separate audio and visual recognisers. Boundary: LLM decoders that take audio and visual features directly (end-to-end LLM AVSR) are not second passes; related-work mentions do not count; versions of one study count once; dated against 2025-10 (prior before 2025-04, [concurrent] 2025-04 to 2026-04).",
+     "pattern": "audio[- ]visual speech recognition|audiovisual speech recognition|\\bavsr\\b",
+     "design_field": "full-text design labels",
+     "metric": "LRS2 WER under joint audio-visual corruption"
+    }
+   ]
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "avsr-time-resolved-modality-reliability",
+     "inclusion_rule": "Same AVSR decoder population as the M07 topic (target and non-decoders excluded), labelled by whether the system estimates the reliability of each stream over time at use time and uses it to guide fusion (confidence or reliability measures, reliability scores, dynamic stream weights driven by such measures), and whether that estimate is passed to an LLM as text. Boundary: fixed or oracle stream weights set from known SNR do not count; related-work mentions do not count; dated against 2025-10.",
+     "pattern": "same population",
+     "design_field": "full-text design labels",
+     "metric": "WER change from reliability guidance"
+    }
+   ]
+  },
+  "M12": {
+   "class": "incidental",
+   "note": "baseline set omits a matched end-to-end robust AVSR model; MuAViC main-text table shows 4 of 8 languages; baselines trained on a different SNR range"
+  },
+  "M13": {
+   "class": "incidental",
+   "note": "latency conceded, not measured"
+  },
+  "M01": {
+   "class": "inherited",
+   "lineage": "LRS2/LRS3 voiced speech"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "transcripts; synthetic corruption masks label reliability"
+  },
+  "M03": {
+   "class": "inherited",
+   "lineage": "frozen pretrained heads, LoRA on the LLM (GER lineage)"
+  },
+  "M04": {
+   "class": "inherited"
+  },
+  "M05": {
+   "class": "inherited"
+  },
+  "M08": {
+   "class": "inherited"
+  },
+  "M09": {
+   "class": "inherited"
+  },
+  "M10": {
+   "class": "inherited"
+  },
+  "M11": {
+   "class": "inherited"
+  }
+ }
+}

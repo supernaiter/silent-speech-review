@@ -1,0 +1,12 @@
+{
+ "short": "Best LLM error corrector on corrupted LRS2 at release (13.2% vs 23.3% WER); omits robust end-to-end AVSR, which matches it on LRS2 and is 2.6x better on LRS3.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS2 audio-visual speech recognition with joint corruption (audio SNR -10 to 10 dB, half of video segments occluded), LLM error-correction systems, WER",
+  "paper": "13.2% (DualHyp + RelPrompt, Whisper-large-v3 and BRAVEn-large heads, TinyLlama)",
+  "prior_best": "23.3%, GER on Auto-AVSR hypotheses, and 24.7%, LipGER [@ghosh2024lipger], both run by the authors under the same protocol [@kim2026dualhyp]",
+  "today": "7.9%, the same framework on an end-to-end CAV-MoHAVE AVSR head [@kim2025thesis], [concurrent]; that head alone 13.6%",
+  "basis": "Same split, corruption draw and metric within the paper and the dissertation; the end-to-end CAV2vec reports a related but not identical protocol on LRS2 [@kim2025cav2vec] and is not used for the standing."
+ },
+ "position": "On LRS2 with both streams corrupted (audio SNR −10 to 10 dB, half of the video occluded), DualHyp with reliability prompts reached 13.2% WER at publication, a new best among LLM error correctors run under that protocol, against 23.3% for GER on Auto-AVSR hypotheses and 24.7% for LipGER (Table 3a) [@kim2026dualhyp]; today the best on the same protocol is 7.9%, the same framework on an end-to-end robust AVSR head in the first author's [concurrent] dissertation, where that head alone scores 13.6% [@kim2025thesis]. The changed second pass (M07), an LLM composing separate ASR and VSR N-best lists, is ahead: the three earlier AVSR systems with LLM correction each correct one recogniser's list (Appendix) [@chen2024uadf; @ghosh2024lipger; @liu2025avger], and against the label-matched audio-only corrector WER falls from 24.6% to 14.2%. The reliability tokens (M06) are standard: time-resolved stream reliability guided fusion in 12 earlier AVSR systems (Appendix) [@hong2023avrelscore; @yu2022dfn], and as prompt text it buys about one point. The main overreach is the baseline set: the headline 57.7% gain is against zero-shot Whisper, and no end-to-end AVSR model trained under the adopted corruption protocol is compared, although such a model matches DualHyp on LRS2 (13.6% against 13.2%) and is 2.6 times better on LRS3 (4.0% against 10.5%) [@kim2025thesis]<!--calc-->."
+}
