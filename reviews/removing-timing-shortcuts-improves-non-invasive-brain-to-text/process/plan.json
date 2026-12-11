@@ -1,0 +1,40 @@
+{
+ "target": "arxiv-2609-40359-shortcuts",
+ "slug": "removing-timing-shortcuts-improves-non-invasive-brain-to-text",
+ "changed": [
+  "M06",
+  "M12"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Perceived-speech recordings of the public LibriBrain100 dataset.",
+  "M02": "T5-large word embeddings with D-SigLIP from d'Ascoli et al. 2025.",
+  "M03": "Per-participant training as in the d'Ascoli line; validation-set temperature and development-set LM weight.",
+  "M04": "Perception only, as in the LibriBrain benchmark line.",
+  "M05": "306-channel MEG as recorded in LibriBrain100.",
+  "M07": "Language-model rescoring follows the same group's Unlocking (2025) line, with a frozen Qwen3-8B and a clinical prompt.",
+  "M08": "Word sequences over a closed vocabulary with known positions, as in the d'Ascoli and Unlocking line.",
+  "M09": "Offline study; none.",
+  "M10": "Offline study; none.",
+  "M11": "Sentences assembled from held-out word occurrences; references are the stimulus transcripts.",
+  "M13": "Laboratory MEG; no device claim."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "noninvasive-perceived-word-decoder-architecture",
+   "reuse": "components/M06/noninvasive-perceived-word-decoder-architecture.json",
+   "inclusion_rule": "Perception decoders from scalp EEG or MEG (see audit); design compared: word-onset windows decoded jointly by a sentence-level model versus each window scored alone; prior before 2026-03.",
+   "metric": "WER on the clinical benchmark; balanced top-1 among 50 words for the shortcut controls",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "noninvasive-perceived-word-evaluation",
+   "reuse": "components/M12/noninvasive-perceived-word-evaluation.json",
+   "inclusion_rule": "The same population; design compared: whether a no-brain input control is run and whether it keeps the window structure of the real input.",
+   "metric": "presence of a no-brain input control",
+   "better": "higher"
+  }
+ ]
+}

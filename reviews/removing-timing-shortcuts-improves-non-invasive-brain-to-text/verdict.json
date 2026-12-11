@@ -1,0 +1,12 @@
+{
+ "short": "Shows most of the gain from joint word-window MEG decoding is reproducible from timing alone; on its own one-listener benchmark the simpler decoder reaches 36.6% WER only with five responses per word.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "Clinical Communication benchmark introduced by the paper: 100 Core sentences over 92 words, LibriBrain100 subject 0 listening MEG, word positions and sentence length given, frozen Qwen3-8B rescoring; one and five responses per word",
+  "paper": "65.6% WER (one response), 36.6% (five); isolated word-level accuracy 9.5% balanced top-1 among 50 words",
+  "prior_best": null,
+  "today": null,
+  "basis": "No earlier or later published result on the benchmark; the authors' re-run of the joint decoder [@dascoli2025] gives 77.3% and 79.4% and the language model alone 73.8% (Table 1); on the word-level measure the joint decoder's 22.3% is matched by a no-brain signal (22.0%)."
+ },
+ "position": "The paper [@jayalath2026shortcuts] introduces its own 92-word clinical sentence benchmark (one listening-MEG participant, word onsets and sentence length given), so no earlier result exists; against the authors' re-run of the joint-window decoder [@dascoli2025] with the same rescoring it reaches 65.6% against 77.3% WER with one response per word and 36.6% against 79.4% with five, and against the language model alone (73.8%) the one-response gain is 8.2 points<!--calc-->. On the field's word-level measure (balanced top-1 among 50 words) the isolated decoder stays below the joint one, 9.5% against 22.3%, a gap the paper's control attributes to timing. That control (M12) is ahead: train-and-test noise controls existed [@jo2025noise], but none of the 8 earlier no-brain controls among 41 perception decoders keeps the shared samples of neighbouring windows (Appendix), and a signal with no brain data reaches 22.0%. Scoring each window alone (M06) is the field's usual design and standard; its margin follows from the control rather than from a new decoder."
+}
