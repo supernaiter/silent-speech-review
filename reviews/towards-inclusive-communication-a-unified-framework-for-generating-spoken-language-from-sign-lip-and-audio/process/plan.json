@@ -1,0 +1,41 @@
+{
+ "target": "arxiv-2508.20476",
+ "first_public": "2025-08",
+ "window": "prior before 2025-02; [concurrent] 2025-02 to 2026-02; [later] after 2026-02",
+ "setting": "text generation from visual or acoustic speech and from sign-language video: LRS3 VSR/ASR/AVSR and How2Sign sign-language translation",
+ "changed": [
+  "M03",
+  "M05"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "voiced TED speech (LRS3) and How2Sign signing with mouthing",
+  "M02": "transcripts and English translations; LRS3 lip-reading loss added as auxiliary supervision for translation",
+  "M04": "voiced speech and signing; NOISEX babble in training and test",
+  "M06": "length adapters to 12.5 Hz, channel concatenation, MLP into LLaMA 3.2-3B (frame-wise fusion of MMS-LLaMA, same group)",
+  "M07": "LLM decoder, no external LM",
+  "M08": "English text",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "public How2Sign and LRS3 test splits",
+  "M12": "one run each, seed 1; checkpoint and ratio selection set not stated",
+  "M13": "8 A6000 GPUs for training; no inference cost"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "modality-dropout-training",
+   "reuse": "components/M03/modality-dropout-training.json",
+   "inclusion_rule": "VSR/AVSR systems dated against 2025-08 that train one set of weights for more than one input type: audio, video and audio-visual speech; decoded by an LLM; sign-language video with speech input. Separate fine-tuning per task, one LLM per task, mentions and dataset papers do not count.",
+   "metric": "LRS3 VSR/ASR/AVSR WER at matched labelled hours; How2Sign BLEU-4 without YouTube-ASL pre-training"
+  },
+  {
+   "slot": "M05",
+   "topic": "mouth-channel-in-sign-language-decoding",
+   "reuse": null,
+   "inclusion_rule": "Sign-language recognition or translation and cued-speech recognition systems with text or gloss output (in the collection, cited by the target, or found as the closest prior), classified by whether the mouth or face region enters as a separate stream next to the manual stream. Perception studies, datasets without a decoder, sign synthesis and surveys are excluded.",
+   "metric": "BLEU-4 gain from adding a mouth stream; How2Sign BLEU-4"
+  }
+ ],
+ "m12": "table row; the 0.5 BLEU-4 VSR-loss step and 0.8 two-stage step go to the claims section against a 10-run SD of 0.82-0.88 BLEU-4 on PHOENIX14T"
+}
