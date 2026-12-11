@@ -1,0 +1,1643 @@
+{
+ "topic": "eeg-reading-text-intermediate-semantic-target",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*\\bscalp_eeg\\b)(?=.*(zuco|eeg[- ]?to[- ]?text|eeg2text|brain[- ]to[- ]text|open[- ]vocabulary|sentence[- ]level (text|decod)|text decod|semantic (anchor|intent|decod)|natural reading|chineseeeg))",
+ "scope": "ledger",
+ "fulltext_pattern": "zuco",
+ "inclusion_rule": "Decoders that output sentence-level text, or rank sentences, from scalp EEG recorded while participants read sentences (ZuCo, ChineseEEG and similar reading corpora), including re-evaluations of such decoders and decoders the target cites; versions merged. Design compared: the decoding target, either the full sentence (sequence-to-sequence or EEG-conditioned language-model generation) or an intermediate set of content words or semantic units recovered from EEG and then turned into a sentence. Excluded: datasets without a decoder, reviews, listening, speech-production and imagined-speech studies, word- or concept-classification only, passage retrieval for a query.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 40,
+  "string_match_unique": 32,
+  "fulltext_only_folders": 65
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.architecture={'decoder_types': ['speech_decoders'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.clinph.2025.2110942"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='spelling'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.clinph.2025.2110942"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='brain_to_text']",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.clinph.2025.2110942"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='modalities': ['ieeg_ecog_seeg'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.clinph.2025.2110942"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='neuropixels'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.clinph.2025.2110942"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='microelectrode']}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.clinph.2025.2110942"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture={'classifiers': ['svm'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-13211074-imgrev"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='cnn'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-13211074-imgrev"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='rnn'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-13211074-imgrev"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='transformer']",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-13211074-imgrev"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "top-?5|sentence retriev|bleu-?1",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "top5",
+   "value": 67.6,
+   "unit": "percent",
+   "raw": "Top-5 sentence retrieval (5-kw CoT+RAG)",
+   "pid": "arxiv-2604.16370-bcliplm",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "BLEU-1",
+   "value": 45.2,
+   "unit": "percent",
+   "raw": "45.2%",
+   "pid": "osf-g34v7-istals",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "word-level BLEU-1",
+   "value": 21.93,
+   "unit": "percent",
+   "raw": "DELTA word-level BLEU-1",
+   "pid": "arxiv-2511.21746",
+   "year": 2025,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "arxiv-2607.25626",
+  "pmc-12635066-lowlat",
+  "arxiv-2604.16370",
+  "arxiv-2412.06695",
+  "pmc-12864990-readlisten",
+  "pmc-11680895-megreading",
+  "arxiv-2609-36736-bcreview",
+  "arxiv-2502.17465",
+  "doi-10.1002-hbm.26577",
+  "arxiv-2501.06326",
+  "arxiv-2405.02165",
+  "pmc-10278671-readrhythm",
+  "arxiv-2602.20932",
+  "uef-20261375-listenss",
+  "doi-10.1038-s41597-025-06346-1",
+  "doi-10.3389-fninf.2025.1561401",
+  "doi-10.21203-rs.3.rs-10426644-v1",
+  "arxiv-2511.21746",
+  "doi-10.1038-s41597-025-06213-z",
+  "pmc-11582579-chisco",
+  "doi-10.1007-s00521-024-10456-z",
+  "arxiv-2603.03312",
+  "pmc-12770527-eegtotext",
+  "pmc-12635066-eeg-handwrite",
+  "arxiv-2605.17503-rag",
+  "pmc-12213581-llmeeg",
+  "doi-10.3389-fnins.2026.1899770",
+  "pmc-13461706-cliplm",
+  "pmc8314009_eegnlp",
+  "osf-g34v7-istals"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2112.02690",
+   "key": "t:openvocabularyelectroencephalographytotextdecodingandzeroshotsentimentclassifica",
+   "title": "Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; first public 2021-12; target: full sentence"
+  },
+  {
+   "pid": "arxiv-2309.01848",
+   "key": "t:ahumancentricmetaverseenabledbybraincomputerinterfaceasurvey",
+   "title": "A Human-Centric Metaverse Enabled by Brain-Computer Interface: A Survey",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2309.01848 | title=A Human-Centric Metaverse Enabled by Brain-Computer Interface: A Survey | venue=survey",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "arxiv-2311.09889",
+   "key": "t:brainllmgenerativelanguagedecodingfrombrainrecordings",
+   "title": "BrainLLM: Generative Language Decoding from Brain Recordings",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "fMRI, not scalp EEG"
+  },
+  {
+   "pid": "arxiv-2312.10987",
+   "key": "t:rethinkingcrosssubjectdatasplittingforbraintotextdecoding",
+   "title": "Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2312.10987 | title=Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding | venue=AAAI 2024;",
+   "decision": "include",
+   "reason": "prior; first public 2023-12; target: full sentence"
+  },
+  {
+   "pid": "arxiv-2405.02165",
+   "key": "t:eeg2textopenvocabularyeegtotextdecodingwitheegpretrainingandmultiviewtransformer",
+   "title": "EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; first public 2024-05; target: full sentence"
+  },
+  {
+   "pid": "arxiv-2407.07595",
+   "key": "t:scalinglawinneuraldatanoninvasivespeechdecodingwith175hoursofeegdata",
+   "title": "Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2407.07595 | doi=10.48550/arxiv.2407.07595 | title=Scaling Law in Neural Data: Non-Invasive Speech Decodi",
+   "decision": "exclude",
+   "reason": "speech production EEG"
+  },
+  {
+   "pid": "arxiv-2412.06695",
+   "key": "t:towardsbrainpassageretrievalaninvestigationofeegqueryrepresentations",
+   "title": "Towards Brain Passage Retrieval -- An Investigation of EEG Query Representations",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "EEG query representation for passage retrieval, not decoding the read sentence"
+  },
+  {
+   "pid": "arxiv-2501.06326",
+   "key": "t:oncreatingabraintotextdecoder",
+   "title": "On Creating A Brain-To-Text Decoder",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech EEG word error rates, not reading"
+  },
+  {
+   "pid": "arxiv-2502.17465",
+   "key": "t:bridgingbrainsignalsandlanguageadeeplearningapproachtoeegtotextdecoding",
+   "title": "Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; first public 2025-02; target: full sentence"
+  },
+  {
+   "pid": "arxiv-2505.10356",
+   "key": "t:decodingthemultimodalmindgeneralizablebraintotexttranslationviamultimodalalignme",
+   "title": "Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2505.10356 | title=Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal A",
+   "decision": "include",
+   "reason": "prior; first public 2025-05; target: full sentence"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "key": "t:unlockingnoninvasivebraintotext",
+   "title": "Unlocking Non-Invasive Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2505.13446 | title=Unlocking Non-Invasive Brain-to-Text | venue=arXiv 2025 (PNAS 2025); v1 | Study.resear",
+   "decision": "exclude",
+   "reason": "listening MEG/EEG; outside the reading population (design noted in the text)"
+  },
+  {
+   "pid": "arxiv-2506.00854",
+   "key": "t:eeg2textcnanexploratorystudyofopenvocabularychinesetexteegalignmentvialargelangu",
+   "title": "EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; first public 2025-06; target: full sentence"
+  },
+  {
+   "pid": "arxiv-2508.04240",
+   "key": "t:chineseeeg2aneegdatasetformultimodalsemanticalignmentandneuraldecodingduringread",
+   "title": "ChineseEEG-2: An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "arxiv-2510.19832",
+   "key": "t:lowlatencyneuralinferenceonanedgedeviceforrealtimehandwritingrecognitionfromeegs",
+   "title": "Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "handwriting EEG"
+  },
+  {
+   "pid": "arxiv-2511.21746",
+   "key": "t:deltalanguagediffusionbasedeegtotextarchitecture",
+   "title": "DELTA: Language Diffusion-based EEG-to-Text Architecture",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "concurrent; first public 2025-11; target: full sentence"
+  },
+  {
+   "pid": "arxiv-2512.22146-e2voice",
+   "key": "t:eegtovoicedecodingofspokenandimaginedspeechusingnoninvasiveeeg",
+   "title": "EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2512.22146-e2voice | title=EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG | a",
+   "decision": "exclude",
+   "reason": "voice synthesis from spoken and imagined speech"
+  },
+  {
+   "pid": "arxiv-2601.20447",
+   "key": "t:assemblingthemindsmosaictowardseegsemanticintentdecoding",
+   "title": "Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2601.20447 | title=Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding | authors=Jiahe Li,",
+   "decision": "include",
+   "reason": "concurrent; first public 2026-01; target: intermediate semantic units"
+  },
+  {
+   "pid": "arxiv-2602.20932",
+   "key": "t:hierarchiceeg2textassessingeegtotextdecodingacrosshierarchicalabstractionlevels",
+   "title": "Hierarchic-EEG2Text: Assessing EEG-To-Text Decoding across Hierarchical Abstraction Levels",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "object and concept classification, no sentence output"
+  },
+  {
+   "pid": "arxiv-2603.03312",
+   "key": "t:escapingthebleutrapasignalgroundedframeworkwithdecoupledsemanticguidanceforeegto",
+   "title": "Escaping the BLEU Trap: A Signal-Grounded Framework with Decoupled Semantic Guidance for EEG-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "concurrent; first public 2026-03; target: intermediate semantic anchors"
+  },
+  {
+   "pid": "arxiv-2604.02362",
+   "key": "t:cipherconformerbasedinferenceofphonemesfromhighdensityeegrepresentations",
+   "title": "CIPHER: Conformer-based Inference of Phonemes from High-density EEG Representations",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2604.02362 | title=CIPHER: Conformer-based Inference of Phonemes from High-density EEG Representations |",
+   "decision": "exclude",
+   "reason": "phoneme decoding"
+  },
+  {
+   "pid": "arxiv-2604.16370",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the target"
+  },
+  {
+   "pid": "arxiv-2604.16370-bcliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the target"
+  },
+  {
+   "pid": "arxiv-2605.17503",
+   "key": "t:ragbasedeegtotexttranslationusingdeeplearningandllms",
+   "title": "RAG-based EEG-to-Text Translation Using Deep Learning and LLMs",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "concurrent; first public 2026-05; target: retrieved sentence refined by a language model"
+  },
+  {
+   "pid": "arxiv-2605.17503-rag",
+   "key": "t:ragbasedeegtotexttranslationusingdeeplearningandllms",
+   "title": "RAG-Based EEG-to-Text Translation Using Deep Learning and LLMs",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "concurrent; first public 2026-05; target: retrieved sentence refined by a language model"
+  },
+  {
+   "pid": "arxiv-2607.18749",
+   "key": "t:iseegtotextfeasibleinrealworldscenariosanindepthanalysisusinganeuropsychologyins",
+   "title": "Is EEG-to-Text Feasible in Real-World Scenarios? An In-Depth Analysis Using a Neuropsychology-Inspired Benchmark",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "concurrent; first public 2026-07; target: full sentence"
+  },
+  {
+   "pid": "arxiv-2607.18749-cofett",
+   "key": "t:cofettreexaminingeegtotextfeasibilitywithateacherforcingfreebenchmark",
+   "title": "COFETT: Re-examining EEG-to-Text Feasibility with a Teacher-Forcing-Free Benchmark",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "concurrent; first public 2026-07; target: full sentence"
+  },
+  {
+   "pid": "arxiv-2607.25626",
+   "key": "t:jointtextaudioalignmentforeegtotextdecodinginchinesespeechproductionandperceptio",
+   "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech production and perception, not reading"
+  },
+  {
+   "pid": "arxiv-2607.25626-eegalign",
+   "key": "t:jointtextaudioalignmentforeegtotextdecodinginchinesespeechproductionandperceptio",
+   "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2607.25626-eegalign | title=Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Product",
+   "decision": "exclude",
+   "reason": "speech production and perception, not reading"
+  },
+  {
+   "pid": "arxiv-2609-02887-commbci",
+   "key": "t:acommonmeasureofcommunicationforspeechbraincomputerinterfaces",
+   "title": "A Common Measure of Communication for Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Common Measure of Communication for Speech Brain-Computer Interfaces | authors=Jayalath, Ballyk, Parker Jones (O",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "arxiv-2609-36736-bcreview",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "arxiv-2609-36736-speechbcirev",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "arxiv-2609-40359-timingshort",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text | authors=Dulhan Jayalath, Oiwi Parker Jones (PNPL,",
+   "decision": "exclude",
+   "reason": "MEG listening"
+  },
+  {
+   "pid": "arxiv-2609.02887",
+   "key": "t:acommonmeasureofcommunicationforspeechbraincomputerinterfaces",
+   "title": "A Common Measure of Communication for Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.02887 | doi=10.48550/arxiv.2609.02887 | title=A Common Measure of Communication for Speech Brain-Com",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "arxiv-2609.24095-hdnd",
+   "key": "t:hdndformultilingualwordcharacterretrievalfromnoninvasivebrainrecordings",
+   "title": "HDND for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.24095-hdnd | title=HDND for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings",
+   "decision": "exclude",
+   "reason": "word or character retrieval only"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2609.36736 | doi=10.48550/arxiv.2609.36736 | title=From Neurons to Conversation: Speech Brain-Computer In",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "doi-10.1002-hbm.26577",
+   "key": "t:agingeffectsondualroutespeechprocessingnetworksduringspeechperceptioninnoise",
+   "title": "Aging effects on dual-route speech processing networks during speech perception in noise",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech perception neuroscience, no decoder"
+  },
+  {
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "key": "t:decodingsilentspeechamachinelearningperspectiveondatamethodsandframeworks",
+   "title": "Decoding silent speech: a machine learning perspective on data, methods, and frameworks",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2025.2110942",
+   "key": "t:emergenttechnologiesinclinicalneurophysiologytostudythecentralnervoussystemifcnh",
+   "title": "Emergent technologies in clinical neurophysiology to study the central nervous system: IFCN handbook chapter",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.clinph.2025.2110942 | title=Emergent technologies in clinical neurophysiology to study the central ne",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "doi-10.1016-j.xcrm.2023.101115",
+   "key": "t:reconstructinglanguagefrombrainsignalsanddeconstructingadversarialthoughtreading",
+   "title": "Reconstructing language from brain signals and deconstructing adversarial thought-reading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.xcrm.2023.101115 | doi=10.1016/j.xcrm.2023.101115 | title=Reconstructing language from brain sign",
+   "decision": "exclude",
+   "reason": "fMRI and intracortical language reconstruction"
+  },
+  {
+   "pid": "doi-10.1038-s41597-024-03398-7",
+   "key": "t:chineseeegachineselinguisticcorporaeegdatasetforsemanticalignmentandneuraldecodi",
+   "title": "ChineseEEG: A Chinese Linguistic Corpora EEG Dataset for Semantic Alignment and Neural Decoding",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41597-024-03398-7 | title=ChineseEEG: A Chinese Linguistic Corpora EEG Dataset for Semantic Alignm",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41597-024-04114-1",
+   "key": "p:doi-10.1038-s41597-024-04114-1",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-04967-0",
+   "key": "t:simultaneouseegandfnirsrecordingsforsemanticdecodingofimaginedanimalsandtools",
+   "title": "Simultaneous EEG and fNIRS recordings for semantic decoding of imagined animals and tools",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41597-025-04967-0 | title=Simultaneous EEG and fNIRS recordings for semantic decoding of imagined",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-05036-2",
+   "key": "t:tmnredachineselanguageeegdatasetforfuzzysemantictargetidentificationinnaturalrea",
+   "title": "TMNRED, A Chinese Language EEG Dataset for Fuzzy Semantic Target Identification in Natural Reading Environments",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06213-z",
+   "key": "p:doi-10.1038-s41597-025-06213-z",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06346-1",
+   "key": "p:doi-10.1038-s41597-025-06346-1",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06466-8",
+   "key": "t:aneegdatasetformultimodalsemanticalignmentandneuraldecodingduringreadingandliste",
+   "title": "An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41597-025-06466-8 | title=An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding dur",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-24972-y",
+   "key": "p:doi-10.1038-s41598-025-24972-y",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "handwriting EEG"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-29587-x",
+   "key": "t:evaluatingeegtotextmodelsthroughnoisebasedperformanceanalysis",
+   "title": "Evaluating EEG-to-text models through noise-based performance analysis",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=10.1038/s41598-025-29587-x | title=Evaluating EEG-to-text models through noise-based performance analysis | aut",
+   "decision": "include",
+   "reason": "prior; first public 2024-05; target: full sentence"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-08511-z",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s42003-025-08511-z | title=Progress, challenges and future of linguistic neural decoding with deep",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "doi-10.1109-msp.2024.3484629",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1109/msp.2024.3484629 | title=Emerging Brain-to-Content Technologies from Generative AI and Deep Representat",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "doi-10.1177-23312165261439202",
+   "key": "t:electrophysiologicalassessmentofsemanticprocessingofcochlearimplantusersusingana",
+   "title": "Electrophysiological Assessment of Semantic Processing of Cochlear Implant Users Using an Audiobook",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1177-23312165261439202 | title=Electrophysiological Assessment of Semantic Processing of Cochlear Implan",
+   "decision": "exclude",
+   "reason": "semantic processing assessment, no decoder"
+  },
+  {
+   "pid": "doi-10.1186-s12911-026-03552-8",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10426644-v1",
+   "key": "t:reconstructingthebrainslanguagenetworkfromnoninvasiveeegenablesinterpretablespee",
+   "title": "Reconstructing the brain’s language network from non-invasive EEG enables interpretable speech decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech decoding, not reading"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-g34v7",
+   "key": "t:anovelmachinelearningmodelfornoninvasiveeegbasedinnerspeechtranslationinals",
+   "title": "A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inner speech"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-g34v7_v2",
+   "key": "t:anovelmachinelearningmodelfornoninvasiveeegbasedinnerspeechtranslationinals",
+   "title": "A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inner speech"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1838064",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfromnoninvasivebrainsigna",
+   "title": "The current status of foundation models in decoding inner speech from non-invasive brain signals: a mini review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.3389/fnhum.2026.1838064 | title=The current status of foundation models in decoding inner speech from no",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1913105",
+   "key": "t:grasparesponselockedparadigmthatrevealslowbetadesynchronisationisaparticipantinv",
+   "title": "GRASP: a response-locked paradigm that reveals low-beta desynchronisation is a participant-invariant signature of semantic decoding in EEG",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnhum.2026.1913105 | title=GRASP: a response-locked paradigm that reveals low-beta desynchronisatio",
+   "decision": "exclude",
+   "reason": "motor paradigm, no text decoder"
+  },
+  {
+   "pid": "doi-10.3389-fninf.2025.1561401",
+   "key": "t:bridgingneuroscienceandaiasurveyonlargelanguagemodelsforneurologicalsignalinterp",
+   "title": "Bridging neuroscience and AI: a survey on large language models for neurological signal interpretation",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2016.00429",
+   "key": "t:automaticspeechrecognitionfromneuralsignalsafocusedreview",
+   "title": "Automatic Speech Recognition from Neural Signals: A Focused Review",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnins.2016.00429 | title=Automatic Speech Recognition from Neural Signals: A Focused Review | autho",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2026.1899770",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: semantic compression for EEG-to-text decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the target"
+  },
+  {
+   "pid": "doi-10.3390-s23125575",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuralsignalsareview",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s23125575 | doi=10.3390/s23125575 | title=Machine-Learning Methods for Speech and Handwriting Detec",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "doi-10.3390-s26103212",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s26103212 | title=Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decodi",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "doi-10.64898-2025.11.30.691403",
+   "key": "t:representationalignmentandgenerationacomprehensivesurveyoffoundationmodelsfornon",
+   "title": "Representation, Alignment, and Generation: A Comprehensive Survey of Foundation Models for Non-Invasive Brain Decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "osf-g34v7-istals",
+   "key": "t:anovelmachinelearningmodelfornoninvasiveeegbasedinnerspeechtranslationinals",
+   "title": "A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inner speech"
+  },
+  {
+   "pid": "pmc-10278671-readrhythm",
+   "key": "t:fastandslowrhythmsofnaturalisticreadingrevealedbycombinedeyetrackingandelectroen",
+   "title": "Fast and Slow Rhythms of Naturalistic Reading Revealed by Combined Eye-Tracking and Electroencephalography",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "reading neuroscience, no decoder"
+  },
+  {
+   "pid": "pmc-10789214-aging",
+   "key": "t:agingeffectsondualroutespeechprocessingnetworksduringspeechperception",
+   "title": "Aging effects on dual-route speech processing networks during speech perception",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech perception neuroscience, no decoder"
+  },
+  {
+   "pid": "pmc-11137001-chineseeeg",
+   "key": "t:chineseeegachineselinguisticcorporaeegdatasetforsemanticalignmentandneuraldecodi",
+   "title": "ChineseEEG: A Chinese Linguistic Corpora EEG Dataset for Semantic Alignment and Neural Decoding",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-11582579-chisco",
+   "key": "t:chiscoaneegbasedbcidatasetfordecodingofimaginedspeech",
+   "title": "Chisco: An EEG-based BCI dataset for decoding of imagined speech",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-11680895-megreading",
+   "key": "t:naturalisticreadingofmultipagetextselicitsspatiallyextendedmodulationofoscillato",
+   "title": "Naturalistic reading of multi-page texts elicits spatially extended modulation of oscillatory activity in the right hemisphere",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "MEG reading neuroscience, no decoder"
+  },
+  {
+   "pid": "pmc-11993746-eeg-fnirs-semantic",
+   "key": "t:simultaneouseegandfnirsrecordingsforsemanticdecodingofimaginedanimalsandtools",
+   "title": "Simultaneous EEG and fNIRS recordings for semantic decoding of imagined animals and tools",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11993746-eeg-fnirs-semantic | title=Simultaneous EEG and fNIRS recordings for semantic decoding of imagined",
+   "decision": "exclude",
+   "reason": "no sentence-level text decoder from reading EEG"
+  },
+  {
+   "pid": "pmc-12032204-tmnred",
+   "key": "t:tmnredachineselanguageeegdatasetforfuzzysemantictargetidentificationinnaturalrea",
+   "title": "TMNRED, A Chinese Language EEG Dataset for Fuzzy Semantic Target Identification in Natural Reading Environments",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-12213581-llmeeg",
+   "key": "t:bridgingneuroscienceandaiasurveyonlargelanguagemodelsforneurologicalsignalinterp",
+   "title": "Bridging neuroscience and AI: a survey on large language models for neurological signal interpretation",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "pmc-12333864-bci20",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12333864-bci20 | title=Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Le",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12460843-linguistic-neural-decoding | title=Progress, challenges and future of linguistic neural decoding w",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "pmc-12526642-emg-eeg-ssi",
+   "key": "t:sentencelevelsilentspeechrecognitionusingawearableemgeegsensorsystemwithaidriven",
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and L",
+   "decision": "exclude",
+   "reason": "silent speech, EMG/EEG"
+  },
+  {
+   "pid": "pmc-12635066-eeg-handwrite",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwritingrecognitionfromeegsigna",
+   "title": "A low-latency neural inference framework for real-time handwriting recognition from EEG signals on an edge device",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "handwriting EEG"
+  },
+  {
+   "pid": "pmc-12635066-eeghandw",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwritingrecognitionfromeegsigna",
+   "title": "A low-latency neural inference framework for real-time handwriting recognition from EEG signals",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "handwriting EEG"
+  },
+  {
+   "pid": "pmc-12635066-lowlat",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwriting",
+   "title": "A low-latency neural inference framework for real-time handwriting",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "handwriting EEG"
+  },
+  {
+   "pid": "pmc-12686446-mandataset",
+   "key": "t:anopendatasetofmultidimensionalsignalsbasedondifferentspeechpatternsinpragmaticm",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-12686446-mdataset",
+   "key": "t:anopendatasetofmultidimensionalsignalsbasedondifferentspeechpatternsinpragmaticm",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-12686446-mdspeech",
+   "key": "t:anopendatasetofmultidimensionalsignalsbasedondifferentspeechpatternsinpragmaticm",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-12686446-opends2",
+   "key": "t:anopendatasetofmultidimensionalsignalsbasedondifferentspeech",
+   "title": "An open dataset of multidimensional signals based on different speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-12770527-eegnoise",
+   "key": "t:evaluatingeegtotextmodelsthroughnoisebasedperformanceanalysis",
+   "title": "Evaluating EEG-to-text models through noise-based performance analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; first public 2024-05; target: full sentence"
+  },
+  {
+   "pid": "pmc-12770527-eegtotext",
+   "key": "t:evaluatingeegtotextmodelsthroughnoisebasedperformanceanalysis",
+   "title": "Evaluating EEG-to-text models through noise-based performance analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; first public 2024-05; target: full sentence"
+  },
+  {
+   "pid": "pmc-12808263-3m-cpseed",
+   "key": "t:3mcpseedaneegbaseddatasetforchinesepinyinproductioninovertmouthedandimaginedspee",
+   "title": "3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-12808263-3mcpseed",
+   "key": "t:3mcpseedaneegbaseddatasetforchinesepinyinproductioninovertmouthedandimaginedspee",
+   "title": "3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-12808263-cpseed",
+   "key": "t:3mcpseedaneegbaseddatasetforchinesepinyinproductioninovert",
+   "title": "3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-12864990-chineeeg2",
+   "key": "t:aneegdatasetformultimodalsemanticalignmentandneuraldecodingduringreadingandliste",
+   "title": "An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-12864990-chineseeeg2",
+   "key": "t:aneegdatasetformultimodalsemanticalignmentandneuraldecodingduring",
+   "title": "An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-12864990-chineseeg2",
+   "key": "t:aneegdatasetformultimodalsemanticalignmentandneuraldecodingduringreadingandliste",
+   "title": "An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-12864990-chineseeg2 | title=An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Rea",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-12864990-readlisten",
+   "key": "t:aneegdatasetformultimodalsemanticalignmentandneuraldecodingduringreadingandliste",
+   "title": "An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset without a sentence decoder"
+  },
+  {
+   "pid": "pmc-13211074-imgrev",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13211074-imgrev | title=Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "pmc-13211074-isbcirev",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain-Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Imagined Speech Brain-Computer Interface: A Task-Oriented Review of Neural Decoding | authors=Zhang, Siok, Wang, C",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "pmc-13236962-cbci-als-coa",
+   "key": "t:clinicalevaluationofcommunicationbraincomputerinterfacesinamyotrophiclateralscle",
+   "title": "Clinical evaluation of communication brain computer interfaces in amyotrophic lateral sclerosis: a landscape analysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13236962-cbci-als-coa | title=Clinical evaluation of communication brain computer interfaces in amyotrophic",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "pmc-13254259-fm-is-review",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfromnoninvasivebrainsigna",
+   "title": "The current status of foundation models in decoding inner speech from non-invasive brain signals: a mini review",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-13254259-fm-is-review | title=The current status of foundation models in decoding inner speech from non-inv",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "pmc-13254259-foundinner",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfrom",
+   "title": "The current status of foundation models in decoding inner speech from",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "pmc-13346406-lingbrain",
+   "key": "t:linguisticsandhumanbrainaperspectiveofcomputationalneuroscience",
+   "title": "Linguistics and human brain: a perspective of computational neuroscience",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13346406-lingbrain | title=Linguistics and human brain: a perspective of computational neuroscience | autho",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "pmc-13383455-b2s",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or evaluation framework without a reading-EEG sentence decoder"
+  },
+  {
+   "pid": "pmc-13461706-braincliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: semantic compression for EEG-to-text decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the target"
+  },
+  {
+   "pid": "pmc-13461706-cliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: semantic compression for EEG-to-text decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the target"
+  },
+  {
+   "pid": "pmc-5810421-eegnirsds",
+   "key": "t:simultaneousacquisitionofeegandnirsduringcognitivetasksforanopenaccessdataset",
+   "title": "Simultaneous acquisition of EEG and NIRS during cognitive tasks for an open access dataset.",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Simultaneous acquisition of EEG and NIRS during cognitive tasks for an open access dataset. | authors=Shin J, von",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "pmc-5829061-eegfnirs",
+   "key": "t:aternaryhybrideegnirsbraincomputerinterfacefortheclassificationofbrainactivation",
+   "title": "A Ternary Hybrid EEG-NIRS Brain-Computer Interface for the Classification of Brain Activation Patterns during Mental Arithmetic, Motor Imagery, and Idle State.",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Ternary Hybrid EEG-NIRS Brain-Computer Interface for the Classification of Brain Activation Patterns during Ment",
+   "decision": "exclude",
+   "reason": "EEG-NIRS classification, no text output"
+  },
+  {
+   "pid": "pmc8314009_eegnlp",
+   "key": "t:decodingeegbrainactivityformultimodalnaturallanguageprocessing",
+   "title": "Decoding EEG Brain Activity for Multi-Modal Natural Language Processing",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "sentence-level classification tasks, no text output"
+  },
+  {
+   "pid": "uef-20261375-listenss",
+   "key": "t:decodinglistenedspeechfromraweegsignalsusingsubjectindependentembeddingsandpretr",
+   "title": "Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "listened speech"
+  },
+  {
+   "pid": "uef-kapoor26_thesis",
+   "key": "t:decodinglistenedspeechfromraweegsignalsusingsubjectindependentembeddingsandpretr",
+   "title": "Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "listened speech (thesis)"
+  }
+ ],
+ "usual_approach": {
+  "design": "full sentence decoded directly (sequence-to-sequence decoder or EEG-conditioned language-model generation)",
+  "n": 14,
+  "n_confirmed": 14,
+  "tier": "confirmed",
+  "tier_detail": "screened study by study: 15 prior studies (7 in the collection, 8 outside it)",
+  "population_unique": 15,
+  "pids": [
+   "arxiv-2112.02690",
+   "arxiv-2405.02165",
+   "doi-10.1038-s41598-025-29587-x",
+   "arxiv-2502.17465"
+  ],
+  "note": "1 of 15 prior studies (ETER, arXiv 2408.04679) decodes per-word content-word keyword sets and retrieves sentences from them."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2408.04679",
+   "role": "prior",
+   "loc": "Secs. 1, 4.1, 4.5; Tables 1-2",
+   "quote": "we employ a beam search retriever (BSR) to find the most relevant sentences based on the SK sets generated by our EEG encoder."
+  },
+  {
+   "pid": "arxiv-2408.04679",
+   "role": "sota",
+   "loc": "Abstract; Table 2",
+   "quote": "attains a recall@5 of up to 55.55% and a BLEU-1 score of 30.44%"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 5,
+  "found": 5,
+  "recall": 1.0,
+  "missed": []
+ },
+ "target_reference_list_check_brain-cliplm-semantic-compression-for-eeg-to-text-decoding": {
+  "note": "Reading-EEG decoders outside the collection: those the target cites and those named by ETER and GLIM; counted in the prior population when first public before 2025-09.",
+  "works": [
+   {
+    "work": "C-SCL (Feng et al., IEEE TNSRE 2023)",
+    "timing": "prior",
+    "first_public": "2023",
+    "target": "full sentence",
+    "use_time_prior": "pretrained sequence-to-sequence decoder"
+   },
+   {
+    "work": "DeWave (Duan et al., NeurIPS 2023; arXiv 2309.14030)",
+    "timing": "prior",
+    "first_public": "2023-09",
+    "target": "full sentence",
+    "use_time_prior": "pretrained sequence-to-sequence decoder"
+   },
+   {
+    "work": "BELT (Zhou et al.; arXiv 2309.12056)",
+    "timing": "prior",
+    "first_public": "2023-09",
+    "target": "full sentence",
+    "use_time_prior": "pretrained sequence-to-sequence decoder"
+   },
+   {
+    "work": "CET-MAE / E2T-PTR (Wang J. et al., ACL 2024; doi 10.18653/v1/2024.acl-long.393)",
+    "timing": "prior",
+    "first_public": "2024-02",
+    "target": "full sentence",
+    "use_time_prior": "pretrained sequence-to-sequence decoder"
+   },
+   {
+    "work": "ETER (Zhou et al., 2024; arXiv 2408.04679; doi 10.1145/3688862.3689109)",
+    "timing": "prior",
+    "first_public": "2024-08",
+    "target": "content-word keyword sets, then sentence retrieval",
+    "use_time_prior": "corpus retrieval as the output"
+   },
+   {
+    "work": "BELT-2 (Zhou et al.; arXiv 2409.00121)",
+    "timing": "prior",
+    "first_public": "2024-08",
+    "target": "full sentence",
+    "use_time_prior": "large language model generation or refinement"
+   },
+   {
+    "work": "SEE (Tao et al., ICASSP 2025)",
+    "timing": "prior",
+    "first_public": "2024-09",
+    "target": "full sentence",
+    "use_time_prior": "pretrained sequence-to-sequence decoder"
+   },
+   {
+    "work": "GLIM (Liu, Shen and Liu; arXiv 2505.17099)",
+    "timing": "prior",
+    "first_public": "2025-05",
+    "target": "full sentence (meaning summary)",
+    "use_time_prior": "pretrained sequence-to-sequence decoder"
+   },
+   {
+    "work": "Guiding LLMs (Zheng et al., Expert Systems with Applications 299:130300; online 2025-11)",
+    "timing": "concurrent",
+    "first_public": "2025-11",
+    "target": "full sentence, EEG-guided LLM",
+    "use_time_prior": "large language model generation or refinement"
+   }
+  ]
+ },
+ "screen_brain-cliplm-semantic-compression-for-eeg-to-text-decoding": {
+  "window": "prior = first public before 2025-09; [concurrent] 2025-09 to 2026-09 (target first public 2026-03, arXiv v1); [later] after 2026-09",
+  "included_prior": [
+   "arxiv-2112.02690",
+   "arxiv-2312.10987",
+   "arxiv-2405.02165",
+   "arxiv-2502.17465",
+   "arxiv-2505.10356",
+   "arxiv-2506.00854",
+   "pmc-12770527-eegtotext"
+  ],
+  "included_concurrent": [
+   "arxiv-2511.21746",
+   "arxiv-2601.20447",
+   "arxiv-2603.03312",
+   "arxiv-2605.17503",
+   "arxiv-2605.17503-rag",
+   "arxiv-2607.18749",
+   "arxiv-2607.18749-cofett"
+  ],
+  "versions_merged": {
+   "doi-10.1038-s41598-025-29587-x": [
+    "pmc-12770527-eegnoise",
+    "pmc-12770527-eegtotext"
+   ],
+   "arxiv-2605.17503": [
+    "arxiv-2605.17503-rag"
+   ],
+   "arxiv-2607.18749": [
+    "arxiv-2607.18749-cofett"
+   ]
+  },
+  "excluded": 89,
+  "unclassified": 0
+ },
+ "prior_time_tally_brain-cliplm-semantic-compression-for-eeg-to-text-decoding": {
+  "window": "prior = first public before 2025-09; [concurrent] 2025-09 to 2026-09 (target first public 2026-03, arXiv v1); [later] after 2026-09",
+  "population_prior_unique": 15,
+  "design_counts": [
+   {
+    "design": "full sentence decoded directly",
+    "n": 14,
+    "of": 15
+   },
+   {
+    "design": "intermediate content-word keyword set, then sentence",
+    "n": 1,
+    "of": 15,
+    "pids": [
+     "arxiv-2408.04679"
+    ]
+   }
+  ],
+  "concurrent_unique": 9,
+  "concurrent_intermediate_target": [
+   "arxiv-2601.20447",
+   "arxiv-2603.03312",
+   "SENSE arXiv 2603.17109 (image-viewing EEG, outside the reading population)"
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2408.04679",
+  "year": 2024,
+  "timing": "prior",
+  "metric": "ZuCo reading EEG, sentence retrieval from decoded keyword sets: recall@5, best cell Task 3 Wikipedia with at least 7 keyword sets (37.5% on Task 1 with at least 5); no matched result on the target pools",
+  "value": 55.55,
+  "unit": "% recall@5"
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 32,
+  "fulltext_only_folders": 65,
+  "usual_approach": {
+   "design": "full sentence decoded directly (sequence-to-sequence decoder or EEG-conditioned language-model generation)",
+   "n": 9,
+   "tier": "confirmed",
+   "population_unique": 10
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2408.04679",
+   "year": 2024,
+   "timing": "prior",
+   "metric": "ZuCo reading EEG, sentence retrieval from decoded keyword sets: recall@5 on Task 1 sentences with at least 5 keyword sets (no matched result on the target's full task pools, prior or later)",
+   "value": 37.5,
+   "unit": "% recall@5"
+  },
+  "read": 1,
+  "read_prior": [
+   "arxiv-2408.04679"
+  ],
+  "unread": 0,
+  "confirmed_unique": 13,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "brain-cliplm-semantic-compression-for-eeg-to-text-decoding"
+ ]
+}

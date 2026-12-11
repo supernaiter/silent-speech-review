@@ -130,7 +130,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Assessing True Generalisability of Audio-Visual Speech Recognisers](../assessing-true-generalisability-of-audio-visual-speech-recognisers/) (2026). First audio-visual test set matched to LRS3 (best model 0.95% to 14.0% WER); the drop is real, but its causes (overfitting, duration) are not isolated and Auto-AVSR may overlap the test videos.
 - [AVSRBench: A Multi-Condition AVSR Benchmark](../avsrbench-a-multi-condition-avsr-benchmark/) (2026). Zero-shot cross-corpus AVSR testing and a video-call test set are standard after WildVSR; each condition mixes several shifts, without repeated runs.
 - [Beyond Intelligibility: Minute-Long Lip-to-Speech](../beyond-intelligibility-minute-long-lip-to-speech/) (2026). Passage-level LLM correction carries the gains; the cascade, one-minute test set and content measures are standard; headline ratios omit AlignDiT.
-- [Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment](../cascade-free-mandarin-visual-speech-recognition-via-semantic-guided-cross-representation-alignment/) (2026). Mandarin lip reading at 20.38% CER on CMLR, level with SIFLip but double the 9.1% of a cited, omitted earlier model; the cascade-free design is not shown to beat cascades.
+- [Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding](../brain-cliplm-semantic-compression-for-eeg-to-text-decoding/) (2026). 67.6% top-5 sentence retrieval on ZuCo, unmatched by earlier work, but v1 and v3 tie it to different data, and the retrieval library may hold the test sentence.
 
 ---
 

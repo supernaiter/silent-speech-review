@@ -2159,6 +2159,31 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG) | 2026 |  |
 | MDRG: Graph-Riemannian Multi-View Fusion for EEG Imagined Speech Decoding (companion: Int. J. Intelligent Engineering and Systems 2026) | 2026 |  |
 
+## eeg-reading-text-intermediate-semantic-target
+
+- Table: [`eeg-reading-text-intermediate-semantic-target.csv`](eeg-reading-text-intermediate-semantic-target.csv) (7345 slot-filled, 32 pattern match, usual design in 9, 1 read in full)
+- Inclusion rule: Decoders that output sentence-level text, or rank sentences, from scalp EEG recorded while participants read sentences (ZuCo, ChineseEEG and similar reading corpora), including re-evaluations of such decoders and decoders the target cites; versions merged. Design compared: the decoding target, either the full sentence (sequence-to-sequence or EEG-conditioned language-model generation) or an intermediate set of content words or semantic units recovered from EEG and then turned into a sentence. Excluded: datasets without a decoder, reviews, listening, speech-production and imagined-speech studies, word- or concept-classification only, passage retrieval for a query.
+- Used in: [Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding](../../reviews/brain-cliplm-semantic-compression-for-eeg-to-text-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer |  |  |
+| Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding |  |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG |  |  |
+| DELTA: Language Diffusion-based EEG-to-Text Architecture | 2025 |  |
+| Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding | 2026 |  |
+| Escaping the BLEU Trap: A Signal-Grounded Framework with Decoupled Semantic Guidance for EEG-to-Text Decoding | 2026 |  |
+| RAG-based EEG-to-Text Translation Using Deep Learning and LLMs | 2026 |  |
+| RAG-Based EEG-to-Text Translation Using Deep Learning and LLMs | 2026 |  |
+| Is EEG-to-Text Feasible in Real-World Scenarios? An In-Depth Analysis Using a Neuropsychology-Inspired Benchmark | 2026 |  |
+| COFETT: Re-examining EEG-to-Text Feasibility with a Teacher-Forcing-Free Benchmark | 2026 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+
 ## eeg-speech-envelope-decoder-architecture
 
 - Table: [`eeg-speech-envelope-decoder-architecture.csv`](eeg-speech-envelope-decoder-architecture.csv) (7345 slot-filled, 165 pattern match, usual design in 27, 6 read in full)

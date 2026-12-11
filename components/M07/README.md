@@ -1048,6 +1048,31 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Cross-brain transfer of high-performance intracortical speech and handwriting decoders |  |  |
 | Teaching Wav2Vec2 the language of the brain | 2025 |  |
 
+## eeg-reading-text-retrieval-augmented-generation
+
+- Table: [`eeg-reading-text-retrieval-augmented-generation.csv`](eeg-reading-text-retrieval-augmented-generation.csv) (7345 slot-filled, 32 pattern match, usual design in 7, 3 read in full)
+- Inclusion rule: Same population and window as the M06 topic. Design compared: the use-time language prior, either a pretrained sequence-to-sequence decoder with no external text, a large language model that generates or refines the sentence, corpus retrieval as the output itself, or retrieval of corpus sentences fed to a language model (retrieval-augmented generation). Boundary: a language model used only to build training targets does not count.
+- Used in: [Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding](../../reviews/brain-cliplm-semantic-compression-for-eeg-to-text-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer |  |  |
+| Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding |  |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG |  |  |
+| DELTA: Language Diffusion-based EEG-to-Text Architecture | 2025 |  |
+| Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding | 2026 |  |
+| Escaping the BLEU Trap: A Signal-Grounded Framework with Decoupled Semantic Guidance for EEG-to-Text Decoding | 2026 |  |
+| RAG-based EEG-to-Text Translation Using Deep Learning and LLMs | 2026 |  |
+| RAG-Based EEG-to-Text Translation Using Deep Learning and LLMs | 2026 |  |
+| Is EEG-to-Text Feasible in Real-World Scenarios? An In-Depth Analysis Using a Neuropsychology-Inspired Benchmark | 2026 |  |
+| COFETT: Re-examining EEG-to-Text Feasibility with a Teacher-Forcing-Free Benchmark | 2026 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+
 ## emg-recognition-grammar-and-language-model
 
 - Table: [`emg-recognition-grammar-and-language-model.csv`](emg-recognition-grammar-and-language-model.csv) (119 slot-filled, 64 pattern match, usual design in 21, 2 read in full)
