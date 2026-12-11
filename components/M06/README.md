@@ -308,6 +308,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Temporal Multimodal Learning in Audiovisual Speech Recognition |  |  |
 | Neural Network Based on Convolutional, Recurrent Layers and an Attention Mechanism for Visual Speech Recognition |  |  |
 
+## avsr-acoustic-condition-conditioning
+
+- Table: [`avsr-acoustic-condition-conditioning.csv`](avsr-acoustic-condition-conditioning.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: AVSR decoders whose record names audio-visual speech recognition, merged by title and version, target excluded, dated against 2026-09 (Interspeech 2026): prior before 2026-03, [concurrent] 2026-03 to 2027-03; 270 unique studies (235 prior, 32 [concurrent], 3 date unresolved; Interspeech 2026 papers counted as [concurrent]), including the recogniser the target cites in its related work (isca-li24v-multichannelav). Each study labelled from every main-text passage matching noise, environment or SNR embedding, estimation, classification or prediction: does the recogniser receive, at use time, an estimate of the acoustic condition (noise type or level, SNR, environment) as an input that conditions fusion or selects parameters. Boundary: SNR assumed known or fixed per test condition, noise labels predicted only as an output, reliability scores that do not estimate noise type or level, related-work mentions and reference entries are excluded.
+- Used in: [Adaptive AVSR: Integrating Speaker and Environmental Embeddings for Robust Audio-Visual Speech Recognition](../../reviews/adaptive-avsr-integrating-speaker-and-environmental-embeddings-for-robust-audio-visual-speech-recogn/)
+
 ## avsr-audio-feature-denoising
 
 - Table: [`avsr-audio-feature-denoising.csv`](avsr-audio-feature-denoising.csv) (7345 slot-filled, 349 pattern match, usual design in 29, 2 read in full)

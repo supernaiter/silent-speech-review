@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced speech (LRS3, VoxCeleb2)"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Self-supervised pre-training, then transcripts"
+  ],
+  "field": "Transcript supervision",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Ground-truth labels, unlike the pseudo-labels of the authors' AV-Fusion.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "X-vector prefixed to the Whisper encoder output"
+  ],
+  "field": "No speaker embedding fed to the recogniser",
+  "n": 232,
+  "matched": 232,
+  "matched_tier": "pattern match (unique studies, all matches labelled)",
+  "verdict": "standard",
+  "note": "3 of 235 earlier AVSR decoders feed a speaker embedding [@chao2016speaker] [@miao2016opendomain] [@li2024jointspeaker]; the authors find x-vectors carry noise information (Sec. 5.3).",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech; noise added to the audio only"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Microphone and lip-region video"
+  ],
+  "field": "Camera plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Noise-predictor embedding gates the concatenated audio-visual features"
+  ],
+  "field": "No estimate of the acoustic condition fed to the recogniser",
+  "n": 228,
+  "matched": 228,
+  "matched_tier": "pattern match (unique studies, all matches labelled)",
+  "verdict": "standard",
+  "note": "7 of 235 earlier AVSR decoders condition on an estimate of the recording condition (6 acoustic, 1 visual scene), 5 on estimated SNR [@yu2021largevocab], 1 by classifier-selected adapters [@simic2025adapter].",
+  "sota": "[@su2026avur] 1.7% WER, 0 dB MUSAN babble, LRS3 433 h (2026); best prior [@yeo2025mmsllama] 1.9%, 0 dB NOISEX babble (2025)"
+ },
+ "M07": {
+  "choice": [
+   "Whisper decoder; decoding settings not stated"
+  ],
+  "field": "Decoding settings stated",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Sec. 4.2 gives no decoding settings.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "English text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 test transcripts"
+  ],
+  "field": "Corpus transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "LRS3 test, five noise sources, -5 to 10 dB; runs per model not stated"
+  ],
+  "field": "Additive-noise test without run spread",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Noise categories at test equal those of the noise-embedding training.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "87M parameters; test time per batch; code promised"
+  ],
+  "field": "Parameter count",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Speaker adaptation raises test time per batch from 0.58 s to 0.72 s.",
+  "sota": "–"
+ }
+}
