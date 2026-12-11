@@ -6425,6 +6425,35 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading, VSR or AVSR decoders of one filtered population (ledger names optical-camera input and a lip-reading, VSR or AVSR term, or the title names one; the group's 2009 GRID feature study added because its ledger names no modality), classified by the visual front end and speaker handling their main text names: AAM, DCT, LDA, LDA over stacked consecutive frames (HiLDA), per-speaker or feature-mean normalisation, and a speaker-independent (held-out-speaker) test. Boundary: a study counts under every design its main text names, related-work mentions included (upper bound); perception, synthesis, neuroimaging and survey items are excluded; versions count once; dated against the target's first public month 2010-09.
 - Used in: [Improving Visual Features for Lip-reading](../../reviews/improving-visual-features-for-lip-reading/)
 
+## speech-eeg-non-activity-state-labels
+
+- Table: [`speech-eeg-non-activity-state-labels.csv`](speech-eeg-non-activity-state-labels.csv) (7345 slot-filled, 16 pattern match, usual design in 9, 5 read in full)
+- Inclusion rule: Scalp-EEG decoders of speech units (imagined, heard or spoken) first public before 2025-02 (target first public 2025-08; [concurrent] 2025-02 to 2026-02), taken from every KARA ONE decoder in the collection (keyword matches for KARA ONE or Zhao and Rudzicz, plus the KARA ONE decoders of the published KARA ONE topic table), the authors' own earlier speech-EEG decoders, and every EEG speech decoder the target cites; reviews, dataset papers, intracranial and EMG studies and neurophysiology without a decoder excluded; versions merged by title. Design compared: whether the decoder labels non-activity or silence states inside the trial (before, between or after units), treats rest as a separate trial-level class, or labels the whole imagery or stimulus window with its prompt. Boundary: a CTC blank token is not a non-activity state.
+- Used in: [Enhancing Syllabic Recognition via Speech-EEG Phase Analysis and Non-Activity State Modeling](../../reviews/enhancing-syllabic-recognition-via-speech-eeg-phase-analysis-and-non-activity-state-modeling/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts |  |  |
+| SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning |  |  |
+| Decoding Imagined Speech using Wavelet Features and Deep Neural Networks |  |  |
+| Revisiting the Application of Feature Selection Methods to Speech Imagery BCI Datasets | 2020 |  |
+| Interpreting Imagined Speech Waves with Machine Learning techniques |  |  |
+| Correlation based Multi-phasal models for improved imagined speech EEG recognition |  |  |
+| Decoding imagined speech with delay differential analysis | 2024 |  |
+| Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset |  |  |
+| CNN Architectures and Feature Extraction Methods for EEG Imaginary Speech Recognition | 2022 |  |
+| A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG |  |  |
+| SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning |  |  |
+| Decoding imagined speech with delay differential analysis |  |  |
+| The Sound of Silence in EEG - Cognitive voice activity detection |  |  |
+| The Sound of Silence in EEG -- Cognitive voice activity detection |  |  |
+| Enhancing Listened Speech Decoding from EEG via Parallel Phoneme Sequence Prediction |  |  |
+| Classifying phonological categories in imagined and articulated speech |  |  |
+| Hernandez-Galvan et al. 2023, few-shot KARA ONE decoder |  |  |
+| An Empirical Study of Speech Processing in the Brain by Analyzing the Temporal Syllable Structure in Speech-input Induced EEG |  |  |
+| Neural Speech Decoding During Audition, Imagination and Production |  |  |
+| Harnessing the Multi-Phasal Nature of Speech-EEG for Enhancing Imagined Speech Recognition |  |  |
+
 ## speech-feature-encoding-model
 
 - Table: [`speech-feature-encoding-model.csv`](speech-feature-encoding-model.csv) (7345 slot-filled, 137 pattern match, usual design in 124, 3 read in full)
