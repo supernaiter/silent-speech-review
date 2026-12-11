@@ -1,0 +1,1573 @@
+{
+ "topic": "chronic-ecog-discrete-speech-classifier",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*(ecog|electrocorticograph))(?=.*(\\bals\\b|amyotrophic|anarthri|paralys|paralyz|brain-?stem stroke|tetrapleg|corticom|chronic(ally)? implant|NCT\\d))(?=.*(syllab|word|command|letter|phonem|vowel))(?=.*(classif|accura))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Classifiers of discrete speech units (words, syllables, commands, letters) decoded from chronically implanted ECoG in people with paralysis, first public before 2025-09 (target 2026-03; [concurrent] 2025-09 to 2026-09); versions merged by title. Excluded: intracortical and sEEG decoders, epilepsy-monitoring ECoG, continuous synthesis and speech detection, non-invasive signals, reviews and neuroscience analyses. Classified by classifier family (neural network vs linear or nearest-neighbour). Result compared: 12-class accuracy on the CortiCom 12-syllable overt repetition task on held-out later days.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 95,
+  "string_match_unique": 69,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "model_family=other",
+    "n": 17,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.16441",
+     "arxiv-2609.03231",
+     "arxiv-2609.33538",
+     "doi-10.1016-j.clinph.2026.2111940",
+     "isca-belfrouh26_odyssey"
+    ]
+   },
+   {
+    "design": "model_family=rnn",
+    "n": 15,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.00025",
+     "arxiv-2609.04455",
+     "arxiv-2609.33538",
+     "pmc-13375540-ibciterm",
+     "pmc-13633112-gesturedeco"
+    ]
+   },
+   {
+    "design": "model_family=transformer",
+    "n": 10,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604-16441-iphoneme",
+     "arxiv-2605.00025",
+     "arxiv-2609.04455",
+     "doi-10.64898-2026.07.23.739430",
+     "pmc-13375540-ibciterm"
+    ]
+   },
+   {
+    "design": "model_family=cnn",
+    "n": 8,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21203-rs.3.rs-9156039.v1",
+     "doi-10.3390-electronics15122677",
+     "isca-belfrouh26_odyssey",
+     "pmc-13633112-gesturedeco",
+     "doi-10.1109-msp.2024.3484629"
+    ]
+   },
+   {
+    "design": "decoder_route=recognition_to_text",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.00025",
+     "arxiv-2609.33538",
+     "arxiv-2603.18299",
+     "doi-10.1038-s41591-026-04414-6"
+    ]
+   },
+   {
+    "design": "decoder_route=closed_set_classification",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.22214-ijraset.2026.82364",
+     "doi-10.3390-electronics15122677",
+     "isca-belfrouh26_odyssey",
+     "gatech-matthews-201212-phd"
+    ]
+   },
+   {
+    "design": "model_family=llm",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.00025",
+     "arxiv-2609.33538",
+     "doi-10.64898-2026.07.23.739430"
+    ]
+   },
+   {
+    "design": "model_family=linear_model",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21203-rs.3.rs-9156039-v1",
+     "doi-10.1101-2025.05.30.657105",
+     "doi-10.1109-access.2020.3026579"
+    ]
+   },
+   {
+    "design": "model_family=hmm",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.04455",
+     "doi-10.1109-access.2020.3026579"
+    ]
+   },
+   {
+    "design": "model_family=svm",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.22214-ijraset.2026.82364",
+     "doi-10.1109-access.2020.3026579"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "accura",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "day-1 50-word accuracy",
+   "value": 99.6,
+   "unit": "percent",
+   "raw": "99.6",
+   "pid": "doi-10.1056-nejmoa2314132",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "accuracy 50-word",
+   "value": 99.6,
+   "unit": "%",
+   "raw": "99.6",
+   "pid": "doi-10.3390-brainsci15040336",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "copy-task word accuracy (transformer)",
+   "value": 99.2,
+   "unit": "percent",
+   "raw": "99.2% @125k vocab",
+   "pid": "pmc-13375540-ltc-speechbci",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "prompted-word decoding accuracy 125k vocab",
+   "value": 99.0,
+   "unit": "% (from fraction)",
+   "raw": "more than 99% word accuracy (125,000 word vocabulary)",
+   "pid": "doi-10.1038-s41591-026-04414-6",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "SUA SVM character classification accuracy",
+   "value": 98.2,
+   "unit": "percent",
+   "raw": "98.2% ± 2.29% among 30-character",
+   "pid": "doi-10.1101-2024.07.02.24309802",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Wh-word presence accuracy (raw table scale)",
+   "value": 98.0,
+   "unit": "% (from fraction)",
+   "raw": "0.98",
+   "pid": "arxiv-2605.00025",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "fast-removed accuracy drops",
+   "value": 96.4,
+   "unit": "accuracy %",
+   "raw": "all-unit silent-speech decoding 96.4%; non-firing-removed still 96.4%; fastest-removed drops to 64.3%",
+   "pid": "doi-10.21203-rs.3.rs-1196637-v1",
+   "year": 2022,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "best accuracy, 3-shot CNN + augmentation",
+   "value": 95,
+   "unit": "percent",
+   "raw": "large improvement of 95% accuracy",
+   "pid": "doi-10.3390-s24134125",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "classification accuracy (%)",
+   "value": 94.2,
+   "unit": "percent",
+   "raw": "classification accuracy 94.2%, latency <250 ms",
+   "pid": "doi-10.22214-ijraset.2026.82364",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Card 2024 reported accuracy",
+   "value": 93.7,
+   "unit": "percent",
+   "raw": "93.7",
+   "pid": "arxiv-2609.02887",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2111.01740",
+   "key": "t:personalizedoneshotlipreadingforanalspatient",
+   "title": "Personalized One-Shot Lipreading for an ALS Patient",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2111.01740 | title=Personalized One-Shot Lipreading for an ALS Patient | Study.research_objective=one-sho",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2307-14389-diffe",
+   "key": "t:diffediffusionbasedlearningfordecodingimaginedspeecheeg",
+   "title": "Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2307-14389-diffe | title=Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG | authors=Soow",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2510.23969",
+   "key": "t:emg2speechsynthesizingspeechfromelectromyographyusingselfsupervisedspeechmodels",
+   "title": "emg2speech: synthesizing speech from electromyography using self-supervised speech models",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2510.23969 | title=emg2speech: synthesizing speech from electromyography using self-supervised speech mod",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2603.14002-lightbeam",
+   "key": "t:lightbeamanaccurateandmemoryefficientctcdecoderforspeechneuroprostheses",
+   "title": "LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.14002-lightbeam | title=LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuropros",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2603.18299",
+   "key": "t:alignadversariallearningforgeneralizablespeechneuroprosthesis",
+   "title": "ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2603.18299v1 | title=ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis | authors=Zhanqi",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2603.18299-align",
+   "key": "t:alignadversariallearningforgeneralizablespeechneuroprosthesis",
+   "title": "ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.18299-align | title=ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis | authors=Z",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2604-16441-iphoneme",
+   "key": "t:iphonemebraintotextcommunicationforalsusingconformerxldecoding",
+   "title": "iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding | authors=Cha, Chun, Park (Taejae Univers",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2604.16441",
+   "key": "t:iphonemebraintotextcommunicationforalsusingconformerxldecoding",
+   "title": "iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2604.16441 | paper_version=2604.16441v1 | title=iPhoneme: Brain-to-Text Communication for ALS Using Confo",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2605.00025",
+   "key": "t:modalselfsupervisedneuralmodalitydiscoveryviadecorrelationforspeechneuroprosthes",
+   "title": "MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2605.00025 | paper_version=arXiv 2605.00025v3; 11-page PDF dated 6 Aug 2026 | title=MoDAl: Self-Supervise",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2609.02887",
+   "key": "t:acommonmeasureofcommunicationforspeechbraincomputerinterfaces",
+   "title": "A Common Measure of Communication for Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.02887 | doi=10.48550/arxiv.2609.02887 | title=A Common Measure of Communication for Speech Brain-Com",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2609.03231",
+   "key": "t:the2026pnplcompetitionwordclassificationandefficientcrosssubjectgeneralisationin",
+   "title": "The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.03231 | paper_version=arXiv:2609.03231v1 [cs.LG], 3 Sep 2026 | title=The 2026 PNPL Competition: Word",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2609.04455",
+   "key": "t:brain2speechnetfastandintelligiblebraintospeechsynthesiswithouttextdecoding",
+   "title": "Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2609.04455 | paper_version=2609.04455v2 | title=Brain2Speech-Net: Fast and Intelligible Brain-to-Speech S",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2609.04455-brain2speech",
+   "key": "t:brain2speechnetfastandintelligiblebraintospeechsynthesiswithouttextdecoding",
+   "title": "Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | authors=Chandra Shreeram",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2609.33538",
+   "key": "t:jevmatches7blanguagemodelsforspeechneuroprosthesisrescoring",
+   "title": "Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.33538 | paper_version=arXiv 2609.33538v1 [cs.CL], 27 Sep 2026 (PDF, 8 pages) | title=Jev Matches 7B",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.36736 | doi=10.48550/arxiv.2609.36736 | title=From Neurons to Conversation: Speech Brain-Computer In",
+   "reason": "review, perspective or survey",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1002-advs.202304853",
+   "key": "t:stabledecodingfromaspeechbcienablescontrolforanindividualwithalswithoutrecalibra",
+   "title": "Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1002-advs.202304853 | title=Stable Decoding from a Speech BCI Enables Control for an Individual with ALS",
+   "chronology": "prior",
+   "first_public": "2023-10",
+   "study": "Luo 2023",
+   "design": "neural network",
+   "reason": "Luo 2023, first public 2023-10",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.1002-advs.202505492",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1002/advs.202505492 | title=Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1007-s13311-022-01190-2",
+   "key": "t:braincomputerinterfaceapplicationstospeechdecodingandsynthesistoaugmentcommunica",
+   "title": "Brain-Computer Interface: Applications to Speech Decoding and Synthesis to Augment Communication",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1007-s13311-022-01190-2 | title=Brain-Computer Interface: Applications to Speech Decoding and Synthesis",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1016-j.cell.2025.06.015",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.cell.2025.06.015 | title=Inner speech in motor cortex and implications for speech neuroprostheses | a",
+   "reason": "Kunz 2025: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2024.114924",
+   "key": "p:doi-10.1016-j.celrep.2024.114924",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Cell Reports 43, 114924 (2024). Published by Elsevier Inc. Supported by STI 2030-Major Projects 2022ZD0212300, NSF",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2026.117162",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.celrep.2026.117162 | title=Decoding intended speech with an intracortical brain-computer interfac",
+   "reason": "Cell Reports anarthria: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2025.2111403",
+   "key": "t:theeffectofperceivedauditoryfeedbackonspeechbraincomputerinterfacedecodingperfor",
+   "title": "The effect of perceived auditory feedback on speech Brain-Computer Interface decoding performance",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.clinph.2025.2111403 | doi=10.1016/j.clinph.2025.2111403 | title=The effect of perceived auditory",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2026.2111940",
+   "key": "t:optimalpositioningandsizeofhighdensityelectrocorticographygridsforspeechbraincom",
+   "title": "Optimal positioning and size of high-density electrocorticography grids for speech brain-computer interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.clinph.2026.2111940 | title=Optimal positioning and size of high-density electrocorticography grids f",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-33611-3",
+   "key": "t:generalizablespellingusingaspeechneuroprosthesisinanindividualwithseverelimbandv",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41467-022-33611-3 | doi=10.1038/s41467-022-33611-3 | title=Generalizable spelling using a speech n",
+   "chronology": "prior",
+   "first_public": "2022-11",
+   "study": "Metzger 2022",
+   "design": "neural network",
+   "reason": "Metzger 2022, first public 2022-11",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.1038-s41467-026-71284-4",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41467-026-71284-4 | title=Encoding of speech modes and loudness in ventral precentral gyrus | auth",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1038-s41583-024-00819-9",
+   "key": "t:thespeechneuroprosthesis",
+   "title": "The speech neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41583-024-00819-9 | doi=10.1038/s41583-024-00819-9 | title=The speech neuroprosthesis | venue=Natu",
+   "reason": "review, perspective or survey",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "key": "t:ahighperformancespeechneuroprosthesis",
+   "title": "A high-performance speech neuroprosthesis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41586-023-06377-x | doi=10.1038/s41586-023-06377-x | title=A high-performance speech neuroprosthes",
+   "reason": "Willett 2023: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06443-4",
+   "key": "t:ahighperformanceneuroprosthesisforspeechdecodingandavatarcontrol",
+   "title": "A high-performance neuroprosthesis for speech decoding and avatar control",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s41586-023-06443-4 | title=A high-performance neuroprosthesis for speech decoding and avatar control |",
+   "chronology": "prior",
+   "first_public": "2023-08",
+   "study": "Metzger 2023",
+   "design": "neural network",
+   "reason": "Metzger 2023, first public 2023-08",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.1038-s41591-026-04414-6",
+   "key": "p:doi-10.1038-s41591-026-04414-6",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=BrainGate multimodal speech+cursor iBCI long-term home deployment (Card/Stavisky) | intended_use_cases=speec",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1038-s41593-026-02446-2",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41593-026-02446-2 | title=Simultaneous speech and gesture decoding for multimodal communication in",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1056-NEJMoa2314132",
+   "key": "t:anaccurateandrapidlycalibratingspeechneuroprosthesis",
+   "title": "An Accurate and Rapidly Calibrating Speech Neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1056/NEJMoa2314132 | title=An Accurate and Rapidly Calibrating Speech Neuroprosthesis | authors=Nicholas S.",
+   "reason": "Card 2024: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1056-nejmoa2027540",
+   "key": "t:neuroprosthesisfordecodingspeechinaparalyzedpersonwithanarthria",
+   "title": "Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1056-nejmoa2027540 | doi=10.1056/NEJMoa2027540 | title=Neuroprosthesis for Decoding Speech in a Paralyze",
+   "chronology": "prior",
+   "first_public": "2021-07",
+   "study": "Moses 2021",
+   "design": "neural network",
+   "reason": "Moses 2021, first public 2021-07",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.1056-nejmoa2314132",
+   "key": "t:anaccurateandrapidlycalibratingspeechneuroprosthesis",
+   "title": "An accurate and rapidly calibrating speech neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1056-nejmoa2314132 | doi=10.1056/NEJMoa2314132 | title=An accurate and rapidly calibrating speech neurop",
+   "reason": "Card 2024: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-abbfef",
+   "key": "t:decodingspokenenglishfromintracorticalelectrodearraysindorsalprecentralgyrus",
+   "title": "Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1088-1741-2552-abbfef | doi=10.1088/1741-2552/abbfef | title=Decoding spoken English from intracortical",
+   "reason": "Wilson 2020: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad5c02",
+   "key": "t:stabilityofecoghighgammasignalsduringspeechandimplicationsforaspeechbcisystemina",
+   "title": "Stability of ECoG high gamma signals during speech and implications for a speech BCI system in an individual with ALS: a year-long longitudinal study",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1088-1741-2552-ad5c02 | doi=10.1088/1741-2552/ad5c02 | title=Stability of ECoG high gamma signals during",
+   "chronology": "prior",
+   "first_public": "2024-06",
+   "study": "Wyse-Sookoo 2024",
+   "design": "linear discriminant or neighbourhood components analysis with k-nearest-neighbour classification",
+   "reason": "Wyse-Sookoo 2024, first public 2024-06",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae3a1b",
+   "key": "t:wordclassificationacrossspeechmodesfromlowdensityelectrocorticographysignals",
+   "title": "Word classification across speech modes from low-density electrocorticography signals",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1088/1741-2552/ae3a1b | title=Word classification across speech modes from low-density electrocorticography",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.adf50e",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1088/1741-2552/adf50e | title=Implications of shared motor and perceptual activations on the sensorimotor co",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1101-2020.06.03.131813",
+   "key": "t:typicallipreadingandaudiovisualspeechperceptionwithoutmotorsimulation",
+   "title": "Typical lipreading and audiovisual speech perception without motor simulation",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1101/2020.06.03.131813 | title=Typical lipreading and audiovisual speech perception without motor simulation",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1101-2024.07.02.24309802",
+   "key": "t:decodingimaginaryhandwritingtrajectorieswithshapeandtimedistortionlossforbrainto",
+   "title": "Decoding imaginary handwriting trajectories with shape and time distortion loss for brain-to-text communication",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2024.07.02.24309802 | doi=10.1101/2024.07.02.24309802 | title=Decoding imaginary handwriting trajec",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1101-2024.10.04.616375",
+   "key": "t:representationofverbalthoughtinmotorcortexandimplicationsforspeechneuroprosthese",
+   "title": "Representation of verbal thought in motor cortex and implications for speech neuroprostheses",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2024.10.04.616375 | doi=10.1101/2024.10.04.616375 | title=Representation of verbal thought in motor",
+   "reason": "Kunz 2025: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1101-2025.05.30.657105",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1101/2025.05.30.657105 | title=Encoding of speech modes and loudness in ventral precentral gyrus | authors=S",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1101-2025.08.12.668516",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.1101/2025.08.12.668516 | title=Decoding intended speech with an intracortical brain-computer interface i",
+   "reason": "Cell Reports anarthria: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3026579",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Silent Speech Interfaces for Speech Restoration: A Review | venue=IEEE Access 8:177995-178026 | intended_use_cases",
+   "reason": "review, perspective or survey",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1109-msp.2024.3484629",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1109/msp.2024.3484629 | title=Emerging Brain-to-Content Technologies from Generative AI and Deep Representat",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.1186-1475-925x-10-31",
+   "key": "t:alternativecommunicationsystemsforpeoplewithseveremotordisabilitiesasurvey",
+   "title": "Alternative communication systems for people with severe motor disabilities: a survey",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1186-1475-925x-10-31 | doi=10.1186/1475-925x-10-31 | title=Alternative communication systems for people",
+   "reason": "review, perspective or survey",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-1196637-v1",
+   "key": "t:slowfiringsingleunitsareessentialforoptimaldecodingofsilentspeech",
+   "title": "Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.21203/rs.3.rs-1196637/v1 | title=Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speec",
+   "reason": "Kennedy 2022: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9156039-v1",
+   "key": "t:stablespeechbciperformanceduringslowprogressionofalsalongitudinalecogstudy",
+   "title": "Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.21203/rs.3.rs-9156039/v1 | title=Stable speech BCI performance during slow progression of ALS: A longitudina",
+   "reason": "the target paper (all versions)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9156039.v1",
+   "key": "t:stablespeechbciperformanceduringslowprogressionofalsalongitudinalecogstudy",
+   "title": "Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.21203/rs.3.rs-9156039/v1 | title=Stable speech BCI performance during slow progression of ALS: A longitu",
+   "reason": "the target paper (all versions)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.22214-ijraset.2026.82364",
+   "key": "t:emgbasedsilentspeechrecognition",
+   "title": "EMG Based Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.22214/ijraset.2026.82364 | title=EMG Based Silent Speech Recognition | authors=S Swetha, Sharmeela AS, S",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.3390-brainsci15040336",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain-Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-brainsci15040336 | doi=10.3390/brainsci15040336 | title=Invasive Brain-Computer Interface for Commu",
+   "reason": "review, perspective or survey",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.3390-electronics15122677",
+   "key": "t:kuchimojiajapanesevowelbasedcharacterentrysystemusingmouthshaperecognitionforass",
+   "title": "KUCHIMOJI: A Japanese Vowel-Based Character Entry System Using Mouth Shape Recognition for Assistive Communication",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3390/electronics15122677 | title=KUCHIMOJI: A Japanese Vowel-Based Character Entry System Using Mouth Shape",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.3390-s24134125",
+   "key": "t:wirelessmouthmotionrecognitionsystembasedoneegemgsensorsforseverespeechimpairmen",
+   "title": "Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s24134125 | doi=10.3390/s24134125 | title=Wireless Mouth Motion Recognition System Based on EEG-EMG",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.3390-s25133987",
+   "key": "t:towardspredictivecommunicationthefusionoflargelanguagemodelsandbraincomputerinte",
+   "title": "Towards Predictive Communication: The Fusion of Large Language Models and Brain-Computer Interface",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s25133987 | title=Towards Predictive Communication: The Fusion of Large Language Models and Brain-C",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.23.739430",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.64898/2026.07.23.739430 | title=A generalizable speech neuroprosthesis | authors=Zachery M. Fogg, Nicholas S",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "gatech-matthews-201212-phd",
+   "key": "t:probabilisticmodelingofneuraldataforanalysisandsynthesisofspeech",
+   "title": "Probabilistic Modeling of Neural Data for Analysis and Synthesis of Speech",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=thesis:gatech-matthews-201212-phd | title=Probabilistic Modeling of Neural Data for Analysis and Synthesis of S",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "isca-belfrouh26_odyssey",
+   "key": "t:rapidcalibrationforcrosssubjectimaginedspeechdecodingtowardrestoringcommunicatio",
+   "title": "Rapid Calibration for Cross-Subject Imagined Speech Decoding Toward Restoring Communication",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca:belfrouh26_odyssey | title=Rapid Calibration for Cross-Subject Imagined Speech Decoding Toward Restoring C",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "isca-fang12_eog",
+   "key": "t:hmmbasedcontinuouseogrecognitionforeyeinputspeechinterface",
+   "title": "HMM Based Continuous EOG Recognition for Eye-input Speech Interface",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-fang12_eog | title=HMM Based Continuous EOG Recognition for Eye-input Speech Interface | authors=Fuming Fa",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "isca-feghhi26_interspeech",
+   "key": "t:lightbeamanaccurateandmemoryefficientctcdecoderforspeechneuroprostheses",
+   "title": "LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-feghhi26_interspeech | title=LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprost",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "isca-nicholson01-aprosodia",
+   "key": "t:acaseofmultimodalaprosodiaimpairedauditoryandvisualspeechprosodyperceptioninapat",
+   "title": "A case of multimodal aprosodia: impaired auditory and visual speech prosody perception in a patient with right hemisphere damage",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-nicholson01-aprosodia | title=A case of multimodal aprosodia: impaired auditory and visual speech prosody",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "natneuro-2446-sgdecode",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Simultaneous speech and gesture decoding for multimodal communication in paralysis | authors=Brosler, Liu, Silva,",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-11053081-als-ecog-synth",
+   "key": "t:onlinespeechsynthesisusingachronicallyimplantedbraincomputerinterfaceinanindivid",
+   "title": "Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11053081-als-ecog-synth | title=Online speech synthesis using a chronically implanted brain-computer interf",
+   "reason": "Angrick 2024 synthesis: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-11244127-eeg-emg-mouth",
+   "key": "t:wirelessmouthmotionrecognitionsystembasedoneegemgsensorsforseverespeechimpairmen",
+   "title": "Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11244127-eeg-emg-mouth | title=Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-11328962-rapidcal",
+   "key": "t:anaccurateandrapidlycalibratingspeechneuroprosthesis",
+   "title": "An Accurate and Rapidly Calibrating Speech Neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An Accurate and Rapidly Calibrating Speech Neuroprosthesis | venue=N Engl J Med | Study.research_objective=rapidly",
+   "reason": "Card 2024: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-11395392-bcilong",
+   "key": "t:longevityofabraincomputerinterfaceforamyotrophiclateralsclerosis",
+   "title": "Longevity of a Brain-Computer Interface for Amyotrophic Lateral Sclerosis",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Longevity of a Brain-Computer Interface for Amyotrophic Lateral Sclerosis | venue=New England Journal of Medicine",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-11561076-icn-review",
+   "key": "t:implantedcorticalneuroprostheticsforspeechandmovementrestoration",
+   "title": "Implanted cortical neuroprosthetics for speech and movement restoration",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11561076-icn-review | title=Implanted cortical neuroprosthetics for speech and movement restoration | autho",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-12026362-invasive-bci-communication",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain–Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12026362-invasive-bci-communication | title=Invasive Brain–Computer Interface for Communication: A Scoping",
+   "reason": "review, perspective or survey",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-12026362-invbcirev",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain-Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Invasive Brain-Computer Interface for Communication: A Scoping Review | venue=Brain Sciences | doi=10.3390/brainsc",
+   "reason": "review, perspective or survey",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-12360486-inner-motor",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12360486-inner-motor | title=Inner speech in motor cortex and implications for speech neuroprostheses | aut",
+   "reason": "Kunz 2025: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-12360486-innermtrcx",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12360486-innermtrcx | title=Inner speech in motor cortex and implications for speech neuroprostheses | auth",
+   "reason": "Kunz 2025: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12460843-linguistic-neural-decoding | title=Progress, challenges and future of linguistic neural decoding w",
+   "reason": "review, perspective or survey",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-12498269-ecogvad",
+   "key": "t:realtimedetectionofspokenspeechfromunlabeledecogsignalsapilotstudywithanalsparti",
+   "title": "Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12498269-ecogvad | title=Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study wi",
+   "reason": "Angrick speech detection: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-12588286-cnfullspec",
+   "key": "t:realtimedecodingoffullspectrumchineseusingbraincomputerinterface",
+   "title": "Real-time decoding of full-spectrum Chinese using brain-computer interface",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Real-time decoding of full-spectrum Chinese using brain-computer interface | authors=Qian, Liu, Yu, Ran | venue=Sc",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13042181-ecog-als-longitudinal",
+   "key": "t:stablespeechbciperformanceduringslowprogressionofalsalongitudinalecogstudy",
+   "title": "Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study | authors=Ouyang Ziwei et",
+   "reason": "the target paper (all versions)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13201640-orthog-ecog",
+   "key": "t:decouplingsimultaneousmotorimaginationandexecutionviaorthogonalecogneuralreprese",
+   "title": "Decoupling simultaneous motor imagination and execution via orthogonal ECoG neural representations",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13201640-orthog-ecog | title=Decoupling simultaneous motor imagination and execution via orthogonal ECoG ne",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13278958-layer7array",
+   "key": "t:minimallyinvasiveimplantationofscalablehighdensitycorticalmicroelectrodearraysfo",
+   "title": "Minimally invasive implantation of scalable high-density cortical microelectrode arrays for multimodal neural decoding and stimulation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13278958-layer7array | title=Minimally invasive implantation of scalable high-density cortical microelectro",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13335209-anarthria",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13335209-anarthria | title=Decoding intended speech with an intracortical brain-computer interface in a per",
+   "reason": "Cell Reports anarthria: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13335209-ibcilong",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria a",
+   "reason": "Cell Reports anarthria: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13335209-intended-bci",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria a",
+   "reason": "Cell Reports anarthria: no discrete-unit classifier from chronic ECoG (synthesis, detection, intracortical or within-day method)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13375540-ibciterm",
+   "key": "t:longtermindependentuseofanintracorticalbraincomputerinterfaceforspeechandcursorc",
+   "title": "Long-term independent use of an intracortical brain-computer interface for speech and cursor control",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Long-term independent use of an intracortical brain-computer interface for speech and cursor control | authors=Car",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13375540-ltc-speechbci",
+   "key": "t:longtermindependentuseofanintracorticalbraincomputerinterfaceforspeechandcursorc",
+   "title": "Long-term independent use of an intracortical brain-computer interface for speech and cursor control",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Long-term independent use of an intracortical brain-computer interface for speech and cursor control | authors=Car",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13383455-b2s",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13383455-b2s | title=Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "reason": "review, perspective or survey",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13383455-b2srev",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review | authors=Belfrouh, Salmam,",
+   "reason": "review, perspective or survey",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13490415-xpat",
+   "key": "t:sharedlatentrepresentationsofspeechproductionforcrosspatientspeechdecoding",
+   "title": "Shared latent representations of speech production for cross-patient speech decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13490415-xpat | title=Shared latent representations of speech production for cross-patient speech decoding",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13633112-gesturedeco",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Simultaneous speech and gesture decoding for multimodal communication in paralysis | authors=Samantha C. Brosler,",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13633112-nngest",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13633112-nngest | title=Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13633112-sgdual",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13633112-sgdual | title=Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "chronology": "concurrent",
+   "design": "not classified ([concurrent], first public 2025-09 to 2026-09)",
+   "reason": "[concurrent] (first public 2025-09 to 2026-09), mostly intracortical; not counted as prior",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-13642280-megspk",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13642280-megspk | title=Optimal sensor set for MEG-based spontaneous and intended speech decoding toward pr",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-6021529-innerspeechreview",
+   "key": "t:decodinginnerspeechusingelectrocorticographyprogressandchallengestowardaspeechpr",
+   "title": "Decoding Inner Speech Using Electrocorticography: Progress and Challenges Toward a Speech Prosthesis",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-6021529-innerspeechreview | title=Decoding Inner Speech Using Electrocorticography: Progress and Challenges",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-6174918-dsbci-review",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-6174918-dsbci-review | title=Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Compu",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-6954053-dorsalmcx",
+   "key": "t:neuralensembledynamicsindorsalmotorcortexduringspeechinpeoplewithparalysis",
+   "title": "Neural ensemble dynamics in dorsal motor cortex during speech in people with paralysis",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-6954053-dorsalmcx | title=Neural ensemble dynamics in dorsal motor cortex during speech in people with para",
+   "reason": "outside the setting: not a discrete-unit speech classifier from chronic ECoG in paralysis (intracortical, epilepsy monitoring, non-invasive, review, neuroscience or non-speech)",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-7283463-eegbcirev",
+   "key": "t:currentstatuschallengesandpossiblesolutionsofeegbasedbraincomputerinterfaceacomp",
+   "title": "Current status, challenges, and possible solutions of EEG-based brain-computer interface: a comprehensive review",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-7283463-eegbcirev | title=Current status, challenges, and possible solutions of EEG-based brain-computer in",
+   "reason": "review, perspective or survey",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-7824107-bci50y",
+   "key": "t:summaryofoverfiftyyearswithbraincomputerinterfacesareview",
+   "title": "Summary of over fifty years with brain-computer interfaces—a review",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-7824107-bci50y | title=Summary of over fifty years with brain-computer interfaces—a review | authors=A. Kaw",
+   "reason": "review, perspective or survey",
+   "decision": "exclude"
+  },
+  {
+   "pid": "pmc-9643551-bravospelling",
+   "key": "t:generalizablespellingusingaspeechneuroprosthesisinanindividualwithseverelimbandv",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-9643551-bravospelling | title=Generalizable spelling using a speech neuroprosthesis in an individual with s",
+   "chronology": "prior",
+   "first_public": "2022-11",
+   "study": "Metzger 2022",
+   "design": "neural network",
+   "reason": "Metzger 2022, first public 2022-11",
+   "decision": "include"
+  },
+  {
+   "pid": "pmc-PMC11245360",
+   "key": "t:stabilityofecoghighgammasignalsduringspeechandimplicationsforaspeechbcisystemina",
+   "title": "Stability of ECoG high gamma signals during speech and implications for a speech BCI system in an individual with ALS: a year-long longitudinal study",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-PMC11245360 | doi=10.1088/1741-2552/ad5c02 | title=Stability of ECoG high gamma signals during speech and i",
+   "chronology": "prior",
+   "first_public": "2024-06",
+   "study": "Wyse-Sookoo 2024",
+   "design": "linear discriminant or neighbourhood components analysis with k-nearest-neighbour classification",
+   "reason": "Wyse-Sookoo 2024, first public 2024-06",
+   "decision": "include"
+  },
+  {
+   "pid": "pmc-pmc11554235",
+   "key": "t:abilingualspeechneuroprosthesisdrivenbycorticalarticulatoryrepresentationsshared",
+   "title": "A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-pmc11554235 | title=A bilingual speech neuroprosthesis driven by cortical articulatory representations shar",
+   "chronology": "prior",
+   "first_public": "2024-05",
+   "study": "Silva 2024",
+   "design": "neural network",
+   "reason": "Silva 2024, first public 2024-05",
+   "decision": "include"
+  }
+ ],
+ "usual_approach": {
+  "design": "neural-network classifier",
+  "n": 5,
+  "tier": "confirmed",
+  "population_unique": 6,
+  "pids": [
+   "doi-10.1002-advs.202304853",
+   "doi-10.1038-s41467-022-33611-3",
+   "doi-10.1038-s41586-023-06443-4",
+   "doi-10.1056-nejmoa2027540",
+   "pmc-pmc11554235"
+  ],
+  "note": "Of 6 earlier discrete-unit ECoG speech classifiers in paralysis, 5 use neural networks (Moses 2021, Metzger 2022, Metzger 2023, Luo 2023, Silva 2024) and 1 uses LDA or NCA with kNN (Wyse-Sookoo 2024, the only earlier result on the 12-syllable task)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "pmc-11245360-ecogstab",
+   "role": "prior",
+   "loc": "Sec. 2.7",
+   "quote": "using k nearest neighbors (kNN) classification with k = 30"
+  },
+  {
+   "pid": "pmc-11245360-ecogstab",
+   "role": "sota",
+   "loc": "Sec. 3.3.1",
+   "quote": "Cross-validation of the 6–10 month training set returned accuracies of 27.5%, 40%, 97.5%, and 90% for the same models."
+  },
+  {
+   "pid": "pmc-11245360-ecogstab",
+   "role": "sota",
+   "loc": "Sec. 3.3.1",
+   "quote": "Both 12 class and 3 class decoding of full syllables returned classification accuracies well above their respective chance levels ( Figure 5a )."
+  },
+  {
+   "pid": "pmc-10724434-stablebci",
+   "role": "prior",
+   "loc": "Sec. 4, Neural Decoding Model",
+   "quote": "For the neural decoding model, a convolutional neural network (CNN) was designed using the InceptionTime architecture."
+  },
+  {
+   "pid": "pmc-8972947-nejmspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we classified words with 47.1% accuracy using cortical signals that were stable throughout the 81-week study period"
+  },
+  {
+   "pid": "pmc-11245360-ecogstab",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "the main focus of this study was to monitor signal stability, so we have chosen to focus on decoding stability rather than achieving the highest possible accuracy"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 1,
+  "recall": 0.25,
+  "missed": [
+   "pmc-10724434-stablebci",
+   "pmc-11245360-ecogstab",
+   "pmc-8972947-nejmspeech"
+  ]
+ },
+ "at_target_time": {
+  "cutoff": "prior = first public before 2025-09",
+  "prior_population_unique": 6,
+  "prior_studies": {
+   "Luo 2023": {
+    "pid": "doi-10.1002-advs.202304853",
+    "design": "neural network"
+   },
+   "Metzger 2022": {
+    "pid": "doi-10.1038-s41467-022-33611-3",
+    "design": "neural network"
+   },
+   "Metzger 2023": {
+    "pid": "doi-10.1038-s41586-023-06443-4",
+    "design": "neural network"
+   },
+   "Moses 2021": {
+    "pid": "doi-10.1056-nejmoa2027540",
+    "design": "neural network"
+   },
+   "Wyse-Sookoo 2024": {
+    "pid": "doi-10.1088-1741-2552-ad5c02",
+    "design": "linear discriminant or neighbourhood components analysis with k-nearest-neighbour classification"
+   },
+   "Silva 2024": {
+    "pid": "pmc-pmc11554235",
+    "design": "neural network"
+   }
+  }
+ },
+ "state_of_the_art": {
+  "pid": "pmc-11245360-ecogstab",
+  "year": 2024,
+  "metric": "12-class syllable accuracy on held-out sessions at days 341-393, same participant and task: LDA with the 6-10-month training set, median about 43% (Fig. 5a/5d); all 12-class sessions about 30-54%; 40% NCA cross-validated within the training window; no later result other than the target",
+  "value": "about 43%",
+  "timing": "prior"
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 69,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "neural-network classifier",
+   "n": 5,
+   "tier": "confirmed",
+   "population_unique": 6
+  },
+  "state_of_the_art": {
+   "pid": "pmc-11245360-ecogstab",
+   "year": 2024,
+   "metric": "12-class syllable accuracy, same participant and task: 40% NCA cross-validated within the 6-10-month training set; held-out test sessions at days 341-393 near 40% for both training sets (Fig. 5a); no later result other than the target",
+   "value": "40%",
+   "timing": "prior"
+  },
+  "read": 3,
+  "read_prior": [
+   "pmc-10724434-stablebci",
+   "pmc-11245360-ecogstab",
+   "pmc-8972947-nejmspeech"
+  ],
+  "unread": 0,
+  "confirmed_unique": 6,
+  "known_item_recall": 0.25
+ },
+ "used_by": [
+  "stable-speech-bci-performance-during-slow-progression-of-als-a-longitudinal-ecog-study"
+ ]
+}

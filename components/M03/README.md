@@ -1043,6 +1043,82 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Brain-to-Text Benchmark '24: Lessons Learned |  |  |
 | A high-performance speech neuroprosthesis | 2023 |  |
 
+## chronic-intracranial-speech-decoder-across-months
+
+- Table: [`chronic-intracranial-speech-decoder-across-months.csv`](chronic-intracranial-speech-decoder-across-months.csv) (1526 slot-filled, 476 pattern match, usual design in 11, 6 read in full)
+- Inclusion rule: Speech decoders (discrete classification, sequence decoding or synthesis) built from chronically implanted intracranial electrodes (ECoG, intracortical, sEEG) in people with paralysis or a speech impairment, offline or online, first public before 2025-09 (target first public 2026-03; [concurrent] 2025-09 to 2026-09); versions and multiple reports of one experiment merged by title. Excluded: acute or epilepsy-monitoring recordings, non-speech BCIs (cursor, click, handwriting, typing), neuroscience-only analyses, hardware, reviews, non-invasive and wearable signals. Classified by how the decoder meets later days: refit, retrained or adapted on the test day or evaluated within days; retrained on data accumulated over preceding sessions; one fixed decoder tested at least one month after its training data; and whether training windows taken at different times since implantation are compared on the same later test days. Boundary: offline replays count; non-speech long-term ECoG studies cited by the target (Pels 2019, Vansteensel 2024, Benabid 2019, Moly 2022) are excluded from the count.
+- Used in: [Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study](../../reviews/stable-speech-bci-performance-during-slow-progression-of-als-a-longitudinal-ecog-study/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis |  |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text |  |  |
+| Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 |  |
+| Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring | 2026 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months | 2023 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| doi-10.1038-s41591-026-04414-6 |  |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2024 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| An accurate and rapidly calibrating speech neuroprosthesis | 2024 |  |
+| Stability of ECoG high gamma signals during speech and implications for a speech BCI system in an individual with ALS: a year-long longitudinal study | 2024 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces | 2026 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome | 2025 |  |
+| Don't put words in my mouth: speech perception can falsely activate a brain-computer interface | 2025 |  |
+| Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech | 2022 |  |
+| Restoring brain-to-text communication in a person with dysarthria from pontine stroke using an intracortical brain-computer interface | 2026 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| Artificial speech synthesizer control by brain-computer interface | 2009 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS | 2024 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface | 2024 |  |
+| Stability of ECoG high gamma signals during speech and implications for a speech BCI system | 2024 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2024 |  |
+| Iterative alignment discovery of speech-associated neural activity | 2024 |  |
+| Iterative alignment discovery of speech-associated neural activity | 2023 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: A pilot study with an ALS participant | 2024 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals | 2024 |  |
+| A bilingual speech neuroprosthesis driven by cortical articulatory representations | 2024 |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Don2019t put words in my mouth: speech perception can falsely activate a brain-computer interface | 2025 |  |
+| Dont put words in my mouth: speech perception can falsely activate | 2025 |  |
+| An instantaneous voice-synthesis neuroprosthesis | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals | 2025 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| Long-term independent use of an intracortical brain-computer interface for speech and cursor control | 2026 |  |
+| Long-term independent use of an intracortical brain–computer interface for speech and cursor control | 2026 |  |
+| Long-term independent use of an intracortical brain-computer interface for speech and cursor control | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Stability of ECoG high gamma signals during speech and implications for a speech BCI system in an individual with ALS: a year-long longitudinal study | 2024 |  |
+| A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages | 2024 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Representation of internal speech by single neurons in human supramarginal gyrus | 2024 |  |
+| Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus | 2021 |  |
+
 ## continuous-spanish-lipreading-training-regime
 
 - Table: [`continuous-spanish-lipreading-training-regime.csv`](continuous-spanish-lipreading-training-regime.csv) (1526 slot-filled, 17 pattern match, usual design in 6, 6 read in full)
