@@ -1,0 +1,45 @@
+{
+ "target": "doi-10.1101-2024.03.16.585337",
+ "aliases": [
+  "doi-10.1016-j.celrep.2024.114924"
+ ],
+ "first_public": "2024-03",
+ "window": "prior before 2023-09-18; [concurrent] 2023-09-18 to 2024-09-18; [later] after 2024-09-18 (bioRxiv v1 posted 2024-03-18)",
+ "changed": [
+  "M06",
+  "M07"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "cued reading of 10 fixed sentences, about 16 repetitions each",
+  "M02": "per-character onsets, tones and syllables marked manually from the audio",
+  "M03": "per-participant training; universal hyperparameter set taken as the median of the five participants' optimized values",
+  "M04": "overt reading (4 participants) and whispered reading (1)",
+  "M05": "two 128-channel high-density ECoG grids per participant during awake surgery",
+  "M08": "Chinese characters from tonal syllables",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "hand-marked audio transcriptions",
+  "M12": "nested cross-validation; hyperparameters tuned on optimization blocks, scored on a held-out evaluation block (leave one trial out); per-sentence WER, t-tests",
+  "M13": "offline GPU cluster; intraoperative recordings"
+ },
+ "setting": "human intracranial decoders of produced speech; tonal-language decoders of any signal for the tone topic",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "lexical-tone-decoding",
+   "reuse": "components/M06/lexical-tone-decoding.json (append-only, slug-suffixed keys)",
+   "inclusion_rule": "Studies whose own decoder addresses lexical tone of a tonal language from speech-production signals of any kind (published rule of the topic table); for this review prior = first public before 2023-09-18. Design compared: how tone enters the decoder (separate tone stream combined with segmental decoding; tone-only classification; joint tonal units; tone implicit).",
+   "metric": "tone accuracy (4 classes)",
+   "better": "higher"
+  },
+  {
+   "slot": "M07",
+   "topic": "intracranial-decoder-use-time-language-model",
+   "reuse": "components/M07/intracranial-decoder-use-time-language-model.json (append-only, slug-suffixed keys)",
+   "inclusion_rule": "Human intracranial (ECoG, sEEG, depth or intracortical) decoders that output a multi-word or multi-character sequence from produced or attempted speech, first public before 2023-09-18; isolated-unit or single-word classifiers, synthesis-only and perception-only decoders, reviews, datasets and handwriting or typing BCIs excluded; versions merged; target versions excluded. Design compared: how language information joins decoded units into a sentence (word-level n-gram with a lexicon in Viterbi or beam search; neural LM rescoring; closed utterance set with a context prior; none). Capability checked: any prior decoder of a tonal-language sentence.",
+   "metric": "sentence WER or character accuracy",
+   "better": "lower"
+  }
+ ]
+}
