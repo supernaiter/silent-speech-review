@@ -131,12 +131,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
+- [Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces](../whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces/) (2012). No shared measure in 2012: 1.93 of 25 words missed in unsegmented articulograph streams, but 8.08 false alarms per 25 words are left out of the accuracy claim; speaking mode unstated.
 - [Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex](../classification-of-intended-phoneme-production-from-chronic-intracortical-microelectrode-recordings-i/) (2011). 38-phoneme intracortical classification is standard: isolated-phoneme sets preceded it in EMG, one participant, no repetition; bins, not trials, were split into folds.
 - [Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans](../decoding-vowels-and-consonants-in-spoken-and-imagined-words-using-electrocorticographic-signals-in-h/) (2011). Paired covert/overt vowel and consonant-class decoding on ECoG is ahead as a 2011 protocol; best-of-47–64-electrode selection and prompt-only covert labels make its gains upper bounds.
 - [Session-Independent EMG-Based Speech Recognition](../session-independent-emg-based-speech-recognition/) (2011). Session pooling with MLLR, cross-modal tests and a 2102-word list are standard: the group's 2005 held-out-session design came first; the silent gain mixes size and sessions.
 - [Using the electrocorticographic speech network to control a brain-computer interface in humans](../using-the-electrocorticographic-speech-network-to-control-a-brain-computer-interface-in-humans/) (2011). Speech-task ECoG cursor control and 1-mm microgrid control are standard: closed-loop speech-cortex and word-task ECoG BCIs preceded it; imagined vowel pairs were never tested.
 - [Brain-computer interface with language model-electroencephalography fusion for locked-in syndrome](../brain-computer-interface-with-language-model-electroencephalography-fusion-for-locked-in-syndrome/) (2014). Fusing an n-gram model was standard: 10 earlier spellers did, the group's 2012 RSVP Keyboard among them. No condition without the language model is tested; new is the size of the LIS cohort.
-- [Decoding spectrotemporal features of overt and covert speech from the human cortex](../decoding-spectrotemporal-features-of-overt-and-covert-speech-from-the-human-cortex/) (2014). Overt-trained ECoG decoding of covert reading, spectral outputs and the overt-recording covert reference are standard; DTW-aligned rest reaches r 0.30 vs covert 0.34.
 
 ---
 

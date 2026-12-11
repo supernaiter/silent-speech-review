@@ -1808,7 +1808,8 @@
  },
  "used_by": [
   "preliminary-test-of-a-real-time-interactive-silent-speech-interface-based-on-electromagnetic-articul",
-  "silent-speech-command-word-recognition-using-electro-optical-stomatography"
+  "silent-speech-command-word-recognition-using-electro-optical-stomatography",
+  "whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces"
  ],
  "tally": {
   "slot_filled_unique": 6960,
@@ -1936,5 +1937,108 @@
   "found": 7,
   "recall": 1.0,
   "note": "flesh-point recognizers matched by the topic keywords"
+ },
+ "filtered_population_whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces": {
+  "cutoff": "prior = first public before 2012-03 (target first public 2012-09, Interspeech 2012, Portland, 9-13 September); [concurrent] = 2012-03 to 2013-03; [later] = after 2013-03",
+  "setting": "One setting across slots: recognizers that output phones, words or phrases (as text or as played-back speech) from sensors that track or touch the articulators (EMA coils, magnets read by magnetometers, palatal contact or optical distance); acoustic input at test, acoustic-to-articulatory inversion, synthesis without recognition, displays, corpora, tools and reviews excluded; versions merged by title. Unsegmented word recognition is also checked across signals (ultrasound and lip imaging, EMG).",
+  "population": "word or phrase recognizers in the setting (phone and vowel recognizers excluded), by test protocol and scoring of unsegmented input",
+  "prior_unique": 3,
+  "members": [
+   {
+    "id": "isca-hofe10_interspeech",
+    "first_public": "2010-09",
+    "protocol": "1 speaker, four-fold jack-knife, endpointed items, forced choice among 57 words"
+   },
+   {
+    "id": "fagan2008",
+    "first_public": "2007-06",
+    "protocol": "one volunteer, recorded data, offline (abstract)"
+   },
+   {
+    "id": "gilbert2010",
+    "first_public": "2010-09",
+    "protocol": "speaker-dependent, recorded utterances, offline (abstract)"
+   }
+  ],
+  "counts": {
+   "offline scoring of recorded data": 3,
+   "endpointed forced choice (readable 1)": 1,
+   "scoring unresolved": 2,
+   "unsegmented word scoring": 0
+  },
+  "cross_signal": {
+   "isca-cai11_interspeech": "prior (2011-08): unsegmented silent sentences scored as word accuracy, one speaker"
+  },
+  "excluded_or_merged": {
+   "isca-wang12e_interspeech": "target (version)",
+   "isca-wang12e-wholeword": "target",
+   "wang2012a (ICASSP 2012, sentence recognition, source of the target's algorithm)": "[concurrent] (2012-03), same group",
+   "isca-birkholz12_interspeech": "[concurrent] (2012-09), palatal vowel classifier",
+   "isca-hofe13_interspeech": "[later] (2013-08)",
+   "isca-hofe13-mvocaspeakers": "[later], version of isca-hofe13_interspeech",
+   "wang2013c (SLPAT 2013)": "[later] (2013-08)",
+   "doi-10.3115-v1-w14-1906": "[later] (2014-06), same group, live phrase test",
+   "isca-wang14g_interspeech": "[later] (2014-09)",
+   "isca-wang14g-crossspeaker": "[later], version",
+   "isca-gonzalez14_interspeech": "[later] (2014-09)",
+   "isca-gonzalez14-pma": "[later], version",
+   "isca-wang15g_interspeech": "[later] (2015-09)",
+   "doi-10.18653-v1-w15-5114": "[later] (2015-09)",
+   "doi-10.5220-0005824501080116": "[later] (2016-02)",
+   "isca-hofe10": "version of isca-hofe10_interspeech",
+   "isca-hofe10-magsense": "version of isca-hofe10_interspeech",
+   "zlokarnik1995 (doi:10.1121/1.411699)": "from reference lists of earlier studies; unresolved, not counted",
+   "frankel2001 (doi:10.21437/Eurospeech.2001-159)": "from reference lists of earlier studies; unresolved, not counted",
+   "heracleous2011 (ICASSP 2011, cited by the target as [17])": "sensor unresolved, not counted",
+   "livescu2007, king2007, rudzicz2011, uraga2006 citations in the target (refs [6]-[9])": "articulatory features in acoustic recognition; acoustic input at test, excluded except isca-uraga06_interspeech, which also recognizes from measured articulation alone",
+   "all other topic-table candidates": "other signals (EMG, ultrasound, video, neural, radar) or after 2012-03; outside the setting or [concurrent]/[later]",
+   "wang2013word (ACL Anthology W13-3919)": "[later] (2013-08), same group, same lists and protocol"
+  }
+ },
+ "usual_approach_at_target_time_whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces": {
+  "design": "offline scoring of recorded data within one speaker (3 of 3 prior word recognizers); the readable one scores endpointed items as forced choices",
+  "n": 3,
+  "tier": "confirmed (read or abstract), unique studies",
+  "population_unique": 3,
+  "pids": [
+   "isca-hofe10_interspeech"
+  ]
+ },
+ "read_fulltext_whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces": [
+  {
+   "pid": "isca-hofe10_interspeech",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "Recognition was performed using the endpointed data with start and end points of each utterance known to the recogniser a priori."
+  },
+  {
+   "pid": "doi-10.3115-v1-w14-1906",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "96.67% to 100% of the mouthed phrases were correctly recognized"
+  },
+  {
+   "pid": "wang2013word (ACL Anthology W13-3919)",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Online Recognition Accuracy 60.00% 80.00% p < 0.001"
+  }
+ ],
+ "known_item_recall_whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces": {
+  "seeds": [
+   "isca-hofe10_interspeech"
+  ],
+  "found": 1,
+  "recall": 1.0,
+  "note": "readable prior word recognizer present in the topic candidate list"
+ },
+ "verdict_whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces": "standard: offline within-speaker scoring matches the prior word recognizers; detection and false positives are reported separately and not combined into one error rate",
+ "state_of_the_art_whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces": {
+  "key": "wang2013word",
+  "year": 2013,
+  "metric": "online recognition accuracy with false positives counted, same lists, 11 speakers",
+  "value": 80.0,
+  "unit": "%",
+  "timing": "later"
  }
 }

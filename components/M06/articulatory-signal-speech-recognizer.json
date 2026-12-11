@@ -2060,7 +2060,8 @@
   "evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing",
   "preliminary-test-of-a-real-time-interactive-silent-speech-interface-based-on-electromagnetic-articul",
   "speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm",
-  "speech-recognition-for-vocalized-and-subvocal-modes-of-production-using-surface-emg-signals-from-the"
+  "speech-recognition-for-vocalized-and-subvocal-modes-of-production-using-surface-emg-signals-from-the",
+  "whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces"
  ],
  "filtered_population_speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm": {
   "cutoff": "prior = first public before 2017-05 (target first public 2017-11, Crossref deposit 23 November 2017); [concurrent] = 2017-05 to 2018-05; [later] = after 2018-05",
@@ -2671,5 +2672,183 @@
   "found": 3,
   "recall": 0.43,
   "note": "flesh-point recognizers present in the topic candidate list"
- }
+ },
+ "filtered_population_whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces": {
+  "cutoff": "prior = first public before 2012-03 (target first public 2012-09, Interspeech 2012, Portland, 9-13 September); [concurrent] = 2012-03 to 2013-03; [later] = after 2013-03",
+  "setting": "One setting across slots: recognizers that output phones, words or phrases (as text or as played-back speech) from sensors that track or touch the articulators (EMA coils, magnets read by magnetometers, palatal contact or optical distance); acoustic input at test, acoustic-to-articulatory inversion, synthesis without recognition, displays, corpora, tools and reviews excluded; versions merged by title. Unsegmented word recognition is also checked across signals (ultrasound and lip imaging, EMG).",
+  "population": "recognizers in the setting, by recognizer family and by whether test items were pre-segmented",
+  "prior_unique": 8,
+  "prior_unique_with_text": 4,
+  "members": [
+   {
+    "id": "isca-wrench00_icslp",
+    "first_public": "2000-10",
+    "signal": "EMA, EPG, laryngograph",
+    "recognizer": "HMM",
+    "segmentation": "continuous decoding of unsegmented sentences (phones)"
+   },
+   {
+    "id": "isca-frankel00_icslp",
+    "first_public": "2000-10",
+    "signal": "EMA (also recovered from audio)",
+    "recognizer": "linear dynamic models",
+    "segmentation": "classification of given phone segments"
+   },
+   {
+    "id": "isca-uraga06_interspeech",
+    "first_public": "2006-09",
+    "signal": "EMA, EPG (MOCHA)",
+    "recognizer": "HMM",
+    "segmentation": "continuous decoding of unsegmented sentences (phones)"
+   },
+   {
+    "id": "isca-hofe10_interspeech",
+    "first_public": "2010-09",
+    "signal": "PMA",
+    "recognizer": "whole-word HMM",
+    "segmentation": "endpointed words, forced choice"
+   }
+  ],
+  "cited_by_target": [
+   {
+    "id": "fagan2008 (doi:10.1016/j.medengphy.2007.05.003)",
+    "first_public": "2007-06",
+    "signal": "PMA",
+    "recognizer": "DTW",
+    "segmentation": "unresolved (abstract)"
+   },
+   {
+    "id": "gilbert2010 (doi:10.1016/j.medengphy.2010.08.011)",
+    "first_public": "2010-09",
+    "signal": "PMA",
+    "recognizer": "DTW",
+    "segmentation": "unresolved (abstract)"
+   }
+  ],
+  "counts": {
+   "HMM": 3,
+   "DTW": 2,
+   "fixed-width vector classifiers": 2,
+   "linear dynamic models": 1,
+   "unsegmented decoding": 3,
+   "pre-segmented items": 3,
+   "segmentation unresolved": 2
+  },
+  "cross_signal_unsegmented_word_recognition": {
+   "isca-cai11_interspeech": "prior (2011-08): silent sentences from ultrasound and lip video, cross-word triphone HMMs with a 20k-word trigram, 86.07% word accuracy, real-time factor 0.58, one speaker"
+  },
+  "excluded_or_merged": {
+   "isca-wang12e_interspeech": "target (version)",
+   "isca-wang12e-wholeword": "target",
+   "wang2012a (ICASSP 2012, sentence recognition, source of the target's algorithm)": "[concurrent] (2012-03), same group",
+   "isca-birkholz12_interspeech": "[concurrent] (2012-09), palatal vowel classifier",
+   "isca-hofe13_interspeech": "[later] (2013-08)",
+   "isca-hofe13-mvocaspeakers": "[later], version of isca-hofe13_interspeech",
+   "wang2013c (SLPAT 2013)": "[later] (2013-08)",
+   "doi-10.3115-v1-w14-1906": "[later] (2014-06), same group, live phrase test",
+   "isca-wang14g_interspeech": "[later] (2014-09)",
+   "isca-wang14g-crossspeaker": "[later], version",
+   "isca-gonzalez14_interspeech": "[later] (2014-09)",
+   "isca-gonzalez14-pma": "[later], version",
+   "isca-wang15g_interspeech": "[later] (2015-09)",
+   "doi-10.18653-v1-w15-5114": "[later] (2015-09)",
+   "doi-10.5220-0005824501080116": "[later] (2016-02)",
+   "isca-hofe10": "version of isca-hofe10_interspeech",
+   "isca-hofe10-magsense": "version of isca-hofe10_interspeech",
+   "zlokarnik1995 (doi:10.1121/1.411699)": "from reference lists of earlier studies; unresolved, not counted",
+   "frankel2001 (doi:10.21437/Eurospeech.2001-159)": "from reference lists of earlier studies; unresolved, not counted",
+   "heracleous2011 (ICASSP 2011, cited by the target as [17])": "sensor unresolved, not counted",
+   "livescu2007, king2007, rudzicz2011, uraga2006 citations in the target (refs [6]-[9])": "articulatory features in acoustic recognition; acoustic input at test, excluded except isca-uraga06_interspeech, which also recognizes from measured articulation alone",
+   "all other topic-table candidates": "other signals (EMG, ultrasound, video, neural, radar) or after 2012-03; outside the setting or [concurrent]/[later]",
+   "wang2013word (ACL Anthology W13-3919)": "[later] (2013-08), same group, same lists and protocol"
+  },
+  "design_compared": "variable-width window over per-word SVM probabilities, baseline-corrected by the first 600 ms of the test sequence, one threshold of 0.20, a trend check and a 370 ms one-word constraint; SVM on time-normalized sensor paths",
+  "same_group_prior": [
+   {
+    "id": "wang2009 (doi:10.1109/ICSPCS.2009.5306418)",
+    "first_public": "2009-09",
+    "signal": "EMA",
+    "recognizer": "neural network, SVM, decision tree on fixed-width vectors",
+    "segmentation": "pre-segmented vowels (abstract)"
+   },
+   {
+    "id": "wang2010 (doi:10.1109/ICSPCS.2010.5709716)",
+    "first_public": "2010-12",
+    "signal": "EMA",
+    "recognizer": "fixed-width vector classifier",
+    "segmentation": "vowels from continuous streams with playback (abstract)"
+   }
+  ]
+ },
+ "usual_approach_at_target_time_whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces": {
+  "design": "HMM recognizer (3 of 8 prior articulator-sensor recognizers); unsegmented decoding in 3 of 8",
+  "n": 3,
+  "tier": "confirmed (read or abstract), unique studies",
+  "population_unique": 8,
+  "pids": [
+   "isca-wrench00_icslp",
+   "isca-uraga06_interspeech",
+   "isca-hofe10_interspeech"
+  ]
+ },
+ "read_fulltext_whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces": [
+  {
+   "pid": "isca-hofe10_interspeech",
+   "role": "prior",
+   "loc": "Sec. 4.3; Table 3",
+   "quote": "Recognition was performed using the endpointed data with start and end points of each utterance known to the recogniser a priori."
+  },
+  {
+   "pid": "isca-cai11_interspeech",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "Visual Gigaword 20k + Gigaword 20k trigram 86.07 93.81"
+  },
+  {
+   "pid": "isca-uraga06_interspeech",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "phone error rate (PER) results using phone bigram language models"
+  },
+  {
+   "pid": "isca-wrench00_icslp",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "speaker dependent phone recognition task on a specially recorded TIMIT corpus of 460 sentences"
+  },
+  {
+   "pid": "isca-frankel00_icslp",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "Training and testing models on the real articulatory data produced a"
+  },
+  {
+   "pid": "wang2013word (ACL Anthology W13-3919)",
+   "role": "sota",
+   "loc": "Sec. 4.2; Table 1",
+   "quote": "The average online recognition accuracy across all subjects was 80.00% (SD = 10.95%)."
+  }
+ ],
+ "state_of_the_art_whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces": {
+  "key": "wang2013word",
+  "year": 2013,
+  "metric": "online recognition accuracy, same 25-word lists, 11 speakers, false positives counted",
+  "value": 80.0,
+  "unit": "%",
+  "timing": "later",
+  "quote": "The average online recognition accuracy across all subjects was 80.00% (SD = 10.95%).",
+  "loc": "Sec. 4.2"
+ },
+ "known_item_recall_whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces": {
+  "seeds": [
+   "isca-wrench00_icslp",
+   "isca-frankel00_icslp",
+   "isca-uraga06_interspeech",
+   "isca-hofe10_interspeech"
+  ],
+  "found": 3,
+  "recall": 0.75,
+  "note": "readable prior members present in the topic candidate list (any version)"
+ },
+ "verdict_whole-word-recognition-from-articulatory-movements-for-silent-speech-interfaces": "standard: continuous decoding of unsegmented articulatory recordings predates the target (Wrench 2000, Uraga 2006), the group recognized vowels from continuous EMA streams in 2010, unsegmented silent word recognition ran on ultrasound (Cai 2011), and the window-threshold algorithm is credited by the target to the group's [concurrent] ICASSP 2012 paper"
 }
