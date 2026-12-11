@@ -1,0 +1,48 @@
+{
+ "target": "arxiv-2503.22697",
+ "aliases": [
+  "arXiv:2503.22697v1",
+  "arXiv:2503.22697v2",
+  "arXiv:2503.22697v3"
+ ],
+ "first_public": "2025-03",
+ "window": "prior = first public before 2024-09; [concurrent] 2024-09 to 2025-09; [later] after 2025-09",
+ "setting": "Text decoders of fMRI recorded while people view images or video, one population for M05 and M06 (13 prior studies: 6 in the collection, 7 cited by the target outside it); the embedding-inversion design is also checked across every neural signal.",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Passive viewing of COCO images (NSD).",
+  "M02": "Caption embeddings (text-embedding-ada-002) as the regression target; text-only targets already used by 4 of 13 earlier decoders.",
+  "M03": "Cross-subject joint training with subject tokens, taken from UMBRAE.",
+  "M04": "Passive viewing.",
+  "M07": "None at use time.",
+  "M08": "One sentence per image.",
+  "M09": "None.",
+  "M10": "None.",
+  "M11": "Five COCO captions per image plus the image for CLIP-S.",
+  "M13": "Offline."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "fmri-viewed-scene-text-decoder-representation",
+   "inclusion_rule": "Decoders that generate or select text describing images or video from fMRI recorded during viewing; image reconstruction, identity retrieval, voxel-selectivity captioning, listening/reading/imagery/inner-speech decoders excluded; versions merged; decoders cited by the target added.",
+   "pattern": "fMRI + viewed visual stimulus + text output (index text), plus a whole-collection sentence pattern for fMRI captioning",
+   "design_field": "intermediate representation between fMRI and text; text generator",
+   "metric": "METEOR, SPICE, CIDEr, BLEU-4, CLIP-S on NSD subject 1 shared images"
+  },
+  {
+   "slot": "M05",
+   "topic": "fmri-viewed-scene-text-decoder-voxel-selection",
+   "inclusion_rule": "Same population as the M06 topic.",
+   "pattern": "same population",
+   "design_field": "input voxels: whole visual cortex vs region subsets; region comparisons for text output",
+   "metric": "caption metrics by input region"
+  }
+ ]
+}
