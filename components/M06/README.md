@@ -3966,6 +3966,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding concept representations in aphasia after stroke | 2025 |  |
 | Simultaneously uncovering the patterns of brain regions involved in different story reading subprocesses | 2014 |  |
 
+## fmri-viewed-image-caption-decoder-modality-fusion
+
+- Table: [`fmri-viewed-image-caption-decoder-modality-fusion.csv`](fmri-viewed-image-caption-decoder-modality-fusion.csv) (7345 slot-filled, 15 pattern match, usual design in 6, 6 read in full)
+- Inclusion rule: fMRI decoders whose output is free text (captions or sentences) describing viewed natural images or videos, scored against reference descriptions. Prior = first public before 2024-11; [concurrent] 2024-11 to 2025-11 (target first public 2025-05); [later] after 2025-11. Boundary: decoders of read or heard language (Pereira, story listening) are excluded; retrieval or pairwise identification without generated text is excluded; EEG, MEG and intracranial decoders, audio-visual speech recognisers, reviews and datasets are excluded; versions of one study are merged; works the target cites under brain captioning are screened by the same rule and labelled from the target and UMBRAE descriptions where not in the collection.
+- Used in: [Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing](../../reviews/decoding-the-multimodal-mind-generalizable-brain-to-text-translation-via-multimodal-alignment-and-adaptive-routing/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| MIND FORMER : S EMANTIC ALIGNMENT OF MULTI - SUBJECT F MRI FOR BRAIN DECODING | 2024 |  |
+| BrainChat: Decoding Semantic Information from fMRI using Vision-language Pretrained Models | 2024 |  |
+| A dual-channel language decoding from brain activity with progressive transfer training | 2021 |  |
+| From Sight to Insight: A Multi-task Approach with the Visual Language Decoding Model | 2024 |  |
+| Mind Captioning: Evolving descriptive text of mental content from human brain activity | 2025 |  |
+| High-resolution image reconstruction with latent diffusion models from human brain activity | 2022 |  |
+| Brain captioning: Decoding human brain activity into images and text | 2023 |  |
+| UniBrain: Unify image reconstruction and captioning all in one diffusion model from human brain activity | 2023 |  |
+| OneLLM: One framework to align all modalities with language | 2023 |  |
+| UMBRAE: Unified Multimodal Brain Decoding | 2024 |  |
+| MindEye2: Shared-Subject Models Enable fMRI-To-Image With 1 Hour of Data | 2024 |  |
+| Neuro-Vision to Language: Enhancing Brain Recording-based Visual Reconstruction and Language Interaction | 2024 |  |
+| MindSemantix: Deciphering Brain Visual Experiences with a Brain-Language Model | 2024 |  |
+| MindGPT: Interpreting What You See with Non-invasive Brain Recordings | 2023 |  |
+
 ## fnirs-language-decoder-training-objective
 
 - Table: [`fnirs-language-decoder-training-objective.csv`](fnirs-language-decoder-training-objective.csv) (7345 slot-filled, 45 pattern match, usual design in 7, 5 read in full)
