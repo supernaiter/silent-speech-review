@@ -1,0 +1,12 @@
+{
+ "short": "First audio-visual model trained to transcribe both overlapping talkers jointly: 17.2% vs 20.7% WER without video. Repeated frames that mark who is talking are not separated from lip content.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "Transcribing both talkers of simulated two-talker overlapped YouTube speech with one jointly trained audio-visual model, scored by permutation-minimum WER",
+  "paper": "17.2% prWER with attention over both mouth tracks, 16.2% with each talker's track given, against 20.7% audio-only [@rose2021overlap]",
+  "prior_best": null,
+  "today": "14.1% WER on the group's rebuilt two-talker YouTube test set (3601 utterances) with transformer-transducer encoders; the 2021 design scores 17.4% there [@rose2022vcam] [later]",
+  "basis": "All 3 earlier audio-visual recognizers of overlapped speech are target-speaker systems on GRID or LRS2 mixtures with other metrics, so no matched earlier result exists; the later result is on a rebuilt test set of the same construction."
+ },
+ "position": "At publication this was the first audio-visual system to transcribe both talkers of an overlapped mixture with one jointly trained model (Appendix): 17.2% permutation-minimum WER with attention over both faces, against 20.7% without video, on a two-talker YouTube test set [@rose2021overlap]; no earlier result exists on that set, and today the best on the group's rebuilt test of the same kind is 14.1% [@rose2022vcam] [later]. The changed component is ahead by design: all 3 earlier audio-visual recognizers of overlapped speech condition one recognizer on one target face [@chao2016speaker; @yu2020lrs2; @yu2020multichannel], while Wu et al. presented a joint design at the same conference [@wu2021cocktail] [concurrent]. The video gain was repeated by the group on a new test set (21.4% to 17.4%) [@rose2022vcam]. Its source is not isolated: each talker's silent stretches are filled with repeated, unsynchronized frames in training and test (Sec. 3.1; Sec. 4), so the face stream also signals who is talking when. The claim that video helps more with two talkers than with one (17% against 6.7%) compares different systems and starting points."
+}
