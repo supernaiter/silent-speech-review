@@ -63,13 +63,13 @@
   "choice": [
    "One Transformer encoder over the mixture and all face streams concatenated in time, serialized decoder"
   ],
-  "field": "Separation or masking conditioned on one target face, then recognition",
-  "n": 8,
-  "matched": 5,
+  "field": "Separation or masking per target talker, then recognition",
+  "n": 9,
+  "matched": 6,
   "matched_tier": "pattern",
   "verdict": "standard",
   "note": "Joint encoder over mixture and all lip streams already in Wu et al. 2021.",
-  "sota": "Same encoder in the 2026 follow-up [@makishima2026onoff]"
+  "sota": "–"
  },
  "M07": {
   "choice": [
@@ -79,8 +79,8 @@
   "n": 7446,
   "matched": null,
   "matched_tier": "slot_filled",
-  "verdict": "standard",
-  "note": "–",
+  "verdict": "not_applicable",
+  "note": "No external model used; not a design choice the paper discusses.",
   "sota": "–"
  },
  "M08": {
@@ -88,12 +88,12 @@
    "One token sequence of start tag, end tag, face tag and words per utterance"
   ],
   "field": "One transcript per queried target face, no timestamps",
-  "n": 8,
+  "n": 9,
   "matched": 6,
   "matched_tier": "pattern",
   "verdict": "ahead",
-  "note": "Timing with face tags in one pass is new; face attribution was earlier.",
-  "sota": "27.9% VWER, 3.6% VTER, two utterances, all on screen [@makishima2026onoff]"
+  "note": "One model emitting utterance timing with face tags is new; face attribution and frame-level activity were earlier.",
+  "sota": "27.9% VWER, two utterances, all on screen [@makishima2026onoff]; best VTER there is this method re-run, 3.2%"
  },
  "M09": {
   "choice": [
@@ -140,7 +140,7 @@
   "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "standard",
-  "note": "VWER lead over the cascade 0.8 points; 0.1 in the follow-up.",
+  "note": "VWER lead over the cascade 0.8 to 1.4 points; 0.1 in the follow-up.",
   "sota": "–"
  },
  "M13": {
