@@ -170,6 +170,37 @@
    "loc": "Sec. 4",
    "quote": "The best performance obtained on the AVLetters (58.1%)",
    "by": "automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments"
+  },
+  {
+   "pid": "isca-cox08_avsp",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "Sieve features and MFCCs is (0.21, 0.05), (0.06, 0.01)\nand (0.87, 0.05) respectively",
+   "by": "speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "End-to-End (Raw Image) 36.8 (2.9) 42.6",
+   "by": "speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-1810.03414",
+   "role": "sota",
+   "loc": "Table 5",
+   "quote": "DMF\n86.43\n75.87\n80.43",
+   "by": "speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-1810.03414",
+   "role": "sota",
+   "loc": "Table 5",
+   "quote": "A+V\nAAM\n15.2",
+   "by": "speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers",
+   "timing": "later"
   }
  ],
  "candidates": [
@@ -766,7 +797,8 @@
  ],
  "used_by": [
   "automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments",
-  "neural-network-based-on-convolutional-recurrent-layers-and-an-attention-mechanism-for-visual-spe"
+  "neural-network-based-on-convolutional-recurrent-layers-and-an-attention-mechanism-for-visual-spe",
+  "speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers"
  ],
  "tally": {
   "slot_filled_unique": 7345,
@@ -882,5 +914,81 @@
   "found": 2,
   "of": 2,
   "recall": 1.0
+ },
+ "inclusion_rule_speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers": "The topic table's AVLetters2 recognizers (visual-only test result on AVLetters2, merged by real title, including the works it adds from outside the collection), re-dated against 2015-09 (FAAVSP 2015): prior before 2015-03, [concurrent] 2015-03 to 2016-03, [later] after 2016-03; labelled by protocol: test speaker absent from training (26 letters) or not. Boundary as in the topic table: audio at test, unsupervised-only use, related-work or corpus-overview mentions, theses and surveys excluded.",
+ "dated_population_speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers": {
+  "prior": [
+   "isca-cox08_avsp",
+   "isca-hilder09_avsp",
+   "pei2013unsupervised",
+   "arxiv-1710.01093"
+  ],
+  "concurrent": [
+   "frisky2015lip"
+  ],
+  "later": [
+   "hu2016temporal",
+   "arxiv-1805.02934",
+   "arxiv-1805.02948",
+   "arxiv-1810.03414",
+   "arxiv-1904.01954",
+   "doi-10.23939-mmc2025.01.090",
+   "bguir-2026-makarvsr"
+  ],
+  "target": [
+   "isca-bear15b_avsp",
+   "arxiv-1710.01122"
+  ]
+ },
+ "design_counts_speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers": {
+  "prior_population": 4,
+  "prior_held_out_speaker_26_letters": {
+   "n": 1,
+   "pids": [
+    "isca-cox08_avsp"
+   ],
+   "value": "0.083 mean of the five held-out speakers (Table 2, listed as 8.3 by arxiv-1904.01954); 0.21 best mean over a settings sweep (Sec. 3); four training speakers"
+  },
+  "prior_speaker_dependent_or_subset": {
+   "n": 3,
+   "pids": [
+    "isca-hilder09_avsp",
+    "pei2013unsupervised",
+    "arxiv-1710.01093"
+   ]
+  },
+  "concurrent_held_out_speaker": {
+   "n": 1,
+   "pids": [
+    "frisky2015lip"
+   ],
+   "value": "25.9 (as listed by arxiv-1904.01954 Table 4)"
+  },
+  "later_held_out_speaker": {
+   "n": 4,
+   "pids": [
+    "hu2016temporal",
+    "arxiv-1810.03414",
+    "arxiv-1904.01954",
+    "bguir-2026-makarvsr"
+   ]
+  }
+ },
+ "usual_approach_speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers": {
+  "design": "held-out-speaker 26-letter recognition with several training speakers: 1 of 4 prior AVLetters2 recognizers (Cox et al. 2008, AAM features and HMMs, four training speakers)",
+  "n": 1,
+  "tier": "confirmed (unique studies, checked design)",
+  "population_unique": 4,
+  "pids": [
+   "isca-cox08_avsp"
+  ]
+ },
+ "state_of_the_art_speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers": {
+  "pid": "arxiv-1904.01954",
+  "year": 2019,
+  "metric": "AVLetters2 26-letter accuracy, five-fold speaker-held-out (3 train / 1 validation / 1 test speaker), video only, mean of ten runs (max 42.6)",
+  "value": 36.8,
+  "unit": "%",
+  "timing": "later"
  }
 }
