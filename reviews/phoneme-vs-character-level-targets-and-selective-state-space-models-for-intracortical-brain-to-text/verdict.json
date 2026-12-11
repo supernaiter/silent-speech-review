@@ -1,0 +1,12 @@
+{
+ "short": "Proposed Mamba-based encoder trails the benchmark's GRU (13.44% vs 12.96% phoneme error); phonemes beat characters, but with unequal language models and validation-only tuning.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "Brain-to-Text '25 validation split (participant T15, 1,426 trials): phoneme error rate of the neural decoder over five runs, and word error rate after the language-model stage",
+  "paper": "ConvMambaGRU 13.44 ± 0.28% PER (best run 13.13% PER, 24.11% WER with a unigram LM)",
+  "prior_best": "benchmark GRU design [@card2024], retrained under the same protocol: 12.96 ± 0.47% PER (best run 12.62% PER, 21.19% WER with the same unigram LM)",
+  "today": "6.36% WER on the same split with the same GRU encoder and an n-gram plus LLM decoder [@feghhi2026lightbeam] ([concurrent])",
+  "basis": "The proposed encoder does not beat the prior GRU it is compared with, and the paper's best word error rate is set by a unigram language model far weaker than the benchmark's own decoder."
+ },
+ "position": "On the Brain-to-Text '25 validation split, the proposed ConvMambaGRU encoder [@zamora2026] trails the benchmark's GRU baseline at 13.44 ± 0.28% against 12.96 ± 0.47% phoneme error rate over five runs each; its best system reaches 21.19% word error rate with a unigram language model, while the same GRU design reaches 6.36% on that split with an n-gram and LLM decoder in [concurrent] work [@feghhi2026lightbeam]. The encoder result is standard and mostly a replication of two earlier Mamba results [@willett2024b2t; @ryoo2025possm]. The phoneme-versus-character comparison is the useful part, since the only earlier same-encoder comparison here produced no working decoder (Appendix) [@lamprou2025]; with unequal language models and run selection, its direction holds and its size does not. The unigram language model is behind the field and sets every word error rate in the paper."
+}

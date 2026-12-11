@@ -1,0 +1,48 @@
+{
+ "target": "arxiv-2607-26751-phonchar",
+ "first_public": "2026-07",
+ "window": "prior before 2026-01; [concurrent] 2026-01 to 2027-01; [later] after 2027-01",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [
+  "M07"
+ ],
+ "unchanged": {
+  "M01": "cued attempted sentences of the benchmark participant; training-time augmentation from the baseline pipeline",
+  "M02": "CTC on phoneme or character labels, the benchmark's alignment-free training",
+  "M03": "per-session input layer and normalization of the benchmark baseline",
+  "M04": "attempted speech",
+  "M05": "four 64-channel Utah arrays in ventral precentral gyrus, benchmark recordings",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "benchmark sentence labels; validation split used for all results",
+  "M12": "five runs per phonetic backbone, one run per character configuration; utterance-level Wilcoxon tests",
+  "M13": "offline; one consumer GPU"
+ },
+ "setting": "one population for all topics: sentence decoders trained on the Brain-to-Text benchmark recordings (T12 Willett 2023, T15 Card 2024), first public before 2026-01",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "brain-to-text-benchmark-state-space-encoder",
+   "inclusion_rule": "Sentence or phoneme-sequence decoders trained and scored on the attempted-speech recordings of the Brain-to-Text benchmark participants (T12, Willett 2023; T15, Card 2024), first public before 2026-01; reviews, handwriting, synthesis-only and non-invasive studies excluded; versions merged. Design compared: the neural encoder family (GRU or other RNN, Transformer, selective or structured state-space model, hybrids). Boundary: a state-space model tried and reported inside a study counts as tested.",
+   "metric": "PER / WER on the benchmark data",
+   "better": "lower"
+  },
+  {
+   "slot": "M08",
+   "topic": "brain-to-text-benchmark-phoneme-vs-character-target",
+   "inclusion_rule": "Same population. Design compared: the unit the neural decoder emits before any lexicon or language model (phonemes or diphones, characters, words or LLM tokens), and whether the study compares phoneme and character targets with the same encoder and data. Boundary: a study counts under every unit it trains and reports.",
+   "metric": "PER / CER / WER",
+   "better": "lower"
+  },
+  {
+   "slot": "M07",
+   "topic": "brain-to-text-benchmark-phoneme-decoder-language-model",
+   "inclusion_rule": "Same population, restricted to studies that convert phoneme outputs to words. Design compared: the language model used to turn phonemes into words (unigram, higher-order n-gram with a lexicon, n-gram plus LLM rescoring or merging).",
+   "metric": "WER",
+   "better": "lower"
+  }
+ ]
+}
