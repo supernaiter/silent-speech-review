@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced LRS2 speech"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Llama-AVSR data lineage."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts"
+     ],
+     "field": "Text labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No pseudo-labels or extra corpora."
+    },
+    "M03": {
+     "choice": [
+      "LoRA, frozen Whisper; KL term; clean or noisy training"
+     ],
+     "field": "Fine-tuned encoders or adapters on noisy-augmented data",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Llama-AVSR recipe plus the bottleneck loss."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; MUSAN babble or speech added"
+     ],
+     "field": "Voiced speech with added noise",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Test noise drawn from the same corpus family as training noise."
+    },
+    "M05": {
+     "choice": [
+      "Mouth video plus audio; Whisper-medium and AV-HuBERT encoders"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Noise mixing and preprocessing not described."
+    },
+    "M06": {
+     "choice": [
+      "Variational bottleneck on audio tokens after LLM layers 4 and 8"
+     ],
+     "field": "No variational or information-bottleneck regulariser on stream representations",
+     "n": 227,
+     "matched": 227,
+     "verdict": "standard",
+     "note": "Earlier bottlenecks in lip reading [@sheng2023iblip; @li2025mviblip]; encoder-output variant (other β, no interpolation) within 0.17 points (Table 2)."
+    },
+    "M07": {
+     "choice": [
+      "No external LM; Llama-3.2-1B decoder"
+     ],
+     "field": "No external LM",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Decoding settings not stated."
+    },
+    "M08": {
+     "choice": [
+      "Text"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "WER normalisation not stated."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline recognition."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline recognition."
+    },
+    "M11": {
+     "choice": [
+      "LRS2 transcripts; test partition not named"
+     ],
+     "field": "LRS2 test set",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Partition, clip count and speaker overlap not stated."
+    },
+    "M12": {
+     "choice": [
+      "One WER per noise cell; selection on reported conditions"
+     ],
+     "field": "One WER per noise cell, no run spread",
+     "n": 10,
+     "matched": 10,
+     "verdict": "standard",
+     "note": "Tables 1 and 2 differ by up to 1.02 points for one configuration."
+    },
+    "M13": {
+     "choice": [
+      "Overhead claimed negligible, not measured"
+     ],
+     "field": "Often not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No parameter count, training time or latency."
+    }
+   }
+  }
+ ]
+}
