@@ -1,0 +1,39 @@
+{
+ "target": "isca-nakagiri06_interspeech",
+ "changed": [
+  "M08",
+  "M03"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Read-aloud utterances in four speaking styles by one speaker (Toda and Shikano 2005 recording scheme).",
+  "M02": "Parallel utterance pairs with the target voice; no text or phone labels.",
+  "M04": "Murmured or whispered production picked up by the NAM microphone.",
+  "M05": "Soft-silicone NAM microphone behind the ear (Nakajima et al. 2005).",
+  "M06": "Joint-density GMM mapping of PCA-compressed spectral segments with maximum-likelihood trajectory generation and global variance (Toda et al. 2005).",
+  "M07": "None.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Parallel recorded whisper or speech of the same sentences.",
+  "M12": "Listener dictation, opinion scores and mel-cepstral distortion, as in Toda and Shikano 2005.",
+  "M13": "Offline laboratory recordings."
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "unvoiced-input-converter-output-voicing",
+   "inclusion_rule": "Systems converting non-audible murmur, whispered or other body-conducted unvoiced speech into audible speech audio (candidates: the keyword pattern of the published murmur and whisper conversion tables over component text, plus a main-text keyword search over the whole collection for whispered output or noise excitation), each classified by the voicing of the output: voiced speech with F0 estimated from the input, voiced speech with F0 taken elsewhere, or whispered (noise-excited) output. Boundary: electrolaryngeal and other voiced alaryngeal input, recognizers, analysis studies, normal-to-whisper synthesis from normal speech, corpora and overviews are excluded; versions and multiple reports merged by real title; any-signal check: earlier silent-speech synthesizers from any signal that output whisper.",
+   "pattern": "topic table pattern of the murmur and whisper conversion tables",
+   "design_field": "output voicing",
+   "metric": "listener dictation word correct (%), opinion score"
+  },
+  {
+   "slot": "M03",
+   "topic": "multi-style-input-pooled-conversion-training",
+   "inclusion_rule": "Same population; classified by whether one conversion model is trained on pooled parallel data from more than one input speaking style or sensor channel (e.g. murmur and body-conducted whisper) and used for all of them, against one model per input style. Boundary: recognizers that accept several modes are noted as the closest design outside the population; adaptation to a new recording device without a second speaking style is not pooling.",
+   "pattern": "same population",
+   "design_field": "input styles per model",
+   "metric": "mel-cepstral distortion (dB) per input style"
+  }
+ ]
+}
