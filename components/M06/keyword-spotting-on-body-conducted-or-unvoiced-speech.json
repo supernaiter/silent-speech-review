@@ -1,0 +1,648 @@
+{
+ "topic": "keyword-spotting-on-body-conducted-or-unvoiced-speech",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "population of the M05 topic murmur-dictation-body-conducted-sensor-type (title or component text: murmur|NAM|whisper|throat micro|body-, bone- or tissue-conduct; plus the target reference list), classified by decoding task; collection-wide main-text scan for keyword spotting|word spotting together with murmur|whisper|throat micro|bone-, body- or tissue-conduct|NAM micro",
+ "scope": "component records + main text (reference lists removed)",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_unique": 7345,
+  "string_match_unique": 39,
+  "fulltext_only_folders": 0,
+  "note": "string_match_unique = candidate studies of the shared population, every one decided (the target and its two concurrent same-group reports are separate rows here, 41 rows in all); slot_filled_unique = studies with this component recorded in the whole collection"
+ },
+ "inclusion_rule": "Speech recognizers with text output whose test input is a skin-, bone- or tissue-conducted acoustic sensor (NAM, throat, earplug or bone-conduction microphone) in any speaking mode, or an acoustic recording of unvoiced speech (whisper, murmur); merged by real title, plus every recognizer the target cites. Boundary: enhancement, conversion, speaker recognition, mode classification without a recognizer, one-page abstracts, theses that compile counted papers, and non-acoustic silent-speech recognizers (EMG, ultrasound, video) are excluded; works with no record in the collection are decided on the citing paper's description. Classified by decoding task: keyword spotting (keywords detected inside unconstrained input, non-keyword speech modelled by filler or garbage models) versus recognition of whole utterances (dictation, read sentences, isolated or command words). Boundary: a closed command grammar without filler models is not keyword spotting.",
+ "dated_population": {
+  "cutoffs": "target first public 2005-10 (sOc-EUSAI 2005, 12-14 October 2005); prior = first public before 2005-04, [concurrent] = 2005-04 to 2006-04, [later] = after 2006-04",
+  "bins": {
+   "include prior": 13,
+   "include concurrent": 4,
+   "include target": 1,
+   "exclude date unresolved": 2,
+   "exclude prior": 4,
+   "exclude later": 4,
+   "include later": 13
+  },
+  "candidates_total": 41,
+  "included_prior": 13,
+  "excluded_total": 10,
+  "included_concurrent": 4,
+  "included_later": 13,
+  "first_report_redating": "The keyword experiment was first reported 2005-09 (Interspeech 2005); dated from 2005-09 the prior window ends before 2005-03, isca-whispery05 (2005-03) becomes concurrent and keyword spotting stays 0 of 12 prior."
+ },
+ "usual_approach": {
+  "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting",
+  "n": 13,
+  "tier": "pattern match",
+  "population_unique": 13,
+  "pids": [
+   "doi-10.1109-icassp.2003.1200069",
+   "isca-heracleous04_interspeech",
+   "isca-jou04_interspeech",
+   "naist-msc2005-takenae-nam-noise"
+  ],
+  "note": "13 prior recognizers (11 with a body-conducted sensor, 2 whisper through air microphones), every one labelled by decoding task: {\"whole-utterance recognition (dictation, read sentences or words), no keyword spotting\": 13}; keyword spotting in 0 of 13. Concurrent: the same keyword spotter in the authors' Interspeech 2005 report (2005-09). Later: one throat-microphone command recognizer aimed at keyword spotting (Cai et al. 2010), voiced speech; no later murmur or whisper keyword spotter."
+ },
+ "design_counts": {
+  "whole-utterance recognition (dictation, read sentences or words), no keyword spotting": 13
+ },
+ "fulltext_step": {
+  "scan": "collection-wide main-text scan for \"keyword spotting\" or \"word spotting\" in papers that also name murmur, whisper, a throat microphone, bone-, body- or tissue-conducted speech or a NAM microphone",
+  "hits": 44,
+  "decided": "body-conducted or unvoiced keyword spotters among the hits: the target and its Interspeech 2005 report (NAM murmur, 2005), Cai et al. 2010 (throat microphone, voiced commands, later); the other hits are lip-reading, EEG, EMG, radar or ultrasound-echo systems or surveys outside the population, or mention a throat or bone microphone only in passing",
+  "recall_sample": "all 44 hits listed by title and decided; none adds a prior keyword spotter"
+ },
+ "sota_candidates": [
+  {
+   "pid": "doi-10.1145-1107548.1107577",
+   "year": 2005,
+   "metric": "figure of merit (average detection between 0 and 10 false alarms per keyword), 25 keywords, silicon NAM murmur, one speaker, 42 test utterances",
+   "value": 85.6,
+   "unit": "%",
+   "timing": "target"
+  }
+ ],
+ "state_of_the_art": {},
+ "read_fulltext": [
+  {
+   "pid": "isca-heracleous04_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2.1",
+   "quote": "For testing, 24 utterances were used."
+  },
+  {
+   "pid": "isca-jou04_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "In a quiet room, each person reads sentences in two differ"
+  },
+  {
+   "pid": "naist-msc2005-takenae-nam-noise",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Experiments on four different background noise show that NAM recorded with the NAM mi"
+  },
+  {
+   "pid": "isca-graciarena04_interspeech",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "one using speech with artificially added M1 tank noise and a second using speech recorded in an M1 tank"
+  }
+ ],
+ "read_concurrent": [
+  {
+   "pid": "isca-heracleous05_interspeech",
+   "loc": "Sec. 3",
+   "quote": "we achieved a 88.2% detection rate when allowing 4 false a"
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "t:itoh2001whisper",
+   "pids": [
+    "t:itoh2001whisper"
+   ],
+   "key": "t:acousticanalysisandrecognitionofwhisperedspeechitohtakedaitakuraasru2001",
+   "title": "Acoustic analysis and recognition of whispered speech (Itoh, Takeda, Itakura, ASRU 2001)",
+   "first_public": "2001-12",
+   "decision": "include",
+   "reason": "no record in the collection; decided on the citing paper's description (Tatara 2002 ref. [5])",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting",
+   "design_basis": "citing papers describe a recognizer of whole utterances; no keyword spotting described"
+  },
+  {
+   "pid": "isca-tatara02_icslp",
+   "pids": [
+    "isca-tatara02_icslp"
+   ],
+   "key": "t:experimentsonrecognitionoflavaliermicrophonespeechandwhisperedspeechinrealworlde",
+   "title": "Experiments on recognition of lavalier microphone speech and whispered speech in real world environments",
+   "first_public": "2002-09",
+   "decision": "include",
+   "reason": "",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "t:graciarena2003combining",
+   "pids": [
+    "t:graciarena2003combining"
+   ],
+   "key": "t:combiningstandardandthroatmicrophonesforrobustspeechrecognitionieeespl2003",
+   "title": "Combining standard and throat microphones for robust speech recognition (IEEE SPL 2003)",
+   "first_public": "2003-03",
+   "decision": "include",
+   "reason": "no record in the collection; decided on the citing paper's description (Graciarena 2004 Sec. 1; target ref. [4])",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting",
+   "design_basis": "citing papers describe a recognizer of whole utterances; no keyword spotting described"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2003.1200069",
+   "pids": [
+    "doi-10.1109-icassp.2003.1200069",
+    "isca-nakajima03_eurospeech"
+   ],
+   "key": "t:nonaudiblemurmurrecognitioninputinterfaceusingstethoscopicmicrophoneattachedtoth",
+   "title": "Non-audible murmur recognition input interface using stethoscopic microphone attached to the skin / Non-audible murmur recognition",
+   "first_public": "2003-04",
+   "decision": "include",
+   "reason": "ICASSP and Eurospeech 2003 report one experiment",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "asru2003-heracleous-iterative-mllr-nam",
+   "pids": [
+    "asru2003-heracleous-iterative-mllr-nam"
+   ],
+   "key": "t:accuratehiddenmarkovmodelsfornonaudiblemurmurnamrecognitionbasedoniterativesuper",
+   "title": "Accurate hidden Markov models for non-audible murmur (NAM) recognition based on iterative supervised adaptation",
+   "first_public": "2003-12",
+   "decision": "include",
+   "reason": "",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "t:strand2003parat",
+   "pids": [
+    "t:strand2003parat"
+   ],
+   "key": "t:onthefeasibilityofasrinextremenoiseusingtheparatearplugcommunicationterminalasru",
+   "title": "On the feasibility of ASR in extreme noise using the PARAT earplug communication terminal (ASRU 2003)",
+   "first_public": "2003-12",
+   "decision": "include",
+   "reason": "no record in the collection; decided on the citing paper's description (target ref. [5])",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting",
+   "design_basis": "citing papers describe a recognizer of whole utterances; no keyword spotting described"
+  },
+  {
+   "pid": "ieice2004-nakajima-nam-recognition",
+   "pids": [
+    "ieice2004-nakajima-nam-recognition",
+    "ieice-e89d-nakajima-nam-2006",
+    "doi-10.1093-ietisy-e89-d.1.1"
+   ],
+   "key": "t:nonaudiblemurmurrecognitionieicedii2004englishversion2006",
+   "title": "Non-audible murmur recognition (IEICE D-II 2004; English version 2006)",
+   "first_public": "2004-09",
+   "decision": "include",
+   "reason": "Japanese 2004 and English 2006 versions merged",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "naist-4544",
+   "pids": [
+    "naist-4544"
+   ],
+   "key": "t:audiblenormalspeechandinaudiblemurmurrecognitionusingnammicrophone",
+   "title": "Audible (normal) speech and inaudible murmur recognition using NAM microphone",
+   "first_public": "2004-09",
+   "decision": "include",
+   "reason": "",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "isca-heracleous04_interspeech",
+   "pids": [
+    "isca-heracleous04_interspeech",
+    "isca-heracleous04-interspeech"
+   ],
+   "key": "t:nonaudiblemurmurnamspeechrecognitionusingastethoscopicnammicrophone",
+   "title": "Non-audible murmur (NAM) speech recognition using a stethoscopic NAM microphone",
+   "first_public": "2004-10",
+   "decision": "include",
+   "reason": "",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "isca-jou04_interspeech",
+   "pids": [
+    "isca-jou04_interspeech",
+    "isca-jou04-interspeech"
+   ],
+   "key": "t:adaptationforsoftwhisperrecognitionusingathroatmicrophone",
+   "title": "Adaptation for soft whisper recognition using a throat microphone",
+   "first_public": "2004-10",
+   "decision": "include",
+   "reason": "",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "isca-graciarena04_interspeech",
+   "pids": [
+    "isca-graciarena04_interspeech",
+    "isca-graciarena04-interspeech"
+   ],
+   "key": "t:combinationofstandardandthroatmicrophonesforrobustspeechrecognitioninhighlynoisy",
+   "title": "Combination of standard and throat microphones for robust speech recognition in highly noisy environments",
+   "first_public": "2004-10",
+   "decision": "include",
+   "reason": "",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "naist-msc2005-takenae-nam-noise",
+   "pids": [
+    "naist-msc2005-takenae-nam-noise"
+   ],
+   "key": "t:nonaudiblemurmurnamrecognitioninnoisyenvironmentsmasterthesis",
+   "title": "Non-audible murmur (NAM) recognition in noisy environments (master thesis)",
+   "first_public": "2005-02",
+   "decision": "include",
+   "reason": "spectral-subtraction models built from adaptation data with superimposed noise (Sec. 5.4.1)",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "isca-whispery05",
+   "pids": [
+    "isca-whispery05"
+   ],
+   "key": "t:whisperyspeechrecognitionusingadaptedarticulatoryfeatures",
+   "title": "Whispery speech recognition using adapted articulatory features",
+   "first_public": "2005-03",
+   "decision": "include",
+   "reason": "",
+   "bin": "prior",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2005-215",
+   "pids": [
+    "doi-10.21437-interspeech.2005-215",
+    "isca-nakajima05_interspeech"
+   ],
+   "key": "t:remodelingofthesensorfornonaudiblemurmurnam",
+   "title": "Remodeling of the sensor for non-audible murmur (NAM)",
+   "first_public": "2005-09",
+   "decision": "include",
+   "reason": "",
+   "bin": "concurrent",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "isca-heracleous05b_interspeech",
+   "pids": [
+    "isca-heracleous05b_interspeech"
+   ],
+   "key": "t:investigatingtheroleofthelombardreflexinnonaudiblemurmurnamrecognition",
+   "title": "Investigating the role of the Lombard reflex in non-audible murmur (NAM) recognition",
+   "first_public": "2005-09",
+   "decision": "include",
+   "reason": "Lombard murmur used for testing only",
+   "bin": "concurrent",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "doi-10.1145-1107548.1107577",
+   "pids": [
+    "doi-10.1145-1107548.1107577",
+    "naist-4824"
+   ],
+   "key": "t:atissueconductiveacousticsensorappliedinspeechrecognitionforprivacy",
+   "title": "A tissue-conductive acoustic sensor applied in speech recognition for privacy (sOc-EUSAI 2005)",
+   "first_public": "2005-10",
+   "decision": "include",
+   "reason": "target",
+   "bin": "target"
+  },
+  {
+   "pid": "naist-4825",
+   "pids": [
+    "naist-4825",
+    "naist-specom2005-nam"
+   ],
+   "key": "t:tissueconductiveunvoicedspeechrecognitionincleanandnoisyenvironments",
+   "title": "Tissue-conductive unvoiced speech recognition in clean and noisy environments (SPECOM 2005)",
+   "first_public": "2005-10",
+   "decision": "include",
+   "reason": "same group; further report of the 2005 dictation and noise experiments",
+   "bin": "concurrent",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "isca-heracleous05_interspeech",
+   "pids": [
+    "isca-heracleous05_interspeech",
+    "oa-W2281035153"
+   ],
+   "key": "t:applicationsofnammicrophonesinspeechrecognitionforprivacyinhumanmachinecommunica",
+   "title": "Applications of NAM microphones in speech recognition for privacy in human-machine communication (Interspeech 2005)",
+   "first_public": "2005-09",
+   "decision": "include",
+   "reason": "same group; first report of the silicon 93.9% dictation result and of the keyword spotter repeated in the target",
+   "bin": "concurrent",
+   "design": "keyword spotting with phonemic garbage models (same experiment as the target)"
+  },
+  {
+   "pid": "naist-phd2005-nakajima-nam-interface",
+   "pids": [
+    "naist-phd2005-nakajima-nam-interface"
+   ],
+   "key": "t:naminterfacecommunicationdoctoralthesis",
+   "title": "NAM interface communication (doctoral thesis)",
+   "first_public": "2005",
+   "decision": "exclude",
+   "reason": "compiles experiments counted under the 2003-2005 Nakajima papers",
+   "bin": "date unresolved"
+  },
+  {
+   "pid": "t:zheng2003airbone",
+   "pids": [
+    "t:zheng2003airbone"
+   ],
+   "key": "t:airandboneconductiveintegratedmicrophonesforrobustspeechdetectionandenhancementa",
+   "title": "Air- and bone-conductive integrated microphones for robust speech detection and enhancement (ASRU 2003)",
+   "first_public": "2003-12",
+   "decision": "exclude",
+   "reason": "detection and enhancement, no recognizer (target ref. [2])",
+   "bin": "prior"
+  },
+  {
+   "pid": "t:liu2005leakage",
+   "pids": [
+    "t:liu2005leakage"
+   ],
+   "key": "t:leakagemodelandteethclackremovalforairandboneconductiveintegratedmicrophonesicas",
+   "title": "Leakage model and teeth clack removal for air- and bone-conductive integrated microphones (ICASSP 2005)",
+   "first_public": "2005-03",
+   "decision": "exclude",
+   "reason": "enhancement, no recognizer (target ref. [3])",
+   "bin": "prior"
+  },
+  {
+   "pid": "isca-yegnanarayana04_interspeech",
+   "pids": [
+    "isca-yegnanarayana04_interspeech",
+    "isca-yegnanarayana04-interspeech"
+   ],
+   "key": "t:throatmicrophonesignalforspeakerrecognition",
+   "title": "Throat microphone signal for speaker recognition",
+   "first_public": "2004-10",
+   "decision": "exclude",
+   "reason": "speaker recognition",
+   "bin": "prior"
+  },
+  {
+   "pid": "isca-manabe03_eurospeech",
+   "pids": [
+    "isca-manabe03_eurospeech"
+   ],
+   "key": "t:speechrecognitionusingemgmimespeechrecognition",
+   "title": "Speech recognition using EMG; mime speech recognition",
+   "first_public": "2003-09",
+   "decision": "exclude",
+   "reason": "non-acoustic signal; sensor, mode-switching and training-condition designs not comparable",
+   "bin": "prior"
+  },
+  {
+   "pid": "asa2006-kojima-nam-speaker-verification",
+   "pids": [
+    "asa2006-kojima-nam-speaker-verification",
+    "isca-kojima06_interspeech"
+   ],
+   "key": "t:speakerverificationwithnonaudiblemurmursegments",
+   "title": "Speaker verification with non-audible murmur segments",
+   "first_public": "2006",
+   "decision": "exclude",
+   "reason": "speaker verification",
+   "bin": "date unresolved"
+  },
+  {
+   "pid": "isca-nakagiri06_interspeech",
+   "pids": [
+    "isca-nakagiri06_interspeech"
+   ],
+   "key": "t:namtowhispervoiceconversion",
+   "title": "NAM-to-whisper voice conversion",
+   "first_public": "2006-09",
+   "decision": "exclude",
+   "reason": "conversion, no recognizer",
+   "bin": "later"
+  },
+  {
+   "pid": "isca-nakamura06b_interspeech",
+   "pids": [
+    "isca-nakamura06b_interspeech"
+   ],
+   "key": "t:speakingaidsystemfortotallaryngectomeesusingvoiceconversionofbodytransmittedarti",
+   "title": "Speaking aid system for total laryngectomees using voice conversion of body transmitted artificial speech",
+   "first_public": "2006-09",
+   "decision": "exclude",
+   "reason": "conversion, no recognizer",
+   "bin": "later"
+  },
+  {
+   "pid": "asa2006-nakajima-urethane-nam-mic",
+   "pids": [
+    "asa2006-nakajima-urethane-nam-mic"
+   ],
+   "key": "t:methodsoffittinganonaudiblemurmurmicrophonefordailyuse",
+   "title": "Methods of fitting a nonaudible murmur microphone for daily use",
+   "first_public": "2006-12",
+   "decision": "exclude",
+   "reason": "one-page abstract on microphone fitting",
+   "bin": "later"
+  },
+  {
+   "pid": "ieice2006-nakajima-soft-silicone-nam-mic",
+   "pids": [
+    "ieice2006-nakajima-soft-silicone-nam-mic"
+   ],
+   "key": "t:developmentofsoftsiliconeconductiontypenammicrophonesieicedj89d8",
+   "title": "Development of soft silicone conduction type NAM microphones (IEICE D J89-D(8))",
+   "first_public": "2006-08",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "doi-10.4218-etrij.07.0506.0040",
+   "pids": [
+    "doi-10.4218-etrij.07.0506.0040"
+   ],
+   "key": "t:developmentofanoptimizedfeatureextractionalgorithmforthroatsignalanalysis",
+   "title": "Development of an optimized feature extraction algorithm for throat signal analysis",
+   "first_public": "2007-06",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "isca-zhang07d_interspeech",
+   "pids": [
+    "isca-zhang07d_interspeech"
+   ],
+   "key": "t:analysisandclassificationofspeechmodewhisperedthroughshouted",
+   "title": "Analysis and classification of speech mode: whispered through shouted",
+   "first_public": "2007-08",
+   "decision": "exclude",
+   "reason": "mode classification, no recognizer",
+   "bin": "later"
+  },
+  {
+   "pid": "doi-10.1587-elex.6.77",
+   "pids": [
+    "doi-10.1587-elex.6.77"
+   ],
+   "key": "t:exploitingvisualinformationfornamrecognition",
+   "title": "Exploiting visual information for NAM recognition",
+   "first_public": "2009-01",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "naist-msc2009-nagai-nam-sat",
+   "pids": [
+    "naist-msc2009-nagai-nam-sat"
+   ],
+   "key": "t:accuracyimprovementofacousticmodelsfornonaudiblemurmurrecognitionmasterthesis",
+   "title": "Accuracy improvement of acoustic models for non-audible murmur recognition (master thesis)",
+   "first_public": "2009-02",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "isca-heracleous10_interspeech",
+   "pids": [
+    "isca-heracleous10_interspeech",
+    "isca-heracleous10-nam",
+    "isca-heracleous10"
+   ],
+   "key": "t:nonaudiblemurmurrecognitionbasedonfusionofaudioandvisualstreams",
+   "title": "Non-audible murmur recognition based on fusion of audio and visual streams",
+   "first_public": "2010-09",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "isca-cai10_interspeech",
+   "pids": [
+    "isca-cai10_interspeech",
+    "isca-cai10"
+   ],
+   "key": "t:ananalyticmodelingapproachtoenhancingthroatmicrophonespeechcommandsforkeywordspo",
+   "title": "An analytic modeling approach to enhancing throat microphone speech commands for keyword spotting",
+   "first_public": "2010-09",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "throat-microphone command recognition with a word-loop grammar, aimed at keyword spotting (voiced speech)"
+  },
+  {
+   "pid": "icassp2011-babani-transformed-nam-sat",
+   "pids": [
+    "icassp2011-babani-transformed-nam-sat",
+    "oa-W2270281106",
+    "naist-babani-nam-sat"
+   ],
+   "key": "t:acousticmodeltrainingfornonaudiblemurmurrecognitionusingtransformednormalspeechd",
+   "title": "Acoustic model training for non-audible murmur recognition using transformed normal speech data",
+   "first_public": "2011-05",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "doi-10.4236-cs.2016.710247",
+   "pids": [
+    "doi-10.4236-cs.2016.710247"
+   ],
+   "key": "t:enhancingtheefficiencyofvoicecontrolledwheelchairsusingnamforrecognizingpartials",
+   "title": "Enhancing the efficiency of voice controlled wheelchairs using NAM for recognizing partial speech in Tamil",
+   "first_public": "2016-08",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "isca-suzuki19_interspeech",
+   "pids": [
+    "isca-suzuki19_interspeech"
+   ],
+   "key": "t:knowledgedistillationforthroatmicrophonespeechrecognition",
+   "title": "Knowledge distillation for throat microphone speech recognition",
+   "first_public": "2019-09",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "doi-10.1121-10.0020988",
+   "pids": [
+    "doi-10.1121-10.0020988"
+   ],
+   "key": "t:effectsofmicrophonemountinglocationandgenderonaccuracyinspeechrecognitionusingat",
+   "title": "Effects of microphone mounting location and gender on accuracy in speech recognition using a throat microphone",
+   "first_public": "2023-07",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "arxiv-2408.12500",
+   "pids": [
+    "arxiv-2408.12500"
+   ],
+   "key": "t:whispermaskanoisesuppressivemasktypemicrophoneforwhisperspeech",
+   "title": "WhisperMask: a noise suppressive mask-type microphone for whisper speech",
+   "first_public": "2024-08",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "arxiv-2501.01636",
+   "pids": [
+    "arxiv-2501.01636"
+   ],
+   "key": "t:whisphonewhisperinginputearbuds",
+   "title": "Whisphone: whispering input earbuds",
+   "first_public": "2025-01",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  },
+  {
+   "pid": "arxiv-2603.10324",
+   "pids": [
+    "arxiv-2603.10324"
+   ],
+   "key": "t:nasovoceanosemountedlowaudibilityspeechinterface",
+   "title": "NasoVoce: a nose-mounted low-audibility speech interface",
+   "first_public": "2026-03",
+   "decision": "include",
+   "reason": "",
+   "bin": "later",
+   "design": "whole-utterance recognition (dictation, read sentences or words), no keyword spotting"
+  }
+ ],
+ "verdict_basis": "standard: new for murmur, 0 of 13 prior recognizers spot keywords, but shown once on one speaker and 42 test utterances",
+ "used_by": [
+  "a-tissue-conductive-acoustic-sensor-applied-in-speech-recognition-for-privacy"
+ ]
+}

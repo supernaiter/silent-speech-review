@@ -163,11 +163,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Acoustic, whisper & wearable motion sensors
 
 - [Unvoiced Speech Recognition Using Tissue-Conductive Acoustic Sensor](../unvoiced-speech-recognition-using-tissue-conductive-acoustic-sensor/) (2007). Level with the best murmur dictation result when published (93.9%, one talker), but it repeats the authors' 2005 experiment; noise robustness is untested for murmur.
+- [A Tissue-Conductive Acoustic Sensor Applied in Speech Recognition for Privacy](../a-tissue-conductive-acoustic-sensor-applied-in-speech-recognition-for-privacy/) (2005). Level with the best murmur dictation result of its time (93.9%, one talker); its murmur keyword spotter is new but shown once and reported a month earlier; no air microphone is tested in noise.
 - [Accurate Hidden Markov Models for Non-Audible Murmur (NAM) Recognition Based on Iterative Supervised Adaptation](../accurate-hidden-markov-models-for-non-audible-murmur-nam-recognition-based-on-iterative-supervised-a/) (2003). Below retraining when published (88.62% vs 90.83% word accuracy on murmur dictation) with a sixth of the data; repeating the adaptation pass is the real gain; best today 93.9%.
 - [Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin](../non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin/) (2003). Skin-contact NAM microphone, murmur mode and HMM re-estimation are standard: one speaker; the noise-immunity claim contradicts the paper's own Table 1.
 - [Improvement to a NAM-captured whisper-to-speech system](../improvement-to-a-nam-captured-whisper-to-speech-system/) (2010). First whisper-to-speech converter with face input and a longer F0 window (F0 error 10.90% to 9.15% on one speaker); the face gain is small and its listening test is not significant.
 - [End-to-End Silent Speech Recognition with Acoustic Sensing](../end-to-end-silent-speech-recognition-with-acoustic-sensing/) (2021). Standard on sensing and decoding: phone-sonar phase features and an attention decoder work on 54 mouthed sentences of 29 words; the cross-user claim rests on tuning data that include the test users.
-- [EarCommand: "Hearing" Your Silent Speech Commands In Ear](../earcommand-hearing-your-silent-speech-commands-in-ear/) (2022). Earphone SSI senses ear-canal deformation with inaudible in-ear echoes to recognize silently mouthed commands; abstract reports 10.02% WER on 32 word commands and 12.33% on 25 sentence commands.
 
 ---
 
