@@ -1,0 +1,40 @@
+{
+ "target": "arxiv-2406.08644",
+ "changed": [
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "N400 listening set (Toffolo et al. 2022).",
+  "M02": "VITS training losses (mel, KL, adversarial).",
+  "M03": "Public VITS LJSpeech checkpoint and the group's self-supervised EEG encoder.",
+  "M04": "Listening.",
+  "M05": "128-channel scalp EEG of the N400 set.",
+  "M06": "VITS speech module and HiFi-GAN; S4 EEG encoder of Kommineni et al. 2024.",
+  "M07": "No language model.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Stimulus audio.",
+  "M13": "Offline laboratory setting."
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "listened-speech-noninvasive-text-and-speech-output",
+   "reuse": "components/M08/listened-speech-noninvasive-text-and-speech-output.json",
+   "inclusion_rule": "Decoders of listened (heard) speech from scalp EEG or MEG whose output is generated language or acoustic speech (mel spectrogram, MFCC, vocoder features, waveform). Boundary: closed-set classification or retrieval, envelope-only reconstruction, attention and match-mismatch tasks, reading, production or imagery tasks, intracranial and fMRI recordings, datasets, reviews and neurophysiology studies are excluded; versions merged; works the target cites screened by the same rule. Design compared: acoustic output form, acoustic feature target against waveform generated with no intermediate acoustic feature; novelty checked across all signals.",
+   "pattern": "topic table pattern",
+   "design_field": "output",
+   "metric": "MCD (dB, lower) and Mel-Corr (x100, higher) on the N400 splits"
+  },
+  {
+   "slot": "M12",
+   "topic": "listened-speech-noninvasive-decoder-test-controls",
+   "reuse": "components/M12/listened-speech-noninvasive-decoder-test-controls.json",
+   "inclusion_rule": "The same population; design compared: an EEG-free, shuffled or noise-input reference reported beside acoustic scores, and the run spread behind compared configurations.",
+   "metric": "null or noise reference; seeds"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "short": "Opened the N400 EEG-to-speech benchmark (11.45 dB MCD), since passed by 10.18 dB; waveform output is new for brain decoders, but no EEG-free control shows the EEG drives it.",
+  "standing": {
+    "at_publication": "no shared measure",
+    "task": "Listened-speech decoding on the N400 EEG set, held-out sentences (MCD dB, Mel-Corr x100)",
+    "paper": "11.45 dB (PT-AUDIO-EEG-FZ) and 14.71 Mel-Corr (PT-AUDIO-EEG), unseen audio",
+    "prior_best": null,
+    "today": "Successor 10.18 dB and 27.10 on the same split [@lee2025phoneme]; SENSE 10.44 dB and 28.50 over five seeds, with its rerun of FESDE at 11.71 dB and 19.14 [@park2026sense]",
+    "basis": "No earlier decoder reported on this dataset; the only comparison is the authors' VLAAI network adapted to mel output (13.00 dB, 13.27), and earlier listening-EEG synthesis used four utterances and another MCD scale [@krishna2020synthesis]."
+  },
+  "position": "FESDE opened its benchmark: on held-out sentences of the N400 listening set its best configurations reach 11.45 dB MCD and 14.71 Mel-Corr against 13.00 dB and 13.27 for a VLAAI network the authors adapted to output mel spectrograms (Table 1) [@lee2024fesde; @accou2023vlaai], and today it is superseded on the same split by its successor at 10.18 dB and 27.10 [@lee2025phoneme] and by SENSE at 10.44 dB and 28.50 over five seeds, whose rerun of FESDE scores 11.71 dB and 19.14 [@park2026sense]. Its one changed component, waveform output with no intermediate acoustic feature (M08), is new for brain decoders (Appendix) but standard, since video-to-speech had done it in 2021 [@mira2022v2s]. The lead over the baseline pits a speech generator against a regression network with no EEG-free reference, so it does not show that the EEG shapes the output. Later reruns transcribe FESDE output at a Whisper word error rate of 1.21 [@park2026sense], mostly as \"short and semantically uninformative fragments\" [@bao2026mindvoice]. The ranking of the five training configurations sits inside the paper's own confidence intervals (Table 1)."
+}
