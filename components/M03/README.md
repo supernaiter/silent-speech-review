@@ -2764,6 +2764,35 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Vowel decoding from single-trial speech-evoked electrophysiological responses: A feature-based machine learning approach | 2017 |  |
 | Sensorimotor Representation of Speech Perception. Cross-Decoding of Place | 2018 |  |
 
+## perceived-speech-noninvasive-subject-specific-parameters
+
+- Table: [`perceived-speech-noninvasive-subject-specific-parameters.csv`](perceived-speech-noninvasive-subject-specific-parameters.csv) (1526 slot-filled, 340 pattern match, usual design in 10, 6 read in full)
+- Inclusion rule: Decoders that identify, classify or generate the content of heard natural speech (time segments, words, phonemes or sentences of narratives or continuous speech; generated text, mel spectrograms or waveforms) from scalp EEG or MEG. Boundary: isolated vowel, syllable or phoneme-category perception, auditory attention decoding, envelope tracking without content identification, match-mismatch tasks, imagery, production and reading tasks, intracranial and fMRI recordings, datasets without a decoder, neurophysiology studies and reviews are excluded; versions count once; works the target cites are screened by the same rule. Design compared: how participant differences enter training (per-participant models; pooled training without participant parameters; pooled training with participant-specific layers, embeddings or adapters; single participant). The same population serves M03, M06 and M12. Prior = first public before 2025-04; [concurrent] 2025-04 to 2026-04 (target arXiv v1 2025-10-28).
+- Used in: [A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals](../../reviews/a-penny-for-your-thoughts-decoding-speech-from-inexpensive-brain-signals/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| Decoding speech perception from non-invasive brain recordings | 2023 |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| NeuSpeech: Decode Neural signal as Speech |  |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data | 2024 |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| Towards Unified Neural Decoding of Perceived, Spoken and Imagined Speech from EEG Signals | 2024 |  |
+| Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation |  |  |
+| arxiv-2501.04844 |  |  |
+| SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG |  |  |
+| Determining the Optimal Number of MEG Trials: A Machine Learning and Speech Decoding Perspective | 2018 |  |
+| Speech recognition from MEG data using covariance filters | 2023 |  |
+| Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | 2024 |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Brain wave recognition of words | 1997 |  |
+| EEG decoding of spoken words in bilingual listeners | 2015 |  |
+
 ## perceived-word-decoder-brain-encoder-pretraining
 
 - Table: [`perceived-word-decoder-brain-encoder-pretraining.csv`](perceived-word-decoder-brain-encoder-pretraining.csv) (0 confirmed, 0 candidates read, 0 unread)
