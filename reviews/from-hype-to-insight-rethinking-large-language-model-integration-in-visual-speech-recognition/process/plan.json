@@ -1,0 +1,39 @@
+{
+ "target": "arxiv-2509.14880",
+ "first_public": "2025-09",
+ "changed": [
+  "M06",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRS2/LRS3/WildVSR benchmarks",
+  "M02": "LRS2 and LRS3 transcripts (combined 657 h)",
+  "M04": "pre-cut clips",
+  "M05": "AV-HuBERT mouth-crop preprocessing",
+  "M07": "no external LM stated",
+  "M08": "transcript",
+  "M09": "none",
+  "M10": "none",
+  "M11": "benchmark transcripts",
+  "M13": "not reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "generative-text-decoder-vsr",
+   "reuse": "components/M06/generative-text-decoder-vsr.json",
+   "inclusion_rule": "Sentence-level lip-video or audio-visual recognizers with text output (767 unique studies), classified by text decoder: trained CTC, attention or hybrid decoder; pretrained LLM decoder fed visual features; and, among LLM-decoder designs, whether LLM size, labelled hours, LoRA use or the visual encoder is varied under fixed other settings. Boundary: LLM error correction of an audio hypothesis, EMG systems, perception studies and Llama mentions without an LLM decoder are excluded; versions once.",
+   "metric": "LRS3 visual-only WER at matched labelled and unlabelled hours"
+  },
+  {
+   "slot": "M03",
+   "topic": "frozen-encoder-parameter-efficient-training-vsr",
+   "reuse": "components/M03/frozen-encoder-parameter-efficient-training-vsr.json",
+   "inclusion_rule": "The same 767-study sentence-level population, classified by the training regime named: LoRA or QLoRA, a frozen pretrained encoder, full fine-tuning; among LLM-decoder designs, whether adaptation regimes are compared under fixed other settings. Boundary: LLM error correction of audio hypotheses excluded; versions once.",
+   "metric": "LRS3 visual-only WER by adaptation regime"
+  }
+ ]
+}
