@@ -1,0 +1,130 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced reading of ten OuluVS2 phrases, three repetitions, 52 speakers"
+     ],
+     "field": "Corpus recordings of prompted phrases [@anina2015ouluvs2]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Authors concede a small vocabulary (Sec. 5)."
+    },
+    "M02": {
+     "choice": [
+      "Phoneme frame labels from audio forced alignment (MFCC GMM-HMM)"
+     ],
+     "field": "Audio-aligned phoneme targets for a visual network [@noda2014lipreading]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio used in training only."
+    },
+    "M03": {
+     "choice": [
+      "PCA filters learned without labels; LSTM trained 10,000 iterations, no pretraining"
+     ],
+     "field": "Supervised training on the corpus",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No repeated runs."
+    },
+    "M04": {
+     "choice": [
+      "Video of voiced phrases at test"
+     ],
+     "field": "Video of voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same speech mode as training."
+    },
+    "M05": {
+     "choice": [
+      "Challenge mouth crops; five views singly and frontal pairs"
+     ],
+     "field": "One frontal view; multi-view is the corpus task",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Best pair picked on reported results (Table 3)."
+    },
+    "M06": {
+     "choice": [
+      "PCA network, LSTM phoneme posteriors, tandem GMM-HMM"
+     ],
+     "field": "Hand-crafted features (DCT) with an HMM, as in the challenge baseline",
+     "matched": null,
+     "verdict": "ahead",
+     "note": "No PCA network in the 137 earlier decoders; ahead on design only."
+    },
+    "M07": {
+     "choice": [
+      "Word HMMs, 4 states each; grammar not stated"
+     ],
+     "field": "Closed set of ten phrases",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Closed set or word loop not said."
+    },
+    "M08": {
+     "choice": [
+      "Word sequence; sentence and word correctness"
+     ],
+     "field": "Ten-way phrase class per utterance",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Equals phrase accuracy only under a closed grammar."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline recognition",
+     "matched": null,
+     "verdict": "na",
+     "note": "No live use."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline recognition",
+     "matched": null,
+     "verdict": "na",
+     "note": "No correction step."
+    },
+    "M11": {
+     "choice": [
+      "Phrase transcripts of the corpus"
+     ],
+     "field": "Corpus labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Labels follow the prompt list."
+    },
+    "M12": {
+     "choice": [
+      "Leave-one-out on all 52 speakers and the 40/12 split; no repeated runs"
+     ],
+     "field": "Challenge 40/12 split or leave-one-subject-out",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No test-set baseline; tuning speakers inside the folds (Sec. 4.2)."
+    },
+    "M13": {
+     "choice": [
+      "No runtime, model size or hardware stated"
+     ],
+     "field": "Not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Cost of 32,768-dimensional frame features not given."
+    }
+   }
+  }
+ ]
+}

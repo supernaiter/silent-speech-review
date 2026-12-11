@@ -1,0 +1,64 @@
+{
+ "slug": "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system",
+ "stage": "final",
+ "steps": [
+  {
+   "step": "reading",
+   "by": "reader (language model)",
+   "output": "notes.json",
+   "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
+   "finished": "2026-12-11T12:32:59+00:00"
+  },
+  {
+   "step": "plan",
+   "by": "writer (language model)",
+   "output": "plan.json",
+   "what": "which of the 13 components the paper changes, and the topics to compare on",
+   "finished": "2026-12-11T12:21:10+00:00"
+  },
+  {
+   "step": "field counts",
+   "by": "script",
+   "output": "topic tables under components/",
+   "what": "ledger search per topic: population, usual approach, candidate state of the art",
+   "finished": "2026-12-11T12:33:53+00:00"
+  },
+  {
+   "step": "draft",
+   "by": "writer (language model)",
+   "output": "draft.md, claims-draft.md",
+   "what": "review written from the notes and counts only; every claim mapped to a note or a count",
+   "finished": "2026-12-11T12:26:15+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-11T12:31:17+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-11T12:34:50+00:00"
+  }
+ ],
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 44 found, 0 missing, 5 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-deep-bottleneck-visual-features-lipreading": "ok",
+  "topic counts M06-ten-phrase-lipreading-temporal-model-and-test-split": "ok"
+ },
+ "inputs": {
+  "notes_sha256": "e62c93049596df04a21909c5d584873481f5d0dd35c20ed63d18843150597b3c",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "method_sha256": "702806e32013d35a176e73807b42c4689d46a4dca1b860732dce3bfb23411183",
+  "method": "pipeline/SKILL.md"
+ },
+ "body_chars": {
+  "draft": 21399,
+  "final": 22419
+ }
+}

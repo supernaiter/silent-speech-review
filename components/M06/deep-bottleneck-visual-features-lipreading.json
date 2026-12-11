@@ -13975,6 +13975,52 @@
    "quote": "CHAVF 50 69.18%",
    "timing": "later",
    "by": "listening-with-your-eyes-towards-a-practical-visual-speech-recognition-system-using-deep-boltzma"
+  },
+  {
+   "pid": "arxiv-1710.07161",
+   "role": "target",
+   "loc": "Sec. 3",
+   "quote": "Our tandem system contains GMMs with 15 Gaussian mixtures per observation and 4 states per word.",
+   "review": "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
+  },
+  {
+   "pid": "isca-noda14-cnnlip",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "Then, by processing the acquired visual feature sequences, left-to-right GMM-HMMs are utilized for isolated word recognition.",
+   "note": "closest earlier tandem design: supervised CNN phoneme posteriors from forced-aligned labels into a GMM-HMM, speaker dependent; no PCA network, no recurrence",
+   "review": "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
+  },
+  {
+   "pid": "arxiv-1601.08188",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we report a best word accuracy on held-out evaluation speakers of 79.6%",
+   "note": "earlier LSTM lipreader (GRID, 51 words, held-out speakers), end to end, no tandem back end, no PCA network",
+   "review": "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
+  },
+  {
+   "pid": "arxiv-1701.05847",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "The best provided baseline result, 74.8%, is achieved by HMMs in combination with DCT features.",
+   "note": "[concurrent] (2017-01); source of the OuluVS2 challenge baseline value",
+   "review": "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "role": "sota",
+   "loc": "Sec. 5, Table 1",
+   "quote": "model, with a mean classiﬁcation accuracy of 93.6%",
+   "review": "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
+  },
+  {
+   "pid": "pmc-9099765-mvlip",
+   "role": "sota",
+   "loc": "Table 2; Sec. 3.1",
+   "quote": "98.31 97.89 97.21 96.78 97.55",
+   "note": "same split: twelve test speakers (Sec. 3.1)",
+   "review": "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
   }
  ],
  "known_item_recall": {
@@ -14319,7 +14365,8 @@
  "used_by": [
   "deep-complementary-bottleneck-features-for-visual-speech-recognition",
   "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition",
-  "listening-with-your-eyes-towards-a-practical-visual-speech-recognition-system-using-deep-boltzma"
+  "listening-with-your-eyes-towards-a-practical-visual-speech-recognition-system-using-deep-boltzma",
+  "visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system"
  ],
  "tally": {
   "slot_filled_unique": 7345,
@@ -31647,6 +31694,118 @@
   ],
   "read_sota": [
    "doi-10.1016-j.specom.2017.01.005"
+  ]
+ },
+ "dated_pattern_counts_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": {
+  "cutoffs": "first public relative to the target (2016-11, ACCV 2016 workshops): prior before 2016-05, [concurrent] 2016-05 to 2017-05, [later] after 2017-05; month from the arXiv id, ICASSP month by year (2013-2014 May, 2015 April, 2016-2017 March), ISCA venues September, checked overrides for journal and conference items, else year (2016 and 2017 without a month: date unresolved)",
+  "population": "one filtered lip-reading decoder population: the record names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; versions merged by record key, by real title and by a checked pair list; non-decoders removed by a checked list (perception, neuroimaging, synthesis, voice-activity detection, enhancement, surveys) and by a recognizer-term filter; target excluded; 137 prior, 20 [concurrent], 702 [later], 10 date unresolved (all 2017, none prior)",
+  "design_regex": {
+   "pca_network": "PCANet|PCA[- ]?net(work)?s?\\b|principal component analysis network|cascaded PCA"
+  },
+  "false_hits_removed": {},
+  "counts": {
+   "prior": {
+    "population": 137,
+    "pca_network": 0
+   },
+   "concurrent": {
+    "population": 20,
+    "pca_network": 0
+   },
+   "later": {
+    "population": 702,
+    "pca_network": 5
+   },
+   "unresolved": {
+    "population": 10,
+    "pca_network": 0
+   }
+  },
+  "prior_pids": {
+   "pca_network": []
+  },
+  "concurrent_pids": {
+   "pca_network": []
+  },
+  "note": "PCA-network matches with reference lists removed; every match in the collection was read at the matching passage, so the zero prior and [concurrent] counts are checked absences"
+ },
+ "inclusion_rule_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": "The same filtered lip-reading decoder population, re-dated against 2016-11 (ACCV 2016 workshops): prior before 2016-05, [concurrent] 2016-05 to 2017-05, [later] after; each study labelled by the visual front end its main text names: a PCA network (PCA-learned cascaded convolution filters with binary hashing and block histograms), learned deep features, hand-crafted features (DCT, PCA eigenlips, AAM, LBP, HOG), a recurrent network, and tandem use of network posteriors as GMM-HMM observations. Boundary: plain PCA of the whole mouth image (eigenlips) is hand-crafted, not a PCA network; related-work mentions count (upper bound); versions count once; target excluded.",
+ "usual_approach_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": {
+  "design": "hand-crafted image features with an HMM (the OuluVS2 challenge baseline is DCT with an HMM); learned front ends before 2016-05 train a network on labels (Noda et al. 2014 CNN phoneme posteriors into a GMM-HMM; Wand et al. 2016 LSTM); PCA network in none of the 137 prior decoders (every whole-collection match read)",
+  "n": null,
+  "tier": "confirmed",
+  "population_unique": 137,
+  "pids": [
+   "isca-noda14-cnnlip",
+   "arxiv-1601.08188",
+   "arxiv-1701.05847"
+  ],
+  "note": "137 prior lip-reading decoders (before 2016-05), 20 [concurrent], 702 [later], 10 date unresolved (all 2017); the only count stated is the PCA-network absence, checked at every match in the collection"
+ },
+ "state_of_the_art_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": {
+  "pid": "pmc-9099765-mvlip",
+  "year": 2022,
+  "metric": "OuluVS2 ten-phrase accuracy, frontal view, video only, the standard 12 test speakers, one reported value labelled Top 10 Accuracy, data augmentation and CTC decoding; with repeated runs the best is 93.6 (s.d. 1.0, ten runs, arxiv-1904.01954)",
+  "value": 98.31,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "fulltext_recall_check_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": {
+  "scope": "every record with source text (8,995 records, 7,388 unique papers), not only the population",
+  "pattern": "PCANet|PCA[- ]?net(work)?s?\\b|principal component analysis network|cascaded PCA",
+  "hits": [
+   "arxiv-1709.00443",
+   "arxiv-1710.07161",
+   "arxiv-1710.07168",
+   "arxiv-1807.00619",
+   "arxiv-1904.01954",
+   "arxiv-1907.01367",
+   "arxiv-2105.02802",
+   "mdpi-fi13070182",
+   "pmc-9099765-mvlip",
+   "pmc-10157593-eeghcireview",
+   "pmc-9371171-fnirseeg"
+  ],
+  "result": "11 records, each read at the matching passage: the target (positive control), the same group's multi-view follow-up arxiv-1710.07168 (2017-08, [later]), seven [later] lip-reading papers that cite the target in a comparison table or reference list, and two EEG/fNIRS papers whose reference lists name a PCANet method for fatigue detection, outside speech. No prior or [concurrent] lip-reading decoder uses a PCA network.",
+  "recall_sample": "all 11 hits read at the matching passage; 0 prior with the design"
+ },
+ "known_item_recall_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": {
+  "items": "lip-reading decoders with learned or tandem front ends that the target cites and that are in the collection: Noda et al. 2014/2015, Ngiam et al. 2011, Sui et al. 2015, Wand et al. 2016",
+  "found": 4,
+  "of": 4,
+  "recall": 1.0
+ },
+ "tally_visual-speech-recognition-using-pca-networks-and-lstms-in-a-tandem-gmm-hmm-system": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 975,
+  "usual_approach": {
+   "design": "hand-crafted image features with an HMM (the OuluVS2 challenge baseline is DCT with an HMM); learned front ends before 2016-05 train a network on labels (Noda et al. 2014 CNN phoneme posteriors into a GMM-HMM; Wand et al. 2016 LSTM); PCA network in none of the 137 prior decoders (every whole-collection match read)",
+   "n": null,
+   "tier": "confirmed",
+   "population_unique": 137
+  },
+  "state_of_the_art": {
+   "pid": "pmc-9099765-mvlip",
+   "year": 2022,
+   "metric": "OuluVS2 ten-phrase accuracy, frontal view, video only, the standard 12 test speakers, one reported value labelled Top 10 Accuracy, data augmentation and CTC decoding; with repeated runs the best is 93.6 (s.d. 1.0, ten runs, arxiv-1904.01954)",
+   "value": 98.31,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 5,
+  "read_prior": [
+   "isca-noda14-cnnlip",
+   "arxiv-1601.08188"
+  ],
+  "read_concurrent": [
+   "arxiv-1701.05847",
+   "w2594690981-lrw"
+  ],
+  "read_sota": [
+   "arxiv-1904.01954",
+   "pmc-9099765-mvlip"
   ]
  }
 }
