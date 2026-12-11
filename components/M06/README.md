@@ -4140,6 +4140,42 @@ Topics searched for this component across the whole field, and the confirmed pap
 | End-to-end Silent Speech Recognition with Acoustic Sensing |  | §4.4, Fig. 4(c) |
 | End-to-end Silent Speech Recognition with Acoustic Sensing |  | §4.4, Fig. 4(c) |
 
+## cued-speech-lip-hand-asynchrony
+
+- Table: [`cued-speech-lip-hand-asynchrony.csv`](cued-speech-lip-hand-asynchrony.csv) (7345 slot-filled, 44 pattern match, usual design in 4, 7 read in full)
+- Inclusion rule: Automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables or words) classified by how lip and hand streams are combined in time: lip only; synchronous fusion with no lag compensation at decoding; hand lag compensated at decoding (isolated targets or continuous decoding); learned alignment. Boundary: cue synthesis, perception and neuroimaging studies, temporal segmentation or hand-only classification without a lip-hand recogniser, and system definitions without a recogniser are excluded; versions count once (EUSIPCO 2019 is the first version of the target, first public 2019-09); first public within six months of 2019-09 is concurrent.
+- Used in: [Re-synchronization Using the Hand Preceding Model for Multi-modal Fusion in Automatic Continuous Cued Speech Recognition](../../reviews/re-synchronization-using-the-hand-preceding-model-for-multi-modal-fusion-in-automatic-continuous-cue/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Cross-Modal Knowledge Distillation Method for Automatic Cued Speech Recognition | 2021 |  |
+| An Attention Self-supervised Contrastive Learning based Three-stage Model for Hand Shape Feature Representation in Cued Speech |  |  |
+| Multistream neural architectures for cued-speech recognition using a pre-trained visual feature extractor and constrained CTC decoding |  |  |
+| Cross-Modal Mutual Learning for Cued Speech Recognition | 2022 |  |
+| A Novel Interpretable and Generalizable Re-synchronization Model for Cued Speech based on a Multi-Cuer Corpus |  |  |
+| Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and CTC-based decoding |  |  |
+| Cuing Without Sharing: A Federated Cued Speech Recognition Framework via Mutual Knowledge Distillation |  |  |
+| Computation and Parameter Efficient Multi-Modal Fusion Transformer for Cued Speech Recognition |  |  |
+| Lend a Hand: Semi Training-Free Cued Speech Recognition via MLLM-Driven Hand Modeling for Barrier-free Communication |  |  |
+| UniCUE: Unified Recognition and Generation Framework for Chinese Cued Speech Video-to-Speech Generation |  |  |
+| Cued-Agent: A Collaborative Multi-Agent System for Automatic Cued Speech Recognition |  |  |
+| Automatic Recognition of Gesture Identity and Onset of Cued-Speech | 2023 |  |
+| AUTOMATIC RECOGNITION OF GESTURE IDENTITY AND ONSET OF CUED-SPEECH | 2024 |  |
+| isca-aboutabit06_interspeech |  |  |
+| A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | 2007 |  |
+| A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | 2007 |  |
+| A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | 2007 |  |
+| Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context | 2008 |  |
+| Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context | 2008 |  |
+| A Novel Interpretable and Generalizable Re-synchronization Model for Cued Speech based on a Multi-Cuer Corpus | 2023 |  |
+| Cued Speech Recognition for Augmentative Communication in Normal-hearing and Hearing-impaired Subjects | 2009 |  |
+| isca-heracleous09_interspeech |  |  |
+| Visual recognition of continuous Cued Speech using a tandem CNN-HMM approach | 2018 |  |
+| Visual Recognition of Continuous Cued Speech Using a Tandem CNN-HMM Approach | 2018 |  |
+| A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition | 2025 |  |
+| Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and transformers | 2023 |  |
+| Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and CTC-based decoding | 2023 |  |
+
 ## cued-speech-pose-feature-representation
 
 - Table: [`cued-speech-pose-feature-representation.csv`](cued-speech-pose-feature-representation.csv) (7345 slot-filled, 44 pattern match, usual design in 12, 3 read in full)
