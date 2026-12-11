@@ -1,0 +1,990 @@
+{
+ "topic": "reasoning-trace-before-transcript",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "chain[- ]of[- ]thought|\\bCoT\\b|reasoning (trace|path|chain|trajector)|think(ing)? before",
+ "scope": "ledger",
+ "fulltext_pattern": "chain[- ]of[- ]thought|\\bCoT\\b|reasoning trajector|reasoning path",
+ "inclusion_rule": "Within the population of the topic non-lip visual context speech recognition: recognisers that, inside one model, generate an intermediate text (a description of the visual context, a phonetic sequence or a reasoning trace) before the transcript and are trained to do so. Boundary: external two-stage pipelines (OCR, retrieved object words or a separate vision-language model producing text that is then given to the recogniser as a prompt or bias list) are counted separately as the closest design; chain-of-thought prompting of a frozen model and post-decoding rewriting are not the design.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 12,
+  "string_match_unique": 6,
+  "fulltext_only_folders": 29
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.16370",
+     "arxiv-2507.19616",
+     "arxiv-2411.18266",
+     "arxiv-2503.21785",
+     "arxiv-2603.07263"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603-07263-cavsr",
+     "arxiv-2507.19616",
+     "arxiv-2411.18266"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=generate",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.16370",
+     "arxiv-2507.19616",
+     "arxiv-2411.18266"
+    ]
+   },
+   {
+    "design": "model_family=llm",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603-07263-cavsr",
+     "doi-10.3389-fnins.2026.1899770"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2411.18266"
+    ]
+   },
+   {
+    "design": "ProcessingStep.hyperparameters={'pipeline': 'dc removal -> z-score -> dft', 'window_s': 5}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2411.18266"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=segment",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2411.18266"
+    ]
+   },
+   {
+    "design": "ProcessingStep.hyperparameters={'model': '1d-cnn token classifier'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2411.18266"
+    ]
+   },
+   {
+    "design": "ProcessingStep.hyperparameters='teacher': 'resnet-101'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2411.18266"
+    ]
+   },
+   {
+    "design": "ProcessingStep.hyperparameters='student': 'resnet-18'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2411.18266"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "CER|character error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "CER Chinese-LiPS / VASR-Test",
+   "value": 1.8,
+   "unit": "percent",
+   "raw": "VASR 1.80% CER Chinese-LiPS, 11.02% VASR Test (SOTA)",
+   "pid": "arxiv-2603-07263-ctxavsr",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t2 stf cer-1h",
+   "value": 1.82,
+   "unit": "percent",
+   "raw": "1.82",
+   "pid": "arxiv-2503.21785",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t2 stfacsr 1h CER",
+   "value": 1.82,
+   "unit": "percent",
+   "raw": "1.82",
+   "pid": "arxiv-2508.00391",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-5962885-visualspeechcues",
+  "isca-vitormenezes22-sfcwradar",
+  "doi-10.1162-nol_a_00088",
+  "doi-10.1101-2024.02.16.580578-vldm",
+  "pmc-12638244-llmalign",
+  "arxiv-2505.13446",
+  "arxiv-2601.14777",
+  "pmc12979642-wordclass",
+  "arxiv-2603-12046-drshapav",
+  "pmc-12252171-llmbci",
+  "doi-10.1038-s41467-025-68228-9",
+  "pmc-6974026-vowelcvc",
+  "pmc-10205072-predcode",
+  "doi-10.3389-fpsyg.2018.00728",
+  "arxiv-2305.11095",
+  "pmc-12213581-llmeeg",
+  "pmc-12506926-endogenous-language",
+  "arxiv-2602.00675",
+  "doi-10.3389-fninf.2025.1561401",
+  "pmc-12252171-predcomm",
+  "doi-10.3390-s25133987",
+  "isca-baier07-lipround",
+  "arxiv-2508.00391",
+  "arxiv-2603.12046",
+  "arxiv-2507.02530",
+  "pmc-12816716-intelligent-throat",
+  "pmc-3760087-olderillus",
+  "pmc-11762274-uhdot",
+  "arxiv-2511.21746"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2305.11095",
+   "key": "t:promptingthehiddentalentofwebscalespeechmodelsforzeroshottaskgeneralization",
+   "title": "Prompting the Hidden Talent of Web-Scale Speech Models for Zero-Shot Task Generalization",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; first public 2023-05; M07 design: visual-to-text"
+  },
+  {
+   "pid": "arxiv-2411.18266",
+   "key": "t:wearableintelligentthroatenablesnaturalspeechinstrokepatientswithdysarthria",
+   "title": "Wearable intelligent throat enables natural speech in stroke patients with dysarthria",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "t-101 KD), 144ms tokens x15', 'llm_agents': 'GPT-4o-mini TSA (token->words->sentence) + SEA (emotion/context expansion, CoT+examples)', 'emotion': '1D-CNN+DFT 3-class on carotid pulse 5s windows', 'output': 'Seed-TTS voice-matched playback ~1s",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "arxiv-2503.21785",
+   "key": "t:lendahandsemitrainingfreecuedspeechrecognitionviamllmdrivenhandmodelingforbarrie",
+   "title": "Lend a Hand: Semi Training-Free Cued Speech Recognition via MLLM-Driven Hand Modeling for Barrier-free Communication",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ing-free keyframe filter (slow-motion σ=6, frame-dist thresh 2) + prompt template (background, in-context, contrastive, CoT, support set) | technical_essence=GPT-4o-2024-08-06 zero-shot classifies keyframe hand shape+position, structured JSON",
+   "decision": "exclude",
+   "reason": "cued-speech recognition (hand and lip video); chain-of-thought prompts for hand-shape labels at inference, no training of a reasoning trace"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "key": "t:unlockingnoninvasivebraintotext",
+   "title": "Unlocking Non-Invasive Brain-to-Text",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "arxiv-2507.02530",
+   "key": "p:arxiv-2507.02530",
+   "title": null,
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "cites chain-of-thought work only; no visual context"
+  },
+  {
+   "pid": "arxiv-2507.19616",
+   "key": "t:hitszsendtoendspeechtranslationsystemscombiningsequencetosequenceautospeechrecog",
+   "title": "HITSZ's End-To-End Speech Translation Systems Combining Sequence-to-Sequence Auto Speech Recognition Model and Indic Large Language Model for IWSLT 2025 in Indic Track",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "=window-level Q-Former tokens bridging audio features into Krutrim embedding space; output text translation (optionally CoT: source transcription + translation) | Representation.transformation_definition=audio -> WhisperSE + BEATs encoders ->",
+   "decision": "exclude",
+   "reason": "speech translation; chain-of-thought fine-tuning produces the transcript first, then the translation; no visual context"
+  },
+  {
+   "pid": "arxiv-2508.00391",
+   "key": "t:cuedagentacollaborativemultiagentsystemforautomaticcuedspeechrecognition",
+   "title": "Cued-Agent: A Collaborative Multi-Agent System for Automatic Cued Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "cued-speech recognition with multi-agent chain-of-thought prompts; hand and lip video, no visual context"
+  },
+  {
+   "pid": "arxiv-2511.21746",
+   "key": "t:deltalanguagediffusionbasedeegtotextarchitecture",
+   "title": "DELTA: Language Diffusion-based EEG-to-Text Architecture",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "arxiv-2601.14777",
+   "key": "t:funcineforgeaunifieddatasettoolkitandmodelforzeroshotmoviedubbingindiversecinema",
+   "title": "FunCineForge: A Unified Dataset Toolkit and Model for Zero-Shot Movie Dubbing in Diverse Cinematic Scenes",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "movie dubbing (speech synthesis); chain-of-thought used in data curation"
+  },
+  {
+   "pid": "arxiv-2602.00675",
+   "key": "t:factoredreasoningwithinnerspeechandpersistentmemoryforevidencegroundedhumanrobot",
+   "title": "Factored Reasoning with Inner Speech and Persistent Memory for Evidence-Grounded Human-Robot Interaction",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "human-robot interaction reasoning; no recogniser of speech"
+  },
+  {
+   "pid": "arxiv-2603-07263-cavsr",
+   "key": "t:seeingthecontextrichvisualcontextawarespeechrecognitionviamultimodalreasoning",
+   "title": "Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "venue=arXiv 2603.07263 | Study.research_objective=CAVSR: extend AVSR beyond lips to scene+on-screen-text context via AV-CoT multimodal reasoning (Qwen2.5-Omni encoders, Qwen2.5-VL OCR/captions, Gemini2.5Pro reasoning); VASR test set; strong ML",
+   "decision": "include",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2603-07263-ctxavsr",
+   "key": "t:seeingthecontextrichvisualcontextawarespeechrecognitionviamultimodalreasoning",
+   "title": "Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "Geng, Wang, Liao, Zhao, Zhang, Hu, Wei, Xie (NWPU) | venue=arXiv 2603.07263 | Study.research_objective=VASR model + AV-CoT reasoning for CAVSR (context-aware AVSR incl. speaking scene + on-screen text beyond lip motion): explicit cross-modal",
+   "decision": "include",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2603-12046-drshapav",
+   "key": "t:drshapavdecodingrelativemodalitycontributionsviashapleyattributioninaudiovisuals",
+   "title": "Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "arxiv-2603.07263",
+   "key": "t:seeingthecontextrichvisualcontextawarespeechrecognitionviamultimodalreasoning",
+   "title": "Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "| venue=conference paper (2026) | Study.research_objective=CAVSR task (rich visual context beyond lips) + V ASR via AV-CoT reasoning on Qwen2.5-Omni-7B: CER 1.80 Chinese-LiPS / 11.02 V ASR Test, SOTA vs Gemini2.5Pro/Qwen3-Omni; ablation confi",
+   "decision": "include",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2603.12046",
+   "key": "t:drshapavdecodingrelativemodalitycontributionsviashapleyattributioninaudiovisuals",
+   "title": "Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "arxiv-2604.16370",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "r supervised Stage 1 + evaluation | ProcessingStep.architecture=Stage 2: retrieval-grounded frozen LLaMA-2-7B-Chat with chain-of-thought reasoning prompts reconstructs sentence meaning from anchors (LLM not fine-tuned on EEG — separates neural-decoding rol",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "arxiv-2604.16370-bcliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "-> CLIP-style contrastive alignment to keyword bank -> ordered anchors. Stage2: anchors -> retrieval-grounded LLM with chain-of-thought prompts (CoT+RAG) -> candidate sentences ranked by Sentence-BERT cosine | EvaluationProtocol.experimental_design=ZuCo s",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "doi-10.1007-s11571-019-09558-5",
+   "key": "t:identificationofvowelsinconsonantvowelconsonantwordsfromspeechimagerybasedeegsig",
+   "title": "Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals",
+   "year": 2020,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ionProtocol.test_material_selection=CVC words per vowel /a,e,i,o,u/, spoken and imagined; mispronunciation use case CAT→COT | system_boundary=offline EEG vowel decoding inside imagined CVC for speech-impaired users | SystemConfiguration.system",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "doi-10.1038-s41467-025-68228-9",
+   "key": "p:doi-10.1038-s41467-025-68228-9",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "doi-10.1101-2024.02.16.580578-vldm",
+   "key": "t:fromsighttoinsightamultitaskapproachwiththevisuallanguagedecodingmodel",
+   "title": "From Sight to Insight: A Multi-task Approach with the Visual Language Decoding Model",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "doi-10.1162-nol_a_00088",
+   "key": "t:predictivecodingandinternalerrorcorrectioninspeechproduction",
+   "title": "Predictive Coding and Internal Error Correction in Speech Production",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "doi-10.3389-fninf.2025.1561401",
+   "key": "t:bridgingneuroscienceandaiasurveyonlargelanguagemodelsforneurologicalsignalinterp",
+   "title": "Bridging neuroscience and AI: a survey on large language models for neurological signal interpretation",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2026.1899770",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: semantic compression for EEG-to-text decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "r, llm | ProcessingStep.architecture=Stage 1 contrastive EEG→fixed keyword vocabulary; Stage 2 retrieval-grounded LLM + CoT prompts for anchor-guided reconstruction | EvaluationProtocol.test_material_selection=leave-one-subject-out protocol; s",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2018.00728",
+   "key": "t:visualspeechperceptioncuesconstrainpatternsofarticulatoryvariationandsoundchange",
+   "title": "Visual Speech Perception Cues Constrain Patterns of Articulatory Variation and Sound Change",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "doi-10.3390-s25133987",
+   "key": "t:towardspredictivecommunicationthefusionoflargelanguagemodelsandbraincomputerinte",
+   "title": "Towards Predictive Communication: The Fusion of Large Language Models and Brain-Computer Interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "isca-baier07-lipround",
+   "key": "t:twomontholdsaresensitivetoliproundingindynamicandstaticspeechevents",
+   "title": "Two-month-olds are sensitive to lip rounding in dynamic and static speech events",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "isca-vitormenezes22-sfcwradar",
+   "key": "t:evaluationofdifferentantennatypesandpositionsinasteppedfrequencycontinuouswavera",
+   "title": "Evaluation of different antenna types and positions in a stepped frequency continuous-wave radar for silent speech recognition",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "pmc-10205072-predcode",
+   "key": "t:predictivecodingandinternalerrorcorrectioninspeechproduction",
+   "title": "Predictive Coding and Internal Error Correction in Speech Production",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "pmc-11762274-uhdot",
+   "key": "t:ultrahighdensityimagingarraysindiffuseopticaltomography",
+   "title": "Ultra high density imaging arrays in diffuse optical tomography",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-12213581-llmeeg",
+   "key": "t:bridgingneuroscienceandaiasurveyonlargelanguagemodelsforneurologicalsignalinterp",
+   "title": "Bridging neuroscience and AI: a survey on large language models for neurological signal interpretation",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "pmc-12252171-llmbci",
+   "key": "t:towardspredictivecommunicationthefusionoflargelanguagemodelsandbraincomputerinte",
+   "title": "Towards Predictive Communication: The Fusion of Large Language Models and Brain-Computer Interfaces",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-12252171-predcomm",
+   "key": "t:towardspredictivecommunicationthefusionoflargelanguagemodelsandbraincomputerinte",
+   "title": "Towards Predictive Communication: The Fusion of Large Language Models and Brain–Computer Interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-12506926-endogenous-language",
+   "key": "t:themissinghalfoflanguagelearningincurrentdevelopmentallanguagemodelsexogenousand",
+   "title": "The Missing Half of Language Learning in Current Developmental Language Models: Exogenous and Endogenous Linguistic Input",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "pmc-12638244-llmalign",
+   "key": "t:increasingalignmentoflargelanguagemodelswithlanguageprocessinginthehumanbrain",
+   "title": "Increasing alignment of large language models with language processing in the human brain",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-12816716-intelligent-throat",
+   "key": "t:wearableintelligentthroatenablesnaturalspeechinstrokepatientswithdysarthria",
+   "title": "Wearable intelligent throat enables natural speech in stroke patients with dysarthria",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13461706-braincliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: semantic compression for EEG-to-text decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": ": contrastive EEG->keyword alignment, ordered anchor recovery', 'Stage2: anchor-guided LLM sentence reconstruction with CoT+RAG retrieval/reasoning prompts']} | ProcessingStep.hyperparameters=V=100 vocabulary; anchor lengths 3/5/7; frequency t",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13461706-cliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: semantic compression for EEG-to-text decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "alignment on fixation-aligned word-level segments (Transformer enc-dec)', 'ordered anchors -> Stage2 LLaMA-2-7B-Chat + CoT prompts, RAG top-5 retrieval from task corpus', 'Sentence-BERT cosine ranking vs task sentence pool']} | EvaluationProt",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-3760087-olderillus",
+   "key": "t:susceptibilitytoamultisensoryspeechillusioninolderpersonsisd",
+   "title": "Susceptibility to a multisensory speech illusion in older persons is d",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "pmc-5962885-visualspeechcues",
+   "key": "t:visualspeechperceptioncuesconstrainpatternsofarticulatoryvariationandsoundchange",
+   "title": "Visual Speech Perception Cues Constrain Patterns of Articulatory Variation and Sound Change",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "pmc-6974026-vowelcvc",
+   "key": "t:identificationofvowelsinconsonantvowelconsonantwordsfromspeechimagerybasedeegsig",
+   "title": "Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc12979642-wordclass",
+   "key": "t:predictionsyntaxandsemanticgroundinginthebrainandlargelanguagemodels",
+   "title": "Prediction, syntax and semantic grounding in the brain and large language models",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  }
+ ],
+ "usual_approach": {
+  "design": "transcript generated directly, with no trained intermediate text in the recogniser (12 of 12 classified earlier studies); 5 of them use an external two-stage step that turns the image into text before recognition",
+  "n": 12,
+  "tier": "confirmed",
+  "population_unique": 12,
+  "pids": [
+   "isca-miao16_interspeech",
+   "arxiv-2206.07684",
+   "cvf-seo23-avformer",
+   "arxiv-2305.11095",
+   "arxiv-2401.06390"
+  ],
+  "note": "trained intermediate reasoning or description before the transcript: 0 of 12 classified earlier studies; external two-stage visual-to-text: 5 of 12"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2504.15066",
+   "role": "sota",
+   "loc": "Sec. IV-D; Table III",
+   "quote": "When these two sources are combined, the CER further drops to 2.99%"
+  },
+  {
+   "pid": "arxiv-2504.15066",
+   "role": "prior",
+   "loc": "Sec. IV-B; Fig. 4",
+   "quote": "These keywords are concatenated and integrated into Whisper"
+  },
+  {
+   "pid": "arxiv-2401.09759",
+   "role": "prior",
+   "loc": "Sec. 5.1",
+   "quote": "fed them into the OCR module, and used the recognized text as the prompts to Whisper."
+  },
+  {
+   "pid": "arxiv-2503.21785",
+   "role": "prior",
+   "loc": "Sec. 3.3",
+   "quote": "the template guides the MLLM to match hand positions/shapes with the support set via chain-of-thought reasoning"
+  }
+ ],
+ "window": {
+  "first_public": "2026-03",
+  "prior": "before 2025-09",
+  "concurrent": "2025-09 to 2026-09",
+  "later": "after 2026-09"
+ },
+ "population": {
+  "studies": 18,
+  "prior": 15,
+  "concurrent": 3,
+  "later": 0,
+  "date_unresolved": 0,
+  "target": 1,
+  "prior_classified": 12,
+  "prior_unclassified": 3,
+  "records": [
+   {
+    "pids": [
+     "isca-miao16_interspeech",
+     "isca-miao16-opendomain"
+    ],
+    "title": "Open-Domain Audio-Visual Speech Recognition (Miao & Metze)",
+    "first_public": "2016-09",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [],
+    "title": "How2 (Sanabria et al.), cited by the target as [17]; no source text in the collection",
+    "first_public": "2018-11",
+    "bin": "prior",
+    "design_M07": "unclassified",
+    "design_M06": "unclassified"
+   },
+   {
+    "pids": [
+     "arxiv-2206.07684",
+     "isca-gabeur22-avatar",
+     "isca-gabeur22_interspeech"
+    ],
+    "title": "AVATAR",
+    "first_public": "2022-06",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "cvf-seo23-avformer"
+    ],
+    "title": "AVFormer",
+    "first_public": "2023-03",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "arxiv-2305.11095"
+    ],
+    "title": "Prompting Whisper (Peng et al.)",
+    "first_public": "2023-05",
+    "bin": "prior",
+    "design_M07": "visual-to-text",
+    "design_M06": "external two-stage"
+   },
+   {
+    "pids": [],
+    "title": "SlideSpeech (Wang et al.), cited by the target as [15]; no source text in the collection",
+    "first_public": "2023-09",
+    "bin": "prior",
+    "design_M07": "unclassified",
+    "design_M06": "unclassified"
+   },
+   {
+    "pids": [
+     "arxiv-2401.06390"
+    ],
+    "title": "LCB-net",
+    "first_public": "2024-01",
+    "bin": "prior",
+    "design_M07": "visual-to-text",
+    "design_M06": "external two-stage"
+   },
+   {
+    "pids": [
+     "arxiv-2401.09759"
+    ],
+    "title": "SlideAVSR / DocWhisper",
+    "first_public": "2024-01",
+    "bin": "prior",
+    "design_M07": "visual-to-text",
+    "design_M06": "external two-stage"
+   },
+   {
+    "pids": [
+     "acl-2024-acl-long-489-m3av"
+    ],
+    "title": "M3AV",
+    "first_public": "2024-03",
+    "bin": "prior",
+    "design_M07": "visual-to-text",
+    "design_M06": "external two-stage"
+   },
+   {
+    "pids": [],
+    "title": "AVNS (Luo et al., ICASSP 2024), cited by the target as [20]; no source text in the collection",
+    "first_public": "2024-04",
+    "bin": "prior",
+    "design_M07": "unclassified",
+    "design_M06": "unclassified"
+   },
+   {
+    "pids": [
+     "arxiv-2408.00624"
+    ],
+    "title": "SynesLM",
+    "first_public": "2024-08",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "arxiv-2409.12370"
+    ],
+    "title": "EVA",
+    "first_public": "2024-09",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "arxiv-2412.19005"
+    ],
+    "title": "BPO-AVASR",
+    "first_public": "2024-12",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "arxiv-2504.07229"
+    ],
+    "title": "Visual-Aware Speech Recognition for Noisy Scenarios",
+    "first_public": "2025-04",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "arxiv-2504.15066"
+    ],
+    "title": "Chinese-LiPS / LiPS-AVSR",
+    "first_public": "2025-04",
+    "bin": "prior",
+    "design_M07": "visual-to-text",
+    "design_M06": "external two-stage"
+   },
+   {
+    "pids": [
+     "arxiv-2601.18393"
+    ],
+    "title": "Donut-Whisper (OCR-Enhanced Multimodal ASR)",
+    "first_public": "2026-01",
+    "bin": "concurrent",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "isca-yang26o-vpc"
+    ],
+    "title": "Video-Guided Post-ASR Correction (Interspeech 2026)",
+    "first_public": "2026",
+    "bin": "concurrent",
+    "design_M07": "visual-to-text",
+    "design_M06": "external two-stage"
+   },
+   {
+    "pids": [],
+    "title": "VAPO (arXiv:2510.08618), no source text in the collection",
+    "first_public": "2025-10",
+    "bin": "concurrent",
+    "design_M07": "raw slide image into an omni model",
+    "design_M06": "trained think block (slide OCR) before the transcript, reinforcement learning"
+   }
+  ],
+  "rule": "the include decisions above plus three works the target cites that the collection lacks; versions merged by real title; target excluded from counts"
+ },
+ "cited_decisions": {
+  "[1] Qwen3-ASR": "exclude: audio-only ASR",
+  "[2] FireRedASR": "exclude: audio-only ASR",
+  "[3] Paraformer": "exclude: audio-only ASR",
+  "[4] Omni-AVSR": "exclude: lip-region AVSR",
+  "[5] AD-AVSR": "exclude: lip-region AVSR",
+  "[6] MLCA-AVSR": "exclude: lip-region AVSR",
+  "[7] Llama-MTSK": "exclude: lip-region AVSR",
+  "[8] MMS-LLaMA": "exclude: lip-region AVSR",
+  "[9] Zero-AVSR": "exclude: lip-region AVSR",
+  "[10] Qwen2.5-Omni": "exclude: general multimodal model (the target backbone)",
+  "[11] Qwen3-Omni": "exclude: general multimodal model (baseline in Table 2)",
+  "[12] Intern-S1": "exclude: general multimodal model",
+  "[13] MiniCPM-V": "exclude: general multimodal model",
+  "[14] Gemini 2.5": "exclude: general multimodal model",
+  "[15] SlideSpeech": "include: prior, no source text in the collection, unclassified",
+  "[16] Chinese-LiPS": "include: prior, visual-to-text",
+  "[17] How2": "include: prior, no source text in the collection, unclassified",
+  "[18] AVATAR": "include: prior, fusion",
+  "[19] SlideAVSR": "include: prior, visual-to-text",
+  "[20] AVNS": "include: prior, no source text in the collection, unclassified",
+  "[21] AVFormer": "include: prior, fusion",
+  "[22] LRS": "exclude: lip reading",
+  "[23] CMLR": "exclude: lip reading",
+  "[24] CN-CVS": "exclude: lip video dataset",
+  "[25] VoxCeleb2": "exclude: speaker recognition",
+  "[26] Whisper": "exclude: audio-only ASR",
+  "[27] Qwen2.5-VL": "exclude: vision-language model",
+  "[28] MEIJU": "exclude: emotion dataset",
+  "[29] MER 2025": "exclude: emotion challenge",
+  "[30] CH-SIMS v2.0": "exclude: sentiment dataset"
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2504.15066",
+  "year": 2025,
+  "metric": "Chinese-LiPS test CER, speaker-disjoint test set (21 speakers, 3,908 segments), Whisper large-v2 fine-tuned on the 85.37 h training set with lips, slide OCR and InternVL2 keywords (2.99 without lips)",
+  "value": 2.58,
+  "unit": "% CER",
+  "timing": "prior",
+  "confirmed_in_text": true,
+  "note": "best earlier result on the matched test set; the target reports 1.80 and no later Chinese-LiPS result on clean audio exists in the collection"
+ },
+ "dated_counts": {
+  "prior_classified": 12,
+  "trained_trace": 0,
+  "external_two_stage": 5,
+  "concurrent_trained_trace": 1
+ },
+ "recall_sample_check": {
+  "scope": "source text of every study in the collection, reference list removed",
+  "terms": "chain-of-thought | CoT | reasoning trajectory | reasoning path",
+  "examined_pids": [
+   "arxiv-2503.21785",
+   "arxiv-2508.00391",
+   "arxiv-2507.19616",
+   "arxiv-2411.18266",
+   "arxiv-2505.13446",
+   "arxiv-2604.16370",
+   "arxiv-2601.14777",
+   "arxiv-2602.00675",
+   "arxiv-2305.11095",
+   "arxiv-2507.02530"
+  ],
+  "examined": 10,
+  "result": "no earlier recogniser trains a reasoning trace that precedes the transcript; chain-of-thought appears as prompting of a frozen model for cued-speech hand shapes (2025-03, 2025-08), transcript-then-translation fine-tuning (2025-07), and prompting after decoding in neural or sensor decoders (2024-11, 2025-05, [concurrent] 2026-04); the remaining matches are citations, dubbing or robot reasoning",
+  "concurrent_outside_collection": "VAPO (2025-10) trains Qwen2.5-Omni to write slide OCR in a think block before the transcript; concurrent, not prior"
+ },
+ "candidates_decided": 41,
+ "candidates_included": 4,
+ "used_by": [
+  "seeing-the-context-rich-visual-context-aware-speech-recognition-via-multimodal-reasoning"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "short": "Best Chinese-LiPS result against earlier work (1.80% vs 2.58% CER); a concurrent system reports 1.30%, and there is no audio-only fine-tuned control.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Chinese-LiPS test set (speaker-disjoint, 21 speakers, 3,908 segments), Mandarin speech with slide video context, CER",
+  "paper": "1.80% CER, VASR (Qwen2.5-Omni-7B with LoRA, about 230 h including the Chinese-LiPS training set) [@tian2026seeing]",
+  "prior_best": "2.58% CER, Whisper-Flamingo (Whisper large-v2 with gated cross-attention trained on the 85.37 h training set) with lips, slide OCR and InternVL2 keywords; 2.99% with slide prompts and no lips [@zhao2025chineselips]",
+  "today": "1.30% CER, [concurrent] VAPO-7B on the same Qwen2.5-Omni backbone with a trained think-then-transcribe step, split not stated [@hu2025vapo]; VASR 1.80% [@tian2026seeing]",
+  "basis": "Same test set and metric; backbones and training data differ (Qwen2.5-Omni-7B and about 230 h against Whisper large-v2 and 85.37 h), and VASR uses no lip stream."
+ },
+ "position": "On the speaker-disjoint Chinese-LiPS test set VASR reaches 1.80% CER, 30% below the best earlier result, 2.58% from Whisper-Flamingo (Whisper large-v2 with gated cross-attention trained on the 85.37-hour training set) with lips and slide text, 2.99% with slide prompts alone; the [concurrent] VAPO, the same backbone trained to write slide text before the transcript, reports 1.30% with the split not stated. The gain sits in the trained reasoning trace (M06), ahead by design: none of the 12 classified earlier recognisers using visual context beyond the lips trains one model to reason in text before the transcript (Appendix), and removing it costs 0.85 and 1.64 CER points on two test sets. The visual input (M07) is standard, whole-frame features as in 7 of those 12 studies; with no audio-only model fine-tuned on the same 230 hours, the visual share of the drop from the untuned backbone's 22.45%, a figure from the authors' own scoring, is unmeasured. The 11.02% against 11.81% lead over Gemini 2.5 Pro on the authors' own test set carries little weight: Gemini helped select that set, wrote the training reasoning, and no separation from training is stated."
+}

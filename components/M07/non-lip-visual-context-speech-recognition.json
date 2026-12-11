@@ -1,0 +1,1786 @@
+{
+ "topic": "non-lip-visual-context-speech-recognition",
+ "slot": "M07",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "\\bslides?\\b|\\bOCR\\b|on-screen text|full[- ]frame|entire (visual )?frames?|\\bHow2\\b|VisSpeech|background visual|scene (features|context|labeling)|visual scene",
+ "scope": "ledger",
+ "fulltext_pattern": "\\bpresentation slides\\b|slide text|\\bOCR\\b|on-screen text|full[- ]frame RGB|entire visual frames|\\bHow2\\b|VisSpeech|background visual scenes|scene labeling",
+ "inclusion_rule": "Speech recognisers with text output that feed visual information other than the speaker's mouth or face into transcription: whole-frame or scene features, objects, slides, on-screen text (OCR) or a visual description, dated against 2026-03. Boundary: lip- or face-only AVSR and VSR, text-only context (previous sentences, topic words given as text), gaze or other non-camera cues, retrieval, captioning, dubbing and speech enhancement without transcription are excluded; datasets count only with a reported recogniser that uses the visual context; versions merged by real title; works the target cites that the collection lacks are counted as studies without source text and not classified.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 120,
+  "slot_filled_unique": 119,
+  "string_match_folders": 52,
+  "string_match_unique": 50,
+  "fulltext_only_folders": 53
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "representation_kind=audio slices (m=3/video-frame window) for av correspondence + attention",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2104.05418"
+    ]
+   },
+   {
+    "design": "representation_kind=wer%/top-1 acc/auc/event-loc score",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2104.05418"
+    ]
+   },
+   {
+    "design": "representation_kind=global+local spatio-temporal visual features via factorized encoders",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2104.05418"
+    ]
+   },
+   {
+    "design": "representation_kind=audio embeddings per frame",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2112.04432"
+    ]
+   },
+   {
+    "design": "representation_kind=sync accuracy %",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2112.04432"
+    ]
+   },
+   {
+    "design": "representation_kind=visual frame embeddings (resnet front-end + transformer)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2112.04432"
+    ]
+   },
+   {
+    "design": "representation_kind=spectrograms (specaugment-augmented)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2206.07684"
+    ]
+   },
+   {
+    "design": "representation_kind=full-frame rgb frames (crop+color jitter augmentation)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2206.07684"
+    ]
+   },
+   {
+    "design": "representation_kind=log-mel audio",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2305.11095"
+    ]
+   },
+   {
+    "design": "representation_kind=whisper special-token prompts (sop/sot+lang+task)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2305.11095"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "CER|character error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "CER Chinese-LiPS / VASR-Test",
+   "value": 1.8,
+   "unit": "percent",
+   "raw": "VASR 1.80% CER Chinese-LiPS, 11.02% VASR Test (SOTA)",
+   "pid": "arxiv-2603-07263-ctxavsr",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "CER at best config (acoustic+ch1, 3 layers, 47min train)",
+   "value": 1.91,
+   "unit": "cer_percent",
+   "raw": "3 8.44 1.91 47",
+   "pid": "doi-10.15439-2017f153",
+   "year": 2017,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t3 id8 CER",
+   "value": 2.58,
+   "unit": "percent",
+   "raw": "2.58",
+   "pid": "arxiv-2504.15066",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T1 dwsmall cer",
+   "value": 4.7,
+   "unit": "percent",
+   "raw": "4.7",
+   "pid": "arxiv-2601.18393",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "CMLR CER",
+   "value": 21.49,
+   "unit": "percent",
+   "raw": "CER on CMLR",
+   "pid": "arxiv-2601.20881-malipnet",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "arxiv-1703.04105",
+  "pmc-13270037-vpcg",
+  "doi-10.1016-j.dib.2024.111254",
+  "isca-stafylakis17-resnetlstm",
+  "isca-gabeur22-avatar",
+  "cvf-chung17-lipreadwild",
+  "doi-10.7554-elife.46015",
+  "pmc-6954053-t5t8",
+  "doi-10.1109-tpami.2018.2889052",
+  "natneuro-2446-sgdecode",
+  "isca-miao16_interspeech",
+  "arxiv-1809.02108",
+  "arxiv-1805.02934",
+  "w2594690981-lrw",
+  "pmc-13270037-pcgmodes",
+  "pmc-12561361-b2text",
+  "pmc-13633112-speechgesture",
+  "pmc-9997957-bcimeeting",
+  "isca-rouditchenko21b-multiling",
+  "pmc-13633112-nngest",
+  "pmc-13270037-vpcg-loudness",
+  "isca-miao16-opendomain",
+  "doi-10.1038-s41593-026-02446-2",
+  "isca-stafylakis17_lipread",
+  "pmc-12561361-handtraj",
+  "isca-huang25j-erroranalysis",
+  "pmc13270037-vpcgloud",
+  "pmc-13633112-sgd",
+  "pmc-12624112-dalmatians",
+  "doi-10.1007-978-3-319-54184-6_6"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "acl-2024-acl-long-489-m3av",
+   "key": "t:m3avamultimodalmultigenreandmultipurposeaudiovisualacademiclecturedataset",
+   "title": "M3AV: A Multimodal, Multigenre, and Multipurpose Audio-Visual Academic Lecture Dataset",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; first public 2024-03; M07 design: visual-to-text"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "arxiv-1703.04105",
+   "key": "t:combiningresidualnetworkswithlstmsforlipreadinginterspeech2017",
+   "title": "Combining Residual Networks with LSTMs for Lipreading (Interspeech 2017)",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "arxiv-1805.02934",
+   "key": "t:phonemetovisememappingsthegoodthebadandtheugly",
+   "title": "Phoneme-to-viseme mappings: the good, the bad, and the ugly",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "arxiv-1806.00812",
+   "key": "t:aframeworkforspeechreadingacquisitiontools",
+   "title": "A Framework for Speechreading Acquisition Tools",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "arxiv-2104.05418",
+   "key": "t:contrastivelearningofgloballocalvideorepresentations",
+   "title": "Contrastive Learning of Global-Local Video Representations",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ope=Ours ResNet18/50 x pretrain K-AV-15K/240K/AudioSet; ablations: objectives, GL encoders, M window, attention vs crop/full-frame, pos-pair handling | TrainingRun.training_objective=contrastive Lg+Ll self-supervised; downstream CE finetune (DFDC 100",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "arxiv-2112.04432",
+   "key": "t:audiovisualsynchronisationinthewild",
+   "title": "Audio-Visual Synchronisation in the wild",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s + VGG-Sound 160+ classes videos | modalities=microphone, optical_camera | Acquisition.sensor_geometry={'electrodes': 'full-frame/cropped face + audio', 'coordinate_system': 'face'} | dataset_description=LRS3 full-frame AV clips | dataset_descriptio",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "arxiv-2203.15250-eegbands",
+   "key": "t:analysisofeegfrequencybandsforenvisionedspeechrecognition",
+   "title": "Analysis of EEG frequency bands for Envisioned Speech Recognition",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed into δ<4, θ 4–7, α 8–15, β 16–31, γ >32 Hz (plus δ+β+γ union), segmented into 250 ms windows (32 samples) with 64 ms slide; per-lobe subsets evaluated raw and per-band | ProcessingStep.architecture=1DCNN (64 filters, kernel 10, stride 1 → max",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "arxiv-2206.07684",
+   "key": "p:arxiv-2206.07684",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "Nagrani/Sun/Alahari/Schmid, Inria+Google) | Study.study_design=controlled_experiment | Study.research_objective=exploit entire visual frames (not only lips) for unconstrained AV-ASR; keep visual informative via word masking | task_family=sentence_recognition |",
+   "decision": "include",
+   "reason": "prior; first public 2022-06; M07 design: fusion"
+  },
+  {
+   "pid": "arxiv-2305.11095",
+   "key": "t:promptingthehiddentalentofwebscalespeechmodelsforzeroshottaskgeneralization",
+   "title": "Prompting the Hidden Talent of Web-Scale Speech Models for Zero-Shot Task Generalization",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "eved object prompt (+9% WER rel), CS-ASR via concat lang tokens (+19% MER rel), En->X ST via <|asr|> task token (+45%); VisSpeech Medium.en A+V 7.60 WER beats Large A 8.02. | task_family=sentence_recognition | extra.Task.scope=AVSR w/ video content",
+   "decision": "include",
+   "reason": "prior; first public 2023-05; M07 design: visual-to-text"
+  },
+  {
+   "pid": "arxiv-2312.13600",
+   "key": "t:braintalkerlowresourcebraintospeechsynthesiswithtransferlearningusingwav2vec20",
+   "title": "BrainTalker: Low-Resource Brain-to-Speech Synthesis with Transfer Learning using Wav2Vec 2.0",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e_extractor': 'newly initialized 12-FFT-block model', 'embedding_dimension': 512, 'hidden_dimension': 128, 'training': 'entire framework trained from scratch'} | TrainingRun.training_objective=Training without latent feature loss Llf. | deployment_limi",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "arxiv-2401.06390",
+   "key": "t:lcbnetlongcontextbiasingforaudiovisualspeechrecognition",
+   "title": "LCB-net: Long-Context Biasing for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "401.06390 | title=LCB-net: Long-Context Biasing for Audio-Visual Speech Recognition | Study.research_objective=LCB-net: slide-OCR long-context biasing lists into ASR via context encoder + audio-context cross-attn + BPE-level sim + bias-predictio",
+   "decision": "include",
+   "reason": "prior; first public 2024-01; M07 design: visual-to-text"
+  },
+  {
+   "pid": "arxiv-2401.09759",
+   "key": "t:slideavsradatasetofpaperexplanationvideosforaudiovisualspeechrecognition",
+   "title": "SlideAVSR: A Dataset of Paper Explanation Videos for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "tudy.research_objective=SlideAVSR dataset (36.45h, 245 paper-explanation videos, 220 speakers, SAE TestB) + DocWhisper: slide-OCR words (+FQ Ranker freq sorting) as Whisper prompts; WER 6.91 TestA / 10.01 TestB at K=100 vs Whisper 8.07/11.25. |",
+   "decision": "include",
+   "reason": "prior; first public 2024-01; M07 design: visual-to-text"
+  },
+  {
+   "pid": "arxiv-2402.15733-areegchars",
+   "key": "t:areegcharsdatasetforenvisionedspeechrecognitionusingeegforarabiccharacters",
+   "title": "ArEEG_Chars: Dataset for Envisioned Speech Recognition using EEG for Arabic Characters",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "motiv EPOC X, 14 channels (AF3 F7 F3 FC5 T7 P7 O1 O2 P8 T8 FC6 F4 F8 AF4) per the international 10-20 system; character slide shown → 10 s eyes-closed envision → 20 s gap; slides randomly ordered to block rehearsal effects | representation_kind=",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "arxiv-2405.02165",
+   "key": "t:eeg2textopenvocabularyeegtotextdecodingwitheegpretrainingandmultiviewtransformer",
+   "title": "EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ") | acoustic_mode=no_vocalization | motor_mode=inner_speech_unspecified | Cohort.demographics=ZuCo participants reading on-screen text with eye tracking | dataset_description=ZuCo: 21,629 words / 1,107 sentences / 154,173 fixations for training; sentence",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "arxiv-2406.11568",
+   "key": "t:towardsanendtoendframeworkforinvasivebrainsignaldecodingwithlargelanguagemodels",
+   "title": "Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ator': 'not independently verified'} | TrainingRun.training_objective=Brain features to BPE subword units by CTC before full framework; BPE tokenizer trained on training transcripts using SentencePiece. | supervision_kind=text_prompt, other | trainin",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "arxiv-2408.00624",
+   "key": "t:syneslmaunifiedapproachforaudiovisualspeechrecognitionandtranslationvialanguagem",
+   "title": "SynesLM: A Unified Approach for Audio-visual Speech Recognition and Translation via Language Model and Synthetic Data",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "iscrete XLS-R speech tokens + text + one visual token (frozen CLIP/EVA-CLIP/SigLIP+MLP projector). Unified ASR/ST/MT on How2 300h; synthetic-image data recovery via LLM prompt->diffusion for low image-text similarity. Multi SigLIP: ASR-How2 15.",
+   "decision": "include",
+   "reason": "prior; first public 2024-08; M07 design: fusion"
+  },
+  {
+   "pid": "arxiv-2409.12370",
+   "key": "t:robustaudiovisualspeechrecognitionmodelswithmixtureofexperts",
+   "title": "Robust Audiovisual Speech Recognition Models with Mixture-of-Experts",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "task_family=sentence_recognition | extra.Task.target=robust audiovisual speech recognition for in-the-wild videos using full-frame visual context; MoE-based integration into pretrained ASR preserves speech ability while adding visual understanding |",
+   "decision": "include",
+   "reason": "prior; first public 2024-09; M07 design: fusion"
+  },
+  {
+   "pid": "arxiv-2412.19005",
+   "key": "t:enhancingaudiovisualspeechrecognitionthroughbifocalpreferenceoptimization",
+   "title": "Enhancing Audiovisual Speech Recognition through Bifocal Preference Optimization",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "task_family=sentence_recognition | extra.Task.target=audiovisual speech recognition on unconstrained real-world video (full-frame visual features); align audio-only ASR to AV-ASR via bifocal preference optimization using simulated errors | productio",
+   "decision": "include",
+   "reason": "prior; first public 2024-12; M07 design: fusion"
+  },
+  {
+   "pid": "arxiv-2504.07229",
+   "key": "t:visualawarespeechrecognitionfornoisyscenarios",
+   "title": "Visual-Aware Speech Recognition for Noisy Scenarios",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d; SNR-controlled; CLIP features @5fps\", 'coordinate_system': 'dataset-native', 'notes': 'VANS = audio noise aligned w/ visual scene'} | dataset_description=VANS: 28K samples/75h train + 2K/6.1h each eval set; scalable pipeline clean PeoplesSpeech + Au",
+   "decision": "include",
+   "reason": "prior; first public 2025-04; M07 design: fusion"
+  },
+  {
+   "pid": "arxiv-2504.15066",
+   "key": "t:chineselipsachineseaudiovisualspeechrecognitiondatasetwithlipreadingandpresentat",
+   "title": "Chinese-LiPS: A Chinese audio-visual speech recognition dataset with Lip-reading and Presentation Slides",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "iv-2504.15066 | title=Chinese-LiPS: A Chinese audio-visual speech recognition dataset with Lip-reading and Presentation Slides | Study.research_objective=Chinese-LiPS: 100h/36208 clips/207 Mandarin speakers, speech+lip+slide videos; ASR experimen",
+   "decision": "include",
+   "reason": "prior; first public 2025-04; M07 design: visual-to-text"
+  },
+  {
+   "pid": "arxiv-2601.18393",
+   "key": "t:ocrenhancedmultimodalasrcanreadwhilelistening",
+   "title": "OCR-Enhanced Multimodal ASR Can Read While Listening",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2601.18393 | title=OCR-Enhanced Multimodal ASR Can Read While Listening | venue=conference paper (2026) | Study.research_objective=Donut-Whisp",
+   "decision": "include",
+   "reason": "concurrent; first public 2026-01; M07 design: fusion"
+  },
+  {
+   "pid": "arxiv-2601.20881-malipnet",
+   "key": "t:multidimensionalattentionnetworksforrobustlipreading",
+   "title": "Multi-Dimensional Attention Networks for Robust Lipreading",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "arxiv-2602.20219",
+   "key": "t:anapproachtocombiningvideoandspeechwithlargelanguagemodelsinhumanrobotinteractio",
+   "title": "An Approach to Combining Video and Speech with Large Language Models in Human-Robot Interaction",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech commands transcribed by audio-only Whisper; vision drives object detection for the robot, not transcription"
+  },
+  {
+   "pid": "arxiv-2603-07263-cavsr",
+   "key": "t:seeingthecontextrichvisualcontextawarespeechrecognitionviamultimodalreasoning",
+   "title": "Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "end AVSR beyond lips to scene+on-screen-text context via AV-CoT multimodal reasoning (Qwen2.5-Omni encoders, Qwen2.5-VL OCR/captions, Gemini2.5Pro reasoning); VASR test set; strong MLLM baselines beaten | Study.study_design=controlled_experime",
+   "decision": "include",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2603-07263-ctxavsr",
+   "key": "t:seeingthecontextrichvisualcontextawarespeechrecognitionviamultimodalreasoning",
+   "title": "Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "603.07263 | Study.research_objective=VASR model + AV-CoT reasoning for CAVSR (context-aware AVSR incl. speaking scene + on-screen text beyond lip motion): explicit cross-modal grounding mitigates single-modality dominance; SOTA CER 1.80 Chinese-LiPS / 11",
+   "decision": "include",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2603.02847",
+   "key": "t:silentwearanultralowpowerwearablesystemforemgbasedsilentspeechrecognition",
+   "title": "SilentWear: an Ultra-Low Power Wearable System for EMG-based Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "windows range from 400 to 1400 ms; main comparison uses 1400 ms and embedded deployment uses 800 ms windows with 100 ms slide. | ProcessingStep.segmentation_dependency=The evaluation uses trigger-derived windows; trigger onset may be temporally",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "arxiv-2603.07263",
+   "key": "t:seeingthecontextrichvisualcontextawarespeechrecognitionviamultimodalreasoning",
+   "title": "Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "fter CER filter | modalities=microphone, optical_camera | Acquisition.sensor_geometry={'electrodes': 'video full-scene (slides/faces/context) + audio', 'coordinate_system': 'dataset-native', 'notes': 'rich visual context, not lip-cropped; black/r",
+   "decision": "include",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2607.08236",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ation. No independent rerun was performed during this extraction. | evaluation_mode=qualitative_only | system_name=TVTA full framework | system_name=TVTA student branch | system_name=TVTA EMA teacher branch | system_name=TVTA ablation output; branch",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "arxiv-2609.10394-candorlr",
+   "key": "t:candorlradyadicconversationaldatasetforaudiovisualspeechrecognition",
+   "title": "Candor-LR: A Dyadic Conversational Dataset for Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "arxiv-2609.11372-ramamba",
+   "key": "t:ramambanetareliabilityawareandmambabasedmultimodalfusionnetworkforauditoryattent",
+   "title": "RAMamba-Net: A Reliability-Aware and Mamba-Based Multimodal Fusion Network for Auditory Attention Detection",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ecked | Study.study_design=system_proposal | Study.research_objective=Fuse EEG+EOG for robust AAD in naturalistic audio-visual scenes by fixing three limits: weak cross-modal interaction, inefficient temporal modeling, and low robustness to sample vari",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "cvf-chung17-lipreadwild",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "cvf-seo23-avformer",
+   "key": "t:avformerinjectingvisionintofrozenspeechmodelsforzeroshotavasr",
+   "title": "AVFormer: Injecting Vision into Frozen Speech Models for Zero-Shot AV-ASR",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "adapters for zero-shot AV-ASR domain generalization — without large labelled AV corpora | Study.unit_of_analysis=WER on How2, VisSpeech, Ego4D (zero-shot AV-ASR) and LibriSpeech (audio-only); ablations: curriculum on/off, adapter type, bottlene",
+   "decision": "include",
+   "reason": "prior; first public 2023-03; M07 design: fusion"
+  },
+  {
+   "pid": "doi-10.1002-advs.202505492",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "E (soft-DTW shape loss + temporal loss); z-score traj -> DTW template match vs 180-char speed-profile library / generic OCR | supervision_kind=paired_audio, other | TrainingRun.training_objective=DILATE vs MSE velocity loss; batch1 dropout0 lr",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "doi-10.1007-978-3-319-54184-6_6",
+   "key": "p:doi-10.1007-978-3-319-54184-6_6",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "doi-10.1016-j.dib.2024.111254",
+   "key": "t:lipbengalpioneeringbengalilipreadingdatasetforpronunciationmappingthroughlipgest",
+   "title": "LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "doi-10.1038-s41593-026-02446-2",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "doi-10.1056-NEJMoa2314132",
+   "key": "t:anaccurateandrapidlycalibratingspeechneuroprosthesis",
+   "title": "An Accurate and Rapidly Calibrating Speech Neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ced free conversation; 50-word and 125,000-word vocabularies | system_boundary=implanted 256-site intracortical array → on-screen text + personalized TTS; real-time home use | SystemConfiguration.system_lifecycle=implemented_evaluated | extra.Output.outp",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad663c",
+   "key": "t:iterativealignmentdiscoveryofspeechassociatedneuralactivity",
+   "title": "Iterative alignment discovery of speech-associated neural activity",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "und truth (as in LIS patients): IAD-DTW integrates DTW into DNN loss; 3-phase training discovers onset via shift prior (Slide-DTW+EMA tying) then optimizes duration via duration prior (DTW warping); only median onset/duration statistics needed a",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae54d0",
+   "key": "t:largescaletrainingdataenhancessilentspeechdecodingwitharoundeareeg",
+   "title": "Large-scale training data enhances silent speech decoding with around-ear EEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "doi-10.1101-2024.07.02.24309802",
+   "key": "t:decodingimaginaryhandwritingtrajectorieswithshapeandtimedistortionlossforbrainto",
+   "title": "Decoding imaginary handwriting trajectories with shape and time distortion loss for brain-to-text communication",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "doi-10.1109-msp.2013.2296173",
+   "key": "t:audiovisualspeechsourceseparationanoverviewofkeymethodologies",
+   "title": "Audiovisual Speech Source Separation: An overview of key methodologies",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Study.research_objective=survey+organize audio-visual speech source separation methods by AV-coupling depth: V-VAD -> visual scene analysis -> full joint AV models (statistical EM coherence vs AV-dictionary sparse coding) | production_labels=ordinary",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "doi-10.1109-tpami.2018.2889052",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "doi-10.15439-2017f153",
+   "key": "t:subvocalspeechrecognitionviaclosetalkmicrophoneandsurfaceelectromyogramusingdeep",
+   "title": "Subvocal Speech Recognition via Close-Talk Microphone and Surface Electromyogram Using Deep Learning",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rticulation | ProductionCondition.reported_experience=subvocalized speech recorded by close-talk mic + throat sEMG; 150 slide-prompted records per subject | sensor_hardware=Mega Electronics Ltd wireless sEMG, 1 kHz, 16-bit ADC; two electrodes pl",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "doi-10.20517-ss.2026.38",
+   "key": "t:biointegratedsystemsforsilentspeechrecognitionfromadvancedbioplatformstomedicala",
+   "title": "Bio-integrated systems for silent speech recognition: from advanced bioplatforms to medical applications",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "doi-10.3389-flang.2025.1632226",
+   "key": "p:doi-10.3389-flang.2025.1632226",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "2); peak deceleration magnitude NS | extra.Protocol.reference_kind=adjective pairs defined by elicitation prompt (gloss slides) | Cohort.demographics=age M 55 SD 9, range 40-64; 4F; born deaf or early loss (0-3y, 4y); OGS as first language; train",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "doi-10.3390-electronics15122677",
+   "key": "t:kuchimojiajapanesevowelbasedcharacterentrysystemusingmouthshaperecognitionforass",
+   "title": "KUCHIMOJI: A Japanese Vowel-Based Character Entry System Using Mouth Shape Recognition for Assistive Communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.19.26346583",
+   "key": "t:restoringbraintotextcommunicationinapersonwithdysarthriafrompontinestrokeusingan",
+   "title": "Restoring brain-to-text communication in a person with dysarthria from pontine stroke using an intracortical brain-computer interface",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| system_boundary=6v array -> threshold crossings/spike-band power -> day-specific RNN phoneme decoder -> LM cascade -> on-screen text | claim=single 64ch 6v array brain-to-text in pontine-stroke dysarthria: median 19.6% WER on 125k vocab and 10.0% WER o",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "doi-10.7554-elife.46015",
+   "key": "p:doi-10.7554-elife.46015",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "isca-arai14_interspeech",
+   "key": "t:retroflexandbunchedenglishrwithphysicalmodelsofthehumanvocaltract",
+   "title": "Retroflex and bunched English /r/ with physical models of the human vocal tract",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "-section; Block 0 = lips, Blocks 2-6 = tongue top with 9x9mm groove notch; Block B shapes /a/ pharyngeal cavity; blocks slide perpendicular, gravity return; driven at glottis by horn-driver through 0.13cm2 plate hole | TrainingRun.training_objec",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "isca-archangeli14_interspeech",
+   "key": "t:articulationandneutralizationapreliminarystudyoflenitioninscottishgaelic",
+   "title": "Articulation and neutralization: a preliminary study of lenition in Scottish Gaelic",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "act | Representation.feature_dimensions=midsagittal tongue contours hand-traced on Praat-textgrid-selected frames (last full frame before vowel), neutral-position adjusted, compared via SSANOVA smooths with 95% confidence intervals | Dataset.content_",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "isca-cai13_interspeech",
+   "key": "t:unsupervisedvocaltractlengthestimationthroughmodelbasedacoustictoarticulatoryinv",
+   "title": "Unsupervised vocal-tract length estimation through model-based acoustic-to-articulatory inversion",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "uman [ai]/[oʊ] from 23 adults (18-47y,5F) saying \"I owe you a yo-yo\" and [ai] from 26 children (61-144 mo,14F) in \"five/slide/light/outside\" | ProcessingStep.architecture=per-5ms-frame GlobalSearch (scatter-search starts, 1000 trial/400 stage-on",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "isca-gabeur22-avatar",
+   "key": "t:avatarunconstrainedaudiovisualspeechrecognition",
+   "title": "AVATAR: Unconstrained Audiovisual Speech Recognition",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; first public 2022-06; M07 design: fusion"
+  },
+  {
+   "pid": "isca-gabeur22_interspeech",
+   "key": "t:avatarunconstrainedaudiovisualspeechrecognition",
+   "title": "AVATAR: Unconstrained Audiovisual Speech Recognition",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "terspeech 2022 | review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=show full-frame RGB (not lip crop) helps AV-ASR on unconstrained videos; word-masking forces visual reliance; VisSpeech in-the-wild ben",
+   "decision": "include",
+   "reason": "prior; first public 2022-06; M07 design: fusion"
+  },
+  {
+   "pid": "isca-hewer14_interspeech",
+   "key": "t:ahybridapproachto3dtonguemodelingfromvocaltractmriusingunsupervisedimagesegmenta",
+   "title": "A hybrid approach to 3d tongue modeling from vocal tract MRI using unsupervised image segmentation and mesh deformation",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=fails on /k/ /q/-like shapes far from the generic template and where tongue-palate contact boundary is invisible (mesh slides to palate-nasal-cavity boundary); only 17/25 phoneme scans successful; manual template placement and fallback annotatio",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "isca-huang25j-erroranalysis",
+   "key": "t:wordlevelerroranalysisindecodingsystemsfromspeechrecognitiontobraincomputerinter",
+   "title": "Word-Level Error Analysis in Decoding Systems: From Speech Recognition to Brain-Computer Interfaces",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "error analysis of decoders; no visual context"
+  },
+  {
+   "pid": "isca-huang25j_interspeech",
+   "key": "t:wordlevelerroranalysisindecodingsystemsfromspeechrecognitiontobraincomputerinter",
+   "title": "Word-Level Error Analysis in Decoding Systems: From Speech Recognition to Brain-Computer Interfaces",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "tructed_content | production_labels=attempted_speech, ordinary_voiced_speech | production_instruction=BTT subject reads on-screen text as accurately as possible; ASR = spontaneous phone conversations | representation_kind=phoneme sequences -> lexicon FST",
+   "decision": "exclude",
+   "reason": "error analysis of decoders; no visual context"
+  },
+  {
+   "pid": "isca-ibrahimov26-tongueroi",
+   "key": "t:ontheroleofthetongueregioninultrasoundtoacousticmapping",
+   "title": "On the Role of the Tongue Region in Ultrasound-to-Acoustic Mapping",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ion.system_lifecycle=implemented_evaluated | TrainingRun.training_objective=map single US frames to 80-dim mel; compare full-frame vs tongue-masked input and dual encoder vs baseline | InformationUse.access_class=normally_available | Cohort.demograph",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "isca-ishi10_avsp",
+   "key": "t:realtimeaudiovisualvoiceactivitydetectionforspeechrecognitioninnoisyenvironments",
+   "title": "Real-time audio-visual voice activity detection for speech recognition in noisy environments",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "in 50/65 dBA noise | elicitation=instructed_content | production_instruction=utter keyword/sentence from auto-advancing slides every 4s, natural speech, ~1m from mic/camera | Cohort.demographics=4 subjects (2 male, 2 female) | dataset_description",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "isca-kalantari15_interspeech",
+   "key": "t:crossdatabasetrainingofaudiovisualhiddenmarkovmodelsforphonerecognition",
+   "title": "Cross database training of audio-visual hidden Markov models for phone recognition",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s, 32 mixtures) trained on external corpora; (2) forced-alignment of AVDBAE audio to get per-state segments; (3) global background visual GMM on all AV visual vectors; (4) adapt the background GMM to each state's aligned visual vectors and append as the sta",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "isca-kim10d_interspeech",
+   "key": "t:improvedrealtimemrioforalvelarcoordinationusingagoldenratiospiralvieworder",
+   "title": "Improved Real-time MRI of Oral-Velar Coordination Using a Golden-ratio Spiral View Order",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rior elements, sum-of-squares); mid-sagittal supine, 5 mm slice, TR 6.004 ms, BW +/-125 kHz; runs up to ~60 s; stimulus slides on PowerPoint with 1 s pauses | Representation.feature_dimensions=spiral interleaf angle incremented by golden-ratio 36",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "isca-miao16-opendomain",
+   "key": "t:opendomainaudiovisualspeechrecognitionadeeplearningapproach",
+   "title": "Open-Domain Audio-Visual Speech Recognition: A Deep Learning Approach",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; first public 2016-09; M07 design: fusion"
+  },
+  {
+   "pid": "isca-miao16_interspeech",
+   "key": "t:opendomainaudiovisualspeechrecognitionadeeplearningapproach",
+   "title": "Open-Domain Audio-Visual Speech Recognition: A Deep Learning Approach",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; first public 2016-09; M07 design: fusion"
+  },
+  {
+   "pid": "isca-perrier98_icslp",
+   "key": "t:onloopsandarticulatorybiomechanics",
+   "title": "On loops and articulatory biomechanics",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "[k] targets for front/back vowels | dataset_description=reference human data: Houde cineradiography (VgV loops, contact slides up to 6mm), Lofqvist/Gracco, Mooshammer EMA German speakers; used for target design + qualitative comparison | body_sit",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "isca-rouditchenko21b-multiling",
+   "key": "t:cascadedmultilingualaudiovisuallearningfromvideos",
+   "title": "Cascaded Multilingual Audio-Visual Learning from Videos",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual retrieval, no transcription"
+  },
+  {
+   "pid": "isca-rouditchenko21b_interspeech",
+   "key": "t:cascadedmultilingualaudiovisuallearningfromvideos",
+   "title": "Cascaded Multilingual Audio-Visual Learning from Videos",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual retrieval, no transcription"
+  },
+  {
+   "pid": "isca-saryazdi17_gesture",
+   "key": "t:attentionalfactorsinlistenersuptakeofgesturecuesduringspeechprocessing",
+   "title": "Attentional factors in listeners uptake of gesture cues during speech processing",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "voiced_speech | modalities=optical_camera, microphone | intrusiveness=external_noncontact | Acquisition.sensor_geometry=visual scene + speaker video/audio; eye-attention tracked to referent objects during instructions | representation_kind=iconic pick-",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "isca-schwartz02_icslp",
+   "key": "t:audiovisualsceneanalysisevidenceforaveryearlyintegrationprocessinaudiovisualspee",
+   "title": "Audio-visual scene analysis: evidence for a “very-early” integration process in audio-visual speech perception",
+   "year": 2002,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-schwartz02_icslp | title=Audio-visual scene analysis: evidence for a “very-early” integration process in audio-visual speech perception | authors=Jean-Luc Schwartz",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "isca-sridaran24-visualaac",
+   "key": "t:visualscenedisplayapplicationforaugmentativeandalternativecommunication",
+   "title": "Visual Scene Display Application for Augmentative and Alternative Communication",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Visual Scene Display Application for Augmentative and Alternative Communication | authors=Sridaran, et-al | venue=Interspeech 2024 |",
+   "decision": "exclude",
+   "reason": "visual scene display for AAC; no recogniser"
+  },
+  {
+   "pid": "isca-stafylakis17-resnetlstm",
+   "key": "t:combiningresidualnetworkswithlstmsforlipreading",
+   "title": "Combining Residual Networks with LSTMs for Lipreading",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "isca-stafylakis17_interspeech",
+   "key": "p:isca-stafylakis17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "broadcast speech (News, Talk Shows a.o.); target word surrounded by coarticulation context; fully automatic collection: OCR subtitles + forced alignment + speaker-visibility verification | dataset_id=LRW (Lipreading In-The-Wild, Chung & Zisser",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "isca-stafylakis17_lipread",
+   "key": "t:combiningresidualnetworkswithlstmsforlipreading",
+   "title": "Combining Residual Networks with LSTMs for Lipreading",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "isca-sudoh06_interspeech",
+   "key": "p:isca-sudoh06_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "named-entity recognition on ASR output; no visual input"
+  },
+  {
+   "pid": "isca-tao17_interspeech",
+   "key": "p:isca-tao17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "accent subjects (of 442 total: 115 Am/103 Aus/112 Ind/112 His) having all modalities | extra.Production.scope_note=read slides + spontaneous answers; loudspeaker 2.5m plays real prerecorded noise | dataset_id=UT-CRSS-4EnglishAccent (UTD CRSS), Am",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "isca-verdurand13_interspeech",
+   "key": "t:studyofcoarticulationandf2transitionsinfrenchanditalianadultstutterers",
+   "title": "Study of coarticulation and F2 transitions in French and Italian adult stutterers",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "in carrier sentence \"je dis X puis X puis X\": CV (/b,d,g/ x /a,i,u/), /sCa/, /Cra/, /sCra/ x3 random; auditory model + on-screen text, quiet room at SLP site; AKG C1000S mic @15cm + Marantz PMD; stutterers also filmed for silent disfluencies; SSI-3 seve",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "mdpi-fi13070182",
+   "key": "t:multianglelipreadingwithangleclassificationbasedfeatureextractionanditsapplicati",
+   "title": "Multi-Angle Lipreading with Angle Classification-Based Feature Extraction and Its Application to Audio-Visual Speech Recognition",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "natneuro-2446-sgdecode",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-11750490-lipbengal",
+   "key": "t:lipbengalpioneeringbengalilipreadingdatasetforpronunciationmappingthroughlipgest",
+   "title": "LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  },
+  {
+   "pid": "pmc-12154859-vpcgmodes",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-12526642-emgeeg-snn",
+   "key": "t:sentencelevelsilentspeechrecognitionusingawearableemgeegsensorsystemwithaidriven",
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| representation_kind=Windowed single-channel EMG/EEG samples; for sentences a 700-px moving window with 380-px stride slides across continuous non-vocalized recordings without manual word segmentation | ProcessingStep.architecture=SNN contrasti",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-12561361-b2text",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-12561361-handtraj",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignals",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-12561361-handwrite-b2t",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-12624112-dalmatians",
+   "key": "t:101dalmatiansamultimodalnaturalisticfmridatasetintypicaldevelopmentandcongenital",
+   "title": "101 Dalmatians: a multimodal naturalistic fMRI dataset in typical development and congenital sensory loss",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13040665-megconn",
+   "key": "t:magnetoencephalographysourceconnectivitypipelinerevealslongrangeconnectivityinau",
+   "title": "Magnetoencephalography Source Connectivity Pipeline Reveals Long-Range Connectivity in Audio-Visual Integration.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "pmc-13090028-semreps",
+   "key": "t:modalityagnosticdecodingofvisionandlanguagefromfmri",
+   "title": "Modality-agnostic decoding of vision and language from fMRI",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "le=implemented_evaluated | ProcessingStep.hyperparameters=six subjects view images + short text descriptions + imagined visual scenes; modality-agnostic vs modality-specific decoders + searchlight | Dataset.counts_by_unit=6 subjects (SemReps-8K dataset",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13270037-pcgmodes",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13270037-vpcg",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13270037-vpcg-loudness",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13270037-vpcgloud",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13296048-readlisten",
+   "key": "t:doesreadingwhilelisteningfacilitatereadinginolderadultsevidencefromeyemovements",
+   "title": "Does Reading-While-Listening Facilitate Reading in Older Adults? Evidence from Eye Movements.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "pmc-13498784-avlistening",
+   "key": "t:listeningeffortincomplexaudiovisualscenesundervaryingsimulatedroomacousticcondit",
+   "title": "Listening Effort in Complex Audiovisual Scenes Under Varying Simulated Room Acoustic Conditions.",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Listening Effort in Complex Audiovisual Scenes Under Varying Simulated Room Acoustic Conditions. | authors=Ermert CA; Loh K; Baylan K; Kühlem KW; Bönsch A; Kuhlen TW",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "pmc-13633112-gesturedeco",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13633112-nngest",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13633112-sgd",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13633112-sgdual",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13633112-speechgest",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-13633112-speechgesture",
+   "key": "t:simultaneousspeechandgesturedecodingformultimodalcommunicationinparalysis",
+   "title": "Simultaneous speech and gesture decoding for multimodal communication in paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-5360108-ei-balance",
+   "key": "t:breakingtheexcitationinhibitionbalancemakesthecorticalnetworksspacetimedynamicsd",
+   "title": "Breaking the Excitation-Inhibition Balance Makes the Cortical Networks Space-Time Dynamics Distinguish Simple Visual Scenes.",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Breaking the Excitation-Inhibition Balance Makes the Cortical Networks Space-Time Dynamics Distinguish Simple Visual Scenes. | authors=Roland PE, Bonde LH, Forsberg LE, Harvey MA | venue=Frontiers in systems neuroscience | Study.study_design=",
+   "decision": "exclude",
+   "reason": "perception, articulation or neuroscience study; no recogniser"
+  },
+  {
+   "pid": "pmc-6954053-dorsalmcx",
+   "key": "t:neuralensembledynamicsindorsalmotorcortexduringspeechinpeoplewithparalysis",
+   "title": "Neural ensemble dynamics in dorsal motor cortex during speech in people with paralysis",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-6954053-t5t8",
+   "key": "t:neuralensembledynamicsindorsalmotorcortexduringspeechinpeoplewithparalysis",
+   "title": "Neural ensemble dynamics in dorsal motor cortex during speech in people with paralysis",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc-9997957-bcimeeting",
+   "key": "t:workshopsoftheeighthinternationalbraincomputerinterfacemeetingbcisthenextfrontie",
+   "title": "Workshops of the Eighth International Brain-Computer Interface Meeting: BCIs: The Next Frontier",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "pmc13270037-vpcgloud",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neural, EMG or other non-camera decoding; outside the population"
+  },
+  {
+   "pid": "w2594690981-lrw",
+   "key": "p:w2594690981-lrw",
+   "title": "Lip Reading in the Wild",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip or face video only; no visual context beyond the speaker"
+  }
+ ],
+ "usual_approach": {
+  "design": "visual features from whole frames or scenes fused into the recogniser (7 of 12 classified earlier studies); the other 5 turn the image into text (OCR, retrieved object words, vision-language keywords) and give it to the recogniser as a prompt or bias list",
+  "n": 7,
+  "tier": "confirmed",
+  "population_unique": 12,
+  "pids": [
+   "isca-miao16_interspeech",
+   "arxiv-2206.07684",
+   "cvf-seo23-avformer",
+   "arxiv-2408.00624",
+   "arxiv-2409.12370",
+   "arxiv-2412.19005",
+   "arxiv-2504.07229"
+  ],
+  "note": "15 earlier studies, 12 classified by their own text, 3 cited works without source text unclassified; visual-to-text 5: arxiv-2305.11095, arxiv-2401.06390, arxiv-2401.09759, acl-2024-acl-long-489-m3av, arxiv-2504.15066"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2504.15066",
+   "role": "sota",
+   "loc": "Sec. IV-D; Table III",
+   "quote": "When these two sources are combined, the CER further drops to 2.99%"
+  },
+  {
+   "pid": "arxiv-2504.15066",
+   "role": "prior",
+   "loc": "Sec. IV-B; Fig. 4",
+   "quote": "These keywords are concatenated and integrated into Whisper"
+  },
+  {
+   "pid": "arxiv-2401.09759",
+   "role": "prior",
+   "loc": "Sec. 5.1",
+   "quote": "fed them into the OCR module, and used the recognized text as the prompts to Whisper."
+  },
+  {
+   "pid": "arxiv-2401.06390",
+   "role": "prior",
+   "loc": "Sec. 1; Fig. 1",
+   "quote": "Next, we utilize keyword extraction methods [18] to capture the contextual biased phrases."
+  },
+  {
+   "pid": "arxiv-2206.07684",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we investigate the contribution of entire visual frames (visual actions, objects, background etc.)."
+  },
+  {
+   "pid": "arxiv-2305.11095",
+   "role": "prior",
+   "loc": "Table 1; Sec. 3",
+   "quote": "In the AVSR task, CLIP retrie. stands for CLIP retrieved objects"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 8,
+  "found": 8,
+  "recall": 1.0,
+  "missed": []
+ },
+ "window": {
+  "first_public": "2026-03",
+  "prior": "before 2025-09",
+  "concurrent": "2025-09 to 2026-09",
+  "later": "after 2026-09"
+ },
+ "population": {
+  "studies": 18,
+  "prior": 15,
+  "concurrent": 3,
+  "later": 0,
+  "date_unresolved": 0,
+  "target": 1,
+  "prior_classified": 12,
+  "prior_unclassified": 3,
+  "records": [
+   {
+    "pids": [
+     "isca-miao16_interspeech",
+     "isca-miao16-opendomain"
+    ],
+    "title": "Open-Domain Audio-Visual Speech Recognition (Miao & Metze)",
+    "first_public": "2016-09",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [],
+    "title": "How2 (Sanabria et al.), cited by the target as [17]; no source text in the collection",
+    "first_public": "2018-11",
+    "bin": "prior",
+    "design_M07": "unclassified",
+    "design_M06": "unclassified"
+   },
+   {
+    "pids": [
+     "arxiv-2206.07684",
+     "isca-gabeur22-avatar",
+     "isca-gabeur22_interspeech"
+    ],
+    "title": "AVATAR",
+    "first_public": "2022-06",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "cvf-seo23-avformer"
+    ],
+    "title": "AVFormer",
+    "first_public": "2023-03",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "arxiv-2305.11095"
+    ],
+    "title": "Prompting Whisper (Peng et al.)",
+    "first_public": "2023-05",
+    "bin": "prior",
+    "design_M07": "visual-to-text",
+    "design_M06": "external two-stage"
+   },
+   {
+    "pids": [],
+    "title": "SlideSpeech (Wang et al.), cited by the target as [15]; no source text in the collection",
+    "first_public": "2023-09",
+    "bin": "prior",
+    "design_M07": "unclassified",
+    "design_M06": "unclassified"
+   },
+   {
+    "pids": [
+     "arxiv-2401.06390"
+    ],
+    "title": "LCB-net",
+    "first_public": "2024-01",
+    "bin": "prior",
+    "design_M07": "visual-to-text",
+    "design_M06": "external two-stage"
+   },
+   {
+    "pids": [
+     "arxiv-2401.09759"
+    ],
+    "title": "SlideAVSR / DocWhisper",
+    "first_public": "2024-01",
+    "bin": "prior",
+    "design_M07": "visual-to-text",
+    "design_M06": "external two-stage"
+   },
+   {
+    "pids": [
+     "acl-2024-acl-long-489-m3av"
+    ],
+    "title": "M3AV",
+    "first_public": "2024-03",
+    "bin": "prior",
+    "design_M07": "visual-to-text",
+    "design_M06": "external two-stage"
+   },
+   {
+    "pids": [],
+    "title": "AVNS (Luo et al., ICASSP 2024), cited by the target as [20]; no source text in the collection",
+    "first_public": "2024-04",
+    "bin": "prior",
+    "design_M07": "unclassified",
+    "design_M06": "unclassified"
+   },
+   {
+    "pids": [
+     "arxiv-2408.00624"
+    ],
+    "title": "SynesLM",
+    "first_public": "2024-08",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "arxiv-2409.12370"
+    ],
+    "title": "EVA",
+    "first_public": "2024-09",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "arxiv-2412.19005"
+    ],
+    "title": "BPO-AVASR",
+    "first_public": "2024-12",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "arxiv-2504.07229"
+    ],
+    "title": "Visual-Aware Speech Recognition for Noisy Scenarios",
+    "first_public": "2025-04",
+    "bin": "prior",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "arxiv-2504.15066"
+    ],
+    "title": "Chinese-LiPS / LiPS-AVSR",
+    "first_public": "2025-04",
+    "bin": "prior",
+    "design_M07": "visual-to-text",
+    "design_M06": "external two-stage"
+   },
+   {
+    "pids": [
+     "arxiv-2601.18393"
+    ],
+    "title": "Donut-Whisper (OCR-Enhanced Multimodal ASR)",
+    "first_public": "2026-01",
+    "bin": "concurrent",
+    "design_M07": "fusion",
+    "design_M06": "no trace"
+   },
+   {
+    "pids": [
+     "isca-yang26o-vpc"
+    ],
+    "title": "Video-Guided Post-ASR Correction (Interspeech 2026)",
+    "first_public": "2026",
+    "bin": "concurrent",
+    "design_M07": "visual-to-text",
+    "design_M06": "external two-stage"
+   },
+   {
+    "pids": [],
+    "title": "VAPO (arXiv:2510.08618), no source text in the collection",
+    "first_public": "2025-10",
+    "bin": "concurrent",
+    "design_M07": "raw slide image into an omni model",
+    "design_M06": "trained think block (slide OCR) before the transcript, reinforcement learning"
+   }
+  ],
+  "rule": "the include decisions above plus three works the target cites that the collection lacks; versions merged by real title; target excluded from counts"
+ },
+ "cited_decisions": {
+  "[1] Qwen3-ASR": "exclude: audio-only ASR",
+  "[2] FireRedASR": "exclude: audio-only ASR",
+  "[3] Paraformer": "exclude: audio-only ASR",
+  "[4] Omni-AVSR": "exclude: lip-region AVSR",
+  "[5] AD-AVSR": "exclude: lip-region AVSR",
+  "[6] MLCA-AVSR": "exclude: lip-region AVSR",
+  "[7] Llama-MTSK": "exclude: lip-region AVSR",
+  "[8] MMS-LLaMA": "exclude: lip-region AVSR",
+  "[9] Zero-AVSR": "exclude: lip-region AVSR",
+  "[10] Qwen2.5-Omni": "exclude: general multimodal model (the target backbone)",
+  "[11] Qwen3-Omni": "exclude: general multimodal model (baseline in Table 2)",
+  "[12] Intern-S1": "exclude: general multimodal model",
+  "[13] MiniCPM-V": "exclude: general multimodal model",
+  "[14] Gemini 2.5": "exclude: general multimodal model",
+  "[15] SlideSpeech": "include: prior, no source text in the collection, unclassified",
+  "[16] Chinese-LiPS": "include: prior, visual-to-text",
+  "[17] How2": "include: prior, no source text in the collection, unclassified",
+  "[18] AVATAR": "include: prior, fusion",
+  "[19] SlideAVSR": "include: prior, visual-to-text",
+  "[20] AVNS": "include: prior, no source text in the collection, unclassified",
+  "[21] AVFormer": "include: prior, fusion",
+  "[22] LRS": "exclude: lip reading",
+  "[23] CMLR": "exclude: lip reading",
+  "[24] CN-CVS": "exclude: lip video dataset",
+  "[25] VoxCeleb2": "exclude: speaker recognition",
+  "[26] Whisper": "exclude: audio-only ASR",
+  "[27] Qwen2.5-VL": "exclude: vision-language model",
+  "[28] MEIJU": "exclude: emotion dataset",
+  "[29] MER 2025": "exclude: emotion challenge",
+  "[30] CH-SIMS v2.0": "exclude: sentiment dataset"
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2504.15066",
+  "year": 2025,
+  "metric": "Chinese-LiPS test CER, speaker-disjoint test set (21 speakers, 3,908 segments), Whisper large-v2 fine-tuned on the 85.37 h training set with lips, slide OCR and InternVL2 keywords (2.99 without lips)",
+  "value": 2.58,
+  "unit": "% CER",
+  "timing": "prior",
+  "confirmed_in_text": true,
+  "note": "best earlier result on the matched test set; the target reports 1.80 and no later Chinese-LiPS result on clean audio exists in the collection"
+ },
+ "dated_counts": {
+  "prior": 15,
+  "prior_classified": 12,
+  "fusion": 7,
+  "visual_to_text": 5,
+  "concurrent": {
+   "fusion": 1,
+   "visual_to_text": 1
+  },
+  "later": 0,
+  "cutoffs": "first public before 2025-09 prior, 2025-09 to 2026-09 concurrent; month from the arXiv id or conference date"
+ },
+ "known_item_recall_this_review": {
+  "seeds_in_wiki": 8,
+  "found": 8,
+  "recall": 1.0,
+  "missed": []
+ },
+ "candidates_decided": 105,
+ "candidates_included": 19,
+ "used_by": [
+  "seeing-the-context-rich-visual-context-aware-speech-recognition-via-multimodal-reasoning"
+ ]
+}

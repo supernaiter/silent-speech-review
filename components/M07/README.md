@@ -1315,6 +1315,34 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Transfer learning via distributed brain recordings enables reliable speech decoding | 2025 |  |
 | Towards decoding individual words from non-invasive brain recordings | 2025 |  |
 
+## non-lip-visual-context-speech-recognition
+
+- Table: [`non-lip-visual-context-speech-recognition.csv`](non-lip-visual-context-speech-recognition.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Speech recognisers with text output that feed visual information other than the speaker's mouth or face into transcription: whole-frame or scene features, objects, slides, on-screen text (OCR) or a visual description, dated against 2026-03. Boundary: lip- or face-only AVSR and VSR, text-only context (previous sentences, topic words given as text), gaze or other non-camera cues, retrieval, captioning, dubbing and speech enhancement without transcription are excluded; datasets count only with a reported recogniser that uses the visual context; versions merged by real title; works the target cites that the collection lacks are counted as studies without source text and not classified.
+- Used in: [Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning](../../reviews/seeing-the-context-rich-visual-context-aware-speech-recognition-via-multimodal-reasoning/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| M3AV: A Multimodal, Multigenre, and Multipurpose Audio-Visual Academic Lecture Dataset | 2024 |  |
+| arxiv-2206.07684 |  |  |
+| Prompting the Hidden Talent of Web-Scale Speech Models for Zero-Shot Task Generalization |  |  |
+| LCB-net: Long-Context Biasing for Audio-Visual Speech Recognition |  |  |
+| SlideAVSR: A Dataset of Paper Explanation Videos for Audio-Visual Speech Recognition |  |  |
+| SynesLM: A Unified Approach for Audio-visual Speech Recognition and Translation via Language Model and Synthetic Data |  |  |
+| Robust Audiovisual Speech Recognition Models with Mixture-of-Experts | 2024 |  |
+| Enhancing Audiovisual Speech Recognition through Bifocal Preference Optimization | 2024 |  |
+| Visual-Aware Speech Recognition for Noisy Scenarios |  |  |
+| Chinese-LiPS: A Chinese audio-visual speech recognition dataset with Lip-reading and Presentation Slides |  |  |
+| OCR-Enhanced Multimodal ASR Can Read While Listening |  |  |
+| Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning | 2026 |  |
+| Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning | 2026 |  |
+| Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning |  |  |
+| AVFormer: Injecting Vision into Frozen Speech Models for Zero-Shot AV-ASR | 2023 |  |
+| AVATAR: Unconstrained Audiovisual Speech Recognition | 2022 |  |
+| AVATAR: Unconstrained Audiovisual Speech Recognition | 2022 |  |
+| Open-Domain Audio-Visual Speech Recognition: A Deep Learning Approach | 2016 |  |
+| Open-Domain Audio-Visual Speech Recognition: A Deep Learning Approach |  |  |
+
 ## noninvasive-language-decoding-lm-prior
 
 - Table: [`noninvasive-language-decoding-lm-prior.csv`](noninvasive-language-decoding-lm-prior.csv) (119 slot-filled, 335 pattern match, usual design in 112, 4 read in full)

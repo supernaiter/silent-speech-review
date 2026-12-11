@@ -5093,6 +5093,19 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Non-Invasive Silent Phoneme Recognition Using Microwave Signals | 2018 |  |
 | We Can Hear You with Wi-Fi! | 2016 |  |
 
+## reasoning-trace-before-transcript
+
+- Table: [`reasoning-trace-before-transcript.csv`](reasoning-trace-before-transcript.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Within the population of the topic non-lip visual context speech recognition: recognisers that, inside one model, generate an intermediate text (a description of the visual context, a phonetic sequence or a reasoning trace) before the transcript and are trained to do so. Boundary: external two-stage pipelines (OCR, retrieved object words or a separate vision-language model producing text that is then given to the recogniser as a prompt or bias list) are counted separately as the closest design; chain-of-thought prompting of a frozen model and post-decoding rewriting are not the design.
+- Used in: [Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning](../../reviews/seeing-the-context-rich-visual-context-aware-speech-recognition-via-multimodal-reasoning/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Prompting the Hidden Talent of Web-Scale Speech Models for Zero-Shot Task Generalization |  |  |
+| Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning | 2026 |  |
+| Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning | 2026 |  |
+| Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning |  |  |
+
 ## recurrent-network-non-acoustic-speech-recognizer
 
 - Table: [`recurrent-network-non-acoustic-speech-recognizer.csv`](recurrent-network-non-acoustic-speech-recognizer.csv) (7345 slot-filled, 437 pattern match, usual design in 9, 3 read in full)
