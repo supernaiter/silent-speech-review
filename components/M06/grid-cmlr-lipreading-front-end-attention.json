@@ -2783,6 +2783,20 @@
    "loc": "Table II",
    "quote": "+ Pinyin-Guided Refinement 7.89",
    "timing": "concurrent"
+  },
+  {
+   "pid": "cseij-15110-hybatten",
+   "role": "target",
+   "loc": "Sec. 3.2; Sec. 4.2",
+   "quote": "processed by two Bidirectional LSTM layers",
+   "by": "hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments"
+  },
+  {
+   "pid": "pmc-8747278-multicnn",
+   "role": "sota",
+   "loc": "Results; Table 2",
+   "quote": "2.853% CER and 5.059% WER for the unseen-speaker category and 1.004% CER and 1.011% WER for the overlapped-speaker category",
+   "by": "hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments"
   }
  ],
  "population": {
@@ -2859,6 +2873,63 @@
   "known_item_recall": 0.875
  },
  "used_by": [
+  "hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments",
   "ma-lipnet-multi-dimensional-attention-networks-for-robust-lipreading"
- ]
+ ],
+ "inclusion_rule_hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments": "Topic rule kept, re-dated for this review: the same GRID or CMLR text-output decoders with their existing design labels, counted as prior when first public before 2024-08; year-only 2024 records without a month are date unresolved. The target is labelled by its own Sec. 3.2 and Sec. 4.2 architecture.",
+ "population_hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments": {
+  "window": "prior before 2024-08; [concurrent] 2024-08 to 2025-08; [later] after 2025-08 (target first public 2025-02, CSEIJ 15(1))",
+  "prior_with_source_text": 35,
+  "prior_without_source_text": 9,
+  "designs_prior": {
+   "no attention module in the visual front-end": 33,
+   "front-end channel attention": 1,
+   "front-end spatio-temporal attention mask": 1,
+   "no source text, design unknown": 9
+  },
+  "front_end_attention_prior_pids": [
+   "arxiv-1810.06178",
+   "arxiv-2302.02141"
+  ],
+  "date_unresolved": [
+   "doi-10.21203-rs.3.rs-3852300-v1"
+  ],
+  "concurrent_in_table": [
+   "acl-2024emnlp858-audiovsr",
+   "arxiv-2506.07572"
+  ],
+  "target_label": "no attention module in the front-end (three Conv3D layers, two BiLSTM layers, CTC); the title's attention mechanisms do not appear in the method"
+ },
+ "usual_approach_hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments": {
+  "design": "no attention module in the visual front-end",
+  "n": 33,
+  "tier": "confirmed",
+  "population_unique": 35,
+  "pids": [
+   "arxiv-1611.01599",
+   "arxiv-1803.04988",
+   "arxiv-2003.03983",
+   "arxiv-2403.16071",
+   "arxiv-2310.05058"
+  ],
+  "note": "33 of 35 GRID or CMLR decoders first public before 2024-08 with source text use no front-end attention; the two that do are 3D-FPA (2018, spatio-temporal mask on the LipNet front-end) and LipFormer (2023, channel attention)."
+ },
+ "state_of_the_art_hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments": {
+  "pid": "pmc-8747278-multicnn",
+  "year": 2022,
+  "metric": "GRID WER, visual only, LipNet splits: unseen 5.059, overlapped 1.011 (multi-CNN front-end, no attention); seen-speaker best now 0.79 (arxiv-2506.07572, [concurrent], column labelled CER)",
+  "value": 5.059,
+  "unit": "% WER (unseen)",
+  "timing": "prior",
+  "confirmed_in_text": true
+ },
+ "known_item_recall_hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments": {
+  "seeds": "GRID or CMLR decoders the target cites that are in the collection",
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "pids": [
+   "doi-10.3390-s22010072"
+  ]
+ }
 }
