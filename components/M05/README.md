@@ -109,6 +109,78 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Neural signal speech or tone decoding studies that shrink the recording set for the main experiment by ranking channels with trained-model attention weights (or similar attribution) and keeping a top subset, and that report a full-versus-reduced accuracy comparison. Boundary: hardware-only channel counts, exhaustive or greedy selection without attention, EMG-only electrode subsets and papers with no full-versus-reduced comparison are excluded; selecting channels with data spanning test folds or subjects is included but flagged; versions of one study count once.
 - Used in: [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../../reviews/cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/), [Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization](../../reviews/decoding-chinese-speech-across-multiple-neural-conditions-via-eeg/)
 
+## av-recognition-recording-environment
+
+- Table: [`av-recognition-recording-environment.csv`](av-recognition-recording-environment.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Automatic speech recognizers that take video of the speaker's face or mouth (audio-visual or visual-only), output speech units and report a recognition result, first public up to 2004 and dated against the target; one label per study for where the evaluated video was recorded: controlled studio or laboratory recording; uncontrolled lighting or head movement within one indoor setting; real-use environments (office webcam, moving vehicle) compared with a studio baseline by one system; not determined. Boundary: perception studies, synthesis, corpora without a recognition result, lip tracking or analysis without recognition, speaker identification and systems without face video are excluded; artificial distortion of laboratory video counts as controlled recording.
+- Used in: [Audio-Visual Speech Recognition in Challenging Environments](../../reviews/audio-visual-speech-recognition-in-challenging-environments/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Improvement of Three Simultaneous Speech Recognition By Using AV Integration and Scattering Theory for Humanoid |  |  |
+| Stream weight optimization of speech and lip image sequence for audio-visual speech recognition |  |  |
+| Audio visual speech recognition and segmental master slave HMM |  |  |
+| Automatic lips reading for audio-visual speech processing and recognition |  |  |
+| A multiple deformable template approach for visual speech recognition |  |  |
+| Lip representation by image ellipse |  |  |
+| Lip-reading based on a fully automatic statistical model |  |  |
+| Audio-visual speech enhancement with AVCDCN (audio-visual codebook dependent cepstral normalization) |  |  |
+| See me, hear me: integrating automatic speech recognition and lip-reading |  |  |
+| Using the multi-stream approach for continuous audio-visual speech recognition: experiments on the M2VTS database |  |  |
+| Towards robust lipreading |  |  |
+| Lip-Reading from Parametric Lip Contours for Audio-Visual Speech Recognition |  |  |
+| Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system |  |  |
+| A hybrid ANN/HMM audio-visual speech recognition system |  |  |
+| Comparing Audio- and A-Posteriori-Probability-Based Stream Confidence Measures for Audio-Visual Speech Recognition |  |  |
+| DCT-based video features for audio-visual speech recognition |  |  |
+| isca-heckmann03_avsp |  |  |
+| Correcting Korean Vowel Speech Recognition Errors with Limited Lip Features |  |  |
+| isca-huang03_avsp |  |  |
+| Word-dependent acoustic-labial weights in HMM-based speech recognition |  |  |
+| Neural Architectures for Sensor Fusion in Speech Recognition |  |  |
+| An Efficient Lipreading Method Using the Symmetry of Lip |  |  |
+| AVICAR: audio-visual speech corpus in a car environment |  |  |
+| Audio-visual continuous speech recognition using a coupled hidden Markov model |  |  |
+| An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition |  |  |
+| A link between cepstral shrinking and the weighted product rule in audio-visual speech recognition |  |  |
+| Speechreading using shape and intensity information |  |  |
+| Efficient Likelihood Computation in Multi-Stream HMM based Audio-Visual Speech Recognition |  |  |
+| Speech recognition using motion based lipreading |  |  |
+| Audiovisual speech recognition using multiscale nonlinear image decomposition |  |  |
+| isca-matthews98_avsp |  |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS |  |  |
+| Audio-visual speech recognition using MCE-based HMMs and model-dependent stream weights |  |  |
+| isca-movellan99_avsp |  |  |
+| Noise-based audio-visual fusion for robust speech recognition |  |  |
+| Stream confidence estimation for audio-visual speech recognition |  |  |
+| Automatic speechreading of impaired speech |  |  |
+| Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans |  |  |
+| Audio-Visual Speech Recognition in Challenging Environments |  |  |
+| Speaker independent audio-visual database for bimodal ASR |  |  |
+| Adaptive determination of audio and visual weights for automatic speech recognition |  |  |
+| isca-scanlon03_avsp |  |  |
+| Mutual information based visual feature selection for lipreading |  |  |
+| Viseme Recognition Using Multiple Feature Matching |  |  |
+| HMM-based visual speech recognition using intensity and location normalization |  |  |
+| INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION |  |  |
+| Lip-reading of Japanese Vowels Using Neural Networks |  |  |
+| Medium vocabulary continuous audio-visual speech recognition |  |  |
+| Using Aerial and Geometric Features in Automatic Lip-reading |  |  |
+| isca-yang98_avsp |  |  |
+| Automatic Lipreading in the Dutch Language |  |  |
+| Audio-visual speech recognition (JSALT 2000 summer workshop final report) |  |  |
+| AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES |  |  |
+| Lip Location Normalized Training for Visual Speech Recognition |  |  |
+| Can Audio-Visual Speech Recognition outperform Acoustically Enhanced Speech Recognition in Automotive Environment? |  |  |
+| Audio-Visual Speech Modeling for Continuous Speech Recognition |  |  |
+| Potamianos, Luettin and Neti, Hierarchical discriminant features for audio-visual LVCSR, Proc. ICASSP 2001 |  |  |
+| Huang and Chen, Consideration of Lombard effect for speechreading, Proc. MMSP 2001 |  |  |
+| Heckmann, Berthommier and Kroschel, Noise adaptive stream weighting in audio-visual speech recognition, EURASIP JASP 2002 |  |  |
+| Luettin, Potamianos and Neti, Asynchronous stream modeling for large vocabulary audio-visual speech recognition, Proc. ICASSP 2001 |  |  |
+| Nefian et al., Dynamic Bayesian networks for audio-visual speech recognition, EURASIP JASP 2002 |  |  |
+| Potamianos, Neti, Gravier, Garg and Senior, Recent advances in the automatic recognition of audiovisual speech, Proc. IEEE 2003 |  |  |
+| Patterson, Gurbuz, Tufekci and Gowdy, CUAVE: a new audio-visual database for multimodal human-computer interface research, Proc. ICASSP 2002 |  |  |
+
 ## avsr-scene-context-video
 
 - Table: [`avsr-scene-context-video.csv`](avsr-scene-context-video.csv) (0 confirmed, 0 candidates read, 0 unread)
