@@ -63,12 +63,12 @@
   "choice": [
    "Ridge decoder plus two MLP residual tiers on band powers (2 Hz resolution); 2-50 Hz temporal TRF in stage 6"
   ],
-  "field": "Linear backward decoder on low-frequency time-domain EEG",
+  "field": "Linear backward decoder on time-lagged time-domain EEG",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
-  "verdict": "behind",
-  "note": "Earlier decoders keep EEG from 0.5 Hz [@vanthornhout2018] [@accou2023vlaai] [@liu2024adt]; the cascade loses to its own linear baseline.",
+  "verdict": "standard",
+  "note": "Deployable form is the linear TRF; the MLP cascade loses to it (Sec. 3.6); band-power input carries no time-locked structure (Sec. 3.3).",
   "sota": "–"
  },
  "M07": {
@@ -89,10 +89,10 @@
   ],
   "field": "Threshold on a decoder confidence score",
   "n": null,
-  "matched": 4,
+  "matched": 5,
   "matched_tier": "confirmed",
-  "verdict": "standard",
-  "note": "Conformal speech decoding precedent with EMG [@zhang2020icp]; online update needs true labels.",
+  "verdict": "ahead",
+  "note": "None of 5 earlier gated neural decoders calibrates conformally or recalibrates online; the update needs the true signal (Eq. 3).",
   "sota": "–"
  },
  "M09": {
