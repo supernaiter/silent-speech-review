@@ -2290,7 +2290,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`neural-speech-detector-transfer.csv`](neural-speech-detector-transfer.csv) (1526 slot-filled, 22 pattern match, usual design in 15, 3 read in full)
 - Inclusion rule: Same population as M06 neural-speech-event-detection. Design compared: how the detector is trained relative to its test data: within one participant and one speech mode only; transfer across speech modes (trained on one mode, tested on another); testing on participants not used for training (leave-one-subject-out or train-on-one, test-on-another); pooled multi-participant training. Boundary: one detector trained jointly on two modes (e.g. perception and production) is not transfer; studies without source text are unclassified.
-- Used in: [Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects](../../reviews/imagined-speech-event-detection-from-electrocorticography-and-its-transfer-between-speech-modes-and/)
+- Used in: [Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects](../../reviews/imagined-speech-event-detection-from-electrocorticography-and-its-transfer-between-speech-modes-and/), [MEG-to-MEG Transfer Learning and Cross-Task Speech/Silence Detection with Limited Data](../../reviews/meg-to-meg-transfer-learning-and-cross-task-speech-silence-detection-with-limited-data/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
