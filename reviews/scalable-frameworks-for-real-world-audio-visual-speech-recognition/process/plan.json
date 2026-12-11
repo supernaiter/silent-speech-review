@@ -1,0 +1,86 @@
+{
+ "slug": "scalable-frameworks-for-real-world-audio-visual-speech-recognition",
+ "target": "arxiv-2512.14083",
+ "first_public": "2025-12",
+ "slots": {
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "avsr-corrupted-input-pretraining",
+     "inclusion_rule": "AVSR and lip-reading decoders whose study record names audio-visual speech recognition (349 unique studies matched by pattern on the study record; the target, non-decoders and duplicate records excluded; 321 included: 245 prior, 48 [concurrent], 23 [later], 5 date unresolved); each labelled by whether the study pretrains its audio-visual representation on corrupted input (noise added to audio, occlusion or noise added to video) and whether clean targets are predicted from the corrupted input. Corruption used only at fine-tuning, enhancement front ends and borrowed checkpoints do not count.",
+     "pattern": "audio[- ]visual speech recognition|audiovisual speech recognition|\\bavsr\\b",
+     "fulltext_pattern": "(noise[- ]augment|corrupt|occlu)* within 150 characters of (pretrain|self-supervised), main text",
+     "metric": "LRS3 N-WER, object occlusion plus visual noise, four audio noise types at -10 to 10 dB (CAV2vec protocol): CAV-MoHAVE"
+    }
+   ],
+   "note": "Chapter 3 (CAV2vec, the authors ICLR 2025 paper) and the encoder of the Chapter 6 integration"
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "avsr-mixture-of-experts-capacity",
+     "inclusion_rule": "AVSR and lip-reading decoders whose study record names audio-visual speech recognition (349 unique studies matched by pattern on the study record; the target, non-decoders and duplicate records excluded; 321 included: 245 prior, 48 [concurrent], 23 [later], 5 date unresolved); each labelled by whether the recogniser contains a routed mixture-of-experts layer (sparse experts selected per token) and whether experts are grouped by modality. Mentions in related work do not count.",
+     "pattern": "audio[- ]visual speech recognition|audiovisual speech recognition|\\bavsr\\b",
+     "fulltext_pattern": "mixture[- ]of[- ]experts|\\bMoE\\b, main text",
+     "metric": "LRS3 N-WER, object occlusion plus visual noise (CAV2vec protocol): CAV-MoHAVE"
+    }
+   ],
+   "note": "Chapter 4 (MoHAVE, the authors ICML 2025 paper) and the decoder of the Chapter 6 integration"
+  },
+  "M07": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "avsr-separate-recognizer-hypothesis-composition",
+     "inclusion_rule": "AVSR and lip-reading decoders whose study record names audio-visual speech recognition (349 unique studies matched by pattern on the study record; the target, non-decoders and duplicate records excluded; 321 included: 245 prior, 48 [concurrent], 23 [later], 5 date unresolved); each labelled by the use-time second pass it applies to recogniser output: none or an external language model; LLM correction of one recogniser N-best list; LLM composition of separate audio(-visual) and visual N-best lists. Related-work mentions do not count. Combination of separate recognisers below the text level (token-level or decision fusion) is not a separate label; UADF is the read example.",
+     "pattern": "audio[- ]visual speech recognition|audiovisual speech recognition|\\bavsr\\b",
+     "fulltext_pattern": null,
+     "metric": "LRS3 WER under the DualHyp protocol (audio noise SNR -10 to 10 dB, object occlusion on half of the video segments): DualHyp + RelPrompt on a CAV-MoHAVE AVSR head and a BRAVEn VSR head, LLM not named for the two-list row (Llama-3.2-3B for the one-list row); 7.9 on LRS2"
+    }
+   ],
+   "note": "Chapter 5 (DualHyp, [concurrent] arXiv 2510.13281) and its Chapter 6 use on an end-to-end AVSR head"
+  },
+  "M12": {
+   "class": "incidental",
+   "note": "Chapter 6 complementarity claim rests on 0.1-point leads from one run each"
+  },
+  "M13": {
+   "class": "incidental",
+   "note": "three-model cascade latency not measured; authors concede sequential LLM latency"
+  },
+  "M01": {
+   "class": "inherited",
+   "note": "AV-HuBERT / LRS3 lineage"
+  },
+  "M02": {
+   "class": "inherited",
+   "note": "AV-HuBERT / LRS3 lineage"
+  },
+  "M04": {
+   "class": "inherited",
+   "note": "AV-HuBERT / LRS3 lineage"
+  },
+  "M05": {
+   "class": "inherited",
+   "note": "AV-HuBERT / LRS3 lineage"
+  },
+  "M08": {
+   "class": "inherited",
+   "note": "AV-HuBERT / LRS3 lineage"
+  },
+  "M09": {
+   "class": "inherited",
+   "note": "AV-HuBERT / LRS3 lineage"
+  },
+  "M10": {
+   "class": "inherited",
+   "note": "AV-HuBERT / LRS3 lineage"
+  },
+  "M11": {
+   "class": "inherited",
+   "note": "AV-HuBERT / LRS3 lineage"
+  }
+ }
+}
