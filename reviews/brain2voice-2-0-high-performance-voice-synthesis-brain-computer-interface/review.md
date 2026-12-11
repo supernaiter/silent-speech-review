@@ -4,17 +4,17 @@ Wairagkar, Srinivasan, Card, Singer-Clark, Hou, Iacobacci, Miller, Hochberg, Bra
 
 ## Verdict
 
-At first posting the paper [[1]](#ref-1) set a new best for voice synthesized from intracortical signals: naive listeners transcribed one ALS participant's benchmark sentences at 5.24% mean word error rate (median 0%), against a 43.75% median for the same group's closed-loop system on the same participant and dataset [[2]](#ref-2), and no later study in the Appendix population reports a lower error on this benchmark. The direction is beyond doubt; the eightfold factor is not, since it sets an offline, crowd-transcribed mean over 128 trials against an online, in-person median over 90 trials. The gain is carried by the causal decoder and its training recipe (ahead): the paper's continuous-only model with the old targets reaches 10.94% (Table A3). The multi-head design that names the paper does not move the number: the token head doubles the error, the phoneme head only partly repairs it, and later steps sit inside overlapping intervals (standard, Table A3)<!--calc-->. The clinical-threshold claim names no threshold, and the closed-loop test is, by the authors' account, still to come.
+At first posting the paper [[1]](#ref-1) set a new best for voice synthesized from intracortical signals: naive listeners transcribed one ALS participant's benchmark sentences at 5.24% mean word error rate (median 0%), against a 43.75% median for the same group's closed-loop system on the same participant and dataset [[2]](#ref-2), and no later study in the Appendix population reports a lower error on this benchmark. The direction is beyond doubt; the eightfold factor is not, since on the same 90 benchmark trials it sets an offline, crowd-transcribed mean against an online, in-person median, and the matched re-scoring in the 2026-11 revision puts the factor at about 5 to 7<!--calc-->. The gain is carried by the base causal decoder and its training (ahead): the paper's continuous-only model with the old targets reaches 10.94% (Table A3). The extra heads do not move the number: the token head doubles the error, the phoneme head partly repairs it, and later steps overlap in interval (standard, Table A3)<!--calc-->. The clinical-threshold claim names no threshold.
 
 ## Against the field, component by component
 
-### M06 Processing: causal multi-head decoder
+### M06 Processing: causal decoder and extra heads
 
-**Usual approach:** Each of the 3 earlier studies that synthesize sentences from intracranial recordings and score them by transcription word error rate (Appendix) decodes one output representation with no auxiliary heads: articulatory then acoustic features [[3]](#ref-3), discrete speech units [[4]](#ref-4), or continuous vocoder features predicted causally every 10 ms [[2]](#ref-2). The paper keeps the causal Transformer of the last and adds three heads and a discriminator.
+**Usual approach:** Each of the 3 earlier studies that synthesize sentences from intracranial recordings and score them by transcription word error rate (Appendix) decodes one output representation with no auxiliary heads: articulatory then acoustic features [[3]](#ref-3), discrete speech units [[4]](#ref-4), or continuous vocoder features predicted causally every 10 ms [[2]](#ref-2). The paper keeps that causal Transformer and adds three heads and a discriminator.
 
-**State of the art:** This paper, 5.24% mean listener WER (2026). The best earlier value on the same participant and dataset is 43.75% median WER in closed loop [[2]](#ref-2); ECoG systems report 54.4% [[4]](#ref-4) and 58.8% [[5]](#ref-5) on other participants. The [concurrent] Brain2Speech-Net reports a Whisper WER of 0.472 on another participant's data [[6]](#ref-6), not a matched comparison.
+**State of the art:** This paper, 5.24% mean listener WER (2026). The best earlier value on the same participant and dataset is 43.75% median WER in closed loop [[2]](#ref-2); ECoG systems report 54.4% on 1,024-word sentences (8.20% on a closed 50-phrase set) [[4]](#ref-4) and 58.8% [[5]](#ref-5) on other participants. The [concurrent] Brain2Speech-Net reports 0.472 Whisper WER on another participant [[6]](#ref-6).
 
-In the ablation (Table A3), the continuous head alone with the targets of [[2]](#ref-2) gives 10.94% WER, about a quarter of the earlier median<!--calc-->. Adding the token head raises it to 23.17%; the phoneme head brings it to 13.68%, still above the continuous-only model. The full recipe with improved targets reaches 8.07%, whose interval [5.06, 11.57] overlaps the continuous-only one [7.5, 14.8]. The authors fairly attribute the token-head regression to tuning on the full model (App. A.3), but no condition shows the extra heads beating a tuned single-head model, and token output is no better than continuous (5.65% against 5.24%, Table 1). Verdict: ahead on the matched participant and dataset, far beyond the reported intervals; the credit goes to the recipe, not the heads.
+In the ablation (Table A3), the continuous head alone with the targets of [[2]](#ref-2) gives 10.94% WER, about a quarter of the earlier median<!--calc-->. Adding the token head raises it to 23.17%, the phoneme head brings it to 13.68%, and the full recipe reaches 8.07% [5.06, 11.57], overlapping the continuous-only interval [7.5, 14.8]. The authors fairly attribute the token-head regression to tuning on the full model (App. A.3), and token output is no better than continuous (5.65% against 5.24%, Table 1). The revision agrees: a single-head model with the same additions reaches 7.40% Whisper WER against 8.04% for the full model, and leave-one-out removals give 11.19% to 11.78%, all within overlapping intervals (v2 Tables A6, A7). Verdict: ahead for the base causal decoder and its training, a step far beyond the intervals that repeats on two evaluation sets (benchmark and video) and two scorers (listeners and Whisper: 8.04% against 51.82%, v2 Table 1); the extra heads and later additions are refinements within the intervals.
 
 ### M02 Training targets: phoneme loss and own-voice targets
 
@@ -22,7 +22,7 @@ In the ablation (Table A3), the continuous head alone with the targets of [[2]](
 
 **State of the art:** As for M06: 5.24% (2026) against 43.75% for the best earlier system [[2]](#ref-2).
 
-Cloned own-voice targets were used before in this line [[2]](#ref-2). Making them the main target is the largest ablation step after the recipe, 8.07% to 5.24%, but the intervals overlap ([5.06, 11.57] and [2.89, 7.94], Table A3). The phoneme head's causal raw phoneme error rate of 7.03% (Sec. 4.2) is called comparable to brain-to-text systems without a matched comparison. Verdict: standard.
+Cloned own-voice targets were used before [[2]](#ref-2); making them the main target moves 8.07% to 5.24%, with overlapping intervals ([5.06, 11.57] and [2.89, 7.94], Table A3). Verdict: standard.
 
 ## The 13 components
 
@@ -33,7 +33,7 @@ Cloned own-voice targets were used before in this line [[2]](#ref-2). Making the
 | M03 Training and adaptation | All but 158 trials; manual tuning | Past sessions only | – | not reported |
 | M04 Use-time action | Attempted speech | Attempted speech | – | standard |
 | M05 Sensors | 256 electrodes, 4 arrays | Intracortical arrays | – | standard |
-| M06 Processing and decoding | Causal Transformer, 4 heads | One output, no extra heads: 3 of 3 prior | 5.24% (this paper); prior 43.75% [[2]](#ref-2) | ahead |
+| M06 Processing and decoding | Causal Transformer core; extra heads | One output, no extra heads: 3 of 3 prior | 5.24% (this paper); prior 43.75% [[2]](#ref-2) | ahead |
 | M07 Lexicon and LM | No language model | None in direct synthesis | – | standard |
 | M08 Output | LPCNet vocoder | Neural vocoder | – | standard |
 | M09 Confirmation | None | Confirmation | – | not applicable |
@@ -44,23 +44,21 @@ Cloned own-voice targets were used before in this line [[2]](#ref-2). Making the
 
 ## Where the claims outrun the evidence
 
-- The eightfold factor (Abstract, Sec. 4.1) compares a mean of per-trial medians over 128 offline trials with crowdsourced listeners (Sec. 3.4.5) with a median over 90 closed-loop trials transcribed in person after a familiarization video [[2]](#ref-2). On medians it is 43.75% against 0%; a like-for-like ratio is not reported.
+- The eightfold factor (Abstract, Sec. 4.1) compares a mean of per-trial medians for offline synthesis, transcribed by crowdsourced listeners (Sec. 3.4.5), with a median over the same 90 benchmark trials synthesized in closed loop and transcribed in person after a familiarization video [[2]](#ref-2). Version 1 gives no matched ratio; the 2026-11 revision re-scores the 2025 output on the same platform at 37.5%, and 23 listeners who heard both gave 33.07% against 6.66% (v2 App. A.5).
 - Training data differ: the earlier decoders used data up to one week before each session, about 4,100–8,300 trials [[2]](#ref-2); the new model uses all but 158 of 8,489 trials (Secs. 3.1, 3.4.3), and the paper does not say whether these include sessions after the benchmark trials<!--calc-->. Part of the drop to 10.94% may come from data, not design.
-- Acoustic similarity (r 0.93 against 0.83, MCD 0.94 against 2.89 dB, Sec. 4.1) is measured against each system's own, changed target voice (Table 2, Sec. 3.4.1): not the same distance.
-- No threshold backs the claim of clinical viability (Abstract); the authors themselves note that offline decoding omits feedback-driven adaptation and that spontaneous speech is untested (Sec. 5).
-- Tuning was manual at each stage (Sec. 3.4.3) and the ablation is scored on the benchmark (App. A.3); if tuning saw that set, its small steps are not separable from selection.
+- Acoustic similarity (r 0.93 against 0.83, MCD 0.94 against 2.89 dB, Sec. 4.1; 3.1 dB in the revision) is measured against each system's own, changed target voice (Table 2, Sec. 3.4.1): not the same distance.
+- No threshold backs the clinical-viability claim (Abstract); the authors note that offline decoding omits feedback-driven adaptation and that spontaneous speech is untested (Sec. 5).
 
 ## What the field needs next
 
-- M06 and M12: score the 2025 decoder and this one on the same 128 trials, listener pool and statistic, each trained only on earlier sessions.
-- M06: a tuned single-head model with the full recipe, to measure what the token and phoneme heads add.
-- M09 and M10: closed-loop use with a second participant, as the authors propose (Sec. 5).
+- M03 and M06: retrain both decoders only on sessions before the benchmark trials.
+- M06: a single-head model tuned on its own, to measure what the token and phoneme heads add.
+- M09 and M10: closed-loop use with a second participant (Sec. 5).
 
 ## Questions for the authors
 
-- Do the 128 benchmark trials include the 90 transcribed earlier, and do training sessions postdate them?
-- Which data guided the manual tuning: the 30 validation trials or the benchmark set?
-- What word error rate does the 2025 decoder reach under the crowdsourced protocol?
+- Do any training sessions postdate the benchmark trials?
+- What is the 2025 decoder's mean of per-trial medians on the same trials, the statistic used for 5.24%?
 
 ## Appendix: literature search
 
@@ -74,7 +72,7 @@ Collection at commit 730b0b4: 7,388 unique studies.
 
 Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
 
-1. <a id="ref-1"></a>Wairagkar, M., Srinivasan, A., Card, N. S., Singer-Clark, T., Hou, X., Iacobacci, C., et al. “Brain2voice 2.0: High-performance voice synthesis brain-computer interface.” *bioRxiv*, 2026. doi:[10.64898/2026.06.30.735633](https://doi.org/10.64898/2026.06.30.735633). bioRxiv preprint v1 [wiki: doi-10.64898-2026.06.30.735633](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.64898-2026.06.30.735633/article.md)
+1. <a id="ref-1"></a>Wairagkar, M., Srinivasan, A., Card, N. S., Singer-Clark, T., Hou, X., Iacobacci, C., et al. “Brain2voice 2.0: High-performance voice synthesis brain-computer interface.” *bioRxiv*, 2026. doi:[10.64898/2026.06.30.735633](https://doi.org/10.64898/2026.06.30.735633). bioRxiv preprint v1 (2026-07-06); revised v2 posted 2026-11-13 [wiki: doi-10.64898-2026.06.30.735633](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.64898-2026.06.30.735633/article.md)
 2. <a id="ref-2"></a>Wairagkar, M., Card, N. S., Singer-Clark, T., Hou, X., Iacobacci, C., Miller, L. M., et al. “An instantaneous voice-synthesis neuroprosthesis.” *Nature*, 2025. doi:[10.1038/s41586-025-09127-3](https://doi.org/10.1038/s41586-025-09127-3). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/an-instantaneous-voice-synthesis-neuroprosthesis) [wiki: doi-10.1038-s41586-025-09127-3](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41586-025-09127-3/article.md) [wiki: doi-10.1101-2024.08.14.607690](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1101-2024.08.14.607690/article.md) [wiki: pmc-12369848-voicesynth](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-12369848-voicesynth/article.md) [wiki: pmc-12369848-voice-synth-np](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-12369848-voice-synth-np/article.md) [wiki: pmc-11370360-instvoice](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-11370360-instvoice/article.md)
 3. <a id="ref-3"></a>Anumanchipalli, G. K., Chartier, J., Chang, E. F. “Speech synthesis from neural decoding of spoken sentences.” *Nature*, 2019, 568, 493–498. doi:[10.1038/s41586-019-1119-1](https://doi.org/10.1038/s41586-019-1119-1). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/speech-synthesis-from-neural-decoding-of-spoken-sentences) [wiki: pmc-9714519-speechsynth](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-9714519-speechsynth/article.md) [wiki: doi-10.1038-s41586-019-1119-1](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41586-019-1119-1/article.md)
 4. <a id="ref-4"></a>Metzger, S. L., Littlejohn, K. T., Silva, A. B., Moses, D. A., Seaton, M. P., Wang, R., et al. “A high-performance neuroprosthesis for speech decoding and avatar control.” *Nature*, 2023, 620, 1037–1046. doi:[10.1038/s41586-023-06443-4](https://doi.org/10.1038/s41586-023-06443-4). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-high-performance-neuroprosthesis-for-speech-decoding-and-avatar-control) [wiki: doi-10.1038-s41586-023-06443-4](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41586-023-06443-4/article.md) [wiki: pmc-10826467-avatarnp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-10826467-avatarnp/article.md)

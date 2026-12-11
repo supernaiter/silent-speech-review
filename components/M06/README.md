@@ -6195,6 +6195,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Neural network-based method for visual recognition of driver's voice commands using attention mechanism | 2023 |  |
 | Lip reading using deep learning in Turkish language | 2024 |  |
 
+## sentence-level-neural-voice-synthesis-decoder
+
+- Table: [`sentence-level-neural-voice-synthesis-decoder.csv`](sentence-level-neural-voice-synthesis-decoder.csv) (7345 slot-filled, 136 pattern match, usual design in 3, 5 read in full)
+- Inclusion rule: Decoders that synthesize speech acoustics (vocoder features, spectrograms, speech units or waveforms) from intracranial recordings (ECoG, sEEG, intracortical arrays) made while the person produces sentences (overt, mimed or attempted speech), and score the synthesized audio by word error rate from transcription (naive listeners or ASR). Boundary: heard-speech reconstruction, isolated words or sounds, text decoding read out by TTS, correlation- or MCD-only evaluations, reviews and tools are excluded; versions of one study are merged by real title and counted once; prior = first public before 2026-01, [concurrent] = 2026-01 to 2027-01.
+- Used in: [Brain2voice 2.0: High-performance voice synthesis brain-computer interface](../../reviews/brain2voice-2-0-high-performance-voice-synthesis-brain-computer-interface/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 |  |
+| Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 |  |
+| Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 |  |
+| Speech synthesis from neural decoding of spoken sentences |  |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| An instantaneous voice-synthesis neuroprosthesis |  |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| Brain2voice 2.0: High-performance voice synthesis brain-computer interface | 2026 |  |
+| Diffusion Latent Representations for Neural Decoding | 2026 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| An instantaneous voice-synthesis neuroprosthesis | 2025 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2025 |  |
+| Speech synthesis from neural decoding of spoken sentences | 2019 |  |
+
 ## sentence-lipreading-encoder-architecture
 
 - Table: [`sentence-lipreading-encoder-architecture.csv`](sentence-lipreading-encoder-architecture.csv) (7345 slot-filled, 633 pattern match, usual design in 233, 6 read in full)
