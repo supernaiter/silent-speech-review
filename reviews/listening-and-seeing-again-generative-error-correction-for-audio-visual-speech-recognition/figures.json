@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced TED speech (LRS3)"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts as correction targets"
+     ],
+     "field": "Text labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Hypotheses-to-transcription pairs, as in earlier LLM correction."
+    },
+    "M03": {
+     "choice": [
+      "LoRA on LLaMA-7B; Q-Former encoder; cross-entropy plus WER and CMD losses"
+     ],
+     "field": "Frozen recogniser; LoRA-tuned LLM with cross-entropy",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No gradient estimator given for the Levenshtein-based WER loss (Eq. 11)."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; babble at test"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Mouth video plus audio"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Segment-wise Q-Former, 1 s windows, 20 queries per modality"
+     ],
+     "field": "Frame features passed to the decoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Segment-level Q-Former follows the speech-LLM work the paper cites (Sec. Related Work)."
+    },
+    "M07": {
+     "choice": [
+      "LLaMA-7B corrects AV-HuBERT 10-best lists with audio and lip features"
+     ],
+     "field": "No LLM correction of hypotheses; LLM correction with one extra stream in 2 of 174 prior",
+     "n": 174,
+     "matched": 172,
+     "verdict": "standard",
+     "note": "Design new at publication (0 of 174 prior feed both streams); one test set, no repeated runs, loses to UADF at -10 and -5 dB."
+    },
+    "M08": {
+     "choice": [
+      "Text"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 original test set; training pool re-split from training and test sets as written"
+     ],
+     "field": "Public split",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Whether test clips entered the 270 h training pool is not stated unambiguously (Sec. Dataset)."
+    },
+    "M12": {
+     "choice": [
+      "WER and WERR, clean and babble -10 to 5 dB; comparator columns from UADF Table 6"
+     ],
+     "field": "Babble test, comparators rerun or matched",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Whether the copied AV-HuBERT and UADF columns share the authors' noisy files is not stated; no repeated runs."
+    },
+    "M13": {
+     "choice": [
+      "No latency, memory or compute figures"
+     ],
+     "field": "Rarely reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "A 7B LLM pass per utterance is not costed."
+    }
+   }
+  }
+ ]
+}
