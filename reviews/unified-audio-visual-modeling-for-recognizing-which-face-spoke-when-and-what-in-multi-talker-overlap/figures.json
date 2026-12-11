@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced speech video (LRS3 TED talks) mixed into one- to three-talker overlaps"
+     ],
+     "field": "Voiced audio-visual corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Simulated overlaps of single-talker recordings."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts, timestamp and face tags from the mixing script; pre-trained encoders"
+     ],
+     "field": "Paired transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Timing and face labels come free from simulation."
+    },
+    "M03": {
+     "choice": [
+      "Pre-trained encoders fine-tuned end to end on mixed one- to three-talker data"
+     ],
+     "field": "Supervised training on simulated mixtures",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same architecture for all compared models."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech, one to three overlapping talkers, offline"
+     ],
+     "field": "Overt speech, offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M05": {
+     "choice": [
+      "Single-channel audio; one 96x96 grayscale mouth crop per talker at 5 fps"
+     ],
+     "field": "Per-talker lip video with single- or multi-channel audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "5 fps video; padded with copied frames."
+    },
+    "M06": {
+     "choice": [
+      "One Transformer encoder over the mixture and all face streams concatenated in time, serialized decoder"
+     ],
+     "field": "Separation or masking per target talker, then recognition",
+     "n": 9,
+     "matched": 6,
+     "verdict": "standard",
+     "note": "Joint encoder over mixture and all lip streams already in Wu et al. 2021."
+    },
+    "M07": {
+     "choice": [
+      "No language model or lexicon"
+     ],
+     "field": "–",
+     "matched": null,
+     "verdict": "na",
+     "note": "No external model used; not a design choice the paper discusses."
+    },
+    "M08": {
+     "choice": [
+      "One token sequence of start tag, end tag, face tag and words per utterance"
+     ],
+     "field": "One transcript per queried target face, no timestamps",
+     "n": 9,
+     "matched": 6,
+     "verdict": "ahead",
+     "note": "One model emitting utterance timing with face tags is new; face attribution and frame-level activity were earlier."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 transcripts; timing and face labels from the mixing script; every face speaks"
+     ],
+     "field": "Simulated mixtures of benchmark recordings",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No silent or off-screen faces; starts at least 0.5 s apart."
+    },
+    "M12": {
+     "choice": [
+      "WER, new VWER and VTER on an own LRS3 resplit, one run each"
+     ],
+     "field": "WER on simulated mixtures",
+     "matched": null,
+     "verdict": "standard",
+     "note": "VWER lead over the cascade 0.8 to 1.4 points; 0.1 in the follow-up."
+    },
+    "M13": {
+     "choice": [
+      "Claims the single model is much simpler; no parameter count, compute or latency"
+     ],
+     "field": "Cost figures where simplicity is claimed",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Simplicity claimed, not measured."
+    }
+   }
+  }
+ ]
+}

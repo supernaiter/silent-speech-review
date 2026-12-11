@@ -1,0 +1,1685 @@
+{
+ "topic": "multi-talker-av-recognition-face-attributed-output",
+ "slot": "M08",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "title: overlapped/overlapping speech, multi-talker, multi-speaker, multi-person, multi-party, cocktail, active speaker, diarization, who spoke/said, which face, speaker-attributed, serialized output, target speaker, mixture, separation, together with an audio-visual, lip, face or video term; plus main text (reference lists removed) with 3 or more multi-talker terms, an audio-visual term and an error-rate term; plus the target reference list",
+ "scope": "titles of every record + main text of every record with source text (reference lists removed)",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7446,
+  "slot_filled_unique": 3271,
+  "string_match_unique": 101,
+  "fulltext_only_folders": 0,
+  "note": "string_match_unique = candidate studies after merging versions by real title, every one decided; target reference list decided in addition"
+ },
+ "dated_population": {
+  "cutoffs": "target first public 2025-08 (Interspeech 2025, 17-21 August 2025; no preprint found); prior before 2025-02-17, [concurrent] 2025-02-17 to 2026-02-17, [later] after",
+  "included_prior": 9,
+  "included_concurrent": 2,
+  "included_later": 5
+ },
+ "inclusion_rule": "Audio-visual speech recognizers whose test input contains two or more simultaneously transcribed talkers (overlapped or multi-talker speech) and whose output transcripts are tied to talkers, merged by real title, plus every decoder the target cites. Boundary: single-target systems that treat interfering speech as noise, multi-person video with one talker at a time, separation or extraction without transcription, active speaker detection or diarization without transcription, synthesis, datasets, perception studies and audio-only systems are excluded.",
+ "known_item_recall": {
+  "seeds": "overlapped-speech audio-visual recognizers cited by the target with a record in the collection (Rose and Siohan 2022, Wu et al. 2021)",
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": []
+ },
+ "used_by": [
+  "unified-audio-visual-modeling-for-recognizing-which-face-spoke-when-and-what-in-multi-talker-overlap"
+ ],
+ "design_regex": {
+  "timestamps": "timestamp|time stamp|start time",
+  "serialized": "serializ",
+  "diarization": "diariz"
+ },
+ "design_counts": {
+  "prior_population": 9,
+  "one_transcript_per_queried_face": 6,
+  "fixed_face_order_multi_output": 1,
+  "permutation_scored_multi_output": 1,
+  "diarization_then_recognition_cascade": 1,
+  "frame_level_per_face_activity_from_the_recognizer": 1,
+  "utterance_start_end_from_one_model": 0,
+  "single_sequence_with_face_tags": 0,
+  "note": "per-study labels from the matching passages: queried face = Chao 2016, Yu 2020 (two), Li 2022, Li 2024, Rose 2022 (one decoding pass per mouth track); fixed face order = Wu 2021; permutation-scored = Rose 2021; cascade = NPU-ASLP MISP 2022 (timed speaker segments from diarization, scored by cpCER); frame-level per-face activity scored by mAP = Rose 2022 (95.8%), which also claims diarization potential."
+ },
+ "usual_approach": {
+  "design": "one transcript per queried target face (the face video is the key), no timestamps",
+  "n": 6,
+  "tier": "pattern match",
+  "population_unique": 9,
+  "pids": [
+   "isca-chao16-spktarget",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571",
+   "arxiv-2204.01977",
+   "isca-li24v-multichannelav",
+   "isca-rose22-activespeaker"
+  ],
+  "note": "9 prior overlapped-speech audio-visual recognizers: 6 decode one queried face at a time, Wu 2021 fixes the output order by the lip streams, Rose 2021 scores by minimum permutation, NPU-ASLP 2023 cascades diarization and recognition; utterance start and end from one model 0 of 9; one serialized sequence with face tags 0 of 9; frame-level per-face activity 1 of 9 (Rose 2022)."
+ },
+ "sota_candidates": [
+  {
+   "pid": "isca-makishima26b_interspeech",
+   "year": 2026,
+   "metric": "VWER / VTER, two utterances, all speakers on-screen, simulated LRS3 resplit",
+   "value": 27.9,
+   "unit": "% VWER"
+  },
+  {
+   "pid": "isca-makishima25b-unifiedav",
+   "year": 2025,
+   "metric": "VWER / VTER, two speakers, simulated LRS3 resplit",
+   "value": 26.7,
+   "unit": "% VWER"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "isca-makishima26b_interspeech",
+  "year": 2026,
+  "metric": "VWER, two utterances, all speakers on-screen, simulated LRS3 mixtures on the split procedure of the target with expanded data; VTER rises to 3.6% against 3.2% for this method re-run, which remains the best timing result",
+  "value": 27.9,
+  "unit": "% VWER",
+  "timing": "later"
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-rose22-activespeaker",
+   "role": "prior",
+   "loc": "Sec. 1; Table 1",
+   "quote": "A separate decoding pass is made for each available mouth track."
+  },
+  {
+   "pid": "arxiv-2303.06341",
+   "role": "prior",
+   "loc": "Sec. 2.4",
+   "quote": "the Eval set is ﬁrst segmented by a speaker diarization (SD) model"
+  },
+  {
+   "pid": "isca-wu21e-cocktail",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "we could reasonably assume that the separation model would out- put the results with a permutation prejudged by the visual in- puts."
+  },
+  {
+   "pid": "isca-rose21-overlapav",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "In this work the minimum permuted reference (prWER), was used"
+  },
+  {
+   "pid": "isca-makishima26b_interspeech",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Proposed method 25.4 27.9 3.6"
+  },
+  {
+   "pid": "arxiv-2603.21664",
+   "role": "sota",
+   "loc": "Sec. 3.1",
+   "quote": "forces models to output structured records of identities, timestamps, and transcribed content"
+  },
+  {
+   "pid": "isca-gao25g_interspeech",
+   "role": "sota",
+   "loc": "Sec. 3.3",
+   "quote": "We cascade the baseline systems from Tasks 1 and 2 to form the baseline system for Task 3"
+  }
+ ],
+ "read_concurrent": [
+  {
+   "pid": "isca-gao25g_interspeech",
+   "loc": "Sec. 3.3",
+   "quote": "Task 3 aims to directly solve the “who spoke what when” problem"
+  },
+  {
+   "pid": "isca-nguyen25b-cocktail",
+   "loc": "Abstract",
+   "quote": "current AVSR models are of- ten optimized for idealized scenarios with consistently active speakers"
+  }
+ ],
+ "fulltext_step": {
+  "pattern": "timestamp|time stamp|start time|serializ|diariz plus active-speaker and frame-activity passages over the main text of the 9 prior included studies",
+  "result": "timestamp terms in 0 of 9; serializ in 1 of 9 (Rose 2021, a related-work mention of SOT); diarization as a front end in NPU-ASLP 2023; Rose 2022 scores frame-level per-face activity (mAP) and claims diarization potential in its conclusion; the other diariz hits are related-work mentions"
+ },
+ "candidates": [
+  {
+   "pid": "doi-10.1109-access.2025.3623842",
+   "pids": [
+    "doi-10.1109-access.2025.3623842",
+    "pmc-12629276-aad-neurofeedback"
+   ],
+   "key": "t:abraincomputerinterfaceforimprovingauditoryattentioninmultitalkerenvir",
+   "title": "A Brain-Computer Interface for Improving Auditory Attention in Multi-Talker Environments",
+   "first_public": "2025",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "perception or neural study, no recognizer"
+  },
+  {
+   "pid": "arxiv-2104.09946",
+   "pids": [
+    "arxiv-2104.09946"
+   ],
+   "key": "t:acappellaaudiovisualsingingvoiceseparation",
+   "title": "A cappella: Audio-visual Singing Voice Separation",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-70026-0",
+   "pids": [
+    "doi-10.1038-s41598-024-70026-0"
+   ],
+   "key": "t:acousticscenecomplexityaffectsmotionbehaviorduringspeechperceptioninau",
+   "title": "Acoustic scene complexity affects motion behavior during speech perception in audio-visual multi-talker virtual environments",
+   "first_public": "2024",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "perception or neural study, no recognizer"
+  },
+  {
+   "pid": "doi-10.3390-s23218770",
+   "pids": [
+    "doi-10.3390-s23218770"
+   ],
+   "key": "t:afacialfeatureandlipmovementenhancedaudiovisualspeechseparationmodel",
+   "title": "A Facial Feature and Lip Movement Enhanced Audio-Visual Speech Separation Model",
+   "first_public": "2023",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2506.06689",
+   "pids": [
+    "arxiv-2506.06689"
+   ],
+   "key": "t:afastandlightweightmodelforcausalaudiovisualspeechseparation",
+   "title": "A Fast and Lightweight Model for Causal Audio-Visual Speech Separation",
+   "first_public": "2025",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "mendeley-zbzrbs89pz-kannada-lipreading",
+   "pids": [
+    "mendeley-zbzrbs89pz-kannada-lipreading",
+    "mendeley-zbzrbs89pz-kannadalr"
+   ],
+   "key": "t:amultispeakerkannadalipreadingvideodatasetforwordandphraserecognition",
+   "title": "A Multi-Speaker Kannada Lip-Reading Video Dataset for Word and Phrase Recognition",
+   "first_public": "2026",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "dataset, corpus or challenge without a multi-talker recognizer"
+  },
+  {
+   "pid": "arxiv-2212.10744",
+   "pids": [
+    "arxiv-2212.10744"
+   ],
+   "key": "t:anaudiovisualspeechseparationmodelinspiredbycorticothalamocorticalcirc",
+   "title": "An Audio-Visual Speech Separation Model Inspired by Cortico-Thalamo-Cortical Circuits",
+   "first_public": "2022",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2008.09586",
+   "pids": [
+    "arxiv-2008.09586",
+    "doi-10.1109-taslp.2021.3066303"
+   ],
+   "key": "t:anoverviewofdeeplearningbasedaudiovisualspeechenhancementandseparation",
+   "title": "An Overview of Deep-Learning-Based Audio-Visual Speech Enhancement and Separation",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "cvf-dai24-modalbias",
+   "pids": [
+    "cvf-dai24-modalbias",
+    "cvf-dai24-modalitybias"
+   ],
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesfora",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "first_public": "2024",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker recognition (noise or interfering speech treated as corruption)"
+  },
+  {
+   "pid": "isca-liu23h-mstcn",
+   "pids": [
+    "isca-liu23h-mstcn"
+   ],
+   "key": "t:audiovisualfusionusingmultiscaletemporalconvolutionalattentionfortimed",
+   "title": "Audio-Visual Fusion using Multiscale Temporal Convolutional Attention for Time-Domain Speech Separation",
+   "first_public": "2023",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2005.08571",
+   "pids": [
+    "arxiv-2005.08571",
+    "isca-yu20f-avmc",
+    "isca-yu20f_avmcs"
+   ],
+   "key": "t:audiovisualmultichannelrecognitionofoverlappedspeech",
+   "title": "Audio-visual Multi-channel Recognition of Overlapped Speech",
+   "first_public": "2020-05",
+   "bin": "prior",
+   "decision": "include",
+   "design_m08": "one transcript per queried target face",
+   "design_m06": "separation front end conditioned on the target face",
+   "reason": "LRS2 simulated and replayed overlap, multi-channel"
+  },
+  {
+   "pid": "arxiv-2204.01977",
+   "pids": [
+    "arxiv-2204.01977"
+   ],
+   "key": "t:audiovisualmultichannelspeechseparationdereverberationandrecognition",
+   "title": "Audio-visual multi-channel speech separation, dereverberation and recognition",
+   "first_public": "2022-04",
+   "bin": "prior",
+   "decision": "include",
+   "design_m08": "one transcript per queried target face",
+   "design_m06": "separation and dereverberation front end conditioned on the target face",
+   "reason": "LRS2 multi-channel simulated"
+  },
+  {
+   "pid": "isca-wu21e-cocktail",
+   "pids": [
+    "isca-wu21e-cocktail",
+    "isca-wu21e_interspeech"
+   ],
+   "key": "t:audiovisualmultitalkerspeechrecognitioninacocktailparty",
+   "title": "Audio-Visual Multi-Talker Speech Recognition in A Cocktail Party",
+   "first_public": "2021-08",
+   "bin": "prior",
+   "decision": "include",
+   "design_m08": "one transcript per face, output order fixed by the lip streams",
+   "design_m06": "joint encoder over the mixture and all lip streams (encoder fusion), no separation stage",
+   "reason": "LRS2 two-talker simulated overlap"
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "pids": [
+    "arxiv-2001.01656"
+   ],
+   "key": "t:audiovisualrecognitionofoverlappedspeechforthelrs2dataset",
+   "title": "Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset",
+   "first_public": "2020-01",
+   "bin": "prior",
+   "decision": "include",
+   "design_m08": "one transcript per queried target face",
+   "design_m06": "target-face features fused without explicit separation (gated, LF-MMI)",
+   "reason": "LRS2 simulated overlap"
+  },
+  {
+   "pid": "arxiv-2210.17456",
+   "pids": [
+    "arxiv-2210.17456"
+   ],
+   "key": "t:audiovisualspeechenhancementandseparationbyutilizingmultimodalselfsupe",
+   "title": "Audio-Visual Speech Enhancement and Separation by Utilizing Multi-Modal Self-Supervised Embeddings",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2510.26825",
+   "pids": [
+    "arxiv-2510.26825"
+   ],
+   "key": "t:audiovisualspeechenhancementincomplexscenarioswithseparationandderever",
+   "title": "Audio-Visual Speech Enhancement in Complex Scenarios with Separation and Dereverberation Joint Modeling",
+   "first_public": "2025",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2306.00160",
+   "pids": [
+    "arxiv-2306.00160",
+    "isca-martel23-iterav"
+   ],
+   "key": "t:audiovisualspeechseparationinnoisyenvironmentswithalightweightiterativ",
+   "title": "Audio-Visual Speech Separation in Noisy Environments with a Lightweight Iterative Model",
+   "first_public": "2023",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2507.07270",
+   "pids": [
+    "arxiv-2507.07270"
+   ],
+   "key": "t:audiovisualspeechseparationviabottleneckiterativenetwork",
+   "title": "Audio-Visual Speech Separation via Bottleneck Iterative Network",
+   "first_public": "2025",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "doi-10.1109-msp.2013.2296173",
+   "pids": [
+    "doi-10.1109-msp.2013.2296173"
+   ],
+   "key": "t:audiovisualspeechsourceseparationanoverviewofkeymethodologies",
+   "title": "Audiovisual Speech Source Separation: An overview of key methodologies",
+   "first_public": "2014",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "isca-sodoyer02_icslp",
+   "pids": [
+    "isca-sodoyer02_icslp"
+   ],
+   "key": "t:audiovisualspeechsourcesseparation",
+   "title": "Audio-visual speech sources separation",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "pids": [
+    "arxiv-2303.14307"
+   ],
+   "key": "t:autoavsraudiovisualspeechrecognitionwithautomaticlabels",
+   "title": "Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker recognition (noise or interfering speech treated as corruption)"
+  },
+  {
+   "pid": "arxiv-2507.12972",
+   "pids": [
+    "arxiv-2507.12972"
+   ],
+   "key": "t:avfsnetaudiovisualspeechseparationforflexiblenumberofspeakerswithmulti",
+   "title": "AVFSNet: Audio-Visual Speech Separation for Flexible Number of Speakers with Multi-Scale and Multi-Task Learning",
+   "first_public": "2025",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2609.10366-avsrbench",
+   "pids": [
+    "arxiv-2609.10366-avsrbench"
+   ],
+   "key": "t:avsrbenchamulticonditionavsrbenchmark",
+   "title": "AVSRBench: A Multi-Condition AVSR Benchmark",
+   "first_public": "2026",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "dataset, corpus or challenge without a multi-talker recognizer"
+  },
+  {
+   "pid": "arxiv-2208.13259",
+   "pids": [
+    "arxiv-2208.13259"
+   ],
+   "key": "t:bayesianneuralnetworklanguagemodelingforspeechrecognition",
+   "title": "Bayesian Neural Network Language Modeling for Speech Recognition",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "language modelling"
+  },
+  {
+   "pid": "arxiv-2609-10394-candorlr",
+   "pids": [
+    "arxiv-2609-10394-candorlr",
+    "arxiv-2609.10394",
+    "arxiv-2609.10394-candorlr"
+   ],
+   "key": "t:candorlradyadicconversationaldatasetforaudiovisualspeechrecognition",
+   "title": "Candor-LR: A Dyadic Conversational Dataset for Audio-Visual Speech Recognition",
+   "first_public": "2026",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "later benchmark dataset evaluating existing recognizers"
+  },
+  {
+   "pid": "arxiv-2506.02178",
+   "pids": [
+    "arxiv-2506.02178",
+    "isca-nguyen25b-cocktail",
+    "isca-nguyen25b_interspeech"
+   ],
+   "key": "t:cocktailpartyaudiovisualspeechrecognition",
+   "title": "Cocktail-Party Audio-Visual Speech Recognition",
+   "first_public": "2025-06",
+   "bin": "concurrent",
+   "decision": "include",
+   "design_m08": "one transcript per queried face, speaking and silent segments",
+   "design_m06": "single-face audio-visual recognizer",
+   "reason": "cocktail-party test set with silent-face segments"
+  },
+  {
+   "pid": "arxiv-2302.10915",
+   "pids": [
+    "arxiv-2302.10915"
+   ],
+   "key": "t:conformersareallyouneedforvisualspeechrecognition",
+   "title": "Conformers are All You Need for Visual Speech Recognition",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker recognition (noise or interfering speech treated as corruption)"
+  },
+  {
+   "pid": "arxiv-2608.09288",
+   "pids": [
+    "arxiv-2608.09288"
+   ],
+   "key": "t:daveadecoupledaudiovisualenhancementframeworkforrealworldspeechseparat",
+   "title": "DAVE: A Decoupled Audio-Visual Enhancement Framework for Real-World Speech Separation",
+   "first_public": "2026",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "isca-rigal21-facemotion",
+   "pids": [
+    "isca-rigal21-facemotion",
+    "isca-rigal21_interspeech"
+   ],
+   "key": "t:deepaudiovisualspeechseparationbasedonfacialmotion",
+   "title": "Deep audio-visual speech separation based on facial motion",
+   "first_public": "2021",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2509.14379",
+   "pids": [
+    "arxiv-2509.14379"
+   ],
+   "key": "t:diffusionbasedunsupervisedaudiovisualspeechseparationinnoisyenvironmen",
+   "title": "Diffusion-Based Unsupervised Audio-Visual Speech Separation in Noisy Environments with Noise Prior",
+   "first_public": "2025",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "isca-gogate18-avmask",
+   "pids": [
+    "isca-gogate18-avmask",
+    "isca-gogate18_avmask"
+   ],
+   "key": "t:dnndrivenspeakerindependentaudiovisualmaskestimationforspeechseparatio",
+   "title": "DNN driven Speaker Independent Audio-Visual Mask Estimation for Speech Separation",
+   "first_public": "2018",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2509.23610",
+   "pids": [
+    "arxiv-2509.23610"
+   ],
+   "key": "t:efficientaudiovisualspeechseparationwithdiscretelipsemanticsandmultisc",
+   "title": "Efficient Audio-Visual Speech Separation with Discrete Lip Semantics and Multi-Scale Global-Local Attention",
+   "first_public": "2026",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "isca-rose21-overlapav",
+   "pids": [
+    "isca-rose21-overlapav",
+    "isca-rose21_interspeech"
+   ],
+   "key": "t:endtoendaudiovisualspeechrecognitionforoverlappingspeech",
+   "title": "End-to-end audio-visual speech recognition for overlapping speech",
+   "first_public": "2021-08",
+   "bin": "prior",
+   "decision": "include",
+   "design_m08": "one transcript per talker, scored by minimum permutation (no face attribution scored)",
+   "design_m06": "mask model separating encoded audio, visual attention",
+   "reason": "two-talker YouTube overlap"
+  },
+  {
+   "pid": "isca-rose22-activespeaker",
+   "pids": [
+    "isca-rose22-activespeaker",
+    "isca-rose22_interspeech"
+   ],
+   "key": "t:endtoendmultitalkeraudiovisualasrusinganactivespeakerattentionmodule",
+   "title": "End-to-end multi-talker audio-visual ASR using an active speaker attention module",
+   "first_public": "2022-09",
+   "bin": "prior",
+   "decision": "include",
+   "design_m08": "one decoding pass per mouth track, transcript assigned to that face; frame-level active-speaker scores",
+   "design_m06": "mask model with attention over visual frames of one mouth track per pass",
+   "reason": "two-talker YouTube overlap"
+  },
+  {
+   "pid": "isca-inan19",
+   "pids": [
+    "isca-inan19",
+    "isca-inan19-avsepeval"
+   ],
+   "key": "t:evaluatingaudiovisualsourceseparationinthecontextofvideoconferencing",
+   "title": "Evaluating Audiovisual Source Separation in the Context of Video Conferencing",
+   "first_public": "2019",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "isca-chung20c-facefilter",
+   "pids": [
+    "isca-chung20c-facefilter"
+   ],
+   "key": "t:facefilteraudiovisualspeechseparationusingstillimages",
+   "title": "FaceFilter: Audio-visual speech separation using still images",
+   "first_public": "2020",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2107.12003",
+   "pids": [
+    "arxiv-2107.12003"
+   ],
+   "key": "t:facetronamultispeakerfacetospeechmodelbasedoncrossmodallatentrepresent",
+   "title": "Facetron: A Multi-speaker Face-to-Speech Model based on Cross-modal Latent Representations",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "speech synthesis from video"
+  },
+  {
+   "pid": "arxiv-2509.22425",
+   "pids": [
+    "arxiv-2509.22425"
+   ],
+   "key": "t:fromcoarsetofinerecursiveaudiovisualsemanticenhancementforspeechsepara",
+   "title": "From Coarse to Fine: Recursive Audio-Visual Semantic Enhancement for Speech Separation",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2608.08510",
+   "pids": [
+    "arxiv-2608.08510",
+    "arxiv-2608.08510-mcorec"
+   ],
+   "key": "t:fromspeechtointeractionanalyzingmultimodalsystemsincocktailpartyscenar",
+   "title": "From Speech to Interaction: Analyzing Multimodal Systems in Cocktail-Party Scenarios",
+   "first_public": "2026",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "later analysis of CHiME-9 MCoRec systems, no new decoder"
+  },
+  {
+   "pid": "isca-schmalenstroeer09_avdiar",
+   "pids": [
+    "isca-schmalenstroeer09_avdiar"
+   ],
+   "key": "t:fusingaudioandvideoinformationforonlinespeakerdiarization",
+   "title": "Fusing Audio and Video Information for Online Speaker Diarization",
+   "first_public": "2009",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "diarization without transcription"
+  },
+  {
+   "pid": "arxiv-2603.21664",
+   "pids": [
+    "arxiv-2603.21664"
+   ],
+   "key": "t:humanomnispeakeridentifyingwhosaidwhatandwhen",
+   "title": "HumanOmni-Speaker: Identifying Who said What and When",
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "include",
+   "design_m08": "structured identity, timestamp and transcript records from an omni-modal language model",
+   "design_m06": "omni-modal language model over the whole video",
+   "reason": "HumanOmni-Speaker benchmark"
+  },
+  {
+   "pid": "cseij-15110-hybatten",
+   "pids": [
+    "cseij-15110-hybatten"
+   ],
+   "key": "t:hybridattentionmechanismsin3dcnnfornoiseresilientlipreadingincomplexen",
+   "title": "Hybrid Attention Mechanisms in 3D CNN for Noise-Resilient Lip Reading in Complex Environments",
+   "first_public": "2025",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker recognition (noise or interfering speech treated as corruption)"
+  },
+  {
+   "pid": "arxiv-2308.08143",
+   "pids": [
+    "arxiv-2308.08143"
+   ],
+   "key": "t:iianetanintraandintermodalityattentionnetworkforaudiovisualspeechsepar",
+   "title": "IIANet: An Intra- and Inter-Modality Attention Network for Audio-Visual Speech Separation",
+   "first_public": "2024",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "isca-haider18b_visprosody",
+   "pids": [
+    "isca-haider18b_visprosody"
+   ],
+   "key": "t:improvingresponsetimeofactivespeakerdetectionusingvisualprosodyinforma",
+   "title": "Improving Response Time of Active Speaker Detection Using Visual Prosody Information Prior to Articulation",
+   "first_public": "2018",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "active speaker detection without transcription"
+  },
+  {
+   "pid": "doi-10.3390-s23042053",
+   "pids": [
+    "doi-10.3390-s23042053",
+    "pmc-9963439-avsrnoisy",
+    "pmc-9963439-lipnoise"
+   ],
+   "key": "t:improvingspeechrecognitionperformanceinnoisyenvironmentsbyenhancinglip",
+   "title": "Improving Speech Recognition Performance in Noisy Environments by Enhancing Lip Reading Accuracy",
+   "first_public": "2023",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker recognition (noise or interfering speech treated as corruption)"
+  },
+  {
+   "pid": "isca-wu25h-lingconstraints",
+   "pids": [
+    "isca-wu25h-lingconstraints"
+   ],
+   "key": "t:incorporatinglinguisticconstraintsfromexternalknowledgesourceforaudiov",
+   "title": "Incorporating Linguistic Constraints from External Knowledge Source for Audio-Visual Target Speaker",
+   "first_public": "2025",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "isca-li24v-multichannelav",
+   "pids": [
+    "isca-li24v-multichannelav"
+   ],
+   "key": "t:jointspeakerfeatureslearningforaudiovisualmultichannelspeechseparation",
+   "title": "Joint Speaker Features Learning for Audio-visual Multichannel Speech Separation and Recognition",
+   "first_public": "2024-09",
+   "bin": "prior",
+   "decision": "include",
+   "design_m08": "one transcript per queried target face",
+   "design_m06": "separation front end conditioned on the target face and speaker features",
+   "reason": "LRS3 multi-channel simulated overlap"
+  },
+  {
+   "pid": "isca-liang25d-lightl2s",
+   "pids": [
+    "isca-liang25d-lightl2s",
+    "isca-liang25d_interspeech"
+   ],
+   "key": "t:lightl2sultralowcomplexityliptospeechsynthesisformultispeakerscenarios",
+   "title": "LightL2S: Ultra-Low Complexity Lip-to-Speech Synthesis for Multi-Speaker Scenarios",
+   "first_public": "2025",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "speech synthesis from video"
+  },
+  {
+   "pid": "isca-li20q-cocktail",
+   "pids": [
+    "isca-li20q-cocktail"
+   ],
+   "key": "t:listenwatchandunderstandatthecocktailpartyaudiovisualcontextualspeechs",
+   "title": "Listen, Watch and Understand at the Cocktail Party: Audio-Visual-Contextual Speech Separation",
+   "first_public": "2020",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "pids": [
+    "arxiv-2502.10447"
+   ],
+   "key": "t:mohavemixtureofhierarchicalaudiovisualexpertsforrobustspeechrecognitio",
+   "title": "MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker AVSR (mixture of experts or projectors, not speech mixtures)"
+  },
+  {
+   "pid": "arxiv-2510-04136-mome",
+   "pids": [
+    "arxiv-2510-04136-mome",
+    "arxiv-2510.04136"
+   ],
+   "key": "t:momemixtureofmatryoshkaexpertsforaudiovisualspeechrecognition",
+   "title": "MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition",
+   "first_public": "2025",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker AVSR (mixture of experts or projectors, not speech mixtures)"
+  },
+  {
+   "pid": "isca-wang22s-mmc",
+   "pids": [
+    "isca-wang22s-mmc"
+   ],
+   "key": "t:multimodalmulticorrelationlearningforaudiovisualspeechseparation",
+   "title": "Multi-Modal Multi-Correlation Learning for Audio-Visual Speech Separation",
+   "first_public": "2022",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "doi-10.3390-s23041834",
+   "pids": [
+    "doi-10.3390-s23041834",
+    "pmc-9959127-wav2lip-avsr"
+   ],
+   "key": "t:multimodalsensorinputarchitecturewithdeeplearningforaudiovisualspeechr",
+   "title": "Multimodal Sensor-Input Architecture with Deep Learning for Audio-Visual Speech Recognition in Wild",
+   "first_public": "2023",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker recognition (noise or interfering speech treated as corruption)"
+  },
+  {
+   "pid": "pmc-6929047-avdiarization",
+   "pids": [
+    "pmc-6929047-avdiarization"
+   ],
+   "key": "t:multimodalspeakerdiarizationusingapretrainedaudiovisualsynchronization",
+   "title": "Multimodal Speaker Diarization Using a Pre-Trained Audio-Visual Synchronization Model",
+   "first_public": "2019",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "diarization without transcription"
+  },
+  {
+   "pid": "doi-10.63317-46wjh8y2d29k",
+   "pids": [
+    "doi-10.63317-46wjh8y2d29k",
+    "lrec22-rusavic"
+   ],
+   "key": "t:multispeakeraudiovisualcorpusrusavicrussianaudiovisualspeechincars",
+   "title": "Multi-Speaker Audio-Visual Corpus RUSAVIC: Russian Audio-Visual Speech in Cars",
+   "first_public": "2022",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "dataset, corpus or challenge without a multi-talker recognizer"
+  },
+  {
+   "pid": "isca-luo21-mstcn",
+   "pids": [
+    "isca-luo21-mstcn",
+    "isca-luo21_interspeech"
+   ],
+   "key": "t:multistreamgatedandpyramidaltemporalconvolutionalneuralnetworksforaudi",
+   "title": "Multi-Stream Gated and Pyramidal Temporal Convolutional Neural Networks for Audio-Visual Speech Separation",
+   "first_public": "2021",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2502.12002",
+   "pids": [
+    "arxiv-2502.12002"
+   ],
+   "key": "t:naturall2sendtoendhighqualitymultispeakerliptospeechsynthesiswithdiffe",
+   "title": "NaturalL2S: End-to-End High-quality Multispeaker Lip-to-Speech Synthesis with Differential Digital Signal Processing",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "speech synthesis from video"
+  },
+  {
+   "pid": "pmc-6057852-avreliability",
+   "pids": [
+    "pmc-6057852-avreliability"
+   ],
+   "key": "t:neurophysiologyunderlyinginfluenceofstimulusreliabilityonaudiovisualin",
+   "title": "Neurophysiology underlying influence of stimulus reliability on audiovisual integration in the cocktail party effect",
+   "first_public": "2018",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "perception or neural study, no recognizer"
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "pids": [
+    "doi-10.26092-elib.5498"
+   ],
+   "key": "t:personalizingmyoelectricsilentspeechinterfacesviacrossspeakertraininga",
+   "title": "Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control",
+   "first_public": "2026",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "other modality, single talker"
+  },
+  {
+   "pid": "arxiv-2601.12436",
+   "pids": [
+    "arxiv-2601.12436"
+   ],
+   "key": "t:purificationbeforefusiontowardmaskfreespeechenhancementforrobustaudiov",
+   "title": "Purification Before Fusion: Toward Mask-Free Speech Enhancement for Robust Audio-Visual Speech Recognition",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2407.19224",
+   "pids": [
+    "arxiv-2407.19224"
+   ],
+   "key": "t:ravssrobustaudiovisualspeechseparationinmultispeakerscenarioswithmissi",
+   "title": "RAVSS: Robust Audio-Visual Speech Separation in Multi-Speaker Scenarios with Missing Visual Cues",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-1911.04890",
+   "pids": [
+    "arxiv-1911.04890",
+    "doi-10.1109-asru46091.2019.9004036"
+   ],
+   "key": "t:recurrentneuralnetworktransducerforaudiovisualspeechrecognition",
+   "title": "Recurrent Neural Network Transducer for Audio-Visual Speech Recognition",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-target AVSR; overlapping speech used only as corruption"
+  },
+  {
+   "pid": "arxiv-2212.11377",
+   "pids": [
+    "arxiv-2212.11377"
+   ],
+   "key": "t:reviseselfsupervisedspeechresynthesiswithvisualinputforuniversalandgen",
+   "title": "ReVISE: Self-Supervised Speech Resynthesis with Visual Input for Universal and Generalized Speech Enhancement",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "apsipa-2025-p302-clinavsr",
+   "pids": [
+    "apsipa-2025-p302-clinavsr"
+   ],
+   "key": "t:robustaudiovisualspeechrecognitioninnoisyclinicalenvironments",
+   "title": "Robust Audio-Visual Speech Recognition in Noisy Clinical Environments",
+   "first_public": "2025",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker recognition (noise or interfering speech treated as corruption)"
+  },
+  {
+   "pid": "arxiv-2409.12370",
+   "pids": [
+    "arxiv-2409.12370"
+   ],
+   "key": "t:robustaudiovisualspeechrecognitionmodelswithmixtureofexperts",
+   "title": "Robust Audiovisual Speech Recognition Models with Mixture-of-Experts",
+   "first_public": "2024",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker AVSR (mixture of experts or projectors, not speech mixtures)"
+  },
+  {
+   "pid": "arxiv-2309.17189",
+   "pids": [
+    "arxiv-2309.17189"
+   ],
+   "key": "t:rtfsnetrecurrenttimefrequencymodellingforefficientaudiovisualspeechsep",
+   "title": "RTFS-Net: Recurrent Time-Frequency Modelling for Efficient Audio-Visual Speech Separation",
+   "first_public": "2024",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2505.14336",
+   "pids": [
+    "arxiv-2505.14336",
+    "isca-cappellazzo25-smop",
+    "isca-cappellazzo25_interspeech"
+   ],
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker AVSR (mixture of experts or projectors, not speech mixtures)"
+  },
+  {
+   "pid": "arxiv-2310.19581",
+   "pids": [
+    "arxiv-2310.19581"
+   ],
+   "key": "t:seeingthroughtheconversationaudiovisualspeechseparationbasedondiffusio",
+   "title": "Seeing Through the Conversation: Audio-Visual Speech Separation based on Diffusion Model",
+   "first_public": "2023",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2103.00333",
+   "pids": [
+    "arxiv-2103.00333",
+    "doi-10.21437-interspeech.2021-23",
+    "isca-ribeiro21-silentus"
+   ],
+   "key": "t:silentversusmodalmultispeakerspeechrecognitionfromultrasoundandvideo",
+   "title": "Silent versus modal multi-speaker speech recognition from ultrasound and video",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "other modality, single talker"
+  },
+  {
+   "pid": "isca-khan13_avsp",
+   "pids": [
+    "isca-khan13_avsp"
+   ],
+   "key": "t:speakerseparationusingvisuallyderivedbinarymasks",
+   "title": "Speaker separation using visually-derived binary masks",
+   "first_public": "2013",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "isca-khan13-vissep",
+   "pids": [
+    "isca-khan13-vissep",
+    "isca-khan13_interspeech"
+   ],
+   "key": "t:speakerseparationusingvisualspeechfeaturesandsinglechannelaudio",
+   "title": "Speaker Separation Using Visual Speech Features and Single-channel Audio",
+   "first_public": "2013",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "pids": [
+    "isca-chao16-spktarget",
+    "isca-chao16_interspeech"
+   ],
+   "key": "t:speakertargetedaudiovisualmodelsforspeechrecognitionincocktailpartyenv",
+   "title": "Speaker-Targeted Audio-Visual Models for Speech Recognition in Cocktail-Party Environments",
+   "first_public": "2016-09",
+   "bin": "prior",
+   "decision": "include",
+   "design_m08": "one transcript per queried target face",
+   "design_m06": "target-face features fused without separation",
+   "reason": "GRID two-speaker single-channel mixtures; hybrid DNN-HMM"
+  },
+  {
+   "pid": "cvf-prajwal22-subword-vtp",
+   "pids": [
+    "cvf-prajwal22-subword-vtp"
+   ],
+   "key": "t:subwordlevellipreadingwithvisualattention",
+   "title": "Sub-word Level Lip Reading With Visual Attention",
+   "first_public": "2022",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker recognition (noise or interfering speech treated as corruption)"
+  },
+  {
+   "pid": "arxiv-2011.09804",
+   "pids": [
+    "arxiv-2011.09804",
+    "doi-10.1109-slt48900.2021.9383619"
+   ],
+   "key": "t:talasynchronisedmultispeakercorpusofultrasoundtongueimagingaudioandlip",
+   "title": "TaL: a synchronised multi-speaker corpus of ultrasound tongue imaging, audio, and lip videos",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "dataset, corpus or challenge without a multi-talker recognizer"
+  },
+  {
+   "pid": "isca-jiang23c-tasd",
+   "pids": [
+    "isca-jiang23c-tasd"
+   ],
+   "key": "t:targetactivespeakerdetectionwithaudiovisualcues",
+   "title": "Target Active Speaker Detection with Audio-visual Cues",
+   "first_public": "2023",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "active speaker detection without transcription"
+  },
+  {
+   "pid": "arxiv-2502.05758",
+   "pids": [
+    "arxiv-2502.05758",
+    "doi-10.1016-j.eswa.2025.126741"
+   ],
+   "key": "t:targetspeakerlipreadingbyaudiovisualselfdistillationpretrainingandspea",
+   "title": "Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker recognition (noise or interfering speech treated as corruption)"
+  },
+  {
+   "pid": "arxiv-2401.14185",
+   "pids": [
+    "arxiv-2401.14185"
+   ],
+   "key": "t:tdfnetanefficientaudiovisualspeechseparationmodelwithtopdownfusion",
+   "title": "TDFNet: An Efficient Audio-Visual Speech Separation Model with Top-down Fusion",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "doi-10.1177-23312165231186040",
+   "pids": [
+    "doi-10.1177-23312165231186040"
+   ],
+   "key": "t:theeffectofsoundlocalizationonauditoryonlyandaudiovisualspeechrecognit",
+   "title": "The Effect of Sound Localization on Auditory-Only and Audiovisual Speech Recognition in a Simulated Multitalker Environment",
+   "first_public": "2023",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "perception or neural study, no recognizer"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2023.120143",
+   "pids": [
+    "doi-10.1016-j.neuroimage.2023.120143",
+    "pmc-12956257-av-cocktailparty",
+    "pmc-12956257-avcocktail"
+   ],
+   "key": "t:theintegrationofcontinuousaudioandvisualspeechinacocktailpartyenvironm",
+   "title": "The integration of continuous audio and visual speech in a cocktail-party environment depends on attention",
+   "first_public": "2023",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "perception or neural study, no recognizer"
+  },
+  {
+   "pid": "arxiv-2309.08348",
+   "pids": [
+    "arxiv-2309.08348"
+   ],
+   "key": "t:themultimodalinformationbasedspeechprocessingmisp2023challengeaudiovis",
+   "title": "The Multimodal Information Based Speech Processing (MISP) 2023 Challenge: Audio-Visual Target Speaker Extraction",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2505.13971",
+   "pids": [
+    "arxiv-2505.13971",
+    "isca-gao25g_interspeech"
+   ],
+   "key": "t:themultimodalinformationbasedspeechprocessingmisp2025challengeaudiovis",
+   "title": "The Multimodal Information Based Speech Processing (MISP) 2025 Challenge: Audio-Visual Diarization and Recognition",
+   "first_public": "2025-05",
+   "bin": "concurrent",
+   "decision": "include",
+   "design_m08": "cascade: audio-visual diarization (speaker, start, duration) then recognition",
+   "design_m06": "cascade of diarization and per-segment recognition",
+   "reason": "MISP 2025 Task 3, real Chinese meetings"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0354673",
+   "pids": [
+    "doi-10.1371-journal.pone.0354673",
+    "pmc-13411873-configface",
+    "pmc-13411873-mcpp-adults"
+   ],
+   "key": "t:themultisensorycocktailpartyprobleminadultstheeffectsoftheconfiguralta",
+   "title": "The multisensory cocktail party problem in adults: The effects of the configural talking-face template and of facial, vocal, and linguistic identity cues on its solution",
+   "first_public": "2025",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "perception or neural study, no recognizer"
+  },
+  {
+   "pid": "isca-njuaalab-chime9",
+   "pids": [
+    "isca-njuaalab-chime9"
+   ],
+   "key": "t:thenjuaalabsystemsforthechime9mcorecchallenge",
+   "title": "The NJU-AALAB Systems for the CHiME-9 MCoRec Challenge",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design_m08": "per-speaker recognition and conversation clustering",
+   "design_m06": "cascade",
+   "reason": "CHiME-9 MCoRec"
+  },
+  {
+   "pid": "isca-sustech-chime9",
+   "pids": [
+    "isca-sustech-chime9"
+   ],
+   "key": "t:thesustechailabsystemdescriptionforchime9mcorecchallenge",
+   "title": "The SUSTech AILab System Description for CHiME-9 MCoRec Challenge",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design_m08": "per-face pipeline: target-speech extraction then recognition",
+   "design_m06": "cascade",
+   "reason": "CHiME-9 MCoRec"
+  },
+  {
+   "pid": "arxiv-2603-01415-mcorec",
+   "pids": [
+    "arxiv-2603-01415-mcorec",
+    "arxiv-2603.01415"
+   ],
+   "key": "t:theustcnercslipsystemsforthechime9mcorecchallenge",
+   "title": "The USTC-NERCSLIP Systems for the CHiME-9 MCoRec Challenge",
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "include",
+   "design_m08": "per-speaker cascade: active speaker detection, target-speech extraction, recognition",
+   "design_m06": "cascade",
+   "reason": "CHiME-9 MCoRec"
+  },
+  {
+   "pid": "isca-ahmadikalkhorani23-tdav",
+   "pids": [
+    "isca-ahmadikalkhorani23-tdav"
+   ],
+   "key": "t:timedomaintransformerbasedaudiovisualspeakerseparation",
+   "title": "Time-domain Transformer-based Audiovisual Speaker Separation",
+   "first_public": "2023",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "isca-youssef11_interspeech",
+   "pids": [
+    "isca-youssef11_interspeech"
+   ],
+   "key": "t:towardamultispeakervisualarticulatoryfeedbacksystem",
+   "title": "Toward a multi-speaker visual articulatory feedback system",
+   "first_public": "2011",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "other modality, single talker"
+  },
+  {
+   "pid": "oa-W2913918387",
+   "pids": [
+    "oa-W2913918387"
+   ],
+   "key": "t:towardsagreaterunderstandingoftheneurophysiologyofnaturalaudiovisualsp",
+   "title": "Towards a Greater Understanding of the Neurophysiology of Natural Audiovisual Speech Processing: a System Identification Approach to EEG",
+   "first_public": "2016",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "perception or neural study, no recognizer"
+  },
+  {
+   "pid": "arxiv-2201.10439",
+   "pids": [
+    "arxiv-2201.10439",
+    "isca-serdyuk22-videofrontend",
+    "isca-serdyuk22_interspeech"
+   ],
+   "key": "t:transformerbasedvideofrontendsforaudiovisualspeechrecognitionforsingle",
+   "title": "Transformer-Based Video Front-Ends for Audio-Visual Speech Recognition for Single and Multi-Person Video",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "multi-person video with one talker at a time"
+  },
+  {
+   "pid": "isca-wu24h-unifiedav",
+   "pids": [
+    "isca-wu24h-unifiedav"
+   ],
+   "key": "t:unifiedaudiovisualcuesfortargetspeakerextraction",
+   "title": "Unified Audio Visual Cues for Target Speaker Extraction",
+   "first_public": "2024",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "isca-makishima25b-unifiedav",
+   "pids": [
+    "isca-makishima25b-unifiedav",
+    "isca-makishima25b_interspeech"
+   ],
+   "key": "t:unifiedaudiovisualmodelingforrecognizingwhichfacespokewhenandwhatinmul",
+   "title": "Unified Audio-Visual Modeling for Recognizing Which Face Spoke When and What in Multi-Talker Overlapped Speech",
+   "first_public": "2025-08",
+   "bin": "target",
+   "decision": "target",
+   "design_m08": "single serialized sequence: start and end tags, face tag and words per utterance",
+   "design_m06": "one encoder over the mixture and all face streams concatenated in time, SOT decoder",
+   "reason": "the target"
+  },
+  {
+   "pid": "isca-makishima26b_interspeech",
+   "pids": [
+    "isca-makishima26b_interspeech"
+   ],
+   "key": "t:unifiedaudiovisualmodelingtorecognizewhichfacespokewhenandwhatinscenar",
+   "title": "Unified Audio-Visual Modeling to Recognize Which Face Spoke When and What in Scenarios with On- and Off-Screen Participants",
+   "first_public": "2026-08",
+   "bin": "later",
+   "decision": "include",
+   "design_m08": "single serialized sequence with face tags and an off-screen token",
+   "design_m06": "as the target",
+   "reason": "same group, adds off-screen speakers"
+  },
+  {
+   "pid": "isca-khan15-avsep",
+   "pids": [
+    "isca-khan15-avsep"
+   ],
+   "key": "t:usingaudioandvisualinformationforsinglechannelspeakerseparation",
+   "title": "Using audio and visual information for single channel speaker separation",
+   "first_public": "2015",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2018.2835719",
+   "pids": [
+    "doi-10.1109-taslp.2018.2835719"
+   ],
+   "key": "t:usingvisualspeechinformationinmaskingmethodsforaudiospeakerseparation",
+   "title": "Using Visual Speech Information in Masking Methods for Audio Speaker Separation",
+   "first_public": "2018",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2210.06177",
+   "pids": [
+    "arxiv-2210.06177",
+    "isca-li22ba-vcse"
+   ],
+   "key": "t:vcsetimedomainvisualcontextualspeakerextractionnetwork",
+   "title": "VCSE: Time-Domain Visual-Contextual Speaker Extraction Network",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "arxiv-2202.09081-vcvts",
+   "pids": [
+    "arxiv-2202.09081-vcvts"
+   ],
+   "key": "t:vcvtsmultispeakervideotospeechsynthesisviacrossmodalknowledgetransferf",
+   "title": "VCVTS: Multi-Speaker Video-to-Speech Synthesis via Cross-Modal Knowledge Transfer from Voice Conversion",
+   "first_public": "2022",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "speech synthesis from video"
+  },
+  {
+   "pid": "arxiv-2506.04635",
+   "pids": [
+    "arxiv-2506.04635",
+    "arxiv-2506.04635-vicocktail",
+    "isca-nguyen25d-vicocktail",
+    "isca-nguyen25d_interspeech"
+   ],
+   "key": "t:vicocktailautomatedmultimodaldatacollectionforvietnameseaudiovisualspe",
+   "title": "ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "single-talker recognition (noise or interfering speech treated as corruption)"
+  },
+  {
+   "pid": "arxiv-2207.06020",
+   "pids": [
+    "arxiv-2207.06020",
+    "isca-hong22-viscontext",
+    "isca-hong22_interspeech"
+   ],
+   "key": "t:visualcontextdrivenaudiofeatureenhancementforrobustendtoendaudiovisual",
+   "title": "Visual Context-driven Audio Feature Enhancement for Robust End-to-End Audio-Visual Speech Recognition",
+   "first_public": "date unresolved",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "pmc-7308176-cocktail",
+   "pids": [
+    "pmc-7308176-cocktail",
+    "pmc7308176"
+   ],
+   "key": "t:visualenhancementofrelevantspeechinacocktailparty",
+   "title": "Visual Enhancement of Relevant Speech in a Cocktail Party",
+   "first_public": "2020",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "separation, extraction or enhancement without transcription of overlapped talkers"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.3675-12.2013",
+   "pids": [
+    "doi-10.1523-jneurosci.3675-12.2013"
+   ],
+   "key": "t:visualinputenhancesselectivespeechenvelopetrackinginauditorycortexatac",
+   "title": "Visual input enhances selective speech envelope tracking in auditory cortex at a \"cocktail party\"",
+   "first_public": "2013",
+   "bin": "excluded",
+   "decision": "exclude",
+   "reason": "perception or neural study, no recognizer"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "pids": [
+    "arxiv-1809.02108",
+    "doi-10.1109-tpami.2018.2889052"
+   ],
+   "key": "t:ref-1afourasetal2018deepaudiovisualspeechrecognition",
+   "title": "[1] Afouras et al. 2018, Deep audio-visual speech recognition",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "single-talker AVSR"
+  },
+  {
+   "pid": "arxiv-2109.09536",
+   "pids": [
+    "arxiv-2109.09536"
+   ],
+   "key": "t:ref-2serdyuketal2021avsrisworth32x32x8voxels",
+   "title": "[2] Serdyuk et al. 2021, AVSR is worth 32x32x8 voxels",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "single-talker AVSR"
+  },
+  {
+   "pid": "arxiv-2102.06657",
+   "pids": [
+    "arxiv-2102.06657"
+   ],
+   "key": "t:ref-3maetal2021endtoendavsrwithconformers",
+   "title": "[3] Ma et al. 2021, End-to-end AVSR with conformers",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "single-talker AVSR"
+  },
+  {
+   "pid": "arxiv-2201.01763",
+   "pids": [
+    "arxiv-2201.01763",
+    "isca-shi22-robustav",
+    "isca-shi22_interspeech"
+   ],
+   "key": "t:ref-4shietal2022robustselfsupervisedavsr",
+   "title": "[4] Shi et al. 2022, Robust self-supervised AVSR",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "single-talker AVSR; babble and interfering speech as noise"
+  },
+  {
+   "pid": "cvf-hong23-watchlisten",
+   "pids": [
+    "cvf-hong23-watchlisten",
+    "arxiv-2303.08536",
+    "cvf-hong23-avrelscore",
+    "cvf-hong23-wol",
+    "doi-10.1109-cvpr52729.2023.01801"
+   ],
+   "key": "t:ref-5hongetal2023watchorlisten",
+   "title": "[5] Hong et al. 2023, Watch or listen",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "single-talker AVSR"
+  },
+  {
+   "pid": "t:chung2016outoftime",
+   "pids": [
+    "t:chung2016outoftime"
+   ],
+   "key": "t:ref-8chungandzisserman2016outoftime",
+   "title": "[8] Chung and Zisserman 2016, Out of time",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "audio-visual synchronisation, no transcription"
+  },
+  {
+   "pid": "t:ren2016looklisten",
+   "pids": [
+    "t:ren2016looklisten"
+   ],
+   "key": "t:ref-9renetal2016looklistenandlearn",
+   "title": "[9] Ren et al. 2016, Look, listen and learn",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "speaker identification, no transcription"
+  },
+  {
+   "pid": "arxiv-1809.08001",
+   "pids": [
+    "arxiv-1809.08001"
+   ],
+   "key": "t:ref-10chungetal2019perfectmatch",
+   "title": "[10] Chung et al. 2019, Perfect match",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "audio-visual synchronisation, no transcription"
+  },
+  {
+   "pid": "t:roth2020ava",
+   "pids": [
+    "t:roth2020ava"
+   ],
+   "key": "t:ref-11rothetal2020avaactivespeaker",
+   "title": "[11] Roth et al. 2020, AVA active speaker",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "active speaker detection dataset"
+  },
+  {
+   "pid": "t:tao2021talknet",
+   "pids": [
+    "t:tao2021talknet"
+   ],
+   "key": "t:ref-12taoetal2021issomeonespeaking",
+   "title": "[12] Tao et al. 2021, Is someone speaking?",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "active speaker detection, no transcription"
+  },
+  {
+   "pid": "t:kim2021lookwho",
+   "pids": [
+    "t:kim2021lookwho"
+   ],
+   "key": "t:ref-13kimetal2021lookwhoistalking",
+   "title": "[13] Kim et al. 2021, Look who is talking",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "active speaker detection, no transcription"
+  },
+  {
+   "pid": "t:wuerkaixi2022rethinking",
+   "pids": [
+    "t:wuerkaixi2022rethinking"
+   ],
+   "key": "t:ref-14wuerkaixietal2022rethinkingaudiovisualsynchroniz",
+   "title": "[14] Wuerkaixi et al. 2022, Rethinking audio-visual synchronization for ASD",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "active speaker detection, no transcription"
+  },
+  {
+   "pid": "t:braga2020multiperson",
+   "pids": [
+    "t:braga2020multiperson"
+   ],
+   "key": "t:ref-15bragaetal2020endtoendmultipersonaudiovisualasr",
+   "title": "[15] Braga et al. 2020, End-to-end multi-person audio/visual ASR",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "attention over several face tracks, one talker at a time (as the target describes it)"
+  },
+  {
+   "pid": "t:target-refs-16-20",
+   "pids": [
+    "t:target-refs-16-20"
+   ],
+   "key": "t:ref-1620deepclusteringaudioonlymultispeakerasrandsepar",
+   "title": "[16]-[20] deep clustering, audio-only multi-speaker ASR and separation",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "audio only"
+  },
+  {
+   "pid": "t:target-refs-21-24",
+   "pids": [
+    "t:target-refs-21-24"
+   ],
+   "key": "t:ref-2124whispermakishima2023kanda2020sottripathi2020",
+   "title": "[21]-[24] Whisper, Makishima 2023, Kanda 2020 SOT, Tripathi 2020",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "audio-only output-format lineage (timestamps, SOT)"
+  },
+  {
+   "pid": "arxiv-1809.00496",
+   "pids": [
+    "arxiv-1809.00496"
+   ],
+   "key": "t:ref-25lrs3ted",
+   "title": "[25] LRS3-TED",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "t:target-refs-26-30",
+   "pids": [
+    "t:target-refs-26-30"
+   ],
+   "key": "t:ref-2630mobilenetv3transformerspeechtransformerswishra",
+   "title": "[26]-[30] MobileNetV3, Transformer, Speech-Transformer, Swish, RAdam",
+   "first_public": "prior",
+   "bin": "target reference",
+   "decision": "exclude",
+   "reason": "architecture and optimiser references"
+  },
+  {
+   "pid": "arxiv-2303.06341",
+   "pids": [
+    "arxiv-2303.06341"
+   ],
+   "key": "t:npuaslpmisp2022avdr",
+   "title": "The NPU-ASLP System for Audio-Visual Speech Recognition in MISP 2022 Challenge",
+   "first_public": "2023-03",
+   "bin": "prior",
+   "decision": "include",
+   "design_m08": "cascade: speaker diarization segments, then separation and audio-visual recognition (MISP 2022 AVDR)",
+   "design_m06": "diarization-guided separation per speaker, then recognition",
+   "reason": "MISP 2022 AVDR, real Chinese home conversations; added through the MISP 2025 description of earlier cascades"
+  }
+ ],
+ "tally": {
+  "slot_filled_unique": 3271,
+  "string_match_unique": 101,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "one transcript per queried target face (the face video is the key), no timestamps",
+   "n": 6,
+   "tier": "pattern match",
+   "population_unique": 9
+  },
+  "state_of_the_art": {
+   "pid": "isca-makishima26b_interspeech",
+   "year": 2026,
+   "metric": "VWER, two utterances, all speakers on-screen, simulated LRS3 mixtures on the split procedure of the target with expanded data; VTER rises to 3.6% against 3.2% for this method re-run, which remains the best timing result",
+   "value": 27.9,
+   "unit": "% VWER",
+   "timing": "later"
+  },
+  "read": 7,
+  "read_prior": [
+   "arxiv-2303.06341",
+   "isca-rose21-overlapav",
+   "isca-rose22-activespeaker",
+   "isca-wu21e-cocktail"
+  ],
+  "unread": 1,
+  "confirmed_unique": 16,
+  "known_item_recall": 1.0
+ }
+}

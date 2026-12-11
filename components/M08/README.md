@@ -214,6 +214,31 @@ Topics searched for this component across the whole field, and the confirmed pap
 | nosrc-liu2025 |  |  |
 | nosrc-gallegosayala2014 |  |  |
 
+## multi-talker-av-recognition-face-attributed-output
+
+- Table: [`multi-talker-av-recognition-face-attributed-output.csv`](multi-talker-av-recognition-face-attributed-output.csv) (3271 slot-filled, 101 pattern match, usual design in 6, 7 read in full)
+- Inclusion rule: Audio-visual speech recognizers whose test input contains two or more simultaneously transcribed talkers (overlapped or multi-talker speech) and whose output transcripts are tied to talkers, merged by real title, plus every decoder the target cites. Boundary: single-target systems that treat interfering speech as noise, multi-person video with one talker at a time, separation or extraction without transcription, active speaker detection or diarization without transcription, synthesis, datasets, perception studies and audio-only systems are excluded.
+- Used in: [Unified Audio-Visual Modeling for Recognizing Which Face Spoke When and What in Multi-Talker Overlapped Speech and Video](../../reviews/unified-audio-visual-modeling-for-recognizing-which-face-spoke-when-and-what-in-multi-talker-overlap/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Audio-visual Multi-channel Recognition of Overlapped Speech |  |  |
+| Audio-visual multi-channel speech separation, dereverberation and recognition |  |  |
+| Audio-Visual Multi-Talker Speech Recognition in A Cocktail Party |  |  |
+| Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset |  |  |
+| Cocktail-Party Audio-Visual Speech Recognition |  |  |
+| End-to-end audio-visual speech recognition for overlapping speech |  |  |
+| End-to-end multi-talker audio-visual ASR using an active speaker attention module |  |  |
+| HumanOmni-Speaker: Identifying Who said What and When |  |  |
+| Joint Speaker Features Learning for Audio-visual Multichannel Speech Separation and Recognition |  |  |
+| Speaker-Targeted Audio-Visual Models for Speech Recognition in Cocktail-Party Environments |  |  |
+| The Multimodal Information Based Speech Processing (MISP) 2025 Challenge: Audio-Visual Diarization and Recognition |  |  |
+| The NJU-AALAB Systems for the CHiME-9 MCoRec Challenge |  |  |
+| The SUSTech AILab System Description for CHiME-9 MCoRec Challenge |  |  |
+| The USTC-NERCSLIP Systems for the CHiME-9 MCoRec Challenge |  |  |
+| Unified Audio-Visual Modeling to Recognize Which Face Spoke When and What in Scenarios with On- and Off-Screen Participants |  |  |
+| The NPU-ASLP System for Audio-Visual Speech Recognition in MISP 2022 Challenge |  |  |
+
 ## neural-decoder-confidence-gated-output
 
 - Table: [`neural-decoder-confidence-gated-output.csv`](neural-decoder-confidence-gated-output.csv) (3268 slot-filled, 6 pattern match, usual design in 3, 4 read in full)
