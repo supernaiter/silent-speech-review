@@ -2605,6 +2605,17 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model | 2025 |  |
 | Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
 
+## noninvasive-speech-production-cross-device-pooled-training
+
+- Table: [`noninvasive-speech-production-cross-device-pooled-training.csv`](noninvasive-speech-production-cross-device-pooled-training.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Non-invasive EEG or surface-EMG decoders of produced speech (silent, attempted, imagined or overt) that train on data from more than one person or recording device and report a test on a person or device in the pool; classified by what is pooled (other participants on the same device; other devices or tasks; patient plus healthy data). Boundary: perception-only decoders, invasive recordings, reviews and datasets without a decoder are excluded; versions count once.
+- Used in: [Large-scale training data enhances silent speech decoding with around-ear EEG](../../reviews/large-scale-training-data-enhances-silent-speech-decoding-with-around-ear-eeg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations | 2025 |  |
+| A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations | 2025 |  |
+
 ## normal-speech-model-transfer-to-unvoiced-or-body-conducted-input
 
 - Table: [`normal-speech-model-transfer-to-unvoiced-or-body-conducted-input.csv`](normal-speech-model-transfer-to-unvoiced-or-body-conducted-input.csv) (1526 slot-filled, 155 pattern match, usual design in 2, 6 read in full)
