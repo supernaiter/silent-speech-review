@@ -4991,6 +4991,27 @@
    "loc": "Sec. III",
    "quote": "we replaced the Wasserstein GAN [44] with a Least Squares GAN",
    "by": "end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks"
+  },
+  {
+   "pid": "arxiv-1708.01204",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "backpropagation using mean squared error ( L2) loss",
+   "added_by": "whispered-to-voiced-alaryngeal-speech-conversion-with-generative-adversarial-networks"
+  },
+  {
+   "pid": "arxiv-1710.09798",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "The loss function we used for all our networks was a combination of mean squared error (MSE) and correlation",
+   "added_by": "whispered-to-voiced-alaryngeal-speech-conversion-with-generative-adversarial-networks"
+  },
+  {
+   "pid": "isca-gonzalez17_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3.1; Sec. 3.4; Table 2",
+   "quote": "RNN 5.56 4.50 23.77 13.23",
+   "added_by": "whispered-to-voiced-alaryngeal-speech-conversion-with-generative-adversarial-networks"
   }
  ],
  "known_item_recall": {
@@ -5038,7 +5059,8 @@
  "used_by": [
   "end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks",
   "improving-neural-silent-speech-interface-models-by-adversarial-training",
-  "lip-to-speech-synthesis-with-visual-context-attentional-gan"
+  "lip-to-speech-synthesis-with-visual-context-attentional-gan",
+  "whispered-to-voiced-alaryngeal-speech-conversion-with-generative-adversarial-networks"
  ],
  "inclusion_rule_lip-to-speech-synthesis-with-visual-context-attentional-gan": "Published all-signal table, redrawn for the video-to-speech population of the M06 audit at the target date (14 prior, 6 [concurrent]). Design compared: an adversarial loss on the video-to-speech mapping network itself (discriminator or critic), and whether discriminators judge several output resolutions. Boundary: off-the-shelf GAN vocoders and domain-adversarial speaker removal do not count; versions once.",
  "prior_time_tally_lip-to-speech-synthesis-with-visual-context-attentional-gan": {
@@ -5316,5 +5338,64 @@
   "recall": 1.0,
   "missed": [],
   "note": "seeds = video-to-speech systems cited by the target and present in the collection; found = included in the population"
+ },
+ "inclusion_rule_whispered-to-voiced-alaryngeal-speech-conversion-with-generative-adversarial-networks": "The prior population of the M08 topic of this review (44 decoders that synthesize speech from a measured non-acoustic signal, first public before 2018-02), classified by whether any stage that produces speech, the sensor-to-speech mapping or a post-filter on its output, is trained with an adversarial (discriminator or critic) loss. Boundary as in the published rule; the target counts because its post-filter input is decoded from PMA.",
+ "prior_time_tally_whispered-to-voiced-alaryngeal-speech-conversion-with-generative-adversarial-networks": {
+  "cutoff": "target first public 2018-08; prior before 2018-02; [concurrent] 2018-02 to 2019-02",
+  "population_unique": 44,
+  "design_counts": [
+   {
+    "design": "adversarial loss at any stage (mapping or post-filter)",
+    "n": 0,
+    "of": 44
+   },
+   {
+    "design": "no adversarial term at any stage (regression, likelihood, unit selection or rule-based)",
+    "n": 43,
+    "of": 44,
+    "basis": "40 studies with text: no adversarial, GAN or discriminator term anywhere in the main text (every main text checked, not a sample); 3 with no available text, first public before generative adversarial networks were introduced (2014-06): doi-10.1016-j.specom.2007.09.001, cited:target-ref-10, cited:target-ref-2"
+   },
+   {
+    "design": "unclassified",
+    "n": 1,
+    "of": 44,
+    "pids": [
+     "cited:target-ref-16"
+    ]
+   }
+  ],
+  "concurrent_unique": 7,
+  "concurrent_adversarial": 0,
+  "note": "the same scan over the 7 concurrent systems finds no adversarial term",
+  "outside_population": {
+   "isca-shah18b_interspeech": "2018-09, GAN for non-audible murmur to whisper conversion (acoustic input) [concurrent]",
+   "Kaneko et al. 2017, doi 10.1109/ICASSP.2017.7953090": "2017-03, GAN post-filter for statistical parametric speech synthesis (text input), prior",
+   "Pascual et al. 2017 (SEGAN), doi 10.21437/Interspeech.2017-1428": "2017-03, enhancement GAN for noisy speech (acoustic input), prior, the target lineage"
+  }
+ },
+ "usual_approach_at_target_time_whispered-to-voiced-alaryngeal-speech-conversion-with-generative-adversarial-networks": {
+  "design": "no adversarial term at any stage (regression, likelihood, unit selection or rule-based mapping)",
+  "n": 43,
+  "matched": 43,
+  "population": 44,
+  "tier": "confirmed"
+ },
+ "state_of_the_art_whispered-to-voiced-alaryngeal-speech-conversion-with-generative-adversarial-networks": {
+  "pid": "arxiv-2209.06337",
+  "year": 2022,
+  "metric": "EMA-to-speech transcription WER, MNGU0 single speaker, mapping trained with HiFi-GAN adversarial losses",
+  "value": 18.5,
+  "unit": "%",
+  "timing": "later"
+ },
+ "known_item_recall_whispered-to-voiced-alaryngeal-speech-conversion-with-generative-adversarial-networks": {
+  "seeds": [
+   "isca-gonzalez17_interspeech",
+   "doi-10.1109-taslp-2017-2757263"
+  ],
+  "seeds_in_collection": 2,
+  "found": 2,
+  "recall": 1.0,
+  "note": "decoders the target cites in the setting that have a record; Toda et al. 2008 and Nakamura et al. 2011 have none and are counted from the target text"
  }
 }
