@@ -1,0 +1,12 @@
+{
+ "short": "No shared benchmark: 95.73% frame accuracy on a private car test set, 0.99 points over its own audio-only detector. Bilinear fusion and teacher-student training each add under a point.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "frame-level speech/non-speech detection on an in-house 6-hour car audio-visual test set; downstream CER on a 3-hour in-house car recognition test",
+  "paper": "95.73% accuracy, 99.16% AUC (TS-FBP); 17.09% CER",
+  "prior_best": null,
+  "today": null,
+  "basis": "No other system reports on the in-house sets; earlier audio-visual detectors report on public corpora such as CRSS-4ENGLISH-14 (87.2% F-score, noisy tablet) [@tao2018advlstm], a different corpus, metric and condition."
+ },
+ "position": "The headline, 95.73% frame accuracy and 99.16% AUC on an in-house 6-hour car test set against 94.74% and 98.85% for the authors' own audio-only detector [@zhou2021avvad], has no shared measure with the field at publication or today: no other system reports on this set, and the earlier audio-visual detectors report on public corpora such as CRSS-4ENGLISH-14 (87.2% F-score on noisy tablet data) [@tao2018advlstm]. The paper changes two components, fusion (M06) and training-only supervision (M02), and both are standard. Factorized bilinear pooling is new among the 13 earlier audio-visual detectors (Appendix), but it was borrowed from visual question answering [@yu2017mfb] and lifts accuracy over concatenation by 0.55 points on one test set with no run spread<!--calc-->. The teacher-student loss, cross entropy plus KL divergence to an audio-only teacher, is the loss Afouras et al. used for lip reading [@afouras2020asr]; it adds 0.19 and 0.07 accuracy points (Table 2)<!--calc-->. The 24.15% CER reduction is almost entirely removed insertions, and the KL-only baseline it is compared against ends 6.71 points below its own teacher, which says more about the re-implementation than about the method<!--calc-->."
+}
