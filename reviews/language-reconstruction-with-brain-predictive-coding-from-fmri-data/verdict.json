@@ -1,0 +1,12 @@
+{
+ "short": "Best reported score on the leakage-free Narratives split when it appeared (27.80 vs 21.76 BLEU-1) with test-matched tuning; an extra brain-region branch helps, upcoming-word prediction is not shown.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Narratives fMRI-to-text, leakage-free cross-subject split of Yin et al., 40-frame (60 s) windows, BLEU-1, free-running decoding",
+  "paper": "27.80",
+  "prior_best": "21.76 for UniCoRN [@xi2023unicorn] as re-run by the authors",
+  "today": null,
+  "basis": "The only prior system evaluated on this split is UniCoRN, re-run by the authors, and the loss weight for each window matches the test-best value; a later decoder (Lv et al. 2025) reports beating its baselines on a subject- and stimulus-disjoint split without a Narratives BLEU-1 value, so the current best is open."
+ },
+ "position": "When it appeared (arXiv, 2024-05) PredFT gave the best reported BLEU-1 on the leakage-free cross-subject Narratives split, 27.80 for 60 s windows against 21.76 for UniCoRN re-run by the authors [@yin2026predft; @xi2023unicorn], with a loss weight matching the test-best value at each window; a [later] decoder reports beating its baselines on a subject- and stimulus-disjoint fMRI split [@lv2025endtoend] with no Narratives BLEU-1 to set against 27.80, so whether it still leads is open. The side network (M06), a second encoder over a cortical subset fused into the decoder, is ahead by design: none of 32 earlier brain-to-language decoders fuses region-specific encoders (Appendix). Its ablation gain of 5.6 to 9.8 BLEU-1 does not survive the least favourable loss weight in 3 of 6 settings (Tables 4, 5). The predictive-coding reading is not supported: a side target starting at the current frame comes within 1.8 BLEU-1 of the best future offset (Fig. 7), so the future-word target (M02) is standard in effect."
+}

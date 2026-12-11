@@ -2675,7 +2675,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`brain-region-grouped-multi-view-encoder.csv`](brain-region-grouped-multi-view-encoder.csv) (7345 slot-filled, 688 pattern match, usual design in 32, 2 read in full)
 - Inclusion rule: The brain-signal language-decoder population of the published brain-text tables (any recording modality; multi-word language output; versions merged). Design compared: whether channels or electrodes are grouped by scalp or cortical region and encoded by separate region-specific encoders whose outputs are fused, versus one encoder over all channels. Boundary: channel selection or attention weights over a single encoder do not count; separate encoders per recording modality do not count. prior = first public before 2023-11; [concurrent] 2023-11 to 2024-11 (target first public 2024-05, arXiv v1); [later] after 2024-11.
-- Used in: [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../../reviews/eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/)
+- Used in: [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../../reviews/eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/), [Language Reconstruction with Brain Predictive Coding from fMRI Data](../../reviews/language-reconstruction-with-brain-predictive-coding-from-fmri-data/)
 
 ## brain-to-text-benchmark-decoder
 

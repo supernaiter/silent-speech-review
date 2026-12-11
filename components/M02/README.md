@@ -573,6 +573,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models | 2026 |  |
 | Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models | 2026 |  |
 
+## future-word-auxiliary-target-brain-to-text
+
+- Table: [`future-word-auxiliary-target-brain-to-text.csv`](future-word-auxiliary-target-brain-to-text.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Brain-signal decoders with multi-word language output (the population of the M06 region-grouped encoder table, any modality, versions merged). Design compared: a training-only loss that makes a brain-signal branch predict words that come after the current time step or window (future or upcoming words), versus no such target. Boundary: a language model's own next-word prediction over decoded text does not count; training-only targets on concurrent speech features (acoustics, articulators) are recorded separately as the closest design. prior = first public before 2023-11; [concurrent] 2023-11 to 2024-11 (target first public 2024-05, arXiv v1); [later] after 2024-11.
+- Used in: [Language Reconstruction with Brain Predictive Coding from fMRI Data](../../reviews/language-reconstruction-with-brain-predictive-coding-from-fmri-data/)
+
 ## imagined-speech-eeg-reconstruction-auxiliary-loss
 
 - Table: [`imagined-speech-eeg-reconstruction-auxiliary-loss.csv`](imagined-speech-eeg-reconstruction-auxiliary-loss.csv) (31 slot-filled, 167 pattern match, usual design in 27, 4 read in full)
