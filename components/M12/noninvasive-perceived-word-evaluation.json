@@ -109602,6 +109602,34 @@
    "loc": "Sec. 3, Results",
    "quote": "A synthetic signal with the same overlap structure reaches 22.0%, despite containing no brain activity.",
    "by": "meg-xl-data-efficient-brain-to-text-via-long-context-pre-training"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "Random model 5.3 ±0.1 0.5 ±0.1 0.7 ±0.1 0.8 ±0.1",
+   "by": "decoding-eeg-speech-perception-with-transformers-and-vae-based-data-augmentation"
+  },
+  {
+   "pid": "arxiv-2501-04359-augvae",
+   "role": "target",
+   "loc": "Sec. 7.2",
+   "quote": "it achieved a Top-1 accuracy of 4.1% and a Top-10 accuracy of 26.82% on the validation set",
+   "by": "decoding-eeg-speech-perception-with-transformers-and-vae-based-data-augmentation"
+  },
+  {
+   "pid": "arxiv-2605.24524",
+   "role": "sota",
+   "loc": "Appendix, Table 24",
+   "quote": "Both backbones operate in a near-chance regime",
+   "by": "decoding-eeg-speech-perception-with-transformers-and-vae-based-data-augmentation"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "sota",
+   "loc": "Appendix A.7",
+   "quote": "Words in train 35.9 32.9 70.0 73.4",
+   "by": "decoding-eeg-speech-perception-with-transformers-and-vae-based-data-augmentation"
   }
  ],
  "known_item_recall": {
@@ -109793,6 +109821,7 @@
  },
  "state_of_the_art_selection_towards-decoding-individual-words-from-non-invasive-brain-recordings": "Ledger sota_candidates mix tasks and metrics (speech segments, imagined classes, sentence BLEU); the chosen work reports the same step under the target protocol or a direct control of it.",
  "used_by": [
+  "decoding-eeg-speech-perception-with-transformers-and-vae-based-data-augmentation",
   "libribrain-over-50-hours-of-within-subject-meg-to-improve-speech-decoding-methods-at-scale",
   "libribrain100-one-hundred-hours-of-broad-and-deep-meg-data-for-neural-speech-decoding-at-scale",
   "meg-xl-data-efficient-brain-to-text-via-long-context-pre-training",
@@ -111218,5 +111247,131 @@
   "found": 5,
   "recall": 1.0,
   "note": "word decoders the target cites; all five in the prior population"
- }
+ },
+ "inclusion_rule_decoding-eeg-speech-perception-with-transformers-and-vae-based-data-augmentation": "Decoders of words, speech segments or sentences from scalp EEG or MEG recorded while participants perceive language (listening or reading), any decoder type. Boundary: production-only tasks, reviews, datasets without a decoder, neurophysiology without a language decoder and acoustic or envelope reconstruction are excluded; versions of one study count once; prior = first public before 2024-07-08. Design compared: a brain-free or null input control.",
+ "screen_decoding-eeg-speech-perception-with-transformers-and-vae-based-data-augmentation": {
+  "window": "prior = first public before 2024-07-08; [concurrent] 2024-07-08 to 2025-07-08 (target first public 2025-01-08, arXiv:2501.04359v1); [later] after 2025-07-08",
+  "basis": "same 24 prior studies as the decoder-architecture topic of this review",
+  "included_prior_unique": 24,
+  "included_prior": [
+   "arxiv-1908.05743-eegasr",
+   "arxiv-2006.01261-eegsep",
+   "arxiv-2009.02816",
+   "arxiv-2105.14787",
+   "arxiv-2112.02690",
+   "arxiv-2208.12266-natmi",
+   "arxiv-2309.07701",
+   "arxiv-2309.14030",
+   "arxiv-2309.16457",
+   "arxiv-2312.10987",
+   "arxiv-2403.01748",
+   "arxiv-2405.02165",
+   "arxiv-2406.01512",
+   "doi-10.1101-2023.06.22.546174-megcov",
+   "doi-10.7554-eLife.56972",
+   "isca-monesi21_interspeech",
+   "isca-soman23_interspeech",
+   "osf-6ng2k",
+   "pmc-10913025-eegsem",
+   "pmc-12770527-eegnoise",
+   "pmc-23179-invariance",
+   "pmc-25146-brainwave",
+   "pmc-4319403-bilingual",
+   "pmc-6865374-worddecode"
+  ],
+  "concurrent": [
+   "arxiv-2407.07595",
+   "arxiv-2410.14971 (BrainECHO, no record in the collection)",
+   "arxiv-2410.19986",
+   "arxiv-2410.20916",
+   "arxiv-2412.06695",
+   "pmc-12658044-word-meg",
+   "arxiv-2501.06326",
+   "arxiv-2502.17465",
+   "arxiv-2505.13446",
+   "arxiv-2506.00854"
+  ],
+  "target": [
+   "arxiv-2501-04359-augvae",
+   "arxiv-2501.04359"
+  ],
+  "unclassified": 0
+ },
+ "prior_time_tally_decoding-eeg-speech-perception-with-transformers-and-vae-based-data-augmentation": {
+  "window": "prior = first public before 2024-07-08; [concurrent] 2024-07-08 to 2025-07-08 (target first public 2025-01-08, arXiv:2501.04359v1); [later] after 2025-07-08",
+  "population_prior_unique": 24,
+  "design_counts": [
+   {
+    "design": "brain-free or null input control (noise input, shuffled input, or language-model-only null)",
+    "n": 5,
+    "of": 24,
+    "pids": [
+     "pmc-12770527-eegnoise",
+     "arxiv-2403.01748",
+     "arxiv-2406.01512",
+     "arxiv-2309.07701",
+     "arxiv-2312.10987"
+    ],
+    "kinds": {
+     "pmc-12770527-eegnoise": "noise input in training and test",
+     "arxiv-2403.01748": "Gaussian-noise input",
+     "arxiv-2406.01512": "Gaussian-noise input and random chance",
+     "arxiv-2309.07701": "language-model-only null",
+     "arxiv-2312.10987": "shuffled brain input"
+    },
+    "tier": "pattern match, unique studies, classified at the passage that reports the control; Jo et al. 2024, NeuSpeech, MAD and Wang et al. 2023 read at that passage"
+   },
+   {
+    "design": "no brain-free input control",
+    "n": 18,
+    "of": 24,
+    "pids": [
+     "arxiv-1908.05743-eegasr",
+     "arxiv-2006.01261-eegsep",
+     "arxiv-2009.02816",
+     "arxiv-2105.14787",
+     "arxiv-2112.02690",
+     "arxiv-2208.12266-natmi",
+     "arxiv-2309.16457",
+     "arxiv-2405.02165",
+     "doi-10.1101-2023.06.22.546174-megcov",
+     "doi-10.7554-eLife.56972",
+     "isca-monesi21_interspeech",
+     "isca-soman23_interspeech",
+     "osf-6ng2k",
+     "pmc-10913025-eegsem",
+     "pmc-23179-invariance",
+     "pmc-25146-brainwave",
+     "pmc-4319403-bilingual",
+     "pmc-6865374-worddecode"
+    ],
+    "tier": "pattern match, unique studies"
+   },
+   {
+    "design": "unclassified (no source text)",
+    "n": 1,
+    "of": 24,
+    "pids": [
+     "arxiv-2309.14030"
+    ]
+   }
+  ]
+ },
+ "usual_approach_decoding-eeg-speech-perception-with-transformers-and-vae-based-data-augmentation": {
+  "design": "no brain-free input control",
+  "n": 18,
+  "tier": "pattern match",
+  "population_unique": 24,
+  "note": "5 of 24 prior perception decoders run a brain-free or null control; 1 unclassified. The target reports validation values only, with no chance level, word-frequency baseline or brain-free control."
+ },
+ "state_of_the_art_decoding-eeg-speech-perception-with-transformers-and-vae-based-data-augmentation": {
+  "pid": "arxiv-2208.12266-natmi",
+  "year": 2023,
+  "timing": "prior",
+  "metric": "Brennan 2019 listening EEG (33 listeners): top-10 identification of the heard 3 s segment among 190 test segments; random model 5.3%; mean of three runs",
+  "value": 25.7,
+  "unit": "% top-10 segment accuracy (± 2.9)",
+  "note": "No later result on these data with this measure in the population; the target reports top-10 word classification over 601 classes on a validation split, a different measure; BrainECHO ([concurrent], 2024-10) reports BLEU on the same data. Word-level top-10 35.9% (seen words) and 9.7% (unseen), Appendix A.7; [later] near-chance R@10 7.21% vs 2.58% chance under fixed-length windows (arxiv-2605.24524)."
+ },
+ "target_reference_list_check_decoding-eeg-speech-perception-with-transformers-and-vae-based-data-augmentation": "Target reference list: Defossez et al. 2023 (included prior, read); Das et al. 2024 (EEG with overt speech and audio, production, excluded); Abdulghani et al. 2023, Coretto et al. 2017, Nguyen et al. 2017 (imagined speech, excluded); Nieto et al. 2022 inner-speech dataset, listed under Willett et al. (dataset, production, excluded); Gaddy and Klein 2020/2022 and Benster et al. 2024 (EMG, not scalp EEG or MEG); Brennan and Hale 2019 (dataset, no decoder); Cai and Zeng 2024, Chien et al. 2022 (EEG representation learning, no language decoder); Saldanha et al. 2022, Nishizaki 2017 (VAE augmentation outside neural signals); Denby et al. 2010 (review); Shamlo et al. 2015, Kong et al. 2020 (tools). Not cited: Krishna et al. 2019 (CTC and attention recognizers on listening EEG, prior, read), the noise-input controls of Jo et al. 2024, NeuSpeech 2024 and MAD 2024 (prior, read)."
 }
