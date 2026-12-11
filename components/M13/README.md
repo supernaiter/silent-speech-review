@@ -555,6 +555,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech-related or neural-signal decoders (any modality) whose text ties test-time or online adaptation, or inference, to latency, runtime, memory, compute, power or wearability. Boundary: training-only cost is excluded; privacy or edge-suitability claims without a measurement count as pattern matches only; versions count once.
 - Used in: [NeuroTTT: Bridging Pretrain–Downstream Task Misalignment in EEG Foundation Models via Test-Time Training](../../reviews/neurottt-bridging-pretraining-downstream-task-misalignment-in-eeg-foundation-models-via-test-tim/)
 
+## voiceless-patient-silent-speech-use
+
+- Table: [`voiceless-patient-silent-speech-use.csv`](voiceless-patient-silent-speech-use.csv) (6075 slot-filled, 101 pattern match, usual design in 5, 5 read in full)
+- Inclusion rule: Speech decoders (recognition, classification or synthesis, any non-acoustic signal including lip video) that report results from the silent articulation of people left without voice by total laryngectomy, tracheostomy or ventilation, labelled by signal, setting (laboratory session or bedside clinical use) and time since loss of voice. Boundary: decoders tested only on healthy speakers, lip video recorded before voice loss, laryngectomy participants serving only as listeners, acoustic aids (electrolarynx, voice conversion of alaryngeal audio, intraoral microphones), sEMG pitch control of an electrolarynx, alignment attempts without a reported result, implanted or EEG brain-computer interfaces for paralysis, reviews and qualitative acceptability studies without decoding results are excluded; versions merged by title; prior = first public before 2025-07, [concurrent] 2025-07 to 2026-07, [later] after 2026-07; every work the target cites on silent speech is dispositioned.
+- Used in: [Utility of a Novel Mobile Lip-Reading Application for Patients After Total Laryngectomy](../../reviews/utility-of-a-novel-mobile-lip-reading-application-for-patients-after-total-laryngectomy/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| doi-10.1044-2021_jslhr-20-00257 | 2021 |  |
+| Speaker-Independent Silent Speech Recognition from Flesh-Point Articulatory Movements Using an LSTM Neural Network | 2017 |  |
+| Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy | 2017 |  |
+| Investigating Speech Reconstruction for Laryngectomees for Silent Speech Interfaces | 2021 |  |
+| isca-cao21_interspeech |  |  |
+| Data Augmentation for End-to-end Silent Speech Recognition for Laryngectomees | 2022 |  |
+| Data Augmentation for End-to-End Silent Speech Recognition for Laryngectomees |  |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2025 |  |
+
 ## wearable-speech-sensor-on-device-inference
 
 - Table: [`wearable-speech-sensor-on-device-inference.csv`](wearable-speech-sensor-on-device-inference.csv) (6075 slot-filled, 30 pattern match, usual design in 24, 5 read in full)

@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **555 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **556 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (45) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (237) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (202) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (18) · [Other sensors](#other-sensors) (9)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (45) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (237) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (203) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (18) · [Other sensors](#other-sensors) (9)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 533; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 534; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
@@ -459,6 +459,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2026 | [TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading](reviews/tvta-trajectory-aware-viseme-guided-temporal-aggregation-for-event-based-lip-reading/) | Isolated-word lip reading from event streams | 100 words (DVS-Lip, from LRW) | Speaker-independent: 30 training, 10 test speakers | Single recording per sample | Voiced speech, visual-only input | 77.49% overall word accuracy on DVS-Lip (student; teacher 76.82%), below EventLip 79.85% |
 | 2026 | [Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses](reviews/two-heads-are-better-than-one-audio-visual-speech-error-correction-with-dual-hypotheses/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [UBG-Net: An Uncertainty-aware Bayesian Gating Network for Robust Audio-Visual Speech Recognition](reviews/ubg-net-an-uncertainty-aware-bayesian-gating-network-for-robust-audio-visual-speech-recognition/) |  |  | Not stated | Not stated | Not stated |  |
+| 2026 | [Utility of a Novel Mobile Lip-Reading Application for Patients After Total Laryngectomy](reviews/utility-of-a-novel-mobile-lip-reading-application-for-patients-after-total-laryngectomy/) | Phrase recognition from silent lip video at the bedside after total laryngectomy | Fixed phrase library, size not stated | 16 laryngectomy patients | Inpatient admission, 7 to 10 days | Silent mouthing | 43% first choice, 67% within three over 652 transactions |
 | 2026 | [VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition](reviews/vib-avsr-variational-information-bottleneck-for-noise-robust-llm-based-audio-visual-speech-recogniti/) | Sentence-level audio-visual speech recognition on LRS2 under babble and speech noise | Open vocabulary (LRS2) | Not stated (LRS2 split not named) | Not stated | Offline | LRS2 WER 2.38% clean and 17.39% babble average (noisy training) against 2.72% and 18.85% for the re-trained Llama-AVSR |
 | 2026 | [VisG AV-HuBERT: Viseme-Guided AV-HuBERT](reviews/visg-av-hubert-viseme-guided-av-hubert/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning](reviews/watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning/) |  |  | Not stated | Not stated | Not stated |  |
