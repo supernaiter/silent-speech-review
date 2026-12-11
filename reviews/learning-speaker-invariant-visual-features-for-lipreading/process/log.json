@@ -1,6 +1,6 @@
 {
  "slug": "learning-speaker-invariant-visual-features-for-lipreading",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,29 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-11T09:21:55+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-11T09:28:52+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "9 accepted, 2 accepted in part, 1 rejected. Gates after triage: check_review 0 FAIL, 1 WARN (read budget, 13 papers); verify_quotes 64 found, 0 missing; audit_tally 0 FAIL on all three audits. Body 6,923 characters.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-11T09:49:04+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 67 found, 0 missing, 2 unchecked (unstated, figure-only or no source)",
+  "topic counts M03-adversarial-speaker-removal-from-signal-encoder": "ok",
+  "topic counts M03-lipreading-visual-text-contrastive-objective": "ok",
+  "topic counts M12-cmlr-lipreading-comparison-coverage": "ok"
+ },
  "inputs": {
   "notes_sha256": "a034853f6a1e54b77347446865d0f58e8614dadf2017366556f25a81dacac19c",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +60,6 @@
  },
  "body_chars": {
   "draft": 19341,
-  "final": null
+  "final": 21493
  }
 }

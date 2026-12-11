@@ -906,6 +906,7 @@
   "cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding",
   "decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models",
   "improving-speaker-independent-lipreading-with-domain-adversarial-training",
+  "learning-speaker-invariant-visual-features-for-lipreading",
   "speaker-disentanglement-in-video-to-speech-conversion",
   "subject-disentanglement-neural-network-for-speech-envelope-reconstruction-from-eeg",
   "zero-shot-personalized-lip-to-speech-synthesis-with-face-image-based-voice-control"
@@ -1602,5 +1603,78 @@
    "isca-wand17-domainadv"
   ],
   "recall": 1.0
- }
+ },
+ "inclusion_rule_learning-speaker-invariant-visual-features-for-lipreading": "As the topic rule (non-acoustic speech decoders whose signal encoder is trained against a speaker, subject or session classifier), dated against 2025-06 (prior before 2024-12, [concurrent] 2024-12 to 2025-12, [later] after 2025-12); versions merged by title; each study labelled by the identity it removes and the mechanism; adversaries against a dataset or speaking-mode domain are labelled as such and not counted as speaker removal.",
+ "dated_recount_learning-speaker-invariant-visual-features-for-lipreading": {
+  "unique_studies_labelled": 14,
+  "prior": {
+   "n": 11,
+   "speaker_adversary_visual": [
+    "arxiv-1708.01565 (lipreading, gradient reversal, GRID words)",
+    "arxiv-2105.09652-spkdisent (video-to-speech, gradient reversal)",
+    "arxiv-2305.14359 (lip-to-speech, VAE identity/content split)",
+    "arxiv-2403.16071 (sentence lipreading, max-min mutual-information speaker regularization, GRID unseen speakers)"
+   ],
+   "session_adversary_emg": [
+    "isca-wand18_interspeech"
+   ],
+   "mode_adversary": [
+    "arxiv-2304.05574 (vocalized vs silent domain)"
+   ],
+   "no_identity_adversary": [
+    "isca-noda14_interspeech",
+    "doi-10.1007-s10489-014-0629-7",
+    "doi-10.1109-tasl.2008.2011515",
+    "arxiv-2208.04498 (user-dependent padding)",
+    "arxiv-2302.02141 (LipFormer, landmarks)"
+   ]
+  },
+  "concurrent": [
+   "arxiv-2505.13784 (dataset-domain gradient reversal, mouthing)",
+   "arxiv-2511.10935-catnet (subject gradient reversal, EEG-EMG)"
+  ],
+  "later": [
+   "arxiv-2603.18299-align"
+  ],
+  "note": "prior lip or face video decoders with a speaker adversary: 4, two of them lipreading text decoders (Wand and Schmidhuber 2017; Wu et al. 2024); neither is cited by the target; Wand and Schmidhuber 2017 adapt with untranscribed target-speaker video (transductive), unlike the target's training-speaker classifier",
+  "outside_collection_prior": [
+   "Zhang, Wang, Chen, ICIP 2021 (doi:10.1109/ICIP42928.2021.9506396), DVSR-Net, disentangled representation learning for speaker-independent lipreading; 7.8% unseen GRID WER as tabulated by bmvc23-separable-vsr Table 5"
+  ]
+ },
+ "usual_approach_learning-speaker-invariant-visual-features-for-lipreading": {
+  "design": "identity adversary on the visual encoder already in prior lipreading (gradient reversal, Wand and Schmidhuber 2017; mutual-information regularization, Wu et al. 2024)",
+  "n": 4,
+  "tier": "confirmed",
+  "population_unique": 11,
+  "pids": [
+   "arxiv-1708.01565",
+   "arxiv-2403.16071",
+   "arxiv-2105.09652-spkdisent",
+   "arxiv-2305.14359"
+  ]
+ },
+ "state_of_the_art_learning-speaker-invariant-visual-features-for-lipreading": {
+  "pid": "arxiv-2403.16071",
+  "year": 2024,
+  "metric": "GRID WER, unseen speakers 1, 2, 20, 22 (LipNet split), landmark patches with max-min mutual-information speaker regularization, no target data",
+  "value": 10.21,
+  "unit": "% WER",
+  "timing": "prior",
+  "confirmed_in_text": true,
+  "note": "best earlier lipreader with a speaker adversary on the matched split; the target reports 6.23 on the same split"
+ },
+ "read_fulltext_learning-speaker-invariant-visual-features-for-lipreading": [
+  {
+   "pid": "arxiv-2403.16071",
+   "role": "prior",
+   "loc": "Sec. 3.4; Table 4; Sec. 4.1",
+   "quote": "by attaining 1.83% WER and 10.21% WER in the seen and unseen speaker scenarios respectively"
+  },
+  {
+   "pid": "arxiv-1708.01565",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "causes the joint part of the network to learn to confuse speakers instead of separating them"
+  }
+ ]
 }
