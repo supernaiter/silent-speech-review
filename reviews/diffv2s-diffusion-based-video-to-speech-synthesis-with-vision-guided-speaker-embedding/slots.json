@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "LRS2 and LRS3 overt speech video, paired audio"
+  ],
+  "field": "Recorded overt speech video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "LRS2 pre-train and train sets; LRS3.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Mel targets; GE2E embeddings of the real audio as speaker targets"
+  ],
+  "field": "Acoustic targets from paired audio",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Frozen verification encoder.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "One training run, seeds not stated"
+  ],
+  "field": "Single training schedule, runs rarely stated",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "300k updates on one GPU; no spread.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Overt speech, audio muted"
+  ],
+  "field": "Overt speech video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Audio removed at test.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "88 x 88 lip crop, frozen AV-HuBERT LARGE"
+  ],
+  "field": "Lip or face crop",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Same front end as ReVISE (2022).",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Transformer diffusion over mel, 1000 DDIM steps"
+  ],
+  "field": "Non-diffusion acoustic decoder",
+  "n": 26,
+  "matched": 26,
+  "matched_tier": "confirmed (unique studies)",
+  "verdict": "ahead",
+  "note": "First diffusion decoder here; gain over other decoders untested.",
+  "sota": "[@choi2024v2sflow] (2024): LRS3 WER 28.5% vs 39.2% here, same table and split"
+ },
+ "M07": {
+  "choice": [
+   "Video speaker embedding (prompt tuning), similarity guidance"
+  ],
+  "field": "No use-time speaker input (5 audio, 2 face or video)",
+  "n": 26,
+  "matched": 19,
+  "matched_tier": "confirmed (unique studies)",
+  "verdict": "standard",
+  "note": "Facetron (2021) trained face features toward acoustic speaker features.",
+  "sota": "[@choi2024v2sflow] (2024): SECS 0.664 vs 0.627 here, same table"
+ },
+ "M08": {
+  "choice": [
+   "Mel spectrogram, HiFi-GAN"
+  ],
+  "field": "Spectrogram plus neural vocoder",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Waveform from HiFi-GAN.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline synthesis.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline synthesis.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Corpus transcripts; SVTS split for LRS3"
+  ],
+  "field": "Corpus references",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "LRS2 official test set.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "WER (recognizer unnamed), SECS, MOS on 20 samples"
+  ],
+  "field": "Listener test plus objective scores",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No repeated runs.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "One A6000 GPU; 1000 sampling steps"
+  ],
+  "field": "Hardware and cost",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Sampling cost not reported.",
+  "sota": "–"
+ }
+}
