@@ -857,6 +857,12 @@
    "loc": "Results, Regression",
    "quote": "Our final model scores a regression score of 0.1992 for the seen subjects and a value of 0.1301 for the unseen subjects",
    "by": "subject-disentanglement-neural-network-for-speech-envelope-reconstruction-from-eeg"
+  },
+  {
+   "pid": "arxiv-2511.10935-catnet",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "passed through a gradient reversal layer to a domain discriminator that encourages subject-invariant feature learning"
   }
  ],
  "known_item_recall": {
@@ -909,6 +915,7 @@
   "learning-speaker-invariant-visual-features-for-lipreading",
   "speaker-disentanglement-in-video-to-speech-conversion",
   "subject-disentanglement-neural-network-for-speech-envelope-reconstruction-from-eeg",
+  "subject-invariant-dynamic-graph-modeling-for-cross-subject-eeg-imagined-speech-decoding",
   "zero-shot-personalized-lip-to-speech-synthesis-with-face-image-based-voice-control"
  ],
  "ledger_tally_cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding": {
@@ -1676,5 +1683,61 @@
    "loc": "Sec. 4",
    "quote": "causes the joint part of the network to learn to confuse speakers instead of separating them"
   }
- ]
+ ],
+ "prior_time_tally_subject-invariant-dynamic-graph-modeling-for-cross-subject-eeg-imagined-speech-decoding": {
+  "window": "prior = first public before 2026-03; [concurrent] 2026-03 to 2027-03; [later] after 2027-03 (target first public 2026-09, Interspeech 2026 proceedings; no earlier version found)",
+  "prior_unique": 10,
+  "design_counts": [
+   {
+    "design": "adversarial identity classifier on the encoder (gradient reversal or domain-adversarial)",
+    "n": 7,
+    "of": 10,
+    "studies": [
+     "isca-wand17_lipread (2017, lip video)",
+     "isca-wand18_interspeech (2018, EMG sessions)",
+     "arxiv-2105.09652-spkdisent (2021, video-to-speech)",
+     "arxiv-2304.05574 (2023, ultrasound and lip)",
+     "arxiv-2505.13784 (2025, video to mouthing)",
+     "arxiv-2506.07572 (2025, lip video)",
+     "arxiv-2511.10935-catnet (2025-11, EEG-EMG, cross-subject)"
+    ]
+   },
+   {
+    "design": "other identity removal (VAE split or mutual-information penalty)",
+    "n": 3,
+    "of": 10,
+    "studies": [
+     "arxiv-2305.14359 (2023, lip-to-speech, VAE)",
+     "arxiv-2403.16071 (2024, lipreading, mutual information)",
+     "arxiv-2501.08693-sdnnet (2025-01, EEG speech envelope, mutual information)"
+    ]
+   }
+  ],
+  "concurrent": [
+   "arxiv-2603.18299-align (2026-03, intracortical, gradient reversal)"
+  ],
+  "excluded": [
+   "arxiv-1807.07860 (talking-face generation, not a decoder of a non-acoustic signal)",
+   "isca-niu24c_interspeech (auditory attention detection, not speech decoding)",
+   "keyword-matched decoders without identity removal: isca-noda14_interspeech (2014), doi-10.1109-tasl.2008.2011515 (2009), doi-10.1007-s10489-014-0629-7 (2015), isca-illa19_interspeech (2019), arxiv-2208.04498 (2022), doi-10.1109-tcsvt.2023.3282224 (2023)"
+  ],
+  "note": "Unique studies merged by title (four records of Wand and Schmidhuber 2017 count once); labels assigned study by study from each source text. Imagined-speech EEG decoders with a subject adversary before the target: none in this population; the nearest is CAT-Net (EEG-EMG, spoken and silent Mandarin tones)."
+ },
+ "usual_approach_subject-invariant-dynamic-graph-modeling-for-cross-subject-eeg-imagined-speech-decoding": {
+  "design": "adversarial identity classifier on the encoder (gradient reversal or domain-adversarial)",
+  "n": 7,
+  "of": 10,
+  "tier": "confirmed",
+  "population_unique": 10,
+  "pids": [
+   "isca-wand17_lipread",
+   "isca-wand18_interspeech",
+   "arxiv-2105.09652-spkdisent",
+   "arxiv-2304.05574",
+   "arxiv-2505.13784",
+   "arxiv-2506.07572",
+   "arxiv-2511.10935-catnet"
+  ]
+ },
+ "inclusion_rule_subject-invariant-dynamic-graph-modeling-for-cross-subject-eeg-imagined-speech-decoding": "Decoders of speech from a non-acoustic speech signal whose encoder is trained to remove speaker, subject or session identity (identity classifier, variational split or mutual-information penalty); GAN discriminators on generated audio, plain multi-speaker training, adaptation or conditioning without removal, and evaluation-only speaker classifiers excluded; versions merged by title."
 }
