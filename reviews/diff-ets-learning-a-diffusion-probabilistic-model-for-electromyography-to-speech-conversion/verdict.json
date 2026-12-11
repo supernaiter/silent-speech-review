@@ -1,0 +1,12 @@
+{
+ "short": "Below the best on intelligibility (32.1% vs 25.74% WER, silent EMG benchmark), but the first EMG synthesizer to raise rated naturalness with diffusion (MOS 3.70 vs 3.19), at an intelligibility cost.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "speech synthesis from silent EMG, Gaddy and Klein test set, one speaker, open vocabulary; WER of Whisper medium.en transcripts (the headline naturalness MOS is measured only against the paper's own encoder)",
+  "paper": "32.1% WER, MOS 3.70 against 3.19 for its encoder [@ren2024diffets]",
+  "prior_best": "25.74% WER for the released Gaddy and Klein model, scored with Whisper medium.en on the same silent test utterances in SU-E2S [@scheck2023su]",
+  "today": "11.89% WER with Whisper-medium [@lee2026gets]",
+  "basis": "Same test utterances and recognizer family; text normalisation of the two scorings is not stated to match; the diffusion stage is the first for EMG and raises MOS by 0.51 over the paper's own encoder at a 2.1-point WER cost."
+ },
+ "position": "On the one measure it shares with earlier work, Diff-ETS [@ren2024diffets] was below the best at publication and is further behind today: its best system scores 32.1% WER (Whisper medium.en) on the Gaddy and Klein silent test set, against 25.74% for Gaddy and Klein's released model scored with the same recognizer on the same utterances in SU-E2S [@scheck2023su], and 11.89% for the [later] GETS [@lee2026gets] today. Its headline, naturalness MOS 3.70 against 3.19 for its own encoder (Table I), is the first diffusion gain reported for EMG-to-speech, so the refinement stage is ahead as a first demonstration for EMG (Appendix), although video-to-speech had used diffusion months before [@yemini2024lipvoicer; @choi2023diffv2s]. The gain costs intelligibility: every diffusion variant raises WER over the encoder, from 30.0% to between 32.1% and 35.2%, as the authors report (§III-C). The strongest confound is the baseline: the encoder that diffusion improves is 4.26 points worse than the released model of the same architecture, and only the diffusion side receives LJSpeech pretraining, so the size of the gain on a strong encoder is open. The latency trade-off claimed in §IV is not timed anywhere in §III-C or Table I."
+}
