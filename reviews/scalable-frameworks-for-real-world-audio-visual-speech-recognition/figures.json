@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced speech (LRS3, LRS2, MuAViC)"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts; clean teacher targets during pretraining"
+     ],
+     "field": "Transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Clean teacher targets."
+    },
+    "M03": {
+     "choice": [
+      "Clean targets predicted from jointly corrupted audio and video (CAV2vec)"
+     ],
+     "field": "No corrupted-input pretraining (242 of 245); audio-only in 2, audio-visual in 1",
+     "n": 245,
+     "matched": 242,
+     "verdict": "standard",
+     "note": "Same design as the author's earlier paper."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; synthetic corruption at test"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Face video plus one microphone"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Audio and visual expert groups in the decoder (MoHAVE) on the CAV2vec encoder"
+     ],
+     "field": "Dense recogniser (242 of 245); routed experts in 3",
+     "n": 245,
+     "matched": 242,
+     "verdict": "standard",
+     "note": "5.0% to 4.9% over MoHAVE, one run each."
+    },
+    "M07": {
+     "choice": [
+      "LLM composes 5-best lists of an AVSR head and a VSR head"
+     ],
+     "field": "No LLM second pass (242 of 245); LLM correction of one list in 3",
+     "n": 245,
+     "matched": 242,
+     "verdict": "ahead",
+     "note": "9.0% to 7.9% (LRS2), 3.7% to 3.4% (LRS3) over one-list correction."
+    },
+    "M08": {
+     "choice": [
+      "Word sequence; X-to-English text in MuAViC"
+     ],
+     "field": "Word sequence",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M11": {
+     "choice": [
+      "Dataset transcripts"
+     ],
+     "field": "Dataset transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Test-split speaker counts not given."
+    },
+    "M12": {
+     "choice": [
+      "WER and N-WER with synthetic corruption; no run spread"
+     ],
+     "field": "WER on LRS2 or LRS3 with added noise",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Table 6.1 leads of 0.1 to 0.2 points."
+    },
+    "M13": {
+     "choice": [
+      "GFLOPs for the decoder; no latency"
+     ],
+     "field": "Often not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Authors concede LLM latency, no streaming."
+    }
+   }
+  }
+ ]
+}
