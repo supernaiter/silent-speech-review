@@ -1,0 +1,36 @@
+{
+ "target": "arxiv-2510-22961-sfmavsr",
+ "first_public": "2025-10",
+ "window": "prior before 2025-04; [concurrent] 2025-04 to 2026-04; [later] after 2026-04",
+ "setting": "sentence-level VSR/AVSR with text output (LRS3), one population for all slots",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "voiced LRS3 and VoxCeleb2 speech",
+  "M02": "transcripts; clean-audio distillation targets as in DistillAV (same group)",
+  "M04": "voiced speech",
+  "M05": "full-face video plus audio; DistillAV visual encoder, WavLM-large",
+  "M07": "LLM decoder, no external LM",
+  "M08": "text",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS3 test set; own noisy sets",
+  "M12": "no repeated runs; table row",
+  "M13": "parameter counts only; table row"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "modality-dropout-training",
+   "reuse": "components/M03/modality-dropout-training.json",
+   "inclusion_rule": "Studies in the VSR/AVSR population dated against 2025-10 that train one set of weights to recognise speech from audio-only, video-only and audio-visual input (modality dropout, summed per-modality losses or joint task losses), and whether that model decodes with an LLM. Boundary: shared pre-training followed by separate fine-tuning per task does not count; one LLM per task, or audio-only plus audio-visual without video-only, does not count; general multimodal assistants with no VSR/AVSR result are outside the population; mentions of u-HuBERT or USR are matches but not designs.",
+   "population_source": "components/M06/llm-avsr-token-rate-elasticity.json",
+   "metric": "LRS3 VSR/ASR/AVSR WER at matched pre-training and labelled hours"
+  }
+ ],
+ "m06": "no topic table; deciding priors AVFormer and Whisper-Flamingo read at their method sections; verdict standard",
+ "m12": "table row only; MMS-LLaMA margin goes to the claims section"
+}

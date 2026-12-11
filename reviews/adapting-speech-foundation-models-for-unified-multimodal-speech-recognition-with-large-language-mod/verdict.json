@@ -1,0 +1,12 @@
+{
+ "short": "Best one-model LRS3 system at its data scale when released and still today (21.4% lip-reading WER vs 22.3%), but the lead rests on an added speech model and a 7B LLM, and one baseline is missing.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "one set of weights for LRS3 ASR, VSR and AVSR, 1,759 h audio-visual pre-training and 433 h labelled",
+  "paper": "VSR 21.4 / ASR 0.87 / AVSR 0.80 % WER (UASR-LLM-L)",
+  "prior_best": "VSR 22.3 / ASR 1.2 / AVSR 1.1 % WER, USR Large [@haliassos2024usr]",
+  "today": "unchanged; [concurrent] USR 2.0 [@haliassos2026usr2] 21.5 / 1.3 / 1.0 % WER at the same hours",
+  "basis": "Matched audio-visual pre-training and labelled hours; UASR-LLM adds a frozen WavLM-large and Qwen 2.5-7B, USR pseudo-labels VoxCeleb2."
+ },
+ "position": "At first release UASR-LLM-L was the best one-model LRS3 system at 1,759 h of audio-visual pre-training and 433 h of labels (21.4/0.87/0.80% VSR/ASR/AVSR WER against USR Large's 22.3/1.2/1.1%), and it still is; the concurrent USR 2.0 reaches 21.5/1.3/1.0%. M03, one LoRA-tuned LLM decoding a frozen speech model for all three inputs, is ahead: none of five earlier one-model designs decodes with an LLM, and the ASR and AVSR leads over USR are about 27% relative. The lead is not matched on pre-trained models, and without the LLM the encoder trails USR Base at equal hours. M06, visual injection into every frozen encoder block, is standard: Whisper-Flamingo's gated cross-attention moved into the encoder, position not ablated. The 'consistently outperforms' claim fails on ASR with 1,759 labelled hours (0.84% against 0.81% and 0.68%), and Table II omits MMS-LLaMA, whose 0.72% AVSR leaves a 0.03-point margin."
+}
