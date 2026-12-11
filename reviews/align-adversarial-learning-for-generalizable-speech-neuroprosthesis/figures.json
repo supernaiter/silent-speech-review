@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Cued attempted sentences (T12, T15 data)"
+     ],
+     "field": "Cued speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M02": {
+     "choice": [
+      "Phoneme CTC"
+     ],
+     "field": "Text-derived labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M03": {
+     "choice": [
+      "Adversarial session classifier on unlabelled target days; time stretching 1.5-5x"
+     ],
+     "field": "Labelled new-day data, of 5",
+     "n": 5,
+     "matched": 3,
+     "verdict": "ahead",
+     "note": "First test day of the 12-4-7 split: 46.50% vs 60.01% WER for the time-masked Transformer, 5 seeds; first adversarial session classifier among 5 earlier intracortical text decoders; same design earlier in EMG speech recognition (Wand et al. 2018)."
+    },
+    "M04": {
+     "choice": [
+      "Attempted speech"
+     ],
+     "field": "Cued attempted speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Four 64-channel arrays, 256 electrodes"
+     ],
+     "field": "Intracortical arrays",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Time-masked Transformer (T12); GRU (T15)"
+     ],
+     "field": "GRU or Transformer phoneme encoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Baseline decoders of Feghhi et al. and Willett et al."
+    },
+    "M07": {
+     "choice": [
+      "3-gram, 125,000 words, WFST beam search"
+     ],
+     "field": "n-gram LM, LLM rescoring",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Settings of the source studies."
+    },
+    "M08": {
+     "choice": [
+      "Sentence text"
+     ],
+     "field": "Text output",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Confirmation step",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Correction loop",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Benchmark sentence labels"
+     ],
+     "field": "Cued sentence text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "Session-level split into source, target, test days; 5 seeds (4 for ablations); tuning on labelled target-day PER"
+     ],
+     "field": "Held-out test sentences",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Selection uses labelled target-day data; ablation on target days only."
+    },
+    "M13": {
+     "choice": [
+      "Laboratory GPU training; retraining to add target days"
+     ],
+     "field": "Laboratory GPU and CPU",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Not discussed."
+    }
+   }
+  }
+ ]
+}
