@@ -1142,6 +1142,48 @@
    "role": "sota",
    "loc": "Sec. 5; Table 1",
    "quote": "with dWER around 8% and dCER around 4%"
+  },
+  {
+   "pid": "isca-csapo20_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "The spectral parameters served as the training targets of the DNN, while we used the original",
+   "by": "reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders"
+  },
+  {
+   "pid": "isca-toutios16_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2.4",
+   "quote": "F0 is set to follow a linear trajectory from 250 Hz at the beginning of any utterance to 160 Hz at its end",
+   "by": "reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders"
+  },
+  {
+   "pid": "isca-csapo20b_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "F0 is included in the mel-spectrogram representation, and it is not necessary to predict the excitation separately",
+   "by": "reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders"
+  },
+  {
+   "pid": "isca-otani23_interspeech",
+   "role": "sota",
+   "loc": "Sec. 5; Table 4",
+   "quote": "were 2.07 and 27.6 Hz",
+   "by": "reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders"
+  },
+  {
+   "pid": "arxiv-2412.18836",
+   "role": "sota",
+   "loc": "Sec. I; Table III",
+   "quote": "a WER of 15.18%- 15.25% on the USC-TIMIT MRI corpus",
+   "by": "reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders"
+  },
+  {
+   "pid": "arxiv-2307.02471",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "CBL (Spe.) [14] + Denoising 7.31 ± 0.45",
+   "by": "reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders"
   }
  ],
  "known_item_recall": {
@@ -1188,6 +1230,671 @@
   "known_item_recall": 0.83
  },
  "used_by": [
+  "reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders",
   "silent-speech-and-emotion-recognition-from-vocal-tract-shape-dynamics-in-real-time-mri"
- ]
+ ],
+ "inclusion_rule_reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders": "Systems that produce speech audio or vocoder-ready acoustic features from recorded vocal-tract MRI (real-time, dynamic, cine or tagged), classified by where the output's excitation comes from: a physical simulation with rule-set glottis and F0, a spectral envelope from the MRI with excitation taken from the recorded speech, a full spectrum (mel or linear) from the MRI rendered by a vocoder, F0 predicted explicitly from the MRI, or a waveform generated directly. Boundary: MRI recognition and classification, inversion, segmentation, analysis, acquisition, articulatory synthesizers not driven by a recorded MRI sequence, and non-MRI decoders (EMA, ultrasound, video) are excluded; the population and its include or exclude decisions are those of the MRI-to-speech test-split table (M12) plus a main-text keyword scan for MRI terms together with synthesis terms; versions count once; prior = first public before 2021-04, concurrent = 2020-10 to 2021-10.",
+ "population_decisions_reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders": [
+  {
+   "pid": "arxiv-1908.05743-eegasr",
+   "decision": "exclude",
+   "reason": "EEG decoder"
+  },
+  {
+   "pid": "arxiv-1911.11610-impeegasr",
+   "decision": "exclude",
+   "reason": "EEG decoder"
+  },
+  {
+   "pid": "arxiv-2008.00889",
+   "decision": "include",
+   "first_public": "2020-08",
+   "timing": "prior",
+   "design": "spectral envelope from the MRI, recorded excitation",
+   "note": "same study as isca-csapo20_interspeech"
+  },
+  {
+   "pid": "arxiv-2104.11598",
+   "decision": "include",
+   "first_public": "2021-04",
+   "timing": "target",
+   "design": "full mel spectrum from the MRI, pre-trained neural vocoder"
+  },
+  {
+   "pid": "arxiv-2106.08706",
+   "decision": "exclude",
+   "reason": "MRI recognition, no speech output"
+  },
+  {
+   "pid": "arxiv-2412.13387",
+   "decision": "include",
+   "first_public": "2024-12",
+   "timing": "later",
+   "design": "unclassified"
+  },
+  {
+   "pid": "arxiv-2510.00914",
+   "decision": "exclude",
+   "reason": "acoustic-to-articulatory inversion"
+  },
+  {
+   "pid": "arxiv-2603.04840",
+   "decision": "exclude",
+   "reason": "acquisition method"
+  },
+  {
+   "pid": "arxiv-2603.11877",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1371-journal-pone-0127040",
+   "decision": "exclude",
+   "reason": "EMG nasal-vowel detection"
+  },
+  {
+   "pid": "isca-ananthakrishnan10_interspeech",
+   "decision": "exclude",
+   "reason": "articulatory prediction, no speech output"
+  },
+  {
+   "pid": "isca-asadiabadi17_track",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-baligar26_interspeech",
+   "decision": "exclude",
+   "reason": "clinical kinematic index"
+  },
+  {
+   "pid": "isca-bao15_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-benitez14_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-berry13_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-birkholz07_interspeech",
+   "decision": "exclude",
+   "reason": "articulatory synthesizer, no recorded MRI decoded"
+  },
+  {
+   "pid": "isca-birkholz07b_interspeech",
+   "decision": "exclude",
+   "reason": "articulatory synthesizer, no recorded MRI decoded"
+  },
+  {
+   "pid": "isca-birkholz10_interspeech",
+   "decision": "exclude",
+   "reason": "articulatory synthesizer, no recorded MRI decoded"
+  },
+  {
+   "pid": "isca-blaylock17_beatbox",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-bresch10_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-ca18_atbfcn",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-cai13_interspeech",
+   "decision": "exclude",
+   "reason": "acoustic-to-articulatory inversion"
+  },
+  {
+   "pid": "isca-carignan13_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-csapo20_interspeech",
+   "decision": "include",
+   "first_public": "2020-08",
+   "timing": "prior",
+   "design": "spectral envelope from the MRI, recorded excitation",
+   "note": "Csapo 2020; same study as arxiv-2008.00889, counted once"
+  },
+  {
+   "pid": "isca-douros19b_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-fujimoto13_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-hagedorn11_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-hagedorn12_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-hewer14_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-hofe08_interspeech",
+   "decision": "exclude",
+   "reason": "animatronic model"
+  },
+  {
+   "pid": "isca-honda98_icslp",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-katsamanis11_interspeech",
+   "decision": "exclude",
+   "reason": "MRI recognition, no speech output"
+  },
+  {
+   "pid": "isca-kim10c_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-kim10d_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-kim11_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-labrunie16_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-lammert10_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-lammert10b_interspeech",
+   "decision": "exclude",
+   "reason": "forward model of a geometric vocal tract"
+  },
+  {
+   "pid": "isca-lammert11_interspeech",
+   "decision": "exclude",
+   "reason": "acoustic modelling study"
+  },
+  {
+   "pid": "isca-lammert13_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-laprie13_interspeech",
+   "decision": "exclude",
+   "reason": "cine X-ray, not MRI"
+  },
+  {
+   "pid": "isca-lee26b-rtmri",
+   "decision": "exclude",
+   "reason": "acquisition method"
+  },
+  {
+   "pid": "isca-lee26b-rtmrieeg",
+   "decision": "exclude",
+   "reason": "acquisition method"
+  },
+  {
+   "pid": "isca-leeuwen19_interspeech",
+   "decision": "exclude",
+   "reason": "MRI phoneme classifier, no speech output"
+  },
+  {
+   "pid": "isca-lucero17_fpca",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-mokhtari05_interspeech",
+   "decision": "exclude",
+   "reason": "acoustic-to-articulatory inversion"
+  },
+  {
+   "pid": "isca-narayanan11_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-oliveira12b_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-otani23_interspeech",
+   "decision": "include",
+   "first_public": "2023-08",
+   "timing": "later",
+   "design": "full mel spectrum from the MRI, fine-tuned neural vocoder"
+  },
+  {
+   "pid": "isca-otani26_interspeech",
+   "decision": "include",
+   "first_public": "2026-09",
+   "timing": "later",
+   "design": "mel spectrum from the MRI, neural vocoder, auxiliary F0 head"
+  },
+  {
+   "pid": "isca-parida15_interspeech",
+   "decision": "exclude",
+   "reason": "boundary estimation from EMA"
+  },
+  {
+   "pid": "isca-patil17b_beatbox",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-pouplier05_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-prasad14_interspeech",
+   "decision": "exclude",
+   "reason": "MRI voice activity detection"
+  },
+  {
+   "pid": "isca-proctor10_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-proctor11_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-proctor13_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-raeesy11_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-ramanarayanan10_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-ramanarayanan11_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-ramanarayanan13_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-s18_rtmraug",
+   "decision": "exclude",
+   "reason": "articulatory video synthesis, no speech output"
+  },
+  {
+   "pid": "isca-saha18-vtmri",
+   "decision": "exclude",
+   "reason": "MRI recognition, no speech output"
+  },
+  {
+   "pid": "isca-saha18_rtmrivcv",
+   "decision": "exclude",
+   "reason": "MRI recognition, no speech output"
+  },
+  {
+   "pid": "isca-shosted12_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-silva13_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-silva17_critart",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-silva19_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-smith13b_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-smith13c_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-somandepalli17_rtmri",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-sorensen17_rtmri",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-sorensen17b_rtmri",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-su18c_tonguesnake",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-takano07_interspeech",
+   "decision": "exclude",
+   "reason": "biomechanical model"
+  },
+  {
+   "pid": "isca-takemoto19_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-tepperman09_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-toutios16_interspeech",
+   "decision": "include",
+   "first_public": "2016-09",
+   "timing": "prior",
+   "design": "physical acoustic simulation from MRI contours, glottis by rule, fixed F0 ramp"
+  },
+  {
+   "pid": "isca-vaz13_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-wong13_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-wu23k_interspeech",
+   "decision": "include",
+   "first_public": "2023-07",
+   "timing": "later",
+   "design": "waveform generated directly from MRI contour features",
+   "note": "Wu et al. 2023; same study as arxiv-2307.02471"
+  },
+  {
+   "pid": "isca-wu26d_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-yang13_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-zhang19_rts",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "isca-zhu13_interspeech",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "pmc-13264959-rtfmrinfb",
+   "decision": "exclude",
+   "reason": "fMRI neurofeedback"
+  },
+  {
+   "pid": "pmc-4466523-emgnasal",
+   "decision": "exclude",
+   "reason": "EMG nasal-vowel detection"
+  },
+  {
+   "pid": "pmc-5083024-tonguemri",
+   "decision": "exclude",
+   "reason": "analysis, segmentation, corpus or tracking study; no speech output"
+  },
+  {
+   "pid": "pmc-9544268-cmri2spec",
+   "decision": "include",
+   "first_public": "2022-05",
+   "timing": "later",
+   "design": "unclassified"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2021-906",
+   "decision": "include",
+   "first_public": "2021-08",
+   "timing": "concurrent",
+   "design": "spectral envelope from the MRI, recorded F0 and aperiodicity",
+   "note": "Tanji et al. 2021; excitation source as stated by Otani et al. 2023, Sec. 2.2"
+  },
+  {
+   "pid": "doi-10.1109-iccc62069.2024.10569956",
+   "decision": "include",
+   "first_public": "2024-05",
+   "timing": "later",
+   "design": "unclassified"
+  },
+  {
+   "pid": "doi-10.1109-icassp49660.2025.10890069",
+   "decision": "include",
+   "first_public": "2025-04",
+   "timing": "later",
+   "design": "unclassified"
+  },
+  {
+   "pid": "arxiv-2412.18836",
+   "decision": "include",
+   "first_public": "2024-12",
+   "timing": "later",
+   "design": "predicted text and a text-to-speech voice"
+  },
+  {
+   "pid": "arxiv-2503.06588",
+   "decision": "include",
+   "first_public": "2025-03",
+   "timing": "later",
+   "design": "unclassified"
+  },
+  {
+   "pid": "arxiv-2509.21447",
+   "decision": "exclude",
+   "reason": "synthesis input is articulatory features inverted from audio; MRI used for the inversion of one speaker"
+  },
+  {
+   "pid": "doi-10.1250-ast.e25.75",
+   "decision": "include",
+   "first_public": "2026-07",
+   "timing": "later",
+   "design": "full mel spectrum from the MRI, neural vocoder"
+  },
+  {
+   "pid": "arxiv-2206.02284",
+   "decision": "include",
+   "first_public": "2022-06",
+   "timing": "later",
+   "design": "unclassified"
+  },
+  {
+   "pid": "arxiv-2302.07203",
+   "decision": "include",
+   "first_public": "2023-02",
+   "timing": "later",
+   "design": "unclassified"
+  },
+  {
+   "pid": "arxiv-2309.14586",
+   "decision": "include",
+   "first_public": "2023-09",
+   "timing": "later",
+   "design": "unclassified"
+  },
+  {
+   "pid": "arxiv-2509.14479",
+   "decision": "include",
+   "first_public": "2025-09",
+   "timing": "later",
+   "design": "unclassified"
+  },
+  {
+   "pid": "arxiv-2611.33786",
+   "decision": "include",
+   "first_public": "2026-11",
+   "timing": "later",
+   "design": "unclassified"
+  },
+  {
+   "pid": "arxiv-2402.06984",
+   "decision": "exclude",
+   "reason": "translation error used as an anomaly score; no speech output evaluated"
+  },
+  {
+   "pid": "arxiv-2307.02471",
+   "decision": "include",
+   "first_public": "2023-07",
+   "timing": "later",
+   "design": "waveform generated directly from MRI contour features",
+   "note": "same study as isca-wu23k_interspeech, counted once"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2015.02.003",
+   "decision": "exclude",
+   "reason": "EMA input, MRI only cited"
+  },
+  {
+   "pid": "pmc-4809489-vocal",
+   "decision": "exclude",
+   "reason": "imaging method, no MRI decoder"
+  },
+  {
+   "pid": "isca-toutios13_interspeech",
+   "decision": "exclude",
+   "reason": "EMA-driven articulatory synthesis"
+  },
+  {
+   "pid": "arxiv-2107.02003",
+   "decision": "exclude",
+   "reason": "ultrasound and text input"
+  }
+ ],
+ "dated_counts_reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders": {
+  "candidate_records": 108,
+  "included_records": 21,
+  "excluded_records": 87,
+  "prior_systems": 2,
+  "classified_prior": 2,
+  "prior_by_design": {
+   "physical simulation, rule-set glottis and F0": 1,
+   "spectral envelope from the MRI, recorded excitation": 1,
+   "excitation estimated from the MRI": 0
+  },
+  "concurrent_systems": 1,
+  "concurrent_by_design": {
+   "spectral envelope from the MRI, recorded F0 and aperiodicity": 1
+  },
+  "later_systems": 15,
+  "later_classified": 5,
+  "later_by_design": {
+   "full mel spectrum from the MRI, neural vocoder": 2,
+   "predicted text and a text-to-speech voice": 1,
+   "mel spectrum from the MRI, neural vocoder, auxiliary F0 head": 1,
+   "waveform generated directly from MRI features": 1,
+   "unclassified": 10
+  },
+  "note": "Csapo 2020 and Wu et al. 2023 each have two records and count once. Later systems not classified here keep the decision of the test-split table."
+ },
+ "usual_approach_at_target_time_reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders": {
+  "design": "no shared design: one physical simulation, one spectral envelope with recorded excitation",
+  "n": 1,
+  "tier": "confirmed",
+  "population_unique": 2,
+  "pids": [
+   "isca-toutios16_interspeech",
+   "isca-csapo20_interspeech"
+  ]
+ },
+ "state_of_the_art_reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders": {
+  "pid": "isca-otani23_interspeech",
+  "year": 2023,
+  "metric": "PESQ of speech decoded from USC-TIMIT speaker M3 MRI (mel spectrum plus fine-tuned HiFi-GAN, random 8:1:1 split, enhanced references); WER of the same output 102.6%",
+  "value": "2.07",
+  "unit": "PESQ",
+  "timing": "later"
+ },
+ "best_intelligibility_today_reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders": {
+  "pid": "arxiv-2412.18836",
+  "year": 2024,
+  "metric": "WER of speech synthesized from text predicted from USC-TIMIT MRI, speakers pooled in training, 10% of each speaker held out",
+  "value": "15.18-15.25",
+  "unit": "% WER",
+  "timing": "later",
+  "note": "text route, not the acoustic route of the target"
+ },
+ "recall_sample_reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders": {
+  "method": "main-text keyword scan over all source texts (MRI terms at least twice and synthesis terms at least twice, reference list removed)",
+  "hits": 46,
+  "not_in_population_before": 26,
+  "new_mri_to_speech_systems": 0,
+  "new_records_added": [
+   "arxiv-2307.02471"
+  ]
+ },
+ "known_item_recall_reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders": {
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "seeds": [
+   "isca-toutios16_interspeech",
+   "isca-csapo20_interspeech",
+   "isca-otani23_interspeech",
+   "isca-wu23k_interspeech"
+  ],
+  "missed": []
+ }
 }

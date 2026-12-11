@@ -823,7 +823,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`rtmri-decoder-output.csv`](rtmri-decoder-output.csv) (3268 slot-filled, 88 pattern match, usual design in 16, 3 read in full)
 - Inclusion rule: Vocal-tract MRI studies (real-time, dynamic or cine MRI; 88 unique ledger studies whose ledger text names rtMRI, real-time or dynamic MRI, MRI-TIMIT, USC-TIMIT or the Vocal Tract Morphology MRI database), classified by what the study outputs: a descriptive analysis, an intermediate signal (contours, parameters), a phone/VCV/articulation-class label or class sequence, synthesized speech, or text scored by WER/CER/PER. Boundary: fMRI and structural-only MRI are outside unless the ledger names one of the rtMRI terms; synthesized speech scored by ASR WER counts as speech output, not text; a study can match several designs (full-text pattern counts, upper bounds); versions count once.
-- Used in: [Silent Speech and Emotion Recognition from Vocal Tract Shape Dynamics in Real-Time MRI](../../reviews/silent-speech-and-emotion-recognition-from-vocal-tract-shape-dynamics-in-real-time-mri/)
+- Used in: [Reconstructing Speech from Real-Time Articulatory MRI Using Neural Vocoders](../../reviews/reconstructing-speech-from-real-time-articulatory-mri-using-neural-vocoders/), [Silent Speech and Emotion Recognition from Vocal Tract Shape Dynamics in Real-Time MRI](../../reviews/silent-speech-and-emotion-recognition-from-vocal-tract-shape-dynamics-in-real-time-mri/)
 
 ## surface-emg-speech-synthesis
 

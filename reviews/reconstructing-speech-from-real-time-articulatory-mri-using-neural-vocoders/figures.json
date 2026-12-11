@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Audible read MOCHA-TIMIT sentences in the scanner, 4 of 10 USC-TIMIT speakers"
+     ],
+     "field": "Read speech in the scanner",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Speaker M1 left out for misalignment."
+    },
+    "M02": {
+     "choice": [
+      "Parallel noise-cancelled scanner audio as mel targets"
+     ],
+     "field": "Parallel audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No further enhancement of the noisy references."
+    },
+    "M03": {
+     "choice": [
+      "One model per speaker, trained from scratch"
+     ],
+     "field": "Per-speaker models",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Vocoder borrowed pre-trained; its adaptation is not stated."
+    },
+    "M04": {
+     "choice": [
+      "Audible speech"
+     ],
+     "field": "Audible speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No silent articulation tested."
+    },
+    "M05": {
+     "choice": [
+      "Midsagittal rtMRI, 23 fps, 64x64"
+     ],
+     "field": "Midsagittal rtMRI corpus",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Csapo reports 68x68 for the same corpus."
+    },
+    "M06": {
+     "choice": [
+      "2D-CNN+BiLSTM, 3D-CNN, 3D-CNN+BiLSTM on 13-frame windows, MAE loss"
+     ],
+     "field": "CNN with LSTM over consecutive frames",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Three variants within 0.07 dB MCD."
+    },
+    "M07": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Acoustic output, no lexicon or language model."
+    },
+    "M08": {
+     "choice": [
+      "80-band mel spectrum rendered by pre-trained WaveGlow; excitation from the MRI"
+     ],
+     "field": "Excitation taken from outside the images, of 2",
+     "n": 2,
+     "matched": 2,
+     "verdict": "standard",
+     "note": "First MRI decoder with pitch from the images, but the route is the group's ultrasound design and pitch is not measured."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Noise-cancelled scanner recording"
+     ],
+     "field": "Recorded speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "References themselves noisy (Sec. IV)."
+    },
+    "M12": {
+     "choice": [
+      "2 test items of 92 per speaker; MAE, MCD, STOI, PESQ, SDR; no listening test, no F0 measure"
+     ],
+     "field": "Per-speaker split with objective scores",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No resynthesis anchor for the vocoder."
+    },
+    "M13": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline laboratory study",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Scanner-bound by design (Sec. I)."
+    }
+   }
+  }
+ ]
+}
