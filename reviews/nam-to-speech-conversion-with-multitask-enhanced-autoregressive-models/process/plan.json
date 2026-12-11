@@ -1,0 +1,53 @@
+{
+ "target": [
+  "isca-shah25-nammultitask",
+  "isca-shah25_interspeech"
+ ],
+ "gate": "component paper: NAM-to-speech converter (autoregressive NAM-to-unit translation with auxiliary character decoders, unit vocoder), evaluated on two public NAM corpora",
+ "time_frame": "First public 2025-08 (Interspeech 2025, 17-21 August 2025; no preprint found). Prior = first public before 2025-02; [concurrent] = 2025-02 to 2026-02; [later] after 2026-02. StethoSpeech (2024-08), the group's Interspeech 2024 paper (2024-07) and the MultiNAM paper (arXiv 2024-12) are prior.",
+ "setting": "One setting across slots: systems that convert speech produced without vocal-fold vibration (non-audible murmur or whisper), captured by a body-conducted sensor or an air microphone, into audible speech audio. Electrolaryngeal and other alaryngeal-voiced input, recognition-only systems, enhancement without conversion, normal-to-whisper synthesis, speaker verification, corpora without a converter and overviews are excluded; versions count once. Speech-to-speech translation (speech input) is outside the population and is credited as the source of the design.",
+ "changed": [
+  "M06",
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Healthy speakers murmuring read sentences (StethoText, MultiNAM)",
+  "M03": "Pooled multi-speaker training plus about 60 h of synthetic NAM made with the group's HuBERT-vocoder augmentation (Interspeech 2024)",
+  "M04": "Murmur",
+  "M05": "Clinical stethoscope behind the ear (StethoSpeech lineage)",
+  "M07": "None at use time",
+  "M08": "Speech in one LJSpeech voice through a unit HiFi-GAN (speech resynthesis lineage)",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Transcript text as WER reference",
+  "M13": "Offline; no latency or compute reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "nam-whisper-converter-time-mapping",
+   "inclusion_rule": "Systems converting non-audible murmur or whispered speech into audible speech audio (same candidate pattern as the published whisper-conversion tables, plus a main-text keyword search for sequence-to-sequence or autoregressive terms near murmur or whisper over the whole collection), each classified by how the input and output time axes are paired: frame-synchronous mapping on time-aligned or duration-matched pairs (DTW, stretching, simultaneous recording); length-preserving mapping without aligned pairs (unpaired, self-supervised units, rules); non-autoregressive decoding with durations onto a time-aligned simulated target; or autoregressive decoding with no input-output time correspondence. Boundary: electrolaryngeal input, recognition-only systems, enhancement without conversion, speech-to-speech translation from voiced speech, corpora without a converter, reviews excluded; versions merged by real title; dated at 2025-08.",
+   "pattern": "published whisper-conversion candidate pattern",
+   "design_field": "time mapping (labelled per study)",
+   "metric": "WER of converted NAM speech on StethoText and MultiNAM, whisper-medium, 5% test split"
+  },
+  {
+   "slot": "M02",
+   "topic": "whisper-to-normal-training-pairing",
+   "inclusion_rule": "Published table (whisper, NAM or alaryngeal speech converted to voiced speech, classified by supervision), filtered to the same population as the M06 topic and classified by the source of the training target (recorded and time-aligned; unpaired; synthesized and time-aligned; synthesized without time alignment) and by whether an auxiliary text or phone loss is used; dated at 2025-08.",
+   "pattern": "reuse",
+   "design_field": "target source; auxiliary text loss",
+   "metric": "WER of converted speech"
+  },
+  {
+   "slot": "M12",
+   "topic": "whisper-conversion-evaluation",
+   "inclusion_rule": "Published table (same population; classified by evaluation measure: listener rating or transcription, spectral distance, ASR error), filtered to the same population as the M06 topic and dated at 2025-08; a study counts under every measure it reports.",
+   "pattern": "reuse",
+   "metric": "listener test present; baseline configuration"
+  }
+ ]
+}
