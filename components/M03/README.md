@@ -2751,6 +2751,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Noninvasive decoding of typed sentences from human brain activity | 2026 |  |
 | Noninvasive decoding of typed sentences from human brain activity | 2026 |  |
 
+## pretrained-asr-initialisation-multilingual-avsr
+
+- Table: [`pretrained-asr-initialisation-multilingual-avsr.csv`](pretrained-asr-initialisation-multilingual-avsr.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Multilingual VSR/AVSR decoders with text output that share or transfer a model across two or more languages, dated against 2025-02 (prior before 2024-08). Each prior study with source text is labelled from keyword matches read at the matching passage by how its recognizer is initialised: from a large ASR model trained on transcribed audio (Whisper); from a self-supervised audio model; Whisper used only to identify the language or label extra data; or none of these. A second label records whether training withholds a whole modality (modality dropout) and where the withheld stream enters: before fusion into one encoder, or at the decoder's cross-attention. Boundary: a model named only as a baseline or in related work does not count as initialisation; frame-level masking, ordinary feature dropout and an encoder pretrained elsewhere with modality dropout do not count as modality dropout; versions count once.
+- Used in: [mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition](../../reviews/mwhisper-flamingo-for-multilingual-audio-visual-noise-robust-speech-recognition/)
+
 ## self-supervised-pretraining
 
 - Table: [`self-supervised-pretraining.csv`](self-supervised-pretraining.csv) (1526 slot-filled, 123 pattern match, usual design in 31, 3 read in full)

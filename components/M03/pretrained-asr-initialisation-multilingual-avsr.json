@@ -1,0 +1,378 @@
+{
+ "topic": "pretrained-asr-initialisation-multilingual-avsr",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": null,
+ "scope": "multilingual VSR/AVSR population of components/M12/multilingual-avsr-run-spread-and-zero-shot-baselines, re-dated to 2025-02",
+ "fulltext_pattern": "whisper|xls-r|wav2vec|hubert|from scratch",
+ "inclusion_rule": "Multilingual VSR/AVSR decoders with text output that share or transfer a model across two or more languages, dated against 2025-02 (prior before 2024-08). Each prior study with source text is labelled from keyword matches read at the matching passage by how its recognizer is initialised: from a large ASR model trained on transcribed audio (Whisper); from a self-supervised audio model; Whisper used only to identify the language or label extra data; or none of these. A second label records whether training withholds a whole modality (modality dropout) and where the withheld stream enters: before fusion into one encoder, or at the decoder's cross-attention. Boundary: a model named only as a baseline or in related work does not count as initialisation; frame-level masking, ordinary feature dropout and an encoder pretrained elsewhere with modality dropout do not count as modality dropout; versions count once.",
+ "window": {
+  "first_public": "2025-02",
+  "prior": "before 2024-08",
+  "concurrent": "2024-08 to 2025-08",
+  "later": "after 2025-08"
+ },
+ "population": {
+  "studies": 173,
+  "prior": 25,
+  "prior_with_source_text": 20,
+  "concurrent": 6,
+  "later": 1,
+  "excluded": 142,
+  "unclassified": 0,
+  "rule": "The 172 studies of components/M12/multilingual-avsr-run-spread-and-zero-shot-baselines (candidates merged by real title, one include or exclude decision each; no study moves bin when re-dated from 2025-03 to 2025-02), plus Li et al. (ASRU 2023), a per-language audio-visual recognizer the target cites as [48] that the collection lacks. English-only systems the target cites ([7]-[17], [24]-[27], [32]-[34]) are excluded by the setting rule (no cross-language step); Whisper-Flamingo is excluded as an English-input system and named separately as the same group's closest prior.",
+  "prior_ids": [
+   "arxiv-1901.10139",
+   "arxiv-2005.03846",
+   "arxiv-2109.06692",
+   "arxiv-2110.06507",
+   "arxiv-2201.02184",
+   "arxiv-2202.13084",
+   "arxiv-2202.13403",
+   "arxiv-2207.02663",
+   "arxiv-2302-05907-liplearner",
+   "arxiv-2303.00628",
+   "arxiv-2303.09455",
+   "arxiv-2308.09311",
+   "arxiv-2309.08535",
+   "arxiv-2310.04858",
+   "arxiv-2310.14946",
+   "arxiv-2311.12480",
+   "arxiv-2401.09802",
+   "arxiv-2403.14402",
+   "arxiv-2405.12983",
+   "arxiv-2406.00038",
+   "doi-10.1109-tnnls.2022.3191677",
+   "doi-10.3390-app13116521",
+   "doi-10.3390-s23042071",
+   "li2023parameter-asru (cited by the target as [48]; not in the collection)"
+  ],
+  "concurrent_ids": [
+   "acl-2024emnlp858-audiovsr",
+   "arxiv-2502.10447",
+   "in24-interleaved-av",
+   "isca-prajwal24-lipreaders",
+   "arxiv-2503.06273",
+   "arxiv-2502.01547 (target)"
+  ],
+  "later_ids": [
+   "doi-10.21437-interspeech.2026-1163"
+  ]
+ },
+ "counts": {
+  "slot_filled_unique": 1526,
+  "population_unique": 173,
+  "prior": 25,
+  "prior_with_source_text": 20,
+  "whisper_initialised": 0,
+  "self_supervised_audio_initialised": 1,
+  "whisper_labels_or_language_id_only": 4,
+  "whisper_audio_only_baseline": 2,
+  "none_of_these": 15,
+  "modality_dropout_before_fusion": 3,
+  "modality_dropout_at_decoder_cross_attention": 0,
+  "modality_dropout_not_stated": 17,
+  "no_source_text": 4,
+  "muavic_8_language_av_results_prior": 3,
+  "string_match_unique": 95
+ },
+ "usual_approach": {
+  "design": "recognizer not initialised from a pretrained audio model (AV or visual self-supervised encoder, English lip-reading transfer, or from scratch)",
+  "n": 15,
+  "tier": "confirmed",
+  "population_unique": 20,
+  "pids": [
+   "arxiv-1901.10139",
+   "arxiv-2005.03846",
+   "arxiv-2109.06692",
+   "arxiv-2110.06507",
+   "arxiv-2201.02184",
+   "arxiv-2202.13084"
+  ],
+  "note": "20 prior studies with source text: Whisper initialisation 0; self-supervised audio initialisation 1 (XLAVS-R); Whisper for language identification or labels only 4; none of these 15; 4 further prior studies have no source text"
+ },
+ "decisions": {
+  "arxiv-1901.10139": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2005.03846": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2109.06692": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2110.06507": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2201.02184": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "modality dropout before fusion into one encoder"
+  },
+  "arxiv-2202.13084": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2202.13403": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2207.02663": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2302-05907-liplearner": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2303.00628": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2303.09455": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2308.09311": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2309.08535": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "Whisper used only to identify the language or label extra data",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2310.04858": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2310.14946": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2311.12480": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "none of these (AV or visual self-supervised encoder, English lip-reading transfer, or trained from scratch)",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2401.09802": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "Whisper used only to identify the language or label extra data",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "arxiv-2403.14402": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "self-supervised multilingual audio model (XLS-R) extended to audio-visual input",
+   "modality_dropout": "modality dropout before fusion into one encoder"
+  },
+  "arxiv-2405.12983": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "Whisper used only to identify the language or label extra data",
+   "modality_dropout": "modality dropout before fusion into one encoder"
+  },
+  "arxiv-2406.00038": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "Whisper used only to identify the language or label extra data",
+   "modality_dropout": "no modality dropout stated"
+  },
+  "doi-10.1109-tnnls.2022.3191677": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "no source text",
+   "modality_dropout": "no source text"
+  },
+  "doi-10.3390-app13116521": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "no source text",
+   "modality_dropout": "no source text"
+  },
+  "doi-10.3390-s23042071": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "no source text",
+   "modality_dropout": "no source text"
+  },
+  "li2023parameter-asru (cited by the target as [48]; not in the collection)": {
+   "decision": "include",
+   "bin": "prior",
+   "label": "no source text",
+   "modality_dropout": "no source text"
+  }
+ },
+ "decisions_other": {
+  "concurrent": [
+   "acl-2024emnlp858-audiovsr",
+   "arxiv-2502.10447",
+   "in24-interleaved-av",
+   "isca-prajwal24-lipreaders",
+   "arxiv-2503.06273"
+  ],
+  "later": [
+   "doi-10.21437-interspeech.2026-1163"
+  ],
+  "excluded": 142,
+  "excluded_rule": "as in the M12 topic table: translation-only, speech-output, English-only, single-language, non-decoder, perception, cued-speech and non-lip studies"
+ },
+ "standing_population": {
+  "task": "clean MuAViC, audio-visual, average WER over the 8 non-English languages, 1,141 h fine-tuning",
+  "prior_results": {
+   "arxiv-2303.00628": "AV-HuBERT fine-tuned on MuAViC, 39.1 (target Table I)",
+   "arxiv-2310.14946": "39.5 (target Table I)",
+   "arxiv-2403.14402": "XLAVS-R 2B 26.4 (target Table I; recomputed from XLAVS-R Table 2)"
+  },
+  "partial": {
+   "arxiv-2405.12983": "Es, Fr, It, Pt, De only; higher-resource average 11.0 (9.7 with extra generated data)"
+  }
+ },
+ "recall_sample_check": {
+  "scope": "source text of every study in the collection, reference lists removed",
+  "terms": "whisper AND (multilingual | multiple languages | cross-lingual | non-English) AND (lip | audio-visual | AVSR | visual speech)",
+  "matched": 154,
+  "result": "no study first public before 2024-08 initialises a lip-based multilingual recognizer from Whisper; the earlier matches use Whisper to label data or identify languages (Yeo et al. 2023, Kim et al. 2024, Fast Conformer, ViSpeR), as an audio-only baseline (MuAViC), or recognise English only (Whisper-Flamingo, Auto-AVSR, Lip2Vec); the rest are whispered-speech, dataset, survey or later studies",
+  "examined_pids": [
+   "arxiv-2305.11095",
+   "arxiv-2407.21211",
+   "acl-2024-acl-long-489-m3av",
+   "arxiv-2303.14307",
+   "arxiv-2308.06112",
+   "arxiv-2311.14063",
+   "arxiv-2402.05457",
+   "arxiv-2406.10082",
+   "arxiv-2309.08535",
+   "arxiv-2401.09802",
+   "arxiv-2405.12983",
+   "arxiv-2406.00038",
+   "arxiv-2303.00628"
+  ]
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2403.14402",
+   "role": "prior",
+   "loc": "Table 2; Sec. 4",
+   "quote": "A V - 1.7 79.3 44.4 19.0 9.1 12.3 10.6 11.2 25.0 23.6"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "role": "prior",
+   "loc": "Sec. 3.1; Table 4",
+   "quote": "We detect language ids and generate transcriptions for each audio segment using Whisper Large [22]"
+  },
+  {
+   "pid": "arxiv-2309.08535",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "First, we perform language identification using Whisper"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "we freeze the fine-tuned Whisper"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "Note that modality drop out is applied at the sequence level instead of at the frame-level"
+  },
+  {
+   "pid": "arxiv-2403.14402",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "For fine-tuning all pre-trained models, we setpm and pa to 0.5 and 0, where the models use 50% A V modality and 50% A-only modality."
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "Modality dropout is performed by masking one of the two modalities 30% of the time before fusion."
+  },
+  {
+   "pid": "arxiv-2502.01547",
+   "role": "sota",
+   "loc": "Table I",
+   "quote": "mWhisper-Flamingo Medium 1.39B 1,141 A V 0.88 70.2 22.0 14.0 8.1 11.3 10.2 10.8 16.7 20.4 10.1 30.7"
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "role": "sota",
+   "loc": "Table 7",
+   "quote": "MoHA VE-LARGE (ours) 7.0k hrs, 100+ langs 85.1 38.9 25.9 11.2 14.6 14.0 13.8 30.0 29.2"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-2502.01547",
+  "year": 2025,
+  "metric": "clean MuAViC, audio-visual, average WER over 8 non-English languages, 1,141 h fine-tuning (no later study in the collection reports a lower value; [concurrent] MoHAVE-Large 29.2)",
+  "value": 20.4,
+  "unit": "% WER",
+  "timing": "target",
+  "confirmed_in_text": true,
+  "at_target_time": {
+   "pid": "arxiv-2403.14402",
+   "metric": "XLAVS-R 2B, same task and condition",
+   "value": 26.4,
+   "unit": "% WER",
+   "timing": "prior"
+  }
+ },
+ "known_item_recall": {
+  "seeds": [
+   "arxiv-2303.00628",
+   "arxiv-2310.14946",
+   "arxiv-2403.14402",
+   "arxiv-2405.12983",
+   "arxiv-2407.06606",
+   "arxiv-2309.08535",
+   "arxiv-2308.09311",
+   "arxiv-2202.13084",
+   "arxiv-2303.09455"
+  ],
+  "found": 9,
+  "recall": 1.0,
+  "missed": [],
+  "note": "seeds: decoders the target cites ([19]-[20], [35]-[38], [45]-[47], [49]) that the collection holds; [19] is arxiv-2401.09802 (in population)"
+ },
+ "used_by": [
+  "mwhisper-flamingo-for-multilingual-audio-visual-noise-robust-speech-recognition"
+ ]
+}

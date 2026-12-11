@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced TED speech, 9 languages"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "MuAViC, 1,141 h."
+    },
+    "M02": {
+     "choice": [
+      "Native-script transcripts"
+     ],
+     "field": "Text labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As MuAViC."
+    },
+    "M03": {
+     "choice": [
+      "Whisper initialised (ahead); decoder modality dropout (standard alone)"
+     ],
+     "field": "Audio-visual or visual encoder, or scratch; of 20 prior",
+     "n": 20,
+     "matched": 15,
+     "verdict": "ahead",
+     "note": "Clean gain from Whisper, not video; dropout on small model only."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech, added noise"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "0 dB training noise."
+    },
+    "M05": {
+     "choice": [
+      "Lip crops; log-Mel audio"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As Whisper-Flamingo."
+    },
+    "M06": {
+     "choice": [
+      "Gated decoder cross-attention; multilingual AV-HuBERT"
+     ],
+     "field": "Early fusion into one encoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Fusion from [@rouditchenko2024whisper]; encoder swap 36.6 vs 37.4%."
+    },
+    "M07": {
+     "choice": [
+      "No external language model"
+     ],
+     "field": "Neural LM or none",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Beam search only."
+    },
+    "M08": {
+     "choice": [
+      "One model, 9 languages"
+     ],
+     "field": "One multilingual model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As [@han2024xlavsr]."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M11": {
+     "choice": [
+      "MuAViC test splits"
+     ],
+     "field": "Public split",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As MuAViC."
+    },
+    "M12": {
+     "choice": [
+      "One run each; ablation on 5 languages"
+     ],
+     "field": "One run",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Noisy tests against Whisper only."
+    },
+    "M13": {
+     "choice": [
+      "651M / 1.39B parameters; 4 GPUs"
+     ],
+     "field": "Cost often reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Large model not fine-tuned."
+    }
+   }
+  }
+ ]
+}
