@@ -1,0 +1,12 @@
+{
+ "short": "The deepest silent-reading EEG study yet (49 h, one reader) gives a 7.5-point word-retrieval gain, but its decoder closely follows an uncited 2024 design and words are not held out.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "single-trial word retrieval from silent-reading EEG, top-10 gain over a permutation baseline in 512-trial word-grouped validation pools, one reader",
+  "paper": "7.5 points (non-contextual targets, no sequence model, mean of 144 fits over an optimisation grid, Table 1); 10.1 points for one fit of one configuration at full training data (Table 4)",
+  "prior_best": "no matched value; d'Ascoli et al. up to 37% balanced top-10 over 250 words on their best dataset, MEG [@dascoli2024words]; on RSVP reading EEG (Nieuwland) a [concurrent] reimplementation gives 15.31%, chance 4% [@li2026hdnd]; Csaky et al. 30-40% over 5 read words, chance 20% [@csaky2025inner]",
+  "today": "no later result on the same pools",
+  "basis": "No earlier or later study scores permutation-referenced word-grouped retrieval in 512-trial pools; the nearest priors use fixed vocabularies of 250 or 5 words."
+ },
+ "position": "The cleanest result, a 7.5-point top-10 gain over a permutation baseline in 512-trial word-grouped pools (one reader, mean of 144 fits over an optimisation grid, Table 1), has no matched earlier or later result; the nearest priors use fixed 250-word vocabularies: up to 37% top-10 on MEG, and on RSVP reading EEG a [concurrent] reimplementation of that pipeline reaches 15.31% against 4% chance. Its data design (M01) is ahead for silent reading: 48.7 hours from one reader is about 3.7 times the deepest earlier per-reader reading corpus, ChineseEEG at about 13 hours. Its decoder (M06) is standard: it closely follows the uncited design of, differing in a causal run-level transformer and contextual language-model targets, while the paper names a five-word classifier its most direct comparison (Sec. 4.2). What it adds is control: position alone supplies 2.7 of the 7.8 within-run points of the contextual-transformer configuration (Table 2). The \"open-vocabulary\" conclusion outruns a split that holds out text but not words (Sec. 2.1), and the authors concede that visual word form is not separated from meaning (Sec. 4.5)."
+}

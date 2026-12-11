@@ -1,0 +1,41 @@
+{
+ "target": "arxiv-2608-20186-silentread",
+ "first_public": "2026-08",
+ "window": "prior before 2026-02; concurrent 2026-02 to 2027-02; later after 2027-02",
+ "changed": [
+  "M01",
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M02": "Llama-3.1-8B hidden states of the presented word as training targets (CLIP lineage, Defossez et al. 2023)",
+  "M03": "within-reader run split by 10-gram text clustering; validation also used for checkpoint selection",
+  "M04": "silent RSVP reading, as in training",
+  "M05": "19-channel dry EEG at 600 Hz; occipital/posterior-temporal ablation",
+  "M07": "none at use time; candidate pool supplied",
+  "M08": "ranked candidate words",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "presented word, case-folded core form; word-grouped pools of 512 trials",
+  "M12": "top-10 retrieval gain over a permutation baseline; context-tracking and position-only probes",
+  "M13": "offline, one reader, consumer-grade dry headset"
+ },
+ "topics": [
+  {
+   "slot": "M01",
+   "topic": "silent-reading-decoding-per-reader-data-volume",
+   "inclusion_rule": "Studies that decode word or sentence identity (closed set, retrieval or text generation) from scalp EEG, MEG or OPM recorded while participants silently read, including decoders the target cites; first public before 2026-02 for the prior population; versions and further reports of one study merged. Excluded: reading aloud or other overt speech, imagined or attempted speech, listening-only decoders, datasets without a decoder, category-level neuroscience analyses, spellers and fMRI. Design compared: silent-reading recording volume per reader available for training, and whether decoding is reported as a function of within-reader training volume.",
+   "pattern": "scalp EEG/MEG/OPM with reading terms (ledger)",
+   "design_field": "scope_note|elicitation",
+   "metric": "per-reader hours"
+  },
+  {
+   "slot": "M06",
+   "topic": "silent-reading-word-decoder-contrastive-lm-target",
+   "inclusion_rule": "Same population and window as the M01 topic. Design compared: the decoding objective, either text generation from word-level EEG features (sequence-to-sequence, diffusion or CTC), closed-set classification, keyword classification followed by retrieval, or contrastive alignment of per-word brain windows to pretrained language-model embeddings with retrieval over candidate words, with or without a cross-word sequence model. Boundary: contrastive pretraining used only to initialise a text generator counts as text generation.",
+   "pattern": "same as M01",
+   "design_field": "architecture|technical_essence|representation_kind",
+   "metric": "top-10 word retrieval"
+  }
+ ]
+}

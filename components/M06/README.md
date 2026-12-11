@@ -4275,6 +4275,32 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Silent-speech, lip-reading and mouthed-speech studies (any signal) whose ledger names commands, interaction or an interface; the design compared is how a command utterance is started or segmented at use time: an explicit manual trigger (push-to-talk, button or screen tap, manual segmentation), a mouth or speech activity detector, a gaze or gesture trigger, or keyword spotting / a wake word. Boundary: a study counts under every design its full text (reference list removed) names (upper bound); offline corpora with pre-segmented clips have none; versions count once.
 - Used in: [LipLearner: Customizable Silent Speech Interactions on Mobile Devices](../../reviews/liplearner-customizable-silent-speech-interactions-on-mobile-devices/)
 
+## silent-reading-word-decoder-contrastive-lm-target
+
+- Table: [`silent-reading-word-decoder-contrastive-lm-target.csv`](silent-reading-word-decoder-contrastive-lm-target.csv) (7345 slot-filled, 22 pattern match, usual design in 16, 6 read in full)
+- Inclusion rule: Same population and window as the M01 topic. Design compared: the decoding objective, either text generation from word-level EEG features (sequence-to-sequence, diffusion or CTC), closed-set classification, keyword classification followed by retrieval, or contrastive alignment of per-word brain windows to pretrained language-model embeddings with retrieval over candidate words, with or without a cross-word sequence model. Boundary: contrastive pretraining used only to initialise a text generator counts as text generation.
+- Used in: [Decoding silent reading from non-invasive EEG](../../reviews/decoding-silent-reading-from-non-invasive-eeg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding |  |  |
+| EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG |  |  |
+| Decoding non-invasive brain activity with novel deep-learning approaches |  |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Towards decoding inner speech from EEG and MEG | 2025 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer |  |  |
+| On Creating A Brain-To-Text Decoder |  |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| DELTA: Language Diffusion-based EEG-to-Text Architecture | 2025 |  |
+| How are visual words represented? Insights from EEG-based visual word decoding, feature derivation and image reconstruction | 2019 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+
 ## speaker-recognition-from-articulation
 
 - Table: [`speaker-recognition-from-articulation.csv`](speaker-recognition-from-articulation.csv) (7345 slot-filled, 58 pattern match, usual design in 34, 5 read in full)
