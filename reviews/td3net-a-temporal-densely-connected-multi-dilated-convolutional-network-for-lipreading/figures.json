@@ -1,0 +1,105 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": "LRW and LRW-1000 broadcast word clips",
+     "field": "As in the benchmarks",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark recordings."
+    },
+    "M02": {
+     "choice": "Word labels only",
+     "field": "Word labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No auxiliary or audio-derived targets."
+    },
+    "M03": {
+     "choice": "From scratch; AdamW, cosine schedule, crop, flip, mixup; no time masking",
+     "field": "Recipe of [@ma2021dctcn]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Time masking, the strongest augmentation in [@ma2022training], is not used."
+    },
+    "M04": {
+     "choice": "Overt speech video, visual only",
+     "field": "As in LRW",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio unused."
+    },
+    "M05": {
+     "choice": "Grey-scale mouth crop, 96x96, random 88x88 crop",
+     "field": "As in [@martinez2020tcn]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Landmark-aligned crops on LRW; provided crops on LRW-1000."
+    },
+    "M06": {
+     "choice": "Dense temporal back end with a separate dilation for each skip-connected input, nested dense blocks",
+     "field": "No per-input dilation; closest family MS-TCN or DC-TCN, one dilation per layer",
+     "n": 82,
+     "matched": 82,
+     "verdict": "ahead",
+     "note": "0 of 82 earlier decoders that mention LRW use per-input dilation; MS-TCN or DC-TCN in at least 13; +1.62 points over re-implemented DC-TCN under one recipe, three runs."
+    },
+    "M07": {
+     "choice": "Word-boundary input in one variant only",
+     "field": "As in [@ma2022training]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Boundaries lift LRW from 89.54% to 91.41%."
+    },
+    "M08": {
+     "choice": "One of 500 or 1000 words",
+     "field": "As in the benchmarks",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Closed vocabulary; isolated words only."
+    },
+    "M09": {
+     "choice": "Offline",
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline classification."
+    },
+    "M10": {
+     "choice": "Offline",
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline classification."
+    },
+    "M11": {
+     "choice": "Benchmark labels and official splits",
+     "field": "As in the benchmarks",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No new references."
+    },
+    "M12": {
+     "choice": "Mean and SD of three runs; grid and checkpoint scored on the test split",
+     "field": "One value per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Table 1 omits the 90.4% of reference 5; the released pipeline reports the best-on-test checkpoint; the back-end ranking survives."
+    },
+    "M13": {
+     "choice": "Back-end parameters, FLOPs and test-set throughput; causal use claimed",
+     "field": "Parameters or FLOPs where reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Cost reported (Table 2); causal-mode accuracy and per-clip latency missing, while released layers pad over future frames."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1235 @@
+{
+ "topic": "word-lipreading-back-end-dilation-design",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "\\blrw\\b|lip reading in the wild|lrw-1000|cas-vsr-w1k",
+ "scope": "shared lip-reading population, LRW / LRW-1000 subset",
+ "fulltext_pattern": "multi[- ]?dilat|\\bd3net\\b|\\bd2 ?blocks?\\b|mixed[- ]dilat|different dilation (rates|factors) (for|to) (each|the|different) (input|skip|feature)|dilation factors? (for|to) each (skip|input)|blind spots? in the receptive|gridding (artifact|problem|effect)",
+ "inclusion_rule": "Lip-reading decoders whose text or component records mention LRW or LRW-1000 / CAS-VSR-W1K (a mention filter; some report results only on other data) in the shared lip-reading population (decoders named in title or component records; surveys, datasets, perception, synthesis and other non-decoder titles removed; versions merged by real title; target excluded), dated against the target's first public month 2025-06: prior before 2024-12, [concurrent] 2024-12 to 2025-12, [later] after; plus the four LRW decoders the target cites that are outside the collection. Classified by temporal back end: MS-TCN or DC-TCN used as the system's own back end (every multi-scale-TCN and dense-TCN keyword hit classified at the matching passage as used or mentioned), and by dilation design: one dilation per layer versus a separate dilation for each skip-connected input (every dilation keyword hit classified; per-input dilation terms also run over the whole collection). Boundary: a study that only compares or cites a back end is not a user; generic TCN hits outside the MS-TCN / DC-TCN family are not classified, so the 13 users are a lower bound for temporal-convolution back ends.",
+ "counts": {
+  "scanned_unique": 7388,
+  "slot_filled_unique": 7345,
+  "string_match_unique": 156,
+  "fulltext_only_folders": 0,
+  "population_unique": 100,
+  "prior_unique": 78,
+  "prior_with_cited": 82
+ },
+ "dated_counts": {
+  "cutoffs": "first public relative to the target (2025-06, arXiv:2506.16073v1, 19 Jun 2025; JVCIR 111, 104540, 2025): prior before 2024-12, [concurrent] 2024-12 to 2025-12, [later] after 2025-12; month from the arXiv id or the venue issue; 2025 year-only records fall wholly inside the [concurrent] window",
+  "shared_population": {
+   "unresolved": 49,
+   "concurrent": 61,
+   "later": 81,
+   "prior": 419
+  },
+  "shared_population_total": 610,
+  "subset": "LRW / LRW-1000 word-level decoders of the shared population",
+  "subset_regex": "\\blrw\\b|lip reading in the wild|lrw-1000|cas-vsr-w1k",
+  "population": 100,
+  "status": {
+   "prior": 78,
+   "concurrent": 15,
+   "later": 7
+  },
+  "cited_outside_collection": [
+   {
+    "work": "Koumparoulis and Potamianos, ICASSP 2022",
+    "back_end": "Transformer + TCN",
+    "lrw": 89.52
+   },
+   {
+    "work": "Wang et al., IEEE Access 2022 (3DCvT)",
+    "back_end": "BiGRU",
+    "lrw": 88.5
+   },
+   {
+    "work": "Ivanko et al., EUSIPCO 2022",
+    "back_end": "BiLSTM",
+    "lrw": 88.7
+   },
+   {
+    "work": "Ryumin et al., Expert Systems with Applications 2024",
+    "back_end": "BiLSTM + Transformer",
+    "lrw": 89.57
+   }
+  ],
+  "prior_population_with_cited": 82,
+  "design_counts_prior": {
+   "ms_tcn_or_dc_tcn_back_end": 13,
+   "ms_tcn": 10,
+   "dc_tcn": 3,
+   "per_input_dilation": 0,
+   "denominator": 82
+  },
+  "design_labels": {
+   "ms_tcn_users": [
+    "arxiv-2001.08702",
+    "arxiv-2007.06504",
+    "arxiv-2012.14360",
+    "arxiv-2106.09171",
+    "arxiv-2202.07428",
+    "arxiv-2204.01725",
+    "arxiv-2208.04498",
+    "arxiv-2402.11520",
+    "doi-10.3390-jimaging7050091",
+    "isca-chen21k-hpc"
+   ],
+   "dc_tcn_users": [
+    "arxiv-2009.14233",
+    "arxiv-2209.01383",
+    "arxiv-2305.04542"
+   ],
+   "tcn_family_mentioned_not_used": [
+    "arxiv-2011.07557",
+    "arxiv-2108.03543",
+    "arxiv-2204.01265",
+    "arxiv-2302.08102",
+    "arxiv-2406.12233",
+    "arxiv-2409.05307",
+    "arxiv-2310-04858-romanian",
+    "doi-10.3390-s22103732",
+    "doi-10.3390-s23042053",
+    "mdpi-math11071733"
+   ],
+   "dilation_hits_prior_classified": {
+    "arxiv-1806.06053": "related-work mention of dilated convolutions",
+    "arxiv-2001.08702": "one dilation per layer (MS-TCN / DC-TCN / TCN)",
+    "arxiv-2009.14233": "one dilation per layer (MS-TCN / DC-TCN / TCN)",
+    "arxiv-2209.01383": "one dilation per layer (MS-TCN / DC-TCN / TCN)",
+    "arxiv-2211.10883": "one dilation per layer (MS-TCN / DC-TCN / TCN)",
+    "arxiv-2305.04542": "one dilation per layer (MS-TCN / DC-TCN / TCN)",
+    "arxiv-2402.11520": "one dilation per layer (MS-TCN / DC-TCN / TCN)",
+    "cvf-xu20-aemsr": "one dilation per layer (MS-TCN / DC-TCN / TCN)",
+    "doi-10.3390-jimaging7050091": "one dilation per layer (MS-TCN / DC-TCN / TCN)"
+   },
+   "cited_outside_collection_back_ends": "Transformer + TCN, BiGRU, BiLSTM, BiLSTM + Transformer (target Table 1); none per-input dilation"
+  },
+  "regex": {
+   "recurrent": "\\bgru|gated recurrent|\\blstm|bi-?lstm",
+   "tcn": "temporal convolution|\\btcn\\b",
+   "transformer": "transformer",
+   "conformer": "conformer",
+   "multi_scale_tcn": "multi-scale temporal|ms-tcn",
+   "dense_tcn": "dc-tcn|densely[- ]connected temporal|dense temporal conv|dense(ly)?[- ]connected tcn|dense tcn",
+   "multi_dilated": "multi[- ]?dilat|d3net|d2 ?block|mixed[- ]dilat|different dilation (rates|factors)|dilation factors? (for|to) each",
+   "dilated": "dilat",
+   "word_boundary": "word[- ]boundar",
+   "run_variability": "random seeds?|\\bseeds\\b|repeated (runs|experiments)|standard deviation|three runs|five runs|\\d ?(±|\\+/-) ?\\d"
+  },
+  "keyword_counts_main_text": {
+   "note": "mention counts over the main text, not design counts",
+   "prior": {
+    "recurrent": 67,
+    "word_boundary": 24,
+    "tcn": 57,
+    "run_variability": 15,
+    "transformer": 35,
+    "dilated": 9,
+    "multi_scale_tcn": 21,
+    "dense_tcn": 8,
+    "conformer": 20
+   },
+   "concurrent": {
+    "transformer": 12,
+    "conformer": 6,
+    "recurrent": 12,
+    "tcn": 12,
+    "multi_scale_tcn": 8,
+    "dense_tcn": 9,
+    "dilated": 6,
+    "run_variability": 6,
+    "word_boundary": 6
+   }
+  },
+  "whole_collection_per_input_dilation": {
+   "regex": "multi[- ]?dilat|\\bd3net\\b|\\bd2 ?blocks?\\b|mixed[- ]dilat|different dilation (rates|factors) (for|to) (each|the|different) (input|skip|feature)|dilation factors? (for|to) each (skip|input)|blind spots? in the receptive|gridding (artifact|problem|effect)",
+   "scanned_unique": 7388,
+   "hits_unique": 2,
+   "classified": "the target and one 2026 Urdu lip-reading paper (six versions) that describes a multi-dilation temporal network in related work; prior 0, [concurrent] 0"
+  }
+ },
+ "sota_candidates": [
+  {
+   "metric": "LRW top-1, no word boundary",
+   "value": 93.2,
+   "unit": "%",
+   "pid": "arxiv-2406.12233",
+   "year": 2024,
+   "tier": "text-verified"
+  },
+  {
+   "metric": "LRW top-1, no word boundary, no external data",
+   "value": 90.4,
+   "unit": "%",
+   "pid": "arxiv-2209.01383",
+   "year": 2022,
+   "tier": "text-verified"
+  },
+  {
+   "metric": "LRW-1000 top-1 with word boundary",
+   "value": 60.7,
+   "unit": "%",
+   "pid": "arxiv-2508.02460",
+   "year": 2025,
+   "tier": "text-verified"
+  },
+  {
+   "metric": "LRW-1000 top-1 with word boundary",
+   "value": 59.41,
+   "unit": "%",
+   "pid": "arxiv-2505.04394",
+   "year": 2025,
+   "tier": "text-verified"
+  },
+  {
+   "metric": "LRW top-1, no word boundary, visual only",
+   "value": 90.67,
+   "unit": "%",
+   "pid": "arxiv-2505.04394",
+   "year": 2025,
+   "tier": "text-verified"
+  }
+ ],
+ "recall_sample": [
+  {
+   "pid": "arxiv-2506.16073",
+   "title": "TD3Net: A temporal densely connected multi-dilated convolutional network for lipreading",
+   "snippet": " ===== PAGE 1 ===== TD3Net: A temporal densely connected multi-dilated convolutional network for lipreading Byung Hoon Lee1, Wooseok Shin1, Sung Won Han∗ Department of Industrial and Management Engineering, Korea University, Seo"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-53299-5",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "snippet": "lassifies the words. The model was trained on the LRW dataset, which consists of video clips from BBC TV broadcasts, achieving a word accuracy of 90%. In 2 , a multi-dilation temporal convolutional network model is introduced. This model employs a combination of convolutional layers followed by a self-attention block. This integr"
+  },
+  {
+   "pid": "pmc-13527132-ulra",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "snippet": "lassifies the words. The model was trained on the LRW dataset, which consists of video clips from BBC TV broadcasts, achieving a word accuracy of 90%. In 2 , a multi-dilation temporal convolutional network model is introduced. This model employs a combination of convolutional layers followed by a self-attention block. This integr"
+  }
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1611.05358",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "first_public": "2016-11",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1703.04105",
+   "key": "t:combiningresidualnetworkswithlstmsforlipreadinginterspeech2017",
+   "title": "Combining Residual Networks with LSTMs for Lipreading (Interspeech 2017)",
+   "first_public": "2017-03",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1710.11201",
+   "key": "t:deepwordembeddingsforvisualspeechrecognition",
+   "title": "Deep word embeddings for visual speech recognition",
+   "first_public": "2017-10",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "key": "t:endtoendaudiovisualspeechrecognition",
+   "title": "End-to-End Audiovisual Speech Recognition",
+   "first_public": "2018-02",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "key": "t:lipreadingusingconvolutionalautoencodersasfeatureextractor",
+   "title": "Lip Reading Using Convolutional Auto Encoders as Feature Extractor",
+   "first_public": "2018-05",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1806.06053",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "first_public": "2018-06",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1810.06178",
+   "key": "t:3dfeaturepyramidattentionmoduleforrobustvisualspeechrecognition",
+   "title": "3D Feature Pyramid Attention Module for Robust Visual Speech Recognition",
+   "first_public": "2018-10",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "key": "t:lrw1000anaturallydistributedlargescalebenchmarkforlipreadinginthewild",
+   "title": "LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild",
+   "first_public": "2018-10",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1811.01194",
+   "key": "t:pushingtheboundariesofaudiovisualwordrecognitionusingresidualnetworksandlstms",
+   "title": "Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs",
+   "first_public": "2018-11",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1812.09336",
+   "key": "t:anempiricalanalysisofdeepaudiovisualmodelsforspeechrecognition",
+   "title": "An Empirical Analysis of Deep Audio-Visual Models for Speech Recognition",
+   "first_public": "2018-12",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1903.09616",
+   "key": "t:ontheimportanceofvideoactionrecognitionforvisuallipreading",
+   "title": "On the Importance of Video Action Recognition for Visual Lipreading",
+   "first_public": "2019-03",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1904.04817",
+   "key": "t:learningfromvideoswithdeepconvolutionallstmnetworks",
+   "title": "Learning from Videos with Deep Convolutional LSTM Networks",
+   "first_public": "2019-04",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1905.02540",
+   "key": "t:learningspatiotemporalfeatureswithtwostreamdeep3dcnnsforlipreading",
+   "title": "Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading",
+   "first_public": "2019-05",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1905.03968",
+   "key": "t:mobivsravisualspeechrecognitionsolutionformobiledevices",
+   "title": "MobiVSR: A Visual Speech Recognition Solution for Mobile Devices",
+   "first_public": "2019-05",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1908.11618",
+   "key": "t:multigrainedspatiotemporalmodelingforlipreading",
+   "title": "Multi-Grained Spatio-temporal Modeling for Lip-reading",
+   "first_public": "2019-08",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-1911.06095",
+   "key": "t:towardsposeinvariantlipreading",
+   "title": "Towards Pose-invariant Lip-Reading",
+   "first_public": "2019-11",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2001.08702",
+   "key": "t:lipreadingusingtemporalconvolutionalnetworks",
+   "title": "Lipreading using Temporal Convolutional Networks",
+   "first_public": "2020-01",
+   "status": "prior",
+   "decision": "include",
+   "design": "MS-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "arxiv-2003.03206",
+   "key": "t:canwereadspeechbeyondthelipsrethinkingroiselectionfordeepvisualspeechrecognition",
+   "title": "Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recogn",
+   "first_public": "2020-03",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2003.03983",
+   "key": "t:pseudoconvolutionalpolicygradientforsequencetosequencelipreading",
+   "title": "Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading",
+   "first_public": "2020-03",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2003.05709",
+   "key": "t:deformationflowbasedtwostreamnetworkforlipreading",
+   "title": "Deformation Flow Based Two-Stream Network for Lip Reading",
+   "first_public": "2020-03",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2003.06439",
+   "key": "t:mutualinformationmaximizationforeffectivelipreading",
+   "title": "Mutual Information Maximization for Effective Lip Reading",
+   "first_public": "2020-03",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2005.03846",
+   "key": "t:synchronousbidirectionallearningformultilinguallipreading",
+   "title": "Synchronous Bidirectional Learning for Multilingual Lip Reading",
+   "first_public": "2020-05",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2005.10903",
+   "key": "t:spotfastnetworkswithmemoryaugmentedlateraltransformersforlipreading",
+   "title": "SpotFast Networks with Memory Augmented Lateral Transformers for Lipreading",
+   "first_public": "2020-05",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2006.08599",
+   "key": "t:noticmyspeechblendingspeechpatternswithmultimedia",
+   "title": "\"Notic My Speech\" -- Blending Speech Patterns With Multimedia",
+   "first_public": "2020-06",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "key": "t:towardspracticallipreadingwithdistilledandefficientmodels",
+   "title": "Towards Practical Lipreading with Distilled and Efficient Models",
+   "first_public": "2020-07",
+   "status": "prior",
+   "decision": "include",
+   "design": "MS-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "arxiv-2009.14233",
+   "key": "t:lipreadingwithdenselyconnectedtemporalconvolutionalnetworks",
+   "title": "Lip-reading with Densely Connected Temporal Convolutional Networks",
+   "first_public": "2020-09",
+   "status": "prior",
+   "decision": "include",
+   "design": "DC-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "arxiv-2011.07557",
+   "key": "t:learnaneffectivelipreadingmodelwithoutpains",
+   "title": "Learn an Effective Lip Reading Model without Pains",
+   "first_public": "2020-11",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2012.14360",
+   "key": "t:lipreadingwithhierarchicalpyramidalconvolutionandselfattention",
+   "title": "Lip-reading with Hierarchical Pyramidal Convolution and Self-Attention",
+   "first_public": "2020-12",
+   "status": "prior",
+   "decision": "include",
+   "design": "MS-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "arxiv-2102.06657",
+   "key": "t:endtoendaudiovisualspeechrecognitionwithconformers",
+   "title": "End-to-End Audio-Visual Speech Recognition with Conformers",
+   "first_public": "2021-02",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2104.05418",
+   "key": "t:contrastivelearningofgloballocalvideorepresentations",
+   "title": "Contrastive Learning of Global-Local Video Representations",
+   "first_public": "2021-04",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2106.09171",
+   "key": "t:liralearningvisualspeechrepresentationsfromaudiothroughselfsupervision",
+   "title": "LiRA: Learning Visual Speech Representations from Audio through Self-supervision",
+   "first_public": "2021-06",
+   "status": "prior",
+   "decision": "include",
+   "design": "MS-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "arxiv-2108.03543",
+   "key": "t:spatiotemporalattentionmechanismandknowledgedistillationforlipreading",
+   "title": "Spatio-Temporal Attention Mechanism and Knowledge Distillation for Lip Reading",
+   "first_public": "2021-08",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2111.01740",
+   "key": "t:personalizedoneshotlipreadingforanalspatient",
+   "title": "Personalized One-Shot Lipreading for an ALS Patient",
+   "first_public": "2021-11",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2202.07428",
+   "key": "t:learningcontextuallyfusedaudiovisualrepresentationsforaudiovisualspeechrecogniti",
+   "title": "Learning Contextually Fused Audio-visual Representations for Audio-visual Speech Recogniti",
+   "first_public": "2022-02",
+   "status": "prior",
+   "decision": "include",
+   "design": "MS-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "first_public": "2022-02",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2203.07996",
+   "key": "t:leveragingunimodalselfsupervisedlearningformultimodalaudiovisualspeechrecognitio",
+   "title": "Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognitio",
+   "first_public": "2022-03",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2204.01265",
+   "key": "t:multimodalityassociativebridgingthroughmemoryspeechsoundrecollectedfromfacevideo",
+   "title": "Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Vid",
+   "first_public": "2022-04",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2204.01725",
+   "key": "t:distinguishinghomophenesusingmultiheadvisualaudiomemoryforlipreading",
+   "title": "Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading",
+   "first_public": "2022-04",
+   "status": "prior",
+   "decision": "include",
+   "design": "MS-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "arxiv-2207.05692",
+   "key": "t:liplisteningmixingsensestounderstandlipsusingcrossmodalityknowledgedistillationf",
+   "title": "Lip-Listening: Mixing Senses to Understand Lips using Cross Modality Knowledge Distillatio",
+   "first_public": "2022-07",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "key": "t:speakeradaptivelipreadingwithuserdependentpadding",
+   "title": "Speaker-adaptive Lip Reading with User-dependent Padding",
+   "first_public": "2022-08",
+   "status": "prior",
+   "decision": "include",
+   "design": "MS-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "arxiv-2209.01383",
+   "key": "t:trainingstrategiesforimprovedlipreading",
+   "title": "Training Strategies for Improved Lip-reading",
+   "first_public": "2022-09",
+   "status": "prior",
+   "decision": "include",
+   "design": "DC-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "arxiv-2211.10883",
+   "key": "t:audiovisualvideofacehallucinationwithfrequencysupervisionandcrossmodalitysupport",
+   "title": "Audio-visual video face hallucination with frequency supervision and cross modality suppor",
+   "first_public": "2022-11",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition",
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "first_public": "2023-01",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2302.05907",
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "first_public": "2023-02",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2302.08102",
+   "key": "t:prompttuningofdeepneuralnetworksforspeakeradaptivevisualspeechrecognition",
+   "title": "Prompt Tuning of Deep Neural Networks for Speaker-adaptive Visual Speech Recognition",
+   "first_public": "2023-02",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2303.08536",
+   "key": "t:watchorlistenrobustaudiovisualspeechrecognitionwithvisualcorruptionmodelingandre",
+   "title": "Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling an",
+   "first_public": "2023-03",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "key": "p:arxiv-2303.14307",
+   "title": "Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels",
+   "first_public": "2023-03",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2305.04542",
+   "key": "t:multitemporallipaudiomemoryforvisualspeechrecognition",
+   "title": "Multi-Temporal Lip-Audio Memory for Visual Speech Recognition",
+   "first_public": "2023-05",
+   "status": "prior",
+   "decision": "include",
+   "design": "DC-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "arxiv-2308.08488",
+   "key": "t:improvingaudiovisualspeechrecognitionbylipsubwordcorrelationbasedvisualpretraini",
+   "title": "Improving Audio-Visual Speech Recognition by Lip-Subword Correlation Based Visual Pre-trai",
+   "first_public": "2023-08",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2308.09311",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge ",
+   "first_public": "2023-08",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2310-04858-romanian",
+   "key": "t:endtoendlipreadinginromanianwithcrosslingualdomainadaptationandlateralinhibition",
+   "title": "End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibi",
+   "first_public": "2023-10",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2310.05058",
+   "key": "t:learningseparablehiddenunitcontributionsforspeakeradaptivelipreading",
+   "title": "Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading",
+   "first_public": "2023-10",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2402.11520",
+   "key": "t:crossattentionfusionofvisualandgeometricfeaturesforlargevocabularyarabiclipreadi",
+   "title": "Cross-Attention Fusion of Visual and Geometric Features for Large Vocabulary Arabic Liprea",
+   "first_public": "2024-02",
+   "status": "prior",
+   "decision": "include",
+   "design": "MS-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "key": "t:multilingualaudiovisualspeechrecognitionwithhybridctcrnntfastconformer",
+   "title": "Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer",
+   "first_public": "2024-05",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token S",
+   "first_public": "2024-06",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "key": "t:tailoreddesignofaudiovisualspeechrecognitionmodelsusingbranchformers",
+   "title": "Tailored Design of Audio-Visual Speech Recognition Models using Branchformers",
+   "first_public": "2024-07",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2408.16564",
+   "key": "t:humaninspiredcomputingforrobustandefficientaudiovisualspeechrecognition",
+   "title": "Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition",
+   "first_public": "2024-08",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2409.00481",
+   "key": "t:dcimavsrefficientaudiovisualspeechrecognitionviadualconformerinteractionmodule",
+   "title": "DCIM-AVSR: Efficient Audio-Visual Speech Recognition via Dual Conformer Interaction Module",
+   "first_public": "2024-09",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2409.05307",
+   "key": "t:ralredundancyawarelipreadingmodelbasedondifferentiallearningwithsymmetricviews",
+   "title": "RAL: Redundancy-Aware Lipreading Model Based on Differential Learning with Symmetric Views",
+   "first_public": "2024-09",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "cvf-ren21-master-kd",
+   "key": "t:learningfromthemasterdistillingcrossmodaladvancedknowledgeforlipreading",
+   "title": "Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading",
+   "first_public": "2021-06",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "cvf-xu20-aemsr",
+   "key": "t:discriminativemultimodalityspeechrecognition",
+   "title": "Discriminative Multi-modality Speech Recognition",
+   "first_public": "2020-06",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "cvf-zhang19-stfcsl",
+   "key": "t:spatiotemporalfusionbasedconvolutionalsequencelearningforlipreading",
+   "title": "Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading",
+   "first_public": "2019-10",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "doi-10.1007-978-3-319-54184-6_6",
+   "key": "p:doi-10.1007-978-3-319-54184-6_6",
+   "title": "Lip Reading in the Wild",
+   "first_public": "2016-11",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2024.01506156",
+   "key": "t:textextractionandtranslationthroughlipreadingusingdeeplearning",
+   "title": "Text Extraction and Translation Through Lip Reading using Deep Learning",
+   "first_public": "2024-06",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-3852300-v1",
+   "key": "t:lip2textsentencelevellipreadingonenglishspeakersusingthedeeplearningapproach",
+   "title": "Lip2Text: Sentence-Level Lipreading on English Speakers Using the Deep Learning Approach",
+   "first_public": "2024-01",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "doi-10.3390-jimaging7050091",
+   "key": "t:lipreadingbyalternatingbetweenspatiotemporalandspatialconvolutions",
+   "title": "Lip Reading by Alternating between Spatiotemporal and Spatial Convolutions",
+   "first_public": "2021-05",
+   "status": "prior",
+   "decision": "include",
+   "design": "MS-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "doi-10.3390-s22103732",
+   "key": "t:learningtherelativedynamicfeaturesforwordlevellipreading",
+   "title": "Learning the Relative Dynamic Features for Word-Level Lipreading",
+   "first_public": "2022",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "doi-10.3390-s23042053",
+   "key": "t:improvingspeechrecognitionperformanceinnoisyenvironmentsbyenhancinglipreadingacc",
+   "title": "Improving Speech Recognition Performance in Noisy Environments by Enhancing Lip Reading Ac",
+   "first_public": "2023",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "doi-10.3390-s23042284",
+   "key": "t:audiovisualspeechandgesturerecognitionbysensorsofmobiledevices",
+   "title": "Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devices",
+   "first_public": "2023",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "hal-3326002-frontal",
+   "key": "t:robustfacefrontalizationforvisualspeechrecognition",
+   "title": "Robust Face Frontalization For Visual Speech Recognition",
+   "first_public": "2021-08",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "ieee-9777678-dmclr",
+   "key": "t:usinglipreadingrecognitiontopredictdailymandarinconversation",
+   "title": "Using Lip Reading Recognition to Predict Daily Mandarin Conversation",
+   "first_public": "2022",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "interspeech-2023-969-pov",
+   "key": "t:anotherpointofviewonvisualspeechrecognition",
+   "title": "Another Point of View on Visual Speech Recognition",
+   "first_public": "2023",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "isca-chen21k-hpc",
+   "key": "t:automaticlipreadingwithhierarchicalpyramidalconvolutionandselfattentionforimages",
+   "title": "Automatic Lip-Reading with Hierarchical Pyramidal Convolution and Self-Attention for Image",
+   "first_public": "2021-09",
+   "status": "prior",
+   "decision": "include",
+   "design": "MS-TCN back end, one dilation per layer"
+  },
+  {
+   "pid": "isca-thangthai17-dnnsdt",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "first_public": "2017-09",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "isca-wu21e_interspeech",
+   "key": "t:audiovisualmultitalkerspeechrecognitioninacocktailparty",
+   "title": "Audio-Visual Multi-Talker Speech Recognition in A Cocktail Party",
+   "first_public": "2021-09",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "isca-yang23w-e2eavsr",
+   "key": "t:animprovedendtoendaudiovisualspeechrecognitionmodel",
+   "title": "An Improved End-to-End Audio-Visual Speech Recognition Model",
+   "first_public": "2023-09",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "mdpi-math11071733",
+   "key": "t:researchonrobustaudiovisualspeechrecognitionalgorithms",
+   "title": "Research on Robust Audio-Visual Speech Recognition Algorithms",
+   "first_public": "2023",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "key": "t:lipreadingwithhahnconvolutionalneuralnetworks",
+   "title": "Lip Reading with Hahn Convolutional Neural Networks",
+   "first_public": "2019-04",
+   "status": "prior",
+   "decision": "include",
+   "design": "other back end or not classified; no per-input dilation term"
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "key": "t:uncoveringthevisualcontributioninaudiovisualspeechrecognition",
+   "title": "Uncovering the Visual Contribution in Audio-Visual Speech Recognition",
+   "first_public": "2024-12",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "arxiv-2501.04204",
+   "key": "t:lipgenvisemeguidedlipvideogenerationforenhancingvisualspeechrecognition",
+   "title": "LipGen: Viseme-Guided Lip Video Generation for Enhancing Visual Speech Recognition",
+   "first_public": "2025-01",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "arxiv-2502.04834",
+   "key": "t:lightweightoperationsforvisualspeechrecognition",
+   "title": "Lightweight Operations for Visual Speech Recognition",
+   "first_public": "2025-02",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "key": "t:swinlipanefficientvisualspeechencoderforlipreadingusingswintransformer",
+   "title": "SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer",
+   "first_public": "2025-05",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "arxiv-2505.13784",
+   "key": "t:transferlearningfromvisualspeechrecognitiontomouthingrecognitioningermansignlang",
+   "title": "Transfer Learning from Visual Speech Recognition to Mouthing Recognition in German Sign La",
+   "first_public": "2025-05",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "arxiv-2507.18863",
+   "key": "t:phonemelevelvisualspeechrecognitionviapointvisualfusionandlanguagemodelreconstru",
+   "title": "Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconst",
+   "first_public": "2025-07",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "arxiv-2508.02460",
+   "key": "t:infosyncnetinformationsynchronizationtemporalconvolutionalnetworkforvisualspeech",
+   "title": "InfoSyncNet: Information Synchronization Temporal Convolutional Network for Visual Speech ",
+   "first_public": "2025-08",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "arxiv-2508.07233",
+   "key": "t:landmarkguidedvisualfeatureextractorforvisualspeechrecognitionwithlimitedresourc",
+   "title": "Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resour",
+   "first_public": "2025-08",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "arxiv-2508.13576",
+   "key": "t:endtoendaudiovisuallearningforcochlearimplantsoundcodingsimulationsinnoisyenviro",
+   "title": "End-to-End Audio-Visual Learning for Cochlear Implant Sound Coding Simulations in Noisy En",
+   "first_public": "2025-08",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "arxiv-2508.17894",
+   "key": "t:designingpracticalmodelsforisolatedwordvisualspeechrecognition",
+   "title": "Designing Practical Models for Isolated Word Visual Speech Recognition",
+   "first_public": "2025-08",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "doi-10.22452-mjcs.vol38no4.4",
+   "key": "t:lipcoordnetadualstreamdeeplearningarchitectureforvisualspeechrecognitionusingfac",
+   "title": "LIPCOORDNET: A Dual-Stream Deep Learning Architecture for Visual Speech Recognition Using ",
+   "first_public": "2025-10",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "doi-10.28991-esj-2024-08-06-024",
+   "key": "t:slowfasttcnadeeplearningapproachforvisualspeechrecognition",
+   "title": "SlowFast-TCN: A Deep Learning Approach for Visual Speech Recognition",
+   "first_public": "2024-12",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "doi-10.3390-e27111121",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series ",
+   "first_public": "2025-11",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "doi-10.3390-s25082366",
+   "key": "t:anovelapproachforvisualspeechrecognitionusingthepartitiontimemaskingandswintrans",
+   "title": "A Novel Approach for Visual Speech Recognition Using the Partition-Time Masking and Swin T",
+   "first_public": "2025-04",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "stj-13-1-18-assamese-lip",
+   "key": "t:analysisoflipreadingofassamesedigitsusingdeeplearning",
+   "title": "Analysis of Lip Reading of Assamese Digits using Deep Learning",
+   "first_public": "2025-06",
+   "status": "concurrent",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "arxiv-2606-00751-filmhp",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "first_public": "2026-06",
+   "status": "later",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "arxiv-2606-07259-genvsr",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "first_public": "2026-06",
+   "status": "later",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "arxiv-2607-08236-tvta",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "first_public": "2026-07",
+   "status": "later",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "cmc-nestlipgnn",
+   "key": "t:nestlipgnnahierarchicalgraphneuralnetworkframeworkwithnestedmultigranularitylear",
+   "title": "NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Le",
+   "first_public": "2026",
+   "status": "later",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10510743-v1",
+   "key": "t:cmtdcascadedmultitokendisambiguationmodelforlipreading",
+   "title": "CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading",
+   "first_public": "2026",
+   "status": "later",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11207165-v1",
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbanglataskprotocolandresults",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+   "first_public": "2026",
+   "status": "later",
+   "decision": "include",
+   "design": "not counted as prior"
+  },
+  {
+   "pid": "ijraset-77475-deeplip",
+   "key": "t:deeplipahybridcnnrnnlstmframeworkforendtoendvisualspeechrecognitionusingctcloss",
+   "title": "DeepLip: A Hybrid CNN-RNN-LSTM Framework for End-to-End Visual Speech Recognition using CT",
+   "first_public": "2026",
+   "status": "later",
+   "decision": "include",
+   "design": "not counted as prior"
+  }
+ ],
+ "cited_outside_collection": [
+  {
+   "work": "Koumparoulis and Potamianos, ICASSP 2022",
+   "back_end": "Transformer + TCN",
+   "lrw": 89.52
+  },
+  {
+   "work": "Wang et al., IEEE Access 2022 (3DCvT)",
+   "back_end": "BiGRU",
+   "lrw": 88.5
+  },
+  {
+   "work": "Ivanko et al., EUSIPCO 2022",
+   "back_end": "BiLSTM",
+   "lrw": 88.7
+  },
+  {
+   "work": "Ryumin et al., Expert Systems with Applications 2024",
+   "back_end": "BiLSTM + Transformer",
+   "lrw": 89.57
+  }
+ ],
+ "usual_approach": {
+  "design": "no per-input dilation (one dilation per layer, or no dilated temporal convolution)",
+  "n": 82,
+  "tier": "confirmed",
+  "population_unique": 82,
+  "pids": [
+   "arxiv-2001.08702",
+   "arxiv-2007.06504",
+   "arxiv-2012.14360",
+   "arxiv-2009.14233",
+   "arxiv-2209.01383",
+   "arxiv-2305.04542"
+  ],
+  "note": "0 of 82 prior decoders that mention LRW / LRW-1000 (78 in the collection plus 4 cited by the target) give each skip-connected input its own dilation; the closest family, MS-TCN (10) or DC-TCN (3) with one dilation per layer, is used by at least 13 of 82 (classified keyword hits; generic TCN hits not classified)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2009.14233",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "with identical dilation rates are employed in a multi-scale fashion",
+   "by": "td3net-a-temporal-densely-connected-multi-dilated-convolutional-network-for-lipreading"
+  },
+  {
+   "pid": "arxiv-2009.14233",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "88.36 % accuracy on the Lip Reading in the Wild (LRW)",
+   "by": "td3net-a-temporal-densely-connected-multi-dilated-convolutional-network-for-lipreading"
+  },
+  {
+   "pid": "arxiv-2001.08702",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Multi-Scale TCN (Ours) ResNet18∗ 85.3 41.4",
+   "by": "td3net-a-temporal-densely-connected-multi-dilated-convolutional-network-for-lipreading"
+  },
+  {
+   "pid": "arxiv-2209.01383",
+   "role": "prior",
+   "loc": "Table 3",
+   "quote": "Ours (w/o S.D., Scratch) 90.4",
+   "by": "td3net-a-temporal-densely-connected-multi-dilated-convolutional-network-for-lipreading"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SyncVSR Transformer 157 93.2 ± 0.1 95.0 ± 0.0 58.2 ± 0.0",
+   "by": "td3net-a-temporal-densely-connected-multi-dilated-convolutional-network-for-lipreading"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "role": "sota",
+   "loc": "Table 10",
+   "quote": "SwinLip + Bi-GRU + WB (Ours) 59.41",
+   "by": "td3net-a-temporal-densely-connected-multi-dilated-convolutional-network-for-lipreading"
+  },
+  {
+   "pid": "arxiv-2508.02460",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "the-art accuracies of 92.0% and 60.7% Top-1 ACC",
+   "by": "td3net-a-temporal-densely-connected-multi-dilated-convolutional-network-for-lipreading"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "role": "sota",
+   "loc": "Table 9",
+   "quote": "SwinLip + DC-TCN (Ours) 90.67",
+   "by": "td3net-a-temporal-densely-connected-multi-dilated-convolutional-network-for-lipreading"
+  }
+ ],
+ "known_item_recall": {
+  "seeds": [
+   "arxiv-2001.08702",
+   "arxiv-2009.14233",
+   "arxiv-2209.01383",
+   "arxiv-2406.12233",
+   "arxiv-2007.06504",
+   "arxiv-2011.07557",
+   "arxiv-2204.01725",
+   "arxiv-1703.04105"
+  ],
+  "found": 8,
+  "recall": 1.0,
+  "missed": []
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "metric": "LRW top-1 accuracy, visual only at test, single model, no word-boundary input, trained on LRW video only (157 h) with quantized audio-token targets from the pre-trained vq-wav2vec, mean of three seeds (95.0% with word boundaries; CAS-VSR-W1K 58.2%). Without audio targets or external data: arxiv-2209.01383, same ResNet-18 + DC-TCN, 90.4% single model from scratch (92.1% with word boundaries). [concurrent] arxiv-2505.04394: 90.67% without boundaries or audio. With boundaries, prior best 92.4% (CRO-TSM, ICASSP 2024, listed in arxiv-2505.04394 Table 9).",
+  "value": 93.2,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "used_by": [
+  "td3net-a-temporal-densely-connected-multi-dilated-convolutional-network-for-lipreading"
+ ]
+}
