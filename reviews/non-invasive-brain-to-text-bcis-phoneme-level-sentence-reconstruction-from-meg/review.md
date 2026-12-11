@@ -4,7 +4,7 @@ Vélez A, Ru L, Ahmadi B, Príncipe JC, Babajani-Feremi A. Research Square prepr
 
 ## Verdict
 
-No earlier or later result shares this task: on unseen sentences of the Armeni audiobook MEG the paper reports 62.2% PER, 65.8% CER and 77.1% WER for its better participant on short sentences, 67.4% PER and 81.3% WER on all sentences [[1]](#ref-1), while the nearest earlier listened-speech figures, 77.17% WER on nine repeated EEG sentences [[2]](#ref-2) and 0.71 CER with word onsets given [[3]](#ref-3), use other data and protocols. The decoder (M06) is standard: it carries the intracortical phoneme pipeline [[4]](#ref-4) to MEG, and 3 of 12 earlier listened-speech EEG or MEG text decoders already decode framewise with CTC (Appendix). The 5-gram plus GPT-2 stage (M07) is standard and buys 2.4 to 4.2 WER points<!--calc-->. The main overreach is "well above chance" against a uniform random-phoneme null near 98% PER (Fig. 3), with no brain-free control at either level.
+No earlier or later result shares this task: on unseen Armeni audiobook MEG sentences the paper reports 62.2% PER, 65.8% CER and 77.1% WER (better participant, short sentences; 67.4% PER and 81.3% WER on all) [[1]](#ref-1), while the nearest earlier listened-speech figures, 73.7% to 77.2% WER on nine EEG sentences repeated across training and test [[2]](#ref-2) and 0.69 CER on Sherlock Holmes MEG with word onsets given [[3]](#ref-3), use other data and protocols. The decoder (M06) is standard: it carries the intracortical phoneme pipeline [[4]](#ref-4) to MEG, and 3 of 12 earlier listened-speech EEG or MEG text decoders already decode framewise with CTC (Appendix). The 5-gram plus GPT-2 stage (M07) is standard and buys 2.4 to 4.2 WER points<!--calc-->. Evaluation (M12) is behind: 4 of 12 earlier decoders ran brain-free controls (Appendix), while the paper tests "well above chance" only against a random-phoneme null near 98% PER (Fig. 3), and noise inputs alone took an earlier MEG decoder from 0.87 to 0.75 CER [[3]](#ref-3).
 
 ## Against the field, component by component
 
@@ -12,17 +12,25 @@ No earlier or later result shares this task: on unseen sentences of the Armeni a
 
 **Usual approach:** Of 12 earlier decoders producing language from listening EEG or MEG, 3 use framewise CTC over characters or tokens [[5]](#ref-5) [[2]](#ref-2) [[6]](#ref-6), 3 a speech model's decoder, 3 a sequence-to-sequence or language-model generator, 2 language-model scoring of word evidence, and 1 predicts phonemes from reference prefixes [[7]](#ref-7); none routes phonemes through a lexicon (Appendix).
 
-**State of the art:** None on this dataset and split (Appendix). The closest listened-MEG text result (2025), 0.71 CER against 0.91 for its random baseline, needs brain segments aligned to word onsets [[3]](#ref-3); the paper's 65.8% CER needs only sentence boundaries, on other recordings.
+**State of the art:** None on this dataset and split (Appendix). The closest listened-MEG result (2025), 0.69 CER on Sherlock Holmes MEG, needs word onsets and a 250-word set [[3]](#ref-3); the paper's 65.8% CER needs only sentence boundaries.
 
-The route is old: phoneme probabilities plus a large-vocabulary language model for attempted speech [[4]](#ref-4), and phoneme decoding of listened sentences with an n-gram phonemic model from ECoG [[8]](#ref-8). On EEG, listening CTC reached 66% CER on nine sentences repeated across training and test [[5]](#ref-5), and CTC on audiobook sentences ended at 93.23% validation WER [[6]](#ref-6). The paper adds scale (about 10 hours per participant, 3045 to 6412 sentences), unseen test sentences and phoneme units. Verdict: standard, because the benefit of phonemes over characters or words is not measured on the same data (Secs. 2-3). The novelty claim of Sec. 1 holds only for the phoneme unit (Appendix), and none of the three EEG CTC priors is cited.
+On EEG, listening CTC reached 66% CER on nine sentences repeated across training and test [[5]](#ref-5), and CTC on audiobook sentences ended at 93.23% validation WER [[6]](#ref-6). The paper adds scale (about 10 hours and 6412 sentences per participant, 3045 short), unseen test sentences and phoneme units. Verdict: standard: it moves to MEG the route of intracortical attempted-speech decoding [[4]](#ref-4) and of ECoG phoneme decoding of heard sentences with an n-gram model [[8]](#ref-8); absent from listened EEG or MEG work (0 of 12, Appendix), but a change of signal does not make it new, and phonemes are never compared with characters or words on the same data (Secs. 2-3).
 
 ### M07 Language model: 5-gram WFST search, then GPT-2 rescoring
 
-**Usual approach:** Of the same 12, 4 use no external language model, 4 a pretrained decoder that generates text, 2 an n-gram or external model in the beam [[2]](#ref-2), and 2 a language model that proposes or rescores word candidates [[3]](#ref-3); none rescores an n-best list after n-gram search (Appendix), the invasive practice the paper cites (Sec. 2).
+**Usual approach:** Of the same 12, 4 use no external language model, 4 a pretrained decoder that generates text, 2 an n-gram or external model in the beam [[2]](#ref-2), and 2 a language model that proposes or rescores word candidates [[3]](#ref-3); none rescores an n-best list after n-gram search (Appendix).
 
 **State of the art:** [concurrent] In 2026, with word positions given, a rescored decoder reaches 65.6% WER on clinical sentences from 92 words, against 73.8% for the language model alone [[9]](#ref-9).
 
-Rescoring lowers WER from 80.4 to 77.1 and 85.3 to 81.1 on short sentences, 84.6 to 81.3 and 90.1 to 87.7 on all (Table 2): 2.7% to 4.9% relative<!--calc-->. BERTScore rises 7.9 to 9.7 points while WER stays at 77.1% to 87.7%, so rescoring mostly adds fluency<!--calc-->. The authors concede this limit (Sec. 4), yet no language-model-only run sizes the stage. Verdict: standard.
+Rescoring lowers WER from 80.4 to 77.1 and 85.3 to 81.1 on short sentences, 84.6 to 81.3 and 90.1 to 87.7 on all (Table 2): 2.7% to 4.9% relative<!--calc-->. BERTScore rises 7.9 to 9.7 points, so rescoring mostly adds fluency<!--calc-->. The authors concede this limit (Sec. 4), yet no run of the language stage without brain input sizes its share. Verdict: standard.
+
+### M12 Evaluation: no brain-free control
+
+**Usual approach:** 8 of the 12 earlier decoders report no brain-free control; 4 feed noise through the trained system or decode with the language model alone, among them [[10]](#ref-10) and [[3]](#ref-3) (Appendix).
+
+**State of the art:** On Sherlock Holmes MEG (2025), noise inputs through the trained decoder reach 0.75 CER against 0.69 for real inputs and 0.87 for random word selection [[3]](#ref-3).
+
+The paper's only reference is a null near 98% PER (Fig. 3) from "random phoneme decoding" (Sec. 2), whose generation is not described. That leaves open how much of "well above chance" (Sec. 3), and of the abstract's conclusion that "MEG signals contain recoverable phoneme-level information", survives without MEG. Verdict: behind, against the best comparable work.
 
 ## The 13 components
 
@@ -39,37 +47,37 @@ Rescoring lowers WER from 80.4 to 77.1 and 85.3 to 81.1 on short sentences, 84.6
 | M09 Confirmation | None (offline) | None offline | – | not applicable |
 | M10 Correction | None (offline) | None offline | – | not applicable |
 | M11 Reference construction | Forced-aligned transcripts | Transcripts | – | standard |
-| M12 Evaluation | One 80/20 split, random-phoneme null | No brain-free control | – | standard |
+| M12 Evaluation | One 80/20 split, random-phoneme null only | No brain-free control (of 12 earlier) (8) | 0.75 vs 0.69 CER, noise vs real MEG input, 2025 [[3]](#ref-3) | behind |
 | M13 Device and cost | Offline laboratory MEG | Laboratory | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- "Well above chance level" (Sec. 3) is tested against uniformly random phonemes, near 98% PER (Fig. 3), which ignores phoneme frequencies and the sentence length the input reveals; the high-beta cells at 79.3% and 80.9% PER (Table 1) are what a frequency-matched or time-shuffled null would decide. Earlier MEG text decoders fed noise through the trained model [[10]](#ref-10), and [concurrent] work finds word-aligned MEG gains "largely reproducible without brain information" [[9]](#ref-9).
-- Low beta "may carry information relevant to phonological processing" (Sec. 4) on leads of 1.6 and 1.9 PER points over alpha (Table 1)<!--calc-->, from one test split with no repeated runs; the best cell then seeds the simulation templates (Sec. 2).
-- Noise sensitivity that "generalizes across modalities" (Sec. 4) follows from adding white noise to any decoder's input; the authors note that the MEG and MEA tasks differ (Sec. 4).
-- Tolerance to sensor delays of up to 1200 ms (Sec. 4) was shown on noise-free simulations (Sec. 2), not near the empirical PER of 0.674 (Fig. 4), which matches the simulated 67% at −12 dB (Sec. 3)<!--calc-->.
-- The abstract's variational-autoencoder augmentation is neither described nor ablated in the main text; an earlier listening-EEG CTC study found such augmentation gave "negligible gains" [[6]](#ref-6).
+- Sec. 1 says non-invasive work does "not produce continuous, verbatim sentence transcriptions", yet earlier listened-MEG decoders produce sentence text [[10]](#ref-10) [[3]](#ref-3); none of them, nor the three EEG CTC priors, is in the reference list (References; Appendix).
+- Low beta "may carry information relevant to phonological processing" (Sec. 4) on leads of 0.6 to 3.3 PER points over alpha across the four participant-by-subset cells (Table 1)<!--calc-->, from one test split with no repeated runs.
+- Tolerance to sensor delays of up to 1200 ms (Sec. 4) was shown only on noise-free simulations (Sec. 2).
+- The abstract's VAE augmentation is not described or ablated in the main text; a prior listening-EEG CTC study found it gave "negligible gains" [[6]](#ref-6).
 
 ## What the field needs next
 
-- M12: brain-free floors (time-shuffled MEG, a frequency-matched phoneme null, the language stage without brain input).
-- M06: one encoder on the same split decoding characters, words and phonemes.
-- M07: a language stage whose training text excludes the Sherlock Holmes stories, or an overlap report.
+- M12: time-shuffled MEG, a frequency-matched phoneme null, and the language stage without brain input.
+- M06: characters, words and phonemes from one encoder on one split.
+- M07: a language stage trained without the Sherlock Holmes stories.
 - M03: repeated runs per band, with bands chosen on validation folds.
 
 ## Questions for the authors
 
 - What corpus trained the 5-gram model?
-- Where is the augmentation applied, and what changes without it?
-- What PER do the most frequent phonemes at the given input length reach?
+- How were the random phoneme sequences generated, and do they keep phoneme frequencies and sentence length?
+- Fig. 4A labels 0.804 WER as all sentences, but Table 2 gives 84.6 and 81.3 for all sentences: which is the reference line?
 - How many runs underlie each Table 1 cell?
-- Do test sentences come from stories that also supply training sentences?
 
 ## Appendix: literature search
 
-**M06 listened-speech-noninvasive-text-decoding-route.** Inclusion rule: decoders of listened speech from scalp EEG or MEG whose output is generated language (word, character or phoneme sequence) or acoustic speech; closed-set identification, envelope-only reconstruction, attention and match-mismatch tasks, reading, production, silent or imagined speech, intracranial and fMRI recordings, datasets without a decoder, reviews and neurophysiology excluded; versions merged; works the target cites screened by the same rule. Design compared: the route by which text is produced. Window: prior before 2025-12, [concurrent] 2025-12 to 2026-12. Counts: 7,345 unique studies with this component recorded (slot filled); 95 unique studies matching the topic keywords in the main text (pattern match), plus 115 further records matching phoneme-CTC terms; 352 records screened, 311 excluded, 29 unique studies included (target, 18 prior, 9 [concurrent], 1 date unresolved). Of the 18 prior studies, 12 output language and 6 acoustic speech only. Designs among the 12 (confirmed, screened per study): framewise CTC over characters or tokens 3, speech-model decoder 3, sequence-to-sequence or language-model generator 3, language-model scoring of word evidence 2, phonemes from reference prefixes 1; phonemes through a pronunciation lexicon 0. No study reports on the target's dataset and split. Cross-signal design priors: intracortical [[4]](#ref-4), ECoG listening [[8]](#ref-8). Recall sample: 30 records matching phoneme-CTC terms outside the population, all excluded (lip reading, intracranial, EMG, production EEG)<!--calc-->. Read at the deciding passage: [[5]](#ref-5), [[2]](#ref-2), [[6]](#ref-6), [[7]](#ref-7), [[3]](#ref-3), [[4]](#ref-4), [[8]](#ref-8). Known-item recall: 8 of 8 (1.0).
+**M06 listened-speech-noninvasive-text-decoding-route.** Inclusion rule: decoders of listened speech from scalp EEG or MEG whose output is generated language (word, character or phoneme sequence) or acoustic speech; closed-set identification, envelope-only reconstruction, attention and match-mismatch tasks, reading, production, silent or imagined speech, intracranial and fMRI recordings, datasets without a decoder, reviews and neurophysiology excluded; versions merged; works the target cites screened by the same rule. Design compared: the route by which text is produced. Window: prior before 2025-12, [concurrent] 2025-12 to 2026-12. Counts: 7,345 unique studies with this component recorded (slot filled); 95 unique studies matching the topic keywords in the main text (pattern match), plus 115 further records matching phoneme-CTC terms; 352 records screened, 311 excluded, 29 unique studies included (target, 18 prior, 9 [concurrent], 1 date unresolved). Of the 18 prior studies, 12 output language and 6 acoustic speech only. Main decoder design per study among the 12 (confirmed, screened per study; CTC also appears as a baseline elsewhere): framewise CTC over characters or tokens 3, speech-model decoder 3, sequence-to-sequence or language-model generator 3, language-model scoring of word evidence 2, phonemes from reference prefixes 1; phonemes through a pronunciation lexicon 0. No study reports on the target's dataset and split. Cross-signal design priors: intracortical [[4]](#ref-4), ECoG listening [[8]](#ref-8). Recall sample: 30 records matching phoneme-CTC terms outside the population, all excluded (lip reading, intracranial, EMG, production EEG)<!--calc-->. Read at the deciding passage: [[5]](#ref-5), [[2]](#ref-2), [[6]](#ref-6), [[7]](#ref-7), [[3]](#ref-3), [[4]](#ref-4), [[8]](#ref-8). Known-item recall: 8 of 8 (1.0).
 
 **M07 listened-speech-noninvasive-text-decoding-language-model.** Inclusion rule: the same population, boundary and window as the M06 topic. Design compared: the use-time language model. Among the 12 prior language-output studies (confirmed, screened per study): no external language model 4, pretrained decoder generating text 4, n-gram or external model in beam search 2, language model proposing or rescoring word candidates 2; n-gram search followed by neural rescoring 0. Also read: [[9]](#ref-9) [concurrent], [[10]](#ref-10). Known-item recall: 8 of 8 (1.0).
+
+**M12 listened-speech-noninvasive-text-decoding-brain-free-control.** Inclusion rule: the same population, boundary and window as the M06 topic. Design compared: whether a brain-free control is reported for the language output. Among the 12 prior language-output studies (confirmed, screened per study): none reported 8; noise input or language-model-only null 4 (NeuSpeech 2024, MAD 2024, Wang 2023, Unlocking 2025). Best comparable work read at its control table: [[3]](#ref-3). Known-item recall: 8 of 8 (1.0).
 
 ## References
 
