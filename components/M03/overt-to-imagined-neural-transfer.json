@@ -4699,6 +4699,13 @@
    "quote": "79.82% for covert speech using the overt speech classifier.",
    "note": "[concurrent] (2025-02); comparison only",
    "used_by": "from-pronounced-to-imagined-improving-speech-decoding-with-multi-condition-eeg-data"
+  },
+  {
+   "pid": "arxiv-2011.02195",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 5.1",
+   "quote": "Our work is a novel attempt to improve imagined speech EEG recognition by constructing a feature extraction module that utilizes inter-phasal information during the training phase to strengthen single phase unit discrimination.",
+   "used_by": "eeg-based-speech-decoding-based-on-multi-mode-joint-modeling"
   }
  ],
  "known_item_recall": {
@@ -4924,6 +4931,7 @@
   ]
  },
  "used_by": [
+  "eeg-based-speech-decoding-based-on-multi-mode-joint-modeling",
   "feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech",
   "from-pronounced-to-imagined-improving-speech-decoding-with-multi-condition-eeg-data",
   "towards-voice-reconstruction-from-eeg-during-imagined-speech"
@@ -6117,5 +6125,226 @@
   ],
   "missed": [],
   "note": "seeds = works the target cites on overt and imagined speech decoding that have a record in the collection; Rekrut et al. 2022 has none and is counted by citation"
+ },
+ "inclusion_rule_eeg-based-speech-decoding-based-on-multi-mode-joint-modeling": "Decoders (classification or reconstruction) of imagined, covert or inner speech from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) in studies that also record an overt or mouthed condition. Design compared: how overt or mouthed data enter the imagined decoder: none (imagined trials only, other conditions analysed separately), an overt-trained model applied to imagined trials, or overt data used in imagined training (shared features, joint training, transfer, fine-tuning, domain adaptation). Boundary: reviews, perception studies, speech-mode classification, speaker identification and studies without an overt condition are excluded; versions once; prior = first public before 2025-02-17, [concurrent] 2025-02-17 to 2026-02-17.",
+ "at_target_time_eeg-based-speech-decoding-based-on-multi-mode-joint-modeling": {
+  "cutoff": "prior = first public before 2025-02-17 (target first public 2025-08-17, Interspeech 2025); [concurrent] 2025-02-17 to 2026-02-17",
+  "population_unique": 40,
+  "population_unique_ledger": 37,
+  "basis": "the 2024-12 population of this topic table (37 unique studies), extended with a screen of candidates dated 2024-12 to 2025-01 and with the works the target cites",
+  "design_counts": [
+   {
+    "design": "overt_model_applied_to_imagined",
+    "n": 7,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1038-s42003-021-02578-0",
+     "doi-10.3389-fneng.2014.00014",
+     "doi-10.1101-2022.08.04.502829",
+     "arxiv-2212.02047",
+     "doi-10.1101-2024.02.05.578911",
+     "doi-10.1038-s41562-024-01867-y",
+     "doi-10.1038-s42003-024-06518-6"
+    ],
+    "named_by_citation": [
+     {
+      "doi": "10.1109/SMC53654.2022.9945447",
+      "title": "Improving Silent Speech BCI Training Procedures Through Transfer from Overt to Silent Speech",
+      "venue": "IEEE SMC 2022, pp. 2650-2656",
+      "first_public": "2022-10",
+      "signal": "scalp EEG",
+      "via": "cited by the target and by earlier reviews; no source text in the collection",
+      "timing": "prior"
+     }
+    ],
+    "n_with_named_by_citation": 8
+   },
+   {
+    "design": "overt_data_in_imagined_training",
+    "n": 6,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2011.02195",
+     "arxiv-2107-07064-dal",
+     "arxiv-2301-07173-neurotalk",
+     "arxiv-2312.05814",
+     "isca-bras24-articeeg",
+     "arxiv-2502-04132-covtr"
+    ],
+    "named_by_citation": [
+     {
+      "arxiv": "1612.05369",
+      "title": "Neural networks based EEG-Speech Models",
+      "first_public": "2016-12",
+      "signal": "scalp EEG",
+      "via": "cited by pmc-9268757-eeg-cnn-imagined; no record in the collection",
+      "timing": "prior",
+      "design_note": "NES-B and NES-G add spoken-speech EEG to imagined phoneme classification"
+     },
+     {
+      "doi": "10.1109/OJSP.2025.3528368",
+      "title": "Harnessing the Multi-Phasal Nature of Speech-EEG for Enhancing Imagined Speech Recognition",
+      "venue": "IEEE Open Journal of Signal Processing 6:78-88",
+      "first_public": "2025-01",
+      "signal": "scalp EEG",
+      "via": "cited by the target as its baseline WMCnet; no record in the collection",
+      "timing": "prior",
+      "design_note": "common representation learned across speech phases, then a single-phase classifier"
+     }
+    ],
+    "n_with_named_by_citation": 8
+   },
+   {
+    "design": "imagined_trials_only",
+    "n": 23,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2112.09239",
+     "doi-10.1007-s10916-018-1137-9",
+     "doi-10.1007-s13534-020-00152-x",
+     "doi-10.1007-s41133-016-0001-z",
+     "doi-10.1038-srep25803",
+     "doi-10.1088-1741-2560-8-4-046028",
+     "doi-10.1101-2022.05.30.494046",
+     "doi-10.1109-tbme.2021.3132861",
+     "doi-10.3389-fnhum.2014.00125",
+     "doi-10.3389-fnins.2016.00175",
+     "isca-clayton20_interspeech",
+     "pmc-6974026-vowelcvc",
+     "rs-31374711-coverteegltj",
+     "doi-10.3389-frsip.2022.760643",
+     "biorxiv-2022.05.24.492109",
+     "pmc-3701859-ecognetwork",
+     "doi-10.1101-2021.01.26.428315",
+     "doi-10.1101-2024.08.21.608927",
+     "doi-10.1101-2024.05.09.591996",
+     "pmc-9268757-eeg-cnn-imagined",
+     "doi-10.3389-fnins.2020.00290",
+     "isca-dash20_interspeech",
+     "arxiv-2501.14790"
+    ]
+   },
+   {
+    "design": "other_cross_decoding",
+    "n": 1,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1101-2022.09.30.510259-vocalmeg"
+    ]
+   }
+  ],
+  "screen_added": [
+   {
+    "pid": "arxiv-2501.14790",
+    "year_month": "2025-01",
+    "decision": "include",
+    "design": "imagined_trials_only",
+    "reason": "EEG viseme classification in overt, mimed and imagined speech, each condition classified separately"
+   },
+   {
+    "doi": "10.1109/OJSP.2025.3528368",
+    "year_month": "2025-01",
+    "decision": "include",
+    "design": "overt_data_in_imagined_training",
+    "reason": "cited by the target; common representation across phases before a single-phase classifier"
+   },
+   {
+    "pid": "arxiv-2412.12215",
+    "year_month": "2024-12",
+    "decision": "exclude",
+    "reason": "imagined-speech state detection, no content decoding"
+   },
+   {
+    "pid": "arxiv-2501-09700-cueless",
+    "year_month": "2025-01",
+    "decision": "exclude",
+    "reason": "biometric identification from imagined-speech EEG"
+   },
+   {
+    "pid": "arxiv-2411-09243-unifieddec",
+    "year_month": "2024-11",
+    "decision": "exclude",
+    "reason": "cited by the target; classifies the speech mode, not imagined content"
+   },
+   {
+    "pid": "arxiv-2502-04132-covtr",
+    "year_month": "2025-02-06",
+    "decision": "include",
+    "reason": "EEG, model trained on overt-speech EEG and fine-tuned on covert EEG; arXiv v1 2025-02-06, prior",
+    "design": "overt_data_in_imagined_training"
+   },
+   {
+    "pid": "doi-10.3389-fninf.2025.1583428",
+    "year_month": "2025-06",
+    "decision": "exclude",
+    "reason": "[concurrent]; compared, not counted"
+   },
+   {
+    "pid": "isca-li25j-multimode",
+    "year_month": "2025-08",
+    "decision": "exclude",
+    "reason": "the target"
+   }
+  ],
+  "same_group_priors": {
+   "n": 3,
+   "items": [
+    {
+     "doi": "10.1109/EMBC53108.2024.10782383",
+     "title": "Intended Speech Classification with EEG Signals Based on a Temporal Attention Mechanism: A Study of Mandarin Vowels",
+     "first_public": "2024-07",
+     "decision": "exclude",
+     "reason": "intended-speech decoding only, no imagined-speech decoder"
+    },
+    {
+     "doi": "10.1109/ICSPCC59353.2023.10400255",
+     "title": "A Study of Deep Learning Based Classification of Mandarin Vowels Using Spoken Speech EEG Signals",
+     "first_public": "2023-11",
+     "decision": "exclude",
+     "reason": "spoken-speech decoding only"
+    },
+    {
+     "title": "Cross-Subject Classification of Spoken Mandarin Vowels and Tones with EEG Signals: A Study of End-to-End CNN with Fine-Tuning",
+     "venue": "APSIPA ASC 2023, pp. 535-539",
+     "first_public": "2023-10",
+     "decision": "exclude",
+     "reason": "spoken-speech decoding only"
+    }
+   ]
+  },
+  "date_unresolved": [
+   "doi-10.1162-nol_a_00088",
+   "doi-10.1038-s41597-023-02286-w",
+   "doi-10.3389-fnhum.2023.1298129",
+   "doi-10.3724-sp.j.1042.2023.00608",
+   "pmc-10256166-tonal-synth",
+   "pmc-10561542-ecogsylphon"
+  ],
+  "date_unresolved_unique": 6
+ },
+ "usual_approach_eeg-based-speech-decoding-based-on-multi-mode-joint-modeling": {
+  "design": "imagined trials only; overt condition analysed separately",
+  "n": 23,
+  "tier": "pattern match",
+  "population_unique": 40
+ },
+ "state_of_the_art_eeg-based-speech-decoding-based-on-multi-mode-joint-modeling": {
+  "pid": "arxiv-2107-07064-dal",
+  "year": 2021,
+  "metric": "four-word imagined-speech EEG, 8 subjects: convolutional autoencoder with overt-speech EEG features 48.41% (+7.42 points over without); no other group reports on the target's four-vowel recordings",
+  "value": 48.41,
+  "unit": "% accuracy",
+  "timing": "prior"
+ },
+ "known_item_recall_eeg-based-speech-decoding-based-on-multi-mode-joint-modeling": {
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "seeds": [
+   "arxiv-2411-09243-unifieddec",
+   "pmc-6974026-vowelcvc"
+  ],
+  "missed": [],
+  "note": "seeds = works the target cites on decoding across speech modes or on imagined vowels that have a record in the collection; the WMCnet paper has none and is counted by citation"
  }
 }
