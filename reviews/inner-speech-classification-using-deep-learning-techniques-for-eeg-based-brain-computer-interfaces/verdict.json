@@ -1,0 +1,12 @@
+{
+ "short": "Its 98.81% on four inner-speech words sits below a 2022 SVM's 99.24%, and both lack a trial-level split; nested tests give 23-25% (chance 25%), as do the authors' unseen participants.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "Four-word inner-speech classification on the Thinking Out Loud recordings (10 participants): per-participant models and a pooled model tested on the same participants, partition unit not stated",
+  "paper": "98.81% per-participant average (Transformer); 96.43% pooled",
+  "prior_best": "99.24% per participant and 99.67% pooled, SVM on intrinsic mode functions, same individual and all-subjects schemes [@wei2022inner]",
+  "today": "23.0% to 25.2% balanced accuracy for seven decoders under subject-specific nested cross-validation, chance 25% [@vandyck2026limits] (concurrent)",
+  "basis": "Neither the target nor the 2022 SVM states a partition that keeps a trial's samples apart; the target's test set holds 42,932 samples against 2,236 inner-speech trials, its unseen-participant accuracy is about 25%, and the concurrent nested benchmark finds no decoder above chance on the four words."
+ },
+ "position": "The headline, 98.81% per-participant accuracy on the four Thinking Out Loud words (96.43% for the pooled model), sat below the 99.24% and 99.67% an SVM reported in 2022 under the same individual and pooled schemes; neither paper states a partition that keeps one trial's samples apart, and under a [concurrent] nested protocol seven decoders score 23.0% to 25.2% against 25% chance, as the authors' unseen participants do (about 25%, Sec. 4). The changed component, a transformer plus a vote over three sequence models, is standard: a transformer for imagined-speech EEG dates from 2021 and a stacked ensemble on these recordings from 2024. Evaluation is behind: four of six classified earlier studies state a trial-level or held-out-participant partition (Appendix), while this paper states none, and its own confusion matrix holds 19 times more test samples than the dataset has inner-speech trials. The Abstract's claim of confident multi-class use does not hold; the numbers fit recognition of segments from trials the model has partly seen."
+}

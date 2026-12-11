@@ -1,0 +1,41 @@
+{
+ "target": "doi-10.21203-rs.3.rs-8963357-v1",
+ "first_public": "2026-04",
+ "window": "prior before 2025-10; concurrent 2025-10 to 2026-10; later after 2026-10",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "cued inner speech from the public Thinking Out Loud protocol",
+  "M02": "class labels only",
+  "M03": "pooled training on all participants, then per-participant fine-tuning",
+  "M04": "offline, four cued words; second dataset is four-class motor imagery",
+  "M05": "128-channel scalp EEG (Thinking Out Loud), 22-channel (BCI IV 2a); Emotiv recordings described without results",
+  "M07": "none, closed set",
+  "M08": "one of four class labels",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "cue identity",
+  "M13": "offline; response time per time step, hardware not named"
+ },
+ "population": "Decoders evaluated on the Thinking Out Loud four-word inner-speech recordings (OpenNeuro ds003626), any decoder and condition subset; versions merged; descriptors, reviews and decoders on other recordings excluded; cited decoders checked against the same rule.",
+ "topics": [
+  {
+   "slot": "M12",
+   "topic": "thinking-out-loud-inner-speech-partition-unit",
+   "inclusion_rule": "Population above. Design compared: stated unit of the train/test partition (trials within participant; held-out participants; not stated).",
+   "pattern": "ledger: thinking out loud, nieto, ds003626, inner speech with the four direction words; main text: thinking out loud, ds003626, Nieto et al.",
+   "metric": "accuracy (higher), only within the same partition"
+  },
+  {
+   "slot": "M06",
+   "topic": "thinking-out-loud-inner-speech-decoder-family",
+   "inclusion_rule": "Same population. Design compared: decoder family (shallow classifier on hand-crafted features; convolutional or hybrid; recurrent; self-attention or transformer) and classifier combination.",
+   "pattern": "same as M12",
+   "metric": "accuracy (higher), only within the same partition"
+  }
+ ]
+}
