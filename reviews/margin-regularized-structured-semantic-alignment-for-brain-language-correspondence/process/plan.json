@@ -1,0 +1,37 @@
+{
+ "target": "arxiv-2608.16975",
+ "aliases": [
+  "arxiv-2608.16975-mdsiglip"
+ ],
+ "first_public": "2026-08",
+ "window": "prior = first public before 2026-02; [concurrent] 2026-02 to 2027-02 (target first public 2026-08-17, arXiv:2608.16975v1); [later] after 2027-02",
+ "setting": "Decoders of words or sentences from scalp EEG or MEG recorded during language perception (listening or reading) that train the brain encoder with a contrastive alignment objective against pretrained speech or text representations. The design question is the form of that objective (softmax, sigmoid, duplicate handling, margin or ranking terms). The novelty check for a margin term scans all signals.",
+ "changed": [
+  "M02"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Passive listening (Armeni2022) and reading (SchoffelenRead2019) from public datasets.",
+  "M03": "Adam, batch 128, up to 50 epochs; encoder training details not given.",
+  "M04": "Perception only.",
+  "M05": "MEG of the two public datasets, filtered 0.1-40 Hz and downsampled to 50 Hz.",
+  "M06": "Brain encoder into frozen T5-large space; architecture not described.",
+  "M07": "Closed retrieval sets: 250 most frequent words or the full vocabulary; no language model.",
+  "M08": "Ranked words; sentence examples assembled from per-word retrievals.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Dataset transcripts and word onsets.",
+  "M12": "Top-1, top-10 and median rank, one value per cell; split, runs and balancing not stated.",
+  "M13": "Laboratory MEG, offline."
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "noninvasive-perceived-word-training-target",
+   "inclusion_rule": "The published topic population (perception decoders of words, speech segments or sentences from scalp EEG or MEG), restricted for this review's design count to decoders whose brain encoder is trained with a contrastive alignment objective against pretrained speech or text representations. Boundary: a classifier with an auxiliary contrastive term counts when the task is perception; production tasks (imagined, mimed, spoken, read aloud), viewing of images, acoustic reconstruction, spellers, reviews and other signals are excluded; versions are merged. The margin-term novelty check scans the whole collection across signals.",
+   "pattern": "published topic pattern (reused)",
+   "design": "form of the contrastive objective: softmax (CLIP or InfoNCE), sigmoid (SigLIP), duplicate handling, margin or ranking term",
+   "metric": "top-10 among the 250 most frequent words"
+  }
+ ]
+}
