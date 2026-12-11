@@ -798,6 +798,7 @@
  "deciding_priors_note": "Prior studies read that fine-tune a general EEG checkpoint for speech EEG against compact or from-scratch baselines: arxiv-2504.21214 (2025-04, LaBraM-Base vs EEGNet, TCNet, EEGConformer on 24-word silent speech) and arxiv-2509-26301-neurottt (2025-09, LaBraM-Base and CBraMod on BCIC2020-III).",
  "used_by": [
   "do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding",
+  "eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding",
   "towards-unified-neural-decoding-with-brain-functional-network-modeling"
  ],
  "tally": {
@@ -927,5 +928,300 @@
    "year": 2026,
    "tier": "ledger only"
   }
- ]
+ ],
+ "decisions_eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding": {
+  "arxiv-2405.11459": {
+   "decision": "include",
+   "timing": "prior",
+   "reason": "sEEG speech-specific masked pretraining, 61-word classification head",
+   "design": "single-dataset fine-tuning"
+  },
+  "arxiv-2501-09700-cueless": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "output is subject identity, and the checkpoint is a generic time-series model"
+  },
+  "arxiv-2501.06326": {
+   "decision": "include",
+   "timing": "prior",
+   "reason": "BENDR or EEG-Conformer pretrained encoder with a CTC output head",
+   "design": "single-dataset fine-tuning"
+  },
+  "arxiv-2502.03128": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "speech audio generation model"
+  },
+  "arxiv-2502.05766": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "audio-visual representation learning, no neural signal"
+  },
+  "arxiv-2504.03762": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "decoder trained from scratch; foundation models appear only as baselines"
+  },
+  "arxiv-2504.21214": {
+   "decision": "include",
+   "timing": "prior",
+   "reason": "LaBraM-style brain language model fine-tuned for silent-speech word classification",
+   "design": "single-dataset fine-tuning"
+  },
+  "arxiv-2505.20480": {
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Du-IN backbone with word or syllable classification head",
+   "design": "single-dataset fine-tuning"
+  },
+  "arxiv-2506.12055": {
+   "decision": "include",
+   "timing": "prior",
+   "reason": "whole-brain pretrained intracranial encoder with task heads",
+   "design": "single-dataset fine-tuning"
+  },
+  "arxiv-2508.02974": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "throat-microphone speech enhancement"
+  },
+  "arxiv-2509-26301-neurottt": {
+   "decision": "include",
+   "timing": "prior",
+   "reason": "CBraMod or LaBraM with linear or MLP head; version of arxiv-2509.26301",
+   "design": "single-dataset fine-tuning"
+  },
+  "arxiv-2509.24302": {
+   "decision": "include",
+   "timing": "prior",
+   "reason": "instruction-conditioned Q-Former and textual class-name prototypes, covert speech among 16 datasets",
+   "design": "multi-dataset instruction tuning, then per-dataset fine-tuning"
+  },
+  "arxiv-2509.26301": {
+   "decision": "include",
+   "timing": "prior",
+   "reason": "CBraMod or LaBraM with linear or MLP head",
+   "design": "single-dataset fine-tuning"
+  },
+  "arxiv-2510-22961-sfmavsr": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "speech-audio foundation model for multimodal recognition"
+  },
+  "arxiv-2510.08059": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "subject-specific low-rank adapters on decoders trained from scratch, no pretrained neural checkpoint"
+  },
+  "arxiv-2510.22961": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "speech-audio foundation model for multimodal recognition"
+  },
+  "arxiv-2511.21740": {
+   "decision": "include",
+   "timing": "prior",
+   "reason": "neural embeddings passed with a prompt to an audio language model",
+   "design": "single-dataset fine-tuning"
+  },
+  "arxiv-2512.09524": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "compact CNN trained from scratch, no pretrained neural checkpoint"
+  },
+  "arxiv-2601.21148": {
+   "decision": "include",
+   "timing": "prior",
+   "reason": "EEG language decoder; no source text, design unclassified"
+  },
+  "arxiv-2602.02494": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "MEG brain-to-text pretraining; concurrent, not classified"
+  },
+  "arxiv-2602.20219": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "video and speech with a language model, no neural signal"
+  },
+  "arxiv-2602.20932": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "concurrent, not classified"
+  },
+  "arxiv-2606.07259": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "audio-visual recognition, no neural signal"
+  },
+  "arxiv-2607-27268-eegfm": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "benchmark fine-tuning EEG checkpoints on speech; version of arxiv-2607.27268"
+  },
+  "arxiv-2607-27268-eegfmspeech": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "version of arxiv-2607.27268"
+  },
+  "arxiv-2607.18749": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "concurrent, not classified"
+  },
+  "arxiv-2607.18749-cofett": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "version of arxiv-2607.18749"
+  },
+  "arxiv-2607.25626": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "concurrent, not classified"
+  },
+  "arxiv-2607.25626-eegalign": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "version of arxiv-2607.25626"
+  },
+  "arxiv-2607.27268": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "benchmark fine-tuning EEG checkpoints with classification heads on speech data"
+  },
+  "arxiv-2607.27268-eegf": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "version of arxiv-2607.27268"
+  },
+  "arxiv-2608.13072": {
+   "decision": "include",
+   "timing": "target",
+   "reason": "target",
+   "design": "multi-dataset instruction tuning with frozen encoder and subject-adversarial loss, then per-dataset fine-tuning"
+  },
+  "arxiv-2608.22420": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "concurrent, not classified"
+  },
+  "arxiv-2609.03231": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "concurrent, not classified"
+  },
+  "cmcl-2026-akama-brain2text": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "concurrent, not classified"
+  },
+  "doi-10.1162-imag.a.1301": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "MEG foundation model with decoding probes; concurrent, not classified"
+  },
+  "doi-10.3389-fnhum.2026.1838064": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "review"
+  },
+  "doi-10.64898-2025.11.30.691403": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "survey"
+  },
+  "isca-duraisamy26_interspeech": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "concurrent, not classified"
+  },
+  "pmc-13254259-fm-is-review": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "review"
+  },
+  "pmc-13254259-fminner": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "review"
+  },
+  "pmc-13254259-foundinner": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "review"
+  },
+  "pmc-13495059-hieeg": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "data platform, no decoder"
+  },
+  "pmc-13521586-barista": {
+   "decision": "include",
+   "timing": "prior",
+   "reason": "intracranial masked-latent pretraining, downstream language-related decoding heads",
+   "design": "single-dataset fine-tuning"
+  },
+  "pmc-13623922-soniva": {
+   "decision": "exclude",
+   "timing": null,
+   "reason": "speech audio database"
+  },
+  "uef-20261375-listenss": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "concurrent, not classified"
+  },
+  "uef-kapoor26_thesis": {
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "version of uef-20261375-listenss"
+  }
+ },
+ "candidates_added_eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding": [],
+ "inclusion_rule_eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding": "Speech or language decoders from EEG, MEG or intracranial recordings that initialize from a checkpoint pretrained on large neural corpora (a neural foundation model) and fine-tune it for word, phrase, sentence or speech-feature decoding. Boundary: speech-audio or video foundation models are excluded; reviews and dataset papers that only mention foundation models still count as pattern matches (upper bound); versions of one study count once. For this review, training designs are labelled per prior unique study (first public before 2026-02).",
+ "usual_approach_eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding": {
+  "design": "single-dataset fine-tuning of the pretrained checkpoint",
+  "n": 8,
+  "tier": "confirmed",
+  "population_unique": 9,
+  "pids": [
+   "arxiv-2405.11459",
+   "arxiv-2501.06326",
+   "arxiv-2504.21214",
+   "arxiv-2505.20480",
+   "arxiv-2506.12055",
+   "arxiv-2509.26301",
+   "pmc-13521586-barista",
+   "arxiv-2511.21740"
+  ],
+  "note": "Prior unique decoders with a design label: 9 (arxiv-2601.21148 has no source text and is unclassified). Single-dataset fine-tuning 8; multi-dataset instruction tuning before per-dataset fine-tuning 1 (arxiv-2509.24302). The term gradient reversal occurs in the main text of none of the 6 prior studies with source text."
+ },
+ "state_of_the_art_eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding": {
+  "pid": "arxiv-2509.24302",
+  "year": 2025,
+  "metric": "BCIC-Speech five-class covert speech, cross-trial split, balanced accuracy, three seeds",
+  "value": 0.5453,
+  "unit": "balanced accuracy",
+  "timing": "prior"
+ },
+ "read_fulltext_eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding": [
+  {
+   "pid": "arxiv-2509.24302",
+   "role": "sota",
+   "loc": "Table III(d)",
+   "quote": "LEAF 0.3356±0.0012 0.2275±0.0430 0.9462±0.0043 0.9283±0.0320 0.5453±0.0023 0.4317±0.0410"
+  },
+  {
+   "pid": "arxiv-2509.24302",
+   "role": "prior",
+   "loc": "Sec. IV-B(c)",
+   "quote": "Pre-training and instruction tuning are both conducted in an end-to-end manner."
+  }
+ ],
+ "known_item_recall_eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding": {
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": []
+ }
 }
