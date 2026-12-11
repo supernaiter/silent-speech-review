@@ -3589,6 +3589,95 @@
   "note": "keyword pattern against the screened include set; the screen added the missed records"
  },
  "used_by": [
-  "enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction"
- ]
+  "enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction",
+  "toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals"
+ ],
+ "window_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": "prior = first public before 2023-12; [concurrent] 2023-12 to 2024-12; [later] after 2024-12 (target first public 2024-06, arXiv:2406.08644v1)",
+ "prior_time_tally_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": {
+  "window": "prior = first public before 2023-12; [concurrent] 2023-12 to 2024-12; [later] after 2024-12 (target first public 2024-06, arXiv:2406.08644v1)",
+  "population_prior_unique": 6,
+  "acoustic_prior": [
+   "K19",
+   "KS20",
+   "CL20"
+  ],
+  "design_counts": [
+   {
+    "design": "EEG-free, shuffled or noise-input reference beside acoustic scores",
+    "n": 0,
+    "of": 3
+   },
+   {
+    "design": "repeated training runs reported",
+    "n": 0,
+    "of": 3
+   }
+  ],
+  "basis": "each read at the passage that defines its test: K19 (RMSE, normalized RMSE, MCD on the test set), KS20 (10% of data per subject as test set), CL20 (train/validation/test splits; chance stated for classification only)"
+ },
+ "usual_approach_at_target_time_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": {
+  "design": "acoustic scores reported without an EEG-free or shuffled reference",
+  "n": 3,
+  "of": 3,
+  "matched": 3,
+  "tier": "confirmed"
+ },
+ "read_fulltext_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": [
+  {
+   "pid": "isca-lee24c-e2eeeg",
+   "role": "target",
+   "loc": "Sec. 1",
+   "quote": "It enables single-step inference and does not require any additional pipelines such as a vocoder."
+  },
+  {
+   "pid": "nosrc-arxiv-2002.12756",
+   "role": "prior",
+   "loc": "Sec. 4 (arXiv v1)",
+   "quote": "We used Griffin Lim reconstruction [14] algorithm to convert the predicted test time MFCC or acoustic features to audio or speech waveforms."
+  },
+  {
+   "pid": "isca-clayton20_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The latter model is trained on the VCTK speech corpus [21] to autoencode WORLD vocoder features [22]."
+  },
+  {
+   "pid": "arxiv-1908.05743-eegasr",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "to decode the Mel-frequency cepstral coefﬁcients (MFCC) features of the audio that the subjects were listening from the EEG signals"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Audio FESDE [17] 11.71 ±0.04 19.14 ±0.47 0.2792 1.2125 0.0289 0.7601 FE-Phoneme [13] 10.73 ±0.06 26.53 ±0.30 0.3918 1.1360 0.0602 0.7554 SENSE 10.44 ±0.01 28.50 ±0.24 0.4039 1.0375"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "role": "sota",
+   "loc": "Table II",
+   "quote": "CB-0 10.18 ± 0.11 9.58 ± 0.16 10.29 ± 0.35 27.10 ± 1.05 32.03 ± 1.48 28.34 ± 3.17"
+  }
+ ],
+ "state_of_the_art_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": {
+  "pid": "arxiv-2609.37601-sense",
+  "year": 2026,
+  "timing": "later",
+  "metric": "five-seed reruns of all N400 models with Whisper word error rate",
+  "value": "word error rate 1.0375 (SENSE) and 1.2125 (FESDE rerun), held-out sentences"
+ },
+ "known_item_recall_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": {
+  "seeds": [
+   "arxiv-1908.05743-eegasr",
+   "arxiv-2001.00501-eegtransformer",
+   "arxiv-2006.01261-eegsep",
+   "isca-clayton20_interspeech",
+   "arxiv-2309.07701"
+  ],
+  "seed_basis": "prior studies of this review's window with source text",
+  "found": 5,
+  "recall": 1.0,
+  "pattern": "topic table pattern, this run"
+ }
 }
