@@ -1,0 +1,36 @@
+{
+ "target": "doi-10.1109-tcyb.2013.2250954",
+ "first_public": "2013-04",
+ "window": "prior before 2012-10; [concurrent] 2012-10 to 2013-10; [later] after 2013-10",
+ "population": "AVSR decoders of the filtered lip-reading decoder population of the turbo-decoding review, re-dated against 2013-04, versions merged by title, one visual-only recogniser excluded, target excluded: 71 unique studies (69 prior, 2 [concurrent]).",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "voiced read digits, XM2VTS",
+  "M02": "sentence transcripts; word boundaries by forced alignment",
+  "M03": "speaker-independent multistream HMMs trained jointly on clean data",
+  "M04": "voiced digits, offline",
+  "M05": "microphone and frontal camera; mouth region from supplied lip tracking; DCT features",
+  "M07": "isolated-digit vocabulary of ten words",
+  "M08": "digit label",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "corpus transcripts",
+  "M13": "processing time relative to the product model"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "Prior AVSR decoders of the re-dated population, each labelled on reading by how the audio-visual balance is set at test time: from an estimated reliability measure, uncertainty or mask; by maximising the state posterior; static weights; or no stream weighting described; and separately by whether the video stream is degraded in experiments. Related-work mentions do not count.",
+   "pattern": "stream weight | exponent | reliability | confidence | entropy | SNR-dependent | dynamic weight; video compression | blur | jitter | occlusion | distortion",
+   "metric": "WER under audio noise and video corruption; no shared benchmark",
+   "better": "lower"
+  }
+ ]
+}

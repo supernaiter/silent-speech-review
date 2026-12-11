@@ -1,0 +1,15 @@
+# Triage of the independent evaluation (2026-12-11)
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | Journal Fig. 10 and 2007 Fig. 3 rendered side by side: identical points, including -30 dB; 2007 used eight weightings and mean subtraction only (2007 §3, §4). Journal Fig. 9 video-only line near 15% on the log axis, matching 15.01% (§III-C), not 12.11%. | Verdict sentence 1 (15.01% vs 14.82%), standing prior_best, claims bullet "Figures of the 2007 system", author question on configuration; notes f1, f2, p19, p20 |
+| 2 | accept in part | Population widened by a title scan of the whole collection: 10 pre-2013 audio-visual decoders added on reading (Patterson 2001, Hong 2004 and Yoshida 2010 two-layer as reliability-driven; Tamura 2010 static; six others with no weighting); corpora, perception studies and voice activity detectors excluded. All target-cited decoders without source text are now named, incl. Adjoudani 1996 and Terry 2008. Counts: 79 prior, reliability-driven 18, usual 59. The turbo-decoding population is kept as the base rather than the whole 349-study table, as that table is a keyword set, not decoders; the boundary and the widening are stated in the Appendix. | Verdict ("at least 18"), Usual approach, Appendix, slots M06, audit slug keys, extra.json |
+| 3 | accept | Potamianos and Neti 2003: exponent "estimated to minimize the word error rate (WER) on a held-out dataset"; real office and car video with face detection as low as 84%. Relabelled static; video-degradation count 8 of 79 (with Yoshida 2010 two-layer); Dean 2007 JPEG noted and not counted. | M06 corrupted-video paragraph, Appendix, refs (potamianos2003challenging, DOI 10.21437/Eurospeech.2003-410; the collection's stored DOI pointed elsewhere) |
+| 4 | accept | Dean et al. 2007: 200 'clients' for training, 95 'impostors' for testing, session 3 for tuning, continuous digits with babble. | Verdict sentence 1, standing prior_best and basis, "Selection on the test speakers" bullet |
+| 5 | accept | Hong Table 1 groups are Occlusion, Noise, Occlusion+Noise; 2.95 to 9.41 is Occlusion+Noise. DPC-Net (arXiv 2605.01673) Table VI: 9.1 vs AV-RelScore 11.3 on LRS2 with occlusion at -5 dB. | State of the art line, standing today, audit state_of_the_art key, notes s1, s3, s4; table cell stays "–" |
+| 6 | accept | Fig. 9 re-rendered: MWSP below the Oracle from about -5 to 10 dB; from 15 dB the Oracle is level or lower. | Verdict sentence 3, Oracle paragraph; notes f3 |
+| 7 | accept | Hong et al. wording is "not well addressed", not a priority claim. | Corrupted-video paragraph ("understates") |
+| 8 | accept in part | "pattern match" replaced by "keyword matches". "slot-filled" is kept because the gate requires a ledger count for the audited topic in the Appendix. | Appendix |
+| 9 | accept | Bounded to the 79-study population; posterior union model (target reference 24) credited as the group's audio-only precursor. | M06 section |
+
+Counts: 7 accepted, 2 accepted in part, 0 rejected.

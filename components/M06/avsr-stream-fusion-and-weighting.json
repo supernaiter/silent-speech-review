@@ -6345,6 +6345,7 @@
   "leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l",
   "mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition",
   "modality-attention-for-end-to-end-audio-visual-speech-recognition",
+  "robust-audio-visual-speech-recognition-under-noisy-audio-video-conditions",
   "robust-audio-visual-speech-recognition-using-noise-resilient-attention-and-dynamic-feature-fusion",
   "robust-llm-based-audio-visual-speech-recognition-with-sparse-modality-alignment-and-visual-unit-guid",
   "visuo-phonetic-decoding-using-multi-stream-and-context-dependent-models-for-an-ultrasound-based-sile",
@@ -26199,5 +26200,946 @@
    "pid": "arxiv-2401.06390",
    "decision": "cross-attention between audio and text context, not lip features"
   }
- ]
+ ],
+ "inclusion_rule_robust-audio-visual-speech-recognition-under-noisy-audio-video-conditions": "AVSR decoders of the filtered lip-reading decoder population used for the turbo-decoding review (decisions of that review, include rows), restricted to first-public years up to 2014 and re-dated against the target's first public month, 2013-04 (online publication 8 April 2013): prior before 2012-10, [concurrent] 2012-10 to 2013-10; ISCA papers dated September of their year; versions merged by title (two same-title pairs merged on reading); one visual-only recogniser excluded; target excluded; widened by a title scan of the whole collection for pre-2013 audio-visual recognition papers outside that population, which added 10 decoders on reading and excluded corpora, perception studies, voice activity detectors and visual-only recognisers. Each prior decoder labelled on reading the passages that name stream weights, exponents, reliability, confidence or fusion: (a) test-time weights from an estimated reliability measure, uncertainty or mask; (b) test-time weights chosen by maximising the state posterior, with no reliability measure; (c) static weights (global, per noise condition, per class or trained, fixed at test time); (d) no stream weighting described in the main text. Separately, each prior decoder labelled for whether its experiments degrade the video stream (synthetic distortions or real tracking failures). Boundary: related-work mentions do not count; a decoder whose weights are looked up from a known SNR counts as (a).",
+ "dated_population_robust-audio-visual-speech-recognition-under-noisy-audio-video-conditions": {
+  "population_unique": 81,
+  "bins": {
+   "prior": 79,
+   "concurrent": 2
+  },
+  "basis": "decisions_dynamic-stream-weighting-for-turbo-decoding-based-audiovisual-asr include rows with first-public year up to 2014, re-binned at 2012-10 / 2013-10, plus 10 prior decoders added from a title scan of the whole collection (isca-patterson01-noisefusion, isca-hong04_koreanvowel, isca-yoshida10-twolayer, isca-tamura10_avsp, isca-chaloupka04_interspeech, isca-gocke08_avsp, isca-goecke05_avsp, isca-liu02_icslp, oa-W629242906, isca-potamianos01-impaired); same-title versions merged; isca-vanegas98_icslp excluded (visual-only); later studies not classified"
+ },
+ "decisions_robust-audio-visual-speech-recognition-under-noisy-audio-video-conditions": {
+  "isca-fecher12_interspeech": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "corpus description, no recogniser"
+  },
+  "isca-fecher12-facecover": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "corpus description, no recogniser"
+  },
+  "hashimoto-2004-avtiming": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "human perception study"
+  },
+  "doi-10.7888-juoeh.26.215": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "human perception study"
+  },
+  "isca-lee07b_lipvad": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "voice activity detection front end, not an audio-visual recogniser"
+  },
+  "isca-ishi10_avsp": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "voice activity detection, not an audio-visual recogniser"
+  },
+  "isca-zhu07_interspeech": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "ultrasonic sensors, no lip video"
+  },
+  "isca-wojdel02_icslp": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "corpus description"
+  },
+  "isca-potamianos97_avsp": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "corpus description"
+  },
+  "isca-daubias03_eurospeech": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "corpus description"
+  },
+  "rs-19574628-saenko": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "visual-only recogniser"
+  },
+  "doi-10.1109-tasl.2008.2011515": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: per-feature uncertainty compensation, which the paper shows yields adaptive stream weights",
+   "versions": [
+    "doi-10.1109-tasl.2008.2011515"
+   ]
+  },
+  "doi-10.1109-tcyb.2013.2250954": {
+   "decision": "exclude",
+   "timing": "target",
+   "reason": "target"
+  },
+  "doi-10.1109-tsp.2009.2026513": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "doi-10.1109-tsp.2009.2026513"
+   ]
+  },
+  "doi-10.1155-2011-294010": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: reliabilities computed on development data",
+   "versions": [
+    "doi-10.1155-2011-294010"
+   ]
+  },
+  "doi-10.21437-icslp.2000-468": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: weights estimated from adaptation words",
+   "versions": [
+    "doi-10.21437-icslp.2000-468"
+   ]
+  },
+  "doi-10.5281-zenodo.38970": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: weighted product rule with one factor",
+   "versions": [
+    "doi-10.5281-zenodo.38970"
+   ]
+  },
+  "doi-10.5281-zenodo.42298": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: fixed weights chosen on an evaluation set",
+   "versions": [
+    "doi-10.5281-zenodo.42298"
+   ]
+  },
+  "doi-10.5281-zenodo.43183": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: stream exponents, fixed",
+   "versions": [
+    "doi-10.5281-zenodo.43183"
+   ]
+  },
+  "doi-10.5772-6364": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: reliability measures of each stream mapped to integration weights by a neural network",
+   "versions": [
+    "doi-10.5772-6364"
+   ]
+  },
+  "isca-abdelaziz13_interspeech": {
+   "decision": "include",
+   "timing": "concurrent",
+   "design": "not classified (not prior)"
+  },
+  "isca-abdelaziz14_interspeech": {
+   "decision": "include",
+   "timing": "later",
+   "design": "not classified (not prior)"
+  },
+  "isca-andreobrecht97_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-andreobrecht97_avsp"
+   ]
+  },
+  "isca-chetty08-avfusion": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-chetty08-avfusion",
+    "isca-chetty08_avfusion"
+   ]
+  },
+  "isca-cisar04-interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-cisar04-interspeech",
+    "isca-cisar04_interspeech"
+   ]
+  },
+  "isca-cisar07_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-cisar07_avsp",
+    "isca-cisar07-combvis",
+    "isca-cisar07-comb"
+   ]
+  },
+  "isca-daubias01_eurospeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-daubias01_eurospeech"
+   ]
+  },
+  "isca-dean07_interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: fixed alpha per test",
+   "versions": [
+    "isca-dean07_interspeech",
+    "isca-dean07-fhmm"
+   ]
+  },
+  "isca-dean07_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: stream weight swept, fixed per test",
+   "versions": [
+    "isca-dean07_avsp",
+    "isca-dean07-mshmm"
+   ]
+  },
+  "isca-dupont98_icslp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: one weighting parameter between streams",
+   "versions": [
+    "isca-dupont98_icslp"
+   ]
+  },
+  "isca-gan07-afavsr": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-gan07-afavsr",
+    "isca-gan07-af",
+    "isca-gan07_avsp"
+   ]
+  },
+  "isca-gurbuz01_eurospeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: weight selected from the noise type and SNR",
+   "versions": [
+    "isca-gurbuz01_eurospeech"
+   ]
+  },
+  "isca-heckmann00_icslp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: weighting factor adjusted manually to the noise level",
+   "versions": [
+    "isca-heckmann00_icslp"
+   ]
+  },
+  "isca-heckmann01-annhmm": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: automatic weight adaptation for a given SNR from a stream reliability estimate",
+   "versions": [
+    "isca-heckmann01-annhmm",
+    "isca-heckmann01_avsp"
+   ]
+  },
+  "isca-heckmann01_eurospeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: compares audio-based (voicing) and a-posteriori-probability-based stream confidence measures",
+   "versions": [
+    "isca-heckmann01_eurospeech"
+   ]
+  },
+  "isca-heckmann02_icslp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: geometric weighting of posteriors controlled by an estimated stream reliability",
+   "versions": [
+    "isca-heckmann02_icslp"
+   ]
+  },
+  "isca-heracleous10_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-heracleous10_avsp"
+   ]
+  },
+  "isca-huang05e_interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: fixed stream weights",
+   "versions": [
+    "isca-huang05e_interspeech"
+   ]
+  },
+  "isca-huang09b_interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: fixed weights, 0.8 clean / 0.7 noisy",
+   "versions": [
+    "isca-huang09b_interspeech",
+    "isca-huang09b_combineddt",
+    "isca-huang09b_msavsr",
+    "isca-huang09b-cdt"
+   ]
+  },
+  "isca-karpov10_interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: viseme-dependent weights, fixed after optimisation",
+   "versions": [
+    "isca-karpov10_interspeech",
+    "isca-karpov10",
+    "isca-karpov10-viswopt"
+   ]
+  },
+  "isca-kolossa09_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: missing-feature and uncertainty decoding with feature confidences in a coupled HMM",
+   "versions": [
+    "isca-kolossa09_avsp"
+   ],
+   "video_degradation_tested": "speakers with region-of-interest failures"
+  },
+  "isca-kolossa10_manycore": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: likelihood kernels that take time-varying reliabilities of all feature components",
+   "versions": [
+    "isca-kolossa10_manycore",
+    "isca-kolossa10-manychmm"
+   ]
+  },
+  "isca-lucey01_eurospeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: hybrid sum/product rule with an empirical threshold",
+   "versions": [
+    "isca-lucey01_eurospeech"
+   ]
+  },
+  "isca-lucey02_icslp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: weighted product rule, weights set per noise level",
+   "versions": [
+    "isca-lucey02_icslp"
+   ]
+  },
+  "isca-lucey05_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-lucey05_avsp"
+   ]
+  },
+  "isca-lucey07-multipose": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-lucey07-multipose",
+    "isca-lucey07_poseinv"
+   ]
+  },
+  "isca-marcheret04_interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-marcheret04_interspeech",
+    "isca-marcheret04-interspeech"
+   ]
+  },
+  "isca-matthews96_icslp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: fixed sound-to-vision weightings compared",
+   "versions": [
+    "isca-matthews96_icslp"
+   ]
+  },
+  "isca-mccotter01_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-mccotter01_avsp"
+   ]
+  },
+  "isca-miyajima00_icslp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: model-dependent weights trained by GPD, fixed at test",
+   "versions": [
+    "isca-miyajima00_icslp"
+   ]
+  },
+  "isca-navarathna11_interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: alpha 0.5 chosen across noise conditions",
+   "versions": [
+    "isca-navarathna11_interspeech",
+    "isca-navarathna11-dsb"
+   ]
+  },
+  "isca-potamianos00c_icslp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: stream exponents as piecewise-constant functions of local stream confidences, estimated on held-out data",
+   "versions": [
+    "isca-potamianos00c_icslp"
+   ]
+  },
+  "isca-potamianos01_eurospeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-potamianos01_eurospeech"
+   ]
+  },
+  "isca-potamianos03_eurospeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: global, database-dependent exponent estimated on held-out data",
+   "versions": [
+    "isca-potamianos03_eurospeech"
+   ],
+   "video_degradation_tested": "real office and automobile video with face-detection failures"
+  },
+  "isca-seymour05_postfusion": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights by maximising the state posterior: maximum stream posterior: per-frame choice of audio, video or both by the largest state posterior (same group)",
+   "versions": [
+    "isca-seymour05_postfusion"
+   ],
+   "video_degradation_tested": "MPEG-4 compression and blurring"
+  },
+  "isca-seymour07_mwsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights by maximising the state posterior: maximum weighted stream posterior over a set of weightings (same group; the preliminary version of the target)",
+   "versions": [
+    "isca-seymour07_mwsp",
+    "isca-seymour07-mwsp"
+   ],
+   "video_degradation_tested": "blurring and jitter"
+  },
+  "isca-tamura10c_interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: manually optimised shared weights",
+   "versions": [
+    "isca-tamura10c_interspeech",
+    "isca-tamura10c"
+   ]
+  },
+  "isca-vanegas98_icslp": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "visual-only recogniser, no audio-visual decoding"
+  },
+  "isca-vogt97_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-vogt97_avsp"
+   ]
+  },
+  "isca-wiggers02_icslp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: fixed audio and video weights",
+   "versions": [
+    "isca-wiggers02_icslp"
+   ]
+  },
+  "isca-wu07d_2dpca": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: weighted log-likelihood combination, fixed",
+   "versions": [
+    "isca-wu07d_2dpca",
+    "isca-wu07d_interspeech",
+    "isca-wu07d-2dpca"
+   ]
+  },
+  "oa-W2257285929": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: statistical reliability measures mapped to stream weights by a conditional-likelihood criterion",
+   "versions": [
+    "oa-W2257285929"
+   ]
+  },
+  "oa-W3099202502": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: utterance-dependent stream exponents from audio-stream reliability",
+   "versions": [
+    "oa-W3099202502"
+   ]
+  },
+  "openaccess_avsp_berthommier01": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "openaccess_avsp_berthommier01"
+   ]
+  },
+  "openaccess_avsp_talle99": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "openaccess_avsp_talle99"
+   ]
+  },
+  "avsp-nakadai03-humanoidavsr": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "avsp-nakadai03-humanoidavsr"
+   ]
+  },
+  "isca-barker07-avsfd": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: missing-data fragment decoding with reliability masks instead of stream weights",
+   "versions": [
+    "isca-barker07-avsfd"
+   ]
+  },
+  "isca-chaloupka08_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: weights swept per condition",
+   "versions": [
+    "isca-chaloupka08_avsp"
+   ]
+  },
+  "isca-deligne02_icslp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-deligne02_icslp"
+   ]
+  },
+  "isca-duchnowski94_icslp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-duchnowski94_icslp"
+   ]
+  },
+  "isca-heckmann03_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: fusion parameter mapped from the entropy of the audio a-posteriori probabilities, mapping fitted on 60 noise scenarios",
+   "versions": [
+    "isca-heckmann03_avsp"
+   ],
+   "video_degradation_tested": "white noise, JPEG compression and mouth-localisation errors"
+  },
+  "isca-huang03_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-huang03_avsp"
+   ]
+  },
+  "isca-huang05d_interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: fixed stream weights",
+   "versions": [
+    "isca-huang05d_interspeech"
+   ]
+  },
+  "isca-kjellstrom07_capt": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-kjellstrom07_capt",
+    "isca-kjellstrom07_interspeech"
+   ]
+  },
+  "isca-kjellstrom07_interspeech": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "version of isca-kjellstrom07_capt (same title), merged"
+  },
+  "isca-krone97_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-krone97_avsp"
+   ]
+  },
+  "isca-martinez04-interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-martinez04-interspeech",
+    "isca-martinez04_interspeech"
+   ]
+  },
+  "isca-martinez04_interspeech": {
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "version of isca-martinez04-interspeech (same title), merged"
+  },
+  "isca-niyogi99_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-niyogi99_avsp"
+   ]
+  },
+  "isca-pachoud09_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-pachoud09_avsp"
+   ],
+   "video_degradation_tested": "partial occlusion and salt-and-pepper noise"
+  },
+  "isca-potamianos03_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: global exponents estimated on held-out sets",
+   "versions": [
+    "isca-potamianos03_avsp"
+   ]
+  },
+  "isca-shao06_interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: SNR estimate converted to a stream weight by a mapping optimised on development data",
+   "versions": [
+    "isca-shao06_interspeech"
+   ]
+  },
+  "isca-shdaifat05_interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-shdaifat05_interspeech"
+   ]
+  },
+  "isca-shen10_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: weights tuned in an experiment",
+   "versions": [
+    "isca-shen10_avsp"
+   ]
+  },
+  "isca-shen13_avsp": {
+   "decision": "include",
+   "timing": "concurrent",
+   "design": "not classified (not prior)"
+  },
+  "isca-yoshida10_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: stream weights looked up per SNR and image resolution",
+   "versions": [
+    "isca-yoshida10_avsp"
+   ],
+   "video_degradation_tested": "reduced resolution and occlusion"
+  },
+  "isca-yoshinaga03_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: weights optimised per condition",
+   "versions": [
+    "isca-yoshinaga03_avsp"
+   ]
+  },
+  "isca-patterson01-noisefusion": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: decision-rule ratio tied to the noise type and level as a reliability measure",
+   "versions": [
+    "isca-patterson01-noisefusion"
+   ],
+   "added": "added on reading after a title scan of the whole collection for pre-2013 audio-visual recognition papers"
+  },
+  "isca-hong04_koreanvowel": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: audio N-best log-likelihood-ratio margin as a confidence that triggers visual rescoring",
+   "versions": [
+    "isca-hong04_koreanvowel"
+   ],
+   "added": "added on reading after a title scan of the whole collection for pre-2013 audio-visual recognition papers"
+  },
+  "isca-yoshida10-twolayer": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "test-time weights from an estimated reliability measure, uncertainty or mask: stream weights regressed on SNR and lip-image resolution",
+   "versions": [
+    "isca-yoshida10-twolayer"
+   ],
+   "added": "added on reading after a title scan of the whole collection for pre-2013 audio-visual recognition papers",
+   "video_degradation_tested": "reduced lip-image resolution"
+  },
+  "isca-tamura10_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "static weights: multi-stream HMM weights set per condition",
+   "versions": [
+    "isca-tamura10_avsp"
+   ],
+   "added": "added on reading after a title scan of the whole collection for pre-2013 audio-visual recognition papers"
+  },
+  "isca-chaloupka04_interspeech": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-chaloupka04_interspeech"
+   ],
+   "added": "added on reading after a title scan of the whole collection for pre-2013 audio-visual recognition papers"
+  },
+  "isca-gocke08_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-gocke08_avsp"
+   ],
+   "added": "added on reading after a title scan of the whole collection for pre-2013 audio-visual recognition papers"
+  },
+  "isca-goecke05_avsp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-goecke05_avsp"
+   ],
+   "added": "added on reading after a title scan of the whole collection for pre-2013 audio-visual recognition papers"
+  },
+  "isca-liu02_icslp": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-liu02_icslp"
+   ],
+   "added": "added on reading after a title scan of the whole collection for pre-2013 audio-visual recognition papers"
+  },
+  "oa-W629242906": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "oa-W629242906"
+   ],
+   "added": "added on reading after a title scan of the whole collection for pre-2013 audio-visual recognition papers"
+  },
+  "isca-potamianos01-impaired": {
+   "decision": "include",
+   "timing": "prior",
+   "design": "no stream weighting described in the main text",
+   "versions": [
+    "isca-potamianos01-impaired",
+    "isca-potamianos01_avsp"
+   ],
+   "added": "added on reading after a title scan of the whole collection for pre-2013 audio-visual recognition papers"
+  }
+ },
+ "usual_approach_robust-audio-visual-speech-recognition-under-noisy-audio-video-conditions": {
+  "design": "no test-time adaptation of the audio-visual balance: static weights or no stream weighting",
+  "n": 59,
+  "tier": "design labels on reading (unique studies)",
+  "population_unique": 79,
+  "pids": [
+   "isca-dean07_avsp",
+   "isca-potamianos03_eurospeech",
+   "isca-miyajima00_icslp"
+  ],
+  "note": "79 prior AVSR decoders: test-time weights from an estimated reliability measure, uncertainty or mask 18; by maximising the state posterior 2 (both by the target group); static weights 27; no stream weighting described 32. Video stream degraded in experiments: 8 (isca-kolossa09_avsp, isca-potamianos03_eurospeech, isca-seymour05_postfusion, isca-seymour07_mwsp, isca-heckmann03_avsp, isca-pachoud09_avsp, isca-yoshida10_avsp, isca-yoshida10-twolayer); isca-dean07_avsp considered JPEG degradation without reporting it, not counted."
+ },
+ "design_counts_robust-audio-visual-speech-recognition-under-noisy-audio-video-conditions": {
+  "prior": 79,
+  "reliability_measure": [
+   "doi-10.1109-tasl.2008.2011515",
+   "doi-10.5772-6364",
+   "isca-gurbuz01_eurospeech",
+   "isca-heckmann01-annhmm",
+   "isca-heckmann01_eurospeech",
+   "isca-heckmann02_icslp",
+   "isca-kolossa09_avsp",
+   "isca-kolossa10_manycore",
+   "isca-potamianos00c_icslp",
+   "oa-W2257285929",
+   "oa-W3099202502",
+   "isca-barker07-avsfd",
+   "isca-heckmann03_avsp",
+   "isca-shao06_interspeech",
+   "isca-yoshida10_avsp",
+   "isca-patterson01-noisefusion",
+   "isca-hong04_koreanvowel",
+   "isca-yoshida10-twolayer"
+  ],
+  "posterior_maximisation": [
+   "isca-seymour05_postfusion",
+   "isca-seymour07_mwsp"
+  ],
+  "static_weights_n": 27,
+  "no_weighting_n": 32,
+  "video_degradation": [
+   "isca-kolossa09_avsp",
+   "isca-potamianos03_eurospeech",
+   "isca-seymour05_postfusion",
+   "isca-seymour07_mwsp",
+   "isca-heckmann03_avsp",
+   "isca-pachoud09_avsp",
+   "isca-yoshida10_avsp",
+   "isca-yoshida10-twolayer"
+  ]
+ },
+ "state_of_the_art_robust-audio-visual-speech-recognition-under-noisy-audio-video-conditions": {
+  "pid": "arxiv-2605.01673",
+  "year": 2026,
+  "timing": "later",
+  "confirmed_in_text": true,
+  "metric": "LRS2 joint audio-visual corruption, lip occlusion with audio noise at -5 dB: DPC-Net 9.1 against AV-RelScore 11.3 as published, 10.8 re-trained (Table VI); LRS3 occlusion plus visual noise at -5 dB: AV-RelScore 9.41 (cvf-hong23-wol Table 1); no later result under the target protocol (XM2VTS isolated digits)",
+  "value": 9.1,
+  "unit": "% WER"
+ },
+ "read_fulltext_robust-audio-visual-speech-recognition-under-noisy-audio-video-conditions": [
+  {
+   "pid": "isca-seymour07_mwsp",
+   "role": "prior",
+   "loc": "Abstract; Secs. 2-4",
+   "quote": "We call this generalised method the Maximum Weighted Stream Posterior (MWSP) method."
+  },
+  {
+   "pid": "isca-seymour05_postfusion",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we use MPEG4 compression at different bitrates as well as image blurring using Gaussian"
+  },
+  {
+   "pid": "isca-heckmann03_avsp",
+   "role": "prior",
+   "loc": "Secs. 1, 3",
+   "quote": "namely white noise, a JPEG compression, and errors in the localization of the mouth region"
+  },
+  {
+   "pid": "isca-potamianos00c_icslp",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we estimate them by minimizing the misclassiﬁcation error on a held-out data set"
+  },
+  {
+   "pid": "isca-shao06_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "SNR is converted to stream weight using a mapping optimised on development data"
+  },
+  {
+   "pid": "isca-dean07_avsp",
+   "role": "prior",
+   "loc": "Sec. 2.1",
+   "quote": "speech-babble noise in the audio modality at levels of 0, 6, 12 and 18 dB"
+  },
+  {
+   "pid": "cvf-hong23-wol",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "A + V AV-RelScore 2.91 2.83 2.89 3.25 4.81 8.70 3.05 2.89 2.92 3.31 4.61 8.51 2.95 2.91 3.10 3.34 5.11 9.41"
+  },
+  {
+   "pid": "arxiv-2605.01673",
+   "role": "sota",
+   "loc": "Table VI",
+   "quote": "DPC-Net (Ours) 9.1 6.1 3.7 2.8 2.4 4.8"
+  },
+  {
+   "pid": "isca-potamianos03_eurospeech",
+   "role": "prior",
+   "loc": "Secs. 2-4",
+   "quote": "estimated to minimize the word error rate (WER) on a held-out dataset"
+  }
+ ],
+ "known_item_recall_robust-audio-visual-speech-recognition-under-noisy-audio-video-conditions": {
+  "seeds": [
+   "isca-seymour05_postfusion",
+   "isca-seymour07_mwsp",
+   "isca-dean07_interspeech",
+   "isca-heckmann02_icslp",
+   "doi-10.21437-icslp.2000-468"
+  ],
+  "seed_basis": "AVSR decoders cited by the target and present in the collection (target refs [23], [21], [11], [32], [18])",
+  "found": 5,
+  "recall": 1.0,
+  "missed": [],
+  "cited_without_source_text": [
+   "Adjoudani & Benoit 1996 (ref. 2)",
+   "Potamianos et al. 2001 ICASSP (ref. 4)",
+   "Luettin et al. 2001 (ref. 6)",
+   "Huang & Visweswariah 2009 (ref. 8)",
+   "Rajavel & Sathidevi 2010 (ref. 9)",
+   "Estellers et al. 2012 (ref. 10)",
+   "Dupont & Luettin 2000 (ref. 12)",
+   "Nefian et al. 2002 (ref. 13)",
+   "Heckmann et al. 2002 EURASIP (ref. 14)",
+   "Heckmann et al. 2001 ICASSP (ref. 15)",
+   "Terry et al. 2008 (ref. 16)",
+   "Zhang et al. 2002 (ref. 17)",
+   "Gravier et al. 2002 (ref. 19)",
+   "Garg et al. 2003 (ref. 20)"
+  ]
+ },
+ "tally_robust-audio-visual-speech-recognition-under-noisy-audio-video-conditions": {
+  "population_prior": 79,
+  "reliability_measure": 18,
+  "posterior_maximisation": 2,
+  "static_weights": 27,
+  "no_weighting": 32,
+  "video_degradation": 8,
+  "usual_n": 59,
+  "read": [
+   "isca-seymour07_mwsp",
+   "isca-seymour05_postfusion",
+   "isca-heckmann03_avsp",
+   "isca-potamianos00c_icslp",
+   "isca-shao06_interspeech",
+   "isca-dean07_avsp",
+   "cvf-hong23-wol",
+   "arxiv-2605.01673",
+   "isca-potamianos03_eurospeech"
+  ]
+ }
 }
