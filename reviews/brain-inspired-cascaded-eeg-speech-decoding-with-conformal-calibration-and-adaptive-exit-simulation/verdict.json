@@ -1,0 +1,12 @@
+{
+ "short": "Earlier work on these recordings decodes sentences, not envelopes; no listener shows envelope tracking (best |r| 0.19, not tracking); the online conformal exit is new but needs true labels.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "speech-envelope reconstruction from scalp EEG while listening (OpenNeuro ds004279), and coverage of a decoder error bound",
+  "paper": "no individual envelope tracking: |r| = 0.194 in sub-009 (negative, attributed to segment-level desynchronization), 0.04 and 0.02 in the others; temporal CCA significant only at group level with individual r < 0.03; static coverage 7-29%, 99.1% and 99.7% after online recalibration (target 85%)",
+  "prior_best": null,
+  "today": null,
+  "basis": "Earlier decoders on these recordings classify perceived sentences [@valle2024sentences] or generate sentences [@rastogi2025sentence], a different task and metric; no earlier or later decoder reports envelope correlation or conformal coverage on them."
+ },
+ "position": "The envelope result [@chen2026cascaded] has no shared measure, since earlier decoders on these recordings classify perceived sentences [@valle2024sentences] or generate them (48.92% accuracy, mixed-subject) [@rastogi2025sentence], and no individual tracks the envelope: the largest value, |r| = 0.194 (sub-009, negative), is attributed to segment-level desynchronization (Sec. 3.3), a raw-pipeline value of similar size vanishes after a 2 Hz high-pass (Sec. 3.7.1), and time-locked tracking is only a group effect with every individual r below 0.03 (Table 4). The conformal exit (M08) is ahead by design: none of 5 earlier neural decoders that gate output on confidence calibrates the gate conformally or recalibrates it online (Appendix), but its online update needs the true signal at every step (Eq. 3), which produced or imagined speech, the framing of Sec. 1, does not supply. The decoder (M06) is standard: the MLP cascade loses to the linear baseline, leaving the usual linear TRF as the deployable form (Sec. 3.6). Coverage of 85.0% held equally on listen-versus-rest labels and a motor-imagery control (Table 2), so it tests calibration, not decoding. The claim that the framework \"is validated both in simulation and real-EEG scenarios\" (Abstract) overstates a record of 7-29% static coverage before and 0.1-98.3% after block repair, then 99.1% and 99.7% against an 85% target with one subject at 0.1% (Sec. 3.3, Table 3)."
+}

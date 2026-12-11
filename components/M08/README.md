@@ -301,7 +301,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`neural-decoder-confidence-gated-output.csv`](neural-decoder-confidence-gated-output.csv) (3268 slot-filled, 6 pattern match, usual design in 3, 4 read in full)
 - Inclusion rule: Language or communication decoders driven by a neural recording (EEG, MEG, ECoG, intracortical, fMRI, fNIRS) that accept, withhold, stop or expand their output according to a confidence or uncertainty score of the decoded content (dynamic stopping, confidence thresholds, abstention, prediction sets, conformal calibration). Boundary: thresholds used only to detect speech events or set a class decision, statistical, artefact or atlas thresholds, motor, perception and neurofeedback tasks, reviews, perspectives and measure proposals, and gating mentioned only as future work or in descriptions of other studies are excluded; versions of one study count once; works in the target's reference list are screened by the same rule, including those with no source text in the collection.
-- Used in: [Confidence-Ordering Reversal under Contextual Priors in Neural Decoding](../../reviews/confidence-ordering-reversal-under-contextual-priors-in-neural-decoding/)
+- Used in: [Brain-inspired cascaded EEG speech decoding with conformal calibration and adaptive exit: simulation validation and five-stage real-data assessment](../../reviews/brain-inspired-cascaded-eeg-speech-decoding-with-conformal-calibration-and-adaptive-exit-simulation/), [Confidence-Ordering Reversal under Contextual Priors in Neural Decoding](../../reviews/confidence-ordering-reversal-under-contextual-priors-in-neural-decoding/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

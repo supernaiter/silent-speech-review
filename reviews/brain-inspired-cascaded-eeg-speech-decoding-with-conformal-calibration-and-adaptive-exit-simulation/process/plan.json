@@ -1,0 +1,47 @@
+{
+ "target": "doi-10.21203-rs.3.rs-11134147-v1",
+ "first_public": "2026-09",
+ "window": "prior before 2026-03; concurrent 2026-03 to 2027-03; later after 2027-03",
+ "component_paper": "yes: an EEG speech-envelope decoder (ridge plus MLP residual tiers) with a conformal-calibrated exit, scored on real listening EEG from three subjects",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "listening to Spanish sentences",
+  "M02": "stimulus envelope; square-wave task labels",
+  "M03": "per-subject training, calibration segment, online factor update",
+  "M04": "listening epochs",
+  "M05": "16 EEG channels at 128 Hz",
+  "M07": "none",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "stimulus Hilbert envelope",
+  "M12": "per-subject temporal split; Pearson r and coverage",
+  "M13": "offline; simulated energy saving"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "eeg-speech-envelope-decoder-architecture",
+   "reuse": "components/M06/eeg-speech-envelope-decoder-architecture.json (append-only, slug-suffixed keys)",
+   "inclusion_rule": "Decoders that reconstruct the speech envelope from scalp or ear EEG recorded during listening (topic-table rule); design compared: input band and representation (low-frequency time-domain EEG versus band powers or a 2 Hz high-pass).",
+   "metric": "Pearson r between reconstructed and stimulus envelope"
+  },
+  {
+   "slot": "M08",
+   "topic": "neural-decoder-confidence-gated-output",
+   "reuse": "components/M08/neural-decoder-confidence-gated-output.json (append-only, slug-suffixed keys)",
+   "inclusion_rule": "Neural-recording language or communication decoders that gate output on a confidence or uncertainty score (topic-table rule); design compared: conformal calibration of the gate and online recalibration.",
+   "metric": "coverage of the error bound; exit rate"
+  }
+ ],
+ "deciding_priors": [
+  "pmc-5878153-entrainment",
+  "pmc-9842721-vlaai",
+  "doi-10.1177-23312165241282872",
+  "arxiv-2511.07890",
+  "doi-10.1088-1741-2552-ab7ba0"
+ ]
+}

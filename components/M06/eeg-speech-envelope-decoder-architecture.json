@@ -8667,6 +8667,7 @@
  },
  "state_of_the_art_selection_decoding-of-the-speech-envelope-from-eeg-using-the-vlaai-deep-neural-network": "Ledger sota_candidates mix metrics (lags, SRT, ERP correlations); the chosen work reports envelope-reconstruction Pearson r for subject-independent decoders, VLAAI among them, on DTU trials unseen in training, and was read.",
  "used_by": [
+  "brain-inspired-cascaded-eeg-speech-decoding-with-conformal-calibration-and-adaptive-exit-simulation",
   "decoding-of-the-speech-envelope-from-eeg-using-the-vlaai-deep-neural-network",
   "subject-disentanglement-neural-network-for-speech-envelope-reconstruction-from-eeg"
  ],
@@ -8819,5 +8820,86 @@
    "pmc-9842721-vlaai"
   ],
   "note": "decoders cited by the target that are in the collection"
+ },
+ "at_target_time_brain-inspired-cascaded-eeg-speech-decoding-with-conformal-calibration-and-adaptive-exit-simulation": {
+  "target_first_public": "2026-09",
+  "window": "target first public 2026-09 (Research Square v1, posted 2026-09-25); prior before 2026-03; [concurrent] 2026-03 to 2027-03; [later] after 2027-03",
+  "usual_approach": {
+   "design": "linear backward decoder on time-lagged time-domain EEG",
+   "n": 27,
+   "of": 33,
+   "basis": "design labels per study for decoders first public before 2022-03; decoders first public 2022-03 to 2026-03 in the topic table are not labelled by design, so no target-time count is given"
+  },
+  "design_compared": "band-power versus time-domain input; the MLP residual cascade versus the linear decoder",
+  "target_decision": {
+   "pids": [
+    "doi-10.21203-rs.3.rs-11134147-v1",
+    "doi-10.21203-rs.3.rs-11134147v1"
+   ],
+   "decision": "target",
+   "design": "ridge decoder plus two MLP residual tiers on band powers; temporal TRF at 2-50 Hz in stage 6"
+  },
+  "verdict": "standard"
+ },
+ "read_fulltext_brain-inspired-cascaded-eeg-speech-decoding-with-conformal-calibration-and-adaptive-exit-simulation": [
+  {
+   "pid": "pmc-5878153-entrainment",
+   "role": "prior",
+   "loc": "Results, Filter band",
+   "quote": "As a result, we used a filter band from 0.5 until 4 Hz."
+  },
+  {
+   "pid": "pmc-9842721-vlaai",
+   "role": "prior",
+   "loc": "Methods, Preprocessing",
+   "quote": "high-pass filtered with a 1st order Butterworth filter with a cut-off frequency of 0.5Hz"
+  },
+  {
+   "pid": "doi-10.1177-23312165241282872",
+   "role": "prior",
+   "loc": "Methods, preprocessing",
+   "quote": "A first-order Butterworth filter was applied with a cutoff frequency set at 0.5 Hz."
+  },
+  {
+   "pid": "doi-10.1177-23312165241282872",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "achieves average reconstruction scores of 0.168 and 0.167 on the SparrKULee and DTU datasets, respectively,"
+  },
+  {
+   "pid": "pmc-9842721-vlaai",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "from 0.18 to 0.25 median Pearson correlation"
+  }
+ ],
+ "state_of_the_art_brain-inspired-cascaded-eeg-speech-decoding-with-conformal-calibration-and-adaptive-exit-simulation": {
+  "pid": "pmc-9842721-vlaai",
+  "year": 2023,
+  "timing": "prior",
+  "metric": "median envelope-reconstruction Pearson r of subject-specific (fine-tuned) VLAAI models on 26 holdout subjects; another dataset",
+  "value": 0.25,
+  "unit": "Pearson r"
+ },
+ "tally_brain-inspired-cascaded-eeg-speech-decoding-with-conformal-calibration-and-adaptive-exit-simulation": {
+  "usual_approach": {
+   "design": "linear backward decoder or CCA",
+   "n": 27,
+   "of": 33,
+   "tier": "pattern match, screened per study (before 2022-03)"
+  },
+  "state_of_the_art": {
+   "pid": "pmc-9842721-vlaai",
+   "year": 2023,
+   "timing": "prior",
+   "metric": "median envelope-reconstruction Pearson r of subject-specific (fine-tuned) VLAAI models on 26 holdout subjects; another dataset",
+   "value": 0.25,
+   "unit": "Pearson r"
+  },
+  "read": [
+   "pmc-5878153-entrainment",
+   "pmc-9842721-vlaai",
+   "doi-10.1177-23312165241282872"
+  ]
  }
 }

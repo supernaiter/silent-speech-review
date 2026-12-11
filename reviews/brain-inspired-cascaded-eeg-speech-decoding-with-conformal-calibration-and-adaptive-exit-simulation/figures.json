@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Listening to 30 Spanish sentences"
+     ],
+     "field": "Listening to continuous speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Perception only; the dataset's covert-rehearsal epochs are not decoded."
+    },
+    "M02": {
+     "choice": [
+      "Stimulus Hilbert envelope; listen-versus-rest square wave"
+     ],
+     "field": "Stimulus envelope",
+     "matched": null,
+     "verdict": "standard",
+     "note": "The square wave marks task state, not speech content."
+    },
+    "M03": {
+     "choice": [
+      "Per-subject ridge and MLP tiers; 10% calibration segment; online factor update"
+     ],
+     "field": "Per-subject backward decoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "The online update needs the true envelope at each step (Eq. 3)."
+    },
+    "M04": {
+     "choice": [
+      "Listening epochs of 4-5 s sentences, 3 subjects"
+     ],
+     "field": "Listening to speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No production or covert condition decoded."
+    },
+    "M05": {
+     "choice": [
+      "16 of 64 EEG channels at 128 Hz (14 in stage 6)"
+     ],
+     "field": "Scalp EEG",
+     "matched": null,
+     "verdict": "standard",
+     "note": "56 subjects available; 3 used in the main stages."
+    },
+    "M06": {
+     "choice": [
+      "Ridge decoder plus two MLP residual tiers on band powers (2 Hz resolution); 2-50 Hz temporal TRF in stage 6"
+     ],
+     "field": "Linear backward decoder on time-lagged time-domain EEG",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Deployable form is the linear TRF; the MLP cascade loses to it (Sec. 3.6); band-power input carries no time-locked structure (Sec. 3.3)."
+    },
+    "M07": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "No lexicon or language model."
+    },
+    "M08": {
+     "choice": [
+      "Quantile error bound scaled by a split-conformal factor, gating a three-tier exit; online adaptive recalibration"
+     ],
+     "field": "Threshold on a decoder confidence score",
+     "n": 8995,
+     "matched": 5,
+     "verdict": "ahead",
+     "note": "None of 5 earlier gated neural decoders calibrates conformally or recalibrates online; the update needs the true signal (Eq. 3)."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Hilbert envelope of the stimulus audio aligned to perception onsets"
+     ],
+     "field": "Stimulus envelope",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio aligned to event onsets."
+    },
+    "M12": {
+     "choice": [
+      "Per-subject temporal split 50/10/40 with 5 s buffers; Pearson r and coverage; group tests on 9-11 of 56"
+     ],
+     "field": "Per-subject cross-validation, Pearson r against a null",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No null or run spread for square-wave r values."
+    },
+    "M13": {
+     "choice": [
+      "Offline; 38% energy saving in simulation only"
+     ],
+     "field": "Offline analysis",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No real-data or on-device compute."
+    }
+   }
+  }
+ ]
+}
