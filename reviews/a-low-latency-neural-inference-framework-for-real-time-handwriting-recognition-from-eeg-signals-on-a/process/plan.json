@@ -1,0 +1,47 @@
+{
+ "target": "doi-10.1038-s41598-025-24972-y",
+ "first_public": "2025-10",
+ "window": "prior before 2025-04; [concurrent] 2025-04 to 2026-04; [later] after 2026-04",
+ "changed": [
+  "M06",
+  "M13"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Paced imagined writing of single letters; training and use data from the same recordings.",
+  "M02": "No training-only signal.",
+  "M03": "One model trained on pooled windows of all 15 participants.",
+  "M04": "Imagined handwriting of 26 lowercase letters plus a rest class.",
+  "M05": "32-channel saline EEG cap, 256 Hz.",
+  "M07": "No language model or lexicon.",
+  "M08": "One of 27 class labels per 1.5-s window.",
+  "M09": "No online session.",
+  "M10": "No online session.",
+  "M11": "Cued character of the recording block is the label."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "eeg-character-handwriting-decoder",
+   "inclusion_rule": "Decoders that classify written characters (letters or symbols) from scalp EEG recorded while a person imagines, attempts or performs handwriting or imagines the character, first public before 2025-04; design compared: handcrafted features with a classifier versus a network on raw or time-frequency EEG. Boundary: intracortical handwriting decoders, speech-imagery decoders of letters, datasets without a decoder and reviews are excluded; versions count once; decoders cited by the target are counted from the target's description.",
+   "metric": "character classification accuracy",
+   "better": "higher"
+  },
+  {
+   "slot": "M13",
+   "topic": "eeg-language-decoder-embedded-inference",
+   "inclusion_rule": "Scalp EEG decoders of imagined, inner or covert speech, imagined handwriting or imagined characters, first public before 2025-04; design compared: inference run on an embedded or edge processor (single-board computer, FPGA, microcontroller) with per-decision latency or energy measured, versus decoding on a PC or offline. Boundary: a hardware term used only in related work or future work is a keyword match, not an embedded decoder; reviews and datasets excluded; versions count once.",
+   "metric": "per-decision inference latency on the device",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "eeg-language-decoder-trial-order",
+   "inclusion_rule": "Same population as the M13 topic; design compared: whether classes are interleaved in randomized or pseudo-randomized order during recording, versus recorded class by class in blocks. Boundary: randomization named only for stimulus timing or for shuffling before a split counts as a keyword match, not an interleaved design.",
+   "metric": "accuracy under interleaved class order",
+   "better": "higher"
+  }
+ ]
+}
