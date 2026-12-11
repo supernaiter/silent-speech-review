@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced TED speech (LRS3)"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Transcripts as correction targets"
+  ],
+  "field": "Text labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Hypotheses-to-transcription pairs, as in earlier LLM correction.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "LoRA on LLaMA-7B; Q-Former encoder; cross-entropy plus WER and CMD losses"
+  ],
+  "field": "Frozen recogniser; LoRA-tuned LLM with cross-entropy",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No gradient estimator given for the Levenshtein-based WER loss (Eq. 11).",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech; babble at test"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Mouth video plus audio"
+  ],
+  "field": "Camera plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Segment-wise Q-Former, 1 s windows, 20 queries per modality"
+  ],
+  "field": "Frame features passed to the decoder",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Segment-level Q-Former follows the speech-LLM work the paper cites (Sec. Related Work).",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "LLaMA-7B corrects AV-HuBERT 10-best lists with audio and lip features"
+  ],
+  "field": "No LLM correction of hypotheses; LLM correction with one extra stream in 2 of 174 prior",
+  "n": 174,
+  "matched": 172,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "Design new at publication (0 of 174 prior feed both streams); one test set, no repeated runs, loses to UADF at -10 and -5 dB.",
+  "sota": "0.75% clean WER, 433 h [@su2026avur]"
+ },
+ "M08": {
+  "choice": [
+   "Text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 original test set; training pool re-split from training and test sets as written"
+  ],
+  "field": "Public split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Whether test clips entered the 270 h training pool is not stated unambiguously (Sec. Dataset).",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "WER and WERR, clean and babble -10 to 5 dB; comparator columns from UADF Table 6"
+  ],
+  "field": "Babble test, comparators rerun or matched",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No repeated runs; noisy files of the copied columns not shown to match.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "No latency, memory or compute figures"
+  ],
+  "field": "Rarely reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "A 7B LLM pass per utterance is not costed.",
+  "sota": "–"
+ }
+}
