@@ -1,0 +1,17 @@
+# Triage of the independent evaluation (2026-12-11)
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | The target's best-participant maximum (balanced classes) and Schippers' five-participant mean (rest-dominated classes, leave-one-out) differ in statistic, class balance and validation, so they are not a matched comparison. | verdict.json standing.at_publication = "no shared measure"; Verdict sentence 1; short; M08 State of the art; M08 table cell set to "–" |
+| 2 | accept | The medRxiv v1 (pmc-10854295-falsepos) gives 91.68% overt and 90.69% mimed and no chance level for the three-way classifier. The 90.82% and 68% figures come from the 2025 journal version. | Notes s1, s2 and s5 repointed to the preprint, with quotes that contain their numbers; 90.69% used; the 68% chance figure removed; the imbalance is stated in words; audit state_of_the_art repointed to the preprint |
+| 3 | accept | Proix et al. 2022 (bioRxiv 2021-01, cited by the target) Fig. 2b: "Discrimination among tasks (listening vs overt vs imagined)", using LDA with 5-fold cross-validation. Schippers also joins perception with mimed production. | Proix added to the population (prior 41, 33 with source text; mode discrimination 5 of 41; usual design 29 of 33; M03 within-participant 30 of 33); read as a deciding prior; the "none joins" sentences removed; M08 verdict changed from ahead to standard, with reading named as the one new class |
+| 4 | accept | §2.3: "Not all speech modes were collected for each participant". | M08 choice reworded to "Five speech modes plus silence across the cohort"; question added on which datasets contain all five modes |
+| 5 | accept | de Borman et al. 2024 already trained a detector on one subject and tested it on another; the new element here is the 2 cm neighbour rule with hemisphere mirroring. | M03 Usual approach sentence rewritten |
+| 6 | accept | Ko et al. is scalp EEG imagined-versus-idle detection with calibration, a different task and condition. | M03 and M08 table cells set to "–"; M03 prose names Ko as a different task |
+| 7 | accept | §4 says full transfer "remained above chance level", while §3.4 says the leave-one-subject-out model fell "below chance level". Mixed transfer uses labelled target training data, so it is calibration. How the source for full transfer was chosen is not stated. | Verdict now names the leave-one-subject-out model; M03 wording now says "calibration with labelled target data"; the §4/§3.4 contradiction added to the claims section; "the only source-blind" removed; question added on how the source for full transfer was chosen |
+| 8 | accept | The 96.49% is three-class; datasets with only speaking and listening (§2.3) mean class counts differ across datasets. | Verdict sentence 1 states three classes and that datasets differ in class count; question added on whether P8 had imagining trials |
+| 9 | accept | Reading and listening trials follow a written or a spoken word (§2.3, §2.4), so the comparison is confounded with stimulus modality. | New bullet in the claims section; caveat added to the Verdict and to the next-steps bullet |
+| 10 | accept | The Crossref record for 10.1016/j.celrep.2025.116241 gives volume 44, issue 9. | refs.json changed; .md and .bib rebuilt |
+
+Counts: 10 accepted, 0 accepted in part, 0 rejected.
+Gates after triage: check_review 0 FAIL, 1 WARN (read budget, 10 papers); verify_quotes 62 found, 0 missing; audit_tally exit 0 for both topics. Body 6,826 characters.
