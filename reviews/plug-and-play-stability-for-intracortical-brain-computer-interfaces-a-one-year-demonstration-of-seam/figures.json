@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Seed: 21 sessions of attempted handwriting (one participant)"
+     ],
+     "field": "Cued attempted movements or speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Seed data include the 2021 handwriting sessions."
+    },
+    "M02": {
+     "choice": [
+      "Character CTC on cued text (seed); corrected decoder output for updates"
+     ],
+     "field": "Text-derived labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Update labels discussed under M03."
+    },
+    "M03": {
+     "choice": [
+      "Continual recalibration after every sentence on language-model pseudo-labels, replay buffer, noise augmentation"
+     ],
+     "field": "Supervised calibration per session or day, or none stated, of 24",
+     "n": 24,
+     "matched": 20,
+     "verdict": "ahead",
+     "note": "6.16% vs 26.51% online WER for the frozen seed, 15 sessions over 403 days; first direct neural-to-text decoder recalibrated online from its own output (offline precedent 2021)."
+    },
+    "M04": {
+     "choice": [
+      "Attempted handwriting, copy task"
+     ],
+     "field": "Cued attempted movements or speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from the 2021 system."
+    },
+    "M05": {
+     "choice": [
+      "Two 96-channel arrays, hand knob; threshold crossings"
+     ],
+     "field": "Intracortical arrays",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Two-layer GRU, 512 units, day-specific input layers"
+     ],
+     "field": "Recurrent decoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from the 2021 system."
+    },
+    "M07": {
+     "choice": [
+      "3-gram (130,000 words) with GPT-2 XL rescoring"
+     ],
+     "field": "n-gram language model, LLM rescoring",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Language model also supplies the update labels."
+    },
+    "M08": {
+     "choice": [
+      "31 characters to text"
+     ],
+     "field": "Text output",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "Verbal end-of-sentence report; no output confirmation"
+     ],
+     "field": "No confirmation in copy-task evaluation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Researchers stopped the decoder manually."
+    },
+    "M10": {
+     "choice": [
+      "None (copy task)"
+     ],
+     "field": "No correction in copy-task evaluation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No backspace."
+    },
+    "M11": {
+     "choice": [
+      "Brown corpus sentences, no repetition"
+     ],
+     "field": "Cued sentence text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "15 online sessions over 403 days, one participant; offline 10 seeds"
+     ],
+     "field": "Held-out sessions, one or few participants",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No test behind the superiority wording; block order partly fixed."
+    },
+    "M13": {
+     "choice": [
+      "Update of about 9 s between sentences"
+     ],
+     "field": "Laboratory GPU",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Background use projected, not measured."
+    }
+   }
+  }
+ ]
+}
