@@ -1,0 +1,2269 @@
+{
+ "topic": "lip-reading-post-recognition-text-correction",
+ "slot": "M07",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)(?=.*modalities=[^|]*optical_camera)(?=.*(error correction|repair model|spell|post-?process|generative error|\\bLLM\\b|large language model|language model))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Text-output recognizers that take lip or face video (visual-only, audio-visual or cued speech), first public before 2025-12, in which a separate stage after recognition rewrites, corrects or reconstructs the recognized text or phoneme sequence (vocabulary matching, a learned repair or spelling model, or a pretrained sequence-to-sequence or large language model); each labelled by reading its results: the error rate on one test set is reported with and without the stage, or with alternative stages, or it is not. Boundary: language models inside beam search, N-best reranking without rewriting, language models that decode directly from visual features, visual text used only as a prompt to a speech recognizer, acoustic-only recognizers, and mentions in related work or future work are excluded; versions merged by title. Candidates: the keyword matches in the collection's records plus a scan of the main text of every lip- or face-video paper for correction, rewriting or reconstruction terms near a language-model term.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 120,
+  "slot_filled_unique": 119,
+  "string_match_folders": 168,
+  "string_match_unique": 126,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M07",
+  "design_slot_fill": 0.013,
+  "sparse": true,
+  "design_values": [
+   {
+    "design": "InformationUse.use_stage=inference",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.29443",
+     "acl-2025acl753-misp"
+    ]
+   },
+   {
+    "design": "InformationUse.access_class=normally_available",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.29443",
+     "acl-2025acl753-misp"
+    ]
+   },
+   {
+    "design": "InformationUse.retrieval_scope=speaker lip frames + visual focus-of-attention from 360 panoramic video",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "acl-2025acl753-misp"
+    ]
+   },
+   {
+    "design": "InformationUse.retrieval_scope=far-field 8-channel meeting audio (gss-enhanced) + near-field mono reference",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "acl-2025acl753-misp"
+    ]
+   },
+   {
+    "design": "information_availability=runtime_available",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.29443"
+    ]
+   },
+   {
+    "design": "InformationUse.information_consumer=stage-2 text reconstruction (fixed nllb)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.29443"
+    ]
+   },
+   {
+    "design": "InformationUse.provenance_exposure=fixed pretrained nllb; no task-specific fine-tuning",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.29443"
+    ]
+   },
+   {
+    "design": "target_relation=language_prior",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.29443"
+    ]
+   },
+   {
+    "design": "InformationUse.information_consumer=film generator (γ",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.29443"
+    ]
+   },
+   {
+    "design": "InformationUse.information_consumer=β)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.29443"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "WER|word error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "0.75",
+   "value": 0.75,
+   "unit": "WER%",
+   "raw": "LRS3 433h clean WER 0.75 vs AV-HuBERT 1.4/Llama-AVSR 0.95",
+   "pid": "isca-su26_interspeech",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "audio 8.0%",
+   "value": 8.0,
+   "unit": "% WER",
+   "raw": "audio SD test",
+   "pid": "lrec22-liprtve",
+   "year": 2022,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "8.40",
+   "value": 8.4,
+   "unit": "% WER",
+   "raw": "LRS2 AV beam+LM",
+   "pid": "pmc-9959127-wav2lip-avsr",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRS2 AV WER avg",
+   "value": 9.4,
+   "unit": "% WER",
+   "raw": "LRS2 with ground-truth visual tokens avg WER 9.4 vs AVEC 10.3 / LUSL 24.7; beats AV-RelScore all SNR without video",
+   "pid": "aaai-29926-vishallu",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "14.86",
+   "value": 14.86,
+   "unit": "WER%",
+   "raw": "best VIB placement dual(4,8) avg WER 14.86",
+   "pid": "isca-arora26b_interspeech",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRS3 -15dB WER baseline",
+   "value": 37.23,
+   "unit": "% (from fraction)",
+   "raw": "baseline 0.3723 vs ours 0.3369 at -15dB",
+   "pid": "arxiv-2608-26213-agrs",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "aaai-29926-vishallu",
+   "key": "t:visualhallucinationelevatesspeechrecognition",
+   "title": "Visual Hallucination Elevates Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=aaai-29926-vishallu | title=Visual Hallucination Elevates Speech Recognition | authors=Fang Zhang; Yongxin Zhu;"
+  },
+  {
+   "pid": "acl-2025-mms-llama",
+   "key": "t:mmsllamaefficientllmbasedaudiovisualspeechrecognitionwithminimalmultimodalspeech",
+   "title": "MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=acl-2025-mms-llama | title=MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimod"
+  },
+  {
+   "pid": "acl-2025acl753-misp",
+   "key": "t:mispmeetingarealworlddatasetwithmultimodalcuesforlongformmeetingtranscriptionand",
+   "title": "MISP-Meeting: A Real-World Dataset with Multimodal Cues for Long-form Meeting Transcription and Summarization",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=acl-2025acl753-misp | title=MISP-Meeting: A Real-World Dataset with Multimodal Cues for Long-form Meeting Trans"
+  },
+  {
+   "pid": "acl-emnlp24-vspll",
+   "key": "t:wherevisualspeechmeetslanguagevspllmframeworkforefficientandcontextawarevisualsp",
+   "title": "Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=acl-emnlp24-vspll | title=Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lip Reading Sentences in the Wild | authors=Joon Son Chung; Andrew Senior; Oriol Vinyals; Andrew Zisserman | venue"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1809.02108 | title=Deep Audio-Visual Speech Recognition | Study.research_objective=TM-CTC and TM-seq2seq"
+  },
+  {
+   "pid": "arxiv-1809.06800",
+   "key": "t:visualspeechlanguagemodels",
+   "title": "Visual Speech Language Models",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1809.06800 | title=Visual Speech Language Models | Study.research_objective=Compare {viseme,phoneme,word}"
+  },
+  {
+   "pid": "arxiv-1810.03414",
+   "key": "p:arxiv-1810.03414",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=learn effective hierarchical joint representations a"
+  },
+  {
+   "pid": "arxiv-1811.05250",
+   "key": "t:modalityattentionforendtoendaudiovisualspeechrecognition",
+   "title": "Modality Attention for End-to-End Audio-visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1811.05250 | title=Modality Attention for End-to-End Audio-visual Speech Recognition | Study.research_obj"
+  },
+  {
+   "pid": "arxiv-2203.01265",
+   "key": "p:arxiv-2203.01265",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=ACM MM 2022 (arXiv:2203.01265); Zhao, Zhou, Chen, Zhang, Yu; USTC + Microsoft Cloud AI | task_encoding=natural_utt"
+  },
+  {
+   "pid": "arxiv-2208.13259",
+   "key": "t:bayesianneuralnetworklanguagemodelingforspeechrecognition",
+   "title": "Bayesian Neural Network Language Modeling for Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2208.13259 | title=Bayesian Neural Network Language Modeling for Speech Recognition | Study.research_obje"
+  },
+  {
+   "pid": "arxiv-2310.19644",
+   "key": "t:scenarioawareaudiovisualtfgridnetfortargetspeechextraction",
+   "title": "Scenario-Aware Audio-Visual TF-GridNet for Target Speech Extraction",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2310.19644 | title=Scenario-Aware Audio-Visual TF-GridNet for Target Speech Extraction | authors=Pan Z, W"
+  },
+  {
+   "pid": "arxiv-2402.05457",
+   "key": "t:itsnevertoolatefusingacousticinformationintolargelanguagemodelsforautomaticspeec",
+   "title": "It's Never Too Late: Fusing Acoustic Information into Large Language Models for Automatic Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2402.05457 | title=It's Never Too Late: Fusing Acoustic Information into Large Language Models for Automa"
+  },
+  {
+   "pid": "arxiv-2402.13152",
+   "key": "t:annotheiaasemiautomaticannotationtoolkitforaudiovisualspeechtechnologies",
+   "title": "AnnoTheia: A Semi-Automatic Annotation Toolkit for Audio-Visual Speech Technologies",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2402.13152 | title=AnnoTheia: A Semi-Automatic Annotation Toolkit for Audio-Visual Speech Technologies |"
+  },
+  {
+   "pid": "arxiv-2402.15151",
+   "key": "t:wherevisualspeechmeetslanguagevspllmframeworkforefficientandcontextawarevisualsp",
+   "title": "Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2402.15151 | title=Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "key": "t:towardsaccurateliptospeechsynthesisinthewild",
+   "title": "Towards Accurate Lip-to-Speech Synthesis in-the-Wild",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2403.01087 | title=Towards Accurate Lip-to-Speech Synthesis in-the-Wild | authors=Sindhu Hegde, Rudrabha"
+  },
+  {
+   "pid": "arxiv-2406.00901",
+   "key": "t:robustmultimodalspeechinpaintingasequencetosequenceapproach",
+   "title": "Robust Multi-Modal Speech In-Painting: A Sequence-to-Sequence Approach",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2406.00901 | title=Robust Multi-Modal Speech In-Painting: A Sequence-to-Sequence Approach | Study.researc"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2406.10082 | title=Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Rec"
+  },
+  {
+   "pid": "arxiv-2408.00624",
+   "key": "t:syneslmaunifiedapproachforaudiovisualspeechrecognitionandtranslationvialanguagem",
+   "title": "SynesLM: A Unified Approach for Audio-visual Speech Recognition and Translation via Language Model and Synthetic Data",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2408.00624 | title=SynesLM: A Unified Approach for Audio-visual Speech Recognition and Translation via La"
+  },
+  {
+   "pid": "arxiv-2409.00986",
+   "key": "t:personalizedlipreadingadaptingtoyouruniquelipmovementswithvisionandlanguage",
+   "title": "Personalized Lip Reading: Adapting to Your Unique Lip Movements with Vision and Language",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2409.00986 | title=Personalized Lip Reading: Adapting to Your Unique Lip Movements with Vision and Langua"
+  },
+  {
+   "pid": "arxiv-2409.12319",
+   "key": "t:largelanguagemodelsarestrongaudiovisualspeechrecognitionlearners",
+   "title": "Large Language Models are Strong Audio-Visual Speech Recognition Learners",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2409.12319 | title=Large Language Models are Strong Audio-Visual Speech Recognition Learners | Study.rese"
+  },
+  {
+   "pid": "arxiv-2409.14554",
+   "key": "t:robustaudiovisualspeechenhancementcorrectingmisassignmentsincomplexenvironmentsw",
+   "title": "Robust Audio-Visual Speech Enhancement: Correcting Misassignments in Complex Environments with Advanced Post-Processing",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Robust Audio-Visual Speech Enhancement: Correcting Misassignments in Complex Environments with Advanced Post-Proce"
+  },
+  {
+   "pid": "arxiv-2501.04038",
+   "key": "t:listeningandseeingagaingenerativeerrorcorrectionforaudiovisualspeechrecognition",
+   "title": "Listening and Seeing Again: Generative Error Correction for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501.04038 | title=Listening and Seeing Again: Generative Error Correction for Audio-Visual Speech Recogn"
+  },
+  {
+   "pid": "arxiv-2501.05213",
+   "key": "t:glamsigngreeklanguagemultimodallipreadingwithintegratedsignlanguageaccessibility",
+   "title": "GLaM-Sign: Greek Language Multimodal Lip Reading with Integrated Sign Language Accessibility",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501.05213 | title=GLaM-Sign: Greek Language Multimodal Lip Reading with Integrated Sign Language Accessi"
+  },
+  {
+   "pid": "arxiv-2503.06273",
+   "key": "t:zeroavsrzeroshotaudiovisualspeechrecognitionwithllmsbylearninglanguageagnosticsp",
+   "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2503.06273 | title=Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Ag"
+  },
+  {
+   "pid": "arxiv-2503.06362",
+   "key": "t:adaptiveaudiovisualspeechrecognitionviamatryoshkabasedmultimodalllms",
+   "title": "Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2503.06362 | title=Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs | Study."
+  },
+  {
+   "pid": "arxiv-2503.11315",
+   "key": "t:mmsllamaefficientllmbasedaudiovisualspeechrecognitionwithminimalmultimodalspeech",
+   "title": "MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2503.11315 | title=MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal"
+  },
+  {
+   "pid": "arxiv-2503.21408",
+   "key": "t:vallrvisualasrlanguagemodelforlipreading",
+   "title": "VALLR: Visual ASR Language Model for Lip Reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2503.21408 | title=VALLR: Visual ASR Language Model for Lip Reading | Study.research_objective=VALLR two-"
+  },
+  {
+   "pid": "arxiv-2505.14336",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2505.14336 | title=Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach | Study."
+  },
+  {
+   "pid": "arxiv-2506.02012",
+   "key": "t:leveraginglargelanguagemodelsinvisualspeechrecognitionmodelscalingcontextawarede",
+   "title": "Leveraging Large Language Models in Visual Speech Recognition: Model Scaling, Context-Aware Decoding, and Iterative Polishing",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2506.02012 | title=Leveraging Large Language Models in Visual Speech Recognition: Model Scaling, Context-"
+  },
+  {
+   "pid": "arxiv-2507.18863",
+   "key": "t:phonemelevelvisualspeechrecognitionviapointvisualfusionandlanguagemodelreconstru",
+   "title": "Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconstruction",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2507.18863 | title=Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Rec"
+  },
+  {
+   "pid": "arxiv-2508.20476",
+   "key": "t:towardsinclusivecommunicationaunifiedframeworkforgeneratingspokenlanguagefromsig",
+   "title": "Towards Inclusive Communication: A Unified Framework for Generating Spoken Language from Sign, Lip, and Audio",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2508.20476 | title=Towards Inclusive Communication: A Unified Framework for Generating Spoken Language fr"
+  },
+  {
+   "pid": "arxiv-2509.00030",
+   "key": "t:signbindllmmultistagemodalityfusionforsignlanguagetranslation",
+   "title": "SignBind-LLM: Multi-Stage Modality Fusion for Sign Language Translation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2509.00030 | title=SignBind-LLM: Multi-Stage Modality Fusion for Sign Language Translation | Study.resear"
+  },
+  {
+   "pid": "arxiv-2509.14880",
+   "key": "t:fromhypetoinsightrethinkinglargelanguagemodelintegrationinvisualspeechrecognitio",
+   "title": "From Hype to Insight: Rethinking Large Language Model Integration in Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2509.14880 | title=From Hype to Insight: Rethinking Large Language Model Integration in Visual Speech Rec"
+  },
+  {
+   "pid": "arxiv-2510-04136-mome",
+   "key": "t:momemixtureofmatryoshkaexpertsforaudiovisualspeechrecognition",
+   "title": "MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition | authors=Cappellazzo, Kim, Ma, Chen, Liu,"
+  },
+  {
+   "pid": "arxiv-2510-13281-twoheads",
+   "key": "t:twoheadsarebetterthanoneaudiovisualspeecherrorcorrectionwithdualhypotheses",
+   "title": "Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses | authors=Kim, Jang, Cho,"
+  },
+  {
+   "pid": "arxiv-2510-22603-atsink",
+   "key": "t:mitigatingattentionsinksandmassiveactivationsinaudiovisualspeechrecognitionwithl",
+   "title": "Mitigating Attention Sinks and Massive Activations in Audio-Visual Speech Recognition with LLMs",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Mitigating Attention Sinks and Massive Activations in Audio-Visual Speech Recognition with LLMs | authors=Anand (U"
+  },
+  {
+   "pid": "arxiv-2510-22961-sfmavsr",
+   "key": "t:adaptingspeechfoundationmodelsforunifiedmultimodalspeechrecognitionwithlargelang",
+   "title": "Adapting Speech Foundation Models for Unified Multimodal Speech Recognition with Large Language Models",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Adapting Speech Foundation Models for Unified Multimodal Speech Recognition with Large Language Models | authors=Z"
+  },
+  {
+   "pid": "arxiv-2510.04136",
+   "key": "t:momemixtureofmatryoshkaexpertsforaudiovisualspeechrecognition",
+   "title": "MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2510.04136 | title=MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition | Study.resear"
+  },
+  {
+   "pid": "arxiv-2510.13281",
+   "key": "t:twoheadsarebetterthanoneaudiovisualspeecherrorcorrectionwithdualhypotheses",
+   "title": "Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2510.13281 | title=Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypothes"
+  },
+  {
+   "pid": "arxiv-2510.22603",
+   "key": "t:mitigatingattentionsinksandmassiveactivationsinaudiovisualspeechrecognitionwithl",
+   "title": "Mitigating Attention Sinks and Massive Activations in Audio-Visual Speech Recognition with LLMs",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2510.22603 | title=Mitigating Attention Sinks and Massive Activations in Audio-Visual Speech Recognition"
+  },
+  {
+   "pid": "arxiv-2510.22961",
+   "key": "t:adaptingspeechfoundationmodelsforunifiedmultimodalspeechrecognitionwithlargelang",
+   "title": "Adapting Speech Foundation Models for Unified Multimodal Speech Recognition with Large Language Models",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2510.22961 | title=Adapting Speech Foundation Models for Unified Multimodal Speech Recognition with Large"
+  },
+  {
+   "pid": "arxiv-2510.26825",
+   "key": "t:audiovisualspeechenhancementincomplexscenarioswithseparationanddereverberationjo",
+   "title": "Audio-Visual Speech Enhancement in Complex Scenarios with Separation and Dereverberation Joint Modeling",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2510.26825 | doi=10.48550/arxiv.2510.26825 | title=Audio-Visual Speech Enhancement in Complex Scenarios w"
+  },
+  {
+   "pid": "arxiv-2511-07253-omniavsr",
+   "key": "t:omniavsrtowardsunifiedmultimodalspeechrecognitionwithlargelanguagemodels",
+   "title": "Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models | authors=Cappellazzo, Liu, Ma"
+  },
+  {
+   "pid": "arxiv-2511.07253",
+   "key": "t:omniavsrtowardsunifiedmultimodalspeechrecognitionwithlargelanguagemodels",
+   "title": "Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2511.07253 | title=Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models |"
+  },
+  {
+   "pid": "arxiv-2511.22229",
+   "key": "t:vspeechlmavisualspeechlanguagemodelforvisualtexttospeechtask",
+   "title": "VSpeechLM: A Visual Speech Language Model for Visual Text-to-Speech Task",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1145/3743093.3771012 | title=VSpeechLM: A Visual Speech Language Model for Visual Text-to-Speech Task | auth"
+  },
+  {
+   "pid": "arxiv-2512-20032-vallrpin",
+   "key": "t:vallrpinuncertaintyfactorizedvisualspeechrecognitionformandarinwithpinyinguidanc",
+   "title": "VALLR-Pin: Uncertainty-Factorized Visual Speech Recognition for Mandarin with Pinyin Guidance",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=VALLR-Pin: Uncertainty-Factorized Visual Speech Recognition for Mandarin with Pinyin Guidance | authors=Sun, Xie,"
+  },
+  {
+   "pid": "arxiv-2512.14083",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2512.14083 | title=Scalable Frameworks for Real-World Audio-Visual Speech Recognition | venue=thesis (202"
+  },
+  {
+   "pid": "arxiv-2512.20032",
+   "key": "t:vallrpinuncertaintyfactorizedvisualspeechrecognitionformandarinwithpinyinguidanc",
+   "title": "VALLR-Pin: Uncertainty-Factorized Visual Speech Recognition for Mandarin with Pinyin Guidance",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2512.20032 | title=VALLR-Pin: Uncertainty-Factorized Visual Speech Recognition for Mandarin with Pinyin G"
+  },
+  {
+   "pid": "arxiv-2601.14777",
+   "key": "t:funcineforgeaunifieddatasettoolkitandmodelforzeroshotmoviedubbingindiversecinema",
+   "title": "FunCineForge: A Unified Dataset Toolkit and Model for Zero-Shot Movie Dubbing in Diverse Cinematic Scenes",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2601.14777 | title=FunCineForge: A Unified Dataset Toolkit and Model for Zero-Shot Movie Dubbing in Diver"
+  },
+  {
+   "pid": "arxiv-2602.20219",
+   "key": "t:anapproachtocombiningvideoandspeechwithlargelanguagemodelsinhumanrobotinteractio",
+   "title": "An Approach to Combining Video and Speech with Large Language Models in Human-Robot Interaction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An Approach to Combining Video and Speech with Large Language Models in Human-Robot Interaction | arxiv_id=2602.20"
+  },
+  {
+   "pid": "arxiv-2603-01415-mcorec",
+   "key": "t:theustcnercslipsystemsforthechime9mcorecchallenge",
+   "title": "The USTC-NERCSLIP Systems for the CHiME-9 MCoRec Challenge",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The USTC-NERCSLIP Systems for the CHiME-9 MCoRec Challenge | authors=Jiang, Wang, Zhang, Du et al (USTC; Shaanxi N"
+  },
+  {
+   "pid": "arxiv-2603-03811-sparseavsr",
+   "key": "t:robustllmbasedavsrwithsparsemodalityalignmentandvisualunitguidedrefinement",
+   "title": "Robust LLM-based AVSR with Sparse Modality Alignment and Visual Unit-Guided Refinement",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Robust LLM-based AVSR with Sparse Modality Alignment and Visual Unit-Guided Refinement | authors=Su, Li, Liu, Ju,"
+  },
+  {
+   "pid": "arxiv-2603-12046-drshapav",
+   "key": "t:drshapavdecodingrelativemodalitycontributionsviashapleyattributioninaudiovisuals",
+   "title": "Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition |"
+  },
+  {
+   "pid": "arxiv-2603.01415",
+   "key": "t:theustcnercslipsystemsforthechime9mcorecchallenge",
+   "title": "The USTC-NERCSLIP Systems for the CHiME-9 MCoRec Challenge",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.01415 | title=The USTC-NERCSLIP Systems for the CHiME-9 MCoRec Challenge | venue=CHiME-9 challenge s"
+  },
+  {
+   "pid": "arxiv-2603.03811",
+   "key": "t:robustllmbasedaudiovisualspeechrecognitionwithsparsemodalityalignmentandvisualun",
+   "title": "Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment and Visual Unit-Guided Refinement",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.03811 | title=Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment and Vi"
+  },
+  {
+   "pid": "arxiv-2603.11877",
+   "key": "t:silentspeechinterfacesintheeraoflargelanguagemodelsacomprehensivetaxonomyandsyst",
+   "title": "Silent Speech Interfaces in the Era of Large Language Models: A Comprehensive Taxonomy and Systematic Review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.11877 | arxiv_id=2603.11877v1 | source_url=https://arxiv.org/pdf/2603.11877v1 | title=Silent Speech"
+  },
+  {
+   "pid": "arxiv-2603.12046",
+   "key": "t:drshapavdecodingrelativemodalitycontributionsviashapleyattributioninaudiovisuals",
+   "title": "Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.12046 | title=Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio"
+  },
+  {
+   "pid": "arxiv-2603.13952",
+   "key": "t:llmguidedreinforcementlearningforaudiovisualspeechenhancement",
+   "title": "LLM-Guided Reinforcement Learning for Audio-Visual Speech Enhancement",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.13952 | doi=10.48550/arxiv.2603.13952 | title=LLM-Guided Reinforcement Learning for Audio-Visual Spe"
+  },
+  {
+   "pid": "arxiv-2603.21664",
+   "key": "t:humanomnispeakeridentifyingwhosaidwhatandwhen",
+   "title": "HumanOmni-Speaker: Identifying Who said What and When",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.21664 | title=HumanOmni-Speaker: Identifying Who said What and When | venue=conference paper (2026)"
+  },
+  {
+   "pid": "arxiv-2604-00982-visg",
+   "key": "t:visgavhubertvisemeguidedavhubert",
+   "title": "VisG AV-HuBERT: Viseme-Guided AV-HuBERT",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=VisG AV-HuBERT: Viseme-Guided AV-HuBERT | authors=Papadopoulos, Jain, Harte (Sigmedia, TCD) | venue=arXiv 2604.009"
+  },
+  {
+   "pid": "arxiv-2604-27866-lrsvoxmm",
+   "key": "t:lrsvoxmmabenchmarkforinthewildaudiovisualspeechrecognition",
+   "title": "LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition | authors=Kwak, D., Choi, J., Lee, S., Chun"
+  },
+  {
+   "pid": "arxiv-2604.00982-visg",
+   "key": "t:visgavhubertvisemeguidedavhubert",
+   "title": "VisG AV-HuBERT: Viseme-Guided AV-HuBERT",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2604.00982-visg | title=VisG AV-HuBERT: Viseme-Guided AV-HuBERT | authors=A. Papadopoulos | venue=arXiv:2"
+  },
+  {
+   "pid": "arxiv-2605-28456-dllmvsr",
+   "key": "t:diffusionlargelanguagemodelsforvisualspeechrecognition",
+   "title": "Diffusion Large Language Models for Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Diffusion Large Language Models for Visual Speech Recognition | authors=Yeo, J.H., Kim, C.W., Rha, H., Ro, Y.M. (K"
+  },
+  {
+   "pid": "arxiv-2605.28456",
+   "key": "t:diffusionlargelanguagemodelsforvisualspeechrecognition",
+   "title": "Diffusion Large Language Models for Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2605.28456v2 | title=Diffusion Large Language Models for Visual Speech Recognition | authors=Jeong Hun Yeo"
+  },
+  {
+   "pid": "arxiv-2605.28456-dllmvsr",
+   "key": "t:diffusionlargelanguagemodelsforvisualspeechrecognition",
+   "title": "Diffusion Large Language Models for Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Diffusion Large Language Models for Visual Speech Recognition | authors=Yeo JH, Kim CW, Rha H, Ro YM | venue=arXiv"
+  },
+  {
+   "pid": "arxiv-2606-07259-genvsr",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Assessing True Generalisability of Audio-Visual Speech Recognisers | authors=Lin, Petridis, Pantic, Harte (TCD; Im"
+  },
+  {
+   "pid": "arxiv-2606-07435-lipgap",
+   "key": "t:thelipreadinggapdovsrmodelsperceivevisualspeechlikehumanlipreaders",
+   "title": "The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders?",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders? | authors=Jain, Harte (Trinity Col"
+  },
+  {
+   "pid": "arxiv-2606-29632-vibavsr",
+   "key": "t:vibavsrvariationalinformationbottleneckfornoiserobustllmbasedaudiovisualspeechre",
+   "title": "VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition | authors="
+  },
+  {
+   "pid": "arxiv-2606.00751",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2606.00751 | paper_version=2606.00751v2 | title=Head-Pose-Aware Visual Speech Recognition with FiLM Modul"
+  },
+  {
+   "pid": "arxiv-2606.05763",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2606.05763v2 | title=M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-V"
+  },
+  {
+   "pid": "arxiv-2606.07259",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2606.07259 | paper_version=2606.07259v2 | title=Assessing True Generalisability of Audio-Visual Speech Re"
+  },
+  {
+   "pid": "arxiv-2606.29632",
+   "key": "t:vibavsrvariationalinformationbottleneckfornoiserobustllmbasedaudiovisualspeechre",
+   "title": "VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2606.29632 | paper_version=2606.29632v1 | title=VIB-AVSR: Variational Information Bottleneck for Noise-Ro"
+  },
+  {
+   "pid": "arxiv-2606.29632-vibavsr",
+   "key": "t:vibavsrvariationalinformationbottleneckfornoiserobustllmbasedaudiovisualspeechre",
+   "title": "VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2606.29632-vibavsr | title=VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-"
+  },
+  {
+   "pid": "arxiv-2606.30319",
+   "key": "t:brainjanusaunifiedmodelforunderstandingandgenerationacrossbrainvisionandlanguage",
+   "title": "BrainJanus: A Unified Model for Understanding and Generation across Brain, Vision, and Language",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2606.30319 | title=BrainJanus: A Unified Model for Understanding and Generation across Brain, Vision, and"
+  },
+  {
+   "pid": "arxiv-2607-09001-otalign",
+   "key": "t:optimaltransportbasedsemanticalignmentforllmbasedaudiovisualspeechrecognition",
+   "title": "Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition | authors=Lu, Shen, Tsao,"
+  },
+  {
+   "pid": "arxiv-2607-29112-doublehelix",
+   "key": "t:doublehelixstructuredcrossmodalfusionforaudiovisualspeechrecognitionwithllms",
+   "title": "DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs | authors=Cheng, Tan, Zhu"
+  },
+  {
+   "pid": "arxiv-2607.09001-otavsr",
+   "key": "t:optimaltransportbasedsemanticalignmentforllmbasedaudiovisualspeechrecognition",
+   "title": "Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2607.09001-otavsr | title=Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Re"
+  },
+  {
+   "pid": "arxiv-2607.29112-doublehelix",
+   "key": "t:doublehelixstructuredcrossmodalfusionforaudiovisualspeechrecognitionwithllms",
+   "title": "DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2607.29112-doublehelix | title=DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recogni"
+  },
+  {
+   "pid": "arxiv-2608-26213-agrs",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition | authors="
+  },
+  {
+   "pid": "arxiv-2608.08510",
+   "key": "t:fromspeechtointeractionanalyzingmultimodalsystemsincocktailpartyscenarios",
+   "title": "From Speech to Interaction: Analyzing Multimodal Systems in Cocktail-Party Scenarios",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.08510 | title=From Speech to Interaction: Analyzing Multimodal Systems in Cocktail-Party Scenarios |"
+  },
+  {
+   "pid": "arxiv-2608.08510-mcorec",
+   "key": "t:fromspeechtointeractionanalyzingmultimodalsystemsincocktailpartyscenarios",
+   "title": "From Speech to Interaction: Analyzing Multimodal Systems in Cocktail-Party Scenarios",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.08510-mcorec | title=From Speech to Interaction: Analyzing Multimodal Systems in Cocktail-Party Scen"
+  },
+  {
+   "pid": "arxiv-2608.26213",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=Llama-AVSR (Llama-3.1-8B) — full audio-video Expert | SystemConfiguration.component_versions={'llm': 'Llama-"
+  },
+  {
+   "pid": "arxiv-2608.26213-relacd",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.26213-relacd | title=Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-V"
+  },
+  {
+   "pid": "arxiv-2609-10394-candorlr",
+   "key": "t:candorlradyadicconversationaldatasetforaudiovisualspeechrecognition",
+   "title": "Candor-LR: A Dyadic Conversational Dataset for Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Candor-LR: A Dyadic Conversational Dataset for Audio-Visual Speech Recognition | authors=Jain, R., Papadopoulos, A"
+  },
+  {
+   "pid": "arxiv-2609-20839-currnoise",
+   "key": "t:curriculumbasednoiseadaptationforphonemetotextreconstructioninvisualspeechrecogn",
+   "title": "Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition | authors=Teng,"
+  },
+  {
+   "pid": "arxiv-2609-20839-currvsr",
+   "key": "t:curriculumbasednoiseadaptationforphonemetotextreconstructioninvisualspeechrecogn",
+   "title": "Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition | authors=Teng,"
+  },
+  {
+   "pid": "arxiv-2609.08390",
+   "key": "t:noiseadaptivestreamingaudiovisualspeechtokenenhancementforrobustfullduplexspoken",
+   "title": "Noise Adaptive Streaming Audio-Visual Speech Token Enhancement for Robust Full-Duplex Spoken Dialogue Models",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.08390 | doi=10.48550/arxiv.2609.08390 | title=Noise Adaptive Streaming Audio-Visual Speech Token Enh"
+  },
+  {
+   "pid": "arxiv-2609.10394",
+   "key": "p:arxiv-2609.10394",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.research_objective=Build Candor-LR for conversational AVSR and evaluate generalization across data, modality, trai"
+  },
+  {
+   "pid": "arxiv-2609.10394-candorlr",
+   "key": "t:candorlradyadicconversationaldatasetforaudiovisualspeechrecognition",
+   "title": "Candor-LR: A Dyadic Conversational Dataset for Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.10394-candorlr | title=Candor-LR: A Dyadic Conversational Dataset for Audio-Visual Speech Recognitio"
+  },
+  {
+   "pid": "arxiv-2609.29443",
+   "key": "t:poseadaptivedynamicfilmmodulationforvisualspeechrecognition",
+   "title": "Pose Adaptive Dynamic FiLM Modulation for Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.29443 | paper_version=arXiv 2609.29443v1 [cs.CV], 24 Sep 2026 (v1) | title=Pose Adaptive Dynamic FiL"
+  },
+  {
+   "pid": "arxiv-2610-00825-lipsyncjudge",
+   "key": "t:alignthenreasonamultimodallipsyncjudgefordubbing",
+   "title": "Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing | authors=Liu (UMD); Jawade, Li, Mehta, Saxena, Lan, Wo"
+  },
+  {
+   "pid": "arxiv-2610.00825",
+   "key": "p:arxiv-2610.00825",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=ATR — Align Then Reason lip-sync judge (Liu/Jawade/... — UMD + Netflix) | Study.study_design=controlled_expe"
+  },
+  {
+   "pid": "arxiv-2610.00825-atr",
+   "key": "t:alignthenreasonamultimodallipsyncjudgefordubbing",
+   "title": "Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2610.00825-atr | title=Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing | authors=Liu Rui, Jawa"
+  },
+  {
+   "pid": "conf-icphs2011-cai-visual-speech-recognition",
+   "key": "t:avisualspeechrecognitionsystemforanultrasoundbasedsilentspeechinterface",
+   "title": "A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=conf:icphs2011/cai_visual_speech_recognition | title=A Visual Speech Recognition System for an Ultrasound-based"
+  },
+  {
+   "pid": "cvf-chung17-lipreadwild",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lip Reading Sentences in the Wild | authors=Chung, Senior, Vinyals, Zisserman | Study.research_objective=Introduce"
+  },
+  {
+   "pid": "cvf-kim23-lowresource-lipread",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-kim23-lowresource-lipread | title=Lip Reading for Low-resource Languages by Learning and Combining General"
+  },
+  {
+   "pid": "cvf-seo23-avformer",
+   "key": "t:avformerinjectingvisionintofrozenspeechmodelsforzeroshotavasr",
+   "title": "AVFormer: Injecting Vision into Frozen Speech Models for Zero-Shot AV-ASR",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-seo23-avformer | title=AVFormer: Injecting Vision into Frozen Speech Models for Zero-Shot AV-ASR | authors="
+  },
+  {
+   "pid": "cvf-yeo25-zeroavsr",
+   "key": "t:zeroavsrzeroshotaudiovisualspeechrecognitionwithllmsbylearninglanguageagnosticsp",
+   "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-yeo25-zeroavsr | title=Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-"
+  },
+  {
+   "pid": "cvf-yuan25-notonlyvision",
+   "key": "t:notonlyvisionevolvevisualspeechrecognitionviaperipheralinformation",
+   "title": "Not Only Vision: Evolve Visual Speech Recognition via Peripheral Information",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-yuan25-notonlyvision | title=Not Only Vision: Evolve Visual Speech Recognition via Peripheral Information |"
+  },
+  {
+   "pid": "doi-10.1007-s00106-021-01143-9",
+   "key": "t:developmentandevaluationofadeeplearningalgorithmforgermanwordrecognitionfromlipm",
+   "title": "Development and evaluation of a deep learning algorithm for German word recognition from lip movements",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1007/s00106-021-01143-9 | title=Development and evaluation of a deep learning algorithm for German word reco"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2018.02.002",
+   "key": "t:updatingthesilentspeechchallengebenchmarkwithdeeplearning",
+   "title": "Updating the Silent Speech Challenge benchmark with deep learning",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Updating the Silent Speech Challenge benchmark with deep learning | authors=Yan Ji; Licheng Liu; Hongcui Wang; Zhi"
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-26155-5",
+   "key": "t:twostagevisualspeechrecognitionforintensivecarepatients",
+   "title": "Two-stage visual speech recognition for intensive care patients",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s41598-022-26155-5 | title=Two-stage visual speech recognition for intensive care patients | authors=He"
+  },
+  {
+   "pid": "doi-10.1109-icassp49660.2025.10889251",
+   "key": "t:largelanguagemodelsarestrongaudiovisualspeechrecognitionlearners",
+   "title": "Large Language Models are Strong Audio-Visual Speech Recognition Learners",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Large Language Models are Strong Audio-Visual Speech Recognition Learners | authors=Umberto Cappellazzo; Minsu Kim"
+  },
+  {
+   "pid": "doi-10.1109-tpami.2018.2889052",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.1109/TPAMI.2018.2889052 | title=Deep Audio-Visual Speech Recognition | authors=Triantafyllos Afouras, Jo"
+  },
+  {
+   "pid": "doi-10.1145-3411764.3445565",
+   "key": "t:liptypeasilentspeechrecognizeraugmentedwithanindependentrepairmodel",
+   "title": "LipType: A Silent Speech Recognizer Augmented with an Independent Repair Model",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LipType: A Silent Speech Recognizer Augmented with an Independent Repair Model | venue=ACM CHI 2021 | intended_use"
+  },
+  {
+   "pid": "doi-10.1145-3613904.3642092",
+   "key": "t:watchyourmouthsilentspeechrecognitionwithdepthsensing",
+   "title": "Watch Your Mouth: Silent Speech Recognition with Depth Sensing",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.1145/3613904.3642092 | title=Watch Your Mouth: Silent Speech Recognition with Depth Sensing | authors=Xu"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-3852300-v1",
+   "key": "t:lip2textsentencelevellipreadingonenglishspeakersusingthedeeplearningapproach",
+   "title": "Lip2Text: Sentence-Level Lipreading on English Speakers Using the Deep Learning Approach",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.21203-rs.3.rs-3852300-v1 | title=Lip2Text: Sentence-Level Lipreading on English Speakers Using the Deep"
+  },
+  {
+   "pid": "doi-10.23939-mmc2025.01.090",
+   "key": "t:automaticlipreadingusingconvolutionalneuralnetworksandorthogonalmoments",
+   "title": "Automatic lipreading using convolutional neural networks and orthogonal moments",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.23939-mmc2025.01.090 | title=Automatic lipreading using convolutional neural networks and orthogonal mom"
+  },
+  {
+   "pid": "doi-10.5772-36466",
+   "key": "t:automaticvisualspeechrecognition",
+   "title": "Automatic Visual Speech Recognition",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.5772-36466 | doi=10.5772/36466 | title=Automatic Visual Speech Recognition | venue=InTech book chapter ("
+  },
+  {
+   "pid": "doi-10.63317-26hq9jzng47p",
+   "key": "t:avcaraspanishmultichannelmultimodalcorpusforinvehicleautomaticaudiovisualspeechr",
+   "title": "AV@CAR: A Spanish Multichannel Multimodal Corpus for In-Vehicle Automatic Audio-Visual Speech Recognition",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.63317-26hq9jzng47p | title=AV@CAR: A Spanish Multichannel Multimodal Corpus for In-Vehicle Automatic Aud"
+  },
+  {
+   "pid": "iccv25-thomas_vallr",
+   "key": "t:vallrvisualasrlanguagemodelforlipreading",
+   "title": "VALLR: Visual ASR Language Model for Lip Reading",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=iccv25-thomas_vallr | title=VALLR: Visual ASR Language Model for Lip Reading | authors=Marshall Thomas, Edward"
+  },
+  {
+   "pid": "iccv25-yeo_zeroavsr",
+   "key": "t:zeroavsrzeroshotaudiovisualspeechrecognitionwithllmsbylearninglanguageagnosticsp",
+   "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=iccv25-yeo_zeroavsr | title=Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language"
+  },
+  {
+   "pid": "iccv25-yuan-notonlyvision",
+   "key": "t:notonlyvisionevolvevisualspeechrecognitionviaperipheralinformation",
+   "title": "Not Only Vision: Evolve Visual Speech Recognition via Peripheral Information",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=iccv25-yuan-notonlyvision | title=Not Only Vision: Evolve Visual Speech Recognition via Peripheral Information"
+  },
+  {
+   "pid": "iccv25-yuan_nov",
+   "key": "t:notonlyvisionevolvevisualspeechrecognitionviaperipheralinformation",
+   "title": "Not Only Vision: Evolve Visual Speech Recognition via Peripheral Information",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=iccv25-yuan_nov | title=Not Only Vision: Evolve Visual Speech Recognition via Peripheral Information | authors="
+  },
+  {
+   "pid": "icphs2007-hueber-ouisper",
+   "key": "t:ouispercorpusbasedsynthesisdrivenbyarticulatorydata",
+   "title": "Ouisper: Corpus Based Synthesis Driven by Articulatory Data",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=icphs2007:hueber_ouisper | title=Ouisper: Corpus Based Synthesis Driven by Articulatory Data | authors=Thomas H"
+  },
+  {
+   "pid": "in24-lipger",
+   "key": "t:lipgervisuallyconditionedgenerativeerrorcorrectionforrobustautomaticspeechrecogn",
+   "title": "LipGER: Visually-Conditioned Generative Error Correction for Robust Automatic Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LipGER: Visually-Conditioned Generative Error Correction for Robust Automatic Speech Recognition | authors=Sreyan"
+  },
+  {
+   "pid": "isca-a26-mtcavsr",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignme"
+  },
+  {
+   "pid": "isca-andreobrecht97_avsp",
+   "key": "t:audiovisualspeechrecognitionandsegmentalmasterslavehmm",
+   "title": "Audio visual speech recognition and segmental master slave HMM",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Audio visual speech recognition and segmental master slave HMM | venue=AVSP 1997 (Rhodes) | authors=André-Obrecht,"
+  },
+  {
+   "pid": "isca-arora26b_interspeech",
+   "key": "t:vibavsrvariationalinformationbottleneckfornoiserobustllmbasedaudiovisualspeechre",
+   "title": "VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-arora26b_interspeech | title=VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio"
+  },
+  {
+   "pid": "isca-blanco98_icslp",
+   "key": "t:sivhavisualspeechsynthesissystem",
+   "title": "SIVHA, visual speech synthesis system",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=SIVHA, visual speech synthesis system | authors=Blanco Y., Cuellar M., Villanueva A., Lacunza F., Cabeza R., Marco"
+  },
+  {
+   "pid": "isca-cappellazzo25-smop",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach | authors=Cappellazzo, et-al | venue"
+  },
+  {
+   "pid": "isca-cappellazzo25_interspeech",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-cappellazzo25_interspeech | title=Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors App"
+  },
+  {
+   "pid": "isca-cooke05_gazeasr",
+   "key": "t:usingthefocusofvisualattentiontoimprovespontaneousspeechrecognition",
+   "title": "Using the focus of visual attention to improve spontaneous speech recognition",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-cooke05_gazeasr | title=Using the focus of visual attention to improve spontaneous speech recognition | au"
+  },
+  {
+   "pid": "isca-daubias02_icslp",
+   "key": "t:lipreadingbasedonafullyautomaticstatisticalmodel",
+   "title": "Lip-reading based on a fully automatic statistical model",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lip-reading based on a fully automatic statistical model | venue=Proc. ICSLP 2002 (Denver) | authors=Daubias, Delé"
+  },
+  {
+   "pid": "isca-daubias03_eurospeech",
+   "key": "t:theliumavsdatabaseacorpustotestlipsegmentationandspeechreadingsystemsinnaturalco",
+   "title": "The LIUM-AVS database: a corpus to test lip segmentation and speechreading systems in natural conditions",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The LIUM-AVS database: a corpus to test lip segmentation and speechreading systems in natural conditions | venue=P"
+  },
+  {
+   "pid": "isca-duchnowski94_icslp",
+   "key": "t:seemehearmeintegratingautomaticspeechrecognitionandlipreading",
+   "title": "See me, hear me: integrating automatic speech recognition and lip-reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=See me, hear me: integrating automatic speech recognition and lip-reading | venue=Proc. ICSLP 1994 (Yokohama) | ta"
+  },
+  {
+   "pid": "isca-elisei07_avsp",
+   "key": "t:towardseyegazeawareanalysisandsynthesisofaudiovisualspeech",
+   "title": "Towards eye gaze aware analysis and synthesis of audiovisual speech",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards eye gaze aware analysis and synthesis of audiovisual speech | authors=Frédéric Elisei, Gérard Bailly, Alix"
+  },
+  {
+   "pid": "isca-engwall05_interspeech",
+   "key": "t:articulatorysynthesisusingcorpusbasedestimationoflinespectrumpairs",
+   "title": "Articulatory synthesis using corpus-based estimation of line spectrum pairs",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/engwall05-interspeech | title=Articulatory synthesis using corpus-based estimation of line spectrum pairs"
+  },
+  {
+   "pid": "isca-engwall08_interspeech",
+   "key": "t:canaudiovisualinstructionshelplearnersimprovetheirarticulationanultrasoundstudyo",
+   "title": "Can audio-visual instructions help learners improve their articulation? - an ultrasound study of short term changes",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/engwall08-interspeech | title=Can audio-visual instructions help learners improve their articulation? - an"
+  },
+  {
+   "pid": "isca-engwall09_interspeech",
+   "key": "t:arerealtonguemovementseasiertospeechreadthansynthesized",
+   "title": "Are real tongue movements easier to speech read than synthesized?",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/engwall09-interspeech | title=Are real tongue movements easier to speech read than synthesized? | authors="
+  },
+  {
+   "pid": "isca-fox13b_interspeech",
+   "key": "t:thesheffieldwargamescorpus",
+   "title": "The Sheffield Wargames Corpus",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/fox13b-interspeech | title=The Sheffield Wargames Corpus | authors=Charles Fox, Yulan Liu, Erich Zwyssig,"
+  },
+  {
+   "pid": "isca-gan07_avsp",
+   "key": "p:isca-gan07_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "task_family=sentence_recognition | vocabulary_regime=finite_command_set | modalities=microphone, optical_camera | extra."
+  },
+  {
+   "pid": "isca-ghosh24b-lipger",
+   "key": "t:lipgervisuallyconditionedgenerativeerrorcorrectionforrobustautomaticspeechrecogn",
+   "title": "LipGER: Visually-Conditioned Generative Error Correction for Robust Automatic Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LipGER: Visually-Conditioned Generative Error Correction for Robust Automatic Speech Recognition | authors=Ghosh,"
+  },
+  {
+   "pid": "isca-ghosh24b_interspeech",
+   "key": "t:lipgervisuallyconditionedgenerativeerrorcorrectionforrobustautomaticspeechrecogn",
+   "title": "LipGER: Visually-Conditioned Generative Error Correction for Robust Automatic Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-ghosh24b_interspeech | title=LipGER: Visually-Conditioned Generative Error Correction for Robust Automatic"
+  },
+  {
+   "pid": "isca-hueber07_interspeech",
+   "key": "t:continuousspeechphonerecognitionfromultrasoundandopticalimagesofthetongueandlips",
+   "title": "Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/hueber07-interspeech | title=Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the"
+  },
+  {
+   "pid": "isca-ishi10_avsp",
+   "key": "t:realtimeaudiovisualvoiceactivitydetectionforspeechrecognitioninnoisyenvironments",
+   "title": "Real-time audio-visual voice activity detection for speech recognition in noisy environments",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Real-time audio-visual voice activity detection for speech recognition in noisy environments | authors=Carlos T. I"
+  },
+  {
+   "pid": "isca-jain26_interspeech",
+   "key": "t:thelipreadinggapdovsrmodelsperceivevisualspeechlikehumanlipreaders",
+   "title": "The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders?",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-jain26_interspeech | title=The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders?"
+  },
+  {
+   "pid": "isca-jourlin97_avsp",
+   "key": "t:worddependentacousticlabialweightsinhmmbasedspeechrecognition",
+   "title": "Word-dependent acoustic-labial weights in HMM-based speech recognition",
+   "year": 1997,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-jourlin97_avsp | title=Word-dependent acoustic-labial weights in HMM-based speech recognition | authors=Pi"
+  },
+  {
+   "pid": "isca-kim26h_interspeech",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-kim26h_interspeech | title=Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-V"
+  },
+  {
+   "pid": "isca-kuratate08_avsp",
+   "key": "t:texttoavsynthesissystemforthinkingheadproject",
+   "title": "Text-to-AV synthesis system for Thinking Head Project",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Text-to-AV synthesis system for Thinking Head Project | authors=Takaaki Kuratate | venue=Proc. AVSP 2008, Moreton"
+  },
+  {
+   "pid": "isca-lan10_avsp",
+   "key": "p:isca-lan10_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "task_family=sentence_recognition | scope_limits=~1000-word RM vocabulary; viseme units via phoneme->viseme mapping; visu"
+  },
+  {
+   "pid": "isca-matthews96_icslp",
+   "key": "t:audiovisualspeechrecognitionusingmultiscalenonlinearimagedecomposition",
+   "title": "Audiovisual speech recognition using multiscale nonlinear image decomposition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Audiovisual speech recognition using multiscale nonlinear image decomposition | venue=Proc. ICSLP 1996 (Philadelph"
+  },
+  {
+   "pid": "isca-meier97_avsp",
+   "key": "t:preprocessingofvisualspeechunderrealworldconditions",
+   "title": "PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS",
+   "year": 1997,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | authors=Uwe Meier, Rainer Stiefelhagen, Jie Yang | ve"
+  },
+  {
+   "pid": "isca-njuaalab-chime9",
+   "key": "t:thenjuaalabsystemsforthechime9mcorecchallenge",
+   "title": "The NJU-AALAB Systems for the CHiME-9 MCoRec Challenge",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The NJU-AALAB Systems for the CHiME-9 MCoRec Challenge | authors=Song, Wang, Lu (Nanjing University / NJU-Horizon"
+  },
+  {
+   "pid": "isca-papadimitriou24-fingerspell",
+   "key": "t:multimodalcontinuousfingerspellingrecognitionviavisualalignmentlearning",
+   "title": "Multimodal Continuous Fingerspelling Recognition via Visual Alignment Learning",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Multimodal Continuous Fingerspelling Recognition via Visual Alignment Learning | authors=Papadimitriou, et-al | ve"
+  },
+  {
+   "pid": "isca-potamianos05-sym",
+   "key": "t:exploitinglowerfacesymmetryinappearancebasedautomaticspeechreading",
+   "title": "Exploiting lower face symmetry in appearance-based automatic speechreading",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-potamianos05-sym | title=Exploiting lower face symmetry in appearance-based automatic speechreading | auth"
+  },
+  {
+   "pid": "isca-potamianos05_avsp",
+   "key": "p:isca-potamianos05_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "task_family=sentence_recognition | vocabulary_regime=closed_lexicon | modalities=optical_camera | Acquisition.spatial_re"
+  },
+  {
+   "pid": "isca-rogozan97_avsp",
+   "key": "t:adaptivedeterminationofaudioandvisualweightsforautomaticspeechrecognition",
+   "title": "Adaptive determination of audio and visual weights for automatic speech recognition",
+   "year": 1997,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-rogozan97_avsp | title=Adaptive determination of audio and visual weights for automatic speech recognition"
+  },
+  {
+   "pid": "isca-su26_interspeech",
+   "key": "t:robustllmbasedaudiovisualspeechrecognitionwithsparsemodalityalignmentandvisualun",
+   "title": "Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment and Visual Unit-Guided Refinement",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-su26_interspeech | title=Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment a"
+  },
+  {
+   "pid": "isca-tao16b_interspeech",
+   "key": "t:improvingboundaryestimationinaudiovisualspeechactivitydetectionusingbayesianinfo",
+   "title": "Improving Boundary Estimation in Audiovisual Speech Activity Detection Using Bayesian Information Criterion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Improving Boundary Estimation in Audiovisual Speech Activity Detection Using Bayesian Information Criterion | task"
+  },
+  {
+   "pid": "isca-thangthai18_lipread",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building Large-vocabulary Speaker-independent Lipreading Systems",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-thangthai18_lipread | title=Building Large-vocabulary Speaker-independent Lipreading Systems | authors=Kwa"
+  },
+  {
+   "pid": "isca-wojdel02_icslp",
+   "key": "t:anaudiovisualcorpusformultimodalspeechrecognitionindutchlanguage",
+   "title": "An audio-visual corpus for multimodal speech recognition in Dutch language",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An audio-visual corpus for multimodal speech recognition in Dutch language | venue=Proc. ICSLP 2002 (Denver) | aut"
+  },
+  {
+   "pid": "isca-yang98_avsp",
+   "key": "p:isca-yang98_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "task_family=spelling_text_entry | Cohort.participant_expertise=speaker-dependent single talker | Dataset.counts_by_unit="
+  },
+  {
+   "pid": "isca-zelezny03_avsp",
+   "key": "p:isca-zelezny03_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "task_family=sentence_recognition | Cohort.participant_expertise=12 drivers (10 train, 4 test incl 2 unseen); drivers rep"
+  },
+  {
+   "pid": "isca-zelezny08_avsp",
+   "key": "t:analysisoftechnologiesandresourcesformultimodalinformationkioskfordeafusers",
+   "title": "Analysis of technologies and resources for multimodal information kiosk for deaf users",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Analysis of technologies and resources for multimodal information kiosk for deaf users | authors=Milos Zelezny | v"
+  },
+  {
+   "pid": "lrec22-liprtve",
+   "key": "t:liprtveanaudiovisualdatabaseforcontinuousspanishinthewild",
+   "title": "LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=lrec22-liprtve | title=LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild | authors=Gimeno-Gó"
+  },
+  {
+   "pid": "lrec22-rusavic",
+   "key": "t:multispeakeraudiovisualcorpusrusavicrussianaudiovisualspeechincars",
+   "title": "Multi-Speaker Audio-Visual Corpus RUSAVIC: Russian Audio-Visual Speech in Cars",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=lrec22-rusavic | title=Multi-Speaker Audio-Visual Corpus RUSAVIC: Russian Audio-Visual Speech in Cars | authors"
+  },
+  {
+   "pid": "openaccess_avsp_talle99",
+   "key": "t:audiovisualsensorfusionwithneuralarchitectures",
+   "title": "AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES",
+   "year": 1999,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca_archive:talle99_avsp | title=AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES | authors=B. Talle, A. Wi"
+  },
+  {
+   "pid": "pmc-10334005-mcgurkci",
+   "key": "t:visuallybiasedperceptionincochlearimplantusersastudyofthemcgurkandsoundinducedfl",
+   "title": "Visually biased Perception in Cochlear Implant Users: A Study of the McGurk and Sound-Induced Flash Illusions",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Visually biased Perception in Cochlear Implant Users: A Study of the McGurk and Sound-Induced Flash Illusions | ve"
+  },
+  {
+   "pid": "pmc-12196818-lipfinger",
+   "key": "t:unsupervisedclusteringandensemblelearningforclassifyingliparticulationinfingersp",
+   "title": "Unsupervised Clustering and Ensemble Learning for Classifying Lip Articulation in Fingerspelling",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12196818-lipfinger | title=Unsupervised Clustering and Ensemble Learning for Classifying Lip Articulation i"
+  },
+  {
+   "pid": "pmc-13006734-cvos-ssi",
+   "key": "t:softmultiaxialstrainmappinginterfacewithaidrivendecodingforsilentspeechinnoise",
+   "title": "Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13006734-cvos-ssi | title=Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speec"
+  },
+  {
+   "pid": "pmc-13324735-fingerspell",
+   "key": "t:fingerspellingasapathwaytodeafchildrensreadingascopingreview",
+   "title": "Fingerspelling as a pathway to deaf childrens reading: a scoping review.",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Fingerspelling as a pathway to deaf childrens reading: a scoping review. | authors=Schönström K; Holmström I | ven"
+  },
+  {
+   "pid": "pmc-9844948-vsricu",
+   "key": "t:twostagevisualspeechrecognitionforintensivecarepatients",
+   "title": "Two-stage visual speech recognition for intensive care patients",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-9844948-vsricu | title=Two-stage visual speech recognition for intensive care patients | authors=H. Laux, A"
+  },
+  {
+   "pid": "pmc-9959127-wav2lip-avsr",
+   "key": "t:multimodalsensorinputarchitecturewithdeeplearningforaudiovisualspeechrecognition",
+   "title": "Multimodal Sensor-Input Architecture with Deep Learning for Audio-Visual Speech Recognition in Wild",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-9959127-wav2lip-avsr | title=Multimodal Sensor-Input Architecture with Deep Learning for Audio-Visual Speec"
+  },
+  {
+   "pid": "pmc2645675_lipnoise",
+   "key": "t:lipreadingaidswordrecognitionmostinmoderatenoiseabayesianexplanationusinghighdim",
+   "title": "Lip-Reading Aids Word Recognition Most in Moderate Noise: A Bayesian Explanation Using High-Dimensional Feature Space",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc2645675_lipnoise | title=Lip-Reading Aids Word Recognition Most in Moderate Noise: A Bayesian Explanation Us"
+  },
+  {
+   "pid": "w2594690981-lrw",
+   "key": "p:w2594690981-lrw",
+   "title": "Lip Reading in the Wild",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lip Reading in the Wild | authors=Chung; Zisserman (Oxford VGG) | venue=ACCV 2016 workshops | Study.research_objec"
+  },
+  {
+   "pid": "w7160108862-periphvsr",
+   "key": "t:notonlyvisionevolvevisualspeechrecognitionviaperipheralinformation",
+   "title": "Not Only Vision: Evolve Visual Speech Recognition via Peripheral Information",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Not Only Vision: Evolve Visual Speech Recognition via Peripheral Information | authors=Yuan; Yang; Shan; Chen | St"
+  }
+ ],
+ "usual_approach": {
+  "design": "correction stage evaluated on the recognizer's own output (error rate with and without the stage, or with alternative stages, on one test set)",
+  "n": 10,
+  "tier": "confirmed",
+  "population_unique": 10,
+  "pids": [
+   "doi-10.1145-3411764.3445565",
+   "arxiv-2503.21408",
+   "cmes-63186-rehab",
+   "isca-ghosh24b-lipger",
+   "arxiv-2510.13281"
+  ],
+  "note": "10 of 10 prior lip- or face-video recognizers with a separate correction stage report its effect on their own recognition output; 5 of the 10 are audio-visual, 3 of which correct an audio recognizer's hypotheses with lip video, and 1 is cued speech; the earliest is LipType (2021), on GRID-trained lip readers. Cross-signal priors with the same design: MONA LISA (silent EMG, arxiv-2403.05583); La Quatra et al. 2025 (dysarthric speech, audio input, arXiv:2505.20163, not in the collection)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1145-3411764.3445565",
+   "role": "sota",
+   "loc": "Table 7",
+   "quote": "PP + LipType + DDA + SC + LM + ED 20.5"
+  },
+  {
+   "pid": "doi-10.1145-3411764.3445565",
+   "role": "prior",
+   "loc": "Sec. 6; Table 7",
+   "quote": "we post-processed the output to auto-correct errors"
+  },
+  {
+   "pid": "arxiv-2503.21408",
+   "role": "prior",
+   "loc": "Sec. 1; Table 5",
+   "quote": "Llama 3.2-3B [50] 3.0 18.7"
+  },
+  {
+   "pid": "cmes-63186-rehab",
+   "role": "prior",
+   "loc": "Sec. 4; Table 5",
+   "quote": "the average accuracy increased from 92.92% to 96.4%"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "bringing the validation WER to 18.0%"
+  },
+  {
+   "pid": "arxiv-2406.00901",
+   "role": "prior",
+   "loc": "Table V",
+   "quote": "A V-MTL-CS2S + CE 10% 20% 4% 10%"
+  }
+ ],
+ "known_item_recall": {
+  "seeds": "lip-reading works with a correction stage that the target cites and that are in the collection (references 24 and 26)",
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "pids": [
+   "arxiv-2503.21408",
+   "cmes-63186-rehab"
+  ],
+  "note": "the record keywords found 1 of 2; the main-text scan found both"
+ },
+ "decisions": [
+  {
+   "id": "doi-10.1145-3411764.3445565",
+   "period": "prior",
+   "first_public": "2021-05",
+   "decision": "include",
+   "design": "error rate reported with and without the stage, or with alternative stages, on one test set",
+   "basis": "GRID-trained lip readers; post-processing (denoising autoencoder, spell checker, language model, edit distance) lowers seen-data WER 40.9 to 20.5 (Table 7)"
+  },
+  {
+   "id": "arxiv-2406.00901",
+   "period": "prior",
+   "first_public": "2024-06",
+   "decision": "include",
+   "design": "error rate reported with and without the stage, or with alternative stages, on one test set",
+   "basis": "GRID audio-visual multi-task model with spell correction from the GRID dictionary (+CE); WER with and without it (Table V)"
+  },
+  {
+   "id": "isca-ghosh24b-lipger",
+   "period": "prior",
+   "first_public": "2024-06",
+   "decision": "include",
+   "design": "error rate reported with and without the stage, or with alternative stages, on one test set",
+   "basis": "lip-conditioned generative correction of ASR hypotheses; WER against text-only correction and rescoring baselines (Table 1)",
+   "versions": [
+    "in24-lipger",
+    "isca-ghosh24b_interspeech"
+   ]
+  },
+  {
+   "id": "arxiv-2501.04038",
+   "period": "prior",
+   "first_public": "2025-01",
+   "decision": "include",
+   "design": "error rate reported with and without the stage, or with alternative stages, on one test set",
+   "basis": "audio-visual generative error correction; word error rate reduction reported"
+  },
+  {
+   "id": "arxiv-2503.21408",
+   "period": "prior",
+   "first_public": "2025-03",
+   "decision": "include",
+   "design": "error rate reported with and without the stage, or with alternative stages, on one test set",
+   "basis": "visual phoneme recognizer plus fine-tuned LLM; LRS3 WER 33.9 with untuned GPT-2 and 18.7 with Llama 3.2-3B (Table 5)",
+   "versions": [
+    "iccv25-thomas_vallr"
+   ]
+  },
+  {
+   "id": "cmes-63186-rehab",
+   "period": "prior",
+   "first_public": "2025-05",
+   "decision": "include",
+   "design": "error rate reported with and without the stage, or with alternative stages, on one test set",
+   "basis": "Levenshtein correction against a 25-word vocabulary; word accuracy 92.92 to 96.4 (Table 5)",
+   "versions": [
+    "cmes-2025-063186",
+    "doi-10.32604-cmes.2025.063186"
+   ]
+  },
+  {
+   "id": "arxiv-2506.02012",
+   "period": "prior",
+   "first_public": "2025-06",
+   "decision": "include",
+   "design": "error rate reported with and without the stage, or with alternative stages, on one test set",
+   "basis": "LLM refinement of the initial recognition; CER with and without iterative decoding (Table 4)"
+  },
+  {
+   "id": "arxiv-2507.18863",
+   "period": "prior",
+   "first_public": "2025-07",
+   "decision": "include",
+   "design": "error rate reported with and without the stage, or with alternative stages, on one test set",
+   "basis": "phoneme-level visual recognizer plus text reconstruction model; WER across reconstruction variants"
+  },
+  {
+   "id": "arxiv-2508.00391",
+   "period": "prior",
+   "first_public": "2025-08",
+   "decision": "include",
+   "design": "error rate reported with and without the stage, or with alternative stages, on one test set",
+   "basis": "cued speech: LLM agent corrects the phoneme sequence; WER with and without it"
+  },
+  {
+   "id": "arxiv-2510.13281",
+   "period": "prior",
+   "first_public": "2025-10",
+   "decision": "include",
+   "design": "error rate reported with and without the stage, or with alternative stages, on one test set",
+   "basis": "audio-visual error correction from ASR and VSR hypotheses; WER reduction against the ASR baseline",
+   "versions": [
+    "arxiv-2510-13281-twoheads"
+   ]
+  },
+  {
+   "id": "arxiv-2402.05457",
+   "decision": "exclude",
+   "reason": "acoustic recognizer only"
+  },
+  {
+   "id": "arxiv-2504.15066",
+   "decision": "exclude",
+   "reason": "lip-reading and slide text used as prompts to a speech recognizer; no correction stage after recognition"
+  },
+  {
+   "id": "arxiv-2508.20476",
+   "decision": "exclude",
+   "reason": "language model decodes from visual and audio features"
+  },
+  {
+   "id": "arxiv-2509.14880",
+   "decision": "exclude",
+   "reason": "language model decodes from visual features"
+  },
+  {
+   "id": "acl-2024-emnlp-main-821-vhasr",
+   "decision": "exclude",
+   "reason": "image hot words, not lip video"
+  },
+  {
+   "id": "acl-2025acl753-misp",
+   "decision": "exclude",
+   "reason": "dataset; language model used for summaries"
+  },
+  {
+   "id": "arxiv-2409.12370",
+   "decision": "exclude",
+   "reason": "correction named only in references"
+  },
+  {
+   "id": "eurasip-2024-25-vitaal",
+   "decision": "exclude",
+   "reason": "spelling correction named as future work"
+  },
+  {
+   "id": "isca-hong04_koreanvowel",
+   "decision": "exclude",
+   "reason": "N-best rescoring without rewriting"
+  },
+  {
+   "id": "isca-abdelaziz17_turboavsr",
+   "versions": [
+    "isca-abdelaziz17-turboav",
+    "isca-abdelaziz17_interspeech"
+   ],
+   "decision": "exclude",
+   "reason": "turbo decoding; error correction in the channel-coding sense"
+  },
+  {
+   "id": "isca-gergen16-streamw",
+   "versions": [
+    "isca-gergen16_interspeech"
+   ],
+   "decision": "exclude",
+   "reason": "turbo decoding; error correction in the channel-coding sense"
+  },
+  {
+   "id": "doi-10.1177-23312165221076681",
+   "decision": "exclude",
+   "reason": "no decoder; statistical or behavioural error correction"
+  },
+  {
+   "id": "pmc-10334005-mcgurkci",
+   "decision": "exclude",
+   "reason": "no decoder; statistical or behavioural error correction"
+  },
+  {
+   "id": "doi-10.1371-journal.pone.0234695",
+   "decision": "exclude",
+   "reason": "no decoder; statistical or behavioural error correction"
+  },
+  {
+   "id": "pmc-7304574-vispeech",
+   "decision": "exclude",
+   "reason": "no decoder; statistical or behavioural error correction"
+  },
+  {
+   "id": "pmc-7304574-visspeech",
+   "decision": "exclude",
+   "reason": "no decoder; statistical or behavioural error correction"
+  },
+  {
+   "id": "doi-10.1371-journal.pone.0323201",
+   "decision": "exclude",
+   "reason": "no decoder; statistical or behavioural error correction"
+  },
+  {
+   "id": "doi-10.3390-brainsci12070845",
+   "decision": "exclude",
+   "reason": "no decoder; statistical or behavioural error correction"
+  },
+  {
+   "id": "pmc-11133183-vitafa",
+   "decision": "exclude",
+   "reason": "no decoder; statistical or behavioural error correction"
+  },
+  {
+   "id": "pmc-2975624-lipfeedback",
+   "decision": "exclude",
+   "reason": "no decoder; statistical or behavioural error correction"
+  },
+  {
+   "id": "isca-burnham10_avsp",
+   "decision": "exclude",
+   "reason": "no decoder; statistical or behavioural error correction"
+  },
+  {
+   "id": "pmc-11207489-nonlinearreg",
+   "decision": "exclude",
+   "reason": "acoustic recognizer; correction refers to network modules"
+  },
+  {
+   "id": "pmc-11280904-atcasr",
+   "decision": "exclude",
+   "reason": "acoustic recognizer"
+  },
+  {
+   "id": "arxiv-2512.14083",
+   "versions": [
+    "arxiv-2512.14083-scalableavsr"
+   ],
+   "period": "concurrent",
+   "first_public": "2025-12",
+   "decision": "not counted (concurrent)"
+  },
+  {
+   "id": "arxiv-2512.20032",
+   "versions": [
+    "arxiv-2512-20032-vallrpin"
+   ],
+   "period": "concurrent",
+   "first_public": "2025-12",
+   "decision": "not counted (concurrent)"
+  },
+  {
+   "id": "aaai-38133-linprovsr",
+   "period": "concurrent",
+   "decision": "not counted (concurrent)"
+  },
+  {
+   "id": "arxiv-2603.03811",
+   "versions": [
+    "arxiv-2603-03811-sparseavsr",
+    "isca-su26_interspeech"
+   ],
+   "period": "concurrent",
+   "decision": "not counted (concurrent)"
+  },
+  {
+   "id": "arxiv-2606.00751",
+   "versions": [
+    "arxiv-2606-00751-filmhp",
+    "arxiv-2606-00751-hpvsr"
+   ],
+   "period": "concurrent",
+   "decision": "not counted (concurrent)"
+  },
+  {
+   "id": "arxiv-2609.20839-pect",
+   "versions": [
+    "arxiv-2609-20839-currnoise",
+    "arxiv-2609-20839-currvsr"
+   ],
+   "period": "concurrent",
+   "decision": "not counted (concurrent)"
+  },
+  {
+   "id": "arxiv-2607.29112-doublehelix",
+   "versions": [
+    "arxiv-2607-29112-doublehelix"
+   ],
+   "period": "concurrent",
+   "decision": "not counted (concurrent)"
+  },
+  {
+   "id": "arxiv-2608.08510-mcorec",
+   "versions": [
+    "arxiv-2608.08510"
+   ],
+   "period": "concurrent",
+   "decision": "not counted (concurrent)"
+  },
+  {
+   "id": "isca-auvis-chime9",
+   "period": "concurrent",
+   "decision": "not counted (concurrent)"
+  },
+  {
+   "id": "isca-njuaalab-chime9",
+   "period": "concurrent",
+   "decision": "not counted (concurrent)"
+  },
+  {
+   "id": "isca-yang26o-vpc",
+   "period": "concurrent",
+   "decision": "not counted (concurrent)"
+  },
+  {
+   "id": "zenodo-19695886-lipsynclite",
+   "versions": [
+    "zenodo-19695887-lipsynclite"
+   ],
+   "period": "concurrent",
+   "decision": "not counted (concurrent)"
+  },
+  {
+   "id": "etasr-17799-dyslip",
+   "period": "target",
+   "decision": "target",
+   "design": "correction stage not applied to the recognizer output in any reported result; evaluated as a two-class change / no-change task on 100 sentences of its own (Sec. V, Table IV)"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "doi-10.1145-3411764.3445565",
+  "year": 2021,
+  "metric": "GRID-trained lip reader (LipType), seen data in its lighting sessions: WER 40.9% before and 20.5% after its post-processing module; strongest language-model case: VALLR (arxiv-2503.21408, 2025) LRS3 WER 33.9% with untuned GPT-2 and 18.7% with fine-tuned Llama 3.2-3B",
+  "value": 20.5,
+  "unit": "% WER",
+  "timing": "prior",
+  "confirmed_in_text": true
+ },
+ "used_by": [
+  "a-robust-and-integrated-speech-recognition-tool-for-dysarthria-patients-using-lip-movement-recog"
+ ],
+ "tally": {
+  "slot_filled_unique": 119,
+  "string_match_unique": 126,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "correction stage evaluated on the recognizer's own output (error rate with and without the stage, or with alternative stages, on one test set)",
+   "n": 10,
+   "tier": "confirmed",
+   "population_unique": 10
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1145-3411764.3445565",
+   "year": 2021,
+   "metric": "GRID-trained lip reader (LipType), seen data in its lighting sessions: WER 40.9% before and 20.5% after its post-processing module; strongest language-model case: VALLR (arxiv-2503.21408, 2025) LRS3 WER 33.9% with untuned GPT-2 and 18.7% with fine-tuned Llama 3.2-3B",
+   "value": 20.5,
+   "unit": "% WER",
+   "timing": "prior",
+   "confirmed_in_text": true
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-2403.05583",
+   "arxiv-2406.00901",
+   "arxiv-2503.21408",
+   "cmes-63186-rehab",
+   "doi-10.1145-3411764.3445565"
+  ],
+  "unread": 168,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ }
+}

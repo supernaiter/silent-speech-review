@@ -1,0 +1,46 @@
+{
+ "slug": "a-robust-and-integrated-speech-recognition-tool-for-dysarthria-patients-using-lip-movement-recog",
+ "pid": "etasr-17799-dyslip",
+ "first_public": "2026-06",
+ "window": "prior before 2025-12; [concurrent] 2025-12 to 2026-12; [later] after 2026-12",
+ "scope_note": "Sentence-level visual-only lip reading on GRID with a text-correction stage, presented as a tool for dysarthric speakers.",
+ "changed": {
+  "M07": "T5 sequence-to-sequence model for word prediction and grammar correction after the lip reader; evaluated only on 100 custom sentences as a change / no-change task"
+ },
+ "incidental": {
+  "M12": "no test split; 45 videos for train and test together; accuracy from a confusion matrix with undefined classes; Table III mixes metrics",
+  "M04": "no dysarthric speaker recorded or tested although Sec. II and Sec. VI say the model is tested on patients"
+ },
+ "lineage": {
+  "M01": "GRID read sentences",
+  "M02": "GRID alignment transcripts",
+  "M03": "supervised training on GRID; T5 fine-tuned on text",
+  "M05": "fixed-window mouth crop",
+  "M06": "LipNet design: Conv3D blocks, BiLSTM, CTC",
+  "M08": "characters, then text",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "GRID transcripts",
+  "M13": "laptop and Colab training; no device"
+ },
+ "topics": [
+  {
+   "slot": "M07",
+   "topic": "lip-reading-post-recognition-text-correction",
+   "reuse": null,
+   "inclusion_rule": "Lip- or face-video text recognizers, first public before 2025-12, with a separate stage after recognition that rewrites or corrects the recognized text; labelled by whether the error rate on one test set is reported with and without the stage.",
+   "pattern": "records naming optical-camera input and a correction or language-model term, plus a main-text scan of lip- and face-video papers",
+   "design_field": "per-study label",
+   "metric": "WER of the recognizer with and without correction"
+  },
+  {
+   "slot": "M12",
+   "topic": "grid-sentence-lipreading-protocol",
+   "reuse": "components/M12/grid-sentence-lipreading-protocol.json (slug-suffixed keys)",
+   "inclusion_rule": "GRID text-output decoders with lip or face video, first public 2016-01 to 2025-11, labelled by whether the evaluation passage states the test partition or speaker condition.",
+   "pattern": "published",
+   "design_field": "per-study label",
+   "metric": "GRID WER by split"
+  }
+ ]
+}
