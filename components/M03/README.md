@@ -1687,6 +1687,17 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The 739-study VSR/AVSR population of M06/generative-text-decoder-vsr (lip video or audio-visual input, text output with WER, CER or accuracy; target excluded), classified by the training regime its full text names: LoRA or QLoRA, adapters or prompt tuning or other parameter-efficient tuning, a frozen pre-trained encoder or backbone, and end-to-end or full fine-tuning. Boundary: a study counts under every regime its text names (upper bound, related-work mentions included); a frozen LLM used only for post-hoc error correction of an audio-only hypothesis is not a VSR/AVSR training regime; versions count once by key.
 - Used in: [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../../reviews/adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/), [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../../reviews/cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/), [From Hype to Insight: Rethinking Large Language Model Integration in Visual Speech Recognition](../../reviews/from-hype-to-insight-rethinking-large-language-model-integration-in-visual-speech-recognition/), [Large Language Models are Strong Audio-Visual Speech Recognition Learners](../../reviews/large-language-models-are-strong-audio-visual-speech-recognition-learners/), [Speech Recognition Models are Strong Lip-readers](../../reviews/speech-recognition-models-are-strong-lip-readers/), [Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation](../../reviews/whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr/)
 
+## healthy-to-patient-imagined-speech-transfer
+
+- Table: [`healthy-to-patient-imagined-speech-transfer.csv`](healthy-to-patient-imagined-speech-transfer.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Non-invasive (scalp EEG, MEG or fNIRS) decoders of imagined, inner or covert speech content that report decoding results from at least one participant with a neurological or speech-motor condition; the design compared is where the patient's model is trained: on that patient's own data, on healthy participants only (zero-shot transfer), or both. Boundary: patients named only as motivation or in cited work, reviews, datasets, decoders of answer intention without speech imagery, detection of the disease itself, neuroscience without a decoder and intracranial recordings are excluded; versions count once; prior = first public before 2025-11, [concurrent] 2025-11 to 2026-11.
+- Used in: [Imagined Speech detection with EEG and Deep Learning Models](../../reviews/imagined-speech-detection-with-eeg-and-deep-learning-models/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Neural Speech Decoding for Amyotrophic Lateral Sclerosis |  |  |
+| Lightweight Diffusion-based Framework for Online Imagined Speech Decoding in Aph |  |  |
+
 ## imagenet-pretrained-vision-backbone-neural-speech
 
 - Table: [`imagenet-pretrained-vision-backbone-neural-speech.csv`](imagenet-pretrained-vision-backbone-neural-speech.csv) (1526 slot-filled, 8 pattern match, usual design in 5, 3 read in full)
