@@ -1,0 +1,2503 @@
+{
+ "topic": "eeg-heard-speech-decoder-cross-trial-contrastive-objective",
+ "slot": "M02",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?is)^(?=.*(\\bEEG\\b|scalp_eeg|electroenceph))(?=.*(envelope|mel.?spectrogram|\\bMFCC|stimulus reconstruction|speech spectrum|speech synthes|reconstruct\\w* (heard |listened |perceived )?speech))(?=.*(listen|perceiv|auditory|heard))",
+ "scope": "ledger",
+ "fulltext_pattern": "(positive pairs?.{0,150}(same (speech )?stimul|different sessions|across sessions|repeated (presentations|trials|recordings))|(same (speech )?stimul|different sessions|repeated (presentations|trials|recordings)).{0,150}positive pairs?)",
+ "inclusion_rule": "Neural-network decoders that regress a continuous acoustic feature of heard speech (envelope, mel spectrogram, MFCC or waveform) from scalp EEG recorded during listening; classified by the training-only representation objective added to the regression loss: none, cross-modal EEG-speech contrastive or KL term, nuisance (subject or session) invariance, or contrastive positives formed from repeated EEG responses to the same stimulus. Boundary: linear decoders, match-mismatch and attention classifiers without a regressed output, intracranial, MEG and fMRI, imagery and production tasks, text output, datasets and reviews are excluded; versions of one study are merged by title; works the target cites are screened by the same rule.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 31,
+  "slot_filled_unique": 31,
+  "string_match_folders": 141,
+  "string_match_unique": 121,
+  "fulltext_only_folders": 1
+ },
+ "ledger_tally": {
+  "design_slot": "M02",
+  "design_slot_fill": 0.003,
+  "sparse": true,
+  "design_values": [],
+  "pattern_counts": [
+   {
+    "design": "eeg_speech_contrastive",
+    "n": 13,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2608.16360",
+     "arxiv-2609.37601-sense",
+     "arxiv-2610.00397-neurotoken-aad",
+     "doi-10.1038-s44460-025-00010-2",
+     "isca-hassan26-scans"
+    ]
+   },
+   {
+    "design": "subject_or_session_invariance",
+    "n": 10,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2608.16360",
+     "arxiv-2610.00397-neurotoken-aad",
+     "isca-hassan26-scans",
+     "pmc-13406005-neurosteer",
+     "uef-20261375-listenss"
+    ]
+   },
+   {
+    "design": "same_stimulus_positive_pairs",
+    "n": 3,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2608.16360",
+     "pmc-12329020-contrastaad",
+     "scirep-13646-eegcontrast"
+    ]
+   }
+  ],
+  "metric_pattern": null,
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [
+  "pmc-12329020-contrastaad"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1908.05743-eegasr",
+   "key": "t:stateoftheartspeechrecognitionusingeegandtowardsdecodingofspeechspectrumfromeeg",
+   "title": "State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1908.05743-eegasr | title=State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Sp",
+   "decision": "include",
+   "group": "K19",
+   "first_public": "2019-08",
+   "timing": "prior",
+   "objective": "unclassified (no source text in the collection)"
+  },
+  {
+   "pid": "arxiv-2111.01457",
+   "key": "t:synthesizingspeechfromintracranialdepthelectrodesusinganencoderdecoderframework",
+   "title": "Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2111.01457 | doi=10.51628/001c.57524 | title=Synthesizing Speech from Intracranial Depth Electrodes using",
+   "decision": "exclude",
+   "reason": "exclude:intracranial recordings"
+  },
+  {
+   "pid": "arxiv-2112.08569",
+   "key": "t:towardimaginedspeechbasedsmartcommunicationsystempotentialapplicationsonmetavers",
+   "title": "Toward Imagined Speech based Smart Communication System: Potential Applications on Metaverse Conditions",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2112.08569 | paper_version=2112.08569v3 | title=Toward Imagined Speech based Smart Communication System:",
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "arxiv-2301-07173-neurotalk",
+   "key": "t:neurotalktowardsvoicereconstructionfromeegduringimaginedspeech",
+   "title": "NeuroTalk: Towards Voice Reconstruction from EEG during Imagined Speech",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2301-07173-neurotalk | title=NeuroTalk: Towards Voice Reconstruction from EEG during Imagined Speech | au",
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "arxiv-2302.01736",
+   "key": "t:relatingeegtocontinuousspeechusingdeepneuralnetworksareview",
+   "title": "Relating EEG to continuous speech using deep neural networks: a review",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2302.01736 | title=Relating EEG to continuous speech using deep neural networks: a review | authors=Coren",
+   "decision": "exclude",
+   "reason": "exclude:review (same group, 2023-02)"
+  },
+  {
+   "pid": "arxiv-2406.08644",
+   "key": "t:towardfullyendtoendlistenedspeechdecodingfromeegsignals",
+   "title": "Toward Fully-End-to-End Listened Speech Decoding from EEG Signals",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2406.08644 | title=Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | authors=Jihwan Lee",
+   "decision": "include",
+   "group": "FE24",
+   "first_public": "2024-06",
+   "timing": "prior",
+   "objective": "cross-modal KL term (EEG and speech latents)"
+  },
+  {
+   "pid": "arxiv-2501-10402-ssm2mel",
+   "key": "t:ssm2melstatespacemodeltoreconstructmelspectrogramfromtheeeg",
+   "title": "SSM2Mel: state space model to reconstruct mel spectrogram from the EEG",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501-10402-ssm2mel | title=SSM2Mel: state space model to reconstruct mel spectrogram from the EEG | autho",
+   "decision": "include",
+   "group": "SSM25",
+   "first_public": "2025-01",
+   "timing": "prior",
+   "objective": "regression loss only (Pearson and L1)"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "key": "t:le25",
+   "title": "LE25",
+   "year": null,
+   "via": [
+    "screen"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "LE25",
+   "first_public": "2025-01",
+   "timing": "prior",
+   "objective": "cross-modal KL term (EEG and speech latents) and CTC phoneme loss"
+  },
+  {
+   "pid": "arxiv-2501.08124",
+   "key": "t:neuralspeechtrackinginavirtualacousticenvironmentaudiovisualbenefitforunscripted",
+   "title": "Neural Speech Tracking in a Virtual Acoustic Environment: Audio-Visual Benefit for Unscripted Continuous Speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501.08124 | title=Neural Speech Tracking in a Virtual Acoustic Environment: Audio-Visual Benefit for Uns",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "arxiv-2501.08693-sdnnet",
+   "key": "t:subjectdisentanglementneuralnetworkforspeechenvelopereconstructionfromeeg",
+   "title": "Subject Disentanglement Neural Network for Speech Envelope Reconstruction from EEG",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501.08693-sdnnet | title=Subject Disentanglement Neural Network for Speech Envelope Reconstruction from",
+   "decision": "include",
+   "group": "SD25",
+   "first_public": "2024-12",
+   "timing": "prior",
+   "objective": "subject-identity removal (mutual-information estimator)"
+  },
+  {
+   "pid": "arxiv-2501.10402",
+   "key": "t:ssm2melstatespacemodeltoreconstructmelspectrogramfromtheeeg",
+   "title": "SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501.10402 | title=SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG | venue=worksho",
+   "decision": "include",
+   "group": "SSM25",
+   "first_public": "2025-01",
+   "timing": "prior",
+   "objective": "regression loss only (Pearson and L1)"
+  },
+  {
+   "pid": "arxiv-2507-07526-dmf2mel",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectrogramreconstruction",
+   "title": "DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2507-07526-dmf2mel | title=DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram re",
+   "decision": "include",
+   "group": "DM25",
+   "first_public": "2025-07",
+   "timing": "prior",
+   "objective": "cross-modal EEG-speech InfoNCE"
+  },
+  {
+   "pid": "arxiv-2507.07526",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectrogramreconstruction",
+   "title": "DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2507.07526 | title=DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruc",
+   "decision": "include",
+   "group": "DM25",
+   "first_public": "2025-07",
+   "timing": "prior",
+   "objective": "cross-modal EEG-speech InfoNCE"
+  },
+  {
+   "pid": "arxiv-2508.03166",
+   "key": "t:mistrmultimodalieegtospeechsynthesiswithtransformerbasedprosodypredictionandneur",
+   "title": "MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruction",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruct",
+   "decision": "exclude",
+   "reason": "exclude:intracranial recordings"
+  },
+  {
+   "pid": "arxiv-2511.04691",
+   "key": "t:apennyforyourthoughtsdecodingspeechfrominexpensivebrainsignals",
+   "title": "A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2511.04691 | paper_version=2511.04691v1 | title=A Penny for Your Thoughts: Decoding Speech from Inexpensi",
+   "decision": "exclude",
+   "reason": "exclude:retrieval of heard segments by EEG-speech alignment, no regressed acoustic output"
+  },
+  {
+   "pid": "arxiv-2512-22146-eeg2voice",
+   "key": "t:eegtovoicedecodingofspokenandimaginedspeechusingnoninvasiveeeg",
+   "title": "EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2512-22146-eeg2voice | title=EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG |",
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "arxiv-2512.22146-e2voice",
+   "key": "t:eegtovoicedecodingofspokenandimaginedspeechusingnoninvasiveeeg",
+   "title": "EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2512.22146-e2voice | title=EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG | a",
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "arxiv-2602.13447-msmsaad",
+   "key": "t:sampleleveleegbasedselectiveauditoryattentiondecodingwithmarkovswitchingmodels",
+   "title": "Sample-level EEG-based Selective Auditory Attention Decoding with Markov Switching Models",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2602.13447-msmsaad | title=Sample-level EEG-based Selective Auditory Attention Decoding with Markov Switc",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "arxiv-2602.19395",
+   "key": "t:decafdynamicenvelopecontextawarefusionforspeechenvelopereconstructionfromeeg",
+   "title": "DECAF: Dynamic Envelope Context-Aware Fusion for Speech-Envelope Reconstruction from EEG",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2602.19395 | title=DECAF: Dynamic Envelope Context-Aware Fusion for Speech-Envelope Reconstruction from E",
+   "decision": "include",
+   "group": "DE26",
+   "first_public": "2026-02",
+   "timing": "concurrent",
+   "objective": "not classified (concurrent)"
+  },
+  {
+   "pid": "arxiv-2602.23003-scataad",
+   "key": "t:scatteringtransformforauditoryattentiondecoding",
+   "title": "Scattering Transform for Auditory Attention Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2602.23003-scataad | title=Scattering Transform for Auditory Attention Decoding | authors=Pallenberg René",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "arxiv-2603.26394-catcn",
+   "key": "t:catcnacausalanticausaltemporalconvolutionalnetworkfordirectauditoryattentiondeco",
+   "title": "CA-TCN: A Causal-Anticausal Temporal Convolutional Network for Direct Auditory Attention Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.26394-catcn | title=CA-TCN: A Causal-Anticausal Temporal Convolutional Network for Direct Auditory A",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "arxiv-2604.05751",
+   "key": "t:braintospeechprosodyfeatureengineeringandtransformerbasedreconstruction",
+   "title": "Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2604.05751 | paper_version=arXiv:2604.05751v1; Springer edited-volume chapter PDF | title=Brain-to-Speech",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "arxiv-2605-31173-mindvoice",
+   "key": "t:mindvoicereconstructingintelligiblespeechfromnoninvasiveneuralsignalswithpretrainedpriors",
+   "title": "MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals with Pretrained Priors",
+   "year": null,
+   "via": [
+    "screen"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "MV26",
+   "first_public": "2026-05",
+   "timing": "concurrent",
+   "objective": "not classified (concurrent)"
+  },
+  {
+   "pid": "arxiv-2605.31173-mindvoice",
+   "key": "t:mindvoicereconstructingintelligiblespeechfromnoninvasiveneuralsignalswithpretrainedpriors",
+   "title": "MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals with Pretrained Priors",
+   "year": null,
+   "via": [
+    "screen"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "MV26",
+   "first_public": "2026-05",
+   "timing": "concurrent",
+   "objective": "not classified (concurrent)"
+  },
+  {
+   "pid": "arxiv-2606.01264",
+   "key": "t:a1000houreegemgaudiodatasetofjapanesespeechproduction",
+   "title": "A 1000-hour EEG–EMG–audio dataset of Japanese speech production",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A 1000-hour EEG–EMG–audio dataset of Japanese speech production | arxiv_id=2606.01264v1 | paper_version=arXiv v1,",
+   "decision": "exclude",
+   "reason": "exclude:dataset without a new regression decoder"
+  },
+  {
+   "pid": "arxiv-2607.18614-markovaad",
+   "key": "t:endtoendmarkovstatesequencelearningforauditoryattentiondecoding",
+   "title": "End-to-End Markov State Sequence Learning for Auditory Attention Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2607.18614-markovaad | title=End-to-End Markov State Sequence Learning for Auditory Attention Decoding |",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "arxiv-2608.16360",
+   "key": "t:contrastivelearningwithvariationalregularizationformultisessioneegtospeechdecodi",
+   "title": "Contrastive Learning with Variational Regularization for Multi-Session EEG-to-Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2608.16360 | paper_version=arXiv:2608.16360v1 [eess.AS], 17 Aug 2026 | title=Contrastive Learning with Va",
+   "decision": "include",
+   "group": "TGT",
+   "first_public": "2026-08",
+   "timing": "target",
+   "objective": "same-stimulus cross-session EEG-EEG InfoNCE and KL to N(0,I) on a side branch"
+  },
+  {
+   "pid": "arxiv-2608.20198-asicaad",
+   "key": "t:aresourceefficientcnnbasedeegauditoryattentiondecodingasic",
+   "title": "A Resource-Efficient CNN-Based EEG Auditory Attention Decoding ASIC",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.20198-asicaad | title=A Resource-Efficient CNN-Based EEG Auditory Attention Decoding ASIC | authors=",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "arxiv-2609.15490-msgmm",
+   "key": "t:multiscalegaussianmixturemodelingforhmmpostprocessinginselectiveauditoryattentio",
+   "title": "Multiscale Gaussian-Mixture Modeling for HMM Post-Processing in Selective Auditory Attention Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.15490-msgmm | title=Multiscale Gaussian-Mixture Modeling for HMM Post-Processing in Selective Audito",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "key": "t:sensesemanticneuralspeechsynthesisfrombraindynamicsviaspatialgraphencoding",
+   "title": "SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph Encoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.37601-sense | title=SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph En",
+   "decision": "include",
+   "group": "SE26",
+   "first_public": "2026-09",
+   "timing": "concurrent",
+   "objective": "not classified (concurrent)"
+  },
+  {
+   "pid": "arxiv-2610.00397",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditionalflowmatching",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching",
+   "year": 2026,
+   "via": [
+    "topic table"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "NT26",
+   "first_public": "2026-10",
+   "timing": "concurrent",
+   "objective": "not classified (concurrent)"
+  },
+  {
+   "pid": "arxiv-2610.00397-neurotoken-aad",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditionalflowmatc",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2610.00397-neurotoken-aad | title=NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via",
+   "decision": "include",
+   "group": "NT26",
+   "first_public": "2026-10",
+   "timing": "concurrent",
+   "objective": "not classified (concurrent)"
+  },
+  {
+   "pid": "arxiv-2610.04180-movaad",
+   "key": "t:movaadalargescalemultimodaldatasetforauditoryattentiondecodingduringmovingconver",
+   "title": "MOV-AAD: A Large-Scale Multimodal Dataset for Auditory Attention Decoding During Moving Conversations",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2610.04180-movaad | title=MOV-AAD: A Large-Scale Multimodal Dataset for Auditory Attention Decoding Durin",
+   "decision": "exclude",
+   "reason": "exclude:dataset without a new regression decoder"
+  },
+  {
+   "pid": "arxiv-2610.09539-soundbubble",
+   "key": "t:amultiscenarioeegdatasetforauditoryattentiondecodinginnaturalisticmultitalkerenv",
+   "title": "A multi-scenario EEG dataset for auditory attention decoding in naturalistic multi-talker environments",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2610.09539-soundbubble | title=A multi-scenario EEG dataset for auditory attention decoding in naturalist",
+   "decision": "exclude",
+   "reason": "exclude:dataset without a new regression decoder"
+  },
+  {
+   "pid": "doi-10.1002-aur.70097",
+   "key": "t:auditoryandsemanticprocessingofspeechinnoiseinautismabehavioralandeegstudy",
+   "title": "Auditory and Semantic Processing of Speech-in-Noise in Autism: A Behavioral and EEG Study",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1002-aur.70097 | title=Auditory and Semantic Processing of Speech-in-Noise in Autism: A Behavioral and E",
+   "decision": "exclude",
+   "reason": "exclude:text or semantic output"
+  },
+  {
+   "pid": "doi-10.1002-hbm.25415",
+   "key": "t:selectiveattentionmodulatesneuralenvelopetrackingofinformationallymaskedspeechin",
+   "title": "Selective attention modulates neural envelope tracking of informationally masked speech in healthy older adults",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1002-hbm.25415 | title=Selective attention modulates neural envelope tracking of informationally masked",
+   "decision": "exclude",
+   "reason": "exclude:forward TRF neurophysiology, no backward decoder"
+  },
+  {
+   "pid": "doi-10.1016-j.crneur.2021.100015",
+   "key": "t:visualspeechcuesrecruitneuraloscillationstooptimiseauditoryperceptionwaysforward",
+   "title": "Visual speech cues recruit neural oscillations to optimise auditory perception: Ways forward for research on human communication",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.crneur.2021.100015 | title=Visual speech cues recruit neural oscillations to optimise auditory percep",
+   "decision": "exclude",
+   "reason": "exclude:review"
+  },
+  {
+   "pid": "doi-10.1016-j.dcn.2021.100915",
+   "key": "t:theoriginsanddevelopmentofspeechenvelopetrackingduringthefirstmonthsoflife",
+   "title": "The origins and development of speech envelope tracking during the first months of life",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.dcn.2021.100915 | title=The origins and development of speech envelope tracking during the first",
+   "decision": "exclude",
+   "reason": "exclude:infant tracking neurophysiology, no decoder"
+  },
+  {
+   "pid": "doi-10.1016-j.heares.2023.108945",
+   "key": "t:neuralhyperactivityandalteredenvelopeencodinginthecentralauditorysystemchangeswi",
+   "title": "Neural hyperactivity and altered envelope encoding in the central auditory system: changes with advanced age and hearing loss",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.heares.2023.108945 | title=Neural hyperactivity and altered envelope encoding in the central auditory",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.1016-j.jneumeth.2023.110036",
+   "key": "t:decodingspeechinformationfromeegdatawith47and11montholdinfantsusingconvolutional",
+   "title": "Decoding speech information from EEG data with 4-, 7- and 11-month-old infants: Using convolutional neural network, mutual information-based and backward linear models",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.jneumeth.2023.110036 | title=Decoding speech information from EEG data with 4-, 7- and 11-month-old i",
+   "decision": "include",
+   "group": "KE22",
+   "first_public": "2022-02",
+   "timing": "prior",
+   "objective": "unclassified (no source text in the collection)"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2020.117282",
+   "key": "t:braininformedspeechseparationbissforenhancementoftargetspeakerinmultitalkerspeec",
+   "title": "Brain-informed speech separation (BISS) for enhancement of target speaker in multitalker speech perception",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.neuroimage.2020.117282 | title=Brain-informed speech separation (BISS) for enhancement of target spea",
+   "decision": "exclude",
+   "reason": "exclude:intracranial recordings; speech separation front-end"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2023.120391",
+   "key": "t:arepresentationofabstractlinguisticcategoriesinthevisualsystemunderliessuccessfu",
+   "title": "A representation of abstract linguistic categories in the visual system underlies successful lipreading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.neuroimage.2023.120391 | doi=10.1016/j.neuroimage.2023.120391 | title=A representation of abstrac",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.1038-s41598-019-47795-0",
+   "key": "t:comparisonoftwotalkerattentiondecodingfromeegwithnonlinearneuralnetworksandlinearmethods",
+   "title": "Comparison of Two-Talker Attention Decoding from EEG with Nonlinear Neural Networks and Linear Methods",
+   "year": 2019,
+   "via": [
+    "topic table"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "CI19",
+   "first_public": "2019-08",
+   "timing": "prior",
+   "objective": "regression loss only"
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-27332-2",
+   "key": "t:decodingofthespeechenvelopefromeegusingthevlaaideepneuralnetwork",
+   "title": "Decoding of the speech envelope from EEG using the VLAAI deep neural network",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41598-022-27332-2 | title=Decoding of the speech envelope from EEG using the VLAAI deep neural net",
+   "decision": "include",
+   "group": "VL22",
+   "first_public": "2022-09",
+   "timing": "prior",
+   "objective": "regression loss only"
+  },
+  {
+   "pid": "doi-10.1038-s41598-023-49990-6",
+   "key": "t:validationofcostefficienteegexperimentalsetupforneuraltrackinginanauditoryattent",
+   "title": "Validation of cost-efficient EEG experimental setup for neural tracking in an auditory attention task",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s41598-023-49990-6 | title=Validation of cost-efficient EEG experimental setup for neural tracking in a",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-25576-2",
+   "key": "t:adirectcomparisonofsimultaneouslyrecordedscalparoundearandineareegforneuralselec",
+   "title": "A direct comparison of simultaneously recorded scalp, around-ear and in-ear EEG for neural selective auditory attention decoding to speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41598-025-25576-2 | title=A direct comparison of simultaneously recorded scalp, around-ear and in-",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "doi-10.1038-s42003-024-06913-z",
+   "key": "t:fmrispeechtrackinginprimaryandnonprimaryauditorycortexwhilelisteningtonoisyscene",
+   "title": "FMRI speech tracking in primary and non-primary auditory cortex while listening to noisy scenes",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s42003-024-06913-z | title=FMRI speech tracking in primary and non-primary auditory cortex while listen",
+   "decision": "exclude",
+   "reason": "exclude:fMRI or MEG"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "key": "t:sensingtechnologiesforsilentspeechinterfaces",
+   "title": "Sensing technologies for silent speech interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Sensing technologies for silent speech interfaces | needs_manual_check=cited metrics are secondhand: values summar",
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace73f",
+   "key": "t:relatingeegtocontinuousspeechusingdeepneuralnetworksareview",
+   "title": "Relating EEG to continuous speech using deep neural networks: a review",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1088/1741-2552/ace73f | title=Relating EEG to continuous speech using deep neural networks: a review | autho",
+   "decision": "exclude",
+   "reason": "exclude:review (journal version of arXiv:2302.01736)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad8d0a",
+   "key": "t:continuousanddiscretedecodingofovertspeechwithscalpelectroencephalographyeeg",
+   "title": "Continuous and discrete decoding of overt speech with scalp electroencephalography (EEG)",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1088/1741-2552/ad8d0a | title=Continuous and discrete decoding of overt speech with scalp electroencephalogr",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.1093-braincomms-fcag261",
+   "key": "t:corticalspeechenvelopetrackingreflectslesionsymptomprofilesinpoststrokeaphasia",
+   "title": "Cortical speech envelope tracking reflects lesion-symptom profiles in post-stroke aphasia",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1093/braincomms/fcag261 | title=Cortical speech envelope tracking reflects lesion-symptom profiles in post-s",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.1093-cercor-bhag133",
+   "key": "t:accenttypemodulatesfrequencyspecificneuraltrackingofspeech",
+   "title": "Accent type modulates frequency-specific neural tracking of speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1093-cercor-bhag133 | title=Accent type modulates frequency-specific neural tracking of speech | authors",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.1101-2025.07.14.664754",
+   "key": "t:corticaltrackingofnaturalspeechbychildrenwithdevelopmentallanguagedisorderdldane",
+   "title": "Cortical tracking of natural speech by children with developmental language disorder (DLD): An EEG speech decoding investigation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2025.07.14.664754 | title=Cortical tracking of natural speech by children with developmental langua",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.1109-embc53108.2024.10782575",
+   "key": "t:decodingauditoryattentionforrealtimebcicontrol",
+   "title": "Decoding auditory attention for real-time BCI control",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1109/EMBC53108.2024.10782575 | title=Decoding auditory attention for real-time BCI control | authors=Vinay R",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.1109-embc58623.2025.11253269",
+   "key": "t:speechenvelopereconstructionfromstereoeeginaspeechproductiontask",
+   "title": "Speech Envelope Reconstruction From Stereo EEG in a Speech Production Task",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1109-embc58623.2025.11253269 | title=Speech Envelope Reconstruction From Stereo EEG in a Speech Producti",
+   "decision": "exclude",
+   "reason": "exclude:intracranial recordings"
+  },
+  {
+   "pid": "doi-10.1109-tnsre.2018.2808425",
+   "key": "t:abciforrealtimespeechsynthesisviaeegmotorimagery",
+   "title": "A BCI for Real-Time Speech Synthesis via EEG Motor Imagery",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A BCI for Real-Time Speech Synthesis via EEG Motor Imagery | authors=J. S. Brumberg et al. | venue=IEEE Trans. Neu",
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "doi-10.1111-ejn.70083",
+   "key": "t:speechreceptionthresholdestimationviaeegbasedcontinuousspeechenvelopereconstruct",
+   "title": "Speech Reception Threshold Estimation via EEG-Based Continuous Speech Envelope Reconstruction",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1111-ejn.70083 | title=Speech Reception Threshold Estimation via EEG-Based Continuous Speech Envelope Re",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.1177-23312165241266316",
+   "key": "t:neuraldecodingofthespeechenvelopeeffectsofintelligibilityandspectraldegradation",
+   "title": "Neural Decoding of the Speech Envelope: Effects of Intelligibility and Spectral Degradation",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1177-23312165241266316 | title=Neural Decoding of the Speech Envelope: Effects of Intelligibility and Sp",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.1177-23312165241282872",
+   "key": "t:adtnetworkanovelnonlinearmethodfordecodingspeechenvelopesfromeegsignals",
+   "title": "ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG Signals",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1177-23312165241282872 | title=ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From",
+   "decision": "include",
+   "group": "AD24",
+   "first_public": "2024-10",
+   "timing": "prior",
+   "objective": "regression loss only"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3002534",
+   "key": "t:attentiontoaudiovisualspeechshapesneuralprocessingthroughfeedbackfeedforwardloop",
+   "title": "Attention to audiovisual speech shapes neural processing through feedback-feedforward loops between different nodes of the speech network",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1371/journal.pbio.3002534 | title=Attention to audiovisual speech shapes neural processing through feedback-",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3003588",
+   "key": "t:sensorysharpeningandsemanticpredictionerrorsunifycompetingmodelsofpredictiveproc",
+   "title": "Sensory sharpening and semantic prediction errors unify competing models of predictive processing in human speech comprehension",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1371-journal.pbio.3003588 | title=Sensory sharpening and semantic prediction errors unify competing mode",
+   "decision": "exclude",
+   "reason": "exclude:text or semantic output"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0289288",
+   "key": "t:continuousspeechwithpausesinsertedbetweenwordsincreasescorticaltrackingofspeeche",
+   "title": "Continuous speech with pauses inserted between words increases cortical tracking of speech envelope",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1371-journal.pone.0289288 | title=Continuous speech with pauses inserted between words increases cortica",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0313854",
+   "key": "t:hearingandcognitivedeclineinagingdifferentiallyimpactneuraltrackingofcontextsupp",
+   "title": "Hearing and cognitive decline in aging differentially impact neural tracking of context-supported versus random speech across linguistic timescales",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1371/journal.pone.0313854 | title=Hearing and cognitive decline in aging differentially impact neural tracki",
+   "decision": "exclude",
+   "reason": "exclude:text or semantic output"
+  },
+  {
+   "pid": "doi-10.1523-JNEUROSCI.1234-24.2024",
+   "key": "t:challengesandapproachesinthestudyofneuralentrainment",
+   "title": "Challenges and Approaches in the Study of Neural Entrainment",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1523/JNEUROSCI.1234-24.2024 | title=Challenges and Approaches in the Study of Neural Entrainment | authors=K",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0058-21.2021",
+   "key": "t:bandcorticaltrackingofthespeechenvelopeshowsthelinearphaseproperty",
+   "title": "θ-Band Cortical Tracking of the Speech Envelope Shows the Linear Phase Property",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1523-eneuro.0058-21.2021 | title=θ-Band Cortical Tracking of the Speech Envelope Shows the Linear Phase",
+   "decision": "exclude",
+   "reason": "exclude:phase analysis of tracking, no decoder"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0068-25.2025",
+   "key": "t:testretestreliabilityoftrfderivedmeasuresofcorticaltrackingofthespeechenvelope",
+   "title": "Test-Retest Reliability of TRF-Derived Measures of Cortical Tracking of the Speech Envelope",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1523-eneuro.0068-25.2025 | title=Test-Retest Reliability of TRF-Derived Measures of Cortical Tracking of",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0069-26.2026",
+   "key": "t:electrophysiologicalindicesofhierarchicalspeechprocessingdifferentiallyreflectth",
+   "title": "Electrophysiological Indices of Hierarchical Speech Processing Differentially Reflect the Comprehension of Speech in Noise",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1523/ENEURO.0069-26.2026 | title=Electrophysiological Indices of Hierarchical Speech Processing Differential",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0130-23.2023",
+   "key": "t:phasepropertyofenvelopetrackingeegresponseispreservedinpatientswithdisordersofco",
+   "title": "Phase Property of Envelope-Tracking EEG Response Is Preserved in Patients with Disorders of Consciousness",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1523-eneuro.0130-23.2023 | title=Phase Property of Envelope-Tracking EEG Response Is Preserved in Patien",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0272-25.2026",
+   "key": "t:auditorybrainstemencodingofspeechinnoisepredictswordidentificationnarrativecompr",
+   "title": "Auditory Brainstem Encoding of Speech-in-Noise Predicts Word Identification, Narrative Comprehension, and Subjective Listening Effort in a Selective Attention Task",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1523-eneuro.0272-25.2026 | title=Auditory Brainstem Encoding of Speech-in-Noise Predicts Word Identifica",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.1396-16.2016",
+   "key": "t:eyecanhearclearlynowinverseeffectivenessinnaturalaudiovisualspeechprocessingreli",
+   "title": "Eye Can Hear Clearly Now: Inverse Effectiveness in Natural Audiovisual Speech Processing Relies on Long-Term Crossmodal Temporal Integration",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1523-jneurosci.1396-16.2016 | doi=10.1523/JNEUROSCI.1396-16.2016 | title=Eye Can Hear Clearly Now: Inver",
+   "decision": "exclude",
+   "reason": "exclude:linear backward decoder, TRF or CCA, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.2735-20.2022",
+   "key": "t:generalauditoryandspeechspecificcontributionstocorticalenvelopetrackingrevealedu",
+   "title": "General Auditory and Speech-Specific Contributions to Cortical Envelope Tracking Revealed Using Auditory Chimeras",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1523-jneurosci.2735-20.2022 | title=General Auditory and Speech-Specific Contributions to Cortical Envel",
+   "decision": "exclude",
+   "reason": "exclude:forward encoding models, no backward decoder"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v37i5.25745",
+   "key": "t:towardsvoicereconstructionfromeegduringimaginedspeech",
+   "title": "Towards Voice Reconstruction from EEG during Imagined Speech",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.1609/aaai.v37i5.25745 | title=Towards Voice Reconstruction from EEG during Imagined Speech | authors=You",
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11134147v1",
+   "key": "t:braininspiredcascadedeegspeechdecodingwithconformalcalibrationandadaptiveexitsim",
+   "title": "Brain-inspired cascaded EEG speech decoding with conformal calibration and adaptive exit: simulation validation and five-stage real-data assessment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.21203/rs.3.rs-11134147/v1 | title=Brain-inspired cascaded EEG speech decoding with conformal calibration and",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.25560-81092",
+   "key": "t:decodingspeechcomprehensionfromcontinuouseegrecordings",
+   "title": "Decoding Speech Comprehension from Continuous EEG recordings",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.25560/81092 | title=Decoding Speech Comprehension from Continuous EEG recordings | venue=PhD thesis, Imperia",
+   "decision": "exclude",
+   "reason": "exclude:linear backward decoder, TRF or CCA, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-a6qfw",
+   "key": "t:decodingspeechinformationfromeegdatawith47and11montholdinfantsusingconvolutional",
+   "title": "Decoding speech information from EEG data with 4-, 7- and 11-month-old infants: Using convolutional neural network, mutual information-based and backward linear models",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.31234-osf.io-a6qfw | title=Decoding speech information from EEG data with 4-, 7- and 11-month-old infant",
+   "decision": "include",
+   "group": "KE22",
+   "first_public": "2022-02",
+   "timing": "prior",
+   "objective": "unclassified (no source text in the collection)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2020.557534",
+   "key": "t:robusteegbaseddecodingofauditoryattentionwithhighrmslevelspeechsegmentsinnoisyco",
+   "title": "Robust EEG-Based Decoding of Auditory Attention With High-RMS-Level Speech Segments in Noisy Conditions",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3389/fnhum.2020.557534 | title=Robust EEG-Based Decoding of Auditory Attention With High-RMS-Level Speech Se",
+   "decision": "exclude",
+   "reason": "exclude:linear backward decoder, TRF or CCA, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2024.1460139",
+   "key": "t:cognitivecomponentofauditoryattentiontonaturalspeechevents",
+   "title": "Cognitive component of auditory attention to natural speech events",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnhum.2024.1460139 | title=Cognitive component of auditory attention to natural speech events | aut",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2025.1661010",
+   "key": "t:differentialelectroencephalographyresponsesinspeechperceptionbetweennativeandnon",
+   "title": "Differential electroencephalography responses in speech perception between native and non-native speakers",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnhum.2025.1661010 | title=Differential electroencephalography responses in speech perception betwe",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1692628",
+   "key": "t:theeffectsofvocalemotionsandemotionalcontextontheneuraltrackingofspeechenvelopes",
+   "title": "The effects of vocal emotions and emotional context on the neural tracking of speech envelopes and listeners’ vigilance states",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnhum.2026.1692628 | title=The effects of vocal emotions and emotional context on the neural tracki",
+   "decision": "exclude",
+   "reason": "exclude:text or semantic output"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2016.00349",
+   "key": "t:targetspeakerdetectionwithconcealedeegaroundtheear",
+   "title": "Target Speaker Detection with Concealed EEG Around the Ear",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3389/fnins.2016.00349 | title=Target Speaker Detection with Concealed EEG Around the Ear | authors=Bojana Mi",
+   "decision": "exclude",
+   "reason": "exclude:version or further report of pmc-4961688-ceegrid"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2018.00531",
+   "key": "t:acomparisonofregularizationmethodsinforwardandbackwardmodelsforauditoryattention",
+   "title": "A Comparison of Regularization Methods in Forward and Backward Models for Auditory Attention Decoding",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3389/fnins.2018.00531 | title=A Comparison of Regularization Methods in Forward and Backward Models for Audi",
+   "decision": "exclude",
+   "reason": "exclude:linear backward decoder, TRF or CCA, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2020.00603",
+   "key": "t:decodingtheattendedspeakerfromeegusingadaptiveevaluationintervalscapturesfluctua",
+   "title": "Decoding the Attended Speaker From EEG Using Adaptive Evaluation Intervals Captures Fluctuations in Attentional Listening",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3389/fnins.2020.00603 | title=Decoding the Attended Speaker From EEG Using Adaptive Evaluation Intervals Cap",
+   "decision": "exclude",
+   "reason": "exclude:linear backward decoder, TRF or CCA, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2022.869426",
+   "key": "t:eareegmeasuresofauditoryattentiontocontinuousspeech",
+   "title": "Ear-EEG Measures of Auditory Attention to Continuous Speech",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3389/fnins.2022.869426 | title=Ear-EEG Measures of Auditory Attention to Continuous Speech | authors=Björn H",
+   "decision": "exclude",
+   "reason": "exclude:linear backward decoder, TRF or CCA, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.3390-audiolres15060158",
+   "key": "t:classificationofspeechandassociatedeegresponsesfromnormalhearingandcochlearimpla",
+   "title": "Classification of Speech and Associated EEG Responses from Normal-Hearing and Cochlear Implant Talkers Using Support Vector Machines",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3390/audiolres15060158 | title=Classification of Speech and Associated EEG Responses from Normal-Hearing and",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.3390-bioengineering11121216",
+   "key": "t:selectiveauditoryattentiondetectionusingcombinedtransformerandconvolutionalgraph",
+   "title": "Selective Auditory Attention Detection Using Combined Transformer and Convolutional Graph Neural Networks",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3390/bioengineering11121216 | title=Selective Auditory Attention Detection Using Combined Transformer and Co",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "doi-10.3390-biology15131028",
+   "key": "t:temporalresponsefunctiondrivenrepresentationalsimilarityanalysisforspeechpercept",
+   "title": "Temporal Response Function-Driven Representational Similarity Analysis for Speech Perception Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-biology15131028 | title=Temporal Response Function-Driven Representational Similarity Analysis for",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.3390-brainsci15080874",
+   "key": "t:effectsofageontheneuraltrackingofspeechinnoise",
+   "title": "Effects of Age on the Neural Tracking of Speech in Noise",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-brainsci15080874 | title=Effects of Age on the Neural Tracking of Speech in Noise | authors=An, Lee",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "doi-10.3390-s23125575",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuralsignalsareview",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s23125575 | doi=10.3390/s23125575 | title=Machine-Learning Methods for Speech and Handwriting Detec",
+   "decision": "exclude",
+   "reason": "exclude:review or perspective"
+  },
+  {
+   "pid": "doi-10.36244-icj.2024.1.6",
+   "key": "t:speechsynthesisfromintracranialstereotacticelectroencephalographyusinganeuralvoc",
+   "title": "Speech synthesis from intracranial stereotactic Electroencephalography using a neural vocoder",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.36244-icj.2024.1.6 | doi=10.36244/icj.2024.1.6 | title=Speech synthesis from intracranial stereotactic E",
+   "decision": "exclude",
+   "reason": "exclude:intracranial recordings"
+  },
+  {
+   "pid": "doi-10.64898-2025.12.10.693470",
+   "key": "t:speakeridentityisrobustlyencodedinspatialpatternsofintracranialeegforattentionde",
+   "title": "Speaker Identity is Robustly Encoded in Spatial Patterns of Intracranial EEG for Attention Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.64898/2025.12.10.693470 | title=Speaker Identity is Robustly Encoded in Spatial Patterns of Intracranial EEG",
+   "decision": "exclude",
+   "reason": "exclude:intracranial recordings"
+  },
+  {
+   "pid": "doi-10.64898-2026.05.26.727650",
+   "key": "t:visualspeechsupportsphoneticattunementintheabsenceofearlyauditoryinput",
+   "title": "Visual speech supports phonetic attunement in the absence of early auditory input",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.64898/2026.05.26.727650 | title=Visual speech supports phonetic attunement in the absence of early auditory",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.7507-1001-5515.202107018",
+   "key": "t:keytechnologyofbraincomputerinteractionbasedonspeechimagery",
+   "title": "[Key technology of brain-computer interaction based on speech imagery] 基于言语想象的脑机交互关键技术",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.7507-1001-5515.202107018 | doi=10.7507/1001-5515.202107018 | title=[Key technology of brain-computer int",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "doi-10.7554-elife.100830",
+   "key": "t:enhancedneuralspeechtrackingthroughnoiseindicatesstochasticresonanceinhumans",
+   "title": "Enhanced neural speech tracking through noise indicates stochastic resonance in humans",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.7554-elife.100830 | title=Enhanced neural speech tracking through noise indicates stochastic resonance i",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "ijcai-2026-402-hffnid",
+   "key": "t:hffnidahierarchicalfeaturefusionnetworkwithbiphasesubjectidmodulationforeegmelsp",
+   "title": "HFFN-ID: A Hierarchical Feature Fusion Network with Bi-Phase Subject ID Modulation for EEG Mel-Spectrogram Reconstruction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=HFFN-ID: A Hierarchical Feature Fusion Network with Bi-Phase Subject ID Modulation for EEG Mel-Spectrogram Reconst",
+   "decision": "include",
+   "group": "HF26",
+   "first_public": "2026-08",
+   "timing": "concurrent",
+   "objective": "not classified (concurrent)"
+  },
+  {
+   "pid": "isca-calderondepalma23_interspeech",
+   "key": "t:effectsofspectralandtemporalmodulationdegradationonintelligibilityandcorticaltra",
+   "title": "Effects of spectral and temporal modulation degradation on intelligibility and cortical tracking of speech signals",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Effects of spectral and temporal modulation degradation on intelligibility and cortical tracking of speech signals",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "isca-clayton20_interspeech",
+   "key": "t:decodingimaginedheardandspokenspeechclassificationandregressionofeegusinga14chan",
+   "title": "Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact m",
+   "decision": "exclude",
+   "reason": "exclude:isolated phoneme trials; vocoder-feature regression, not continuous envelope reconstruction"
+  },
+  {
+   "pid": "isca-fu20-avenvelope",
+   "key": "t:congruentaudiovisualspeechenhancescorticalenvelopetrackingduringauditoryselectiv",
+   "title": "Congruent Audiovisual Speech Enhances Cortical Envelope Tracking During Auditory Selective Attention",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Congruent Audiovisual Speech Enhances Cortical Envelope Tracking During Auditory Selective Attention | venue=Inter",
+   "decision": "exclude",
+   "reason": "exclude:forward TRF and phase coherence, no backward decoder"
+  },
+  {
+   "pid": "isca-fu20_interspeech",
+   "key": "t:congruentaudiovisualspeechenhancescorticalenvelopetrackingduringauditoryselectiv",
+   "title": "Congruent Audiovisual Speech Enhances Cortical Envelope Tracking during Auditory Selective Attention",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Congruent Audiovisual Speech Enhances Cortical Envelope Tracking during Auditory Selective Attention | intended_us",
+   "decision": "exclude",
+   "reason": "exclude:forward TRF and phase coherence, no backward decoder"
+  },
+  {
+   "pid": "isca-hassan26-scans",
+   "key": "t:scanssupervisedcontrastivetemporalalignmentofneuralresponsesandspeechstimuli",
+   "title": "SCANS: Supervised Contrastive Temporal Alignment of Neural Responses and Speech Stimuli",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=SCANS: Supervised Contrastive Temporal Alignment of Neural Responses and Speech Stimuli | authors=K M Naimul Hassa",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "isca-hassan26_interspeech",
+   "key": "t:scanssupervisedcontrastivetemporalalignmentofneuralresponsesandspeechstimuli",
+   "title": "SCANS: Supervised Contrastive Temporal Alignment of Neural Responses and Speech Stimuli",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-hassan26_interspeech | title=SCANS: Supervised Contrastive Temporal Alignment of Neural Responses and Spee",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "isca-ivucic25-naturalistic",
+   "key": "t:selectiveauditoryattentiondecodinginnaturalisticconversationsusingeegbasedspeech",
+   "title": "Selective Auditory Attention Decoding in Naturalistic Conversations Using EEG-Based Speech Envelope",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Selective Auditory Attention Decoding in Naturalistic Conversations Using EEG-Based Speech Envelope | authors=Ivuc",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "isca-ivucic25_interspeech",
+   "key": "t:selectiveauditoryattentiondecodinginnaturalisticconversationsusingeegbasedspeech",
+   "title": "Selective Auditory Attention Decoding in Naturalistic Conversations Using EEG-Based Speech Envelope Tracking in Multi-Speaker Environments",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-ivucic25_interspeech | title=Selective Auditory Attention Decoding in Naturalistic Conversations Using EEG",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "isca-keding23_interspeech",
+   "key": "t:coherenceestimationtracksauditoryattentioninlistenerswithhearingimpairment",
+   "title": "Coherence Estimation Tracks Auditory Attention in Listeners with Hearing Impairment",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-keding23_interspeech | title=Coherence Estimation Tracks Auditory Attention in Listeners with Hearing Impa",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "isca-lee24c-e2eeeg",
+   "key": "t:towardfullyendtoendlistenedspeechdecodingfromeegsignals",
+   "title": "Toward Fully-End-to-End Listened Speech Decoding from EEG Signals",
+   "year": null,
+   "via": [
+    "screen"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "FE24",
+   "first_public": "2024-06",
+   "timing": "prior",
+   "objective": "cross-modal KL term (EEG and speech latents)"
+  },
+  {
+   "pid": "isca-lee24c_interspeech",
+   "key": "t:towardfullyendtoendlistenedspeechdecodingfromeegsignals",
+   "title": "Toward Fully-End-to-End Listened Speech Decoding from EEG Signals",
+   "year": null,
+   "via": [
+    "screen"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "FE24",
+   "first_public": "2024-06",
+   "timing": "prior",
+   "objective": "cross-modal KL term (EEG and speech latents)"
+  },
+  {
+   "pid": "isca-li24ga-eeg2mel",
+   "key": "t:crossattentionguidedwavenetforeegtomelspectrogramreconstruction",
+   "title": "Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction",
+   "year": null,
+   "via": [
+    "screen"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "LI24",
+   "first_public": "2024-04",
+   "timing": "prior",
+   "objective": "regression loss only (Mixup augmentation)"
+  },
+  {
+   "pid": "isca-li24ga_interspeech",
+   "key": "t:crossattentionguidedwavenetforeegtomelspectrogramreconstruction",
+   "title": "Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-li24ga_interspeech | title=Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | auth",
+   "decision": "include",
+   "group": "LI24",
+   "first_public": "2024-04",
+   "timing": "prior",
+   "objective": "regression loss only (Mixup augmentation)"
+  },
+  {
+   "pid": "isca-macintyre23_interspeech",
+   "key": "t:effectsofspectraldegradationonthecorticaltrackingofthespeechenvelope",
+   "title": "Effects of spectral degradation on the cortical tracking of the speech envelope",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Effects of spectral degradation on the cortical tracking of the speech envelope | venue=Proc. Interspeech 2023:518",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "isca-monesi21_interspeech",
+   "key": "t:extractingdifferentlevelsofspeechinformationfromeegusinganlstmbasedmodel",
+   "title": "Extracting Different Levels of Speech Information from EEG Using an LSTM-Based Model",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-monesi21_interspeech | title=Extracting Different Levels of Speech Information from EEG Using an LSTM-Base",
+   "decision": "exclude",
+   "reason": "exclude:match/mismatch or attention classification network, no feature regression"
+  },
+  {
+   "pid": "isca-puffay22_interspeech",
+   "key": "t:relatingthefundamentalfrequencyofspeechwitheegusingadilatedconvolutionalnetwork",
+   "title": "Relating the Fundamental Frequency of Speech with EEG Using a Dilated Convolutional Network",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Relating the Fundamental Frequency of Speech with EEG Using a Dilated Convolutional Network | system_name=dilated-",
+   "decision": "exclude",
+   "reason": "exclude:match/mismatch or attention classification network, no feature regression"
+  },
+  {
+   "pid": "isca-qiu23_interspeech",
+   "key": "t:exploringauditoryattentiondecodingusingspeakerfeatures",
+   "title": "Exploring Auditory Attention Decoding using Speaker Features",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-qiu23_interspeech | title=Exploring Auditory Attention Decoding using Speaker Features | authors=Yichen Qi",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "isca-rastogi25_interspeech",
+   "key": "t:towardssentencelevelimaginedspeechgenerationfromeegsignals",
+   "title": "Towards Sentence Level Imagined Speech Generation from EEG signals",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards Sentence Level Imagined Speech Generation from EEG signals | venue=Proc. Interspeech 2025 | intended_use_c",
+   "decision": "exclude",
+   "reason": "exclude:imagery, covert or production task"
+  },
+  {
+   "pid": "isca-shams25_interspeech",
+   "key": "t:neuro2semanticatransferlearningframeworkforsemanticreconstructionofcontinuouslan",
+   "title": "Neuro2Semantic: A Transfer Learning Framework for Semantic Reconstruction of Continuous Language from Human Intracranial EEG",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-shams25_interspeech | title=Neuro2Semantic: A Transfer Learning Framework for Semantic Reconstruction of C",
+   "decision": "exclude",
+   "reason": "exclude:intracranial recordings"
+  },
+  {
+   "pid": "isca-yan24b_interspeech",
+   "key": "t:auditoryattentiondecodinginfourtalkerenvironmentwitheeg",
+   "title": "Auditory Attention Decoding in Four-Talker Environment with EEG",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-yan24b_interspeech | title=Auditory Attention Decoding in Four-Talker Environment with EEG | authors=Yujie",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "isca-zhang20t_interspeech",
+   "key": "t:eegbasedshorttimeauditoryattentiondetectionusingmultitaskdeeplearning",
+   "title": "EEG-based Short-time Auditory Attention Detection using Multi-task Deep Learning",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-zhang20t_interspeech | title=EEG-based Short-time Auditory Attention Detection using Multi-task Deep Learn",
+   "decision": "include",
+   "group": "ZH20",
+   "first_public": "2020-10",
+   "timing": "prior",
+   "objective": "unclassified (no source text in the collection)"
+  },
+  {
+   "pid": "nosrc-arxiv-2305.06806",
+   "key": "t:happyquokkasystemforicassp2023auditoryeegchallenge",
+   "title": "HappyQuokka System for ICASSP 2023 Auditory EEG Challenge",
+   "year": 2023,
+   "via": [
+    "target reference list or cited by included work"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "HQ23",
+   "first_public": "2023-05",
+   "timing": "prior",
+   "objective": "unclassified (no source text in the collection)"
+  },
+  {
+   "pid": "nosrc-arxiv-2401.04965",
+   "key": "t:convconcatnetadeepconvolutionalneuralnetworktoreconstructmelspectrogramfromtheeeg",
+   "title": "ConvConcatNet: a deep convolutional neural network to reconstruct mel spectrogram from the EEG",
+   "year": 2024,
+   "via": [
+    "target reference list or cited by included work"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "CC24",
+   "first_public": "2024-01",
+   "timing": "prior",
+   "objective": "unclassified (no source text in the collection)"
+  },
+  {
+   "pid": "nosrc-arxiv-2402.14213",
+   "key": "t:contrastivelearningofsharedspatiotemporaleegrepresentationsacrossindividualsfornaturalisticneuroscience",
+   "title": "Contrastive learning of shared spatiotemporal EEG representations across individuals for naturalistic neuroscience",
+   "year": 2024,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "exclude:inter-subject correlation analysis, no speech-feature decoder (nearest design outside the population)"
+  },
+  {
+   "pid": "nosrc-detaillez2017",
+   "key": "t:machinelearningfordecodinglistenersattentionfromeegevokedbycontinuousspeech",
+   "title": "Machine learning for decoding listeners attention from EEG evoked by continuous speech",
+   "year": 2017,
+   "via": [
+    "target reference list or cited by included work"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "DT17",
+   "first_public": "2017-03",
+   "timing": "prior",
+   "objective": "unclassified (no source text in the collection)"
+  },
+  {
+   "pid": "nosrc-fang2024icasspw",
+   "key": "t:crossattentionguidedwavenetformelspectrogramreconstructionintheicassp2024auditoryeegchallenge",
+   "title": "Cross-Attention-Guided WaveNet for Mel Spectrogram Reconstruction in the ICASSP 2024 Auditory EEG Challenge",
+   "year": 2024,
+   "via": [
+    "target reference list or cited by included work"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "LI24",
+   "first_public": "2024-04",
+   "timing": "prior",
+   "objective": "regression loss only (Mixup augmentation)"
+  },
+  {
+   "pid": "nosrc-mizuno2024apsipa",
+   "key": "t:aninvestigationonthespeechrecoveryfromeegsignalsusingtransformer",
+   "title": "An investigation on the speech recovery from EEG signals using transformer (Mizuno et al., APSIPA ASC 2024)",
+   "year": 2024,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "MZ24",
+   "first_public": "2024-02",
+   "timing": "prior",
+   "objective": "regression loss only (L1, stop token, guided attention)"
+  },
+  {
+   "pid": "nosrc-thornton2022",
+   "key": "t:robustdecodingofthespeechenvelopefromeegrecordingsthroughdeepneuralnetworks",
+   "title": "Robust decoding of the speech envelope from EEG recordings through deep neural networks",
+   "year": 2022,
+   "via": [
+    "target reference list or cited by included work"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "TH22",
+   "first_public": "2022-07",
+   "timing": "prior",
+   "objective": "unclassified (no source text in the collection)"
+  },
+  {
+   "pid": "nosrc-vandyck2023seawave",
+   "key": "t:decodingauditoryeegresponsesusinganadaptedwavenet",
+   "title": "Decoding auditory EEG responses using an adapted WaveNet",
+   "year": 2023,
+   "via": [
+    "target reference list or cited by included work"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "SW23",
+   "first_public": "2023-06",
+   "timing": "prior",
+   "objective": "unclassified (no source text in the collection)"
+  },
+  {
+   "pid": "pmc-11328033-mask-tracking",
+   "key": "t:theimpactoffacemasksonfacetofaceneuraltrackingofspeechauditoryandvisualobstacles",
+   "title": "The impact of face masks on face-to-face neural tracking of speech: Auditory and visual obstacles",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11328033-mask-tracking | title=The impact of face masks on face-to-face neural tracking of speech: Auditory",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "pmc-11483070-snrtrack",
+   "key": "t:distinctrolesofsnrspeechintelligibilityandattentionaleffortonneuralspeechtrackin",
+   "title": "Distinct roles of SNR, speech Intelligibility, and attentional effort on neural speech tracking in noise",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Distinct roles of SNR, speech Intelligibility, and attentional effort on neural speech tracking in noise | authors",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "pmc-11489951-adt",
+   "key": "t:adtnetworkanovelnonlinearmethodfordecodingspeechenvelopesfromeeg",
+   "title": "ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG",
+   "year": 2024,
+   "via": [
+    "topic table"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "AD24",
+   "first_public": "2024-10",
+   "timing": "prior",
+   "objective": "regression loss only"
+  },
+  {
+   "pid": "pmc-11489951-adt-envelope",
+   "key": "t:adtnetworkanovelnonlinearmethodfordecodingspeechenvelopesfromeegsignals",
+   "title": "ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG Signals",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11489951-adt-envelope | title=ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG",
+   "decision": "include",
+   "group": "AD24",
+   "first_public": "2024-10",
+   "timing": "prior",
+   "objective": "regression loss only"
+  },
+  {
+   "pid": "pmc-11520018-av-wmc",
+   "key": "t:processingofvisualspeechcuesinspeechinnoisecomprehensiondependsonworkingmemoryca",
+   "title": "Processing of Visual Speech Cues in Speech-in-Noise Comprehension Depends on Working Memory Capacity and Enhances Neural Speech Tracking in Older Adults With Hearing Impairment",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11520018-av-wmc | title=Processing of Visual Speech Cues in Speech-in-Noise Comprehension Depends on Workin",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "pmc-11581396-whisper-eeg-context",
+   "key": "t:deeplearningmodelsrevealhowcontextandlistenerattentionshapeelectrophysiologicalc",
+   "title": "Deep-learning models reveal how context and listener attention shape electrophysiological correlates of speech-to-language transformation",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11581396-whisper-eeg-context | title=Deep-learning models reveal how context and listener attention shape e",
+   "decision": "exclude",
+   "reason": "exclude:text or semantic output"
+  },
+  {
+   "pid": "pmc-11673410-tragcnn-saad",
+   "key": "t:selectiveauditoryattentiondetectionusingcombinedtransformerandconvolutionalgraph",
+   "title": "Selective Auditory Attention Detection Using Combined Transformer and Convolutional Graph Neural Networks",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11673410-tragcnn-saad | title=Selective Auditory Attention Detection Using Combined Transformer and Convolu",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "pmc-12329020-contrastaad",
+   "key": "t:contrastiverepresentationlearningwithtransformersforrobustauditory",
+   "title": "Contrastive representation learning with transformers for robust auditory",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "group": "BO25",
+   "decision": "include",
+   "first_public": "2024-10",
+   "timing": "prior",
+   "objective": "cross-modal EEG-stimulus CLIP contrastive"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12460843-linguistic-neural-decoding | title=Progress, challenges and future of linguistic neural decoding w",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "pmc-12592156-native-nonnative",
+   "key": "t:differentialelectroencephalographyresponsesinspeechperceptionbetweennativeandnon",
+   "title": "Differential electroencephalography responses in speech perception between native and non-native speakers",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12592156-native-nonnative | title=Differential electroencephalography responses in speech perception betwee",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "pmc-12629276-aad-neurofeedback",
+   "key": "t:abraincomputerinterfaceforimprovingauditoryattentioninmultitalkerenvironments",
+   "title": "A Brain-Computer Interface for Improving Auditory Attention in Multi-Talker Environments",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12629276-aad-neurofeedback | title=A Brain-Computer Interface for Improving Auditory Attention in Multi-Tal",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "pmc-12644565-eareeg-aad",
+   "key": "t:adirectcomparisonofsimultaneouslyrecordedscalparoundearandineareegforneuralselec",
+   "title": "A direct comparison of simultaneously recorded scalp, around-ear and in-ear EEG for neural selective auditory attention decoding to speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12644565-eareeg-aad | title=A direct comparison of simultaneously recorded scalp, around-ear and in-ear EEG",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "pmc-12788694-semantic-sharpen",
+   "key": "t:sensorysharpeningandsemanticpredictionerrorsunifycompetingmodelsofpredictiveproc",
+   "title": "Sensory sharpening and semantic prediction errors unify competing models of predictive processing in human speech comprehension",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Sensory sharpening and semantic prediction errors unify competing models of predictive processing in human speech",
+   "decision": "exclude",
+   "reason": "exclude:text or semantic output"
+  },
+  {
+   "pid": "pmc-12920515-degtrf",
+   "key": "t:neuraltrackingofcontinuousspeechrevealsenhancedlateresponsestodegradedspeech",
+   "title": "Neural tracking of continuous speech reveals enhanced late responses to degraded speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Neural tracking of continuous speech reveals enhanced late responses to degraded speech | venue=Frontiers in Neuro",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "pmc-12956258-absling",
+   "key": "t:arepresentationofabstractlinguisticcategoriesinthevisualsystemunderliessuccessfu",
+   "title": "A representation of abstract linguistic categories in the visual system underlies successful lipreading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A representation of abstract linguistic categories in the visual system underlies successful lipreading | doi=10.1",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "pmc-13275642-speechnp",
+   "key": "t:speechneurophysiologyinrealisticcontextsbighypeorbigleap",
+   "title": "Speech Neurophysiology in Realistic Contexts: Big Hype or Big Leap?",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speech Neurophysiology in Realistic Contexts: Big Hype or Big Leap? | venue=European Journal of Neuroscience | doi",
+   "decision": "exclude",
+   "reason": "exclude:text or semantic output"
+  },
+  {
+   "pid": "pmc-13373405-aad",
+   "key": "t:linkingattentionalmodulationtoauditoryattentiondecodingusingcolocatedstimuliwith",
+   "title": "Linking attentional modulation to auditory attention decoding: using colocated stimuli with a fixed temporal structure",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13373405-aad | title=Linking attentional modulation to auditory attention decoding: using colocated stimuli",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "pmc-13397126-aphasia-tracking",
+   "key": "t:corticalspeechenvelopetrackingreflectslesionsymptomprofilesinpoststrokeaphasia",
+   "title": "Cortical speech envelope tracking reflects lesion-symptom profiles in post-stroke aphasia",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13397126-aphasia-tracking | title=Cortical speech envelope tracking reflects lesion-symptom profiles in pos",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "pmc-13406005-neurosteer",
+   "key": "t:closingthelooponthecocktailpartyeffectfromattentiondecodingtoneurosteeredselecti",
+   "title": "Closing the Loop on the Cocktail Party Effect: From Attention Decoding to Neuro-Steered Selective Hearing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13406005-neurosteer | title=Closing the Loop on the Cocktail Party Effect: From Attention Decoding to Neuro",
+   "decision": "exclude",
+   "reason": "exclude:attention decoding without a feature-regression network"
+  },
+  {
+   "pid": "pmc-13504003-aad-persp",
+   "key": "t:fromselectivelisteningtobraincontrolledhearingaperspectiveonthefutureofauditoryt",
+   "title": "From Selective Listening to Brain-Controlled Hearing: A Perspective on the Future of Auditory Technology",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=From Selective Listening to Brain-Controlled Hearing: A Perspective on the Future of Auditory Technology | venue=J",
+   "decision": "exclude",
+   "reason": "exclude:review or perspective"
+  },
+  {
+   "pid": "pmc-13504003-aadhear",
+   "key": "t:fromselectivelisteningtobraincontrolledhearingaperspectiveonthefutureofauditoryt",
+   "title": "From Selective Listening to Brain-Controlled Hearing: A Perspective on the Future of Auditory Technology",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13504003-aadhear | title=From Selective Listening to Brain-Controlled Hearing: A Perspective on the Future",
+   "decision": "exclude",
+   "reason": "exclude:review or perspective"
+  },
+  {
+   "pid": "pmc-13507231-load-tracking",
+   "key": "t:cognitiveloadweakensneuralspeechtrackingwithoutalteringresponsetiming",
+   "title": "Cognitive load weakens neural speech tracking without altering response timing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13507231-load-tracking | title=Cognitive load weakens neural speech tracking without altering response timi",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "pmc-13560466-hier-noise",
+   "key": "t:electrophysiologicalindicesofhierarchicalspeechprocessingdifferentiallyreflectth",
+   "title": "Electrophysiological Indices of Hierarchical Speech Processing Differentially Reflect the Comprehension of Speech in Noise",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13560466-hier-noise | title=Electrophysiological Indices of Hierarchical Speech Processing Differentially R",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "pmc-13641333-risetime",
+   "key": "t:eegcorrelatesofauditoryrisetimeprocessingasystematicreview",
+   "title": "EEG correlates of auditory rise time processing: A systematic review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13641333-risetime | title=EEG correlates of auditory rise time processing: A systematic review | authors=Vi",
+   "decision": "exclude",
+   "reason": "exclude:review or perspective"
+  },
+  {
+   "pid": "pmc-4961688-ceegrid",
+   "key": "t:targetspeakerdetectionwithconcealedeegaroundtheear",
+   "title": "Target speaker detection with concealed EEG around the ear",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-4961688-ceegrid | title=Target speaker detection with concealed EEG around the ear | authors=Bojana Mirkovi",
+   "decision": "exclude",
+   "reason": "exclude:linear backward decoder, TRF or CCA, no neural-network regression"
+  },
+  {
+   "pid": "pmc-5225113-visentr",
+   "key": "t:visualcorticalentrainmenttomotionandcategoricalspeechfeaturesduringsilentlipread",
+   "title": "Visual Cortical Entrainment to Motion and Categorical Speech Features during Silent Lipreading",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5225113-visentr | title=Visual Cortical Entrainment to Motion and Categorical Speech Features during Silent",
+   "decision": "exclude",
+   "reason": "exclude:forward TRF, silent lipreading"
+  },
+  {
+   "pid": "pmc-5624994-eeghier",
+   "key": "t:characterizingneuralentrainmenttohierarchicallinguisticunitsusingelectroencephal",
+   "title": "Characterizing Neural Entrainment to Hierarchical Linguistic Units using Electroencephalography (EEG)",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5624994-eeghier | title=Characterizing Neural Entrainment to Hierarchical Linguistic Units using Electroenc",
+   "decision": "exclude",
+   "reason": "exclude:spectral entrainment analysis, no decoder"
+  },
+  {
+   "pid": "pmc-5878153-entrainment",
+   "key": "t:speechintelligibilitypredictedfromneuralentrainmentofthespeechenvelope",
+   "title": "Speech Intelligibility Predicted from Neural Entrainment of the Speech Envelope",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speech Intelligibility Predicted from Neural Entrainment of the Speech Envelope | authors=Vanthornhout; Decruy et",
+   "decision": "exclude",
+   "reason": "exclude:linear backward decoder, TRF or CCA, no neural-network regression"
+  },
+  {
+   "pid": "pmc-6687829-twotalker",
+   "key": "t:comparisonoftwotalkerattentiondecodingfromeegwithnonlinearneuralnetworksandlinearmethods",
+   "title": "Comparison of Two-Talker Attention Decoding from EEG with Nonlinear Neural Networks and Linear Methods.",
+   "year": null,
+   "via": [
+    "topic table"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "CI19",
+   "first_public": "2019-08",
+   "timing": "prior",
+   "objective": "regression loss only"
+  },
+  {
+   "pid": "pmc-9112165-enttiming",
+   "key": "t:timingofbrainentrainmenttothespeechenvelopeduringspeakinglisteningandselflisteni",
+   "title": "Timing of brain entrainment to the speech envelope during speaking, listening and self-listening",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-9112165-enttiming | title=Timing of brain entrainment to the speech envelope during speaking, listening and",
+   "decision": "exclude",
+   "reason": "exclude:mutual-information timing analysis, no decoder"
+  },
+  {
+   "pid": "pmc-9581567-audiospeech",
+   "key": "t:generalauditoryandspeechspecificcontributionstocorticalenvelope",
+   "title": "General Auditory and Speech-Specific Contributions to Cortical Envelope",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=General Auditory and Speech-Specific Contributions to Cortical Envelope | authors=audio-speech group | Study.resea",
+   "decision": "exclude",
+   "reason": "exclude:forward encoding models, no backward decoder"
+  },
+  {
+   "pid": "pmc-9842721-vlaai",
+   "key": "t:decodingofthespeechenvelopefromeegusingthevlaaideepneuralnetwork",
+   "title": "Decoding of the speech envelope from EEG using the VLAAI deep neural network",
+   "year": 2022,
+   "via": [
+    "screen",
+    "topic table"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "VL22",
+   "first_public": "2022-09",
+   "timing": "prior",
+   "objective": "regression loss only"
+  },
+  {
+   "pid": "pmc13215671-mtcomp",
+   "key": "t:multitalkerspeechcomprehensionatdifferenttemporalscalesinlistenerswithnormalandi",
+   "title": "Multi-talker speech comprehension at different temporal scales in listeners with normal and impaired hearing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13215671-mtcomp | title=Multi-talker speech comprehension at different temporal scales in listeners with nor",
+   "decision": "exclude",
+   "reason": "exclude:no neural-network regression of a heard-speech feature from scalp EEG"
+  },
+  {
+   "pid": "pmc13491566-rhythm",
+   "key": "t:corticaltrackingofspeechacrossrhythmclassesinenglishfrenchandjapaneselearning4an",
+   "title": "Cortical Tracking of Speech Across Rhythm Classes in English-, French-, and Japanese-Learning 4- and 8-Month-Old Infants",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13491566-rhythm | title=Cortical Tracking of Speech Across Rhythm Classes in English-, French-, and Japanese",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "pmc13596737-accenttrack",
+   "key": "t:accenttypemodulatesfrequencyspecificneuraltrackingofspeech",
+   "title": "Accent type modulates frequency-specific neural tracking of speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13596737-accenttrack | title=Accent type modulates frequency-specific neural tracking of speech | authors=An",
+   "decision": "exclude",
+   "reason": "exclude:neural tracking or TRF analysis, no neural-network regression"
+  },
+  {
+   "pid": "scirep-13646-eegcontrast",
+   "key": "t:contrastiverepresentationlearningwithtransformersforrobustauditoryeegdecoding",
+   "title": "Contrastive representation learning with transformers for robust auditory EEG decoding",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=scirep-13646-eegcontrast | title=Contrastive representation learning with transformers for robust auditory EEG",
+   "decision": "include",
+   "group": "BO25",
+   "first_public": "2024-10",
+   "timing": "prior",
+   "objective": "cross-modal EEG-stimulus CLIP contrastive"
+  },
+  {
+   "pid": "uef-20261375-listenss",
+   "key": "t:decodinglistenedspeechfromraweegsignalsusingsubjectindependentembeddingsandpretr",
+   "title": "Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models | venue=",
+   "decision": "include",
+   "group": "KA26",
+   "first_public": null,
+   "timing": "date unresolved",
+   "objective": "not classified (concurrent)"
+  },
+  {
+   "pid": "uef-kapoor26_thesis",
+   "key": "t:decodinglistenedspeechfromraweegsignalsusingsubjectindependentembeddingsandpretr",
+   "title": "Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=uef-kapoor26_thesis | title=Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings",
+   "decision": "include",
+   "group": "KA26",
+   "first_public": null,
+   "timing": "date unresolved",
+   "objective": "not classified (concurrent)"
+  }
+ ],
+ "usual_approach": {
+  "design": "regression (or reconstruction) loss only, no auxiliary representation objective",
+  "n": 6,
+  "tier": "confirmed",
+  "population_unique": 11,
+  "tier_detail": "11 of 19 prior unique studies classified at the passage stating the training loss; 8 without source text unclassified",
+  "pids": [
+   "pmc-6687829-twotalker",
+   "pmc-9842721-vlaai",
+   "isca-li24ga-eeg2mel",
+   "pmc-11489951-adt",
+   "arxiv-2501.10402"
+  ]
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2608.16360",
+   "role": "target",
+   "loc": "Sec. III-B",
+   "quote": "our objective is not to learn representations shared"
+  },
+  {
+   "pid": "arxiv-2507.07526",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "maximizes cross-modal mutual information via cosine"
+  },
+  {
+   "pid": "scirep-13646-eegcontrast",
+   "role": "prior",
+   "loc": "Methods, Contrastive loss",
+   "quote": "The positive pair is always equal to the time-matched [EEG, stimulus] pair, the negative pairs are chosen as the other segments within the same stimulus/EEG recording."
+  },
+  {
+   "pid": "arxiv-2501.08693-sdnnet",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "which disentangles subject identity information from"
+  },
+  {
+   "pid": "isca-lee24c_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "helps map the distribu"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "role": "prior",
+   "loc": "Sec. II",
+   "quote": "the KL divergence loss between the latent representations of EEG"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 5,
+  "found": 3,
+  "recall": 0.6,
+  "missed": [
+   "arxiv-2501.04844",
+   "isca-lee24c_interspeech"
+  ]
+ },
+ "screen": {
+  "window": "prior = first public before 2026-02; [concurrent] 2026-02 to 2027-02; [later] after 2027-02 (target arXiv v1 2026-08-17)",
+  "records": 161,
+  "included_records": 41,
+  "included_unique": 26,
+  "prior_unique": 19,
+  "excluded_records": 120,
+  "unclassified": 0,
+  "groups": {
+   "AD24": {
+    "pids": [
+     "doi-10.1177-23312165241282872",
+     "pmc-11489951-adt",
+     "pmc-11489951-adt-envelope"
+    ],
+    "first_public": "2024-10",
+    "objective": "regression loss only"
+   },
+   "BO25": {
+    "pids": [
+     "pmc-12329020-contrastaad",
+     "scirep-13646-eegcontrast"
+    ],
+    "first_public": "2024-10",
+    "objective": "cross-modal EEG-stimulus CLIP contrastive"
+   },
+   "CC24": {
+    "pids": [
+     "nosrc-arxiv-2401.04965"
+    ],
+    "first_public": "2024-01",
+    "objective": "unclassified (no source text in the collection)"
+   },
+   "CI19": {
+    "pids": [
+     "doi-10.1038-s41598-019-47795-0",
+     "pmc-6687829-twotalker"
+    ],
+    "first_public": "2019-08",
+    "objective": "regression loss only"
+   },
+   "DE26": {
+    "pids": [
+     "arxiv-2602.19395"
+    ],
+    "first_public": "2026-02",
+    "objective": "not classified (concurrent)"
+   },
+   "DM25": {
+    "pids": [
+     "arxiv-2507-07526-dmf2mel",
+     "arxiv-2507.07526"
+    ],
+    "first_public": "2025-07",
+    "objective": "cross-modal EEG-speech InfoNCE"
+   },
+   "DT17": {
+    "pids": [
+     "nosrc-detaillez2017"
+    ],
+    "first_public": "2017-03",
+    "objective": "unclassified (no source text in the collection)"
+   },
+   "FE24": {
+    "pids": [
+     "arxiv-2406.08644",
+     "isca-lee24c-e2eeeg",
+     "isca-lee24c_interspeech"
+    ],
+    "first_public": "2024-06",
+    "objective": "cross-modal KL term (EEG and speech latents)"
+   },
+   "HF26": {
+    "pids": [
+     "ijcai-2026-402-hffnid"
+    ],
+    "first_public": "2026-08",
+    "objective": "not classified (concurrent)"
+   },
+   "HQ23": {
+    "pids": [
+     "nosrc-arxiv-2305.06806"
+    ],
+    "first_public": "2023-05",
+    "objective": "unclassified (no source text in the collection)"
+   },
+   "K19": {
+    "pids": [
+     "arxiv-1908.05743-eegasr"
+    ],
+    "first_public": "2019-08",
+    "objective": "unclassified (no source text in the collection)"
+   },
+   "KA26": {
+    "pids": [
+     "uef-20261375-listenss",
+     "uef-kapoor26_thesis"
+    ],
+    "first_public": null,
+    "objective": "not classified (concurrent)"
+   },
+   "KE22": {
+    "pids": [
+     "doi-10.1016-j.jneumeth.2023.110036",
+     "doi-10.31234-osf.io-a6qfw"
+    ],
+    "first_public": "2022-02",
+    "objective": "unclassified (no source text in the collection)"
+   },
+   "LE25": {
+    "pids": [
+     "arxiv-2501.04844"
+    ],
+    "first_public": "2025-01",
+    "objective": "cross-modal KL term (EEG and speech latents) and CTC phoneme loss"
+   },
+   "LI24": {
+    "pids": [
+     "isca-li24ga-eeg2mel",
+     "isca-li24ga_interspeech",
+     "nosrc-fang2024icasspw"
+    ],
+    "first_public": "2024-04",
+    "objective": "regression loss only (Mixup augmentation)"
+   },
+   "MV26": {
+    "pids": [
+     "arxiv-2605-31173-mindvoice",
+     "arxiv-2605.31173-mindvoice"
+    ],
+    "first_public": "2026-05",
+    "objective": "not classified (concurrent)"
+   },
+   "MZ24": {
+    "pids": [
+     "nosrc-mizuno2024apsipa"
+    ],
+    "first_public": "2024-02",
+    "objective": "regression loss only (L1, stop token, guided attention)"
+   },
+   "NT26": {
+    "pids": [
+     "arxiv-2610.00397",
+     "arxiv-2610.00397-neurotoken-aad"
+    ],
+    "first_public": "2026-10",
+    "objective": "not classified (concurrent)"
+   },
+   "SD25": {
+    "pids": [
+     "arxiv-2501.08693-sdnnet"
+    ],
+    "first_public": "2024-12",
+    "objective": "subject-identity removal (mutual-information estimator)"
+   },
+   "SE26": {
+    "pids": [
+     "arxiv-2609.37601-sense"
+    ],
+    "first_public": "2026-09",
+    "objective": "not classified (concurrent)"
+   },
+   "SSM25": {
+    "pids": [
+     "arxiv-2501-10402-ssm2mel",
+     "arxiv-2501.10402"
+    ],
+    "first_public": "2025-01",
+    "objective": "regression loss only (Pearson and L1)"
+   },
+   "SW23": {
+    "pids": [
+     "nosrc-vandyck2023seawave"
+    ],
+    "first_public": "2023-06",
+    "objective": "unclassified (no source text in the collection)"
+   },
+   "TGT": {
+    "pids": [
+     "arxiv-2608.16360"
+    ],
+    "first_public": "2026-08",
+    "objective": "same-stimulus cross-session EEG-EEG InfoNCE and KL to N(0,I) on a side branch"
+   },
+   "TH22": {
+    "pids": [
+     "nosrc-thornton2022"
+    ],
+    "first_public": "2022-07",
+    "objective": "unclassified (no source text in the collection)"
+   },
+   "VL22": {
+    "pids": [
+     "doi-10.1038-s41598-022-27332-2",
+     "pmc-9842721-vlaai"
+    ],
+    "first_public": "2022-09",
+    "objective": "regression loss only"
+   },
+   "ZH20": {
+    "pids": [
+     "isca-zhang20t_interspeech"
+    ],
+    "first_public": "2020-10",
+    "objective": "unclassified (no source text in the collection)"
+   }
+  },
+  "note": "Decisions follow the screened population of the EEG acoustic-regression topic tables (M06/M12), re-dated to this target; the target, its cited baseline (Mizuno et al. 2024) and five keyword matches were added; the target itself is included."
+ },
+ "prior_time_tally": {
+  "population_prior_unique": 19,
+  "classified": 11,
+  "unclassified": 8,
+  "design_counts": [
+   {
+    "design": "regression loss only",
+    "n": 6,
+    "of": 11,
+    "groups": [
+     "CI19",
+     "VL22",
+     "LI24",
+     "AD24",
+     "SSM25",
+     "MZ24"
+    ]
+   },
+   {
+    "design": "cross-modal KL term between EEG and speech latents",
+    "n": 2,
+    "of": 11,
+    "groups": [
+     "FE24",
+     "LE25"
+    ]
+   },
+   {
+    "design": "cross-modal EEG-speech contrastive loss (positives = time-matched speech)",
+    "n": 2,
+    "of": 11,
+    "groups": [
+     "DM25",
+     "BO25"
+    ]
+   },
+   {
+    "design": "nuisance-invariance objective (subject identity)",
+    "n": 1,
+    "of": 11,
+    "groups": [
+     "SD25"
+    ]
+   },
+   {
+    "design": "contrastive positives from repeated EEG responses to the same stimulus",
+    "n": 0,
+    "of": 11
+   }
+  ],
+  "outside_population": "CL-SSTER (Shen et al. 2024) forms positives from different individuals hearing identical stimuli, for inter-subject correlation, not decoding."
+ },
+ "state_of_the_art": {
+  "value": "–",
+  "note": "The only earlier SpREAD result is the authors' own dataset report (target ref. [19]), which pooled all sessions with the same Transformer baseline and is not quantified in the target; no other study reports CER on SpREAD."
+ },
+ "recall_check": {
+  "fulltext_pattern_hits_outside_keyword_population": 1,
+  "read": [
+   "pmc-12329020-contrastaad"
+  ],
+  "same_design": [],
+  "note": "the one extra hit is a version of Bollens et al.; its positives are time-matched EEG and stimulus segments"
+ },
+ "used_by": [
+  "contrastive-learning-with-variational-regularization-for-multi-session-eeg-to-speech-decoding"
+ ],
+ "tally": {
+  "slot_filled_unique": 31,
+  "string_match_unique": 121,
+  "fulltext_only_folders": 1,
+  "usual_approach": {
+   "design": "regression (or reconstruction) loss only, no auxiliary representation objective",
+   "n": 6,
+   "tier": "confirmed",
+   "population_unique": 11
+  },
+  "state_of_the_art": {
+   "value": "–",
+   "note": "No other study reports a result on SpREAD; the CER, SECS and probe measures of the target are not shared by any prior, concurrent or later study in the population."
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-2501.04844",
+   "arxiv-2501.08693-sdnnet",
+   "arxiv-2507.07526",
+   "isca-lee24c_interspeech",
+   "scirep-13646-eegcontrast"
+  ],
+  "unread": 0,
+  "confirmed_unique": 30,
+  "known_item_recall": 0.6
+ },
+ "target_references": {
+  "[1]-[3] Anumanchipalli 2019, Willett 2023, Metzger 2023": "exclude: intracranial recordings",
+  "[4] Lee et al. 2025": "include (LE25)",
+  "[5] Defossez et al. 2023": "exclude: retrieval of heard segments, no regressed acoustic output (MEG and EEG)",
+  "[6] Mizuno et al. 2024": "include (MZ24)",
+  "[7] DMF2Mel": "include (DM25)",
+  "[8] Auditory EEG challenge 2024": "exclude: challenge overview, no new decoder",
+  "[9]-[11] Krumpe 2017, Ouyang 2015, Ouyang 2020": "exclude: EEG non-stationarity and ERP methods, no speech decoder",
+  "[12]-[15] BENDR, EEGPT, CL-SSTER, subject-aware contrastive learning": "exclude: EEG representation learning without a speech-feature decoder (CL-SSTER is the nearest design: positives across individuals for identical stimuli)",
+  "[16]-[18], [21], [26] VAE, ContrastVAE, VIB, MoCo, CR-VAE": "exclude: machine-learning methods outside neural decoding",
+  "[19] SpREAD": "exclude: dataset report by the same group; it applies the same Transformer baseline to SpREAD (target Sec. II), but the target quotes no result from it",
+  "[20], [22]-[25] guided attention, ASJ corpus, VTN, HiFi-GAN, ECAPA-TDNN": "exclude: speech tools and corpora"
+ }
+}
