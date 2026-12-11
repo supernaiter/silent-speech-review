@@ -70,6 +70,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding Imagined Handwriting from EEG | 2025 |  |
 | Imagined character recognition through EEG signals using deep convolutional neural network | 2021 |  |
 
+## eeg-imagined-handwriting-letter-decoder
+
+- Table: [`eeg-imagined-handwriting-letter-decoder.csv`](eeg-imagined-handwriting-letter-decoder.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders that classify letters or characters from scalp EEG recorded while a person writes them (stylus, finger or in the air), imagines writing them, or visually imagines them. Target first public 2025-09 (arXiv 2509.03111 v1, 2025-09-03): prior before 2025-03, [concurrent] 2025-03 to 2026-03, [later] after 2026-03. Design compared: the use-time action, motor imagery of writing a set of letters versus executed writing or visual imagery. Boundary: imagined writing of one character used as a binary motor-imagery command (Tong et al. 2023; Qiu et al. 2017 through Tong et al.; a hybrid system named in a review) is not a character decoder; intracortical and ECoG handwriting decoders, speech imagery of letters, perception of displayed letters, fMRI, datasets without a decoder and reviews are excluded; versions count once; decoders cited by the target or found by citation search are added with a cite: id.
+- Used in: [Handwriting Imagery EEG Classification based on Convolutional Neural Networks](../../reviews/handwriting-imagery-eeg-classification-based-on-convolutional-neural-networks/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals | 2025 |  |
+| Neural Spelling: A Spell-Based BCI System for Language Neural Decoding | 2026 |  |
+| An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin | 2026 |  |
+| Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | 2026 |  |
+| Online recognition of handwritten characters from scalp-recorded brain activities during handwriting | 2021 |  |
+| Imagined character recognition through EEG signals using deep convolutional neural network | 2021 |  |
+| NeuroAiR: Deep Learning Framework for Airwriting Recognition from Scalp-recorded Neural Signals | 2023 |  |
+| Handwritten character classification from EEG through continuous kinematic decoding | 2024 |  |
+| Decoding Imagined Handwriting from EEG | 2025 |  |
+| Mind-pinyin speller | 2025 |  |
+| Towards Scalable Handwriting Communication via EEG Decoding and Latent Embedding Integration | 2024 |  |
+
 ## imagined-speech-eeg-sessions-and-paired-overt-condition
 
 - Table: [`imagined-speech-eeg-sessions-and-paired-overt-condition.csv`](imagined-speech-eeg-sessions-and-paired-overt-condition.csv) (5595 slot-filled, 167 pattern match, usual design in 100, 5 read in full)
