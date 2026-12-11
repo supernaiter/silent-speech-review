@@ -340,7 +340,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`cross-corpus-avsr-generalization.csv`](cross-corpus-avsr-generalization.csv) (6960 slot-filled, 75 pattern match, usual design in 33, 4 read in full)
 - Inclusion rule: Studies that test already trained visual-only or audio-visual sentence recognizers on at least one corpus or recording condition outside the training domain (another corpus, in-the-wild or conversational video, video calls, Lombard speech, non-frontal views) and report WER per condition. Boundary: in-domain tests with only synthetic noise added are excluded; word-level classification (LRW-type) is excluded; benchmark papers built for such testing are included; versions count once.
-- Used in: [AVSRBench: A Multi-Condition AVSR Benchmark](../../reviews/avsrbench-a-multi-condition-avsr-benchmark/)
+- Used in: [Assessing True Generalisability of Audio-Visual Speech Recognisers](../../reviews/assessing-true-generalisability-of-audio-visual-speech-recognisers/), [AVSRBench: A Multi-Condition AVSR Benchmark](../../reviews/avsrbench-a-multi-condition-avsr-benchmark/)
 
 ## degraded-articulatory-input-test
 
