@@ -53,7 +53,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`imagined-speech-acoustic-reference.csv`](imagined-speech-acoustic-reference.csv) (234 slot-filled, 179 pattern match, usual design in 3, 3 read in full)
 - Inclusion rule: Same population as the M06 topic (acoustic reconstruction from neural recordings during speech production). Design compared: the reference for trials without an audio track (imagined, covert, mimed, whispered): the same participant's overt recording of the same item, time-aligned (DTW). Boundary: overt-only studies have no such reference; class labels and text are other references; versions count once; prior = first public before 2022-07.
-- Used in: [Towards Voice Reconstruction from EEG during Imagined Speech](../../reviews/towards-voice-reconstruction-from-eeg-during-imagined-speech/)
+- Used in: [Synthesizing intelligible utterances from EEG of imagined speech](../../reviews/synthesizing-intelligible-utterances-from-eeg-of-imagined-speech/), [Towards Voice Reconstruction from EEG during Imagined Speech](../../reviews/towards-voice-reconstruction-from-eeg-during-imagined-speech/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
