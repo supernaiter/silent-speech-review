@@ -1,0 +1,39 @@
+{
+ "target": "isca-ghosh26b-lipadapt",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRS3 overt speech video, 30 h subset",
+  "M02": "Paired-audio speech-unit targets (ZMM-TTS lineage)",
+  "M03": "Aligner trained on 30 h; pre-trained lip reader, VTP, XPhoneBERT, ZMM-TTS",
+  "M04": "Overt speech, audio removed",
+  "M05": "Lip video",
+  "M07": "Lip-reader text at inference (LipVoicer, Hegde et al. 2023 lineage)",
+  "M08": "Waveform from ZMM-TTS Vec2Wav",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Corpus transcripts and splits",
+  "M13": "Offline; inference time on one GPU"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "pretrained-tts-adaptation-for-video-to-speech",
+   "reuse": null,
+   "inclusion_rule": "Topic table rule unchanged (speech synthesized from lip or face video together with a script or lip-reader text); dated against 2026-09-27; designs labelled per study for whether a pre-trained TTS is adapted, whether lip-reader text is used, and whether durations come from lip-text alignment; keyword scan for frozen or pre-trained generators over the 205-candidate video-to-speech population.",
+   "metric": "LRS3 WER",
+   "population_from": "components/M06/text-and-video-to-speech-decoder.json"
+  },
+  {
+   "slot": "M12",
+   "topic": "text-and-video-to-speech-evaluation",
+   "reuse": "components/M12/text-and-video-to-speech-evaluation.json",
+   "inclusion_rule": "Prior lip-to-speech studies with source text that report LRS3 WER for their own system and for baselines; classified by whether one named ASR scores every row.",
+   "metric": "LRS3 WER scorer"
+  }
+ ]
+}
