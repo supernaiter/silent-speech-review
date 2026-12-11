@@ -1,0 +1,12 @@
+{
+ "short": "First surface-EMG result for enrolling unseen silent words from one example (82.85%, 20 words); the design repeats 2017 and 2023 lip-reading work, and the best setup still trains on each new user.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "one-shot enrolment of silently articulated words held out of network training, surface EMG, 20-way, 20 participants, queries from held-out sessions of the same sitting; chance 5%",
+  "paper": "82.85% one-shot, 90.17% three-shot, 91.12% four-shot (Prototypical network) [@jeon2026metric]",
+  "prior_best": null,
+  "today": "no later EMG result; 82.85% one-shot [@jeon2026metric]. Closest on lip video: 81.7% one-shot, 30 user-registered silent commands [@su2023liplearner]; 56.2% one-shot on 150 held-out voiced LRW words [@stafylakis2017deep]",
+  "basis": "No earlier surface-EMG study enrols words held out of training from examples (0 of 5 earlier EMG studies in the population); lip-video results differ in signal, class count and protocol and do not rank against it."
+ },
+ "position": "On one-shot enrolment of silently articulated words that the network never saw in training, the paper's 82.85% (20 words, chance 5%; 90.17% with three examples) [@jeon2026metric] is the first surface-EMG result and still the only one (Appendix); the nearest earlier results are on lip video, 56.2% one-shot on 150 held-out voiced words [@stafylakis2017deep] and 81.7% one-shot on 30 user-registered silent commands [@su2023liplearner], with other signals, class counts and protocols. The changed component, enrolling new words as stored embeddings or prototypes of a frozen network, is ahead for EMG as a first demonstration: none of the five earlier EMG decoders in the population enrols a word from the user's examples (Appendix). The design itself is a port of lip-reading work from 2017 and 2023 that the paper does not cite [@stafylakis2017deep; @su2023liplearner]. Registration without weight updates holds per word but not per user: the best setting adds a training stage on the participant's own recordings (§3.1), and support and queries come from one sitting (§2.1.3). The lead over fine-tuning is large with one example (82.85% vs 66.39%) but 2.91 points at four (91.12% vs 88.21%), with the fine-tuning settings unstated (§2.5)."
+}
