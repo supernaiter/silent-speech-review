@@ -1,0 +1,1634 @@
+{
+ "topic": "continuous-spanish-lipreading-training-regime",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "VLRF|LIP-RTVE|Spanish (lip|visual speech)|lip-?reading (in|for) Spanish",
+ "scope": "ledger",
+ "fulltext_pattern": "VLRF|LIP-RTVE|LIP-R TVE|CMU-MOSEAS|MuAViC|mTEDx|Multilingual[- ]TEDx|Spanish lip|Spanish visual speech|lip-?reading (in|for) Spanish|Spanish VSR",
+ "inclusion_rule": "Continuous (sentence-level) visual speech recognition systems that report a video-only word error or word recognition rate on any Spanish corpus (VLRF, LIP-RTVE, AV@CAR, CMU-MOSEAS Spanish, Multilingual TEDx or MuAViC Spanish), any year; design label = how the Spanish visual model is trained: on Spanish data only, by fine-tuning a pre-trained visual speech model, by self-supervised or automatically labelled multilingual pretraining, or with synthetic video. Boundary: audio-only or audio-visual Spanish rows without a video-only row, word-level classification, synthesis and translation, corpora without a decoder, surveys, human lipreading, Spanish mentioned only in related work; versions of one study count once; the target's cited Spanish end-to-end system without a record (Fernandez-Lopez and Sukno 2022, VLRF, about 72% WER) is counted as a prior trained on Spanish data only.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 22,
+  "string_match_unique": 17,
+  "fulltext_only_folders": 81
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21437-iberspeech.2021-47"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "WER",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "standard deviation of WER across 3 data shuffles",
+   "value": 0.05,
+   "unit": "percent",
+   "raw": "±0.05 percentage points (SD)",
+   "pid": "arxiv-2607.08112",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t4 muavic-SD wer ci",
+   "value": 0.3,
+   "unit": "percent",
+   "raw": "0.3",
+   "pid": "arxiv-2502.00464",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER standard deviation (%)",
+   "value": 0.3,
+   "unit": "percent",
+   "raw": "0.3",
+   "pid": "arxiv-2606.07259",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (%)",
+   "value": 0.65,
+   "unit": "percent",
+   "raw": "0.65",
+   "pid": "arxiv-2606.05763",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t1a-l3 burchi65 wer",
+   "value": 0.7,
+   "unit": "percent",
+   "raw": "0.7",
+   "pid": "arxiv-2407.06606",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRS3 WER / MuAViC BLEU",
+   "value": 0.74,
+   "unit": "percent",
+   "raw": "WER 0.74% LRS3; BLEU 28.1 Es / 26.3 Fr / 21.8 Pt (new records)",
+   "pid": "isca-a26-mtcavsr",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Table2 ref77 GRID CER/WER",
+   "value": 1.3,
+   "unit": "%",
+   "raw": "1.3",
+   "pid": "arxiv-2110.07879",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "GRID SOTA WER",
+   "value": 1.3,
+   "unit": "%",
+   "raw": "SOTA result: 1.3% WER on GRID",
+   "pid": "arxiv-2205.10839-vsa-survey",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t4 fla-l en wer",
+   "value": 1.3,
+   "unit": "percent",
+   "raw": "1.3",
+   "pid": "arxiv-2406.10082",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t42 avhub-large.cwer",
+   "value": 1.4,
+   "unit": "percent",
+   "raw": "1.4",
+   "pid": "arxiv-2512.14083",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "isca-li24i_interspeech",
+  "arxiv-2205.10839-vsa-survey",
+  "arxiv-2403.14402",
+  "arxiv-2202.13084",
+  "doi-10.1016-j.dib.2024.111254",
+  "arxiv-2606.07259",
+  "arxiv-2608.08510-mcorec",
+  "isca-nguyen25b_interspeech",
+  "arxiv-2604.27866",
+  "arxiv-2308.09311",
+  "doi-10.1371-journal.pone.0126059",
+  "arxiv-2506.04635-vicocktail",
+  "in24-whisperflamingo",
+  "pmc-11750490-lipbengal",
+  "cvf-kim23-lowresource-lipread",
+  "isca-rouditchenko24_interspeech",
+  "pmc-12704605-forensic-lipreading",
+  "isca-sustech-chime9",
+  "doi-10.1590-2317-1782.e20250046pt",
+  "arxiv-2512.14083",
+  "doi-10.1109-access.2020.3036865",
+  "arxiv-2502.05758",
+  "arxiv-2610.00825",
+  "arxiv-2401.09802",
+  "cvf23-kim_lowres",
+  "isca-lin26m_interspeech",
+  "arxiv-2312.02512",
+  "isca-nguyen25b-cocktail",
+  "arxiv-2603.08249",
+  "doi-10.3390-math11122665"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1704.08028",
+   "key": "t:towardsestimatingtheupperboundofvisualspeechrecognitionthevisuallipreadingfeasib",
+   "title": "Towards Estimating the Upper Bound of Visual-Speech Recognition: The Visual Lip-Reading Feasibility Database (FG 2017)",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2017-04",
+   "bin": "prior",
+   "design": "trained on Spanish data only (no external visual pretraining)",
+   "reason": "VLRF corpus paper with a visual-only automatic system"
+  },
+  {
+   "pid": "arxiv-2110.07879",
+   "key": "t:advancesandchallengesindeeplipreading",
+   "title": "Advances and Challenges in Deep Lip Reading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2022-02",
+   "bin": "prior",
+   "design": "pre-trained visual speech model (English or English then Spanish) fine-tuned on Spanish data",
+   "reason": "English-pretrained model fine-tuned to Spanish CMU-MOSEAS and Multilingual TEDx"
+  },
+  {
+   "pid": "arxiv-2205.10839",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "arxiv-2205.10839-vsa-survey",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "arxiv-2301.10180",
+   "key": "t:amultipurposeaudiovisualcorpusformultimodalpersianspeechrecognitionthearmanavdat",
+   "title": "A Multi-Purpose Audio-Visual Corpus for Multi-Modal Persian Speech Recognition: the Arman-AV Dataset",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "rs hours | t1 mvlrs spk | t1 lrs3 utt | t1 lrs3 hours | t1 lrs3 spk | t1 lsvsr utt | t1 lsvsr hours | t1 lsvsr spk | t1 vlrf utt | t1 vlrf hours | t1 vlrf spk | t1 lrw1000 utt | t1 lrw1000 spk | t1 cmlr utt | t1 cmlr spk | t1 plrw utt | t1 plrw",
+   "decision": "exclude",
+   "reason": "Persian corpus; Spanish only in related work"
+  },
+  {
+   "pid": "arxiv-2303.00628",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio and audio-visual results only, no video-only Spanish result"
+  },
+  {
+   "pid": "arxiv-2303.09455",
+   "key": "t:learningcrosslingualvisualspeechrepresentations",
+   "title": "Learning Cross-Lingual Visual Speech Representations",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2023-03",
+   "bin": "prior",
+   "design": "self-supervised or automatically labelled multilingual pretraining",
+   "reason": "cross-lingual self-supervised visual pretraining, Spanish Multilingual TEDx"
+  },
+  {
+   "pid": "arxiv-2308.09311",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2023-08",
+   "bin": "prior",
+   "design": "version of doi-10.1109-iccv51070.2023.01409",
+   "reason": "merged version"
+  },
+  {
+   "pid": "arxiv-2309.08535",
+   "key": "t:visualspeechrecognitionforlanguageswithlimitedlabeleddatausingautomaticlabelsfro",
+   "title": "Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2023-09",
+   "bin": "prior",
+   "design": "self-supervised or automatically labelled multilingual pretraining",
+   "reason": "automatic Whisper labels on unlabelled multilingual video, Spanish VSR"
+  },
+  {
+   "pid": "arxiv-2311.12457",
+   "key": "t:liprtveanaudiovisualdatabaseforcontinuousspanishinthewild",
+   "title": "LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2311.12457 | title=LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild | Study.research_objective=In-the-wild Spanish AV corpus fr",
+   "decision": "include",
+   "first_public": "2022-06",
+   "bin": "prior",
+   "design": "version of lrec22-liprtve",
+   "reason": "merged version"
+  },
+  {
+   "pid": "arxiv-2311.12468",
+   "key": "t:analysisofvisualfeaturesforcontinuouslipreadinginspanish",
+   "title": "Analysis of Visual Features for Continuous Lipreading in Spanish",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2311.12468 | title=Analysis of Visual Features for Continuous Lipreading in Spanish | Study.research_objective=Compare geometric(18 hi-level landmarks)/eigenLips/deep visual features + combos for Spanish",
+   "decision": "include",
+   "first_public": "2021-03",
+   "bin": "prior",
+   "design": "version of doi-10.21437-iberspeech.2021-47",
+   "reason": "merged version"
+  },
+  {
+   "pid": "arxiv-2311.12480",
+   "key": "t:speakeradaptedendtoendvisualspeechrecognitionforcontinuousspanish",
+   "title": "Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "d End-to-End Visual Speech Recognition for Continuous Spanish | Study.research_objective=Speaker-adapted Spanish VSR on LIP-RTVE: hybrid CTC/att ESPNet pretrained on CMU-MOSEAS, fine-tuned via MST/SAT/TS-SAT per speaker (20 talkative); TS-SAT best",
+   "decision": "include",
+   "first_public": "2022-11",
+   "bin": "prior",
+   "design": "version of ib22-vsr-sat",
+   "reason": "merged version"
+  },
+  {
+   "pid": "arxiv-2312.02512",
+   "key": "t:av2avdirectaudiovisualspeechtoaudiovisualspeechtranslationwithunifiedaudiovisual",
+   "title": "AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech-to-speech translation"
+  },
+  {
+   "pid": "arxiv-2401.09802",
+   "key": "t:efficienttrainingformultilingualvisualspeechrecognitionpretrainingwithdiscretize",
+   "title": "Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2024-01",
+   "bin": "prior",
+   "design": "self-supervised or automatically labelled multilingual pretraining",
+   "reason": "multilingual pretraining with visual speech units, Spanish VSR"
+  },
+  {
+   "pid": "arxiv-2402.13004",
+   "key": "t:comparisonofconventionalhybridandctcattentiondecodersforcontinuousvisualspeechre",
+   "title": "Comparison of Conventional Hybrid and CTC/Attention Decoders for Continuous Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "encoder front-end; compares DNN-HMM hybrid vs CTC/Attention decoders across training-hour budgets on LRS2-BBC/LRS3-TED/LIP-RTVE; hybrid wins data-scarcity, CTC/Att catches >=10-20h and adapts better to domain-mismatch. | task_family=sentence_recog",
+   "decision": "include",
+   "first_public": "2024-02",
+   "bin": "prior",
+   "design": "pre-trained visual speech model (English or English then Spanish) fine-tuned on Spanish data",
+   "reason": "Ma et al. Spanish model adapted on LIP-RTVE; DNN-HMM vs CTC/Attention; Spanish LM fine-tuned on 80k LIP-RTVE phrases"
+  },
+  {
+   "pid": "arxiv-2402.13152",
+   "key": "t:annotheiaasemiautomaticannotationtoolkitforaudiovisualspeechtechnologies",
+   "title": "AnnoTheia: A Semi-Automatic Annotation Toolkit for Audio-Visual Speech Technologies",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ographics=ASD-RTVE: 323 speakers (160 female-labelled,163 male-labelled: 19F/10M train, 65F/86M val, 76F/67M test) from LIP-RTVE Spanish TV newscasts; 160k utterances (100k train/30k val/30k test) | Session.session_timing=RTX 4090 24GB; Adam lr 0.0",
+   "decision": "exclude",
+   "reason": "annotation tool, no decoder"
+  },
+  {
+   "pid": "arxiv-2403.14402",
+   "key": "t:xlavsrcrosslingualaudiovisualspeechrepresentationlearningfornoiserobustspeechper",
+   "title": "XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio and audio-visual Spanish rows only"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "key": "t:multilingualaudiovisualspeechrecognitionwithhybridctcrnntfastconformer",
+   "title": "Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio and audio-visual Spanish rows only"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual Spanish rows only"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "key": "t:tailoreddesignofaudiovisualspeechrecognitionmodelsusingbranchformers",
+   "title": "Tailored Design of Audio-Visual Speech Recognition Models using Branchformers",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "branch pruning shared across A/V in one encoder + parameter-shared FFNs. En LRS2/LRS3 818h A/V/AV; Es MuAViC/CMU-MOSEAS/LIP-RTVE/VLRF w/ cross-lingual init. Tailored AVSR 59.3M (15.5% fewer params), LRS3-AV 2.1 WER. 95% bootstrap CIs; NoiseX babble",
+   "decision": "include",
+   "first_public": "2024-07",
+   "bin": "prior",
+   "design": "pre-trained visual speech model (English or English then Spanish) fine-tuned on Spanish data",
+   "reason": "Branchformer video-only model initialised from the English model, fine-tuned on four Spanish corpora; VLRF 21.8, LIP-RTVE SI 58.4"
+  },
+  {
+   "pid": "arxiv-2409.00986",
+   "key": "t:personalizedlipreadingadaptingtoyouruniquelipmovementswithvisionandlanguage",
+   "title": "Personalized Lip Reading: Adapting to Your Unique Lip Movements with Vision and Language",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "English lip reading; LIP-RTVE in related work only"
+  },
+  {
+   "pid": "arxiv-2502.00464",
+   "key": "t:evaluationofendtoendcontinuousspanishlipreadingindifferentdataconditions",
+   "title": "Evaluation of End-to-End Continuous Spanish Lipreading in Different Data Conditions",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2502.00464 | title=Evaluation of End-to-End Continuous Spanish Lipreading in Different Data Conditions | Study.research_objective=Spanish continuous VSR benchmark across 4 corpora (VLRF",
+   "decision": "include",
+   "first_public": "2025-02",
+   "bin": "target",
+   "design": "pre-trained visual speech model (English or English then Spanish) fine-tuned on Spanish data",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2502.01547",
+   "key": "t:mwhisperflamingoformultilingualaudiovisualnoiserobustspeechrecognition",
+   "title": "mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual Spanish rows only"
+  },
+  {
+   "pid": "arxiv-2502.05758",
+   "key": "t:targetspeakerlipreadingbyaudiovisualselfdistillationpretrainingandspeakeradaptat",
+   "title": "Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2506.02178",
+   "key": "t:cocktailpartyaudiovisualspeechrecognition",
+   "title": "Cocktail-Party Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2506.04635",
+   "key": "t:vicocktailautomatedmultimodaldatacollectionforvietnameseaudiovisualspeechrecogni",
+   "title": "ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "Vietnamese corpus"
+  },
+  {
+   "pid": "arxiv-2506.04635-vicocktail",
+   "key": "t:vicocktailautomatedmultimodaldatacollectionforvietnameseaudiovisualspeechrecogni",
+   "title": "ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "Vietnamese corpus"
+  },
+  {
+   "pid": "arxiv-2510-13281-twoheads",
+   "key": "t:twoheadsarebetterthanoneaudiovisualspeecherrorcorrectionwithdualhypotheses",
+   "title": "Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual error correction, no video-only Spanish result"
+  },
+  {
+   "pid": "arxiv-2512.14083",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual Spanish results only"
+  },
+  {
+   "pid": "arxiv-2512.14083-scalableavsr",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual Spanish results only"
+  },
+  {
+   "pid": "arxiv-2603.08249",
+   "key": "t:bootstrappingaudiovisualspeechrecognitioninzeroavresourcescenarios",
+   "title": "Bootstrapping Audiovisual Speech Recognition in Zero-AV-Resource Scenarios",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "Catalan; LIP-RTVE used as a real-data reference for synthetic video"
+  },
+  {
+   "pid": "arxiv-2604-27866-lrsvoxmm",
+   "key": "t:lrsvoxmmabenchmarkforinthewildaudiovisualspeechrecognition",
+   "title": "LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2604.27866",
+   "key": "t:lrsvoxmmabenchmarkforinthewildaudiovisualspeechrecognition",
+   "title": "LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2604.27866-lrsvoxmm",
+   "key": "t:lrsvoxmmabenchmarkforinthewildaudiovisualspeechrecognition",
+   "title": "LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2606-07259-genvsr",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2606.05763",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2606.05763-m2savsr",
+   "key": "t:modalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspeechreco",
+   "title": "Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2606.07259",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2606.07259-mv2lrs3",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2607-08112-vsro200",
+   "key": "t:vsro200aromanianvisualspeechrecognitiondatasetforstudyingsupervisionandmultimoda",
+   "title": "VSRo-200: A Romanian Visual Speech Recognition Dataset for Studying Supervision and Multimodal Robustness",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "Romanian corpus"
+  },
+  {
+   "pid": "arxiv-2607.08112",
+   "key": "t:vsro200aromanianvisualspeechrecognitiondatasetforstudyingsupervisionandmultimoda",
+   "title": "VSRo-200: A Romanian Visual Speech Recognition Dataset for Studying Supervision and Multimodal Robustness",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "Romanian corpus"
+  },
+  {
+   "pid": "arxiv-2607.08112-vsro200",
+   "key": "t:vsro200aromanianvisualspeechrecognitiondatasetforstudyingsupervisionandmultimoda",
+   "title": "VSRo-200: A Romanian Visual Speech Recognition Dataset for Studying Supervision and Multimodal Robustness",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "Romanian corpus"
+  },
+  {
+   "pid": "arxiv-2608.08510",
+   "key": "t:fromspeechtointeractionanalyzingmultimodalsystemsincocktailpartyscenarios",
+   "title": "From Speech to Interaction: Analyzing Multimodal Systems in Cocktail-Party Scenarios",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2608.08510-mcorec",
+   "key": "t:fromspeechtointeractionanalyzingmultimodalsystemsincocktailpartyscenarios",
+   "title": "From Speech to Interaction: Analyzing Multimodal Systems in Cocktail-Party Scenarios",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "arxiv-2609.31961",
+   "key": "t:improvingaudiovisualspeechrecognitionthroughsyntheticvisualdataaugmentation",
+   "title": "Improving Audiovisual Speech Recognition through Synthetic Visual Data Augmentation",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "tic-only models underperform real-data models; mixed data best on 2 of 3 video-only benchmarks | RealVisual_es V WER on LIP-RTVE | RealVisual_es V WER on CMU-MOSEAS_es | RealVisual_es V WER on MuAViC_es | SynthVisual_es V WER on LIP-RTVE | SynthVis",
+   "decision": "include",
+   "first_public": "2026-09",
+   "bin": "later",
+   "design": "real plus synthetic Spanish video",
+   "reason": "video-only LIP-RTVE 68% WER (partition unstated) with synthetic training video"
+  },
+  {
+   "pid": "arxiv-2610-00825-lipsyncjudge",
+   "key": "t:alignthenreasonamultimodallipsyncjudgefordubbing",
+   "title": "Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip-sync judging, not recognition"
+  },
+  {
+   "pid": "arxiv-2610.00825",
+   "key": "p:arxiv-2610.00825",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip-sync judging, not recognition"
+  },
+  {
+   "pid": "arxiv-2610.00825-atr",
+   "key": "t:alignthenreasonamultimodallipsyncjudgefordubbing",
+   "title": "Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "lip-sync judging, not recognition"
+  },
+  {
+   "pid": "cvf-kim23-lowresource-lipread",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2023-08",
+   "bin": "prior",
+   "design": "version of doi-10.1109-iccv51070.2023.01409",
+   "reason": "merged version"
+  },
+  {
+   "pid": "cvf-yeo25-zeroavsr",
+   "key": "t:zeroavsrzeroshotaudiovisualspeechrecognitionwithllmsbylearninglanguageagnosticsp",
+   "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual zero-shot recognition, no video-only Spanish result"
+  },
+  {
+   "pid": "cvf23-kim_lowres",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2023-08",
+   "bin": "prior",
+   "design": "version of doi-10.1109-iccv51070.2023.01409",
+   "reason": "merged version"
+  },
+  {
+   "pid": "cvf24-choi_av2av",
+   "key": "t:av2avdirectaudiovisualspeechtoaudiovisualspeechtranslationwithunifiedaudiovisual",
+   "title": "A V2A V: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech-to-speech translation"
+  },
+  {
+   "pid": "doi-10.1016-j.dib.2024.111254",
+   "key": "t:lipbengalpioneeringbengalilipreadingdatasetforpronunciationmappingthroughlipgest",
+   "title": "LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "Bengali corpus"
+  },
+  {
+   "pid": "doi-10.1016-j.eswa.2025.126741",
+   "key": "t:targetspeakerlipreadingbyaudiovisualselfdistillationpretrainingandspeakeradaptat",
+   "title": "Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "doi-10.1038-s42256-022-00550-z",
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2022-02",
+   "bin": "prior",
+   "design": "version of arxiv-2202.13084",
+   "reason": "merged version"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3036865",
+   "key": "t:asurveyofresearchonlipreadingtechnology",
+   "title": "A Survey of Research on Lipreading Technology",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3107946",
+   "key": "t:deeplearningbasedautomatedlipreadingasurvey",
+   "title": "Deep Learning-Based Automated Lip-Reading: A Survey",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "doi-10.1109-iccv51070.2023.01409",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2023-08",
+   "bin": "prior",
+   "design": "pre-trained visual speech model (English or English then Spanish) fine-tuned on Spanish data",
+   "reason": "English-pretrained general speech knowledge plus language-specific training, Spanish Multilingual TEDx"
+  },
+  {
+   "pid": "doi-10.1186-s13636-024-00345-7",
+   "key": "p:doi-10.1186-s13636-024-00345-7",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "t.demographics=not detailed in this paper; speaker-dependent design, 25 unrelated sentences x3 repetitions | dataset_id=VLRF corpus (public) | dataset_description=speaker-dependent audio-visual Spanish corpus; 1374-word vocabulary; ~1h; train 5",
+   "decision": "include",
+   "first_public": "2024-05",
+   "bin": "prior",
+   "design": "version of eurasip-2024-25-vitaal",
+   "reason": "merged version"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0126059",
+   "key": "t:infantspreferencefornativeaudiovisualspeechdissociatedfromcongruencypreference",
+   "title": "Infants' Preference for Native Audiovisual Speech Dissociated from Congruency Preference",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "infant perception study"
+  },
+  {
+   "pid": "doi-10.1590-2317-1782-e20250046pt",
+   "key": "t:lipreadinginspeechlanguagehearingforensicanalysisperspectivesandchallenges",
+   "title": "Lipreading in speech-language-hearing forensic analysis: perspectives and challenges",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "human forensic lipreading"
+  },
+  {
+   "pid": "doi-10.1590-2317-1782.e20250046pt",
+   "key": "t:lipreadinginspeechlanguagehearingforensicanalysisperspectivesandchallenges",
+   "title": "Lipreading in speech-language-hearing forensic analysis: perspectives and challenges",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "human forensic lipreading"
+  },
+  {
+   "pid": "doi-10.1590-2317-1782e20250046en",
+   "key": "t:lipreadinginspeechlanguagehearingforensicanalysisperspectivesandchallenges",
+   "title": "Lipreading in speech-language-hearing forensic analysis: perspectives and challenges",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "human forensic lipreading"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-1386805-v1",
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2022-02",
+   "bin": "prior",
+   "design": "version of arxiv-2202.13084",
+   "reason": "merged version"
+  },
+  {
+   "pid": "doi-10.21437-iberspeech.2021-47",
+   "key": "t:analysisofvisualfeaturesforcontinuouslipreadinginspanish",
+   "title": "Analysis of Visual Features for Continuous Lipreading in Spanish",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi:10.21437/IberSPEECH.2021-47 | title=Analysis of Visual Features for Continuous Lipreading in Spanish | authors=David Gimeno-Gómez, Carlos-D. Martínez-Hinarejos | venue=IberSPEECH 2021 | review_state=source_checked | Stud",
+   "decision": "include",
+   "first_public": "2021-03",
+   "bin": "prior",
+   "design": "trained on Spanish data only (no external visual pretraining)",
+   "reason": "HMM visual features on Spanish continuous lipreading"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2026-266",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual recognition and translation, no video-only Spanish result"
+  },
+  {
+   "pid": "doi-10.21437-odyssey.2026-19",
+   "key": "t:adaptivephonewiseweightedlossforsilentspeechrestorationincontinuousspanish",
+   "title": "Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "nd -> 512->256 -> 12-layer E-Branchformer -> mel + phone heads; optional pretraining of frontend or whole encoder (203h Spanish lipreading, WER 51%) | custom_fitting=standard_adjustment | system_boundary=EMG signal -> mel + phones -> HiFTNet vocoder -",
+   "decision": "exclude",
+   "reason": "silent speech restoration (synthesis), not recognition"
+  },
+  {
+   "pid": "doi-10.3390-app13116521",
+   "key": "p:doi-10.3390-app13116521",
+   "title": null,
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "tion=general_population | Cohort.demographics=on-air TV journalists; demographics not reported per speaker | dataset_id=LIP-RTVE speaker-dependent partition | Dataset.collection_protocol=TV newscast programmes, 25fps 480x270, unrestricted head move",
+   "decision": "include",
+   "first_public": "2023-05",
+   "bin": "prior",
+   "design": "pre-trained visual speech model (English or English then Spanish) fine-tuned on Spanish data",
+   "reason": "speaker adaptation of the Ma et al. model on LIP-RTVE SD"
+  },
+  {
+   "pid": "doi-10.3390-math11122665",
+   "key": "t:areviewofrecentadvancesondeeplearningmethodsforaudiovisualspeechrecognition",
+   "title": "A Review of Recent Advances on Deep Learning Methods for Audio-Visual Speech Recognition",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "doi-10.5194-isprs-archives-xliv-2-w1-2021-85-2021",
+   "key": "t:anoveltaskorientedapproachtowardautomatedlipreadingsystemimplementation",
+   "title": "A Novel Task-Oriented Approach Toward Automated Lip-Reading System Implementation",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "eurasip-2024-25-vitaal",
+   "key": "t:continuouslipreadingbasedonacoustictemporalalignments",
+   "title": "Continuous lipreading based on acoustic temporal alignments",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ent | Study.research_objective=ViTAAl: train HMM VSR from audio-derived temporal alignments for limited-data continuous Spanish lipreading | Study.unit_of_analysis=%WER per modality/training strategy on VLRF | task_encoding=natural_utterance | task_fa",
+   "decision": "include",
+   "first_public": "2024-05",
+   "bin": "prior",
+   "design": "trained on Spanish data only (no external visual pretraining)",
+   "reason": "DNN-HMM with audio-derived alignments on VLRF, 59.7% WER"
+  },
+  {
+   "pid": "ib22-lleer",
+   "key": "t:spanishlipreadinginrealisticscenariosthelleerproject",
+   "title": "Spanish Lipreading in Realistic Scenarios: the LLEER project",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Spanish Lipreading in Realistic Scenarios: the LLEER project | authors=Carlos-D. Martínez-Hinarejos, David Gimeno-Gómez, Francisco",
+   "decision": "exclude",
+   "reason": "project description without its own recognition results"
+  },
+  {
+   "pid": "ib22-vsr-sat",
+   "key": "t:speakeradaptedendtoendvisualspeechrecognitionforcontinuousspanish",
+   "title": "Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "daptation of an end-to-end VSR system for continuous Spanish: fine-tune a large pre-trained CTC/Attention recognizer on LIP-RTVE and compare multi-speaker (MST), per-speaker (SAT) and two-step (TS-SAT) adaptation strategies | Study.unit_of_analysis",
+   "decision": "include",
+   "first_public": "2022-11",
+   "bin": "prior",
+   "design": "pre-trained visual speech model (English or English then Spanish) fine-tuned on Spanish data",
+   "reason": "CTC/Attention initialised from Ma et al., fine-tuned on LIP-RTVE SD; SI about 60% WER"
+  },
+  {
+   "pid": "ib24-liprtve-ext",
+   "key": "t:extendingliprtvetowardsalargescaleaudiovisualdatasetforcontinuousspanishinthewil",
+   "title": "Extending LIP-RTVE: Towards A Large-Scale Audio-Visual Dataset for Continuous Spanish in the Wild",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=ib24-liprtve-ext | title=Extending LIP-RTVE: Towards A Large-Scale Audio-Visual Dataset for Continuous Spanish in the Wild | authors=Miguel Zaragoza-Portoles, Davi",
+   "decision": "exclude",
+   "reason": "corpus extension without a decoder"
+  },
+  {
+   "pid": "ib24-simt-avsr",
+   "key": "t:towardsparameterefficientnonautoregressivespanishaudiovisualspeechrecognition",
+   "title": "Towards Parameter-Efficient Non-Autoregressive Spanish Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ross four Spanish datasets of varied domains and under babble noise | Study.unit_of_analysis=WER (95% bootstrap CIs) on VLRF / CMU-MOSEAS-es / LIP-RTVE / MuAViC-es test sets for dense vs Sim-T groupings (6→1) under Mask-CTC and CTC-only decodin",
+   "decision": "exclude",
+   "reason": "audio-visual Spanish results only"
+  },
+  {
+   "pid": "iber24-liprtve",
+   "key": "t:extendingliprtvetowardsalargescaleaudiovisualdatasetforcontinuousspanishinthewil",
+   "title": "Extending LIP-RTVE: Towards A Large-Scale Audio-Visual Dataset for Continuous Spanish in the Wild",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=iber24-liprtve | title=Extending LIP-RTVE: Towards A Large-Scale Audio-Visual Dataset for Continuous Spanish in the Wild | authors=Zaragoza-Portoles Miguel, Gime",
+   "decision": "exclude",
+   "reason": "corpus extension without a decoder"
+  },
+  {
+   "pid": "iber24-simtavsr",
+   "key": "t:towardsparameterefficientnonautoregressivespanishaudiovisualspeechrecognition",
+   "title": "Towards Parameter-Efficient Non-Autoregressive Spanish Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "oved without performance loss | Study.unit_of_analysis=WER with 95% bootstrap CIs on a unified Spanish AVSR benchmark — VLRF studio, CMU-MOSEAS vlogs, LIP-RTVE newscasts, MuAViCes TED — per Sim-T grouping (6→1) and decoding mode, plus babble-SN",
+   "decision": "exclude",
+   "reason": "audio-visual Spanish results only"
+  },
+  {
+   "pid": "iccv25-yeo_zeroavsr",
+   "key": "t:zeroavsrzeroshotaudiovisualspeechrecognitionwithllmsbylearninglanguageagnosticsp",
+   "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual zero-shot recognition, no video-only Spanish result"
+  },
+  {
+   "pid": "ieee-9522117-alrsurvey",
+   "key": "t:deeplearningbasedautomatedlipreadingasurvey",
+   "title": "Deep Learning-Based Automated Lip-Reading: A Survey",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "survey"
+  },
+  {
+   "pid": "in24-interleaved-av",
+   "key": "t:interleavedaudioaudiovisualtransferlearningforavasrinlowresourcedlanguages",
+   "title": "Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual low-resource recognition, no video-only Spanish result"
+  },
+  {
+   "pid": "in24-whisperflamingo",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual Spanish rows only"
+  },
+  {
+   "pid": "isca-a26-mtcavsr",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual recognition and translation, no video-only Spanish result"
+  },
+  {
+   "pid": "isca-anwar23-muavic",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio and audio-visual results only, no video-only Spanish result"
+  },
+  {
+   "pid": "isca-anwar23_interspeech",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio and audio-visual results only, no video-only Spanish result"
+  },
+  {
+   "pid": "isca-blanco26-phonewise",
+   "key": "t:adaptivephonewiseweightedlossforsilentspeechrestorationincontinuousspanish",
+   "title": "Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech restoration (synthesis), not recognition"
+  },
+  {
+   "pid": "isca-li24i-interleavedav",
+   "key": "t:interleavedaudioaudiovisualtransferlearningforavasrinlowresourcedlanguages",
+   "title": "Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual low-resource recognition, no video-only Spanish result"
+  },
+  {
+   "pid": "isca-li24i_interspeech",
+   "key": "t:interleavedaudioaudiovisualtransferlearningforavasrinlowresourcedlanguages",
+   "title": "Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual low-resource recognition, no video-only Spanish result"
+  },
+  {
+   "pid": "isca-lin26m_interspeech",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "isca-nguyen25b-cocktail",
+   "key": "t:cocktailpartyaudiovisualspeechrecognition",
+   "title": "Cocktail-Party Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "isca-nguyen25b_interspeech",
+   "key": "t:cocktailpartyaudiovisualspeechrecognition",
+   "title": "Cocktail-Party Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "isca-nguyen25d-vicocktail",
+   "key": "t:vicocktailautomatedmultimodaldatacollectionforvietnameseaudiovisualspeechrecogni",
+   "title": "ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "Vietnamese corpus"
+  },
+  {
+   "pid": "isca-nguyen25d_interspeech",
+   "key": "t:vicocktailautomatedmultimodaldatacollectionforvietnameseaudiovisualspeechrecogni",
+   "title": "ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "Vietnamese corpus"
+  },
+  {
+   "pid": "isca-prajwal24-lipreaders",
+   "key": "t:speechrecognitionmodelsarestronglipreaders",
+   "title": "Speech Recognition Models are Strong Lip-readers",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "English lip reading; Spanish only in language identification"
+  },
+  {
+   "pid": "isca-prajwal24_interspeech",
+   "key": "t:speechrecognitionmodelsarestronglipreaders",
+   "title": "Speech Recognition Models are Strong Lip-readers",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "English lip reading; Spanish only in language identification"
+  },
+  {
+   "pid": "isca-rouditchenko24-whisperflamingo",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual Spanish rows only"
+  },
+  {
+   "pid": "isca-rouditchenko24_interspeech",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-visual Spanish rows only"
+  },
+  {
+   "pid": "isca-sustech-chime9",
+   "key": "t:thesustechailabsystemdescriptionforchime9mcorecchallenge",
+   "title": "The SUSTech AILab System Description for CHiME-9 MCoRec Challenge",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no Spanish result"
+  },
+  {
+   "pid": "lrec22-liprtve",
+   "key": "t:liprtveanaudiovisualdatabaseforcontinuousspanishinthewild",
+   "title": "LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=lrec22-liprtve | title=LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild | authors=Gimeno-Gómez David, Martínez-Hinarejos Carlos-D.",
+   "decision": "include",
+   "first_public": "2022-06",
+   "bin": "prior",
+   "design": "trained on Spanish data only (no external visual pretraining)",
+   "reason": "LIP-RTVE corpus with GMM-HMM baselines (SD and SI)"
+  },
+  {
+   "pid": "mdpi-app13116521_sa",
+   "key": "t:comparingspeakeradaptationmethodsforvisualspeechrecognitionforcontinuousspanish",
+   "title": "Comparing Speaker Adaptation Methods for Visual Speech Recognition for Continuous Spanish",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "raining/storage cost | task_encoding=natural_utterance | task_family=sentence_recognition | extra.Task.scope=continuous-Spanish lip reading of TV newscasts w/ per-speaker adaptation | target_population=general_population, speech_impairment | tested_po",
+   "decision": "include",
+   "first_public": "2023-05",
+   "bin": "prior",
+   "design": "version of doi-10.3390-app13116521",
+   "reason": "merged version"
+  },
+  {
+   "pid": "pmc-11750490-lipbengal",
+   "key": "t:lipbengalpioneeringbengalilipreadingdatasetforpronunciationmappingthroughlipgest",
+   "title": "LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "Bengali corpus"
+  },
+  {
+   "pid": "pmc-12704605-forensic-lip",
+   "key": "t:lipreadinginspeechlanguagehearingforensicanalysisperspectivesandchallenges",
+   "title": "Lipreading in speech-language-hearing forensic analysis: perspectives and challenges",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "human forensic lipreading"
+  },
+  {
+   "pid": "pmc-12704605-forensic-lipreading",
+   "key": "t:lipreadinginspeechlanguagehearingforensicanalysisperspectivesandchallenges",
+   "title": "Lipreading in speech-language-hearing forensic analysis: perspectives and challenges",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "human forensic lipreading"
+  },
+  {
+   "pid": "arxiv-1704.08035",
+   "key": "t:automaticvisemevocabularyconstructiontoenhancecontinuouslipreadingiccv2011study",
+   "title": "Automatic Viseme Vocabulary Construction to Enhance Continuous Lip-reading",
+   "year": 2017,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2017-04",
+   "bin": "prior",
+   "design": "trained on Spanish data only (no external visual pretraining)",
+   "reason": "continuous Spanish (AV@CAR) visual-only recogniser, about 23% of words recognised; conference version of the target-cited VISIGRAPP 2017 chapter"
+  }
+ ],
+ "usual_approach": {
+  "design": "pre-trained visual speech model (English or English then Spanish) fine-tuned on Spanish data",
+  "n": 6,
+  "tier": "confirmed",
+  "population_unique": 15,
+  "pids": [
+   "arxiv-2202.13084",
+   "ib22-vsr-sat",
+   "doi-10.3390-app13116521",
+   "doi-10.1109-iccv51070.2023.01409",
+   "arxiv-2402.13004",
+   "arxiv-2407.06606"
+  ],
+  "note": "15 prior unique studies before 2024-08 (14 with records plus Fernandez-Lopez and Sukno 2022): fine-tuned supervised pre-trained model 6, Spanish data only 6 (tie), self-supervised or automatically labelled multilingual pretraining then fine-tuning 3 (pre-trained then fine-tuned in either form 9 of 15); on VLRF or LIP-RTVE 9 of 15, of which 4 fine-tune a pre-trained model, all four from the target authors."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2311.12480",
+   "role": "prior",
+   "loc": "Table 1; Sec. 7",
+   "quote": "For reference, it should be noted that about 60% WER was obtained for the speaker-independent scenario."
+  },
+  {
+   "pid": "doi-10.3390-app13116521",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "adapted VSR systems were based on a hybrid CTC/Attention architecture pretrained with hundreds of hours of data"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "role": "prior",
+   "loc": "Table II; Sec. IV-C",
+   "quote": "Ours V 60.7M 1,021 LRW, LRS2&3 58.4±1.0"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "role": "sota",
+   "loc": "Table II (VLRF, video-only)",
+   "quote": "Ours V 60.7M 1,021 LRW, LRS2&3 21.8±3.0"
+  },
+  {
+   "pid": "arxiv-2402.13004",
+   "role": "prior",
+   "loc": "Sec. 4.2",
+   "quote": "we fine-tuned the Spanish LM to the LIP-RTVE database using the 80k phrases"
+  },
+  {
+   "pid": "arxiv-2609.31961",
+   "role": "sota",
+   "loc": "Table 3 (video-only, LIP-RTVE)",
+   "quote": "68%(↓24.7%)"
+  },
+  {
+   "pid": "arxiv-2502.00464",
+   "role": "target",
+   "loc": "Table 2",
+   "quote": "Entire Model Architecture 24.8±3.4 - 34.5 ±1.2 - 59.5 ±1.2 -"
+  }
+ ],
+ "population_evaluation-of-end-to-end-continuous-spanish-lipreading-in-different-data-conditions": {
+  "cutoffs": "target first public 2025-02 (arXiv v1, 1 Feb 2025; journal online 15 Feb 2025); prior before 2024-08; [concurrent] 2024-08 to 2025-08; [later] after 2025-08",
+  "candidates": 104,
+  "included_unique_studies": {
+   "prior": 15,
+   "concurrent": 0,
+   "later": 1,
+   "target": 1
+  },
+  "prior_design_counts": {
+   "denominator": 15,
+   "pre-trained visual speech model (English or English then Spanish) fine-tuned on Spanish data": 6,
+   "trained on Spanish data only (no external visual pretraining)": 6,
+   "self-supervised or automatically labelled multilingual pretraining": 3,
+   "pre-trained then fine-tuned, either form": 9
+  },
+  "prior_on_vlrf_or_liprtve": {
+   "denominator": 9,
+   "pre-trained visual speech model (English or English then Spanish) fine-tuned on Spanish data": 4,
+   "trained on Spanish data only (no external visual pretraining)": 5,
+   "same group as the target": 7
+  },
+  "no_record_prior": "Fernandez-Lopez and Sukno (2022), end-to-end VLRF system trained on Spanish data only, about 72% WER, cited by the target (Sec. 2)"
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2407.06606",
+  "year": 2024,
+  "timing": "prior",
+  "metric": "video-only WER, VLRF test set (LIP-RTVE speaker-independent 58.4 in the same table)",
+  "value": "21.8",
+  "confirmed_in_text": true
+ },
+ "used_by": [
+  "evaluation-of-end-to-end-continuous-spanish-lipreading-in-different-data-conditions"
+ ],
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 17,
+  "fulltext_only_folders": 81,
+  "usual_approach": {
+   "design": "pre-trained visual speech model (English or English then Spanish) fine-tuned on Spanish data",
+   "n": 6,
+   "tier": "confirmed",
+   "population_unique": 15
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2407.06606",
+   "year": 2024,
+   "timing": "prior",
+   "metric": "video-only WER, VLRF test set (LIP-RTVE speaker-independent 58.4 in the same table)",
+   "value": "21.8",
+   "confirmed_in_text": true
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-2311.12480",
+   "arxiv-2402.13004",
+   "arxiv-2407.06606",
+   "doi-10.3390-app13116521"
+  ],
+  "unread": 0,
+  "confirmed_unique": 18,
+  "known_item_recall": null
+ }
+}
