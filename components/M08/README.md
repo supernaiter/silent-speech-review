@@ -109,7 +109,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`listened-speech-noninvasive-text-and-speech-output.csv`](listened-speech-noninvasive-text-and-speech-output.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Decoders of listened (heard) speech from non-invasive recordings (scalp EEG or MEG) whose output is generated language (a word, character or phoneme sequence, including sentence text) or acoustic speech (mel spectrogram, MFCC, waveform). Boundary: closed-set classification or retrieval of heard items, envelope-only reconstruction, auditory attention and match-mismatch tasks, reading, production or imagery tasks, intracranial and fMRI recordings, datasets without a decoder, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule, including those with no source text in the collection. One population for M02, M08 and M12.
-- Used in: [Enhancing Listened Speech Decoding from EEG via Parallel Phoneme Sequence Prediction](../../reviews/enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction/)
+- Used in: [Enhancing Listened Speech Decoding from EEG via Parallel Phoneme Sequence Prediction](../../reviews/enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction/), [MindVoice: Reconstructing intelligible speech from non-invasive neural signals with pretrained priors](../../reviews/mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

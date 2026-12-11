@@ -2816,6 +2816,23 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Automatic lip-reading, visual speech recognition or audio-visual speech recognition studies whose ledger names optical-camera input, classified by the visual model their full text names: recurrent network (LSTM, GRU, RNN, Elman/Jordan or stochastic recurrent), time-delay neural network, learned deep features (CNN, DBN, autoencoder, DNN), hand-crafted appearance or shape features (DCT, PCA/eigenlips, AAM, HOG, LBP), HMM or SVM classifier. Boundary: studies whose full text names no automatic recognizer or classifier (human speechreading and perception studies) are excluded; a study counts under every design its text names, related-work mentions included (upper bound); versions count once; dated against the target's first public month 2016-01.
 - Used in: [Audio-visual speech recognition using deep learning](../../reviews/audio-visual-speech-recognition-using-deep-learning/), [Comparing Phonemes and Visemes with DNN-based Lipreading](../../reviews/comparing-phonemes-and-visemes-with-dnn-based-lipreading/), [Deep Complementary Bottleneck Features for Visual Speech Recognition](../../reviews/deep-complementary-bottleneck-features-for-visual-speech-recognition/), [Lipreading using Convolutional Neural Network](../../reviews/lipreading-using-convolutional-neural-network/), [Lipreading with Long Short-Term Memory](../../reviews/lipreading-with-long-short-term-memory/)
 
+## listened-speech-noninvasive-text-decoder-pretrained-speech-model
+
+- Table: [`listened-speech-noninvasive-text-decoder-pretrained-speech-model.csv`](listened-speech-noninvasive-text-decoder-pretrained-speech-model.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Text-generating decoders of listened speech from the two corpora the target uses (Brennan EEG, Gwilliams MEG-MASC), first public before 2025-11-29 for the prior count. Boundary: retrieval or classification of heard segments or words, acoustic-only output, other corpora (including reading corpora such as ZuCo), datasets without a decoder and reviews are excluded; versions of one study count once; works the target cites are screened by the same rule, including BrainECHO (arXiv v1). Design compared: how text is generated: a pretrained speech recogniser (Whisper encoder-decoder) fed with neural input or neural-predicted speech features, a pretrained text language model (GPT/BART/T5/LLM rescoring), or word-level retrieval or classification strung into text.
+- Used in: [MindVoice: Reconstructing intelligible speech from non-invasive neural signals with pretrained priors](../../reviews/mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| NeuSpeech: Decode Neural signal as Speech |  |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024 |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals with Pretrained Priors | 2026 |  |
+| The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding |  |  |
+| BrainECHO: Semantic Brain Signal Decoding through Vector-Quantized Spectrogram Reconstruction for Whisper-Enhanced Text Generation | 2024 |  |
+| A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals | 2025 |  |
+
 ## llm-avsr-token-rate-elasticity
 
 - Table: [`llm-avsr-token-rate-elasticity.csv`](llm-avsr-token-rate-elasticity.csv) (7345 slot-filled, 740 pattern match, usual design in 2, 6 read in full)

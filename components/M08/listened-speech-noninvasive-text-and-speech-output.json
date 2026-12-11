@@ -3558,6 +3558,191 @@
   "note": "keyword pattern against the screened include set; the screen added the missed records"
  },
  "used_by": [
-  "enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction"
- ]
+  "enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction",
+  "mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors"
+ ],
+ "window_mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors": "prior = first public before 2025-11-29; [concurrent] 2025-11-29 to 2026-11-29; [later] after (target arXiv v1 2026-05-29)",
+ "screen_additions_mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors": {
+  "nosrc-arxiv-2410.14971": {
+   "title": "BrainECHO (Li et al.)",
+   "first_public": "2024-10",
+   "decision": "include",
+   "output": "text",
+   "note": "cited by the target [56]; quotes from arXiv v1"
+  },
+  "arxiv-2602.23960": {
+   "title": "SHINE (Xu et al.)",
+   "first_public": "2026-02",
+   "decision": "exclude",
+   "reason": "speech detection and phoneme classification"
+  },
+  "arxiv-2405.06459": {
+   "title": "Are EEG-to-text models working? (Jo et al.)",
+   "first_public": "2024-05",
+   "decision": "exclude",
+   "reason": "reading task (ZuCo)"
+  },
+  "arxiv-2506.02098": {
+   "title": "LibriBrain",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  "isca-sharon20_interspeech": {
+   "title": "Sound of silence in EEG",
+   "decision": "exclude",
+   "reason": "voice activity detection"
+  },
+  "cited-envelope-attention": {
+   "title": "Lalor and Foxe 2010; Destoky et al. 2019; O'Sullivan et al. 2015; Xu et al. 2022",
+   "decision": "exclude",
+   "reason": "envelope tracking or auditory attention"
+  },
+  "bioeng-10-00649-imagined-eeg": {
+   "title": "Abdulghani et al. 2023",
+   "decision": "exclude",
+   "reason": "imagined speech classification"
+  },
+  "cited-invasive": {
+   "title": "target references [4]-[9], [50], [51]",
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  }
+ },
+ "prior_time_tally_mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors": {
+  "population_prior_unique": 19,
+  "prior_studies": [
+   "AVAE25",
+   "CCN24",
+   "CL20",
+   "DMF25",
+   "ECHO24",
+   "FANG24",
+   "FEP25",
+   "FESDE24",
+   "K19",
+   "K20a",
+   "K20b",
+   "MAD24",
+   "MMM25",
+   "NGPT24",
+   "NS24",
+   "PEN25",
+   "SR23",
+   "SSM25",
+   "UNL25"
+  ],
+  "design_counts": [
+   {
+    "design": "text output only (word, phoneme or sentence sequence)",
+    "n": 11,
+    "of": 19
+   },
+   {
+    "design": "acoustic output (mel, MFCC or waveform regression, with or without an auxiliary phoneme head)",
+    "n": 7,
+    "of": 19
+   },
+   {
+    "design": "both text and acoustic output from separate models",
+    "n": 1,
+    "of": 19,
+    "pids": [
+     "arxiv-1908.05743-eegasr"
+    ]
+   },
+   {
+    "design": "speech synthesised from decoded text with a pretrained TTS model",
+    "n": 0,
+    "of": 19
+   },
+   {
+    "design": "voice or timbre of the output predicted from the neural signal",
+    "n": 0,
+    "of": 19
+   }
+  ],
+  "concurrent_speech_output_on_target_corpora": 0,
+  "any_signal_precedents": {
+   "doi-10.1038-s41586-023-06443-4": "ECoG attempted speech; decoded speech converted to a personalised voice with a zero-shot voice-conversion model conditioned on a recorded clip (2023)",
+   "isca-geng25b_interspeech": "stereotactic EEG (Single-Word-Production Dutch-iBIDS); neural features mapped to the speaker embedding of a pretrained zero-shot voice-conversion model (Interspeech 2025)",
+   "arxiv-2512.22146": "[concurrent] EEG during spoken and imagined speech; decoded text resynthesised with a voice-cloning TTS (2025-12)",
+   "pmc-12962650-hiresrecon": "ECoG, perceived TIMIT sentences, nine participants: acoustic pathway plus word-token TTS pathway merged by voice cloning (CosyVoice 2.0); bioRxiv 2025-09 (10.1101/2025.09.24.678428), eLife 10.7554/eLife.109400; not cited by the target"
+  }
+ },
+ "usual_approach_at_target_time_mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors": {
+  "design": "acoustic regression to mel, MFCC or a speech latent with a vocoder or decoder, or text-only output",
+  "n": 18,
+  "of": 19,
+  "tier": "confirmed",
+  "note": "No prior study in the population synthesises speech from decoded text or predicts the output voice from the neural signal."
+ },
+ "state_of_the_art_mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors": {
+  "value": "–",
+  "note": "No earlier, concurrent or later study in the population reports speech output on the Brennan or Gwilliams corpora; the best acoustic-output result on another corpus (SENSE, N400) uses MCD and Whisper WER, a different task and measure."
+ },
+ "read_fulltext_mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors": [
+  {
+   "pid": "arxiv-2605-31173-mindvoice",
+   "role": "target",
+   "loc": "Sec. 5.4",
+   "quote": "After ablating the acoustic-level stream, only representation similarity metrics such as HuBert and WavLM show slight decreases"
+  },
+  {
+   "pid": "pmc-12962650-hiresrecon",
+   "role": "prior",
+   "loc": "Abstract; Methods",
+   "quote": "These two pathways merge via voice cloning to combine both acoustic and linguistic validity."
+  },
+  {
+   "pid": "isca-geng25b_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Our method integrates an EEG feature extraction module with an alignment module to map EEG features to speaker-specific voice features."
+  },
+  {
+   "pid": "nosrc-arxiv-2410.14971",
+   "role": "prior",
+   "loc": "Whisper Finetuning (arXiv v1)",
+   "quote": "After obtaining the predicted Mel spectrogram, it is fed into the pretrained Whisper-base model to decode tokens."
+  },
+  {
+   "pid": "arxiv-2512.22146",
+   "role": "concurrent",
+   "loc": "TTS Model Few-shot Fine-tuning",
+   "quote": "For personalized speech synthesis, the xTTS-v2 model was employed, which supports multilingual speech synthesis and enables speaker voice cloning with a small amount of data."
+  }
+ ],
+ "novelty_check_mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors": {
+  "search": "whole collection: papers naming voice cloning or zero-shot TTS / voice conversion together with EEG, MEG, ECoG, sEEG or intracranial recordings",
+  "read_at_matching_passage": "all 36",
+  "same_design": [
+   "pmc-12962650-hiresrecon (+ pmc-12962650-dualpath, doi-10.7554-elife.109400: one study)"
+  ],
+  "neural_predicted_voice": [
+   "isca-geng25b_interspeech (+ isca-geng25b-eegvc: one study)"
+  ],
+  "recorded_voice_clip_or_voice_cloned_training_target": [
+   "doi-10.1038-s41586-023-06443-4",
+   "doi-10.1038-s41586-025-09127-3"
+  ],
+  "concurrent": [
+   "arxiv-2512.22146 (four version records)",
+   "doi-10.64898-2026.03.02.709171"
+  ],
+  "other": "reference-list mentions, reviews, EMG voice-timbre control and the target itself",
+  "same_design_unique_studies": 1,
+  "records": 36,
+  "plain_tts_output_scalp_eeg_outside_listening": [
+   "arxiv-2502.17465 (reading corpus, TTS of decoded text)",
+   "arxiv-2402.15011 (EEG-selected answers played by TTS)",
+   "doi-10.1007-s41133-016-0001-z (EEG-classified subvocalized words drive a synthesizer)"
+  ],
+  "note": "The voice-cloning terms do not match plain text-to-speech; plain TTS output from scalp EEG was checked separately and has no predicted voice."
+ },
+ "known_item_recall_mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors": {
+  "found": 8,
+  "recall": 0.35,
+  "note": "keyword pattern of this topic against the 23 records (versions included) of the 19 prior studies",
+  "known_items": 23
+ }
 }
