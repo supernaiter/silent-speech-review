@@ -1,0 +1,55 @@
+{
+ "target": "arxiv-2505.21304",
+ "first_public": "2025-05",
+ "window": "prior before 2024-11-27; concurrent 2024-11-27 to 2025-11-27; later after",
+ "setting": "decoders of speech or language content from non-invasive brain recordings; M06 restricted to fMRI with MEG/EEG precedent named",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Passive listening to Moth stories, 6 to 16.5 h per participant",
+  "M02": "Sentence embeddings of the transcript with preceding context",
+  "M04": "Perception only, offline",
+  "M05": "3T fMRI, 2.6 mm, TR 2 s; 4096 voxels selected by encoding score",
+  "M07": "No language model; closed candidate set",
+  "M08": "Ranked chunk identity",
+  "M09": "None",
+  "M10": "None",
+  "M11": "Transcripts; training, validation and test from different runs",
+  "M12": "Top-10 retrieval, 5 or 15 folds, 95% CI over folds",
+  "M13": "Laboratory 3T scanner, eight healthy listeners"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "noninvasive-language-decoder-training-data-scale",
+   "reuse": "components/M03/noninvasive-language-decoder-training-data-scale.json",
+   "inclusion_rule": "Non-invasive speech or language decoders whose text states the training amount, prior window before 2024-11-27; designs: amount stated only; within-participant amount analysis; number of training participants varied; training-stimulus overlap across participants varied at fixed training size. Boundary as in the topic table; versions once.",
+   "design_field": "training-amount and training-population design",
+   "metric": "top-10 retrieval or decoding score against training amount, participants and shared stimuli",
+   "better": "higher"
+  },
+  {
+   "slot": "M06",
+   "topic": "fmri-language-decoder-training-objective",
+   "inclusion_rule": "Decoders of speech or language content from fMRI (alone or with EEG), prior before 2024-11-27; design: training objective (classification, regression to embeddings, encoding-model likelihood, generation loss, brain-to-text contrastive term). Boundary: visual-stimulus decoders, analyses without a content decoder, vocal-tract MRI, reviews excluded; versions once.",
+   "design_field": "training objective",
+   "metric": "retrieval top-k on the same data",
+   "better": "higher"
+  }
+ ],
+ "deciding_priors": {
+  "M03": [
+   "pmc-11304553-fmri-semrec",
+   "arxiv-2311.09889",
+   "arxiv-2208.12266-natmi"
+  ],
+  "M06": [
+   "arxiv-2405.07840",
+   "arxiv-2403.17516",
+   "arxiv-2208.12266-natmi"
+  ]
+ }
+}
