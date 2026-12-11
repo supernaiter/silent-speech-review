@@ -3988,6 +3988,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding concept representations in aphasia after stroke | 2025 |  |
 | Simultaneously uncovering the patterns of brain regions involved in different story reading subprocesses | 2014 |  |
 
+## fmri-text-decoder-voxel-feature-reduction
+
+- Table: [`fmri-text-decoder-voxel-feature-reduction.csv`](fmri-text-decoder-voxel-feature-reduction.csv) (7345 slot-filled, 47 pattern match, usual design in 8, 4 read in full)
+- Inclusion rule: fMRI decoders of language stimuli (heard, read or imagined words, sentences or stories) whose output is multi-word language (generated word sequences, language-model candidates selected by a brain model, or retrieval of sentences), the population of the published fMRI language-decoder table, versions merged. Design compared: how voxels are reduced to the feature vector that enters the decoder: atlas ROI means (the target), PCA, voxel selection or voxel subsets, a learned encoder over the full volume, or atlas-grouped voxels with learned per-ROI layers. Boundary: image- or video-evoked captioning, EEG, MEG and intracranial decoders are excluded; ROI subsets used only for analysis do not count as the decoder input; works the target cites are screened by the same rule (Pereira et al. 2018 is not in the collection and is not classified). prior = first public before 2025-11; [concurrent] 2025-11 to 2026-11 (target first public 2026-05, CMCL 2026 proceedings); [later] after 2026-11.
+- Used in: [Brain-to-Text Decoding with Brain Atlases and Brain Foundation Models](../../reviews/brain-to-text-decoding-with-brain-atlases-and-brain-foundation-models/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Language Reconstruction with Brain Predictive Coding from fMRI Data | 2026 |  |
+| Brain2Word: Decoding Brain Activity for Language Generation | 2020 |  |
+| BrainLLM: Generative Language Decoding from Brain Recordings | 2023 |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| Modality-Agnostic fMRI Decoding of Vision and Language | 2024 |  |
+| MapGuide: A Simple yet Effective Method to Reconstruct Continuous Language from Brain Activities |  |  |
+| Open-vocabulary Auditory Neural Decoding Using fMRI-prompted LLM | 2024 |  |
+| How Many Bytes Can You Take Out Of Brain-To-Text Decoding? |  |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| Optimizing fMRI Data Acquisition for Decoding Natural Speech with Limited Participants | 2025 |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2023 |  |
+| Semantic language decoding across participants and stimulus modalities | 2025 |  |
+| Decoding concept representations in aphasia after stroke | 2025 |  |
+| Simultaneously uncovering the patterns of brain regions involved in different story reading subprocesses | 2014 |  |
+
 ## fmri-viewed-image-caption-decoder-modality-fusion
 
 - Table: [`fmri-viewed-image-caption-decoder-modality-fusion.csv`](fmri-viewed-image-caption-decoder-modality-fusion.csv) (7345 slot-filled, 15 pattern match, usual design in 6, 6 read in full)

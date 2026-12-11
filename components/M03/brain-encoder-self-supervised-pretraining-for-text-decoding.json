@@ -9295,6 +9295,92 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "brain-to-text-decoding-with-brain-atlases-and-brain-foundation-models",
   "eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer"
- ]
+ ],
+ "prior_time_tally_brain-to-text-decoding-with-brain-atlases-and-brain-foundation-models": {
+  "window": "prior = first public before 2025-11; [concurrent] 2025-11 to 2026-11 (target first public 2026-05, CMCL 2026 proceedings); [later] after 2026-11",
+  "population": "the 13 prior fMRI language decoders of the M06 voxel-reduction topic of this review (labels assigned per study)",
+  "population_prior_unique": 13,
+  "design_counts": [
+   {
+    "design": "brain encoder pre-trained without labels (signal reconstruction)",
+    "n": 2,
+    "of": 13,
+    "tier": "confirmed (labels assigned per study at the method passage)",
+    "pids": [
+     "arxiv-2009.04765",
+     "arxiv-2312.10987"
+    ]
+   }
+  ],
+  "closest": "arxiv-2009.04765 (Brain2Word, 2020-09): reconstruction pre-training on extra sentence scans, +0.0173 pairwise accuracy (Table 1); arxiv-2312.10987 (2023-12) reruns UniCoRN with reconstruction pre-training on Narratives fMRI; across signals, arxiv-2405.02165 (EEG2Text, 2024-05)",
+  "note": "The target adds a frozen fMRI encoder pre-trained on other people's non-linguistic recordings (about 6,700 h, Caro et al. 2024); no prior fMRI language decoder among the 13 uses one."
+ },
+ "screen_brain-to-text-decoding-with-brain-atlases-and-brain-foundation-models": {
+  "included_prior_fmri": [
+   "pmc-4245107-storyfmri",
+   "arxiv-2009.04765",
+   "doi-10.1038-s41593-023-01304-9",
+   "arxiv-2311.09889",
+   "arxiv-2312.10987",
+   "arxiv-2403.11771",
+   "arxiv-2403.17516",
+   "arxiv-2405.07840",
+   "arxiv-2405.14055",
+   "acl2026-pred-fmri",
+   "pmc-11903136-crosssemdec",
+   "arxiv-2505.10356",
+   "arxiv-2505.21304"
+  ],
+  "any_signal_prior_with_design": [
+   "arxiv-2405.02165"
+  ],
+  "prior_with_design_fmri": [
+   "arxiv-2009.04765",
+   "arxiv-2312.10987"
+  ]
+ },
+ "state_of_the_art_brain-to-text-decoding-with-brain-atlases-and-brain-foundation-models": {
+  "pid": "cmcl-2026-akama-brain2text",
+  "year": 2026,
+  "timing": "target",
+  "metric": "Narratives listening, frozen GPT-2 small, no warm-up: frozen pre-trained fMRI encoder over AAL-424 ROI means against the ROI means alone; no other fMRI text decoder reports this comparison",
+  "value": "0.1282 vs 0.1276",
+  "unit": "BLEU-1"
+ },
+ "read_fulltext_brain-to-text-decoding-with-brain-atlases-and-brain-foundation-models": [
+  {
+   "pid": "arxiv-2405.02165",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "we conduct pre-training of the transformer model by reconstructing randomly masked EEG signals from the input data"
+  },
+  {
+   "pid": "arxiv-2009.04765",
+   "role": "prior",
+   "loc": "Sec. Unsupervised pretraining; Table 1",
+   "quote": "we pretrain our model on the sentence scans using exclusively the reconstruction loss Lrec"
+  },
+  {
+   "pid": "arxiv-2312.10987",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "the encoder is first pre-trained with a brain signal reconstruction task"
+  }
+ ],
+ "known_item_recall_brain-to-text-decoding-with-brain-atlases-and-brain-foundation-models": {
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed": [],
+  "seeds": [
+   "arxiv-2405.02165",
+   "arxiv-2311.09889",
+   "doi-10.1038-s41593-023-01304-9",
+   "cmcl-2026-akama-brain2text",
+   "arxiv-2009.04765",
+   "arxiv-2312.10987"
+  ]
+ }
 }
