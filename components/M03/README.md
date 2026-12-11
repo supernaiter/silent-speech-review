@@ -1766,6 +1766,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Setting above (closed-loop intracranial speech decoders); classified by calibration regime across days: decoder trained or refit in the session or on the day of use; trained on data accumulated over weeks or months and refit; or one frozen decoder (and frozen normalization) used online for a month or more. Boundary: offline stability analyses are noted but do not count as online use; non-speech BCIs (cursor, click) are named from the target's own citations, not counted.
 - Used in: [Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months](../../reviews/stable-decoding-from-a-speech-bci-enables-control-for-an-individual-with-als/)
 
+## intracranial-semantic-decoder-training-unit
+
+- Table: [`intracranial-semantic-decoder-training-unit.csv`](intracranial-semantic-decoder-training-unit.csv) (3268 slot-filled, 17 pattern match, usual design in 4, 4 read in full)
+- Inclusion rule: Same population and include/exclude decisions as the M08 topic intracranial-semantic-category-decoding. Design compared: whether the decoder is trained and tested within each participant with trials (words) as the cross-validation unit, or pools samples across participants.
+- Used in: [Spatiotemporal Dynamics in Prespeech Semantic Category Decoding: An Intracranial EEG Study](../../reviews/spatiotemporal-dynamics-in-prespeech-semantic-category-decoding-an-intracranial-eeg-study/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+| All spectral frequencies of neural activity reveal semantic representation in the human anterior ventral temporal cortex | 2025 |  |
+| Decoding semantics from natural speech using human intracranial EEG | 2025 |  |
+| Representational similarity learning reveals a graded multidimensional semantic space in the human brain | 2024 |  |
+| All spectral frequencies of neural activity reveal semantic representation in the human anterior temporal lobe | 2026 |  |
+| Evidence for a deep, distributed and dynamic code for animacy in human ventral anterior temporal cortex | 2021 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract concepts | 2022 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+| First-Pass Selectivity for Semantic Categories in Human Anteroventral Temporal Lobe | 2011 |  |
+| Decoding semantic information from human electrocorticographic (ECoG) signals | 2011 |  |
+| Semantic attributes are encoded in human electrocorticographic signals during visual object recognition | 2017 |  |
+
 ## length-curriculum
 
 - Table: [`length-curriculum.csv`](length-curriculum.csv) (18 confirmed, 71 candidates read, 5 unread)
