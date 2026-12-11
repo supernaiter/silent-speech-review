@@ -1,0 +1,421 @@
+{
+ "topic": "multi-encoder-decorrelation-and-text-contrastive-objective",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "decorrelation loss|decorrelation objective|Barlow Twins|redundancy[- ]reduction|inter-encoder decorrelation|cross-correlation (loss|matrix)|orthogonality (loss|constraint|regulari)|HSIC",
+ "scope": "whole collection, main text (reference lists removed)",
+ "inclusion_rule": "Same T12 decoder population as the area-44 topic; design compared: the training objective of the neural encoder(s): phoneme CTC, sequence cross-entropy through a language-model decoder, an added neural-text contrastive term, an added decorrelation term between encoders. Absence check for the decorrelation term over the whole collection (main text): decorrelation loss/objective, Barlow Twins, redundancy reduction, cross-correlation loss or matrix, orthogonality loss/constraint, HSIC; a match counts only if it is a training term between neural encoders of a decoder.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 25,
+  "string_match_unique": 22,
+  "fulltext_only_folders": 0,
+  "candidates_judged": 27,
+  "population_included": 22
+ },
+ "usual_approach": {
+  "design": "phoneme CTC or sequence cross-entropy only (no neural-text contrastive or decorrelation term)",
+  "n": 8,
+  "tier": "confirmed",
+  "population_unique": 8,
+  "pids": [
+   "doi-10.1038-s41586-023-06377-x",
+   "arxiv-2406.11568",
+   "arxiv-2411.10657",
+   "arxiv-2412.17227",
+   "arxiv-2501.09459",
+   "arxiv-2507.02800"
+  ],
+  "other_designs": {
+   "neural-text contrastive term": 0,
+   "decorrelation term between encoders": 0
+  },
+  "note": "8 of 8 prior T12 decoders train with CTC or cross-entropy alone. Outside these recordings, neural-text contrastive alignment precedes the target (Neuro2Semantic, intracranial EEG, 2025-05); on these recordings it first appears in the concurrent BIT (2025-11). No decoder in the collection adds a decorrelation term between encoders."
+ },
+ "recall_sample": {
+  "pattern": "decorrelation loss|decorrelation objective|Barlow Twins|redundancy[- ]reduction|inter-encoder decorrelation|cross-correlation (loss|matrix)|orthogonality (loss|constraint|regulari)|HSIC",
+  "main_text_matches_unique": 22,
+  "result": "Every match was judged: besides the target, matches are feature descriptions (cross-correlation matrices), PCA/CCA constraints, hardware redundancy reduction, and one AVSR paper whose decorrelation loss acts between tokens of one LLM, not between encoders (Anand et al. 2025). None trains a decorrelation term between neural encoders."
+ },
+ "candidates": [
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "key": "t:ahighperformancespeechneuroprosthesis",
+   "title": "A high-performance speech neuroprosthesis",
+   "year": 2023,
+   "first_public": "2023-01",
+   "timing": "prior",
+   "decision": "include",
+   "design": "phoneme RNN with CTC, n-gram LM",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "key": "t:acrossmodalapproachtosilentspeechwithllmenhancedrecognition",
+   "title": "A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition",
+   "year": 2024,
+   "first_public": "2024-03",
+   "timing": "prior",
+   "decision": "include",
+   "design": "benchmark phoneme RNN; LLM rescoring; its contrastive losses align EMG and audio, not T12 neural data and text",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2406.11568",
+   "key": "t:towardsanendtoendframeworkforinvasivebrainsignaldecodingwithlargelanguagemodels",
+   "title": "Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models",
+   "year": 2024,
+   "first_public": "2024-06",
+   "timing": "prior",
+   "decision": "include",
+   "design": "feature-extractor pretraining, then LLM cross-entropy; no contrastive or decorrelation term",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2411.10657",
+   "key": "t:braintotextdecodingwithcontextawareneuralrepresentationsandlargelanguagemodels",
+   "title": "Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models",
+   "year": 2024,
+   "first_public": "2024-11",
+   "timing": "prior",
+   "decision": "include",
+   "design": "diphone/phoneme CTC; no contrastive or decorrelation term",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2412.17227",
+   "key": "t:braintotextbenchmark24lessonslearned",
+   "title": "Brain-to-Text Benchmark '24: Lessons Learned",
+   "year": 2024,
+   "first_public": "2024-12",
+   "timing": "prior",
+   "decision": "include",
+   "design": "phoneme CTC RNNs, n-gram + LLM; no contrastive or decorrelation term",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2501.09459",
+   "key": "p:arxiv-2501.09459",
+   "title": "Teaching Wav2Vec2 the language of the brain",
+   "year": 2025,
+   "first_public": "2025-01",
+   "timing": "prior",
+   "decision": "include",
+   "design": "wav2vec 2.0 encoder with CTC; no neural-text contrastive or decorrelation term",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2501.06326",
+   "key": "t:oncreatingabraintotextdecoder",
+   "title": "On Creating A Brain-To-Text Decoder",
+   "year": 2025,
+   "first_public": "2025-01",
+   "timing": "prior",
+   "decision": "include",
+   "design": "CTC; contrastive only as wav2vec pretraining; no neural-text alignment or decorrelation term",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2507.02800",
+   "key": "t:timemaskedtransformerswithlightweighttesttimeadaptationforneuralspeechdecoding",
+   "title": "Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding",
+   "year": 2025,
+   "first_public": "2025-07",
+   "timing": "prior",
+   "decision": "include",
+   "design": "phoneme CTC Transformer; no contrastive or decorrelation term",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2511.21740",
+   "key": "t:acrossspeciesneuralfoundationmodelforendtoendspeechdecoding",
+   "title": "A cross-species neural foundation model for end-to-end speech decoding",
+   "year": 2025,
+   "first_public": "2025-11",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "neural-text contrastive aligner + LLM cross-entropy (same Aero1-Audio decoder); no decorrelation term; concurrent, excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "pmc-12871243-xbrain",
+   "key": "t:crossbraintransferofhighperformanceintracorticalspeechandhandwritingbcis",
+   "title": "Cross-brain transfer of high-performance intracortical speech and handwriting BCIs",
+   "year": 2026,
+   "first_public": "2026-01",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.27.708564",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech brain computer interfaces",
+   "year": 2026,
+   "first_public": "2026-02",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2603.14002",
+   "key": "t:lightbeamanaccurateandmemoryefficientctcdecoderforspeechneuroprostheses",
+   "title": "LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses",
+   "year": 2026,
+   "first_public": "2026-03",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2603.18299",
+   "key": "t:alignadversariallearningforgeneralizablespeechneuroprosthesis",
+   "title": "ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis",
+   "year": 2026,
+   "first_public": "2026-03",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2603.20246",
+   "key": "t:decodingthedecodercontextualsequencetosequencemodelingforintracorticalspeechdeco",
+   "title": "Decoding the decoder: Contextual sequence-to-sequence modeling for intracortical speech decoding",
+   "year": 2026,
+   "first_public": "2026-03",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2605.00025",
+   "key": "t:modalselfsupervisedneuralmodalitydiscoveryviadecorrelationforspeechneuroprosthes",
+   "title": "MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis",
+   "year": 2026,
+   "first_public": "2026-04",
+   "timing": "target",
+   "decision": "include",
+   "design": "CE + neural-text contrastive + inter-encoder decorrelation in one shared projection",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2605.24313",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "first_public": "2026-05",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "pmc-13251988-deepems",
+   "key": "t:neuraldecodingofspeechusingdeepneuralensembles",
+   "title": "Neural decoding of speech using deep neural ensembles",
+   "year": 2026,
+   "first_public": "2026-06",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.08.737343",
+   "key": "t:diffusionlatentrepresentationsforneuraldecoding",
+   "title": "Diffusion Latent Representations for Neural Decoding",
+   "year": 2026,
+   "first_public": "2026-07",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2607.26751",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": 2026,
+   "first_public": "2026-07",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "pmc-13483768-speechnp",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "first_public": "2026-07",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2609.33538",
+   "key": "t:jevmatches7blanguagemodelsforspeechneuroprosthesisrescoring",
+   "title": "Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring",
+   "year": 2026,
+   "first_public": "2026-09",
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2611.29457",
+   "key": "t:masbitamultiagentsystemforendtoendbraintotextdecoding",
+   "title": "MAS-BIT: A multi-agent system for end-to-end brain-to-text decoding",
+   "year": 2026,
+   "first_public": "2026-11",
+   "timing": "later",
+   "decision": "include",
+   "design": "excluded from the prior count",
+   "reason": "T12 sentence decoder"
+  },
+  {
+   "pid": "arxiv-2603.13321",
+   "key": "t:brainwhispererleveraginglargescaleasrmodelsforneuralspeechdecoding",
+   "title": "BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding",
+   "year": 2026,
+   "first_public": "2026-03",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "T15 data only",
+   "reason": "T15 data only"
+  },
+  {
+   "pid": "arxiv-2604.16441",
+   "key": "t:iphonemebraintotextcommunicationforalsusingconformerxldecoding",
+   "title": "iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding",
+   "year": 2026,
+   "first_public": "2026-04",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "T15 data only",
+   "reason": "T15 data only"
+  },
+  {
+   "pid": "pmc-11328962-rapidcal",
+   "key": "t:anaccurateandrapidlycalibratingspeechneuroprosthesis",
+   "title": "An Accurate and Rapidly Calibrating Speech Neuroprosthesis",
+   "year": 2024,
+   "first_public": "2024-08",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "participant T15",
+   "reason": "participant T15"
+  },
+  {
+   "pid": "arxiv-2311.03611",
+   "key": "t:plugandplaystabilityforintracorticalbraincomputerinterfacesaoneyeardemonstration",
+   "title": "Plug-and-Play Stability for Intracortical Brain-Computer Interfaces",
+   "year": 2023,
+   "first_public": "2023-11",
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "handwriting decoder",
+   "reason": "handwriting decoder"
+  },
+  {
+   "pid": "pmc-13375540-ltbci",
+   "key": "t:longtermindependentuseofanintracorticalbraincomputerinterfaceforspeechandcursorc",
+   "title": "Long-term independent use of an intracortical brain-computer interface for speech",
+   "year": 2026,
+   "first_public": "2026",
+   "timing": "date unresolved",
+   "decision": "exclude",
+   "design": "participant other than T12",
+   "reason": "participant other than T12"
+  }
+ ],
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2406.11568",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "(WER) of 26.3% on the test dataset"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "role": "prior",
+   "loc": "Extended Data Fig. (RNN design choices, panel d)",
+   "quote": "word error rates from IFG recordings appear to be at chance level (~100%)"
+  },
+  {
+   "pid": "arxiv-2611.29457",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "with word error rates of 6.929% on ’24 and 3.606% on the ’25 public test set"
+  },
+  {
+   "pid": "isca-shams25-neuro2sem",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 2 (intracranial EEG, outside the T12 population)",
+   "quote": "adapter to align neural data with a pre-trained text embed- ding space [25, 26] using a contrastive loss function"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-2611.29457",
+  "year": 2026,
+  "timing": "later",
+  "metric": "WER, Brain-to-Text '24 hidden holdout, end-to-end (no external n-gram LM); one model, one seed, encoders initialised from BIT encoders pretrained without labels on additional recordings; greedy decoding",
+  "value": "6.929",
+  "unit": "%"
+ },
+ "used_by": [
+  "modal-self-supervised-neural-modality-discovery-via-decorrelation-for-speech-neuroprosthesis"
+ ],
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 22,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "phoneme CTC or sequence cross-entropy only (no neural-text contrastive or decorrelation term)",
+   "n": 8,
+   "tier": "confirmed",
+   "population_unique": 8
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2611.29457",
+   "year": 2026,
+   "timing": "later",
+   "metric": "WER, Brain-to-Text '24 hidden holdout, end-to-end (no external n-gram LM); one model, one seed, encoders initialised from BIT encoders pretrained without labels on additional recordings; greedy decoding",
+   "value": "6.929",
+   "unit": "%"
+  },
+  "read": 4,
+  "read_prior": [
+   "arxiv-2406.11568",
+   "doi-10.1038-s41586-023-06377-x",
+   "isca-shams25-neuro2sem"
+  ],
+  "unread": 0,
+  "confirmed_unique": 22,
+  "known_item_recall": null
+ },
+ "read_concurrent": [
+  {
+   "pid": "arxiv-2511.21740",
+   "timing": "concurrent",
+   "loc": "Fig. 2 caption; Sec. 3.2",
+   "quote": "A modality aligner trained with contrastive learning projects mean-pooled neural and text embeddings into"
+  },
+  {
+   "pid": "arxiv-2510.22603",
+   "timing": "concurrent",
+   "loc": "Abstract (nearest keyword match; token-level, not between encoders)",
+   "quote": "we introduce a simple decorrelation loss that reduces cosine similarity between BOS and other tokens"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Cued attempted sentences (T12)"
+     ],
+     "field": "Cued attempted speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark recordings."
+    },
+    "M02": {
+     "choice": [
+      "Phoneme CTC pretraining of the area-6v encoder"
+     ],
+     "field": "Phoneme CTC pretraining",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in Feng et al. 2024."
+    },
+    "M03": {
+     "choice": [
+      "CE + text contrastive + inter-encoder decorrelation, shared space"
+     ],
+     "field": "CTC or cross-entropy only, 8 of 8 prior T12 decoders",
+     "n": 8,
+     "matched": 8,
+     "verdict": "ahead",
+     "note": "New objective on these recordings; its share is 2.3 points on the tuning split."
+    },
+    "M04": {
+     "choice": [
+      "Attempted speech"
+     ],
+     "field": "Attempted speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark task."
+    },
+    "M05": {
+     "choice": [
+      "Areas 6v and 44 (three encoders)"
+     ],
+     "field": "Area 6v only, stated in 4 of 8 prior; area 44 kept in 0 of 8",
+     "n": 8,
+     "matched": 4,
+     "verdict": "standard",
+     "note": "New input; gain not separated from encoder count."
+    },
+    "M06": {
+     "choice": [
+      "ResCNN + BiGRU encoder, utterance-level side encoders, QLoRA audio-LLM (Aero-1-Audio-1.5B)"
+     ],
+     "field": "GRU encoder; LLM decoder as in Feng et al.",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Front end and decoder differ from Feng et al.; same decoder as concurrent BIT."
+    },
+    "M07": {
+     "choice": [
+      "LLM decoder, no external n-gram LM"
+     ],
+     "field": "n-gram LM plus LLM rescoring",
+     "matched": null,
+     "verdict": "standard",
+     "note": "End-to-end setting."
+    },
+    "M08": {
+     "choice": [
+      "Sentence text"
+     ],
+     "field": "Sentence text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark output."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Benchmark labels; parser-derived probe labels"
+     ],
+     "field": "Benchmark sentence labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Probe labels from a rule-based parser."
+    },
+    "M12": {
+     "choice": [
+      "5 seeds, 95% CI; selection and all ablations on the labelled tuning split"
+     ],
+     "field": "Seed spread reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Holdout scored for the main comparison only."
+    },
+    "M13": {
+     "choice": [
+      "Offline; no latency or memory"
+     ],
+     "field": "Offline benchmark scoring",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No decoding cost for a 1.5B decoder."
+    }
+   }
+  }
+ ]
+}

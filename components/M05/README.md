@@ -525,6 +525,37 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech or silent-speech decoding studies whose ledger names a skin-mounted mechanical sensor (strain sensor or gauge, piezoresistive, piezoelectric or triboelectric film, textile or crack-based sensor, artificial throat); the design compared is the number of sensing channels (one versus several) and the placement (throat or neck versus face). Boundary: contactless radar and palatal pressure plates are excluded when read; reviews counted but not used as state of the art.
 - Used in: [Decoding lip language using triboelectric sensors with deep learning](../../reviews/decoding-lip-language-using-triboelectric-sensors-with-deep-learning/), [Force-induced ion generation in zwitterionic hydrogels for a sensitive silent-speech sensor](../../reviews/force-induced-ion-generation-in-zwitterionic-hydrogels-for-a-sensitive-silent-speech-sensor/), [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../../reviews/ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/), [Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces](../../reviews/ultrathin-crystalline-silicon-based-strain-gauges-with-deep-learning-algorithms-for-silent-speech-in/)
 
+## t12-area-44-decoder-input
+
+- Table: [`t12-area-44-decoder-input.csv`](t12-area-44-decoder-input.csv) (7329 slot-filled, 38 pattern match, usual design in 4, 6 read in full)
+- Inclusion rule: Text decoders trained and scored on the T12 attempted-speech recordings (Willett 2023 / Brain-to-Text '24), first public before 2025-10; design compared: whether the area-44 arrays feed the decoder. Boundary: decoders on other participants (T15, T16) or handwriting are excluded; analysis-only papers that classify from area 44 without a sentence decoder are excluded; ECoG grids that cover inferior frontal cortex are a different recording and excluded.
+- Used in: [MoDAl: Self-supervised neural modality discovery via decorrelation for speech neuroprosthesis](../../reviews/modal-self-supervised-neural-modality-discovery-via-decorrelation-for-speech-neuroprosthesis/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition | 2024 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models | 2024 |  |
+| Brain-to-Text Benchmark '24: Lessons Learned | 2024 |  |
+| Teaching Wav2Vec2 the language of the brain | 2025 |  |
+| On Creating A Brain-To-Text Decoder | 2025 |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding | 2025 |  |
+| A cross-species neural foundation model for end-to-end speech decoding | 2025 |  |
+| Cross-brain transfer of high-performance intracortical speech and handwriting BCIs | 2026 |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces | 2026 |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis | 2026 |  |
+| Decoding the decoder: Contextual sequence-to-sequence modeling for intracortical speech decoding | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| Diffusion Latent Representations for Neural Decoding | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring | 2026 |  |
+| MAS-BIT: A multi-agent system for end-to-end brain-to-text decoding | 2026 |  |
+
 ## ultrasound-probe-head-stabilization
 
 - Table: [`ultrasound-probe-head-stabilization.csv`](ultrasound-probe-head-stabilization.csv) (7329 slot-filled, 94 pattern match, usual design in 7, 6 read in full)

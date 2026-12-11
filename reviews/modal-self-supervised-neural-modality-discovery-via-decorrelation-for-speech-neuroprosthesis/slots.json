@@ -32,8 +32,8 @@
   "matched": 8,
   "matched_tier": "confirmed (unique studies, prior)",
   "verdict": "ahead",
-  "note": "Beats best prior end-to-end; decorrelation adds 0.4 on the test set.",
-  "sota": "6.929% end-to-end, '24 holdout [@zhang2026masbit] [later]"
+  "note": "New objective on these recordings; its share is 2.3 points on the tuning split.",
+  "sota": "6.929% end-to-end, '24 holdout; one model, one seed, BIT-pretrained encoders [@zhang2026masbit] [later]"
  },
  "M04": {
   "choice": [
@@ -51,24 +51,24 @@
   "choice": [
    "Areas 6v and 44 (three encoders)"
   ],
-  "field": "Area 6v only, stated in 4 of 8 prior; area 44 in 0 of 8",
+  "field": "Area 6v only, stated in 4 of 8 prior; area 44 kept in 0 of 8",
   "n": 8,
   "matched": 4,
   "matched_tier": "confirmed (unique studies, prior)",
   "verdict": "standard",
   "note": "New input; gain not separated from encoder count.",
-  "sota": "6.929% end-to-end, '24 holdout [@zhang2026masbit] [later]"
+  "sota": "6.929% end-to-end, '24 holdout; one model, one seed, BIT-pretrained encoders [@zhang2026masbit] [later]"
  },
  "M06": {
   "choice": [
-   "BiGRU encoder, utterance-level side encoders, QLoRA LLM"
+   "ResCNN + BiGRU encoder, utterance-level side encoders, QLoRA audio-LLM (Aero-1-Audio-1.5B)"
   ],
   "field": "GRU encoder; LLM decoder as in Feng et al.",
   "n": null,
   "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "standard",
-  "note": "Same decoder as concurrent BIT.",
+  "note": "Front end and decoder differ from Feng et al.; same decoder as concurrent BIT.",
   "sota": "–"
  },
  "M07": {
@@ -133,7 +133,7 @@
  },
  "M12": {
   "choice": [
-   "5 seeds, 95% CI; selection on test WER"
+   "5 seeds, 95% CI; selection and all ablations on the labelled tuning split"
   ],
   "field": "Seed spread reported",
   "n": null,
