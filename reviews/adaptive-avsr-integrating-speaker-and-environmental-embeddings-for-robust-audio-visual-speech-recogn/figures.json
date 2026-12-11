@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced speech (LRS3, VoxCeleb2)"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M02": {
+     "choice": [
+      "Self-supervised pre-training, then transcripts"
+     ],
+     "field": "Transcript supervision",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Ground-truth labels, unlike the pseudo-labels of the authors' AV-Fusion."
+    },
+    "M03": {
+     "choice": [
+      "X-vector prefixed to the Whisper encoder output"
+     ],
+     "field": "No speaker embedding fed to the recogniser",
+     "n": 232,
+     "matched": 232,
+     "verdict": "standard",
+     "note": "3 of 235 earlier AVSR decoders feed a speaker embedding [@chao2016speaker] [@miao2016opendomain] [@li2024jointspeaker]; the authors find x-vectors carry noise information (Sec. 5.3)."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; noise added to the audio only"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Microphone and lip-region video"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Noise-predictor embedding gates the concatenated audio-visual features"
+     ],
+     "field": "No estimate of the acoustic condition fed to the recogniser",
+     "n": 228,
+     "matched": 228,
+     "verdict": "standard",
+     "note": "7 of 235 earlier AVSR decoders condition on an estimate of the recording condition (6 acoustic, 1 visual scene), 5 on estimated SNR [@yu2021largevocab], 1 by classifier-selected adapters [@simic2025adapter]."
+    },
+    "M07": {
+     "choice": [
+      "Whisper decoder; decoding settings not stated"
+     ],
+     "field": "Decoding settings stated",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Sec. 4.2 gives no decoding settings."
+    },
+    "M08": {
+     "choice": [
+      "English text"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 test transcripts"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "LRS3 test, five noise sources, -5 to 10 dB; runs per model not stated"
+     ],
+     "field": "Additive-noise test without run spread",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Noise categories at test equal those of the noise-embedding training."
+    },
+    "M13": {
+     "choice": [
+      "87M parameters; test time per batch; code promised"
+     ],
+     "field": "Parameter count",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Speaker adaptation raises test time per batch from 0.58 s to 0.72 s."
+    }
+   }
+  }
+ ]
+}
