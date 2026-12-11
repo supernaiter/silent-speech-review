@@ -4785,7 +4785,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`kumar-envisioned-speech-eeg-decoder.csv`](kumar-envisioned-speech-eeg-decoder.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Decoders evaluated on the Kumar et al. (2018) envisioned-speech EEG recordings (Emotiv EPOC+, 14 channels, 128 Hz, 23 participants, 10 characters, 10 digits and 10 objects, one 10 s imagination period per class per participant), first public before 2025-10 (prior); 2025-10 to 2026-09 is [concurrent]. Versions of one study count once. Boundary: works that only cite the dataset, other Emotiv or Arabic envisioned-speech recordings, reviews, and subject-identification studies are excluded; decoders on these recordings that the target cites are included even without source text in the collection, with their design taken from the target's description. Design compared: decoder family and preprocessing (band filtering, ICA artifact removal) on 10-class and 30-class accuracy.
-- Used in: [EEG imagined speech neuro-signal preprocessing and deep learning classification](../../reviews/eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification/)
+- Used in: [EEG imagined speech neuro-signal preprocessing and deep learning classification](../../reviews/eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification/), [Speech decoding from EEG signals](../../reviews/speech-decoding-from-eeg-signals/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -4802,6 +4802,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 | ThoughtViz (Tirupattur et al., ACM Multimedia 2018) | 2018 |  |
 | Deep spatio-temporal model for EEG-based imagined speech recognition (Kumar and Scheme, ICASSP 2021) | 2021 |  |
 | Thinking is like processing a sequence of spatial and temporal words (Gallo and Corchs, IJCNN 2024; NetTraST) | 2024 |  |
+| Universal EEG encoder for learning diverse intelligent tasks (Jolly et al., BigMM 2019) | 2019 |  |
 
 ## kumar-envisioned-speech-eeg-features
 

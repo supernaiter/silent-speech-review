@@ -1190,7 +1190,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`kumar-envisioned-speech-eeg-test-partition.csv`](kumar-envisioned-speech-eeg-test-partition.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Same population as the M06 topic (decoders on the Kumar et al. 2018 envisioned-speech EEG recordings, prior before 2025-10). Design compared: the unit that separates test from training data: windows of the same 10 s recording on both sides; whole recordings held out; or held-out subjects with no data of the test subject in training or calibration. Boundary: a split stated only as a percentage of "the data" after windowing, with no unit, is counted as unit not stated.
-- Used in: [EEG imagined speech neuro-signal preprocessing and deep learning classification](../../reviews/eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification/)
+- Used in: [EEG imagined speech neuro-signal preprocessing and deep learning classification](../../reviews/eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification/), [Speech decoding from EEG signals](../../reviews/speech-decoding-from-eeg-signals/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -1207,6 +1207,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 | ThoughtViz (Tirupattur et al., ACM Multimedia 2018) | 2018 |  |
 | Deep spatio-temporal model for EEG-based imagined speech recognition (Kumar and Scheme, ICASSP 2021) | 2021 |  |
 | Thinking is like processing a sequence of spatial and temporal words (Gallo and Corchs, IJCNN 2024; NetTraST) | 2024 |  |
+| Universal EEG encoder for learning diverse intelligent tasks (Jolly et al., BigMM 2019) | 2019 |  |
 
 ## laryngectomy-participant-silent-speech-evaluation
 

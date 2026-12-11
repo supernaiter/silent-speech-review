@@ -1281,6 +1281,120 @@
    "timing": "prior",
    "design_m06": "CNN-transformer on overlapping 32-sample windows (per the target, Sec. 3.2 and Sec. 4.1)",
    "design_m12": "unclassified (the target re-runs it under its own random window split)"
+  },
+  {
+   "pid": "doi-10.1109-bigmm.2019.00-23",
+   "key": "t:universaleegencoderforlearningdiverseintelligenttasks",
+   "title": "Universal EEG encoder for learning diverse intelligent tasks (Jolly et al., BigMM 2019)",
+   "year": 2019,
+   "via": [
+    "prior_reference"
+   ],
+   "decision": "include",
+   "reason": "CNN-GRU decoder on the Kumar recordings (image task), reported by Tripathi 2022, Table IV; no source text",
+   "timing": "prior",
+   "first_public": "2019-09",
+   "design_m06": "CNN followed by GRU (per Tripathi 2022)",
+   "design_m12": "unclassified"
+  },
+  {
+   "pid": "doi-10.1016-j.bbr.2024.115295",
+   "key": "c:doi-10.1016-j.bbr.2024.115295",
+   "title": "Haresh and Begum 2025 (target ref [12])",
+   "year": null,
+   "via": [
+    "target_reference"
+   ],
+   "decision": "exclude",
+   "reason": "brain-state classification on other EEG recordings"
+  },
+  {
+   "pid": "bioeng-10-00649-imagined-eeg",
+   "key": "c:bioeng-10-00649-imagined-eeg",
+   "title": "Abdulghani et al. 2023 (target ref [13])",
+   "year": null,
+   "via": [
+    "target_reference"
+   ],
+   "decision": "exclude",
+   "reason": "imagined-speech decoder on other 8-channel EEG recordings"
+  },
+  {
+   "pid": "pmc-11595501-eegdl",
+   "key": "c:pmc-11595501-eegdl",
+   "title": "Alharbi and Alotaibi 2024 (target ref [15])",
+   "year": null,
+   "via": [
+    "target_reference"
+   ],
+   "decision": "exclude",
+   "reason": "imagined-word decoder on other EEG recordings"
+  },
+  {
+   "pid": "doi-10.1155-2024-8742261",
+   "key": "c:doi-10.1155-2024-8742261",
+   "title": "Bisla and Anand 2024 (target ref [28])",
+   "year": null,
+   "via": [
+    "target_reference"
+   ],
+   "decision": "exclude",
+   "reason": "imagined-speech decoder on other EEG recordings"
+  },
+  {
+   "pid": "ref-priyanka-sadasivam-2020-aisgsc",
+   "key": "c:ref-priyanka-sadasivam-2020-aisgsc",
+   "title": "Priyanka and Sadasivam 2020 (target ref [26])",
+   "year": null,
+   "via": [
+    "target_reference"
+   ],
+   "decision": "exclude",
+   "reason": "phoneme classification on other EEG recordings"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2019.8683453",
+   "key": "c:doi-10.1109-icassp.2019.8683453",
+   "title": "Krishna et al. 2019 (target ref [8])",
+   "year": null,
+   "via": [
+    "target_reference"
+   ],
+   "decision": "exclude",
+   "reason": "EEG speech recognition on other recordings"
+  },
+  {
+   "pid": "pmc-4464168-brain2text",
+   "key": "c:pmc-4464168-brain2text",
+   "title": "Herff et al. 2015 (target ref [7])",
+   "year": null,
+   "via": [
+    "target_reference"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1107-7",
+   "key": "c:doi-10.1038-s41586-019-1107-7",
+   "title": "Anumanchipalli et al. 2019 (target ref [2])",
+   "year": null,
+   "via": [
+    "target_reference"
+   ],
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "ref-angrick-2021-as-cited-target-ref-1",
+   "key": "c:ref-angrick-2021-as-cited-target-ref-1",
+   "title": "Angrick et al. 2021 as cited (target ref [1])",
+   "year": null,
+   "via": [
+    "target_reference"
+   ],
+   "decision": "exclude",
+   "reason": "reference not located at the cited venue; not a decoder on the Kumar recordings as described"
   }
  ],
  "usual_approach": {
@@ -1392,6 +1506,222 @@
  },
  "recall_sample_check": "all 85 keyword candidates (13 from the record pattern, 72 from the main-text pattern) were given an include or exclude decision from their main text; 4 studies (9 entries including versions) decode the Kumar recordings",
  "used_by": [
-  "eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification"
+  "eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification",
+  "speech-decoding-from-eeg-signals"
+ ],
+ "inclusion_rule_speech-decoding-from-eeg-signals": "Decoders evaluated on the Kumar et al. (2018) envisioned-speech EEG recordings (Emotiv EPOC+, 14 channels, 128 Hz, 23 participants, ten digits, ten characters and ten objects, one 10 s imagination period per class per participant), first public before 2024-10 (prior to the target's 2025-04 issue); 2024-10 to 2025-10 is [concurrent], after that [later]. Versions of one study count once. Boundary: works that only cite the dataset, other Emotiv or Arabic envisioned-speech recordings, reviews and subject-identification studies are excluded; decoders on these recordings that the target or a read prior cites are included with the design that citing work gives. Design compared: the unit that separates test from training data (windows of one recording on both sides; whole recordings held out; held-out subjects); a split given only as a percentage of the windowed data counts as unit not stated.",
+ "usual_approach_speech-decoding-from-eeg-signals": {
+  "design": "split of the windowed data with the unit not stated",
+  "n": 1,
+  "tier": "confirmed",
+  "population_unique": 6,
+  "pids": [
+   "arxiv-2203.15250-eegbands"
+  ],
+  "basis": "the one prior decoder on the Kumar recordings with methods available; 5 unclassified"
+ },
+ "state_of_the_art_speech-decoding-from-eeg-signals": {
+  "pid": "doi-10.1038-s41598-026-39395-6",
+  "year": 2026,
+  "metric": "no ten-class per-category score with recordings or subjects held out; 30-class NetTraST re-run, random window split vs GroupKFold",
+  "value": "94.14 -> 43.39",
+  "unit": "% accuracy",
+  "timing": "later"
+ },
+ "at_target_time_speech-decoding-from-eeg-signals": {
+  "target_first_public": "2025-04",
+  "prior_before": "2024-10",
+  "population": 6,
+  "prior": [
+   {
+    "name": "Kumar et al. 2018",
+    "pid": "doi-10.1007-s00779-017-1083-4",
+    "first_public": "2017-09",
+    "timing": "prior",
+    "design_m06": "random forest on time-domain statistics",
+    "design_m12": "unclassified",
+    "source": "Tripathi 2022, Table IV"
+   },
+   {
+    "name": "Tirupattur et al. 2018 (ThoughtViz)",
+    "pid": "doi-10.1145-3240508.3240641",
+    "first_public": "2018-10",
+    "timing": "prior",
+    "design_m06": "CNN",
+    "design_m12": "unclassified",
+    "source": "Tripathi 2022, Table IV"
+   },
+   {
+    "name": "Jolly et al. 2019",
+    "pid": "doi-10.1109-bigmm.2019.00-23",
+    "first_public": "2019-09",
+    "timing": "prior",
+    "design_m06": "CNN and GRU (order not stated in Tripathi 2022, Table IV)",
+    "design_m12": "unclassified",
+    "source": "Tripathi 2022, Table IV (image task only)"
+   },
+   {
+    "name": "Kumar and Scheme 2021",
+    "pid": "doi-10.1109-icassp39728.2021.9413989",
+    "first_public": "2021-06",
+    "timing": "prior",
+    "design_m06": "CNN followed by LSTM, majority vote over windows; 32-sample windows with stride 8",
+    "design_m12": "unclassified",
+    "source": "Tripathi 2022, Sec. III.A and Table IV"
+   },
+   {
+    "name": "Tripathi 2022",
+    "pid": "arxiv-2203.15250-eegbands",
+    "first_public": "2022-03",
+    "timing": "prior",
+    "design_m06": "1D-CNN followed by LSTM on band-filtered 32-sample windows (delta, theta, alpha, beta, gamma)",
+    "design_m12": "80:20 split of the windowed data, unit not stated",
+    "source": "methods passages"
+   },
+   {
+    "name": "Gallo and Corchs 2024 (NetTraST)",
+    "pid": "doi-10.1109-ijcnn60899.2024.10650922",
+    "first_public": "2024-06",
+    "timing": "prior",
+    "design_m06": "CNN-transformer on 32-sample windows",
+    "design_m12": "unclassified",
+    "source": "Elwasify et al. 2026, Sec. 2 and Sec. 3.2"
+   }
+  ],
+  "concurrent": [],
+  "later": [
+   {
+    "name": "Elwasify et al. 2026",
+    "pid": "doi-10.1038-s41598-026-39395-6",
+    "first_public": "2026-03",
+    "timing": "later"
+   },
+   {
+    "name": "Trier et al. 2026",
+    "pid": "arxiv-2609.29820",
+    "first_public": "2026-09",
+    "timing": "later"
+   }
+  ],
+  "target_citations": [
+   {
+    "pid": "doi-10.1007-s00779-017-1083-4",
+    "name": "Kumar et al. 2018 (target refs [14], [16])",
+    "decision": "include",
+    "reason": "decoder on the Kumar recordings"
+   },
+   {
+    "pid": "doi-10.1016-j.bbr.2024.115295",
+    "name": "Haresh and Begum 2025 (target ref [12])",
+    "decision": "exclude",
+    "reason": "brain-state classification on other EEG recordings"
+   },
+   {
+    "pid": "bioeng-10-00649-imagined-eeg",
+    "name": "Abdulghani et al. 2023 (target ref [13])",
+    "decision": "exclude",
+    "reason": "imagined-speech decoder on other 8-channel EEG recordings"
+   },
+   {
+    "pid": "pmc-11595501-eegdl",
+    "name": "Alharbi and Alotaibi 2024 (target ref [15])",
+    "decision": "exclude",
+    "reason": "imagined-word decoder on other EEG recordings"
+   },
+   {
+    "pid": "doi-10.1155-2024-8742261",
+    "name": "Bisla and Anand 2024 (target ref [28])",
+    "decision": "exclude",
+    "reason": "imagined-speech decoder on other EEG recordings"
+   },
+   {
+    "pid": "ref-priyanka-sadasivam-2020-aisgsc",
+    "name": "Priyanka and Sadasivam 2020 (target ref [26])",
+    "decision": "exclude",
+    "reason": "phoneme classification on other EEG recordings"
+   },
+   {
+    "pid": "doi-10.1109-icassp.2019.8683453",
+    "name": "Krishna et al. 2019 (target ref [8])",
+    "decision": "exclude",
+    "reason": "EEG speech recognition on other recordings"
+   },
+   {
+    "pid": "pmc-4464168-brain2text",
+    "name": "Herff et al. 2015 (target ref [7])",
+    "decision": "exclude",
+    "reason": "intracranial recordings"
+   },
+   {
+    "pid": "doi-10.1038-s41586-019-1107-7",
+    "name": "Anumanchipalli et al. 2019 (target ref [2])",
+    "decision": "exclude",
+    "reason": "intracranial recordings"
+   },
+   {
+    "pid": "doi-10.3389-fnins.2021.642251",
+    "name": "Panachakel and Ramakrishnan 2021 (target ref [11])",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "ref-angrick-2021-as-cited-target-ref-1",
+    "name": "Angrick et al. 2021 as cited (target ref [1])",
+    "decision": "exclude",
+    "reason": "reference not located at the cited venue; not a decoder on the Kumar recordings as described"
+   }
+  ],
+  "design_counts": [
+   {
+    "design": "split of the windowed data with the unit not stated",
+    "n": 1,
+    "of": 1,
+    "names": [
+     "Tripathi 2022"
+    ],
+    "unclassified": 5
+   },
+   {
+    "design": "whole recordings or subjects held out",
+    "n": 0,
+    "of": 1
+   }
+  ],
+  "deciding_priors_outside_population": [
+   "Park and Lee 2023-08 (trials split before segmentation)",
+   "Carvalho et al. 2024-05 (held-out time-connected trials)",
+   "Panachakel and Ganesan 2021-09 (windowing only on training trials)"
+  ],
+  "target_design": "split after windowing, ratio and unit not stated (Sec. IV)"
+ },
+ "known_item_recall_speech-decoding-from-eeg-signals": {
+  "seeds": [
+   "arxiv-2203.15250-eegbands",
+   "doi-10.1038-s41598-026-39395-6",
+   "arxiv-2609.29820"
+  ],
+  "found": 3,
+  "recall": 1.0,
+  "missed": []
+ },
+ "read_fulltext_speech-decoding-from-eeg-signals": [
+  {
+   "pid": "ijacsa-160485-eeg-decode",
+   "role": "target",
+   "loc": "Sec. IV",
+   "quote": "At each time, it was divided into testing and training"
+  },
+  {
+   "pid": "arxiv-2203.15250-eegbands",
+   "role": "prior",
+   "loc": "Sec. III.C",
+   "quote": "The data in each of the three tasks is split into a training set and a test set in a ratio of 80 : 20"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-39395-6",
+   "role": "sota",
+   "loc": "Sec. 4",
+   "quote": "to GroupKFold cross-validation (43.39% accuracy"
+  }
  ]
 }
