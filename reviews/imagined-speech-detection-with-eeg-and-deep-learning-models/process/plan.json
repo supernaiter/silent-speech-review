@@ -1,0 +1,46 @@
+{
+ "target": "sut-warren26_thesis",
+ "changed": [
+  "M03",
+  "M05"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Imagined six-command-word trials recorded by the author; ten neurotypical participants and one with Friedreich ataxia; no new training-time action.",
+  "M02": "Class labels only.",
+  "M04": "Imagined speech of six command words after a visual cue; five imagery repetitions per presentation.",
+  "M06": "Standard EEG pipelines: wavelet statistics, PCA, raw input to MLP, SVM, KNN, LSTM, CNN-LSTM, EEGNet, Shallow and Deep ConvNet.",
+  "M07": "No lexicon or language model.",
+  "M08": "One of six class labels per epoch.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Cue-defined labels.",
+  "M13": "Offline laboratory recording; trial retention reported."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "healthy-to-patient-imagined-speech-transfer",
+   "inclusion_rule": "Non-invasive (scalp EEG, MEG or fNIRS) decoders of imagined, inner or covert speech content that report decoding results from at least one participant with a neurological or speech-motor condition; the design compared is where the patient's model is trained: on that patient's own data, on healthy participants only (zero-shot transfer), or both. Boundary: patients named only as motivation or in cited work, reviews, datasets, decoders of answer intention without speech imagery, detection of the disease itself, neuroscience without a decoder and intracranial recordings are excluded; versions count once; prior = first public before 2025-11, [concurrent] 2025-11 to 2026-11.",
+   "pattern": "full-text condition terms over non-invasive imagined-speech papers",
+   "metric": "six-class accuracy on the patient's data (higher)",
+   "better": "higher"
+  },
+  {
+   "slot": "M05",
+   "topic": "imagined-speech-eeg-a-priori-electrode-subset",
+   "reuse": "components/M05/imagined-speech-eeg-a-priori-electrode-subset.json",
+   "metric": "accuracy with subset vs full montage (higher)",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-split-repetition-and-selection",
+   "reuse": "components/M12/imagined-speech-eeg-split-repetition-and-selection.json",
+   "metric": "protocol: fold-averaged vs one split; selection apart from test",
+   "better": "higher"
+  }
+ ]
+}
