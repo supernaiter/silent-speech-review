@@ -367,6 +367,41 @@ Topics searched for this component across the whole field, and the confirmed pap
 | --- | --- | --- |
 | Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 | Sec. 4 |
 
+## lipreading-data-driven-visual-class-grouping
+
+- Table: [`lipreading-data-driven-visual-class-grouping.csv`](lipreading-data-driven-visual-class-grouping.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Studies that recognise, or derive for recognition, grouped visual speech classes (visemes, viseme-like groups of phonemes or letters, lip-shape classes) from lip video or lip-shape features, merged by real title. The design compared is how the grouping is obtained: data-driven (clustering of visual features, trajectories or recognizer confusions) versus a fixed linguistic or perceptual map taken as given. Excluded: synthesis and animation, morphology or phonetic analysis without a recognizer, non-video signals, reviews, and decoders whose classes are words, letters or sentences with no grouping (every work the target cites falls here). Dates: target first public 2025-06-13 (Sensors, online; received 2025-04-19; no preprint found); prior before 2024-12-13; [concurrent] 2024-12-13 to 2025-12-13; [later] after.
+- Used in: [Unsupervised Clustering and Ensemble Learning for Classifying Lip Articulation in Fingerspelling](../../reviews/unsupervised-clustering-and-ensemble-learning-for-classifying-lip-articulation-in-fingerspelling/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| isca-shdaifat01_eurospeech |  |  |
+| arxiv-1301.4558 |  |  |
+| isca-melenchon07-viseme |  |  |
+| isca-hilder10_avsp |  |  |
+| isca-karpov10_interspeech |  |  |
+| doi-10.5220-0003731903220329 |  |  |
+| arxiv-1710.01093 |  |  |
+| isca-bear15b_avsp |  |  |
+| doi-10.1016-j.imavis.2016.03.003 |  |  |
+| arxiv-1710.01169 |  |  |
+| arxiv-1704.08035 |  |  |
+| arxiv-1805.02924 |  |  |
+| arxiv-1805.02934 |  |  |
+| doi-10.17586-2226-1494-2018-18-2-346-349 |  |  |
+| arxiv-1909.07147 |  |  |
+| pmc-8659639-vis2word |  |  |
+| arxiv-2104.04784 |  |  |
+| acl-2023-848-univpm |  |  |
+| arxiv-2307.10157 |  |  |
+| t:koller2014readmylips |  |  |
+| arxiv-2501.04204 |  |  |
+| arxiv-2509.16023 |  |  |
+| arxiv-2607.08236 |  |  |
+| arxiv-2604.00982 |  |  |
+| arxiv-2603.03811 |  |  |
+| doi-10.3390-electronics15122677 |  |  |
+
 ## listened-speech-noninvasive-text-and-speech-output
 
 - Table: [`listened-speech-noninvasive-text-and-speech-output.csv`](listened-speech-noninvasive-text-and-speech-output.csv) (0 confirmed, 0 candidates read, 0 unread)
