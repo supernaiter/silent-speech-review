@@ -1,0 +1,39 @@
+{
+ "target": "arxiv-1908.05743-eegasr",
+ "changed": [
+  "M04",
+  "M06",
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "carried_over": {
+  "M01": "Overt reading of USC-TIMIT prompts, as in the group's earlier reports",
+  "M02": "Text labels",
+  "M03": "Pooled models",
+  "M05": "31-channel wet cap of the earlier reports",
+  "M07": "No language model",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Prompt text",
+  "M13": "Offline lab study"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "eeg-acoustic-feature-regression-backbone",
+   "inclusion_rule": "Neural-network decoders that regress a continuous acoustic feature of heard speech (speech envelope, mel spectrogram, MFCC or waveform) from scalp EEG recorded while people listen to speech. Boundary: linear backward decoders, TRF and CCA, match/mismatch and attention classification networks without a regressed output, intracranial, MEG-only and fMRI recordings, imagery, covert and production tasks, text or semantic output, datasets, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged by title; works the target cites and works described by the included studies are screened by the same rule, also when the collection has no source text for them. One population for M06 and M12.",
+   "design_compared": "backbone family and regressed feature at the target date",
+   "metric": "Pearson r, RMSE, MCD"
+  },
+  {
+   "slot": "M12",
+   "topic": "neural-text-unseen-sentence-test",
+   "inclusion_rule": "Same population as neural-text-output-unit. The design compared is whether the reported WER is measured on sentences absent from training (sentence-disjoint) or on repeats of training sentences. Boundary: a paper is counted under each protocol its text names; reviews count as pattern matches only.",
+   "subpopulation": "scalp-EEG continuous sentence recognizers reporting WER or CER, first public up to Feb 2020 (end of the [concurrent] window); every candidate of the topic table plus the two group reports the target cites that the collection lacks",
+   "design_compared": "test sentences repeated from training versus sentence-disjoint",
+   "metric": "WER, CER"
+  }
+ ]
+}
