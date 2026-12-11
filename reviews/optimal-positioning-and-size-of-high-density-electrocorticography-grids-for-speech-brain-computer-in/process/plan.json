@@ -1,0 +1,37 @@
+{
+ "target": "doi-10.1016-j.clinph.2026.2111940",
+ "first_public": "2025-03",
+ "window": "prior = first public before 2024-09; [concurrent] 2024-09 to 2025-09; [later] after 2025-09",
+ "changed": [
+  "M05"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Prompted overt production of 12 Dutch words, ten repetitions, the group's earlier task.",
+  "M02": "Word labels only; no auxiliary target.",
+  "M03": "Within-participant training with one repetition per word held out for validation.",
+  "M04": "Overt speech by able-bodied participants; offline.",
+  "M06": "High-frequency-band power into a linear one-vs-one SVM.",
+  "M07": "No language model; closed set.",
+  "M08": "One of 12 word labels.",
+  "M09": "Offline study; no confirmation step.",
+  "M10": "Offline study; no correction step.",
+  "M11": "Voice onset and offset from microphone, manual or forced alignment.",
+  "M13": "Temporary clinical HD-ECoG grids; implant-footprint recommendation only."
+ },
+ "setting": "One population for M05 and M12: decoders of produced, attempted, imagined or covert speech units from EEG, MEG, ECoG, sEEG or intracortical recordings that decode from a channel subset smaller than the recorded array or rank channels by decoding, drawn at the target's prior cutoff (2024-09) from the reused topic table; perception-only, reviews, analyses without a decoder on the subset, non-speech tasks and non-neural sensors excluded; versions once.",
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "neural-speech-channel-subset-selection",
+   "reuse": "components/M05/neural-speech-channel-subset-selection.json",
+   "inclusion_rule": "Decoders of produced, attempted, imagined or covert speech (including articulator movements) from EEG, MEG, ECoG, sEEG or intracortical recordings that decode from a channel subset smaller than the recorded array or rank channels by decoding accuracy. Boundary: perception-only decoding, reviews, analyses with no decoder run on the subset, artifact-only channel removal, non-speech tasks and non-neural sensors excluded; a montage fixed by the hardware is not a subset; versions count once. Design compared: how the subset is chosen, and whether decoding is swept over contiguous sub-arrays of the implant (the implant-footprint question).",
+   "pattern": "published topic pattern (ledger) plus published full-text pattern",
+   "design_field": "subset design, read per study",
+   "metric": "word or unit classification accuracy with the subset against the full array",
+   "m12_condition": "data-driven subset chosen on training or validation data only, stated"
+  }
+ ]
+}
