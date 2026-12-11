@@ -1,0 +1,45 @@
+{
+ "target": "arxiv-2603.14002",
+ "first_public": "2026-03",
+ "window": "prior before 2025-09; [concurrent] 2025-09 to 2026-09; [later] after 2026-09",
+ "changed": [
+  "M06",
+  "M07",
+  "M13"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "cued attempted sentence speech (benchmark recordings)",
+  "M02": "phoneme CTC labels (41 classes); benchmark lineage",
+  "M03": "benchmark GRU and the same group's time-masked Transformer, trained per participant",
+  "M04": "attempted speech",
+  "M05": "Utah arrays, 128 (T12) and 256 (T15) electrodes",
+  "M08": "sentence text with sentence-final punctuation",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "benchmark sentence labels, hidden test labels",
+  "M12": "10 encoder seeds, paired t-tests; one-sample t-tests against single published values"
+ },
+ "setting": "one population for all topics: text decoders from the Brain-to-Text participants' attempted-speech recordings (T12 '24, T15 '25); 9 prior decoders",
+ "topics": [
+  {
+   "slot": "M07",
+   "topic": "brain-to-text-benchmark-use-time-language-model",
+   "reuse": "components/M07/brain-to-text-benchmark-use-time-language-model.json (append-only, slug-suffixed keys)",
+   "inclusion_rule": "see audit inclusion_rule_<slug>",
+   "design_compared": "where the LLM enters at use time: n-gram first pass alone, LLM after the first pass, LLM inside the first-pass beam search, end-to-end LLM",
+   "metric": "WER on the hidden holdouts",
+   "better": "lower"
+  },
+  {
+   "slot": "M13",
+   "topic": "brain-to-text-decoder-memory-footprint",
+   "reuse": null,
+   "inclusion_rule": "same population; whether decoder host memory is reported and how much",
+   "design_compared": "decoder host memory reported or not; value",
+   "metric": "peak host RAM (GB) at a given WER",
+   "better": "lower"
+  }
+ ],
+ "m06_note": "CTC prefix beam search without a WFST graph, GPU lexicon transition table and homophone sub-beams, adapted from FlexCTC; no audit; same population shows an n-gram or WFST first pass in 8 of 9 prior decoders (M07 audit)"
+}
