@@ -3347,6 +3347,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Isolated single sound lip-reading using a frame-based camera and event | 2023 |  |
 | LIPSFUS: A neuromorphic dataset for audio-visual sensory fusion of lip reading | 2023 |  |
 
+## fmri-language-decoder-training-objective
+
+- Table: [`fmri-language-decoder-training-objective.csv`](fmri-language-decoder-training-objective.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders of speech or language content (heard, read, imagined or produced words, sentences, phonemes or text) from fMRI, alone or with EEG, first public before 2024-11-27; design compared: the training objective of the decoder (classification into fixed classes; regression to an embedding; encoding-model likelihood over language-model candidates; language-model generation loss; a contrastive brain-to-text term with ranking of candidates). Boundary: visual-stimulus decoders, neuroscience analyses without a content decoder, vocal-tract MRI, reviews and commentaries are excluded; versions of one study count once. Cross-signal precedent: contrastive ranking of perceived speech from MEG and EEG (Defossez et al.).
+- Used in: [Optimizing fMRI Data Acquisition for Decoding Natural Speech with Limited Participants](../../reviews/optimizing-fmri-data-acquisition-for-decoding-natural-speech-with-limited-participants/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Brain2Word: Decoding Brain Activity for Language Generation | 2020 |  |
+| Bimodal pilot study on inner speech decoding reveals the potential of combining EEG and fMRI | 2022 |  |
+| BrainLLM: Generative Language Decoding from Brain Recordings | 2023 |  |
+| Decoding Single and Paired Phonemes Using 7T Functional MRI | 2023 |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2023 |  |
+| Modality-Agnostic fMRI Decoding of Vision and Language | 2024 |  |
+| Open-vocabulary Auditory Neural Decoding Using fMRI-prompted LLM | 2024 |  |
+| A note on decoding elicited and self-generated inner speech | None |  |
+| How Many Bytes Can You Take Out Of Brain-To-Text Decoding? | None |  |
+| MapGuide: A Simple yet Effective Method to Reconstruct Continuous Language from Brain Activities | None |  |
+| Performance of data-driven inner speech decoding with same-task EEG-fMRI data fusion and bimodal mod | None |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding | None |  |
+| Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI | 2024 |  |
+
 ## fmri-language-decoder-with-pretrained-language-model
 
 - Table: [`fmri-language-decoder-with-pretrained-language-model.csv`](fmri-language-decoder-with-pretrained-language-model.csv) (7345 slot-filled, 47 pattern match, usual design in 11, 6 read in full)

@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Listening to Moth stories, 6 to 16.5 h each"
+     ],
+     "field": "Listening datasets",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LeBel data; eight participants, three with extra stories (Sec. 2.1)."
+    },
+    "M02": {
+     "choice": [
+      "Sentence embeddings of transcript with context"
+     ],
+     "field": "Language-model features of the transcript",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LLM2Vec chosen among several embedding models (Sec. 3.1)."
+    },
+    "M03": {
+     "choice": [
+      "Per-participant and pooled decoders; shared-story share varied"
+     ],
+     "field": "Training amount stated, not analysed",
+     "n": 35,
+     "matched": 26,
+     "verdict": "ahead",
+     "note": "Share of training stories across participants varied in one pooled decoder; 0 of 35 earlier decoders vary it (Appendix). Scaling and pooling follow Tang et al. and Défossez et al."
+    },
+    "M04": {
+     "choice": [
+      "Perception only, offline"
+     ],
+     "field": "Perception or production",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Heard stories at training and test."
+    },
+    "M05": {
+     "choice": [
+      "3T fMRI; 4096 voxels by encoding score"
+     ],
+     "field": "fMRI with voxel selection",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Voxels chosen on training and validation data (Sec. 2.1)."
+    },
+    "M06": {
+     "choice": [
+      "Contrastive loss, chunk ranking"
+     ],
+     "field": "Classification into fixed classes",
+     "n": 13,
+     "matched": 5,
+     "verdict": "standard",
+     "note": "BP-GPT added an fMRI-to-text contrastive term on the same data earlier [@chen2024bpgpt]; contrastive ranking from MEG and EEG [@defossez2023]."
+    },
+    "M07": {
+     "choice": [
+      "No language model; closed candidate set"
+     ],
+     "field": "No language model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "About 2000 test chunks per fold."
+    },
+    "M08": {
+     "choice": [
+      "Ranked chunk identity"
+     ],
+     "field": "Text or class labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No text is generated (Sec. 5)."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Transcripts; run-disjoint splits"
+     ],
+     "field": "Held-out runs or stories",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Retrieval set drawn from the test split (Sec. 2.1)."
+    },
+    "M12": {
+     "choice": [
+      "Top-10 retrieval, 5 or 15 folds"
+     ],
+     "field": "Per-participant cross-validation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Seeds not reported; hyperparameters tuned on cross-validated top-10 of subjects 1-3 (Sec. 2.1)."
+    },
+    "M13": {
+     "choice": [
+      "3T laboratory, eight healthy listeners"
+     ],
+     "field": "Laboratory",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Code promised on publication (Sec. 2.1)."
+    }
+   }
+  }
+ ]
+}
