@@ -1,0 +1,45 @@
+{
+ "target": "doi-10.1088-1741-2552-adaa20",
+ "first_public": "2025-01",
+ "window": "prior before 2024-07; [concurrent] 2024-07 to 2025-07; [later] after 2025-07",
+ "changed": [
+  "M05",
+  "M06",
+  "M12"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Cued single-word tasks.",
+  "M02": "Hand-marked audio labels.",
+  "M03": "Per-participant SVM.",
+  "M04": "Overt words, offline.",
+  "M07": "None.",
+  "M08": "Speech or silence per window.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Audio-timed windows.",
+  "M13": "Clinical monitoring; data on request."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "neural-speech-event-detection",
+   "inclusion_rule": "Detectors that decide speech present versus absent over time (frame- or segment-level speech/non-speech states, speech onsets or offsets) from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical; fNIRS checked), in any speech mode (overt, attempted, mouthed, perceived, imagined). One population serves M06, M03 and M11. Boundary: acoustic voice activity detection on the audio, output-side VAD metrics, trial-level speech-versus-rest classification without event timing (recorded separately), reviews, perception or neuroscience analyses without a detector, and papers that only cite a detector are excluded; versions and multiple reports of one experiment merged by title; studies known only from reference lists counted as prior without source text; first-public dates from the earliest version.",
+   "reuse": "components/M06/neural-speech-event-detection.json (origin/main), slug-suffixed keys only",
+   "metric": "accuracy or balanced accuracy (higher)",
+   "better": "higher",
+   "serves": [
+    "M05",
+    "M06"
+   ]
+  },
+  {
+   "slot": "M12",
+   "topic": "speech-intent-detection-production-controls",
+   "inclusion_rule": "Same population as M06 neural-speech-event-detection. Design classified by the non-speech epochs a detector is scored against: rest or silence only; perceived speech; other speech modes; or a task epoch that shares the cue and memory load without production (instructed delay, working memory). Boundary: mode comparisons (overt, mouthed, imagined) are not production controls; studies without source text are unclassified.",
+   "pattern": "same as M06 topic",
+   "metric": "accuracy (higher)",
+   "better": "higher"
+  }
+ ]
+}

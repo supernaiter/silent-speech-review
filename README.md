@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **471 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **472 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (42) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (184) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (6) · [Lip & face video](#lip--face-video) (178) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (17) · [Other sensors](#other-sensors) (7)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (42) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (185) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (6) · [Lip & face video](#lip--face-video) (178) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (17) · [Other sensors](#other-sensors) (7)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 448; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 449; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
@@ -219,6 +219,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2025 | [Brain-to-Text Decoding: A Non-invasive Approach via Typing](reviews/brain-to-text-decoding-a-non-invasive-approach-via-typing/) | Brain-to-text decoding of typed sentences | Spanish sentences of 5-8 words; 128 per session | Not stated | Not stated | Offline | CER 32% MEG average (19% best), 67% EEG |
 | 2025 | [Decoding Covert Speech from EEG Using a Functional Areas Spatio-Temporal Transformer](reviews/decoding-covert-speech-from-eeg-using-a-functional-areas-spatio-temporal-transformer/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication](reviews/decoding-handwriting-trajectories-from-intracortical-brain-signals-for-brain-to-text-communication/) |  |  | Not stated | Not stated | Not stated |  |
+| 2025 | [Decoding speech intent from non-frontal cortical areas](reviews/decoding-speech-intent-from-non-frontal-cortical-areas/) | Speech intent versus silence before voice onset, cued single words | Monosyllabic words (binary intent detection) | Per participant, 9 participants | Within session, random 80/20 trial splits | Overt | 65.3% (one window) and 67.5% (four windows) mean accuracy 100 to 0 ms before voice onset; intent versus delay 64.33% in 5 participants |
 | 2025 | [DELTA: Language Diffusion-based EEG-to-Text Architecture](reviews/delta-language-diffusion-based-eeg-to-text-architecture/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined](reviews/distinct-theta-synchrony-across-speech-modes-perceived-spoken-whispered-and-imagined/) | Functional connectivity analysis across speech modes | Not stated | Not stated | Not applicable | Offline | Not reported |
 | 2025 | [DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction](reviews/dmf2mel-a-dynamic-multiscale-fusion-network-for-eeg-driven-mel-spectrogram-reconstruction/) |  |  | Not stated | Not stated | Not stated |  |
