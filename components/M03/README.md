@@ -961,6 +961,70 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The 739-study VSR/AVSR population of M06/generative-text-decoder-vsr (lip video or audio-visual input, text output with WER, CER or accuracy; target excluded), classified by the training regime its full text names: LoRA or QLoRA, adapters or prompt tuning or other parameter-efficient tuning, a frozen pre-trained encoder or backbone, and end-to-end or full fine-tuning. Boundary: a study counts under every regime its text names (upper bound, related-work mentions included); a frozen LLM used only for post-hoc error correction of an audio-only hypothesis is not a VSR/AVSR training regime; versions count once by key.
 - Used in: [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../../reviews/adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/), [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../../reviews/cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/), [Large Language Models are Strong Audio-Visual Speech Recognition Learners](../../reviews/large-language-models-are-strong-audio-visual-speech-recognition-learners/), [Speech Recognition Models are Strong Lip-readers](../../reviews/speech-recognition-models-are-strong-lip-readers/), [Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation](../../reviews/whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr/)
 
+## held-out-participant-transfer-by-shared-space-alignment
+
+- Table: [`held-out-participant-transfer-by-shared-space-alignment.csv`](held-out-participant-transfer-by-shared-space-alignment.csv) (1526 slot-filled, 339 pattern match, usual design in 47, 6 read in full)
+- Inclusion rule: Speech or language decoders from brain recordings (ECoG, sEEG, intracortical, EEG, MEG, fMRI, fNIRS) scored on a participant whose labelled data did not train the shared decoder, or that transfer a decoder to a new participant, first public before 2026-01. Boundary: perceived, produced, imagined and read language all count; encoding-only studies count only when they also identify stimulus segments in the held-out participant; models whose participant-specific layers are trained on every test participant with no held-out participant are excluded; reviews, theses whose experiments appear in a journal version, and dataset papers are excluded; versions of one study count once.
+- Used in: [Cross-Subject Semantic Decoding with Shared-Space Alignment for Generalized Neural Representation Learning](../../reviews/cross-subject-semantic-decoding-with-shared-space-alignment-for-generalized-neural-representation-le/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| The Compositional Nature of Event Representations in the Human Brain | 2015 |  |
+| Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts |  |  |
+| Brain2Word: Decoding Brain Activity for Language Generation | 2020 |  |
+| SI-SD: Sleep Interpreter through awake-guided cross-subject Semantic Decoding | 2023 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| Towards Brain Passage Retrieval -- An Investigation of EEG Query Representations |  |  |
+| Subject Disentanglement Neural Network for Speech Envelope Reconstruction from EEG | 2025 |  |
+| Decoding Covert Speech from EEG Using a Functional Areas Spatio-Temporal Transformer |  |  |
+| EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG |  |  |
+| Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding | 2025 |  |
+| DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction | 2025 |  |
+| NeuroTTT: bridging the gap from pretraining to downstream tasks for EEG foundation models | 2025 |  |
+| LEAF: Language-EEG Aligned Foundation Model for Brain-Computer Interfaces |  |  |
+| MultiDiffNet: a unified multi-objective diffusion framework for subject-agnostic EEG decoding | 2025 |  |
+| CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding | 2025 |  |
+| Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Calibration |  |  |
+| A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses |  |  |
+| The Development of Cortical Responses to the Integration of Audiovisual Speech in Infancy | 2023 |  |
+| doi-10.1016-j.neuron.2018.04.031 |  |  |
+| Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2023 |  |
+| doi-10.1038-s41598-025-24972-y |  |  |
+| ReHA-Net: a ReVIN–hybrid attention network with multiscale convolution for robust EEG artifact removal in brain–computer interfaces | 2025 |  |
+| Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects | 2024 |  |
+| Continuous and discrete decoding of overt speech with scalp electroencephalography (EEG) | 2025 |  |
+| doi-10.1088-1741-2552-adf2de |  |  |
+| Subject-Agnostic Transformer-Based Neural Speech Decoding from Surface and Depth Electrode Signals | 2024 |  |
+| Shared latent representations of speech production for cross-patient speech decoding | 2025 |  |
+| doi-10.1109-tnsre.2022.3207624 | 2022 |  |
+| Inner speech classification based on electroencephalography (EEG) signals and support vector machine (SVM) | 2022 |  |
+| Linguistic representation of vowels in speech imagery EEG | 2023 |  |
+| Decoding imagined speech with delay differential analysis | 2024 |  |
+| Stochasticity as a solution for overfitting-A new model and comparative study on non-invasive EEG prospects | 2025 |  |
+| Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer on bimodal EEG-fMRI data | 2025 |  |
+| Rethinking the Methods and Algorithms for Inner Speech Decoding and Making It Reproducible | 2022 |  |
+| Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review | 2023 |  |
+| Decoding the Mind: Neural Differences and Semantic Representation in Perception and Imagination Across Modalities | 2024 |  |
+| Functional Connectivity and Hilbert-Based Features for Covert Speech EEG Variability Analysis and Classification |  |  |
+| Auditory Spatial Attention Detection Based on Feature Disentanglement and Brain Connectivity-Informed Graphs | 2024 |  |
+| Relating the Fundamental Frequency of Speech with EEG Using a Dilated Convolutional Network |  |  |
+| Towards Sentence Level Imagined Speech Generation from EEG signals |  |  |
+| SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning |  |  |
+| EEG-based Short-time Auditory Attention Detection using Multi-task Deep Learning | 2020 |  |
+| Group-level brain decoding with deep learning | 2023 |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2023 |  |
+| The structure and statistics of language jointly shape cross-frequency neural dynamics during spoken language comprehension | 2024 |  |
+| Semantic language decoding across participants and stimulus modalities | 2025 |  |
+| Speech prediction of a listener via EEG-based classification through subject-independent phase dissimilarity model | 2025 |  |
+| Transfer learning via distributed brain recordings enables reliable speech decoding | 2025 |  |
+| Toward zero-calibration MEG brain-computer interfaces based on event-related fields | 2025 |  |
+| Aligning brains into a shared space improves their alignment with large language models | 2025 |  |
+| Across-subject offline decoding of motor imagery from MEG and EEG. | 2018 |  |
+| Speech Recognition via fNIRS Based Brain Signals. | 2018 |  |
+| CNN Architectures and Feature Extraction Methods for EEG Imaginary Speech Recognition | 2022 |  |
+| SPD-CNN: A plain CNN-based model using the symmetric positive definite matrices for cross-subject EEG classification with meta-transfer-learning | 2022 |  |
+| Contrastive representation learning with transformers for robust auditory EEG decoding | 2025 |  |
+
 ## imagenet-pretrained-vision-backbone-neural-speech
 
 - Table: [`imagenet-pretrained-vision-backbone-neural-speech.csv`](imagenet-pretrained-vision-backbone-neural-speech.csv) (1526 slot-filled, 8 pattern match, usual design in 5, 3 read in full)
