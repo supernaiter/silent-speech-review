@@ -3896,6 +3896,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding of Covert Vowel Articulation Using Electroencephalography Cor | 2016 |  |
 | Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents | 2016 |  |
 
+## emg-command-classifier-family
+
+- Table: [`emg-command-classifier-family.csv`](emg-command-classifier-family.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Surface-EMG closed-set classifiers of isolated words, phrases, syllables, letters or commands, first public before 2025-11; the design compared is the classifier family: hand-crafted feature vectors with a classical or shallow classifier (HMM, SVM, LDA, DTW, naive Bayes, LVQ, random forest, small feed-forward network) versus a learned deep network on raw or spectral input. Boundary: same population as the M05 topic; a study comparing both counts as both compared.
+- Used in: [EMG Based Silent Speech Recognition](../../reviews/emg-based-silent-speech-recognition/)
+
 ## emg-feature-window-parameters
 
 - Table: [`emg-feature-window-parameters.csv`](emg-feature-window-parameters.csv) (7345 slot-filled, 126 pattern match, usual design in 16, 7 read in full)
