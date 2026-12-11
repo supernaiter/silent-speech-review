@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "LRS3, 433 h labelled"
+     ],
+     "field": "AV-HuBERT on LRS3",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Taken from the AV-HuBERT recipe."
+    },
+    "M02": {
+     "choice": [
+      "Layer-wise cosine + L1 distillation from frozen AV-HuBERT base"
+     ],
+     "field": "DPHuBERT-style layer-wise distillation [@peng2023dphubert]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Loss and targets differ from the 2023 student."
+    },
+    "M03": {
+     "choice": [
+      "Student copied from teacher; prune, distil, fine-tune"
+     ],
+     "field": "Student initialised from teacher, as in DPHuBERT [@peng2023dphubert]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "The 2023 student was trained from scratch."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech of TED speakers"
+     ],
+     "field": "Overt speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Taken from the AV-HuBERT recipe."
+    },
+    "M05": {
+     "choice": [
+      "Mouth crop 96x96, 25 Hz; filterbanks, 100 Hz"
+     ],
+     "field": "AV-HuBERT preprocessing",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Taken from the AV-HuBERT recipe."
+    },
+    "M06": {
+     "choice": [
+      "Joint distillation + structured pruning (channels, heads, FFN)"
+     ],
+     "field": "No compression stage, of 266 prior",
+     "n": 266,
+     "matched": 262,
+     "verdict": "ahead",
+     "note": "3.1% vs 4.6%, matched labels; no seeds."
+    },
+    "M07": {
+     "choice": [
+      "Subword decoder; beam and LM not stated"
+     ],
+     "field": "Beam search, often LM",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Missing."
+    },
+    "M08": {
+     "choice": [
+      "Text transcript"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Taken from the AV-HuBERT recipe."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 splits; MUSAN babble by speaker"
+     ],
+     "field": "LRS3 splits",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Taken from the AV-HuBERT recipe."
+    },
+    "M12": {
+     "choice": [
+      "WER, clean + 3 noises at 3 SNRs; one run"
+     ],
+     "field": "WER with noise",
+     "matched": null,
+     "verdict": "standard",
+     "note": "2 of 9 noisy cells comparable."
+    },
+    "M13": {
+     "choice": [
+      "Encoder parameters, MFLOPs/frame"
+     ],
+     "field": "Parameters, FLOPs",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Decoder excluded; no timing."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "short": "Best result for a compressed ~31M-parameter audio-visual encoder (3.1% vs 4.6% word error), but behind compact whole systems; the gain mixes pruning with other recipe changes.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 test, clean audio-visual WER, encoder of about 31-32M parameters compressed from AV-HuBERT base, 433 h labelled fine-tuning, same 57M decoder",
+  "paper": "3.1% [@li2025hybrid]",
+  "prior_best": "4.6% [@li2023efficient]",
+  "today": "3.1% [@li2025hybrid]; no later matched result",
+  "basis": "Same labels, decoder and fine-tuning recipe on both sides, but the comparator row is copied from the 2023 paper and the class has one earlier member; whole systems of 53M to 62M designed from scratch reached 1.6% to 2.1% on 818 h (lowest with a language model)."
+ },
+ "position": "Among audio-visual encoders of about 31M parameters compressed from AV-HuBERT base and fine-tuned on LRS3's 433 h with the same decoder, a class whose only earlier member is the same group's distillation-only student, the paper's 3.1% clean test WER [@li2025hybrid] was the best at publication against 4.6% [@li2023efficient] and still stands (Appendix); counted as whole systems of 53M to 88M parameters, it is behind compact recognisers trained on more labels (1.68%) [@wang2025dcim]. The one changed component, the encoder compression stage (M06), is ahead: none of the 266 earlier sentence-level lip-reading and audio-visual recognisers combines distillation with structured pruning (Appendix), and the 1.5-point lead exceeds the 0.4-point test-set bootstrap interval reported for a 2.1% LRS3 model [@gimeno2025branchformer], though neither paper reports run-to-run spread. Credit is split: transformer-only pruning already reaches 3.8%, and the student's initialisation, architecture and teacher also change without a distillation-only control (Table 2, Sec. 2). The noise-robustness claim overreaches: the earlier student's noisy values come from another paper under another noise protocol, and at 0 dB babble the new student loses 11.3 points from clean where its teacher loses 4.6 (Table 2). The efficiency claim counts the encoder alone; with the decoder the system has about 88M parameters, where compact recognisers designed from scratch already reached 1.6% to 2.1% at 53M to 62M [@wang2025dcim; @burchi2023avec; @gimeno2025branchformer], on 818 h with LRW pre-training and, for the lowest values, a language model."
+}
