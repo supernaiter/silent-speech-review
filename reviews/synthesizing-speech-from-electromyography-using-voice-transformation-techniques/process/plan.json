@@ -1,0 +1,42 @@
+{
+ "target": "isca-toth09_interspeech",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [
+  "M04",
+  "M12"
+ ],
+ "inherited": {
+  "M01": "audible read Broadcast News sentences with parallel audio (CSL EMG corpora)",
+  "M02": "parallel audio MFCC targets",
+  "M03": "speaker-dependent training",
+  "M05": "five-channel EMG positions of Maier-Hein et al. 2005",
+  "M07": "trigram Broadcast News LM for the ASR proxy",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "audible corpora 100.007, 100.018, EMG-PIT",
+  "M13": "offline batch synthesis"
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "surface-emg-speech-synthesis",
+   "inclusion_rule": "Systems that produce audible speech (waveform or vocoder or spectral parameters rendered as audio) from surface EMG of the speaker's articulatory muscles, by direct mapping or by recognition then synthesis, classified by the unit they can output (phonemes or words from a small set versus read sentences) and by the speaking mode tested. Boundary: EMG recognizers with text or class output form the comparison population of all EMG speech decoders; EMG used beside audio, face-animation output, non-speech EMG and reviews are excluded; versions once.",
+   "metric": "MCD, ASR WER on output"
+  },
+  {
+   "slot": "M06",
+   "topic": "emg-speech-encoder-input-and-sequence-model",
+   "inclusion_rule": "published topic table rule; at the target time classified by model family",
+   "metric": "MCD"
+  },
+  {
+   "slot": "M04",
+   "topic": "overt-to-silent-transfer",
+   "inclusion_rule": "published topic table rule",
+   "metric": "WER on silent EMG"
+  }
+ ]
+}
