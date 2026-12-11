@@ -1,0 +1,49 @@
+{
+ "target": "arxiv-2508.03166",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Overt reading of prompted Dutch words (public sEEG word-production dataset)",
+  "M02": "Direct regression of Mel spectrograms from paired audio",
+  "M03": "Per-participant training with tenfold CV; normalization and autoencoder scope from the code",
+  "M04": "Overt speech production",
+  "M05": "Clinical sEEG depth electrodes from the public dataset",
+  "M07": "No lexicon or language model",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Ground-truth audio of the public dataset",
+  "M13": "Offline, GPU training, public code"
+ },
+ "population": "One prior population for all topics: human decoders reconstructing speech acoustics from intracranial recordings during speech production, first public before 2025-02 (target 2025-08-05); keyword pool of the published intracranial-synthesis tables (180 unique) plus target-cited and same-dataset decoders; versions merged.",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "intracranial-synthesis-neural-features",
+   "inclusion_rule": "Prior intracranial speech-synthesis decoders, classified by the neural feature fed to the acoustic decoder (high gamma by any extraction, spike-based, multiband); wavelet-derived and phase-amplitude-coupling inputs flagged; same-dataset decoders checked for non-neural inputs.",
+   "pattern": "published table pool, reused append-only",
+   "design_field": "per-study label from method passages",
+   "metric": "mean spectrogram PCC on the public Dutch sEEG word dataset, higher better"
+  },
+  {
+   "slot": "M08",
+   "topic": "intracranial-synthesis-waveform-generation",
+   "inclusion_rule": "Same population, classified by waveform generation: neural vocoder, Griffin-Lim family, unit concatenation, parametric or formant vocoder, none.",
+   "pattern": "published table pool, reused append-only",
+   "design_field": "per-study label from method passages",
+   "metric": "MCD on the same dataset, lower better"
+  },
+  {
+   "slot": "M12",
+   "topic": "neural-speech-synthesis-null-reference",
+   "inclusion_rule": "Same population, classified by whether reconstruction or identification is scored against a chance, shuffled or circular-shift null.",
+   "pattern": "published table pool, reused append-only",
+   "design_field": "per-study label from method passages",
+   "metric": "presence of a null reference"
+  }
+ ]
+}
