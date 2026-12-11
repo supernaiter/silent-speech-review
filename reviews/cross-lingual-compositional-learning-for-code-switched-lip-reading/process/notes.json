@@ -1,0 +1,530 @@
+{
+ "target": {
+  "pid": "doi-10.21437-interspeech.2026-1163",
+  "title": "Cross-Lingual Compositional Learning for Code-Switched Lip Reading",
+  "authors": [
+   "Joo, Jeonghyeon",
+   "Lee, Jiyoung"
+  ],
+  "venue": "Interspeech 2026",
+  "first_public": "2026-09",
+  "version": "ISCA archive PDF, pp. 2450-2455, sha256 619783f8cf4eab70f0fed3e45259f8c42ef9b383e1639914fc98037adc45a98e",
+  "read": {
+   "text": true,
+   "pdf": "Tables 1-3 from the extracted text; Fig. 1-4 captions",
+   "code": "https://github.com/ewha-mmai/CoCoVSR (commit 0b7e731)"
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Authors claim the best CSLR result, lower CER, WER and MER than prior approaches.",
+   "quote": "",
+   "loc": "Sec. 4.3",
+   "quote_sha1": "576f8952bf9d9338c3d5e451f8d15ed721741378"
+  },
+  {
+   "id": "t2",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "CoCoVSR (CSLR + CoCo-MultiVSR, 1:1): CSLR CER 16.69, WER 16.23, MER 16.48; MultiVSR Chinese test CER 84.21; LRS2 English test WER 55.51.",
+   "quote": "CoCoVSR CSLR+CoCo-MultiVSR 16.69 16.23 16.48 84.21 55.51",
+   "loc": "Table 1",
+   "value": "16.48",
+   "unit": "% MER",
+   "condition": "CSLR test as used by the target (split not stated); beam 20"
+  },
+  {
+   "id": "t3",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Pretrained MultiVSR backbone without adaptation: CSLR CER 524.04, WER 100.00, MER 256.46; MultiVSR Chinese CER 67.03; LRS2 WER 58.71.",
+   "quote": "MultiVSR [19] MultiVSR 524.04 100.00 256.46 67.03 58.71",
+   "loc": "Table 1",
+   "value": "67.03",
+   "unit": "% CER",
+   "condition": "MultiVSR Chinese test set, before any code-switching adaptation"
+  },
+  {
+   "id": "t4",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Best prior CSLR result copied from [15]: MoE+CTC CER 33.01, WER 45.37, MER 37.54, trained on CSLR only.",
+   "quote": "MoE+CTC [15] CSLR 33.01 45.37 37.54",
+   "loc": "Table 1",
+   "value": "37.54",
+   "unit": "% MER",
+   "condition": "numbers taken from [15]; training data CSLR only"
+  },
+  {
+   "id": "t5",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Ablation 1:0 (CSLR only, no composed clips): CSLR CER 12.93, WER 10.53, MER 12.00; MultiVSR Chinese CER 90.12; LRS2 WER 98.97.",
+   "quote": "1 : 0 12.93 10.53 12.00 90.12 98.97",
+   "loc": "Table 2",
+   "value": "12.00",
+   "unit": "% MER",
+   "condition": "same backbone and adapters; data ratio CSLR : CoCo = 1 : 0"
+  },
+  {
+   "id": "t6",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Ablation 1:2: CSLR CER 19.44, WER 18.59, MER 19.12; MultiVSR Chinese CER 82.97; LRS2 WER 53.58.",
+   "quote": "1 : 2 19.44 18.59 19.12 82.97 53.58",
+   "loc": "Table 2",
+   "value": "19.12",
+   "unit": "% MER",
+   "condition": "data ratio CSLR : CoCo = 1 : 2"
+  },
+  {
+   "id": "t7",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "Authors concede that CSLR-only training gives the best CSLR accuracy.",
+   "quote": "Training only on CSLR achieves the best CSLR accuracy but substantially degrades performance on other datasets.",
+   "loc": "Sec. 4.4"
+  },
+  {
+   "id": "t8",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Decoder adapter ablation, language-specific (multiple) adapters: CSLR CER 19.73, WER 19.21, MER 19.49; MultiVSR Chinese CER 81.44; LRS2 WER 55.81.",
+   "quote": "Multiple 19.73 19.21 19.49 81.44 55.81",
+   "loc": "Table 3",
+   "value": "19.49",
+   "unit": "% MER"
+  },
+  {
+   "id": "t9",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Decoder adapter ablation, shared adapter: CSLR CER 16.60, WER 17.85, MER 17.39; MultiVSR Chinese CER 83.84; LRS2 WER 55.26.",
+   "quote": "Shared 16.60 17.85 17.39 83.84 55.26",
+   "loc": "Table 3",
+   "value": "17.39",
+   "unit": "% MER"
+  },
+  {
+   "id": "t10",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Authors claim the shared adapter consistently outperforms language-specific adapters on CSLR.",
+   "quote": "The shared adapter consistently outperforms language-specific multiple adapters on CSLR, achieving lower CER, WER, and MER.",
+   "loc": "Sec. 4.4"
+  },
+  {
+   "id": "t11",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Abstract claims preservation of multilingual performance with negligible degradation.",
+   "quote": "highlighting its capability to preserve multilingual performance with negligible degradation",
+   "loc": "Abstract"
+  },
+  {
+   "id": "t12",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Introduction describes CSLR as 5K short utterances from 60 speakers.",
+   "quote": "CSLR [15], currently provides 5K short English-Chinese utterances (75 frames at 25 fps) from 60 speakers.",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t13",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Experimental settings describe CSLR as approximately 5K scenarios with fixed 3-second clips.",
+   "quote": "we use CSLR [15], which contains approximately 5K English-Chinese scenarios with a fixed 3-second clip.",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "t14",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Of the MultiVSR training set (843K English, 41K Chinese clips) only 540K English and 26K Chinese clips were available and used.",
+   "quote": "only 540K English and 26K Chinese clips were publicly accessible and used",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "t15",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Composition: one Mandarin and one English clip, randomly selected, concatenated in both orders.",
+   "quote": "For each pseudo-video sample, we randomly select one Mandarin clip and one English clip and concatenate them in both possible orders.",
+   "loc": "Sec. 3.2"
+  },
+  {
+   "id": "t16",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "CSLR and composed clips are used together for training.",
+   "quote": "",
+   "loc": "Sec. 3.2",
+   "quote_sha1": "7ad2a7b652cf88b3000df288525305b8778f9c98"
+  },
+  {
+   "id": "t17",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "LoRA rank 32 in encoder and decoder.",
+   "quote": "We use LoRA [42] as an adapter in both the transformer encoder and decoder, with a 32 rank.",
+   "loc": "Sec. 4.2",
+   "value": "32"
+  },
+  {
+   "id": "t18",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M07",
+   "text": "Beam search with width 20 at inference.",
+   "quote": "we adopt beam search with a beam width of 20",
+   "loc": "Sec. 4.2",
+   "value": "20"
+  },
+  {
+   "id": "t19",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "The visual front-end (3D-CNN, positional embeddings, VTP) is fully fine-tuned, not only the adapters.",
+   "quote": "We finetune the visual front-end, including the 3D-CNN, learned 2D positional embeddings, and VTP blocks.",
+   "loc": "Sec. 3.3"
+  },
+  {
+   "id": "t20",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "Authors label the shared-adapter rationale a speculation.",
+   "quote": "We carefully speculate that, compared to code-switching ASR [11, 13], VSR operates over a substantially more constrained phonetic space",
+   "loc": "Sec. 3.4"
+  },
+  {
+   "id": "t21",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors note that repeated sentence patterns in CSLR limit lexical and switching diversity.",
+   "quote": "the prevalence of repeated sentence patterns constrains lexical variability and switching diversity",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t22",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "LRS2 test: English only, 1.2K samples.",
+   "quote": "",
+   "loc": "Sec. 4.1",
+   "quote_sha1": "8b4e01e8c6e584e551a521cf127ccb1cb0232b84"
+  },
+  {
+   "id": "t23",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "The paper does not state which CSLR test files or how many were scored, whether test speakers or sentences are disjoint from training, or the number of runs and seeds; Sec. 4.1 and 4.2 checked.",
+   "quote": "",
+   "loc": "Sec. 4.1, 4.2"
+  },
+  {
+   "id": "t24",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "The paper does not state whether Table 1 and the Table 3 shared-adapter row are the same configuration, although both use shared adapters; Sec. 3.4, 4.2 and 4.4 checked.",
+   "quote": "",
+   "loc": "Sec. 3.4, 4.4"
+  },
+  {
+   "id": "t25",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M03",
+   "text": "No control that adds monolingual MultiVSR clips to CSLR training without concatenating them; Table 2 varies only the ratio of composed clips.",
+   "quote": "",
+   "loc": "Table 2"
+  },
+  {
+   "id": "t26",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "code_condition",
+   "slot": "M12",
+   "text": "Released training script fixes the random seed at 42 by default.",
+   "quote": "",
+   "loc": "src/script/train.sh:40",
+   "quote_sha1": "30db0bf221b42a8cb1b6b182a7419711cf119a57"
+  },
+  {
+   "id": "t27",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "code_condition",
+   "slot": "M12",
+   "text": "Released metric code scores MER over the full CSLR split, not only mixed utterances.",
+   "quote": "",
+   "loc": "src/evaluation/metrics.py:5",
+   "quote_sha1": "15b4bd3b536d09390c2ca288b922b113a8e571e7"
+  },
+  {
+   "id": "t28",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "code_condition",
+   "slot": "M03",
+   "text": "Released scripts default to shared adapters in encoder and decoder.",
+   "quote": "",
+   "loc": "src/script/train.sh:47",
+   "quote_sha1": "5636e1094c093d2da8ff51beac0280c5a995a51f"
+  },
+  {
+   "id": "t29",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Authors interpret Table 2 as a balance between code-switching accuracy and multilingual recognition.",
+   "quote": "",
+   "loc": "Sec. 4.4",
+   "quote_sha1": "571b951427ab31f7c30ef1cfb2cadb4ec6c398ce"
+  },
+  {
+   "id": "t30",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Authors state the composed samples teach cross-lingual compositional diversity.",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "177b4341f759001b5f6cd74936dd411fe3883628"
+  },
+  {
+   "id": "t31",
+   "paper": "doi-10.21437-interspeech.2026-1163",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Full MultiVSR training set sizes: 843K English and 41K Chinese clips.",
+   "quote": "Although the full MultiVSR training set contains 843K English and 41K Chinese YouTube video clips",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "c1",
+   "paper": "zhang2024cslr",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "CSLR: 85,560 clips, 62 speakers, 71.3 hours.",
+   "quote": "CSLR benchmark has accumulated 85,560 video samples with a resolution of 1080x1920, totaling over 71.3 hours",
+   "loc": "Abstract",
+   "value": "85,560"
+  },
+  {
+   "id": "c2",
+   "paper": "zhang2024cslr",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "CSLR split: 64,336 training and 21,224 test files.",
+   "quote": "The training folder contains 64,336 video files, while the testing folder includes 21,224 video files.",
+   "loc": "Sec. 3.2",
+   "value": "21,224"
+  },
+  {
+   "id": "c3",
+   "paper": "zhang2024cslr",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "CSLR is built from 300 designed code-switching sentences.",
+   "quote": "we meticulously designed a collection of 300 Chinese-English code-switching sentences",
+   "loc": "Sec. 3.2",
+   "value": "300"
+  },
+  {
+   "id": "c4",
+   "paper": "zhang2024cslr",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Chinese, English and code-switched samples in a 1:1:1 ratio.",
+   "quote": "the proportion of independent Chinese, English, and Chinese-English code-switching samples is maintained at a 1:1:1 ratio",
+   "loc": "Sec. 3.2"
+  },
+  {
+   "id": "c5",
+   "paper": "zhang2024cslr",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Best CSLR benchmark result: LR-MoE CTC CER 33.01%, WER 45.37%, MER 37.54%.",
+   "quote": "LR-MoE CTC 33.01% 45.37% 37.54%",
+   "loc": "Table 3",
+   "value": "37.54",
+   "unit": "% MER",
+   "condition": "ShuffleNet+Conformer encoder trained on CSLR only; CSLR test folder"
+  },
+  {
+   "id": "c6",
+   "paper": "zhang2024cslr",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "All CSLR code-switching baselines use a ShuffleNet+Conformer encoder trained on CSLR.",
+   "quote": "We implemented code-switching methods using ShuffleNet+Conformer as the encoder",
+   "loc": "Sec. 5.2"
+  },
+  {
+   "id": "c7",
+   "paper": "zhang2024cslr",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "CSLR baselines use one fixed seed, no error bars.",
+   "quote": "",
+   "loc": "Checklist 3(c)",
+   "quote_sha1": "2314ad6e9315feb622a1255c96950ab65047a51f"
+  },
+  {
+   "id": "c8",
+   "paper": "zhang2024cslr",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "CSLR language-specific designs: bi-encoder with monolingual pre-training and a language-routing mixture of experts supervised by a language-identification loss.",
+   "quote": "",
+   "loc": "Sec. 5.2",
+   "quote_sha1": "951862b12a32b25c0fdde542e6cda3077467f637"
+  },
+  {
+   "id": "c9",
+   "paper": "zhang2024cslr",
+   "role": "sota",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "CSLR authors present it as the first code-switching sentence-level lip reading benchmark.",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "d596cb133b7abf455d73c72c03bc565b1a9cd1b5"
+  },
+  {
+   "id": "k1",
+   "paper": "arxiv-2401.09802",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Kim et al. 2024 train one VSR model across five languages on utterances that are each in one language, with a language token.",
+   "quote": "The proposed VSR model can recognize five different languages using a single model, whereas previous methods required training separate models for each language.",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "k2",
+   "paper": "arxiv-2401.09802",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Kim et al. 2024 embed a language token in the decoder.",
+   "quote": "The language token is embedded into a 1,024-dimensional feature by the language embedding layer.",
+   "loc": "Sec. 4.2"
+  },
+  {
+   "id": "d1",
+   "paper": "lrec22-ciavsr",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "CI-AVSR Cantonese in-car commands contain English words (recorded mixed-language commands).",
+   "quote": "For commands that contains English words, each English word is counted as one character.",
+   "loc": "Sec. 3, Fig. 1"
+  },
+  {
+   "id": "d2",
+   "paper": "lrec22-ciavsr",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "CI-AVSR baselines are trained on the recorded clean training set, audio-only and audio-visual.",
+   "quote": "only on the clean training set of our data with two settings: 1) audio-only; and 2) multimodal (audio and video).",
+   "loc": "Sec. 4.3"
+  },
+  {
+   "id": "l1",
+   "paper": "pmc-11204283-liplang-wearable",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Liu et al. 2024 synthesize sentence training data for a wearable lip-motion decoder by concatenating recorded word waveforms with segmentation at each junction.",
+   "quote": "artificially synthesize natural fluent lip speech data from independent words into continuous and fluent sentences by concatenating waveforms of the contained words with proper segmentation",
+   "loc": "Introduction"
+  },
+  {
+   "id": "a1",
+   "paper": "ali2021arabic",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Ali et al. 2021 (acoustic) build code-switching development and test sets by concatenating monolingual Arabic and English utterances, without added silence and without keeping the speaker across the switch.",
+   "quote": "We concatenate the audio files of Arabic and English, we did not add any extra silence between sentences. It is worth mentioning that during the concatenation of the audio files, it was not possible to maintain same speakers during the transition between languages.",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "a2",
+   "paper": "ali2021arabic",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Ali et al. 2021 describe the concatenated sets as simulating inter-sentential code-switching, as distinct from intra-sentential switching in their ESCWA corpus.",
+   "quote": "This is to simulate EN -> AR -> EN intersentential code-switching scenario.",
+   "loc": "Sec. 4.1"
+  }
+ ],
+ "questions": [],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}

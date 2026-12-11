@@ -1,0 +1,12 @@
+{
+ "short": "Best result on the code-switched lip-reading benchmark CSLR (16.48% vs 37.54% MER), carried by a pretrained multilingual backbone; its composed training clips lower CSLR accuracy.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "CSLR Chinese-English code-switched lip reading, mixture error rate (MER), video only; test split as used by the authors (not stated)",
+  "paper": "16.48% MER (CER 16.69%, WER 16.23%)",
+  "prior_best": "37.54% MER, LR-MoE CTC trained on CSLR only [@zhang2024cslr]",
+  "today": "16.48% MER, this paper [@joo2026cocovsr]; no later CSLR result",
+  "basis": "Same benchmark and metric definitions as the earlier CSLR systems, whose numbers the paper copies; the test split and the pretraining data differ or are unstated."
+ },
+ "position": "On the Chinese-English code-switched lip-reading benchmark CSLR, the system [@joo2026cocovsr] reaches 16.48% mixture error rate (MER) against 37.54% for the best earlier system, LR-MoE CTC [@zhang2024cslr], a 56% relative reduction<!--calc-->, and no later CSLR result has appeared (Appendix), so it is the best at publication and today. The gain comes from adapting a large pretrained multilingual lip reader [@prajwal2025multivsr], not from the composed clips the title names: on CSLR alone the same adapted model reaches 12.00% MER, and adding composed clips raises it to 16.48% (Table 2). Composing mixed-language clips from monolingual ones is new in lip reading (Appendix) but has an acoustic precedent [@ali2021arabic], and it buys partial retention of monolingual ability, not code-switching accuracy. That retention is not the abstract's \"negligible degradation\": Chinese character error rate (CER) on MultiVSR rises from 67.03% for the unadapted backbone to 84.21% (Table 1). The headline comparison also rests on an unstated test split."
+}
