@@ -1,0 +1,675 @@
+{
+ "target": {
+  "pid": "arxiv-2511.04691",
+  "title": "A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals",
+  "authors": [
+   "Auster, Quentin",
+   "Shapovalenko, Kateryna",
+   "Ma, Chuang",
+   "Sun, Demaio"
+  ],
+  "venue": "arXiv preprint (cs.SD)",
+  "first_public": "2025-10",
+  "version": "arXiv 2511.04691v1 (28 Oct 2025)",
+  "read": {
+   "text": true,
+   "pdf": "Tables 1-2 as rendered in text; Figures 1-3 are diagrams without values",
+   "code": "https://github.com/kshapovalenko/DL-EEG-Speech-Decoder"
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Abstract credits the three modifications with +0.15, +0.45 and -1.87 (labelled WER improvement); the numbers are accuracy differences from Table 2.",
+   "quote": "(i) subject-specific attention layers (+0.15% WER improvement), (ii) personalized spatial attention (+0.45%), and (iii) a dual-path RNN with attention (-1.87%).",
+   "loc": "Abstract",
+   "value": "+0.15; +0.45; -1.87",
+   "unit": "points (labelled % WER improvement)"
+  },
+  {
+   "id": "t2",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Abstract: two of the three modifications improved performance.",
+   "quote": "",
+   "loc": "Abstract",
+   "quote_sha1": "758c67afe257dfc1bd454c353cf985428a586cc7"
+  },
+  {
+   "id": "t3",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Replicated Meta baseline: 30.51% on 20 subjects vs 25.75% reported with all 33.",
+   "quote": "yielded a vocabulary-level accuracy of 30.51% on a subset of 20 subjects (compared to 25.75% when using all 33)",
+   "loc": "Sec. 7, Baseline Replication; Table 2",
+   "value": "30.51; 25.75",
+   "unit": "% Accuracy (Vocab)",
+   "condition": "20 subjects (own rerun) vs 33 subjects (number taken from Meta paper)"
+  },
+  {
+   "id": "t4",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Subject-specific spatial attention 30.96%, subject attention layer 30.66%, baseline 30.51%.",
+   "quote": "Adding subject-specific spatial attention (30.96%) and a subject-specific attention layer (30.66%) both yielded modest gains over the baseline (30.51%).",
+   "loc": "Sec. 7; Table 2",
+   "value": "30.96; 30.66; 30.51",
+   "unit": "% Accuracy (Vocab)",
+   "condition": "20 subjects, one result per row"
+  },
+  {
+   "id": "t5",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "BiLSTM with attention in the dual-path RNN: 28.64%.",
+   "quote": "Replacing the single-directional LSTM with a bidirectional LSTM and post-layer attention led to degraded performance (28.64%).",
+   "loc": "Sec. 7; Table 2",
+   "value": "28.64",
+   "unit": "% Accuracy (Vocab)"
+  },
+  {
+   "id": "t6",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Clamp 20 to 100: 30.51% to 34.98%.",
+   "quote": "Increasing the EEG signal clamp value from 20 to 100 resulted in a significant boost in decoding accuracy (from 30.51% to 34.98%).",
+   "loc": "Sec. 7; Table 2",
+   "value": "30.51 to 34.98",
+   "unit": "% Accuracy (Vocab)"
+  },
+  {
+   "id": "t7",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Subject embeddings: 38.41% alone, 33.27% with clamp increase.",
+   "quote": "Introducing subject-specific embeddings substantially improved performance, especially when used independently (38.41%) or combined with increased clamping (33.27%).",
+   "loc": "Sec. 7; Table 2",
+   "value": "38.41; 33.27",
+   "unit": "% Accuracy (Vocab)"
+  },
+  {
+   "id": "t8",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Paper states removing dropout from the channel merger degraded performance.",
+   "quote": "Conversely, removing dropout from the channel merger layer led to performance degradation.",
+   "loc": "Sec. 7"
+  },
+  {
+   "id": "t9",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Definition of WER Vocab: share of predicted words not found in the target vocabulary.",
+   "quote": "WER Vocab: Measures the proportion of words in the predictions that are not found in the target vocabulary, regardless of order or position.",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "t10",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Table 1 lists the Meta EEG result as 25.75% vocabulary-specific accuracy.",
+   "quote": "Achieved 25.75% vocabulary",
+   "loc": "Table 1",
+   "value": "25.75",
+   "unit": "%"
+  },
+  {
+   "id": "t11",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors: 20 of the 33 subjects used, because of compute.",
+   "quote": "Our experiments were conducted on 20 subjects (a subset of the 33 used by Meta) due to compute limitations.",
+   "loc": "Sec. 9",
+   "value": "20 of 33",
+   "unit": "subjects"
+  },
+  {
+   "id": "t12",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors: small sample may overfit and limit generalisation.",
+   "quote": "This limited sample may increase the risk of overfitting and reduce generalizability.",
+   "loc": "Sec. 9"
+  },
+  {
+   "id": "t13",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "Brennan and Hale data: 62 sensors, 33 subjects, about 6.7 h.",
+   "quote": "This dataset contains EEG data collected using 62 sensors from 33 subjects, totaling approximately 6.7 hours of recordings.",
+   "loc": "Sec. 3",
+   "value": "62; 33; 6.7",
+   "unit": "sensors; subjects; hours"
+  },
+  {
+   "id": "t14",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Three-second windows.",
+   "quote": "",
+   "loc": "Sec. 3",
+   "value": "3",
+   "unit": "s",
+   "quote_sha1": "c414f70cec95d1d5e20cff72348c2e511ffd3460"
+  },
+  {
+   "id": "t15",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "condition",
+   "slot": null,
+   "text": "Work done in a course in Fall 2023.",
+   "quote": "",
+   "loc": "Acknowledgment",
+   "quote_sha1": "d95ce79edd73c27a9157f9c1101bc5b12dd4bc7f"
+  },
+  {
+   "id": "t16",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "condition",
+   "slot": null,
+   "text": "First public as arXiv v1 on 28 Oct 2025.",
+   "quote": "",
+   "loc": "Page 1",
+   "value": "2025-10-28",
+   "quote_sha1": "381d0534db3847eab8ac26cb9a7f4f694baa13f9"
+  },
+  {
+   "id": "t17",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Conclusion: two enhancements yielded measurable improvements supporting personalization.",
+   "quote": "Two of these enhancements yielded measurable improvements in decoding performance, supporting the value of model personalization for this task.",
+   "loc": "Sec. 8"
+  },
+  {
+   "id": "t18",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Conclusion: individualized attention can overcome EEG limitations.",
+   "quote": "",
+   "loc": "Sec. 8",
+   "quote_sha1": "7143d3485b9bf702906b7bd689485d30ec63aaee"
+  },
+  {
+   "id": "t19",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Baseline said to align closely with Meta EEG results.",
+   "quote": "This aligns closely with Meta’s EEG results and serves as a solid foundation for our ablation studies.",
+   "loc": "Sec. 7"
+  },
+  {
+   "id": "t20",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No repeated runs, seeds, spread or significance test; no chance level; WER General and Levenshtein distance defined but not reported (Table 2 gives only Accuracy Vocab).",
+   "quote": null,
+   "loc": "Sec. 6-7, Table 2"
+  },
+  {
+   "id": "t21",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M11",
+   "text": "Train/validation/test split, the selection data for checkpoints and which 20 subjects were used are not stated.",
+   "quote": null,
+   "loc": "Sec. 3-7"
+  },
+  {
+   "id": "t22",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M07",
+   "text": "Authors propose adding a contextual language model as future work.",
+   "quote": "",
+   "loc": "Sec. 9",
+   "quote_sha1": "7a367985ba9dfdc3cd431057a44ee9343e4b78e6"
+  },
+  {
+   "id": "t23",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M04",
+   "text": "Evaluation framed for BCIs where users think of words, while the data are listening EEG.",
+   "quote": "As our model targets brain-computer interfaces where users think of words to control digital platforms",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "t24",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "Listening task: Alice in Wonderland chapter.",
+   "quote": "In this paper, we use EEG data collected while subjects listened to a chapter from Alice in Wonderland",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t25",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Dual-path RNN with attention extends a Meta dual-path RNN.",
+   "quote": "We extend Meta’s Dual Path RNN with the DualPathRNN_attention class, introducing bidirectional LSTMs",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t26",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors attribute the BiLSTM loss to overfitting or alignment interference.",
+   "quote": "the additional complexity may introduce overfitting or interfere with alignment in this setting",
+   "loc": "Sec. 7"
+  },
+  {
+   "id": "t27",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Spatial attention per subject motivated by Meta maps not focusing on auditory regions.",
+   "quote": "improving over Meta’s design, where attention maps did not consistently focus on auditory regions",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "k1",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "code_condition",
+   "slot": "M06",
+   "text": "Released default configuration has the dual-path RNN off (dual_path: 0); Meta clip_conv config does not set it.",
+   "quote": "dual_path: 0",
+   "loc": "brainmagick_updated/bm/conf/model_defaults/defaults.yaml:56"
+  },
+  {
+   "id": "k2",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "code_condition",
+   "slot": "M03",
+   "text": "Meta ablation grid shipped in the repository already runs clamp 100 and a subject embedding in place of the subject layer.",
+   "quote": "sub({'simpleconv.subject_layers': False, 'simpleconv.subject_dim': 64})",
+   "loc": "brainmagick_updated/bm/grids/nmi/ablation_final.py:47"
+  },
+  {
+   "id": "k3",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "code_condition",
+   "slot": "M06",
+   "text": "Meta ablation grid includes clamp max_scale 100.",
+   "quote": "sub({'norm.max_scale': 100})",
+   "loc": "brainmagick_updated/bm/grids/nmi/ablation_final.py:48"
+  },
+  {
+   "id": "k4",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "code_condition",
+   "slot": "M12",
+   "text": "Meta evaluation code computes wer_vocab as top-10 word identification over candidate segments grouped by word.",
+   "quote": "metrics = {'wer': 1 - correct, 'wer_vocab': 1 - correct_vocab}",
+   "loc": "brainmagick_updated/bm/wer.py:117"
+  },
+  {
+   "id": "k5",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "code_condition",
+   "slot": "M12",
+   "text": "Default top-k for this word measure is 10.",
+   "quote": "wer_topx: 10",
+   "loc": "brainmagick_updated/bm/conf/config.yaml:68"
+  },
+  {
+   "id": "k7",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "code_condition",
+   "slot": "M03",
+   "text": "Repository README gives different relative figures (0.29%, 1.28%, 6.13%).",
+   "quote": "adding an attention mechanism to the subject layer (0.29% improvement relative to baseline)",
+   "loc": "README.md"
+  },
+  {
+   "id": "d1",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Brennan EEG top-10 segment accuracy 25.7 +/- 2.9 (wav2vec 2.0 model).",
+   "quote": "+ wav2vec 2.0 25.7±2.9 17.7±0.6 70.7±0.1 67.5±0.4",
+   "loc": "Table 2",
+   "value": "25.7 ± 2.9",
+   "unit": "% top-10 segment accuracy",
+   "condition": "Brennan EEG, 33 subjects, 190 test segments, three random initializations"
+  },
+  {
+   "id": "d2",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Spread is the standard deviation across three random initializations.",
+   "quote": "± indicates the standard deviation across three random initializations of the model’s weights.",
+   "loc": "Table 2 caption"
+  },
+  {
+   "id": "d3",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Random model top-10 on Brennan 5.3%.",
+   "quote": "Random model 5.3 ±0.1 0.5 ±0.1 0.7 ±0.1 0.8 ±0.1",
+   "loc": "Table 2",
+   "value": "5.3",
+   "unit": "% top-10 (chance)"
+  },
+  {
+   "id": "d4",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Brennan: 190 test segments, 33 subjects, 6.7 h.",
+   "quote": "Brennan2019 English EEG 60 33 6.7 h 1211 513 190 148 60%",
+   "loc": "Table 1",
+   "value": "190",
+   "unit": "test segments"
+  },
+  {
+   "id": "d5",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Metric: top-10 segment accuracy.",
+   "quote": "The top-10 segment accuracy indicates whether the true segment is in the top-10 most likely segments predicted by the decoder.",
+   "loc": "Sec. 2.6"
+  },
+  {
+   "id": "d6",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Removing spatial-attention dropout on Brennan: 26.8 +/- 0.7 vs 25.7 +/- 2.9.",
+   "quote": "- Spatial attention dropout 16.0 ± 1.7 * 26.8 ± 0.7",
+   "loc": "Table 3 (Brennan column second)",
+   "value": "26.8 ± 0.7",
+   "unit": "% top-10 segment accuracy"
+  },
+  {
+   "id": "d7",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Removing the subject layer on Brennan: 20.2 +/- 1.3.",
+   "quote": "- Subj layer 8.1 ± 1.9 * 20.2 ± 1.3",
+   "loc": "Table 3 (Brennan column second)",
+   "value": "20.2 ± 1.3",
+   "unit": "% top-10 segment accuracy"
+  },
+  {
+   "id": "d8",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Subject layer: one learned matrix per subject after spatial attention.",
+   "quote": "we learn a matrixMs ∈ RD1,D1 for each subject",
+   "loc": "Sec. 2.2"
+  },
+  {
+   "id": "d9",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Removing clamping on Brennan: 14.1.",
+   "quote": "- Clamping 0.5 ± 0.0 * 14.1 ± 1.0",
+   "loc": "Table 3 (Brennan column second)",
+   "value": "14.1 ± 1.0",
+   "unit": "% top-10 segment accuracy"
+  },
+  {
+   "id": "d10",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Removing final convs on Brennan: 19.0 +/- 4.4 (largest Brennan spread in Table 3).",
+   "quote": "- Final convs 14.2 ± 1.1 * 19.0 ± 4.4",
+   "loc": "Table 3 (Brennan column second)",
+   "value": "4.4",
+   "unit": "points (spread)"
+  },
+  {
+   "id": "d11",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Removing non-residual GLU conv on Brennan: 6.0 +/- 0.2 (smallest Brennan spread).",
+   "quote": "- Non-residual GLU conv 8.4 ± 6.8 * 6.0 ± 0.2",
+   "loc": "Table 3 (Brennan column second)",
+   "value": "0.2",
+   "unit": "points (spread)"
+  },
+  {
+   "id": "d12",
+   "paper": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Table 3 caption calls the intervals SEM over 3 runs.",
+   "quote": "Confidence intervals are computed as Standard Error of the Mean (SEM) over 3 runs.",
+   "loc": "Table 3 caption"
+  },
+  {
+   "id": "t28",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Sec. 7 lists clamp, subject-specific layers and attention as improvements.",
+   "quote": "Three modifications consistently improved accuracy: increasing the signal clamp value",
+   "loc": "Sec. 7"
+  },
+  {
+   "id": "t29",
+   "paper": "arxiv-2511.04691",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Accuracy Vocab = 100 - WER Vocab.",
+   "quote": "Accuracy Vocab is calculated as 100 −WER Vocab",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "b1",
+   "paper": "arxiv-2410.14971",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "BrainECHO decodes text (BLEU) from the Brennan EEG and Gwilliams MEG data, splits by subject, sentence and session; no participant-specific parameters described.",
+   "quote": "BrainECHO outperforms state-of-the-art methods under the same data split settings on two widely accepted resources: the EEG dataset (Brennan) and the MEG dataset (GWilliams)",
+   "loc": "Sec. 1; Table 2",
+   "value": "89.78",
+   "unit": "% BLEU-1 (Brennan, subject split)",
+   "condition": "arXiv v1 19 Oct 2024; no record in the collection"
+  },
+  {
+   "id": "c1",
+   "paper": "arxiv-2501.04359",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Same Brennan data, same-group prior (Shapovalenko co-author): word classifier top-1 4.1%, top-10 26.82% on validation, 601 classes.",
+   "quote": "it achieved a Top-1 accuracy of 4.1% and a Top-10 accuracy of 26.82% on the validation set",
+   "loc": "Sec. 7.2",
+   "value": "4.1; 26.82",
+   "unit": "% top-1; % top-10 word accuracy",
+   "condition": "601 word classes, validation set; v1 (8 Jan 2025): 10 subjects"
+  },
+  {
+   "id": "c2",
+   "paper": "arxiv-2501.04359",
+   "role": "prior",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Predictions skewed toward high-frequency words such as she, the, was.",
+   "quote": "predictions were skewed toward high-frequency tokens (e.g., “she”, “the”, “was”",
+   "loc": "Sec. 7.2"
+  },
+  {
+   "id": "c3",
+   "paper": "arxiv-2501.04359",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "601-class word classification.",
+   "quote": "The classifier predicts individual words from EEG across 601 unique classes.",
+   "loc": "Sec. 7.2",
+   "value": "601",
+   "unit": "classes"
+  },
+  {
+   "id": "a1",
+   "paper": "pmc-12658044-word-meg",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Pooled word decoding with the subject-layer BrainModule beats EEGNet.",
+   "quote": "BrainModule, which is equipped with a subject layer, and thus designed to learn from different participants, significantly outperforms EEGNet",
+   "loc": "Results, Fig. 2"
+  },
+  {
+   "id": "s1",
+   "paper": "arxiv-2501.10402",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "SSM2Mel adds a subject-embedding module (ESM) to a pooled listening-EEG model.",
+   "quote": "Modulator (ESM) module is used to incorporate subject-specific",
+   "loc": "Abstract"
+  },
+  {
+   "id": "w1",
+   "paper": "arxiv-2309.07701",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Multi-subject MEG model with subject-specific and shared information.",
+   "quote": "model can effectively leverage both subject-specific and subject",
+   "loc": "Abstract"
+  },
+  {
+   "id": "l1",
+   "paper": "arxiv-2510.08059",
+   "role": "concurrent",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Per-subject low-rank adapters on the Defossez MEG pipeline: 71.18% top-10 vs 70.00% baseline, three seeds.",
+   "quote": "reaching 41.94% top-1, 63.20% top-5, and 71.18% top-10 accuracy",
+   "loc": "Sec. 7.1",
+   "value": "71.18 vs 70.00",
+   "unit": "% top-10 segment accuracy",
+   "condition": "Gwilliams MEG, three seeds"
+  },
+  {
+   "id": "l2",
+   "paper": "arxiv-2510.08059",
+   "role": "concurrent",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Baseline 40.60% top-1, 70.00% top-10.",
+   "quote": "achieves 40.60% a top-1 accuracy (top-10: 70.00%)",
+   "loc": "Sec. 7.1",
+   "value": "70.00",
+   "unit": "% top-10"
+  },
+  {
+   "id": "l3",
+   "paper": "arxiv-2510.08059",
+   "role": "concurrent",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Mean and standard deviation of three seeded runs; baseline spread 0.21.",
+   "quote": "Baseline 1,968k 40.60±0.18 61.84±0.21 70.00±0.21",
+   "loc": "Table 1",
+   "value": "70.00 ± 0.21",
+   "unit": "% top-10"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Which measure produced the Accuracy (Vocab) column of Table 2: the Sec. 6 definition, the notebook metric, or the wer_vocab top-10 word measure of the Meta code?",
+   "answer": "The paper does not say. Sec. 6 defines the share of predicted words found in the target vocabulary; the notebook computes it on wav2vec 2.0 CTC transcriptions; the Meta code in the repository computes wer_vocab as top-10 word identification. The 25.75% row is the Meta top-10 segment accuracy (Defossez Table 2, 25.7 +/- 2.9).",
+   "entry_ids": [
+    "t9",
+    "t10",
+    "k4",
+    "k5",
+    "d1",
+    "d5"
+   ]
+  },
+  {
+   "q": "Are any Table 2 rows repeated over seeds?",
+   "answer": "No repeated runs, spread or tests are reported.",
+   "entry_ids": [
+    "t20"
+   ]
+  }
+ ],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}
