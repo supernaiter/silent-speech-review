@@ -3831,6 +3831,50 @@ Topics searched for this component across the whole field, and the confirmed pap
 | arxiv-1908.05743-eegasr |  |  |
 | arxiv-2412.06695 |  |  |
 
+## noninvasive-perception-decoder-spatial-front-end
+
+- Table: [`noninvasive-perception-decoder-spatial-front-end.csv`](noninvasive-perception-decoder-spatial-front-end.csv) (7345 slot-filled, 503 pattern match, usual design in 33, 5 read in full)
+- Inclusion rule: Decoders of words, speech segments or sentences from scalp EEG or MEG recorded while participants perceive language (listening or reading), any decoder type; the population and exclusions of the perception-decoder topic table are re-dated to this target. Boundary: production-only tasks, reviews, datasets without a decoder, neurophysiology without a language decoder, acoustic or envelope reconstruction, sub-word units only, spellers, intracranial recordings and other signals are excluded; versions merged. Design compared: how the spatial front end is built and whether the decoder's learned spatial and temporal weights are converted into cortical source maps and spectra. prior = first public before 2026-02; [concurrent] 2026-02 to 2027-02 (target first public 2026-08, arXiv:2608.01481); year-only 2026 dates resolved from publisher records (all decoders among them first public 2026-03 or later) or excluded on topic.
+- Used in: [Interpretable MEG Decoding of Perceived Speech: Cortical Sources and the Stimulus Features That Drive Retrieval](../../reviews/interpretable-meg-decoding-of-perceived-speech-cortical-sources-and-the-stimulus-features-that-d/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Understanding effect of speech perception in EEG based speech recognition systems | 2020 |  |
+| A comparison of oscillatory characteristics in covert speech and speech perception tasks | 2020 |  |
+| Voice of Your Brain: Cognitive Representations of Imagined Speech, Overt Speech, and Speech Perception Based on EEG |  |  |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| Decoding speech perception from non-invasive brain recordings | 2023 |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| SI-SD: Sleep Interpreter through awake-guided cross-subject Semantic Decoding | 2023 |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| NeuSpeech: Decode Neural signal as Speech |  |  |
+| EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer |  |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024 |  |
+| Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data | 2024 |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation |  |  |
+| On Creating A Brain-To-Text Decoder |  |  |
+| Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding |  |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG |  |  |
+| Mitigating Subject Dependency in EEG Decoding with Subject-Specific Low-Rank Adapters | 2025 |  |
+| A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals | 2025 |  |
+| DELTA: Language Diffusion-based EEG-to-Text Architecture | 2025 |  |
+| Speech recognition from MEG data using covariance filters | 2023 |  |
+| Shared and modality-specific brain regions that mediate auditory and visual word comprehension | 2020 |  |
+| Extracting Different Levels of Speech Information from EEG Using an LSTM-Based Model | 2021 |  |
+| Enhancing the EEG Speech Match Mismatch Tasks With Word Boundaries | 2023 |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Decoding Semantics from Dynamic Brain Activation Patterns: From Trials to Task in EEG | 2024 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Brain wave recognition of words | 1997 |  |
+| EEG decoding of spoken words in bilingual listeners | 2015 |  |
+| How are visual words represented? Insights from EEG-based visual word decoding, feature derivation and image reconstruction | 2019 |  |
+| arxiv-1908.05743-eegasr |  |  |
+| arxiv-2412.06695 |  |  |
+
 ## noninvasive-sentence-decoder-test-segmentation
 
 - Table: [`noninvasive-sentence-decoder-test-segmentation.csv`](noninvasive-sentence-decoder-test-segmentation.csv) (7345 slot-filled, 111 pattern match, usual design in 18, 3 read in full)
