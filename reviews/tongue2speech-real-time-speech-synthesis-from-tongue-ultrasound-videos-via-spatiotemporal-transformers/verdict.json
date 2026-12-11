@@ -1,0 +1,12 @@
+{
+ "short": "Lowest reported tongue-only error on the TaL speaker (15.93% vs 27.9% earlier), but scored by a different recognizer with no natural-speech reference, and its external baselines failed.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "intelligibility of speech synthesized from tongue ultrasound only, TaL1 single English speaker, Days 2-6, WER of an ASR system on the synthesized speech",
+  "paper": "15.93% WER (Whisper Medium; test partition not stated)",
+  "prior_best": "27.9% WER, 3D-CNN plus BLSTM, ESPnet recognizer with 0.5% on natural speech, leave-one-session-out [@ribeiro2021tal]",
+  "today": "15.93% remains the lowest reported value; no later study reports one [@sonkar2026tongue2speech]",
+  "basis": "The two values come from different recognizers and the target gives neither its partition nor its recognizer's natural-speech error, so the 12-point difference is not a matched comparison."
+ },
+ "position": "Tongue2Speech's 15.93% WER [@sonkar2026tongue2speech] is the lowest tongue-only figure reported for the TaL1 speaker, against 27.9% for the 3D-CNN plus BLSTM of the TaL corpus paper on the same days [@ribeiro2021tal], but the two share no measure (ESPnet there, Whisper Medium on an unstated partition here); no later study reports a lower value. The changed component, a 3D convolutional front end feeding a six-layer self-attention encoder, is ahead by design: none of 38 earlier ultrasound-to-speech studies uses it (Appendix). \"Outperforming six strong baselines\" (Abstract) overreaches: both external baselines are re-implementations near 99% WER (Table 1), so the working comparisons are the authors' own variants. Evaluation is behind the best comparable work: 4 of 6 earlier recognizer-scored studies report the recognizer's error on natural speech, the target does not (Appendix). Personalization lacks a before-fine-tuning WER and \"real-time\" a latency figure (Sec. 6.2, Sec. 4)."
+}
