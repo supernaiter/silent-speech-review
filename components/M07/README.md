@@ -243,6 +243,41 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Language, text or semantic decoding studies whose ledger names a non-invasive recording (fMRI/BOLD, fNIRS, MEG or scalp EEG): decoding words, sentences, stories or meaning from perceived, read, imagined or produced language. Boundary: encoding-only or activation-mapping studies and reviews are matched by the ledger pattern but are not deciding priors; versions of one study count once. The design compared is the use-time language prior: pretrained neural language model (GPT, BART, Llama), n-gram model, beam search; a model used only to produce training features also matches the pattern (upper bound).
 - Used in: [Confidence-Ordering Reversal under Contextual Priors in Neural Decoding](../../reviews/confidence-ordering-reversal-under-contextual-priors-in-neural-decoding/), [Semantic reconstruction of continuous language from non-invasive brain recordings](../../reviews/semantic-reconstruction-of-continuous-language-from-non-invasive-brain-recordings/)
 
+## noninvasive-sentence-decoder-language-prior
+
+- Table: [`noninvasive-sentence-decoder-language-prior.csv`](noninvasive-sentence-decoder-language-prior.csv) (119 slot-filled, 111 pattern match, usual design in 13, 4 read in full)
+- Inclusion rule: Sentence or word-sequence text decoders from scalp EEG or MEG, first public before 2026-02, any task (perception, reading, speaking, imagined speech, typing). Boundary: closed-set word or character classifiers, speech or waveform synthesis scored only through an ASR, intracranial recordings, reviews, datasets without a decoder and non-neural signals are excluded; versions of one study count once; works dated within 2026 without a month are date unresolved and not counted as prior. Design compared: the use-time language prior, i.e. a pretrained neural language model generating text conditioned on brain-derived features, an n-gram or external language model in beam search or correction, LLM rescoring of word candidates, or none.
+- Used in: [Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings](../../reviews/accurate-decoding-of-natural-sentences-from-non-invasive-brain-recordings/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| Improving EEG based Continuous Speech Recognition | 2019 |  |
+| Continuous Speech Recognition using EEG and Video |  |  |
+| EEG based Continuous Speech Recognition using Transformers | 2020 |  |
+| Continuous Silent Speech Recognition using EEG |  |  |
+| Improving EEG based continuous speech recognition using GAN | 2020 |  |
+| Understanding effect of speech perception in EEG based speech recognition systems | 2020 |  |
+| Constrained Variational Autoencoder for improving EEG based Speech Recognition Systems | 2020 |  |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| NeuSpeech: Decode Neural signal as Speech |  |  |
+| EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer |  |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024 |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation |  |  |
+| On Creating A Brain-To-Text Decoder |  |  |
+| Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding |  |  |
+| Brain-to-Text Decoding: A Non-invasive Approach via Typing |  |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG |  |  |
+| DELTA: Language Diffusion-based EEG-to-Text Architecture | 2025 |  |
+| Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding | 2026 |  |
+| Towards Sentence Level Imagined Speech Generation from EEG signals |  |  |
+| Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model | 2025 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+
 ## noninvasive-text-decoding-language-model
 
 - Table: [`noninvasive-text-decoding-language-model.csv`](noninvasive-text-decoding-language-model.csv) (119 slot-filled, 1458 pattern match, usual design in 169, 1 read in full)
