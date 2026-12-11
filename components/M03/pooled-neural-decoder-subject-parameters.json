@@ -1,0 +1,1393 @@
+{
+ "topic": "pooled-neural-decoder-subject-parameters",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "subject[- ]specific (layer|linear|embedding|adapter|readout|projection)|subject layer|subject embedding|participant[- ]specific (layer|linear|embedding|readout|adapter)",
+ "scope": "ledger",
+ "fulltext_pattern": "subject[- ]specific (layer|linear|embedding|adapter|readout|projection)|subject layer|subject embedding|participant[- ]specific (layer|linear|embedding|readout|adapter)",
+ "inclusion_rule": "Speech or language decoders from neural recordings (EEG, MEG, fMRI, ECoG, sEEG, intracortical) that train one model on data pooled across participants and give each participant its own parameters (subject layer or matrix, subject embedding, subject-specific read-in, readout or adapter). Each study gets one design label at its method passage: full-rank per-subject matrix; subject embedding; shared weight plus low-rank per-subject correction; per-subject head. Boundary: per-participant models, whole-model fine-tuning without subject parameters, pooled models without subject parameters, non-language tasks (images, attention tracking) and reviews are excluded; versions of one study count once. prior = first public before 2025-04; [concurrent] 2025-04 to 2026-04 (target first public 2025-10, arXiv v1); [later] after 2026-04.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 23,
+  "string_match_unique": 21,
+  "fulltext_only_folders": 45
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=paired_audio",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607.25626",
+     "arxiv-2608.22420",
+     "arxiv-2506.13835",
+     "arxiv-2510.08059",
+     "doi-10.1038-s41467-025-65499-0"
+    ]
+   },
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607.25626",
+     "arxiv-2506.13835",
+     "doi-10.1038-s41467-025-65499-0"
+    ]
+   },
+   {
+    "design": "supervision_kind=other",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.30832",
+     "arxiv-2506.13835",
+     "arxiv-2510.08059"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization={'optimizer': 'adam'",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.22420",
+     "arxiv-2609.30832"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization='batch_size': 128",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.22420",
+     "arxiv-2609.30832"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization='learning_rate': 0.0003",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.22420",
+     "arxiv-2609.30832"
+    ]
+   },
+   {
+    "design": "TrainingRun.selection_data=all four datasets jointly, model shared across participants with subject layer",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2208.12266-natmi"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware=two v100 gpus 16gb",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2208.12266-natmi"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware={'gpu': 'nvidia h800'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2506.12055"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware='framework': 'pytorch'}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2506.12055"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "full_rank_subject_matrix",
+    "n": 17,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2608.01481-megmasc",
+     "arxiv-2608.22420",
+     "arxiv-2609-30832-xmodal",
+     "arxiv-2609.24095",
+     "arxiv-2609.24095-hdnd"
+    ]
+   },
+   {
+    "design": "subject_embedding",
+    "n": 14,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2608.01481-megmasc",
+     "arxiv-2610.00397",
+     "doi-10.1088-1741-2552.ae8576",
+     "doi-10.1162-imag.a.1301",
+     "isca-duraisamy26_interspeech"
+    ]
+   },
+   {
+    "design": "low_rank_subject_adapter",
+    "n": 1,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2510.08059"
+    ]
+   },
+   {
+    "design": "subject_specific_head",
+    "n": 0,
+    "tier": "pattern match",
+    "pids": []
+   }
+  ],
+  "metric_pattern": "top[- ]?1|segment|retriev",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "auditory speech-segment retrieval mixed across six listening conditions (HDND higher on Broderick, Gwilliams, Schoff-L; lower on Armeni, ChineseEEG2.0-L, LPPHK)",
+   "value": 84.38,
+   "unit": "percent",
+   "raw": "HDND auditory speech-segment Top-10 on Schoff-L (Dutch MEG listen): 84.38 vs BrainAI 76.02 (+8.36pp); six-condition mean +1.03pp, median -0.04pp",
+   "pid": "arxiv-2609.24095",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Top-10(%)",
+   "value": 82.7,
+   "unit": "percent",
+   "raw": "82.7",
+   "pid": "arxiv-2609.30832",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "RA Top-1",
+   "value": 82.37,
+   "unit": "percent",
+   "raw": "RA Top-1 accuracy",
+   "pid": "arxiv-2607.25626-eegalign",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "top-10 segment accuracy Gwilliams MEG",
+   "value": 70.7,
+   "unit": "%",
+   "raw": "top-10 segment accuracy Gwilliams MEG, +wav2vec model (best dataset; Schoffelen 67.5)",
+   "pid": "arxiv-2208.12266-natmi",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "70.40% T10",
+   "value": 70.4,
+   "unit": "pct Top-10",
+   "raw": "1005 cand",
+   "pid": "arxiv-2608.01481-megmasc",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Top-10",
+   "value": 63.0,
+   "unit": "percent",
+   "raw": "63.0 ± 11.8 percent",
+   "pid": "arxiv-2608.22420",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "online top-1 decoding accuracy (healthy; top-5 76.0, LIS 26.5/49.1)",
+   "value": 47.2,
+   "unit": "percent",
+   "raw": "online top-1 healthy 47.2+/-20.1%, top-5 76.0+/-15.6%; LIS 26.5+/-5.5/49.1+/-2.2",
+   "pid": "doi-10.1088-1741-2552-ae54d0",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "MEG speech-decoding sweep",
+   "value": 41.65,
+   "unit": "top1_pct",
+   "raw": "SuLoRA r=32 a=64 540k, MEG top-1 (baseline 1,968k: 40.60)",
+   "pid": "arxiv-2510.08059",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "decoding performance",
+   "value": 37.0,
+   "unit": "top10_accuracy_pct",
+   "raw": "best top-10 retrieval over 250-word sets; linear ridge ~6% (chance 4%)",
+   "pid": "doi-10.1038-s41467-025-65499-0",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "0.051 T10",
+   "value": 0.051,
+   "unit": "Top-10",
+   "raw": "held-out SRM",
+   "pid": "arxiv-2607.19394-xsubj",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "arxiv-2504.21214",
+  "arxiv-2604.15374-lfa",
+  "pmc-7779372-jointembed",
+  "pmc-10619368-groupdecode",
+  "arxiv-2512.03458-imaud",
+  "doi-10.64898-2026.02.27.708564",
+  "arxiv-2608.01481-megmasc",
+  "arxiv-2607.25626-eegalign",
+  "doi-10.1101-2024.03.11.584533",
+  "arxiv-2609.24095",
+  "pmc-12658044-worddec",
+  "doi-10.1038-s41598-022-27332-2",
+  "isca-inoue25b_interspeech",
+  "pmc-10980022-subjagn",
+  "isca-duraisamy26_interspeech",
+  "pmc-5938416-bayesatt",
+  "arxiv-2610.00397",
+  "doi-10.1088-1741-2552-ae54d0",
+  "ijcai-2026-402-hffnid",
+  "arxiv-2607-19394-xsubsemd",
+  "arxiv-2505.21304",
+  "arxiv-2610.00397-neurotoken-aad",
+  "pmc-5468088-beta-delay",
+  "pmc-9842721-vlaai",
+  "arxiv-2609.10296",
+  "doi-10.1088-1741-2552.ae8576",
+  "arxiv-2502.17465",
+  "pmc-13633113-b2qwerty",
+  "pmc-10980022-satrans-decode",
+  "doi-10.1038-s41593-026-02303-2"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "key": "t:decodingspeechperceptionfromnoninvasivebrainrecordings",
+   "title": "Decoding speech perception from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "contextual speech representation Y | ProcessingStep.architecture=deep convolutional brain module: 1x1 spatial-attention subject layer, residual GLU convs, GELU+ReLU, skip connections, final convs; shared across participants | ProcessingStep.architecture",
+   "decision": "include",
+   "first_public": "2022-08",
+   "design": "full_rank_subject_matrix",
+   "timing": "prior",
+   "reason": "one D1 x D1 matrix per subject after spatial attention"
+  },
+  {
+   "pid": "arxiv-2309.07701",
+   "key": "t:semanticreconstructionofcontinuouslanguagefrommegsignals",
+   "title": "Semantic reconstruction of continuous language from MEG signals",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ecoding duration | representation_kind=continuous word embeddings reconstructed from MEG via contrastive CWER (common + subject layers) | ProcessingStep.architecture={'pipeline': ['meg_linear_1x1conv', 'cwer_contrastive', 'beam_search_lm'], 'encoder': '",
+   "decision": "include",
+   "first_public": "2023-09",
+   "design": "full_rank_subject_matrix",
+   "timing": "prior",
+   "reason": "per-subject linear transformation along channels, selected by one-hot subject label"
+  },
+  {
+   "pid": "arxiv-2405.17720",
+   "key": "t:mindformersemanticalignmentofmultisubjectfmriforbraindecoding",
+   "title": "MIND FORMER : S EMANTIC ALIGNMENT OF MULTI - SUBJECT F MRI FOR BRAIN DECODING",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "_inner_speech | Acquisition.sensor_geometry=7T fMRI, NSD cortical responses to COCO images | Acquisition.signal_quality=subject-specific linear + learnable subject token per person | Dataset.content_inventory=NSD 7T fMRI + COCO captions; subjects 1,2,5,7 for capt",
+   "decision": "exclude",
+   "reason": "fMRI image decoding, not a speech or language decoder"
+  },
+  {
+   "pid": "arxiv-2501.10402",
+   "key": "t:ssm2melstatespacemodeltoreconstructmelspectrogramfromtheeeg",
+   "title": "SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "correlation on mel + envelope; improvement% relative to VLAAI'} | Claim.claim_scope=State-space + attention fusion with subject embeddings improves EEG->mel/envelope reconstruction. | T1 vlaai PCC | T1 quokka PCC | T1 quokka improve% | T1 ccn PCC | T1 ccn i",
+   "decision": "include",
+   "first_public": "2025-01",
+   "design": "subject_embedding",
+   "timing": "prior",
+   "reason": "subject ID embedding through an embedding strength modulator"
+  },
+  {
+   "pid": "arxiv-2502.17465",
+   "key": "t:bridgingbrainsignalsandlanguageadeeplearningapproachtoeegtotextdecoding",
+   "title": "Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2025-02",
+   "design": "full_rank_subject_matrix",
+   "timing": "prior",
+   "reason": "subject-specific layer in the brain module (ZuCo EEG-to-text)"
+  },
+  {
+   "pid": "arxiv-2502.17480",
+   "key": "t:braintotextdecodinganoninvasiveapproachviatyping",
+   "title": "Brain-to-Text Decoding: A Non-invasive Approach via Typing",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2025-02",
+   "design": "full_rank_subject_matrix",
+   "timing": "prior",
+   "reason": "subject-specific linear layer after spatial attention"
+  },
+  {
+   "pid": "arxiv-2504.21214",
+   "key": "t:pretraininglargebrainlanguagemodelforactivebcisilentspeech",
+   "title": "Pretraining Large Brain Language Model for Active BCI: Silent Speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2025-04",
+   "design": "subject_embedding",
+   "timing": "concurrent",
+   "reason": "position and subject embeddings added to input patches"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "key": "t:unlockingnoninvasivebraintotext",
+   "title": "Unlocking Non-Invasive Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "250-word retrieval set | representation_kind=spatial attention projection of variable-sensor MEG/EEG to d_pool latent + subject-specific layer | technical_essence=B2T encoder predicts word at known positions; beam search + contextual rescoring | technical_essenc",
+   "decision": "include",
+   "first_public": "2025-05",
+   "design": "full_rank_subject_matrix",
+   "timing": "concurrent",
+   "reason": "subject-specific layer after spatial attention"
+  },
+  {
+   "pid": "arxiv-2505.21304",
+   "key": "t:optimizingfmridataacquisitionfordecodingnaturalspeechwithlimitedparticipants",
+   "title": "Optimizing fMRI Data Acquisition for Decoding Natural Speech with Limited Participants",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2025-05",
+   "design": "full_rank_subject_matrix",
+   "timing": "concurrent",
+   "reason": "shared fMRI decoder backbone with subject-specific bottom layers"
+  },
+  {
+   "pid": "arxiv-2506.12055",
+   "key": "t:towardsunifiedneuraldecodingwithbrainfunctionalnetworkmodeling",
+   "title": "Towards Unified Neural Decoding with Brain Functional Network Modeling",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ccuracy — prevalent among target neuroprosthesis users. | extra.Limitation.limitation=Unseen-subject decoding needs per-subject embedding ensemble (majority vote), limiting efficiency; unified encoding future work. | extra.Limitation.limitation=Silent artic",
+   "decision": "include",
+   "first_public": "2025-06",
+   "design": "subject_embedding",
+   "timing": "concurrent",
+   "reason": "participant-specific embeddings"
+  },
+  {
+   "pid": "arxiv-2506.13835",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "erage pooling over electrode coordinates', 'ES': 'preconfigured electrode-specific linear layers', 'SS': 'preconfigured subject-specific linear layers', 'OTFK': 'on-the-fly kernel generated adaptively from electrode coordinates to fixed spatial dimensions'}} | Pr",
+   "decision": "include",
+   "first_public": "2025-06",
+   "design": "full_rank_subject_matrix",
+   "timing": "concurrent",
+   "reason": "preconfigured subject-specific layers"
+  },
+  {
+   "pid": "arxiv-2510.08059",
+   "key": "t:mitigatingsubjectdependencyineegdecodingwithsubjectspecificlowrankadapters",
+   "title": "Mitigating Subject Dependency in EEG Decoding with Subject-Specific Low-Rank Adapters",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "| claim=explicit shared+subject-specific decomposition adds robustness to subject shift without redesign; removing the subject layer entirely collapses to 19.23/36.69/45.48 | claim=LOSO zero-shot (shared weights) matches subject-agnostic baseline on mo",
+   "decision": "include",
+   "first_public": "2025-10",
+   "design": "low_rank_subject_adapter",
+   "timing": "target",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2510.24733",
+   "key": "t:decodingnoninvasivebrainactivitywithnoveldeeplearningapproaches",
+   "title": "Decoding non-invasive brain activity with novel deep-learning approaches",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ading & inner speech | technical_essence=WaveNet conv classifier for visual decoding (thesis ch3-4) | technical_essence=subject-specific embedding for group-level decoder (between-subject variability) | extra.Output.output_kind=5-word class + modality comparison | e",
+   "decision": "include",
+   "first_public": "2025-10",
+   "design": "subject_embedding",
+   "timing": "concurrent",
+   "reason": "thesis chapter on subject-embedding group models"
+  },
+  {
+   "pid": "arxiv-2511.04691",
+   "key": "t:apennyforyourthoughtsdecodingspeechfrominexpensivebrainsignals",
+   "title": "A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "fic weight initialization/checkpoint is not reported. | TrainingRun.personalization_scope=Architecture variants include subject-specific layers/attention and subject embeddings; the exact parameter-training scope is not fully described. | EvaluationProtocol.expe",
+   "decision": "include",
+   "first_public": "2025-10",
+   "design": "full_rank_subject_matrix",
+   "timing": "concurrent",
+   "reason": "architecture variants with subject-specific layers"
+  },
+  {
+   "pid": "arxiv-2511.21740",
+   "key": "t:acrossspeciesneuralfoundationmodelforendtoendspeechdecoding",
+   "title": "A cross-species neural foundation model for end-to-end speech decoding",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "split in half val/test; per-participant models | representation_kind=20ms spike/power bins -> time-patch embeddings via subject-specific linear read-in | technical_essence=cross-species SSL-pretrained transformer encoder (masked token + MSE), subject-specific rea",
+   "decision": "include",
+   "first_public": "2025-11",
+   "design": "full_rank_subject_matrix",
+   "timing": "concurrent",
+   "reason": "subject-specific linear read-in and read-out"
+  },
+  {
+   "pid": "arxiv-2512.03458",
+   "key": "t:aconvolutionalframeworkformappingimaginedauditorymegintolistenedbrainresponses",
+   "title": "A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "subject-specific linear mappings fitted per subject, no pooled model"
+  },
+  {
+   "pid": "arxiv-2512.03458-imaud",
+   "key": "t:aconvolutionalframeworkformappingimaginedauditorymegintolistenedbrainresponses",
+   "title": "A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "same study as arxiv-2512.03458; per-subject linear mappings"
+  },
+  {
+   "pid": "arxiv-2512.15830",
+   "key": "t:fromminutestodaysscalingintracranialspeechdecodingwithsupervisedpretraining",
+   "title": "From Minutes to Days: Scaling Intracranial Speech Decoding with Supervised Pretraining",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "trained per participant; the subject layer is removed"
+  },
+  {
+   "pid": "arxiv-2603-12279-icbci",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "mentions the Defossez subject layer; no pooled decoder with subject parameters of its own"
+  },
+  {
+   "pid": "arxiv-2603.12279",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review of Neural Mechanisms, Hardware, Algorithms, Evaluation, Clinical Pathways and Future Directions",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "same study as arxiv-2603-12279-icbci"
+  },
+  {
+   "pid": "arxiv-2604.15374-lfa",
+   "key": "t:aligningtheimaginedlatentfunctionalalignmentinvisualimagerydecodingfromfmridata",
+   "title": "Aligning the Imagined: Latent Functional Alignment in Visual Imagery Decoding from fMRI Data",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "visual imagery fMRI, not a speech or language decoder"
+  },
+  {
+   "pid": "arxiv-2605.24524",
+   "key": "t:whatareweactuallydecodingsourceattributionfornoninvasivebraintolanguageretrieval",
+   "title": "What Are We Actually Decoding? Source Attribution for Non-Invasive Brain-to-Language Retrieval",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "y | validation_state=demonstrated_test | system_boundary=retrieval-auditing framework on frozen encoder (spatial grid + subject-specific layer + temporal conv backbone); no new neural data; source attribution, not a new decoder | SystemConfiguration.system_lifec",
+   "decision": "include",
+   "first_public": "2026-05",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "spatial mixer plus subject-specific layer"
+  },
+  {
+   "pid": "arxiv-2605.24524-srcattr",
+   "key": "t:whatareweactuallydecodingsourceattributionfornoninvasivebraintolanguageretrieval",
+   "title": "What Are We Actually Decoding? Source Attribution for Non-Invasive Brain-to-Language Retrieval",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ndows -0.5..+2.5s around lag 150ms @120Hz | representation_kind=Neural window -> coordinate-conditioned spatial mixer + subject-specific layer -> temporal conv backbone -> z 1024xT vs frozen wav2vec2-large-xlsr-53/Whisper-v2 audio targets; Frobenius inner-produc",
+   "decision": "include",
+   "first_public": "2026-05",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "same study as arxiv-2605.24524"
+  },
+  {
+   "pid": "arxiv-2607-19394-xsubsemd",
+   "key": "t:crosssubjectsemanticdecodingwithsharedspacealignmentforgeneralizedneuralrepresen",
+   "title": "Cross-Subject Semantic Decoding with Shared-Space Alignment for Generalized Neural Representation Learning",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2026-07",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "same study as arxiv-2607.19394-xsubj"
+  },
+  {
+   "pid": "arxiv-2607.19394-xsubj",
+   "key": "t:crosssubjectsemanticdecodingwithsharedspacealignmentforgeneralizedneuralrepresen",
+   "title": "Cross-Subject Semantic Decoding with Shared-Space Alignment for Generalized Neural Representation Learning",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "shared response model, map to contextual embeddings, and apply the pretrained decoder to a held-out subject with only a subject-specific projection — no retraining | Study.unit_of_analysis=Word-level semantic decoding: predicted contextual embedding per 625-ms word-a",
+   "decision": "include",
+   "first_public": "2026-07",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "shared response model with a subject-specific projection for held-out subjects"
+  },
+  {
+   "pid": "arxiv-2607.25626",
+   "key": "t:jointtextaudioalignmentforeegtotextdecodinginchinesespeechproductionandperceptio",
+   "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "t: frozen BGE-M3 sentence embeddings (semantic) + wav2vec 2.0 audio chunks (acoustic, stop-grad) via symmetric InfoNCE; subject-specific adapters; CTC character vocabulary (~1000s of Chinese chars) | Dataset.content_inventory=ChineseEEG-2: first Chinese continuous",
+   "decision": "include",
+   "first_public": "2026-07",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "shared encoder with lightweight subject-specific layers"
+  },
+  {
+   "pid": "arxiv-2607.25626-eegalign",
+   "key": "t:jointtextaudioalignmentforeegtotextdecodinginchinesespeechproductionandperceptio",
+   "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2026-07",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "same study as arxiv-2607.25626"
+  },
+  {
+   "pid": "arxiv-2608.01481-megmasc",
+   "key": "t:interpretablemegdecodingofperceivedspeechcorticalsourcesandthestimulusfeaturesth",
+   "title": "Interpretable MEG Decoding of Perceived Speech: Cortical Sources and the Stimulus Features That Drive Retrieval",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2026-08",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "factorized interpretable subject block"
+  },
+  {
+   "pid": "arxiv-2608.22420",
+   "key": "t:crosssubjectgeneralizationindecodingperceivedspeechfromnoninvasivebrainrecording",
+   "title": "Cross-Subject Generalization in Decoding Perceived Speech from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "idual_blocks': 5, 'convolutional_layers_per_residual_block': 3, 'input_after_subject_layers': 'PESA + 1×1 convolution + subject-specific layer'} | technical_essence=CLIP contrastive objective aligns brain-encoder outputs with wav2vec representations from corresp",
+   "decision": "include",
+   "first_public": "2026-08",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "subject-specific layer after PESA"
+  },
+  {
+   "pid": "arxiv-2609-30832-xmodal",
+   "key": "t:subjectinvariantcrossmodaldecodingofperceivedspeechfrombrainrecordings",
+   "title": "Subject-Invariant Cross-Modal Decoding of Perceived Speech from Brain Recordings",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2026-09",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "subject layer after PESA"
+  },
+  {
+   "pid": "arxiv-2609.10296",
+   "key": "t:thesemanticbottleneckleveragingsemanticrepresentationsfornoninvasivespeechdecodi",
+   "title": "The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2026-09",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "subject-specific layer in the brain module"
+  },
+  {
+   "pid": "arxiv-2609.21288",
+   "key": "t:multisubjectpretrainingenablesshortcalibrationpersonalizationforclosedcorpussurf",
+   "title": "Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "WER, with no statistically significant difference from the full approximately 13- min pool (21.7% CER and 31.9% WER). A subject-specific adapter provided no detectable benefit. Excluding the five evaluation sentences from all sEMG model-training data increased CER",
+   "decision": "include",
+   "first_public": "2026-09",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "subject-specific input layer in a multi-subject model"
+  },
+  {
+   "pid": "arxiv-2609.24095",
+   "key": "t:hdndhierarchicaldynamicneuraldecodingformultilingualwordcharacterretrievalfromno",
+   "title": "HDND: Hierarchical Dynamic Neural Decoding for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2026-09",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "subject-specific layer after projection"
+  },
+  {
+   "pid": "arxiv-2609.24095-hdnd",
+   "key": "t:hdndformultilingualwordcharacterretrievalfromnoninvasivebrainrecordings",
+   "title": "HDND for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2026-09",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "same study as arxiv-2609.24095"
+  },
+  {
+   "pid": "arxiv-2609.30832",
+   "key": "t:subjectinvariantcrossmodaldecodingofperceivedspeechfrombrainrecordings",
+   "title": "Subject-Invariant Cross-Modal Decoding of Perceived Speech from Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "against positional embeddings. | technical_essence=1 × 1 convolutional layer after PESA remapping. | technical_essence=Subject layer [6]: conditions hidden outputs on subject IDs; for a target subject it is initialized by CorrCA-consistent averaging of",
+   "decision": "include",
+   "first_public": "2026-09",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "same study as arxiv-2609-30832-xmodal"
+  },
+  {
+   "pid": "arxiv-2610.00397",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditionalflowmatc",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "conditions on channel statistics instead of per-subject parameters; attention decoding"
+  },
+  {
+   "pid": "arxiv-2610.00397-neurotoken-aad",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditionalflowmatc",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "same study as arxiv-2610.00397"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2020.117282",
+   "key": "t:braininformedspeechseparationbissforenhancementoftargetspeakerinmultitalkerspeec",
+   "title": "Brain-informed speech separation (BISS) for enhancement of target speaker in multitalker speech perception",
+   "year": 2020,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "neural measure) | Representation.feature_dimensions=neural high-gamma/TRF responses to each candidate speaker envelope; subject-specific linear decoder trained single-talker, applied multitalker | model_family=linear_model | ProcessingStep.architecture=AAD picks",
+   "decision": "exclude",
+   "reason": "per-subject decoders; speech separation"
+  },
+  {
+   "pid": "doi-10.1038-s41467-025-65499-0",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "r-word CNN -> stacked transformer -> contrastive alignment to LM embeddings; cosine retrieval over vocabulary; optional subject layers | supervision_kind=paired_audio, text_prompt | TrainingRun.training_objective=contrastive alignment of M/EEG word-lock",
+   "decision": "include",
+   "first_public": "2024-12",
+   "design": "full_rank_subject_matrix",
+   "timing": "prior",
+   "reason": "Defossez-type subject layer in the BrainModule"
+  },
+  {
+   "pid": "doi-10.1038-s41593-026-02303-2",
+   "key": "t:noninvasivedecodingoftypedsentencesfromhumanbrainactivity",
+   "title": "Noninvasive decoding of typed sentences from human brain activity",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2025-02",
+   "design": "full_rank_subject_matrix",
+   "timing": "prior",
+   "reason": "same study as arxiv-2502.17480"
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-27332-2",
+   "key": "t:decodingofthespeechenvelopefromeegusingthevlaaideepneuralnetwork",
+   "title": "Decoding of the speech envelope from EEG using the VLAAI deep neural network",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "subject-independent model with whole-model fine-tuning; no subject-specific layer"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "key": "t:transformerbasedneuralspeechdecodingfromsurfaceanddepthelectrodesignals",
+   "title": "Transformer-based neural speech decoding from surface and depth electrode signals",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "neural decoder using electrode positions on cortex (not grid index) -> works with arbitrarily positioned electrodes, no subject-specific layers; differentiable Speech Synthesizer converts predicted parameters to spectrograms; end-to-end training | TrainingRun.tr",
+   "decision": "exclude",
+   "reason": "pooled model built without subject-specific parameters"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae54d0",
+   "key": "t:largescaletrainingdataenhancessilentspeechdecodingwitharoundeareeg",
+   "title": "Large-scale training data enhances silent speech decoding with around-ear EEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2026",
+   "design": "full_rank_subject_matrix",
+   "timing": "later",
+   "reason": "subject-specific linear bottleneck layer used for electrode-contribution analysis"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.ae8576",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech brain computer interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2026-02",
+   "design": "full_rank_subject_matrix",
+   "timing": "concurrent",
+   "reason": "subject-specific linear input transforms"
+  },
+  {
+   "pid": "doi-10.1101-2024.03.11.584533",
+   "key": "t:subjectagnostictransformerbasedneuralspeechdecodingfromsurfaceanddepthelectrodes",
+   "title": "Subject-Agnostic Transformer-Based Neural Speech Decoding from Surface and Depth Electrode Signals",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "preprint of the same subject-agnostic decoder; no subject-specific parameters"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.1301",
+   "key": "t:meggptatransformerbasedfoundationmodelformagnetoencephalographydata",
+   "title": "MEG-GPT: A transformer-based foundation model for magnetoencephalography data",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ion.feature_dimensions=data-driven discrete tokens preserving high temporal resolution without lossy transforms; parcel+subject embeddings | model_family=transformer, linear_model | ProcessingStep.architecture=GPT-style transformer with time-attention over",
+   "decision": "exclude",
+   "reason": "MEG foundation model without a speech or language decoder"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2026.0170136",
+   "key": "t:eegbasedimaginedspeechdecodingareview",
+   "title": "EEG-Based Imagined-Speech Decoding: A Review",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.27.708564",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech Brain Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2026-02",
+   "design": "full_rank_subject_matrix",
+   "timing": "concurrent",
+   "reason": "same study as doi-10.1088-1741-2552.ae8576"
+  },
+  {
+   "pid": "ijcai-2026-402-hffnid",
+   "key": "t:hffnidahierarchicalfeaturefusionnetworkwithbiphasesubjectidmodulationforeegmelsp",
+   "title": "HFFN-ID: A Hierarchical Feature Fusion Network with Bi-Phase Subject ID Modulation for EEG Mel-Spectrogram Reconstruction",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2026",
+   "design": "subject_embedding",
+   "timing": "later",
+   "reason": "subject-ID embeddings through a time MLP"
+  },
+  {
+   "pid": "isca-duraisamy26_interspeech",
+   "key": "t:subjectinvariantdynamicgraphmodelingforcrosssubjecteegimaginedspeechdecoding",
+   "title": "Subject-Invariant Dynamic Graph Modeling for Cross-Subject EEG Imagined Speech Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2026",
+   "design": "subject_embedding",
+   "timing": "later",
+   "reason": "subject embedding"
+  },
+  {
+   "pid": "isca-inoue25b-eegemg",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2025-06",
+   "design": "full_rank_subject_matrix",
+   "timing": "concurrent",
+   "reason": "same study as arxiv-2506.13835"
+  },
+  {
+   "pid": "isca-inoue25b_interspeech",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2025-06",
+   "design": "full_rank_subject_matrix",
+   "timing": "concurrent",
+   "reason": "same study as arxiv-2506.13835"
+  },
+  {
+   "pid": "isca-macintyre23-corttracking",
+   "key": "t:effectsofspectraldegradationonthecorticaltrackingofthespeechenvelope",
+   "title": "Effects of spectral degradation on the cortical tracking of the speech envelope",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "participant-specific decoders, no pooled model"
+  },
+  {
+   "pid": "isca-macintyre23_interspeech",
+   "key": "t:effectsofspectraldegradationonthecorticaltrackingofthespeechenvelope",
+   "title": "Effects of spectral degradation on the cortical tracking of the speech envelope",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "same study as isca-macintyre23-corttracking"
+  },
+  {
+   "pid": "pmc-10619368-groupdecode",
+   "key": "t:grouplevelbraindecodingwithdeeplearning",
+   "title": "Group-level brain decoding with deep learning",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "visual-stimulus MEG decoding, not a speech or language decoder"
+  },
+  {
+   "pid": "pmc-10980022-satrans-decode",
+   "key": "t:subjectagnostictransformerbasedneuralspeechdecodingfromsurfaceanddepthelectrodes",
+   "title": "Subject-Agnostic Transformer-Based Neural Speech Decoding from Surface and Depth Electrode Signals",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "same study as doi-10.1101-2024.03.11.584533"
+  },
+  {
+   "pid": "pmc-10980022-subjagn",
+   "key": "t:subjectagnostictransformerbasedneuralspeechdecodingfromsurface",
+   "title": "Subject-Agnostic Transformer-Based Neural Speech Decoding from Surface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "same study as doi-10.1101-2024.03.11.584533"
+  },
+  {
+   "pid": "pmc-11773629-sdtrans",
+   "key": "t:transformerbasedneuralspeechdecodingfromsurfaceanddepthelectrodes",
+   "title": "Transformer-based neural speech decoding from surface and depth electrodes",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "same study as doi-10.1088-1741-2552-adab21"
+  },
+  {
+   "pid": "pmc-11773629-swintw",
+   "key": "t:transformerbasedneuralspeechdecodingfromsurfaceanddepthelectrodesignals",
+   "title": "Transformer-based neural speech decoding from surface and depth electrode signals",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "same study as doi-10.1088-1741-2552-adab21"
+  },
+  {
+   "pid": "pmc-12658044-word-meg",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "g space (contrastive alignment) | ProcessingStep.architecture=Deep-learning pipeline: conv+transformer BrainModule with subject layer trained contrastively (CLIP-style) to predict word embeddings; baselines linear ridge and EEGNet; retrieval-based top-1",
+   "decision": "include",
+   "first_public": "2024-12",
+   "design": "full_rank_subject_matrix",
+   "timing": "prior",
+   "reason": "same study as doi-10.1038-s41467-025-65499-0"
+  },
+  {
+   "pid": "pmc-12658044-worddec",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2024-12",
+   "design": "full_rank_subject_matrix",
+   "timing": "prior",
+   "reason": "same study as doi-10.1038-s41467-025-65499-0"
+  },
+  {
+   "pid": "pmc-13633113-b2qwerty",
+   "key": "t:noninvasivedecodingoftypedsentencesfromhumanbrainactivity",
+   "title": "Noninvasive decoding of typed sentences from human brain activity",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2025-02",
+   "design": "full_rank_subject_matrix",
+   "timing": "prior",
+   "reason": "same study as arxiv-2502.17480"
+  },
+  {
+   "pid": "pmc-13633113-brain2qwerty",
+   "key": "t:noninvasivedecodingoftypedsentencesfromhumanbrainactivity",
+   "title": "Noninvasive decoding of typed sentences from human brain activity",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2025-02",
+   "design": "full_rank_subject_matrix",
+   "timing": "prior",
+   "reason": "same study as arxiv-2502.17480"
+  },
+  {
+   "pid": "pmc-5468088-beta-delay",
+   "key": "t:betabandoscillationsinmotorcortexreflectneuralpopulationsignalsthatdelaymovement",
+   "title": "Beta band oscillations in motor cortex reflect neural population signals that delay movement onset.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neurophysiology without a pooled decoder"
+  },
+  {
+   "pid": "pmc-5938416-bayesatt",
+   "key": "t:realtimetrackingofselectiveauditoryattentionfrommeeg",
+   "title": "Real-Time Tracking of Selective Auditory Attention From M/EEG",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "per-subject attention tracking"
+  },
+  {
+   "pid": "pmc-7779372-jointembed",
+   "key": "t:jointembeddingascalablealignmenttocompareindividualsinaconnectivityspace",
+   "title": "Joint embedding: A scalable alignment to compare individuals in a connectivity space",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "connectome alignment, not a decoder"
+  },
+  {
+   "pid": "pmc-8056438-biss",
+   "key": "t:braininformedspeechseparationbissforenhancementoftargetspeaker",
+   "title": "Brain-informed speech separation (BISS) for enhancement of target speaker",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "same study as doi-10.1016-j.neuroimage.2020.117282"
+  },
+  {
+   "pid": "pmc-9842721-vlaai",
+   "key": "t:decodingofthespeechenvelopefromeegusingthevlaaideepneuralnetwork",
+   "title": "Decoding of the speech envelope from EEG using the VLAAI deep neural network",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "same study as doi-10.1038-s41598-022-27332-2"
+  }
+ ],
+ "usual_approach": {
+  "design": "full-rank per-subject matrix (Defossez-type subject layer)",
+  "n": 5,
+  "tier": "pattern match",
+  "tier_detail": "keyword-match population, each study labelled at its method passage; unique studies",
+  "population_unique": 6,
+  "pids": [
+   "arxiv-2208.12266-natmi",
+   "arxiv-2309.07701",
+   "doi-10.1038-s41467-025-65499-0",
+   "arxiv-2502.17465",
+   "arxiv-2502.17480"
+  ],
+  "note": "Full-rank per-subject matrix 5 of 6 prior studies; subject embedding 1 of 6; shared weight plus low-rank per-subject correction 0 of 6."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2510.08059",
+   "role": "target",
+   "loc": "Table 1",
+   "quote": "r=64,α=192 1,006k41.94±0.92 63.20±0.65 71.18±0.61"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "we learn a matrixMs ∈ RD1,D1 for each subject"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "loc": "Table A.1",
+   "quote": "+ wav2vec 2.0 5.2±0.8 5.0±0.4 41.3±0.1 36.8±0.4"
+  },
+  {
+   "pid": "pmc-12658044-word-meg",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "BrainModule, which is equipped with a subject layer"
+  },
+  {
+   "pid": "arxiv-2502.17480",
+   "role": "prior",
+   "loc": "Sec. 4.2.1",
+   "quote": "The second introduces a subject-specific linear layer to account for differences between subjects."
+  },
+  {
+   "pid": "arxiv-2605.24524",
+   "role": "sota",
+   "loc": "Sec. 4",
+   "quote": "On Gwilliams zero-shot, the Dense-TCNN window-level baseline reaches R@1= 44.4%"
+  },
+  {
+   "pid": "arxiv-2610.08229",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "MEG-MASC English 27 208 56.2 1,464 44.42 58.82"
+  },
+  {
+   "pid": "arxiv-2605.24524",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "Exp-dilated (L = 5) 41.9±0.9"
+  }
+ ],
+ "prior_population": {
+  "denominator": 6,
+  "studies": [
+   "arxiv-2208.12266-natmi",
+   "arxiv-2309.07701",
+   "doi-10.1038-s41467-025-65499-0",
+   "arxiv-2501.10402",
+   "arxiv-2502.17465",
+   "arxiv-2502.17480"
+  ],
+  "note": "Unique prior studies after merging versions; every candidate decided (41 include rows, 27 exclude rows); 0 unclassified."
+ },
+ "design_tally": {
+  "denominator": 6,
+  "full_rank_subject_matrix": 5,
+  "subject_embedding": 1,
+  "low_rank_subject_adapter": 0,
+  "subject_specific_head": 0,
+  "tier": "per-study design label assigned at the method passage; unique studies",
+  "unclassified": 0,
+  "concurrent": {
+   "denominator": 9,
+   "full_rank_subject_matrix": 6,
+   "subject_embedding": 3,
+   "low_rank_subject_adapter": 0
+  },
+  "later": {
+   "denominator": 12,
+   "full_rank_subject_matrix": 10,
+   "subject_embedding": 2,
+   "low_rank_subject_adapter": 0,
+   "note": "Brain2Qwerty v2 (arXiv 2608.18114, 2026-08) trains per-subject low-rank adapters on its language model, not on the neural input; it is not in the keyword population."
+  }
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2605.24524",
+  "year": 2026,
+  "timing": "later",
+  "metric": "top-1 retrieval of the heard 3 s window among 1,464 Gwilliams candidates, stimulus-identity split with fixed-duration windows, new Dense-TCNN backbone, no test-time context (not the target split; the Défossez-type reference scores 41.9 on the same pool)",
+  "value": 44.4,
+  "unit": "% top-1"
+ },
+ "deciding_priors_note": "Low-rank or LoRA terms near subject or participant across the whole collection: before 2025-04 no pooled decoder hit; later hits are Brain2Qwerty v2 (2026-08, per-subject LoRA on the language model) and an analysis bottleneck in Inoue et al. 2026. Deciding priors read: Defossez et al. 2022-08, d'Ascoli et al. 2024-12, Levy et al. 2025-02. Non-language prior cited by the target: Liang et al. 2024 (motor-imagery EEG, MMD domain adaptation, no per-subject weights), read. Source: https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-024-06024-w (html sha256 8c5fde4155275f8e21287e7acc75cf1111676c2b5896b030e4edd674c363fc17, retrieved 2026-12-11).",
+ "known_item_recall": {
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": [],
+  "basis": "pooled speech decoders with subject layers cited by the target: Defossez et al. 2023 and d'Ascoli et al. 2024"
+ },
+ "recall_sample_check": "All 45 candidates found by the method-text keyword only were decided individually (no sampling).",
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 21,
+  "fulltext_only_folders": 45,
+  "usual_approach": {
+   "design": "full-rank per-subject matrix (Defossez-type subject layer)",
+   "n": 5,
+   "tier": "pattern match",
+   "population_unique": 6
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2605.24524",
+   "year": 2026,
+   "timing": "later",
+   "metric": "top-1 retrieval of the heard 3 s window among 1,464 Gwilliams candidates, stimulus-identity split, no test-time context (pooled decoder with a subject-specific layer)",
+   "value": 44.4,
+   "unit": "% top-1"
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-2208.12266-natmi",
+   "arxiv-2502.17480",
+   "pmc-12658044-word-meg"
+  ],
+  "unread": 0,
+  "confirmed_unique": 30,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "mitigating-subject-dependency-in-eeg-decoding-with-subject-specific-low-rank-adapters"
+ ]
+}
