@@ -1,6 +1,6 @@
 {
  "slug": "a-low-latency-neural-inference-framework-for-real-time-handwriting-recognition-from-eeg-signals-on-a",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,29 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-11T03:03:16+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-11T03:07:50+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "10 accepted, 1 accepted in part, 0 rejected.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-11T03:21:14+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 67 found, 0 missing, 8 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-eeg-character-handwriting-decoder": "ok",
+  "topic counts M12-eeg-language-decoder-trial-order": "ok",
+  "topic counts M13-eeg-language-decoder-embedded-inference": "ok"
+ },
  "inputs": {
   "notes_sha256": "54be9f277f19e44648d3be1a66020757de157d8cd8b5885c4ea3daa29ca695e1",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +60,6 @@
  },
  "body_chars": {
   "draft": 19223,
-  "final": null
+  "final": 21637
  }
 }

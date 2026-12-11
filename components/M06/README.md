@@ -501,6 +501,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models | 2026 |  |
 | Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models | 2026 |  |
 
+## eeg-character-handwriting-decoder
+
+- Table: [`eeg-character-handwriting-decoder.csv`](eeg-character-handwriting-decoder.csv) (7345 slot-filled, 32 pattern match, usual design in 2, 4 read in full)
+- Inclusion rule: Decoders that classify written characters (letters or symbols) from scalp EEG recorded while a person imagines, attempts or performs handwriting, or imagines the character, first public before 2025-04 (target first public 2025-10 as arXiv 2510.19832: prior before 2025-04, [concurrent] 2025-04 to 2026-04, [later] after 2026-04). Design compared: what the classifier receives, handcrafted or transformed EEG features versus raw EEG. Boundary: intracortical handwriting decoders (binned spike rates, a different design question), speech-imagery decoders of letters, perception of displayed letters, datasets without a decoder and reviews are excluded; versions count once; decoders cited by the target and found by citation search are added with a cite: id.
+- Used in: [A low-latency neural inference framework for real-time handwriting recognition from EEG signals on an edge device](../../reviews/a-low-latency-neural-inference-framework-for-real-time-handwriting-recognition-from-eeg-signals-on-a/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Handwriting Imagery EEG Classification based on Convolutional Neural Networks |  |  |
+| Neural Spelling: A Spell-Based BCI System for Language Neural Decoding | 2026 |  |
+| Comparative Analysis of Tri-Polar Concentric Ring and Conventional Electrodes for Overt and Covert Speech | 2026 |  |
+| An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin single vowels | 2026 |  |
+| An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin | 2026 |  |
+| Comparative Analysis of Tri-Polar Concentric Ring and Conventional Electrodes for Overt and Covert Speech | 2026 |  |
+| Comparative Analysis of Tri-Polar Concentric Ring and Conventional Electrodes for Overt and Covert Speech | 2026 |  |
+| Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | 2026 |  |
+| Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition |  |  |
+| Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | 2026 |  |
+| Imagined character recognition through EEG signals using deep convolutional neural network | 2021 |  |
+| Online recognition of handwritten characters from scalp-recorded brain activities during handwriting | 2021 |  |
+| Handwritten character classification from EEG through continuous kinematic decoding | 2024 |  |
+| Mind-pinyin speller: a non-invasive brain-computer interface for efficient Chinese character input using EEG-based imagined handwriting | 2025 |  |
+
 ## eeg-emg-fusion-architecture
 
 - Table: [`eeg-emg-fusion-architecture.csv`](eeg-emg-fusion-architecture.csv) (7345 slot-filled, 30 pattern match, usual design in 8, 2 read in full)
