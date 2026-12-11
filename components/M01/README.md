@@ -2,6 +2,40 @@
 
 Topics searched for this component across the whole field, and the confirmed papers. Each table lists every candidate found in the ledgers and full texts, read and marked include or exclude.
 
+## letter-lipreading-corpus
+
+- Table: [`letter-lipreading-corpus.csv`](letter-lipreading-corpus.csv) (3882 slot-filled, 53 pattern match, usual design in 17, 4 read in full)
+- Inclusion rule: Isolated-letter lip-reading decoders (video input, visual-only or audio-visual, one letter class per clip) reporting a letter-recognition result, merged by real title; candidates are records whose title, component text or main text (reference list removed) names AVLetters / AVLetters2, alphabet or letter lip reading, plus every letter decoder the target cites. Excluded: surveys, corpora without a letter result, related-work mentions, sentence-level systems with character targets, non-video sensors. Dates: target first public 2026-06-14; prior before 2025-12-14, [concurrent] to 2026-12-14.
+- Used in: [Lip reading systems for Urdu alphabets in diverse environments](../../reviews/lip-reading-systems-for-urdu-alphabets-in-diverse-environments/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| isca-matthews96_icslp |  |  |
+| isca-matthews98_avsp |  |  |
+| isca-lucey01_eurospeech |  |  |
+| isca-cox08_avsp |  |  |
+| w2076462394-ngiamavsr |  |  |
+| isca-bear15b_avsp |  |  |
+| doi-10.1109-icassp.2016.7472088 |  |  |
+| arxiv-1601.05861 |  |  |
+| arxiv-1710.01288 |  |  |
+| arxiv-1710.01093 |  |  |
+| arxiv-1709.00572 |  |  |
+| arxiv-1805.02934 |  |  |
+| arxiv-1805.02948 |  |  |
+| arxiv-1810.03414 |  |  |
+| w2812118123-iasiss |  |  |
+| arxiv-1904.01954 |  |  |
+| w2944749979-turkishcnn |  |  |
+| w3082193865-hahncnn |  |  |
+| w3197091557-microcontent |  |  |
+| doi-10.23939-mmc2025.01.090 |  |  |
+| pmc-12196818-lipfinger |  |  |
+| t:george2014lipmotion |  |  |
+| t:cruz2018filipino |  |  |
+| t:aljohani2023aqand |  |  |
+| bguir-2026-makarvsr |  |  |
+
 ## lombard-speech-in-recognizer-training-data
 
 - Table: [`lombard-speech-in-recognizer-training-data.csv`](lombard-speech-in-recognizer-training-data.csv) (3882 slot-filled, 1075 pattern match, usual design in 41, 2 read in full)

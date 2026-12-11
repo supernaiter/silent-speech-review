@@ -1104,6 +1104,40 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Non-acoustic speech decoders (recognition, classification or synthesis) whose full text names laryngectomy as an intended user, classified by whether people with a laryngectomy are tested; every wiki source text containing "laryngect" is dispositioned; acoustic aids (electrolarynx, NAM or body-conducted microphones), lip-video-only systems, sEMG pitch control of an electrolarynx, text-to-speech, reviews and measurement-only studies excluded.
 - Used in: [A Silent Speech System based on Permanent Magnet Articulography and Direct Synthesis](../../reviews/a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis/), [Evaluation of a Silent Speech Interface Based on Magnetic Sensing](../../reviews/evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing/), [Investigating Speech Reconstruction for Laryngectomees for Silent Speech Interfaces](../../reviews/investigating-speech-reconstruction-for-laryngectomees-for-silent-speech-interfaces/), [Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy](../../reviews/silent-speech-recognition-as-an-alternative-communication-device-for-persons-with-laryngectomy/), [Speaker-Independent Silent Speech Recognition From Flesh-Point Articulatory Movements Using an LSTM Neural Network](../../reviews/speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm/)
 
+## letter-lipreading-test-split
+
+- Table: [`letter-lipreading-test-split.csv`](letter-lipreading-test-split.csv) (6960 slot-filled, 53 pattern match, usual design in 17, 4 read in full)
+- Inclusion rule: Isolated-letter lip-reading decoders (video input, visual-only or audio-visual, one letter class per clip) reporting a letter-recognition result, merged by real title; candidates are records whose title, component text or main text (reference list removed) names AVLetters / AVLetters2, alphabet or letter lip reading, plus every letter decoder the target cites. Excluded: surveys, corpora without a letter result, related-work mentions, sentence-level systems with character targets, non-video sensors. Dates: target first public 2026-06-14; prior before 2025-12-14, [concurrent] to 2026-12-14.
+- Used in: [Lip reading systems for Urdu alphabets in diverse environments](../../reviews/lip-reading-systems-for-urdu-alphabets-in-diverse-environments/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| isca-matthews96_icslp |  |  |
+| isca-matthews98_avsp |  |  |
+| isca-lucey01_eurospeech |  |  |
+| isca-cox08_avsp |  |  |
+| w2076462394-ngiamavsr |  |  |
+| isca-bear15b_avsp |  |  |
+| doi-10.1109-icassp.2016.7472088 |  |  |
+| arxiv-1601.05861 |  |  |
+| arxiv-1710.01288 |  |  |
+| arxiv-1710.01093 |  |  |
+| arxiv-1709.00572 |  |  |
+| arxiv-1805.02934 |  |  |
+| arxiv-1805.02948 |  |  |
+| arxiv-1810.03414 |  |  |
+| w2812118123-iasiss |  |  |
+| arxiv-1904.01954 |  |  |
+| w2944749979-turkishcnn |  |  |
+| w3082193865-hahncnn |  |  |
+| w3197091557-microcontent |  |  |
+| doi-10.23939-mmc2025.01.090 |  |  |
+| pmc-12196818-lipfinger |  |  |
+| t:george2014lipmotion |  |  |
+| t:cruz2018filipino |  |  |
+| t:aljohani2023aqand |  |  |
+| bguir-2026-makarvsr |  |  |
+
 ## lip-command-recognition-test-split
 
 - Table: [`lip-command-recognition-test-split.csv`](lip-command-recognition-test-split.csv) (6960 slot-filled, 402 pattern match, usual design in 163, 2 read in full)
