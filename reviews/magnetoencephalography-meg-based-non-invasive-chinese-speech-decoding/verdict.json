@@ -1,0 +1,12 @@
+{
+ "short": "First MEG set of 48 spoken Mandarin words, 10.69% top-1 (chance 2.08%), with no comparable result; the gain from text and speech alignment is confounded by a wider encoder and untested muscle signal.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "48-class overt Mandarin word classification from MEG, within-subject, nine subjects",
+  "paper": "10.69% top-1, 35.80% top-5 (chance 2.08%) [@jia2025meg]",
+  "prior_best": "no earlier result on these items; nearest MEG overt figure 96% for five spoken phrases, eight subjects [@dash2020meg]",
+  "today": "no later result on this dataset; nearest [later] 69.93% for six overt Mandarin verbs from scalp EEG, 30 participants [@liu2026verbs]",
+  "basis": "No other work reports on these 48 words or this MEG set, and the nearest results differ in class count, signal and participants, so there is no matched result to be ahead of or level with."
+ },
+ "position": "The headline, 10.69% top-1 for 48 overtly read Mandarin words from MEG within nine subjects (chance 2.08%) [@jia2025meg], had no earlier result on a shared measure and has none today; the nearest earlier MEG figure is 96% for five spoken phrases [@dash2020meg], and the nearest [later] non-invasive Mandarin figure is 69.93% for six overt verbs from EEG [@liu2026verbs]. The recording (M04) is standard: the first MEG and first non-invasive overt set among ten earlier Mandarin production decoders (Appendix), it ports an English MEG design to Mandarin. The text-and-speech alignment (M02) is standard: MEG latents were aligned to wav2vec 2.0 [@defossez2023decoding] and to acoustic and text levels together [@yang2024mad] earlier, so the claim to be the first modality-assisted non-invasive decoder fails. The strongest confound is encoder width: in the released code the baseline is one EEGNet with 8 output maps and the alignment model two with 102 and 76, against targets that are one fixed vector per word, so the 3.29-point top-1 gain is not shown to come from text or acoustic content. With overt reading, a 70-170 Hz envelope and no muscle control, the paper does not show that the decoded information is neural."
+}

@@ -1,0 +1,92 @@
+# Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding
+
+Jia, Wang, Shen, Hu, An, Shu, Wu. Journal of Neural Engineering 22(6), 2025; arXiv preprint June 2025. [doi:10.1088/1741-2552/ae1ea2](https://doi.org/10.1088/1741-2552/ae1ea2) · [arXiv:2506.12817](https://arxiv.org/abs/2506.12817)
+
+## Verdict
+
+The headline, 10.69% top-1 for 48 overtly read Mandarin words from MEG within nine subjects (chance 2.08%) [[1]](#ref-1), had no earlier result on a shared measure and has none today; the nearest earlier MEG figure is 96% for five spoken phrases [[2]](#ref-2), and the nearest [later] non-invasive Mandarin figure is 69.93% for six overt verbs from EEG [[3]](#ref-3). The recording (M04) is standard: the first MEG and first non-invasive overt set among ten earlier Mandarin production decoders (Appendix), it ports an English MEG design to Mandarin. The text-and-speech alignment (M02) is standard: MEG latents were aligned to wav2vec 2.0 [[4]](#ref-4) and to acoustic and text levels together [[5]](#ref-5) earlier, so the claim to be the first modality-assisted non-invasive decoder fails. The strongest confound is encoder width: in the released code the baseline is one EEGNet with 8 output maps and the alignment model two with 102 and 76, against targets that are one fixed vector per word, so the 3.29-point top-1 gain is not shown to come from text or acoustic content. With overt reading, a 70-170 Hz envelope and no muscle control, the paper does not show that the decoded information is neural.
+
+## Against the field, component by component
+
+### M02 Training-only targets: text and synthetic-speech embeddings
+
+**Usual approach:** Five earlier EEG or MEG decoders add an alignment target during training (Appendix): speech-model latents in two [[4]](#ref-4) [[6]](#ref-6), acoustic levels with text supervision in one [[5]](#ref-5); four of them decode open sets of segments or sentences. This paper aligns a 48-class classifier to synthetic speech and word embeddings of its labels.
+
+**State of the art:** 41% identification of 3 s MEG segments among more than 1,000 candidates during listening, 2023 [[4]](#ref-4); no result exists on this paper's task.
+
+The paper calls Défossez et al. non-invasive in Sec. 2.1 and invasive in Sec. 2.2, then claims priority (Abstract; Sec. 6). None of the five earlier studies uses text and speech features together as targets of a closed-set classifier (Appendix), but that combination is confounded twice: speech features are averaged to one vector per word (code, train.py:282), a fixed class prototype, and the encoder has about 22 times the baseline's output maps<!--calc-->. Fig. 6 fits that reading: TTS Mel features alone lift top-5 from 25.86% to 31.19%, fastText vectors to 32.15%. Verdict: standard.
+
+### M04 Use-time action: overt reading of 48 Mandarin words with MEG
+
+**Usual approach:** Of ten earlier Mandarin production decoders, five record overt speech intracranially, four imagined speech with EEG and one silent articulation with EEG and EMG; none is non-invasive and overt, none uses MEG (Appendix). The paper's own Mandarin prior is ECoG, 63.6% for eight tone syllables [[7]](#ref-7).
+
+**State of the art:** No matched result. Nearest: 69.93% for six overt verbs, EEG, 30 participants, 2026 [[3]](#ref-3); in English MEG, 96% for five spoken phrases, 2020 [[2]](#ref-2).
+
+The balanced word set (Table 1) is useful, but overt closed-set reading under MEG follows [[2]](#ref-2). Verdict: standard.
+
+### M12 Evaluation: muscle contamination and run spread
+
+**Usual approach:** Of 26 earlier articulated-speech EEG or MEG decoders, 12 state no muscle control, 8 only remove artifacts, 3 decode before articulation, one compares an EMG-only decoder and 2 test against the muscle reference [[8]](#ref-8) [[6]](#ref-6) (Appendix). The paper states none.
+
+**State of the art:** For 64 mouthed words, EMG alone reached 26.9% and around-ear EEG orthogonalized against EMG 24.5%, 2026 [[9]](#ref-9) ([later]): muscle alone matches the brain channel.
+
+Subjects read aloud during the 1 s stimulus (Sec. 3.2), the input is the 70-170 Hz envelope (Sec. 3.3), and energy peaks near 0.9 s, inside the speaking window (Fig. 4); Dash et al. already conceded jaw-motion artifact [[2]](#ref-2). The paper's conclusion that MEG contains speech information (Sec. 5.3) needs a pre-articulation window, an EMG reference or a contamination test, and has none. Ablation claim (iii) of Sec. 5.6 rests on 0.19 to 0.35 top-5 points over wav2vec2 alone with no spread across the 20 repeats<!--calc-->. Verdict: not reported.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Overt reading of cued words | Cued closed set | – | standard |
+| M02 Training-only supervision | Alignment to TTS-speech and word vectors | Speech-model latent (2 of 5) (2) | – | standard |
+| M03 Training and adaptation | Per-subject CV; noise augmentation | Per-subject training | – | standard |
+| M04 Use-time action | Overt reading, 48 words, MEG | Intracranial overt (5 of 10) (5) | – | standard |
+| M05 Sensors | Helium-free MEG; 61 channels in code | Scalp EEG or intracranial | – | not reported |
+| M06 Processing and decoding | 70-170 Hz envelope; EEGNet | Published compact CNNs | – | standard |
+| M07 Lexicon and LM | None | None | – | not applicable |
+| M08 Output | One of 48 words | Class label | – | standard |
+| M09 Confirmation | None | None | – | not applicable |
+| M10 Correction | None | None | – | not applicable |
+| M11 Reference construction | Cued word labels | Cued class | – | standard |
+| M12 Evaluation | No muscle control; no spread | None stated (12 of 26) (12) | – | not reported |
+| M13 Device and cost | Offline; 9 healthy adults | Offline, healthy participants | – | standard |
+
+## Where the claims outrun the evidence
+
+- "Acoustic information embedded in brain signals" (Abstract): the speech features come from a commercial TTS voice (Sec. 4.2), constant per word; no experiment in Sec. 5 separates acoustic content from a label-embedding effect.
+- "Significantly improve" (Sec. 1): no test or standard deviation appears (Tables 2-6).
+- The headline is the best of 18 configurations by test-fold mean (Table 6)<!--calc-->; no validation-based choice is stated.
+- Cross-subject top-1 rises from 4.15% to 4.76% (Table 3), 0.61 points<!--calc--> with no spread; the authors call it smaller (Sec. 5.3) yet count it as support.
+
+## What the field needs next
+
+- M12: record facial EMG and audio with MEG; report decoding before articulation and from EMG alone.
+- M02: compare against a width-matched baseline and random fixed per-word vectors.
+- M04: a silent or imagined condition on the same 48 words, which the authors plan (Sec. 6), removes the articulation confound.
+
+## Questions for the authors
+
+- How many MEG channels enter the decoder? The paper leaves C symbolic; the code lists 61.
+- What is the standard deviation across the 20 repeats?
+- Was speech audio or facial EMG recorded?
+- Do the single-assistance ablations in Fig. 6 use one or two encoder branches?
+
+## Appendix: literature search
+
+- Window: target first public 2025-06 (arXiv v1, 15 June 2025); prior = first public before 2024-12; [concurrent] = 2024-12 to 2025-12; later after.
+- M02, noninvasive-auxiliary-alignment-to-speech-or-text-features (new topic). Inclusion rule: scalp-EEG or MEG decoders of speech or language that, during training only, align the brain latent with representations from another modality (pretrained speech model, acoustic features, or text or word embeddings) through a contrastive or distribution-matching loss; related-work mentions, speech models refined with brain data and hits without an alignment objective are excluded; versions count once. Counts: 1,654 unique EEG or MEG studies scanned; 6 slot-filled; 60 unique studies by keyword match (main text), every one decided. Prior population: 5 (confirmed): speech-model latent 2, word embeddings 1, acoustic and speech-encoder alignment with text supervision 1, alignment between EEG conditions with model latents only in an ablation 1; text and speech features together as contrastive targets of a closed-set classifier 0; excluded priors 2. Read: [[4]](#ref-4), [[5]](#ref-5). Known-item recall: 1.0 (3 of 3).
+- M04, mandarin-speech-production-decoder-recording-type (new topic). Inclusion rule: decoders run on neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) made while people produce Mandarin speech units overtly, silently or in imagery; perception, listening, silent-reading, handwriting and review papers, analyses without a decoder and decoders run only on another group's public data are excluded; versions count once. Counts: 5,595 unique studies slot-filled; 183 unique studies by keyword match; every candidate decided. Prior population: 10 (confirmed): intracranial overt 5, scalp EEG imagined 4, EEG with EMG silent 1, non-invasive overt 0, MEG 0. [Concurrent]: 8. Read: [[2]](#ref-2), [[3]](#ref-3).
+- M12, articulated-speech-noninvasive-muscle-artifact-control (topic table, appended). Inclusion rule: topic-table rule (articulated speech decoded from scalp EEG or MEG; design compared: the muscle-contamination control), re-cut at 2024-12. Counts: 6,960 unique studies slot-filled; 407 unique studies by keyword match; 20 prior studies before 2024-01 in the table plus 6 first public 2024-01 to 2024-11, 26 in total (confirmed): none stated 12, artifact removal only 8, decoding window before articulation 3, EMG-only decoder 1, muscle-reference contamination test 2. Read: [[2]](#ref-2), [[8]](#ref-8), [[6]](#ref-6), [[9]](#ref-9).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [magnetoencephalography-meg-based-non-invasive-chinese-speech-decoding.bib](magnetoencephalography-meg-based-non-invasive-chinese-speech-decoding.bib).
+
+1. <a id="ref-1"></a>Jia, Z., Wang, H., Shen, Y., Hu, F., An, J., Shu, K., et al. “Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding.” *Journal of Neural Engineering*, 2025, 22(6). doi:[10.1088/1741-2552/ae1ea2](https://doi.org/10.1088/1741-2552/ae1ea2). arXiv:[2506.12817](https://arxiv.org/abs/2506.12817). Target. arXiv v1 15 June 2025; journal version 2025. [wiki: arxiv-2506.12817](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2506.12817/article.md) [wiki: doi-10.1088-1741-2552-ae1ea2](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2552-ae1ea2/article.md)
+2. <a id="ref-2"></a>Dash, D., Ferrari, P., Wang, J. “Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals.” *Frontiers in Neuroscience*, 2020, 14, 290. doi:[10.3389/fnins.2020.00290](https://doi.org/10.3389/fnins.2020.00290). Prior. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals) [wiki: pmc-7154084-megphrases](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-7154084-megphrases/article.md) [wiki: doi-10.3389-fnhum.2020.00290](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3389-fnhum.2020.00290/article.md)
+3. <a id="ref-3"></a>Liu, B., Chen, G., Yin, L., Liu, J. “Decoding Mandarin Action Verbs from EEG Using a Dual-LSTM Network: Towards Practical Assistive Brain-Computer Interfaces.” *Sensors*, 2026, 26(9), 2749. doi:[10.3390/s26092749](https://doi.org/10.3390/s26092749). Later. [later] [wiki: pmc-13165879-mandarinverbs](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-13165879-mandarinverbs/article.md) [wiki: doi-10.3390-s26092749](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3390-s26092749/article.md) [wiki: pmc-13165879-verb](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-13165879-verb/article.md) [wiki: pmc-13165879-verb2lstm](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-13165879-verb2lstm/article.md)
+4. <a id="ref-4"></a>Défossez, A., Caucheteux, C., Rapin, J., Kabeli, O., King, J. “Decoding speech perception from non-invasive brain recordings.” *Nature Machine Intelligence*, 2023, 5(10), 1097-1107. doi:[10.1038/s42256-023-00714-5](https://doi.org/10.1038/s42256-023-00714-5). arXiv:[2208.12266](https://arxiv.org/abs/2208.12266). Prior; arXiv August 2022. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/decoding-speech-perception-from-non-invasive-brain-recordings) [wiki: arxiv-2208.12266-natmi](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2208.12266-natmi/article.md)
+5. <a id="ref-5"></a>Yang, Y., Jo, H., Duan, Y., Zhang, Q., Zhou, J., Hu, X., et al. “MAD: Multi-Alignment MEG-to-Text Decoding.” *arXiv preprint*, 2024. arXiv:[2406.01512](https://arxiv.org/abs/2406.01512). Prior. [wiki: arxiv-2406.01512](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2406.01512/article.md)
+6. <a id="ref-6"></a>Sato, M., Tomeoka, K., Horiguchi, I., Arulkumaran, K., Kanai, R., Sasai, S. “Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data.” *arXiv preprint*, 2024. arXiv:[2407.07595](https://arxiv.org/abs/2407.07595). Prior. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/scaling-law-in-neural-data-non-invasive-speech-decoding-with-175-hours-of-eeg-data) [wiki: arxiv-2407.07595](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2407.07595/article.md)
+7. <a id="ref-7"></a>Liu, Y., Zhao, Z., Xu, M., Yu, H., Zhu, Y., Zhang, J., et al. “Decoding and synthesizing tonal language speech from brain activity.” *Science Advances*, 2023, 9(23), eadh0478. doi:[10.1126/sciadv.adh0478](https://doi.org/10.1126/sciadv.adh0478). Prior; cited by the target as [22]. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/decoding-and-synthesizing-tonal-language-speech-from-brain-activity) [wiki: pmc-10256166-tonal-synth](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-10256166-tonal-synth/article.md)
+8. <a id="ref-8"></a>Sato, M., Kabe, Y., Nobe, S., Yoshida, A., Inoue, M., Shimizu, M., et al. “Delineating neural contributions to electroencephalogram-based speech decoding.” *bioRxiv*, 2024. doi:[10.1101/2024.05.09.591996](https://doi.org/10.1101/2024.05.09.591996). Prior. [wiki: doi-10.1101-2024.05.09.591996](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1101-2024.05.09.591996/article.md)
+9. <a id="ref-9"></a>Inoue, M., Hatakeyama, E., Kita, Y., Sasai, S. “Large-scale training data enhances silent speech decoding with around-ear EEG.” *Journal of Neural Engineering*, 2026, 23(2), 026027. doi:[10.1088/1741-2552/ae54d0](https://doi.org/10.1088/1741-2552/ae54d0). Later. [later] [wiki: doi-10.1088-1741-2552-ae54d0](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2552-ae54d0/article.md)
