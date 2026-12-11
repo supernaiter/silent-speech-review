@@ -1,0 +1,40 @@
+{
+ "target": "arxiv-2509.03111",
+ "first_public": "2025-09",
+ "window": "prior before 2025-03; [concurrent] 2025-03 to 2026-03; [later] after 2026-03",
+ "changed": [
+  "M04"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Cued trials in random order over 10 sessions.",
+  "M02": "No training-only signal.",
+  "M03": "Per-participant supervised models.",
+  "M05": "24-channel scalp EEG at 250 Hz.",
+  "M06": "DeepConvNet, EEGNet, EEGInception and LMDA with shorter kernels.",
+  "M07": "No language model.",
+  "M08": "One of 26 letters per trial.",
+  "M09": "No online session.",
+  "M10": "No online session.",
+  "M11": "Cued letter as label.",
+  "M13": "Offline analysis."
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "eeg-imagined-handwriting-letter-decoder",
+   "inclusion_rule": "Decoders that classify letters or characters from scalp EEG recorded while a person writes them (stylus, finger or in the air), imagines writing them, or visually imagines them. Target first public 2025-09 (arXiv 2509.03111 v1, 2025-09-03): prior before 2025-03, [concurrent] 2025-03 to 2026-03, [later] after 2026-03. Design compared: the use-time action, motor imagery of writing a set of letters versus executed writing or visual imagery. Boundary: imagined writing of one character used as a binary motor-imagery command (Tong et al. 2023; Qiu et al. 2017 through Tong et al.; a hybrid system named in a review) is not a character decoder; intracortical and ECoG handwriting decoders, speech imagery of letters, perception of displayed letters, fMRI, datasets without a decoder and reviews are excluded; versions count once; decoders cited by the target or found by citation search are added with a cite: id.",
+   "metric": "letter classification accuracy",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "eeg-letter-decoder-accuracy-reporting",
+   "inclusion_rule": "Same population as the M04 topic (scalp EEG letter decoders, prior before 2025-03). Design compared: the accuracy a study reports, a mean over folds, sessions or participants (or every participant) with selection data kept apart from the test data, versus the maximum over folds of the best-epoch accuracy on the held-out fold. Keyword counts over the topic candidates (averaged accuracy; validation set or early stopping) are upper bounds and include later work.",
+   "metric": "reported accuracy statistic",
+   "better": "higher"
+  }
+ ]
+}

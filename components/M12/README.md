@@ -545,6 +545,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: EEG decoding studies that report accuracy on subjects whose data were not used to train the decoder (leave-one-subject-out, a fixed set of held-out subjects, or subject-independent cross-validation). Boundary: within-subject cross-validation only, fine-tuning on the test subject's labeled trials before scoring (counted, but recorded as calibrated transfer), and reviews are excluded; versions of one study count once.
 - Used in: [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../../reviews/cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/), [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../../reviews/do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/), [MultiDiffNet: A Multi-Objective Diffusion Framework for Generalizable Brain Decoding](../../reviews/multidiffnet-a-multi-objective-diffusion-framework-for-generalizable-brain-decoding/), [Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Calibration](../../reviews/subject-independent-imagined-speech-detection-via-cross-subject-generalization-and-calibration/)
 
+## eeg-letter-decoder-accuracy-reporting
+
+- Table: [`eeg-letter-decoder-accuracy-reporting.csv`](eeg-letter-decoder-accuracy-reporting.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Same population as the M04 topic (scalp EEG letter decoders, prior before 2025-03). Design compared: the accuracy a study reports, a mean over folds, sessions or participants (or every participant) with selection data kept apart from the test data, versus the maximum over folds of the best-epoch accuracy on the held-out fold. Keyword counts over the topic candidates (averaged accuracy; validation set or early stopping) are upper bounds and include later work.
+- Used in: [Handwriting Imagery EEG Classification based on Convolutional Neural Networks](../../reviews/handwriting-imagery-eeg-classification-based-on-convolutional-neural-networks/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals | 2025 |  |
+| Neural Spelling: A Spell-Based BCI System for Language Neural Decoding | 2026 |  |
+| An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin | 2026 |  |
+| Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | 2026 |  |
+| Online recognition of handwritten characters from scalp-recorded brain activities during handwriting | 2021 |  |
+| Imagined character recognition through EEG signals using deep convolutional neural network | 2021 |  |
+| NeuroAiR: Deep Learning Framework for Airwriting Recognition from Scalp-recorded Neural Signals | 2023 |  |
+| Handwritten character classification from EEG through continuous kinematic decoding | 2024 |  |
+| Decoding Imagined Handwriting from EEG | 2025 |  |
+| Mind-pinyin speller | 2025 |  |
+| Towards Scalable Handwriting Communication via EEG Decoding and Latent Embedding Integration | 2024 |  |
+
 ## eeg-speech-envelope-decoder-evaluation
 
 - Table: [`eeg-speech-envelope-decoder-evaluation.csv`](eeg-speech-envelope-decoder-evaluation.csv) (6960 slot-filled, 165 pattern match, usual design in 29, 7 read in full)
