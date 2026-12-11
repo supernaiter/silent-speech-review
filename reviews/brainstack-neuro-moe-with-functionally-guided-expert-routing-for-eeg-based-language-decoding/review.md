@@ -4,25 +4,25 @@ Ziyi Zhao, Jinzhao Zhou, Xiaowei Jiang, Beining Cao, Wenhao Ma, Yang Shen, Ren L
 
 ## Verdict
 
-At first public (January 2026) the paper's 41.87% mean accuracy on 24 silently repeated words over 10 subjects (chance 1 in 24) [[1]](#ref-1) had no earlier result to stand against, because its dataset is new and unreleased, and none has appeared since (Appendix); on the same held-out sessions it leads TCNet, the best earlier architecture the authors re-ran, at 29.50%, and its own uncited CTNet global expert [[2]](#ref-2) alone at 35.50%. Both changed components are standard: region-partitioned experts, which a covert-speech EEG decoder had ten months earlier [[3]](#ref-3), and distillation from the global expert to the regional experts, used for EEG ensembles since 2022 [[4]](#ref-4). The paper's own ablation undoes its title claim: without distillation the seven regional experts and the gate add 0.19 points over the global expert alone (Table 3), so the gain belongs to the training objective, not to functional modularity. The text also overstates its subject-level wins, and its generalization results are absent from the arXiv version.
+At first public (January 2026) the paper's 41.87% mean accuracy on 24 silently repeated words over 10 subjects (chance 1 in 24) [[1]](#ref-1) had no earlier result to stand against, because its dataset is new and unreleased, and none has appeared since (Appendix); on the same held-out sessions its best earlier comparator is CTNet [[2]](#ref-2), run alone as the uncited global expert at 35.50% (Table 3), a lead of 6.37 points, while the strongest named baseline, TCNet, scores 29.50% <!--calc-->. Both changed components are standard: region-partitioned experts, which a covert-speech EEG decoder used ten months earlier [[3]](#ref-3), and distillation from the global expert to the regional experts, used for EEG ensembles since 2022 [[4]](#ref-4). The paper's own ablation weakens its title claim: without distillation the seven regional experts and the gate add 0.19 points over the global expert alone (Table 3), so the regions help only when the global expert distils into them, and no ablation separates that distillation from the anatomical partition <!--calc-->. It also overstates its subject-level wins and omits its generalization results.
 
 ## Against the field, component by component
 
 ### M06 Decoder: region-partitioned experts with a routing gate
 
-**Usual approach:** 61 of 62 earlier EEG decoders of imagined, inner or silent speech encode all channels with one network (Appendix). BrainStack gives each of seven anatomical regions an EEGNet-style CNN [[5]](#ref-5), adds a CTNet global expert [[2]](#ref-2) and fuses the eight with a softmax gate.
+**Usual approach:** 61 of 62 earlier EEG decoders of imagined, inner or silent speech encode all channels with one network (Appendix). BrainStack gives seven anatomical regions an EEGNet-style CNN each [[5]](#ref-5), adds a CTNet global expert [[2]](#ref-2) and fuses them with a softmax gate.
 
-**State of the art:** As of 2026, 41.87% is the best result on SS-EEG, the only study on it (Appendix). The closest region-partitioned covert-speech decoder (2025) reached 34.7% on five phrases over 57 subjects [[3]](#ref-3), a different task.
+**State of the art:** As of 2026, 41.87% is the best result on SS-EEG, the only study on it (Appendix). The closest region-partitioned covert-speech decoder (2025) reached 34.7% on five phrases [[3]](#ref-3), a different task.
 
-FAST [[3]](#ref-3) gives each of eight functional areas its own encoder (§IV-A) and finds that fewer regions lower accuracy (Table VI), as BrainStack's five-region variant does (37.19%). EEG2TEXT [[6]](#ref-6) grouped reading-EEG channels into ten regions under a global transformer, raising BLEU-1 from 0.431 to 0.442 (Table 6). BrainStack cites neither. No ablation isolates the gate. The deciding comparison is the paper's own: the global expert alone scores 35.50% and the full system without distillation 35.69% (Table 3); per subject the regional experts help on 4 of 10 subjects and hurt on 6 <!--calc-->. Verdict: standard.
+FAST [[3]](#ref-3) gives each of eight functional areas its own encoder (§IV-A), and fewer regions lower accuracy there (Table VI) as here (37.19% with five). EEG2TEXT [[6]](#ref-6) did the same for reading EEG (BLEU-1 0.431 to 0.442, Table 6). BrainStack cites neither. The deciding comparison is the paper's own: the global expert alone scores 35.50% and the full system without distillation 35.69% (Table 3); per subject the regional experts help on 4 of 10 subjects and hurt on 6 <!--calc-->. Verdict: standard.
 
 ### M03 Training: distillation from the global expert to the regional experts
 
 **Usual approach:** All 62 earlier decoders in the population train on the word labels only (Appendix). BrainStack adds a KL term from the global expert to each regional expert (temperature 4.0) and a warm-up schedule (§3.2).
 
-**State of the art:** As of 2026, the 41.87% on SS-EEG is the best result on this task (Appendix). Intra-ensemble distillation between EEG networks dates from 2022 [[4]](#ref-4), a paper the authors cite.
+**State of the art:** As of 2026, the 41.87% on SS-EEG is the best result on this task (Appendix). Distillation among jointly trained EEG networks dates from 2022 [[4]](#ref-4) (cited), there between peer models rather than from a global network to regional ones (§III-C).
 
-This component carries the result. Removing distillation costs 6.18 points and removing the warm-up 7.90 points, and the full model beats the global expert on all 10 subjects, by 1.82 to 15.58 points <!--calc-->. The device is not new for EEG [[4]](#ref-4), the evidence is one unreleased dataset, and Table 3 rows carry no seeds or spread (§3.4). Verdict: standard.
+Removing distillation costs 6.18 points and removing the warm-up 7.90 points, and the full model beats the global expert on all 10 subjects, by 1.82 to 15.58 points <!--calc-->. With 0 of 62 studies in the population using distillation, the verdict rests on the motor-imagery precedent [[4]](#ref-4); the top-down direction is a variant shown on one unreleased dataset, with no spread for Table 3 rows (§3.4). Verdict: standard.
 
 ## The 13 components
 
@@ -40,34 +40,33 @@ This component carries the result. Removing distillation costs 6.18 points and r
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Cued word label | Cue as ground truth | – | standard |
 | M12 Evaluation | Within subject, one held-out session per subject, mean accuracy over 10 subjects; baselines re-run by the authors | Within-subject held-out data | – | standard |
-| M13 Device and cost | 128-channel wet-electrode laboratory system; 1.06M parameters | Laboratory EEG | – | standard |
+| M13 Device and cost | 128-channel Neuroscan laboratory system; 1.06M parameters | Laboratory EEG | – | standard |
 
 ## Where the claims outrun the evidence
 
-- **Modularity.** The conclusion credits anatomical modularity (§4); Table 3 credits distillation.
-- **Subject-level wins.** "8 out of 10 subjects" (§3.3) is 7 in Table 2: EEGNet leads on S05 (17.70% against 10.13%) and STTransformer on S06 and S08 (35.10% and 31.20%). The homogeneous row differs between Tables 2 and 3 on S04 (23.37% against 26.75%).
-- **Baselines.** Most of the +12.37 points over TCNet (§3.3) is the uncited CTNet, not itself a baseline. LaBraM at 18.29% below EEGNet at 28.78% (Table 2) points to an untuned fine-tune.
-- **Generalization.** The conclusion cites cross-subject and Thinking Out Loud results (§4) that sit in an appendix the arXiv version does not contain (§3.1).
-- **What is decoded.** The word is shown for 1 s before 1.5 s of silent repetition and the decoding window is not stated (§3.1). The authors read the occipital expert's link with accuracy (r = 0.56, 10 subjects) as visual-cortex involvement in silent speech (§3.3); a visual trace of the displayed word explains it as well. The two EMG channels (Table 1) serve no articulation control.
-- **Dataset.** "Over 120 hours" from 12 participants (§3.1) counts breaks and two dropped subjects; the 60,000 trials hold about 25 hours of imagery, still more trials than Chisco's 20,043 [[7]](#ref-7) or FAST's 5,700 [[3]](#ref-3) <!--calc-->. It is called publicly available yet unreleased.
+- **Modularity.** The conclusion credits anatomical modularity (§4); Table 3 shows the regions help only together with distillation.
+- **Subject-level wins.** "8 out of 10 subjects" (§3.3) is 7 in Table 2: EEGNet leads on S05 (17.70% against 10.13%) and STTransformer on S06 and S08 (35.10% and 31.20%). The homogeneous row differs between Tables 2 and 3 on S04 (23.37% against 26.75%) and in the mean (32.78% against 33.12%). §3.3 calls S05 both low- and high-performing.
+- **Baselines.** About half of the +12.37 points over TCNet (§3.3), 6.00 points, is the uncited CTNet run alone (Table 3) <!--calc-->. LaBraM below EEGNet (18.29% against 28.78%, Table 2) suggests weak tuning.
+- **Generalization.** The conclusion cites cross-subject and Thinking Out Loud results (§4) from an appendix absent in the arXiv version (§3.1).
+- **What is decoded.** The word is shown for 1 s before 1.5 s of silent repetition and the decoding window is not stated (§3.1); Fig. 3 maps attributions "from 100ms to 900ms" after "the input stimulus", inside the display if that is the shown word. The authors read the occipital expert's link with accuracy (r = 0.56) as visual-cortex involvement in silent speech (§3.3); a visual trace of the shown word fits as well. The EMG channels (Table 1) serve no control.
+- **Dataset.** "Over 120 hours" (§3.1) counts breaks and two dropped subjects; the 60,000 trials hold about 25 hours of imagery, still more trials than Chisco [[7]](#ref-7) or FAST [[3]](#ref-3) <!--calc-->. It is called publicly available yet unreleased.
 
 ## What the field needs next
 
-- **M06:** region experts on random channel groups of equal size, with distillation held fixed.
-- **M03:** the global expert alone with the same schedule and self-distillation, and seeds for every ablation row.
-- **M04 / M05:** decoding from the display window and from the EMG channels alone, to rule out the shown word and articulation.
+- **M06:** region experts on random equal-size channel groups, distillation held fixed.
+- **M03:** the global expert alone with self-distillation, and seeds for every ablation row.
+- **M04 / M05:** decoding from the display window and the EMG channels alone.
 
 ## Questions for the authors
 
-- Which window after the cue forms each epoch, and does it overlap the word display?
+- Which window forms each epoch, and does it overlap the word display?
 - Were the Table 2 and Table 3 rows averaged over the three seeds?
-- Where does the CTNet global expert come from, and why is it not a baseline?
-- How were the baselines, LaBraM in particular, tuned?
+- Why is the CTNet global expert neither cited nor a baseline, and how was LaBraM tuned?
 
 ## Appendix: literature search
 
 - **M06 eeg-imagined-speech-region-partitioned-experts.** Inclusion rule: scalp-EEG decoders of imagined, inner, covert or silent speech (any output; EEG alone or fused with EMG or fMRI); design compared: channels partitioned by region with one encoder per region before fusion, against one encoder over all channels; channel selection, attention or graph edges inside one encoder, and per-signal or per-feature branches do not count; reviews, data descriptors without a decoder, neural analyses, speaker identification and intracranial recordings excluded; versions merged by title. Window: prior before 2025-07-29, [concurrent] to 2026-07-29. Counts: slot-filled 7,345 unique studies; keyword matches in study summaries 179 unique studies plus 51 further records in the main text; 324 records, 195 included and 129 excluded, merging into 110 studies: 62 prior, 23 [concurrent], 3 [later], 21 dated 2026 without a month, and the target. Usual design among prior studies: one encoder over all channels, 61 of 62 (keyword matches in the main text, reference lists removed); region-partitioned encoders 1 of 62 ([[3]](#ref-3), read at the architecture passage); gate over region experts 0 of 62. Outside the population: [[6]](#ref-6) (read, same design for reading EEG); the same group's earlier EEG spelling decoder (Neural Spelling) uses one CNN over all channels. Search of the collection for the dataset name: the target only. Known-item recall of the region keyword set: 1.0 (3 of 3 known region-partitioned EEG language decoders); recall of target-cited imagined-speech decoders: 1.0 (1 of 1).
-- **M03 eeg-imagined-speech-inter-network-distillation.** Inclusion rule: same population and window; design compared: a distillation loss from one network to another against training on labels only; transfer or pretraining without a distillation loss does not count. Counts: as above. Usual design: labels only, 62 of 62 prior studies (keyword matches in the main text); distillation 0 of 62. Read: [[4]](#ref-4) at the abstract (motor imagery, outside the population). Known-item recall: 1.0 (the target).
+- **M03 eeg-imagined-speech-inter-network-distillation.** Inclusion rule: same population and window; design compared: a distillation loss from one network to another against training on labels only; transfer or pretraining without a distillation loss does not count. Counts: as above. Usual design: labels only, 62 of 62 prior studies (keyword matches in the main text); distillation 0 of 62. Read: [[4]](#ref-4) at the abstract and the distillation-loss section (motor imagery, peer distillation, outside the population). Known-item recall: 1.0 (the target).
 
 ## References
 

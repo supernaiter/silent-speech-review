@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **426 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **427 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (40) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (163) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (5) · [Lip & face video](#lip--face-video) (159) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (16) · [Other sensors](#other-sensors) (6)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (41) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (163) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (5) · [Lip & face video](#lip--face-video) (159) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (16) · [Other sensors](#other-sensors) (6)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 403; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 404; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
@@ -122,6 +122,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2026 | [A 1000-hour EEG-EMG-audio dataset of Japanese speech production](reviews/a-1000-hour-eeg-emg-audio-dataset-of-japanese-speech-production/) | Dataset | Open vocabulary | Not stated | Not applicable | Not applicable | Not reported |
 | 2026 | [AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration](reviews/aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat/) | Closed-set sentence recognition | 25 fixed Mandarin sentences | Both | Cross-day | Both | 92.24% accuracy, cross-day held-out sessions, no test-day calibration, chance 4%; 98.00% live (245/250) |
 | 2026 | [Affect Decoding in Phonated and Silent Speech Production from Surface EMG](reviews/affect-decoding-in-phonated-and-silent-speech-production-from-surface-emg/) | Affect classification | Binary affect labels (polite/frustrated) | Both | Not stated | Offline | Silent-only within-subject AUC 0.829; held-out-speaker EMG AUC 0.567-0.574 |
+| 2026 | [BrainStack: Neuro-MoE with Functionally Guided Expert Routing for EEG-Based Language Decoding](reviews/brainstack-neuro-moe-with-functionally-guided-expert-routing-for-eeg-based-language-decoding/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [Comparison of sEMG Encoding Accuracy Across Speech Modes Using Articulatory and Phoneme Features](reviews/comparison-of-semg-encoding-accuracy-across-speech-modes-using-articulatory-and-phoneme-features/) | Forward encoding of sEMG from speech features | 50 sentence prompts per participant | Speaker-dependent | Not stated | Offline | Gaddy replication voiced r 0.455 (SPARC) vs 0.443 (phoneme); main results plotted, not tabulated |
 | 2026 | [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](reviews/cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/) | Speech synthesis from sEMG and video | Spanish sentences; about 30 phoneme classes | Not stated | Not stated | Offline | Not reported |
 | 2026 | [CS-ETS: Chaos-Inspired Samba-Based EMG-To-Speech Synthesis with Nonlinear Chaotic Losses](reviews/cs-ets-chaos-inspired-samba-based-emg-to-speech-synthesis-with-nonlinear-chaotic-losses/) | Speech synthesis from EMG | Open-vocabulary EMG corpus; size not specified | Speaker-dependent | Not stated | Offline | 41.26% WER vs 42.20% baseline; 32.03M parameters |
