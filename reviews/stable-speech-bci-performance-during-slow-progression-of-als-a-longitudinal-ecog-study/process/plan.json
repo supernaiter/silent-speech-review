@@ -1,0 +1,48 @@
+{
+ "target": "doi-10.21203-rs.3.rs-9156039-v1",
+ "first_public": "2026-03",
+ "window": {
+  "prior": "before 2025-09",
+  "concurrent": "2025-09 to 2026-09",
+  "later": "after 2026-09"
+ },
+ "setting": "Speech decoders (discrete classification, sequence decoding or synthesis) built from chronically implanted intracranial electrodes (ECoG, intracortical, endovascular, chronic sEEG) in people with paralysis or a speech impairment, evaluated offline or online on recording days after the training data; acute epilepsy-monitoring studies, non-speech BCIs, neuroscience-only analyses, reviews and non-human studies excluded; versions merged by title.",
+ "slots": {
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "chronic-intracranial-speech-decoder-across-months",
+     "inclusion_rule": "The setting; classified by how the decoder meets later days: refit or cross-validated within the session or day; retrained on data accumulated over weeks or months; one fixed decoder tested on days at least one month after its training data; and whether training windows taken at different times since implantation are compared on the same later test days. Boundary: offline replays count; non-speech BCIs named from the target's citations are compared, not counted.",
+     "metric": "test span of a fixed decoder; accuracy trend"
+    }
+   ]
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "chronic-ecog-syllable-classifier-12-tokens",
+     "inclusion_rule": "Within the setting, decoders scored on the same participant and the same 12-syllable overt repetition task of the CortiCom trial on held-out later days; classifier family compared (linear or nearest-neighbour vs convolutional network).",
+     "metric": "12-class accuracy on held-out later days"
+    }
+   ]
+  },
+  "M12": {
+   "class": "incidental",
+   "note": "early vs late training window compared on different test periods; non-significant slope read as stability"
+  },
+  "inherited": {
+   "M01": "overt cued syllable repetition (CortiCom task lineage)",
+   "M02": "cue labels",
+   "M04": "offline",
+   "M05": "two 8x8 ECoG grids, 60 vSMC electrodes, high gamma",
+   "M07": "no LM",
+   "M08": "syllable class",
+   "M09": "n/a offline",
+   "M10": "n/a offline",
+   "M11": "cue identity",
+   "M13": "chronic percutaneous ECoG, ALS"
+  }
+ }
+}
