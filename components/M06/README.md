@@ -3724,6 +3724,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that reconstruct speech acoustics (spectrograms, vocoder features or waveforms) from intracranial recordings (ECoG, sEEG or depth electrodes, intracortical arrays) made during overt, mouthed, attempted or imagined speech production. Boundary: exclude reconstruction of heard speech, text-only decoding read out by a TTS engine, and reviews or citation-only mentions; count versions of one study once. The ledger pattern also admits some reviews and text-decoding papers, so its count is an upper bound. Design of interest: the neural feature fed to the acoustic decoder (high-gamma envelope, wavelet multiband decomposition, low-frequency band power, phase-amplitude coupling).
 - Used in: [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../../reviews/brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/)
 
+## intracranial-word-meaning-decoding-label
+
+- Table: [`intracranial-word-meaning-decoding-label.csv`](intracranial-word-meaning-decoding-label.csv) (7345 slot-filled, 213 pattern match, usual design in 5, 9 read in full)
+- Inclusion rule: Same population and window as the M04 topic. Design compared: the semantic label decoded: experimenter-defined categories (for example abstract vs concrete, animate vs inanimate), clusters derived from pretrained word embeddings, or regression onto the embedding itself.
+- Used in: [Decoding semantics from natural speech using human intracranial EEG](../../reviews/decoding-semantics-from-natural-speech-using-human-intracranial-eeg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Cross-Subject Semantic Decoding with Shared-Space Alignment for Generalized Neural Representation Learning | 2026 |  |
+| Spatiotemporal Dynamics in Prespeech Semantic Category Decoding: An Intracranial EEG Study | 2026 |  |
+| Semantic encoding during language comprehension at single-cell resolution | 2024 |  |
+| Decoding semantic information from human electrocorticographic (ECoG) signals | 2011 |  |
+| Decoding semantics from natural speech using human intracranial EEG | 2025 |  |
+| Representational similarity learning reveals a graded multidimensional semantic space in the human brain | 2024 |  |
+| All spectral frequencies of neural activity reveal semantic representation in the human anterior temporal lobe | 2026 |  |
+| Spatiotemporal Dynamics in Prespeech Semantic Category Decoding: An Intracranial EEG Study | 2026 |  |
+| Spatiotemporal Dynamics in Prespeech Semantic Category Decoding | 2025 |  |
+| Evidence for a deep, distributed and dynamic code for animacy in human ventral anterior temporal cortex | 2021 |  |
+| Shared computational principles for language processing in humans and deep language models | 2022 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract concepts | 2022 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+
 ## joint-end-to-end-lip-to-speech-training
 
 - Table: [`joint-end-to-end-lip-to-speech-training.csv`](joint-end-to-end-lip-to-speech-training.csv) (7345 slot-filled, 165 pattern match, usual design in 15, 3 read in full)
