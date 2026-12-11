@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced audio-visual speech video"
+     ],
+     "field": "Voiced speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Interviews and read speech."
+    },
+    "M02": {
+     "choice": [
+      "Video's own audio as mel target"
+     ],
+     "field": "Paired audio of the same video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No text for synthesis."
+    },
+    "M03": {
+     "choice": [
+      "2,442 h VoxCeleb2 pre-training, then fine-tuning per corpus"
+     ],
+     "field": "Trained from scratch on the evaluation corpus, of 15 prior",
+     "n": 15,
+     "matched": 15,
+     "verdict": "ahead",
+     "note": "No run without pre-training."
+    },
+    "M04": {
+     "choice": [
+      "Ordinary speech, audio muted at test"
+     ],
+     "field": "Voiced speech, audio muted",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Not silent articulation."
+    },
+    "M05": {
+     "choice": [
+      "RGB face crop, 112 x 112"
+     ],
+     "field": "Lip or face video crop",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Whole face, as Lip2Wav."
+    },
+    "M06": {
+     "choice": [
+      "Generated speech decoded by a fine-tuned pretrained recognizer"
+     ],
+     "field": "Text decoder trained from video-text pairs, of 290 prior",
+     "n": 290,
+     "matched": 289,
+     "verdict": "standard",
+     "note": "Cascade repeats LipSound 2019."
+    },
+    "M07": {
+     "choice": [
+      "6-gram language model in beam search"
+     ],
+     "field": "n-gram or no language model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Gain 0.4 points on GRID."
+    },
+    "M08": {
+     "choice": [
+      "Waveform (WaveGlow, one-voice training); text"
+     ],
+     "field": "Spectrogram plus vocoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No voice-similarity measure."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Original audio track and transcripts"
+     ],
+     "field": "Original audio and transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Gold-standard recognizer rows."
+    },
+    "M12": {
+     "choice": [
+      "PESQ, ESTOI, WER, CER; seen and unseen speakers"
+     ],
+     "field": "Objective scores, seen-speaker splits",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Copied comparator rows; no repeated runs."
+    },
+    "M13": {
+     "choice": [
+      "About 25 days on 4 GPUs; 100M or 8.5M parameters"
+     ],
+     "field": "Model size and compute",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Two parameter counts given."
+    }
+   }
+  }
+ ]
+}
