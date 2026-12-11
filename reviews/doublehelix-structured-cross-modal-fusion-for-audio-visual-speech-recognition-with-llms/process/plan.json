@@ -1,0 +1,42 @@
+{
+ "target": [
+  "arxiv-2607-29112-doublehelix",
+  "arxiv-2607.29112"
+ ],
+ "first_public": "2026-07",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "voiced LRS3 and VoxCeleb2 speech",
+  "M02": "transcripts; Whisper pseudo-labels for VoxCeleb2 (Llama-AVSR/MMS-LLaMA lineage)",
+  "M03": "frozen Whisper-medium and AV-HuBERT, LoRA on a 4-bit LLaMA 3.2 3B (MMS-LLaMA lineage)",
+  "M04": "voiced speech; babble at test",
+  "M05": "mouth video plus audio",
+  "M07": "no external LM; decoding settings not stated",
+  "M08": "text",
+  "M09": "not applicable",
+  "M10": "not applicable",
+  "M11": "LRS3 test split",
+  "M13": "fusion-module parameters and FLOPs; no latency"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "Shared AVSR population re-dated against 2026-07, classified by fusion design: concatenation; cross-modal attention; repeated cross-modal exchange; visually guided repair of audio features; learned audio reliability or corruption score gating fusion or repair. Keyword matches are mentions until classified at the matching passage.",
+   "metric": "LRS3 clean AVSR WER, 1,759 h labelled"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "Same population, classified by run-to-run variability, stated-SNR noise, babble and LRS3; comparator noisy rows checked against their source tables.",
+   "metric": "LRS3 babble WER at -5, 0, 5 dB"
+  }
+ ]
+}

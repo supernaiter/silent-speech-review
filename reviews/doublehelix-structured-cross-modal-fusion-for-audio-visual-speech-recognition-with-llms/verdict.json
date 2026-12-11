@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best clean LRS3 result at publication (0.68% vs 0.69% WER); its multi-turn fusion and video-guided audio repair had precedents, and the copied comparator rows do not isolate the gain.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "LRS3 clean AVSR WER with 1,759 h labelled audio-visual data (LRS3 + pseudo-labelled VoxCeleb2)",
+  "paper": "0.68% (Table 1)",
+  "prior_best": "0.69% UASR-LLM [@zhang2025uasr]; 0.72% MMS-LLaMA, same encoders and LLaMA 3.2 3B [@yeo2025mmsllama]",
+  "today": "0.68% and 0.65% with synthetic multi-view training data, M2S-AVSR [@su2026m2savsr] [concurrent]",
+  "basis": "Same task, test set, metric and labelled hours; UASR-LLM uses WavLM-large, DistillAV and Qwen 2.5-7B, so the 0.01-point gap compares different backbones, and no system reports run spread."
+ },
+ "position": "At publication, DoubleHelix's [@cheng2026doublehelix] 0.68% clean LRS3 WER at 1,759 labelled hours (Table 1) was level with the best earlier result, 0.69% from UASR-LLM [@zhang2025uasr] with other encoders and a 7B LLM, and 0.04 points below MMS-LLaMA's 0.72%, the paper's same-backbone comparator [@yeo2025mmsllama]<!--calc-->; today the [concurrent] M2S-AVSR also reaches 0.68%, and 0.65% with synthetic multi-view data [@su2026m2savsr]. The one changed component, fusion before the LLM, is standard: GILA [@hu2023gila] already refines both streams recurrently, and V-CAFE [@hong2022vcafe], AD-AVSR [@xue2025adavsr] and router-gated fusion [@lim2025router] repair or re-weight audio from video (Appendix). The main overreach is that a shared backbone isolates iterative fusion as the improvement source (Sec. 4.2): the 0.72% row is copied from a system decoding with beam 5 from 3.5 tokens per second, and DoubleHelix states neither its decoding nor its token rate. Its noisy comparator rows do not match their sources, and its gate ablations contradict the reported gate (Table 3)."
+}
