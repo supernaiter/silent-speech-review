@@ -1,0 +1,858 @@
+{
+ "topic": "speech-eeg-non-activity-state-labels",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?i)kara ?one|zhao (and|&) rudzicz",
+ "scope": "ledger",
+ "fulltext_pattern": "(?i)\\b(non-?activity|non-?speech|silence|no[- ]activity)\\s+(state|states|label|labels|class|segments?)\\b[^.]{0,160}\\b(EEG|electroencephalogra)|\\b(EEG|electroencephalogra)\\w*\\b[^.]{0,160}\\b(non-?activity|non-?speech|silence|no[- ]activity)\\s+(state|states|label|labels|class|segments?)\\b",
+ "inclusion_rule": "Scalp-EEG decoders of speech units (imagined, heard or spoken) first public before 2025-02 (target first public 2025-08; [concurrent] 2025-02 to 2026-02), taken from every KARA ONE decoder in the collection (keyword matches for KARA ONE or Zhao and Rudzicz, plus the KARA ONE decoders of the published KARA ONE topic table), the authors' own earlier speech-EEG decoders, and every EEG speech decoder the target cites; reviews, dataset papers, intracranial and EMG studies and neurophysiology without a decoder excluded; versions merged by title. Design compared: whether the decoder labels non-activity or silence states inside the trial (before, between or after units), treats rest as a separate trial-level class, or labels the whole imagery or stimulus window with its prompt. Boundary: a CTC blank token is not a non-activity state.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 18,
+  "string_match_unique": 16,
+  "fulltext_only_folders": 2
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.3389-fnhum.2024.1398065",
+     "arxiv-2008.07660",
+     "arxiv-1904.04358",
+     "arxiv-1904.05746",
+     "arxiv-2003.10433"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1904.04358",
+     "arxiv-1904.05746",
+     "arxiv-2003.10433",
+     "arxiv-2010.03360",
+     "arxiv-2011.02195"
+    ]
+   },
+   {
+    "design": "technical_essence=gradient boosting classifier (max_depth10, 5000 estimators, lr0.1)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1904.04358"
+    ]
+   },
+   {
+    "design": "technical_essence=cnn block on cross-variance input; alone biased to majority class",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1904.04358"
+    ]
+   },
+   {
+    "design": "technical_essence=lstm block; alone ~chance in most cases",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1904.04358"
+    ]
+   },
+   {
+    "design": "technical_essence=hierarchical token classifier over phonological features",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1904.05746"
+    ]
+   },
+   {
+    "design": "technical_essence=dae 2nd-level combining tcnn + phonological nets (mse)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1904.05746"
+    ]
+   },
+   {
+    "design": "technical_essence=tcnn across c=64 channels x time interval",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1904.05746"
+    ]
+   },
+   {
+    "design": "technical_essence=feed-forward ann with bagging ensemble (reduces variance)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2010.03360"
+    ]
+   },
+   {
+    "design": "representation_kind=covariance-matrix features -> tangent space, pca dim-reduction; csp baseline",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2010.03360"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "(?i)accura",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "94.82",
+   "value": 94.82,
+   "unit": "accuracy",
+   "raw": "highest reported word-level accuracy % (ASU)",
+   "pid": "pmc-13211074-imgrev",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "binary ±consonant classification accuracy % (SVM/CNN × heard/thinking/speaking, 5 subject-dependent models); regression SNR -1.62dB",
+   "value": 69.0,
+   "unit": "%",
+   "raw": "SVM consonant accuracy: 69.0% imagined / 64.0% heard / 63.7% spoken (std 13.2-21.2, avg 5 subject-dependent models); CNN ~chance 49-51%; regression SNR -1.62dB ",
+   "pid": "isca-clayton20_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "DS-I accuracy",
+   "value": 45.45,
+   "unit": "percent",
+   "raw": "STCCA accuracy Dataset I (4-class Spanish inner speech)",
+   "pid": "pmc-12610093-stcca",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "BrainStack SOTA accuracy",
+   "value": 41.87,
+   "unit": "percent",
+   "raw": "BrainStack avg word-level accuracy (24-way)",
+   "pid": "arxiv-2601.21148",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "37",
+   "value": 37,
+   "unit": "accuracy",
+   "raw": "11-class imagined-speech accuracy %",
+   "pid": "pmc-9268757-eeg-cnn-imagined",
+   "year": 2022,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "isca-sharon25_interspeech",
+  "isca-sharon25-syllabic"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1904.04358",
+   "key": "t:deeplearningtheeegmanifoldforphonologicalcategorizationfromactivethoughts",
+   "title": "Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Phonological Categorization from Active Thoughts | Study.research_objective=Hierarchical CNN+LSTM->DAE mixed network on KARA ONE EEG (14 subj, 1913 signals, 80/10/10 + LOSO): 5 phonological binary tasks PHASE-1 78.65-87.96 (avg 77.9), +14.45% over",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Saha et al. 2019 (ICASSP); KARA ONE; 2019-04",
+   "design": "whole_window"
+  },
+  {
+   "pid": "arxiv-1904.05746",
+   "key": "t:speakyourmindtowardsimaginedspeechrecognitionwithhierarchicaldeeplearning",
+   "title": "SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "archical Deep Learning | venue=Interspeech 2019 | Study.research_objective=Hierarchical TCNN->phonological nets->DAE on KARA ONE EEG (14 subj, 11 prompts x11, 1913 signals, 80/10/10): phonological avg 84.27% vs C-L-D 80.35/CNN+LSTM 65.89/CNN 64.48/",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Saha et al. 2019 (Interspeech); KARA ONE; 2019-04",
+   "design": "whole_window"
+  },
+  {
+   "pid": "arxiv-2003.10433",
+   "key": "t:decodingimaginedspeechusingwaveletfeaturesanddeepneuralnetworks",
+   "title": "Decoding Imagined Speech using Wavelet Features and Deep Neural Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=conference paper (2020) | Study.research_objective=Per-channel db4-wavelet + statistical features (40) -> DNN on KaraOne 11-prompt imagined EEG (8 subj S01-S08, 11 speech-region channels, 3s): avg 57.15% vs SVM+MFCC 22.43/DT+MFCC 21.20 (+35",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Panachakel et al. 2019 (INDICON); KARA ONE; 5-s imagined state classified as one prompt",
+   "design": "whole_window"
+  },
+  {
+   "pid": "arxiv-2008.07660",
+   "key": "t:revisitingtheapplicationoffeatureselectionmethodstospeechimagerybcidatasets",
+   "title": "Revisiting the Application of Feature Selection Methods to Speech Imagery BCI Datasets",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "selection + voting) vs vertical (merged trials) — on 3 speech-imagery EEG datasets: PLT (vocalized vs imagined words), KARA ONE (phonemic/imagined), SpeechImagery (vowel imagery); downstream 5 classifiers | production_labels=silent_articulation, t",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Rahimipour Anaraki et al. 2020; KARA ONE; 2020-08",
+   "design": "whole_window"
+  },
+  {
+   "pid": "arxiv-2010.03360",
+   "key": "t:interpretingimaginedspeechwaveswithmachinelearningtechniques",
+   "title": "Interpreting Imagined Speech Waves with Machine Learning techniques",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "te, 2021) | Study.research_objective=TS(tangent-space)+ANN(+bagging) imagined-speech EEG decoding on 3 public datasets (KARA ONE/Zhao 13subj 11cat; Nguyen vowels/short/long; Coretto 15subj 11cat 6ch): ds1 rest-vs-IS CSP71/TS79%, word-vs-phoneme CSP",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Singh and Gumaste 2020; rest-state trials discriminated from imagined-speech trials",
+   "design": "rest_trial_class"
+  },
+  {
+   "pid": "arxiv-2011.02195",
+   "key": "t:correlationbasedmultiphasalmodelsforimprovedimaginedspeecheegrecognition",
+   "title": "Correlation based Multi-phasal models for improved imagined speech EEG recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "EG recognition | venue=conference paper (2020) | Study.research_objective=CorrNet common-representation learning across KARA ONE phases (imagined/spoken/articulated EEG, 14 subj, 11 prompts, LOSO): CorrNet HL features + GMM-HMM-aligned DNN +3% abso",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Sharon and Murthy 2020 (SMM); KARA ONE; non-activity labels before and after the activity region",
+   "design": "within_trial_non_activity"
+  },
+  {
+   "pid": "arxiv-2511.18294-multidiff",
+   "key": "t:multidiffnetaunifieddiffusionframeworkforgeneralizablebraindecoding",
+   "title": "MultiDiffNet: A Unified Diffusion Framework for Generalizable Brain Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ch decoding as the hardest benchmark task | Study.unit_of_analysis=EEG windows from 4 public datasets; imagined-speech: Zhao & Rudzicz 2015 corpus, 14 subjects, 11 phonological classes; seen/intra-subject vs unseen/cross-subject splits | task_encoding=im",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "first public 2025-11, after the target"
+  },
+  {
+   "pid": "arxiv-2601.21148",
+   "key": "t:brainstackneuromoewithfunctionallyguidedexpertroutingforeegbasedlanguagedecoding",
+   "title": "BrainStack: Neuro-MoE with Functionally Guided Expert Routing for EEG-Based Language Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Hz, within+cross-subject protocols | Dataset.counts_by_unit=120+ h / 24 words / 12 recorded (10 released) participants; KaraOne ~4.5h/11 classes, Thinking Out Loud ~3.5h/4 classes for comparison | Claim.claim_scope=BrainStack outperforms SOTA EEG",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "first public 2026, after the target; KARA ONE cited only"
+  },
+  {
+   "pid": "doi-10.1038-s41597-026-07809-9",
+   "key": "t:eegbasedbraincomputerinterfacebcidatasetfordirectionalwordrecognition",
+   "title": "EEG-based brain-computer interface (BCI) dataset for directional word recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "— monopolar 38-ch 10-10 @500 Hz (Neurovisor NVX) + exploratory masseter/laryngeal EMG in a subset; fills niche between Kara One and Thinking Out Loud datasets | target_population=general_population | population_description=22 neurologically health",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "dataset paper, 2026"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2024.1398065",
+   "key": "t:decodingimaginedspeechwithdelaydifferentialanalysis",
+   "title": "Decoding imagined speech with delay differential analysis",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "mily=command_selection | extra.Task.target=benchmark on 2 public datasets: UNL-CONICET (6 command words + 5 vowels) and Kara One (4 words + 7 phonemic syllables; binary CV/bilabial/nasal contrasts) | production_labels=task_evoked_inner_speech | Coh",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Carvalho et al. 2024; KARA ONE",
+   "design": "whole_window"
+  },
+  {
+   "pid": "doi-10.3390-s25216541",
+   "key": "t:stccaspatialtemporalcoupledcrossattentionthroughhierarchicalnetworkforeegbasedsp",
+   "title": "STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ttention | Study.unit_of_analysis=single imagined words/syllables per EEG trial across three datasets (Spanish, English Kara One, Chinese) | task_encoding=imagined_utterance | task_family=isolated_word_recognition | target_population=speech_impairm",
+   "decision": "exclude",
+   "timing": "concurrent",
+   "reason": "STCCA 2025, within the concurrent window"
+  },
+  {
+   "pid": "doi-10.3390-s26103212",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ted_speech | modalities=scalp_eeg, ecog, meg, fmri, fnirs | Dataset.content_inventory=surveyed imagined-speech corpora (KaraOne, ASU, EEG-fNIRS, Mandarin multimodal, TOL, ...) with channels/session/eval diagnostics | Dataset.collection_protocol=PR",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "review"
+  },
+  {
+   "pid": "ijsce-bisla26_connectivity",
+   "key": "t:eegbasedimaginedspeechanalysisusingfunctionalconnectivity",
+   "title": "EEG-based imagined speech analysis using functional connectivity",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "es via transfer-entropy graph features | Study.unit_of_analysis=imagined-speech EEG trials across 3 datasets (original, KARA ONE, ASU) | task_encoding=imagined_utterance | task_family=inner_experience_analysis | target_population=general_population",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "first public 2026, after the target"
+  },
+  {
+   "pid": "isca-clayton20_interspeech",
+   "key": "t:decodingimaginedheardandspokenspeechclassificationandregressionofeegusinga14chan",
+   "title": "Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "64.0% heard / 69.0% imagined / 63.7% spoken (5 subject-dependent models), only slightly below 64-channel research-grade Kara One; CNN stays at chance; EEG→vocoder regression reaches -1.62dB SNR (audio not intelligible but speech/non-speech discerni",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Clayton et al. 2020 (Interspeech); 2020-10",
+   "design": "whole_window"
+  },
+  {
+   "pid": "isca-sharon25-syllabic",
+   "key": "t:enhancingsyllabicrecognitionviaspeecheegphaseanalysisandnonactivitystatemodeling",
+   "title": "Enhancing Syllabic Recognition via Speech-EEG Phase Analysis and Non-Activity State Modeling",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "target",
+   "timing": "target",
+   "reason": "target",
+   "design": "within_trial_non_activity"
+  },
+  {
+   "pid": "isca-sharon25_interspeech",
+   "key": "t:enhancingsyllabicrecognitionviaspeecheegphaseanalysisandnonactivitystatemodeling",
+   "title": "Enhancing Syllabic Recognition via Speech-EEG Phase Analysis and Non-Activity State Modeling",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "target",
+   "timing": "target",
+   "reason": "target (second record of the same paper)",
+   "design": "within_trial_non_activity"
+  },
+  {
+   "pid": "pmc-12610093-stcca",
+   "key": "t:stccaspatialtemporalcoupledcrossattentionthroughhierarchicalnetworkforeegbasedsp",
+   "title": "STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "alysis=three EEG speech-recognition datasets (22 subjects total): Nieto Spanish inner-speech (10 subj, 128ch, 4 words), Kara One phonemic (6 subj, 62ch, 11 classes), private Chinese inner-speech (6 subj, 32ch, 10 words) | task_encoding=imagined_utt",
+   "decision": "exclude",
+   "timing": "concurrent",
+   "reason": "STCCA 2025, second record"
+  },
+  {
+   "pid": "pmc-13211074-imgrev",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "-set units to open-vocabulary text/speech pathways | Claim.claim_scope=reported accuracies vary widely by task/dataset (KaraOne 43.76–80.51%, ASU up to 94.82%) | extra.Limitation.limitation=accuracy/F1 ill-suited to sequence text/speech outputs; c",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "review"
+  },
+  {
+   "pid": "pmc-9268757-eeg-cnn-imagined",
+   "key": "t:cnnarchitecturesandfeatureextractionmethodsforeegimaginaryspeechrecognition",
+   "title": "CNN Architectures and Feature Extraction Methods for EEG Imaginary Speech Recognition",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "riment | Study.research_objective=compare CNN architectures+features for shared-subject imagined-speech EEG decoding on Kara One | Study.unit_of_analysis=11-class imagined phoneme/word accuracy per feature/window | task_encoding=imagined_utterance",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Rusnac et al. 2022 (Sensors); KARA ONE",
+   "design": "whole_window"
+  },
+  {
+   "pid": "pmc8791746-persian",
+   "key": "t:eegbasedmultiwordimaginedspeechclassificationforpersianwords",
+   "title": "EEG-Based Multiword Imagined Speech Classification for Persian Words",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t: 62.37/60.88% deep/shallow CNN + 57.80% LDA vs 59.5% ours on Coretto; D-Y.Lee 45% on Coretto; Panachakel 57.15% on 11 KaraOne prompts | extra.Output.output_kind=Word-class label among 6 Persian commands + silence, or Unknowns C0 | Dataset.collec",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "KARA ONE cited only; decodes another corpus"
+  },
+  {
+   "pid": "arxiv-2003.09374",
+   "key": "t:anoveldeeplearningarchitecturefordecodingimaginedspeechfromeeg",
+   "title": "A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG",
+   "year": null,
+   "via": [
+    "seed"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Panachakel et al. 2020; KARA ONE; added from the KARA ONE topic table",
+   "design": "whole_window"
+  },
+  {
+   "pid": "isca-saha19_interspeech",
+   "key": "t:speakyourmindtowardsimaginedspeechrecognitionwithhierarchicaldeeplearning",
+   "title": "SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning",
+   "year": null,
+   "via": [
+    "seed"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "second record of Saha et al. 2019 (Interspeech), merged",
+   "design": "whole_window"
+  },
+  {
+   "pid": "pmc-11140152-delaydiff",
+   "key": "t:decodingimaginedspeechwithdelaydifferentialanalysis",
+   "title": "Decoding imagined speech with delay differential analysis",
+   "year": null,
+   "via": [
+    "seed"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "second record of Carvalho et al. 2024, merged",
+   "design": "whole_window"
+  },
+  {
+   "pid": "isca-sharon20_interspeech",
+   "key": "t:thesoundofsilenceineegcognitivevoiceactivitydetection",
+   "title": "The Sound of Silence in EEG - Cognitive voice activity detection",
+   "year": null,
+   "via": [
+    "seed"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Sharon and Murthy 2020 (Interspeech); speech state and three non-speech states with an activity-detection stage; own group",
+   "design": "within_trial_non_activity"
+  },
+  {
+   "pid": "arxiv-2010.05497",
+   "key": "t:thesoundofsilenceineegcognitivevoiceactivitydetection",
+   "title": "The Sound of Silence in EEG -- Cognitive voice activity detection",
+   "year": null,
+   "via": [
+    "seed"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "arXiv record of Sharon and Murthy 2020 (Interspeech), merged",
+   "design": "within_trial_non_activity"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "key": "t:enhancinglistenedspeechdecodingfromeegviaparallelphonemesequenceprediction",
+   "title": "Enhancing Listened Speech Decoding from EEG via Parallel Phoneme Sequence Prediction",
+   "year": null,
+   "via": [
+    "cited"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Lee et al. 2025 (arXiv 2025-01, ICASSP 2025); cited by the target as [18] with a different author list and title; sequence model whose only non-target symbol is the CTC blank token",
+   "design": "whole_window"
+  },
+  {
+   "pid": "nosrc-zhao-rudzicz-2015-icassp",
+   "key": "t:classifyingphonologicalcategoriesinimaginedandarticulatedspeech",
+   "title": "Classifying phonological categories in imagined and articulated speech",
+   "year": null,
+   "via": [
+    "cited"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "Zhao and Rudzicz 2015; KARA ONE; cited by the target as [11]; no text in the collection, unclassified"
+  },
+  {
+   "pid": "nosrc-hernandez-galvan-2023-bspc-105154",
+   "key": "t:hernandezgalvanetal2023fewshotkaraonedecoder",
+   "title": "Hernandez-Galvan et al. 2023, few-shot KARA ONE decoder",
+   "year": null,
+   "via": [
+    "seed"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "no text in the collection, unclassified"
+  },
+  {
+   "pid": "nosrc-sharon-2019-icassp-8683572",
+   "key": "t:anempiricalstudyofspeechprocessinginthebrainbyanalyzingthetemporalsyllablestructureinspeechinputinducedeeg",
+   "title": "An Empirical Study of Speech Processing in the Brain by Analyzing the Temporal Syllable Structure in Speech-input Induced EEG",
+   "year": null,
+   "via": [
+    "cited"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "own group; cited by the target as [21]; no text in the collection, unclassified"
+  },
+  {
+   "pid": "nosrc-sharon-2020-access-3016756",
+   "key": "t:neuralspeechdecodingduringauditionimaginationandproduction",
+   "title": "Neural Speech Decoding During Audition, Imagination and Production",
+   "year": null,
+   "via": [
+    "cited"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "own group; cited by the target as [20]; source of DS2; no text in the collection, unclassified"
+  },
+  {
+   "pid": "nosrc-sharon-2025-ojsp-3528368",
+   "key": "t:harnessingthemultiphasalnatureofspeecheegforenhancingimaginedspeechrecognition",
+   "title": "Harnessing the Multi-Phasal Nature of Speech-EEG for Enhancing Imagined Speech Recognition",
+   "year": null,
+   "via": [
+    "seed"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "own group; first public 2025-01; abstract only, unclassified"
+  },
+  {
+   "pid": "nosrc-target-ref-5",
+   "key": "t:targetreference5herffetal2019ascited",
+   "title": "Target reference [5] (Herff et al. 2019, as cited)",
+   "year": null,
+   "via": [
+    "cited"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "cited title and locator match no indexed publication"
+  },
+  {
+   "pid": "nosrc-target-ref-10",
+   "key": "t:targetreference10dasilvasouzaetal2017ascited",
+   "title": "Target reference [10] (da Silva Souza et al. 2017, as cited)",
+   "year": null,
+   "via": [
+    "cited"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "cited title and locator match no indexed publication"
+  },
+  {
+   "pid": "nosrc-target-ref-13",
+   "key": "t:targetreference13krishnaetal2020ascited",
+   "title": "Target reference [13] (Krishna et al. 2020, as cited)",
+   "year": null,
+   "via": [
+    "cited"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "cited title and locator match no indexed publication"
+  },
+  {
+   "pid": "nosrc-target-ref-14",
+   "key": "t:targetreference14gonzalezetal2023ascited",
+   "title": "Target reference [14] (Gonzalez et al. 2023, as cited)",
+   "year": null,
+   "via": [
+    "cited"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "cited title and locator match no indexed publication"
+  },
+  {
+   "pid": "nosrc-target-ref-16",
+   "key": "t:targetreference16sharonetal2020biomedicalsignalprocessingandcontrolascited",
+   "title": "Target reference [16] (Sharon et al. 2020, Biomedical Signal Processing and Control, as cited)",
+   "year": null,
+   "via": [
+    "cited"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "cited title and locator match no indexed publication; first author, year, a title beginning 'Sound' and the EEG voice-activity topic fit Sharon and Murthy 2020 (Interspeech), already in the population"
+  },
+  {
+   "pid": "nosrc-target-ref-25",
+   "key": "t:targetreference25vargasetal2020ascited",
+   "title": "Target reference [25] (Vargas et al. 2020, as cited)",
+   "year": null,
+   "via": [
+    "cited"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "cited title and locator match no indexed publication"
+  },
+  {
+   "pid": "nosrc-target-refs-7-8-19",
+   "key": "t:targetreferences7819",
+   "title": "Target references [7], [8], [19]",
+   "year": null,
+   "via": [
+    "seed"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "nosrc-target-ref-17",
+   "key": "t:targetreference17alterego",
+   "title": "Target reference [17] (AlterEgo)",
+   "year": null,
+   "via": [
+    "seed"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "EMG, not EEG"
+  },
+  {
+   "pid": "nosrc-target-refs-reviews",
+   "key": "t:targetreferences1469153738",
+   "title": "Target references [1]-[4], [6], [9], [15], [37], [38]",
+   "year": null,
+   "via": [
+    "seed"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "reviews or handbooks"
+  },
+  {
+   "pid": "nosrc-target-refs-nondecoder",
+   "key": "t:targetreferences22242636",
+   "title": "Target references [22]-[24], [26]-[36]",
+   "year": null,
+   "via": [
+    "seed"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "toolkits, neurophysiology, phonetics or fatigue studies without a speech-EEG decoder"
+  }
+ ],
+ "usual_approach": {
+  "design": "whole imagery or stimulus window labelled with its prompt (no non-activity state inside the trial)",
+  "n": 9,
+  "tier": "confirmed",
+  "population_unique": 12,
+  "pids": [
+   "arxiv-2003.10433",
+   "arxiv-1904.04358",
+   "arxiv-2008.07660",
+   "isca-clayton20_interspeech",
+   "arxiv-2501.04844"
+  ],
+  "note": "12 classified prior studies of 17: whole window 9; rest as a separate trial-level class 1 (Singh and Gumaste 2020); non-activity states inside the trial 2 (Sharon and Murthy 2020, SMM and Interspeech); 5 unclassified (no text)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2011.02195",
+   "role": "prior",
+   "loc": "Sec. 4.5; Fig. 2",
+   "quote": "where the activity region is preceded and succeeded by a non-activity state label(comparable to silence in speech)"
+  },
+  {
+   "pid": "isca-sharon20_interspeech",
+   "role": "sota",
+   "loc": "Sec. 4.2; Table 1",
+   "quote": "AD models are now trained considering a 4-class set-up, with S, NS b, NSi and NSe being the four classes."
+  },
+  {
+   "pid": "isca-sharon20_interspeech",
+   "role": "prior",
+   "loc": "Sec. 5.1",
+   "quote": "including the NS state to denote no-activity in the GT labels(DNS)"
+  },
+  {
+   "pid": "arxiv-2003.10433",
+   "role": "prior",
+   "loc": "Sec. III",
+   "quote": "A 5 seconds imagined speech state"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "role": "prior",
+   "loc": "Sec. III.B",
+   "quote": "We use the connectionist temporal classification (CTC) loss [23] for the phoneme predictor"
+  },
+  {
+   "pid": "isca-sharon25-syllabic",
+   "role": "target",
+   "loc": "Sec. 3.2",
+   "quote": "These states were treated as additional classes during classification"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 2,
+  "found": 1,
+  "recall": 0.5,
+  "missed": [
+   "isca-sharon20_interspeech"
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "isca-sharon20_interspeech",
+  "year": 2020,
+  "timing": "prior",
+  "metric": "heard-speech EEG unit accuracy (1-UER), 128-channel EGI, intra-session, five phrases: plain labels 43.8, non-speech state in labels 45.6, hierarchical activity detection 49.4; no other study in the population models non-activity states except the same authors' 2020 KARA ONE decoder (35.82% on 11 prompts, leave-one-subject-out)",
+  "value": 49.4,
+  "unit": "%"
+ },
+ "tally_at_target_time": {
+  "window": "prior = first public before 2025-02; [concurrent] 2025-02 to 2026-02; target first public 2025-08 (Interspeech 2025)",
+  "population_prior_unique": 17,
+  "classified": 12,
+  "unclassified": 5,
+  "design_counts": [
+   {
+    "design": "whole imagery or stimulus window labelled with its prompt",
+    "n": 9,
+    "of": 12
+   },
+   {
+    "design": "rest as a separate trial-level class",
+    "n": 1,
+    "of": 12
+   },
+   {
+    "design": "non-activity states inside the trial",
+    "n": 2,
+    "of": 12,
+    "pids": [
+     "arxiv-2011.02195",
+     "isca-sharon20_interspeech"
+    ]
+   },
+   {
+    "design": "unclassified (no text in the collection)",
+    "n": 5,
+    "of": 17
+   }
+  ]
+ },
+ "recall_sample_check": {
+  "n": 12,
+  "scope": "all 12 classified prior texts",
+  "terms": "silence, non-speech, non-activity, voice activity, rest",
+  "finding": "keyword matches read at the matching passage; within-trial non-activity states only in the two Sharon and Murthy 2020 papers"
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 16,
+  "fulltext_only_folders": 2,
+  "usual_approach": {
+   "design": "whole imagery or stimulus window labelled with its prompt (no non-activity state inside the trial)",
+   "n": 9,
+   "tier": "confirmed",
+   "population_unique": 12
+  },
+  "state_of_the_art": {
+   "pid": "isca-sharon20_interspeech",
+   "year": 2020,
+   "timing": "prior",
+   "metric": "heard-speech EEG unit accuracy (1-UER), 128-channel EGI, intra-session, five phrases: plain labels 43.8, non-speech state in labels 45.6, hierarchical activity detection 49.4; no other study in the population models non-activity states except the same authors' 2020 KARA ONE decoder (35.82% on 11 prompts, leave-one-subject-out)",
+   "value": 49.4,
+   "unit": "%"
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-2003.10433",
+   "arxiv-2011.02195",
+   "arxiv-2501.04844",
+   "isca-sharon20_interspeech"
+  ],
+  "unread": 2,
+  "confirmed_unique": 17,
+  "known_item_recall": 0.5
+ },
+ "used_by": [
+  "enhancing-syllabic-recognition-via-speech-eeg-phase-analysis-and-non-activity-state-modeling"
+ ]
+}
