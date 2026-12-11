@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-2510.08059",
+ "first_public": "2025-10",
+ "window": "prior before 2025-04; [concurrent] 2025-04 to 2026-04; [later] after 2026-04 (v1 2025-10-09; the MEG speech experiment first appears in v2, 2026-02-20)",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Story listening (Gwilliams MEG-MASC).",
+  "M02": "wav2vec 2.0 features of the heard audio as contrastive targets (Defossez et al. 2023).",
+  "M04": "Listening only.",
+  "M05": "208-channel MEG, 27 participants (Gwilliams et al. 2023).",
+  "M06": "BrainMagick convolutional brain module of Defossez et al. 2023; only the subject layer is replaced.",
+  "M07": "None: segment retrieval.",
+  "M08": "Identity of the heard 3 s segment among 1,363 test segments.",
+  "M09": "Offline; none.",
+  "M10": "Offline; none.",
+  "M11": "Stimulus timing.",
+  "M13": "Offline, one GPU."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "pooled-neural-decoder-subject-parameters",
+   "inclusion_rule": "Speech or language decoders from neural recordings (EEG, MEG, fMRI, ECoG, sEEG, intracortical) that train one model on data pooled across participants and give each participant its own parameters (subject layer or matrix, subject embedding, subject-specific read-in, readout or adapter). Each study gets one design label at its method passage: full-rank per-subject matrix; subject embedding; shared weight plus low-rank per-subject correction; per-subject head. Boundary: per-participant models, whole-model fine-tuning without subject parameters, pooled models without subject parameters, non-language tasks (images, attention tracking) and reviews are excluded; versions of one study count once. prior = first public before 2025-04; [concurrent] 2025-04 to 2026-04 (target first public 2025-10, arXiv v1); [later] after 2026-04.",
+   "pattern": "subject[- ]specific (layer|linear|embedding|adapter|readout|projection)|subject layer|subject embedding|participant[- ]specific (layer|linear|embedding|readout|adapter)",
+   "fulltext_pattern": "same as pattern",
+   "design_regex": [
+    "full_rank_subject_matrix",
+    "subject_embedding",
+    "low_rank_subject_adapter",
+    "subject_specific_head"
+   ],
+   "metric": "top-1 segment retrieval (higher)",
+   "better": "higher"
+  }
+ ],
+ "M12_note": "No separate topic: the selection-on-test finding is judged against the three read pooled decoders (Defossez 2022-08, d'Ascoli 2024-12, Levy 2025-02), all of which keep a validation split."
+}

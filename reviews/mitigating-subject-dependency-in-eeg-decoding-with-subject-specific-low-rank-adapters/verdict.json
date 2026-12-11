@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best earlier MEG speech-segment retrieval (41.94 vs 41.3% top-1) using half the subject parameters; its claimed accuracy gain rests on settings picked on the test data.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "top-1 retrieval of the heard 3 s speech segment from Gwilliams MEG among 1,363 test segments, Défossez et al. split (result first public in v2, 2026-02)",
+  "paper": "41.94% top-1, 71.18% top-10 (rank 64, three seeds) [@klein2025mitigating]",
+  "prior_best": "41.3% top-1, 70.7% top-10 on the same split [@defossez2023decoding]",
+  "today": "44.4% top-1 among 1,464 Gwilliams candidates, stimulus-identity split, no test-time context [@zhang2026what]; 58.82% with a test-time history prior [@zhang2026confidence]",
+  "basis": "The best setting is 0.64 points above the published full subject layer, inside its own seed spread of 0.92 and chosen among 17 settings on test data; a later pooled decoder is 2.5 points higher on a 7% larger pool."
+ },
+ "position": "On heard-speech segment retrieval from Gwilliams MEG, with the same split and 1,363 test segments, the best adapter setting reaches 41.94% top-1 [@klein2025mitigating], level with the 41.3% that Défossez et al. reported for a full per-subject layer [@defossez2023decoding], and today below the 44.4% of a later pooled decoder on a 1,464-candidate pool [@zhang2026what]. The one changed component, a shared weight plus a low-rank correction per subject in place of a full matrix per subject, is ahead by design: none of the six earlier pooled speech or language decoders with subject parameters factorises them this way (Appendix), and it keeps accuracy with half of the subject parameters, or about a tenth at rank 8. The accuracy claim does not hold: \"exceeds the baseline\" rests on a re-run baseline below the published value, and rank and scale were chosen among 17 settings scored on the test segments, behind the validation practice of the three earlier decoders the paper builds on. The motor-imagery support is worded more strongly than its controls allow, because the per-subject low-rank control is trained from scratch and sits at chance on one network. The foundation-model motivation stays untested: no experiment goes beyond 27 subjects, and a new subject still needs labelled data, as the authors state."
+}
