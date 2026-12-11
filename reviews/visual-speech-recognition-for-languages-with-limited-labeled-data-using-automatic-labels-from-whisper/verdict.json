@@ -1,0 +1,12 @@
+{
+ "short": "Best mTEDx lip-reading error rates in French, Italian, Spanish and Portuguese when published (Spanish 45.71% vs 56.30%), gained from Whisper-labelled video; 'labels can replace humans' is overstated.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "mTEDx visual-only lip reading (WER), French, Italian, Spanish and Portuguese test sets, one model per language",
+  "paper": "Spanish 45.71%, Portuguese 47.89%, Italian 51.79%, French 58.30% WER, no external language model [@yeo2024whisper]",
+  "prior_best": "Spanish 56.30%, Italian 57.40%, French 66.20%, Portuguese 61.50% WER, best of ten runs with an external language model [@ma2022multilingual]; [concurrent] Spanish 56.96% [@kim2023lowresource]",
+  "today": "Spanish 42.7%, Italian 49.7%, French 55.2% WER with a single multilingual model trained on this paper's labels [@kim2024efficient]; Portuguese 47.89% still this paper",
+  "basis": "Same benchmark, test sets and metric as the prior rows the paper copies; the prior system used an external language model and best-of-ten values, the paper neither."
+ },
+ "position": "At publication the paper [@yeo2024whisper] set the best visual-only word error rate (WER) on mTEDx in all four of its languages, for example Spanish 45.71% against 56.30% for the best prior system [@ma2022multilingual] and 56.96% for [concurrent] Kim et al. [@kim2023lowresource]; today a multilingual model trained on this paper's own labels leads in Spanish at 42.7%, Italian and French [@kim2024efficient], while its Portuguese 47.89% remains the best in the comparison set (Appendix). The one component it changes, the source of target-language training labels, is ahead: none of the 24 earlier continuous lip-reading studies in a language other than English trained on speech-recogniser transcripts (Appendix), although the recipe already existed for English [@afouras2020asr; @ma2022multilingual]. The gain belongs to the added data, not the model: the human-label baseline is Kim et al.'s baseline, and the automatic labels lower its WER by 6.95 to 14.20 points, against 0.33 to 2.94 points that Kim et al. gain on it from labelled audio-text data<!--calc-->. The claim that automatic labelling can replace human labelling (Sec. 5) outruns its one test, in which French loses 4.08 WER points (Table 3)<!--calc-->. The error of the 1,002 h of labels actually added is never measured (Table 1), and overlap with the mTEDx test talks is left untested."
+}
