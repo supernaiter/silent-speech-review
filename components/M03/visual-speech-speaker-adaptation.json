@@ -1309,6 +1309,61 @@
    "loc": "Sec. 6",
    "quote": "Unsupervised adaptation was performed, using the 40 SPEC sentences of the target session.",
    "by": "improving-speaker-independent-lipreading-with-domain-adversarial-training"
+  },
+  {
+   "pid": "mdpi-app13116521_sa",
+   "role": "prior",
+   "loc": "Sec. 5.2; Sec. 6.1; Table 3",
+   "quote": "this method consists of injecting an Adapter module at the end of every layer that composes both the encoder and decoder blocks",
+   "by": "personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language",
+   "note": "per-speaker adapters in encoder and decoder of a CTC/attention VSR model, LIP-RTVE, 20 speakers, about 15 min each; not cited by the target"
+  },
+  {
+   "pid": "arxiv-2302.08102",
+   "role": "prior",
+   "loc": "Sec. 3.3; Sec. 4.1",
+   "quote": "we concatenate the prompt to the input of back-end B, the feature encoded from visual front-end F, in the temporal dimension",
+   "by": "personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language",
+   "note": "same group; prompts in the visual encoder only; LRW-ID and GRID"
+  },
+  {
+   "pid": "arxiv-2310.05058",
+   "role": "prior",
+   "loc": "Sec. 4.1; Table 4",
+   "quote": "5 87.91 89.99 - 89.96 90.45 17.55 16.72",
+   "by": "personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language",
+   "note": "CAS-VSR-S68 Chinese broadcast sentences, one unseen host, 17.55% to 16.72% CER at 5 minutes"
+  },
+  {
+   "pid": "ib22-vsr-sat",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "is fine-tuned to a specific speaker using her/his corresponding data",
+   "by": "personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language",
+   "note": "whole-model per-speaker fine-tuning on LIP-RTVE"
+  },
+  {
+   "pid": "arxiv-2111.01740",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "curate personalized vocabulary relevant to an individual",
+   "by": "personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language",
+   "note": "personal closed vocabulary, word level"
+  },
+  {
+   "pid": "arxiv-2409.00986",
+   "role": "target",
+   "loc": "Table 3; Table 4",
+   "quote": "The proposed method achieves a marginally higher WER of 40.9%",
+   "by": "personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language"
+  },
+  {
+   "pid": "arxiv-2302.05907",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 3",
+   "quote": "the model by only updating the liner classifier",
+   "by": "personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language",
+   "note": "per-user command enrollment, closed set"
   }
  ],
  "known_item_recall": {
@@ -1455,6 +1510,7 @@
   "adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn",
   "improving-speaker-independent-lipreading-with-domain-adversarial-training",
   "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech",
+  "personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language",
   "speaker-adaptive-lip-reading-with-user-dependent-padding",
   "the-challenge-of-multispeaker-lip-reading"
  ],
@@ -2509,5 +2565,384 @@
    "quote": "The fMLLR is also applied to the features of the test speaker.",
    "work": "Almajai et al., ICASSP 2016, doi:10.1109/ICASSP.2016.7472172"
   }
- ]
+ ],
+ "dated_pattern_counts_personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language": {
+  "cutoffs": "first public relative to the target (2024-09, arXiv 2409.00986): prior before 2024-03, [concurrent] 2024-03 to 2025-03, [later] after 2025-03; month from the arXiv id or a checked override, else year (2024 or 2025 without a month: date unresolved)",
+  "population": "one filtered lip-reading decoder population: optical-camera input and lip reading, VSR or AVSR named in the index text or the title (titles filled from source manifests), plus 22 decoders found by an earlier recall check of pre-2010 documents; versions merged by index key and by non-empty normalised real title (untitled rows never merged); non-decoders removed by a checked list (perception, neuroimaging, education, speaker identification or verification, synthesis and talking heads, tracking, VAD, corpora, enhancement, separation, toolboxes, surveys) and by a recognizer-term filter; ligatures normalised before matching; target (both versions) excluded; 475 prior, 61 [concurrent], 146 [later], 76 date unresolved",
+  "design_regex": {
+   "speaker_adaptation_named": "speaker[- ]adapt|adapt\\w* (the )?(HMMs?|models?|recogni[sz]ers?|networks?|systems?) to (a|the|each|new|unseen|target|specific)",
+   "fine_tuning_on_target_speaker": "fine[- ]?tun\\w*[^.]{0,80}(target|unseen|new|test|specific) (speaker|user)|(target|unseen|new|test) (speaker|user)s?[^.]{0,80}fine[- ]?tun",
+   "speaker_embedding_or_adaptor": "user[- ]dependent padding|speaker (embedding|code|identity vector)|i-?vectors?\\b|hidden unit contributions?|LHUC",
+   "learned_padding_or_prompt": "(learn\\w*|trainable|optimi[sz]\\w*) (input )?padding|padding[^.]{0,40}(learnable|trainable|optimi[sz]ed)|prompt[- ]tuning|padding prompt|user[- ]dependent padding",
+   "lora_or_adapter": "\\bLoRA\\b|low[- ]rank adaptation|\\bAdapters?\\b[^.]{0,60}(speaker|user|frozen|inject|bottleneck)",
+   "speaker_or_user_specific_language": "(speaker|user|person|individual)[- ](specific|dependent|adapted|adaptive|personali[sz]ed)[^.]{0,30}(language model|LM\\b|vocabular|linguistic)|personali[sz]\\w* (language model|LM\\b|vocabular)|language model[^.]{0,40}(adapt\\w*|personali[sz]\\w*|tailor\\w*) to (the |each |a )?(speaker|user|participant|individual)|individual linguistic patterns",
+   "decoder_side_speaker_adaptation": "adapt\\w*[^.]{0,60}(encoder and decoder|decoder)[^.]{0,40}(speaker|user)|(speaker|user)[^.]{0,60}adapt\\w*[^.]{0,40}(encoder and decoder|the decoder)"
+  },
+  "false_hits_removed": {},
+  "counts": {
+   "prior": {
+    "population": 475,
+    "speaker_adaptation_named": 58,
+    "fine_tuning_on_target_speaker": 6,
+    "speaker_embedding_or_adaptor": 24,
+    "learned_padding_or_prompt": 11,
+    "lora_or_adapter": 5,
+    "speaker_or_user_specific_language": 5,
+    "decoder_side_speaker_adaptation": 0
+   },
+   "concurrent": {
+    "population": 61,
+    "speaker_adaptation_named": 4,
+    "fine_tuning_on_target_speaker": 1,
+    "speaker_embedding_or_adaptor": 5,
+    "learned_padding_or_prompt": 1,
+    "lora_or_adapter": 10,
+    "speaker_or_user_specific_language": 0,
+    "decoder_side_speaker_adaptation": 0
+   },
+   "later": {
+    "population": 146,
+    "speaker_adaptation_named": 10,
+    "fine_tuning_on_target_speaker": 3,
+    "speaker_embedding_or_adaptor": 21,
+    "learned_padding_or_prompt": 11,
+    "lora_or_adapter": 34,
+    "speaker_or_user_specific_language": 2,
+    "decoder_side_speaker_adaptation": 2
+   },
+   "unresolved": {
+    "population": 76,
+    "speaker_adaptation_named": 7,
+    "fine_tuning_on_target_speaker": 0,
+    "speaker_embedding_or_adaptor": 4,
+    "learned_padding_or_prompt": 1,
+    "lora_or_adapter": 2,
+    "speaker_or_user_specific_language": 1,
+    "decoder_side_speaker_adaptation": 0
+   }
+  },
+  "prior_pids": {
+   "speaker_adaptation_named": [
+    "arxiv-1611.01599",
+    "arxiv-1703.04105",
+    "arxiv-1708.01565",
+    "arxiv-1805.02924",
+    "arxiv-1805.02948",
+    "arxiv-1807.05162",
+    "arxiv-1811.01194",
+    "arxiv-1903.09616",
+    "arxiv-1905.02540",
+    "arxiv-2109.04894",
+    "arxiv-2201.05845",
+    "arxiv-2208.04498",
+    "arxiv-2302.08102",
+    "arxiv-2303.08536",
+    "arxiv-2303.14307",
+    "arxiv-2306.08314",
+    "arxiv-2308.07593",
+    "arxiv-2308.09311",
+    "arxiv-2310-04858-romanian",
+    "arxiv-2310.05058",
+    "arxiv-2311.12457",
+    "arxiv-2311.12480",
+    "arxiv-2402.13004",
+    "avsp-nakadai03-humanoidavsr",
+    "doi-10.1016-j.imavis.2016.03.003",
+    "doi-10.1109-tasl.2008.2011515",
+    "doi-10.3390-app13116521",
+    "doi-10.3390-s21237890",
+    "doi-10.3390-s22155501",
+    "doi-10.3390-s23041971",
+    "doi-10.3390-s23042071",
+    "isca-abdelaziz17b-ntcdtimit",
+    "isca-chao16-spktarget",
+    "isca-chen21k-hpc",
+    "isca-cox08_avsp",
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-huang09b-cdt",
+    "isca-kandala19-vivectors",
+    "isca-koumparoulis19-mobilipnet",
+    "isca-liu19j-bayesianav",
+    "isca-liu20d_interspeech",
+    "isca-lucey05_avsp",
+    "isca-miao16-opendomain",
+    "isca-noda14-cnnlip",
+    "isca-potamianos01-impaired",
+    "isca-potamianos03_avsp",
+    "isca-potamianos03_eurospeech",
+    "isca-sari18-avicar",
+    "isca-seko13_avsp",
+    "isca-tao14-digitlip",
+    "isca-thangthai15b_avsp",
+    "isca-thangthai17-dnnsdt",
+    "isca-thangthai18-largevocab",
+    "isca-vanegas98_icslp",
+    "mdpi-app13116521_sa",
+    "mdpi-math11071733",
+    "w2812118123-iasiss"
+   ],
+   "fine_tuning_on_target_speaker": [
+    "arxiv-2302.05907",
+    "arxiv-2302.08102",
+    "arxiv-2311.12480",
+    "doi-10.3390-app13116521",
+    "doi-10.3390-s23041971",
+    "mdpi-app13116521_sa"
+   ],
+   "speaker_embedding_or_adaptor": [
+    "arxiv-2201.05845",
+    "arxiv-2205.14295",
+    "arxiv-2208.04498",
+    "arxiv-2209.01768",
+    "arxiv-2302.08102",
+    "arxiv-2303.06341",
+    "arxiv-2303.07005",
+    "arxiv-2303.08536",
+    "arxiv-2305.04542",
+    "arxiv-2306.06495",
+    "arxiv-2308.09311",
+    "arxiv-2309.17189",
+    "arxiv-2310-04858-romanian",
+    "arxiv-2310.05058",
+    "arxiv-2311.12480",
+    "arxiv-2312.02512",
+    "arxiv-2401.03468",
+    "doi-10.3390-app13116521",
+    "isca-chao16-spktarget",
+    "isca-kandala19-vivectors",
+    "isca-li23k-avencoder",
+    "isca-liu20d_interspeech",
+    "isca-miao16-opendomain",
+    "mdpi-app13116521_sa"
+   ],
+   "learned_padding_or_prompt": [
+    "arxiv-2208.04498",
+    "arxiv-2302.08102",
+    "arxiv-2303.08536",
+    "arxiv-2305.04542",
+    "arxiv-2306.06410",
+    "arxiv-2306.08314",
+    "arxiv-2308.09311",
+    "arxiv-2310-04858-romanian",
+    "arxiv-2310.05058",
+    "arxiv-2310.14946",
+    "arxiv-2402.05457"
+   ],
+   "lora_or_adapter": [
+    "acl-emnlp24-vspll",
+    "arxiv-2302.08102",
+    "arxiv-2402.05457",
+    "doi-10.3390-app13116521",
+    "mdpi-app13116521_sa"
+   ],
+   "speaker_or_user_specific_language": [
+    "arxiv-1710.01297",
+    "arxiv-1805.02948",
+    "arxiv-2111.01740",
+    "arxiv-2112.04748",
+    "isca-seymour05_postfusion"
+   ],
+   "decoder_side_speaker_adaptation": []
+  },
+  "concurrent_pids": {
+   "speaker_adaptation_named": [
+    "arxiv-2403.16071",
+    "arxiv-2409.05307",
+    "arxiv-2502.05758",
+    "arxiv-2503.21408"
+   ],
+   "fine_tuning_on_target_speaker": [
+    "arxiv-2502.05758"
+   ],
+   "speaker_embedding_or_adaptor": [
+    "arxiv-2403.01087",
+    "arxiv-2407.19224",
+    "arxiv-2502.05758",
+    "arxiv-2502.12002",
+    "isca-yin24-aflnet"
+   ],
+   "learned_padding_or_prompt": [
+    "arxiv-2502.12002"
+   ],
+   "lora_or_adapter": [
+    "acl-2025-mms-llama",
+    "arxiv-2403.04245",
+    "arxiv-2409.12319",
+    "arxiv-2409.12370",
+    "arxiv-2501.04038",
+    "arxiv-2502.01709",
+    "arxiv-2502.05758",
+    "arxiv-2503.06273",
+    "arxiv-2503.06362",
+    "arxiv-2503.21408"
+   ],
+   "speaker_or_user_specific_language": [],
+   "decoder_side_speaker_adaptation": []
+  },
+  "unresolved_pids": {
+   "speaker_adaptation_named": [
+    "apsipa-2025-p302-clinavsr",
+    "cmes-2025-063186",
+    "cvf-kim25-facesvoices",
+    "cvf-zhang24-es3",
+    "doi-10.14569-ijacsa.2024.01506156",
+    "doi-10.3390-e27111121",
+    "eurasip-2024-25-vitaal"
+   ],
+   "fine_tuning_on_target_speaker": [],
+   "speaker_embedding_or_adaptor": [
+    "acl-2024-acl-long-489-m3av",
+    "cvf-kim25-facesvoices",
+    "cvf-zhang24-es3",
+    "doi-10.20944-preprints202505.0540.v1"
+   ],
+   "learned_padding_or_prompt": [
+    "cmes-2025-063186"
+   ],
+   "lora_or_adapter": [
+    "apsipa-2025-p302-clinavsr",
+    "cvf-yuan25-notonlyvision"
+   ],
+   "speaker_or_user_specific_language": [
+    "cvf-yuan25-notonlyvision"
+   ],
+   "decoder_side_speaker_adaptation": []
+  },
+  "note": "keyword matches in the main text with reference lists removed; related-work mentions included (upper bounds); mention counts over the stated population"
+ },
+ "inclusion_rule_personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language": "The same filtered lip-reading decoder population, dated against 2024-09 (prior before 2024-03), first scanned for the speaker-adaptation designs its main text names (mention counts, upper bounds), then every prior study that adapts a trained neural visual-speech recognizer to a target speaker with that speaker's data labelled by design from its text: what is adapted (whole model, small per-speaker parameter set on a frozen network, speaker vectors, adversarial retraining), whether decoder or language-side parameters are adapted, and the test material (closed grammar, word classes, open-vocabulary broadcast sentences). Boundary: HMM-era MLLR, MAP and Kaldi speaker-adaptive-training pipelines are counted in the mention tally only; acoustic-only adaptation inside an AVSR system is excluded; versions count once (mdpi-app13116521_sa and doi-10.3390-app13116521 are one paper).",
+ "design_labels_personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language": {
+  "population": "prior neural visual-speech recognizers adapted to a target speaker with that speaker's data, before 2024-03",
+  "n": 9,
+  "studies": [
+   {
+    "pid": "arxiv-1708.01565",
+    "year": 2017,
+    "adapted": "whole network, domain-adversarial, untranscribed target data",
+    "decoder_or_language_side": false,
+    "test": "GRID closed grammar"
+   },
+   {
+    "pid": "isca-kandala19_interspeech",
+    "year": 2019,
+    "adapted": "visual i-vectors as hidden-layer input",
+    "decoder_or_language_side": false,
+    "test": "GRID closed grammar"
+   },
+   {
+    "pid": "arxiv-2111.01740",
+    "year": 2021,
+    "adapted": "one-shot personalised word classifier with synthetic lip videos",
+    "decoder_or_language_side": false,
+    "test": "closed personal word list, one patient"
+   },
+   {
+    "pid": "arxiv-2208.04498",
+    "year": 2022,
+    "adapted": "learned padding, frozen network",
+    "decoder_or_language_side": false,
+    "test": "LRW-ID 500 words; GRID"
+   },
+   {
+    "pid": "ib22-vsr-sat",
+    "year": 2022,
+    "adapted": "whole model fine-tuned per speaker (encoder and decoder)",
+    "decoder_or_language_side": true,
+    "test": "LIP-RTVE open-vocabulary broadcast Spanish sentences"
+   },
+   {
+    "pid": "arxiv-2302.08102",
+    "year": 2023,
+    "adapted": "addition, padding and concatenation prompts, frozen network",
+    "decoder_or_language_side": false,
+    "test": "LRW-ID 500 words; GRID"
+   },
+   {
+    "pid": "arxiv-2302.05907",
+    "year": 2023,
+    "adapted": "only the linear command classifier is retrained per user over a frozen encoder",
+    "decoder_or_language_side": true,
+    "test": "closed command sets",
+    "note": "output-side head for a closed command set, not a language model or open-vocabulary decoder"
+   },
+   {
+    "pid": "mdpi-app13116521_sa",
+    "year": 2023,
+    "adapted": "whole-model fine-tuning, or per-speaker adapters in every encoder and decoder layer with the backbone frozen",
+    "decoder_or_language_side": true,
+    "test": "LIP-RTVE open-vocabulary broadcast Spanish sentences, 20 speakers"
+   },
+   {
+    "pid": "arxiv-2310.05058",
+    "year": 2023,
+    "adapted": "speaker-conditioned hidden unit contributions",
+    "decoder_or_language_side": false,
+    "test": "LRW-ID; GRID; CAS-VSR-S68 Chinese broadcast sentences, one unseen host"
+   }
+  ],
+  "tally": {
+   "small_per_speaker_parameters_on_frozen_network": 3,
+   "closed_set_classifier_head_alone": 1,
+   "open_vocabulary_broadcast_sentences": 3,
+   "decoder_parameters_adapted_with_encoder": 2,
+   "language_model_or_open_vocabulary_decoder_alone": 0,
+   "LLM_decoder": 0,
+   "visual_encoder_or_whole_model_adapted": 8
+  },
+  "cited_by_target_absent_from_population": [
+   "He et al. 2024, ICASSP 2024 ([concurrent]), LoRA in the visual encoder (spatio-temporal speaker adaptation)",
+   "Almajai et al. 2016, ICASSP, speaker adaptive training for lip reading",
+   "Li et al. 2024, Multimedia Systems, two-stream unseen-speaker lip reading (no adaptation step)"
+  ],
+  "other_target_citations": "Wu et al. 2024 (arxiv-2403.16071) is [concurrent] and uses landmarks without per-speaker adaptation; the VSP-LLM baseline (acl-emnlp24-vspll, prior) has no adaptation step.",
+  "concurrent_in_collection": "arxiv-2502.05758 (Zhang et al. 2025, target-speaker lipreading with speaker adaptation, Chinese ChatCLR)"
+ },
+ "usual_approach_personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language": {
+  "design": "adapt the visual encoder or the whole model (8 of 9), tested on closed grammars or word classes",
+  "n": 9,
+  "tier": "confirmed (design labels, unique studies)",
+  "population_unique": 9,
+  "pids": [
+   "arxiv-2208.04498",
+   "arxiv-2302.08102",
+   "mdpi-app13116521_sa",
+   "ib22-vsr-sat",
+   "arxiv-2310.05058"
+  ],
+  "note": "Of 9 prior neural speaker-adaptive lip readers: 3 learn a small per-speaker parameter set on a frozen network (padding, prompts, adapters); 3 test on open-vocabulary broadcast sentences (2 Spanish, 1 Chinese); 2 adapt decoder parameters together with the encoder; 1 retrains only a closed-set command classifier over a frozen encoder (arxiv-2302.05907); 0 adapt a language model or open-vocabulary decoder alone; 0 use an LLM decoder. Mention tally over 475 prior lip-reading decoders (main text, upper bounds): speaker adaptation named 58, speaker vectors or adaptors 24, learned padding or prompts 11, fine-tuning on a target speaker 6, LoRA or adapters 5, speaker- or user-specific language or vocabulary 5 (none adapts a language model to a speaker: 2 discuss speaker-dependent viseme maps, 1 a personal closed vocabulary, 2 unrelated), decoder-side speaker adaptation phrasing 0."
+ },
+ "state_of_the_art_personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language": {
+  "pid": "arxiv-2409.00986",
+  "year": 2024,
+  "metric": "VoxLRS-SA, 20 unseen speakers, mean WER after 45 minutes of per-speaker adaptation (47.3% unadapted); no other result on this benchmark in the collection. Closest earlier in-the-wild sentence-level results are on other languages and metrics: LIP-RTVE Spanish 24.9% WER with two-step fine-tuning and 32.9% with adapters, about 15 minutes per speaker (mdpi-app13116521_sa); CAS-VSR-S68 Chinese 17.55% to 16.72% CER with 5 minutes (arxiv-2310.05058)",
+  "value": 40.9,
+  "unit": "% WER",
+  "timing": "target",
+  "confirmed_in_text": true
+ },
+ "fulltext_check_personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language": {
+  "pattern": "(speaker|user|person|individual)[- ](specific|dependent|adapted|adaptive|personali[sz]ed)[^.]{0,30}(language model|LM\\b|vocabular|linguistic)|personali[sz]\\w* (language model|LM\\b|vocabular)|language model[^.]{0,40}(adapt\\w*|personali[sz]\\w*|tailor\\w*) to (the |each |a )?(speaker|user|participant|individual)|(speaker|user)[- ]level language (model|adaptation)|individual linguistic patterns|speaker'?s? (unique )?(lexical|linguistic|vocabulary) (pattern|choice|habit)",
+  "scope": "every collection document with source text, all signals (8,995 documents), reference lists removed, target excluded",
+  "hits": {
+   "documents": 31,
+   "unique": 20,
+   "prior_documents": 14
+  },
+  "prior_result": "0 of the prior lip-reading hits adapts a language model or decoder prior to a speaker; 2 acoustic speech-recognition papers use speaker-specific language models (isca-ramabhadran04_interspeech speaker-specific lexicon and language model; isca-heck04_interspeech speaker-dependent language model as a speaker-recognition score); 3 cite an ethics study of personalised language models for brain-computer interfaces; 1 personal closed vocabulary for an ALS patient (arxiv-2111.01740); the rest use speaker-dependent in the sense of the test protocol",
+  "boundary": "Speaker-specific language models in acoustic speech recognition (2004) and dialogue-act segmentation (the target's Kolar et al. 2007) predate the target; the verdict is scoped to lip reading."
+ },
+ "known_item_recall_personalized-lip-reading-adapting-to-your-unique-lip-movements-with-vision-and-language": {
+  "seeds": [
+   "arxiv-2208.04498",
+   "arxiv-2302.08102",
+   "arxiv-2310.05058",
+   "arxiv-2403.16071"
+  ],
+  "seeds_in_collection": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": [],
+  "note": "the target's cited speaker-adaptive lip readers present in the collection, all in the population; He et al. 2024, Almajai et al. 2016 and Li et al. 2024 are absent from the collection"
+ }
 }

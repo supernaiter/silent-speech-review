@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Talking-face video; per-speaker adaptation clips"
+     ],
+     "field": "Read or broadcast speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRS3 and VoxCeleb2 interviews."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts; Whisper labels for VoxCeleb2"
+     ],
+     "field": "Human transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Automatic labels follow Auto-AVSR practice."
+    },
+    "M03": {
+     "choice": [
+      "Padding prompt + LoRA in the encoder; speaker prompt at the frozen LLM input"
+     ],
+     "field": "Encoder-side or whole-model adaptation, of 9",
+     "n": 9,
+     "matched": 8,
+     "verdict": "ahead",
+     "note": "0 of 9 adapt a language model alone; the vision part trails full fine-tuning."
+    },
+    "M04": {
+     "choice": [
+      "Offline clips"
+     ],
+     "field": "Offline clips",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "96x96 mouth crops from web video"
+     ],
+     "field": "Mouth RoI",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Conformer encoder, projector, frozen LLaMA3-8B"
+     ],
+     "field": "Conformer with CTC/attention decoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "The group's own LLM lip reader."
+    },
+    "M07": {
+     "choice": [
+      "No external LM; per-speaker input prompt"
+     ],
+     "field": "No external LM or LM fusion",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Prompt counted under M03."
+    },
+    "M08": {
+     "choice": [
+      "Sentences"
+     ],
+     "field": "Sentences",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Whisper labels for adaptation, cleaned test labels"
+     ],
+     "field": "Human transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Adaptation and test labels differ in style."
+    },
+    "M12": {
+     "choice": [
+      "20 unseen speakers, 1 to 45 min, mean WER"
+     ],
+     "field": "Unseen-speaker adaptation and test sets",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No spread; LoRA set-up examined on test speaker S1."
+    },
+    "M13": {
+     "choice": [
+      "0.74M parameters per speaker; 8B decoder"
+     ],
+     "field": "Not reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Parameter count only."
+    }
+   }
+  }
+ ]
+}
