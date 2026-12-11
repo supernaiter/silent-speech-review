@@ -2600,6 +2600,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Imagined Speech detection with EEG and Deep Learning Models | 2026 |  |
 | Decoding speech intent from non-frontal cortical areas | 2025 |  |
 
+## spelled-letter-avsr-test-protocol
+
+- Table: [`spelled-letter-avsr-test-protocol.csv`](spelled-letter-avsr-test-protocol.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Visual and audio-visual speech decoders (lip or face video in, speech units, letters or words out) first public before 1995-03, from collection records whose title or component text names lip, lipreading, speechreading, visual or audio-visual speech, face or mouth, plus every decoder the target cites; merged by real title; perception, memory, clinical and production studies without a decoder excluded; target excluded. Dates against the target (1994-09): prior before 1994-03, [concurrent] 1994-03 to 1995-03, [later] after. Classified by the test protocol: number of test speakers, held-out material (repetitions, sequences, speakers) and test size. Boundary: a study counts as speaker-independent only when a test speaker is absent from training.
+- Used in: [See me, hear me: integrating automatic speech recognition and lip-reading](../../reviews/see-me-hear-me-integrating-automatic-speech-recognition-and-lip-reading/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Lip-reading of Japanese Vowels Using Neural Networks | 1990 |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | 1997 |  |
+| doi-10.1109-icassp.1993.319179 | 1993 |  |
+| cited:goldschen-1993-thesis | 1993 |  |
+| cited:mase-pentland-1991 | 1991 |  |
+| cited:petajan-1984 | 1984 |  |
+| cited:silsbee-bovik-1993 | 1993 |  |
+| doi-10.1109-ijcnn.1992.226994 | 1992 |  |
+| cited:yuhas-1989 | 1989 |  |
+| doi-10.1109-icassp.1996.543250 | 1996 |  |
+| doi-10.1109-icassp.1994.389567 | 1994 |  |
+
 ## spelling-language-model-contribution-test
 
 - Table: [`spelling-language-model-contribution-test.csv`](spelling-language-model-contribution-test.csv) (6960 slot-filled, 19 pattern match, usual design in 12, 8 read in full)

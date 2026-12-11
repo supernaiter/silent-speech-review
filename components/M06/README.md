@@ -6040,6 +6040,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading decoders (video at test) whose full text names depthwise-separable convolution or a mobile image backbone (MobileNet, ShuffleNet, SqueezeNet, EfficientNet, GhostNet) as part of the recogniser, compared on the 156 prior and 22 [concurrent] studies of the shared population; separately, a depthwise-separable temporal (1D) convolution back end. Boundary: mentions in related work and references are not designs (snippets read for prior and concurrent hits); compression by quantisation or pruning only is out.
 - Used in: [Designing Practical Models for Isolated Word Visual Speech Recognition](../../reviews/designing-practical-models-for-isolated-word-visual-speech-recognition/), [Lightweight Operations for Visual Speech Recognition](../../reviews/lightweight-operations-for-visual-speech-recognition/), [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/)
 
+## lip-image-input-reduction-pre-1995
+
+- Table: [`lip-image-input-reduction-pre-1995.csv`](lip-image-input-reduction-pre-1995.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Visual and audio-visual speech decoders (lip or face video in, speech units, letters or words out) first public before 1995-03, from collection records whose title or component text names lip, lipreading, speechreading, visual or audio-visual speech, face or mouth, plus every decoder the target cites; merged by real title; perception, memory, clinical and production studies without a decoder excluded; target excluded. Dates against the target (1994-09): prior before 1994-03, [concurrent] 1994-03 to 1995-03, [later] after. Classified by the visual input the recognizer receives: raw or filtered lip pixels, transform magnitudes (FFT), hand-measured or thresholded lip geometry, markers, optical flow, or a learned linear projection of lip pixels (PCA, LDA). Boundary: projections of contour points, not pixels, are recorded separately; a design counts only when the study uses it, not when it mentions it.
+- Used in: [See me, hear me: integrating automatic speech recognition and lip-reading](../../reviews/see-me-hear-me-integrating-automatic-speech-recognition-and-lip-reading/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Lip-reading of Japanese Vowels Using Neural Networks | 1990 |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | 1997 |  |
+| doi-10.1109-icassp.1993.319179 | 1993 |  |
+| cited:goldschen-1993-thesis | 1993 |  |
+| cited:mase-pentland-1991 | 1991 |  |
+| cited:petajan-1984 | 1984 |  |
+| cited:silsbee-bovik-1993 | 1993 |  |
+| doi-10.1109-ijcnn.1992.226994 | 1992 |  |
+| cited:yuhas-1989 | 1989 |  |
+| doi-10.1109-icassp.1996.543250 | 1996 |  |
+| doi-10.1109-icassp.1994.389567 | 1994 |  |
+
 ## lip-landmark-geometric-stream
 
 - Table: [`lip-landmark-geometric-stream.csv`](lip-landmark-geometric-stream.csv) (7345 slot-filled, 1116 pattern match, usual design in 368, 5 read in full)
