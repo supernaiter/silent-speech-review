@@ -1,0 +1,30 @@
+{
+ "target": "arxiv-2109.04894",
+ "first_public": "2021-09",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "LRS2 broadcast speech (Afouras et al. 2018 lineage)",
+  "M02": "forced-alignment state targets (Kaldi hybrid)",
+  "M03": "Kaldi GMM and p-norm DNN recipe; LRS2 pre-train plus train",
+  "M04": "overt speech, offline",
+  "M05": "single-channel audio, mouth-region video",
+  "M07": "Kaldi WFST decoding graph",
+  "M08": "words",
+  "M09": "none",
+  "M10": "none",
+  "M11": "LRS2 transcripts, MUSAN noise and impulse responses (Yu et al. 2020 lineage)",
+  "M12": "WER per SNR",
+  "M13": "no cost figures"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-posterior-level-fusion-network",
+   "inclusion_rule": "Audio-visual speech recognizers (systems that output words, characters or phones from audio plus video and report an error rate), merged by real title, plus every audio-visual recognizer the target cites; classified by how streams are combined at decision level: no reliability-guided decision fusion; time-varying stream weights from reliability measures combined log-linearly; a trained network that maps per-stream state posteriors (and reliability measures) to fused posteriors. Boundary: perception studies, corpora without a recognizer, visual-only lip reading and enhancement-only systems are excluded; fixed or oracle weights count as no reliability-guided fusion; representation-level fusion of encoder outputs (concatenation, attention, recurrent fusion layers) counts as no fusion network over stream posteriors.",
+   "metric": "average WER over SNRs on LRS2 with MUSAN ambient noise; clean LRS2 WER"
+  }
+ ]
+}
