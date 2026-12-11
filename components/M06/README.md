@@ -6146,6 +6146,46 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Video-to-speech studies (the 165-study population of the M06 video-to-speech-synthesis table), classified by whether the waveform generator is trained together with the visual-to-acoustic path (joint end-to-end waveform training) or is a pre-trained or separately trained vocoder, and whether a DDSP or harmonic-plus-noise signal model is used. Boundary: a study counts under every design its full text names (related-work mentions included, upper bound); end-to-end training that stops at mel or units with a separate vocoder is not joint waveform training; versions count once.
 - Used in: [End-to-End Video-to-Speech Synthesis Using Generative Adversarial Networks](../../reviews/end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks/), [NaturalL2S: End-to-End High-quality Multispeaker Lip-to-Speech Synthesis with Differential Digital Signal Processing](../../reviews/naturall2s-end-to-end-high-quality-multispeaker-lip-to-speech-synthesis-with-differential-digita/), [SVTS: Scalable Video-to-Speech Synthesis](../../reviews/svts-scalable-video-to-speech-synthesis/)
 
+## keyword-spotting-on-body-conducted-or-unvoiced-speech
+
+- Table: [`keyword-spotting-on-body-conducted-or-unvoiced-speech.csv`](keyword-spotting-on-body-conducted-or-unvoiced-speech.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Speech recognizers with text output whose test input is a skin-, bone- or tissue-conducted acoustic sensor (NAM, throat, earplug or bone-conduction microphone) in any speaking mode, or an acoustic recording of unvoiced speech (whisper, murmur); merged by real title, plus every recognizer the target cites. Boundary: enhancement, conversion, speaker recognition, mode classification without a recognizer, one-page abstracts, theses that compile counted papers, and non-acoustic silent-speech recognizers (EMG, ultrasound, video) are excluded; works with no record in the collection are decided on the citing paper's description. Classified by decoding task: keyword spotting (keywords detected inside unconstrained input, non-keyword speech modelled by filler or garbage models) versus recognition of whole utterances (dictation, read sentences, isolated or command words). Boundary: a closed command grammar without filler models is not keyword spotting.
+- Used in: [A Tissue-Conductive Acoustic Sensor Applied in Speech Recognition for Privacy](../../reviews/a-tissue-conductive-acoustic-sensor-applied-in-speech-recognition-for-privacy/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Acoustic analysis and recognition of whispered speech (Itoh, Takeda, Itakura, ASRU 2001) |  |  |
+| Experiments on recognition of lavalier microphone speech and whispered speech in real world environments |  |  |
+| Combining standard and throat microphones for robust speech recognition (IEEE SPL 2003) |  |  |
+| Non-audible murmur recognition input interface using stethoscopic microphone attached to the skin / Non-audible murmur recognition |  |  |
+| Accurate hidden Markov models for non-audible murmur (NAM) recognition based on iterative supervised adaptation |  |  |
+| On the feasibility of ASR in extreme noise using the PARAT earplug communication terminal (ASRU 2003) |  |  |
+| Non-audible murmur recognition (IEICE D-II 2004; English version 2006) |  |  |
+| Audible (normal) speech and inaudible murmur recognition using NAM microphone |  |  |
+| Non-audible murmur (NAM) speech recognition using a stethoscopic NAM microphone |  |  |
+| Adaptation for soft whisper recognition using a throat microphone |  |  |
+| Combination of standard and throat microphones for robust speech recognition in highly noisy environments |  |  |
+| Non-audible murmur (NAM) recognition in noisy environments (master thesis) |  |  |
+| Whispery speech recognition using adapted articulatory features |  |  |
+| Remodeling of the sensor for non-audible murmur (NAM) |  |  |
+| Investigating the role of the Lombard reflex in non-audible murmur (NAM) recognition |  |  |
+| A tissue-conductive acoustic sensor applied in speech recognition for privacy (sOc-EUSAI 2005) |  |  |
+| Tissue-conductive unvoiced speech recognition in clean and noisy environments (SPECOM 2005) |  |  |
+| Applications of NAM microphones in speech recognition for privacy in human-machine communication (Interspeech 2005) |  |  |
+| Development of soft silicone conduction type NAM microphones (IEICE D J89-D(8)) |  |  |
+| Development of an optimized feature extraction algorithm for throat signal analysis |  |  |
+| Exploiting visual information for NAM recognition |  |  |
+| Accuracy improvement of acoustic models for non-audible murmur recognition (master thesis) |  |  |
+| Non-audible murmur recognition based on fusion of audio and visual streams |  |  |
+| An analytic modeling approach to enhancing throat microphone speech commands for keyword spotting |  |  |
+| Acoustic model training for non-audible murmur recognition using transformed normal speech data |  |  |
+| Enhancing the efficiency of voice controlled wheelchairs using NAM for recognizing partial speech in Tamil |  |  |
+| Knowledge distillation for throat microphone speech recognition |  |  |
+| Effects of microphone mounting location and gender on accuracy in speech recognition using a throat microphone |  |  |
+| WhisperMask: a noise suppressive mask-type microphone for whisper speech |  |  |
+| Whisphone: whispering input earbuds |  |  |
+| NasoVoce: a nose-mounted low-audibility speech interface |  |  |
+
 ## kumar-envisioned-speech-eeg-decoder
 
 - Table: [`kumar-envisioned-speech-eeg-decoder.csv`](kumar-envisioned-speech-eeg-decoder.csv) (0 confirmed, 0 candidates read, 0 unread)
