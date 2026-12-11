@@ -816,6 +816,20 @@
    "role": "prior",
    "loc": "Sec. 2",
    "quote": "Monotonic Alignment Search is applied to soft alignment to derive hard phoneme\ndurations aligned with video frames."
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "role": "prior",
+   "loc": "Sec. 3.2.2",
+   "quote": "the visual embeddings𝐸𝑣𝑖𝑠 act as query, and the text embeddings𝐸𝑡𝑒𝑥𝑡\nact as keys and values.",
+   "by": "watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning"
+  },
+  {
+   "pid": "arxiv-2504.20629",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "the audio-video representation hav is used as the query, while the text embedding htext serves as the key and value in a multi-head cross-attention mechanism",
+   "by": "watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning"
   }
  ],
  "known_item_recall": {
@@ -862,6 +876,97 @@
   "known_item_recall": 1.0
  },
  "used_by": [
-  "vspeechlm-a-visual-speech-language-model-for-visual-text-to-speech-task"
- ]
+  "vspeechlm-a-visual-speech-language-model-for-visual-text-to-speech-task",
+  "watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning"
+ ],
+ "population_decisions_watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning": [
+  {
+   "pid": "arxiv-2306.03258",
+   "first_public": "2023-06",
+   "decision": "include, prior",
+   "design": "video-conditioned diffusion; text enters only through a guiding ASR classifier"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "first_public": "2023-10",
+   "decision": "include, prior",
+   "design": "video-query-to-text scaled dot-product attention, transformer mel decoder"
+  },
+  {
+   "pid": "arxiv-2504.20629",
+   "first_public": "2025-04",
+   "decision": "include, prior (cited by the target; source arXiv:2504.20629v1 (29 Apr 2025), https://arxiv.org/pdf/2504.20629v1, fetched 2026-12-11, sha256 1f08f82f2a0b27e1da65156333dabcbd7df1de97c37214e13d02d9495088532f)",
+   "design": "audio-video queries over text by cross-attention in each DiT block, conditional flow matching, multimodal classifier-free guidance"
+  },
+  {
+   "pid": "arxiv-2511.22229",
+   "first_public": "2025-11",
+   "decision": "include, prior",
+   "design": "lip-timed phonemes into a codec language model (script given)"
+  },
+  {
+   "pid": "arxiv-2601.14777",
+   "first_public": "2026-01",
+   "decision": "include, prior",
+   "design": "movie dubbing from script and video"
+  },
+  {
+   "pid": "arxiv-2603.14267",
+   "first_public": "2026-03",
+   "decision": "include, prior",
+   "design": "cross-attention and monotonic alignment, discrete flow matching (script given)"
+  },
+  {
+   "pid": "isca-ghosh26b-lipadapt",
+   "first_public": "2026 (Interspeech 2026)",
+   "decision": "include, [concurrent]",
+   "design": "monotonic alignment of predicted text to video into a frozen TTS (version: isca-ghosh26b_interspeech)"
+  },
+  {
+   "pid": "arxiv-2610.01012",
+   "first_public": "2026-10",
+   "decision": "target",
+   "design": "self-attention plus dual cross-attention fusion, conditional flow matching (version: arxiv-2610.01012-wys)"
+  },
+  {
+   "pid": "cite:neuraldubber2021",
+   "title": "Neural Dubber (2021)",
+   "decision": "include, prior, no source text in the collection",
+   "design": "automated dubbing from script and video, known by name from the topic keyword rule"
+  },
+  {
+   "pid": "cite:hpmdubbing2023",
+   "title": "HPMDubbing (2023)",
+   "decision": "include, prior, no source text in the collection",
+   "design": "automated dubbing from script and video, known by name from the topic keyword rule"
+  },
+  {
+   "pid": "cite:styledubber2024",
+   "title": "StyleDubber (2024)",
+   "decision": "include, prior, no source text in the collection",
+   "design": "automated dubbing from script and video, known by name from the topic keyword rule"
+  },
+  {
+   "pid": "cite:emodubber2025",
+   "title": "EmoDubber (2025)",
+   "decision": "include, prior, no source text in the collection",
+   "design": "automated dubbing from script and video, known by name from the topic keyword rule"
+  }
+ ],
+ "usual_approach_watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning": {
+  "design": "text and video aligned by attention (video frames query the text, or cross-attention with monotonic alignment) feeding a non-autoregressive, diffusion or flow decoder",
+  "n": 6,
+  "tier": "pattern match",
+  "population_unique": 6,
+  "note": "6 prior studies with source text in this table (5 keyword matches plus AlignDiT, cited by the target); 3 of the 6 synthesize from lip-reader text (LipVoicer, Hegde et al. 2023, AlignDiT); 4 dubbing systems known only by name counted as having no source text"
+ },
+ "state_of_the_art_watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning": {
+  "pid": "arxiv-2610.01012",
+  "year": 2026,
+  "metric": "LRS3 in the target's Table 1: lowest WER LipVoicer 22.24% (target 23.73%); highest LSE-C Faces-to-Voices 7.10 (target 7.01)",
+  "value": 22.24,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "deciding_priors_note_watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning": "Deciding priors for the fusion and decoder: AlignDiT 2025-04 (read: audio-video queries over text, conditional flow matching, classifier-free guidance) and Hegde et al. 2023 (read: visual embeddings query text embeddings). The target's own ablation (Table 3) puts most of the fusion gain in that video-query-to-text direction."
 }
