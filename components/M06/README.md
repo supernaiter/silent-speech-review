@@ -5202,6 +5202,45 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Silent-speech, lip-reading and mouthed-speech studies (any signal) whose ledger names commands, interaction or an interface; the design compared is how a command utterance is started or segmented at use time: an explicit manual trigger (push-to-talk, button or screen tap, manual segmentation), a mouth or speech activity detector, a gaze or gesture trigger, or keyword spotting / a wake word. Boundary: a study counts under every design its full text (reference list removed) names (upper bound); offline corpora with pre-segmented clips have none; versions count once.
 - Used in: [LipLearner: Customizable Silent Speech Interactions on Mobile Devices](../../reviews/liplearner-customizable-silent-speech-interactions-on-mobile-devices/)
 
+## silent-emg-eeg-sentence-decoding-word-boundaries
+
+- Table: [`silent-emg-eeg-sentence-decoding-word-boundaries.csv`](silent-emg-eeg-sentence-decoding-word-boundaries.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Silent-speech decoders from surface EMG (alone or with EEG) whose output is a word, syllable or character sequence or speech for phrases or sentences, scored by WER, CER or sentence accuracy; the design compared is how word boundaries in continuous signals are handled (HMM or CTC decoding, frame-wise synthesis, isolated-word or whole-utterance classification, or fixed windows labelled by assumed word position). Boundary: the 64 unique keyword-matched sEMG studies plus every sentence-level decoder the target cites; reviews, EEG perception studies, speech-to-EMG generation and system descriptions without a result are excluded; versions count once; prior = first public before 2025-04 (target first public 2025-10, Sensors 25:6168, 5 October 2025); [concurrent] = 2025-04 to 2026-04; [later] = after 2026-04.
+- Used in: [Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model](../../reviews/sentence-level-silent-speech-recognition-using-a-wearable-emg-eeg-sensor-system-with-ai-driven-sensor-fusion-and-language-model/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Digital Voicing of Silent Speech |  |  |
+| An Improved Model for Voicing Silent Speech |  |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language |  |  |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion |  |  |
+| Deep Speech Synthesis from Multimodal Articulatory Representations | 2024 |  |
+| Non-invasive electromyographic speech neuroprosthesis: a geometric perspective | 2026 |  |
+| Continuous Electromyographic Speech Recognition with a Multi-Stream Decoding Architecture | 2007 |  |
+| Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy | 2017 |  |
+| Subvocal Speech Recognition via Close-Talk Microphone and Surface Electromyogram Using Deep Learning | 2017 |  |
+| Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography | 2008 |  |
+| A Spectral Mapping Method for EMG-based Recognition of Silent Speech | 2010 |  |
+| Session-Independent EMG-Based Speech Recognition | 2011 |  |
+| Towards a Silent Speech Interface for Portuguese: Surface Electromyography and the nasality challenge | 2010 |  |
+| doi-10.5220-0004252400890096 | 2013 |  |
+| Towards a Practical Silent Speech Recognition System |  |  |
+| Impact of Different Feedback Mechanisms in EMG-based Speech Recognition |  |  |
+| Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition | 2010 |  |
+| Towards Continuous Speech Recognition Using Surface Electromyography | 2006 |  |
+| Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography |  |  |
+| BioKIT - real-time decoder for biosignal processing | 2014 |  |
+| isca-toth09_interspeech |  |  |
+| Wavelet-based Front-End for Electromyographic Speech Recognition | 2007 |  |
+| isca-wand09_interspeech |  |  |
+| Investigations on Speaking Mode Discrepancies in EMG-based Speech Recognition |  |  |
+| Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation |  |  |
+| The EMG-UKA Corpus for Electromyographic Speech Processing |  |  |
+| Deep Neural Network Frontend for Continuous EMG-based Speech Recognition |  |  |
+| Domain-Adversarial Training for Session Independent EMG-based Speech Recognition |  |  |
+| Decoding Silent Speech Based on High-Density Surface Electromyogram Using Spatiotemporal Neural Network | 2023 |  |
+
 ## silent-reading-word-decoder-contrastive-lm-target
 
 - Table: [`silent-reading-word-decoder-contrastive-lm-target.csv`](silent-reading-word-decoder-contrastive-lm-target.csv) (7345 slot-filled, 22 pattern match, usual design in 16, 6 read in full)

@@ -1,0 +1,48 @@
+{
+ "target": "doi-10.3390-s25196168",
+ "setting_definition": "Silent-speech decoders from surface EMG, alone or with scalp EEG, that output word sequences or speech for phrases or sentences; EEG-plus-EMG speech decoders for the sensor slot.",
+ "changed": [
+  "M06",
+  "M07"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Prompted words and four command sentences, one participant (speaking mode not stated)",
+  "M02": "Word labels",
+  "M03": "Per-user pretraining and retraining",
+  "M04": "Not stated",
+  "M05": "One-EEG/one-EMG wireless wearable of Moon et al. 2024 (same group)",
+  "M08": "Word sequence",
+  "M09": "None (offline)",
+  "M10": "None (offline)",
+  "M11": "Prompted labels",
+  "M12": "One participant, one split",
+  "M13": "Bluetooth wearable, host-computer processing"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "silent-emg-eeg-sentence-decoding-word-boundaries",
+   "inclusion_rule": "see audit",
+   "pattern": "ledger: EMG and (WER|CER)",
+   "design_field": "word-boundary handling (HMM, CTC, synthesis, classification, fixed windows)",
+   "metric": "phrase or sentence accuracy, WER"
+  },
+  {
+   "slot": "M07",
+   "topic": "emg-recognition-grammar-and-language-model",
+   "inclusion_rule": "see audit (slug-suffixed keys)",
+   "pattern": "published topic table",
+   "design_field": "use-time language constraint",
+   "metric": "accuracy gain from the language model"
+  },
+  {
+   "slot": "M05",
+   "topic": "eeg-emg-fusion-speech-decoding",
+   "inclusion_rule": "see audit (slug-suffixed keys)",
+   "pattern": "published topic table",
+   "design_field": "fusion versus artifact control; channel count",
+   "metric": "accuracy"
+  }
+ ]
+}
