@@ -1,0 +1,651 @@
+{
+ "target": {
+  "pid": "arxiv-2501.06326",
+  "title": "On Creating A Brain-To-Text Decoder",
+  "authors": [
+   "Lamprou, Zenon",
+   "Moshfeghi, Yashar"
+  ],
+  "venue": "arXiv preprint (Preprint. Under review.)",
+  "first_public": "2025-01",
+  "version": "arXiv:2501.06326v2 (2025-02-02); v1 2025-01-10 differs only in the related-work section; Table 2 identical",
+  "read": {
+   "text": true,
+   "pdf": "Table 1, Table 2, Figs. 1-5 captions",
+   "code": null
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Authors claim to be first to use raw EEG to identify exact words and generate sentences",
+   "quote": "this study is the first attempt to use the raw EEG signals for the purpose of identifying the exact words and generate sentences",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t2",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Best EEG score: BENDR encoder + character CTC, BLEU 0.13, ROUGE 0.0; IMA 0.04, 0.0",
+   "quote": "Bendr+Character (0.13, 0.0) (0.04, 0.0)",
+   "loc": "Table 2",
+   "value": "0.13; 0.0; 0.04; 0.0",
+   "unit": "BLEU; ROUGE (EEG); BLEU; ROUGE (IMA)",
+   "condition": "n-gram order and ROUGE variant unstated; split and test size unstated"
+  },
+  {
+   "id": "t3",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Character CTC without pre-trained encoder: EEG BLEU 0.09, ROUGE 0.0; IMA BLEU 0.07, ROUGE 0.001",
+   "quote": "CTC+Character (0.09, 0.0) (0.07, 0.001 )",
+   "loc": "Table 2",
+   "value": "0.09; 0.0; 0.07; 0.001",
+   "unit": "BLEU; ROUGE",
+   "condition": "IMA = Willett 2023 intracortical recordings"
+  },
+  {
+   "id": "t4",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Data2Vec + character row reports values (EEG 0.1/0.02; IMA 0.05/0.02)",
+   "quote": "Data2Vec+Character (0.1, 0.02) (0.05, 0.02)",
+   "loc": "Table 2",
+   "value": "0.1; 0.02; 0.05; 0.02",
+   "unit": "BLEU; ROUGE"
+  },
+  {
+   "id": "t5",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Text says no results could be generated for Data2Vec and Wav2Vec2 because the final CTC loss was negative",
+   "quote": "we couldn’t generate results for these two modalities due to a specific issue. The CTC loss recorded at the final step was negative.",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t6",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors concede teacher forcing invalidated the LLM-pipeline results and discarded them",
+   "quote": "it became clear that teacher forcing impacted our pipeline, invalidating our results. Therefore, considering these factors, we decided to discard our results, as they were invalid and outside the scope of our study.",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t7",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M07",
+   "text": "Conclusion that swapping the LLM does not improve transcription",
+   "quote": "a mere modification of the language models (LLMs) incorporated into the EEG-to-text pipeline does not substantially improve transcription accuracy",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "t8",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Conclusion that the encoder architecture is the bottleneck",
+   "quote": "it became apparent that the current encoder architecture lacks the sophistication necessary for accurately translating EEG data into coherent textual sequences",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "t9",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors report diverging losses and gradient explosion",
+   "quote": "we noticed loss values exceeded 2.0, with some training runs showing numbers reaching 30 or more",
+   "loc": "Sec. 5",
+   "value": "2.0; 30",
+   "unit": "loss"
+  },
+  {
+   "id": "t10",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors concede the encoders were inadequate",
+   "quote": "employing both encoders provided results; however, these were inadequate for successful brain-to-text decoding",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t11",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "Describes the Willett recordings as a single participant reading natural text",
+   "quote": "This dataset involves a single participant reading natural text while intracortical arrays monitor their brain activity.",
+   "loc": "Sec. 4.1.2"
+  },
+  {
+   "id": "t12",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Target restates Willett 2023 WERs",
+   "quote": "This BCI demonstrates a word error rate of 9.1% for a 50-word vocabulary and 23.8% for a lexicon containing 125,000 words",
+   "loc": "Sec. 4.1.2",
+   "value": "9.1; 23.8",
+   "unit": "% WER"
+  },
+  {
+   "id": "t13",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Abstract presents Librispeech WER results as findings of this study",
+   "quote": "The study reveals the competi-\ntive word error rates (WERs) achievable on the Librispeech benchmark through\npre-training on unlabelled data for speech processing.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "t14",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Abstract advocates more microelectrodes and better LMs, a recommendation the text attributes to Willett 2023",
+   "quote": "advocating for an increase in\nmicroelectrodes and refinement of language models",
+   "loc": "Abstract"
+  },
+  {
+   "id": "t15",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Sec. 4.1.2 attributes the vocabulary/electrode-density recommendation to Willett 2023",
+   "quote": "This study highlights the importance of elements such as vocabulary size, electrode density, and\ntraining data for enhancing BCI performance, recommending an increase in microelectrodes and\nrefinement of language models.",
+   "loc": "Sec. 4.1.2"
+  },
+  {
+   "id": "t16",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M07",
+   "text": "Figure 1 caption claims enhancement from LLMs although results were discarded",
+   "quote": "Figure 1: This figure shows the enhancement with the introduction of several state-of-the art LLMs.",
+   "loc": "Fig. 1 caption"
+  },
+  {
+   "id": "t17",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "BLEU and ROUGE as primary metrics",
+   "quote": "",
+   "loc": "Sec. 5",
+   "quote_sha1": "f733157345353447589b7ec12c5b357e2228b662"
+  },
+  {
+   "id": "t18",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Character output over 26 letters; phoneme tokenizer as alternative",
+   "quote": "The classification space is restricted to the 26 letters of the English alphabet",
+   "loc": "Sec. 4.3",
+   "value": "26",
+   "unit": "characters"
+  },
+  {
+   "id": "t19",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "ZuCo 1.0 and 2.0 EEG used at sentence level",
+   "quote": "",
+   "loc": "Sec. 4.1.1",
+   "quote_sha1": "0c397bf9052349a33b8575ed1d3a5720decbdfbe"
+  },
+  {
+   "id": "t20",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "BENDR and EEG-Conformer used as pre-trained encoders",
+   "quote": "we utilized two pre-trained models: BENDR\nKostas et al. (2021b) and EEG-Conformer Song et al . (2023).",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t21",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Conformer blocks + fully connected + projection with log-softmax over characters, CTC loss",
+   "quote": "Following the conformer block arrangement, the architecture transitions into a fully connected layer, ending with a projection layer\ndesigned to output character probabilities",
+   "loc": "Sec. 4.4"
+  },
+  {
+   "id": "t22",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Authors read missing table cells as a data inconsistency",
+   "quote": "",
+   "loc": "Sec. 5",
+   "quote_sha1": "76671d6ee0d52507fb14cc1c1d477bb6bc02f62b"
+  },
+  {
+   "id": "t23",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Authors explain a negative CTC loss by the encoder failing to learn",
+   "quote": "We proposed that\nthis issue arises due to the encoder failing to learn accurate representations",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t24",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Authors note the loss expectation",
+   "quote": "",
+   "loc": "Sec. 5",
+   "value": "0.1; 1.0",
+   "unit": "loss",
+   "quote_sha1": "4e44699d5e3e5e7fa31bb4c77becf3d6e1313d31"
+  },
+  {
+   "id": "t25",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Table 2 marks one IMA value with an asterisk that is not explained",
+   "quote": "",
+   "loc": "Table 2",
+   "quote_sha1": "d4d91d37a131584230d598d777f90efb980b4bff"
+  },
+  {
+   "id": "t26",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Text describes the Wav2Vec2/Data2Vec route as the motivation for wave-like brain data",
+   "quote": "As audio\ninput signals and EEG data share a waveform format, we hypothesize that using a similar method\nas outlined in Baevski et al. (2020b) could produce encouraging results.",
+   "loc": "Sec. 2"
+  },
+  {
+   "id": "u1",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "Train/validation/test split, test-set size, subjects used and whether test sentences are unseen are not given for ZuCo or the IMA data",
+   "quote": "",
+   "loc": "Secs. 4-5"
+  },
+  {
+   "id": "u2",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "BLEU n-gram order and ROUGE variant are not stated; no WER or CER is reported for the IMA data",
+   "quote": "",
+   "loc": "Sec. 5; Table 2"
+  },
+  {
+   "id": "u3",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No random-input, shuffled-input or chance reference; no repeated runs",
+   "quote": "",
+   "loc": "Sec. 5; Table 2"
+  },
+  {
+   "id": "u4",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M03",
+   "text": "Pre-training data, epochs and hyperparameters for Wav2Vec2/Data2Vec, and whether published BENDR weights were used, are not stated",
+   "quote": "",
+   "loc": "Secs. 4.4-4.5"
+  },
+  {
+   "id": "w1",
+   "paper": "doi-10.1038-s41586-023-06377-x",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Willett 2023 online WER, 50- and 125,000-word vocabulary",
+   "quote": "achieve 9.1 and 23.8% word error rates on a 50- and 125,000-word vocabulary",
+   "loc": "Abstract",
+   "value": "9.1; 23.8",
+   "unit": "% WER",
+   "condition": "T12, attempted speech, online, held-out sentences"
+  },
+  {
+   "id": "w2",
+   "paper": "doi-10.1038-s41586-023-06377-x",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "T12 attempted to speak cued sentences",
+   "quote": "attempted to speak",
+   "loc": "Results"
+  },
+  {
+   "id": "w3",
+   "paper": "doi-10.1038-s41586-023-06377-x",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Evaluation on held-out sentences",
+   "quote": "the RNN was evaluated in real time on held-out sentences that were never duplicated in the training set",
+   "loc": "Results"
+  },
+  {
+   "id": "l1",
+   "paper": "arxiv-2403.05583",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "LISA tops the T12 competition leaderboard at 8.9% WER",
+   "quote": "LISA is the top-ranked model on the leaderboard, reducing the top WER from 9.8% to 8.9%",
+   "loc": "Sec. 5",
+   "value": "8.9",
+   "unit": "% WER",
+   "condition": "Brain-to-Text '24 competition holdout, T12"
+  },
+  {
+   "id": "f1",
+   "paper": "arxiv-2406.11568",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "End-to-end LLM decoder on T12 data, 26.3% WER",
+   "quote": "(WER) of 26.3% on the test dataset",
+   "loc": "Sec. 5",
+   "value": "26.3",
+   "unit": "% WER",
+   "condition": "T12 test set"
+  },
+  {
+   "id": "b1",
+   "paper": "arxiv-2412.17227",
+   "role": "concurrent",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Top Brain-to-Text '24 entry 5.77% WER",
+   "quote": "the WER was reduced to 5.77%",
+   "loc": "Sec. 5.2",
+   "value": "5.77",
+   "unit": "% WER",
+   "condition": "B2T '24 holdout"
+  },
+  {
+   "id": "lb1",
+   "paper": "arxiv-2603.14002",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "LightBeam mean WER over 10 seeds on B2T '24",
+   "quote": "The mean WER across seeds with the noncausal Transformer was5.01%",
+   "loc": "Sec. 4.3; Fig. 1",
+   "value": "5.01",
+   "unit": "% WER",
+   "condition": "B2T '24 holdout, mean of 10 seeds"
+  },
+  {
+   "id": "d1",
+   "paper": "arxiv-2309.14030",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "DeWave on raw ZuCo EEG waves without event markers: 20.5 BLEU-1, 29.5 ROUGE-1",
+   "quote": "For raw EEG waves without event markers, DeWave achieves 20.5 BLEU-1 and 29.5",
+   "loc": "Sec. 1",
+   "value": "20.5; 29.5",
+   "unit": "% BLEU-1; % ROUGE-1",
+   "condition": "teacher-forced evaluation"
+  },
+  {
+   "id": "d2",
+   "paper": "arxiv-2309.14030",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M03",
+   "text": "DeWave baselines on raw waves: Wave2Vec 18.15 and BENDR 18.48 BLEU-1",
+   "quote": "Wave2Vec [2] 18.15 8.94 3.89 2.04 18.96 23.86 20.07 BENDR [11] 18.48 9.16 4.05 2.15",
+   "loc": "Table 1",
+   "value": "18.15; 18.48",
+   "unit": "% BLEU-1",
+   "condition": "raw ZuCo waves, teacher-forced"
+  },
+  {
+   "id": "d3",
+   "paper": "arxiv-2309.14030",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "DeWave Table 1 is teacher-forced",
+   "quote": "these results keep the same teacher-forcing evaluation setting as EEG-to-Text",
+   "loc": "Table 1 caption"
+  },
+  {
+   "id": "d4",
+   "paper": "arxiv-2309.14030",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "DeWave claims the first raw EEG wave-to-text translation",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "7c90bda734b954a64b8feb59935260dada8a75e5"
+  },
+  {
+   "id": "e1",
+   "paper": "arxiv-2405.02165",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "EEG2Text uses sentence-level raw EEG instead of word-level features",
+   "quote": "we directly use the sentence-level EEG\nsignals as input to our model",
+   "loc": "Sec. 3.2"
+  },
+  {
+   "id": "e2",
+   "paper": "arxiv-2405.02165",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "EEG2Text pre-trains by masking and reconstructing raw EEG",
+   "quote": "directly masks the raw EEG signals with the\npre-training objective to reconstruct the raw EEG signals",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "j1",
+   "paper": "pmc-12770527-eegnoise",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "No difference between EEG and random input across metrics and models (free-running)",
+   "quote": "",
+   "loc": "Results, Table 1",
+   "quote_sha1": "34edf2373bb5a558e5e7d197652a2df2bb83cbeb"
+  },
+  {
+   "id": "j2",
+   "paper": "pmc-12770527-eegnoise",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "BART trained and tested on random input: 14.2 BLEU-1",
+   "quote": "Random Random 14.2 ± 0.9",
+   "loc": "Table 1, BART rows",
+   "value": "14.2",
+   "unit": "% BLEU-1",
+   "condition": "ZuCo, no teacher forcing"
+  },
+  {
+   "id": "j3",
+   "paper": "pmc-12770527-eegnoise",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "T5 trained and tested on random input: 15.5 BLEU-1",
+   "quote": "Random Random 15.5 ± 0.9",
+   "loc": "Table 1, T5 rows",
+   "value": "15.5",
+   "unit": "% BLEU-1",
+   "condition": "ZuCo, no teacher forcing"
+  },
+  {
+   "id": "k1",
+   "paper": "arxiv-2002.03851",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Krishna et al. map continuous EEG features to text with CTC",
+   "quote": "we use a CTC model to map EEG features recorded while the subjects were reading English sentences in their mind, to text",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "s1",
+   "paper": "arxiv-2603.03312",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M06",
+   "text": "SemKey free-running, sentence-disjoint split, standard-reference BLEU-1 8.98",
+   "value": "8.98",
+   "unit": "% BLEU-1",
+   "condition": "ZuCo, no teacher forcing, sentence-disjoint split",
+   "quote": "SEMKEY(OURS) 21.30% 6.39% 8.98% 1.42%",
+   "loc": "Table 2"
+  },
+  {
+   "id": "s2",
+   "paper": "arxiv-2603.03312",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "SemKey content recall 2.71% from EEG vs 0.04% from noise",
+   "value": "2.71; 0.04",
+   "unit": "% content recall",
+   "condition": "ZuCo, noise-input test",
+   "quote": "SEMKEY(OURS) REAL2.71% 6.21 0.26 NOISE0.04% 11.08 1.27",
+   "loc": "Table 3"
+  },
+  {
+   "id": "s3",
+   "paper": "arxiv-2603.03312",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "SemKey split by unique stimulus text",
+   "quote": "we partitioned the dataset based on unique stimulus texts",
+   "loc": "Appendix C"
+  },
+  {
+   "id": "y1",
+   "paper": "arxiv-2312.10987",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Yin et al. run a chance-level experiment",
+   "quote": "We conduct a chance-level experiment to investigate whether decoding models learn language reconstruction from brain signals.",
+   "loc": "Sec. 5.3"
+  },
+  {
+   "id": "t27",
+   "paper": "arxiv-2501.06326",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors diagnose the negative CTC as positive log-softmax outputs",
+   "quote": "A negative CTC indicates\nthat some probabilities at each time step, computed using log softmax, are positive.",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "b2",
+   "paper": "arxiv-2412.17227",
+   "role": "concurrent",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Competition ended June 1, 2024; top entrant 5.8% WER",
+   "value": "5.8",
+   "unit": "% WER",
+   "quote": "the top entrant achieved a 5.8% word error rate",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "b3",
+   "paper": "arxiv-2412.17227",
+   "role": "concurrent",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Competition end date",
+   "quote": "officially ended on June 1, 2024",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "s4",
+   "paper": "arxiv-2603.03312",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Prior model family without teacher forcing: standard-reference BLEU-1 11.90 on the same split",
+   "value": "11.90",
+   "unit": "% BLEU-1",
+   "quote": "22.00% 6.17%11.90% 1.58%",
+   "loc": "Table 2"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Do v1 and v2 differ in any number or method?",
+   "answer": "No. Sentence-level comparison of v1 (2025-01-10) and v2 texts: v2 adds a NeuraSearch paragraph to Related work and reference entries; Table 2 and all methods text are the same.",
+   "entry_ids": [
+    "t2",
+    "t3"
+   ]
+  },
+  {
+   "q": "Does any earlier decoder use raw sentence-level ZuCo EEG with wav2vec-style or BENDR encoders?",
+   "answer": "Yes: DeWave (arXiv 2309.14030, 2023-09) Table 1 raw-wave rows, including Wave2Vec and BENDR baselines; EEG2Text (arXiv 2405.02165, 2024-05) uses sentence-level raw EEG with masked pre-training.",
+   "entry_ids": [
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ]
+  }
+ ],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}
