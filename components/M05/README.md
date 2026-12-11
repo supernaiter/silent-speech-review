@@ -284,6 +284,17 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Scalp-EEG imagined, covert or inner-speech classifiers and corpora with a decoder (same population as the M04 topic), first public before 2026-06. Design compared: a dedicated EMG derivation (perioral, jaw or laryngeal surface electrodes) recorded with the EEG during the speech conditions, versus EEG alone. Boundary: the full-text EMG term is an upper bound (EMG named only as an artifact source or in related work counts); design-confirmed only for the priors read; reviews and intracranial studies excluded; versions once.
 - Used in: [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../../reviews/darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/)
 
+## imagined-speech-hybrid-eeg-fnirs-decoder
+
+- Table: [`imagined-speech-hybrid-eeg-fnirs-decoder.csv`](imagined-speech-hybrid-eeg-fnirs-decoder.csv) (7329 slot-filled, 41 pattern match, usual design in 2, 2 read in full)
+- Inclusion rule: Decoders that classify speech items (imagined, covert, overt or perceived phonemes, syllables, words or phrases) from simultaneously recorded scalp EEG and fNIRS, first public before 2025-08 (prior); 2025-08 to 2026-08 is [concurrent]. Versions of one study count once (a thesis chapter that reproduces an article counts with the article). Boundary: task-versus-rest or mental-workload classification (word generation versus baseline, mental arithmetic, motor imagery), datasets without a decoder, single-modality decoders, reviews and analyses without a decoder are excluded; hybrid speech decoders cited by the target are included even without source text in the collection. Design compared: the speech classes, the fusion level, the trial length and the class order.
+- Used in: [Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech](../../reviews/hybrid-eeg-fnirs-phoneme-classification-based-on-imagined-and-perceived-speech/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.1109-tbme.2021.3132861 |  |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+
 ## intracortical-speech-decoding
 
 - Table: [`intracortical-speech-decoding.csv`](intracortical-speech-decoding.csv) (7329 slot-filled, 75 pattern match, usual design in 67, 5 read in full)

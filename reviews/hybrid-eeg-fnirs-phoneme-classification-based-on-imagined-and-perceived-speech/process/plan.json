@@ -1,0 +1,48 @@
+{
+ "target": "doi-10.3389-fnrgo.2026.1696865",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "cued imagery at 1 Hz for 5 s (visual cue) and a listening condition",
+  "M02": "class labels only",
+  "M03": "per-subject models plus a pooled-subject variant",
+  "M04": "four phonemes imagined and heard in 20-trial single-phoneme blocks",
+  "M07": "none",
+  "M08": "one of four phoneme labels",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "cue identity as label",
+  "M13": "offline"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "imagined-speech-hybrid-eeg-fnirs-decoder",
+   "inclusion_rule": "Decoders that classify speech items (imagined, covert, overt or perceived phonemes, syllables, words or phrases) from simultaneously recorded scalp EEG and fNIRS, first public before 2025-08 (prior); 2025-08 to 2026-08 is [concurrent]. Versions of one study count once (a thesis chapter that reproduces an article counts with the article). Boundary: task-versus-rest or mental-workload classification (word generation versus baseline, mental arithmetic, motor imagery), datasets without a decoder, single-modality decoders, reviews and analyses without a decoder are excluded; hybrid speech decoders cited by the target are included even without source text in the collection. Design compared: the speech classes, the fusion level, the trial length and the class order.",
+   "pattern": "(?i)fnirs.{0,300}(eeg)|eeg.{0,300}(fnirs|nirs\\b)",
+   "fulltext_pattern": "(?i)(hybrid|simultaneous|bimodal|concurrent) (EEG[- ]f?NIRS|f?NIRS[- ]EEG)",
+   "design_field": "modalities",
+   "metric": "accuracy, higher better"
+  },
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-hybrid-eeg-fnirs-decoder",
+   "inclusion_rule": "Same population as the M05 topic; design compared: fusion level (decision-level, feature-level inside one network, input concatenation with feature ranking).",
+   "design_field": "fusion level",
+   "metric": "hybrid gain over the best single modality"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-class-order-and-test-split",
+   "inclusion_rule": "Decoders of imagined or covert speech items from scalp EEG, fNIRS or both that the target cites (its Introduction and Sections 4.2-4.3), first public before 2025-08 (prior); versions once. Boundary: perception-only decoders (Kim et al. 2014; Moinnereau et al. 2018), intracranial (Martin et al. 2016), MEG (Orpella et al. 2022), fMRI and datasets cited only for a channel finding (Nieto et al. 2022) are excluded; cited decoders without source text in the collection are listed as unclassified. Design compared: whether all classes are interleaved within each block or run, or each block holds one class; and the unit that separates test from training trials (random trial split or k-fold; later blocks or sessions held out; held-out subjects).",
+   "pattern": "(?i)Inferring imagined speech using EEG signals|High-Gamma Linguistic Processing Stages|Online classification of imagined speech using functional near-infrared|Hybrid (Brain-Computer Interface|BCI) Based on Imagined Speech|Identification of vowels in consonant.vowel.consonant|Decoding Imagined Speech From EEG Using Transfer Learning|Recognition of EEG Signals from Imagined Vowels|Bimodal Deep Learning Architecture for EEG-fNIRS",
+   "design_field": "class order; test separation unit",
+   "metric": "accuracy under interleaved classes or held-out blocks"
+  }
+ ]
+}
