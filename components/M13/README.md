@@ -318,6 +318,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading decoders of the shared population classified by what their full text reports about inference cost: FLOPs or multiply-adds, parameter counts, latency or run time, and a timing measured on a named device (phone, embedded board, CPU). Boundary: pattern counts include mentions; the prior and concurrent device-timing hits were read and only measurements of a lip-reading model count.
 - Used in: [Deformation Flow Based Two-Stream Network for Lip Reading](../../reviews/deformation-flow-based-two-stream-network-for-lip-reading/), [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/)
 
+## live-lip-reading-communication-system
+
+- Table: [`live-lip-reading-communication-system.csv`](live-lip-reading-communication-system.csv) (6075 slot-filled, 169 pattern match, usual design in 94, 6 read in full)
+- Inclusion rule: Lip-reading, VSR or AVSR decoders with text in the filtered population (camera input), each labelled by how it was operated: a live recognition system run on camera input, a real-time component or decoder speed claim with recognition scored on recorded data, or a recorded-corpus evaluation only. Boundary: speech enhancement, VAD, tracking-only, perception and synthesis studies excluded; versions count once; dated against 2011-09.
+- Used in: [Development of Communication Support System using Lip Reading](../../reviews/development-of-communication-support-system-using-lip-reading/)
+
 ## long-term-home-use
 
 - Table: [`long-term-home-use.csv`](long-term-home-use.csv) (6075 slot-filled, 39 pattern match, usual design in 21, 3 read in full)

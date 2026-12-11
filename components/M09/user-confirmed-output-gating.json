@@ -1,0 +1,490 @@
+{
+ "topic": "user-confirmed-output-gating",
+ "slot": "M09",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)(confirm\\w* (the |a )?(recogni|decod|select|output|result|candidate|phrase|word)|confirmation (gesture|step|action|command|signal)|user[- ](confirm|verif|approv)|accept or reject)",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Lip-reading decoders with text in the same filtered population, each labelled by whether the recognized result passes through a user confirmation or selection step before output; automatic gates (voice activity detection, rejection thresholds) count as no user confirmation. A check of the 987 collection texts dated 2011 or earlier for confirmation terms looks for the design in other signals. Versions count once; dated against 2011-09.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 82,
+  "slot_filled_unique": 82,
+  "string_match_folders": 8,
+  "string_match_unique": 8,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M09",
+  "design_slot_fill": 0.009,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "correction_mode=candidate_selection",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.16441"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": null,
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [
+  {
+   "scope": "collection texts dated 2011 or earlier (987)",
+   "regex": "confirm/verify/accept/approve/validate + recognized/decoded/selected/output/word/result/candidate/command/phrase, or confirmation/accept/approval + gesture/signal/action/command/step",
+   "matches": 21,
+   "user_confirmation_of_a_decoded_result": 0,
+   "missed_by_terms": "doi-10.1586-erd.10.34 (verification and error-correction selections in the Graz-BCI Virtual Keyboard), so the design exists in BCI spelling before 2011"
+  }
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2104.14467",
+   "key": "t:towardsapracticalliptospeechconversionsystemusingdeepneuralnetworksandmobileappl",
+   "title": "Towards a practical lip-to-speech conversion system using deep neural networks and mobile application frontend",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=face ROI video frames -> 299x299 crops -> CNN feature sequence -> LSTM sentence embedding -> logits over 88 classes -> user-confirmed text -> TTS | system_name=vid2speech lip-to-speech mobile system | ProcessingStep.architecture=CNN feature extractor"
+  },
+  {
+   "pid": "arxiv-2508.03166",
+   "key": "t:mistrmultimodalieegtospeechsynthesiswithtransformerbasedprosodypredictionandneur",
+   "title": "MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruction",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rection_accounting=The paper reports offline cross-validation metrics and a qualitative example; it does not report end-user confirmation, editing/correction, cancellation or interactive completion behavior. | target_unit=audio_signal | EvaluationProto"
+  },
+  {
+   "pid": "arxiv-2510.27247",
+   "key": "t:reconstructingunseensentencesfromspeechrelatedbiosignalsforopenvocabularyneuralc",
+   "title": "Reconstructing Unseen Sentences from Speech-related Biosignals for Open-vocabulary Neural Communication",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d F1'} | correction_accounting=The article evaluates held-out reconstruction and ASR outputs; it does not report an end-user confirmation, correction/edit, cancellation, or interactive completion procedure. | evaluator_chain=Predicted MFCC → pre-traine"
+  },
+  {
+   "pid": "arxiv-2512.16518",
+   "key": "t:posterrecognizinghiddenintheearprivatekeyforreliablesilentspeechinterfaceusingmu",
+   "title": "Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nce': 'cosine similarity to at least one stored reference embedding exceeds threshold', 'rejection': 'otherwise deny', 'user confirmation or override': 'not reported'} | InteractionProtocol.error_discovery=The paper does not describe a user-facing corr"
+  },
+  {
+   "pid": "arxiv-2604.16441",
+   "key": "t:iphonemebraintotextcommunicationforalsusingconformerxldecoding",
+   "title": "iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e-level language-model search decode speech-related iEEG to text, and can detected phoneme production act as a separate confirmation signal for gaze input? | task_family=speech_reconstruction | task_encoding=natural_utterance | target_population=speech_impair"
+  },
+  {
+   "pid": "arxiv-2609.10394",
+   "key": "p:arxiv-2609.10394",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "audio-visual speech, not silent/imagined/inner speech or SSI efficacy. | deployment_limits=No live deployment, latency, user confirmation/correction/cancellation, or target-user evaluation is reported. | overclaim_risk=Full WER reference/scoring/normal"
+  },
+  {
+   "pid": "isca-saitoh11_avsp",
+   "key": "t:developmentofcommunicationsupportsystemusinglipreading",
+   "title": "Development of communication support system using lip reading",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ck confirm before voice output | elicitation=self_chosen_content | production_instruction=utter phrase then close lips; confirm recognition by holding specific mouth shape (open mouth) >=tk within tr | Cohort.demographics=3 physically unimpaired males (A="
+  },
+  {
+   "pid": "isca-saitoh19_avsp",
+   "key": "p:isca-saitoh19_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ".evaluation_target=trial outcome categories (correct/wrong/detection failure/unknown/too short/too long/bad format) and user-verified accuracy + confusion matrix | EvaluationProtocol.experimental_design=field trial, not lab eval: closed beta 2018-10-"
+  }
+ ],
+ "usual_approach": {
+  "design": "no user confirmation step: the recognized result is scored or output directly (at the target time)",
+  "n": 110,
+  "tier": "confirmed",
+  "population_unique": 110,
+  "pids": [
+   "isca-shen10_avsp",
+   "isca-chaloupka04-interspeech",
+   "isca-saitoh10_avsp",
+   "isca-lan10_avsp",
+   "isca-newman10_avsp"
+  ],
+  "note": "110 of 110 prior lip-reading studies with text have no user confirmation step, including the live mva-2009-saitoh-transducer, which speaks the recognized word directly. Other signals: doi-10.1586-erd.10.34 describes the Graz-BCI Virtual Keyboard (Obermaier et al. 2003), with verification and error-correction selections per letter. Later: arxiv-2104.14467 (user picks from ranked list before TTS), isca-saitoh19_avsp (same group)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-saitoh11_avsp",
+   "role": "target",
+   "loc": "Sec. 1; Sec. 3.5; Table 1",
+   "quote": "Therefore, our system uses the users’ feedback to communicate\nthe speech partner the user’s intention accurately.",
+   "by": "development-of-communication-support-system-using-lip-reading"
+  },
+  {
+   "pid": "isca-shen10_avsp",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3.2",
+   "quote": "we propose and develop a real-time audio-visual automatic continuous speech recognition system",
+   "by": "development-of-communication-support-system-using-lip-reading"
+  },
+  {
+   "pid": "isca-chaloupka04-interspeech",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "The complete recognition can work in real time.",
+   "by": "development-of-communication-support-system-using-lip-reading"
+  },
+  {
+   "pid": "isca-saitoh10_avsp",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "We carried out the speaker dependent experiment.",
+   "by": "development-of-communication-support-system-using-lip-reading"
+  },
+  {
+   "pid": "arxiv-2104.14467",
+   "role": "sota",
+   "loc": "Sec. 3",
+   "quote": "model achieved 53% top-1 and 74% of top-5 accuracy",
+   "by": "development-of-communication-support-system-using-lip-reading"
+  },
+  {
+   "pid": "mva-2009-saitoh-transducer",
+   "role": "prior",
+   "loc": "Abstract; Sec. 1; Sec. 5.1",
+   "quote": "output the recognized word as the voice message",
+   "by": "development-of-communication-support-system-using-lip-reading"
+  },
+  {
+   "pid": "doi-10.1586-erd.10.34",
+   "role": "prior",
+   "loc": "p. 6",
+   "quote": "then verification and error-correction selections are made",
+   "by": "development-of-communication-support-system-using-lip-reading"
+  }
+ ],
+ "population_development-of-communication-support-system-using-lip-reading": {
+  "description": "one filtered lip-reading decoder population of studies with text: optical-camera input and lip reading, VSR or AVSR named in the recorded component text or title, plus decoders found by a check of papers dated 2009 or earlier; versions merged by key and real title; non-decoders removed by a checked list and a recognizer-term filter; dated against 2011-09 (prior before 2011-03, [concurrent] 2011-03 to 2012-03); 110 prior studies (109 in the collection plus the target ref. 3, Saitoh, Kato and Konishi, MVA 2009, https://www.mva-org.jp/Proceedings/2009CD/papers/13-07.pdf, sha256 a35ca998bf3fe327bcd608accb3493d22c846f5c518917cb679bc2a5844649e0), 1 [concurrent], 7 date unresolved, 780 [later]; target refs. 1, 2, 4 and 7 have no text and are outside the population; ref. 5 (isca-ishi10_avsp) excluded as voice activity detection; ref. 6 is isca-shen10_avsp, ref. 8 is isca-saitoh10_avsp",
+  "decisions": {
+   "prior_included": [
+    "avsp-nakadai03-humanoidavsr",
+    "avsp99-movellan99_avsp",
+    "doi-10.1109-icip.2010.5650963",
+    "doi-10.1109-tasl.2008.2011515",
+    "doi-10.1109-tsp.2009.2026513",
+    "doi-10.21437-icslp.2000-468",
+    "doi-10.5281-zenodo.38970",
+    "doi-10.5772-6364",
+    "isca-aboutabit07-cued",
+    "isca-andreobrecht97_avsp",
+    "isca-baldwin99_avsp",
+    "isca-barker07-avsfd",
+    "isca-chaloupka04-interspeech",
+    "isca-chaloupka08_avsp",
+    "isca-chandramohan96_icslp",
+    "isca-chetty08-avfusion",
+    "isca-cisar07-comb",
+    "isca-cox08_avsp",
+    "isca-cox97_avsp",
+    "isca-czap00_icslp",
+    "isca-daubias01_eurospeech",
+    "isca-daubias02_icslp",
+    "isca-daubias05_interspeech",
+    "isca-dean07-fhmm",
+    "isca-dean07-mshmm",
+    "isca-duchnowski94_icslp",
+    "isca-dupont98_icslp",
+    "isca-gan07-af",
+    "isca-gao00c_icslp",
+    "isca-gocke08_avsp",
+    "isca-gurbuz01_eurospeech",
+    "isca-heckmann00_icslp",
+    "isca-heckmann01-annhmm",
+    "isca-heckmann01_eurospeech",
+    "isca-heckmann02_icslp",
+    "isca-heckmann03_avsp",
+    "isca-heracleous10_avsp",
+    "isca-hilder09_avsp",
+    "isca-hong04_koreanvowel",
+    "isca-huang03_avsp",
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-huang09b-cdt",
+    "isca-hueber07-uscont",
+    "isca-hueber08_interspeech",
+    "isca-hueber08b-usphone",
+    "isca-hueber09-visuophon",
+    "isca-karpov10",
+    "isca-kolossa09_avsp",
+    "isca-kolossa10-manychmm",
+    "isca-lan09_avsp",
+    "isca-lan10_avsp",
+    "isca-lee01b_eurospeech",
+    "isca-liu02_icslp",
+    "isca-lucey01_eurospeech",
+    "isca-lucey02_icslp",
+    "isca-lucey05_avsp",
+    "isca-lucey05b_avsp",
+    "isca-lucey07-multipose",
+    "isca-lucey07-pose",
+    "isca-lucey08-poseinv",
+    "isca-lucey08_avsp",
+    "isca-luettin96_icslp",
+    "isca-marcheret04-interspeech",
+    "isca-martinez04_interspeech",
+    "isca-matthews96_icslp",
+    "isca-matthews98_avsp",
+    "isca-meier97_avsp",
+    "isca-miyajima00_icslp",
+    "isca-newman10_avsp",
+    "isca-niyogi99_avsp",
+    "isca-pachoud09_avsp",
+    "isca-patterson01-noisefusion",
+    "isca-potamianos00c_icslp",
+    "isca-potamianos01-impaired",
+    "isca-potamianos01_eurospeech",
+    "isca-potamianos03_avsp",
+    "isca-potamianos03_eurospeech",
+    "isca-potamianos05-sym",
+    "isca-potamianos97_avsp",
+    "isca-rogozan97_avsp",
+    "isca-saitoh10_avsp",
+    "isca-scanlon03_avsp",
+    "isca-scanlon04-interspeech",
+    "isca-seymour05_postfusion",
+    "isca-seymour07-mwsp",
+    "isca-shao06_interspeech",
+    "isca-shdaifat01_eurospeech",
+    "isca-shdaifat03_avsp",
+    "isca-shdaifat05_interspeech",
+    "isca-shen10_avsp",
+    "isca-tamura10c",
+    "isca-vanegas98_icslp",
+    "isca-vogt97_avsp",
+    "isca-watanabe90_icslp",
+    "isca-wiggers02_icslp",
+    "isca-wojdel01_eurospeech",
+    "isca-wu07d-2dpca",
+    "isca-xue05_avsp",
+    "isca-yoshida10-twolayer",
+    "isca-yoshida10_avsp",
+    "isca-yoshinaga03_avsp",
+    "oa-W1607796654",
+    "oa-W2257285929",
+    "oa-W3099202502",
+    "openaccess_avsp_talle99",
+    "rs-19574628-saenko",
+    "w1496682132-dcu",
+    "w1502046690-nitech",
+    "mva-2009-saitoh-transducer"
+   ],
+   "excluded_counts": {
+    "concurrent/no_recognizer_term": 7,
+    "later/list": 15,
+    "later/no_recognizer_term": 250,
+    "prior/list": 68,
+    "prior/no_recognizer_term": 106,
+    "unresolved/list": 7,
+    "unresolved/no_recognizer_term": 6,
+    "concurrent/list": 5
+   },
+   "concurrent_included": [
+    "isca-navarathna11-dsb"
+   ],
+   "unresolved_included": [
+    "conf-icphs2011-cai-visual-speech-recognition",
+    "doi-10.1155-2011-294010",
+    "doi-10.5220-0003731903220329",
+    "doi-10.5281-zenodo.42298",
+    "doi-10.5281-zenodo.43183",
+    "doi-10.5772-36466",
+    "w2076462394-ngiamavsr"
+   ]
+  }
+ },
+ "design_labels_development-of-communication-support-system-using-lip-reading": {
+  "labels": {
+   "avsp-nakadai03-humanoidavsr": "no user confirmation step",
+   "avsp99-movellan99_avsp": "no user confirmation step",
+   "doi-10.1109-icip.2010.5650963": "no user confirmation step",
+   "doi-10.1109-tasl.2008.2011515": "no user confirmation step",
+   "doi-10.1109-tsp.2009.2026513": "no user confirmation step",
+   "doi-10.21437-icslp.2000-468": "no user confirmation step",
+   "doi-10.5281-zenodo.38970": "no user confirmation step",
+   "doi-10.5772-6364": "no user confirmation step",
+   "isca-aboutabit07-cued": "no user confirmation step",
+   "isca-andreobrecht97_avsp": "no user confirmation step",
+   "isca-baldwin99_avsp": "no user confirmation step",
+   "isca-barker07-avsfd": "no user confirmation step",
+   "isca-chaloupka04-interspeech": "no user confirmation step",
+   "isca-chaloupka08_avsp": "no user confirmation step",
+   "isca-chandramohan96_icslp": "no user confirmation step",
+   "isca-chetty08-avfusion": "no user confirmation step",
+   "isca-cisar07-comb": "no user confirmation step",
+   "isca-cox08_avsp": "no user confirmation step",
+   "isca-cox97_avsp": "no user confirmation step",
+   "isca-czap00_icslp": "no user confirmation step",
+   "isca-daubias01_eurospeech": "no user confirmation step",
+   "isca-daubias02_icslp": "no user confirmation step",
+   "isca-daubias05_interspeech": "no user confirmation step",
+   "isca-dean07-fhmm": "no user confirmation step",
+   "isca-dean07-mshmm": "no user confirmation step",
+   "isca-duchnowski94_icslp": "no user confirmation step",
+   "isca-dupont98_icslp": "no user confirmation step",
+   "isca-gan07-af": "no user confirmation step",
+   "isca-gao00c_icslp": "no user confirmation step",
+   "isca-gocke08_avsp": "no user confirmation step",
+   "isca-gurbuz01_eurospeech": "no user confirmation step",
+   "isca-heckmann00_icslp": "no user confirmation step",
+   "isca-heckmann01-annhmm": "no user confirmation step",
+   "isca-heckmann01_eurospeech": "no user confirmation step",
+   "isca-heckmann02_icslp": "no user confirmation step",
+   "isca-heckmann03_avsp": "no user confirmation step",
+   "isca-heracleous10_avsp": "no user confirmation step",
+   "isca-hilder09_avsp": "no user confirmation step",
+   "isca-hong04_koreanvowel": "no user confirmation step",
+   "isca-huang03_avsp": "no user confirmation step",
+   "isca-huang05d_interspeech": "no user confirmation step",
+   "isca-huang05e_interspeech": "no user confirmation step",
+   "isca-huang09b-cdt": "no user confirmation step",
+   "isca-hueber07-uscont": "no user confirmation step",
+   "isca-hueber08_interspeech": "no user confirmation step",
+   "isca-hueber08b-usphone": "no user confirmation step",
+   "isca-hueber09-visuophon": "no user confirmation step",
+   "isca-karpov10": "no user confirmation step",
+   "isca-kolossa09_avsp": "no user confirmation step",
+   "isca-kolossa10-manychmm": "no user confirmation step",
+   "isca-lan09_avsp": "no user confirmation step",
+   "isca-lan10_avsp": "no user confirmation step",
+   "isca-lee01b_eurospeech": "no user confirmation step",
+   "isca-liu02_icslp": "no user confirmation step",
+   "isca-lucey01_eurospeech": "no user confirmation step",
+   "isca-lucey02_icslp": "no user confirmation step",
+   "isca-lucey05_avsp": "no user confirmation step",
+   "isca-lucey05b_avsp": "no user confirmation step",
+   "isca-lucey07-multipose": "no user confirmation step",
+   "isca-lucey07-pose": "no user confirmation step",
+   "isca-lucey08-poseinv": "no user confirmation step",
+   "isca-lucey08_avsp": "no user confirmation step",
+   "isca-luettin96_icslp": "no user confirmation step",
+   "isca-marcheret04-interspeech": "no user confirmation step",
+   "isca-martinez04_interspeech": "no user confirmation step",
+   "isca-matthews96_icslp": "no user confirmation step",
+   "isca-matthews98_avsp": "no user confirmation step",
+   "isca-meier97_avsp": "no user confirmation step",
+   "isca-miyajima00_icslp": "no user confirmation step",
+   "isca-newman10_avsp": "no user confirmation step",
+   "isca-niyogi99_avsp": "no user confirmation step",
+   "isca-pachoud09_avsp": "no user confirmation step",
+   "isca-patterson01-noisefusion": "no user confirmation step",
+   "isca-potamianos00c_icslp": "no user confirmation step",
+   "isca-potamianos01-impaired": "no user confirmation step",
+   "isca-potamianos01_eurospeech": "no user confirmation step",
+   "isca-potamianos03_avsp": "no user confirmation step",
+   "isca-potamianos03_eurospeech": "no user confirmation step",
+   "isca-potamianos05-sym": "no user confirmation step",
+   "isca-potamianos97_avsp": "no user confirmation step",
+   "isca-rogozan97_avsp": "no user confirmation step",
+   "isca-saitoh10_avsp": "no user confirmation step",
+   "isca-scanlon03_avsp": "no user confirmation step",
+   "isca-scanlon04-interspeech": "no user confirmation step",
+   "isca-seymour05_postfusion": "no user confirmation step",
+   "isca-seymour07-mwsp": "no user confirmation step",
+   "isca-shao06_interspeech": "no user confirmation step",
+   "isca-shdaifat01_eurospeech": "no user confirmation step",
+   "isca-shdaifat03_avsp": "no user confirmation step",
+   "isca-shdaifat05_interspeech": "no user confirmation step",
+   "isca-shen10_avsp": "no user confirmation step",
+   "isca-tamura10c": "no user confirmation step",
+   "isca-vanegas98_icslp": "no user confirmation step",
+   "isca-vogt97_avsp": "no user confirmation step",
+   "isca-watanabe90_icslp": "no user confirmation step",
+   "isca-wiggers02_icslp": "no user confirmation step",
+   "isca-wojdel01_eurospeech": "no user confirmation step",
+   "isca-wu07d-2dpca": "no user confirmation step",
+   "isca-xue05_avsp": "no user confirmation step",
+   "isca-yoshida10-twolayer": "no user confirmation step",
+   "isca-yoshida10_avsp": "no user confirmation step",
+   "isca-yoshinaga03_avsp": "no user confirmation step",
+   "oa-W1607796654": "no user confirmation step",
+   "oa-W2257285929": "no user confirmation step",
+   "oa-W3099202502": "no user confirmation step",
+   "openaccess_avsp_talle99": "no user confirmation step",
+   "rs-19574628-saenko": "no user confirmation step",
+   "w1496682132-dcu": "no user confirmation step",
+   "w1502046690-nitech": "no user confirmation step",
+   "mva-2009-saitoh-transducer": "no user confirmation step"
+  }
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2104.14467",
+  "year": 2021,
+  "metric": "88 Hungarian sentences, one speaker, user picks the sentence from the ranked list before text-to-speech: top-5 accuracy (53% top-1)",
+  "value": 74,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "used_by": [
+  "development-of-communication-support-system-using-lip-reading"
+ ],
+ "tally": {
+  "slot_filled_unique": 82,
+  "string_match_unique": 8,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "no user confirmation step: the recognized result is scored or output directly (at the target time)",
+   "n": 110,
+   "tier": "confirmed",
+   "population_unique": 110
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2104.14467",
+   "year": 2021,
+   "metric": "88 Hungarian sentences, one speaker, user picks the sentence from the ranked list before text-to-speech: top-5 accuracy (53% top-1)",
+   "value": 74,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 7,
+  "read_prior": [
+   "doi-10.1586-erd.10.34",
+   "isca-chaloupka04-interspeech",
+   "isca-saitoh10_avsp",
+   "isca-shen10_avsp",
+   "mva-2009-saitoh-transducer"
+  ],
+  "unread": 8,
+  "confirmed_unique": 0,
+  "known_item_recall": null
+ }
+}
