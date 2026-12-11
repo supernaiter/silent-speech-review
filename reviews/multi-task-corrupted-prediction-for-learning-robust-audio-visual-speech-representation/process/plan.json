@@ -1,0 +1,34 @@
+{
+ "target": "arxiv-2504.18539",
+ "first_public": "2024-10",
+ "window": "prior before 2024-04; [concurrent] 2024-04 to 2025-04; [later] after 2025-04",
+ "setting": "sentence-level audio-visual speech recognition with text output (LRS3, LRS2) under joint audio-visual corruption; one population for all slots",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [],
+ "lineage": {
+  "M01": "voiced LRS3/LRS2",
+  "M02": "transcripts",
+  "M04": "voiced speech, synthetic corruption at test",
+  "M05": "mouth crop plus filterbank audio",
+  "M06": "AV-HuBERT-Large encoder and decoder",
+  "M07": "no LM",
+  "M08": "text",
+  "M09": "none",
+  "M10": "none",
+  "M11": "LRS3/LRS2 test sets",
+  "M12": "seen and unseen joint corruption, no run count",
+  "M13": "4 RTX A6000"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "avsr-self-supervised-and-noise-augmented-training",
+   "inclusion_rule": "AVSR decoders (surveys, datasets without a decoder, perception, voice-activity, visual-only, separation-only and synthesis studies removed; versions merged by title; cited AVSR systems added; target excluded), dated against 2024-10, each labelled for (a) video corruption in supervised training or self-supervised pre-training, (b) corrupted student input with clean-input targets in self-supervised pre-training, (c) cross-modal unimodal targets. Boundary: frame masking, crop, flip, modality dropout and test-only corruption do not count.",
+   "pattern": "audio[- ]?visual speech recognition|audiovisual speech recognition|\\bavsr\\b",
+   "design_field": "main-text wording: occlusion, blur, pixelation, visual noise or corruption near training or pre-training; noise-augmented pre-training and clean targets; cross-modal targets",
+   "metric": "N-WER (%) on LRS3 under joint audio-visual corruption; lower is better"
+  }
+ ]
+}

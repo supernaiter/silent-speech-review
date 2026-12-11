@@ -1,0 +1,12 @@
+{
+ "short": "New best on its joint audio-video corruption benchmark (5.1% vs 5.9% N-WER). Corrupting video in self-supervised training is new and carries the gain; the titled unimodal design adds little.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 audio-visual N-WER (mean over babble, speech, music and natural noise at -10 to 10 dB) with object occlusion plus visual noise, AV-HuBERT-Large backbone, LRS3 433 h fine-tuning, no language model",
+  "paper": "5.1% N-WER (5.2% and 5.1% with unseen hand occlusion and pixelation)",
+  "prior_best": "5.9% for AV-RelScore re-implemented on the same backbone by the authors [@hong2023watch]; 5.8% for AV-data2vec uptrained on the same corrupted data [@lian2023avdata2vec]",
+  "today": "5.1% [@kim2025cav2vec]; no later N-WER result on this protocol",
+  "basis": "All comparators share the target's fine-tuning recipe and test draws (Sec. 5.1); the original AV-RelScore system was not evaluated on this protocol, and the later DualHyp [@kim2025dualhyp] reports overall WER under fixed 50% occlusion."
+ },
+ "position": "On LRS3 with lip occlusion plus visual noise and four acoustic noises from −10 to 10 dB (no language model), CAV2vec [@kim2025cav2vec] set a new best of 5.1% N-WER against 5.9% for AV-RelScore [@hong2023watch] rebuilt by the authors on the same backbone, and no later system reports N-WER under this protocol, so 5.1% still stands. The paper changes one component, the self-supervised training stage (M03), and it is ahead: none of the 171 earlier audio-visual recognisers corrupts the video inside self-supervised pre-training (Appendix), and the gain survives data- and step-matched controls in all six test conditions (Table 14). The idea is the clean-target noise training that AV-HuBERT [@shi2022robust] and AV2vec [@zhang2023av2vec] applied to audio, carried over to video; in Table 4 this corrupted prediction alone moves N-WER from 6.2% to 5.3% on the seen corruption. The titled unimodal multi-task design adds 0.2 to 0.6 points over that, but its unimodal inputs beat multimodal inputs carrying the same targets by at most 0.2 points, with one cell reversed<!--calc-->. The claim of state-of-the-art results also at high SNR (Sec. 5.2) fails at 10 dB babble, where AV-RelScore has 1.7% against 1.8% (Table 1(a))."
+}
