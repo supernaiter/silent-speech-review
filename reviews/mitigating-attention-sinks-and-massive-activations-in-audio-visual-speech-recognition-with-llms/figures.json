@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced LRS2 and LRS3 speech"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Llama-AVSR data lineage."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts; task prompt"
+     ],
+     "field": "Text labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No pseudo-labels or extra corpora."
+    },
+    "M03": {
+     "choice": [
+      "LoRA fine-tuning plus a squared-cosine penalty between BOS and every other token, layers 2 to L-1"
+     ],
+     "field": "Next-token cross-entropy alone on the LLM decoder",
+     "n": 8,
+     "matched": 8,
+     "verdict": "ahead",
+     "note": "No earlier LLM-decoder VSR/AVSR recogniser has a loss on LLM hidden states; gains at the highest rate of each task, measured against weak per-rate baselines."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No noise condition tested."
+    },
+    "M05": {
+     "choice": [
+      "Mouth video plus audio; AV-HuBERT and Whisper, sizes not stated"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Encoders from Llama-AVSR."
+    },
+    "M06": {
+     "choice": [
+      "Average pooling at fixed rates; LLM decoder"
+     ],
+     "field": "Fixed rate per model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Llama-AVSR compression; one model per rate."
+    },
+    "M07": {
+     "choice": [
+      "No external LM"
+     ],
+     "field": "No external LM",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LLM decoder only."
+    },
+    "M08": {
+     "choice": [
+      "Text"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Transcripts."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRS2 test for ASR and AVSR; LRS3 test for VSR"
+     ],
+     "field": "Public split",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Partition and labelled hours not stated."
+    },
+    "M12": {
+     "choice": [
+      "One run per cell; weight chosen as best of three on unnamed data"
+     ],
+     "field": "No run spread (8 of 8 LLM recognisers)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Selection by result undoes the low-rate improvement claim (Sec. 1)."
+    },
+    "M13": {
+     "choice": [
+      "No inference cost; training overhead called negligible, not measured"
+     ],
+     "field": "Cost rarely measured",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No training time or memory reported."
+    }
+   }
+  }
+ ]
+}

@@ -448,6 +448,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: VSR and AVSR systems with a WER, CER or accuracy result (739 unique studies without the target), classified by how the main text says the recogniser is adapted: end-to-end training or full fine-tuning, adapters, LoRA, a frozen LLM, sparse mixture-of-experts layers (routed or shared experts), and a router shared across token rates. Boundary: a study counts under every regime its text names (related-work mentions included, upper bounds); a mixture-of-experts hit counts as a design only after its passage is read; mixture-of-experts work outside speech recognition and grant names are excluded; versions count once.
 - Used in: [MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition](../../reviews/mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition/)
 
+## llm-decoder-hidden-state-regularisation-avsr
+
+- Table: [`llm-decoder-hidden-state-regularisation-avsr.csv`](llm-decoder-hidden-state-regularisation-avsr.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: VSR/AVSR systems with a WER, CER or accuracy result; the studies whose main text names an LLM (LLaMA, Vicuna, Qwen, large language model) are labelled one by one as LLM-decoder recogniser, LLM post-hoc correction, prompting without training, or no LLM decoder; each recogniser is labelled by the losses applied during training and whether any acts on the LLM hidden states or attention. Boundary: post-hoc LLM correction of an ASR hypothesis and training-free prompting are excluded; losses on encoders, predictors or separate modules do not count as LLM hidden-state losses; versions count once.
+- Used in: [Mitigating Attention Sinks and Massive Activations in Audio-Visual Speech Recognition with LLMs](../../reviews/mitigating-attention-sinks-and-massive-activations-in-audio-visual-speech-recognition-with-llms/)
+
 ## lombard-condition-training-for-murmur-recognition
 
 - Table: [`lombard-condition-training-for-murmur-recognition.csv`](lombard-condition-training-for-murmur-recognition.csv) (0 confirmed, 0 candidates read, 0 unread)
