@@ -1,0 +1,88 @@
+# Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model
+
+Satterlee, Zuo, Moon, Lee, Peterson, Kang. Sensors 25(19):6168, 2025. [doi:10.3390/s25196168](https://doi.org/10.3390/s25196168)
+
+## Verdict
+
+At publication the headline, 95.25% sentence accuracy on four command sentences from one participant [[1]](#ref-1), had no matched comparison and did not exceed what closed-set silent phrase decoding had already reached: 97.17% on 33 silent phrases across 15 subjects with a CTC decoder [[2]](#ref-2); the nearest EEG-plus-EMG figure today is the [concurrent] 95.3% on 64 silent words across eight participants [[3]](#ref-3). The moving-window word segmentation (M06) is behind, since 25 of 34 earlier silent sentence-level EMG decoders (Appendix) decode continuous signals with a learned alignment, and the trigram language model (M07) is standard. The one-EEG plus one-EMG wearable repeats the same group's uncited 2024 system and electrode sites [[4]](#ref-4). The language model was trained on the four test sentences (Sec. 4), so the corrected output is a four-way choice with a 25% chance level<!--calc-->, not open sentence recognition. The fusion gain after correction, 95.25% against 93.33% for EMG alone (Table 2), is about two test sentences<!--calc-->, and the EEG channel has no control for muscle activity, so EEG is not shown to add neural information.
+
+## Against the field, component by component
+
+### M06 Processing: word segmentation in continuous signals
+
+**Usual approach:** Of 34 earlier silent sentence-level decoders from surface EMG (Appendix), 20 decode the continuous signal with hidden Markov models [[5]](#ref-5), [[6]](#ref-6) and 5 with CTC [[2]](#ref-2); 7 synthesize speech frame by frame. None labels fixed windows by assumed word position (Appendix), the target's design: labels follow "the assumption of evenly spaced words" (Sec. 2.5.2).
+
+**State of the art:** On a closed phrase set, 97.17% on 33 silent phrases, 15 subjects, five-fold cross-validation, CTC with a language model (2023) [[2]](#ref-2); on open vocabulary, 12.2% WER for one speaker with LLM rescoring (2024) [[7]](#ref-7). The target is 1.92 points below it with one-eighth as many phrases<!--calc-->.
+
+The paper motivates the window with "prior studies have often relied on manual pauses between words" (Sec. 2.2), yet its own references decode continuous EMG speech [[5]](#ref-5), including "more than 1200 continuous phrases" at 8.9% WER [[6]](#ref-6), and CTC already removes "the need to locate ambiguous label boundaries" [[2]](#ref-2). The window needs the word count and order of every training sentence, which new sentences do not supply; the authors concede the spacing assumption may fail (Sec. 2.5.2). The group named segmentation as its open problem in 2024 [[4]](#ref-4). Verdict: behind the best comparable work [[2]](#ref-2). The fusion model ("PMLSF", Sec. 1) is called previously developed but is neither described nor cited; the closest description is the group's [concurrent] parallel multi-layer fusion of EMG and piezoelectric signals [[8]](#ref-8).
+
+### M07 Use-time language model fitted to the test sentences
+
+**Usual approach:** An n-gram model at decoding, in 18 of 25 earlier text-output silent EMG decoders (Appendix), typically a trigram trained on Broadcast News [[5]](#ref-5); the target trains its trigram on "the same set of military command phrases used in the experiments" (Sec. 4).
+
+**State of the art:** On a closed phrase set a language model adds 1.51 points, to 97.17% (2023) [[2]](#ref-2); on open vocabulary, LLM rescoring reaches 12.2% WER (2024) [[7]](#ref-7).
+
+Correction raises EMG sentence accuracy from 73.41% to 93.33% and EEG from 52.16% to 87.83% (Table 2), 19.92 and 35.67 points, more than ten times the 1.51 points on 33 phrases<!--calc-->: with four admissible sentences the model does most of the classifying. That language models "remain significantly underutilized in SSR research" (Sec. 1) does not hold against 18 of 25 earlier decoders (Appendix). Verdict: standard.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | One participant; 1,500 word and 400 sentence recordings | Prompted words or sentences | – | not reported |
+| M02 Training-only supervision | Window labels from assumed even word spacing | Text labels | – | standard |
+| M03 Training and adaptation | Word pretraining, sentence retraining | Per-user training | – | standard |
+| M04 Use-time action | Not stated | Silent articulation | – | not reported |
+| M05 Sensors | One EEG and one EMG channel, wireless | EEG fused with EMG in 2 of 4 earlier EEG-plus-EMG decoders (2) | – | standard |
+| M06 Processing and decoding | Siamese CNN on windows labelled by word position | HMM or CTC in 25 of 34 earlier decoders (25) | 97.17%, 33 silent phrases [[2]](#ref-2) | behind |
+| M07 Lexicon and LM | Trigram fitted to the four test sentences | n-gram model in 18 of 25 (18) | – | standard |
+| M08 Output | Word sequence, 10 words | Word sequence | – | standard |
+| M09 Confirmation | None | None | – | not applicable |
+| M10 Correction | None | None | – | not applicable |
+| M11 Reference construction | Prompted labels | Prompted text | – | standard |
+| M12 Evaluation | One participant, one split | Held-out test per subject | – | not reported |
+| M13 Device and cost | Bluetooth board, host computer | Offline processing | – | standard |
+
+## Where the claims outrun the evidence
+
+- **Larger systems.** "Comparable to or exceeding that of more complex systems" (Sec. 4) rests on comparisons such as citing Meltzner as "91.1% accuracy in classifying English phrases" (Sec. 1), where the source reports an 8.9% word error rate on a 2,200-word vocabulary [[6]](#ref-6).
+- **Fusion.** Before correction, fusion at 93.30% against EMG at 73.41% is called "slightly higher" (Sec. 3), and it exceeds fusion's own word-in-sentence accuracy of 91.24% (Table 2).
+- **EEG channel.** The electrode sits above the ear (Sec. 2.1), over the temporalis muscle<!--calc-->, and is read as speech planning (Sec. 1) without a rest or jaw-movement control, although EEG during articulation is confounded by myoelectric activity [[9]](#ref-9).
+- **Silent speech.** Sec. 2.2 does not say the words were mouthed and calls Corpus B "natural speech".
+
+The authors themselves list more participants, a larger vocabulary and motion artifacts as future work (Sec. 5).
+
+## What the field needs next
+
+- M06: the window method against CTC on the same recordings, tested on word orders absent from training.
+- M07: sentence accuracy without the language model and with one not built from the test sentences, with chance stated.
+- M05: an EEG site away from the jaw muscles and a mouth-movement control without speech.
+- M12: more participants and sessions, with intervals.
+
+## Questions for the authors
+
+- Did the participant articulate silently or aloud, and was audio recorded?
+- How many sentences were tested, and how is 95.25% obtained from them?
+- What is the PMLSF architecture, and where was it first published?
+- What is K, and was the trigram model trained on anything besides the four sentences?
+
+## Appendix: literature search
+
+- **M06, silent-emg-eeg-sentence-decoding-word-boundaries.** Inclusion rule: silent-speech decoders from surface EMG (alone or with EEG) that output word, syllable or character sequences or speech for phrases or sentences, classified by how word boundaries in continuous signals are handled; reviews, EEG perception studies, speech-to-EMG generation and system descriptions without results excluded; versions once; every sentence-level decoder the target cites added. Counts: slot-filled 7,345 unique studies scanned; pattern match 64 unique studies; filtered population 34 prior studies (30 from the keyword set, 4 from the target's citations): HMM 20, CTC 5, frame-wise synthesis 7, isolated-word classification 1, whole-utterance classification 1, fixed windows labelled by assumed word position 0 (confirmed, unique studies). Known-item recall 0.5 (3 of 6; the three missed works were added from the target's citations). Read: [[2]](#ref-2), [[6]](#ref-6), [[5]](#ref-5), [[4]](#ref-4).
+- **M07, emg-recognition-grammar-and-language-model.** Inclusion rule: the 25 text-output decoders of the M06 population, classified by the use-time language constraint named in the source. Counts: pattern match 64 unique studies; n-gram model 18, finite-state grammar 2, vocabulary or lexicon only 4, n-gram with LLM rescoring 1 (confirmed). Known-item recall 0.67 for the topic keywords (Meltzner 2018 missed, added from the target's citations). Read: [[2]](#ref-2), [[5]](#ref-5), [[7]](#ref-7).
+- **M05, eeg-emg-fusion-speech-decoding.** Inclusion rule: speech-content decoders recording scalp EEG with surface EMG of the speech muscles, classified by fusion versus artifact control and by channel count. Counts: pattern match 30 unique studies; filtered population 4 prior decoders: fused 2 [[10]](#ref-10), [[4]](#ref-4), EMG as artifact control 2 [[9]](#ref-9) (confirmed). Known-item recall 1.0 with the target found under its PubMed Central entry (0.67 when the publisher entry is required). Read: [[10]](#ref-10), [[4]](#ref-4), [[9]](#ref-9), [[3]](#ref-3).
+- Cut-off: prior means first public before 2025-04; [concurrent] 2025-04 to 2026-04.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Satterlee, N., Zuo, X., Moon, K., Lee, S. Q., Peterson, M., Kang, J. S. “Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model.” *Sensors*, 2025, 25(19), 6168. doi:[10.3390/s25196168](https://doi.org/10.3390/s25196168). [wiki: doi-10.3390-s25196168](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3390-s25196168/article.md) [wiki: pmc-12526642-emg-eeg-ssi](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-12526642-emg-eeg-ssi/article.md) [wiki: pmc-12526642-emgeeg-snn](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-12526642-emgeeg-snn/article.md)
+2. <a id="ref-2"></a>Chen, X., Zhang, X., Chen, X., Chen, X. “Decoding Silent Speech Based on High-Density Surface Electromyogram Using Spatiotemporal Neural Network.” *IEEE Transactions on Neural Systems and Rehabilitation Engineering*, 2023, 31, 2069-2078. doi:[10.1109/TNSRE.2023.3266299](https://doi.org/10.1109/TNSRE.2023.3266299). [wiki: tnsre-3266299-hdsemg](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/tnsre-3266299-hdsemg/article.md) [wiki: doi-10.1109-tnsre.2023.3266299](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-tnsre.2023.3266299/article.md)
+3. <a id="ref-3"></a>Inoue, M., Sato, M., Tomeoka, K., Nah, N., Hatakeyama, E., Arulkumaran, K., et al. “A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations.” *Proc. Interspeech 2025*, 2025, 5603-5607. doi:[10.21437/Interspeech.2025-1183](https://doi.org/10.21437/Interspeech.2025-1183). arXiv:[2506.13835](https://arxiv.org/abs/2506.13835). [concurrent] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-silent-speech-decoding-system-from-eeg-and-emg-with-heterogenous-electrode-configurations) [wiki: arxiv-2506.13835](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2506.13835/article.md) [wiki: isca-inoue25b-eegemg](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-inoue25b-eegemg/article.md) [wiki: isca-inoue25b_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-inoue25b_interspeech/article.md)
+4. <a id="ref-4"></a>Moon, K. S., Kang, J. S., Lee, S. Q., Thompson, J., Satterlee, N. “Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments.” *Sensors*, 2024, 24(13), 4125. doi:[10.3390/s24134125](https://doi.org/10.3390/s24134125). [wiki: doi-10.3390-s24134125](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3390-s24134125/article.md) [wiki: pmc-11244127-eeg-emg-mouth](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-11244127-eeg-emg-mouth/article.md) [wiki: pmc-11244127-mouthmotion](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-11244127-mouthmotion/article.md)
+5. <a id="ref-5"></a>Schultz, T., Wand, M. “Modeling Coarticulation in EMG-based Continuous Speech Recognition.” *Speech Communication*, 2010, 52(4), 341-353. doi:[10.1016/j.specom.2009.12.002](https://doi.org/10.1016/j.specom.2009.12.002). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/modeling-coarticulation-in-emg-based-continuous-speech-recognition) [wiki: doi-10.1016-j.specom.2009.12.002](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1016-j.specom.2009.12.002/article.md)
+6. <a id="ref-6"></a>Meltzner, G. S., Heaton, J. T., Deng, Y., De Luca, G., Roy, S. H., Kline, J. C. “Development of sEMG sensors and algorithms for silent speech recognition.” *Journal of Neural Engineering*, 2018, 15(4), 046031. doi:[10.1088/1741-2552/aac965](https://doi.org/10.1088/1741-2552/aac965). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/development-of-semg-sensors-and-algorithms-for-silent-speech-recognition) [wiki: doi-10.1088-1741-2552-aac965](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2552-aac965/article.md)
+7. <a id="ref-7"></a>Benster, T., Wilson, G., Elisha, R., Willett, F. R., Druckmann, S. “A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition.” *arXiv preprint*, 2024. doi:[10.48550/arXiv.2403.05583](https://doi.org/10.48550/arXiv.2403.05583). arXiv:[2403.05583](https://arxiv.org/abs/2403.05583). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition) [wiki: arxiv-2403.05583](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2403.05583/article.md)
+8. <a id="ref-8"></a>Kang, J. S., Moon, K. S., Lee, S. Q., Satterlee, N., Zuo, X. “A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors.” *Sensors*, 2025, 25(8), 2624. doi:[10.3390/s25082624](https://doi.org/10.3390/s25082624). [concurrent] [wiki: pmc-12031478-emg-pzt-siltext](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-12031478-emg-pzt-siltext/article.md)
+9. <a id="ref-9"></a>Sato, M., Kabe, Y., Nobe, S., Yoshida, A., Inoue, M., Shimizu, M., et al. “Delineating neural contributions to electroencephalogram-based speech decoding.” *bioRxiv*, 2024. doi:[10.1101/2024.05.09.591996](https://doi.org/10.1101/2024.05.09.591996). [wiki: doi-10.1101-2024.05.09.591996](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1101-2024.05.09.591996/article.md)
+10. <a id="ref-10"></a>Li, H., Wang, M., Gao, H., Zhao, S., Li, G., Wang, Y. “Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography.” *Proc. Interspeech 2023*, 2023, 1184-1188. doi:[10.21437/Interspeech.2023-805](https://doi.org/10.21437/Interspeech.2023-805). [wiki: isca-li23l-eegemgssi](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-li23l-eegemgssi/article.md) [wiki: isca-li23l_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-li23l_interspeech/article.md)
