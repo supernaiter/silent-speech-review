@@ -2,6 +2,44 @@
 
 Topics searched for this component across the whole field, and the confirmed papers. Each table lists every candidate found in the ledgers and full texts, read and marked include or exclude.
 
+## audible-and-murmur-mode-integration
+
+- Table: [`audible-and-murmur-mode-integration.csv`](audible-and-murmur-mode-integration.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Speech recognizers with text output whose test input is a skin-, bone- or tissue-conducted acoustic sensor (NAM, throat, earplug or bone-conduction microphone) in any speaking mode, or an acoustic recording of unvoiced speech (whisper, murmur); merged by real title, plus every recognizer the target cites. Candidates: records whose title or component text names murmur, NAM, whisper, throat, bone-, body- or tissue-conducted speech, and the target reference list. Boundary: enhancement, conversion, speaker recognition, mode classification without a recognizer, one-page abstracts, theses that compile counted papers, and non-acoustic silent-speech recognizers (EMG, ultrasound, video) are excluded; works with no record in the collection are decided on the citing paper's description. Classified by whether one system accepts both audible speech and an unvoiced mode at test and decides between them (mode selection, parallel decoding or one shared model). Boundary: recognizing each mode in separate experiments does not count.
+- Used in: [Unvoiced Speech Recognition Using Tissue-Conductive Acoustic Sensor](../../reviews/unvoiced-speech-recognition-using-tissue-conductive-acoustic-sensor/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Acoustic analysis and recognition of whispered speech (Itoh, Takeda, Itakura, ASRU 2001) |  |  |
+| Experiments on recognition of lavalier microphone speech and whispered speech in real world environments |  |  |
+| Combining standard and throat microphones for robust speech recognition (IEEE SPL 2003) |  |  |
+| Non-audible murmur recognition input interface using stethoscopic microphone attached to the skin / Non-audible murmur recognition |  |  |
+| Accurate hidden Markov models for non-audible murmur (NAM) recognition based on iterative supervised adaptation |  |  |
+| On the feasibility of ASR in extreme noise using the PARAT earplug communication terminal (ASRU 2003) |  |  |
+| Non-audible murmur recognition (IEICE D-II 2004; English version 2006) |  |  |
+| Audible (normal) speech and inaudible murmur recognition using NAM microphone |  |  |
+| Non-audible murmur (NAM) speech recognition using a stethoscopic NAM microphone |  |  |
+| Adaptation for soft whisper recognition using a throat microphone |  |  |
+| Combination of standard and throat microphones for robust speech recognition in highly noisy environments |  |  |
+| Non-audible murmur (NAM) recognition in noisy environments (master thesis) |  |  |
+| Whispery speech recognition using adapted articulatory features |  |  |
+| Remodeling of the sensor for non-audible murmur (NAM) |  |  |
+| Investigating the role of the Lombard reflex in non-audible murmur (NAM) recognition |  |  |
+| Applications of NAM microphones in speech recognition for privacy in human-machine communication (Interspeech 2005); same experiments reported in sOc-EUSAI 2005 (A tissue-conductive acoustic sensor applied in speech recognition for privacy) and SPECOM 2005 (Tissue-conductive unvoiced speech recognition in clean and noisy environments) |  |  |
+| Development of soft silicone conduction type NAM microphones (IEICE D J89-D(8)) |  |  |
+| Development of an optimized feature extraction algorithm for throat signal analysis |  |  |
+| Exploiting visual information for NAM recognition |  |  |
+| Accuracy improvement of acoustic models for non-audible murmur recognition (master thesis) |  |  |
+| Non-audible murmur recognition based on fusion of audio and visual streams |  |  |
+| An analytic modeling approach to enhancing throat microphone speech commands for keyword spotting |  |  |
+| Acoustic model training for non-audible murmur recognition using transformed normal speech data |  |  |
+| Enhancing the efficiency of voice controlled wheelchairs using NAM for recognizing partial speech in Tamil |  |  |
+| Knowledge distillation for throat microphone speech recognition |  |  |
+| Effects of microphone mounting location and gender on accuracy in speech recognition using a throat microphone |  |  |
+| WhisperMask: a noise suppressive mask-type microphone for whisper speech |  |  |
+| Whisphone: whispering input earbuds |  |  |
+| NasoVoce: a nose-mounted low-audibility speech interface |  |  |
+
 ## covert-speech-decoding-with-paired-overt-condition
 
 - Table: [`covert-speech-decoding-with-paired-overt-condition.csv`](covert-speech-decoding-with-paired-overt-condition.csv) (5595 slot-filled, 777 pattern match, usual design in 10, 6 read in full)

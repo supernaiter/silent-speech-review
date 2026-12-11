@@ -442,6 +442,44 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading, VSR and AVSR decoders of the shared population (610 unique, dated against 2020-03), classified by whether training goes beyond token-level cross-entropy with teacher forcing or CTC through (a) a policy-gradient or other reinforcement-learning objective with a task-metric reward, (b) sequence-level expected-error training (MWER, minimum Bayes risk, sMBR, MPE), or (c) sampling from the decoder's own outputs during training (scheduled sampling, professor forcing). Boundary: MMI is sequence-discriminative but not error-based and is counted separately as a mention; reinforcement learning used only for fusion weights or attention boundaries counts as (a) only when its reward is a recognition metric; mentions in background or reference lists are not uses; versions merged; target excluded. A term step over the texts of the whole collection (all signal types) checks the same three designs.
 - Used in: [Leveraging Modality-specific Representations for Audio-visual Speech Recognition via Reinforcement Learning](../../reviews/leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l/), [Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading](../../reviews/pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading/)
 
+## lombard-condition-training-for-murmur-recognition
+
+- Table: [`lombard-condition-training-for-murmur-recognition.csv`](lombard-condition-training-for-murmur-recognition.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Speech recognizers with text output whose test input is a skin-, bone- or tissue-conducted acoustic sensor (NAM, throat, earplug or bone-conduction microphone) in any speaking mode, or an acoustic recording of unvoiced speech (whisper, murmur); merged by real title, plus every recognizer the target cites. Candidates: records whose title or component text names murmur, NAM, whisper, throat, bone-, body- or tissue-conducted speech, and the target reference list. Boundary: enhancement, conversion, speaker recognition, mode classification without a recognizer, one-page abstracts, theses that compile counted papers, and non-acoustic silent-speech recognizers (EMG, ultrasound, video) are excluded; works with no record in the collection are decided on the citing paper's description. Classified by the speaking condition of the acoustic-model training or adaptation data: clean (quiet) speech only, noise added digitally to clean recordings, or speech produced while the talker hears noise (Lombard speech). Boundary: testing on Lombard speech without training on it does not count.
+- Used in: [Unvoiced Speech Recognition Using Tissue-Conductive Acoustic Sensor](../../reviews/unvoiced-speech-recognition-using-tissue-conductive-acoustic-sensor/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Acoustic analysis and recognition of whispered speech (Itoh, Takeda, Itakura, ASRU 2001) |  |  |
+| Experiments on recognition of lavalier microphone speech and whispered speech in real world environments |  |  |
+| Combining standard and throat microphones for robust speech recognition (IEEE SPL 2003) |  |  |
+| Non-audible murmur recognition input interface using stethoscopic microphone attached to the skin / Non-audible murmur recognition |  |  |
+| Accurate hidden Markov models for non-audible murmur (NAM) recognition based on iterative supervised adaptation |  |  |
+| On the feasibility of ASR in extreme noise using the PARAT earplug communication terminal (ASRU 2003) |  |  |
+| Non-audible murmur recognition (IEICE D-II 2004; English version 2006) |  |  |
+| Audible (normal) speech and inaudible murmur recognition using NAM microphone |  |  |
+| Non-audible murmur (NAM) speech recognition using a stethoscopic NAM microphone |  |  |
+| Adaptation for soft whisper recognition using a throat microphone |  |  |
+| Combination of standard and throat microphones for robust speech recognition in highly noisy environments |  |  |
+| Non-audible murmur (NAM) recognition in noisy environments (master thesis) |  |  |
+| Whispery speech recognition using adapted articulatory features |  |  |
+| Remodeling of the sensor for non-audible murmur (NAM) |  |  |
+| Investigating the role of the Lombard reflex in non-audible murmur (NAM) recognition |  |  |
+| Applications of NAM microphones in speech recognition for privacy in human-machine communication (Interspeech 2005); same experiments reported in sOc-EUSAI 2005 (A tissue-conductive acoustic sensor applied in speech recognition for privacy) and SPECOM 2005 (Tissue-conductive unvoiced speech recognition in clean and noisy environments) |  |  |
+| Development of soft silicone conduction type NAM microphones (IEICE D J89-D(8)) |  |  |
+| Development of an optimized feature extraction algorithm for throat signal analysis |  |  |
+| Exploiting visual information for NAM recognition |  |  |
+| Accuracy improvement of acoustic models for non-audible murmur recognition (master thesis) |  |  |
+| Non-audible murmur recognition based on fusion of audio and visual streams |  |  |
+| An analytic modeling approach to enhancing throat microphone speech commands for keyword spotting |  |  |
+| Acoustic model training for non-audible murmur recognition using transformed normal speech data |  |  |
+| Enhancing the efficiency of voice controlled wheelchairs using NAM for recognizing partial speech in Tamil |  |  |
+| Knowledge distillation for throat microphone speech recognition |  |  |
+| Effects of microphone mounting location and gender on accuracy in speech recognition using a throat microphone |  |  |
+| WhisperMask: a noise suppressive mask-type microphone for whisper speech |  |  |
+| Whisphone: whispering input earbuds |  |  |
+| NasoVoce: a nose-mounted low-audibility speech interface |  |  |
+
 ## modality-dropout-training
 
 - Table: [`modality-dropout-training.csv`](modality-dropout-training.csv) (1526 slot-filled, 21 pattern match, usual design in 38, 2 read in full)

@@ -1,0 +1,645 @@
+{
+ "topic": "audible-and-murmur-mode-integration",
+ "slot": "M04",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "title or component text: murmur|\\bNAM\\b|whisper|throat micro|body-, bone- or tissue-conduct; plus the target reference list",
+ "scope": "component records + main text (reference lists removed)",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_unique": 5595,
+  "string_match_unique": 39,
+  "fulltext_only_folders": 0,
+  "note": "string_match_unique = candidate studies after merging versions by real title, every one decided; slot_filled_unique = studies in the whole collection with this component recorded"
+ },
+ "dated_population": {
+  "cutoffs": "target first public 2006-09 (published online 27 Sep 2006; received 22 Sep 2005); prior = first public before 2006-03, [concurrent] = 2006-03 to 2007-03, [later] = after 2007-03",
+  "bins": {
+   "include prior": 16,
+   "exclude prior": 5,
+   "exclude concurrent": 4,
+   "include concurrent": 1,
+   "include later": 12,
+   "exclude later": 1
+  },
+  "included_prior": 16,
+  "included_prior_body_conducted": 14,
+  "included_concurrent": 1,
+  "included_later": 12,
+  "excluded_total": 10,
+  "candidates_total": 39
+ },
+ "used_by": [
+  "unvoiced-speech-recognition-using-tissue-conductive-acoustic-sensor"
+ ],
+ "inclusion_rule": "Speech recognizers with text output whose test input is a skin-, bone- or tissue-conducted acoustic sensor (NAM, throat, earplug or bone-conduction microphone) in any speaking mode, or an acoustic recording of unvoiced speech (whisper, murmur); merged by real title, plus every recognizer the target cites. Candidates: records whose title or component text names murmur, NAM, whisper, throat, bone-, body- or tissue-conducted speech, and the target reference list. Boundary: enhancement, conversion, speaker recognition, mode classification without a recognizer, one-page abstracts, theses that compile counted papers, and non-acoustic silent-speech recognizers (EMG, ultrasound, video) are excluded; works with no record in the collection are decided on the citing paper's description. Classified by whether one system accepts both audible speech and an unvoiced mode at test and decides between them (mode selection, parallel decoding or one shared model). Boundary: recognizing each mode in separate experiments does not count.",
+ "usual_approach": {
+  "design": "one speaking mode per recognizer",
+  "n": 15,
+  "tier": "pattern match",
+  "population_unique": 16,
+  "pids": [
+   "doi-10.1109-icassp.2003.1200069",
+   "isca-jou04_interspeech",
+   "isca-tatara02_icslp"
+  ],
+  "note": "16 prior recognizers: {\"single mode\": 14, \"single mode per test\": 1, \"audible and murmur in one system (GMM selection; parallel recognizers)\": 1}; main-text keyword scan for audible/normal speech beside murmur/whisper over the collection: prior hits decided, only EUSIPCO 2004 (same group) integrates both modes; the other prior hits compare spectra or record control conditions."
+ },
+ "recall_check": {
+  "scope": "main text of all 16 included prior studies with source text, every keyword hit decided",
+  "decision": "only naist-4544 accepts both modes in one system"
+ },
+ "fulltext_step": {
+  "pattern": "(audible|normal|voiced) speech and (murmur|whisper), either order; main text",
+  "prior_hits": [
+   {
+    "pid": "doi-10.1093-ietisy-e89-d.1.1",
+    "year": 2006,
+    "hits": 2
+   },
+   {
+    "pid": "doi-10.21437-interspeech.2005-215",
+    "year": 2005,
+    "hits": 1
+   },
+   {
+    "pid": "ieice-e89d-nakajima-nam-2006",
+    "year": 2006,
+    "hits": 2
+   },
+   {
+    "pid": "ieice2004-nakajima-nam-recognition",
+    "year": 2004,
+    "hits": 1
+   },
+   {
+    "pid": "isca-nakajima05_interspeech",
+    "year": 2005,
+    "hits": 1
+   },
+   {
+    "pid": "naist-4544",
+    "year": 2004,
+    "hits": 3
+   },
+   {
+    "pid": "naist-4825",
+    "year": 2005,
+    "hits": 1
+   },
+   {
+    "pid": "naist-specom2005-nam",
+    "year": 2005,
+    "hits": 1
+   },
+   {
+    "pid": "oa-W2281035153",
+    "year": 2005,
+    "hits": 1
+   }
+  ],
+  "decision": "naist-4544 integrates both modes (GMM selection, parallel recognizers); all other prior hits are spectra, control recordings or citations of naist-4544"
+ },
+ "sota_candidates": [
+  {
+   "pid": "naist-4544",
+   "year": 2004,
+   "metric": "average word accuracy over audible and murmur test utterances, GMM selection or parallel recognizers, stethoscopic NAM",
+   "value": 92.1,
+   "unit": "%"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "naist-4544",
+  "year": 2004,
+  "metric": "average word accuracy over audible and murmur test utterances, GMM selection or parallel recognizers, stethoscopic NAM, 20k dictation",
+  "value": 92.1,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1155-2007-94068",
+   "role": "target",
+   "loc": "Sec. 6.3",
+   "quote": "the combined HMM method achieved 91.4%"
+  },
+  {
+   "pid": "naist-4544",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "In both cases, we achieved a 92.1% word accuracy on average"
+  },
+  {
+   "pid": "naist-4544",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "In both cases, we achieved a 92.1% word accuracy on average"
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "t:itoh2001whisper",
+   "pids": [
+    "t:itoh2001whisper"
+   ],
+   "key": "t:acousticanalysisandrecognitionofwhisperedspeechitohtakedaitakuraasru2001",
+   "title": "Acoustic analysis and recognition of whispered speech (Itoh, Takeda, Itakura, ASRU 2001)",
+   "first_public": "2001-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "no record in the collection; decided on the citing paper's description (Tatara 2002 ref. [5])",
+   "design": "single mode"
+  },
+  {
+   "pid": "isca-tatara02_icslp",
+   "pids": [
+    "isca-tatara02_icslp"
+   ],
+   "key": "t:experimentsonrecognitionoflavaliermicrophonespeechandwhisperedspeechinrealworlde",
+   "title": "Experiments on recognition of lavalier microphone speech and whispered speech in real world environments",
+   "first_public": "2002-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "design": "single mode per test"
+  },
+  {
+   "pid": "t:graciarena2003combining",
+   "pids": [
+    "t:graciarena2003combining"
+   ],
+   "key": "t:combiningstandardandthroatmicrophonesforrobustspeechrecognitionieeespl2003",
+   "title": "Combining standard and throat microphones for robust speech recognition (IEEE SPL 2003)",
+   "first_public": "2003-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "no record in the collection; decided on the citing paper's description (Graciarena 2004 Sec. 1; target ref. [4])",
+   "design": "single mode"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2003.1200069",
+   "pids": [
+    "doi-10.1109-icassp.2003.1200069",
+    "isca-nakajima03_eurospeech"
+   ],
+   "key": "t:nonaudiblemurmurrecognitioninputinterfaceusingstethoscopicmicrophoneattachedtoth",
+   "title": "Non-audible murmur recognition input interface using stethoscopic microphone attached to the skin / Non-audible murmur recognition",
+   "first_public": "2003-04",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "ICASSP and Eurospeech 2003 report one experiment",
+   "design": "single mode"
+  },
+  {
+   "pid": "asru2003-heracleous-iterative-mllr-nam",
+   "pids": [
+    "asru2003-heracleous-iterative-mllr-nam"
+   ],
+   "key": "t:accuratehiddenmarkovmodelsfornonaudiblemurmurnamrecognitionbasedoniterativesuper",
+   "title": "Accurate hidden Markov models for non-audible murmur (NAM) recognition based on iterative supervised adaptation",
+   "first_public": "2003-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "design": "single mode"
+  },
+  {
+   "pid": "t:strand2003parat",
+   "pids": [
+    "t:strand2003parat"
+   ],
+   "key": "t:onthefeasibilityofasrinextremenoiseusingtheparatearplugcommunicationterminalasru",
+   "title": "On the feasibility of ASR in extreme noise using the PARAT earplug communication terminal (ASRU 2003)",
+   "first_public": "2003-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "no record in the collection; decided on the citing paper's description (target ref. [5])",
+   "design": "single mode"
+  },
+  {
+   "pid": "ieice2004-nakajima-nam-recognition",
+   "pids": [
+    "ieice2004-nakajima-nam-recognition",
+    "ieice-e89d-nakajima-nam-2006",
+    "doi-10.1093-ietisy-e89-d.1.1"
+   ],
+   "key": "t:nonaudiblemurmurrecognitionieicedii2004englishversion2006",
+   "title": "Non-audible murmur recognition (IEICE D-II 2004; English version 2006)",
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "Japanese 2004 and English 2006 versions merged",
+   "design": "single mode"
+  },
+  {
+   "pid": "naist-4544",
+   "pids": [
+    "naist-4544"
+   ],
+   "key": "t:audiblenormalspeechandinaudiblemurmurrecognitionusingnammicrophone",
+   "title": "Audible (normal) speech and inaudible murmur recognition using NAM microphone",
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "design": "audible and murmur in one system (GMM selection; parallel recognizers)"
+  },
+  {
+   "pid": "isca-heracleous04_interspeech",
+   "pids": [
+    "isca-heracleous04_interspeech",
+    "isca-heracleous04-interspeech"
+   ],
+   "key": "t:nonaudiblemurmurnamspeechrecognitionusingastethoscopicnammicrophone",
+   "title": "Non-audible murmur (NAM) speech recognition using a stethoscopic NAM microphone",
+   "first_public": "2004-10",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "design": "single mode"
+  },
+  {
+   "pid": "isca-jou04_interspeech",
+   "pids": [
+    "isca-jou04_interspeech",
+    "isca-jou04-interspeech"
+   ],
+   "key": "t:adaptationforsoftwhisperrecognitionusingathroatmicrophone",
+   "title": "Adaptation for soft whisper recognition using a throat microphone",
+   "first_public": "2004-10",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "design": "single mode"
+  },
+  {
+   "pid": "isca-graciarena04_interspeech",
+   "pids": [
+    "isca-graciarena04_interspeech",
+    "isca-graciarena04-interspeech"
+   ],
+   "key": "t:combinationofstandardandthroatmicrophonesforrobustspeechrecognitioninhighlynoisy",
+   "title": "Combination of standard and throat microphones for robust speech recognition in highly noisy environments",
+   "first_public": "2004-10",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "design": "single mode"
+  },
+  {
+   "pid": "naist-msc2005-takenae-nam-noise",
+   "pids": [
+    "naist-msc2005-takenae-nam-noise"
+   ],
+   "key": "t:nonaudiblemurmurnamrecognitioninnoisyenvironmentsmasterthesis",
+   "title": "Non-audible murmur (NAM) recognition in noisy environments (master thesis)",
+   "first_public": "2005-02",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "spectral-subtraction models built from adaptation data with superimposed noise (Sec. 5.4.1)",
+   "design": "single mode"
+  },
+  {
+   "pid": "isca-whispery05",
+   "pids": [
+    "isca-whispery05"
+   ],
+   "key": "t:whisperyspeechrecognitionusingadaptedarticulatoryfeatures",
+   "title": "Whispery speech recognition using adapted articulatory features",
+   "first_public": "2005-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "design": "single mode"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2005-215",
+   "pids": [
+    "doi-10.21437-interspeech.2005-215",
+    "isca-nakajima05_interspeech"
+   ],
+   "key": "t:remodelingofthesensorfornonaudiblemurmurnam",
+   "title": "Remodeling of the sensor for non-audible murmur (NAM)",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "design": "single mode"
+  },
+  {
+   "pid": "isca-heracleous05b_interspeech",
+   "pids": [
+    "isca-heracleous05b_interspeech"
+   ],
+   "key": "t:investigatingtheroleofthelombardreflexinnonaudiblemurmurnamrecognition",
+   "title": "Investigating the role of the Lombard reflex in non-audible murmur (NAM) recognition",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "Lombard murmur used for testing only",
+   "design": "single mode"
+  },
+  {
+   "pid": "isca-heracleous05_interspeech",
+   "pids": [
+    "isca-heracleous05_interspeech",
+    "naist-4824",
+    "doi-10.1145-1107548.1107577",
+    "naist-4825",
+    "naist-specom2005-nam",
+    "oa-W2281035153"
+   ],
+   "key": "t:applicationsofnammicrophonesinspeechrecognitionforprivacyinhumanmachinecommunica",
+   "title": "Applications of NAM microphones in speech recognition for privacy in human-machine communication (Interspeech 2005); same experiments reported in sOc-EUSAI 2005 (A tissue-conductive acoustic sensor applied in speech recognition for privacy) and SPECOM 2005 (Tissue-conductive unvoiced speech recognition in clean and noisy environments)",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "three reports of one experiment (silicon 93.9% and stethoscope 88.9%, 350 adaptation and 48 test utterances) counted once",
+   "design": "single mode"
+  },
+  {
+   "pid": "naist-phd2005-nakajima-nam-interface",
+   "pids": [
+    "naist-phd2005-nakajima-nam-interface"
+   ],
+   "key": "t:naminterfacecommunicationdoctoralthesis",
+   "title": "NAM interface communication (doctoral thesis)",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "compiles experiments counted under the 2003-2005 Nakajima papers"
+  },
+  {
+   "pid": "t:zheng2003airbone",
+   "pids": [
+    "t:zheng2003airbone"
+   ],
+   "key": "t:airandboneconductiveintegratedmicrophonesforrobustspeechdetectionandenhancementa",
+   "title": "Air- and bone-conductive integrated microphones for robust speech detection and enhancement (ASRU 2003)",
+   "first_public": "2003-12",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "detection and enhancement, no recognizer (target ref. [2])"
+  },
+  {
+   "pid": "t:liu2005leakage",
+   "pids": [
+    "t:liu2005leakage"
+   ],
+   "key": "t:leakagemodelandteethclackremovalforairandboneconductiveintegratedmicrophonesicas",
+   "title": "Leakage model and teeth clack removal for air- and bone-conductive integrated microphones (ICASSP 2005)",
+   "first_public": "2005-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "enhancement, no recognizer (target ref. [3])"
+  },
+  {
+   "pid": "isca-yegnanarayana04_interspeech",
+   "pids": [
+    "isca-yegnanarayana04_interspeech",
+    "isca-yegnanarayana04-interspeech"
+   ],
+   "key": "t:throatmicrophonesignalforspeakerrecognition",
+   "title": "Throat microphone signal for speaker recognition",
+   "first_public": "2004-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "speaker recognition"
+  },
+  {
+   "pid": "isca-manabe03_eurospeech",
+   "pids": [
+    "isca-manabe03_eurospeech"
+   ],
+   "key": "t:speechrecognitionusingemgmimespeechrecognition",
+   "title": "Speech recognition using EMG; mime speech recognition",
+   "first_public": "2003-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "non-acoustic signal; sensor, mode-switching and training-condition designs not comparable"
+  },
+  {
+   "pid": "asa2006-kojima-nam-speaker-verification",
+   "pids": [
+    "asa2006-kojima-nam-speaker-verification",
+    "isca-kojima06_interspeech"
+   ],
+   "key": "t:speakerverificationwithnonaudiblemurmursegments",
+   "title": "Speaker verification with non-audible murmur segments",
+   "first_public": "2006",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "speaker verification"
+  },
+  {
+   "pid": "isca-nakagiri06_interspeech",
+   "pids": [
+    "isca-nakagiri06_interspeech"
+   ],
+   "key": "t:namtowhispervoiceconversion",
+   "title": "NAM-to-whisper voice conversion",
+   "first_public": "2006-09",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "conversion, no recognizer"
+  },
+  {
+   "pid": "isca-nakamura06b_interspeech",
+   "pids": [
+    "isca-nakamura06b_interspeech"
+   ],
+   "key": "t:speakingaidsystemfortotallaryngectomeesusingvoiceconversionofbodytransmittedarti",
+   "title": "Speaking aid system for total laryngectomees using voice conversion of body transmitted artificial speech",
+   "first_public": "2006-09",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "conversion, no recognizer"
+  },
+  {
+   "pid": "asa2006-nakajima-urethane-nam-mic",
+   "pids": [
+    "asa2006-nakajima-urethane-nam-mic"
+   ],
+   "key": "t:methodsoffittinganonaudiblemurmurmicrophonefordailyuse",
+   "title": "Methods of fitting a nonaudible murmur microphone for daily use",
+   "first_public": "2006-12",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "one-page abstract on microphone fitting"
+  },
+  {
+   "pid": "ieice2006-nakajima-soft-silicone-nam-mic",
+   "pids": [
+    "ieice2006-nakajima-soft-silicone-nam-mic"
+   ],
+   "key": "t:developmentofsoftsiliconeconductiontypenammicrophonesieicedj89d8",
+   "title": "Development of soft silicone conduction type NAM microphones (IEICE D J89-D(8))",
+   "first_public": "2006-08",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": ""
+  },
+  {
+   "pid": "doi-10.4218-etrij.07.0506.0040",
+   "pids": [
+    "doi-10.4218-etrij.07.0506.0040"
+   ],
+   "key": "t:developmentofanoptimizedfeatureextractionalgorithmforthroatsignalanalysis",
+   "title": "Development of an optimized feature extraction algorithm for throat signal analysis",
+   "first_public": "2007-06",
+   "bin": "later",
+   "decision": "include",
+   "reason": ""
+  },
+  {
+   "pid": "isca-zhang07d_interspeech",
+   "pids": [
+    "isca-zhang07d_interspeech"
+   ],
+   "key": "t:analysisandclassificationofspeechmodewhisperedthroughshouted",
+   "title": "Analysis and classification of speech mode: whispered through shouted",
+   "first_public": "2007-08",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "mode classification, no recognizer"
+  },
+  {
+   "pid": "doi-10.1587-elex.6.77",
+   "pids": [
+    "doi-10.1587-elex.6.77"
+   ],
+   "key": "t:exploitingvisualinformationfornamrecognition",
+   "title": "Exploiting visual information for NAM recognition",
+   "first_public": "2009-01",
+   "bin": "later",
+   "decision": "include",
+   "reason": ""
+  },
+  {
+   "pid": "naist-msc2009-nagai-nam-sat",
+   "pids": [
+    "naist-msc2009-nagai-nam-sat"
+   ],
+   "key": "t:accuracyimprovementofacousticmodelsfornonaudiblemurmurrecognitionmasterthesis",
+   "title": "Accuracy improvement of acoustic models for non-audible murmur recognition (master thesis)",
+   "first_public": "2009-02",
+   "bin": "later",
+   "decision": "include",
+   "reason": ""
+  },
+  {
+   "pid": "isca-heracleous10_interspeech",
+   "pids": [
+    "isca-heracleous10_interspeech",
+    "isca-heracleous10-nam",
+    "isca-heracleous10"
+   ],
+   "key": "t:nonaudiblemurmurrecognitionbasedonfusionofaudioandvisualstreams",
+   "title": "Non-audible murmur recognition based on fusion of audio and visual streams",
+   "first_public": "2010-09",
+   "bin": "later",
+   "decision": "include",
+   "reason": ""
+  },
+  {
+   "pid": "isca-cai10_interspeech",
+   "pids": [
+    "isca-cai10_interspeech",
+    "isca-cai10"
+   ],
+   "key": "t:ananalyticmodelingapproachtoenhancingthroatmicrophonespeechcommandsforkeywordspo",
+   "title": "An analytic modeling approach to enhancing throat microphone speech commands for keyword spotting",
+   "first_public": "2010-09",
+   "bin": "later",
+   "decision": "include",
+   "reason": ""
+  },
+  {
+   "pid": "icassp2011-babani-transformed-nam-sat",
+   "pids": [
+    "icassp2011-babani-transformed-nam-sat",
+    "oa-W2270281106",
+    "naist-babani-nam-sat"
+   ],
+   "key": "t:acousticmodeltrainingfornonaudiblemurmurrecognitionusingtransformednormalspeechd",
+   "title": "Acoustic model training for non-audible murmur recognition using transformed normal speech data",
+   "first_public": "2011-05",
+   "bin": "later",
+   "decision": "include",
+   "reason": ""
+  },
+  {
+   "pid": "doi-10.4236-cs.2016.710247",
+   "pids": [
+    "doi-10.4236-cs.2016.710247"
+   ],
+   "key": "t:enhancingtheefficiencyofvoicecontrolledwheelchairsusingnamforrecognizingpartials",
+   "title": "Enhancing the efficiency of voice controlled wheelchairs using NAM for recognizing partial speech in Tamil",
+   "first_public": "2016-08",
+   "bin": "later",
+   "decision": "include",
+   "reason": ""
+  },
+  {
+   "pid": "isca-suzuki19_interspeech",
+   "pids": [
+    "isca-suzuki19_interspeech"
+   ],
+   "key": "t:knowledgedistillationforthroatmicrophonespeechrecognition",
+   "title": "Knowledge distillation for throat microphone speech recognition",
+   "first_public": "2019-09",
+   "bin": "later",
+   "decision": "include",
+   "reason": ""
+  },
+  {
+   "pid": "doi-10.1121-10.0020988",
+   "pids": [
+    "doi-10.1121-10.0020988"
+   ],
+   "key": "t:effectsofmicrophonemountinglocationandgenderonaccuracyinspeechrecognitionusingat",
+   "title": "Effects of microphone mounting location and gender on accuracy in speech recognition using a throat microphone",
+   "first_public": "2023-07",
+   "bin": "later",
+   "decision": "include",
+   "reason": ""
+  },
+  {
+   "pid": "arxiv-2408.12500",
+   "pids": [
+    "arxiv-2408.12500"
+   ],
+   "key": "t:whispermaskanoisesuppressivemasktypemicrophoneforwhisperspeech",
+   "title": "WhisperMask: a noise suppressive mask-type microphone for whisper speech",
+   "first_public": "2024-08",
+   "bin": "later",
+   "decision": "include",
+   "reason": ""
+  },
+  {
+   "pid": "arxiv-2501.01636",
+   "pids": [
+    "arxiv-2501.01636"
+   ],
+   "key": "t:whisphonewhisperinginputearbuds",
+   "title": "Whisphone: whispering input earbuds",
+   "first_public": "2025-01",
+   "bin": "later",
+   "decision": "include",
+   "reason": ""
+  },
+  {
+   "pid": "arxiv-2603.10324",
+   "pids": [
+    "arxiv-2603.10324"
+   ],
+   "key": "t:nasovoceanosemountedlowaudibilityspeechinterface",
+   "title": "NasoVoce: a nose-mounted low-audibility speech interface",
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "include",
+   "reason": ""
+  }
+ ]
+}
