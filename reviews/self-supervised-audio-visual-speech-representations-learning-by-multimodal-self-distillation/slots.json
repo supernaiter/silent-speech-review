@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced LRS3 video"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "433 h of LRS3 for pre-training; 30 h or 433 h labelled.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Clean audio plus video in teacher targets"
+  ],
+  "field": "Paired audio in training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "A teacher without one modality raises clean audio-visual WER from 5.6% to 8.9-9.9% (Table 2).",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Momentum-teacher latent regression in one audio-visual encoder; optional cluster loss"
+  ],
+  "field": "Contrastive (4 of 10 prior); cluster prediction 3; momentum teacher 0",
+  "n": null,
+  "matched": 4,
+  "matched_tier": "confirmed (prior studies, design labels)",
+  "verdict": "ahead",
+  "note": "Lip reading 45.1% against 47.1% (noise-matched AV-HuBERT, 30 h); 0.4-point gain at 433 h; clean ASR worse.",
+  "sota": "USR 36.0% (Base, 433 h unlabelled, 30 h labelled, pseudo-labels) [@haliassos2024usr]"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech video"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Lip ROI or whole face; filterbanks"
+  ],
+  "field": "Mouth ROI plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Face input from the authors' earlier study [@zhang2022lipsufficient].",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "3D-CNN ResNet, 12-block Transformer, 6-layer decoder"
+  ],
+  "field": "CNN + Transformer",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "AV-HuBERT Base configuration.",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "No language model stated"
+  ],
+  "field": "LM or none",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "not_reported",
+  "note": "Decoding search and LM not stated.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 test; MUSAN noise at five SNRs"
+  ],
+  "field": "Public split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Noise protocol of robust AV-HuBERT [@shi2022robust].",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "LRS3 test WER, one run per cell"
+  ],
+  "field": "No run spread",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "AV2vec-MLM's 0.0-0.2-point leads carry no spread.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "8 A100 GPUs, about 8 days per 400k updates"
+  ],
+  "field": "Offline GPUs",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Cost ratio against AV-HuBERT estimated, not measured.",
+  "sota": "–"
+ }
+}
