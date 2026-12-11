@@ -1,0 +1,37 @@
+{
+ "target": "doi-10.1016-j.imavis.2016.03.003",
+ "first_public": "2016-04",
+ "window": "prior before 2015-10, [concurrent] 2015-10 to 2016-10, [later] after 2016-10",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Read Resource Management sentences and isolated words, one talker each.",
+  "M02": "Flat-start embedded training on BEEP phoneme transcriptions.",
+  "M03": "Speaker-dependent training.",
+  "M04": "Offline, video only.",
+  "M05": "Combined AAM lip features of the group's lineage.",
+  "M07": "Bigram word LM from held-out RM text, tuned grammar scale.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Corpus transcripts.",
+  "M12": "Ten-fold cross-validation, McNemar test.",
+  "M13": "Offline."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "lip-reading-recogniser-confusion-model-decoding",
+   "inclusion_rule": "Lip-reading decoders (video input, word or sentence output) in the one filtered population; a decoder has the design when its own experiment learns the recogniser's phoneme (or viseme) substitution, insertion and deletion pattern from held-out recogniser output and applies it at decoding to produce word hypotheses. Boundary: confusion matrices reported only as results, confusions used only to derive viseme classes, audio-visual fusion weights, and audio-only error models are excluded; audio-visual spoken term detection with learned confusion costs is recorded as a related design.",
+   "metric": "word accuracy, RM-3000"
+  },
+  {
+   "slot": "M08",
+   "topic": "lip-reading-phoneme-versus-viseme-word-units",
+   "inclusion_rule": "Lip-reading decoders in the one filtered population; a decoder has the design when its own experiment recognises words from the same visual data with phoneme units and with viseme units and compares them. Boundary: viseme maps compared only among themselves, phoneme-versus-viseme classification without word recognition, viseme against whole-word units, and lexical simulations without a recogniser are recorded as related designs.",
+   "metric": "word accuracy or correctness"
+  }
+ ]
+}
