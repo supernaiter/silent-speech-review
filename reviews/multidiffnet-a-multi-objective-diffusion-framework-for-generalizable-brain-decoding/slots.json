@@ -4,11 +4,11 @@
    "Tasks of four public EEG corpora"
   ],
   "field": "Corpus task",
-  "n": 7388,
-  "matched": 4015,
-  "matched_tier": "slot_filled",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Unchanged.",
+  "note": "Taken from the source corpora.",
   "sota": "–"
  },
  "M02": {
@@ -16,35 +16,35 @@
    "Class labels only"
   ],
   "field": "Class labels",
-  "n": 7388,
-  "matched": 31,
-  "matched_tier": "slot_filled",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Unchanged; no training-only signal.",
+  "note": "No training-only signal; reconstruction and contrastive terms use the same EEG and labels.",
   "sota": "–"
  },
  "M03": {
   "choice": [
    "Pooled subjects; unseen latent normalized on scored trials"
   ],
-  "field": "Per-subject model (90)",
-  "n": 7388,
-  "matched": 370,
-  "matched_tier": "pattern match (unique studies)",
+  "field": "Pooled training without test-subject statistics",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "not_reported",
-  "note": "Calibration count and exclusion from scoring not stated.",
-  "sota": "61.3% top-10, MEG [@zhang2026cross]"
+  "note": "Calibration count and its exclusion from scoring are not stated (Sec. 3.3).",
+  "sota": "–"
  },
  "M04": {
   "choice": [
    "Imagined speech prompts"
   ],
   "field": "Instructed imagery",
-  "n": 7388,
-  "matched": 6538,
-  "matched_tier": "slot_filled",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Unchanged.",
+  "note": "As in the source corpus.",
   "sota": "–"
  },
  "M05": {
@@ -52,47 +52,47 @@
    "Scalp EEG of source corpora"
   ],
   "field": "Scalp EEG",
-  "n": 7388,
-  "matched": 8898,
-  "matched_tier": "slot_filled",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Unchanged.",
+  "note": "As in the source corpus.",
   "sota": "–"
  },
  "M06": {
   "choice": [
-   "DDPM + autoencoder + supervised contrastive; latent classifier"
+   "DDPM, autoencoder, supervised contrastive term; latent classifier"
   ],
-  "field": "No majority; Diff-E line (3)",
-  "n": 7388,
-  "matched": 13,
-  "matched_tier": "pattern match (unique studies)",
+  "field": "DDPM, conditional autoencoder, latent classifier; of 5 prior",
+  "n": 5,
+  "matched": 3,
+  "matched_tier": "confirmed (unique studies)",
   "verdict": "standard",
-  "note": "Own ablation: no-DDPM rows within SD of the full model.",
-  "sota": "60.63%, 13-class, within-subject [@kim2023diffe]"
+  "note": "Own ablation: the configuration without diffusion scores higher on unseen imagined speech.",
+  "sota": "–"
  },
  "M07": {
   "choice": [
    "None"
   ],
-  "field": "No language model",
-  "n": 7388,
-  "matched": 120,
-  "matched_tier": "slot_filled",
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "not_applicable",
   "note": "Closed-set classifier.",
   "sota": "–"
  },
  "M08": {
   "choice": [
-   "Class label (11 classes)"
+   "Class label (11 prompts)"
   ],
   "field": "Class labels",
-  "n": 7388,
-  "matched": 3760,
-  "matched_tier": "slot_filled",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Unchanged.",
+  "note": "As in the source corpus.",
   "sota": "–"
  },
  "M09": {
@@ -100,9 +100,9 @@
    "None"
   ],
   "field": "None",
-  "n": 7388,
-  "matched": 82,
-  "matched_tier": "slot_filled",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "not_applicable",
   "note": "Offline study.",
   "sota": "–"
@@ -112,45 +112,45 @@
    "None"
   ],
   "field": "None",
-  "n": 7388,
-  "matched": 82,
-  "matched_tier": "slot_filled",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "not_applicable",
   "note": "Offline study.",
   "sota": "–"
  },
  "M11": {
   "choice": [
-   "Corpus labels; own seen/unseen split"
+   "Corpus labels; own seen and unseen split"
   ],
   "field": "Corpus labels",
-  "n": 7388,
-  "matched": 239,
-  "matched_tier": "slot_filled",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Unchanged labels.",
+  "note": "Corpus labels.",
   "sota": "–"
  },
  "M12": {
   "choice": [
-   "2 to 5 held-out subjects per task; 3 seeds"
+   "2 of 14 subjects held out"
   ],
-  "field": "LOSO (46)",
-  "n": 7388,
-  "matched": 153,
-  "matched_tier": "pattern match (unique studies)",
-  "verdict": "standard",
-  "note": "Fixed held-out sets are common (41); unseen sets are tiny.",
-  "sota": "82.4%, 8 words, LOSO, 4 people [@attar2025inner] [concurrent]"
+  "field": "Leave-one-subject-out, where unseen subjects are tested; of 12 prior",
+  "n": 12,
+  "matched": 5,
+  "matched_tier": "confirmed (unique studies)",
+  "verdict": "behind",
+  "note": "5 of 12 earlier KARA ONE decoders test every subject as unseen; the Mixup lead rests on two held-out people.",
+  "sota": "35.82%, 11 prompts, leave-one-subject-out, no test-subject labels [@sharon2020corrnet]"
  },
  "M13": {
   "choice": [
    "Laboratory, offline"
   ],
   "field": "Laboratory recording",
-  "n": 7388,
-  "matched": 6721,
-  "matched_tier": "slot_filled",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "not_applicable",
   "note": "Offline study.",
   "sota": "–"
