@@ -1,0 +1,12 @@
+{
+ "short": "Below the best earlier one-model system on LRS3 lip reading (26.8% vs 22.3% WER) and level on audio; its comparison table lists the earlier model's weaker configuration.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "one set of weights for LRS3 ASR, VSR and AVSR, 433 h labelled, encoders pre-trained on LRS3 plus VoxCeleb2 (1,759 h)",
+  "paper": "VSR 26.8 / ASR 1.2 / AVSR 1.0 % WER at rates (4,2)",
+  "prior_best": "VSR 22.3 / ASR 1.2 / AVSR 1.1 % WER, USR Large [@haliassos2024usr]",
+  "today": "VSR 21.4 / ASR 0.87 / AVSR 0.80 % WER, UASR-LLM-L [@zhang2025uasrllm] [concurrent]",
+  "basis": "Same labelled and pre-training hours; the released code loads the AV-HuBERT Large checkpoint pre-trained on LRS3 plus VoxCeleb2, the pre-training of USR Large."
+ },
+ "position": "At first release Omni-AVSR's one model reached 26.8/1.2/1.0% LRS3 VSR/ASR/AVSR WER at rates (4,2), 4.5 VSR points behind USR Large at the same pre-training data (22.3/1.2/1.1%) and level on ASR and AVSR; the concurrent UASR-LLM reaches 21.4/0.87/0.80% with the same hours. Changed M03 (one LoRA-adapted LLM for audio, video and audio-visual input): standard; five earlier designs without an LLM trained one model for all three inputs. Changed M06 (elastic token rates across three tasks): standard; Llama-MTSK's rate grid trained with one sampled rate per step as in the MultiRate Ensemble; the scoped first claim holds. Table IV labels Omni-AVSR with 433 hours despite an AV-HuBERT encoder pre-trained on LRS3 plus VoxCeleb2 and compares with USR's LRS3-only Base row; margins over the per-task baselines are 0.1-point averages, and Sec. III-B contradicts Table I on LRS2."
+}

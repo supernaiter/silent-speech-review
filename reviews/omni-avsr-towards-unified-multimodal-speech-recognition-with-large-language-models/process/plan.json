@@ -1,0 +1,43 @@
+{
+ "target": "arxiv-2511-07253-omniavsr",
+ "first_public": "2025-11",
+ "window": "prior before 2025-05; [concurrent] 2025-05 to 2026-05; [later] after 2026-05",
+ "setting": "sentence-level VSR/AVSR with text output (LRS2/LRS3), one population for all slots",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12",
+  "M13"
+ ],
+ "unchanged": {
+  "M01": "voiced LRS2/LRS3 speech",
+  "M02": "transcripts with a task prompt",
+  "M04": "voiced speech",
+  "M05": "mouth-ROI video plus audio; Whisper medium and AV-HuBERT Large",
+  "M07": "no external LM; beam 15",
+  "M08": "text",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS2/LRS3 test sets"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "modality-dropout-training",
+   "reuse": "components/M03/modality-dropout-training.json",
+   "inclusion_rule": "one set of weights for audio-only, video-only and audio-visual recognition, with or without an LLM decoder, dated against 2025-11",
+   "metric": "LRS3 VSR/ASR/AVSR WER at matched labelled and pre-training hours"
+  },
+  {
+   "slot": "M06",
+   "topic": "llm-avsr-token-rate-elasticity",
+   "reuse": "components/M06/llm-avsr-token-rate-elasticity.json",
+   "inclusion_rule": "one trained model serving several token or frame rates, and whether it also serves three input types, dated against 2025-11",
+   "metric": "LRS2/LRS3 WER per rate pair"
+  }
+ ],
+ "m12": "table row; Sec. III-B wording against Table I goes to the claims section",
+ "m13": "pass counts only; matched null"
+}
