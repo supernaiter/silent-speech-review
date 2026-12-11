@@ -1,0 +1,830 @@
+{
+ "topic": "grid-sentence-lipreading-network-family",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*modalities=[^|]*optical_camera)(?=.*(?-i:GRID)|.*grid (audio-?visual )?(corpus|dataset))(?=.*(lip[- ]?read|visual speech recognition|\\bvsr\\b|sentence_recognition))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "GRID text-output lip-reading decoders (visual-only, or audio-visual with lip video at test), first public 2016-01 to 2025-05 (prior to the target, first public 2025-12; [concurrent] 2025-06 to 2026-06), each labelled by the method passage that defines its recognition network: 3D-convolution front-end (3D, (2+1)D or 3D-plus-2D stack) followed by a bidirectional recurrent back-end (BiLSTM or BiGRU) trained with CTC (alone or with attention), or another design. Boundary: speech synthesis, enhancement, studies that only mention GRID, the Lombard GRID corpus and pre-2016 HMM systems are excluded; versions merged; word-level GRID classifiers, HMM recognisers and audio-visual recognisers that output text stay in; the population is the GRID decoder set of the topic table M12/grid-sentence-lipreading-protocol (33 decoders to 2024-07) extended to 2025-05.",
+ "counts": {
+  "scanned_unique": 7388,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 117,
+  "string_match_unique": 93,
+  "fulltext_only_folders": 0
+ },
+ "candidates": [
+  {
+   "pid": "arxiv-1611.01599",
+   "key": "t:lipnetendtoendsentencelevellipreading2016",
+   "title": "LipNet: End-to-End Sentence-level Lipreading (2016)",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "3D conv, BiGRU, CTC",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-1803.04988",
+   "key": "t:lcanetendtoendlipreadingwithcascadedattentionctc",
+   "title": "LCANet: End-to-End Lipreading with Cascaded Attention-CTC",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "3D conv, BiGRU, cascaded attention-CTC",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-1810.06178",
+   "key": "t:3dfeaturepyramidattentionmoduleforrobustvisualspeechrecognition",
+   "title": "3D Feature Pyramid Attention Module for Robust Visual Speech Recognition",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "LipNet with a 3D attention mask: 3D conv, BiGRU, CTC",
+   "bilstm": false
+  },
+  {
+   "pid": "isca-kandala19_interspeech",
+   "key": "t:speakeradaptationforlipreadingusingvisualidentityvectors",
+   "title": "Speaker Adaptation for Lip-reading Using Visual Identity Vectors",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "3D-2D CNN, BiLSTM, word CTC",
+   "bilstm": true
+  },
+  {
+   "pid": "arxiv-2003.03206",
+   "key": "t:canwereadspeechbeyondthelipsrethinkingroiselectionfordeepvisualspeechrecognition",
+   "title": "Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "LipNet architecture on GRID",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-2009.05784",
+   "key": "t:duallipasystemforjointlipreadingandgeneration",
+   "title": "DualLip: A System for Joint Lip Reading and Generation",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "3D CNN (LipNet or 3D+ResNet-18), BiGRU, CTC",
+   "bilstm": false
+  },
+  {
+   "pid": "doi-10.1145-3411764.3445565",
+   "key": "t:liptypeasilentspeechrecognizeraugmentedwithanindependentrepairmodel",
+   "title": "LipType: A Silent Speech Recognizer Augmented with an Independent Repair Model",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "3D-CNN and SE-ResNet, BiGRU, CTC",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "key": "t:speakeradaptivelipreadingwithuserdependentpadding",
+   "title": "Speaker-adaptive Lip Reading with User-dependent Padding",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "three 3D and two 2D convolutions, BiGRU, word CTC",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-2310.05058",
+   "key": "t:learningseparablehiddenunitcontributionsforspeakeradaptivelipreading",
+   "title": "Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "(2+1)D convolution and ResNet-18, BiGRU, CTC",
+   "bilstm": false
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-3852300-v1",
+   "key": "t:lip2textsentencelevellipreadingonenglishspeakersusingthedeeplearningapproach",
+   "title": "Lip2Text: Sentence-Level Lipreading on English Speakers Using the Deep Learning Approach",
+   "year": 2024,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "STCNN, BiLSTM, CTC",
+   "bilstm": true
+  },
+  {
+   "pid": "pmc-8747278-multicnn",
+   "key": "t:lipreadingarchitecturebasedonmultipleconvolutionalneuralnetworks",
+   "title": "Lipreading Architecture Based on Multiple Convolutional Neural Networks",
+   "year": 2022,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "3D CNN with 3D DenseNet/VGG/ResNet branches, BiGRU, CTC",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-1906.12170",
+   "key": "t:lipreadingwith3d2dcnnblstmhmmandwordctcmodels",
+   "title": "LipReading with 3D-2D-CNN BLSTM-HMM and word-CTC models",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "3D-2D CNN, BLSTM, word CTC",
+   "bilstm": true
+  },
+  {
+   "pid": "osf-ncdtp_v1",
+   "key": "t:realtimelipreadingandspeechsynthesisusingctccnnbilstmnetworkswithflaskdeployment",
+   "title": "Real-Time Lip Reading and Speech Synthesis Using CTC-CNN-BiLSTM Networks with Flask Deployment",
+   "year": 2024,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "3D CNN, BiLSTM, CTC",
+   "bilstm": true
+  },
+  {
+   "pid": "cseij-15110-hybatten",
+   "key": "t:hybridattentionmechanismsin3dcnnfornoiseresilientlipreadingincomplexenvironments",
+   "title": "Hybrid Attention Mechanisms in 3D CNN for Noise-Resilient Lip Reading in Complex Environments",
+   "year": 2025,
+   "decision": "include",
+   "period": "prior",
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC",
+   "detail": "three Conv3D layers, two BiLSTM layers, CTC",
+   "bilstm": true
+  },
+  {
+   "pid": "arxiv-1601.08188",
+   "key": "t:lipreadingwithlongshorttermmemoryicassp2016",
+   "title": "Lipreading with Long Short-Term Memory (ICASSP 2016)",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "feed-forward and LSTM word classifier",
+   "bilstm": false
+  },
+  {
+   "pid": "isca-gergen16_interspeech",
+   "key": "p:isca-gergen16_interspeech",
+   "title": null,
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "HMM word recogniser",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-1611.02879",
+   "key": "t:audiovisualspeechrecognitionusingdeeprecurrentneuralnetworks2016",
+   "title": "Audio Visual Speech Recognition using Deep Recurrent Neural Networks (2016)",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "deep recurrent network with CTC on non-convolutional visual features",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "year": 2017,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "2D VGG-M front-end, LSTM attention encoder-decoder",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-1708.01565",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtrainingwandschmidhube",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training (Wand & Schmidhuber)",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "feed-forward and LSTM word classifier",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "key": "t:lipreadingusingconvolutionalautoencodersasfeatureextractor",
+   "title": "Lip Reading Using Convolutional Auto Encoders as Feature Extractor",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "convolutional autoencoder features and LSTM",
+   "bilstm": false
+  },
+  {
+   "pid": "cvf-zhang19-stfcsl",
+   "key": "t:spatiotemporalfusionbasedconvolutionalsequencelearningforlipreading",
+   "title": "Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading",
+   "year": 2019,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "3D and temporal convolution with attention decoder, no recurrent encoder",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-2008.02516",
+   "key": "t:fastlrnonautoregressivelipreadingmodelwithintegrateandfire",
+   "title": "FastLR: Non-Autoregressive Lipreading Model with Integrate-and-Fire",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "non-autoregressive Transformer",
+   "bilstm": false
+  },
+  {
+   "pid": "doi-10.3390-e22121367",
+   "key": "t:visualspeechrecognitionwithlightweightpsychologicallymotivatedgaborfeatures",
+   "title": "Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features",
+   "year": 2020,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "Gabor features and BiLSTM, no convolutional front-end",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-2108.13630",
+   "key": "t:simullrsimultaneouslipreadingtransducerwithattentionguidedadaptivememory",
+   "title": "SimulLR: Simultaneous Lip Reading Transducer with Attention-Guided Adaptive Memory",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "3D front-end with unidirectional transducer",
+   "bilstm": false
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-26155-5",
+   "key": "t:twostagevisualspeechrecognitionforintensivecarepatients",
+   "title": "Two-stage visual speech recognition for intensive care patients",
+   "year": 2023,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "two-stage pipeline",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-2302.02141",
+   "key": "t:lipformerlearningtolipreadunseenspeakersbasedonvisuallandmarktransformers",
+   "title": "LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "visual-landmark Transformer with sequence-to-sequence decoder",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-2302.08102",
+   "key": "t:prompttuningofdeepneuralnetworksforspeakeradaptivevisualspeechrecognition",
+   "title": "Prompt Tuning of Deep Neural Networks for Speaker-adaptive Visual Speech Recognition",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "CNN front-end, Transformer back-end",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-2403.16071",
+   "key": "t:landmarkguidedcrossspeakerlipreadingwithmutualinformationregularization",
+   "title": "Landmark-Guided Cross-Speaker Lip Reading with Mutual Information Regularization",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "Transformer with hybrid CTC/attention",
+   "bilstm": false
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "key": "t:speakertargetedaudiovisualmodelsforspeechrecognitionincocktailpartyenvironments",
+   "title": "Speaker-Targeted Audio-Visual Models for Speech Recognition in Cocktail-Party Environments",
+   "year": 2016,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "DNN acoustic-visual recogniser",
+   "bilstm": false
+  },
+  {
+   "pid": "doi-10.3390-electronics12051151",
+   "key": "t:researchonalipreadingalgorithmbasedonefficientghostnet",
+   "title": "Research on a Lip Reading Algorithm Based on Efficient-GhostNet",
+   "year": 2023,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "2D GhostNet front-end and GRU",
+   "bilstm": false
+  },
+  {
+   "pid": "arxiv-2003.03983",
+   "key": "t:pseudoconvolutionalpolicygradientforsequencetosequencelipreading",
+   "title": "Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading",
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "sequence-to-sequence with policy-gradient training",
+   "bilstm": false
+  },
+  {
+   "pid": "doi-10.5194-isprs-archives-xliv-2-w1-2021-85-2021",
+   "key": "t:anoveltaskorientedapproachtowardautomatedlipreadingsystemimplementation",
+   "title": "A Novel Task-Oriented Approach Toward Automated Lip-Reading System Implementation",
+   "year": 2021,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "GMM-CHMM and DNN-HMM",
+   "bilstm": false
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-2932736-v1",
+   "key": "t:lipreadingofsentencewithcombinedmodeloflongshorttermmemorynetworkandtemporalconv",
+   "title": "Lip reading of Sentence with combined model of long short-term memory network and temporal convolutional network",
+   "year": 2023,
+   "decision": "include",
+   "period": "prior",
+   "design": "other design",
+   "detail": "LSTM and temporal convolution phoneme classifier",
+   "bilstm": false
+  },
+  {
+   "pid": "doi-10.54105-ijdm.a1632.04010524",
+   "key": "p:doi-10.54105-ijdm.a1632.04010524",
+   "title": null,
+   "year": null,
+   "decision": "include",
+   "period": "prior",
+   "design": "design not stated",
+   "detail": "architecture not stated in the main text",
+   "bilstm": false
+  },
+  {
+   "pid": "isca-qu19_interspeech",
+   "key": "t:lipsoundneuralmelspectrogramreconstructionforlipreading",
+   "title": "LipSound: Neural Mel-spectrogram Reconstruction for Lip Reading",
+   "year": null,
+   "decision": "exclude",
+   "reason": "speech synthesis (video to mel-spectrogram) followed by an audio recogniser"
+  },
+  {
+   "pid": "acl-2024emnlp858-audiovsr",
+   "key": "t:audiovsrenhancingvideospeechrecognitionwithaudiodata",
+   "title": "AudioVSR: Enhancing Video Speech Recognition with Audio Data",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "evaluates on LRS2/LRS3; GRID not used"
+  },
+  {
+   "pid": "mdpi-s25082366_ptm",
+   "key": "t:anovelapproachforvisualspeechrecognitionusingthepartitiontimemaskingandswintrans",
+   "title": "A Novel Approach for Visual Speech Recognition Using the Partition-Time Masking and Swin Transformer 3D Convolutional Model",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "evaluates on LRW and LRW-1000; GRID only described"
+  },
+  {
+   "pid": "pmc-12031098-ptmst3d",
+   "key": "t:anovelapproachforvisualspeechrecognitionusingthepartitiontimemaskingandswintrans",
+   "title": "A Novel Approach for Visual Speech Recognition Using the Partition-Time Masking and Swin Transformer 3D Convolutional Model",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "version of mdpi-s25082366_ptm"
+  },
+  {
+   "pid": "isca-shao06_interspeech",
+   "key": "p:isca-shao06_interspeech",
+   "title": null,
+   "year": null,
+   "decision": "exclude",
+   "reason": "before 2016 (pre-neural boundary)"
+  },
+  {
+   "pid": "isca-barker07_avsp",
+   "key": "p:isca-barker07_avsp",
+   "title": null,
+   "year": null,
+   "decision": "exclude",
+   "reason": "before 2016"
+  },
+  {
+   "pid": "isca-gan07-af",
+   "key": "t:anaudiovisualspeechrecognitionframeworkbasedonarticulatoryfeatures",
+   "title": "An Audio-Visual Speech Recognition Framework based on Articulatory Features",
+   "year": 2007,
+   "decision": "exclude",
+   "reason": "before 2016"
+  },
+  {
+   "pid": "isca-kolossa10-manychmm",
+   "key": "t:efficientmanycorechmmspeechrecognitionforaudiovisualandmultistreamdata",
+   "title": "Efficient Manycore CHMM Speech Recognition for Audiovisual and Multistream Data",
+   "year": 2010,
+   "decision": "exclude",
+   "reason": "before 2016; audio features only"
+  },
+  {
+   "pid": "doi-10.1155-2011-294010",
+   "key": "t:onthesoftfusionofprobabilitymassfunctionsformultimodalspeechprocessing",
+   "title": "On the Soft Fusion of Probability Mass Functions for Multimodal Speech Processing",
+   "year": 2011,
+   "decision": "exclude",
+   "reason": "before 2016"
+  },
+  {
+   "pid": "isca-cornu15_interspeech",
+   "key": "t:reconstructingintelligibleaudiospeechfromvisualspeechfeatures",
+   "title": "Reconstructing intelligible audio speech from visual speech features",
+   "year": 2015,
+   "decision": "exclude",
+   "reason": "speech synthesis"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2716178",
+   "key": "t:generatingintelligibleaudiospeechfromvisualspeech",
+   "title": "Generating Intelligible Audio Speech from Visual Speech",
+   "year": 2017,
+   "decision": "exclude",
+   "reason": "speech synthesis"
+  },
+  {
+   "pid": "isca-abdelaziz17_turboavsr",
+   "key": "t:turbodecodersforaudiovisualcontinuousspeechrecognition",
+   "title": "Turbo Decoders for Audio-visual Continuous Speech Recognition",
+   "year": 2017,
+   "decision": "exclude",
+   "reason": "evaluates on TCD-TIMIT; GRID only mentioned"
+  },
+  {
+   "pid": "arxiv-1906.02112",
+   "key": "t:investigatingthelombardeffectinfluenceonendtoendaudiovisualspeechrecognition",
+   "title": "Investigating the Lombard Effect Influence on End-to-End Audio-Visual Speech Recognition",
+   "year": null,
+   "decision": "exclude",
+   "reason": "Lombard GRID corpus, not GRID"
+  },
+  {
+   "pid": "arxiv-1912.08639",
+   "key": "p:arxiv-1912.08639",
+   "title": null,
+   "year": null,
+   "decision": "exclude",
+   "reason": "adversarial-attack detection, no decoder change"
+  },
+  {
+   "pid": "cvf-prajwal20-lip2wav",
+   "key": "t:learningindividualspeakingstylesforaccurateliptospeechsynthesis",
+   "title": "Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis",
+   "year": 2020,
+   "decision": "exclude",
+   "reason": "speech synthesis"
+  },
+  {
+   "pid": "isca-michelsanti20_interspeech",
+   "key": "t:vocoderbasedspeechsynthesisfromsilentvideos",
+   "title": "Vocoder-Based Speech Synthesis from Silent Videos",
+   "year": null,
+   "decision": "exclude",
+   "reason": "speech synthesis"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "key": "t:lipsound2selfsupervisedpretrainingforliptospeechreconstructionandlipreading",
+   "title": "LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading",
+   "year": null,
+   "decision": "exclude",
+   "reason": "speech synthesis"
+  },
+  {
+   "pid": "arxiv-2204.01726",
+   "key": "t:liptospeechsynthesiswithvisualcontextattentionalgan",
+   "title": "Lip to Speech Synthesis with Visual Context Attentional GAN",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "speech synthesis"
+  },
+  {
+   "pid": "pmc-9609693-mavsr",
+   "key": "t:noiserobustmultimodalaudiovisualspeechrecognitionsystemforspeechbasedinteraction",
+   "title": "Noise-Robust Multimodal Audio-Visual Speech Recognition System for Speech-Based Interaction Applications",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "evaluates on its own data; GRID only in related work"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "key": "t:endtoendneuromorphiclipreading",
+   "title": "End-to-end Neuromorphic Lip Reading",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "event-camera corpus; GRID only mentioned"
+  },
+  {
+   "pid": "asee-45521-tensorflow-vsr",
+   "key": "t:atensorflowpoweredvisualspeechrecognitionmodelforimprovingeducationalaccessibili",
+   "title": "A TensorFlow-Powered Visual Speech Recognition Model for Improving Educational Accessibility",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "evaluation corpus not named"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2024.01506156",
+   "key": "t:textextractionandtranslationthroughlipreadingusingdeeplearning",
+   "title": "Text Extraction and Translation Through Lip Reading using Deep Learning",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "evaluation corpus not stated as GRID"
+  },
+  {
+   "pid": "arxiv-1803.04840",
+   "key": "t:resourceawaredesignofadeepconvolutionalrecurrentneuralnetworkforspeechrecognitio",
+   "title": "Resource aware design of a deep convolutional-recurrent neural network for speech recognition through audio-visual sensor fusion",
+   "year": null,
+   "decision": "exclude",
+   "reason": "evaluates on another corpus; GRID only in related work"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3040906",
+   "key": "t:lipreadingsentencesusingdeeplearningwithonlyvisualcues",
+   "title": "Lip Reading Sentences Using Deep Learning With Only Visual Cues",
+   "year": 2020,
+   "decision": "exclude",
+   "reason": "own sentence data; GRID only mentioned"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v33i01.33019211",
+   "key": "t:understandingpictographwithfacialfeaturesendtoendsentencelevellipreadingofchines",
+   "title": "Understanding Pictograph with Facial Features: End-to-End Sentence-Level Lip Reading of Chinese",
+   "year": 2019,
+   "decision": "exclude",
+   "reason": "Mandarin corpus; GRID only listed"
+  },
+  {
+   "pid": "arxiv-1802.05521",
+   "key": "t:deeplearningforlipreadingusingaudiovisualinformationforurdulanguage",
+   "title": "Deep Learning for Lip Reading using Audio-Visual Information for Urdu Language",
+   "year": null,
+   "decision": "exclude",
+   "reason": "own Urdu data"
+  },
+  {
+   "pid": "arxiv-1811.01194",
+   "key": "t:pushingtheboundariesofaudiovisualwordrecognitionusingresidualnetworksandlstms",
+   "title": "Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs",
+   "year": null,
+   "decision": "exclude",
+   "reason": "evaluates on LRW; GRID only in related work"
+  },
+  {
+   "pid": "doi-10.3390-s23041834",
+   "key": "t:multimodalsensorinputarchitecturewithdeeplearningforaudiovisualspeechrecognition",
+   "title": "Multimodal Sensor-Input Architecture with Deep Learning for Audio-Visual Speech Recognition in Wild",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "evaluates on LRS2"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-177220-v1",
+   "key": "t:visualspeechrecognitionusingvgg16convolutionalneuralnetwork",
+   "title": "Visual Speech Recognition using VGG16 Convolutional Neural Network",
+   "year": 2021,
+   "decision": "exclude",
+   "reason": "GRID only in related work"
+  },
+  {
+   "pid": "doi-10.3390-acoustics5010020",
+   "key": "t:visualspeechrecognitionforkannadalanguageusingvgg16convolutionalneuralnetwork",
+   "title": "Visual Speech Recognition for Kannada Language Using VGG16 Convolutional Neural Network",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "own Kannada data"
+  },
+  {
+   "pid": "arxiv-1904.08248",
+   "key": "p:arxiv-1904.08248",
+   "title": null,
+   "year": null,
+   "decision": "exclude",
+   "reason": "speech enhancement with audio-only recognition"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "key": "t:learningspeakerinvariantvisualfeaturesforlipreading",
+   "title": "Learning Speaker-Invariant Visual Features for Lipreading",
+   "year": null,
+   "decision": "exclude",
+   "period": "concurrent (2025-06)",
+   "reason": "not prior: concurrent (2025-06)"
+  },
+  {
+   "pid": "doi-10.3126-joeis.v4i1.81574",
+   "key": "t:lipreadingusingconvolutionalneuralnetworks",
+   "title": "Lip Reading Using Convolutional Neural Networks",
+   "year": 2025,
+   "decision": "exclude",
+   "period": "concurrent (accepted 2025-07)",
+   "reason": "not prior: concurrent (accepted 2025-07)"
+  },
+  {
+   "pid": "nepjol-81574-cnnlip",
+   "key": "t:lipreadingusingconvolutionalneuralnetworks",
+   "title": "Lip Reading Using Convolutional Neural Networks",
+   "year": 2025,
+   "decision": "exclude",
+   "period": "concurrent (version of doi-10.3126-joeis.v4i1.81574)",
+   "reason": "not prior: concurrent (version of doi-10.3126-joeis.v4i1.81574)"
+  },
+  {
+   "pid": "irjmets-86256-lipmodel",
+   "key": "t:lipreadingmodelconvertsilentvideototext",
+   "title": "LIP READING MODEL - CONVERT SILENT VIDEO TO TEXT",
+   "year": 2025,
+   "decision": "exclude",
+   "period": "concurrent (2025-11)",
+   "reason": "not prior: concurrent (2025-11)"
+  },
+  {
+   "pid": "irjmets-86256-lipread",
+   "key": "t:lipreadingmodelconvertsilentvideototext",
+   "title": "LIP READING MODEL – CONVERT SILENT VIDEO TO TEXT",
+   "year": 2025,
+   "decision": "exclude",
+   "period": "concurrent (version of irjmets-86256-lipmodel)",
+   "reason": "not prior: concurrent (version of irjmets-86256-lipmodel)"
+  },
+  {
+   "pid": "ijfmr-62938-lip-reading-ai",
+   "key": "t:aiforsilentspeechrecognitionlipreadingai",
+   "title": "AI for Silent Speech Recognition ( Lip Reading AI )",
+   "year": 2025,
+   "decision": "exclude",
+   "period": "concurrent (2025-11/12)",
+   "reason": "not prior: concurrent (2025-11/12)"
+  },
+  {
+   "pid": "aaai-38133-linprovsr",
+   "key": "t:linprovsrlinguisticsknowledgeguidedprogressivedisambiguationnetworkforvisualspee",
+   "title": "LinProVSR: Linguistics-Knowledge Guided Progressive Disambiguation Network for Visual Speech Recognition",
+   "year": 2026,
+   "decision": "exclude",
+   "period": "later (2026)",
+   "reason": "not prior: later (2026)"
+  },
+  {
+   "pid": "doi-10.64388-irev9i6-1713196",
+   "key": "t:visionbasedsilentspeechrecognitionusinghybrid3dcnnandbilstmarchitecture",
+   "title": "Vision-Based Silent Speech Recognition Using Hybrid 3D-CNN and Bi-LSTM Architecture",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "target (two records of the same article)"
+  },
+  {
+   "pid": "irej-1713196-hybrid",
+   "key": "t:visionbasedsilentspeechrecognitionusinghybrid3dcnnandbilstmarchitecture",
+   "title": "Vision-Based Silent Speech Recognition Using Hybrid 3D-CNN and Bi-LSTM Architecture",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "target (two records of the same article)"
+  }
+ ],
+ "usual_approach": {
+  "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC (LipNet family)",
+  "n": 14,
+  "tier": "confirmed",
+  "population_unique": 34,
+  "pids": [
+   "arxiv-1611.01599",
+   "arxiv-1906.12170",
+   "pmc-8747278-multicnn",
+   "osf-ncdtp_v1",
+   "cseij-15110-hybatten"
+  ],
+  "note": "14 of 33 prior GRID text decoders with a stated network use this design (BiLSTM 5, BiGRU 9); 19 use other designs; 1 states no architecture. Labels assigned per study from its method passage."
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.64388-irev9i6-1713196",
+   "role": "target",
+   "loc": "Sec. III.D; Sec. III.E",
+   "quote": "The architecture comprises three 3D convolutional blocks with progressively increasing channel depth."
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "role": "prior",
+   "loc": "Table 2; Sec. 4.1-4.2",
+   "quote": "Baseline-NoLM 6.7% 13 .6% 2.0% 5 .6%"
+  },
+  {
+   "pid": "arxiv-1906.12170",
+   "role": "prior",
+   "loc": "Abstract; Table 3",
+   "quote": "On unseen speaker test set we report 8.6% WER which is 24.5% improvement relative to LipNet."
+  },
+  {
+   "pid": "pmc-8747278-multicnn",
+   "role": "sota",
+   "loc": "Results; Table 2",
+   "quote": "2.853% CER and 5.059% WER for the unseen-speaker category and 1.004% CER and 1.011% WER for the overlapped-speaker category"
+  },
+  {
+   "pid": "cseij-15110-hybatten",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "leverages a deep learning architecture combining 3D convolutional neural networks (CNN) with bidirectional Long Short-Term Memory (LSTM)"
+  },
+  {
+   "pid": "doi-10.3126-joeis.v4i1.81574",
+   "role": "prior",
+   "timing": "concurrent",
+   "loc": "Abstract; Sec. 2.4.1",
+   "quote": "followed by two Bidirectional LSTM layers (256 units each)"
+  },
+  {
+   "pid": "osf-ncdtp_v1",
+   "role": "prior",
+   "loc": "Title",
+   "quote": "Real-Time Lip Reading and Speech Synthesis Using CTC-CNN-BiLSTM Networks with Flask Deployment"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "pmc-8747278-multicnn",
+  "year": 2022,
+  "metric": "GRID unseen-speaker WER, speakers 1, 2, 20, 22 held out, visual only, CTC beam search (overlapped 1.011%)",
+  "value": 5.059,
+  "unit": "% WER",
+  "timing": "prior",
+  "confirmed_in_text": true
+ },
+ "known_item_recall": {
+  "seeds": "GRID decoders in the target's reference list",
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "pids": [
+   "arxiv-1611.01599"
+  ]
+ },
+ "used_by": [
+  "vision-based-silent-speech-recognition-using-hybrid-3d-cnn-and-bi-lstm-architecture"
+ ],
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 93,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC (LipNet family)",
+   "n": 14,
+   "tier": "confirmed",
+   "population_unique": 34
+  },
+  "state_of_the_art": {
+   "pid": "pmc-8747278-multicnn",
+   "year": 2022,
+   "metric": "GRID unseen-speaker WER, speakers 1, 2, 20, 22 held out, visual only, CTC beam search (overlapped 1.011%)",
+   "value": 5.059,
+   "unit": "% WER",
+   "timing": "prior",
+   "confirmed_in_text": true
+  },
+  "read": 7,
+  "read_prior": [
+   "arxiv-1611.01599",
+   "arxiv-1906.12170",
+   "cseij-15110-hybatten",
+   "doi-10.3126-joeis.v4i1.81574",
+   "osf-ncdtp_v1"
+  ],
+  "unread": 0,
+  "confirmed_unique": 34,
+  "known_item_recall": 1.0
+ }
+}
