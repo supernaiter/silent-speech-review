@@ -3686,6 +3686,21 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that pre-train an encoder on unlabelled non-audio-only input (video, audio-visual, biosignal or neural recordings) with a self-supervised or teacher-generated objective (masked prediction, contrastive, feature regression, cross-modal distillation) before supervised fine-tuning for speech or text decoding. Boundary: exclude audio-only self-supervised ASR; exclude studies that only reuse a released pre-trained checkpoint without training a new objective; count versions of one study once.
 - Used in: [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../../reviews/av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/), [Jointly Learning Visual and Auditory Speech Representations from Raw Data](../../reviews/jointly-learning-visual-and-auditory-speech-representations-from-raw-data/), [Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction](../../reviews/learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction/), [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../../reviews/lira-learning-visual-speech-representations-from-audio-through-self-supervision/), [Pretraining Large Brain Language Model for Active BCI: Silent Speech](../../reviews/pretraining-large-brain-language-model-for-active-bci-silent-speech/), [Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs](../../reviews/unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs/), [Visual Speech Recognition for Multiple Languages in the Wild](../../reviews/visual-speech-recognition-for-multiple-languages-in-the-wild/)
 
+## silent-voiced-representation-alignment
+
+- Table: [`silent-voiced-representation-alignment.csv`](silent-voiced-representation-alignment.csv) (1526 slot-filled, 34 pattern match, usual design in 10, 7 read in full)
+- Inclusion rule: Speech decoders or synthesizers (any signal) trained on silently articulated (mouthed) recordings that also use overt recordings of the same speakers in that training, first public before 2026-03; classified by how overt data enter: target or label transfer by time alignment, pooled or sequential training without a cross-mode term, signal-level mapping toward the overt mode, domain-adversarial mode invariance, or an explicit distance between silent and overt representations or outputs. Boundary: overt-only training tested on silent data, imagined or inner speech, perception, reviews and corpora without a decoder are excluded; versions count once.
+- Used in: [Enhancing EMG-to-Speech via Silent-Voiced Representation Alignment](../../reviews/enhancing-emg-to-speech-via-silent-voiced-representation-alignment/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Digital Voicing of Silent Speech |  |  |
+| Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation and Domain Adversarial Training |  |  |
+| From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach |  |  |
+| Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only | 2025 |  |
+| isca-janke10 |  |  |
+| isca-wand09_interspeech |  |  |
+
 ## spatial-occlusion-augmentation-lip-reading
 
 - Table: [`spatial-occlusion-augmentation-lip-reading.csv`](spatial-occlusion-augmentation-lip-reading.csv) (1526 slot-filled, 1108 pattern match, usual design in 172, 5 read in full)

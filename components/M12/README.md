@@ -786,6 +786,22 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding of semantic categories of imagined concepts of animals and tools in fNIRS | 2021 |  |
 | Semantic reconstruction from fNIRS using recurrent neural networks | 2025 |  |
 
+## gaddy-silent-emg-training-run-spread
+
+- Table: [`gaddy-silent-emg-training-run-spread.csv`](gaddy-silent-emg-training-run-spread.csv) (6960 slot-filled, 24 pattern match, usual design in 7, 6 read in full)
+- Inclusion rule: Decoders (voicing or text recognition) evaluated on silently articulated EMG of the Gaddy and Klein corpus (open- or closed-vocabulary sets), first public before 2026-03, classified by whether they report a spread or mean over repeated training runs (seeds). Boundary: voiced-only results, other corpora, speech-to-EMG generation and reviews excluded; cited studies outside the collection are labelled from the citing text or left unclassified; versions count once.
+- Used in: [Enhancing EMG-to-Speech via Silent-Voiced Representation Alignment](../../reviews/enhancing-emg-to-speech-via-silent-voiced-representation-alignment/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Digital Voicing of Silent Speech |  |  |
+| An Improved Model for Voicing Silent Speech |  |  |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion |  |  |
+| From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach |  |  |
+| Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only | 2025 |  |
+| EMG-to-Speech with Fewer Channels |  |  |
+
 ## grid-sentence-lipreading-protocol
 
 - Table: [`grid-sentence-lipreading-protocol.csv`](grid-sentence-lipreading-protocol.csv) (6960 slot-filled, 93 pattern match, usual design in 54, 5 read in full)

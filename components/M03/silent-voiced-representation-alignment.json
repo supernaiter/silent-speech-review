@@ -1,0 +1,984 @@
+{
+ "topic": "silent-voiced-representation-alignment",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(silent|silently|mouthed|mimed|unvoiced)[^|]{0,150}(vocali[sz]ed|voiced|overt|audible|normal speech|modal)[^|]{0,150}(align|DTW|time[- ]warp|transfer|adversarial|consisten|contrastive|KL|metric learning|joint|pooled|mixed)|(vocali[sz]ed|voiced|overt|audible|normal speech|modal)[^|]{0,150}(silent|mouthed|mimed)[^|]{0,150}(align|DTW|time[- ]warp|transfer|adversarial|consisten|contrastive|KL|metric learning|joint|pooled|mixed)",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Speech decoders or synthesizers (any signal) trained on silently articulated (mouthed) recordings that also use overt recordings of the same speakers in that training, first public before 2026-03; classified by how overt data enter: target or label transfer by time alignment, pooled or sequential training without a cross-mode term, signal-level mapping toward the overt mode, domain-adversarial mode invariance, or an explicit distance between silent and overt representations or outputs. Boundary: overt-only training tested on silent data, imagined or inner speech, perception, reviews and corpora without a decoder are excluded; versions count once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 39,
+  "string_match_unique": 34,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=paired_audio",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.31992",
+     "arxiv-2602.01879",
+     "arxiv-2509.04507",
+     "isca-beeson23_interspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1038-s41598-025-18537-2",
+     "arxiv-2406.11568",
+     "isca-beeson23_interspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=other",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.02847",
+     "arxiv-2406.11568",
+     "isca-tanaka13_interspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=phoneme_label",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.01879",
+     "arxiv-2406.11568"
+    ]
+   },
+   {
+    "design": "supervision_kind=unpaired",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2509.04507"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "WER|word error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "WER (Word Error Rate)",
+   "value": 2.85,
+   "unit": "percent",
+   "raw": "2.85",
+   "pid": "arxiv-2602.01879",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T4 WER ours",
+   "value": 3.6,
+   "unit": "%",
+   "raw": "3.6",
+   "pid": "arxiv-2010.02960",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER vocalized natural ref",
+   "value": 4.11,
+   "unit": "%",
+   "raw": "4.11",
+   "pid": "arxiv-2304.05574",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "power-wheelchair users needing steering assistance (range upper bound)",
+   "value": 9.0,
+   "unit": "percent",
+   "raw": "5–9%",
+   "pid": "doi-10.1016-j.bspc.2015.02.009",
+   "year": 2015,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER TAP-ETS",
+   "value": 19.77,
+   "unit": "wer_percent",
+   "raw": "19.77%",
+   "pid": "isca-han26f-tapets",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (word error rate)",
+   "value": 22.8,
+   "unit": "percent",
+   "raw": "22.8",
+   "pid": "arxiv-2609.21288",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER: 23.06% better than image-feature multi-speaker SSR; fMLLR up to 15.45% silent-WER decrease",
+   "value": 23.06,
+   "unit": "%",
+   "raw": "WER improvement: 23.06% vs image-feature multi-speaker SSR; fMLLR -up to 15.45% silent; best-WER per condition",
+   "pid": "isca-beeson23_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (%)↓",
+   "value": 23.8,
+   "unit": "percent",
+   "raw": "23.8",
+   "pid": "arxiv-2406.11568",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "25.14",
+   "value": 25.14,
+   "unit": "WER%",
+   "raw": "Ours(Mel) WER 25.14±0.90 vs Gaddy 26.75±0.99",
+   "pid": "isca-lee26v_interspeech",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (%)",
+   "value": 30,
+   "unit": "percent",
+   "raw": "30",
+   "pid": "arxiv-2509.04507",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2010.02960",
+   "key": "t:digitalvoicingofsilentspeech",
+   "title": "Digital Voicing of Silent Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "l ZCR + high-order stats | representation_kind=audio spectral frames for CCA/alignment | technical_essence=CCA projects vocalized & silent EMG to shared space (target transfer) | technical_essence=predicted-audio alignment supplies time-aligned targets to silent EMG | technical_essence=WaveNet",
+   "include": true,
+   "decision": "include",
+   "reason": "target or label transfer"
+  },
+  {
+   "pid": "arxiv-2202.09081-vcvts",
+   "key": "t:vcvtsmultispeakervideotospeechsynthesisviacrossmodalknowledgetransferfromvoiceco",
+   "title": "VCVTS: Multi-Speaker Video-to-Speech Synthesis via Cross-Modal Knowledge Transfer from Voice Conversion",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rotocol=GRID + LRW 80/10/10 speaker-disjoint splits; LibriTTS for vocoder pretraining | Claim.claim_scope=Multi-speaker silent-video-to-speech is tractable in a single system by cross-modal knowledge transfer from voice conversion rather than training speakers independently | Claim.claim_scope=Discrete phoneme-like units are a",
+   "include": false,
+   "decision": "exclude",
+   "reason": "video-to-speech from voiced video; no silent articulation"
+  },
+  {
+   "pid": "arxiv-2304.05574",
+   "key": "t:speechreconstructionfromsilenttongueandliparticulationbypseudotargetgenerationan",
+   "title": "Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation and Domain Adversarial Training",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "in Adversarial Training | venue=arXiv v1 (ICASSP-style) | Study.research_objective=Reconstruct intelligible speech from silent (non-vocalized) UTI+lip articulation: iterative DTW pseudo-target generation against a vocalized-trained TaLNet + domain-adversarial encoder to close the silent/vocalized domain gap. | task_family=speech_reconstruction | extra.Task.scope=Mel-spectrogra",
+   "include": true,
+   "decision": "include",
+   "reason": "domain-adversarial mode invariance"
+  },
+  {
+   "pid": "arxiv-2406.11568",
+   "key": "t:towardsanendtoendframeworkforinvasivebrainsignaldecodingwithlargelanguagemodels",
+   "title": "Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nProtocol.experimental_design={'design': 'single-participant offline E2E decoding evaluation', 'conditions': ['vocal', 'silent', 'all'], 'feature_extractors': 3, 'LLM_decoders': 5, 'stages': ['modality alignment', 'LLM finetuning'], 'participant_n': 1} | EvaluationProtocol.test_material_selection=Dataset table reports train/t",
+   "include": false,
+   "decision": "exclude",
+   "reason": "intracranial neural decoding; no silent articulation training"
+  },
+  {
+   "pid": "arxiv-2506.12055",
+   "key": "t:towardsunifiedneuraldecodingwithbrainfunctionalnetworkmodeling",
+   "title": "Towards Unified Neural Decoding with Brain Functional Network Modeling",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "from 11 epilepsy patients (clinical implantation, 1-2 wk monitoring) reading 407 Mandarin monosyllabic chars 3-5x each, audible and/or silent modes; audio via directional mic 44.1kHz; PRAAT-aligned phoneme onsets by 3 phonetics experts. | Dataset.counts_by_unit={'participants': 11, 'characters': 407, 'initial_clas",
+   "include": false,
+   "decision": "exclude",
+   "reason": "neural decoding; no silent articulation"
+  },
+  {
+   "pid": "arxiv-2508.18127",
+   "key": "t:anintroductiontosilentparalinguistics",
+   "title": "An Introduction to Silent Paralinguistics",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "this_paper': False, 'pooled_performance_estimate': None} | Synthesis.heterogeneity={'differences': 'Reviewed work spans modalities, signal representations, tasks, corpora, and prediction targets; Table II concerns audible speech whereas Table III lists a small set of silent-speech SP studies.', 'comparability': 'No pooled or matched performance estimate is reported by this survey.', 'scope': 'A narrative synthesis, not a systematic/meta-an",
+   "include": false,
+   "decision": "exclude",
+   "reason": "overview of silent paralinguistics; no decoder trained here"
+  },
+  {
+   "pid": "arxiv-2509.04507",
+   "key": "t:fromsilentsignalstonaturallanguageadualstagetransformerllmapproach",
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ssence=Six-layer Transformer encoder maps 112-D sEMG features to 80-band mel spectrograms; Audio Target Transfer aligns silent EMG to vocalized EMG with DTW refined by CCA and uses corresponding voiced audio as pseudo-target. | ProcessingStep.hyperparameters={'layers': 6, 'at",
+   "include": true,
+   "decision": "include",
+   "reason": "unclassified"
+  },
+  {
+   "pid": "arxiv-2509.04507-dualstg",
+   "key": "t:fromsilentsignalstonaturallanguageadualstagetransformerllmapproach",
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "output | SystemConfiguration.system_lifecycle=implemented_evaluated | TrainingRun.training_objective=mixed training on silent and vocalized data with parallel and non-parallel alignments + session embeddings | InformationUse.access_class=normally_available | EvaluationProtocol.experimental_design=WER",
+   "include": false,
+   "decision": "exclude",
+   "reason": "version of arxiv-2509.04507"
+  },
+  {
+   "pid": "arxiv-2511.10935",
+   "key": "t:catnetacrossattentiontonenetworkforcrosssubjecteegemgfusiontonedecoding",
+   "title": "CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.research_objective=Assess whether cross-attention fusion of EEG and EMG improves Mandarin tone classification in audible and silent articulation and whether domain-adversarial training supports leave-one-subject-out performance. | question=Can spatial-temporal EEG and EMG features, bidirectiona",
+   "include": false,
+   "decision": "exclude",
+   "reason": "EEG-EMG tone classification; no overt recordings in silent training"
+  },
+  {
+   "pid": "arxiv-2602-22597-vmi",
+   "key": "t:relatingtheneuralrepresentationsofvocalizedmimedandimaginedspeech",
+   "title": "Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Maryland) | Study.research_objective=cross-condition transfer of linear sEEG spectrogram-reconstruction decoders across vocalized/mimed/imagined speech: linear decoder trained on one condition transfers to others (all p<<0.001), shared representations; rank-based stimulus discriminability preserved | Study.study_design=",
+   "include": false,
+   "decision": "exclude",
+   "reason": "neural representation study, overt-trained decoders tested on other modes"
+  },
+  {
+   "pid": "arxiv-2602.01247",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ompact, layer-specific causal subspaces rather than diffuse activity. | claim=The authors report directional asymmetry: vocalized activations transfer to imagined/mimed inputs, while reverse transfer can substantially degrade decoding. | claim=The authors interpret performance differences as primarily arising from dec",
+   "include": false,
+   "decision": "exclude",
+   "reason": "neural decoding interpretability; imagined and mimed modes"
+  },
+  {
+   "pid": "arxiv-2602.01879",
+   "key": "t:speakingwithoutsoundmultispeakersilentspeechvoicingwithfacialinputsonly",
+   "title": "Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tentVec content encoder'} | supervision_kind=paired_audio, phoneme_label | TrainingRun.update_schedule={'EMG content': 'voiced EMG paired with speech; silent EMG aligned to paired voiced speech using DTW; phoneme cross-entropy included', 'face conversion': 'LRS3 face/audio data; speaker-wise mean/global pitch supervision",
+   "include": true,
+   "decision": "include",
+   "reason": "target or label transfer"
+  },
+  {
+   "pid": "arxiv-2602.22597-vmi",
+   "key": "t:investigatingneuralrepresentationsofvocalizedmimedandimaginedspeech",
+   "title": "Investigating Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "urce_checked | Study.study_design=observational | Study.research_objective=Characterize whether sEEG representations of vocalized/mimed/imagined Mandarin speech are shared: fit per-condition linear spectrogram decoders, test cross-condition transfer + sentence-level discriminability vs a nonlinear CNN-RNN baseline | Study.unit_of_analysis=One participant, 100 sentenc",
+   "include": false,
+   "decision": "exclude",
+   "reason": "neural representation study (version)"
+  },
+  {
+   "pid": "arxiv-2603.02847",
+   "key": "t:silentwearanultralowpowerwearablesystemforemgbasedsilentspeechrecognition",
+   "title": "SilentWear: an Ultra-Low Power Wearable System for EMG-based Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "acquisition sessions'} | Reference.reference_validity=Class labels are generated from the BioGUI command/rest trigger. Vocalized and silent production onset is not independently aligned with microphone or other external ground truth. | Reference.reference_timing=Continuous EMG windows begin at a trigge",
+   "include": false,
+   "decision": "exclude",
+   "reason": "first public 2026-03, within six months of the target"
+  },
+  {
+   "pid": "arxiv-2606-09667-xmask",
+   "key": "t:crossmodalmaskingforrobustsilentspeechsynthesisusingsemgandlipreading",
+   "title": "Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "as, Martinez-Hinarejos, Hernaez | venue=arXiv 2606.09667 (IEEE TASLP submission) | Study.research_objective=masked multimodal silent-speech synthesis jointly using sEMG + lipreading: modality masking during training; -14pp WER vs strongest unimodal in multi-speaker, robust t",
+   "include": false,
+   "decision": "exclude",
+   "reason": "first public 2026-06, within six months of the target"
+  },
+  {
+   "pid": "arxiv-2606.20696",
+   "key": "t:mindaligndecodinginnerspeechfromfmrisignalsviamultimodalembeddingalignmentunderl",
+   "title": "MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding Alignment under Limited Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "enerate Japanese descriptions during silent image description. | question=Can subject-specific fMRI alignment plus multimodal language decoding generate Japanese sentences participants say they silently composed while describing images, and does the Stage-2 mapping transfer across source/target participants? | task_family=semantic_or_intent_decoding | task_encoding=task_evoked_inner | scope_",
+   "include": false,
+   "decision": "exclude",
+   "reason": "fMRI inner speech"
+  },
+  {
+   "pid": "arxiv-2609.21288",
+   "key": "t:multisubjectpretrainingenablesshortcalibrationpersonalizationforclosedcorpussurf",
+   "title": "Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tion': 'released single-subject checkpoint', 'checkpoint_training_data': 'approximately 18.7 h from one subject; 15.1 h vocalized and 3.6 h silent speech', 'target_finetune': 'shared backbone and new held-out-subject adapter fine-tuned jointly'} | TrainingRun.optimization={'optimizer': 'AdamW', 'base_learning_rate': '3×10^-4', 'weight_decay': 0, 'warmup_steps",
+   "include": false,
+   "decision": "exclude",
+   "reason": "first public 2026-09, after the cutoff"
+  },
+  {
+   "pid": "arxiv-2609.31992",
+   "key": "t:mechanisticinterpretabilityrevealssharedcausalsubspacesinbraintospeechdecoders",
+   "title": "Mechanistic Interpretability Reveals Shared Causal Subspaces in Brain-to-Speech Decoders",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| venue=arXiv preprint, arXiv:2609.31992v1 [cs.LG] | source_url=https://arxiv.org/pdf/2609.31992v1 | abstract=Decoding covert speech, such as mimed or imagined, from brain activity is harder than decoding vocalized speech. Cross-modal transfer, where information from one speech form helps decode another, is a promising remedy; yet how a decoder internally repre",
+   "include": false,
+   "decision": "exclude",
+   "reason": "neural decoding interpretability"
+  },
+  {
+   "pid": "doi-10.1016-j.bspc.2015.02.009",
+   "key": "t:currentstateofdigitalsignalprocessinginmyoelectricinterfacesandrelatedapplicatio",
+   "title": "Current state of digital signal processing in myoelectric interfaces and related applications",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ty votes) | Study.negative_findings=for vocabularies over 10 words sEMG speech recognition stayed below 70% until 2001; silent vs audible sEMG signals differ significantly, so audible-speech results may not transfer | claim=sEMG signals measured during silent and audible speech are significantly different from each other | claim=reco",
+   "include": false,
+   "decision": "exclude",
+   "reason": "review of myoelectric signal processing"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-18537-2",
+   "key": "t:mimedspeechasanintermediarystatebetweenovertandimaginedspeechproductioninanelect",
+   "title": "Mimed speech as an intermediary state between overt and imagined speech production in an electrocorticography study",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y) correlates with imagined speech | evidence_relation=supported_within_scope | claim=electrode-level HGA correlations: overt-mimed r=.56 (p<.01), mimed-imagined r=.18 (p<.01), overt-imagined n.s. r=.10 — graded alignment through the intermediary | claim=HGA diverges earlier in left hemisphere (~95ms) consistent with lexical/phonologic",
+   "include": false,
+   "decision": "exclude",
+   "reason": "neural study of mimed speech"
+  },
+  {
+   "pid": "doi-10.1587-transinf-2019edp7211",
+   "key": "p:doi-10.1587-transinf-2019edp7211",
+   "title": null,
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "STOI; method comparisons A-A/S-S/A-S + EMG + image-based; listener discrimination | EvaluationProtocol.statistical_plan=silent-vs-audible discrepancy analysis; nearest-neighbor alignment MMSE; αhe sweeps | output_types=acoustic_features, audio | extra.Limitation.limitation=silent UDS pitch estimation",
+   "include": false,
+   "decision": "exclude",
+   "reason": "per-mode word classifiers; overt recordings do not enter silent training"
+  },
+  {
+   "pid": "doi-10.18653-v1-2020.emnlp-main.445",
+   "key": "t:digitalvoicingofsilentspeech",
+   "title": "Digital Voicing of Silent Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "26 MFCC 27ms/10ms; z-scored | technical_essence=BiLSTM EMG->26-MFCC (dropout .5, MSE, Adam lr.001 halve/5ep, best-val); silent-EMG targets transferred from vocalized audio via DTW (euclidean -> CCA-15d -> +predicted-audio term lambda=10, re-align every 5ep after 4th); separate session embeddings per mode; BiLSTM512->128->nv-wavenet 16kHz decoder | vocabulary_regim",
+   "include": false,
+   "decision": "exclude",
+   "reason": "version of arxiv-2010.02960"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2009-230",
+   "key": "t:multimodalhmmbasedspeechtospeechconversionsystemforsilentspeechinterfaces",
+   "title": "Multimodal HMM-based speech-to-speech conversion system for silent speech interfaces",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ent speech interfaces | venue=Interspeech 2009, Brighton (ISCA) | task_family=speech_reconstruction | extra.Task.target=silent→audible conversion via HMM recognition+synthesis on aligned corpora w/ phonological constraints; test whether facial movements help recognition & synthesis vs GMM direct mapping",
+   "include": false,
+   "decision": "exclude",
+   "reason": "whisper-to-modal conversion"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2023-1966",
+   "key": "t:silentspeechrecognitionwitharticulatorpositionsestimatedfromtongueultrasoundandl",
+   "title": "Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "vocabulary_regime=closed_lexicon | EvaluationProtocol.experimental_design=speaker-independent multi-speaker; trained on voiced, tested on voiced+silent; 13274 train / 1205 test utts, 81 speakers; four feature-conditioning conditions × raw/fMLLR; bigram LM best-weight WER; DTW trajectory comparison voiced-vs-silent | improvement_pct | wer_pct | wer_decrease_pct | utterances",
+   "include": false,
+   "decision": "exclude",
+   "reason": "overt-only training tested on silent data"
+  },
+  {
+   "pid": "doi-10.21437-odyssey.2026-19",
+   "key": "t:adaptivephonewiseweightedlossforsilentspeechrestorationincontinuousspanish",
+   "title": "Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rove silent speech restoration across EMG and lipreading? | acoustic_mode=no_vocalization | extra.Production.scope_note=silent mouthed speech; audible paired recordings used only as aligned reference via DTW | intrusiveness=skin_contact | observed_quantities=muscle_activity | Acquisition.sensor_geometry=8 bipolar surface EMG",
+   "include": false,
+   "decision": "exclude",
+   "reason": "first public 2026-06, within six months of the target"
+  },
+  {
+   "pid": "doi-10.64898-2026.01.02.697428-speechgrasp",
+   "key": "t:neuralmechanismsofmixedspeechandgrasprepresentationinsensorimotorcortices",
+   "title": "Neural Mechanisms of Mixed Speech and Grasp Representation in Sensorimotor Cortices",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eprint | Study.research_objective=Determine whether distributed sensorimotor cortical regions jointly represent speech (silent reading + vocalized word production) and attempted grasping, and characterize their mixed-selectivity mechanisms | Study.study_design=observational | task_family=isolated_word_recognition | elicitation=instruc",
+   "include": false,
+   "decision": "exclude",
+   "reason": "intracortical neuroscience study"
+  },
+  {
+   "pid": "isca-beeson23_interspeech",
+   "key": "t:silentspeechrecognitionwitharticulatorpositionsestimatedfromtongueultrasoundandl",
+   "title": "Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "articulator points beats prior image-feature multi-speaker SSR by 23.06% WER (absolute); fMLLR adaptation further cuts silent-speech WER up to 15.45%; silent speakers systematically undershoot voiced articulatory targets — contributing to voiced→silent transfer gap | evidence_relation=supported_within_scope | technical_limits=silent split is only 2.34h so no silent-only training",
+   "include": false,
+   "decision": "exclude",
+   "reason": "overt-only training tested on silent data"
+  },
+  {
+   "pid": "isca-deng09_interspeech",
+   "key": "p:isca-deng09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n=target_users, healthy_volunteers | vocabulary_regime=finite_command_set | claim=speaker-dependent sEMG recognition of vocalized dysarthric speech highly effective (85% vs 94% acoustic SD); decision fusion acoustic+sEMG best at 96%; mouthed sEMG only 62% due to production inconsistency; SI healthy-trained acoustic inadequate (54%) | evidence_relation=supported_within_scope | technical_limits=mouthed p",
+   "include": false,
+   "decision": "exclude",
+   "reason": "mode-specific models only"
+  },
+  {
+   "pid": "isca-han26f-tapets",
+   "key": "t:tapetstimealignedphonemeguidingforemgtospeechsynthesis",
+   "title": "TAP-ETS: Time Aligned Phoneme Guiding for EMG-to-Speech Synthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "SR output) at train and (for correction) inference; single-corpus Gaddy benchmark | Dataset.counts_by_unit=Gaddy paired vocalized+silent EMG benchmark (size per Gaddy and Klein) | WER TAP-ETS | WER baseline",
+   "include": false,
+   "decision": "exclude",
+   "reason": "first public 2026-09, within six months of the target"
+  },
+  {
+   "pid": "isca-janke10",
+   "key": "p:isca-janke10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ts WER from 61.67% to 54.52% (vowel mapping, -11.59% rel.) / 57.16% (consonant mapping, -7.31% rel.) | technical_limits=Silent-EMG time alignment is bootstrapped from audible/whispered models — alignment quality bounded by the very audible-silent discrepancy the paper studies; speaker- and session-dependent throughout",
+   "include": true,
+   "decision": "include",
+   "reason": "signal-level mapping toward the overt mode"
+  },
+  {
+   "pid": "isca-lee26v_interspeech",
+   "key": "t:enhancingemgtospeechviasilentvoicedrepresentationalignment",
+   "title": "Enhancing EMG-to-Speech via Silent-Voiced Representation Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-lee26v_interspeech | title=Enhancing EMG-to-Speech via Silent-Voiced Representation Alignment | authors=Jiwon Lee, Injune Hwang, Jaejun Lee, Eungbeom Kim, Dongyub Han, Kyogu Lee | venue=Interspeech 2026 | revi",
+   "include": false,
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "isca-maghsoudi26_interspeech",
+   "key": "t:relatingtheneuralrepresentationsofvocalizedmimedandimaginedspeech",
+   "title": "Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "checked | Study.study_design=controlled_experiment | Study.research_objective=measure whether neural representations of vocalized/mimed/imagined speech are shared by training linear sEEG spectrogram-reconstruction decoders per condition and testing cross-condition transfer | Study.unit_of_analysis=VocalMind sEEG corpus — 110 electrodes 100Hz, single participant, 100 Mandarin sentences ×2 re",
+   "include": false,
+   "decision": "exclude",
+   "reason": "neural representation study"
+  },
+  {
+   "pid": "isca-tanaka13_interspeech",
+   "key": "t:ahybridapproachtoelectrolaryngealspeechenhancementbasedonspectralsubtractionands",
+   "title": "A Hybrid Approach to Electrolaryngeal Speech Enhancement Based on Spectral Subtraction and Statistical Voice Conversion",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "HOUT VC; separate GMMs + GV + MLE predict F0 and aperiodic excitation; continuous-F0 variant: spline-interpolated F0 at unvoiced frames in training, voiced excitation at all voiced frames, unvoiced excitation only at power-detected silence frames; mixed excitation filtered by spectral params | TrainingRun.training_objective=joint-GMM (M=32 spectrum, 64 F0, 32 continuous-",
+   "include": false,
+   "decision": "exclude",
+   "reason": "electrolaryngeal speech enhancement"
+  },
+  {
+   "pid": "isca-wand09_interspeech",
+   "key": "p:isca-wand09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "WER | evidence_relation=supported_within_scope | technical_limits=high inter-speaker variance; most speakers >80% WER; silent-model initialization requires parallel audible recordings (alignment or mapping); small 10-sentence test set; 108-word restricted vocabulary | speakersAnalyzed | corpusSpeakers | chann",
+   "include": true,
+   "decision": "include",
+   "reason": "target or label transfer"
+  },
+  {
+   "pid": "nemar-on006465-cpseed",
+   "key": "t:3mcpseedaneegbaseddatasetforchinesepinyinproductioninovertsilentintendedandimagi",
+   "title": "3M-CPSEED: An EEG-based Dataset for Chinese Pinyin Production in Overt, Silent-intended, and Imagined Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Speech | Study.study_design=dataset_resource | Study.research_objective=EEG dataset of Chinese Pinyin production across overt silent-intended and imagined speech for speech neurophysiology and transfer learning | dataset_id=NEMAR on006465 / OpenNeuro ds006465 (3M-CPSEED) | Dataset.counts_by_unit=15.9 GB, 20 participants",
+   "include": false,
+   "decision": "exclude",
+   "reason": "EEG dataset"
+  },
+  {
+   "pid": "pmc-11598394-eyewear-ssi",
+   "key": "t:silentspeecheyewearinterfacesilentspeechrecognitionmethodusingeyewearandanearmou",
+   "title": "Silent Speech Eyewear Interface: Silent Speech Recognition Method Using Eyewear and an Ear-Mounted Sensor",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ds (music/play/stop/next/back) and 10 longer commands, 150 pieces per subject (5 cmd × 10 trials × 3 speech conditions: voiced, silent, exaggerated silent) with intra-individual 10-fold CV; E3 — sensor-point combinations; E4 — 21 commands (210 and 630 samples) with LSTM vs DTW+kNN; E5 — re-attachment and walking robustness with stationary-trained models | EvaluationRun.execution_artifacts=Five",
+   "include": false,
+   "decision": "exclude",
+   "reason": "ear-mounted sensor recognizer; overt recordings do not enter silent training"
+  },
+  {
+   "pid": "pmc-12480242-mimedecog",
+   "key": "t:mimedspeechasanintermediarystatebetweenovertandimaginedspeechproductioninanelect",
+   "title": "Mimed speech as an intermediary state between overt and imagined speech production in an electrocorticography study",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "atial correlation of per-electrode HGA between speech types | EvaluationRun.execution_artifacts=72.x% balanced acc for (overt+mimed)-vs-imagined; 67.x% for overt-vs-(mimed+imagined); consistent across LDA/LR/KNN | extra.Output.output_kind=HGA-space spatiotemporal dynamics: L>R early divergence; overt↔mimed simi",
+   "include": false,
+   "decision": "exclude",
+   "reason": "neural study of mimed speech"
+  },
+  {
+   "pid": "pmc-12686446-mandataset",
+   "key": "t:anopendatasetofmultidimensionalsignalsbasedondifferentspeechpatternsinpragmaticm",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "kers x 3 modes | claim=dataset fills the tonal-language gap: simultaneous neural+muscular+acoustic signals for Mandarin overt/silent/imagined speech, enabling tone-encoding and cross-mode transfer research | claim=EEG quality validated: EEGNet 10-class overt-mode accuracy 45.73% mean across 30 subjects, well above",
+   "include": false,
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "pmc-4034498-overtcovert",
+   "key": "t:decodingspectrotemporalfeaturesofovertandcovertspeechfromthehumancortex",
+   "title": "Decoding spectrotemporal features of overt and covert speech from the human cortex",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ry | Study.unit_of_analysis=7 epilepsy patients with subdural ECoG grids read short scrolling stories aloud (overt) and silently (covert) plus resting control; linear decoder maps HG activity to spectrogram/modulation features; overt p<1e-5 per subject, covert compared to control after dynamic-time-warping | task_encoding=natural_utterance | task_family=sentence_recognition | Cohort.demographics=7 patients undergoing epi",
+   "include": false,
+   "decision": "exclude",
+   "reason": "overt-trained ECoG decoder tested on covert speech"
+  }
+ ],
+ "usual_approach": {
+  "design": "target or label transfer by time alignment (no cross-mode loss)",
+  "n": 10,
+  "n_confirmed": 10,
+  "tier": "confirmed",
+  "population_unique": 24,
+  "pids": [
+   "arxiv-2010.02960",
+   "arxiv-2106.01933",
+   "doi-10.1109-taslp-2017-2738568",
+   "isca-wand09_interspeech"
+  ],
+  "note": "labels per study over 24 prior studies: target or label transfer 10; pooled or sequential training 4; signal-level mapping 2; domain-adversarial 1; explicit silent-overt distance 2 (Kashiwagi et al. 2023, lip video; Benster et al. 2024, EMG); unclassified 5"
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-lee26v_interspeech",
+   "role": "target",
+   "loc": "Sec. 3.1; Table 2",
+   "quote": "Lhidden SVA only 26.67 13.79 27.75 14.06 LSVA w/o scheduling 25.20 12.92 27.02 13.44"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "we instead temporally align the silent condition with the vocalized condition in the latent space"
+  },
+  {
+   "pid": "arxiv-2305.14203",
+   "role": "prior",
+   "loc": "Sec. 3.2.1",
+   "quote": "we leverage the KL divergence to bring the predicted distribution of silent speech close to the target distribution of normal speech"
+  },
+  {
+   "pid": "arxiv-2304.05574",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "domain adversarial training is introduced into the model to force the encoder to learn more robust articulatory representations invariant in both silent and vocalized domains"
+  },
+  {
+   "pid": "arxiv-2010.02960",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "For our audio target transfer, we perform DTW"
+  },
+  {
+   "pid": "isca-lee26r_interspeech",
+   "role": "sota",
+   "loc": "Abstract; Table 1",
+   "quote": "Word Error Rate (WER) of 11.89% on the"
+  },
+  {
+   "pid": "isca-han26f-tapets",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Gaddy [2] 67.54 19.73 13.92 25.12"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 5,
+  "found": 2,
+  "recall": 0.4,
+  "missed": [
+   "arxiv-2305.14203",
+   "arxiv-2403.05583",
+   "doi-10.5220-0002814100220031"
+  ]
+ },
+ "population": {
+  "cutoff": "2026-03",
+  "definition": "Speech decoders or synthesizers (any signal) trained on silently articulated recordings that also use overt recordings of the same speakers in training, first public before 2026-03 (target first public 2026-09); versions merged by title; cited studies outside the collection labelled from the citing or reprinting text.",
+  "included_prior": [
+   {
+    "pid": "doi-10.1109-asru.2005.1566521",
+    "first_public": "2005",
+    "study": "Maier-Hein et al. 2005",
+    "design": "pooled or sequential training",
+    "basis": "EMG word recognition; audible and non-audible training data shared per speaker"
+   },
+   {
+    "pid": "isca-wand09_interspeech",
+    "first_public": "2009",
+    "study": "Wand et al. 2009",
+    "design": "target or label transfer",
+    "basis": "EMG recognition; audible phone alignment mapped onto the silent utterance by length scaling"
+   },
+   {
+    "pid": "doi-10.5220-0002814100220031",
+    "first_public": "2010",
+    "study": "Janke et al. 2010 (spectral mapping)",
+    "design": "signal-level mapping toward the overt mode",
+    "basis": "EMG recognition; silent EMG spectra mapped toward audible EMG"
+   },
+   {
+    "pid": "isca-janke10",
+    "first_public": "2010",
+    "study": "Janke et al. 2010 (Interspeech)",
+    "design": "signal-level mapping toward the overt mode",
+    "basis": "EMG recognition; phone-class spectral mapping of silent EMG"
+   },
+   {
+    "pid": "isca-wand11_interspeech",
+    "first_public": "2011",
+    "study": "Wand et al. 2011",
+    "design": "pooled or sequential training",
+    "basis": "EMG recognition; joint audible plus silent training"
+   },
+   {
+    "pid": "doi-10.5220-0003169702950300",
+    "first_public": "2011",
+    "study": "Wand and Schultz 2011",
+    "design": "pooled or sequential training",
+    "basis": "EMG recognition; mixed-mode training data"
+   },
+   {
+    "pid": "doi-10.1109-taslp-2017-2738568",
+    "first_public": "2016",
+    "study": "Janke and Diener 2017 (thesis 2016)",
+    "design": "target or label transfer",
+    "basis": "EMG-to-speech; audio aligned to silent EMG by DTW"
+   },
+   {
+    "pid": "arxiv-2010.02960",
+    "first_public": "2020",
+    "study": "Gaddy and Klein 2020",
+    "design": "target or label transfer",
+    "basis": "EMG voicing; audio targets transferred by DTW with CCA refinement"
+   },
+   {
+    "pid": "arxiv-2106.01933",
+    "first_public": "2021",
+    "study": "Gaddy and Klein 2021",
+    "design": "target or label transfer",
+    "basis": "EMG voicing; modified DTW target transfer with phoneme loss"
+   },
+   {
+    "pid": "arxiv-2103.00333",
+    "first_public": "2021",
+    "study": "Ribeiro et al. 2021",
+    "design": "pooled or sequential training",
+    "basis": "ultrasound and lip video recognition; modal-trained models adapted to silent data"
+   },
+   {
+    "pid": "doi-10.3390-brainsci12070818",
+    "first_public": "2022",
+    "study": "Li et al. 2022",
+    "design": "target or label transfer",
+    "basis": "Mandarin EMG voicing; silent EMG regulated to the audio length"
+   },
+   {
+    "pid": "doi-10.1109-icassp49357.2023.10097120",
+    "first_public": "2023",
+    "study": "Scheck and Schultz 2023 (SU-E2S)",
+    "design": "target or label transfer",
+    "basis": "EMG voicing to soft units with Gaddy DTW transfer; outside the collection"
+   },
+   {
+    "pid": "arxiv-2305.14203",
+    "first_public": "2023",
+    "study": "Kashiwagi et al. 2023",
+    "design": "explicit distance between silent and overt outputs",
+    "basis": "lip-video recognition; KL loss pulls silent viseme distributions toward normal-speech distributions"
+   },
+   {
+    "pid": "arxiv-2304.05574",
+    "first_public": "2023",
+    "study": "Zheng et al. 2023",
+    "design": "domain-adversarial mode invariance",
+    "basis": "ultrasound and lip video to speech; pseudo targets plus a silent/vocalized discriminator"
+   },
+   {
+    "pid": "arxiv-2403.05583",
+    "first_public": "2024",
+    "study": "Benster et al. 2024 (MONA)",
+    "design": "explicit distance between silent and overt representations",
+    "basis": "EMG-to-text on the Gaddy corpus; silent latents aligned by DTW to the parallel vocalized-EMG latents, then contrastive losses against the warped audio latents"
+   },
+   {
+    "pid": "arxiv-2405.08021",
+    "first_public": "2024",
+    "study": "Ren et al. 2024 (Diff-ETS)",
+    "design": "target or label transfer",
+    "basis": "EMG voicing; Gaddy DTW transfer"
+   },
+   {
+    "pid": "doi-10.1109-embc53108.2024.10781736",
+    "first_public": "2024",
+    "study": "Hou et al. 2024 (emg2vec)",
+    "design": "unclassified",
+    "basis": "EMG voicing with self-supervised pretraining; outside the collection, citing text gives no cross-mode term"
+   },
+   {
+    "pid": "doi-10.1109-bigcomp60711.2024.00041",
+    "first_public": "2024",
+    "study": "Ullah and Kim 2024 (BigComp)",
+    "design": "unclassified",
+    "basis": "EMG encoder; outside the collection"
+   },
+   {
+    "pid": "doi-10.1109-tim.2024.3449948",
+    "first_public": "2024",
+    "study": "Ullah and Kim 2024 (TIM)",
+    "design": "unclassified",
+    "basis": "multi-accent EMG-to-speech; outside the collection"
+   },
+   {
+    "pid": "arxiv-2602.01879",
+    "first_public": "2025",
+    "study": "Lee et al. 2025",
+    "design": "target or label transfer",
+    "basis": "EMG voicing with face-derived voice; Gaddy DTW transfer"
+   },
+   {
+    "pid": "isca-scheck25_interspeech",
+    "first_public": "2025",
+    "study": "Scheck et al. 2025 (DiffMV-ETS)",
+    "design": "target or label transfer",
+    "basis": "EMG voicing; Gaddy DTW approach with text-to-speech targets"
+   },
+   {
+    "pid": "arxiv-2509.04507",
+    "first_public": "2025",
+    "study": "Sivasubramaniam 2025",
+    "design": "unclassified",
+    "basis": "EMG to text on the Gaddy corpus; training alignment not stated in the main text"
+   },
+   {
+    "pid": "arxiv-2602.06460",
+    "first_public": "2026",
+    "study": "Hwang et al. 2026",
+    "design": "target or label transfer",
+    "basis": "EMG voicing with channel subsets; Gaddy settings"
+   },
+   {
+    "pid": "doi-10.1016-j.bspc.2025.108700",
+    "first_public": "2026",
+    "study": "Kanagachalam and Kim 2026",
+    "design": "unclassified",
+    "basis": "cited by the target as an EMG decoder; outside the collection"
+   }
+  ],
+  "design_counts": {
+   "pooled or sequential training": 4,
+   "target or label transfer": 10,
+   "signal-level mapping toward the overt mode": 2,
+   "explicit distance between silent and overt outputs": 1,
+   "domain-adversarial mode invariance": 1,
+   "explicit distance between silent and overt representations": 1,
+   "unclassified": 5
+  },
+  "excluded_cited": [
+   {
+    "pid": "arxiv-2506.11862",
+    "study": "Chen et al. 2025",
+    "reason": "trains and tests on voiced EMG with synthetic EMG; no silent training data"
+   },
+   {
+    "pid": "doi-10.18653-v1-2025.acl-short.56",
+    "study": "Mohapatra et al. 2025",
+    "reason": "trains on unvoiced EMG without paired voiced recordings"
+   }
+  ]
+ },
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 34,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "target or label transfer by time alignment (no cross-mode loss)",
+   "n": 10,
+   "tier": "confirmed",
+   "population_unique": 24
+  },
+  "state_of_the_art": {
+   "pid": "isca-han26f-tapets",
+   "year": 2026,
+   "metric": "silent-EMG voicing WER, Gaddy test split, Whisper-medium, no use-time guidance: unchanged Gaddy and Klein model, no cross-mode loss",
+   "value": 25.12,
+   "unit": "%",
+   "timing": "concurrent",
+   "note": "with use-time text guidance, 11.89% (GETS, concurrent); the target's 25.14% is the only voicing result with a silent-voiced term"
+  },
+  "read": 7,
+  "read_prior": [
+   "arxiv-2010.02960",
+   "arxiv-2304.05574",
+   "arxiv-2305.14203",
+   "arxiv-2403.05583"
+  ],
+  "unread": 0,
+  "confirmed_unique": 6,
+  "known_item_recall": 0.4
+ },
+ "state_of_the_art": {
+  "pid": "isca-han26f-tapets",
+  "year": 2026,
+  "metric": "silent-EMG voicing WER, Gaddy test split, Whisper-medium, no use-time guidance: unchanged Gaddy and Klein model, no cross-mode loss",
+  "value": 25.12,
+  "unit": "%",
+  "timing": "concurrent",
+  "note": "with use-time text guidance, 11.89% (GETS, concurrent); the target's 25.14% is the only voicing result with a silent-voiced term"
+ },
+ "used_by": [
+  "enhancing-emg-to-speech-via-silent-voiced-representation-alignment"
+ ]
+}

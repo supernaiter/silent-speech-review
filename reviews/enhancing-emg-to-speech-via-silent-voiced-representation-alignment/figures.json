@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Prompted reading, voiced and silent, one speaker"
+     ],
+     "field": "Prompted reading",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Gaddy and Klein corpus: 1,289 parallel pairs plus voiced-only utterances."
+    },
+    "M02": {
+     "choice": [
+      "Voiced audio and phonemes transferred to silent EMG by DTW"
+     ],
+     "field": "Wearer's own audio, DTW-transferred",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Transfer recipe of Gaddy and Klein 2020-2021."
+    },
+    "M03": {
+     "choice": [
+      "Silent-voiced alignment loss at output and hidden layers, after voiced-only pretraining"
+     ],
+     "field": "Target transfer by time alignment only (of 19 classified)",
+     "n": 24,
+     "matched": 10,
+     "verdict": "standard",
+     "note": "DTW-aligned silent and vocalized-EMG latents on the same corpus date from 2024 [@benster2024mona]; a silent-to-normal output KL from 2023 [@kashiwagi2023]."
+    },
+    "M04": {
+     "choice": [
+      "Silent articulation"
+     ],
+     "field": "Silent articulation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Test on silent EMG only."
+    },
+    "M05": {
+     "choice": [
+      "8 facial and neck EMG channels"
+     ],
+     "field": "Facial sEMG montage",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Corpus montage."
+    },
+    "M06": {
+     "choice": [
+      "Gaddy and Klein encoder; mel or soft-unit heads; HiFi-GAN"
+     ],
+     "field": "Encoder to spectral or unit targets",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Two baselines, each with its own preprocessing."
+    },
+    "M07": {
+     "choice": [
+      "Open vocabulary, no language model"
+     ],
+     "field": "Open vocabulary, no LM",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No use-time text guidance."
+    },
+    "M08": {
+     "choice": [
+      "Recorded speaker's voice"
+     ],
+     "field": "One output voice",
+     "matched": null,
+     "verdict": "standard",
+     "note": "FSD gain only for the mel target."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Gaddy test split, 98 utterances"
+     ],
+     "field": "Gaddy test split",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Utterances without alphanumeric text removed."
+    },
+    "M12": {
+     "choice": [
+      "10 seeds per system, validation-selected checkpoints, paired t-tests, Whisper medium"
+     ],
+     "field": "One value per system (of 9 classified)",
+     "n": 13,
+     "matched": 7,
+     "verdict": "standard",
+     "note": "Test spread over 10 seeds on this corpus dates from 2024 [@benster2024mona]; no listening test."
+    },
+    "M13": {
+     "choice": [
+      "Offline GPU training and inference"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No latency reported."
+    }
+   }
+  }
+ ]
+}
