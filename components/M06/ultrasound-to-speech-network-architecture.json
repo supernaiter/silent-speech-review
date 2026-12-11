@@ -3054,6 +3054,28 @@
    "loc": "Sec. 6.1; Table 1",
    "quote": "It achieves the lowest overall WER of 15.93%",
    "added_by": "statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2012-225",
+   "role": "target",
+   "loc": "Sec. 2.2; Sec. 4; Table 1",
+   "quote": "sequences of articulatory and spectral features are modeled jointly, for each phonetic class, by a single-stream",
+   "added_by": "continuous-articulatory-to-acoustic-mapping-using-phone-based-trajectory-hmm-for-a-silent-speech-int"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2011-239",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "The recognition accuracy was found to be 62% for the unconstrained scenario and 70% for the constrained scenario.",
+   "added_by": "continuous-articulatory-to-acoustic-mapping-using-phone-based-trajectory-hmm-for-a-silent-speech-int"
+  },
+  {
+   "pid": "isca-hueber12b_interspeech",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 4",
+   "quote": "the baseline and the continuous mapping techniques gave almost identical results",
+   "added_by": "continuous-articulatory-to-acoustic-mapping-using-phone-based-trajectory-hmm-for-a-silent-speech-int",
+   "timing": "concurrent"
   }
  ],
  "known_item_recall": {
@@ -3110,6 +3132,7 @@
   "3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces",
   "adaptation-of-tongue-ultrasound-based-silent-speech-interfaces-using-spatial-transformer-networks",
   "conformer-based-ultrasound-to-speech-conversion",
+  "continuous-articulatory-to-acoustic-mapping-using-phone-based-trajectory-hmm-for-a-silent-speech-int",
   "dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface",
   "improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks",
   "sottovoce",
@@ -3692,5 +3715,253 @@
   "unread": 70,
   "confirmed_unique": 38,
   "known_item_recall": 1.0
+ },
+ "usual_approach_at_target_time_continuous-articulatory-to-acoustic-mapping-using-phone-based-trajectory-hmm-for-a-silent-speech-int": {
+  "target_first_public": "2012-09",
+  "prior_before": "2012-03",
+  "concurrent_window": "2012-03 to 2013-03",
+  "population_rule": "systems that generate speech, or spectral/vocoder features for synthesis, from ultrasound tongue images with or without lip video (direct mapping or recognition followed by synthesis); recognition-only, inversion, contour tracking, phonetic and clinical studies, perception studies and reviews excluded; versions merged by title; the population and include decisions of the ultrasound-to-speech topic tables (35 unique studies) are kept",
+  "population_unique": 35,
+  "prior_unique": 7,
+  "concurrent_unique": 0,
+  "prior_pids": [
+   "icassp2007-hueber-eigentongue-ssi",
+   "icphs2007-hueber-ouisper",
+   "isca-hueber08_segvocoder",
+   "doi-10.1016-j.specom.2009.11.004",
+   "doi-10.21437-interspeech.2011-239"
+  ],
+  "lineage": "all 7 prior studies have Hueber or Denby among the authors",
+  "tier": "confirmed (include decisions on content; designs from the source passages of the 5 studies)",
+  "design": "phone-HMM decoding of the ultrasound and lip features before synthesis (unit selection or HMM parameter generation from the decoded states)",
+  "n": 4,
+  "denominator": 7,
+  "design_counts": [
+   {
+    "design": "phone-HMM decoding then unit-selection synthesis",
+    "n": 3,
+    "pids": [
+     "icphs2007-hueber-ouisper",
+     "isca-hueber08_segvocoder",
+     "doi-10.1016-j.specom.2009.11.004"
+    ]
+   },
+   {
+    "design": "phone-HMM decoding then parameter generation from the decoded states only (diagonal multistream HMM)",
+    "n": 1,
+    "pids": [
+     "doi-10.21437-interspeech.2011-239"
+    ]
+   },
+   {
+    "design": "phone-HMM decoding then generation conditioned on the articulatory frame (joint full-covariance HMM)",
+    "n": 0,
+    "pids": []
+   },
+   {
+    "design": "frame-wise GMM joint-density regression without dynamic features",
+    "n": 1,
+    "pids": [
+     "doi-10.21437-interspeech.2011-239"
+    ]
+   },
+   {
+    "design": "frame-wise mapping from tongue contour features or MLP regression per LSF",
+    "n": 3,
+    "pids": [
+     "doi:10.1109/ICASSP.2004.1326078",
+     "doi:10.1109/ICASSP.2006.1660033",
+     "icassp2007-hueber-eigentongue-ssi"
+    ]
+   }
+  ],
+  "same_system_reports": "isca-hueber08_segvocoder and doi-10.1016-j.specom.2009.11.004 report one unit-selection system; merged, phone-HMM decoding first in 3 of 6",
+  "cited_by_target": {
+   "doi-10.1016-j.specom.2009.11.004": true,
+   "doi-10.21437-interspeech.2011-239": true,
+   "icassp2007-hueber-eigentongue-ssi": true,
+   "icphs2007-hueber-ouisper": false,
+   "isca-hueber08_segvocoder": false
+  },
+  "target_reference_decisions": [
+   {
+    "ref": 1,
+    "pid": "doi-10.1016-j.specom.2009.08.002",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "ref": 2,
+    "pid": "doi-10.1016-j.specom.2009.12.002",
+    "decision": "exclude",
+    "reason": "EMG speech recognition, no synthesis"
+   },
+   {
+    "ref": 3,
+    "pid": "doi-10.1016-j.specom.2009.11.005",
+    "decision": "exclude",
+    "reason": "NAM whisper-to-speech conversion, not ultrasound imaging"
+   },
+   {
+    "ref": 4,
+    "pid": "doi:10.1016/j.medengphy.2010.08.011",
+    "decision": "exclude",
+    "reason": "magnetic-implant isolated word recognition, no synthesis"
+   },
+   {
+    "ref": 5,
+    "pid": "doi-10.1016-j.specom.2009.11.004",
+    "decision": "include",
+    "reason": "phone-HMM decoding then unit selection"
+   },
+   {
+    "ref": 6,
+    "pid": "doi-10.21437-interspeech.2011-239",
+    "decision": "include",
+    "reason": "GMM regression and phone-HMM decoding then generation from decoded states"
+   },
+   {
+    "ref": 7,
+    "pid": "doi:10.1109/ICASSP.2000.861820",
+    "decision": "exclude",
+    "reason": "parameter generation algorithm for text-to-speech"
+   },
+   {
+    "ref": 8,
+    "pid": "conf-icphs2011-cai-visual-speech-recognition",
+    "decision": "exclude",
+    "reason": "ultrasound recognition only, no synthesis"
+   },
+   {
+    "ref": 9,
+    "pid": "doi:10.1016/j.specom.2007.09.001",
+    "decision": "exclude",
+    "reason": "EMA-to-spectrum GMM mapping with dynamic features; not ultrasound; cross-signal precedent"
+   },
+   {
+    "ref": 10,
+    "pid": "doi:10.1109/TASL.2010.2049685",
+    "decision": "exclude",
+    "reason": "trajectory-HMM feature mapping for voice conversion and acoustic-to-articulatory mapping; not ultrasound; cross-signal precedent the authors call almost identical"
+   },
+   {
+    "ref": 11,
+    "pid": "isbn:0133457117",
+    "decision": "exclude",
+    "reason": "textbook"
+   },
+   {
+    "ref": 12,
+    "pid": "conf-issp2008-hueber-acquisition",
+    "decision": "exclude",
+    "reason": "acquisition system"
+   },
+   {
+    "ref": 13,
+    "pid": "isca:ssw5-kominek-cmu-arctic",
+    "decision": "exclude",
+    "reason": "speech corpus"
+   },
+   {
+    "ref": 14,
+    "pid": "icassp2007-hueber-eigentongue-ssi",
+    "decision": "include",
+    "reason": "MLP regression from ultrasound features to LSF"
+   },
+   {
+    "ref": 15,
+    "pid": "doi:10.1007/s11063-008-9073-1",
+    "decision": "exclude",
+    "reason": "dimensionality reduction method"
+   },
+   {
+    "ref": 16,
+    "pid": "doi:10.1109/ICASSP.2008.4518514",
+    "decision": "exclude",
+    "reason": "vocoder"
+   },
+   {
+    "ref": 17,
+    "pid": "isca:interspeech2008-muramatsu-lowdelay-vc",
+    "decision": "exclude",
+    "reason": "low-delay voice conversion, audio only"
+   }
+  ],
+  "cross_signal_cited_by_target": [
+   "Toda, Black and Tokuda 2008 (EMA, GMM with dynamic features)",
+   "Zen, Nankaku and Tokuda 2011 (trajectory-HMM mapping; the target calls its approach almost identical, Sec. 1)"
+  ],
+  "prior_without_source_text": [
+   {
+    "pid": "doi:10.1109/ICASSP.2004.1326078",
+    "title": "Speech synthesis from real time ultrasound images of the tongue",
+    "year": 2004,
+    "design": "frame-wise mapping from tongue contour features",
+    "basis": "icassp2007-hueber-eigentongue-ssi Sec. 3.1.1"
+   },
+   {
+    "pid": "doi:10.1109/ICASSP.2006.1660033",
+    "title": "Prospects for a Silent Speech Interface using Ultrasound Imaging",
+    "year": 2006,
+    "design": "frame-wise mapping from tongue contour features",
+    "basis": "icassp2007-hueber-eigentongue-ssi Sec. 3.1.1"
+   }
+  ],
+  "concurrent_excluded": [
+   {
+    "pid": "isca-hueber12b_interspeech",
+    "reason": "acoustic-to-articulatory inversion with the same full-covariance phone HMM; outside the population"
+   }
+  ]
+ },
+ "state_of_the_art_continuous-articulatory-to-acoustic-mapping-using-phone-based-trajectory-hmm-for-a-silent-speech-int": {
+  "pid": "isca-sonkar26_interspeech",
+  "year": 2026,
+  "metric": "Whisper-Medium WER of ASR on synthesized speech, TaL1 single English speaker, vocalized, ultrasound only; not the target's corpus or metric (no later MCD on the target's corpus)",
+  "value": 15.93,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true,
+  "comparable_with_target": false
+ },
+ "known_item_recall_continuous-articulatory-to-acoustic-mapping-using-phone-based-trajectory-hmm-for-a-silent-speech-int": {
+  "seeds": [
+   "icassp2007-hueber-eigentongue-ssi",
+   "icphs2007-hueber-ouisper",
+   "isca-hueber08_segvocoder",
+   "doi-10.1016-j.specom.2009.11.004",
+   "doi-10.21437-interspeech.2011-239"
+  ],
+  "seeds_in_wiki": 5,
+  "found_by_topic_pattern": 3,
+  "recall": 0.6,
+  "missed_by_pattern": [
+   "isca-hueber08_segvocoder",
+   "doi-10.1016-j.specom.2009.11.004"
+  ],
+  "in_topic_table": 5,
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f"
+ },
+ "tally_continuous-articulatory-to-acoustic-mapping-using-phone-based-trajectory-hmm-for-a-silent-speech-int": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 51,
+  "usual_approach": {
+   "design": "phone-HMM decoding before synthesis",
+   "n": 4,
+   "denominator": 7,
+   "tier": "confirmed"
+  },
+  "conditional_generation_prior": 0,
+  "state_of_the_art": {
+   "pid": "isca-sonkar26_interspeech",
+   "year": 2026,
+   "metric": "Whisper-Medium WER of ASR on synthesized speech, TaL1 single English speaker, vocalized, ultrasound only; not the target's corpus or metric (no later MCD on the target's corpus)",
+   "value": 15.93,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true,
+   "comparable_with_target": false
+  },
+  "known_item_recall": 0.6
  }
 }
