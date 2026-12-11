@@ -1,0 +1,60 @@
+Evaluator: a language model separate from the writer
+
+# Evaluation: Robust Audio-Visual Speech Recognition Using Noise-Resilient Attention and Dynamic Feature Fusion (doi-10.21203-rs.3.rs-8670830-v1)
+
+Checked against: the target text (wiki `source/sc_text.txt`, Research Square v1, posted 30 April 2026, sha256 matches `component_review.sha256`); MoHAVE (arXiv 2502.10447, Tables 2, 3, 5, App. A); CMA (Kim et al., arXiv 2407.03563, Table 1); Shi et al. 2022 (arXiv 2201.01763, Tables 1, 2, 5); MIR-GAN (arXiv 2306.10567, Tables 1, 5, App. A.4); AVUR-LLM (arXiv 2603.03811 v1, Sec. 3.1, Table 2); Whisper-Flamingo (arXiv 2406.10082, Sec. 3.3, Table 3); AD-AVSR (arXiv 2508.07608, Sec. 3.2, Eq. 3-5); router-gated fusion (arXiv 2508.18734, Tables I-II); the published router-gated review and the M06 topic table (`git show origin/main:`). Crossref/arXiv lookups for every DOI and arXiv id.
+
+What holds: every target number quoted (Tables 1-3, Sec. 4.1-4.5) is correct; all arithmetic marked `<!--calc-->` checks (8.248 babble average, 2.47 = 9.7% relative, 1.19/0.11, 0.21/0.03/0.13, 0.22, 10.18/2.08, M = 3 -> 7 frames). Table 1's AV-HuBERT rows are indeed identical, cell for cell, to Shi et al. Table 5 (AV, 433 h, PT: Noisy) for babble, music and speech, and Shi's speech noise is from LRS3. MoHAVE-Large Table 5 values (21.0/9.8/4.1/2.2/1.6, avg 7.7; music 8.2/4.0/2.6/1.8/1.8) are right, MoHAVE is cited by the target as [15] and not compared. Dating is right: MoHAVE (2025-02-11), AD-AVSR (2025-08-11) and router-gated (2025-08-26) are prior; AVUR-LLM (arXiv v1 2026-03-04) is correctly [concurrent]. All DOIs and arXiv ids resolve to the listed titles. English only, no pipeline vocabulary before the Appendix, `short` has no slot codes, body is within the limit once links are counted as [n].
+
+## Findings
+
+1. **major — Standing: stronger matched priors at 0 dB and on the babble average are missed.**
+   Text at fault: Verdict "23.08% WER at -10 dB and 4.09% at 0 dB (babble average 8.25%) against 21.0%, 4.1% and 7.7% for MoHAVE-Large [[2]]"; `standing.prior_best` "21.0% at -10 dB, 4.1% at 0 dB, babble average 7.7%"; M06 "the best prior is MoHAVE-Large (2025) at 21.0% and 4.1%".
+   Evidence: under the same MUSAN-babble protocol (Shi et al. 2022 noise partitions, LRS3 433 h, noise-pretrained AV-HuBERT Large), CMA (Kim et al., SLT 2024, arXiv 2407.03563, prior) reports 22.7 / 9.9 / **4.0** / 2.2 / 1.8, average **8.1** (Table 1, "noisy" row, MUSAN values; the green LRS3-babble values are 25.8 / 11.9 / 4.4 / 2.4 / 1.8 / 9.3). UniVPM (Hu et al., ACL 2023, same group as MIR-GAN) reports 26.8 / 12.1 / **4.0** / 2.1 / 1.6, average 9.3 (CMA Table 1). MoHAVE's own Table 3 gives "+ CMA + MoHAVE" babble **7.3** (average only). So the best prior at 0 dB is 4.0, not 4.1, and the best prior babble average is 7.3, not 7.7. As written, the 0 dB comparison (4.09 vs 4.1) reads as level, when the target is behind the best prior at 0 dB as well. The published router-gated review already uses CMA 4.0% as the best prior at 0 dB MUSAN babble, so the two reviews now disagree. "Below the best" itself stands and becomes stronger.
+   Fix: keep MoHAVE-Large 21.0% at -10 dB (the best per-SNR value at -10 dB); give 4.0% at 0 dB for CMA [Kim et al. 2024, Table 1] (with UniVPM at the same value) and 7.3% babble average for CMA + MoHAVE [MoHAVE Table 3]. Add CMA as a reference (prior, arXiv 2407.03563, doi 10.1109/SLT61566.2024.10832305), and update `standing.prior_best`, the M06 State-of-the-art line, the table cell and `component_review.best_prior`.
+
+2. **major — "Today" result is on a different babble protocol and an LLM condition, so it is not the same task.**
+   Text at fault: Verdict "today the [concurrent] AVUR-LLM [[3]] reports 12.9% and 1.7%"; M06 "**State of the art:** with MUSAN babble on LRS3 433 h, the [concurrent] AVUR-LLM (2026) reaches 12.9% ... At -10 dB NRCD-AVSR trails them by 10.18 and 2.08 points"; table cell "[[3]] 12.9% WER at -10 dB and 1.7% at 0 dB MUSAN babble"; `standing.today`; `standing.task` "... no language model".
+   Evidence: AVUR-LLM Sec. 3.1 adds babble "at SNRs of 10, 5, 0, −5, and −10 dB as in [12]", and [12] is Whisper-Flamingo, which builds babble "following AV-HuBERT by adding audio from 30 speakers from LRS3" (Whisper-Flamingo Sec. 3.3). AVUR's Table 2 baselines confirm this: its AV-HuBERT row (34.9 at -10 dB, 16.6, 5.8, 2.6, 2.0) equals Shi et al. Table 2 (LRS3-mixed babble), not Shi Table 5 MUSAN babble (28.4); its CMA row (25.8, 11.9, 4.4, 2.4, 1.8) equals CMA's LRS3-babble values, not its MUSAN ones (22.7 ... 1.8). The target and MoHAVE use MUSAN babble. AVUR-LLM also decodes with LLaMA2-7B on a Whisper Medium encoder, which breaks the "no language model" condition stated in `standing.task`. The 10.18-point gap therefore compares two protocols.
+   Fix: in `standing.today` and the M06 State-of-the-art line, either name a matched later or concurrent MUSAN-babble result or write that none is known and that the best MUSAN-babble values remain the priors in finding 1. Then cite AVUR-LLM separately as "12.9% at -10 dB under LRS3-mixed babble (the Whisper-Flamingo protocol, where AV-HuBERT Large scores 34.9% against 28.4% under MUSAN babble), Whisper Medium with LLaMA2-7B". Drop "trails them by 10.18" or mark it as a cross-protocol gap. Set the M06 table cell to the matched best value or "–".
+
+3. **minor — The music result is understated, and the standing does not say why it earns no `ahead`.**
+   Text at fault: "Under music noise it is lower than MoHAVE-Large (7.86% against 8.2% at -10 dB)."
+   Evidence: on music the target is lower than MoHAVE-Large at all five SNRs (7.86/2.9/2.04/1.74/1.63 against 8.2/4.0/2.6/1.8/1.8; average 3.23 against 3.7). MoHAVE Table 5 is the only matched prior with music alone, because CMA and UniVPM pool music with natural noise. Under SKILL rule (b) this is a candidate `ahead` by result, so the review needs to rule on it.
+   Fix: write "lower at every SNR (average 3.23% against 3.7%<!--calc-->)". Then state the reason it does not count: one run per cell, noise clips drawn separately, undisclosed pre-training and decoding, and a lead under 1.1 points except at -5 dB. Alternatively, record the standing as mixed (below on babble, lower on music).
+
+4. **minor — The standing basis omits the conditions that differ between target and MoHAVE.**
+   Text at fault: `standing.basis` "Same corpus, labelled hours and noise source ...".
+   Evidence: MoHAVE-Large has 1.0B total and 553M active parameters and decodes with beam 50 (MoHAVE Table 2, App. A). MIR-GAN, the target's backbone, has 469M parameters (MIR-GAN Sec. 4.1). The target states no beam, no parameter count and no pre-training. The target's "speech" caption says MUSAN, while MoHAVE's speech noise comes from LRS3.
+   Fix: add model size, decoding and the speech-noise source to `basis`, and give them a clause in the Verdict or M06 text.
+
+5. **minor — Counting AD-AVSR as within-utterance stream weighting is inconsistent with its design and with the published router-gated review.**
+   Text at fault: M06 "AD-AVSR [[6]] ... derives per-frame audio confidence"; Appendix "21 of 223 prior ... among them ... [[6]]"; Appendix "Earlier decisions in this topic table kept for the studies they cover".
+   Evidence: AD-AVSR's mask is T1×D1 (per time step and channel). It is applied as residual enhancement of the audio stream, `enhanced_a = (f_a1 ⊙ m) + f_a1` (Eq. 5), and does not weight audio against video. The router-gated review placed AD-AVSR (2025-08-11) in its [concurrent] bin and recorded "0 of 29" concurrent within-utterance designs, so that review excluded it. This review reverses that silently while saying earlier decisions were kept. The closest prior for a learned per-frame reliability estimator that scales features is AV-RelScore (arXiv 2303.08536, "reliability scores for each time step"). AV-RelScore is in this review's 21 (audit note) and was read for the router-gated review, but it is not cited here.
+   Fix: either exclude AD-AVSR (20 of 223; usual design 203 of 223) or state in the inclusion rule that within-stream confidence masks count, and say the earlier classification was revised. In M06, use AV-RelScore as the precedent for the Quality Control estimator, and keep AD-AVSR only as a conv-plus-sigmoid confidence mask on audio features. The `standard` verdict does not change.
+
+6. **minor — The ablation finding is an inference worded as a fact.**
+   Text at fault: "Both settings must see audio and video; the paper does not define them."
+   Evidence: the case for the "visual" setting is strong, since its WER falls from 53.74% to 3.89% as only the audio SNR changes. The case for "audio" rests on a comparison with a different and larger model (AV-HuBERT Large audio-only 97.5%, Shi Table 2/5), and the ablation model is the smaller 8-head variant (Sec. 4.1). The authors themselves call the setting "audio-only" (Sec. 4.3), not only "visual-only". One reading fits Eq. 2-3: "audio" and "visual" could be the audio-query and visual-query branches F_spe_a and F_spe_v, each attending to both modalities. Note also that "audio + visual" is worse than "audio" at 5 dB (3.86 against 3.81).
+   Fix: write "The authors call them audio-only and visual-only (Sec. 4.3), yet the 'visual' WER tracks the audio SNR, and the 'audio' WER is 28.06% where an audio-only AV-HuBERT Large reaches 97.5%. Both settings therefore appear to receive both streams, plausibly as the two query branches of Eq. 2-3."
+
+7. **minor — The "placement" novelty is not ruled on by the verdict rule.**
+   Text at fault: "New is only the placement: the weight scales the audio query's logits on audio keys and its complement the visual query's logits on visual keys ... Verdict: standard; every part has a prior design".
+   Evidence: SKILL rule (a) makes a design that none of the N earlier studies has an `ahead` candidate. The review names no prior that scales attention logits by a reliability weight (AV-RelScore and AD-AVSR scale features, and router-gated gates the cross-attention output), and gives no count for it.
+   Fix: either name a prior with reliability-scaled attention logits, or state in one sentence why the logit placement is the same design as feature scaling (for example, that for one query a weight on its logits against one key set is a temperature on that block), so that `standard` follows the rule. Otherwise mark it as a new design without evidence of benefit.
+
+8. **minor — "Copied" is stated as a fact.**
+   Text at fault: Verdict "two baselines whose training is not stated, one copied from another paper (Table 1)".
+   Evidence: the identity of all 15 cells strongly supports copying, but the target does not say so (Sec. 4, 4.1).
+   Fix: "one identical, cell for cell, to published results [[10]]".
+
+9. **minor — Reference details.**
+   Text at fault: ref 6 "*arXiv preprint*, 2025"; ref 3 "[Concurrent]; state of the art (Table 2). [concurrent]".
+   Evidence: AD-AVSR's own ACM Reference Format gives "Proceedings of the 1st Workshop & Challenge on Subtle Visual Computing, co-located with the 33rd ACM International Conference on Multimedia (SVC '25)", doi 10.1145/3728425.3759905 (that DOI did not resolve at Crossref at evaluation time, so verify it before adding). Ref 3 carries the concurrent label twice, and its "state of the art" note falls with finding 2.
+   Fix: give AD-AVSR as SVC '25 (ACM MM 2025 workshop), keeping the arXiv id and adding the DOI only if it resolves. Remove the duplicate label and change the note to "concurrent; LRS3-mixed babble, LLM decoder".
+
+10. **minor — Row fields are left empty.**
+    Text at fault: `<slug>.json` `en.task`, `en.key_result` and `en.limitations` are "".
+    Fix: fill them, for example task "Audio-visual speech recognition on LRS3 with added noise", key_result "23.08% WER at -10 dB MUSAN babble; 7.86% at -10 dB music", and limitations naming the undefined ablation settings and the undisclosed pre-training.
+
+Findings: 10 (2 major, 8 minor).
