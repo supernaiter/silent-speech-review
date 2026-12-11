@@ -1,0 +1,42 @@
+{
+ "target": "doi-10.1101-2024.04.23.590673-mindcaption",
+ "first_public": "2024-04",
+ "window": "prior before 2023-10; [concurrent] 2023-10 to 2024-10; [later] after 2024-10",
+ "changed": [
+  "M07",
+  "M04"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "viewing silent natural videos (perception) for decoder training",
+  "M02": "none beyond the feature-regression target",
+  "M03": "within-subject linear decoders, 2,108 training videos seen once, about 11.8 h per subject",
+  "M05": "3T whole-brain fMRI; localiser-defined regions used for ablations",
+  "M06": "ridge regression from voxels to all-layer DeBERTa-large features (Kamitani-lab feature decoding lineage)",
+  "M08": "free English sentence",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "crowd-written captions, twenty per video; recall cue drawn from the same captions",
+  "M12": "identification among up to 100 candidate videos by feature correlation, 72 test videos averaged over 5 repetitions, six subjects",
+  "M13": "offline, no deployment"
+ },
+ "setting": "one population for both topics: brain-signal decoders with multi-word language output (any modality, any task, versions merged), first public before 2023-10: the 32 prior studies of the published brain-signal language-decoder population plus the 3 prior visual-caption decoders the target cites (Doerig 2022, Ferrante 2023, Huang 2021 Neural Networks), 35 studies",
+ "topics": [
+  {
+   "slot": "M07",
+   "topic": "iterative-masked-lm-text-search-against-decoded-features",
+   "design_compared": "how text is produced from brain-derived representations: closed-set classification; decoder trained on brain data with or without n-gram/neural LM; pretrained or learned language/caption decoder conditioned on brain features; LM proposals scored by a forward encoding model; LM proposals scored against brain-decoded embeddings; nearest-neighbour retrieval from a caption corpus; iterative masked-LM edit search scored against decoded sentence features",
+   "metric": "video identification among 100 candidates; pairwise semantic identification on the same 72 clips (later work)",
+   "better": "higher",
+   "inclusion_rule": "Brain-signal decoders whose output is multi-word language (sentence, phrase or word sequence; closed-set sentence identity counts), any recording modality and any task, first public before 2023-10; versions and further reports of one study merged; reviews, encoding-only studies, isolated-unit decoders and acoustic reconstruction excluded. Population: the 32 prior studies of the published brain-signal language-decoder population plus the three prior visual-caption decoders cited by the target (35). One design label per study for the text-production step. Boundary: a language model used only to compute training targets does not count as the search; candidates scored against embeddings decoded from the brain count as decoded-feature scoring even when proposals come from an autoregressive LM. prior = first public before 2023-10; [concurrent] 2023-10 to 2024-10 (target first public 2024-04, bioRxiv v1); [later] after 2024-10."
+  },
+  {
+   "slot": "M04",
+   "topic": "recalled-visual-content-to-text",
+   "design_compared": "use-time mental task behind the decoded text: perceived or produced language (listening, reading, overt, attempted, mimed or imagined speech, handwriting); viewing images; viewing silent video; recall of visual content without a visual or verbal stimulus at decoding time",
+   "metric": "identification of the recalled video among 100 candidates",
+   "better": "higher",
+   "inclusion_rule": "Same 35-study population and window as the M07 topic. One label per study for the use-time task whose brain activity is decoded into text. Boundary: imagined speech (imagining telling a story) is language production, not visual recall; a cross-task test of a language-trained decoder on silent-film viewing counts as viewing silent video; visual imagery decoded only into object categories is outside the population (no multi-word output)."
+  }
+ ]
+}
