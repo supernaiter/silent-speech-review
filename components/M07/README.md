@@ -1162,6 +1162,30 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The 165-study video-to-speech population (pattern of components/M06/video-to-speech-one-to-many-decoder), classified from the full text (reference list removed) by whether text predicted from the video by a lip reader is used at inference to condition or guide speech synthesis, whether a classifier or ASR guides a diffusion sampler, and whether a lip-reader-to-TTS cascade is named. Boundary: a study counts under every design its text names (upper bound, related-work mentions included); text used only as a training loss or as an evaluation reference does not count as use-time text; versions once.
 - Used in: [Beyond Intelligibility: Minute-Long Lip-to-Speech](../../reviews/beyond-intelligibility-minute-long-lip-to-speech/), [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../../reviews/lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/), [Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning](../../reviews/watch-your-speech-text-aware-video-to-speech-synthesis-with-textual-conditioning/)
 
+## listened-speech-brain-text-generation-route
+
+- Table: [`listened-speech-brain-text-generation-route.csv`](listened-speech-brain-text-generation-route.csv) (119 slot-filled, 232 pattern match, usual design in 7, 9 read in full)
+- Inclusion rule: Decoders that generate a word, character or phone sequence (open output, not a choice among a fixed set of sentences or segments) from brain recordings of any kind (scalp EEG, MEG, fMRI, fNIRS, ECoG, sEEG, intracortical) while participants listen to spoken language. Boundary: reading, typing, attempted, overt and imagined speech, visual or video stimuli, acoustic reconstruction, closed-set sentence or segment identification, encoding-only and mapping studies, datasets without a decoder, reviews and surveys are excluded; versions and further reports of one study are merged. Design compared: the route by which text is produced: neural features into a text generator or recognizer; language-model candidates scored against the recording; a speech-model latent then a recognizer; a generator steered toward a regressed text embedding; or a predicted sentence embedding inverted to text (frozen or fine-tuned inverter). Target first public 2025-05 (arXiv v1, 31 May 2025): prior = first public before 2024-11, [concurrent] 2024-11 to 2025-11, [later] after 2025-11. Non-invasive candidates carry their labels from the topic table noninvasive-listened-sentence-text-decoding-target, re-windowed; intracranial candidates were screened under the same rule.
+- Used in: [Neuro2Semantic: A Transfer Learning Framework for Semantic Reconstruction of Continuous Language from Human Intracranial EEG](../../reviews/neuro2semantic-a-transfer-learning-framework-for-semantic-reconstruction-of-continuous-language-from/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| On Neural Phone Recognition of Mixed-Source ECoG Signals | 2019 |  |
+| EEG based Continuous Speech Recognition using Transformers | 2020 |  |
+| Understanding effect of speech perception in EEG based speech recognition systems | 2020 |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| BrainLLM: Generative Language Decoding from Brain Recordings | 2023 |  |
+| NeuSpeech: Decode Neural signal as Speech |  |  |
+| MapGuide: A Simple yet Effective Method to Reconstruct Continuous Language from Brain Activities |  |  |
+| Open-vocabulary Auditory Neural Decoding Using fMRI-prompted LLM | 2024 |  |
+| How Many Bytes Can You Take Out Of Brain-To-Text Decoding? |  |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024 |  |
+| BrainECHO: Semantic Brain Signal Decoding through Vector-Quantized Spectrogram Reconstruction for Whisper-Enhanced Text Generation |  |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2023 |  |
+| Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
+
 ## llm-transcript-correction
 
 - Table: [`llm-transcript-correction.csv`](llm-transcript-correction.csv) (119 slot-filled, 382 pattern match, usual design in 78, 4 read in full)
