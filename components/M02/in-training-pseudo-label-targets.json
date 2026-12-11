@@ -1,0 +1,231 @@
+{
+ "topic": "in-training-pseudo-label-targets",
+ "slot": "M02",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(lip[- ]?read|lipread|visual speech recognition|\\bVSR\\b|\\bAVSR\\b|audio-visual speech recognition|audiovisual speech recognition)",
+ "scope": "VSR/AVSR population: index records whose text or title names lip reading, visual speech recognition, VSR, AVSR or audio-visual speech recognition; 1,048 unique studies without the target, dated against 2025-10 (first public of the target as an ICLR 2026 OpenReview submission): prior before 2025-04 740, [concurrent] 2025-04 to 2026-04 66, [later] 34, date unresolved 208",
+ "fulltext_pattern": {
+  "in_training_teacher": "continuous / momentum / iterative pseudo-labelling, EMA-PL, or an EMA, momentum or mean teacher within 200 characters of pseudo-label",
+  "ctc_teacher_forcing": "CTC-driven; teacher forcing within 150 characters of CTC; CTC-enhanced, guided or conditioned decoder input; decoder conditioned on CTC; CTC outputs fed to the decoder",
+  "attention_pl": "attention, seq2seq, autoregressive or decoder pseudo-labels"
+ },
+ "inclusion_rule": "VSR/AVSR studies that make text pseudo-labels for unlabelled video during training with a teacher that tracks the student, labelled by how the targets are built: CTC targets only; CTC and autoregressive attention targets supervised separately; attention targets produced by feeding the teacher CTC output to the decoder. Boundary: feature-regression teachers (self-supervised targets, not text) and citations without the design are excluded; one offline labelling round by a frozen audio model is a different design (counted under the asr-transcribed-unlabelled-video-training topic).",
+ "counts": {
+  "scanned_unique": 7388,
+  "slot_filled_unique": 31,
+  "string_match_unique": 1048,
+  "population_prior": 740,
+  "population_concurrent": 66,
+  "population_later": 34,
+  "population_undated": 208,
+  "keyword_hits_prior": {
+   "pseudo_label": 27,
+   "in_training_teacher": 4,
+   "ctc_teacher_forcing": 1,
+   "attention_pl": 1
+  },
+  "keyword_hits_concurrent": {
+   "pseudo_label": 10,
+   "in_training_teacher": 1
+  },
+  "design_labels_prior": {
+   "ctc_only_in_training": 1,
+   "decoupled_ctc_and_autoregressive_attention": 1,
+   "ctc_driven_attention_targets": 0,
+   "feature_regression_teacher_excluded": 1,
+   "citation_only_excluded": 1
+  },
+  "design_labels_concurrent": {
+   "citation_only_excluded": 1
+  },
+  "whole_collection": {
+   "scanned_unique": 7387,
+   "ctc_teacher_forcing_prior": 1,
+   "ctc_teacher_forcing_concurrent": 0,
+   "in_training_teacher_prior": 5,
+   "in_training_teacher_concurrent": 1,
+   "note": "the one CTC teacher-forcing hit is USR (decoder accuracy under teacher forcing on validation data), not CTC-driven targets; the extra in-training hit outside the VSR/AVSR population is a neural spike-train analysis (continuous pseudo-analog signal), excluded"
+  }
+ },
+ "candidates": [
+  {
+   "pid": "arxiv-2309.17395",
+   "key": "av-cpl",
+   "year": 2023,
+   "timing": "prior",
+   "decision": "include",
+   "design": "CTC targets only, EMA teacher during training",
+   "loc": "Sec. 3"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "key": "usr",
+   "year": 2024,
+   "timing": "prior",
+   "decision": "include",
+   "design": "CTC and autoregressive attention targets, supervised separately, EMA teacher",
+   "loc": "Sec. 2"
+  },
+  {
+   "pid": "arxiv-2212.02782",
+   "key": "av2vec",
+   "year": 2022,
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "momentum teacher for feature regression, no text pseudo-labels",
+   "loc": "Abstract"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "key": "whisper-flamingo",
+   "year": 2024,
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "citation of AV-CPL only",
+   "loc": "References"
+  },
+  {
+   "pid": "arxiv-2511-07253-omniavsr",
+   "key": "omni-avsr",
+   "year": 2025,
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "citation of AV-CPL only",
+   "loc": "References"
+  },
+  {
+   "pid": "pmc-6470163-dpmdecision",
+   "key": "dpm-decision",
+   "year": null,
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "outside population; continuous pseudo-analog spike signal",
+   "loc": "Methods"
+  }
+ ],
+ "recall_sample": [
+  {
+   "pid": "arxiv-2212.02782",
+   "snippet": "MPL [27] adopts a momentum teacher to generate pseudo-labels for semi-supervised ASR.",
+   "label": "related-work mention; own design is feature regression"
+  },
+  {
+   "pid": "arxiv-2309.17395",
+   "snippet": "We introduce continuous pseudo-labeling for audio-visual speech recognition (A V-CPL)",
+   "label": "CTC-only in-training pseudo-labels"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "snippet": "Av-cpl: Continuous pseudo-labeling for audio-visual speech recognition",
+   "label": "citation only"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "snippet": "the validation attention accuracy of the decoder using teacher forcing",
+   "label": "teacher forcing on validation labels, not CTC-driven targets"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "snippet": "our USR method eliminates this dependency using a randomly initialised teacher model that improves throughout training",
+   "label": "decoupled CTC and autoregressive attention pseudo-labels"
+  },
+  {
+   "pid": "arxiv-2511-07253-omniavsr",
+   "snippet": "Av-cpl: Continuous pseudo-labeling for audio-visual speech recognition",
+   "label": "citation only"
+  },
+  {
+   "pid": "pmc-6470163-dpmdecision",
+   "snippet": "converted into a continuous pseudo-analog signal",
+   "label": "unrelated"
+  }
+ ],
+ "known_item_recall": {
+  "seeds": [
+   "arxiv-2309.17395",
+   "arxiv-2411.02256"
+  ],
+  "found": [
+   "arxiv-2309.17395",
+   "arxiv-2411.02256"
+  ],
+  "recall": 1.0
+ },
+ "usual_approach": {
+  "design": "text pseudo-labels made during training by an EMA teacher, CTC-only or decoupled CTC and autoregressive attention targets (AV-CPL, USR)",
+  "n": 2,
+  "tier": "confirmed",
+  "n_confirmed": 2,
+  "population_unique": 740,
+  "pids": [
+   "arxiv-2309.17395",
+   "arxiv-2411.02256"
+  ],
+  "note": "2 of 740 prior VSR/AVSR studies make text pseudo-labels during training (keyword screen, then design label per hit); 0 of them build attention targets from teacher CTC output"
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 VSR WER, Large, 30 h labelled, LRS3+VoxCeleb2 unlabelled, no LM (USR 26.9% in the same setting)",
+  "value": 23.7,
+  "unit": "% WER",
+  "timing": "target"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2411.02256",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "USR uses an encoder-decoder architecture to generate CTC and attention pseudo-labels at each iteration through a greedy approach"
+  },
+  {
+   "pid": "arxiv-2309.17395",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The main reason we focus on CTC models instead of S2S models is to avoid issues during pseudo-label (PL) generation due to looping and over/under-generation"
+  },
+  {
+   "pid": "arxiv-2212.02782",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The parameters of the teacher model are a momentum update of the student."
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 2 (left, Large)",
+   "quote": "USR 2.0 ✓ 23.7 2.3 2.2"
+  }
+ ],
+ "used_by": [
+  "pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition"
+ ],
+ "tally": {
+  "slot_filled_unique": 31,
+  "string_match_unique": 1048,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "text pseudo-labels made during training by an EMA teacher, CTC-only or decoupled CTC and autoregressive attention targets (AV-CPL, USR)",
+   "n": 2,
+   "tier": "confirmed",
+   "population_unique": 740
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2602.19316",
+   "year": 2026,
+   "metric": "LRS3 VSR WER, Large, 30 h labelled, LRS3+VoxCeleb2 unlabelled, no LM (USR 26.9% in the same setting)",
+   "value": 23.7,
+   "unit": "% WER",
+   "timing": "target"
+  },
+  "read": 4,
+  "read_prior": [
+   "arxiv-2212.02782",
+   "arxiv-2309.17395",
+   "arxiv-2411.02256"
+  ],
+  "unread": 0,
+  "confirmed_unique": 2,
+  "known_item_recall": 1.0
+ }
+}
