@@ -6567,6 +6567,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Neural network-based method for visual recognition of driver's voice commands using attention mechanism | 2023 |  |
 | Lip reading using deep learning in Turkish language | 2024 |  |
 
+## self-recorded-word-lipreading-cnn-recurrent
+
+- Table: [`self-recorded-word-lipreading-cnn-recurrent.csv`](self-recorded-word-lipreading-cnn-recurrent.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Deep-network classifiers of closed word, phrase or digit sets from camera video recorded by the authors (not public benchmarks such as LRW, GRID, OuluVS, AVLetters, CUAVE or MIRACL-VC1), first public 2016-01 to 2024-06 (prior to the target, first public 2025-01 in print; [concurrent] 2024-07 to 2025-07); each labelled from its method section: convolutional front-end followed by a recurrent back-end (LSTM, BiLSTM, GRU or BiGRU) / other design. Population and include decisions are those of the topic table self-recorded-word-lipreading-attention, with Pourmousa and Özen 2024 (online 2024-09) moved to [concurrent]; two earlier studies without source text in the collection that a read paper describes are added and labelled from that description. Boundary: sentence or character transcription, letters and isolated single sounds, few-shot enrolment on encoders pretrained on public corpora, non-camera sensors, dataset papers without a classifier of their own are excluded; versions merged; every work the target cites gets a decision.
+- Used in: [Analysis of Lip Reading of Assamese Digits using Deep Learning](../../reviews/analysis-of-lip-reading-of-assamese-digits-using-deep-learning/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Indonesian Lip-Reading Detection and Recognition Based on Lip Shape Using Face Mesh and Long-Term Recurrent Convolutional Network | 2024 |  |
+| Integration of Audio video Speech Recognition using LSTM and Feed Forward Convolutional Neural Network | 2021 |  |
+| Visual Speech Recognition using VGG16 Convolutional Neural Network | 2021 |  |
+| Visual Speech Recognition for Kannada Language Using VGG16 Convolutional Neural Network | 2023 |  |
+| Automatic Lip-Reading System Based on Deep Convolutional Neural Network and Attention-Based Long Short-Term Memory | 2019 |  |
+| End-to-End Lip-Reading Open Cloud-Based Speech Architecture | 2022 |  |
+| Noise-Robust Multimodal Audio-Visual Speech Recognition System for Speech-Based Interaction Applications | 2022 |  |
+| Lip reading using deep learning in Turkish language | 2024 |  |
+| End-to-End Lip-Reading Open Cloud-Based Speech Recognition | 2022 |  |
+| Noise-Robust Multimodal Audio-Visual Speech Recognition System for Speech-Based Interaction Applications | 2022 |  |
+| Neural network-based method for visual recognition of driver's voice commands using attention mechanism | 2023 |  |
+
 ## sentence-level-neural-voice-synthesis-decoder
 
 - Table: [`sentence-level-neural-voice-synthesis-decoder.csv`](sentence-level-neural-voice-synthesis-decoder.csv) (7345 slot-filled, 136 pattern match, usual design in 3, 5 read in full)
