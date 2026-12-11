@@ -1,0 +1,6137 @@
+{
+ "topic": "neural-word-decoder-vocabulary-selection",
+ "slot": "M07",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?is)^(?=.*(scalp_eeg|\\bEEG\\b|\\bMEG\\b|ecog|intracortical|fmri|fnirs))(?=.*(\\d+[- ]word (vocabular|set|lexicon)|most frequent words|closed[- ]vocabular|retrieval set)).*",
+ "scope": "ledger",
+ "fulltext_pattern": "\\b\\d[\\d,]*[- ]word (vocabular|set|lexicon)|vocabular(y|ies) of \\d[\\d,]* words|\\btop[- ]?\\d+ (most )?(frequent )?words|most frequent (\\d+ )?words|\\bclosed[- ]vocabular",
+ "inclusion_rule": "Decoders of words or sentences from brain recordings (EEG, MEG, ECoG, stereo-EEG, intracortical, fMRI, fNIRS) whose own experiment restricts output to a fixed word set at use time (classification, retrieval or lexicon-constrained decoding), labelled by how that set was built. Boundary: open-vocabulary text or acoustic output, phoneme or character output, word sets named only for earlier work, handwriting and typing decoders, listener-test vocabularies, reviews and theses without own decoding are excluded; versions count once; candidates are main-text keyword matches for N-word vocabularies, closed vocabularies and most-frequent-word sets, plus the decoders the target cites.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 120,
+  "slot_filled_unique": 119,
+  "string_match_folders": 139,
+  "string_match_unique": 127,
+  "fulltext_only_folders": 331
+ },
+ "ledger_tally": {
+  "design_slot": "M07",
+  "design_slot_fill": 0.013,
+  "sparse": true,
+  "design_values": [
+   {
+    "design": "InformationUse.access_class=normally_available",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.21436",
+     "isca-belfrouh26-xcalib",
+     "mjcs-38-4-lipcoordnet",
+     "acisc-6479124-inlip"
+    ]
+   },
+   {
+    "design": "InformationUse.use_stage=inference",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.21436",
+     "isca-belfrouh26-xcalib",
+     "mjcs-38-4-lipcoordnet"
+    ]
+   },
+   {
+    "design": "InformationUse.use_stage=training",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-belfrouh26-xcalib",
+     "acisc-6479124-inlip"
+    ]
+   },
+   {
+    "design": "information_availability=runtime_available",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.21436",
+     "arxiv-2605.08075"
+    ]
+   },
+   {
+    "design": "InformationUse.retrieval_scope=dataset-provided word/phrase labels per clip",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "acisc-6479124-inlip"
+    ]
+   },
+   {
+    "design": "InformationUse.information_consumer=lrcn/conv-lstm classifiers",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "acisc-6479124-inlip"
+    ]
+   },
+   {
+    "design": "target_relation=evaluation_reference",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.08075"
+    ]
+   },
+   {
+    "design": "target_relation=observation",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.21436"
+    ]
+   },
+   {
+    "design": "InformationUse.retrieval_scope=64ch or 14ch scalp eeg -> topographic feature maps",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-belfrouh26-xcalib"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "(accuracy)",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "accuracy plateaus at ~5 sensors",
+   "value": 2500,
+   "unit": "word",
+   "raw": "training vocabulary size",
+   "pid": "doi-10.1109-taslp.2017.2740000",
+   "year": 2017,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Linguistic neural decoding has advanced from phoneme-level classification to open-vocabulary sentence decoding, with deep learning and LLM integration driving accuracy gains; remaining challenges include non-invasive SNR limits and vocabulary coverage",
+   "value": 180,
+   "unit": "words",
+   "raw": "Representative benchmark: 180-word vocabulary decoded at 5.22% Top-1 / 13.59% Top-5 vs chance",
+   "pid": "doi-10.1038-s42003-025-08511-z",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "spelling accuracy (cited)",
+   "value": 100,
+   "unit": "%",
+   "raw": "100",
+   "pid": "arxiv-2009.02110",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "online accuracy (correct / 50 trials)",
+   "value": 100.0,
+   "unit": "percent",
+   "raw": "100.0",
+   "pid": "arxiv-2609.21436",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "word accuracy Audio MFCC reference",
+   "value": 99.7,
+   "unit": null,
+   "raw": "Audio 3/3 99.7%",
+   "pid": "isca-hofe10",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "day-1 50-word accuracy",
+   "value": 99.6,
+   "unit": "percent",
+   "raw": "99.6",
+   "pid": "doi-10.1056-nejmoa2314132",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "accuracy 50-word",
+   "value": 99.6,
+   "unit": "%",
+   "raw": "99.6",
+   "pid": "doi-10.3390-brainsci15040336",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T1 accuracy baseline",
+   "value": 99.5,
+   "unit": "% (from fraction)",
+   "raw": "0.995",
+   "pid": "arxiv-2510.21038",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "copy-task word accuracy (transformer)",
+   "value": 99.2,
+   "unit": "percent",
+   "raw": "99.2% @125k vocab",
+   "pid": "pmc-13375540-ltc-speechbci",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "prompted-word decoding accuracy 125k vocab",
+   "value": 99.0,
+   "unit": "% (from fraction)",
+   "raw": "more than 99% word accuracy (125,000 word vocabulary)",
+   "pid": "doi-10.1038-s41591-026-04414-6",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-13335209-ibcilong",
+  "pmc-12369848-voice-synth-np",
+  "pmc-11217272-tactilespeech",
+  "pmc-12337102-sharedmotor",
+  "isca-janke10_interspeech",
+  "arxiv-2402.11520",
+  "zenodo-22978645-tagalogvsr",
+  "isca-hummel11_interspeech",
+  "arxiv-2605-08075-zeromeg",
+  "pmc-12770527-eegnoise",
+  "essex-43322-tates-thesis",
+  "doi-10.1007-s13311-022-01190-2",
+  "sut-warren26_thesis",
+  "pmc-pmc11086983",
+  "rs-10442598-accssi",
+  "doi-10.64898-2026.02.27.708564",
+  "isca-graciarena04_interspeech",
+  "pmc-12460843-linguistic-neural-decoding",
+  "doi-10.21437-iberspeech.2024-18",
+  "doi-10.20517-ss.2026.38",
+  "doi-10.1038-s41528-021-00119-7",
+  "pmc-11523721-ispeechcnn",
+  "isca-feghhi26_interspeech",
+  "isca-freitas14-featselect",
+  "pmc-11324895-coherent",
+  "arxiv-2608.27048",
+  "isca-meltzner08_interspeech",
+  "osf-g34v7-istals",
+  "arxiv-2109.06692",
+  "pmc-12333864-bci20"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "acisc-6479124-inlip",
+   "key": "t:indonesianlipreadingdetectionandrecognitionbasedonlipshapeusingfacemeshandlongte",
+   "title": "Indonesian Lip-Reading Detection and Recognition Based on Lip Shape Using Face Mesh and Long-Term Recurrent Convolutional Network",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1409.6689",
+   "key": "t:visualwordsforautomaticlipreadingphdthesis204pp",
+   "title": "Visual Words for Automatic Lip-Reading (PhD thesis, 204pp)",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2014-09",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1709.06818",
+   "key": "t:updatingthesilentspeechchallengebenchmarkwithdeeplearning",
+   "title": "Updating the silent speech challenge benchmark with deep learning",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2017-09",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1710.01288",
+   "key": "t:decodingvisemesimprovingmachinelipreadingphdthesisbear2017",
+   "title": "Decoding visemes: improving machine lipreading (PhD thesis, Bear 2017)",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2017-10",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1710.09798",
+   "key": "t:lip2audspecspeechreconstructionfromsilentlipmovementsvideo",
+   "title": "Lip2AudSpec: Speech reconstruction from silent lip movements video",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2017-10",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1710.11201",
+   "key": "t:deepwordembeddingsforvisualspeechrecognition",
+   "title": "Deep word embeddings for visual speech recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2017-10",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "key": "t:endtoendaudiovisualspeechrecognition",
+   "title": "End-to-End Audiovisual Speech Recognition",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2018-02",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1804.11127",
+   "key": "p:arxiv-1804.11127",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2018-04",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1805.02948",
+   "key": "t:comparingheterogeneousvisualgesturesformeasuringthediversityofvisualspeechsignal",
+   "title": "Comparing heterogeneous visual gestures for measuring the diversity of visual speech signals",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2018-05",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1805.11685",
+   "key": "t:candnnslearntolipreadfullsentences",
+   "title": "Can DNNs Learn to Lipread Full Sentences?",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2018-05",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1805.11688",
+   "key": "t:towardslipreadingsentenceswithactiveappearancemodels",
+   "title": "Towards Lipreading Sentences with Active Appearance Models",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2018-05",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1806.06053",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2018-06",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1807.05162",
+   "key": "t:largescalevisualspeechrecognition",
+   "title": "Large-Scale Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2018-07",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2018-09",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1904.08248",
+   "key": "p:arxiv-1904.08248",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2019-04",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-1908.02590",
+   "key": "p:arxiv-1908.02590",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2019-08",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2009.02110",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2020-09",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "arxiv-2009.04765",
+   "key": "t:brain2worddecodingbrainactivityforlanguagegeneration",
+   "title": "Brain2Word: Decoding Brain Activity for Language Generation",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2020-09",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "arxiv-2010.02960",
+   "key": "t:digitalvoicingofsilentspeech",
+   "title": "Digital Voicing of Silent Speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2020-10",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2012.07467",
+   "key": "t:avtarisonlineaudiovisualspeechrecognition",
+   "title": "AV Taris: Online Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2020-12",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2103.00324",
+   "key": "t:exploitingultrasoundtongueimagingfortheautomaticdetectionofspeecharticulationerr",
+   "title": "Exploiting ultrasound tongue imaging for the automatic detection of speech articulation errors",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021-03",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2104.13332",
+   "key": "t:endtoendvideotospeechsynthesisusinggenerativeadversarialnetworks",
+   "title": "End-to-End Video-To-Speech Synthesis using Generative Adversarial Networks",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021-04",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2106.09171",
+   "key": "t:liralearningvisualspeechrepresentationsfromaudiothroughselfsupervision",
+   "title": "LiRA: Learning Visual Speech Representations from Audio through Self-supervision",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021-06",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2107.00692",
+   "key": "t:interactivedecodingofwordsfromvisualspeechrecognitionmodels",
+   "title": "Interactive decoding of words from visual speech recognition models",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021-07",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2109.06692",
+   "key": "t:lrwrlargescalebenchmarkforlipreadinginrussianlanguage",
+   "title": "LRWR: Large-Scale Benchmark for Lip Reading in Russian language",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021-09",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2110-15957-vkwsattn",
+   "key": "t:visualkeywordspottingwithattention",
+   "title": "Visual Keyword Spotting with Attention",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021-10",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2112.02690",
+   "key": "t:openvocabularyelectroencephalographytotextdecodingandzeroshotsentimentclassifica",
+   "title": "Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021-12",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "arxiv-2204.04965",
+   "key": "t:multistreamneuralarchitecturesforcuedspeechrecognitionusingapretrainedvisualfeat",
+   "title": "Multistream neural architectures for cued-speech recognition using a pre-trained visual feature extractor and constrained CTC decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2022-04",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2205.02058",
+   "key": "t:svtsscalablevideotospeechsynthesis",
+   "title": "SVTS: Scalable Video-to-Speech Synthesis",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2022-05",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "key": "t:decodingspeechperceptionfromnoninvasivebrainrecordings",
+   "title": "Decoding speech perception from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2022-08",
+   "decision": "exclude",
+   "reason": "segment retrieval, no word vocabulary"
+  },
+  {
+   "pid": "arxiv-2304.04068",
+   "key": "t:wordlevelpersianlipreadingdataset",
+   "title": "Word-level Persian Lipreading Dataset",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023-04",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2306.08290",
+   "key": "t:investigatingthedynamicsofhandandlipsinfrenchcuedspeechusingattentionmechanismsa",
+   "title": "Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and CTC-based decoding",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023-06",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "key": "t:largescaleunsupervisedaudiopretrainingforvideotospeechsynthesis",
+   "title": "Large-scale unsupervised audio pre-training for video-to-speech synthesis",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023-06",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2307.16584-av2acascade",
+   "key": "t:audiovisualvideotospeechsynthesiswithsynthesizedinputaudio",
+   "title": "Audio-visual video-to-speech synthesis with synthesized input audio",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023-07",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2311.03611",
+   "key": "t:plugandplaystabilityforintracorticalbraincomputerinterfacesaoneyeardemonstration",
+   "title": "Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023-11",
+   "decision": "exclude",
+   "reason": "handwriting decoder, not speech"
+  },
+  {
+   "pid": "arxiv-2311.09889",
+   "key": "t:brainllmgenerativelanguagedecodingfrombrainrecordings",
+   "title": "BrainLLM: Generative Language Decoding from Brain Recordings",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023-11",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "arxiv-2402.11520",
+   "key": "t:crossattentionfusionofvisualandgeometricfeaturesforlargevocabularyarabiclipreadi",
+   "title": "Cross-Attention Fusion of Visual and Geometric Features for Large Vocabulary Arabic Lipreading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024-02",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "key": "t:acrossmodalapproachtosilentspeechwithllmenhancedrecognition",
+   "title": "A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024-03",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2405.02165",
+   "key": "t:eeg2textopenvocabularyeegtotextdecodingwitheegpretrainingandmultiviewtransformer",
+   "title": "EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024-05",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "arxiv-2410.20916",
+   "key": "t:neugptunifiedmultimodalneuralgpt",
+   "title": "NeuGPT: Unified multi-modal Neural GPT",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024-10",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "arxiv-2411.09302",
+   "key": "t:eegbasedspeechdecodinganovelapproachusingmultikernelensemblediffusionmodels",
+   "title": "EEG-Based Speech Decoding: A Novel Approach Using Multi-Kernel Ensemble Diffusion Models",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2024-11",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "arxiv-2411.10657",
+   "key": "t:braintotextdecodingwithcontextawareneuralrepresentationsandlargelanguagemodels",
+   "title": "Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2024-11",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "arxiv-2501-04359-augvae",
+   "key": "t:eegtowordssentencesdecodingaugvaeeegpipelinewithemgadaptedtransformer",
+   "title": "EEG-to-words/sentences decoding: AugVAE-EEG pipeline with EMG-adapted transformer",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-01",
+   "decision": "exclude",
+   "reason": "version of arxiv-2501.04359 (merged)"
+  },
+  {
+   "pid": "arxiv-2501.04359",
+   "key": "t:decodingeegspeechperceptionwithtransformersandvaebaseddataaugmentation",
+   "title": "Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-01",
+   "decision": "include",
+   "design": "stimulus- or task-defined set",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "arxiv-2501.06326",
+   "key": "t:oncreatingabraintotextdecoder",
+   "title": "On Creating A Brain-To-Text Decoder",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-01",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "arxiv-2502.00464",
+   "key": "t:evaluationofendtoendcontinuousspanishlipreadingindifferentdataconditions",
+   "title": "Evaluation of End-to-End Continuous Spanish Lipreading in Different Data Conditions",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-02",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2502.05762",
+   "key": "t:noninvasiveelectromyographicspeechneuroprosthesisageometricperspective",
+   "title": "Non-invasive electromyographic speech neuroprosthesis: a geometric perspective",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025-02",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "arxiv-2502.17465",
+   "key": "t:bridgingbrainsignalsandlanguageadeeplearningapproachtoeegtotextdecoding",
+   "title": "Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-02",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "arxiv-2503.21408",
+   "key": "t:vallrvisualasrlanguagemodelforlipreading",
+   "title": "VALLR: Visual ASR Language Model for Lip Reading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-03",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "key": "t:unlockingnoninvasivebraintotext",
+   "title": "Unlocking Non-Invasive Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2025-05",
+   "decision": "include",
+   "design": "frequency-ranked from the study text or a corpus",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "arxiv-2505.20480",
+   "key": "t:brainstratifycoarsetofinedisentanglementofintracranialneuraldynamics",
+   "title": "BrainStratify: Coarse-to-Fine Disentanglement of Intracranial Neural Dynamics",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-05",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "arxiv-2505.21304",
+   "key": "t:optimizingfmridataacquisitionfordecodingnaturalspeechwithlimitedparticipants",
+   "title": "Optimizing fMRI Data Acquisition for Decoding Natural Speech with Limited Participants",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025-05",
+   "decision": "exclude",
+   "reason": "open-vocabulary output"
+  },
+  {
+   "pid": "arxiv-2506.00854",
+   "key": "t:eeg2textcnanexploratorystudyofopenvocabularychinesetexteegalignmentvialargelangu",
+   "title": "EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-06",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "arxiv-2506.02098",
+   "key": "t:libribrainover50hoursofwithinsubjectmegtoimprovespeechdecodingmethodsatscale",
+   "title": "LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-06",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "arxiv-2506.10165",
+   "key": "t:the2025pnplcompetitionspeechdetectionandphonemeclassificationinthelibribraindata",
+   "title": "The 2025 PNPL Competition: Speech Detection and Phoneme Classification in the LibriBrain Dataset",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-06",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "arxiv-2506.12817",
+   "key": "t:magnetoencephalographymegbasednoninvasivechinesespeechdecoding",
+   "title": "Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-06",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "arxiv-2506.13835",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025-06",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "arxiv-2507-07526-dmf2mel",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectrogramreconstruction",
+   "title": "DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2025-07",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "arxiv-2507.07526",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectrogramreconstruction",
+   "title": "DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-07",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "arxiv-2508.07233",
+   "key": "t:landmarkguidedvisualfeatureextractorforvisualspeechrecognitionwithlimitedresourc",
+   "title": "Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025-08",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2509.22425",
+   "key": "t:fromcoarsetofinerecursiveaudiovisualsemanticenhancementforspeechseparation",
+   "title": "From Coarse to Fine: Recursive Audio-Visual Semantic Enhancement for Speech Separation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-09",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2510-22716-lrwpersian",
+   "key": "t:lrwpersianlipreadinginthewilddatasetforpersianlanguage",
+   "title": "LRW-Persian: Lip-reading in the Wild Dataset for Persian Language",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-10",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2510.21038",
+   "key": "t:elementarymydearwatsonnoninvasiveneuralkeywordspottinginthelibribraindataset",
+   "title": "Elementary, My Dear Watson: Non-Invasive Neural Keyword Spotting in the LibriBrain Dataset",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-10",
+   "decision": "include",
+   "design": "stimulus- or task-defined set",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "arxiv-2510.22716",
+   "key": "t:lrwpersianlipreadinginthewilddatasetforpersianlanguage",
+   "title": "LRW-Persian: Lip-reading in the Wild Dataset for Persian Language",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-10",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2510.22716-lrwper",
+   "key": "t:lrwpersianlipreadinginthewilddatasetforpersianlanguage",
+   "title": "LRW-Persian: Lip-reading in the Wild Dataset for Persian Language",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-10",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2510.24733",
+   "key": "t:decodingnoninvasivebrainactivitywithnoveldeeplearningapproaches",
+   "title": "Decoding non-invasive brain activity with novel deep-learning approaches",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025-10",
+   "decision": "include",
+   "design": "stimulus- or task-defined set",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "arxiv-2511.21740",
+   "key": "t:acrossspeciesneuralfoundationmodelforendtoendspeechdecoding",
+   "title": "A cross-species neural foundation model for end-to-end speech decoding",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2025-11",
+   "decision": "include",
+   "design": "construction not stated in the main text",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "arxiv-2512.16518",
+   "key": "t:posterrecognizinghiddenintheearprivatekeyforreliablesilentspeechinterfaceusingmu",
+   "title": "Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025-12",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2601.20447",
+   "key": "t:assemblingthemindsmosaictowardseegsemanticintentdecoding",
+   "title": "Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-01",
+   "decision": "exclude",
+   "reason": "open-vocabulary output"
+  },
+  {
+   "pid": "arxiv-2602.02494",
+   "key": "t:megxldataefficientbraintotextvialongcontextpretraining",
+   "title": "MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-02",
+   "decision": "include",
+   "design": "frequency-ranked from the study text or a corpus",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "arxiv-2602.06460",
+   "key": "t:emgtospeechwithfewerchannels",
+   "title": "EMG-to-Speech with Fewer Channels",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2026-02",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "arxiv-2602.20932",
+   "key": "t:hierarchiceeg2textassessingeegtotextdecodingacrosshierarchicalabstractionlevels",
+   "title": "Hierarchic-EEG2Text: Assessing EEG-To-Text Decoding across Hierarchical Abstraction Levels",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-02",
+   "decision": "exclude",
+   "reason": "open-vocabulary output"
+  },
+  {
+   "pid": "arxiv-2603-12279-icbci",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-03",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2603.11877",
+   "key": "t:silentspeechinterfacesintheeraoflargelanguagemodelsacomprehensivetaxonomyandsyst",
+   "title": "Silent Speech Interfaces in the Era of Large Language Models: A Comprehensive Taxonomy and Systematic Review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-03",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2603.12279",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review of Neural Mechanisms, Hardware, Algorithms, Evaluation, Clinical Pathways and Future Directions",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-03",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2603.14002",
+   "key": "t:lightbeamanaccurateandmemoryefficientctcdecoderforspeechneuroprostheses",
+   "title": "LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-03",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2603.14002-lightbeam",
+   "key": "t:lightbeamanaccurateandmemoryefficientctcdecoderforspeechneuroprostheses",
+   "title": "LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-03",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2603.17109",
+   "key": "t:senseefficienteegtotextviaprivacypreservingsemanticretrieval",
+   "title": "SENSE: Efficient EEG-to-Text via Privacy-Preserving Semantic Retrieval",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-03",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2604.16370",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-04",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2604.16370-bcliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2026-04",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2605-08075-zeromeg",
+   "key": "t:zeroshotimaginedspeechdecodingviaimaginedtolistenedmegmapping",
+   "title": "Zero-Shot Imagined Speech Decoding via Imagined-to-Listened MEG Mapping",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-05",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2605-31173-mindvoice",
+   "key": "t:mindvoicereconstructingintelligiblespeechfromnoninvasiveneuralsignalswithpretrai",
+   "title": "MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals with Pretrained Priors",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-05",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2605.00025",
+   "key": "t:modalselfsupervisedneuralmodalitydiscoveryviadecorrelationforspeechneuroprosthes",
+   "title": "MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-05",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2605.00025-modal",
+   "key": "t:modalselfsupervisedneuralmodalitydiscoveryviadecorrelationforspeechneuroprosthes",
+   "title": "MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-05",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2605.08075",
+   "key": "t:zeroshotimaginedspeechdecodingviaimaginedtolistenedmegmapping",
+   "title": "Zero-Shot Imagined Speech Decoding via Imagined-to-Listened MEG Mapping",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2026-05",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2605.08075-i2lmeg",
+   "key": "t:imaginedspeechdecodingviaimaginedtolistenedmegmapping",
+   "title": "Imagined Speech Decoding via Imagined-to-Listened MEG Mapping",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-05",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2605.24313",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-05",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2605.24524-srcattr",
+   "key": "t:whatareweactuallydecodingsourceattributionfornoninvasivebraintolanguageretrieval",
+   "title": "What Are We Actually Decoding? Source Attribution for Non-Invasive Brain-to-Language Retrieval",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026-05",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2605.31173-mindvoice",
+   "key": "t:mindvoicereconstructingintelligiblespeechfromnoninvasiveneuralsignalswithpretrai",
+   "title": "MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals with Pretrained Priors",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-05",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2607.08236-tvta",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026-07",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2608-20186-silentread",
+   "key": "t:decodingsilentreadingfromnoninvasiveeeg",
+   "title": "Decoding silent reading from non-invasive EEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-08",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2608-25204-libribrain100",
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodingatscale",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-08",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2608.00803",
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldatasetforwearablesilentspeechinterfa",
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-08",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2608.16975",
+   "key": "t:marginregularizedstructuredsemanticalignmentforbrainlanguagecorrespondence",
+   "title": "Margin-Regularized Structured Semantic Alignment for Brain-Language Correspondence",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-08",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2608.16975-mdsiglip",
+   "key": "t:marginregularizedstructuredsemanticalignmentforbrainlanguagecorrespondence",
+   "title": "Margin-Regularized Structured Semantic Alignment for Brain-Language Correspondence",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-08",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2608.20186",
+   "key": "t:decodingsilentreadingfromnoninvasiveeeg",
+   "title": "Decoding silent reading from non-invasive EEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-08",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2608.20186-silentread",
+   "key": "t:decodingsilentreadingfromnoninvasiveeeg",
+   "title": "Decoding silent reading from non-invasive EEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-08",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2608.22420",
+   "key": "t:crosssubjectgeneralizationindecodingperceivedspeechfromnoninvasivebrainrecording",
+   "title": "Cross-Subject Generalization in Decoding Perceived Speech from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026-08",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2608.25204",
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodingatscale",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2026-08",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2608.25204-libribrain100",
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodingatscale",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-08",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2608.27048",
+   "key": "t:softactiveemginterfaceformachinelearningenabledsilentspeechrecognition",
+   "title": "Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-08",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609-02887-commbci",
+   "key": "t:acommonmeasureofcommunicationforspeechbraincomputerinterfaces",
+   "title": "A Common Measure of Communication for Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2609-03231-pnpl26",
+   "key": "t:the2026pnplcompetitionwordclassificationandefficientcrosssubjectgeneralisationin",
+   "title": "The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609-28988-korlip",
+   "key": "t:personalizedkoreanlipreadingasvsrtransfercensusandadaptationonolkavs",
+   "title": "Personalized Korean Lipreading as VSR: Transfer, Census and Adaptation on OLKAVS",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609-28988-korlip2",
+   "key": "t:personalizedkoreanlipreadingasvisualspeechrecognitiontransfercensusandadaptation",
+   "title": "Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKAVS",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609-28988-krlip",
+   "key": "t:personalizedkoreanlipreadingasvisualspeechrecognitiontransfercensusandadaptation",
+   "title": "Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKAVS",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609-40359-shortcuts",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609-40359-timingshort",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609.02887",
+   "key": "t:acommonmeasureofcommunicationforspeechbraincomputerinterfaces",
+   "title": "A Common Measure of Communication for Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2609.03231",
+   "key": "t:the2026pnplcompetitionwordclassificationandefficientcrosssubjectgeneralisationin",
+   "title": "The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609.10296",
+   "key": "t:thesemanticbottleneckleveragingsemanticrepresentationsfornoninvasivespeechdecodi",
+   "title": "The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609.21436",
+   "key": "t:aessianaroundearsilentspeechinterfaceforcrossdayonlinereusewithouttestdaycalibra",
+   "title": "AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609.28988-korlip",
+   "key": "t:personalizedkoreanlipreadingasvisualspeechrecognitiontransfercensusandadaptation",
+   "title": "Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKA VS",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609.31997",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodingfrommeg",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609.31997-lmfmeg",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodingfrommeg",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609.40359",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "arxiv-2609.40359-b2t-shortcuts",
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-09",
+   "decision": "exclude",
+   "reason": "[concurrent]"
+  },
+  {
+   "pid": "biorxiv-2026.09.10.750762-visualstg",
+   "key": "t:visualspeechenhancesphonemeseparabilityinhumansuperiortemporalgyrus",
+   "title": "Visual speech enhances phoneme separability in human superior temporal gyrus",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "cell-40816265-innersp",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of doi-10.1016-j.cell.2025.06.015 (merged)"
+  },
+  {
+   "pid": "conf-icphs2011-cai-visual-speech-recognition",
+   "key": "t:avisualspeechrecognitionsystemforanultrasoundbasedsilentspeechinterface",
+   "title": "A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2011",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "cvf-chung17-lipreadwild",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2017",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "cvf-ma21-dctcn",
+   "key": "t:lipreadingwithdenselyconnectedtemporalconvolutionalnetworks",
+   "title": "Lip-reading with Densely Connected Temporal Convolutional Networks",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1002-aisy.70440",
+   "key": "t:softactiveelectromyographyinterfaceformachinelearningenabledsilentspeechrecognit",
+   "title": "Soft Active Electromyography Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.1007-s00415-026-13734-z",
+   "key": "t:theevolutionofspeechcommunicationdevicesforanarthriaareview",
+   "title": "The evolution of speech communication devices for anarthria: a review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "key": "t:decodingsilentspeechamachinelearningperspectiveondatamethodsandframeworks",
+   "title": "Decoding silent speech: a machine learning perspective on data, methods, and frameworks",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "doi-10.1007-s13311-022-01190-2",
+   "key": "t:braincomputerinterfaceapplicationstospeechdecodingandsynthesistoaugmentcommunica",
+   "title": "Brain-Computer Interface: Applications to Speech Decoding and Synthesis to Augment Communication",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2022",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "doi-10.1016-j.bspc.2015.02.009",
+   "key": "t:currentstateofdigitalsignalprocessinginmyoelectricinterfacesandrelatedapplicatio",
+   "title": "Current state of digital signal processing in myoelectric interfaces and related applications",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2015",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1016-j.cell.2025.06.015",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "include",
+   "design": "phonetically designed for distinguishability",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2026.117162",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2026.2111940",
+   "key": "t:optimalpositioningandsizeofhighdensityelectrocorticographygridsforspeechbraincom",
+   "title": "Optimal positioning and size of high-density electrocorticography grids for speech brain-computer interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2007.03.002",
+   "key": "t:articulatoryfeaturerecognitionusingdynamicbayesiannetworks",
+   "title": "Articulatory feature recognition using dynamic Bayesian networks",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1016-j.imavis.2016.03.003",
+   "key": "t:visualunitsandconfusionmodellingforautomaticlipreading",
+   "title": "Visual Units and Confusion Modelling for Automatic Lip-reading",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2016",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "key": "t:silentspeechinterfaces",
+   "title": "Silent speech interfaces",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.12.002",
+   "key": "t:modelingcoarticulationinemgbasedcontinuousspeechrecognition",
+   "title": "Modeling Coarticulation in EMG-based Continuous Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2010.09.003",
+   "key": "t:theregoestheneighborhoodlipreadingandthestructureofthementallexicon",
+   "title": "There Goes the Neighborhood: Lipreading and the Structure of the Mental Lexicon",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2011",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2018.02.002",
+   "key": "t:updatingthesilentspeechchallengebenchmarkwithdeeplearning",
+   "title": "Updating the Silent Speech Challenge benchmark with deep learning",
+   "year": 2018,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2018",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1038-s41467-021-27725-3",
+   "key": "t:imaginedspeechcanbedecodedfromlowandcrossfrequencyintracranialeegfeatures",
+   "title": "Imagined speech can be decoded from low- and cross-frequency intracranial EEG features",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2022",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-33611-3",
+   "key": "t:generalizablespellingusingaspeechneuroprosthesisinanindividualwithseverelimbandv",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2022",
+   "decision": "include",
+   "design": "construction not stated in the main text",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "doi-10.1038-s41467-025-65499-0",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of pmc-12658044-worddec (merged)"
+  },
+  {
+   "pid": "doi-10.1038-s41528-021-00119-7",
+   "key": "t:allweathernaturalsilentspeechrecognitionviamachinelearningassistedtattoolikeelec",
+   "title": "All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1038-s41528-024-00315-1",
+   "key": "p:doi-10.1038-s41528-024-00315-1",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1038-s41551-024-01207-5",
+   "key": "p:doi-10.1038-s41551-024-01207-5",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "include",
+   "design": "curated for a use case",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "doi-10.1038-s41583-024-00819-9",
+   "key": "t:thespeechneuroprosthesis",
+   "title": "The speech neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "key": "p:doi-10.1038-s41586-019-1119-1",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "closed set used only for listener tests"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "key": "t:ahighperformancespeechneuroprosthesis",
+   "title": "A high-performance speech neuroprosthesis",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "include",
+   "design": "curated for a use case",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06443-4",
+   "key": "t:ahighperformanceneuroprosthesisforspeechdecodingandavatarcontrol",
+   "title": "A high-performance neuroprosthesis for speech decoding and avatar control",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "exclude",
+   "reason": "version of pmc-10826467-avatarnp (merged)"
+  },
+  {
+   "pid": "doi-10.1038-s41586-025-09127-3",
+   "key": "p:doi-10.1038-s41586-025-09127-3",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of doi-10.1101-2024.08.14.607690 (merged)"
+  },
+  {
+   "pid": "doi-10.1038-s41591-026-04414-6",
+   "key": "p:doi-10.1038-s41591-026-04414-6",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "doi-10.1038-s41593-020-0608-8",
+   "key": "p:doi-10.1038-s41593-020-0608-8",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "version of pmc-10560395-makin (merged)"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06193-0",
+   "key": "t:akazakhlanguagedatasetoflipmovementsforcommandrecognition",
+   "title": "A Kazakh language Dataset of Lip Movements for Command Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-60277-2",
+   "key": "t:onlinespeechsynthesisusingachronicallyimplantedbraincomputerinterfaceinanindivid",
+   "title": "Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "include",
+   "design": "stimulus- or task-defined set",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-81904-y",
+   "key": "t:artificialintelligenceenabledsmartmaskforspeechrecognitionforfuturehearingdevice",
+   "title": "Artificial intelligence enabled smart mask for speech recognition for future hearing devices",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-29587-x",
+   "key": "t:evaluatingeegtotextmodelsthroughnoisebasedperformanceanalysis",
+   "title": "Evaluating EEG-to-text models through noise-based performance analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-62988-0",
+   "key": "t:ecommercevideocontentunderstandingviavisionacomprehensivestudyonlipreadingandvis",
+   "title": "E-commerce video & content understanding via vision: a comprehensive study on lip reading and visual speech recognition for enhanced shopping experience",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-08511-z",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "doi-10.1038-s42256-024-00824-8",
+   "key": "t:aneuralspeechdecodingframeworkleveragingdeeplearningandspeechsynthesis",
+   "title": "A neural speech decoding framework leveraging deep learning and speech synthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "not a speech decoder (attention, selection speller, typing, cursor, motor or sensory BCI)"
+  },
+  {
+   "pid": "doi-10.1044-2015_jslhr-s-14-0112",
+   "key": "t:anoptimalsetoffleshpointsontongueandlipsforspeechmovementclassification",
+   "title": "An Optimal Set of Flesh Points on Tongue and Lips for Speech-Movement Classification",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2016",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1044-2021_jslhr-20-00257",
+   "key": "p:doi-10.1044-2021_jslhr-20-00257",
+   "title": null,
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1044-2024-jslhr-24-00046",
+   "key": "t:neuraldecodingofspontaneousovertandintendedspeech",
+   "title": "Neural Decoding of Spontaneous Overt and Intended Speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "doi-10.1056-NEJMoa2314132",
+   "key": "t:anaccurateandrapidlycalibratingspeechneuroprosthesis",
+   "title": "An Accurate and Rapidly Calibrating Speech Neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "version of doi-10.1056-nejmoa2314132 (merged)"
+  },
+  {
+   "pid": "doi-10.1056-nejmoa2027540",
+   "key": "t:neuroprosthesisfordecodingspeechinaparalyzedpersonwithanarthria",
+   "title": "Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2021",
+   "decision": "include",
+   "design": "curated for a use case",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "doi-10.1056-nejmoa2314132",
+   "key": "t:anaccurateandrapidlycalibratingspeechneuroprosthesis",
+   "title": "An accurate and rapidly calibrating speech neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "include",
+   "design": "curated for a use case",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aaab6f",
+   "key": "t:realtimeclassificationofauditorysentencesusingevokedcorticalactivityinhumans",
+   "title": "Real-time classification of auditory sentences using evoked cortical activity in humans",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2018",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aac965",
+   "key": "p:doi-10.1088-1741-2552-aac965",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-abc742",
+   "key": "t:brain2charadeeparchitecturefordecodingtextfrombrainrecordings",
+   "title": "Brain2Char: a deep architecture for decoding text from brain recordings",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2020",
+   "decision": "exclude",
+   "reason": "character output; vocabulary named for earlier work"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad3f50",
+   "key": "t:exploringintertrialcoherenceforinnerspeechclassificationineegbasedbraincomputeri",
+   "title": "Exploring inter-trial coherence for inner speech classification in EEG-based brain-computer interface",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ad88a4",
+   "key": "p:doi-10.1088-1741-2552-ad88a4",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adf50e",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of pmc-12337102-sharedmotor (merged)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae1ea2",
+   "key": "t:magnetoencephalographymegbasednoninvasivechinesespeechdecoding",
+   "title": "Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of arxiv-2506.12817 (merged)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae54d0",
+   "key": "t:largescaletrainingdataenhancessilentspeechdecodingwitharoundeareeg",
+   "title": "Large-scale training data enhances silent speech decoding with around-ear EEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.adf50e",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of pmc-12337102-sharedmotor (merged)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.ae8576",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech brain computer interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.1088-1741-2560-11-3-035015",
+   "key": "p:doi-10.1088-1741-2560-11-3-035015",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "phoneme output; the word set is the stimulus list"
+  },
+  {
+   "pid": "doi-10.1101-2022.03.22.485286",
+   "key": "t:rethinkingthemethodsandalgorithmsforinnerspeechdecodingandmakingthemreproducible",
+   "title": "Rethinking the Methods and Algorithms for Inner Speech Decoding and Making Them Reproducible",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "doi-10.1101-2024.03.16.585337",
+   "key": "p:doi-10.1101-2024.03.16.585337",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "design": "frequency-ranked from the study text or a corpus",
+   "reason": "syllable-level output set, not a word set (nearest coverage-motivated design)"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.14.607690",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis",
+   "title": "An instantaneous voice synthesis neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "include",
+   "design": "curated for a use case",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "doi-10.1101-2024.10.04.616375",
+   "key": "t:representationofverbalthoughtinmotorcortexandimplicationsforspeechneuroprosthese",
+   "title": "Representation of verbal thought in motor cortex and implications for speech neuroprostheses",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "version of doi-10.1016-j.cell.2025.06.015 (merged)"
+  },
+  {
+   "pid": "doi-10.1101-2025.04.24.25326368",
+   "key": "p:doi-10.1101-2025.04.24.25326368",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "design": "stimulus- or task-defined set",
+   "reason": "version of pmc-12337102-sharedmotor (merged)"
+  },
+  {
+   "pid": "doi-10.1101-2025.08.04.668236",
+   "key": "t:silentspeechrecognitionwithwearablemagnetometers",
+   "title": "Silent Speech Recognition with Wearable Magnetometers",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1101-2025.08.12.668516",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "construction not stated in the main text"
+  },
+  {
+   "pid": "doi-10.1101-2025.10.13.682161",
+   "key": "t:towardsdecodinginnerspeechfromeegandmeg",
+   "title": "Towards decoding inner speech from EEG and MEG",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3026579",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3062752",
+   "key": "t:multimodalcorpusdesignforaudiovisualspeechrecognitioninvehiclecabin",
+   "title": "Multimodal Corpus Design for Audio-Visual Speech Recognition in Vehicle Cabin",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1109-access.2024.3356597",
+   "key": "p:doi-10.1109-access.2024.3356597",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1109-access.2025.3612004",
+   "key": "t:silentwhisperenablinguserindependentultralowvolumewhisperedspeechrecognition",
+   "title": "SilentWhisper: Enabling User-Independent Ultra-Low Volume Whispered Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472852",
+   "key": "t:lipreadingwithlongshorttermmemory",
+   "title": "Lipreading with Long Short-Term Memory",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2016",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1109-msp.2024.3484629",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2738568",
+   "key": "t:emgtospeechdirectgenerationofspeechfromfacialelectromyographicsignals",
+   "title": "EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2017",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2740000",
+   "key": "t:silentspeechrecognitionasanalternativecommunicationdeviceforpersonswithlaryngect",
+   "title": "Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy",
+   "year": 2017,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2017",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2752365",
+   "key": "t:biosignalbasedspokencommunicationasurvey",
+   "title": "Biosignal-based Spoken Communication: A Survey",
+   "year": 2017,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2017",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "doi-10.1109-tbme.2026.3691322",
+   "key": "t:neuralspellingaspellbasedbcisystemforlanguageneuraldecoding",
+   "title": "Neural Spelling: A Spell-Based BCI System for Language Neural Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.1109-tcyb.2013.2250954",
+   "key": "t:robustaudiovisualspeechrecognitionundernoisyaudiovideoconditions",
+   "title": "Robust Audio-Visual Speech Recognition Under Noisy Audio-Video Conditions",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2014",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1109-tnsre.2023.3266299",
+   "key": "p:doi-10.1109-tnsre.2023.3266299",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1109-tpami.2018.2889052",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2019",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1145-3613904.3642092",
+   "key": "t:watchyourmouthsilentspeechrecognitionwithdepthsensing",
+   "title": "Watch Your Mouth: Silent Speech Recognition with Depth Sensing",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1145-3706598.3714174",
+   "key": "t:m2silentenablingmultiusersilentspeechinteractionsviamultidirectionalspeakersinsh",
+   "title": "M2SILENT: Enabling Multi-user Silent Speech Interactions via Multi-directional Speakers in Shared Spaces",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1163-22134808-bja10128",
+   "key": "t:audiovisualspeechperceptionbenefitsarestablefrompreschoolthroughadolescence",
+   "title": "Audiovisual Speech Perception Benefits are Stable from Preschool through Adolescence",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1186-1475-925x-10-31",
+   "key": "t:alternativecommunicationsystemsforpeoplewithseveremotordisabilitiesasurvey",
+   "title": "Alternative communication systems for people with severe motor disabilities: a survey",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2011",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "doi-10.1186-s12911-026-03552-8",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.1186-s13636-024-00345-7",
+   "key": "p:doi-10.1186-s13636-024-00345-7",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3003588",
+   "key": "t:sensorysharpeningandsemanticpredictionerrorsunifycompetingmodelsofpredictiveproc",
+   "title": "Sensory sharpening and semantic prediction errors unify competing models of predictive processing in human speech comprehension",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "doi-10.1371-journal.pcbi.1005119",
+   "key": "t:realtimecontrolofanarticulatorybasedspeechsynthesizerforbraincomputerinterfaces",
+   "title": "Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2016",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.1371-journal.pcbi.1010273",
+   "key": "t:modulationtransferfunctionsforaudiovisualspeech",
+   "title": "Modulation transfer functions for audiovisual speech",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2022",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2026.0170136",
+   "key": "t:eegbasedimaginedspeechdecodingareview",
+   "title": "EEG-Based Imagined-Speech Decoding: A Review",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v33i01.33019211",
+   "key": "t:understandingpictographwithfacialfeaturesendtoendsentencelevellipreadingofchines",
+   "title": "Understanding Pictograph with Facial Features: End-to-End Sentence-Level Lip Reading of Chinese",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2019",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.18653-v1-2020.emnlp-main.445",
+   "key": "t:digitalvoicingofsilentspeech",
+   "title": "Digital Voicing of Silent Speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.18653-v1-2025.acl-short.56",
+   "key": "p:doi-10.18653-v1-2025.acl-short.56",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.20517-ss.2026.38",
+   "key": "t:biointegratedsystemsforsilentspeechrecognitionfromadvancedbioplatformstomedicala",
+   "title": "Bio-integrated systems for silent speech recognition: from advanced bioplatforms to medical applications",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10510743.v1",
+   "key": "t:cmtdcascadedmultitokendisambiguationmodelforlipreading",
+   "title": "CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-7777281-v1",
+   "key": "t:softactiveemginterfaceformachinelearningenabledsilentspeechrecognition",
+   "title": "Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-8963357-v1",
+   "key": "t:innerspeechclassificationusingdeeplearningtechniquesforeegbasedbraincomputerinte",
+   "title": "Inner Speech Classification Using Deep Learning Techniques for EEG-Based Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9365678-v1",
+   "key": "t:semanticawaredecodingofcovertinnerspeechamultimodaleegemgaudioframework",
+   "title": "Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Audio Framework",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.21437-iberspeech.2024-18",
+   "key": "t:directspeechsynthesisfromnonaudiblespeechbiosignalsacomparativestudy",
+   "title": "Direct Speech Synthesis from Non-audible Speech Biosignals: A Comparative Study",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.22452-mjcs.vol38no4.4",
+   "key": "t:lipcoordnetadualstreamdeeplearningarchitectureforvisualspeechrecognitionusingfac",
+   "title": "LIPCOORDNET: A Dual-Stream Deep Learning Architecture for Visual Speech Recognition Using Facial Landmarks",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "key": "t:personalizingmyoelectricsilentspeechinterfacesviacrossspeakertrainingandvoicetim",
+   "title": "Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.3115-v1-w14-1906",
+   "key": "t:preliminarytestofarealtimeinteractivesilentspeechinterfacebasedonelectromagnetic",
+   "title": "Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-d4jtu_v1",
+   "key": "t:assessingvisualspeechcommunicationabilitiescrosssituationalconsistencyinlipreada",
+   "title": "Assessing Visual Speech Communication Abilities: Cross-situational Consistency in Lipreadability",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-g34v7",
+   "key": "t:anovelmachinelearningmodelfornoninvasiveeegbasedinnerspeechtranslationinals",
+   "title": "A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-g34v7_v2",
+   "key": "t:anovelmachinelearningmodelfornoninvasiveeegbasedinnerspeechtranslationinals",
+   "title": "A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.32604-cmes.2025.063186",
+   "key": "t:deeplearningbasedlipreadingforvocalimpairedpatientrehabilitation",
+   "title": "Deep Learning-Based Lip-Reading for Vocal Impaired Patient Rehabilitation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2019.00335",
+   "key": "t:theprincipleofinverseeffectivenessinaudiovisualspeechperception",
+   "title": "The Principle of Inverse Effectiveness in Audiovisual Speech Perception",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2019",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2024.1420334",
+   "key": "t:theethicalsignificanceofusercontrolinaidrivenspeechbcisanarrativereview",
+   "title": "The ethical significance of user-control in AI-driven speech-BCIs: a narrative review",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "doi-10.3389-fninf.2025.1583428",
+   "key": "t:frompronouncedtoimaginedimprovingspeechdecodingwithmulticonditioneegdata",
+   "title": "From pronounced to imagined: improving speech decoding with multi-condition EEG data",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2026.1899770",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: semantic compression for EEG-to-text decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2026.1928223",
+   "key": "t:fromdeepbrainstimulationtobraincomputerinterfacescurrentprogressinimplantableneu",
+   "title": "From deep brain stimulation to brain-computer interfaces: current progress in implantable neurotechnology",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.3390-brainsci10070442",
+   "key": "t:silentspeechdecodingusingspectrogramfeaturesbasedonneuromuscularactivities",
+   "title": "Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2020",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.3390-brainsci15040336",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain-Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "doi-10.3390-neurosci3020017",
+   "key": "t:rethinkingthemethodsandalgorithmsforinnerspeechdecodingandmakingitreproducible",
+   "title": "Rethinking the Methods and Algorithms for Inner Speech Decoding and Making It Reproducible",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2022",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "doi-10.3390-s21041399",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "doi-10.3390-s23125575",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuralsignalsareview",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "doi-10.3390-s25196168",
+   "key": "t:sentencelevelsilentspeechrecognitionusingawearableemgeegsensorsystemwithaidriven",
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.3390-s26082553",
+   "key": "t:recoveringspeechfromvibrationsprinciplesandalgorithmsinradarandlasersensing",
+   "title": "Recovering Speech from Vibrations: Principles and Algorithms in Radar and Laser Sensing",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.3758-s13428-023-02216-z",
+   "key": "t:mouthandfacialinformativenessnormsfor2276englishwords",
+   "title": "Mouth and facial informativeness norms for 2276 English words",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.48550-arxiv.2407.21345",
+   "key": "t:towardsemgtospeechwithanecklaceformfactor",
+   "title": "Towards EMG-to-Speech with a Necklace Form Factor",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.5220-0001549601550162",
+   "key": "t:towardsspeakeradaptivespeechrecognitionbasedonsurfaceelectromyography",
+   "title": "Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography",
+   "year": 2008,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2008",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.5220-0002814100220031",
+   "key": "t:aspectralmappingmethodforemgbasedrecognitionofsilentspeech",
+   "title": "A Spectral Mapping Method for EMG-based Recognition of Silent Speech",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.5220-0003169702950300",
+   "key": "t:sessionindependentemgbasedspeechrecognition",
+   "title": "Session-Independent EMG-Based Speech Recognition",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2011",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.5220-0003786100910100",
+   "key": "t:towardsasilentspeechinterfaceforportuguesesurfaceelectromyographyandthenasalityc",
+   "title": "Towards a Silent Speech Interface for Portuguese: Surface Electromyography and the nasality challenge",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.5220-0004252400890096",
+   "key": "p:doi-10.5220-0004252400890096",
+   "title": null,
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2013",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.19.26346583",
+   "key": "t:restoringbraintotextcommunicationinapersonwithdysarthriafrompontinestrokeusingan",
+   "title": "Restoring brain-to-text communication in a person with dysarthria from pontine stroke using an intracortical brain-computer interface",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.27.708564",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech Brain Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.64898-2026.06.02.729705",
+   "key": "t:neuraldecodingofspeechusingdeepneuralensembles",
+   "title": "Neural decoding of speech using deep neural ensembles",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.23.739430",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "dtic-ada410037",
+   "key": "t:hiddenmarkovmodelclassificationofmyoelectricsignalsinspeech",
+   "title": "Hidden Markov Model Classification of Myoelectric Signals in Speech",
+   "year": 2001,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2001",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "essex-43322-tates-thesis",
+   "key": "t:researchingtheviabilityofspeechimageryasabciparadigm",
+   "title": "Researching The Viability of Speech Imagery as a BCI Paradigm",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026-01",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "eurasip-2024-25-vitaal",
+   "key": "t:continuouslipreadingbasedonacoustictemporalalignments",
+   "title": "Continuous lipreading based on acoustic temporal alignments",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "fnhum-1925703-meg-sensor-set",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "ib22-vsr-sat",
+   "key": "t:speakeradaptedendtoendvisualspeechrecognitionforcontinuousspanish",
+   "title": "Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2022",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "iber24-pma2speech",
+   "key": "t:directspeechsynthesisfromnonaudiblespeechbiosignalsacomparativestudy",
+   "title": "Direct Speech Synthesis from Non-audible Speech Biosignals: A Comparative Study",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "iccv25-thomas_vallr",
+   "key": "t:vallrvisualasrlanguagemodelforlipreading",
+   "title": "VALLR: Visual ASR Language Model for Lip Reading",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "ieee-9364986-rusavic",
+   "key": "t:multimodalcorpusdesignforaudiovisualspeechrecognitioninvehiclecabin",
+   "title": "Multimodal Corpus Design for Audio-Visual Speech Recognition in Vehicle Cabin",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "imavis-58310-visunits",
+   "key": "t:visualunitsandconfusionmodellingforautomaticlipreading",
+   "title": "Visual Units and Confusion Modelling for Automatic Lip-reading",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2016",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-auerjr07-lexuniq",
+   "key": "t:furthermodelingoftheeffectsoflexicaluniquenessinspeechreadingexaminingindividual",
+   "title": "Further Modeling of the Effects of Lexical Uniqueness in Speechreading: Examining Individual Differences in Segmental Perception and Testing Predictions for Sentence Level Performance",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-auerjr96_icslp",
+   "key": "t:lipreadingsupplementedbyvoicefundamentalfrequencytowhatextentdoestheadditionofvo",
+   "title": "Lipreading supplemented by voice fundamental frequency: to what extent does the addition of voicing increase lexical uniqueness for the lipreader?",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-belfrouh26-xcalib",
+   "key": "t:rapidcalibrationforcrosssubjectimaginedspeechdecodingtowardrestoringcommunicatio",
+   "title": "Rapid Calibration for Cross-Subject Imagined Speech Decoding Toward Restoring Communication",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "isca-bilmes10_interspeech",
+   "key": "p:isca-bilmes10_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-chaloupka06_tvseg",
+   "key": "t:visualspeechsegmentationandspeakerrecognitionfortranscriptionoftvnews",
+   "title": "Visual Speech Segmentation and Speaker Recognition for Transcription of TV News",
+   "year": 2006,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2006",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-chaloupka08_avsp",
+   "key": "t:audiovisualvoicecommandrecognitioninnoisyconditions",
+   "title": "Audio-visual voice command recognition in noisy conditions",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2008",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-cooke05_gazeasr",
+   "key": "t:usingthefocusofvisualattentiontoimprovespontaneousspeechrecognition",
+   "title": "Using the focus of visual attention to improve spontaneous speech recognition",
+   "year": 2005,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2005",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-deng14b-practicalssi",
+   "key": "t:towardsapracticalsilentspeechrecognitionsystem",
+   "title": "Towards a Practical Silent Speech Recognition System",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2014",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-deng14b_interspeech",
+   "key": "t:towardsapracticalsilentspeechrecognitionsystem",
+   "title": "Towards a Practical Silent Speech Recognition System",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-feghhi26_interspeech",
+   "key": "t:lightbeamanaccurateandmemoryefficientctcdecoderforspeechneuroprostheses",
+   "title": "LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "isca-frankel07_interspeech",
+   "key": "t:articulatoryfeatureclassifierstrainedon2000hoursoftelephonespeech",
+   "title": "Articulatory Feature Classifiers Trained on 2000 hours of Telephone Speech",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-freitas14-featselect",
+   "key": "t:enhancingmultimodalsilentspeechinterfaceswithfeatureselection",
+   "title": "Enhancing Multimodal Silent Speech Interfaces with Feature Selection",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2014",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-freitas14_interspeech",
+   "key": "t:enhancingmultimodalsilentspeechinterfaceswithfeatureselection",
+   "title": "Enhancing Multimodal Silent Speech Interfaces with Feature Selection",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-gan07_avsp",
+   "key": "p:isca-gan07_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-graciarena04-interspeech",
+   "key": "p:isca-graciarena04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-graciarena04_interspeech",
+   "key": "t:combinationofstandardandthroatmicrophonesforrobustspeechrecognitioninhighlynoisy",
+   "title": "Combination of Standard and Throat Microphones for Robust Speech Recognition in Highly Noisy Environments",
+   "year": 2004,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2004",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-heracleous09_cuedrecog",
+   "key": "t:cuedspeechrecognitionforaugmentativecommunicationinnormalhearingandhearingimpair",
+   "title": "Cued Speech Recognition for Augmentative Communication in Normal-hearing and Hearing-impaired Subjects",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2009",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-heracleous09_interspeech",
+   "key": "p:isca-heracleous09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-hofe10",
+   "key": "p:isca-hofe10",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-hofe10-magsense",
+   "key": "t:evaluationofasilentspeechinterfacebasedonmagneticsensing",
+   "title": "Evaluation of a Silent Speech Interface Based on Magnetic Sensing",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-hofe10_interspeech",
+   "key": "t:evaluationofasilentspeechinterfacebasedonmagneticsensing",
+   "title": "Evaluation of a Silent Speech Interface Based on Magnetic Sensing",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-hofe13-mvocaspeakers",
+   "key": "t:performanceofthemvocasilentspeechinterfaceacrossmultiplespeakers",
+   "title": "Performance of the MVOCA Silent Speech Interface Across Multiple Speakers",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2013",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-hofe13_interspeech",
+   "key": "t:performanceofthemvocasilentspeechinterfaceacrossmultiplespeakers",
+   "title": "Performance of the MVOCA Silent Speech Interface Across Multiple Speakers",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-hu10d_interspeech",
+   "key": "t:fsmbasedpronunciationmodelingusingarticulatoryphonologicalcode",
+   "title": "FSM-Based Pronunciation Modeling using Articulatory Phonological Code",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-huang03_avsp",
+   "key": "p:isca-huang03_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-hummel11_interspeech",
+   "key": "t:spectralfeaturesforautomaticblindintelligibilityestimationofspasticdysarthricspe",
+   "title": "Spectral Features for Automatic Blind Intelligibility Estimation of Spastic Dysarthric Speech",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2011",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-inoue25b_interspeech",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of arxiv-2506.13835 (merged)"
+  },
+  {
+   "pid": "isca-janke10",
+   "key": "p:isca-janke10",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-janke10-emgfeedback",
+   "key": "t:impactoflackofacousticfeedbackinemgbasedsilentspeechrecognition",
+   "title": "Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-janke10_interspeech",
+   "key": "t:impactoflackofacousticfeedbackinemgbasedsilentspeechrecognition",
+   "title": "Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-jou06_interspeech",
+   "key": "t:towardscontinuousspeechrecognitionusingsurfaceelectromyography",
+   "title": "Towards Continuous Speech Recognition Using Surface Electromyography",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2006",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-kimura20-sschallenge",
+   "key": "t:endtoenddeeplearningspeechrecognitionmodelforsilentspeechchallenge",
+   "title": "End-to-End Deep Learning Speech Recognition Model for Silent Speech Challenge",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2020",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-kimura20_interspeech",
+   "key": "t:endtoenddeeplearningspeechrecognitionmodelforsilentspeechchallenge",
+   "title": "End-to-End Deep Learning Speech Recognition Model for Silent Speech Challenge",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-kirchhoff98_icslp",
+   "key": "t:combiningarticulatoryandacousticinformationforspeechrecognitioninnoisyandreverbe",
+   "title": "Combining articulatory and acoustic information for speech recognition in noisy and reverberant environments",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "1998",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-kwon24_interspeech",
+   "key": "t:directspeechsynthesisfromnoninvasiveneuromagneticsignals",
+   "title": "Direct Speech Synthesis from Non-Invasive, Neuromagnetic Signals",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "open acoustic output, no word vocabulary"
+  },
+  {
+   "pid": "isca-lan09_avsp",
+   "key": "p:isca-lan09_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-lan10_avsp",
+   "key": "p:isca-lan10_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-lee01b_eurospeech",
+   "key": "t:anefficientlipreadingmethodusingthesymmetryoflip",
+   "title": "An Efficient Lipreading Method Using the Symmetry of Lip",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-lucey07-multipose",
+   "key": "t:aunifiedapproachtomultiposeaudiovisualasr",
+   "title": "A Unified Approach to Multi-Pose Audio-Visual ASR",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-lucey07_poseinv",
+   "key": "t:aunifiedapproachtomultiposeaudiovisualasr",
+   "title": "A Unified Approach to Multi-Pose Audio-Visual ASR",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-ma21c-lira",
+   "key": "t:liralearningvisualspeechrepresentationsfromaudiothroughselfsupervision",
+   "title": "LiRA: Learning Visual Speech Representations from Audio Through Self-Supervision",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-ma21c_interspeech",
+   "key": "t:liralearningvisualspeechrepresentationsfromaudiothroughselfsupervision",
+   "title": "LiRA: Learning Visual Speech Representations from Audio through Self-supervision",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-meltzner08-subvocal",
+   "key": "t:speechrecognitionforvocalizedandsubvocalmodesofproductionusingsurfaceemgsignalsf",
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2008",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-meltzner08_interspeech",
+   "key": "p:isca-meltzner08_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-meltzner08_semg",
+   "key": "t:speechrecognitionforvocalizedandsubvocalmodesofproductionusingsurfaceemgsignalsf",
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "year": 2008,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2008",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-meltzner08_semgsubvoc",
+   "key": "t:speechrecognitionforvocalizedandsubvocalmodesofproductionusingsurfaceemgsignalsf",
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "year": 2008,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2008",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-meltzner13-mute",
+   "key": "t:themutesilentspeechrecognitionsystem",
+   "title": "The MUTE Silent Speech Recognition System",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2013",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-meltzner13_interspeech",
+   "key": "t:themutesilentspeechrecognitionsystem",
+   "title": "The MUTE Silent Speech Recognition System",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-metze10_interspeech",
+   "key": "p:isca-metze10_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-ody26-khanday",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "isca-odyssey2026-24",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "isca-pellegrini13_interspeech",
+   "key": "t:acorpusbasedstudyofelderlyandyoungspeakersofeuropeanportugueseacousticcorrelates",
+   "title": "A corpus-based study of elderly and young speakers of European Portuguese: acoustic correlates and their impact on speech recognition performance",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2013",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-potamianos01-impaired",
+   "key": "t:automaticspeechreadingofimpairedspeech",
+   "title": "Automatic speechreading of impaired speech",
+   "year": 2001,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2001",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-potamianos01_avsp",
+   "key": "t:automaticspeechreadingofimpairedspeech",
+   "title": "AUTOMATIC SPEECHREADING OF IMPAIRED SPEECH",
+   "year": 2001,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2001",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-potamianos01_eurospeech",
+   "key": "t:largevocabularyaudiovisualspeechrecognitionbymachinesandhumans",
+   "title": "Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-potamianos03_eurospeech",
+   "key": "t:audiovisualspeechrecognitioninchallengingenvironments",
+   "title": "Audio-Visual Speech Recognition in Challenging Environments",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-potamianos05-sym",
+   "key": "t:exploitinglowerfacesymmetryinappearancebasedautomaticspeechreading",
+   "title": "Exploiting lower face symmetry in appearance-based automatic speechreading",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2005",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-potamianos05_avsp",
+   "key": "p:isca-potamianos05_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-raugas10",
+   "key": "p:isca-raugas10",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-raugas10-subvocal",
+   "key": "t:multiresolutiondiscriminativemodelsforsubvocalicspeechrecognition",
+   "title": "Multi resolution discriminative models for subvocalic speech recognition",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-raugas10_interspeech",
+   "key": "t:multiresolutiondiscriminativemodelsforsubvocalicspeechrecognition",
+   "title": "Multi Resolution Discriminative Models for Subvocalic Speech Recognition",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-saitoh10_avsp",
+   "key": "p:isca-saitoh10_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-saitoh19_avsp",
+   "key": "p:isca-saitoh19_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-sankar23-cuedspeech",
+   "key": "t:investigatingthedynamicsofhandandlipsinfrenchcuedspeechusingattentionmechanismsa",
+   "title": "Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and transformers",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-sankar23_interspeech",
+   "key": "t:investigatingthedynamicsofhandandlipsinfrenchcuedspeechusingattentionmechanismsa",
+   "title": "Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and CTC-based decoding",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-scanlon03_avsp",
+   "key": "p:isca-scanlon03_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-scanlon04-interspeech",
+   "key": "p:isca-scanlon04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-scanlon04_interspeech",
+   "key": "t:mutualinformationbasedvisualfeatureselectionforlipreading",
+   "title": "Mutual information based visual feature selection for lipreading",
+   "year": 2004,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2004",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-shdaifat05_interspeech",
+   "key": "p:isca-shdaifat05_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-sridhar10_interspeech",
+   "key": "t:mutualinformationanalysisforfeatureandsensorsubsetselectioninsurfaceelectromyogr",
+   "title": "Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-stafylakis17_lipread",
+   "key": "t:combiningresidualnetworkswithlstmsforlipreading",
+   "title": "Combining Residual Networks with LSTMs for Lipreading",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2017",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-sterpu17_avsp",
+   "key": "t:towardslipreadingsentenceswithactiveappearancemodels",
+   "title": "Towards Lipreading Sentences with Active Appearance Models",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2017",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-telaar14_interspeech",
+   "key": "t:biokitrealtimedecoderforbiosignalprocessing",
+   "title": "BioKIT - real-time decoder for biosignal processing",
+   "year": 2014,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2014",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-thangthai17-dnnsdt",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2017",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-thangthai17_interspeech",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving Computer Lipreading via DNN Sequence Discriminative Training Techniques",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-thangthai17_lipdnn",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2017",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-thangthai17_lipread",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2017",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-thangthai18-largevocab",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building large-vocabulary speaker-independent lipreading systems",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2018",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-thangthai18_interspeech",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building Large-Vocabulary Speaker-Independent Lipreading Systems",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-thangthai18_lipread",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building Large-vocabulary Speaker-independent Lipreading Systems",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2018",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-uraga06_interspeech",
+   "key": "t:automaticspeechrecognitionexperimentswitharticulatorydata",
+   "title": "Automatic Speech Recognition Experiments with Articulatory Data",
+   "year": 2006,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2006",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-walliczek06_interspeech",
+   "key": "t:subwordunitbasednonaudiblespeechrecognitionusingsurfaceelectromyography",
+   "title": "Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2006",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-wand07_emgwav",
+   "key": "t:waveletbasedfrontendforelectromyographicspeechrecognition",
+   "title": "Wavelet-based Front-End for Electromyographic Speech Recognition",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-wand07_interspeech",
+   "key": "t:waveletbasedfrontendforelectromyographicspeechrecognition",
+   "title": "Wavelet-based Front-End for Electromyographic Speech Recognition",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-wand09_interspeech",
+   "key": "p:isca-wand09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-wand14_interspeech",
+   "key": "t:towardsreallifeapplicationofemgbasedspeechrecognitionbyusingunsupervisedadaptati",
+   "title": "Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-wang12e-wholeword",
+   "key": "t:wholewordrecognitionfromarticulatorymovementsforsilentspeechinterfaces",
+   "title": "Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2012",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-wang12e_interspeech",
+   "key": "t:wholewordrecognitionfromarticulatorymovementsforsilentspeechinterfaces",
+   "title": "Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-zhang26y-sonispeech",
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldatasetforwearablesilentspeechinterfa",
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "isca-zhou21-cmts",
+   "key": "t:audiovisualinformationfusionusingcrossmodalteacherstudentlearningforvoiceactivit",
+   "title": "Audio-Visual Information Fusion Using Cross-modal Teacher-Student Learning for Voice Activity Detection",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "isca-zhou21_interspeech",
+   "key": "p:isca-zhou21_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "issp2011-denby-portable-ssi",
+   "key": "t:towardsapracticalsilentspeechinterfacebasedonvocaltractimaging",
+   "title": "Towards a Practical Silent Speech Interface Based on Vocal Tract Imaging",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2011",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "mjcs-38-4-lipcoordnet",
+   "key": "t:lipcoordnetadualstreamdeeplearningarchitectureforvisualspeechrecognitionusingfac",
+   "title": "LIPCOORDNET: A Dual-Stream Deep Learning Architecture for Visual Speech Recognition Using Facial Landmarks",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "oa-W2992647453",
+   "key": "t:acontinuoussilentspeechrecognitionsystemforalteregoasilentspeechinterface",
+   "title": "A Continuous Silent Speech Recognition System for AlterEgo, a Silent Speech Interface",
+   "year": 2019,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2019",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "oa-W629242906",
+   "key": "t:amotionbasedapproachforaudiovisualautomaticspeechrecognition",
+   "title": "A Motion Based Approach for Audio-Visual Automatic Speech Recognition",
+   "year": 2011,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2011",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "osf-6ng2k",
+   "key": "t:decodingthetemporaldynamicsofspokenwordandnonwordprocessingfromeeg",
+   "title": "Decoding the temporal dynamics of spoken word and nonword processing from EEG",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2022",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "osf-g34v7-istals",
+   "key": "t:anovelmachinelearningmodelfornoninvasiveeegbasedinnerspeechtranslationinals",
+   "title": "A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-10303480-speechhand",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuraldata",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Data",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "exclude",
+   "reason": "not a speech decoder (attention, selection speller, typing, cursor, motor or sensory BCI)"
+  },
+  {
+   "pid": "pmc-10468393-neuroprosthesis",
+   "key": "t:ahighperformancespeechneuroprosthesis",
+   "title": "A high-performance speech neuroprosthesis",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "exclude",
+   "reason": "version of doi-10.1038-s41586-023-06377-x (merged)"
+  },
+  {
+   "pid": "pmc-10560395-makin",
+   "key": "t:machinetranslationofcorticalactivitytotextwithanencoderdecoderframework",
+   "title": "Machine translation of cortical activity to text with an encoder-decoder framework",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2020",
+   "decision": "include",
+   "design": "stimulus- or task-defined set",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "pmc-10826467-avatarnp",
+   "key": "t:ahighperformanceneuroprosthesisforspeechdecodingandavatarcontrol",
+   "title": "A high-performance neuroprosthesis for speech decoding and avatar control",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "include",
+   "design": "curated for a use case",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "pmc-10901863-tactilespeech",
+   "key": "t:improvedtactilespeechperceptionusingaudiototactilesensorysubstitutionwithformant",
+   "title": "Improved tactile speech perception using audio-to-tactile sensory substitution with formant frequency focusing",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-10978864-tactilespeech",
+   "key": "t:improvedtactilespeechrobustnesstobackgroundnoisewithadualpathrecurrentneuralnetw",
+   "title": "Improved tactile speech robustness to background noise with a dual-path recurrent neural network noise-reduction method",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-11053081-als-ecog-synth",
+   "key": "t:onlinespeechsynthesisusingachronicallyimplantedbraincomputerinterfaceinanindivid",
+   "title": "Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "version of doi-10.1038-s41598-024-60277-2 (merged)"
+  },
+  {
+   "pid": "pmc-11053081-onlinesyn",
+   "key": "t:onlinespeechsynthesisusingachronicallyimplantedbraincomputerinterface",
+   "title": "Online speech synthesis using a chronically implanted brain-computer interface",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "version of doi-10.1038-s41598-024-60277-2 (merged)"
+  },
+  {
+   "pid": "pmc-11071346-typingbci",
+   "key": "t:aflexibleintracorticalbraincomputerinterfacefortypingusingfingermovements",
+   "title": "A flexible intracortical brain-computer interface for typing using finger movements",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "typing decoder, not speech"
+  },
+  {
+   "pid": "pmc-11086983-plugplay",
+   "key": "t:plugandplaystabilityforintracorticalbraincomputerinterfacesa",
+   "title": "Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "handwriting decoder, not speech"
+  },
+  {
+   "pid": "pmc-11124924-csteng-mask",
+   "key": "t:flexibleselfpoweredlowdecibelvoicerecognitionmask",
+   "title": "Flexible Self-Powered Low-Decibel Voice Recognition Mask",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-11204283-liplang-wearable",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearablemotioncaptureandspe",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-11217272-tactilespeech",
+   "key": "t:improvedtactilespeechperceptionandnoiserobustnessusingaudiototactilesensorysubst",
+   "title": "Improved tactile speech perception and noise robustness using audio-to-tactile sensory substitution with amplitude envelope expansion",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-11240287-bciethics",
+   "key": "t:theethicalsignificanceofusercontrolinaidrivenspeechbcisanarrativereview",
+   "title": "The ethical significance of user-control in AI-driven speech-BCIs: a narrative review",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "pmc-11289175-maf",
+   "key": "t:mouthandfacialinformativenessnormsfor2276englishwords",
+   "title": "Mouth and facial informativeness norms for 2276 English words",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-11289175-mafi-norms",
+   "key": "t:mouthandfacialinformativenessnormsfor2276englishwords",
+   "title": "Mouth and facial informativeness norms for 2276 English words",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-11289175-mouthnorms",
+   "key": "t:mouthandfacialinformativenessnormsfor2276englishwords",
+   "title": "Mouth and facial informativeness norms for 2276 English words",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-11324895-coherent",
+   "key": "t:classifyingcoherentversusnonsensespeechperceptionfromeegusing",
+   "title": "Classifying coherent versus nonsense speech perception from EEG using",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "coherent versus nonsense classification, no word vocabulary"
+  },
+  {
+   "pid": "pmc-11328962-rapidcal",
+   "key": "t:anaccurateandrapidlycalibratingspeechneuroprosthesis",
+   "title": "An Accurate and Rapidly Calibrating Speech Neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "version of doi-10.1056-nejmoa2314132 (merged)"
+  },
+  {
+   "pid": "pmc-11370360-instvoice",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis",
+   "title": "An instantaneous voice synthesis neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "version of doi-10.1101-2024.08.14.607690 (merged)"
+  },
+  {
+   "pid": "pmc-11482094-icbci",
+   "key": "t:braincomputerinterfaceswithintracorticalimplantsformotorandcommunicationrestorat",
+   "title": "Brain-Computer Interfaces with Intracortical Implants for Motor and Communication Restoration",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "pmc-11523721-ispeechcnn",
+   "key": "t:rethinkingthemethodsandalgorithmsforinnerspeechdecodingandmakingthemreproducible",
+   "title": "Rethinking the Methods and Algorithms for Inner Speech Decoding and Making Them Reproducible",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2022",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "pmc-11523721-rethink",
+   "key": "t:rethinkingthemethodsandalgorithmsforinnerspeechdecodingandma",
+   "title": "Rethinking the Methods and Algorithms for Inner Speech Decoding and Ma",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "pmc-11528220-ibcpower",
+   "key": "t:reducingpowerrequirementsforhighaccuracydecodinginibcis",
+   "title": "Reducing power requirements for high-accuracy decoding in iBCIs",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "include",
+   "design": "curated for a use case",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "pmc-11528220-pwriBCI",
+   "key": "t:reducingpowerrequirementsforhighaccuracydecodinginibcis",
+   "title": "Reducing power requirements for high-accuracy decoding in iBCIs",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "version of pmc-11528220-ibcpower (merged)"
+  },
+  {
+   "pid": "pmc-11540306-speechnprev",
+   "key": "t:thespeechneuroprosthesis",
+   "title": "The speech neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "pmc-11554235-bilingual",
+   "key": "t:abilingualspeechneuroprosthesisdrivenbycorticalarticulatoryrepresentations",
+   "title": "A bilingual speech neuroprosthesis driven by cortical articulatory representations",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "version of doi-10.1038-s41551-024-01207-5 (merged)"
+  },
+  {
+   "pid": "pmc-11598027-facekinem",
+   "key": "t:facialmovementsextractedfromvideoforthekinematicclassificationofspeech",
+   "title": "Facial Movements Extracted from Video for the Kinematic Classification of Speech",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-11614889-rfid-smart-mask",
+   "key": "t:artificialintelligenceenabledsmartmaskforspeechrecognitionforfuturehearingdevice",
+   "title": "Artificial intelligence enabled smart mask for speech recognition for future hearing devices",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-11614889-smartmask",
+   "key": "t:artificialintelligenceenabledsmartmaskforspeechrecognition",
+   "title": "Artificial intelligence enabled smart mask for speech recognition",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-11773629-swintw",
+   "key": "t:transformerbasedneuralspeechdecodingfromsurfaceanddepthelectrodesignals",
+   "title": "Transformer-based neural speech decoding from surface and depth electrode signals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-12026362-invasive-bci-communication",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain–Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "pmc-12026362-invbcirev",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain-Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "pmc-12026362-scoping",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain-Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "pmc-12043648-eeg-utterance-synth",
+   "key": "t:synthesizingintelligibleutterancesfromeegofimaginedspeech",
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "pmc-12263900-electrode",
+   "key": "t:howlowcanyougoevaluatingelectrodereductionmethodsforeegbasedspeechimagerybcis",
+   "title": "How low can you go: evaluating electrode reduction methods for EEG-based speech imagery BCIs",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "stimulus- or task-defined set"
+  },
+  {
+   "pid": "pmc-12333864-b2content",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "pmc-12333864-bci20",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "pmc-12337102-sharedmotor",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotor",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "include",
+   "design": "stimulus- or task-defined set",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "pmc-12337102-sharedpercept",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of pmc-12337102-sharedmotor (merged)"
+  },
+  {
+   "pid": "pmc-12360486-inner-motor",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of doi-10.1016-j.cell.2025.06.015 (merged)"
+  },
+  {
+   "pid": "pmc-12360486-innercell",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of doi-10.1016-j.cell.2025.06.015 (merged)"
+  },
+  {
+   "pid": "pmc-12360486-innermtrcx",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of doi-10.1016-j.cell.2025.06.015 (merged)"
+  },
+  {
+   "pid": "pmc-12363778-anarthria-ibci",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of doi-10.1101-2025.08.12.668516 (merged)"
+  },
+  {
+   "pid": "pmc-12369848-voice-synth-np",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis",
+   "title": "An instantaneous voice-synthesis neuroprosthesis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of doi-10.1101-2024.08.14.607690 (merged)"
+  },
+  {
+   "pid": "pmc-12369848-voicesynth",
+   "key": "t:aninstantaneousvoicesynthesisneuroprosthesis",
+   "title": "An instantaneous voice synthesis neuroprosthesis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of doi-10.1101-2024.08.14.607690 (merged)"
+  },
+  {
+   "pid": "pmc-12460843-lingdecode",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "pmc-12488916-tlseeg",
+   "key": "t:transferlearningviadistributedbrainrecordingsenablesreliablespeechdecoding",
+   "title": "Transfer learning via distributed brain recordings enables reliable speech decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "decision": "include",
+   "reason": "prior study in the population",
+   "design": "construction not stated in the main text"
+  },
+  {
+   "pid": "pmc-12526642-emg-eeg-ssi",
+   "key": "t:sentencelevelsilentspeechrecognitionusingawearableemgeegsensorsystemwithaidriven",
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "pmc-12526642-emgeeg-snn",
+   "key": "t:sentencelevelsilentspeechrecognitionusingawearableemgeegsensorsystemwithaidriven",
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "pmc-12658044-word-meg",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of pmc-12658044-worddec (merged)"
+  },
+  {
+   "pid": "pmc-12658044-worddec",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "include",
+   "design": "frequency-ranked from the study text or a corpus",
+   "reason": "prior study in the population"
+  },
+  {
+   "pid": "pmc-12749688-signkeynet-miracl",
+   "key": "t:amultistreamattentionbasedneuralnetworkforvisualspeechrecognitionandsignlanguage",
+   "title": "A multistream attention based neural network for visual speech recognition and sign language understanding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-12749695-tactilespeech",
+   "key": "t:spectralpeakpickingimprovestactilespeechperception",
+   "title": "Spectral peak picking improves tactile speech perception.",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-12770527-eegnoise",
+   "key": "t:evaluatingeegtotextmodelsthroughnoisebasedperformanceanalysis",
+   "title": "Evaluating EEG-to-text models through noise-based performance analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "pmc-12770527-eegtotext",
+   "key": "t:evaluatingeegtotextmodelsthroughnoisebasedperformanceanalysis",
+   "title": "Evaluating EEG-to-text models through noise-based performance analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "pmc-12788694-semantic-sharpen",
+   "key": "t:sensorysharpeningandsemanticpredictionerrorsunifycompetingmodelsofpredictiveproc",
+   "title": "Sensory sharpening and semantic prediction errors unify competing models of predictive processing in human speech comprehension",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-12788694-senssharp",
+   "key": "t:sensorysharpeningandsemanticpredictionerrorsunifycompetingmodels",
+   "title": "Sensory sharpening and semantic prediction errors unify competing models",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "pmc-12791100-teng-ssrs",
+   "key": "t:tengbasedselfpoweredsilentspeechrecognitioninterfacefromassistivecommunicationto",
+   "title": "TENG-Based Self-Powered Silent Speech Recognition Interface: from Assistive Communication to Immersive AR/VR Interaction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-12857845-alsrehab",
+   "key": "t:stagebasedcommunicationrehabilitationinamyotrophiclateralsclerosisalsareview",
+   "title": "Stage-Based Communication Rehabilitation in Amyotrophic Lateral Sclerosis (ALS): A Review",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "pmc-12871243-xbrain",
+   "key": "t:crossbraintransferofhighperformanceintracorticalspeechandhandwritingbcis",
+   "title": "Cross-brain transfer of high-performance intracortical speech and handwriting BCIs",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-12965882-nmidecode",
+   "key": "t:aneuralspeechdecodingframeworkleveragingdeeplearningandspeechsynthesis",
+   "title": "A neural speech decoding framework leveraging deep learning and speech synthesis",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-12965882-nsdecode",
+   "key": "t:aneuralspeechdecodingframeworkleveragingdeeplearningandspeech",
+   "title": "A neural speech decoding framework leveraging deep learning and speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "not a speech decoder (attention, selection speller, typing, cursor, motor or sensory BCI)"
+  },
+  {
+   "pid": "pmc-12987850-anarthria",
+   "key": "t:theevolutionofspeechcommunicationdevicesforanarthriaareview",
+   "title": "The evolution of speech communication devices for anarthria: a review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-12987850-anarthria-devices",
+   "key": "t:theevolutionofspeechcommunicationdevicesforanarthriaareview",
+   "title": "The evolution of speech communication devices for anarthria: a review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13119776-radspeech",
+   "key": "t:recoveringspeechfromvibrationsprinciplesandalgorithmsinradarandlasersensing",
+   "title": "Recovering Speech from Vibrations: Principles and Algorithms in Radar and Laser Sensing.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13165879-verb",
+   "key": "t:decodingmandarinactionverbsfromeegusingaduallstmnetworktowardspracticalassistive",
+   "title": "Decoding Mandarin Action Verbs from EEG Using a Dual-LSTM Network: Towards Practical Assistive Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13251988-deepems",
+   "key": "t:neuraldecodingofspeechusingdeepneuralensembles",
+   "title": "Neural decoding of speech using deep neural ensembles",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13335209-anarthria",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13335209-celrep",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13335209-ibcilong",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13335209-intended-bci",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13375540-ibciterm",
+   "key": "t:longtermindependentuseofanintracorticalbraincomputerinterfaceforspeechandcursorc",
+   "title": "Long-term independent use of an intracortical brain-computer interface for speech and cursor control",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13375540-ltbci",
+   "key": "t:longtermindependentuseofanintracorticalbraincomputerinterfaceforspeechandcursorc",
+   "title": "Long-term independent use of an intracortical brain–computer interface for speech and cursor control",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13375540-ltc-speechbci",
+   "key": "t:longtermindependentuseofanintracorticalbraincomputerinterfaceforspeechandcursorc",
+   "title": "Long-term independent use of an intracortical brain-computer interface for speech and cursor control",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13383455-b2s",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13453738-chinese-eeg",
+   "key": "t:decodingchinesespeechacrossmultipleneuralconditionsviaeegdatasetconstructionandi",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13461706-braincliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: semantic compression for EEG-to-text decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13461706-cliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: semantic compression for EEG-to-text decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13483768-speechnp",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13534989-dbsbci",
+   "key": "t:fromdeepbrainstimulationtobraincomputerinterfacescurrentprogressinimplantableneu",
+   "title": "From deep brain stimulation to brain–computer interfaces: current progress in implantable neurotechnology",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13537912-laryngsemg",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13537912-semg_laryngectomy",
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13642280-megopt",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13642280-megsens",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecod",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decod",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "version of doi-10.1044-2024-jslhr-24-00046 (merged)"
+  },
+  {
+   "pid": "pmc-13642280-megsensor",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13642280-megsensors",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13642280-megsensorset",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-13642280-megspk",
+   "key": "t:optimalsensorsetformegbasedspontaneousandintendedspeechdecodingtowardpracticalco",
+   "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding toward practical communication",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc-2645675-lipbayes",
+   "key": "t:lipreadingaidswordrecognitionmostinmoderatenoiseabayesianexplanationusinghighdim",
+   "title": "Lip-reading aids word recognition most in moderate noise: a Bayesian explanation using high-dimensional feature space",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2009",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-4097188-mugler",
+   "key": "t:directclassificationofallamericanenglishphonemesusingsignalsfromfunctionalspeech",
+   "title": "Direct classification of all American English phonemes using signals from functional speech motor cortex",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2014",
+   "decision": "exclude",
+   "reason": "phoneme output; the word set is the stimulus list"
+  },
+  {
+   "pid": "pmc-4961612-phonpredict",
+   "key": "t:earlypredictorsofphonologicalandmorphosyntacticskillsinsecondgraderswithcochlear",
+   "title": "Early predictors of phonological and morphosyntactic skills in second graders with cochlear implants",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2016",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-5438362-electrotact",
+   "key": "t:electrotactilestimulationenhancescochlearimplantspeechrecognitioninnoise",
+   "title": "Electro-Tactile Stimulation Enhances Cochlear Implant Speech Recognition in Noise",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2017",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-6021529-innerspeechreview",
+   "key": "t:decodinginnerspeechusingelectrocorticographyprogressandchallengestowardaspeechpr",
+   "title": "Decoding Inner Speech Using Electrocorticography: Progress and Challenges Toward a Speech Prosthesis",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2018",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "pmc-6377164-langorigin",
+   "key": "t:wheredidlanguagecomefromprecursormechanismsinnonhumanprimates",
+   "title": "Where did language come from? Precursor mechanisms in nonhuman primates.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2018",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-7922488-biosigspeech",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "pmc-8113410-estonianquantities",
+   "key": "t:perceptualasymmetriesandauditoryprocessingofestonianquantities",
+   "title": "Perceptual Asymmetries and Auditory Processing of Estonian Quantities",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-8972947-nejmspeech",
+   "key": "t:neuroprosthesisfordecodingspeechinaparalyzedpersonwithanarthria",
+   "title": "Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "version of doi-10.1056-nejmoa2027540 (merged)"
+  },
+  {
+   "pid": "pmc-9130409-bcispeechrev",
+   "key": "t:braincomputerinterfaceapplicationstospeechdecodingandsynthesistoaugmentcommunica",
+   "title": "Brain-Computer Interface: Applications to Speech Decoding and Synthesis to Augment Communication",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2022",
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  },
+  {
+   "pid": "pmc-9591243-brain2char",
+   "key": "t:brain2charadeeparchitecturefordecodingtextfrombrainrecordings",
+   "title": "Brain2Char: a deep architecture for decoding text from brain recordings",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "exclude",
+   "reason": "character output; vocabulary named for earlier work"
+  },
+  {
+   "pid": "pmc-9643551-bravospell",
+   "key": "t:generalizablespellingusingaspeechneuroprosthesisinanindividualwithseverelimbandv",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2022",
+   "decision": "exclude",
+   "reason": "version of doi-10.1038-s41467-022-33611-3 (merged)"
+  },
+  {
+   "pid": "pmc-9643551-bravospelling",
+   "key": "t:generalizablespellingusingaspeechneuroprosthesisinanindividualwithseverelimbandv",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2022",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "pmc-9714519-speechsynth",
+   "key": "t:speechsynthesisfromneuraldecodingofspokensentences",
+   "title": "Speech synthesis from neural decoding of spoken sentences",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2019",
+   "decision": "exclude",
+   "reason": "closed set used only for listener tests"
+  },
+  {
+   "pid": "pmc-9971103-clinicalibci",
+   "key": "t:towardsclinicalapplicationofimplantablebraincomputerinterfacesforpeoplewithlates",
+   "title": "Towards clinical application of implantable brain-computer interfaces for people with late-stage ALS: medical and ethical considerations",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "exclude",
+   "reason": "review, perspective or editorial"
+  },
+  {
+   "pid": "pmc-pmc11086983",
+   "key": "t:plugandplaystabilityforintracorticalbraincomputerinterfacesaoneyeardemonstration",
+   "title": "Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "exclude",
+   "reason": "handwriting decoder, not speech"
+  },
+  {
+   "pid": "pmc-pmc11554235",
+   "key": "t:abilingualspeechneuroprosthesisdrivenbycorticalarticulatoryrepresentationsshared",
+   "title": "A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "version of doi-10.1038-s41551-024-01207-5 (merged)"
+  },
+  {
+   "pid": "pmc-pmc12788694",
+   "key": "t:sensorysharpeningandsemanticpredictionerrorsunifycompetingmodelsofpredictiveproc",
+   "title": "Sensory sharpening and semantic prediction errors unify competing models of predictive processing in human speech comprehension",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "pmc12929501-indivbci",
+   "key": "t:individualizedbraincomputerinterfaceforpeoplewithdisabilitiesareview",
+   "title": "Individualized brain-computer interface for people with disabilities: a review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "rs-10442598-accssi",
+   "key": "t:efficientsensorconfigurationforaccelerometerbasedsilentspeechinterfaces",
+   "title": "Efficient Sensor Configuration for Accelerometer-based Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "rs-10911750-eeg-handwriting-trie",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "rs-10911750-handwrieeg",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "handwriting decoder, not speech"
+  },
+  {
+   "pid": "rs-10911750-xsadapt",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "scirep-62988-livevsr-net",
+   "key": "t:ecommercevideocontentunderstandingviavisionacomprehensivestudyonlipreadingandvis",
+   "title": "E-commerce Video & Content Understanding via Vision: A Comprehensive Study on Lip Reading and Visual Speech Recognition for Enhanced Shopping Experience",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "sut-warren26_thesis",
+   "key": "t:imaginedspeechdetectionwitheeganddeeplearningmodels",
+   "title": "Imagined Speech detection with EEG and Deep Learning Models",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "tnsre-3266299-hdsemg",
+   "key": "t:decodingsilentspeechbasedonhighdensitysurfaceelectromyogramusingspatiotemporalne",
+   "title": "Decoding Silent Speech Based on High-Density Surface Electromyogram Using Spatiotemporal Neural Network",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "tugraz-093-9-064-eeg-ssi-pipelines",
+   "key": "t:comparisonoflightweighteegpipelinesforsilentspeechinterfaces",
+   "title": "Comparison of Lightweight EEG Pipelines for Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "w-2246823171",
+   "key": "t:silentcommunicationwhisperedspeechtoclearspeechconversion",
+   "title": "Silent Communication: whispered speech-to-clear speech conversion",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "w2594690981-lrw",
+   "key": "p:w2594690981-lrw",
+   "title": "Lip Reading in the Wild",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2016",
+   "decision": "exclude",
+   "reason": "no brain recording"
+  },
+  {
+   "pid": "zenodo-22978645-tagalogvsr",
+   "key": "t:developmentandevaluationofa2dconvolutionalneuralnetworkwithtemporalshiftmodulefo",
+   "title": "Development and Evaluation of a 2D Convolutional Neural Network with Temporal Shift Module for Tagalog Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "first public in 2026, month unresolved; not counted as prior"
+  },
+  {
+   "pid": "zenodo-23184990-lingframe",
+   "key": "t:machinescanproducewhatwespeakinthebrainalinguisticframeworkfordecodinginnerspeec",
+   "title": "Machines Can Produce What We Speak in the Brain: A Linguistic Framework for Decoding Inner Speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "decision": "exclude",
+   "reason": "open-vocabulary or acoustic output, or word sets named only for earlier work"
+  }
+ ],
+ "usual_approach": {
+  "design": "stimulus- or task-defined set",
+  "n": 20,
+  "tier": "pattern match",
+  "population_unique": 35,
+  "pids": [
+   "arxiv-2009.04765",
+   "arxiv-2411.09302",
+   "arxiv-2501.04359",
+   "arxiv-2505.20480",
+   "arxiv-2506.12817",
+   "arxiv-2506.13835",
+   "arxiv-2510.21038",
+   "arxiv-2510.24733",
+   "doi-10.1038-s41467-021-27725-3",
+   "doi-10.1038-s41598-024-60277-2",
+   "doi-10.1044-2024-jslhr-24-00046",
+   "doi-10.1088-1741-2552-aaab6f",
+   "doi-10.1101-2025.10.13.682161",
+   "doi-10.3389-fninf.2025.1583428",
+   "essex-43322-tates-thesis",
+   "osf-6ng2k",
+   "pmc-10560395-makin",
+   "pmc-12043648-eeg-utterance-synth",
+   "pmc-12263900-electrode",
+   "pmc-12337102-sharedmotor"
+  ],
+  "note": "stimulus- or task-defined set 20; curated for a use case 7; construction not stated in the main text 4; frequency-ranked from the study text or a corpus 3; phonetically designed for distinguishability 1 (of 35 prior studies)"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2505.13446",
+   "role": "sota",
+   "loc": "App. E",
+   "quote": "a 50-word retrieval set covers 48% of all words in the text and a 250-word dataset covers 68%"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "role": "prior",
+   "loc": "App. E",
+   "quote": "scaling up the retrieval set size reduces the decoding accuracy"
+  },
+  {
+   "pid": "pmc-12658044-worddec",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "consider the 50 most frequent words"
+  },
+  {
+   "pid": "doi-10.1056-nejmoa2027540",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "This word set contained common English words that can be used to create a variety of sentences, including words that are relevant to caregiving and words requested by the participant."
+  },
+  {
+   "pid": "doi-10.1101-2024.03.16.585337",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "we selected the top 10 most frequently used open syllables with monophthong, which cover the pronunciation of nearly 25.9% of all Chinese characters"
+  },
+  {
+   "pid": "doi-10.1016-j.cell.2025.06.015",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "We chose words consisting of non-overlapping phonemes and of similar duration"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": []
+ },
+ "prior_screen": {
+  "window": "prior = first public before 2026-03; [concurrent] 2026-03 to 2027-03 (target first public 2026-09, arXiv 2609.02887v1); [later] after 2027-03",
+  "included_unique": 35,
+  "decisions": {
+   "exclude": 435,
+   "include": 35
+  },
+  "designs": [
+   {
+    "design": "stimulus- or task-defined set",
+    "n": 20,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2009.04765",
+     "arxiv-2411.09302",
+     "arxiv-2501.04359",
+     "arxiv-2505.20480",
+     "arxiv-2506.12817",
+     "arxiv-2506.13835",
+     "arxiv-2510.21038",
+     "arxiv-2510.24733",
+     "doi-10.1038-s41467-021-27725-3",
+     "doi-10.1038-s41598-024-60277-2",
+     "doi-10.1044-2024-jslhr-24-00046",
+     "doi-10.1088-1741-2552-aaab6f",
+     "doi-10.1101-2025.10.13.682161",
+     "doi-10.3389-fninf.2025.1583428",
+     "essex-43322-tates-thesis",
+     "osf-6ng2k",
+     "pmc-10560395-makin",
+     "pmc-12043648-eeg-utterance-synth",
+     "pmc-12263900-electrode",
+     "pmc-12337102-sharedmotor"
+    ]
+   },
+   {
+    "design": "curated for a use case",
+    "n": 7,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1038-s41551-024-01207-5",
+     "doi-10.1038-s41586-023-06377-x",
+     "doi-10.1056-nejmoa2027540",
+     "doi-10.1056-nejmoa2314132",
+     "doi-10.1101-2024.08.14.607690",
+     "pmc-10826467-avatarnp",
+     "pmc-11528220-ibcpower"
+    ]
+   },
+   {
+    "design": "construction not stated in the main text",
+    "n": 4,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2511.21740",
+     "doi-10.1038-s41467-022-33611-3",
+     "doi-10.1101-2025.08.12.668516",
+     "pmc-12488916-tlseeg"
+    ]
+   },
+   {
+    "design": "frequency-ranked from the study text or a corpus",
+    "n": 3,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2505.13446",
+     "arxiv-2602.02494",
+     "pmc-12658044-worddec"
+    ]
+   },
+   {
+    "design": "phonetically designed for distinguishability",
+    "n": 1,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1016-j.cell.2025.06.015"
+    ]
+   }
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2505.13446",
+  "year": 2025,
+  "timing": "prior",
+  "metric": "share of the LibriBrain story text covered by a 50-word frequency-ranked retrieval set",
+  "value": 48,
+  "unit": "% text coverage",
+  "note": "Same group. Reports the coverage-accuracy trade-off but selects by frequency; no earlier study selects words by validation decoding scores weighted by coverage."
+ },
+ "concurrent_read": [
+  {
+   "pid": "arxiv-2608.25204",
+   "loc": "Fig. 15 caption",
+   "quote": "We use SUBTLEX-UK as the communication distribution p that parameterises OVMI."
+  },
+  {
+   "pid": "arxiv-2609.03231",
+   "loc": "Sec. 3",
+   "quote": "as an auxiliary metric, we report Open-Vocabulary Mutual Information (OVMI)"
+  },
+  {
+   "pid": "arxiv-2609.40359",
+   "loc": "Sec. 2",
+   "quote": "A synthetic signal with the same overlap structure reaches 22.0%, despite containing"
+  },
+  {
+   "pid": "arxiv-2609.40359",
+   "loc": "Table 8",
+   "quote": "SimpleB2T normalised OVMI scores across reference distributions."
+  }
+ ],
+ "used_by": [
+  "a-common-measure-of-communication-for-speech-brain-computer-interfaces"
+ ],
+ "tally": {
+  "slot_filled_unique": 119,
+  "string_match_unique": 127,
+  "fulltext_only_folders": 331,
+  "usual_approach": {
+   "design": "stimulus- or task-defined set",
+   "n": 21,
+   "tier": "pattern match",
+   "population_unique": 37
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2505.13446",
+   "year": 2025,
+   "timing": "prior",
+   "metric": "share of the LibriBrain story text covered by a 50-word frequency-ranked retrieval set",
+   "value": 48,
+   "unit": "% text coverage",
+   "note": "Same group. Reports the coverage-accuracy trade-off but selects by frequency; no earlier study selects words by validation decoding scores weighted by coverage."
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-2505.13446",
+   "doi-10.1016-j.cell.2025.06.015",
+   "doi-10.1056-nejmoa2027540",
+   "doi-10.1101-2024.03.16.585337",
+   "pmc-12658044-worddec"
+  ],
+  "unread": 0,
+  "confirmed_unique": 37,
+  "known_item_recall": 1.0
+ }
+}

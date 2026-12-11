@@ -1,0 +1,33 @@
+{
+ "target": "arxiv-2603-12046-drshapav",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "voiced speech in LRS2 and LRS3 (benchmark lineage)",
+  "M02": "transcripts of the analysed checkpoints",
+  "M03": "no training; pre-trained checkpoints",
+  "M04": "voiced speech",
+  "M05": "lip video and microphone",
+  "M07": "decoders of the analysed models (Llama 3.2-1B in three)",
+  "M08": "text tokens",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "LRS2 and LRS3 transcripts",
+  "M13": "offline analysis"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-modality-contribution-analysis",
+   "inclusion_rule": "Studies that measure how much a trained audio-visual speech recognizer (talker face or lip video plus audio, text output) relies on each modality, by input attribution (gradients, saliency, Shapley values), inference-time removal, masking or occlusion of one modality in the trained joint model, sweeps of modality weights at inference, attention inspection, or hidden-layer probing. Boundary: comparisons of separately trained audio-only, video-only and audio-visual systems, fusion or training designs whose own gates are not analysed post hoc, visual-only recognizers, enhancement, separation and synthesis, and human perception studies are excluded; versions of one study count once.",
+   "pattern": "modality (contribution|reliance|bias|dominance|importance|preference|imbalance)|(visual|audio|video) (contribution|reliance|dependence)|relian\\w* on (the )?(audio|visual|video|lip)|shapley|\\bSHAP\\b|saliency (per|for each|of each) (modality|stream)|drop(ping)? (the )?(audio|video|visual) (stream|modality|input)s? at (test|inference)",
+   "design_field": "design regexes: shapley, gradient_saliency, attention_inspection, inference_modality_removal",
+   "metric": "per-modality contribution or saliency across SNR"
+  }
+ ],
+ "standing_plan": "first of its kind against gradient saliency on GRID (Wand 2018)"
+}

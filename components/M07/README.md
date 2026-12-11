@@ -542,7 +542,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`brain-to-text-benchmark-use-time-language-model.csv`](brain-to-text-benchmark-use-time-language-model.csv) (119 slot-filled, 19 pattern match, usual design in 15, 3 read in full)
 - Inclusion rule: Text decoders (sentence output) from intracortical attempted-speech recordings of the Brain-to-Text benchmark participants: the '24 T12 data (Willett 2023) and the '25 T15 data (Card 2024), any decoder design, online or offline. Excluded: voice synthesis and cursor control from the same recordings, reviews, and studies matched only by full text that do not use the benchmark recordings. Versions of one study count once. Timing by first-public month against the target (2026-11): prior before 2026-05, [concurrent] 2026-05 to 2027-05. Design compared: language information applied at use time outside the neural decoder: an n-gram or WFST graph with a lexicon, external LLM rescoring or LLM merging of several hypotheses, or none (the decoder's own language model only). Boundary: a study counts under every design its full text names (upper bound).
-- Used in: [MAS-BIT: A multi-agent system for end-to-end brain-to-text decoding](../../reviews/mas-bit-a-multi-agent-system-for-end-to-end-brain-to-text-decoding/)
+- Used in: [LightBeam: An accurate and memory-efficient CTC decoder for speech neuroprostheses](../../reviews/lightbeam-an-accurate-and-memory-efficient-ctc-decoder-for-speech-neuroprostheses/), [MAS-BIT: A multi-agent system for end-to-end brain-to-text decoding](../../reviews/mas-bit-a-multi-agent-system-for-end-to-end-brain-to-text-decoding/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -708,6 +708,50 @@ Topics searched for this component across the whole field, and the confirmed pap
 | doi-10.3389-fnins.2015.00217 |  |  |
 | Invariance between subjects of brain wave representations of language | 1999 |  |
 | Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
+
+## neural-word-decoder-vocabulary-selection
+
+- Table: [`neural-word-decoder-vocabulary-selection.csv`](neural-word-decoder-vocabulary-selection.csv) (119 slot-filled, 127 pattern match, usual design in 21, 5 read in full)
+- Inclusion rule: Decoders of words or sentences from brain recordings (EEG, MEG, ECoG, stereo-EEG, intracortical, fMRI, fNIRS) whose own experiment restricts output to a fixed word set at use time (classification, retrieval or lexicon-constrained decoding), labelled by how that set was built. Boundary: open-vocabulary text or acoustic output, phoneme or character output, word sets named only for earlier work, handwriting and typing decoders, listener-test vocabularies, reviews and theses without own decoding are excluded; versions count once; candidates are main-text keyword matches for N-word vocabularies, closed vocabularies and most-frequent-word sets, plus the decoders the target cites.
+- Used in: [A Common Measure of Communication for Speech Brain-Computer Interfaces](../../reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Brain2Word: Decoding Brain Activity for Language Generation | 2020 |  |
+| EEG-Based Speech Decoding: A Novel Approach Using Multi-Kernel Ensemble Diffusion Models | 2024 |  |
+| Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation |  |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| BrainStratify: Coarse-to-Fine Disentanglement of Intracranial Neural Dynamics | 2025 |  |
+| Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding | 2025 |  |
+| A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations | 2025 |  |
+| Elementary, My Dear Watson: Non-Invasive Neural Keyword Spotting in the LibriBrain Dataset |  |  |
+| Decoding non-invasive brain activity with novel deep-learning approaches |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training |  |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG features | 2022 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| doi-10.1038-s41551-024-01207-5 | 2024 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| Neural Decoding of Spontaneous Overt and Intended Speech | 2025 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| An accurate and rapidly calibrating speech neuroprosthesis | 2024 |  |
+| Real-time classification of auditory sentences using evoked cortical activity in humans | 2018 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome | 2025 |  |
+| Towards decoding inner speech from EEG and MEG | 2025 |  |
+| From pronounced to imagined: improving speech decoding with multi-condition EEG data | 2025 |  |
+| Researching The Viability of Speech Imagery as a BCI Paradigm | 2026 |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Machine translation of cortical activity to text with an encoder-decoder framework | 2020 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| Reducing power requirements for high-accuracy decoding in iBCIs | 2024 |  |
+| Synthesizing intelligible utterances from EEG of imagined speech | 2025 |  |
+| How low can you go: evaluating electrode reduction methods for EEG-based speech imagery BCIs | 2025 |  |
+| Implications of shared motor and perceptual activations on the sensorimotor | 2025 |  |
+| Transfer learning via distributed brain recordings enables reliable speech decoding | 2025 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
 
 ## noninvasive-language-decoding-lm-prior
 

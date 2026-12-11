@@ -1,0 +1,12 @@
+{
+ "short": "Lowest published Brain-to-Text '24 error at release (5.01%) with a decoder needing 10 GB instead of 320 GB; its '25 record claim misses a 1.76% result, and in-domain LLM tuning confounds the gain.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Brain-to-Text '24 hidden-label holdout, WER, encoder seed ensemble merged by a fine-tuned LLM",
+  "paper": "5.01% (10-seed mean); '25 public 2.08%, private 2.36%",
+  "prior_best": "5.77% [@willett2024lessons] (prior); 5.10% [@zhang2025bit] ([concurrent])",
+  "today": "5.01% [@feghhi2026lightbeam] on '24; on '25 public 1.76% [@zhang2025bit] ([concurrent], posted before the target); '25 Kaggle leaderboard entries (466 teams [@boccato2026]) not compared",
+  "basis": "0.76 points under the best prior merged ensemble and 0.09 under the concurrent BIT on '24 (one merged submission of unknown spread); on '25 public 0.32 points above BIT's 1.76%, which the paper does not cite, and the '25 Kaggle leaderboard is left out."
+ },
+ "position": "At first public the paper's [@feghhi2026lightbeam] Brain-to-Text '24 result, 5.01% WER (10-seed mean, merged by an 8B LLM), was a new best, 0.76 points under the best prior merged ensemble (5.77% [@willett2024lessons]) and 0.09 under the [concurrent] 5.10% [@zhang2025bit], and remains the lowest published '24 value; its '25 public 2.08% was 0.32 points behind the 1.76% the [concurrent] work had posted two weeks earlier [@zhang2025bit]; the earlier '25 Kaggle leaderboard goes uncompared [@boccato2026]. The language model (M07) is ahead as a first demonstration for implant phoneme decoding: 0 of 9 earlier decoders here put an LLM inside the first-pass search (Appendix); the closest prior is non-invasive and word-level [@jayalath2025]. Host memory (M13) is ahead: about 10 GB against 320 GB, at lower WER on the same encoders (Table 1). The beam search (M06) is standard, adapted from ASR [@grigoryan2025flexctc]. The strongest confound is in-domain fine-tuning of the LLM, worth 10.8% and 12.4% relative on validation, against test leads over the WFST decoder of 3.5% to 8.6% relative, so the decoder is not shown to beat the WFST graph with unadapted language models. The \"10 GB\" and record claims describe different systems (Sec. 4.2)."
+}

@@ -257,6 +257,32 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies whose ledger names audio-visual speech recognition (AVSR), classified by the audio-stream input their full text names: raw waveform fed to a learned front-end, or hand-designed spectral features (log-Mel filterbank, MFCC, spectrogram). Boundary: a study counts under every representation its text names (upper bound); visual-only lip reading without an audio stream is out; audio-visual speech enhancement without recognition is out unless the ledger names AVSR; versions count once by key.
 - Used in: [End-to-End Audio-Visual Speech Recognition with Conformers](../../reviews/end-to-end-audio-visual-speech-recognition-with-conformers/), [End-to-End Audiovisual Speech Recognition](../../reviews/end-to-end-audiovisual-speech-recognition/), [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../../reviews/recurrent-neural-network-transducer-for-audio-visual-speech-recognition/)
 
+## avsr-modality-contribution-analysis
+
+- Table: [`avsr-modality-contribution-analysis.csv`](avsr-modality-contribution-analysis.csv) (7345 slot-filled, 51 pattern match, usual design in 4, 4 read in full)
+- Inclusion rule: Studies that measure how much a trained audio-visual speech recognizer (talker face or lip video plus audio, text output) relies on each modality, by input attribution (gradients, saliency, Shapley values), inference-time removal, masking or occlusion of one modality in the trained joint model, sweeps of modality weights at inference, attention inspection, or hidden-layer probing. Boundary: comparisons of separately trained audio-only, video-only and audio-visual systems, fusion or training designs whose own gates are not analysed post hoc, visual-only recognizers, enhancement, separation and synthesis, and human perception studies are excluded; versions of one study count once.
+- Used in: [Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition](../../reviews/dr-shap-av-decoding-relative-modality-contributions-via-shapley-attribution-in-audio-visual-speech-r/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| arxiv-1804.11127 |  |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition |  |  |
+| Uncovering the Visual Contribution in Audio-Visual Speech Recognition |  |  |
+| Cross-Modal Bottleneck Fusion For Noise Robust Audio-Visual Speech Recognition |  |  |
+| Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition | 2026 |  |
+| Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition |  |  |
+| Improving Audiovisual Speech Recognition through Synthetic Visual Data Augmentation | 2026 |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | 2024 |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | 2024 |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | 2024 |  |
+| Towards Adaptive and Generalisable Audio-Visual Speech Recognition | 2026 |  |
+| Interpreting the Role of Visemes in Audio-Visual Speech Recognition |  |  |
+| Interpreting the Role of Visemes in Audio-Visual Speech Recognition | 2025 |  |
+| Tailored Design of Audio-Visual Speech Recognition Models using Branchformers |  |  |
+| MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition |  |  |
+| Cross-Modal Bottleneck Fusion for Noise Robust Audio-Visual Speech Recognition | 2026 |  |
+| On Robustness to Missing Video for Audiovisual Speech Recognition | 2022 |  |
+
 ## avsr-stream-fusion-and-weighting
 
 - Table: [`avsr-stream-fusion-and-weighting.csv`](avsr-stream-fusion-and-weighting.csv) (7345 slot-filled, 349 pattern match, usual design in 26, 5 read in full)

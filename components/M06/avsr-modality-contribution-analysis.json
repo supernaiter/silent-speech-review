@@ -1,0 +1,2386 @@
+{
+ "topic": "avsr-modality-contribution-analysis",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "modality (contribution|reliance|bias|dominance|importance|preference|imbalance)|(visual|audio|video) (contribution|reliance|dependence)|relian\\w* on (the )?(audio|visual|video|lip)|shapley|\\bSHAP\\b|saliency (per|for each|of each) (modality|stream)|drop(ping)? (the )?(audio|video|visual) (stream|modality|input)s? at (test|inference)",
+ "scope": "ledger",
+ "fulltext_pattern": "shapley|SHAP|integrated gradients|attention rollout|grad-cam|saliency|modality (contribution|reliance|bias|dominance|imbalance)|visual contribution|reliance on (the )?(audio|visual|video); main text of all camera-plus-microphone papers",
+ "inclusion_rule": "Studies that measure how much a trained audio-visual speech recognizer (talker face or lip video plus audio, text output) relies on each modality, by input attribution (gradients, saliency, Shapley values), inference-time removal, masking or occlusion of one modality in the trained joint model, sweeps of modality weights at inference, attention inspection, or hidden-layer probing. Boundary: comparisons of separately trained audio-only, video-only and audio-visual systems, fusion or training designs whose own gates are not analysed post hoc, visual-only recognizers, enhancement, separation and synthesis, and human perception studies are excluded; versions of one study count once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 67,
+  "string_match_unique": 51,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 10,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603-07263-ctxavsr",
+     "arxiv-2603-12046-drshapav",
+     "pmc-13453738-cneeg",
+     "pmc-13009578-visnoise",
+     "pmc-11039583-maskavcomm"
+    ]
+   },
+   {
+    "design": "model_family=other",
+    "n": 10,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1162-NOL.a.286",
+     "doi-10.1177-23312165261428755",
+     "doi-10.1101-2025.09.26.678636",
+     "doi-10.3389-fpsyg.2025.1584937",
+     "doi-10.3390-audiolres15040077"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1802.06424",
+     "isca-vatikiotisbateson07_avsp",
+     "arxiv-2301.01456",
+     "arxiv-2403.04245",
+     "arxiv-2411.18266"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=postprocess",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-12490438-av-stable-dev",
+     "isca-vatikiotisbateson07_avsp",
+     "arxiv-2301.01456",
+     "arxiv-2412.17129",
+     "arxiv-2603.12046"
+    ]
+   },
+   {
+    "design": "decoder_route=semantic_decoding",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1177-00238309241258162",
+     "doi-10.3389-fnhum.2025.1560558",
+     "doi-10.1097-aud.0000000000001596",
+     "doi-10.1016-j.neuroimage.2023.120271"
+    ]
+   },
+   {
+    "design": "model_family=cnn",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-13453738-cneeg",
+     "arxiv-1802.06424",
+     "arxiv-2010.04556"
+    ]
+   },
+   {
+    "design": "model_family=rnn",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1802.06424",
+     "arxiv-1804.11127",
+     "arxiv-2010.04556"
+    ]
+   },
+   {
+    "design": "decoder_route=closed_set_classification",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1177-23312165221076681",
+     "arxiv-1802.06424",
+     "arxiv-1804.11127"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2403.04245",
+     "arxiv-2411.18266",
+     "arxiv-2412.17129"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=generate",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21437-interspeech.2009-230",
+     "arxiv-2411.18266"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "inference_modality_removal",
+    "n": 8,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2603-12046-drshapav",
+     "cvf-dai24-modalbias",
+     "pmc-11039583-maskavcomm",
+     "doi-10.3389-fnhum.2023.1247811",
+     "isca-gabeur22_interspeech"
+    ]
+   },
+   {
+    "design": "gradient_saliency",
+    "n": 6,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2609.31961",
+     "doi-10.3389-fnhum.2023.1247811",
+     "doi-10.1080-20473869.2019.1699350",
+     "doi-10.1177-23312165221076681",
+     "isca-eg09_distortedvoicing"
+    ]
+   },
+   {
+    "design": "shapley",
+    "n": 4,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2603-12046-drshapav",
+     "doi-10.1162-NOL.a.286",
+     "pmc-13453738-chinese-eeg",
+     "arxiv-2411.18266"
+    ]
+   },
+   {
+    "design": "attention_inspection",
+    "n": 2,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2411.18266",
+     "arxiv-2602.08293"
+    ]
+   }
+  ],
+  "metric_pattern": "contribution|saliency|SNR gain",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "inferred-audio contribution",
+   "value": 59.9,
+   "unit": "percent",
+   "raw": "accuracy using inferred-audio input vs 34.2% zero-pad and 79.8% clean audio",
+   "pid": "iccv15-sui_dboltzmann",
+   "year": 2015,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "audio contribution at -10dB",
+   "value": 42,
+   "unit": "percent",
+   "raw": "audio SHAP contribution 38-46% even at -10dB SNR",
+   "pid": "arxiv-2603-12046-drshapav",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  {
+   "pid": "arxiv-1409.6689",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "arxiv-2411.18266",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "arxiv-2511.10935-catnet",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "arxiv-2511.10935",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "arxiv-2603-12046-drshapav",
+   "decision": "include",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2603.12046",
+   "decision": "include",
+   "reason": "target (v2)"
+  },
+  {
+   "pid": "arxiv-2606-29632-vibavsr",
+   "decision": "exclude",
+   "reason": "later AVSR paper; cites the target only"
+  },
+  {
+   "pid": "arxiv-2606.29632",
+   "decision": "exclude",
+   "reason": "later AVSR paper; cites the target only"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2017.12.051",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-025-68228-9",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2025.1637174",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2025.1565848",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "doi-10.5772-36466",
+   "decision": "exclude",
+   "reason": "lip-reading chapter; matches \"shape\" only"
+  },
+  {
+   "pid": "doi-10.64898-2026.01.02.697428-speechgrasp",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "isca-silverman01_eurospeech",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "oa-W2913918387",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "oa-W3099202502",
+   "decision": "exclude",
+   "reason": "AVSR report; matches \"shape\" only"
+  },
+  {
+   "pid": "pmc-11111784-facialaffect",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-11253934-nonlinearfusion",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-11612012-bilingual",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-12043648-eegsynth",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-12043648-synthutt",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-12287026-innspeech",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-12287026-is-recog",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-12287026-isrrev",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-12545197-convtimes",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-12715843-eegspikepred",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-13199478-neuroplast",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-13453738-chineseds",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-13453738-cneeg",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-3433729-doctordarling",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-5127806-mtrf",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-6090837-aadregularize",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-6090837-regmod",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-7670637-hgssvep",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-7734135-columnar",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-7874040-cfcoorientations",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-8586988-semginterface",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-8733782-closedloopchip",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-9271576-ieegmlrev",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-9533325-mlneurointerp",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-9642903-colorperception",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmc-9892761-xaifnirs",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "pmcid-PMC13453738",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "srep-66298-electrode-is",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  },
+  {
+   "pid": "w-2246823171",
+   "decision": "exclude",
+   "reason": "not an audio-visual recognizer (neural, EMG, sensor or other signal)"
+  }
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1802.06424",
+   "key": "t:endtoendaudiovisualspeechrecognition",
+   "title": "End-to-End Audiovisual Speech Recognition",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "recognizer from raw pixels+waveform; two-stage greedy+joint training; noise-robust fusion | extra.Limitation.limitation=visual contribution marginal in clean audio; training cost much higher than MFCC-BGRU | FailureMode.failure_mechanism=additive babble noise",
+   "decision": "exclude",
+   "reason": "compares separately trained audio-only, video-only and AV systems; no analysis of a trained joint model"
+  },
+  {
+   "pid": "arxiv-1804.11127",
+   "key": "p:arxiv-1804.11127",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "via acoustic simulator; baseline 3x128 FC+LSTM; fusion \"2+2\" separate+joint best; early-fusion and PCA ablations; class saliency per modality vs noise level; paired one-tailed t-test 95% | EvaluationProtocol.statistical_plan=word accuracy per noise level; paire",
+   "decision": "include",
+   "reason": "gradient saliency per modality across noise levels (GRID words, one network)",
+   "timing": "prior",
+   "first_public": "2018-04",
+   "design": "gradient attribution"
+  },
+  {
+   "pid": "arxiv-2010.04556",
+   "key": "p:arxiv-2010.04556",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "speech segments (100-1600ms) from reliable audio context + uncorrupted visual info; probe how gap duration changes the visual contribution and whether phone-recognition MTL helps | task_family=speech_reconstruction | decoder_route=enhancement_to_audio | voca",
+   "decision": "exclude",
+   "reason": "audio-visual speech inpainting, not a recognizer"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition",
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "arch_objective=AV Efficient Conformer CTC on LRS2/3: patch attention replaces grouped, InterCTC every 3 blocks counters modality dominance; AO 2.8/2.1 VO 32.6/39.2 AV 2.5/1.9 WER, +neural LM 2.3/1.8; noise robustness across 8 noise types. | task_family=sente",
+   "decision": "exclude",
+   "reason": "fusion design countering modality dominance; reliance not measured"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2403.04245 | title=A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | Study.research_objective=Fixes dropout-indu",
+   "decision": "include",
+   "reason": "inference-time video removal and latent-representation similarity to an audio-only model",
+   "timing": "prior",
+   "first_public": "2024-03",
+   "design": "inference-time modality removal"
+  },
+  {
+   "pid": "arxiv-2411.18266",
+   "key": "t:wearableintelligentthroatenablesnaturalspeechinstrokepatientswithdysarthria",
+   "title": "Wearable intelligent throat enables natural speech in stroke patients with dysarthria",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "KD keeps -0.9% acc at -75.6% compute. | Claim.claim_scope=Emotion decoding: 1D-CNN+DFT 83.2% on 3-class carotid pulse; SHAP concentrates on 0-2 Hz; DFT improves all classifiers. | Claim.claim_scope=SEA expanded sentences: +55% overall satisfac",
+   "decision": "exclude",
+   "reason": "wearable throat sensor; SHAP on an emotion classifier, not audio-visual"
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "key": "t:uncoveringthevisualcontributioninaudiovisualspeechrecognition",
+   "title": "Uncovering the Visual Contribution in Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2412.17129 | title=Uncovering the Visual Contribution in Audio-Visual Speech Recognition | Study.research_objective=Analysis study of how 3 SOTA AVSR systems (Auto-AVSR, AVE",
+   "decision": "include",
+   "reason": "effective SNR gain and inference-time mouth occlusion on three trained AV systems",
+   "timing": "prior",
+   "first_public": "2024-12",
+   "design": "inference-time modality removal"
+  },
+  {
+   "pid": "arxiv-2602.08293",
+   "key": "t:crossmodalbottleneckfusionfornoiserobustaudiovisualspeechrecognition",
+   "title": "Cross-Modal Bottleneck Fusion For Noise Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ER 1.6/LRS2 2.8 w/ only 664h; max 7.42% WER improvement; Lf=4 Fb=32 sequential best; attention rollout shows increasing video reliance under noise. | task_family=sentence_recognition | intended_use_cases=noisy_environment, assistive_text_entry | language",
+   "decision": "include",
+   "reason": "attention rollout across noise levels in one fusion model",
+   "timing": "concurrent",
+   "first_public": "2026-02",
+   "design": "attention inspection"
+  },
+  {
+   "pid": "arxiv-2603-07263-ctxavsr",
+   "key": "t:seeingthecontextrichvisualcontextawarespeechrecognitionviamultimodalreasoning",
+   "title": "Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "xt-aware AVSR incl. speaking scene + on-screen text beyond lip motion): explicit cross-modal grounding mitigates single-modality dominance; SOTA CER 1.80 Chinese-LiPS / 11.02 own VASR test; released data pipeline + test set | Study.study_design=system_propos",
+   "decision": "exclude",
+   "reason": "visual stream is on-screen context, not the talker face"
+  },
+  {
+   "pid": "arxiv-2603-12046-drshapav",
+   "key": "t:drshapavdecodingrelativemodalitycontributionsviashapleyattributioninaudiovisuals",
+   "title": "Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition | authors=Cappe",
+   "decision": "include",
+   "reason": "Shapley attribution of per-token audio and video shares, six models",
+   "timing": "target",
+   "first_public": "2026-03-12",
+   "design": "Shapley attribution"
+  },
+  {
+   "pid": "arxiv-2603.07263",
+   "key": "t:seeingthecontextrichvisualcontextawarespeechrecognitionviamultimodalreasoning",
+   "title": "Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "SR: 1.80/11.02 vs Gemini2.5Pro 4.59/11.81; removing CoT or corrupting video raises CER (2.65/12.66, 5.29/18.94); single-modality dominance failure shown (Intern-S1 71.94). | Study.unit_of_analysis=Dataset built by Whisper-Large-V3 CER filtering (keep 0<CER<1",
+   "decision": "exclude",
+   "reason": "visual stream is on-screen context, not the talker face"
+  },
+  {
+   "pid": "arxiv-2603.12046",
+   "key": "t:drshapavdecodingrelativemodalitycontributionsviashapleyattributioninaudiovisuals",
+   "title": "Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.12046 | title=Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition | venue=confere",
+   "decision": "include",
+   "reason": "same study as the target (v2)",
+   "timing": "target",
+   "first_public": "2026-03-12"
+  },
+  {
+   "pid": "arxiv-2604.00982-visg",
+   "key": "t:visgavhubertvisemeguidedavhubert",
+   "title": "VisG AV-HuBERT: Viseme-Guided AV-HuBERT",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ".00982 | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=Strengthen encoder reliance on visual articulatory features via multi-task fine-tuning: auxiliary 14+1-class viseme sub-net on AV-HuBERT rather than LLM deco",
+   "decision": "exclude",
+   "reason": "training design to raise visual reliance; reliance not measured"
+  },
+  {
+   "pid": "arxiv-2604.27866",
+   "key": "t:lrsvoxmmabenchmarkforinthewildaudiovisualspeechrecognition",
+   "title": "LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "der than LRS3 (WER ~1 -> 9-19 AV, 21-27 V); distortion splits separate AVSR from audio-only robustness, exposing visual-modality contribution. | Study.unit_of_analysis=Benchmark is evaluation-only; baseline numbers are reference results not controlled compariso",
+   "decision": "exclude",
+   "reason": "benchmark comparing audio-only and AV systems; no per-model reliance analysis"
+  },
+  {
+   "pid": "arxiv-2604.27866-lrsvoxmm",
+   "key": "t:lrsvoxmmabenchmarkforinthewildaudiovisualspeechrecognition",
+   "title": "LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "M real-world conversations in LRS-style format, plus four distorted splits to stress-test audio degradation and isolate visual contribution | Study.unit_of_analysis=Eval-only: Dev ~698 spk/27k utt/273k words/14k vocab/23.5h, Test ~113 spk/2,146 utt/22k words/",
+   "decision": "exclude",
+   "reason": "benchmark comparing audio-only and AV systems; no per-model reliance analysis"
+  },
+  {
+   "pid": "arxiv-2609.31961",
+   "key": "t:improvingaudiovisualspeechrecognitionthroughsyntheticvisualdataaugmentation",
+   "title": "Improving Audiovisual Speech Recognition through Synthetic Visual Data Augmentation",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "AVSR training in languages lacking AV datasets | claim=models trained with synthetic video retain a comparable level of reliance on visual information | Study.negative_findings=synthetic-only models underperform real-data models; mixed data best on 2 of 3 vi",
+   "decision": "include",
+   "reason": "Integrated Gradients video attribution, two variants of one model",
+   "timing": "concurrent",
+   "first_public": "2026-09-25",
+   "design": "gradient attribution"
+  },
+  {
+   "pid": "cvf-dai24-modalbias",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-dai24-modalbias | title=A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | authors=Y. Dai, H. Chen, J. Du, R. Wang, S.",
+   "decision": "include",
+   "reason": "same study as arxiv-2403.04245",
+   "timing": "prior",
+   "first_public": "2024-03"
+  },
+  {
+   "pid": "cvf-dai24-modalitybias",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-dai24-modalitybias | title=A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | authors=Yusheng Dai, Hang Chen, Jun Du et a",
+   "decision": "include",
+   "reason": "same study as arxiv-2403.04245",
+   "timing": "prior",
+   "first_public": "2024-03"
+  },
+  {
+   "pid": "cvf24-dai_modality",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf24-dai_modality | title=A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | authors=Yusheng Dai, Hang Chen, Jun Du, Ruo",
+   "decision": "include",
+   "reason": "same study as arxiv-2403.04245",
+   "timing": "prior",
+   "first_public": "2024-03"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2023.120271",
+   "key": "t:multivariatefmriresponsesinsuperiortemporalcortexpredictvisualcontributionstoand",
+   "title": "Multivariate fMRI responses in superior temporal cortex predict visual contributions to, and individual differences in, the intelligibility of noisy speech",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.neuroimage.2023.120271 | title=Multivariate fMRI responses in superior temporal cortex predict visual contributions to, and individual differences in, the intelligibility of noisy speech | authors=Zhang et al. | review_state=source_ch",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.1080-20473869.2019.1699350",
+   "key": "t:intactlipreadingbutweakermcgurkeffectinindividualswithhighautistictraits",
+   "title": "Intact lip-reading but weaker McGurk effect in individuals with high autistic traits",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "within_scope | claim=the weaker McGurk effect in high-AQ appears only without auditory noise — atypical AV integration (reliance on visual speech reduced only when audio is clean), not poor lip-reading | technical_limits=ASD-analogue AQ screening of healthy",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.1097-aud.0000000000001596",
+   "key": "t:relationshipsbetweenhearingstatuscognitiveabilitiesandrelianceonvisualandcontext",
+   "title": "Relationships Between Hearing Status, Cognitive Abilities, and Reliance on Visual and Contextual Cues in Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1097-aud.0000000000001596 | title=Relationships Between Hearing Status, Cognitive Abilities, and Reliance on Visual and Contextual Cues in Speech Recognition | authors=Micula et al. | venue=Ear and Hearing | review_state=source_checked",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.1101-2025.09.26.678636",
+   "key": "t:visualcontributionstotheperceptionofspeechinnoise",
+   "title": "Visual contributions to the perception of speech in noise",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.1101/2025.09.26.678636 | title=Visual contributions to the perception of speech in noise | authors=L. C. Alampounti, H. Cooper, S. Rosen, J. K. Bizley | venue=bioRxiv 202",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.1111-lang.12264",
+   "key": "t:eyemovementsduringvisualspeechperceptionindeafandhearingchildren",
+   "title": "Eye Movements During Visual Speech Perception in Deaf and Hearing Children",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "across face regions indexes lipreading strategy — deaf children allocate gaze differently to the mouth/eyes, reflecting reliance on visual speech and conversational-turn-taking demands | target_population=general_population, speech_impairment | population_de",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.1162-NOL.a.286",
+   "key": "t:neuralcodingofmultiplelinguisticcomponentsduringreadingcomprehensionacrossdevelo",
+   "title": "Neural Coding of Multiple Linguistic Components During Reading Comprehension Across Development",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ocessingStep.architecture=model-based multivariate regression -> RSA within Fedorenko language network -> Elastic Net + SHAP cluster contributions | EvaluationProtocol.test_material_selection=hierarchical conditions permit differential weightin",
+   "decision": "exclude",
+   "reason": "fMRI reading study; SHAP on regression clusters"
+  },
+  {
+   "pid": "doi-10.1177-00238309241258162",
+   "key": "t:audiovisualperceptionoflexicalstressbeatgesturesandarticulatorycues",
+   "title": "Audiovisual Perception of Lexical Stress: Beat Gestures and Articulatory Cues",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed_quantities=air_acoustics, position, shape | intrusiveness=external_noncontact | technical_essence=Two experiments on visual contributions to lexical-stress perception: Dutch disyllabic stress continua paired with videos of a speaker stressing either syllab",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.1177-23312165221076681",
+   "key": "t:visuallybiasedperceptionincochlearimplantusersastudyofthemcgurkandsoundinducedfl",
+   "title": "Visually biased Perception in Cochlear Implant Users: A Study of the McGurk and Sound-Induced Flash Illusions",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sed in AV speech — reduced McGurk fusion and SIFI susceptibility vs NH, consistent with degraded spectral input driving reliance on lip cues",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.1177-23312165221087011",
+   "key": "t:perceivedlisteningdifficultiesofadultcochlearimplantusersundermeasuresintroduced",
+   "title": "Perceived Listening Difficulties of Adult Cochlear-Implant Users Under Measures Introduced to Combat the Spread of COVID-19",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "es=optical_camera, microphone | intrusiveness=external_noncontact | sensor_hardware=no instrumentation — self-report of reliance on lipreading/facial cues and captioning | Representation.feature_dimensions=perceived relevance scores of visual-cue blockers",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.1177-23312165261428755",
+   "key": "t:assessingvisualcontributionstotheperceptionofspeechinnoise",
+   "title": "Assessing Visual Contributions to the Perception of Speech in Noise",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1177/23312165261428755 | title=Assessing Visual Contributions to the Perception of Speech in Noise | authors=Lida C. Alampounti, Hannah Cooper, Stuart Rosen, Jennifer K. Bizley | v",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2009-230",
+   "key": "t:multimodalhmmbasedspeechtospeechconversionsystemforsilentspeechinterfaces",
+   "title": "Multimodal HMM-based speech-to-speech conversion system for silent speech interfaces",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ased HMM mapping currently underperforms direct signal-to-signal GMM in cepstral distortion despite visual gain | claim=visual contribution concentrated at visible articulation places: bilabials +27.6%, velars +17.4%, alveolars +4.5%, palatals −14.4% | facial",
+   "decision": "exclude",
+   "reason": "speech-to-speech conversion, not a recognizer"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-ujhd9_v1",
+   "key": "t:influenceofspeechinnoiseperceptiongenderandageonlipreadingabilityformonosyllabic",
+   "title": "Influence of speech-in-noise perception, gender, and age on lipreading ability for monosyllabic words",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "word-level gender effect; lipreading best in younger participants with worse speech-in-noise perception — compensatory visual reliance declining with age | target_population=general_population | population_description=n=40 adults aged 41-75; online; sile",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1247811",
+   "key": "t:multimodalcrosslinguisticperceptionofmandarintonesinclearspeech",
+   "title": "Multi-modal cross-linguistic perception of Mandarin tones in clear speech",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "NR-matched clear/plain tone stimuli; group contrast native vs nonnative L1 | system_boundary=speech-perception study of visual contributions to tone intelligibility; not a recognition system | SystemConfiguration.system_lifecycle=implemented_evaluated | extra",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2025.1560558",
+   "key": "t:neuralspeechtrackinginavirtualacousticenvironmentaudiovisualbenefitforunscripted",
+   "title": "Neural speech tracking in a virtual acoustic environment: audio-visual benefit for unscripted continuous speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed neural speech tracking in noise, while masking the lips collapsed the benefit — lip movements specifically drive the visual contribution to continuous-speech cortical tracking | target_population=general_population | population_description=20 recruited, 18",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2017.00106",
+   "key": "t:speechreadingindeafadultswithcochlearimplantsevidenceforperceptualcompensation",
+   "title": "Speechreading in Deaf Adults with Cochlear Implants: Evidence for Perceptual Compensation",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ing adults (N=96 hearing, N=72 deaf, 94% onset ≤4y): tests perceptual compensation — prolonged early deafness increases reliance on visual speech info; predicts later CI age → superior speechreading; early-onset deaf adults show enhanced speechreading | targ",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2025.1584937",
+   "key": "t:adaptionsineyemovementbehaviorduringfacetofacecommunicationinnoise",
+   "title": "Adaptions in eye-movement behavior during face-to-face communication in noise",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "oise significantly reshapes gaze — more frequent looking at partners and more eye movements — consistent with increased reliance on visual speech information in adverse acoustics | evidence_relation=supported_within_scope | claim=gaze becomes more tightly sy",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "doi-10.3390-audiolres15040077",
+   "key": "t:audiovisualperceptionofsentencestressincochlearimplantrecipients",
+   "title": "Audiovisual Perception of Sentence Stress in Cochlear Implant Recipients",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "+ gaze modality-weighting analysis | EvaluationProtocol.test_material_selection=congruent vs incongruent AV to separate modality contributions; cue-discrimination pretests (F0/intensity/duration) | system_boundary=perception study on experienced users — offline",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "iccv15-sui_dboltzmann",
+   "key": "t:listeningwithyoureyestowardsapracticalvisualspeechrecognitionsystemusingdeepbolt",
+   "title": "Listening With Your Eyes: Towards a Practical Visual Speech Recognition System Using Deep Boltzmann Machines",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "l input; scope limited to a 10-word digit lexicon | extra.Limitation.status=acknowledged | VSR accuracy gain | inferred-audio contribution | cohort scale | corpus coverage",
+   "decision": "exclude",
+   "reason": "visual-only recognizer"
+  },
+  {
+   "pid": "isca-chen07-devmcgurk",
+   "key": "t:developmentalfactorinauditoryvisualspeechperceptionthemcgurkeffectinmandarinchin",
+   "title": "Developmental factor in auditory-visual speech perception---The McGurk effect in Mandarin-Chinese and English speakers",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "he McGurk effect increase developmentally across Mandarin-Chinese and English listeners, and whether L2 exposure boosts visual reliance in Chinese children | Study.unit_of_analysis=Per-participant visual effect (positive+negative) and McGurk-rate (auditor",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "isca-eg09_distortedvoicing",
+   "key": "t:distortedvisualinformationinfluencesaudiovisualperceptionofvoicing",
+   "title": "Distorted visual information influences audiovisual perception of voicing",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d | Study.study_design=controlled_experiment | Study.research_objective=measure how pixel-resolution distortion changes reliance on visual cues for voicing perception | Study.unit_of_analysis=30 Norwegian adults; male speaker, 6 CV syllables; video at 720x57",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "isca-gabeur22_interspeech",
+   "key": "t:avatarunconstrainedaudiovisualspeechrecognition",
+   "title": "AVATAR: Unconstrained Audiovisual Speech Recognition",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Study.research_objective=show full-frame RGB (not lip crop) helps AV-ASR on unconstrained videos; word-masking forces visual reliance; VisSpeech in-the-wild benchmark | Study.unit_of_analysis=WER on How2 (clean/burst/env/mixed noise) and VisSpeech real-",
+   "decision": "exclude",
+   "reason": "training design (word masking); reliance not measured"
+  },
+  {
+   "pid": "isca-lin26_dc",
+   "key": "t:towardsadaptiveandgeneralisableaudiovisualspeechrecognition",
+   "title": "Towards Adaptive and Generalisable Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rs=Zhaofeng Lin | venue=ISCA Doctoral Consortium 2026 | review_state=source_checked | Study.research_objective=quantify visual contribution + test AVSR generalisability beyond LRS3 with distribution-aligned eval set | Study.unit_of_analysis=AVSR models evalua",
+   "decision": "include",
+   "reason": "visual-contribution quantification (doctoral consortium); no source text, design unresolved",
+   "timing": "concurrent",
+   "first_public": "2026",
+   "design": "unresolved"
+  },
+  {
+   "pid": "isca-masaka14_avvc",
+   "key": "t:multimodalexemplarbasedvoiceconversionusinglipfeaturesinnoisyenvironments",
+   "title": "Multimodal Exemplar-based Voice Conversion using Lip Features in Noisy Environments",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "io-visual exemplar VC improves spectral-distortion improvement over audio-only NMF and GMM in noise | Claim.claim_scope=visual contribution weight must be tuned: optimal beta rises as SNR falls; AAM beats DCT | extra.Limitation.limitation=single speaker pair,",
+   "decision": "exclude",
+   "reason": "voice conversion, not a recognizer"
+  },
+  {
+   "pid": "isca-mccotter01-linedrawn",
+   "key": "t:investigatingtheroleofluminanceboundariesinvisualandaudiovisualspeechrecognition",
+   "title": "Investigating the role of luminance boundaries in visual and audiovisual speech recognition using line drawn faces",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "al / congruent / incongruent) within subjects; Experiment 2 embeds audio in 55 dB white noise (0 dB SNR) to amplify the visual contribution | EvaluationRun.execution_artifacts=Line-drawn visual speech is highly recognisable and shifts perception of both congr",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "isca-milner07-vwiener",
+   "key": "t:noisyaudiospeechenhancementusingwienerfiltersderivedfromvisualspeech",
+   "title": "Noisy audio speech enhancement using Wiener filters derived from visual speech",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "te mouth-shape features with produced audio — enough to MAP-estimate clean filterbank vectors from video alone, and the visual contribution dominates at low SNR | extra.Limitation.limitation=Mouth shape cannot encode spectrally-detailed audio (source/excitati",
+   "decision": "exclude",
+   "reason": "speech enhancement, not a recognizer"
+  },
+  {
+   "pid": "isca-nielsen04_segvis",
+   "key": "t:segmentaldifferencesinthevisualcontributiontospeechintelligibility",
+   "title": "Segmental differences in the visual contribution to speech intelligibility",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-nielsen04_segvis | title=Segmental differences in the visual contribution to speech intelligibility | authors=Kuniko Nielsen | venue=INTERSPEECH 2004, Jeju | review_state=source_checked | Study",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "isca-tiippana10_avsp",
+   "key": "t:themcgurkeffectatvariousauditorysignaltonoiseratiosinamericanandfinnishlisteners",
+   "title": "The McGurk effect at various auditory signal-to-noise ratios in American and Finnish listeners",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ns vs SNR per group | Claim.claim_scope=McGurk visual influence strengthens as auditory SNR decreases — noise increases reliance on visual speech (lipreading contribution) | Claim.claim_type=generalization | Claim.claim_scope=McGurk-effect strength is broadl",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "isca-vatikiotis07-lombard",
+   "key": "t:audiovisuallombardspeechreconcilingproductionandperception",
+   "title": "Audiovisual Lombard speech: Reconciling production and perception",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sual recovery than quiet speech+added noise — listeners exploit noise-correlated production changes | Claim.claim_scope=Visual contribution to word identification grows when the speech was itself produced in noise (hard listening) | extra.Limitation.status=ac",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "isca-vatikiotisbateson07_avsp",
+   "key": "t:audiovisuallombardspeechreconcilingproductionandperception",
+   "title": "Audiovisual Lombard speech: Reconciling production and perception",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tra.Limitation.limitation=80% ceiling may be sentence-set distributional artifact | extra.Task.target=explain differing visual contributions by production differences | author_claimed_contribution=integrates AV perception w/ production analysis for Lombard sp",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "isca-wang06c_avfric",
+   "key": "t:nativeandnonnativeaudiovisualperceptionofenglishfricativesinquietandcafnoiseback",
+   "title": "Native and Nonnative Audio-visual Perception of English Fricatives in Quiet and Café-noise Backgrounds",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ts=both groups benefit from congruent AV and quiet; Mandarin listeners show poorer interdental identification, stronger visual reliance (A50%→V60%→AV67% on unfamiliar sounds) and more McGurk responses | extra.Output.output_kind=identification accuracies +",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "isca-wang07-fric",
+   "key": "t:effectofnativelanguageexperienceonaudiovisualperceptionofenglishfricativesbykore",
+   "title": "Effect of Native Language Experience on Audio-visual Perception of English Fricatives by Korean and Mandarin Natives",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "g | representation_kind=Congruent/incongruent AV pairs + isolated A and V streams; incongruent responses decompose each modality contribution | ProcessingStep.architecture=Perception-only: blocked identification task, keyboard response to displayed syllable opt",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "isca-wang07-l1fric",
+   "key": "t:effectofnativelanguageexperienceonaudiovisualperceptionofenglishfricativesbykore",
+   "title": "Effect of native language experience on audio-visual perception of English fricatives by Korean and Mandarin natives",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "+ café noise 0dB | representation_kind=Identification of fricative place from A/V/AV; McGurk-style mismatch reveals per-modality reliance | ProcessingStep.architecture=Identification task; McGurk effect used to separate A vs V reliance; scoring ignores voic",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmc-11039583-maskavcomm",
+   "key": "t:theimpactoffacecoveringsonaudiovisualcontributionstocommunicationwithconversatio",
+   "title": "The impact of face coverings on audio-visual contributions to communication with conversational speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The impact of face coverings on audio-visual contributions to communication with conversational speech | authors=Jackson IR, Perugia E, Stone MA | venue=Cognitive research: prin",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmc-11825487-viscue-ha",
+   "key": "t:relationshipsbetweenhearingstatuscognitiveabilitiesandrelianceonvisualandcontext",
+   "title": "Relationships Between Hearing Status, Cognitive Abilities, and Reliance on Visual and Contextual Cues",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11825487-viscue-ha | title=Relationships Between Hearing Status, Cognitive Abilities, and Reliance on Visual and Contextual Cues | authors=A. Micula, E. Holmer, R. Ning, H. Danielsson | venue=Ear and Hearing | review_state=sourc",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmc-12490438-av-stable-dev",
+   "key": "t:audiovisualspeechperceptionbenefitsarestablefrompreschoolthroughadolescence",
+   "title": "Audiovisual Speech Perception Benefits are Stable from Preschool through Adolescence",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "temConfiguration.system_lifecycle=implemented_evaluated | TrainingRun.training_objective=model weighting of auditory vs visual contributions to AV benefit across development | InformationUse.access_class=normally_available | Cohort.demographics=161 children a",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmc-12531074-gaze-noise",
+   "key": "t:adaptionsineyemovementbehaviorduringfacetofacecommunicationinnoise",
+   "title": "Adaptions in eye-movement behavior during face-to-face communication in noise",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "trics linking visual attention to turn-taking management in conversation | Claim.claim_scope=Background noise increases reliance on visual information — more gaze to partners and more eye movements — to manage conversational dynamics and comprehension | Clai",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmc-12816716-intelligent-throat",
+   "key": "t:wearableintelligentthroatenablesnaturalspeechinstrokepatientswithdysarthria",
+   "title": "Wearable intelligent throat enables natural speech in stroke patients with dysarthria",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "start), detrended and z-score normalized, DFT features; carotid-pulse stream feeds a separate emotion-decoding network (SHAP shows reliance on 0–2 Hz band) | ProcessingStep.architecture=Token decoding network — 1D-CNN+DFT (83.2% token accuracy,",
+   "decision": "exclude",
+   "reason": "wearable throat sensor; SHAP on an emotion classifier, not audio-visual"
+  },
+  {
+   "pid": "pmc-13009578-vccrmn-avsin",
+   "key": "t:assessingvisualcontributionstotheperceptionofspeechinnoise",
+   "title": "Assessing Visual Contributions to the Perception of Speech in Noise",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13009578-vccrmn-avsin | title=Assessing Visual Contributions to the Perception of Speech in Noise | authors=L. C. Alampounti, H. Cooper, S. Rosen, J. K. Bizley | venue=Trends in H",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmc-13009578-visnoise",
+   "key": "t:assessingvisualcontributionstotheperceptionofspeechinnoise",
+   "title": "Assessing Visual Contributions to the Perception of Speech in Noise",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Assessing Visual Contributions to the Perception of Speech in Noise | authors=visual-noise group | Study.research_objective=visual contributions spee",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmc-13009578-vissnin",
+   "key": "t:assessingvisualcontributionstotheperceptionofspeechinnoise",
+   "title": "Assessing Visual Contributions to the Perception of Speech in Noise",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Assessing Visual Contributions to the Perception of Speech in Noise | venue=Trends in Hearing | doi=10.1177/23312165261428755 | Study.study_design=co",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmc-13453738-chinese-eeg",
+   "key": "t:decodingchinesespeechacrossmultipleneuralconditionsviaeegdatasetconstructionandi",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ordings | EvaluationProtocol.experimental_design=STFT-SVM + EEG-Conformer + multi-task heads; condition-classification; SHAP channel ranking | representation_kind=128x500 EEG tensors; STFT features; conformer embeddings | ProcessingStep.archite",
+   "decision": "exclude",
+   "reason": "EEG decoder; SHAP electrode ranking, not audio-visual"
+  },
+  {
+   "pid": "pmc-13453738-cneeg",
+   "key": "t:decodingchinesespeechacrossmultipleneuralconditionsviaeegdatasetconstructionandi",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| model_family=cnn, transformer, svm | ProcessingStep.hyperparameters=STFT-SVM, RF, EEG-Conformer multi-task framework; SHAP+RF electrode ranking; ICA+CAR preprocessing | Dataset.counts_by_unit=24-class tonal-vowels + vocabulary; 4 conditions x",
+   "decision": "exclude",
+   "reason": "EEG decoder; SHAP electrode ranking, not audio-visual"
+  },
+  {
+   "pid": "pmc-13567795-mouth-sin",
+   "key": "t:impactofvisualmouthimagepresentationonspeechperceptioninnoiseinnormalhearingsubj",
+   "title": "Impact of visual mouth image presentation on speech perception in noise in normal hearing subjects and cochlear implant users",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "uth image far better than NH (51% vs 28% visual-only word recognition; half of CI users >50%) — consistent with greater reliance on visual speech after implantation | claim=animated-avatar mouth image gave NO audiovisual benefit (no SRT or effort gain in mal",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmc-3995044-mcgurkaging",
+   "key": "t:enhancedaudiovisualintegrationwithaginginspeechperceptionaheightenedmcgurkeffect",
+   "title": "Enhanced audiovisual integration with aging in speech perception: a heightened McGurk effect in older adults",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "urce_checked | Study.study_design=controlled_experiment | Study.research_objective=Test whether healthy aging increases reliance on visual articulatory information in AV speech perception — comparing McGurk susceptibility, VO lipreading accuracy, and respons",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmc-4091305-mcgurkdef",
+   "key": "t:whatisthemcgurkeffect",
+   "title": "What is the McGurk effect?",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t as the outcome of audiovisual integration: when the effect occurs the observer hears a single unified utterance, with modality contributions weighted by reliability — components cannot be recovered separately | ProcessingStep.architecture=Two-claim argumentat",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmc-5609862-ciaudvisual",
+   "key": "t:auditorycrossmodalreorganizationincochlearimplantusersindicatesaudiovisualintegr",
+   "title": "Auditory cross-modal reorganization in cochlear implant users indicates audio-visual integration",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ias toward the visual component in McGurk-type incongruent AV speech — cortical reorganization that accompanies greater reliance on lipreading cues during AV integration | extra.Limitation.status=acknowledged | extra.Limitation.limitation=EEG source local",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmc-6911035-visrelyci",
+   "key": "t:visualrelianceduringspeechrecognitionincochlearimplantusers",
+   "title": "Visual Reliance during Speech Recognition in Cochlear Implant Users",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Visual Reliance during Speech Recognition in Cochlear Implant Users | authors=visual-reliance group | Study.research_objective=visual r",
+   "decision": "exclude",
+   "reason": "human perception or neuroscience study; no trained recognizer"
+  },
+  {
+   "pid": "pmcid-PMC13453738",
+   "key": "t:decodingchinesespeechacrossmultipleneuralconditionsviaeegdatasetconstructionandi",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "thout phonation, imagine=covert) and evaluate speech decoding with STFT-SVM, EEG-Conformer and multi-task variants plus SHAP/RF electrode reduction | Study.unit_of_analysis=trial-level classification accuracy (majority-vote over STFT windows /",
+   "decision": "exclude",
+   "reason": "EEG decoder; SHAP electrode ranking, not audio-visual"
+  },
+  {
+   "pid": "arxiv-2508.18734",
+   "key": "t:improvingnoiserobustaudiovisualspeechrecognitionviaroutergatedcrossmodalfeaturef",
+   "title": "Improving Noise Robust Audio-Visual Speech Recognition via Router-Gated Cross-Modal Feature Fusion",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "fusion design that reweights modalities; reliance not measured as an analysis"
+  },
+  {
+   "pid": "arxiv-2512.14083",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "thesis chapter reporting the MoHAVE weight sweep; counted once under arxiv-2502.10447"
+  },
+  {
+   "pid": "arxiv-2606.05763",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "fusion design; reliance not measured"
+  },
+  {
+   "pid": "arxiv-2606-05763-m2savsr",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "fusion design; reliance not measured"
+  },
+  {
+   "pid": "arxiv-2606.29632",
+   "key": "t:vibavsrvariationalinformationbottleneckfornoiserobustllmbasedaudiovisualspeechre",
+   "title": "VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "cites the target; no modality attribution of its own"
+  },
+  {
+   "pid": "arxiv-2606-29632-vibavsr",
+   "key": "t:vibavsrvariationalinformationbottleneckfornoiserobustllmbasedaudiovisualspeechre",
+   "title": "VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "cites the target; no modality attribution of its own"
+  },
+  {
+   "pid": "arxiv-2509.16023",
+   "key": "t:interpretingtheroleofvisemesinaudiovisualspeechrecognition",
+   "title": "Interpreting the Role of Visemes in Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext",
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "hidden-layer probing of viseme information in AV-HuBERT and Whisper-Flamingo",
+   "timing": "concurrent",
+   "first_public": "2025-09",
+   "design": "hidden-layer probing"
+  },
+  {
+   "pid": "arxiv-2509-16023-visemes",
+   "key": "t:interpretingtheroleofvisemesinaudiovisualspeechrecognition",
+   "title": "Interpreting the Role of Visemes in Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "same study as arxiv-2509.16023",
+   "timing": "concurrent",
+   "first_public": "2025-09"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "key": "t:tailoreddesignofaudiovisualspeechrecognitionmodelsusingbranchformers",
+   "title": "Tailored Design of Audio-Visual Speech Recognition Models using Branchformers",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "inference-time masking of the audio input of trained AV models",
+   "timing": "prior",
+   "first_public": "2024-07",
+   "design": "inference-time modality removal"
+  },
+  {
+   "pid": "arxiv-2502.05766",
+   "key": "t:audiovisualrepresentationlearningviaknowledgedistillationfromspeechfoundationmod",
+   "title": "Audio-Visual Representation Learning via Knowledge Distillation from Speech Foundation Models",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "reliance inferred from WER only; no analysis of the trained model"
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "key": "t:mohavemixtureofhierarchicalaudiovisualexpertsforrobustspeechrecognition",
+   "title": "MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext",
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "sweep of the audio-group routing weight at inference",
+   "timing": "prior",
+   "first_public": "2025-02",
+   "design": "modality-weight sweep"
+  },
+  {
+   "pid": "arxiv-1911.11502",
+   "key": "t:hearinglipsimprovinglipreadingbydistillingspeechrecognizers",
+   "title": "Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "saliency maps of a visual-only lip reader"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "key": "t:learningaudiovisualspeechrepresentationbymaskedmultimodalclusterprediction",
+   "title": "Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction",
+   "year": 2022,
+   "via": [
+    "fulltext",
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "pre-training design; reliance not measured"
+  },
+  {
+   "pid": "arxiv-2201.01763",
+   "key": "t:robustselfsupervisedaudiovisualspeechrecognition",
+   "title": "Robust Self-Supervised Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext",
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "robust pre-training design; reliance not measured"
+  },
+  {
+   "pid": "isca-shi22-robustav",
+   "key": "t:robustselfsupervisedaudiovisualspeechrecognition",
+   "title": "Robust Self-Supervised Audio-Visual Speech Recognition",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "robust pre-training design; reliance not measured"
+  },
+  {
+   "pid": "isca-shi22_interspeech",
+   "key": "t:robustselfsupervisedaudiovisualspeechrecognition",
+   "title": "Robust Self-Supervised Audio-Visual Speech Recognition",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "robust pre-training design; reliance not measured"
+  },
+  {
+   "pid": "arxiv-2407.03563",
+   "key": "t:learningvideotemporaldynamicswithcrossmodalattentionforrobustaudiovisualspeechre",
+   "title": "Learning Video Temporal Dynamics with Cross-Modal Attention for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "fusion design; reliance not measured"
+  },
+  {
+   "pid": "arxiv-2510.13281",
+   "key": "t:twoheadsarebetterthanoneaudiovisualspeecherrorcorrectionwithdualhypotheses",
+   "title": "Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "error-correction design"
+  },
+  {
+   "pid": "arxiv-2510-13281-twoheads",
+   "key": "t:twoheadsarebetterthanoneaudiovisualspeecherrorcorrectionwithdualhypotheses",
+   "title": "Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "error-correction design"
+  },
+  {
+   "pid": "arxiv-2603.03811",
+   "key": "t:robustllmbasedaudiovisualspeechrecognitionwithsparsemodalityalignmentandvisualun",
+   "title": "Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment and Visual Unit-Guided Refinement",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "fusion gate inspected as part of its own design; no post-hoc reliance analysis"
+  },
+  {
+   "pid": "arxiv-2603-03811-sparseavsr",
+   "key": "t:robustllmbasedavsrwithsparsemodalityalignmentandvisualunitguidedrefinement",
+   "title": "Robust LLM-based AVSR with Sparse Modality Alignment and Visual Unit-Guided Refinement",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "fusion gate inspected as part of its own design; no post-hoc reliance analysis"
+  },
+  {
+   "pid": "arxiv-2605.01673",
+   "key": "t:delayedcommitmentforrepresentationreadinessinstagewiseaudiovisuallearning",
+   "title": "Delayed Commitment for Representation Readiness in Stage-wise Audio-Visual Learning",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "training schedule design"
+  },
+  {
+   "pid": "arxiv-2605-01673-dpcnet",
+   "key": "t:delayedcommitmentforrepresentationreadinessinstagewiseaudiovisuallearning",
+   "title": "Delayed Commitment for Representation Readiness in Stage-wise Audio-Visual Learning",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "training schedule design"
+  },
+  {
+   "pid": "arxiv-2606.07259",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "generalisation benchmark; no reliance analysis"
+  },
+  {
+   "pid": "arxiv-2606-07259-genvsr",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "generalisation benchmark; no reliance analysis"
+  },
+  {
+   "pid": "arxiv-2608-26213-agrs",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "decoding design"
+  },
+  {
+   "pid": "arxiv-2609.10394",
+   "key": "p:arxiv-2609.10394",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset paper comparing audio-only, video-only and AV results"
+  },
+  {
+   "pid": "arxiv-2609-10394-candorlr",
+   "key": "t:candorlradyadicconversationaldatasetforaudiovisualspeechrecognition",
+   "title": "Candor-LR: A Dyadic Conversational Dataset for Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "dataset paper comparing audio-only, video-only and AV results"
+  },
+  {
+   "pid": "arxiv-2602-08293-bneckfuse",
+   "key": "t:crossmodalbottleneckfusionfornoiserobustaudiovisualspeechrecognition",
+   "title": "Cross-Modal Bottleneck Fusion for Noise Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "same study as arxiv-2602.08293",
+   "timing": "concurrent",
+   "first_public": "2026-02"
+  },
+  {
+   "pid": "arxiv-2603-07263-cavsr",
+   "key": "t:seeingthecontextrichvisualcontextawarespeechrecognitionviamultimodalreasoning",
+   "title": "Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "visual stream is on-screen context, not the talker face"
+  },
+  {
+   "pid": "arxiv-2604.00982",
+   "key": "t:visgavhubertvisemeguidedavhubert",
+   "title": "VisG AV-HuBERT: Viseme-Guided AV-HuBERT",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "training design to raise visual reliance; reliance not measured"
+  },
+  {
+   "pid": "oa-W3099202502",
+   "key": "t:audiovisualspeechrecognitionjsalt2000summerworkshopfinalreport",
+   "title": "Audio-visual speech recognition (JSALT 2000 summer workshop final report)",
+   "year": 2000,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "doi-10.5772-36466",
+   "key": "t:automaticvisualspeechrecognition",
+   "title": "Automatic Visual Speech Recognition",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "ijigsp-2026-kanavnet",
+   "key": "t:kanavnetacnnbilstmctcbasedaudiovisualspeechrecognitionsystemforkannadatoassistth",
+   "title": "KanAVNet: A CNN-BiLSTM-CTC-Based Audio-Visual Speech Recognition System for Kannada to Assist the Hearing Impaired",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "iros-11246474-lipreadhri",
+   "key": "t:canrealtimelipreadingimprovespeechrecognitionasystematicexplorationusinghumanrob",
+   "title": "Can Real-Time Lipreading Improve Speech Recognition? A Systematic Exploration Using Human-Robot Interaction Data",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-abdelaziz17-turboav",
+   "key": "t:turbodecodersforaudiovisualcontinuousspeechrecognition",
+   "title": "Turbo Decoders for Audio-visual Continuous Speech Recognition",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-potamianos01_eurospeech",
+   "key": "t:largevocabularyaudiovisualspeechrecognitionbymachinesandhumans",
+   "title": "Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-heckmann01_avsp",
+   "key": "p:isca-heckmann01_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-heckmann03_avsp",
+   "key": "p:isca-heckmann03_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-gan07_avsp",
+   "key": "p:isca-gan07_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-lee04m-interspeech",
+   "key": "p:isca-lee04m-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-andreobrecht97_avsp",
+   "key": "t:audiovisualspeechrecognitionandsegmentalmasterslavehmm",
+   "title": "Audio visual speech recognition and segmental master slave HMM",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-kalantari15-xdb",
+   "key": "t:crossdatabasetrainingofaudiovisualhiddenmarkovmodelsforphonerecognition",
+   "title": "Cross database training of audio-visual hidden Markov models for phone recognition",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-sustech-chime9",
+   "key": "t:thesustechailabsystemdescriptionforchime9mcorecchallenge",
+   "title": "The SUSTech AILab System Description for CHiME-9 MCoRec Challenge",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "arxiv-2303.00628",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-anwar23-muavic",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "arxiv-1909.11919",
+   "key": "t:astudyofjointeffectondenoisingtechniquesandvisualcuestoimprovespeechintelligibil",
+   "title": "A Study of Joint Effect on Denoising Techniques and Visual Cues to Improve Speech Intelligibility in Cochlear Implant Simulation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "arxiv-1811.06250",
+   "key": "p:arxiv-1811.06250",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "arxiv-2206.14964",
+   "key": "p:arxiv-2206.14964",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-thangthai15b_avsp",
+   "key": "p:isca-thangthai15b_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-barker07_avsp",
+   "key": "p:isca-barker07_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-davis04-interspeech",
+   "key": "p:isca-davis04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-melenchon07_avsp",
+   "key": "p:isca-melenchon07_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-ali08b_interspeech",
+   "key": "p:isca-ali08b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "isca-narwekar17-prav",
+   "key": "t:pravaphoneticallyrichaudiovisualcorpus",
+   "title": "PRAV: A Phonetically Rich Audio Visual Corpus",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "term appears only in the reference list or in a cited title; no reliance analysis"
+  },
+  {
+   "pid": "arxiv-2312.10088",
+   "key": "t:onrobustnesstomissingvideoforaudiovisualspeechrecognition",
+   "title": "On Robustness to Missing Video for Audiovisual Speech Recognition",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "inference-time removal of the video stream from a trained AV model",
+   "timing": "prior",
+   "first_public": "2022-08",
+   "design": "inference-time modality removal"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "isca-rouditchenko24_interspeech",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": 2024,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2409.12319",
+   "key": "t:largelanguagemodelsarestrongaudiovisualspeechrecognitionlearners",
+   "title": "Large Language Models are Strong Audio-Visual Speech Recognition Learners",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "doi-10.1109-icassp49660.2025.10889251",
+   "key": "t:largelanguagemodelsarestrongaudiovisualspeechrecognitionlearners",
+   "title": "Large Language Models are Strong Audio-Visual Speech Recognition Learners",
+   "year": 2025,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2505.14336",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "isca-cappellazzo25_interspeech",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": 2025,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2511.07253",
+   "key": "t:omniavsrtowardsunifiedmultimodalspeechrecognitionwithlargelanguagemodels",
+   "title": "Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2511-07253-omniavsr",
+   "key": "t:omniavsrtowardsunifiedmultimodalspeechrecognitionwithlargelanguagemodels",
+   "title": "Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models",
+   "year": 2025,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "doi-10.1109-tpami.2018.2889052",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": 2019,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-1810.00108",
+   "key": "t:audiovisualspeechrecognitionwithahybridctcattentionarchitecture",
+   "title": "Audio-Visual Speech Recognition With A Hybrid CTC/Attention Architecture",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "doi-10.1109-slt.2018.8639643",
+   "key": "t:audiovisualspeechrecognitionwithahybridctcattentionarchitecture",
+   "title": "Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture",
+   "year": 2018,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-1501.05396",
+   "key": "t:deepmultimodallearningforaudiovisualspeechrecognition",
+   "title": "Deep Multimodal Learning for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2212.06246",
+   "key": "t:jointlylearningvisualandauditoryspeechrepresentationsfromrawdata",
+   "title": "Jointly Learning Visual and Auditory Speech Representations from Raw Data",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "key": "t:unifiedspeechrecognitionasinglemodelforauditoryvisualandaudiovisualinputs",
+   "title": "Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs",
+   "year": 2024,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2207.06020",
+   "key": "t:visualcontextdrivenaudiofeatureenhancementforrobustendtoendaudiovisualspeechreco",
+   "title": "Visual Context-driven Audio Feature Enhancement for Robust End-to-End Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2303.08536",
+   "key": "t:watchorlistenrobustaudiovisualspeechrecognitionwithvisualcorruptionmodelingandre",
+   "title": "Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "cvf-hong23-avrelscore",
+   "key": "t:watchorlistenrobustaudiovisualspeechrecognitionwithvisualcorruptionmodelingandre",
+   "title": "Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring",
+   "year": 2023,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "acl-2025-mms-llama",
+   "key": "t:mmsllamaefficientllmbasedaudiovisualspeechrecognitionwithminimalmultimodalspeech",
+   "title": "MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens",
+   "year": 2025,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2503.11315",
+   "key": "t:mmsllamaefficientllmbasedaudiovisualspeechrecognitionwithminimalmultimodalspeech",
+   "title": "MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2402.15151",
+   "key": "t:wherevisualspeechmeetslanguagevspllmframeworkforefficientandcontextawarevisualsp",
+   "title": "Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "acl-emnlp24-vspll",
+   "key": "t:wherevisualspeechmeetslanguagevspllmframeworkforefficientandcontextawarevisualsp",
+   "title": "Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing",
+   "year": 2024,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2510.04136",
+   "key": "t:momemixtureofmatryoshkaexpertsforaudiovisualspeechrecognition",
+   "title": "MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2510-04136-mome",
+   "key": "t:momemixtureofmatryoshkaexpertsforaudiovisualspeechrecognition",
+   "title": "MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2510.22603",
+   "key": "t:mitigatingattentionsinksandmassiveactivationsinaudiovisualspeechrecognitionwithl",
+   "title": "Mitigating Attention Sinks and Massive Activations in Audio-Visual Speech Recognition with LLMs",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2510-22603-atsink",
+   "key": "t:mitigatingattentionsinksandmassiveactivationsinaudiovisualspeechrecognitionwithl",
+   "title": "Mitigating Attention Sinks and Massive Activations in Audio-Visual Speech Recognition with LLMs",
+   "year": 2025,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  },
+  {
+   "pid": "arxiv-2503.06362",
+   "key": "t:adaptiveaudiovisualspeechrecognitionviamatryoshkabasedmultimodalllms",
+   "title": "Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs",
+   "year": null,
+   "via": [
+    "cited by target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "AVSR system cited by the target; no analysis of per-modality reliance of the trained model"
+  }
+ ],
+ "usual_approach": {
+  "design": "inference-time removal or masking of one modality in the trained model",
+  "n": 4,
+  "tier": "confirmed",
+  "population_unique": 6,
+  "pids": [
+   "arxiv-2312.10088",
+   "arxiv-2403.04245",
+   "arxiv-2407.06606",
+   "arxiv-2412.17129"
+  ],
+  "note": "prior population (first public before 2025-09; windows at month resolution): inference-time removal or masking 4, gradient attribution 1 (arxiv-1804.11127), modality-weight sweep 1 (arxiv-2502.10447), Shapley attribution 0; concurrent (2025-09 to 2026-09): hidden-layer probing 1, attention inspection 1, gradient attribution 1 (arxiv-2609.31961, first public 2026-09-25), unresolved 1; later: none"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-1804.11127",
+   "role": "prior",
+   "loc": "Abstract; Secs. 4.2, 5, Table 2",
+   "quote": "Investigation of the saliency of the input features shows that the neural network automatically adapts to different noise levels in the acoustic signal."
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "role": "prior",
+   "loc": "Abstract; Sec. IV.A",
+   "quote": "We first quantify the visual contribution using effective SNR gains at 0 dB"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "the modality bias essentially represents a shift from a multimodal to a unimodal distribution on audio modality in latent representation subspace."
+  },
+  {
+   "pid": "arxiv-2609.31961",
+   "role": "sota",
+   "loc": "Sec. 4.4, Fig. 8",
+   "quote": "retain a comparable level of reliance on visual information"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "missed": []
+ },
+ "target_time_population": {
+  "cutoff": {
+   "target_first_public": "2026-03",
+   "prior_before": "2025-09",
+   "concurrent": "2025-09 to 2026-09 (month resolution)"
+  },
+  "prior": 6,
+  "concurrent": 4,
+  "later": 0,
+  "designs_prior": {
+   "inference-time modality removal or masking": 4,
+   "gradient attribution": 1,
+   "modality-weight sweep": 1,
+   "Shapley attribution": 0
+  },
+  "note": "Auto-AVSR, Meutzner et al. 2017, Noda et al. 2015 and Zhang et al. 2025, cited by the target, have no folder in the collection; the target describes them as recognition systems, not reliance analyses.",
+  "candidate_entries": 150
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2609.31961",
+  "year": 2026,
+  "metric": "closest concurrent attribution study: Integrated Gradients video attribution for two variants of one AVSR model (real against synthetic training video)",
+  "value": "two model variants, no SNR sweep of shares",
+  "timing": "concurrent"
+ },
+ "recall_sample_note": "whole-collection keyword matches for shapley|SHAP (46 entries); no audio-visual recognizer before the target uses Shapley values",
+ "used_by": [
+  "dr-shap-av-decoding-relative-modality-contributions-via-shapley-attribution-in-audio-visual-speech-r"
+ ],
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 51,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "inference-time removal or masking of one modality in the trained model",
+   "n": 4,
+   "tier": "confirmed",
+   "population_unique": 6
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2609.31961",
+   "year": 2026,
+   "metric": "closest concurrent attribution study: Integrated Gradients video attribution for two variants of one AVSR model (real against synthetic training video)",
+   "value": "two model variants, no SNR sweep of shares",
+   "timing": "concurrent"
+  },
+  "read": 4,
+  "read_prior": [
+   "arxiv-1804.11127",
+   "arxiv-2403.04245",
+   "arxiv-2412.17129"
+  ],
+  "unread": 0,
+  "confirmed_unique": 11,
+  "known_item_recall": 1.0
+ }
+}
