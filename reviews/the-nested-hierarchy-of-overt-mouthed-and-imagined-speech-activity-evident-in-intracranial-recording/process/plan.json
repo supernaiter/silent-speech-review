@@ -1,0 +1,44 @@
+{
+ "target": "doi-10.1101-2022.08.04.502829",
+ "versions_merged": [],
+ "first_public": "2022-08",
+ "window": "prior before 2022-02; [concurrent] 2022-02 to 2023-02; [later] after 2023-02",
+ "changed": [
+  "M03",
+  "M06",
+  "M11"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Cued sentence trials in three modes, fixed order.",
+  "M02": "Manual transcription of overt audio.",
+  "M04": "Offline cued modes.",
+  "M05": "Clinical sEEG.",
+  "M07": "No lexicon.",
+  "M08": "Speech or non-speech per frame.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M12": "Within-participant cross-validation with permutation chance.",
+  "M13": "Offline; data on request."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "neural-speech-detector-transfer",
+   "inclusion_rule": "Same population as M06 re-dated to this target; design classified by how the detector is trained relative to its test data: within one participant and one mode only, across speech modes (trained on one mode, tested on another), or on held-out subjects. Decoders of other kinds that transfer overt-trained models to covert speech (reconstruction, synthesis) are recorded as boundary priors, not counted.",
+   "reuse": "components/M03/neural-speech-detector-transfer.json, appended under keys suffixed with the slug"
+  },
+  {
+   "slot": "M06",
+   "topic": "neural-speech-event-detection",
+   "inclusion_rule": "Same rule as the topic table (detectors deciding speech present versus absent over time from EEG, MEG, ECoG, sEEG, intracortical or fNIRS recordings, any speech mode), re-dated to this target (first public 2022-08, bioRxiv v1 posted 2022-08-06).",
+   "reuse": "components/M06/neural-speech-event-detection.json, appended under keys suffixed with the slug"
+  },
+  {
+   "slot": "M11",
+   "topic": "imagined-speech-detection-label-timing",
+   "inclusion_rule": "Same population as M06 re-dated to this target, imagined-speech detectors only; design classified by the source of imagined timing labels (paired overt or heard condition, visual pacing, cue-locked window).",
+   "reuse": "components/M11/imagined-speech-detection-label-timing.json, appended under keys suffixed with the slug"
+  }
+ ]
+}
