@@ -105,6 +105,23 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
 | Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
 
+## mouth-driven-character-entry
+
+- Table: [`mouth-driven-character-entry.csv`](mouth-driven-character-entry.csv) (82 slot-filled, 79 pattern match, usual design in 4, 3 read in full)
+- Inclusion rule: Interactive entry systems whose output is text or a chosen message and whose input is the user's articulation: mouth or lip shape or motion on video or radio, tongue contact, or articulatory EMG and skin vibration; evaluated as an entry system or as a letter-level recognizer built for entry. Design compared: whether articulation decodes the whole unit (letter, word, phrase or sentence) or only a partial code (a vowel) that a second channel completes. Boundary: neural and brain-computer-interface spellers, eye-movement and gaze input, cued speech and sign language, command-only interaction, acoustic or whispered input, speech or face synthesis, perception studies and reviews are excluded; versions of one study count once; dated by first public version; prior before 2025-12, concurrent 2025-12 to 2026-12 (target first public 2026-06). The target's reference list adds two earlier split-design systems outside the collection: MouthType (Lyons et al., CHI 2004, read) and the same group's 2008 oral-shape character entry with head-motion selection, known through the description in Saitoh 2011.
+- Used in: [KUCHIMOJI: A Japanese Vowel-Based Character Entry System Using Mouth Shape Recognition for Assistive Communication](../../reviews/kuchimoji-a-japanese-vowel-based-character-entry-system-using-mouth-shape-recognition-for-assistive/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter | 2026 |  |
+| Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter | 2026 |  |
+| LipType: A Silent Speech Recognizer Augmented with an Independent Repair Model |  |  |
+| doi-10.1145-3491102.3502015 |  |  |
+| KUCHIMOJI: A Japanese Vowel-Based Character Entry System Using Mouth Shape Recognition for Assistive Communication | 2026 |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| Development of communication support system using lip reading | 2011 |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+
 ## neural-speech-bci-output-gating
 
 - Table: [`neural-speech-bci-output-gating.csv`](neural-speech-bci-output-gating.csv) (82 slot-filled, 223 pattern match, usual design in 9, 4 read in full)
