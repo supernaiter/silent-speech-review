@@ -1109,6 +1109,81 @@
   "missed": []
  },
  "used_by": [
-  "evaluation-of-hyperparameter-optimization-in-machine-and-deep-learning-methods-for-decoding-imagined"
- ]
+  "evaluation-of-hyperparameter-optimization-in-machine-and-deep-learning-methods-for-decoding-imagined",
+  "rethinking-the-methods-and-algorithms-for-inner-speech-decoding-and-making-them-reproducible"
+ ],
+ "screen_rethinking-the-methods-and-algorithms-for-inner-speech-decoding-and-making-them-reproducible": {
+  "window": "prior = first public before 2021-09; [concurrent] 2021-09 to 2022-09 (target first public 2022-03, bioRxiv v1); [later] after 2022-09",
+  "population": "Decoders evaluated on the UNL-CONICET imagined-speech EEG recordings (five Spanish vowels, six Spanish words, 15 participants, six electrodes), any class set; versions merged by title; reviews, dataset descriptions without a decoder, subject identification and decoders on other recordings excluded.",
+  "candidates_records": 63,
+  "candidates_unique_titles": 37,
+  "decisions": "Every candidate in this table keeps its include/exclude reason; re-dated to this window: included prior = Cooney et al. 2020 (pmc-7472624-hyperopt, pmc-7472624-hpopt, doi-10.3390-s20164629), Lee et al. 2020 Siamese (arxiv-2008.12487), Singh and Gumaste 2020 (arxiv-2010.03360), Lee et al. 2021 deep metric learning (doi-10.1109-tnsre.2021.3096874); included [concurrent] = the target (pmc-11523721-rethink, pmc-11523721-ispeechcnn, doi-10.3390-neurosci3020017, doi-10.1101-2022.03.22.485286), Sarmiento et al. 2021-09 (pmc-8512781-vowels, doi-10.3390-s21196503), Varshney and Khan 2022 (doi-10.3389-frsip.2022.760643, own recordings with a UNL-CONICET word baseline); included [later] = Gasparini et al. 2022-10 (arxiv-2210.06472), delay differential analysis 2024 (pmc-11140152-delaydiff, pmc-11140152-dda-imagined-speech, doi-10.3389-fnhum.2024.1398065), Bras et al. 2024 (isca-bras24_interspeech, isca-bras24-articeeg, doi-10.21437-interspeech.2024-1289), Van Dyck et al. 2026 (doi-10.21203-rs.3.rs-9694892-v1), Tates 2026 thesis (essex-43322-tates-thesis); all other candidates excluded with the reasons already recorded (reviews, other recordings, subject identification).",
+  "prior_without_source_text": [
+   "Pressel Coretto et al. 2017 (dataset paper; wavelet features, SVM and random forest; target ref. 8)",
+   "Biswas and Sinha 2018 (six words, SVM on wavelet energy, 33.63% as listed in pmc-11679664-srcls)",
+   "Garcia-Salinas et al. 2018 (PARAFAC features, SVM, first three participants only)",
+   "Cooney et al. 2019 SMC (CNN on five vowels, downsampled to 128 Hz per the target Sec. 2.2; target ref. 7)",
+   "Cooney et al. 2019 Graz (CNN on binary word pairs)",
+   "Tamm et al. 2020 (CNN on five vowels, 24% as listed in pmc-11140152-delaydiff Table 1)"
+  ],
+  "concurrent_without_source_text": [
+   "Biswas and Sinha 2022 (DWT and CSP, six words 40.59%)",
+   "Dash et al. 2022 (six words, leave-one-out 21.53%)",
+   "Mahapatra and Bhuyan 2022 (six words, 96.49% as listed in sut-warren26_thesis, protocol not stated)"
+  ],
+  "unclassified": 0,
+  "later_without_source_text": [
+   "Kamble et al. 2022 (IEEE TIM, doi 10.1109/TIM.2022.3216673; SPWVD and CNN, six classes 60.42%, subject-independent as listed in pmc-11679664-srcls)",
+   "Kamble et al. 2023 (IEEE TIM, doi 10.1109/TIM.2023.3241973; rational dilation wavelet features and bagging, six classes 72.36%, subject-independent as listed in pmc-11679664-srcls; another listing places it on other recordings)"
+  ]
+ },
+ "prior_time_tally_rethinking-the-methods-and-algorithms-for-inner-speech-decoding-and-making-them-reproducible": {
+  "window": "prior = first public before 2021-09; [concurrent] 2021-09 to 2022-09 (target first public 2022-03, bioRxiv v1); [later] after 2022-09",
+  "population_prior_unique": 10,
+  "with_source_text": 4,
+  "classified": 10,
+  "design_counts": [
+   {
+    "design": "convolutional network as main decoder (Cooney 2019 SMC, Cooney 2019 Graz, Cooney 2020, Lee 2020, Tamm 2020, Lee 2021)",
+    "n": 6,
+    "of": 10
+   },
+   {
+    "design": "shallow classifier on hand-crafted features as main decoder (Pressel Coretto 2017, Biswas 2018, Garcia-Salinas 2018, Singh and Gumaste 2020)",
+    "n": 4,
+    "of": 10
+   },
+   {
+    "design": "input downsampled to 128 Hz (Cooney 2019 SMC per the target Sec. 2.2, Cooney 2020, Lee 2020; Biswas 2018 and Garcia-Salinas 2018 as listed by pmc-11679664-srcls)",
+    "n": 5,
+    "of": 10
+   },
+   {
+    "design": "native 1024 Hz input (Singh and Gumaste 2020, covariance features)",
+    "n": 1,
+    "of": 10
+   },
+   {
+    "design": "sampling rate fed to the decoder not stated or unknown",
+    "n": 4,
+    "of": 10
+   }
+  ],
+  "best_prior_six_words_within_subject": {
+   "pid": "doi-10.1109-tnsre.2021.3096874",
+   "value": 45.0,
+   "unit": "% accuracy",
+   "protocol": "per-subject 5-fold CV, 32 training and 8 test trials per class",
+   "first_public": "2021-07"
+  },
+  "best_prior_five_vowels_within_subject": {
+   "source": "target Table 2 entry for Cooney et al. 2019/2020",
+   "value": 32.75,
+   "unit": "% accuracy"
+  }
+ },
+ "target_reference_list_check_rethinking-the-methods-and-algorithms-for-inner-speech-decoding-and-making-them-reproducible": {
+  "note": "The target cites three decoders on these recordings: Pressel Coretto et al. 2017, Cooney et al. 2019 SMC and Cooney et al. 2020 (read), and no other; it cites neither Lee et al. 2020 (31.40%, six words) nor Lee et al. 2021 (45.00%, six words), both prior and both higher on its claimed task. Same-group earlier decoders on these recordings: none.",
+  "same_group_priors": 0
+ }
 }

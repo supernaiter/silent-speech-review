@@ -2932,6 +2932,36 @@ Topics searched for this component across the whole field, and the confirmed pap
 | 3d tongue motion visualization based on ultrasound image sequences | 2014 |  |
 | Improving ultrasound pose estimation accuracy by training on co-registered EMA data | 2024 |  |
 
+## unl-conicet-model-selection-and-split
+
+- Table: [`unl-conicet-model-selection-and-split.csv`](unl-conicet-model-selection-and-split.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders evaluated on the UNL-CONICET imagined-speech EEG recordings (Pressel Coretto et al. 2017; five Spanish vowels, six Spanish words, 15 participants, six electrodes), any class set; versions merged by title; reviews, dataset descriptions without a decoder, subject identification and decoders on other recordings excluded; every decoder on these recordings that the target cites is checked against the same rule. Design compared: how the test data are separated from the data used to choose hyperparameters and architecture (nested cross-validation; held-out selection split stated; selection data not stated) and the test protocol (per-subject k-fold; repeated random split; leave-one-subject-out). Boundary: early stopping on a validation split alone does not count as stated selection data for the architecture. prior = first public before 2021-09; [concurrent] 2021-09 to 2022-09 (target first public 2022-03); [later] after 2022-09.
+- Used in: [Rethinking the Methods and Algorithms for Inner Speech Decoding and Making Them Reproducible](../../reviews/rethinking-the-methods-and-algorithms-for-inner-speech-decoding-and-making-them-reproducible/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Classification of Imagined Speech Using Siamese Neural Network |  |  |
+| Interpreting Imagined Speech Waves with Machine Learning techniques |  |  |
+| Inner speech recognition through electroencephalographic signals |  |  |
+| Decoding Imagined Speech Based on Deep Metric Learning for Intuitive BCI Communication |  |  |
+| The limits of imagined-speech decoding from EEG: A cross-dataset comparison and critical evaluation | 2026 |  |
+| doi-10.21437-interspeech.2024-1289 |  |  |
+| Decoding imagined speech with delay differential analysis | 2024 |  |
+| Imagined Speech Classification Using Six Phonetically Distributed Words | 2022 |  |
+| Rethinking the Methods and Algorithms for Inner Speech Decoding and Making It Reproducible | 2022 |  |
+| Evaluation of Hyperparameter Optimization in Machine and Deep Learning Methods for Decoding Imagined Speech EEG | 2020 |  |
+| Recognition of EEG Signals from Imagined Vowels Using Deep Learning Methods |  |  |
+| Researching The Viability of Speech Imagery as a BCI Paradigm | 2026 |  |
+| Using articulated speech EEG signals for imagined speech decoding | 2024 |  |
+| Using articulated speech EEG signals for imagined speech decoding |  |  |
+| Decoding imagined speech with delay differential analysis | 2024 |  |
+| Decoding imagined speech with delay differential analysis | 2024 |  |
+| Rethinking the Methods and Algorithms for Inner Speech Decoding and Making Them Reproducible | 2022 |  |
+| Rethinking the Methods and Algorithms for Inner Speech Decoding and Ma | 2024 |  |
+| Evaluation of hyperparameter optimization in machine and deep learning methods for decoding imagined speech EEG | 2020 |  |
+| Evaluation of Hyperparameter Optimization in Machine and Deep Learning | 2020 |  |
+| Recognition of EEG Signals from Imagined Vowels Using Deep Learning Methods | 2021 |  |
+
 ## video-to-speech-output-evaluation
 
 - Table: [`video-to-speech-output-evaluation.csv`](video-to-speech-output-evaluation.csv) (6960 slot-filled, 165 pattern match, usual design in 83, 5 read in full)
