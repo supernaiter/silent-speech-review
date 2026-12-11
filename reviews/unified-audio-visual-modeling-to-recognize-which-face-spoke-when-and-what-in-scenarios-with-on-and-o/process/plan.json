@@ -1,0 +1,33 @@
+{
+ "target": "isca-makishima26b_interspeech",
+ "first_public": "2026-09",
+ "changed": [
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRS3 TED video, simulated one- to three-utterance mixtures (Makishima et al. 2025 lineage)",
+  "M02": "transcripts, quantized timestamps, face and off-screen tags from the mixing script",
+  "M03": "pre-training as in Makishima et al. 2025, then training without and with off-screen talkers, RAdam",
+  "M04": "overt speech, offline",
+  "M05": "single-channel audio, 96x96 grayscale mouth crops at 5 fps, three faces per sample",
+  "M06": "speech and video encoders concatenated under one Transformer encoder, serialized decoder (Makishima et al. 2025)",
+  "M07": "no language model",
+  "M09": "none",
+  "M10": "none",
+  "M11": "LRS3 transcripts and simulated timing; off-screen talkers simulated by withholding the face",
+  "M13": "no cost figures"
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "multi-talker-av-recognition-face-attributed-output",
+   "reuse": "published topic table, slug-suffixed keys only",
+   "inclusion_rule": "Audio-visual recognizers with two or more simultaneously transcribed talkers whose transcripts are tied to talkers, merged by real title, plus every decoder the target cites; classified by whether the output can mark a transcribed talker as having no visible face. Boundary: audio-visual diarization or active speaker detection without transcription, and single-talker recognition with occluded lips, are excluded.",
+   "metric": "VWER / VTER with off-screen talkers"
+  }
+ ],
+ "m12_point": "The off-screen superiority claim fails at one utterance (Table 1); the conventional model is never trained on off-screen data."
+}
