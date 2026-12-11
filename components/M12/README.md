@@ -1304,6 +1304,25 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that report recognition or reconstruction results on the Silent Speech Challenge archive (single speaker, silent TIMIT training, 100 WSJ0 5k test sentences) or that test on the same 100 SSC sentences with a new recording. Boundary: exclude studies that only cite the SSC, surveys that restate its numbers (kept in the pattern match), and studies on other ultrasound corpora; count versions once.
 - Used in: [Denoising Convolutional Autoencoder Based B-mode Ultrasound Tongue Image Feature Extraction](../../reviews/denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction/), [Updating the Silent Speech Challenge benchmark with deep learning](../../reviews/updating-the-silent-speech-challenge-benchmark-with-deep-learning/)
 
+## speech-decoding-information-and-coverage-measure
+
+- Table: [`speech-decoding-information-and-coverage-measure.csv`](speech-decoding-information-and-coverage-measure.csv) (6960 slot-filled, 36 pattern match, usual design in 7, 4 read in full)
+- Inclusion rule: Studies that decode speech content (phonemes, syllables, words, sentences, text or speech audio) from any recorded signal during attempted, imagined, overt or perceived speech and report, for their own decoder, an information-theoretic score (transfer rate, bits per trial, word or second, mutual information, channel capacity) or a lexical-coverage measure of the decoder vocabulary. Boundary: transfer rates quoted only for earlier systems, attention decoding, selection spellers, typing, handwriting, cursor and motor BCIs, reviews and datasets without a decoder are excluded; versions count once; candidates are main-text keyword matches for transfer rate, bits per unit, lexical or vocabulary coverage and out-of-vocabulary, plus the information-based measures the target cites.
+- Used in: [A Common Measure of Communication for Speech Brain-Computer Interfaces](../../reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding Imagined Speech and Computer Control using Brain Waves |  |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| Researching The Viability of Speech Imagery as a BCI Paradigm | 2026 |  |
+| A Continuous Silent Speech Recognition System for AlterEgo, a Silent Speech Interface | 2019 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Evaluation of an English language phoneme-based imagined speech brain | 2024 |  |
+| Direct classification of all American English phonemes using signals from functional speech motor cortex | 2014 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Deep learning as a tool for neural data analysis: Speech classification | 2019 |  |
+| How Many Bytes Can You Take Out Of Brain-To-Text Decoding? |  |  |
+
 ## spelling-language-model-contribution-test
 
 - Table: [`spelling-language-model-contribution-test.csv`](spelling-language-model-contribution-test.csv) (6960 slot-filled, 19 pattern match, usual design in 12, 8 read in full)

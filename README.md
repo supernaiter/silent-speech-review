@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **404 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **405 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (39) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (149) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (5) · [Lip & face video](#lip--face-video) (152) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (16) · [Other sensors](#other-sensors) (6)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (39) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (150) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (5) · [Lip & face video](#lip--face-video) (152) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (16) · [Other sensors](#other-sensors) (6)
 
 ## Start here
 
@@ -22,8 +22,9 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 381; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 382; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
+- [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
 - [A Transfer Learning Framework for Cross-Lingual Visual Speech Recognition with Script-Aware Transliteration](reviews/a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit/) (2026). On LRW-AR, 79.77% word accuracy trails the 85.85% (83.45% video-only) earlier result on the same split, as the authors note; the scratch baseline sits below all earlier systems there.
 - [A cross-species neural foundation model for end-to-end speech decoding](reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) (2026). Lowest published single-model brain-to-text WER at release (6.35% vs 8.00%, Brain-to-Text '24), but a later rerun from released encoders gives 7.877%; the gain is mostly encoder pretraining.
@@ -35,7 +36,6 @@ Each paper judged component by component against the usual approach and the curr
 - [Assessing True Generalisability of Audio-Visual Speech Recognisers](reviews/assessing-true-generalisability-of-audio-visual-speech-recognisers/) (2026). First audio-visual test set matched to LRS3 (best model 0.95% to 14.0% WER); the drop is real, but its causes (overfitting, duration) are not isolated and Auto-AVSR may overlap the test videos.
 - [Beyond Intelligibility: Minute-Long Lip-to-Speech](reviews/beyond-intelligibility-minute-long-lip-to-speech/) (2026). Passage-level LLM correction carries the gains; the cascade, one-minute test set and content measures are standard; headline ratios omit AlignDiT.
 - [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](reviews/brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features and phase vocoder standard, unablated; no listener test (evaluation, behind).
-- [Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding](reviews/brain2speech-net-intelligible-real-time-brain-to-speech-synthesis-without-text-decoding/) (2026). Text-free synthesis is shown, but its real time is throughput, not causal synthesis, unseen-sentence WER is 2.3 times the cascade, and intelligibility rests on ratings and ASR.
 
 ## The field in 13 components
 
@@ -163,6 +163,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 
 | Year | Paper | Task | Vocabulary | Speaker | Session | Online | Key result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026 | [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [A cross-species neural foundation model for end-to-end speech decoding](reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) | Sentence decoding from attempted speech (Brain-to-Text '24 and '25 holdouts) and imagined speech (50-word set) | Large-vocabulary attempted-speech sentences; 50 words for imagined speech | Two participants (T12, T15); pretraining also on other human and monkey recordings | T12: 25 sessions over four months; T15: 45 sessions over 20 months | Offline | Single-model cascade 6.35% WER on the Brain-to-Text '24 holdout and 4.06% on the '25 public holdout, against 8.00% for the best earlier single model with the same decoder; a later rerun from the released encoders gives 7.877% and 5.969%. LLM-merged ensembles 5.10% and 1.76% (2.21% at first public); end-to-end single model 15.67% and 11.06%, against 24.69% for the earlier end-to-end entry. |
 | 2026 | [Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings](reviews/accurate-decoding-of-natural-sentences-from-non-invasive-brain-recordings/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis](reviews/align-adversarial-learning-for-generalizable-speech-neuroprosthesis/) | Sentence decoding from intracortical arrays (phoneme CTC, 3-gram language model) across recording days | 125,000-word 3-gram language model | Participant-specific (T12, T15; one participant each with ALS) | Cross-session: whole held-out recording days (T12 splits 12-8-3, 15-5-3, 12-4-7; T15 5-13-4 or 5-13-3) | Attempted speech (T12 vocalised but unintelligible) | 46.50% vs 60.01% WER (time-masked Transformer) on the first unseen test day of the 12-4-7 split, 5 seeds, no adaptation |
