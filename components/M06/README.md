@@ -2677,6 +2677,31 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The brain-signal language-decoder population of the published brain-text tables (any recording modality; multi-word language output; versions merged). Design compared: whether channels or electrodes are grouped by scalp or cortical region and encoded by separate region-specific encoders whose outputs are fused, versus one encoder over all channels. Boundary: channel selection or attention weights over a single encoder do not count; separate encoders per recording modality do not count. prior = first public before 2023-11; [concurrent] 2023-11 to 2024-11 (target first public 2024-05, arXiv v1); [later] after 2024-11.
 - Used in: [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../../reviews/eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/), [Language Reconstruction with Brain Predictive Coding from fMRI Data](../../reviews/language-reconstruction-with-brain-predictive-coding-from-fmri-data/)
 
+## brain-semantic-text-decoding-intermediate-representation
+
+- Table: [`brain-semantic-text-decoding-intermediate-representation.csv`](brain-semantic-text-decoding-intermediate-representation.csv) (7345 slot-filled, 383 pattern match, usual design in 11, 7 read in full)
+- Inclusion rule: Decoders that turn brain signals (scalp EEG, MEG, fMRI, fNIRS, ECoG, sEEG or intracortical) recorded while people read, heard or imagined language into open, generated text that restates the meaning (sentences or word sequences not limited to a closed candidate set). Boundary: speech-production, motor and handwriting decoders (articulatory or phonetic route), closed-set classification or retrieval of words, concepts, sentences or passages, image or video captioning, encoding and neuroscience studies, evaluation re-analyses of earlier decoders, datasets, reviews and non-brain signals are excluded; versions of one study count once; works the target cites are screened and decoders without a record are added. Design compared: what the decoder predicts before text is written (a token sequence generated directly, one sentence-level embedding, language-model candidates scored against brain responses, or decoded word-level units that guide a language model). prior = first public before 2025-04; [concurrent] 2025-04 to 2026-04 (target first public 2025-10, OpenReview); [later] after 2026-04.
+- Used in: [Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding](../../reviews/assembling-the-mind-s-mosaic-towards-eeg-semantic-intent-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Brain2Word: Decoding Brain Activity for Language Generation | 2020 |  |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| BrainLLM: Generative Language Decoding from Brain Recordings | 2023 |  |
+| NeuSpeech: Decode Neural signal as Speech |  |  |
+| MapGuide: A Simple yet Effective Method to Reconstruct Continuous Language from Brain Activities |  |  |
+| EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer |  |  |
+| Open-vocabulary Auditory Neural Decoding Using fMRI-prompted LLM | 2024 |  |
+| How Many Bytes Can You Take Out Of Brain-To-Text Decoding? |  |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024 |  |
+| MindSpeech: Continuous Imagined Speech Decoding using High-Density fNIRS and Prompt Tuning for Advanced Human-AI Interaction |  |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| On Creating A Brain-To-Text Decoder |  |  |
+| Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding |  |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2022 |  |
+| Semantic language decoding across participants and stimulus modalities | 2025 |  |
+
 ## brain-to-text-benchmark-decoder
 
 - Table: [`brain-to-text-benchmark-decoder.csv`](brain-to-text-benchmark-decoder.csv) (7345 slot-filled, 19 pattern match, usual design in 15, 7 read in full)
