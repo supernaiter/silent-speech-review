@@ -1,0 +1,12 @@
+{
+ "short": "Cannot be placed on any benchmark because the test corpus is unnamed; read as LRS2, its 6.2% clean WER trails a 2021 result of 4.2%. Its two-way cross-attention fusion has earlier uses.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Audio-visual WER with noise added to the audio (clean to -5 dB) on a corpus named only as 'e.g., LRS2 / GRID'; nearest named benchmark clean LRS2 audio-visual WER",
+  "paper": "6.2% clean, 21.7% at 0 dB, 29.3% at -5 dB (Table 3); visual-only 32.5% clean",
+  "prior_best": "Clean LRS2: 4.2% with LRS2-only training, 3.7% with LRW pre-training [@ma2021conformers]; GRID unseen speakers, visual only: 11.4% [@assael2016lipnet]",
+  "today": "Clean LRS2: 1.4% [@rouditchenko2024whisperflamingo]",
+  "basis": "The paper names no test corpus, split or noise set, so no published result shares its condition; read as LRS2 its clean audio-visual and audio-only values trail Ma et al., read as GRID its visual-only value trails LipNet."
+ },
+ "position": "The headline, 6.2% WER clean and 29.3% at -5 dB [@rimada2026attention], cannot be placed on any benchmark at publication or today, because the test corpus is named only as \"e.g., LRS2 / GRID\" (Table 2); read as LRS2, its clean 6.2% trails the 4.2% of Ma et al. with LRS2-only training in 2021 [@ma2021conformers] and the 1.4% of Whisper-Flamingo today [@rouditchenko2024whisperflamingo], and read as GRID with held-out speakers, its visual-only 32.5% is about three times LipNet's 11.4% [@assael2016lipnet]<!--calc-->. Its one changed component, cross-modal attention in both directions, is standard: 24 of 231 earlier AVSR decoders already fuse by cross-modal attention and 5 do so in both directions, among them MLCA-AVSR [@wang2024mlca], which the paper cites (Appendix). Its gain over concatenation, 0.6 points clean and 6.6 at -5 dB<!--calc-->, is measured against a baseline that at -5 dB is worse than the visual-only model (35.9% against 33.4%). Table 3 also contradicts the method: the visual-only WER rises from 32.5% to 33.4% as only the audio SNR falls, although acoustic corruption \"did not affect the visual stream\" (Sec. 5). Seeds and significance are asserted (Sec. 6) with no spread or test, and real-time factor, parameter count, CER and ablation values are announced without values (Secs. 4, 7; Fig. 4)."
+}
