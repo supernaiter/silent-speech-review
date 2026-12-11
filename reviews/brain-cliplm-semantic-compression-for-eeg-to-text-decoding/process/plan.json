@@ -1,0 +1,39 @@
+{
+ "target": "arxiv-2604.16370",
+ "first_public": "2026-03",
+ "window": "prior before 2025-09; concurrent 2025-09 to 2026-09; later after 2026-09",
+ "changed": [
+  "M06",
+  "M07"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "silent reading of ZuCo sentences (ZuCo lineage)",
+  "M02": "lemmatized content-word labels from the displayed sentence; 100-item keyword vocabulary (Zhou et al. 2024 lineage)",
+  "M03": "sentence-disjoint 80/10/10 split and leave-one-subject-out folds (Zheng et al. lineage)",
+  "M04": "silent reading with eye-tracking fixations defining word segments (Wang and Ji lineage)",
+  "M05": "ZuCo 105-channel EEG, 840-dimensional eight-band word features (Wang and Ji lineage)",
+  "M08": "one generated sentence",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "displayed ZuCo sentences",
+  "M12": "Top-k sentence retrieval against the task sentence pool, BLEU/ROUGE/BERTScore",
+  "M13": "offline analysis of public data"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "eeg-reading-text-intermediate-semantic-target",
+   "inclusion_rule": "Decoders that output sentence-level text, or rank sentences, from scalp EEG recorded while participants read sentences (ZuCo, ChineseEEG and similar reading corpora), including re-evaluations of such decoders and decoders the target cites; versions merged. Design compared: the decoding target, either the full sentence (sequence-to-sequence or EEG-conditioned language-model generation) or an intermediate set of content words or semantic units recovered from EEG and then turned into a sentence. Excluded: datasets without a decoder, reviews, listening, speech-production and imagined-speech studies, word- or concept-classification only, passage retrieval for a query.",
+   "pattern": "scalp EEG with ZuCo / EEG-to-text / reading terms in the index text, plus ZuCo in the paper text",
+   "metric": "Top-5 sentence retrieval (higher)"
+  },
+  {
+   "slot": "M07",
+   "topic": "eeg-reading-text-retrieval-augmented-generation",
+   "inclusion_rule": "Same population and window as the M06 topic. Design compared: the use-time language prior, either a pretrained sequence-to-sequence decoder with no external text, a large language model that generates or refines the sentence, corpus retrieval as the output itself, or retrieval of corpus sentences fed to a language model (retrieval-augmented generation). Boundary: a language model used only to build training targets does not count.",
+   "pattern": "same as M06",
+   "metric": "Top-5 sentence retrieval (higher)"
+  }
+ ]
+}

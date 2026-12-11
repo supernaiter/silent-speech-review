@@ -1,0 +1,12 @@
+{
+ "short": "Retrieves 67.6% of ZuCo sentences in the top five, with no matched earlier result; the retrieval library is the evaluation pool, and removal of the test sentence is never stated.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "ZuCo reading EEG, sentence retrieval of the generated output against the task sentence pool (Top-5); shared BLEU-1",
+  "paper": "67.6% Top-5 over pools of 300 to 407 sentences; BLEU-1 22.4",
+  "prior_best": "ETER 37.5% recall@5 on Task 1 sentences with at least five keyword sets [@zhou2024eter] (different pool and selection)",
+  "today": "no later result on the same pools; [concurrent] Guiding LLMs BLEU-1 21.3 as reprinted by the target [@zheng2026guiding]",
+  "basis": "No earlier or later study scores retrieval on the full ZuCo task pools; the closest prior uses a smaller keyword-filtered subset and the BLEU-1 comparison rests on reprinted values with differing text encoders."
+ },
+ "position": "The headline, 67.6% Top-5 sentence retrieval from ZuCo pools of 300 to 407 sentences, has no matched earlier or later result: the closest prior, ETER, retrieved 37.5% at recall@5 on a keyword-filtered subset, and the paper's BLEU-1 of 22.4 is 1.1 points above the reprinted 21.3 of the [concurrent] Guiding LLMs. Its decoding target (M06), ordered content-word anchors, is standard: ETER decoded per-word keyword sets from ZuCo EEG over a 100-word vocabulary first. Its retrieval-augmented LLaMA-2 step (M07) is not reported where it matters: the library is the full task sentence set, also the evaluation pool, and removal of the test sentence is not stated (Secs. 3.3.2, 3.4). Retrieval lifts Top-5 from 52.3% to 67.6% (Table 2), as selecting a retrieved target sentence would. Without retrieval, the anchor route leads full-sentence decoding by 9.8 points (38.2% against 28.4%), not 39.2. EEG-derived anchors do beat random ones, 67.6% against 12.3% (Table 4); that the system reconstructs rather than selects sentences is unsupported."
+}
