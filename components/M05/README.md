@@ -134,6 +134,77 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include silent-speech recognition studies using facial surface EMG that specify or compare electrode, channel, or muscle placement and relate the configuration to word-recognition performance. Boundary: exclude EMG studies without placement or muscle details and studies that change only the decoder or signal-processing method.
 - Used in: [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../../reviews/knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/), [Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face](../../reviews/speech-recognition-for-vocalized-and-subvocal-modes-of-production-using-surface-emg-signals-from-the/)
 
+## head-worn-silent-command-sensing-principle
+
+- Table: [`head-worn-silent-command-sensing-principle.csv`](head-worn-silent-command-sensing-principle.csv) (7329 slot-filled, 76 pattern match, usual design in 22, 3 read in full)
+- Inclusion rule: Word, phrase or command classifiers from worn non-camera sensors on the head, face or neck (glasses, earables, headphones, headsets, masks, skin-attached electrodes and patches), silent or voiced articulation, first public before the target's concurrent window (before 2024-05, prior) or within six months of it (concurrent); the design compared is the sensing principle. Boundary: camera and depth-camera lip reading, ultrasound and MRI imaging, intraoral, articulograph and implanted-magnet sensing, EEG, MEG and intracranial decoding, speech-audio microphone input (whisper, murmur), sensors placed in front of the speaker, continuous speech recognizers and reviews are excluded; versions count once; the earlier face- and neck-sensor word classifiers of the E-MASK review population, the studies the target cites and known head-worn command recognizers are included even when known only from their abstracts.
+- Used in: [Silent Speech Eyewear Interface: Silent Speech Recognition Method Using Eyewear and an Ear-Mounted Microphone with Infrared Distance Sensors](../../reviews/silent-speech-eyewear-interface-silent-speech-recognition-method-using-eyewear-and-an-ear-mounted-mi/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency |  |  |
+| Robust Dual-Modal Speech Keyword Spotting for XR Headsets | 2024 |  |
+| Wearable intelligent throat enables natural speech in stroke patients with dysarthria |  |  |
+| Silent Speech Sentence Recognition with Six-Axis Accelerometers using Conformer and CTC Algorithm |  |  |
+| Wireless Silent Speech Interface Using Multi-Channel Textile EMG Sensors Integrated into Headphones |  |  |
+| doi-10.1038-s41467-022-33457-9 |  |  |
+| doi-10.1038-s41467-025-68228-9 |  |  |
+| All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics |  |  |
+| doi-10.1038-s41528-024-00315-1 |  |  |
+| doi-10.1044-2021_jslhr-20-00257 | 2021 |  |
+| doi-10.1109-tim.2025.3583386 |  |  |
+| A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction | 2024 |  |
+| HPSpeech: Silent Speech Interface for Commodity Headphones |  |  |
+| Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities | 2020 |  |
+| Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor |  |  |
+| Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments | 2024 |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| A user-friendly headset for radar-based silent speech recognition | 2022 |  |
+| A User-Friendly Headset for Radar-Based Silent Speech Recognition |  |  |
+| A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction | 2024 |  |
+| A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction | 2024 |  |
+| A data-efficient and easy-to-use lip language interface based on wearable | 2024 |  |
+| A data-efficient and easy-to-use lip language interface based on weara | 2024 |  |
+| Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments | 2024 |  |
+| Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments | 2024 |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| Wearable intelligent throat enables natural speech in stroke patients with dysarthria | 2026 |  |
+| Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities | 2020 |  |
+| Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor | 2021 |  |
+| A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient | 2022 |  |
+| Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | 2022 |  |
+| Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | 2022 |  |
+| Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | 2022 |  |
+| Force-induced ion generation in zwitterionic hydrogels for a sensitive silent-speech sensor | 2023 |  |
+| EchoSpeech: Continuous Silent Speech Recognition on Minimally-obtrusive Eyewear Powered by Acoustic Sensing | 2023 |  |
+| EarCommand: "Hearing" Your Silent Speech Commands In Ear | 2022 |  |
+| MuteIt: Jaw Motion Based Unvoiced Command Recognition Using Earable | 2022 |  |
+| Derma: Silent Speech Interaction Using Transcutaneous Motion Sensing | 2021 |  |
+| Silent Speech Eyewear Interface: Silent Speech Recognition Method using Eyewear with Infrared Distance Sensors | 2022 |  |
+| E-MASK: A Mask-Shaped Interface for Silent Speech Interaction with Flexible Strain Sensors | 2022 |  |
+| Unvoiced: Designing an LLM-assisted Unvoiced User Interface using Earables | 2024 |  |
+| dtic-ada410037 | 2001 |  |
+| isca-manabe03_eurospeech | 2003 |  |
+| doi-10.1109-asru.2005.1566521 | 2005 |  |
+| isca-walliczek06_interspeech | 2006 |  |
+| isca-meltzner08-subvocal | 2008 |  |
+| isca-deng09-semgdisord | 2009 |  |
+| isca-sridhar10_interspeech | 2010 |  |
+| isca-raugas10 | 2010 |  |
+| doi-10.5220-0003786100910100 | 2012 |  |
+| isca-freitas14_interspeech | 2014 |  |
+| doi-10.5772-60467 | 2016 |  |
+| doi-10.1126-sciadv.1601185 | 2016 |  |
+| doi-10.15439-2017f153 | 2017 |  |
+| doi-10.1145-3172944.3172977 | 2018 |  |
+| doi-10.1088-1742-6596-1438.1.012032 | 2020 |  |
+| doi-10.1038-s41378-019-0127-5 | 2020 |  |
+| doi-10.1109-jbhi.2020.3034158 | 2020 |  |
+| doi-10.1088-1741-2552-abca14 | 2021 |  |
+| doi-10.1088-1757-899x-1062-1-012055 | 2021 |  |
+| SilentMask: Mask-type Silent Speech Interface with Measurement of Mouth Movement | 2021 |  |
+| Feasibility Study on Vocal Command Recognition using a Face-Mask with Printed Strain Gauge toward Silent Speech Interaction | 2021 |  |
+
 ## imagined-speech-eeg-a-priori-electrode-subset
 
 - Table: [`imagined-speech-eeg-a-priori-electrode-subset.csv`](imagined-speech-eeg-a-priori-electrode-subset.csv) (7329 slot-filled, 167 pattern match, usual design in 31, 3 read in full)
