@@ -226,6 +226,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Non-Invasive Silent Phoneme Recognition Using Microwave Signals | 2018 |  |
 | We Can Hear You with Wi-Fi! | 2016 |  |
 
+## depth-sensing-speech-recognition
+
+- Table: [`depth-sensing-speech-recognition.csv`](depth-sensing-speech-recognition.csv) (7329 slot-filled, 43 pattern match, usual design in 8, 7 read in full)
+- Inclusion rule: Systems classified by how depth enters the recogniser: depth fused with colour, grey-level or audio streams (a depth-only stream result may also be reported) versus depth as the sole system input; task level and speaking mode recorded per study. Population: automatic recognisers of speech content (phonemes or visemes, isolated words, digit strings, phrases or sentences) whose input includes per-frame depth or 3D facial surface data, from an active depth sensor (time-of-flight, structured light, Kinect, RealSense, TrueDepth) or from stereo reconstruction; first public before 2023-11 is prior, 2023-11 to 2024-11 is concurrent (target first public 2024-05), later than that is later. Excluded: corpora whose recognisers do not take depth, depth cameras used only for landmark or skeleton tracking, speaker or emotion recognition, clinical kinematics, synthesis and animation, perception and neural studies, surveys. Versions count once.
+- Used in: [Watch Your Mouth: Silent Speech Recognition with Depth Sensing](../../reviews/watch-your-mouth-silent-speech-recognition-with-depth-sensing/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cascade Gray-Stereo Visual Feature Extraction Method For Visual and Audio-Visual Speech Recognition | 2017 |  |
+| Deep Learning-Based Lip-Reading for Vocal Impaired Patient Rehabilitation | 2025 |  |
+| Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect | 2012 |  |
+| Audio-Visual Multilevel Fusion for Speech and Speaker Recognition | 2008 |  |
+| Enhancing Multimodal Silent Speech Interfaces with Feature Selection | 2014 |  |
+| A comparative study of 2D and 3D lip tracking methods for AV ASR | 2008 |  |
+| 3D lip tracking and co-inertia analysis for improved robustness of audio-video automatic speech recognition | 2005 |  |
+| Consonant Classification in Mandarin Based on the Depth Image Feature: A Pilot Study | 2019 |  |
+| isca-tamura17_avsp |  |  |
+| MAVD: The First Open Large-Scale Mandarin Audio-Visual Dataset with Depth Information | 2023 |  |
+| Improving the Performance of Automatic Lip-Reading Using Image Conversion Techniques | 2024 |  |
+| Speech recognition using an English multimodal corpus with integrated image and depth information | 2024 |  |
+
 ## du-in-seeg-word-channel-selection
 
 - Table: [`du-in-seeg-word-channel-selection.csv`](du-in-seeg-word-channel-selection.csv) (7329 slot-filled, 6 pattern match, usual design in 2, 3 read in full)
