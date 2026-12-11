@@ -1,0 +1,35 @@
+{
+ "target": "isca-gergen16_interspeech",
+ "aliases": [
+  "isca-gergen16-streamw"
+ ],
+ "first_public": "2016-09",
+ "window": "prior before 2016-03; [concurrent] 2016-03 to 2017-03; [later] after 2017-03",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "GRID subset, 90/5/5 split, speaker-dependent; no new data.",
+  "M02": "Word labels for HMM training; transcripts also enter the stream-weight search.",
+  "M03": "Speaker-dependent word HMMs, as in the CHMM lineage of the same group.",
+  "M04": "Voiced read GRID sentences, offline.",
+  "M05": "Microphone and frontal camera; DCT features of the mouth region; clean video.",
+  "M07": "GRID grammar, 51 words.",
+  "M08": "Word sequence.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "GRID transcripts.",
+  "M13": "No runtime reported; 4 turbo iterations.",
+  "M12": "Oracle bounds on the GRID development set for all weighting schemes, as the authors state; nine noise conditions; no significance test."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "AVSR decoders of one filtered lip-reading decoder population (269 unique AVSR studies; target and its second record excluded), dated against 2016-09, classified by the fusion design the main text names: multi-stream or coupled HMMs with stream weights, dynamic, estimated or learned stream weights, oracle stream weights computed from the transcript, turbo or iterative decoding, a discriminative (MCE, MMI) weight criterion, weights freed from the sum-to-one constraint, feature concatenation, and deep multimodal fusion. Boundary: mention counts (upper bounds), related-work mentions included; versions count once; turbo-decoding AVSR works the target cites that the collection lacks (Shivappa et al. 2008, Receveur et al. 2014 and 2016) are named as cited antecedents, not counted.",
+   "metric": "average word accuracy over clean, babble and white noise at 0-15 dB on GRID"
+  }
+ ]
+}
