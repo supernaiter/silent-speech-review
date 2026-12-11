@@ -3435,6 +3435,55 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading decoders in the filtered population, classified by how they adapt or normalise a visual recognizer to a speaker: model adaptation (MLLR, MAP), feature or speaker mean normalisation, fine-tuning on target-speaker data, speaker embeddings or adaptors (i-vectors, user-dependent padding, LHUC), adversarial speaker removal. Boundary: a study counts under every design its full text names, related-work mentions included (upper bound); acoustic-only adaptation without a visual stream is excluded; versions count once; dated against 2008-09.
 - Used in: [Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition](../../reviews/adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn/), [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../../reviews/improving-speaker-independent-lipreading-with-domain-adversarial-training/), [Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech](../../reviews/lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech/), [Speaker-adaptive Lip Reading with User-dependent Padding](../../reviews/speaker-adaptive-lip-reading-with-user-dependent-padding/), [The challenge of multispeaker lip-reading](../../reviews/the-challenge-of-multispeaker-lip-reading/)
 
+## wearable-mechanical-speech-decoder-wear-and-user-adaptation
+
+- Table: [`wearable-mechanical-speech-decoder-wear-and-user-adaptation.csv`](wearable-mechanical-speech-decoder-wear-and-user-adaptation.csv) (1526 slot-filled, 29 pattern match, usual design in 5, 5 read in full)
+- Inclusion rule: Same population as the M05 transduction topic (worn skin-motion sensors on face, jaw or neck); the design compared is how the decoder handles wear (re-attachment, tightness, placement) and new users: none stated, a re-attachment test only, fine-tuning or transfer to new users or sessions, a geometric misalignment calibration at donning, or a measured wear state given to the classifier as a learned input. Labels come from the main text of each study (keyword search over re-attachment, tightness, calibration, misalignment, fine-tuning, transfer and cross-user terms, then the matching passage).
+- Used in: [Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise](../../reviews/soft-multiaxial-strain-mapping-interface-with-ai-driven-decoding-for-silent-speech-in-noise/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency |  |  |
+| Wearable intelligent throat enables natural speech in stroke patients with dysarthria |  |  |
+| TENG-Based Self-Powered Silent Speech Recognition Interface: from Assistive Communication to Immersive AR/VR Interaction | 2025 |  |
+| A silent speech interface with machine learning recognition model using microneedle array electrodes and polymer-based strain sensors |  |  |
+| Decoding lip language using triboelectric sensors with deep learning | 2022 |  |
+| doi-10.1038-s41467-022-33457-9 |  |  |
+| doi-10.1038-s41467-023-35893-7 |  |  |
+| doi-10.1038-s41467-025-68228-9 |  |  |
+| doi-10.1038-s41528-024-00315-1 |  |  |
+| doi-10.1145-3519391.3519399 |  |  |
+| Electrospun Surface-Modified Epidermal Strain Sensors Enable Silent Speech and Hand Gesture Recognition for Virtual Reality Interaction | 2026 |  |
+| Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor |  |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise | 2026 |  |
+| nano-16-00520-silentgesture | 2026 |  |
+| Flexible Self-Powered Low-Decibel Voice Recognition Mask | 2024 |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| TENG-Based Self-Powered Silent Speech Recognition Interface: from Assistive Communication to Immersive AR/VR Interaction | 2026 |  |
+| TENG-Based Self-Powered Silent Speech Recognition Interface: from Assistive Communication to Immersive AR/VR Interaction | 2026 |  |
+| Wearable intelligent throat enables natural speech in stroke patients with dysarthria | 2026 |  |
+| Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise | 2026 |  |
+| Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noisy Environments | 2026 |  |
+| Electrospun Surface-Modified Epidermal Strain Sensors Enable Silent Speech and Hand Gesture Recognition for Virtual Reality Interaction | 2026 |  |
+| An in-sensor communication electronic textile for imperceptible and ultrarobust silent speech communication | 2026 |  |
+| Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor | 2021 |  |
+| Decoding lip language using triboelectric sensors with deep learning | 2022 |  |
+| Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | 2022 |  |
+| Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | 2022 |  |
+| Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | 2022 |  |
+| Force-induced ion generation in zwitterionic hydrogels for a sensitive silent-speech sensor | 2023 |  |
+| NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction |  |  |
+| doi-10.1109-access.2024.3356597 |  |  |
+| A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction | 2024 |  |
+| Silent Speech Eyewear Interface: Silent Speech Recognition Method Using Eyewear and an Ear-Mounted Microphone with Infrared Distance Sensors | 2024 |  |
+| A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction | 2024 |  |
+| A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction | 2024 |  |
+| A data-efficient and easy-to-use lip language interface based on wearable | 2024 |  |
+| A data-efficient and easy-to-use lip language interface based on weara | 2024 |  |
+| Silent Speech Eyewear Interface: Silent Speech Recognition Method Using Eyewear and an Ear-Mounted Sensor | 2024 |  |
+| Efficient Sensor Configuration for Accelerometer-based Silent Speech Interfaces | 2026 |  |
+
 ## word-concatenation-sentence-training-data
 
 - Table: [`word-concatenation-sentence-training-data.csv`](word-concatenation-sentence-training-data.csv) (1526 slot-filled, 54 pattern match, usual design in 17, 3 read in full)
