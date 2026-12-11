@@ -1,0 +1,33 @@
+{
+ "target": "arxiv-2001.00854",
+ "setting_definition": "Automatic cued speech recognition: systems that recognise cued speech (hand cues, lip stream or both) from video into phonemes, syllables or words, any language.",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "One French normal-hearing cuer codes and speaks 238 sentences twice (LM corpus)",
+  "M02": "Phoneme labels from audio forced alignment; manually annotated hand targets for the lag model",
+  "M03": "Small CNNs trained from scratch on the cuer's data, as in the 2018 tandem system; hand training segments shifted by the lag model",
+  "M04": "Cued speech produced while speaking aloud",
+  "M05": "RGB video 720x576 at 50 fps, no markers",
+  "M07": "No lexicon or language model",
+  "M08": "Phoneme sequence",
+  "M09": "None: offline",
+  "M10": "None: offline",
+  "M11": "Audio forced alignment, manual post-check of transcriptions",
+  "M13": "Offline GPU training"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "cued-speech-lip-hand-asynchrony",
+   "inclusion_rule": "Automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables or words) classified by how lip and hand streams are combined in time: lip only; synchronous fusion with no lag compensation at decoding; hand lag compensated at decoding (isolated targets or continuous decoding); learned alignment. Boundary: cue synthesis, perception and neuroimaging studies, temporal segmentation or hand-only classification without a lip-hand recogniser, and system definitions without a recogniser are excluded; versions count once (EUSIPCO 2019 is the first version of the target, first public 2019-09); first public within six months of 2019-09 is concurrent.",
+   "pattern": "ledger: cued speech, cuer, cued-speech",
+   "design_field": "classification of the filtered systems by lip-hand temporal combination",
+   "metric": "phoneme correctness, accuracy or CER on the French single-cuer corpus"
+  }
+ ]
+}
