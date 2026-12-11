@@ -1,0 +1,41 @@
+{
+ "target": "doi-10.3389-fnhum.2025.1668935",
+ "first_public": "2025-10",
+ "window": "prior before 2025-04; concurrent 2025-04 to 2026-04; later after 2026-04",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "silent repetition of a visually presented word, from the public recordings",
+  "M02": "word labels only",
+  "M03": "leave-one-subject-out training on three participants, no calibration on the test participant",
+  "M04": "offline inner speech of 8 words from 4 participants (Lulea recordings)",
+  "M05": "73 recorded channels including external electrodes",
+  "M07": "none, closed set",
+  "M08": "10 output labels while the task is described as 8 words",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "event codes in the recordings",
+  "M13": "offline; parameter and MAC counts given; no code"
+ },
+ "population": "Word-level decoders evaluated on the Lulea eight-word social/numerical inner-speech recordings (the separately recorded EEG/fMRI dataset of Simistira Liwicki et al., OpenNeuro ds004196, and the simultaneous EEG-fMRI dataset, ds006033), any modality, any class subset; versions merged; dataset descriptors without a decoding result, reviews, and analyses without a decoder excluded; decoders the target cites are checked against the same rule.",
+ "topics": [
+  {
+   "slot": "M12",
+   "topic": "luleaa-inner-speech-word-set-class-set-and-chance",
+   "inclusion_rule": "Population above. Design compared: the class set scored (eight words; four words of one category; two categories; word pairs; words plus non-word events) and whether chance accuracy is stated. Boundary: a study counts once per paper even when it reports several class sets.",
+   "pattern": "ledger: bimodal dataset, ds004196, ds006033, Simistira, inner speech with social/numerical; main text: Simistira Liwicki, ds004196, ds006033, bimodal dataset titles",
+   "metric": "accuracy (higher), only within the same class set"
+  },
+  {
+   "slot": "M06",
+   "topic": "luleaa-inner-speech-word-set-decoder-family",
+   "inclusion_rule": "Same population. Design compared: decoder family on the EEG side: hand-crafted features with a shallow classifier (random forest, SVM, LDA); convolutional network (EEGNet, CNN); network with an attention or transformer layer. Boundary: an attention layer used only for modality fusion counts as attention.",
+   "pattern": "same as M12",
+   "metric": "accuracy (higher), only within the same class set"
+  }
+ ]
+}

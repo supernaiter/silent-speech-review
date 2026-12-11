@@ -1101,6 +1101,34 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Visual-only word-level lip reading evaluated on the English LRW benchmark (500 words, BBC clips) with top-1 accuracy on its test set. Boundary: LRW-1000 / CAS-VSR-W1k and other-language LRW variants are excluded; audio-visual results count only when a visual-only figure is also reported; results that feed word-boundary indicators to the model are kept but labelled; versions of one study count once.
 - Used in: [Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition](../../reviews/can-we-read-speech-beyond-the-lips-rethinking-roi-selection-for-deep-visual-speech-recognition/), [Combining Residual Networks with LSTMs for Lipreading](../../reviews/combining-residual-networks-with-lstms-for-lipreading/), [Deformation Flow Based Two-Stream Network for Lip Reading](../../reviews/deformation-flow-based-two-stream-network-for-lip-reading/), [Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading](../../reviews/distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading/), [Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource](../../reviews/landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource/), [Learn an Effective Lip Reading Model without Pains](../../reviews/learn-an-effective-lip-reading-model-without-pains/), [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../../reviews/learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/), [Lip-reading with Densely Connected Temporal Convolutional Networks](../../reviews/lip-reading-with-densely-connected-temporal-convolutional-networks/), [Lipreading using Temporal Convolutional Networks](../../reviews/lipreading-using-temporal-convolutional-networks/), [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../../reviews/lira-learning-visual-speech-representations-from-audio-through-self-supervision/), [Multi-Grained Spatio-temporal Modeling for Lip-reading](../../reviews/multi-grained-spatio-temporal-modeling-for-lip-reading/), [Mutual Information Maximization for Effective Lip Reading](../../reviews/mutual-information-maximization-for-effective-lip-reading/), [Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading](../../reviews/pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading/), [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/), [Training Strategies for Improved Lip-reading](../../reviews/training-strategies-for-improved-lip-reading/)
 
+## luleaa-inner-speech-word-set-class-set-and-chance
+
+- Table: [`luleaa-inner-speech-word-set-class-set-and-chance.csv`](luleaa-inner-speech-word-set-class-set-and-chance.csv) (6960 slot-filled, 16 pattern match, usual design in 3, 5 read in full)
+- Inclusion rule: Word-level decoders evaluated on the Lulea eight-word social/numerical inner-speech recordings (OpenNeuro ds004196, separately recorded EEG and fMRI; ds006033, simultaneous EEG-fMRI), any modality and class subset; versions merged; dataset descriptors without a decoding result, reviews and analyses without a decoder excluded. Design compared: class set scored (eight words; four words of one category; two categories; word pairs; words plus non-word events) and whether chance is stated. prior = first public before 2025-04; [concurrent] 2025-04 to 2026-04 (target first public 2025-10, version of record); [later] after 2026-04.
+- Used in: [Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer on bimodal EEG-fMRI data](../../reviews/deep-learning-for-inner-speech-recognition-a-pilot-comparative-study-of-eegnet-and-a-spectro-tempora/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI | 2024 |  |
+| Performance of data-driven inner speech decoding with same-task EEG-fMRI data fusion and bimodal models |  |  |
+| Bimodal pilot study on inner speech decoding reveals the potential of combining EEG and fMRI | 2022 |  |
+| Bimodal electroencephalography-functional magnetic resonance imaging dataset for inner-speech recognition | 2023 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2026 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2025 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2026 |  |
+| Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer on bimodal EEG-fMRI data | 2025 |  |
+| Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI |  |  |
+| Researching The Viability of Speech Imagery as a BCI Paradigm | 2026 |  |
+| Deep learning for inner speech recognition: EEGNet vs spectro-temporal Transformer on bimodal EEG-fMRI | 2025 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2026 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model |  |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model (v3; 2 approved with reservations) | 2026 |  |
+| EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model | 2026 |  |
+| Bimodal electroencephalography-functional magnetic resonance imaging dataset | 2023 |  |
+| Bimodal electroencephalography-functional magnetic resonance imaging dataset for inner-speech recognition | 2023 |  |
+| Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer on bimodal EEG-fMRI data | 2025 |  |
+| Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer | 2025 |  |
+
 ## mandarin-lipreading-speaker-split-and-variability
 
 - Table: [`mandarin-lipreading-speaker-split-and-variability.csv`](mandarin-lipreading-speaker-split-and-variability.csv) (6960 slot-filled, 62 pattern match, usual design in 2, 5 read in full)
