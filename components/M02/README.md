@@ -789,6 +789,35 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Machine translation of cortical activity to text with an encoder-decoder framework | 2020 |  |
 | Machine translation of cortical activity to text with an encoder-decoder framework | 2020 |  |
 
+## keyword-query-encoder-supervision
+
+- Table: [`keyword-query-encoder-supervision.csv`](keyword-query-encoder-supervision.csv) (31 slot-filled, 22 pattern match, usual design in 5, 3 read in full)
+- Inclusion rule: Same population and prior set as M06/visual-keyword-spotting, each included decoder labelled from its own method section by the supervision that shapes the keyword or word representation: training-only phonetic targets (a pronunciation decoder dropped at use time); pronunciation lexicon or letter-to-sound applied at search or use time; phoneme sequences as query input; grapheme-only or word-class labels; and whether keyword time boundaries are used in training. Boundary: supervision of the visual front end alone does not count; audio-only spotters are excluded.
+- Used in: [Zero-shot keyword spotting for visual speech recognition in-the-wild](../../reviews/zero-shot-keyword-spotting-for-visual-speech-recognition-in-the-wild/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Deep word embeddings for visual speech recognition |  |  |
+| Zero-shot keyword spotting for visual speech recognition in-the-wild | 2018 |  |
+| Zero-shot keyword spotting for visual speech recognition in-the-wild |  |  |
+| Seeing wake words: Audio-Visual Keyword Spotting | 2020 |  |
+| Seeing wake words: Audio-visual Keyword Spotting |  |  |
+| Visual Keyword Spotting with Attention | 2021 |  |
+| Visual Keyword Spotting with Attention |  |  |
+| Personalized One-Shot Lipreading for an ALS Patient |  |  |
+| A Study of Designing Compact Audio-Visual Wake Word Spotting System Based on Iterative Fine-Tuning in Neural Network Pruning | 2022 |  |
+| Audio-Visual Wake Word Spotting System for MISP Challenge 2021 | 2022 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices |  |  |
+| VE-KWS: Visual Modality Enhanced End-to-End Keyword Spotting | 2023 |  |
+| The DKU Post-Challenge Audio-Visual Wake Word Spotting System for the 2021 MISP Challenge: Deep Analysis | 2023 |  |
+| Robust Wake Word Spotting With Frame-Level Cross-Modal Attention Based Audio-Visual Conformer | 2024 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
+| Zero-shot keyword spotting for visual speech recognition in-the-wild | 2018 |  |
+| Zero-shot keyword spotting for visual speech recognition in-the-wild | 2018 |  |
+| Incorporating visual information for spoken term detection | 2015 |  |
+| Audio-Visual Wake Word Spotting in MISP2021 Challenge: Dataset Release and Deep Analysis | 2022 |  |
+| Audio-Visual Wake Word Spotting in MISP2021 Challenge: Dataset Release and Deep Analysis | 2022 |  |
+
 ## knowledge-distillation-in-speech-decoding
 
 - Table: [`knowledge-distillation-in-speech-decoding.csv`](knowledge-distillation-in-speech-decoding.csv) (31 slot-filled, 22 pattern match, usual design in 46, 1 read in full)

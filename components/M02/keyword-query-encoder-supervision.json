@@ -1,0 +1,761 @@
+{
+ "topic": "keyword-query-encoder-supervision",
+ "slot": "M02",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*modalities=[^|]*optical_camera)(?=.*(keyword[- ]spotting|wake[- ]?(up[- ])?words?|\\bKWS\\b|hot[- ]?words?|spoken term detection|word spotting|unseen words))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Same population and prior set as M06/visual-keyword-spotting, each included decoder labelled from its own method section by the supervision that shapes the keyword or word representation: training-only phonetic targets (a pronunciation decoder dropped at use time); pronunciation lexicon or letter-to-sound applied at search or use time; phoneme sequences as query input; grapheme-only or word-class labels; and whether keyword time boundaries are used in training. Boundary: supervision of the visual front end alone does not count; audio-only spotters are excluded.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 31,
+  "slot_filled_unique": 31,
+  "string_match_folders": 29,
+  "string_match_unique": 22,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=paired_audio",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2307.01233"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "EER|equal error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "visemes-EER correlation r",
+   "value": 0.688,
+   "unit": "1",
+   "raw": "0.688",
+   "pid": "arxiv-2302.05907",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t5 lrs3-av eer",
+   "value": 1.6,
+   "unit": "percent",
+   "raw": "1.6",
+   "pid": "arxiv-2009.01225",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t4 eerw500 nc16",
+   "value": 2.21,
+   "unit": "percent",
+   "raw": "2.21",
+   "pid": "arxiv-1710.11201",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "zero-shot KWS EER",
+   "value": 6.46,
+   "unit": "percent",
+   "raw": "Joint-G2P EER 6.46%; FAR@MDR=5% 8.48% on unseen keywords",
+   "pid": "arxiv-1807-08469-zeroshotkws",
+   "year": 2018,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "acl-2024-emnlp-main-821-vhasr",
+   "key": "t:vhasramultimodalspeechrecognitionsystemwithvisionhotwords",
+   "title": "VHASR: A Multimodal Speech Recognition System With Vision Hotwords",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=VHASR: A Multimodal Speech Recognition System With Vision Hotwords | authors=Hu J, Li Z, Wang P | venue=Proceeding",
+   "decision": "exclude",
+   "reason": "hotwords come from scene images, not lip video; no spotting",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-1708.01204",
+   "key": "t:improvedspeechreconstructionfromsilentvideoephratpelegiccv2017",
+   "title": "Improved Speech Reconstruction from Silent Video (Ephrat & Peleg ICCV 2017)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1708.01204 | title=Improved Speech Reconstruction from Silent Video (Ephrat & Peleg ICCV 2017) | Study.re",
+   "decision": "exclude",
+   "reason": "keyword or zero-shot terms appear only in passing or for another task (recognition, synthesis, translation, corpus or perception); no keyword spotting or unseen-word recognition design",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1710.11201",
+   "key": "t:deepwordembeddingsforvisualspeechrecognition",
+   "title": "Deep word embeddings for visual speech recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1710.11201 | title=Deep word embeddings for visual speech recognition | Study.research_objective=Stafylak",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1807-08469-zeroshotkws",
+   "key": "t:zeroshotkeywordspottingforvisualspeechrecognitioninthewild",
+   "title": "Zero-shot keyword spotting for visual speech recognition in-the-wild",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Zero-shot keyword spotting for visual speech recognition in-the-wild | authors=Stafylakis; Tzimiropoulos (Universi",
+   "decision": "include",
+   "reason": "target",
+   "timing": "target"
+  },
+  {
+   "pid": "arxiv-1807.08469",
+   "key": "t:zeroshotkeywordspottingforvisualspeechrecognitioninthewild",
+   "title": "Zero-shot keyword spotting for visual speech recognition in-the-wild",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1807.08469 | title=Zero-shot keyword spotting for visual speech recognition in-the-wild | Study.research_",
+   "decision": "include",
+   "reason": "target",
+   "timing": "target"
+  },
+  {
+   "pid": "arxiv-2009-01225-wakewords",
+   "key": "t:seeingwakewordsaudiovisualkeywordspotting",
+   "title": "Seeing wake words: Audio-Visual Keyword Spotting",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Seeing wake words: Audio-Visual Keyword Spotting | authors=Momeni; Afouras; Stafylakis; Albanie; Zisserman (VGG Ox",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2009.01225",
+   "key": "t:seeingwakewordsaudiovisualkeywordspotting",
+   "title": "Seeing wake words: Audio-visual Keyword Spotting",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2009.01225 | title=Seeing wake words: Audio-visual Keyword Spotting | Study.research_objective=KWS-Net: o",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2110-15957-vkwsattn",
+   "key": "t:visualkeywordspottingwithattention",
+   "title": "Visual Keyword Spotting with Attention",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Visual Keyword Spotting with Attention | authors=Prajwal; Momeni; Afouras; Zisserman (VGG Oxford) | venue=IJCV 202",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2110.15957",
+   "key": "t:visualkeywordspottingwithattention",
+   "title": "Visual Keyword Spotting with Attention",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2110.15957 | title=Visual Keyword Spotting with Attention | Study.research_objective=Transpotter: transfo",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2111.01740",
+   "key": "t:personalizedoneshotlipreadingforanalspatient",
+   "title": "Personalized One-Shot Lipreading for an ALS Patient",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2111.01740 | title=Personalized One-Shot Lipreading for an ALS Patient | Study.research_objective=one-sho",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2202.08509-lthwws",
+   "key": "t:astudyofdesigningcompactaudiovisualwakewordspottingsystembasedoniterativefinetun",
+   "title": "A Study of Designing Compact Audio-Visual Wake Word Spotting System Based on Iterative Fine-Tuning in Neural Network Pruning",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2202.08509-lthwws | title=A Study of Designing Compact Audio-Visual Wake Word Spotting System Based on It",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2204.08686-mispwws",
+   "key": "t:audiovisualwakewordspottingsystemformispchallenge2021",
+   "title": "Audio-Visual Wake Word Spotting System for MISP Challenge 2021",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2204.08686-mispwws | title=Audio-Visual Wake Word Spotting System for MISP Challenge 2021 | authors=Yangu",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2302.05907",
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2302.05907 | title=LipLearner: Customizable Silent Speech Interactions on Mobile Devices | venue=CHI 2023",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2302.13523-vekws",
+   "key": "t:vekwsvisualmodalityenhancedendtoendkeywordspotting",
+   "title": "VE-KWS: Visual Modality Enhanced End-to-End Keyword Spotting",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2302.13523-vekws | title=VE-KWS: Visual Modality Enhanced End-to-End Keyword Spotting | authors=Ao Zhang,",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2303.02348-dkuwws",
+   "key": "t:thedkupostchallengeaudiovisualwakewordspottingsystemforthe2021mispchallengedeepa",
+   "title": "The DKU Post-Challenge Audio-Visual Wake Word Spotting System for the 2021 MISP Challenge: Deep Analysis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2303.02348-dkuwws | title=The DKU Post-Challenge Audio-Visual Wake Word Spotting System for the 2021 MISP",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2303.08670",
+   "key": "t:deepvisualforcedalignmentlearningtoaligntranscriptionwithtalkingfacevideo",
+   "title": "Deep Visual Forced Alignment: Learning to Align Transcription with Talking Face Video",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2303.08670 | title=Deep Visual Forced Alignment: Learning to Align Transcription with Talking Face Video",
+   "decision": "exclude",
+   "reason": "forced alignment of a given transcript; no spotting decision",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2307.01233",
+   "key": "t:robustl2sspeakerspecificliptospeechsynthesisexploitingselfsupervisedrepresentati",
+   "title": "RobustL2S: Speaker-Specific Lip-to-Speech Synthesis exploiting Self-Supervised Representations",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2307.01233 | title=RobustL2S: Speaker-Specific Lip-to-Speech Synthesis exploiting Self-Supervised Represe",
+   "decision": "exclude",
+   "reason": "lip-to-speech synthesis, not a spotting decoder",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2403.01700-flcma",
+   "key": "t:robustwakewordspottingwithframelevelcrossmodalattentionbasedaudiovisualconformer",
+   "title": "Robust Wake Word Spotting With Frame-Level Cross-Modal Attention Based Audio-Visual Conformer",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2403.01700-flcma | title=Robust Wake Word Spotting With Frame-Level Cross-Modal Attention Based Audio-Vis",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2602.20219",
+   "key": "t:anapproachtocombiningvideoandspeechwithlargelanguagemodelsinhumanrobotinteractio",
+   "title": "An Approach to Combining Video and Speech with Large Language Models in Human-Robot Interaction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An Approach to Combining Video and Speech with Large Language Models in Human-Robot Interaction | arxiv_id=2602.20",
+   "decision": "exclude",
+   "reason": "wake word detected from audio only; video used for objects",
+   "timing": "later"
+  },
+  {
+   "pid": "doi-10.1145-3544548.3581465",
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LipLearner: Customizable Silent Speech Interactions on Mobile Devices | authors=Zixiong Su; Shitao Fang; Yuta Ito;",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "eccv18-stafylakis_zskws",
+   "key": "t:zeroshotkeywordspottingforvisualspeechrecognitioninthewild",
+   "title": "Zero-shot keyword spotting for visual speech recognition in-the-wild",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=eccv18-stafylakis_zskws | title=Zero-shot keyword spotting for visual speech recognition in-the-wild | authors=",
+   "decision": "include",
+   "reason": "target",
+   "timing": "target"
+  },
+  {
+   "pid": "ecva-stafylakis18-zerokws",
+   "key": "t:zeroshotkeywordspottingforvisualspeechrecognitioninthewild",
+   "title": "Zero-shot keyword spotting for visual speech recognition in-the-wild",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Zero-shot keyword spotting for visual speech recognition in-the-wild | authors=Stafylakis, Tzimiropoulos | Study.r",
+   "decision": "include",
+   "reason": "target",
+   "timing": "target"
+  },
+  {
+   "pid": "isca-ghosh26c_interspeech",
+   "key": "t:valignvisualforcedalignmentviaphonemetovideooptimalpathtraversal",
+   "title": "V-Align: Visual Forced Alignment via Phoneme to Video Optimal Path Traversal",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-ghosh26c_interspeech | title=V-Align: Visual Forced Alignment via Phoneme to Video Optimal Path Traversal",
+   "decision": "exclude",
+   "reason": "forced alignment of a given transcript; no spotting decision",
+   "timing": "later"
+  },
+  {
+   "pid": "isca-ishi10_avsp",
+   "key": "t:realtimeaudiovisualvoiceactivitydetectionforspeechrecognitioninnoisyenvironments",
+   "title": "Real-time audio-visual voice activity detection for speech recognition in noisy environments",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Real-time audio-visual voice activity detection for speech recognition in noisy environments | authors=Carlos T. I",
+   "decision": "exclude",
+   "reason": "voice activity detection front end; no keyword detection design",
+   "timing": "prior"
+  },
+  {
+   "pid": "isca-kalantari15b-std",
+   "key": "t:incorporatingvisualinformationforspokentermdetection",
+   "title": "Incorporating visual information for spoken term detection",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Incorporating visual information for spoken term detection | authors=Kalantari, Dean, Sridharan | venue=Interspeec",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "prior"
+  },
+  {
+   "pid": "isca-kamper17_visground",
+   "key": "t:visuallygroundedlearningofkeywordpredictionfromuntranscribedspeech",
+   "title": "Visually grounded learning of keyword prediction from untranscribed speech",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-kamper17_visground | title=Visually grounded learning of keyword prediction from untranscribed speech | au",
+   "decision": "exclude",
+   "reason": "no lip video: keywords predicted from speech audio grounded in still images",
+   "timing": "prior"
+  },
+  {
+   "pid": "isca-krnoul07_avsp",
+   "key": "t:innovationsinczechaudiovisualspeechsynthesisforprecisearticulation",
+   "title": "Innovations in Czech Audio-Visual Speech Synthesis for Precise Articulation",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Innovations in Czech Audio-Visual Speech Synthesis for Precise Articulation | authors=Zdeněk Krňoul, Miloš Železný",
+   "decision": "exclude",
+   "reason": "speech synthesis, not a decoder",
+   "timing": "prior"
+  },
+  {
+   "pid": "isca-zhou22g-avwake",
+   "key": "t:audiovisualwakewordspottinginmisp2021challengedatasetreleaseanddeepanalysis",
+   "title": "Audio-Visual Wake Word Spotting in MISP2021 Challenge: Dataset Release and Deep Analysis",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Audio-Visual Wake Word Spotting in MISP2021 Challenge: Dataset Release and Deep Analysis | authors=Zhou, Chen, Du,",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  },
+  {
+   "pid": "isca-zhou22g_interspeech",
+   "key": "t:audiovisualwakewordspottinginmisp2021challengedatasetreleaseanddeepanalysis",
+   "title": "Audio-Visual Wake Word Spotting in MISP2021 Challenge: Dataset Release and Deep Analysis",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-zhou22g_interspeech | title=Audio-Visual Wake Word Spotting in MISP2021 Challenge: Dataset Release and Dee",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "timing": "later"
+  }
+ ],
+ "usual_approach": {
+  "design": "keyword or word-class labels without pronunciation (5 of 6 earlier studies); 1 of 6 applies a lexicon and letter-to-sound at search time; 0 of 6 train a query encoder with training-only phonetic targets",
+  "n": 5,
+  "population_unique": 6,
+  "tier": "confirmed",
+  "pids": [
+   "ext:liu2004audio",
+   "ext:liu2014audiorobot",
+   "ext:liu2014audiomandarin",
+   "ext:wu2016novel",
+   "arxiv-1710.11201"
+  ]
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-kalantari15b-std",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "Letter to sound rules are applied in case of out-of-vocabulary search terms."
+  },
+  {
+   "pid": "arxiv-1710.11201",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The few training instances of the target words are merely used for estimating word-conditional densities on the embedding domain, via PLDA."
+  },
+  {
+   "pid": "arxiv-2009-01225-wakewords",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "Stafylakis & Tzimiropoulos (P2G) 30.0 53.7 65.3 43.5 6.3"
+  }
+ ],
+ "population": {
+  "description": "one filtered population: decoders taking lip or face video (visual-only or audio-visual) that detect, retrieve or localise a specified word or keyword (fixed keyword set, text query or enrolled example) or recognise words unseen in training; candidates from the topic table M06/visual-keyword-spotting, a study-record search for keyword, wake-word, hotword, spoken-term, word-spotting, unseen-word and zero-shot terms in camera studies, a main-text search of camera studies for keyword-spotting terms, and every decoder the target cites; versions merged by real title; non-decoders removed",
+  "dated_against": "2018-07",
+  "window": "prior before 2018-01; [concurrent] 2018-01 to 2019-01; [later] after 2019-01",
+  "candidate_rows": 144,
+  "candidate_unique": 109,
+  "included_unique": 21,
+  "prior": 6,
+  "concurrent": 3,
+  "later": 11,
+  "target_versions": 4,
+  "outside_collection": [
+   "ext:liu2004audio, ext:liu2014audiorobot, ext:liu2014audiomandarin, ext:wu2016novel (included, prior; labelled from Kalantari et al. 2015 Sec. 1 and Momeni et al. 2020 Sec. 2)",
+   "ext:jha2018word, ext:ding2018audio (included, [concurrent])",
+   "ext:yao2019spotting (included, [later])",
+   "ext:audhkhasi2017end (excluded: audio only)"
+  ]
+ },
+ "decisions": [
+  {
+   "pid": "arxiv-1710.11201",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "word-class labels over 350 training words; no phonetic supervision"
+  },
+  {
+   "pid": "arxiv-1807-08469-zeroshotkws",
+   "timing": "target",
+   "decision": "include",
+   "reason": "target",
+   "query_supervision": "phonetic targets for the query encoder (training only); video-level labels"
+  },
+  {
+   "pid": "arxiv-1807.08469",
+   "timing": "target",
+   "decision": "include",
+   "reason": "target",
+   "query_supervision": "phonetic targets for the query encoder (training only); video-level labels"
+  },
+  {
+   "pid": "arxiv-1901.10139",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "class labels; generator conditioned on audio"
+  },
+  {
+   "pid": "arxiv-2009-01225-wakewords",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "phoneme input from a pronunciation dictionary; word time boundaries in training"
+  },
+  {
+   "pid": "arxiv-2009.01225",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "phoneme input from a pronunciation dictionary; word time boundaries in training"
+  },
+  {
+   "pid": "arxiv-2110-15957-vkwsattn",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "phoneme input; word time boundaries in training"
+  },
+  {
+   "pid": "arxiv-2110.15957",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "phoneme input; word time boundaries in training"
+  },
+  {
+   "pid": "arxiv-2111.01740",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "word-class labels"
+  },
+  {
+   "pid": "arxiv-2202.08509-lthwws",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "keyword/non-keyword labels"
+  },
+  {
+   "pid": "arxiv-2204.08686-mispwws",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "keyword/non-keyword labels"
+  },
+  {
+   "pid": "arxiv-2302-05907-liplearner",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "self-supervised pretraining; few labelled examples per command"
+  },
+  {
+   "pid": "arxiv-2302.05907",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "self-supervised pretraining; few labelled examples per command"
+  },
+  {
+   "pid": "arxiv-2302.13523-vekws",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "keyword/non-keyword labels"
+  },
+  {
+   "pid": "arxiv-2303.02348-dkuwws",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "keyword/non-keyword labels"
+  },
+  {
+   "pid": "arxiv-2403.01700-flcma",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "keyword/non-keyword labels"
+  },
+  {
+   "pid": "doi-10.1145-3544548.3581465",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "self-supervised pretraining; few labelled examples per command"
+  },
+  {
+   "pid": "eccv18-stafylakis_zskws",
+   "timing": "target",
+   "decision": "include",
+   "reason": "target",
+   "query_supervision": "phonetic targets for the query encoder (training only); video-level labels"
+  },
+  {
+   "pid": "ecva-stafylakis18-zerokws",
+   "timing": "target",
+   "decision": "include",
+   "reason": "target",
+   "query_supervision": "phonetic targets for the query encoder (training only); video-level labels"
+  },
+  {
+   "pid": "isca-kalantari15b-std",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "phone models trained from transcripts; pronunciation lexicon and letter-to-sound at search"
+  },
+  {
+   "pid": "isca-zhou22g-avwake",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "keyword/non-keyword labels"
+  },
+  {
+   "pid": "isca-zhou22g_interspeech",
+   "timing": "later",
+   "decision": "include",
+   "reason": "visual or audio-visual word or keyword spotting, or recognition of words unseen in training",
+   "query_supervision": "keyword/non-keyword labels"
+  },
+  {
+   "pid": "ext:jha2018word",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "cited by the target; visual keyword spotting; not in the collection",
+   "query_supervision": "word-class labels"
+  },
+  {
+   "pid": "ext:liu2004audio",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "audio-visual keyword spotting with mouth video; not in the collection; labelled from the description in Kalantari et al. 2015, Sec. 1",
+   "query_supervision": "keyword or word models trained on labelled keyword examples"
+  },
+  {
+   "pid": "ext:liu2014audiorobot",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "audio-visual keyword spotting with mouth video; not in the collection; labelled from the description in Kalantari et al. 2015, Sec. 1",
+   "query_supervision": "keyword or word models trained on labelled keyword examples"
+  },
+  {
+   "pid": "ext:liu2014audiomandarin",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "audio-visual keyword spotting with mouth video; not in the collection; labelled from the description in Kalantari et al. 2015, Sec. 1",
+   "query_supervision": "keyword or word models trained on labelled keyword examples"
+  },
+  {
+   "pid": "ext:wu2016novel",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "audio-visual keyword spotting with mouth video; not in the collection; labelled from the description in Momeni et al. 2020, Sec. 2",
+   "query_supervision": "keyword or word models trained on labelled keyword examples"
+  },
+  {
+   "pid": "ext:ding2018audio",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "audio-visual keyword spotting with mouth video; not in the collection; labelled from the description in Momeni et al. 2020, Sec. 2",
+   "query_supervision": "keyword or word models trained on labelled keyword examples"
+  },
+  {
+   "pid": "ext:yao2019spotting",
+   "timing": "later",
+   "decision": "include",
+   "reason": "audio-visual keyword spotting with mouth video; not in the collection; labelled from the description in Momeni et al. 2020, Sec. 2",
+   "query_supervision": "keyword or word models trained on labelled keyword examples"
+  }
+ ],
+ "design_counts": {
+  "prior_population": 6,
+  "classified": 6,
+  "training_only_phonetic_targets": 0,
+  "lexicon_or_letter_to_sound_at_search": 1,
+  "keyword_or_word_class_labels_only": 5,
+  "later_text_query_spotters": 2,
+  "later_phoneme_query_input_with_boundaries": 2,
+  "later_training_only_phonetic_targets": 0
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2009-01225-wakewords",
+  "year": 2020,
+  "timing": "later",
+  "metric": "visual-only KWS EER, LRS2 unseen keywords (at least 6 phonemes, peak inside the keyword): the target model with a phoneme-to-grapheme query encoder 6.3% against 8.9% with the original grapheme-to-phoneme encoder; KWS-Net with phoneme input 5.7%",
+  "value": 6.3,
+  "unit": "% EER",
+  "confirmed_in_text": true
+ },
+ "tally": {
+  "slot_filled_unique": 31,
+  "string_match_unique": 22,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "keyword or word-class labels without pronunciation (5 of 6 earlier studies); 1 of 6 applies a lexicon and letter-to-sound at search time; 0 of 6 train a query encoder with training-only phonetic targets",
+   "n": 5,
+   "tier": "confirmed",
+   "population_unique": 6
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2009-01225-wakewords",
+   "year": 2020,
+   "timing": "later",
+   "metric": "visual-only KWS EER, LRS2 unseen keywords (at least 6 phonemes, peak inside the keyword): the target model with a phoneme-to-grapheme query encoder 6.3% against 8.9% with the original grapheme-to-phoneme encoder; KWS-Net with phoneme input 5.7%",
+   "value": 6.3,
+   "unit": "% EER",
+   "confirmed_in_text": true
+  },
+  "read": 3,
+  "read_prior": [
+   "arxiv-1710.11201",
+   "isca-kalantari15b-std"
+  ],
+  "unread": 0,
+  "confirmed_unique": 13,
+  "known_item_recall": null
+ },
+ "used_by": [
+  "zero-shot-keyword-spotting-for-visual-speech-recognition-in-the-wild"
+ ]
+}
