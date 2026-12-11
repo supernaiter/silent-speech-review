@@ -78,6 +78,43 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Surface-EMG closed-set speech classifiers (isolated words, phrases, syllables or commands; silent or voiced), classified by electrode construction: thin conformal skin patch (tattoo-like, epidermal, ultrathin film or flexible microneedle patch) against conventional gel, bar, disc or grid electrodes. Boundary: continuous recognizers, EMG-to-speech synthesis, non-EMG wearables (strain, triboelectric), non-decoders and reviews are excluded; versions count once.
 - Used in: [All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics](../../reviews/all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics/), [An epidermal sEMG tattoo-like patch as a new human-machine interface for patients with loss of voice](../../reviews/an-epidermal-semg-tattoo-like-patch-as-a-new-human-machine-interface-for-patients-with-loss-of-voice/)
 
+## contactless-radar-word-recognition-sensor
+
+- Table: [`contactless-radar-word-recognition-sensor.csv`](contactless-radar-word-recognition-sensor.csv) (7329 slot-filled, 35 pattern match, usual design in 2, 6 read in full)
+- Inclusion rule: Recognition (classification or decoding) of speech items from radar or other RF sensing of the face or articulators (impulse, FMCW, SFCW or CW radar, microwave antennas, Wi-Fi channel sensing, RFID or backscatter), first public at any date, versions merged by title. Excluded: acoustic sonar and ultrasonic sensing, throat microphones, neural telemetry, articulator characterization or movement detection without speech items, voiced-speech audio recovery without recognition, datasets without a recognizer, reviews, and works the target cites that use other signals. Chronology from the first-public month: prior before 2021-02, concurrent 2021-02 to 2022-02, later after.
+- Used in: [RaSSpeR: Radar-based Silent Speech Recognition](../../reviews/rassper-radar-based-silent-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases |  |  |
+| arxiv-2509.26409 |  |  |
+| Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter | 2026 |  |
+| Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter | 2026 |  |
+| Pushing the limits of remote RF sensing by reading lips under the face mask | 2022 |  |
+| Silent speech command word recognition using stepped frequency continuous wave radar |  |  |
+| Artificial intelligence enabled smart mask for speech recognition for future hearing devices | 2024 |  |
+| doi-10.1109-access.2023.3344177 | 2023 |  |
+| Towards Contactless Silent Speech Recognition Based on Detection of Active and Visible Articulators Using IR-UWB Radar | 2016 |  |
+| Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar |  |  |
+| A user-friendly headset for radar-based silent speech recognition | 2022 |  |
+| A User-Friendly Headset for Radar-Based Silent Speech Recognition |  |  |
+| Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interface | 2025 |  |
+| Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces |  |  |
+| Evaluation of different antenna types and positions in a stepped frequency continuous-wave radar for silent speech recognition | 2022 |  |
+| Evaluation of Different Antenna Types and Positions in a Stepped Frequency Continuous-Wave Radar-Based Silent Speech Interface |  |  |
+| Microwave Speech Recognizer Empowered by a Programmable Metasurface | 2024 |  |
+| Artificial intelligence enabled smart mask for speech recognition for future hearing devices | 2024 |  |
+| A large-scale Wi-Fi channel state information dataset for contactless human speech recognition | 2026 |  |
+| Towards contactless silent speech recognition based on detection of active and visible articulators using IR-UWB radar | 2016 |  |
+| Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar | 2022 |  |
+| Silent speech command word recognition using stepped frequency continuous wave radar | 2022 |  |
+| Pushing the limits of remote RF sensing by reading lips under the face mask | 2022 |  |
+| Towards Contactless Silent Speech Recognition Based on Detection of Active and Visible Articulators Using IR-UWB Radar |  |  |
+| Pushing the limits of remote RF sensing by reading lips under the face mask |  |  |
+| Ultrawideband Speech Sensing | 2009 |  |
+| Non-Invasive Silent Phoneme Recognition Using Microwave Signals | 2018 |  |
+| We Can Hear You with Wi-Fi! | 2016 |  |
+
 ## ecog-speech-decoding
 
 - Table: [`ecog-speech-decoding.csv`](ecog-speech-decoding.csv) (7329 slot-filled, 253 pattern match, usual design in 233, 3 read in full)
