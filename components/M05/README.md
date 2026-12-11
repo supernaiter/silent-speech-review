@@ -1220,3 +1220,52 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Table: [`wearable-integrated-dry-emg-speech-sensing.csv`](wearable-integrated-dry-emg-speech-sensing.csv) (7329 slot-filled, 21 pattern match, usual design in 16, 2 read in full)
 - Inclusion rule: Surface-EMG speech or silent-speech decoding studies whose electrodes are dry, textile or printed and mounted on a worn object or garment (headphones, earphones, around-ear frame, glasses, mask, collar or choker, headband, patch-free garment) rather than adhesive gel electrodes placed one by one. Boundary: tattoo-like or adhesive dry patches count as dry electrodes but not as integrated into a worn object; wet adhesive arrays, non-speech EMG and non-EMG wearables (strain, acoustic) are excluded when read; versions count once.
 - Used in: [SilentWear: an Ultra-Low Power Wearable System for EMG-based Silent Speech Recognition](../../reviews/silentwear-an-ultra-low-power-wearable-system-for-emg-based-silent-speech-recognition/), [Soft Active Electromyography Interface for Machine Learning-Enabled Silent Speech Recognition](../../reviews/soft-active-electromyography-interface-for-machine-learning-enabled-silent-speech-recognition/), [Wireless Silent Speech Interface Using Multi-Channel Textile EMG Sensors Integrated into Headphones](../../reviews/wireless-silent-speech-interface-using-multi-channel-textile-emg-sensors-integrated-into-headpho/)
+
+## wearable-mechanical-speech-sensor-transduction
+
+- Table: [`wearable-mechanical-speech-sensor-transduction.csv`](wearable-mechanical-speech-sensor-transduction.csv) (7329 slot-filled, 29 pattern match, usual design in 5, 4 read in full)
+- Inclusion rule: Speech or silent-speech decoders (word, command or sentence recognition) whose sensor is worn on or against the skin of the face, jaw or neck and measures skin or articulator motion: strain gauge or textile strain sensor, piezoresistive, piezoelectric, triboelectric, ionic hydrogel, inertial unit, worn infrared distance sensor, or worn optical marker tracking; the design compared is the transduction principle and whether a channel reports a scalar or a multi-axis quantity. Boundary: external cameras (lip video, motion capture with markers filmed from a distance, e.g. doi-10.1587-elex.6.77, isca-heckmann03_avsp) are not worn and are excluded, as are radar, intraoral palatal plates, electrophysiological or biomagnetic muscle signals, reviews, datasets and studies without a decoder; reports of one study are merged by title. A whole-collection keyword search for marker, motion-capture, infrared, inertial and optical-sensor terms near speech-recognition terms supplied further candidates and the recall sample.
+- Used in: [Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise](../../reviews/soft-multiaxial-strain-mapping-interface-with-ai-driven-decoding-for-silent-speech-in-noise/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency |  |  |
+| Wearable intelligent throat enables natural speech in stroke patients with dysarthria |  |  |
+| NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction |  |  |
+| TENG-Based Self-Powered Silent Speech Recognition Interface: from Assistive Communication to Immersive AR/VR Interaction | 2025 |  |
+| A silent speech interface with machine learning recognition model using microneedle array electrodes and polymer-based strain sensors |  |  |
+| Decoding lip language using triboelectric sensors with deep learning | 2022 |  |
+| doi-10.1038-s41467-022-33457-9 |  |  |
+| doi-10.1038-s41467-023-35893-7 |  |  |
+| doi-10.1038-s41467-025-68228-9 |  |  |
+| doi-10.1038-s41528-024-00315-1 |  |  |
+| doi-10.1109-access.2024.3356597 |  |  |
+| A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction | 2024 |  |
+| doi-10.1145-3519391.3519399 |  |  |
+| Electrospun Surface-Modified Epidermal Strain Sensors Enable Silent Speech and Hand Gesture Recognition for Virtual Reality Interaction | 2026 |  |
+| Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor |  |  |
+| Silent Speech Eyewear Interface: Silent Speech Recognition Method Using Eyewear and an Ear-Mounted Microphone with Infrared Distance Sensors | 2024 |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise | 2026 |  |
+| nano-16-00520-silentgesture | 2026 |  |
+| Flexible Self-Powered Low-Decibel Voice Recognition Mask | 2024 |  |
+| A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction | 2024 |  |
+| A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction | 2024 |  |
+| A data-efficient and easy-to-use lip language interface based on wearable | 2024 |  |
+| A data-efficient and easy-to-use lip language interface based on weara | 2024 |  |
+| Silent Speech Eyewear Interface: Silent Speech Recognition Method Using Eyewear and an Ear-Mounted Sensor | 2024 |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| TENG-Based Self-Powered Silent Speech Recognition Interface: from Assistive Communication to Immersive AR/VR Interaction | 2026 |  |
+| TENG-Based Self-Powered Silent Speech Recognition Interface: from Assistive Communication to Immersive AR/VR Interaction | 2026 |  |
+| Wearable intelligent throat enables natural speech in stroke patients with dysarthria | 2026 |  |
+| Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise | 2026 |  |
+| Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noisy Environments | 2026 |  |
+| Electrospun Surface-Modified Epidermal Strain Sensors Enable Silent Speech and Hand Gesture Recognition for Virtual Reality Interaction | 2026 |  |
+| An in-sensor communication electronic textile for imperceptible and ultrarobust silent speech communication | 2026 |  |
+| Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor | 2021 |  |
+| Decoding lip language using triboelectric sensors with deep learning | 2022 |  |
+| Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | 2022 |  |
+| Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | 2022 |  |
+| Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | 2022 |  |
+| Force-induced ion generation in zwitterionic hydrogels for a sensitive silent-speech sensor | 2023 |  |
+| Efficient Sensor Configuration for Accelerometer-based Silent Speech Interfaces | 2026 |  |

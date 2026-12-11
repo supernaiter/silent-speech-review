@@ -1,0 +1,18 @@
+# Triage of the independent evaluation (2026-12-11)
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accepted | Liu 2024 (pmc-11204283-lip-mocap, Science Advances, 2024-06): "An average accuracy of 97.4% is observed across individuals ( n = 8) for 93 commonly used English words, with a training dataset ratio of only 30% per word"; tenfold random split of each participant's data (Methods). Prior to the target. | Verdict sentence 1; verdict.json standing.prior_best; refs (liu2024); notes c13, c14 |
+| 2 | accepted in part | Igarashi 2024 (eyewear infrared distance sensor) and Liu 2024 (three-axis inertial) are worn skin-motion speech decoders and now enter the M05 population (11 prior). External-camera marker tracking (NAM 2009, Heckmann 2003) is not a worn sensor and is excluded by the stated boundary. A whole-collection keyword search for marker, motion-capture, infrared and inertial terms near speech-recognition terms was run, with a recall sample. The verdict stays ahead, relabelled as a first demonstration of a worn camera on a marker film for speech; the sensor itself is credited to the group's 2023 work. | M05 section, Verdict sentence 2, Appendix, M05 audit |
+| 3 | accepted | Liu 2024: "The misalignment elimination is conducted online when the user wear the lip language recognition system ..."; Igarashi 2024 Sec. 8 tests walking and re-attachment. M03 is recounted over 11 prior studies; Liu's geometric calibration is named as the closest prior and set apart from a learned wear-state input. | M03 section, Appendix, M03 audit |
+| 4 | accepted | Tang 2024: "For the new users, we collected the same ﬁve words previously gathered from the original three participants." "Level with" removed; the class counts are now given (26 vs 5). | M03 section |
+| 5 | accepted | Target Methods: "we applied the partitioning procedure separately to each class while simultaneously enforcing subject-level separation" plus 80/20 folds. The argument from the new-user numbers is dropped. The inconsistency is stated as the reviewer's inference. The public repository (README, LICENSE, a real-time script and an empty training entry) has no training or split code. | M12 section, Verdict, short, notes t31, t32, t35 |
+| 6 | accepted | M03 cell set to "–"; M05 cell gives its conditions (20 words, 3 participants pooled, 80/20 per word). | slots.json |
+| 7 | accepted | Split conditions added for [2] and [6] in Verdict sentence 1; the comparison holds even if the target's split is harder. Kim 2022 moved out of sentence 1 because Liu 2024 is the stronger face-worn prior. | Verdict |
+| 8 | accepted | Discussion: "the sequential execution of high-performance AI models and the image processing latency of the CVOS sensor constrain the overall system processing speed (sampling rate = 50 Hz)". | M05 section; notes t33 |
+| 9 | accepted | Full clause quoted ("prior work has largely evaluated performance only under static postures"); Igarashi 2024 added beside Kunimi 2022. | M12 section |
+| 10 | accepted | Conditions added: five dysarthric patients, fine-tuning, language-model correction (notes c8). | Claims outrun |
+| 11 | accepted | The dB grading belongs to the robustness tests; for the main dataset the paper says only "All participants produced target words while seated." The Verdict now separates the two. | Verdict; notes t34; slots M04 note |
+| 12 | accepted | Nano-Micro Letters 18:143, online 2026-01-12, inside the ±6-month window: relabelled [concurrent]. The prior counts do not change. | Appendix; M05/M03 audits; verification_status |
+
+Counts: 11 accepted, 1 accepted in part, 0 rejected.

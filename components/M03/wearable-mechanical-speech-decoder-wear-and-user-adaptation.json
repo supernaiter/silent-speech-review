@@ -1,0 +1,1218 @@
+{
+ "topic": "wearable-mechanical-speech-decoder-wear-and-user-adaptation",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(strain[_ -]?(sensor|gauge)|triboelectric|piezoresistiv|piezoelectric (film|sensor)|artificial throat|textile (strain|sensor)|intelligent throat|optical strain|micromarker|throat-worn|choker|\\bE-MASK\\b|Piezoelectric Sensor)",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Same population as the M05 transduction topic (worn skin-motion sensors on face, jaw or neck); the design compared is how the decoder handles wear (re-attachment, tightness, placement) and new users: none stated, a re-attachment test only, fine-tuning or transfer to new users or sessions, a geometric misalignment calibration at donning, or a measured wear state given to the classifier as a learned input. Labels come from the main text of each study (keyword search over re-attachment, tightness, calibration, misalignment, fine-tuning, transfer and cross-user terms, then the matching passage).",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 39,
+  "string_match_unique": 29,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=other",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-chawah14_interspeech",
+     "doi-10.1016-j.snr.2025.100407",
+     "doi-10.1038-s41467-025-68228-9",
+     "doi-10.1038-s41528-024-00315-1",
+     "doi-10.1145-3519391.3519399"
+    ]
+   },
+   {
+    "design": "supervision_kind=gesture_label",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.3390-nano16090520",
+     "doi-10.1007-s40820-025-01982-z",
+     "avsp-fels08_divas",
+     "doi-10.1038-s41528-024-00315-1"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=command classification from 8-channel mask deformation",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1145-3519391.3519399"
+    ]
+   },
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-13396449-insensortextile"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "(accura)",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "CVOS silent-speech accuracy",
+   "value": 100.0,
+   "unit": "percent",
+   "raw": "peak word accuracy (Moderate/Tightness 3)",
+   "pid": "doi-10.34133-cbsystems.0536",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "hand-gesture recognition accuracy (%)",
+   "value": 99.5,
+   "unit": "% accuracy",
+   "raw": "hand-gesture 10-class recognition 99.5% (confusion matrix Fig4d)",
+   "pid": "nano-16-00520-silentgesture",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "hand gesture accuracy %",
+   "value": 99.5,
+   "unit": "accuracy %",
+   "raw": "99.5% hand gesture (10-class)",
+   "pid": "pmc-13164596-strainsensor",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "accuracy",
+   "value": 98.7,
+   "unit": "percent",
+   "raw": "98.7",
+   "pid": "pmc-13396449-insensortextile",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "D3 accuracy 5 long words",
+   "value": 96.0,
+   "unit": "percent",
+   "raw": "96.0",
+   "pid": "arxiv-2311.15683",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "30-word accuracy",
+   "value": 95.83,
+   "unit": "percent",
+   "raw": "95.83% CNN-LSTM vs 88.33% CNN on 30 daily words",
+   "pid": "pmc-12791100-teng",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "best accuracy, SNN fused PMLDF (raw EMG+PZT)",
+   "value": 95.63,
+   "unit": "percent",
+   "raw": "95.63%",
+   "pid": "doi-10.3390-s25082624",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Dataset-1 word classification accuracy",
+   "value": 95.25,
+   "unit": "percent",
+   "raw": "Dataset-1 (20 words) classification accuracy, record for SSI",
+   "pid": "doi-10.1038-s41528-024-00315-1",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "TW-SSRS silent-instruction recognition accuracy",
+   "value": 95,
+   "unit": "percent",
+   "raw": "exhibiting a superior recognition accuracy (95%)",
+   "pid": "doi-10.1038-s41467-023-35893-7",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "confusion /i/ accuracy (373/400)",
+   "value": 93.2,
+   "unit": "percent",
+   "raw": "93.2",
+   "pid": "arxiv-2312.09572",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2311.15683",
+   "key": "t:ultrasensitivetextilestrainsensorsredefinewearablesilentspeechinterfaceswithhigh",
+   "title": "Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2311.15683 | title=Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency | authors=Chenyu Tang, Muzi Xu",
+   "decision": "include",
+   "study": "tang2024",
+   "first_public": "2023-11",
+   "chronology": "prior",
+   "design": "fine_tuning",
+   "note": "graphene textile choker; uncontrolled wear pooled; new-user fine-tuning"
+  },
+  {
+   "pid": "arxiv-2312.09572",
+   "key": "t:iruwbradarbasedcontactlesssilentspeechrecognitionofvowelsconsonantswordsandphras",
+   "title": "IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ation, stationary head, preset position/angle confirmed by correlation index; 20 repetitions per stimulus. | modalities=strain_sensor | sensor_hardware=IR-UWB impulse radar (non-contact); two NVA-R661 modules, 6-10.2 GHz, 4 mm range resolution; upper=pa",
+   "decision": "exclude",
+   "reason": "contactless radar, not skin- or platform-mounted"
+  },
+  {
+   "pid": "arxiv-2411.18266",
+   "key": "t:wearableintelligentthroatenablesnaturalspeechinstrokepatientswithdysarthria",
+   "title": "Wearable intelligent throat enables natural speech in stroke patients with dysarthria",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2411.18266 | title=Wearable intelligent throat enables natural speech in stroke patients with dysarthria | authors=Chenyu Tang, Shuo Gao, Cong Li, Wentian Yi, Yuxuan",
+   "decision": "include",
+   "study": "tang2024throat",
+   "first_public": "2024-11",
+   "chronology": "prior",
+   "design": "fine_tuning",
+   "note": "textile strain choker, 2 channels; pretrain then fine-tune on patients; re-tune after 6 months"
+  },
+  {
+   "pid": "avsp-fels08_divas",
+   "key": "t:buildingaportablegesturetoaudiovisualspeechsystem",
+   "title": "Building a Portable Gesture-to-Audio/Visual Speech System",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=assistive_text_entry, speech_restoration, other | tested_population=healthy_volunteers | modalities=magnetic_tracking, strain_sensor | sensor_hardware=Cyberglove + TouchGlove, 6-dof Polhemus Fastrak magnetic tracker, foot pedal -> wearable DIVA | Proce",
+   "decision": "exclude",
+   "reason": "hand-gesture controlled synthesis, not an articulator sensor decoder"
+  },
+  {
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "key": "t:decodingsilentspeechamachinelearningperspectiveondatamethodsandframeworks",
+   "title": "Decoding silent speech: a machine learning perspective on data, methods, and frameworks",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ncoding=attempted_utterance | modalities=surface_emg, ultrasound_imaging, optical_camera, intracortical_microelectrode, strain_sensor, other | body_sites=face, neck, lips, tongue, chin, scalp | intrusiveness=external_noncontact | Dataset.content_invento",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1007-s40820-025-01982-z",
+   "key": "t:tengbasedselfpoweredsilentspeechrecognitioninterfacefromassistivecommunicationto",
+   "title": "TENG-Based Self-Powered Silent Speech Recognition Interface: from Assistive Communication to Immersive AR/VR Interaction",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "silent_articulation | observed_quantities=pressure, other | intrusiveness=skin_contact | technical_essence=Self-powered triboelectric nanogenerator (TENG) flexible pressure sensor — porous pyramid-structured silicone negative triboelectric layer — captu",
+   "decision": "include",
+   "study": "tengssrs2025",
+   "first_public": "2026-01",
+   "chronology": "concurrent",
+   "design": "not_labelled",
+   "note": "month of first public not resolved; excluded from the prior counts"
+  },
+  {
+   "pid": "doi-10.1016-j.snr.2025.100407",
+   "key": "t:asilentspeechinterfacewithmachinelearningrecognitionmodelusingmicroneedlearrayel",
+   "title": "A silent speech interface with machine learning recognition model using microneedle array electrodes and polymer-based strain sensors",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=A silent speech interface with machine learning recognition model using microneedle array electrodes and polymer-based strain sensors | language=mandarin_chinese | intended_use_cases=speech_restoration | modalities=surface_emg, strain_sensor | observed",
+   "decision": "include",
+   "study": "microneedle2025",
+   "first_public": "2025",
+   "chronology": "date unresolved",
+   "design": "not_labelled",
+   "note": "microneedle EMG with strain; month of first public not resolved; excluded from the prior counts"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-29083-0",
+   "key": "t:decodingliplanguageusingtriboelectricsensorswithdeeplearning",
+   "title": "Decoding lip language using triboelectric sensors with deep learning",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding lip language using triboelectric sensors with deep learning | authors=Y. Lu; H. Tian; J. Cheng; et al; Z. L. Wang | venue=Nature Communications 13:1401",
+   "decision": "include",
+   "study": "lu2022",
+   "first_public": "2022-03",
+   "chronology": "prior",
+   "design": "none_stated",
+   "note": "mask-mounted triboelectric sensors at the lips"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-33457-9",
+   "key": "p:doi-10.1038-s41467-022-33457-9",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=c-silicon biaxial strain-gauge SSI + 3D-CNN (Kim) | intended_use_cases=private_communication, assistive_text_entry, noisy_environment | modalities=str",
+   "decision": "include",
+   "study": "kim2022",
+   "first_public": "2022-10",
+   "chronology": "prior",
+   "design": "fine_tuning",
+   "note": "4 sites near the mouth, each with two perpendicular gauges; transfer learning to unseen data"
+  },
+  {
+   "pid": "doi-10.1038-s41467-023-35893-7",
+   "key": "p:doi-10.1038-s41467-023-35893-7",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=TW-SSRS: zwitterionic-hydrogel throat-worn silent-speech recognition system (Xu) | intended_use_cases=private_communication, noisy_environment, device_control | m",
+   "decision": "include",
+   "study": "hydrogel2023",
+   "first_public": "2023-01",
+   "chronology": "prior",
+   "design": "none_stated",
+   "note": "throat-worn zwitterionic hydrogel sensor; baseline drift handled in signal processing"
+  },
+  {
+   "pid": "doi-10.1038-s41467-025-68228-9",
+   "key": "p:doi-10.1038-s41467-025-68228-9",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=intelligent throat (IT): graphene-textile throat+ carotid-pulse strain sensing → token-level decoder → LLM correction agents | task_family",
+   "decision": "include",
+   "study": "tang2024throat",
+   "first_public": "2024-11",
+   "chronology": "prior",
+   "design": "fine_tuning",
+   "note": "textile strain choker, 2 channels; pretrain then fine-tune on patients; re-tune after 6 months"
+  },
+  {
+   "pid": "doi-10.1038-s41528-024-00315-1",
+   "key": "p:doi-10.1038-s41528-024-00315-1",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=FLG textile strain-sensor smart-choker SSI with self-adaptation transfer learning | task_family=isolated_word_recognition | task_encoding=",
+   "decision": "include",
+   "study": "tang2024",
+   "first_public": "2023-11",
+   "chronology": "prior",
+   "design": "fine_tuning",
+   "note": "graphene textile choker; uncontrolled wear pooled; new-user fine-tuning"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "key": "t:sensingtechnologiesforsilentspeechinterfaces",
+   "title": "Sensing technologies for silent speech interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ties=position, air_acoustics, pressure, other | modalities=optical_camera, ultrasound_imaging, active_acoustic_sensing, strain_sensor, other | intrusiveness=skin_contact | body_sites=face, jaw, ear, lips | observed_quantities=position, muscle_activity,",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1039-d4nr05145a",
+   "key": "t:flexiblewearablemechanoacousticsensorsforbodysoundmonitoringapplications",
+   "title": "Flexible, wearable mechano-acoustic sensors for body sound monitoring applications",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "': 'sensing mechanisms + sensor configurations + clinical applications'} | Synthesis.included_evidence={'mechanisms': ['piezoresistive', 'capacitive', 'piezoelectric', 'triboelectric'], 'configurations': ['acoustic sensors', 'accelerometers', 'pressure/",
+   "decision": "exclude",
+   "reason": "review of body-sound sensors"
+  },
+  {
+   "pid": "doi-10.1145-3519391.3519399",
+   "key": "p:doi-10.1145-3519391.3519399",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "gime=finite_command_set | Cohort.recruitment=non-native English speakers | environment=laboratory, walking | modalities=strain_sensor | sensor_hardware=flexible highly-sensitive strain sensors on face mask; LM334Z constant-current circuit; Arduino Nano",
+   "decision": "include",
+   "study": "kunimi2022",
+   "first_public": "2022-03",
+   "chronology": "prior",
+   "design": "reattachment_test",
+   "note": "8 strain sensors in a face mask; sitting and walking; re-attachment evaluated"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2025.1482828",
+   "key": "t:restingstatefunctionalconnectivitychangesfollowingaudiotactilespeechtraining",
+   "title": "Resting-state functional connectivity changes following audio-tactile speech training",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ly=sentence_recognition | task_encoding=natural_utterance | production_labels=ordinary_voiced_speech | modalities=fmri, strain_sensor | observed_quantities=blood_flow, neural_activity, tissue_vibration | intrusiveness=external_noncontact | technical_ess",
+   "decision": "exclude",
+   "reason": "neuroimaging study, no decoder"
+  },
+  {
+   "pid": "doi-10.3390-nano16090520",
+   "key": "t:electrospunsurfacemodifiedepidermalstrainsensorsenablesilentspeechandhandgesture",
+   "title": "Electrospun Surface-Modified Epidermal Strain Sensors Enable Silent Speech and Hand Gesture Recognition for Virtual Reality Interaction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-nano16090520 | title=Electrospun Surface-Modified Epidermal Strain Sensors Enable Silent Speech and Hand Gesture Recognition for Virtual Reality Interaction | authors=Wang, Zhang, Lin, Ke, Gao",
+   "decision": "include",
+   "study": "electrospun2026",
+   "first_public": "2026-03",
+   "chronology": "concurrent",
+   "design": "not_labelled",
+   "note": "received 2026-02; concurrent"
+  },
+  {
+   "pid": "doi-10.3390-s22010299",
+   "key": "t:machinelearningmethodsforautomaticsilentspeechrecognitionusingawearablegraphenes",
+   "title": "Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor | intended_use_cases=speech_restoration, noisy_environment | task_family=isolated_word_recognition | Study.study",
+   "decision": "include",
+   "study": "ravenscroft2022",
+   "first_public": "2021-12",
+   "chronology": "prior",
+   "design": "none_stated",
+   "note": "one graphene gauge on the throat"
+  },
+  {
+   "pid": "doi-10.3390-s25082624",
+   "key": "t:awearablesilenttextinputsystemusingemgandpiezoelectricsensors",
+   "title": "A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s25082624 | doi=10.3390/s25082624 | title=A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | venue=Sensors (MDPI) 25(8):2624 | task_family=spelling_text_entry | extra.Task.target=silent text input: classify 8",
+   "decision": "include",
+   "study": "emgpzt2025",
+   "first_public": "2025-04",
+   "chronology": "prior",
+   "design": "none_stated",
+   "note": "chin piezoelectric sensor fused with EMG"
+  },
+  {
+   "pid": "doi-10.34133-cbsystems.0536",
+   "key": "t:softmultiaxialstrainmappinginterfacewithaidrivendecodingforsilentspeechinnoise",
+   "title": "Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "alphabet productions across dates, reading speeds, and SSI attachment/tightness conditions (9 conditions) | modalities=strain_sensor, optical_camera | intrusiveness=skin_contact | sensor_hardware=CVOS: soft silicone substrate + micromarkers + tiny came",
+   "decision": "include",
+   "study": "target",
+   "first_public": "2026-03",
+   "chronology": "target",
+   "design": "wear_state_input_plus_lora",
+   "note": "target"
+  },
+  {
+   "pid": "isca-chawah14_interspeech",
+   "key": "t:aneducationalplatformtocapturevisualizeandanalyzeraresinging",
+   "title": "An educational platform to capture, visualize and analyze rare singing",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rdware | task_encoding=natural_utterance | modalities=ultrasound_imaging, optical_camera, microphone, vibration_sensor, strain_sensor, other | body_sites=tongue, lips, neck, face, other | intrusiveness=skin_contact | Representation.feature_dimensions=ti",
+   "decision": "exclude",
+   "reason": "capture and visualisation platform, no decoder"
+  },
+  {
+   "pid": "isca-matsumura98_icslp",
+   "key": "t:cantilevertypeforcesensormountedpalatalplateformeasuringpalatolingualcontactstre",
+   "title": "Cantilever-type force-sensor-mounted palatal plate for measuring palatolingual contact stress and pattern during speech phonation",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "u,e,o | dataset_description=one adult male without speech disorder; simultaneous audio + 15-channel stress | modalities=strain_sensor | body_sites=palate, tongue | observed_quantities=pressure, contact | extra.Measurement.placement=15 sensors ~5mm inter",
+   "decision": "exclude",
+   "reason": "intraoral palatal plate (boundary: excluded)"
+  },
+  {
+   "pid": "isca-wakumoto98_icslp",
+   "key": "t:apressuresensitivepalatographyapplicationofnewpressuresensitivesheetformeasuring",
+   "title": "A pressure sensitive palatography: application of new pressure sensitive sheet for measuring tongue-palatal contact pressure",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "x5 reps per subject; 9-16 sensors per plate | Dataset.sampling_bias=Japanese only; carrier-word stops only | modalities=strain_sensor | body_sites=tongue, other | observed_quantities=pressure, contact | extra.Measurement.placement=9-16 x 3mm pressure-in",
+   "decision": "exclude",
+   "reason": "intraoral palatal plate (boundary: excluded)"
+  },
+  {
+   "pid": "nano-16-00520-silentgesture",
+   "key": "d:10.3390/nano16090520",
+   "title": null,
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=nano-16-00520-silentgesture | doi=10.3390/nano16090520 | Study.research_objective=epidermal strain-sensor arrays capturing silent-speech and hand-gesture strain signals, decoded by hybrid CNN-Transformer network, rendered in",
+   "decision": "include",
+   "study": "electrospun2026",
+   "first_public": "2026-03",
+   "chronology": "concurrent",
+   "design": "not_labelled",
+   "note": "received 2026-02; concurrent"
+  },
+  {
+   "pid": "pmc-11124924-csteng-mask",
+   "key": "t:flexibleselfpoweredlowdecibelvoicerecognitionmask",
+   "title": "Flexible Self-Powered Low-Decibel Voice Recognition Mask",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "munication, assistive_text_entry | production_labels=whisper, silent_articulation, other | modalities=vibration_sensor, strain_sensor, active_acoustic_sensing | Acquisition.sensor_geometry=Single-electrode contact-separated TENG affixed to the inner mas",
+   "decision": "include",
+   "study": "csteng2024",
+   "first_public": "2024",
+   "chronology": "prior",
+   "design": "none_stated",
+   "note": "triboelectric sensor inside a mask; low-decibel voice"
+  },
+  {
+   "pid": "pmc-12031478-emg-pzt-siltext",
+   "key": "t:awearablesilenttextinputsystemusingemgandpiezoelectricsensors",
+   "title": "A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12031478-emg-pzt-siltext | title=A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | authors=J. S. Kang, K. S. Moon | review_state=source_checked | Study.study_design=controlled_experiment | Study.rese",
+   "decision": "include",
+   "study": "emgpzt2025",
+   "first_public": "2025-04",
+   "chronology": "prior",
+   "design": "none_stated",
+   "note": "chin piezoelectric sensor fused with EMG"
+  },
+  {
+   "pid": "pmc-12791100-teng",
+   "key": "t:tengbasedselfpoweredsilentspeechrecognitioninterfacefromassistivecommunicationto",
+   "title": "TENG-Based Self-Powered Silent Speech Recognition Interface: from Assistive Communication to Immersive AR/VR Interaction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| authors=Lin, Guo, Zeng, Zhou, Zhang, Li, Wu et al. | venue=Nano-Micro Letters | Study.research_objective=self-powered triboelectric (TENG) silent-speech interface: throat-pressure sensor + CNN-LSTM — 95.83% on 30 daily words (vs 88.33% CNN-only); assi",
+   "decision": "include",
+   "study": "tengssrs2025",
+   "first_public": "2026-01",
+   "chronology": "concurrent",
+   "design": "not_labelled",
+   "note": "month of first public not resolved; excluded from the prior counts"
+  },
+  {
+   "pid": "pmc-12791100-teng-ssrs",
+   "key": "t:tengbasedselfpoweredsilentspeechrecognitioninterfacefromassistivecommunicationto",
+   "title": "TENG-Based Self-Powered Silent Speech Recognition Interface: from Assistive Communication to Immersive AR/VR Interaction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ment | Study.research_objective=Decode silent speech from jaw/mouth muscle movements with a self-powered porous-pyramid triboelectric flexible pressure sensor plus a CNN–LSTM classifier, enabling contactless smartphone control and AR/VR interaction | St",
+   "decision": "include",
+   "study": "tengssrs2025",
+   "first_public": "2026-01",
+   "chronology": "concurrent",
+   "design": "not_labelled",
+   "note": "month of first public not resolved; excluded from the prior counts"
+  },
+  {
+   "pid": "pmc-12816716-intelligent-throat",
+   "key": "t:wearableintelligentthroatenablesnaturalspeechinstrokepatientswithdysarthria",
+   "title": "Wearable intelligent throat enables natural speech in stroke patients with dysarthria",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12816716-intelligent-throat | title=Wearable intelligent throat enables natural speech in stroke patients with dysarthria | authors=X. Tang, Y. Gao, W. Li, L. Yi, X. Jin, X. Zhai, S.",
+   "decision": "include",
+   "study": "tang2024throat",
+   "first_public": "2024-11",
+   "chronology": "prior",
+   "design": "fine_tuning",
+   "note": "textile strain choker, 2 channels; pretrain then fine-tune on patients; re-tune after 6 months"
+  },
+  {
+   "pid": "pmc-13006734-cvos-ssi",
+   "key": "t:softmultiaxialstrainmappinginterfacewithaidrivendecodingforsilentspeechinnoise",
+   "title": "Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d_experiment | Study.research_objective=Reproduce voice from throat-muscle multiaxial strain maps via a computer-vision optical strain (CVOS) sensor + deep-learning voice reconstruction for silent alphabetic communication in extreme noise | Study.unit_of",
+   "decision": "include",
+   "study": "target",
+   "first_public": "2026-03",
+   "chronology": "target",
+   "design": "wear_state_input_plus_lora",
+   "note": "target"
+  },
+  {
+   "pid": "pmc-13006734-strainssi",
+   "key": "t:softmultiaxialstrainmappinginterfacewithaidrivendecodingforsilentspeechinnoisyen",
+   "title": "Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noisy Environments",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_family=isolated_word_recognition | extra.Production.scope_note=wearable strain-mapping SSI decoding study | modalities=strain_sensor | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=CVOS strain sensor with t",
+   "decision": "include",
+   "study": "target",
+   "first_public": "2026-03",
+   "chronology": "target",
+   "design": "wear_state_input_plus_lora",
+   "note": "target"
+  },
+  {
+   "pid": "pmc-13164596-strainsensor",
+   "key": "t:electrospunsurfacemodifiedepidermalstrainsensorsenablesilentspeechandhandgesture",
+   "title": "Electrospun Surface-Modified Epidermal Strain Sensors Enable Silent Speech and Hand Gesture Recognition for Virtual Reality Interaction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Electrospun Surface-Modified Epidermal Strain Sensors Enable Silent Speech and Hand Gesture Recognition for Virtual Reality Interaction | authors=see manuscript author list",
+   "decision": "include",
+   "study": "electrospun2026",
+   "first_public": "2026-03",
+   "chronology": "concurrent",
+   "design": "not_labelled",
+   "note": "received 2026-02; concurrent"
+  },
+  {
+   "pid": "pmc-13396449-insensortextile",
+   "key": "t:aninsensorcommunicationelectronictextileforimperceptibleandultrarobustsilentspee",
+   "title": "An in-sensor communication electronic textile for imperceptible and ultrarobust silent speech communication",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ngs during silent-speech attempts incl. under random human activities in complex environments | modalities=surface_emg, strain_sensor, other | sensor_hardware=ISC scarf: spoof surface plasmon-driven in-sensor electronic textile with metamaterial topolog",
+   "decision": "include",
+   "study": "insensor2026",
+   "first_public": "2026",
+   "chronology": "concurrent",
+   "design": "not_labelled",
+   "note": "concurrent"
+  },
+  {
+   "pid": "pmc-8749657-graphene-throat",
+   "key": "t:machinelearningmethodsforautomaticsilentspeechrecognitionusingawearablegraphenes",
+   "title": "Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "9657-graphene-throat | title=Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor | authors=D. Ravenscroft, I. Prattis, T. Kandukuri, Y. A. Samad, G. Mallia, L. G. Occhipinti | venue=Sensors 22(",
+   "decision": "include",
+   "study": "ravenscroft2022",
+   "first_public": "2021-12",
+   "chronology": "prior",
+   "design": "none_stated",
+   "note": "one graphene gauge on the throat"
+  },
+  {
+   "pid": "pmc-8931018-tribo",
+   "key": "t:decodingliplanguageusingtriboelectricsensorswithdeeplearning",
+   "title": "Decoding lip language using triboelectric sensors with deep learning",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding lip language using triboelectric sensors with deep learning | authors=triboelectric group | Study.research_objective=triboelectric lip-language decode 9",
+   "decision": "include",
+   "study": "lu2022",
+   "first_public": "2022-03",
+   "chronology": "prior",
+   "design": "none_stated",
+   "note": "mask-mounted triboelectric sensors at the lips"
+  },
+  {
+   "pid": "pmc-9530138-sinm",
+   "key": "t:ultrathincrystallinesiliconbasedstraingaugeswithdeeplearningalgorithmsforsilents",
+   "title": "Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-9530138-sinm | title=Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | authors=T. Kim, Y. Shin, K. Kang, K. Kim, G. Kim, Y. Byeo",
+   "decision": "include",
+   "study": "kim2022",
+   "first_public": "2022-10",
+   "chronology": "prior",
+   "design": "fine_tuning",
+   "note": "4 sites near the mouth, each with two perpendicular gauges; transfer learning to unseen data"
+  },
+  {
+   "pid": "pmc-9530138-straingauges",
+   "key": "t:ultrathincrystallinesiliconbasedstraingaugeswithdeeplearningalgorithmsforsilents",
+   "title": "Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | authors=Kim T, Shin Y, Kang K | venue=Nature communicatio",
+   "decision": "include",
+   "study": "kim2022",
+   "first_public": "2022-10",
+   "chronology": "prior",
+   "design": "fine_tuning",
+   "note": "4 sites near the mouth, each with two perpendicular gauges; transfer learning to unseen data"
+  },
+  {
+   "pid": "pmc-9530138-straintssi",
+   "key": "t:ultrathincrystallinesiliconbasedstraingaugeswithdeeplearningalgorithmsforsilents",
+   "title": "Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | venue=Nature Communications | doi=10.1038/s41467-022-3345",
+   "decision": "include",
+   "study": "kim2022",
+   "first_public": "2022-10",
+   "chronology": "prior",
+   "design": "fine_tuning",
+   "note": "4 sites near the mouth, each with two perpendicular gauges; transfer learning to unseen data"
+  },
+  {
+   "pid": "pmc-9839672-silentsensor",
+   "key": "t:forceinducediongenerationinzwitterionichydrogelsforasensitivesilentspeechsensor",
+   "title": "Force-induced ion generation in zwitterionic hydrogels for a sensitive silent-speech sensor",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y.study_design=system_proposal | Study.research_objective=sensitive mobile-ion-free zwitterionic hydrogel skin sensor + throat-worn silent-speech recognition system | task_family=speech_activity_detection | intended_use_cases=private_communication, ot",
+   "decision": "include",
+   "study": "hydrogel2023",
+   "first_public": "2023-01",
+   "chronology": "prior",
+   "design": "none_stated",
+   "note": "throat-worn zwitterionic hydrogel sensor; baseline drift handled in signal processing"
+  },
+  {
+   "pid": "arxiv-1905.01974",
+   "key": "t:anoveltaskorientedtextcorpusinsilentspeechrecognitionanditsnaturallanguagegenera",
+   "title": "A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method",
+   "year": null,
+   "decision": "exclude",
+   "reason": "EEG corpus",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "arxiv-2501.04038",
+   "key": "t:listeningandseeingagaingenerativeerrorcorrectionforaudiovisualspeechrecognition",
+   "title": "Listening and Seeing Again: Generative Error Correction for Audio-Visual Speech Recognition",
+   "year": null,
+   "decision": "exclude",
+   "reason": "audio-visual error correction, not a worn sensor",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "arxiv-2508.18127",
+   "key": "t:anintroductiontosilentparalinguistics",
+   "title": "An Introduction to Silent Paralinguistics",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "review",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "arxiv-2603.10324",
+   "key": "t:nasovoceanosemountedlowaudibilityspeechinterfaceforalwaysavailablespeechinteract",
+   "title": "NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction",
+   "year": null,
+   "decision": "include",
+   "study": "nasovoce2026",
+   "first_public": "2026-03",
+   "chronology": "concurrent",
+   "note": "nose-mounted; concurrent",
+   "via": [
+    "fulltext"
+   ],
+   "design": "not_labelled"
+  },
+  {
+   "pid": "arxiv-2608.00803",
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldatasetforwearablesilentspeechinterfa",
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "year": null,
+   "decision": "exclude",
+   "reason": "dataset, later",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "doi-10.1038-s41597-023-02793-w",
+   "key": "t:acomprehensivemultimodaldatasetforcontactlesslipreadingandacousticanalysis",
+   "title": "A comprehensive multimodal dataset for contactless lip reading and acoustic analysis",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "contactless dataset",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "doi-10.1101-2025.08.04.668236",
+   "key": "t:silentspeechrecognitionwithwearablemagnetometers",
+   "title": "Silent Speech Recognition with Wearable Magnetometers",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "magnetometry of muscle fields (biomagnetic, like EMG), not skin motion",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "doi-10.1109-access.2024.3356597",
+   "key": "p:doi-10.1109-access.2024.3356597",
+   "title": null,
+   "year": null,
+   "decision": "include",
+   "study": "emgimu2024",
+   "first_public": "2024-01",
+   "chronology": "prior",
+   "note": "facial IMU fused with EMG",
+   "via": [
+    "fulltext"
+   ],
+   "design": "none_stated"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.ado9576",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearablemotioncaptureandspe",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction",
+   "year": 2024,
+   "decision": "include",
+   "study": "liu2024",
+   "first_public": "2024-06",
+   "chronology": "prior",
+   "note": "same study",
+   "via": [
+    "fulltext"
+   ],
+   "design": "geometric_misalignment_calibration"
+  },
+  {
+   "pid": "doi-10.20517-ss.2026.38",
+   "key": "t:biointegratedsystemsforsilentspeechrecognitionfromadvancedbioplatformstomedicala",
+   "title": "Bio-integrated systems for silent speech recognition: from advanced bioplatforms to medical applications",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "review",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-1196637-v1",
+   "key": "t:slowfiringsingleunitsareessentialforoptimaldecodingofsilentspeech",
+   "title": "Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "intracortical",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2022.874199",
+   "key": "t:slowfiringsingleunitsareessentialforoptimaldecodingofsilentspeech",
+   "title": "Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "intracortical",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "doi-10.3390-s24227368",
+   "key": "t:silentspeecheyewearinterfacesilentspeechrecognitionmethodusingeyewearandanearmou",
+   "title": "Silent Speech Eyewear Interface: Silent Speech Recognition Method Using Eyewear and an Ear-Mounted Microphone with Infrared Distance Sensors",
+   "year": 2024,
+   "decision": "include",
+   "study": "igarashi2024",
+   "first_public": "2024-11",
+   "chronology": "prior",
+   "note": "same study",
+   "via": [
+    "fulltext"
+   ],
+   "design": "reattachment_test"
+  },
+  {
+   "pid": "isca-zhang26y-sonispeech",
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldatasetforwearablesilentspeechinterfa",
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "dataset, later",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "pmc-10719268-rvtall",
+   "key": "t:acomprehensivemultimodaldatasetforcontactlesslipreadingandacousticanalysis",
+   "title": "A comprehensive multimodal dataset for contactless lip reading and acoustic analysis",
+   "year": 2023,
+   "decision": "exclude",
+   "reason": "contactless dataset",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "pmc-11204283-lip-mocap",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearablemotioncaptureandspe",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction",
+   "year": 2024,
+   "decision": "include",
+   "study": "liu2024",
+   "first_public": "2024-06",
+   "chronology": "prior",
+   "note": "IMUs on lip and chin; online misalignment calibration; per-participant models",
+   "via": [
+    "fulltext"
+   ],
+   "design": "geometric_misalignment_calibration"
+  },
+  {
+   "pid": "pmc-11204283-liplang-wearable",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearablemotioncaptureandspe",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction",
+   "year": 2024,
+   "decision": "include",
+   "study": "liu2024",
+   "first_public": "2024-06",
+   "chronology": "prior",
+   "note": "same study",
+   "via": [
+    "fulltext"
+   ],
+   "design": "geometric_misalignment_calibration"
+  },
+  {
+   "pid": "pmc-11204283-wearlip",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearable",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable",
+   "year": 2024,
+   "decision": "include",
+   "study": "liu2024",
+   "first_public": "2024-06",
+   "chronology": "prior",
+   "note": "same study",
+   "via": [
+    "fulltext"
+   ],
+   "design": "geometric_misalignment_calibration"
+  },
+  {
+   "pid": "pmc-11204283-wearlipiface",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonweara",
+   "title": "A data-efficient and easy-to-use lip language interface based on weara",
+   "year": 2024,
+   "decision": "include",
+   "study": "liu2024",
+   "first_public": "2024-06",
+   "chronology": "prior",
+   "note": "same study",
+   "via": [
+    "fulltext"
+   ],
+   "design": "geometric_misalignment_calibration"
+  },
+  {
+   "pid": "pmc-11378347-haeffort",
+   "key": "t:theimpactofhearingaidsonlisteningeffortandlisteningrelatedfatigueinvestigationsi",
+   "title": "The Impact of Hearing Aids on Listening Effort and Listening-Related Fatigue - Investigations in a Virtual Realistic Listening Environment",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "hearing study",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "pmc-11424628-speakeranon",
+   "key": "t:addressingchallengesinspeakeranonymizationtomaintainutilitywhileensuringprivacyo",
+   "title": "Addressing challenges in speaker anonymization to maintain utility while ensuring privacy of pathological speech",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "speaker anonymisation",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "pmc-11469375-dbsspeech",
+   "key": "t:targeteddeepbrainstimulationofthemotorthalamusimprovesspeechandswallowingmotorfu",
+   "title": "Targeted deep brain stimulation of the motor thalamus improves speech and swallowing motor functions after cerebral lesions",
+   "year": 2024,
+   "decision": "exclude",
+   "reason": "deep brain stimulation study",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "pmc-11598394-eyewear-ssi",
+   "key": "t:silentspeecheyewearinterfacesilentspeechrecognitionmethodusingeyewearandanearmou",
+   "title": "Silent Speech Eyewear Interface: Silent Speech Recognition Method Using Eyewear and an Ear-Mounted Sensor",
+   "year": 2024,
+   "decision": "include",
+   "study": "igarashi2024",
+   "first_public": "2024-11",
+   "chronology": "prior",
+   "note": "eyewear infrared distance sensors on facial skin; walking and re-attachment (Evaluation 5)",
+   "via": [
+    "fulltext"
+   ],
+   "design": "reattachment_test"
+  },
+  {
+   "pid": "pmc-12357024-pupildual",
+   "key": "t:pupillaryresponsesduringadualtaskeffectofnoiseattenuation",
+   "title": "Pupillary Responses During a Dual Task: Effect of Noise Attenuation",
+   "year": 2025,
+   "decision": "exclude",
+   "reason": "pupillometry",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "pmc-13086195-cinonword",
+   "key": "t:nonwordrepetitionassessingauditoryandcognitiveabilitiesinadultcochlearimplantuse",
+   "title": "Nonword Repetition Assessing Auditory and Cognitive Abilities in Adult Cochlear Implant Users.",
+   "year": 2026,
+   "decision": "exclude",
+   "reason": "cochlear implant study",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "pmc-6040158-graymattermask",
+   "key": "t:corticalgraymatterlossaugmentedvulnerabilitytospeechonspeechmaskinganddelusionin",
+   "title": "Cortical Gray Matter Loss, Augmented Vulnerability to Speech-on-Speech Masking, and Delusion in Schizophrenia",
+   "year": 2018,
+   "decision": "exclude",
+   "reason": "perception study",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "pmc-9382878-slowfiring",
+   "key": "t:slowfiringsingleunitsareessentialforoptimaldecodingofsilentspeech",
+   "title": "Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "intracortical",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "pmc-9382878-slowunits",
+   "key": "t:slowfiringsingleunitsareessentialforoptimaldecodingofsilentspeech",
+   "title": "Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech",
+   "year": 2022,
+   "decision": "exclude",
+   "reason": "intracortical",
+   "via": [
+    "fulltext"
+   ]
+  },
+  {
+   "pid": "rs-10442598-accssi",
+   "key": "t:efficientsensorconfigurationforaccelerometerbasedsilentspeechinterfaces",
+   "title": "Efficient Sensor Configuration for Accelerometer-based Silent Speech Interfaces",
+   "year": 2026,
+   "decision": "include",
+   "study": "accssi2026",
+   "first_public": "2026",
+   "chronology": "concurrent",
+   "note": "accelerometer SSI; concurrent",
+   "via": [
+    "fulltext"
+   ],
+   "design": "not_labelled"
+  }
+ ],
+ "usual_approach": {
+  "design": "none_stated",
+  "n": 6,
+  "tier": "confirmed",
+  "population_unique": 12,
+  "pids": [],
+  "note": "no wear or user adaptation stated"
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1038-s41528-024-00315-1",
+   "role": "prior",
+   "loc": "Results; Fig. 5b",
+   "quote": "with only 15 to 20 samples per class, the model achieved an 80% accuracy rate for both new words and users"
+  },
+  {
+   "pid": "doi-10.1145-3519391.3519399",
+   "role": "prior",
+   "loc": "Sec. 7.2",
+   "quote": "We validated the effect of re-attaching (the action of the user taking off and wearing the mask again)."
+  },
+  {
+   "pid": "pmc-9530138-straingauges",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "the classification accuracy could gradually be improved if we adapted the model using a transfer learning, which increased the accuracy sharply even up to 88%"
+  },
+  {
+   "pid": "doi-10.34133-cbsystems.0536",
+   "role": "target",
+   "loc": "Methods, Transformer-based classifier",
+   "quote": "In the fully connected layer, multiaxial strain pattern information and initial residual stress map information were combined."
+  },
+  {
+   "pid": "arxiv-2411.18266",
+   "role": "prior",
+   "loc": "Sec. II; Fig. 3D",
+   "quote": "After only 25 repetitions per word in few-shot learning, the model achieved a token classificationaccuracyof92.2%"
+  },
+  {
+   "pid": "pmc-11204283-lip-mocap",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "The misalignment elimination is conducted online when the user wear the lip language recognition system by virtually aligning the local sensor coordinate systems to the body segment coordinate system"
+  },
+  {
+   "pid": "pmc-11598394-eyewear-ssi",
+   "role": "prior",
+   "loc": "Sec. 8",
+   "quote": "Evaluation 5: Walking and Re-Attachment of the Device"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": []
+ },
+ "design_counts_at_target_time": {
+  "fine_tuning": 3,
+  "none_stated": 6,
+  "reattachment_test": 2,
+  "geometric_misalignment_calibration": 1,
+  "learned_wear_state_input": 0
+ },
+ "unique_studies_included": 19,
+ "unique_studies_prior": 12,
+ "cited_by_target_outside_collection": [
+  "Ding 2022 MXene/PEDOT:PSS acoustic sensor (ref. 9)",
+  "Wei 2019 graphene artificial throat (ref. 10)",
+  "Tao 2017 laser-induced graphene artificial throat (ref. 11)",
+  "Dinh Le 2019 self-cleaning acoustic sensor (ref. 12)",
+  "Liu 2023 piezoresistive sensor (ref. 13)",
+  "Cheng 2023 lip strain sensor (ref. 53)",
+  "Yang 2023 wearable artificial throat (ref. 54)",
+  "Che 2024 sensing-actuation system (ref. 55)",
+  "Hong 2023 CVOS sensor, same group, joint-motion strain mapping, no speech decoding (ref. 31)"
+ ],
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 29,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "none_stated",
+   "n": 5,
+   "tier": "confirmed",
+   "population_unique": 9
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2411.18266",
+   "year": 2024,
+   "metric": "token accuracy after few-shot fine-tuning on dysarthric patients (25 repetitions per word), neck-worn textile strain choker",
+   "value": "92.2%",
+   "timing": "prior"
+  },
+  "read": 5,
+  "read_prior": [
+   "doi-10.1038-s41528-024-00315-1",
+   "doi-10.1145-3519391.3519399",
+   "pmc-9530138-straingauges"
+  ],
+  "unread": 0,
+  "confirmed_unique": 20,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "soft-multiaxial-strain-mapping-interface-with-ai-driven-decoding-for-silent-speech-in-noise"
+ ]
+}
