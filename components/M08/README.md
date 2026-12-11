@@ -829,7 +829,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`ultrasound-to-speech-excitation-source.csv`](ultrasound-to-speech-excitation-source.csv) (3268 slot-filled, 51 pattern match, usual design in 3, 9 read in full)
 - Inclusion rule: Studies in the population above that output audio, classified by where the excitation (F0, voicing) comes from: predicted from the articulatory input, a constant or template not taken from the test utterance, noise excitation, or copied from the test utterance's own recording (audio or EGG); implicit in a predicted mel spectrogram.
-- Used in: [DNN-Based Ultrasound-to-Speech Conversion for a Silent Speech Interface](../../reviews/dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface/), [Ultrasound-based Articulatory-to-Acoustic Mapping with WaveGlow Speech Synthesis](../../reviews/ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis/)
+- Used in: [An Articulatory-Based Singing Voice Synthesis Using Tongue and Lips Imaging](../../reviews/an-articulatory-based-singing-voice-synthesis-using-tongue-and-lips-imaging/), [DNN-Based Ultrasound-to-Speech Conversion for a Silent Speech Interface](../../reviews/dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface/), [Ultrasound-based Articulatory-to-Acoustic Mapping with WaveGlow Speech Synthesis](../../reviews/ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
