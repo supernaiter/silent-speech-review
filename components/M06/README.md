@@ -326,6 +326,61 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies whose ledger names audio-visual speech recognition (AVSR), classified by the audio-stream input their full text names: raw waveform fed to a learned front-end, or hand-designed spectral features (log-Mel filterbank, MFCC, spectrogram). Boundary: a study counts under every representation its text names (upper bound); visual-only lip reading without an audio stream is out; audio-visual speech enhancement without recognition is out unless the ledger names AVSR; versions count once by key.
 - Used in: [End-to-End Audio-Visual Speech Recognition with Conformers](../../reviews/end-to-end-audio-visual-speech-recognition-with-conformers/), [End-to-End Audiovisual Speech Recognition](../../reviews/end-to-end-audiovisual-speech-recognition/), [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../../reviews/recurrent-neural-network-transducer-for-audio-visual-speech-recognition/)
 
+## avsr-frame-classifier-hybrid
+
+- Table: [`avsr-frame-classifier-hybrid.csv`](avsr-frame-classifier-hybrid.csv) (7345 slot-filled, 1011 pattern match, usual design in 29, 4 read in full)
+- Inclusion rule: Recognizers that take both audio and mouth video and output words or speech units (perception, synthesis, enhancement, separation, lip-tracking-only and database-only studies, and visual-only or audio-only recognizers excluded; versions merged by title; recognizers the target cites added; target excluded), dated against 2005-09, each labelled for the frame or state scorer: SVM, neural network (TDNN, MLP, hybrid ANN/HMM) or generative HMM/Gaussian mixture. Boundary: SVMs used only for face or lip detection do not count.
+- Used in: [Audio-Visual Speech Recognition with a Hybrid SVM-HMM System](../../reviews/audio-visual-speech-recognition-with-a-hybrid-svm-hmm-system/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| On the Integration of Auditory and Visual Parameters in an HMM-based ASR | 1996 |  |
+| Stream weight optimization of speech and lip image sequence for audio-visual speech recognition | 2000 |  |
+| Audio visual speech recognition and segmental master slave HMM | 1997 |  |
+| isca-berthommier01-srs | 2001 |  |
+| isca-cox97_avsp | 1997 |  |
+| Lip-reading based on a fully automatic statistical model | 2002 |  |
+| See me, hear me: integrating automatic speech recognition and lip-reading | 1994 |  |
+| Using the multi-stream approach for continuous audio-visual speech recognition: experiments on the M2VTS database | 1998 |  |
+| isca-goecke05_avsp | 2005 |  |
+| Lip-Reading from Parametric Lip Contours for Audio-Visual Speech Recognition | 2001 |  |
+| Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system | 2000 |  |
+| A hybrid ANN/HMM audio-visual speech recognition system | 2001 |  |
+| Comparing Audio- and A-Posteriori-Probability-Based Stream Confidence Measures for Audio-Visual Speech Recognition | 2001 |  |
+| DCT-based video features for audio-visual speech recognition | 2002 |  |
+| isca-heckmann03_avsp | 2003 |  |
+| isca-hong04_koreanvowel | 2004 |  |
+| isca-huang03_avsp | 2003 |  |
+| isca-huang05d_interspeech | 2005 |  |
+| isca-huang05e_interspeech |  |  |
+| isca-jourlin97_avsp | 1997 |  |
+| isca-krone97_avsp | 1997 |  |
+| isca-liu02_icslp | 2002 |  |
+| An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition | 2001 |  |
+| A link between cepstral shrinking and the weighted product rule in audio-visual speech recognition | 2002 |  |
+| Efficient Likelihood Computation in Multi-Stream HMM based Audio-Visual Speech Recognition | 2004 |  |
+| Speech recognition using motion based lipreading | 2004 |  |
+| Audiovisual speech recognition using multiscale nonlinear image decomposition | 1996 |  |
+| isca-matthews98_avsp | 1998 |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | 1997 |  |
+| Audio-visual speech recognition using MCE-based HMMs and model-dependent stream weights | 2000 |  |
+| isca-patterson01_avsp | 2001 |  |
+| Stream confidence estimation for audio-visual speech recognition | 2000 |  |
+| AUTOMATIC SPEECHREADING OF IMPAIRED SPEECH | 2001 |  |
+| Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans | 2001 |  |
+| Audio-Visual Speech Recognition in Challenging Environments | 2003 |  |
+| isca-potamianos97_avsp | 1997 |  |
+| isca-rogozan97_avsp | 1997 |  |
+| A New Posterior Based Audio-Visual Integration Method for Robust Speech Recognition | 2005 |  |
+| isca-shdaifat05_interspeech | 2005 |  |
+| INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION | 1997 |  |
+| Medium vocabulary continuous audio-visual speech recognition | 2002 |  |
+| isca-yoshinaga03_avsp | 2003 |  |
+| Channel Separability in the Audio-Visual Integration of Speech: A Bayesian Approach | 1996 |  |
+| Robust Sensor Fusion: Analysis and Application to Audio Visual Speech Recognition | 1998 |  |
+| Audio-visual speech recognition (JSALT 2000 summer workshop final report) | 2000 |  |
+| AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES | 1999 |  |
+
 ## avsr-fusion-stage-selection
 
 - Table: [`avsr-fusion-stage-selection.csv`](avsr-fusion-stage-selection.csv) (7345 slot-filled, 349 pattern match, usual design in 229, 8 read in full)

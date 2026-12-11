@@ -1,0 +1,43 @@
+{
+ "target": "doi-10.5281-zenodo.38970",
+ "first_public": "2005-09",
+ "window": "prior before 2005-03; [concurrent] 2005-03 to 2006-03; [later] after 2006-03",
+ "setting": "audio-visual speech recognizers (audio plus mouth video in, words or speech units out); one population for all slots",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M03"
+ ],
+ "inherited": {
+  "M01": "Tulips1 recordings (voiced digits)",
+  "M02": "frame viseme/phoneme labels assigned by visual inspection for half the corpus",
+  "M04": "voiced speech, audio and video streams",
+  "M05": "11 kHz audio, 100x75 grey-level mouth video at 30 frames/s, white noise added to audio",
+  "M07": "closed set of 4 words, no language model",
+  "M08": "isolated word label",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "Tulips1, 12 speakers x 4 digits x 2",
+  "M12": "word accuracy, leave-one-speaker-out, figures only except the 10 dB example",
+  "M13": "cost not reported; lip points hand-marked for normalization"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-frame-classifier-hybrid",
+   "inclusion_rule": "Recognizers that take both audio and mouth video and output words or speech units (perception, synthesis, enhancement, separation, lip-tracking-only and database-only studies, and visual-only or audio-only recognizers excluded; versions merged by title; recognizers the target cites added; target excluded), dated against 2005-09, each labelled for the frame or state scorer: SVM, neural network (TDNN, MLP, hybrid ANN/HMM) or generative HMM/Gaussian mixture. Boundary: SVMs used only for face or lip detection do not count.",
+   "pattern": "audio[- ]?visual speech recogni|audiovisual speech recogni|\\bavsr\\b|bimodal speech recogni|speechread|lip[- ]?read",
+   "design_field": "main-text wording: support vector, SVM; hybrid ANN/HMM, MLP, TDNN; Gaussian mixture",
+   "metric": "word accuracy (%) on Tulips1 with noise added to the audio, leave-one-speaker-out; higher is better"
+  },
+  {
+   "slot": "M03",
+   "topic": "avsr-stream-weight-setting",
+   "inclusion_rule": "Same population as the M06 topic, each labelled for how the audio and video stream weights are set: automatically or by training (reliability measure, SNR mapping, discriminative training), manually or by grid per condition, or none (feature concatenation or fixed weights); not stated when the text does not say.",
+   "pattern": "audio[- ]?visual speech recogni|audiovisual speech recogni|\\bavsr\\b|bimodal speech recogni|speechread|lip[- ]?read",
+   "design_field": "main-text wording: stream weight, exponent, entropy, dispersion, confidence, reliability, SNR",
+   "metric": "audio-visual word error or accuracy at low SNR relative to video-only"
+  }
+ ]
+}
