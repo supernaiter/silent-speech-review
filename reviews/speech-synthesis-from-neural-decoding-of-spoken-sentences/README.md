@@ -35,21 +35,21 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-All three changed components are standard: sentence waveforms (M08) extend formant synthesis [[2]](#ref-2) and spectrogram decoding [[3]](#ref-3); mimed transfer (M04) repeats [[3]](#ref-3); the articulatory pipeline (M06) first implements a proposed architecture [[4]](#ref-4), with its benefit shown in one participant. Its lasting contribution is listener-tested sentence synthesis from ECoG, alongside concurrent work [[5]](#ref-5). The attribution to articulation is not isolated: the intermediate is trained from phonological features, the participant's MFCCs and 18 place-manner targets set from phoneme labels (Methods), so the 0.54 dB MCD gain over the direct decoder (Fig. 2e) mixes articulatory structure with extra supervision; later linear decoders on other recordings favoured direct decoding [[6]](#ref-6). Intelligibility is measured only with closed word pools, without a reported chance WER. Whether articulatory structure, not added supervision, helps neural speech decoding remains untested.
+At publication this was the first neural synthesis of whole sentences that listeners transcribed (median WER 31%, 25-word pool; P1), where earlier work gave vowel formants [[2]](#ref-2) or spectrograms without listeners [[3]](#ref-3). Sentence synthesis (M08) is ahead as a first demonstration; mimed transfer (M04) repeats [[3]](#ref-3); the articulatory pipeline (M06), the first implementation of a proposed architecture [[4]](#ref-4), is ahead by design; the [concurrent] ECoG synthesis [[5]](#ref-5) scored single words by STOI, without listeners. The attribution to articulation is not isolated: the intermediate is trained from phonological features, the participant's MFCCs and 18 place-manner targets set from phoneme labels (Methods), so the 0.54 dB MCD gain over the direct decoder (Fig. 2e) mixes articulatory structure with extra supervision; later linear decoders on other recordings favoured direct decoding [[6]](#ref-6). Intelligibility is measured only with closed word pools, without a reported chance WER. Whether articulatory structure, not added supervision, helps neural speech decoding remains untested.
 
 ## Against the field, component by component
 
-### M06 Articulatory intermediate (changed; standard)
+### M06 Articulatory intermediate (changed; ahead)
 
 **Usual approach:** decode acoustics or phonetic units directly; this paper inserts an inferred articulatory stage, a rare route (confirmed 4 including this paper: 0 prior, 1 [concurrent], 2 [later]).
 
 **State of the art:** Chen et al. 2024 [[7]](#ref-7) use acoustic synthesizer parameters (pitch, formants), not articulation, as the intermediate across 48 participants (mean spectrogram correlation 0.806).
 
-The design was proposed for speech BCIs [[4]](#ref-4), EMA-driven synthesis ran in real time [[8]](#ref-8), and the encoding result is the lab's own [[9]](#ref-9); the [concurrent] [[10]](#ref-10) classifies EEG via phonological categories. Not ahead: the comparison is P1 only, the direct decoder differs in learning rate (0.005 vs 0.001), and the stage-1 target adds phoneme-derived place-manner dimensions. Depth is not the confound (a 6-layer direct decoder was tried and dropped; Methods); supervision is. With linear decoders in one participant, Le Godais et al. 2023 [[6]](#ref-6) found direct decoding better (mel-cepstrum correlation 0.46 vs 0.40). An unisolated gain stays standard. Later EMG work keeps articulation as a target [[11]](#ref-11).
+The design was proposed for speech BCIs [[4]](#ref-4), EMA-driven synthesis ran in real time [[8]](#ref-8), and the encoding result is the lab's own [[9]](#ref-9); the [concurrent] [[10]](#ref-10) classifies EEG via phonological categories. Ahead by design (Appendix); the gain is unproven: the comparison is P1 only, the direct decoder differs in learning rate (0.005 vs 0.001), and the stage-1 target adds phoneme-derived place-manner dimensions. Depth is not the confound (a 6-layer direct decoder was tried and dropped; Methods); supervision is. With linear decoders in one participant, Le Godais et al. 2023 [[6]](#ref-6) found direct decoding better (mel-cepstrum correlation 0.46 vs 0.40). Later EMG work keeps the target [[11]](#ref-11).
 
-### M08 Sentence waveform (changed; standard)
+### M08 Sentence waveform (changed; ahead)
 
-**Usual approach:** before 2019, formants [[2]](#ref-2) or spectrograms without waveform or listeners [[3]](#ref-3); the [concurrent] [[5]](#ref-5) vocoded ECoG log-mel spectrograms with WaveNet. Sentence waveforms judged by listeners extend these (confirmed 15 including this paper: 2 prior, 1 [concurrent], 11 [later]); listener tests in P1 only and the concurrent [[5]](#ref-5) keep it standard, not ahead.
+**Usual approach:** before 2019, formants [[2]](#ref-2) or spectrograms without waveform or listeners [[3]](#ref-3); the [concurrent] [[5]](#ref-5) vocoded ECoG log-mel spectrograms with WaveNet. No prior work had listeners judge synthesized sentences, and [[5]](#ref-5) scored single words by STOI (15 including this paper: 2 prior, 1 [concurrent], 11 [later]); ahead as a first demonstration, in P1 only.
 
 **State of the art:** among [later] work, Wairagkar et al. 2025 [[12]](#ref-12) synthesize voice instantaneously from intracortical arrays in a participant with ALS (open-transcription median WER 43.75%); Metzger et al. 2023 [[13]](#ref-13) synthesize speech from ECoG via discrete units (median WER 54.4%, 1,024-word set); unit selection [[14]](#ref-14) and differentiable synthesis [[7]](#ref-7) came between; this paper's closed-pool WER is not comparable.
 
@@ -76,9 +76,9 @@ EMG quantifies the penalty (MCD 5.54 to 6.81 dB, Fig. 6.6 of [[17]](#ref-17)); t
 | M03 Training | Per-participant | 1,526 | same | standard |
 | M04 Use-time behaviour | 58 mimed trials (P1) | audible-trained (confirmed 23) | silent training via transferred targets [[20]](#ref-20) | standard |
 | M05 Sensing | High-density ECoG | 7,329 | intracortical [[12]](#ref-12) | standard |
-| M06 Decoding | Neural → articulatory → acoustic | direct; articulatory route confirmed 4 | acoustic synthesizer parameters [[7]](#ref-7) | standard |
+| M06 Decoding | Neural → articulatory → acoustic | direct; articulatory route confirmed 4 | acoustic synthesizer parameters [[7]](#ref-7) | ahead |
 | M07 Use-time aids | None | sparse (119) | same | standard |
-| M08 Output | Sentence waveform (MLSA) | acoustic decoding (confirmed 15) | instantaneous voice [[12]](#ref-12) | standard |
+| M08 Output | Sentence waveform (MLSA) | acoustic decoding (confirmed 15) | instantaneous voice [[12]](#ref-12) | ahead |
 | M09 Confirmation | None (offline) | 82 | – | not applicable |
 | M10 Correction | None (offline) | 82 | – | not applicable |
 | M11 Ground truth | Held-out sessions | sparse (234) | same | standard |

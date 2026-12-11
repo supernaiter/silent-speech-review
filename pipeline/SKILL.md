@@ -177,6 +177,10 @@ Frequent errors (971 evaluator fixes over 83 reviews; about 10 per review, not f
 - [ ] Before citing a table value, name its column header, row label and whose number it is (63).
 - [ ] "never / nothing / none of / does not hold / already / the first" carries a citation, a location or an Appendix number in the same sentence (60). `check_review.py` warns.
 - [ ] Absence or novelty: cite the read prior; "the paper does not state X" needs the sections checked in notes (52).
+- [ ] A gain credited to a component: the two sides have the same amount of training data and labels, or the review says they do not. Cite the label-matched baseline row, not the nearest one.
+- [ ] Table cells: the State of the art cell is a result on the same task and condition, otherwise "–"; no internal tag names (text_prompt, paired_audio, self_supervised) anywhere before the Appendix.
+- [ ] `ahead` by design or first demonstration is never withheld because of [concurrent] work, a single participant or a missing ablation; state those as separate findings in the same section.
+- [ ] "All priors do X" is checked against the target's own related-work table and the papers it cites before it carries a verdict.
 - [ ] State of the art: take the best matching entry of the audit `sota_candidates`, including later work; never an older value from memory (49).
 
 ## Output contract
