@@ -3465,6 +3465,45 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Decoders of words, speech segments or sentences from scalp EEG or MEG recorded while participants perceive language (listening or reading), any decoder type; production-only tasks, reviews, datasets without a decoder, neurophysiology without a language decoder, acoustic or envelope reconstruction, sub-word units only, spellers and other signals excluded; versions merged. Population: the 39 prior perception decoders of this topic table's screen at 2026-05 plus the works the target cites that decode words (LibriBrain baseline, DeWave and Ridge and Parker Jones 2024 from the 2025-05 screen), re-dated to the target window. Design compared: whether the brain encoder is pre-trained with a self-supervised objective before supervised word or text decoding, on the task recordings or on other recordings; a pretrained speech or language model on the stimulus or output side does not count. prior = first public before 2025-08-02; [concurrent] 2025-08-02 to 2026-08-02 (target first public 2026-02-02, arXiv:2602.02494v1); [later] after 2026-08-02
 - Used in: [MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training](../../reviews/meg-xl-data-efficient-brain-to-text-via-long-context-pre-training/)
 
+## phone-class-loss-weighting
+
+- Table: [`phone-class-loss-weighting.csv`](phone-class-loss-weighting.csv) (1526 slot-filled, 22 pattern match, usual design in 12, 5 read in full)
+- Inclusion rule: Speech decoders or synthesizers whose input is a non-acoustic or articulatory signal (sEMG, lip or face video including audio-visual systems, ultrasound, articulography, EEG, MEG, ECoG or intracortical recordings) and whose training objective or matching cost is weighted per output class (phone, viseme, tone, word, speech or non-speech) or per example by frequency or difficulty. Boundary: weights that only balance separate loss terms (multi-task or uncertainty weighting), stream or modality fusion weights, image segmentation of ultrasound or MRI, acoustic-input systems, non-speech tasks (attention, seizure, comprehension state, active speaker detection), perceived-speech decoders (listening or viewing; the target is a production study), reviews and works that only cite or propose such weighting as future work are excluded; versions of one study count once; dated by first public version.
+- Used in: [Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish](../../reviews/adaptive-phone-wise-weighted-loss-for-silent-speech-restoration-in-continuous-spanish/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Audio-Visual Wake Word Spotting System for MISP Challenge 2021 | 2022 |  |
+| VE-KWS: Visual Modality Enhanced End-to-End Keyword Spotting | 2023 |  |
+| CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding | 2025 |  |
+| CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding | 2025 |  |
+| Transfer Learning from ImageNet for MEG-Based Decoding of Imagined Speech |  |  |
+| Transfer Learning from ImageNet for MEG-Based Decoding of Imagined Speech | 2026 |  |
+| Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading | 2021 |  |
+| Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading | 2021 |  |
+| Progressive transfer learning Unifies Multi-Corpus EEG for robust and scalable Imagined-Speech decoding |  |  |
+| doi-10.1016-j.celrep.2024.114924 |  |  |
+| Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences | 2025 |  |
+| A Kazakh language Dataset of Lip Movements for Command Recognition | 2025 |  |
+| doi-10.1109-ojemb.2024.3374966 | 2024 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Relying on critical articulators to estimate vocal tract spectra in an articulatory-acoustic database | 2010 |  |
+| isca-wand17_interspeech |  |  |
+| Protocol to perform offline ECoG brain-to-text decoding for natural tonal language | 2024 |  |
+| Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences | 2025 |  |
+| Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| A Kazakh language Dataset of Lip Movements for Command Recognition | 2025 |  |
+| A Kazakh language Dataset of Lip Movements for Command Recognition | 2025 |  |
+| A Kazakh language Dataset of Lip Movements for Command Recognition | 2025 |  |
+| A Kazakh language Dataset of Lip Movements for Command Recognition | 2025 |  |
+| Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling | 2025 |  |
+| Enhancing EMG-to-Speech via Silent-Voiced Representation Alignment | 2026 |  |
+
 ## phoneme-error-augmentation-for-text-reconstruction
 
 - Table: [`phoneme-error-augmentation-for-text-reconstruction.csv`](phoneme-error-augmentation-for-text-reconstruction.csv) (0 confirmed, 0 candidates read, 0 unread)
