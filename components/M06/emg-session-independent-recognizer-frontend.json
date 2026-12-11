@@ -1,0 +1,649 @@
+{
+ "topic": "emg-session-independent-recognizer-frontend",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?is)\\A(?=.*(surface[_ -]?emg|\\bsemg\\b|electromyogra|\\bemg\\b))(?=.*(speech|phon|word|silent|subvoc))(?=.*(session[_ -]?holdout|session[- ]?independen|inter[- ]?session|cross[- ]?session|re-?attach|re-?position|leave[- ]one[- ]session|unseen session|different sessions|across sessions))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Surface-EMG speech decoders tested on a recording session not used for training (electrodes re-attached), classified by the frame or token classifier that feeds the decoder: generative Gaussian-mixture HMM, discriminative non-neural (SVM), or neural network. Boundary: same-session splits, pooled random splits without a named held-out session, EMG-to-speech without recognition, non-EMG sensors and reviews excluded; versions merged; prior = first public before 2018-03.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 34,
+  "string_match_unique": 34,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "model_family=other",
+    "n": 12,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.02847",
+     "doi-10.3390-app13137746",
+     "doi-10.1186-1475-925x-10-31",
+     "doi-10.1016-j.specom.2009.08.002",
+     "arxiv-2509.04507"
+    ]
+   },
+   {
+    "design": "model_family=hmm",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.specom.2009.08.002",
+     "isca-jou06_interspeech",
+     "isca-wand14_interspeech",
+     "isca-wand16_interspeech",
+     "isca-wand18_interspeech"
+    ]
+   },
+   {
+    "design": "model_family=linear_model",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.specom.2010.01.001",
+     "isca-diener20_interspeech",
+     "isca-salomons23_interspeech",
+     "zenodo-22441724-leakctrl"
+    ]
+   },
+   {
+    "design": "model_family=rnn",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2509.04507",
+     "isca-aminidigehsara22_interspeech",
+     "isca-diener20_interspeech"
+    ]
+   },
+   {
+    "design": "model_family=transformer",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.21436",
+     "arxiv-2602.01879",
+     "arxiv-2509.04507"
+    ]
+   },
+   {
+    "design": "model_family=cnn",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.02847",
+     "arxiv-2609.21436",
+     "arxiv-2509.04507"
+    ]
+   },
+   {
+    "design": "model_family=svm",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.22214-ijraset.2026.82364",
+     "doi-10.1016-j.specom.2009.08.002",
+     "isca-raugas10"
+    ]
+   },
+   {
+    "design": "model_family=llm",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2509.04507"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "WER|word error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "WER (Word Error Rate)",
+   "value": 2.85,
+   "unit": "percent",
+   "raw": "2.85",
+   "pid": "arxiv-2602.01879",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "PT-EMG-A best-run WER (K=8)",
+   "value": 9.38,
+   "unit": "percent",
+   "raw": "9.38%",
+   "pid": "doi-10.5220-0003786100910100",
+   "year": 2010,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "BN audio recognizer baseline 10.2% WER",
+   "value": 10.2,
+   "unit": "percent",
+   "raw": "BN speech recognizer WER Hub4e98 set 1 F0",
+   "pid": "isca-jou06_interspeech",
+   "year": 2006,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "target-session WER 15.6% vs 18.8% baseline (17.0% rel); frontend acc 21.9% vs 16.4%",
+   "value": 15.6,
+   "unit": "%",
+   "raw": "target-session WER 15.6% (from 18.8% baseline, 17% relative; GMM 30.6%); frontend acc 16.4→21.9%",
+   "pid": "isca-wand18_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "dev-set WER, phone+DNN 20.0% (vs GMM 29.5%)",
+   "value": 20.0,
+   "unit": "%",
+   "raw": "phone+DNN dev WER (32 LDA feats) vs GMM 29.5%; BDPF+DNN 19.5% vs 22.5%",
+   "pid": "isca-wand16_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "session-indep 21.93% WER",
+   "value": 21.93,
+   "unit": "percent",
+   "raw": "session-independent WER",
+   "pid": "doi-10.5220-0003169702950300",
+   "year": 2011,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER 27.0→23.3% / 34.9→30.2% after unsupervised adaptation",
+   "value": 23.3,
+   "unit": "%",
+   "raw": "best adapted WER 23.3% (15-session bg, from 27.0%; 7-session 34.9→30.2); ≈13.5–13.7% relative improvement, t-test p≤1e-4",
+   "pid": "isca-wand14_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (%)",
+   "value": 30,
+   "unit": "percent",
+   "raw": "30",
+   "pid": "arxiv-2509.04507",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "speaker-dependent EMG baseline: 32% WER at 108-word test vocabulary",
+   "value": 32,
+   "unit": "percent",
+   "raw": "speaker-dependent baseline WER on 108-word vocabulary (prior Jou et al. 2006b)",
+   "pid": "doi-10.5220-0001549601550162",
+   "year": 2008,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2509.04507",
+   "key": "t:fromsilentsignalstonaturallanguageadualstagetransformerllmapproach",
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2509.04507 | arxiv_id=2509.04507v1 | source_url=https://arxiv.org/pdf/2509.04507v1 | title=From Silent Si"
+  },
+  {
+   "pid": "arxiv-2509.21964",
+   "key": "p:arxiv-2509.21964",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=system_proposal | task_family=command_selection | vocabulary_regime=finite_command_set | validation_d"
+  },
+  {
+   "pid": "arxiv-2602.01879",
+   "key": "t:speakingwithoutsoundmultispeakersilentspeechvoicingwithfacialinputsonly",
+   "title": "Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2602.01879 | arxiv_id=2602.01879v1 | source_url=https://arxiv.org/pdf/2602.01879v1 | title=Speaking Witho"
+  },
+  {
+   "pid": "arxiv-2603.02847",
+   "key": "t:silentwearanultralowpowerwearablesystemforemgbasedsilentspeechrecognition",
+   "title": "SilentWear: an Ultra-Low Power Wearable System for EMG-based Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.02847 | arxiv_id=2603.02847v2 | source_url=https://arxiv.org/pdf/2603.02847v2 | title=SilentWear: an"
+  },
+  {
+   "pid": "arxiv-2606.01264",
+   "key": "t:a1000houreegemgaudiodatasetofjapanesespeechproduction",
+   "title": "A 1000-hour EEG–EMG–audio dataset of Japanese speech production",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A 1000-hour EEG–EMG–audio dataset of Japanese speech production | arxiv_id=2606.01264v1 | paper_version=arXiv v1,"
+  },
+  {
+   "pid": "arxiv-2609.21436",
+   "key": "t:aessianaroundearsilentspeechinterfaceforcrossdayonlinereusewithouttestdaycalibra",
+   "title": "AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.21436 | paper_version=arXiv 2609.21436v1 (preprint PDF, 26 pages, retrieved 2026-09-29) | title=AESS"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "key": "t:silentspeechinterfaces",
+   "title": "Silent speech interfaces",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Speech Communication | doi=10.1016/j.specom.2009.08.002 | title=Silent speech interfaces | authors=B. Denby, T. Sc"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2010.01.001",
+   "key": "p:doi-10.1016-j.specom.2010.01.001",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=neurotrophic-electrode formant-synthesizer speech BCI | task_family=speech_reconstruction | intended_use_cas"
+  },
+  {
+   "pid": "doi-10.1038-s41597-022-01147-2",
+   "key": "t:thinkingoutloudanopenaccesseegbasedbcidatasetforinnerspeechrecognition",
+   "title": "Thinking out loud, an open-access EEG-based BCI dataset for inner speech recognition",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41597-022-01147-2 | doi=10.1038/s41597-022-01147-2 | title=Thinking out loud, an open-access EEG-b"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae54d0",
+   "key": "t:largescaletrainingdataenhancessilentspeechdecodingwitharoundeareeg",
+   "title": "Large-scale training data enhances silent speech decoding with around-ear EEG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Large-scale training data enhances silent speech decoding with around-ear EEG | intended_use_cases=speech_restorat"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "key": "t:sessionindependentnonaudiblespeechrecognitionusingsurfaceelectromyography",
+   "title": "Session Independent Non-Audible Speech Recognition Using Surface Electromyography",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Session Independent Non-Audible Speech Recognition Using Surface Electromyography | authors=Lena Maier-Hein; Flori"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2006.1660093",
+   "key": "p:doi-10.1109-icassp.2006.1660093",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | task_family=phoneme_or_character_classification | modalities=surface_emg, mic"
+  },
+  {
+   "pid": "doi-10.1186-1475-925x-10-31",
+   "key": "t:alternativecommunicationsystemsforpeoplewithseveremotordisabilitiesasurvey",
+   "title": "Alternative communication systems for people with severe motor disabilities: a survey",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1186-1475-925x-10-31 | doi=10.1186/1475-925x-10-31 | title=Alternative communication systems for people"
+  },
+  {
+   "pid": "doi-10.22214-ijraset.2026.82364",
+   "key": "t:emgbasedsilentspeechrecognition",
+   "title": "EMG Based Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.22214/ijraset.2026.82364 | title=EMG Based Silent Speech Recognition | authors=S Swetha, Sharmeela AS, S"
+  },
+  {
+   "pid": "doi-10.3390-app13137746",
+   "key": "t:framebasedphoneclassificationusingemgsignals",
+   "title": "Frame-Based Phone Classification Using EMG Signals",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-app13137746 | doi=10.3390/app13137746 | title=Frame-Based Phone Classification Using EMG Signals |"
+  },
+  {
+   "pid": "doi-10.5220-0001549601550162",
+   "key": "t:towardsspeakeradaptivespeechrecognitionbasedonsurfaceelectromyography",
+   "title": "Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography | authors=Michael Wand; Tanja Schult"
+  },
+  {
+   "pid": "doi-10.5220-0003169702950300",
+   "key": "t:sessionindependentemgbasedspeechrecognition",
+   "title": "Session-Independent EMG-Based Speech Recognition",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Session-Independent EMG-Based Speech Recognition | authors=M. Wand; T. Schultz | venue=Proc. BIOSIGNALS 2011 | Stu"
+  },
+  {
+   "pid": "doi-10.5220-0003786100910100",
+   "key": "t:towardsasilentspeechinterfaceforportuguesesurfaceelectromyographyandthenasalityc",
+   "title": "Towards a Silent Speech Interface for Portuguese: Surface Electromyography and the nasality challenge",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.5220-0003786100910100 | doi=10.5220/0003786100910100 | title=Towards a Silent Speech Interface for Portu"
+  },
+  {
+   "pid": "isca-aminidigehsara22_interspeech",
+   "key": "t:auserfriendlyheadsetforradarbasedsilentspeechrecognition",
+   "title": "A User-Friendly Headset for Radar-Based Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A User-Friendly Headset for Radar-Based Silent Speech Recognition | system_name=paired-cheek SFCW radar (1–6GHz,12"
+  },
+  {
+   "pid": "isca-botelho20_interspeech",
+   "key": "p:isca-botelho20_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Interspeech 2020 | task_family=intermediate_signal_processing | vocabulary_regime=open_vocabulary | scope_limits=s"
+  },
+  {
+   "pid": "isca-diener20_interspeech",
+   "key": "t:towardssilentparalinguisticsderivingspeakingmodeandspeakeridfromelectromyographi",
+   "title": "Towards Silent Paralinguistics: Deriving Speaking Mode and Speaker ID from Electromyographic Signals",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards Silent Paralinguistics: Deriving Speaking Mode and Speaker ID from Electromyographic Signals | system_name"
+  },
+  {
+   "pid": "isca-fang12_eog",
+   "key": "t:hmmbasedcontinuouseogrecognitionforeyeinputspeechinterface",
+   "title": "HMM Based Continuous EOG Recognition for Eye-input Speech Interface",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-fang12_eog | title=HMM Based Continuous EOG Recognition for Eye-input Speech Interface | authors=Fuming Fa"
+  },
+  {
+   "pid": "isca-jou06_interspeech",
+   "key": "t:towardscontinuousspeechrecognitionusingsurfaceelectromyography",
+   "title": "Towards Continuous Speech Recognition Using Surface Electromyography",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards Continuous Speech Recognition Using Surface Electromyography | authors=Szu-Chen Jou; Tanja Schultz; Matthi"
+  },
+  {
+   "pid": "isca-raugas10",
+   "key": "p:isca-raugas10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=BBN sEMG subvocalic ASR: LIBSVM GLDS-kernel one-vs-all word models, DWT+MFCC fusion | sensor_hardware=11 sEM"
+  },
+  {
+   "pid": "isca-salomons23_interspeech",
+   "key": "t:spanishphoneconfusionanalysisforemgbasedsilentspeechinterfaces",
+   "title": "Spanish Phone Confusion Analysis for EMG-Based Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Spanish Phone Confusion Analysis for EMG-Based Silent Speech Interfaces | venue=Proc. Interspeech 2023:1179-1183 |"
+  },
+  {
+   "pid": "isca-wand14_interspeech",
+   "key": "t:towardsreallifeapplicationofemgbasedspeechrecognitionbyusingunsupervisedadaptati",
+   "title": "Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation | system_name=EMG-U"
+  },
+  {
+   "pid": "isca-wand16_interspeech",
+   "key": "t:deepneuralnetworkfrontendforcontinuousemgbasedspeechrecognition",
+   "title": "Deep Neural Network Frontend for Continuous EMG-based Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Deep Neural Network Frontend for Continuous EMG-based Speech Recognition | system_name=DNN-frontend session-depend"
+  },
+  {
+   "pid": "isca-wand18_interspeech",
+   "key": "t:domainadversarialtrainingforsessionindependentemgbasedspeechrecognition",
+   "title": "Domain-Adversarial Training for Session Independent EMG-based Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Domain-Adversarial Training for Session Independent EMG-based Speech Recognition | system_name=session-independent"
+  },
+  {
+   "pid": "pmc-13006734-cvos-ssi",
+   "key": "t:softmultiaxialstrainmappinginterfacewithaidrivendecodingforsilentspeechinnoise",
+   "title": "Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13006734-cvos-ssi | title=Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speec"
+  },
+  {
+   "pid": "pmc-8781659-fmcw-radar",
+   "key": "t:exploringsilentspeechinterfacesbasedonfrequencymodulatedcontinuouswaveradar",
+   "title": "Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-8781659-fmcw-radar | title=Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave"
+  },
+  {
+   "pid": "pmc-8791746-persianwords",
+   "key": "t:eegbasedmultiwordimaginedspeechclassificationforpersianwords",
+   "title": "EEG-Based Multiword Imagined Speech Classification for Persian Words",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-8791746-persianwords | title=EEG-Based Multiword Imagined Speech Classification for Persian Words | authors"
+  },
+  {
+   "pid": "pmc-8913675-sfcw-radar",
+   "key": "t:silentspeechcommandwordrecognitionusingsteppedfrequencycontinuouswaveradar",
+   "title": "Silent speech command word recognition using stepped frequency continuous wave radar",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-8913675-sfcw-radar | title=Silent speech command word recognition using stepped frequency continuous wave r"
+  },
+  {
+   "pid": "pmc-9530138-straintssi",
+   "key": "t:ultrathincrystallinesiliconbasedstraingaugeswithdeeplearningalgorithmsforsilents",
+   "title": "Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces | ven"
+  },
+  {
+   "pid": "zenodo-22441724-leakctrl",
+   "key": "t:doesspokenspeechteachimaginedspeechleakagecontrolledlinearbaselinesonthreepublic",
+   "title": "Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG"
+  }
+ ],
+ "usual_approach": {
+  "design": "Gaussian-mixture HMM frontend; no neural-network frontend in a held-out-session sEMG test",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 4,
+  "pids": [
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.5220-0003169702950300",
+   "isca-wand14_interspeech"
+  ],
+  "note": "3 of 4 prior held-out-session sEMG decoders use Gaussian-mixture HMMs, 1 SVMs (Raugas et al. 2010); 0 of 4 a neural network. Model-family values over the 34 keyword-selected studies (all years) are kept below.",
+  "tier_note": "read passages, unique studies"
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-wand14_interspeech",
+   "role": "prior",
+   "loc": "Secs. 4, 6",
+   "quote": "the emission probabilities are modeled with bundled phonetic features (BDPFs)"
+  },
+  {
+   "pid": "isca-wand16_interspeech",
+   "role": "prior",
+   "loc": "Secs. 3, 5",
+   "quote": "separate systems are trained on each session of each speaker"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 3,
+  "recall": 0.75,
+  "missed": [
+   "isca-raugas10_interspeech"
+  ]
+ },
+ "filtered_population": {
+  "prior_unique": 4,
+  "members": [
+   {
+    "pid": "doi-10.1109-asru.2005.1566521",
+    "first_public": "2005-11",
+    "frontend": "word HMM with 12 Gaussians per state",
+    "adaptation": "feature-space, supervised and unsupervised"
+   },
+   {
+    "pid": "isca-raugas10_interspeech",
+    "first_public": "2010-09",
+    "frontend": "SVM word models",
+    "adaptation": "none; test-session tokens in training"
+   },
+   {
+    "pid": "doi-10.5220-0003169702950300",
+    "first_public": "2011-01",
+    "frontend": "BDPF GMM-HMM",
+    "adaptation": "supervised MLLR"
+   },
+   {
+    "pid": "isca-wand14_interspeech",
+    "first_public": "2014-09",
+    "frontend": "BDPF GMM-HMM",
+    "adaptation": "unsupervised confidence-weighted MLLR"
+   }
+  ],
+  "neural_frontend_prior": 0,
+  "nearest_neural_prior": {
+   "pid": "isca-wand16_interspeech",
+   "first_public": "2016-09",
+   "note": "DNN frontend for the same recognizer, session-dependent experiments only"
+  },
+  "concurrent": [
+   {
+    "pid": "kapur-2018-iui-alterego",
+    "first_public": "2018-03",
+    "note": "neural sEMG decoder; session handling unresolved; known only through citation"
+   }
+  ],
+  "unresolved_in_wider_population": "11 of 47 prior sEMG decoders unresolved (M03 population), including Jorgensen and Binsted 2005"
+ },
+ "state_of_the_art_note": "No later study in the collection reports continuous recognition on held-out EMG-UKA sessions; the target's own 18.8% (development) and 29.9% (evaluation) DNN results without adaptation are the latest values on this split.",
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 34,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "Gaussian-mixture HMM frontend; no neural-network frontend in a held-out-session sEMG test",
+   "n": 3,
+   "tier": "confirmed",
+   "population_unique": 4
+  },
+  "state_of_the_art": {
+   "metric": "WER (Word Error Rate)",
+   "value": 2.85,
+   "unit": "percent",
+   "raw": "2.85",
+   "pid": "arxiv-2602.01879",
+   "year": 2025,
+   "tier": "ledger only",
+   "source": "ledger candidate, not yet confirmed"
+  },
+  "read": 2,
+  "read_prior": [
+   "isca-wand14_interspeech",
+   "isca-wand16_interspeech"
+  ],
+  "unread": 34,
+  "confirmed_unique": 0,
+  "known_item_recall": 0.75
+ },
+ "used_by": [
+  "domain-adversarial-training-for-session-independent-emg-based-speech-recognition"
+ ]
+}
