@@ -1,0 +1,15 @@
+# Triage: bridging-brain-signals-and-language-a-deep-learning-approach-to-eeg-to-text-decoding
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | The collection copy of Yin et al. is arXiv:2312.10987v4 (manifest, 2025-08); its Table 6 starts from Jo et al. (2024), so the shuffled-input test and the teacher-forcing reruns are later than the target. Recounted: free-running output stated 4 of 13, input control 2 of 13. Behind is now based on generation mode, with Jo et al. read as the best comparable work. | Verdict; M12 section; slots M12; extra.json; audits (labels, tallies, behind_rule); Appendix; reference note for Yin et al. |
+| 2 | accept | EEG2TEXT evaluates on ZuCo 1.0 with image-EEG pre-training, a different task set. Removed from the standing; Amrani et al. remains the matched anchor. | Verdict; verdict.json standing; refs (EEG2TEXT dropped) |
+| 3 | accept | SemKey Table 1 reprints GLIM at 26.32 BLEU-1 without teacher forcing (notes g2). DELTA's task set differs. Today is now GLIM [concurrent], as reprinted. | Verdict; verdict.json today; refs (GLIM added, DELTA dropped) |
+| 4 | accept | The BLEU-1 gap of 0.41 is below run spread. Standing changed to "level with the best", worded as matched but not exceeded, all ten scores slightly lower, one run. | Verdict sentence 1; standing; short |
+| 5 | accept | arXiv v1 of Jo et al. lacks ± spreads. Dropped "with spreads" from the prior claim; the ±1.1 is attributed to the journal version. | Verdict; M06; reference note |
+| 6 | accept | The Table VI point is a qualitative inference: the calc marker was removed and it is worded as an inference. The random-input point is now conditional and the encoder difference is stated. The undone claims are retargeted to the abstract's effectiveness claim and the Sec. IV named-entity claim, quoted in full (notes t26, t27). | M12 section |
+| 7 | accept | The language-model-prior reading is Jo et al.'s own (notes j9). It is now attributed to them. | M06 section |
+| 8 | accept | BART leads at BLEU-2 to BLEU-4 (Table IV). Reworded so that no ordering is supported beyond run spread. | M06 section |
+| 9 | accept in part | UniCoRN (2023-07), BELT (2023-09) and E2T-PTR (2024-02) are added without source text, labelled from their arXiv abstracts. E2T-PTR is labelled BART. The UniCoRN and BELT abstracts do not name a backbone, so they are labelled "backbone not named" rather than BART, and the generation mode of all three is "not determined". BELT-2 is outside the prior window and is not added. | Audits; M06/M12 counts (of 13); Appendix |
+| 10 | accept | This review's own known-item recall is now reported: 7 known items, 1 of 7 (0.14) in the collection, 7 of 7 in the population. The topic-table values are kept and labelled as the earlier seed set. | Appendix; audits known_item_recall_<slug> |
+| 11 | accept | The separator, the read-scope wording and the page location (pp. 14-16; text lines on pp. 14 and 16) are fixed. | M12; Appendix; claims bullet |

@@ -1,12 +1,12 @@
 {
- "short": "Below the best earlier EEG-to-text scores on ZuCo (42.34% vs 42.75% BLEU-1 for the model it copies); no test split, decoding mode or random-input control, so EEG use is not shown.",
+ "short": "Matched but did not beat the model it copies (42.34% vs 42.75% BLEU-1 on ZuCo); no test split, decoding mode or random-input control, so use of the EEG is not shown.",
  "standing": {
-  "at_publication": "below the best",
-  "task": "ZuCo open-vocabulary sentence decoding from reading EEG (SR v1.0, NR v1.0, NR v2.0), BLEU-1/BLEU-4, generation mode and split unstated (teacher-forced-era protocol)",
-  "paper": "42.34% BLEU-1, 8.88% BLEU-4 (BART, Table IV)",
-  "prior_best": "Amrani et al. 42.75% / 9.56% as reprinted in Table V [@amrani2024deep]; EEG2TEXT 45.2% / 14.1% [@liu2024eeg2text]",
-  "today": "protocol discredited: random-input BART scores 41.6% / 8.4% with teacher forcing [@jo2024eegtotext]; free-running ZuCo decoding 21.93% BLEU-1 (DELTA) [@jeon2025delta]",
-  "basis": "Amrani et al. is the same architecture on the same ZuCo tasks and is the authors' own comparator; Jo et al. reran this decoder family on the same tasks with random input and without teacher forcing."
+  "at_publication": "level with the best",
+  "task": "ZuCo open-vocabulary sentence decoding from reading EEG (SR v1.0, NR v1.0, NR v2.0), BLEU-1/BLEU-4, generation mode and split unstated",
+  "paper": "42.34% BLEU-1, 8.88% BLEU-4 (BART, Table IV, one run)",
+  "prior_best": "Amrani et al. 42.75% / 9.56%, same architecture and tasks, as reprinted in Table V [@amrani2024deep]",
+  "today": "teacher-forced protocol discredited: random-input BART 41.6% / 8.4% with teacher forcing [@jo2024eegtotext]; free-running ZuCo decoding 26.32% BLEU-1 (GLIM, as reprinted by SemKey) [@liu2025glim]",
+  "basis": "Amrani et al. is the same architecture on the same three ZuCo tasks and the authors' own comparator; all ten scores are slightly lower, with a 0.41-point BLEU-1 gap from one run, below the run spread Jo et al. report for this decoder family."
  },
- "position": "At 42.34% BLEU-1 and 8.88% BLEU-4 on ZuCo (Table IV), the paper stood below the best earlier results: Amrani et al., whose architecture it copies (42.75% and 9.56%, reprinted in Table V), and EEG2TEXT (45.2% and 14.1%); today such numbers rank nothing, since a BART decoder trained and tested on random input scores 41.6% and 8.4% with teacher forcing, while free-running ZuCo decoding reaches 21.93% BLEU-1 (DELTA [later]). The one changed component, the decoder language model (T5 and ProphetNet in place of BART), is standard: Jo et al. had already compared backbones on the same ZuCo tasks, with spreads and random input. Evaluation is behind: no split, generation mode, seeds or input control is stated (Secs. III-V), while 3 of the 10 earlier open-vocabulary EEG or MEG text decoders ran a random-, noise- or shuffled-input control (Appendix). The abstract's claim of higher scores \"when compared to current methods\" is contradicted by Tables IV and V, where every BART score sits below the reprinted Amrani et al. values."
+ "position": "At 42.34% BLEU-1 and 8.88% BLEU-4 on ZuCo SR v1.0, NR v1.0 and NR v2.0 (Table IV), the paper matched but did not exceed Amrani et al., whose architecture it copies (42.75% and 9.56%, reprinted in Table V): all ten scores are slightly lower, a 0.41-point BLEU-1 gap from one run. Today that protocol ranks nothing: Jo et al.'s BART decoder trained and tested on random input scores 41.6% and 8.4% with teacher forcing, and free-running ZuCo decoding reaches 26.32% BLEU-1 (GLIM [concurrent], as reprinted in). The one changed component, the decoder language model (T5 and ProphetNet in place of BART), is standard: Jo et al. had already compared BART, Pegasus and T5 on the same ZuCo tasks with and without teacher forcing and with random input. Evaluation is behind the best comparable work: no split, generation mode, seeds or input control is stated (Secs. III-V), while 4 of the 13 earlier open-vocabulary EEG or MEG text decoders state free-running output and 2 run a random- or noise-input control (Appendix)."
 }
