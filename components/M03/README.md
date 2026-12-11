@@ -2274,6 +2274,37 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that train a multimodal speech model (audio-visual or other paired modalities) while randomly withholding one input modality for whole training examples or sequences (modality dropout), so the model also works from either modality alone. Boundary: frame-level masking inside one modality, ordinary feature dropout, and papers that only cite modality dropout without using it are excluded; counts are pattern match over ledger text and full text (reference lists removed), grouped into unique studies by title.
 - Used in: [Adapting Speech Foundation Models for Unified Multimodal Speech Recognition with Large Language Models](../../reviews/adapting-speech-foundation-models-for-unified-multimodal-speech-recognition-with-large-language-mod/), [Audio-visual video-to-speech synthesis with synthesized input audio](../../reviews/audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/), [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](../../reviews/cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/), [Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models](../../reviews/omni-avsr-towards-unified-multimodal-speech-recognition-with-large-language-models/), [Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs](../../reviews/unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs/)
 
+## multi-encoder-decorrelation-and-text-contrastive-objective
+
+- Table: [`multi-encoder-decorrelation-and-text-contrastive-objective.csv`](multi-encoder-decorrelation-and-text-contrastive-objective.csv) (1526 slot-filled, 22 pattern match, usual design in 8, 4 read in full)
+- Inclusion rule: Same T12 decoder population as the area-44 topic; design compared: the training objective of the neural encoder(s): phoneme CTC, sequence cross-entropy through a language-model decoder, an added neural-text contrastive term, an added decorrelation term between encoders. Absence check for the decorrelation term over the whole collection (main text): decorrelation loss/objective, Barlow Twins, redundancy reduction, cross-correlation loss or matrix, orthogonality loss/constraint, HSIC; a match counts only if it is a training term between neural encoders of a decoder.
+- Used in: [MoDAl: Self-supervised neural modality discovery via decorrelation for speech neuroprosthesis](../../reviews/modal-self-supervised-neural-modality-discovery-via-decorrelation-for-speech-neuroprosthesis/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition | 2024 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models | 2024 |  |
+| Brain-to-Text Benchmark '24: Lessons Learned | 2024 |  |
+| Teaching Wav2Vec2 the language of the brain | 2025 |  |
+| On Creating A Brain-To-Text Decoder | 2025 |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding | 2025 |  |
+| A cross-species neural foundation model for end-to-end speech decoding | 2025 |  |
+| Cross-brain transfer of high-performance intracortical speech and handwriting BCIs | 2026 |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces | 2026 |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis | 2026 |  |
+| Decoding the decoder: Contextual sequence-to-sequence modeling for intracortical speech decoding | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| Diffusion Latent Representations for Neural Decoding | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring | 2026 |  |
+| MAS-BIT: A multi-agent system for end-to-end brain-to-text decoding | 2026 |  |
+
 ## multi-participant-training-on-brain-to-text-benchmark
 
 - Table: [`multi-participant-training-on-brain-to-text-benchmark.csv`](multi-participant-training-on-brain-to-text-benchmark.csv) (1526 slot-filled, 19 pattern match, usual design in 9, 4 read in full)

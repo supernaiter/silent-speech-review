@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-2605.00025",
+ "first_public": "2026-04",
+ "window": "prior = first public before 2025-10; [concurrent] 2025-10 to 2026-10 (target first public 2026-04, arXiv v1); [later] after 2026-10",
+ "changed": [
+  "M03",
+  "M05"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "cued attempted sentences of the Brain-to-Text '24 recordings",
+  "M02": "phoneme CTC pretraining of the area-6v encoder (Feng et al. lineage)",
+  "M04": "attempted speech",
+  "M06": "BiGRU encoder with day-specific input layers feeding a QLoRA-adapted LLM (Feng et al. lineage; concurrent BIT uses the same decoder)",
+  "M07": "LLM decoder without an external n-gram LM",
+  "M08": "sentence text",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "benchmark sentence labels; probe labels from a rule-based parser",
+  "M12": "5 seeds with 95% CI; selection on test WER; hidden holdout for the main comparison only",
+  "M13": "offline; no latency or memory reported"
+ },
+ "setting": "one population for both topics: text decoders trained and scored on the participant T12 recordings of Willett et al. 2023 / Brain-to-Text '24, versions merged",
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "t12-area-44-decoder-input",
+   "inclusion_rule": "Text decoders trained and scored on the T12 attempted-speech recordings (Willett 2023 / Brain-to-Text '24), first public before 2025-10; design compared: whether the area-44 arrays feed the decoder. Boundary: decoders on other participants (T15, T16) or handwriting are excluded; analysis-only papers that classify from area 44 without a sentence decoder are excluded; ECoG grids that cover inferior frontal cortex are a different recording and excluded.",
+   "pattern": "area[ -]44 (main text, whole collection)",
+   "metric": "WER on the T12 test or hidden holdout",
+   "better": "lower"
+  },
+  {
+   "slot": "M03",
+   "topic": "multi-encoder-decorrelation-and-text-contrastive-objective",
+   "inclusion_rule": "Same T12 decoder population as the area-44 topic; design compared: the training objective of the neural encoder(s): phoneme CTC, sequence cross-entropy through a language-model decoder, an added neural-text contrastive term, an added decorrelation term between encoders. Absence check for the decorrelation term over the whole collection (main text): decorrelation loss/objective, Barlow Twins, redundancy reduction, cross-correlation loss or matrix, orthogonality loss/constraint, HSIC; a match counts only if it is a training term between neural encoders of a decoder.",
+   "pattern": "decorrelation loss|decorrelation objective|Barlow Twins|redundancy[- ]reduction|inter-encoder decorrelation|cross-correlation (loss|matrix)|orthogonality (loss|constraint|regulari)|HSIC",
+   "metric": "WER on the T12 hidden holdout",
+   "better": "lower"
+  }
+ ]
+}
