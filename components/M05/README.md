@@ -76,7 +76,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`conformal-facial-emg-electrodes-for-silent-speech.csv`](conformal-facial-emg-electrodes-for-silent-speech.csv) (7329 slot-filled, 5 pattern match, usual design in 15, 4 read in full)
 - Inclusion rule: Surface-EMG closed-set speech classifiers (isolated words, phrases, syllables or commands; silent or voiced), classified by electrode construction: thin conformal skin patch (tattoo-like, epidermal, ultrathin film or flexible microneedle patch) against conventional gel, bar, disc or grid electrodes. Boundary: continuous recognizers, EMG-to-speech synthesis, non-EMG wearables (strain, triboelectric), non-decoders and reviews are excluded; versions count once.
-- Used in: [All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics](../../reviews/all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics/)
+- Used in: [All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics](../../reviews/all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics/), [An epidermal sEMG tattoo-like patch as a new human-machine interface for patients with loss of voice](../../reviews/an-epidermal-semg-tattoo-like-patch-as-a-new-human-machine-interface-for-patients-with-loss-of-voice/)
 
 ## ecog-speech-decoding
 
