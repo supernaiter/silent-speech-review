@@ -5558,6 +5558,52 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies whose ledger text names an intracranial signal (ECoG, sEEG, intracortical, Utah array) together with phonemes, vowels, consonants or syllables; the design of interest is whether speech units are decoded from each electrode separately (with the best location reported) or from several electrodes jointly. Boundary: listening-only and review papers matched by the pattern stay in the count (upper bound); word-level intracranial decoders are outside the pattern and are used only as read priors; versions of one study count once; usual approach judged on studies first public before 2011.
 - Used in: [Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans](../../reviews/decoding-vowels-and-consonants-in-spoken-and-imagined-words-using-electrocorticographic-signals-in-h/), [Neural decoding of single vowels during covert articulation using electrocorticography](../../reviews/neural-decoding-of-single-vowels-during-covert-articulation-using-electrocorticography/)
 
+## intracranial-speech-unit-nonlinear-network-classifier
+
+- Table: [`intracranial-speech-unit-nonlinear-network-classifier.csv`](intracranial-speech-unit-nonlinear-network-classifier.csv) (7345 slot-filled, 345 pattern match, usual design in 17, 6 read in full)
+- Inclusion rule: Human studies that decode produced, attempted or imagined speech content (phonemes, vowels, consonants, syllables, words or continuous speech features) or speech activity from intracranial recordings (ECoG, micro-ECoG, sEEG, intracortical arrays). Design of interest: whether the decoder is a nonlinear neural network (one or more hidden layers) or a linear, probabilistic or template decoder (LDA, SVM, logistic or linear regression, naive Bayes, GMM/HMM, Kalman filter, template correlation). Boundary: listening-only studies, mapping studies without a decoder, reviews and non-speech BCIs are excluded; a study counts under the decoder its methods use for the reported result, and under 'network used' when a network is one of several compared; versions and theses that report the same experiments count once. Population: the record-text population of intracranial signal plus speech-unit terms, screened by title and methods for studies first public before 2017-09 (the 16-study population of the classifier-family topic table, first public before 2017-04, extended to 2017-09, with a 2017-07 thesis merged into two counted studies; plus 6 intracranial speech decoders published at EMBC and absent from the collection, labelled from their abstracts). Prior: first public before 2017-09; [concurrent] 2017-09 to 2018-09; target first public 2018-03 (arXiv v1).
+- Used in: [Deep learning as a tool for neural data analysis: Speech classification and cross-frequency coupling in human sensorimotor cortex](../../reviews/deep-learning-as-a-tool-for-neural-data-analysis-speech-classification-and-cross-frequency-coupl/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Differential Representation of Articulatory Gestures and Phonemes in Precentral and Inferior Frontal Gyri | 2018 |  |
+| doi-10.1016-j.neuroimage.2017.10.011 |  |  |
+| Structured neuronal encoding and decoding of human speech features | 2012 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| doi-10.1088-1741-2560-11-3-035015 |  |  |
+| doi-10.1088-1741-2560-7-5-056007 |  |  |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| doi-10.1088-1741-2560-8-4-046028 |  |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Characterization and Decoding of Speech Representations From the Electrocorticogram | 2015 |  |
+| doi-10.3389-fnhum.2014.00125 |  |  |
+| Electrocorticographic representations of segmental features in continuous speech | 2015 |  |
+| doi-10.3389-fnins.2011.00065 |  |  |
+| doi-10.3389-fnins.2015.00217 |  |  |
+| Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex |  |  |
+| doi-10.5075-epfl-thesis-7740 | 2017 |  |
+| Probabilistic Modeling of Neural Data for Analysis and Synthesis of Speech | 2012 |  |
+| Artificial speech synthesizer control by brain-computer interface | 2009 |  |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex | 2011 |  |
+| Classification of intended phoneme production from chronic intracortic | 2011 |  |
+| Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic | 2013 |  |
+| Neural decoding of single vowels during covert articulation using | 2014 |  |
+| Neural decoding of single vowels during covert articulation using elec | 2014 |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+| Direct classification of all American English phonemes using signals from functional speech motor cortex | 2014 |  |
+| Control of Spoken Vowel Acoustics and the Influence of Phonetic Context in Human Speech Sensorimotor Cortex | 2014 |  |
+| Electrocorticographic representations of segmental features in continuous speech | 2015 |  |
+| Electrocorticographic representations of segmental features in continuous speech | 2015 |  |
+| Brain-to-text: decoding spoken phrases from phone representations in the brain | 2015 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| Human Sensorimotor Cortex Control of Directly Measured Vocal Tract Movements during Vowel Production | 2018 |  |
+| Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex | 2018 |  |
+| The influence of prior pronunciations on sensorimotor cortex activity patterns during vowel production | 2018 |  |
+| Decoding spoken phonemes from sensorimotor cortex with High-Density ECoG | 2018 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+
 ## intracranial-spike-field-feature-fusion
 
 - Table: [`intracranial-spike-field-feature-fusion.csv`](intracranial-spike-field-feature-fusion.csv) (7345 slot-filled, 618 pattern match, usual design in 19, 5 read in full)
