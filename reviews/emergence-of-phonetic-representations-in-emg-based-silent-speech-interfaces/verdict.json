@@ -1,0 +1,12 @@
+{
+ "short": "First probe of what EMG speech decoders learn: phones emerge in synthesis-only models (43.48% vs 4.24% on non-silent frames). Claims about the phone baseline and pretraining outrun one run.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "linear phone probe on frozen layers of EMG speech decoders, Gaddy and Klein single-speaker corpus, frame accuracy",
+  "paper": "best setup 84.68% with silence, best 52.84% without (Table 1)",
+  "prior_best": null,
+  "today": null,
+  "basis": "No earlier or later EMG decoder study reports a probe accuracy (Appendix); system-level silent-EMG WER on the corpus (42.2% [@gaddy2021improved], 25.14% today [@lee2026sva]) uses trained decoders and other recognizers, so it does not rank the probe."
+ },
+ "position": "The headline result [@toussaint2026emergence] has no earlier counterpart: a linear phone probe reaches at most 84.68% frame accuracy with silence counted and at most 52.84% without it on the Gaddy and Klein corpus [@gaddy2020digital], a measure no earlier EMG decoder reports (Appendix), while the nearest system-level figures on that corpus, silent-EMG synthesis WER of 42.2% in 2021 [@gaddy2021improved] and 25.14% today [@lee2026sva] [concurrent], come from trained decoders scored by other recognizers and do not rank a probe. The paper changes one component, the analysis of what an EMG decoder learns (M06), and it is ahead by design: none of 93 earlier EMG decoder studies probes hidden layers for speech units outside the training objective (Appendix). The main claim holds: a synthesis-only model's features give 43.48% phone accuracy on non-silent frames against 4.24% for random initialization (Table 1). Two secondary conclusions outrun the data: that synthesis training beats a phone-trained baseline, which rests on one layer of one run against a baseline the paper does not validate (Tables 1 and 2), and that contrastive pretraining learns an unrelated space, which the numbers cannot separate from a pretraining run that barely moved the network. The probe split, the speaking mode of the test utterances and the vocoder are not stated (§2), so the synthesis probe WER does not compare with any decoder."
+}
