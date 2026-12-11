@@ -5481,7 +5481,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`video-to-speech-flow-matching-decoder.csv`](video-to-speech-flow-matching-decoder.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: The 54 video-to-speech systems of the shared population (speech synthesized from talking-face or lip video, audio muted at test), classified in the main text by how the acoustic decoder models the one-to-many mapping: flow matching or rectified flow, normalizing flow decoder or post-net, diffusion, adversarial training with a discriminator, classifier-free guidance. Boundary: a system counts under every design its main text names (upper bound, related-work mentions included); audio-visual enhancement with noisy audio at test, talking-head generation and other tasks excluded; versions once.
-- Used in: [V2SFlow: Video-to-Speech Generation with Speech Decomposition and Rectified Flow](../../reviews/v2sflow-video-to-speech-generation-with-speech-decomposition-and-rectified-flow/)
+- Used in: [From Faces to Voices: Learning Hierarchical Representations for High-quality Video-to-Speech](../../reviews/from-faces-to-voices-learning-hierarchical-representations-for-high-quality-video-to-speech/), [V2SFlow: Video-to-Speech Generation with Speech Decomposition and Rectified Flow](../../reviews/v2sflow-video-to-speech-generation-with-speech-decomposition-and-rectified-flow/)
 
 ## video-to-speech-one-to-many-decoder
 

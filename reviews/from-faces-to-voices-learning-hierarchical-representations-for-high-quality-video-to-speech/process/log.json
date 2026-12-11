@@ -1,0 +1,65 @@
+{
+ "slug": "from-faces-to-voices-learning-hierarchical-representations-for-high-quality-video-to-speech",
+ "stage": "final",
+ "steps": [
+  {
+   "step": "reading",
+   "by": "reader (language model)",
+   "output": "notes.json",
+   "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
+   "finished": "2026-12-11T02:47:41+00:00"
+  },
+  {
+   "step": "plan",
+   "by": "writer (language model)",
+   "output": "plan.json",
+   "what": "which of the 13 components the paper changes, and the topics to compare on",
+   "finished": "2026-12-11T07:20:04+00:00"
+  },
+  {
+   "step": "field counts",
+   "by": "script",
+   "output": "topic tables under components/",
+   "what": "ledger search per topic: population, usual approach, candidate state of the art",
+   "finished": "2026-12-11T02:19:54+00:00"
+  },
+  {
+   "step": "draft",
+   "by": "writer (language model)",
+   "output": "draft.md, claims-draft.md",
+   "what": "review written from the notes and counts only; every claim mapped to a note or a count",
+   "finished": "2026-12-11T02:42:08+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-11T02:46:42+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-11T02:48:54+00:00"
+  }
+ ],
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 157 found, 0 missing, 15 unchecked (unstated, figure-only or no source)",
+  "topic counts M02-video-to-speech-decomposed-speech-targets": "ok",
+  "topic counts M05-video-to-speech-visual-input-stream": "ok",
+  "topic counts M06-video-to-speech-flow-matching-decoder": "ok"
+ },
+ "inputs": {
+  "notes_sha256": "5ed18f13a965fd8e6add127d86849abc31db20ffb2ffc205a795cac67c0df513",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "method_sha256": "702806e32013d35a176e73807b42c4689d46a4dca1b860732dce3bfb23411183",
+  "method": "pipeline/SKILL.md"
+ },
+ "body_chars": {
+  "draft": 18872,
+  "final": 18935
+ }
+}
