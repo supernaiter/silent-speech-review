@@ -4395,6 +4395,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Online classification of imagined speech using functional near-infrared spectroscopy signals |  |  |
 | Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
 
+## intermediate-ctc-with-prediction-feedback
+
+- Table: [`intermediate-ctc-with-prediction-feedback.csv`](intermediate-ctc-with-prediction-feedback.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Speech decoders from video, biosignal or neural input (audio-visual recognisers included), any signal, trained with CTC, that attach CTC losses to intermediate layers; design labels: intermediate CTC whose predictions are fed back into later layers (self-conditioning), intermediate CTC without feedback. Usual approach is counted on the nine earlier text decoders of the intracortical T12/T15 recordings (one CTC loss at the final layer or not). Boundary: an auxiliary CTC loss only at the encoder output of a hybrid CTC/attention model, analysis papers and tools are excluded; versions merged by title; prior means first public before 2025-09.
+- Used in: [Cross-subject decoding of human neural data for speech brain computer interfaces](../../reviews/cross-subject-decoding-of-human-neural-data-for-speech-brain-computer-interfaces/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Audio-Visual Efficient Conformer for Robust Speech Recognition |  |  |
+| The GUA-Speech System Description for CNVSRC Challenge 2023 |  |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition |  |  |
+| Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer |  |  |
+| Audio-Visual Efficient Conformer for Robust Speech Recognition | 2023 |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | 2024 |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | 2024 |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | 2024 |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces | 2026 |  |
+| Cross-subject decoding of human neural data for speech Brain Computer Interfaces | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+
 ## intracortical-attempted-speech-phoneme-encoder
 
 - Table: [`intracortical-attempted-speech-phoneme-encoder.csv`](intracortical-attempted-speech-phoneme-encoder.csv) (7345 slot-filled, 29 pattern match, usual design in 4, 6 read in full)

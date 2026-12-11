@@ -2921,7 +2921,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`multi-participant-training-on-brain-to-text-benchmark.csv`](multi-participant-training-on-brain-to-text-benchmark.csv) (1526 slot-filled, 19 pattern match, usual design in 9, 4 read in full)
 - Inclusion rule: The same population. Design compared: one model trained on labelled data pooled across participants (with participant-, session- or day-specific input layers) versus one model per participant (per-day input layers within one participant); cross-participant self-supervised pretraining is a third label. Boundary: fine-tuning a model from another participant counts as pooled; versions of one study count once.
-- Used in: [BrainWhisperer: Leveraging large-scale ASR models for neural speech decoding](../../reviews/brainwhisperer-leveraging-large-scale-asr-models-for-neural-speech-decoding/)
+- Used in: [BrainWhisperer: Leveraging large-scale ASR models for neural speech decoding](../../reviews/brainwhisperer-leveraging-large-scale-asr-models-for-neural-speech-decoding/), [Cross-subject decoding of human neural data for speech brain computer interfaces](../../reviews/cross-subject-decoding-of-human-neural-data-for-speech-brain-computer-interfaces/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

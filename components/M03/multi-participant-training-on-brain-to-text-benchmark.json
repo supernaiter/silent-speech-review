@@ -1191,6 +1191,110 @@
  },
  "same_group_prior": "doi-10.64898-2026.02.27.708564 (posted 2026-03-02)",
  "used_by": [
-  "brainwhisperer-leveraging-large-scale-asr-models-for-neural-speech-decoding"
- ]
+  "brainwhisperer-leveraging-large-scale-asr-models-for-neural-speech-decoding",
+  "cross-subject-decoding-of-human-neural-data-for-speech-brain-computer-interfaces"
+ ],
+ "population_cross-subject-decoding-of-human-neural-data-for-speech-brain-computer-interfaces": {
+  "prior": 9,
+  "prior_pids": [
+   "doi-10.1038-s41586-023-06377-x",
+   "pmc-11328962-rapidcal",
+   "arxiv-2403.05583",
+   "arxiv-2406.11568",
+   "arxiv-2411.10657",
+   "arxiv-2412.17227",
+   "arxiv-2501.06326",
+   "arxiv-2501.09459",
+   "arxiv-2507.02800"
+  ],
+  "design": "one model per participant (one per dataset for Lamprou 2025)",
+  "pooled_labels_prior": 0,
+  "concurrent": [
+   "arxiv-2511.21740 (cross-participant self-supervised pretraining, 2025-11)",
+   "pmc-12871243-xbrain (cross-brain transfer, 2026-01)",
+   "arxiv-2603.13321 (same group, 2026-03)",
+   "doi-10.64898-2026.07.23.739430 (multi-user model, six participants, 2026-07)"
+  ],
+  "window": "target first public 2026-03 (bioRxiv v1 posted 2026-03-02): prior before 2025-09; [concurrent] 2025-09 to 2026-09; [later] after 2026-09"
+ },
+ "usual_approach_cross-subject-decoding-of-human-neural-data-for-speech-brain-computer-interfaces": {
+  "design": "one model per participant, with day-specific input layers",
+  "n": 9,
+  "tier": "confirmed",
+  "population_unique": 9
+ },
+ "deciding_priors_cross-subject-decoding-of-human-neural-data-for-speech-brain-computer-interfaces": {
+  "note": "Any signal: pooled MEG/EEG decoder with a per-subject matrix (Defossez et al., 2022-08); muECoG cross-patient phoneme decoders on CCA-aligned latents beating patient-specific models (Spalding et al., 2025-08). Neither decodes open-vocabulary sentences from intracortical arrays. ECoG sentence decoder transferred between participants on closed 30-50 sentence sets (Makin et al., 2020-03), the closest earlier sentence-level design.",
+  "pids": [
+   "arxiv-2208.12266-natmi",
+   "doi-10.1101-2025.08.21.671516",
+   "pmc-10560395-makin"
+  ]
+ },
+ "read_fulltext_cross-subject-decoding-of-human-neural-data-for-speech-brain-computer-interfaces": [
+  {
+   "pid": "doi-10.1088-1741-2552.ae8576",
+   "role": "target",
+   "loc": "Table 2; Sec. 3.1",
+   "quote": "While these factors are not fully disentangled in our primary comparison"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "we learn a matrixMs ∈ RD1,D1 for each subject"
+  },
+  {
+   "pid": "doi-10.1101-2025.08.21.671516",
+   "role": "prior",
+   "loc": "Results, Fig. 4",
+   "quote": "mean aligned cross-patient = 0.31"
+  },
+  {
+   "pid": "pmc-12871243-xbrain",
+   "role": "concurrent",
+   "loc": "Abstract",
+   "quote": "limited (< 200 sentences), and that dataset-specific input layers to the decoder were critical for combining"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.23.739430",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "a multi-user model decoded speech more accurately (over 50% lower relative WER on average) than models trained on individual users' data"
+  },
+  {
+   "pid": "pmc-10560395-makin",
+   "role": "prior",
+   "loc": "Results, Fig. 3a",
+   "quote": "this transfer-learning procedure decreases WER by about 17%"
+  }
+ ],
+ "state_of_the_art_cross-subject-decoding-of-human-neural-data-for-speech-brain-computer-interfaces": {
+  "pid": "doi-10.64898-2026.07.23.739430",
+  "year": 2026,
+  "timing": "concurrent",
+  "metric": "relative WER reduction of one multi-user intracortical decoder over single-user models, six participants",
+  "value": 50,
+  "unit": "% (over)"
+ },
+ "known_item_recall_cross-subject-decoding-of-human-neural-data-for-speech-brain-computer-interfaces": {
+  "seeds_in_wiki": 5,
+  "found": 1,
+  "recall": 0.2,
+  "basis": "this review: T12/T15 decoders and pooled intracortical decoders known before the search, found by the topic keyword pattern",
+  "missed": [
+   "pmc-12871243-xbrain",
+   "doi-10.64898-2026.07.23.739430",
+   "arxiv-2501.09459",
+   "pmc-11328962-rapidcal"
+  ]
+ },
+ "decisions_cross-subject-decoding-of-human-neural-data-for-speech-brain-computer-interfaces": {
+  "doi-10.1016-j.cell.2025.06.015": {
+   "decision": "exclude",
+   "reason": "inner-speech recording set, not the Brain-to-Text T12/T15 recordings; decoders fitted per participant array, so the usual-design count is unaffected"
+  },
+  "unclassified": 0,
+  "note": "every candidate of the topic table carries a decision"
+ }
 }

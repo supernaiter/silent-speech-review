@@ -1,0 +1,866 @@
+{
+ "topic": "intermediate-ctc-with-prediction-feedback",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "intermediate CTC|InterCTC|inter CTC|self-condition|auxiliary CTC|hierarchical CTC|intermediate (phoneme )?(prediction|supervision|loss|head)|deep supervision",
+ "scope": "ledger",
+ "fulltext_pattern": "self-condition(ed|ing) CTC|intermediate CTC|InterCTC|Inter CTC residual|auxiliary CTC|hierarchical CTC|conditioning on intermediate predictions",
+ "inclusion_rule": "Speech decoders from video, biosignal or neural input (audio-visual recognisers included), any signal, trained with CTC, that attach CTC losses to intermediate layers; design labels: intermediate CTC whose predictions are fed back into later layers (self-conditioning), intermediate CTC without feedback. Usual approach is counted on the nine earlier text decoders of the intracortical T12/T15 recordings (one CTC loss at the final layer or not). Boundary: an auxiliary CTC loss only at the encoder output of a hybrid CTC/attention model, analysis papers and tools are excluded; versions merged by title; prior means first public before 2025-09.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 13,
+  "string_match_unique": 9,
+  "fulltext_only_folders": 25
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2606.31225",
+     "arxiv-2301.01456",
+     "arxiv-2312.07254",
+     "arxiv-2403.04245",
+     "arxiv-2405.12983"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2606.31225",
+     "arxiv-2312.07254",
+     "arxiv-2403.04245",
+     "arxiv-2405.12983"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2606.31225",
+     "doi-10.21203-rs.3.rs-11207165.v1",
+     "arxiv-2312.07254",
+     "arxiv-2405.12983"
+    ]
+   },
+   {
+    "design": "model_family=cnn",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21203-rs.3.rs-11207165.v1",
+     "arxiv-2204.01726"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=generate",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2606.31225",
+     "arxiv-2204.01726"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=rescore",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2301.01456",
+     "arxiv-2312.07254"
+    ]
+   },
+   {
+    "design": "model_family=rnn",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1088-1741-2552.ae8576",
+     "doi-10.21203-rs.3.rs-11207165.v1"
+    ]
+   },
+   {
+    "design": "model_family=other",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2204.01726"
+    ]
+   },
+   {
+    "design": "representation_kind=stft 400win/160hop/512fft -> 80mel",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2301.01456"
+    ]
+   },
+   {
+    "design": "representation_kind=20ms frames; stem conv2d 32x180",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2301.01456"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "feedback_of_intermediate_predictions",
+    "n": 99,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2608.19034",
+     "doi-10.1088-1741-2552.ae8576",
+     "pmc-12977194-audhier",
+     "pmc-13493818-bibci",
+     "pmc13325525-surprisal"
+    ]
+   },
+   {
+    "design": "intermediate_ctc_loss",
+    "n": 16,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2606-31225-otcfm",
+     "arxiv-2607-08236-tvta",
+     "arxiv-2608-18114-natsent",
+     "doi-10.1088-1741-2552.ae8576",
+     "doi-10.64898-2026.07.23.739430"
+    ]
+   }
+  ],
+  "metric_pattern": "PER|phoneme error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "t1 syncvsr lrw sd",
+   "value": 0.0,
+   "unit": "percent",
+   "raw": "±0.1",
+   "pid": "arxiv-2406.12233",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "unified V/A/AV WER",
+   "value": 0.69,
+   "unit": "percent",
+   "raw": "AV 0.69% / A 0.84% / V 20.9% WER on LRS3",
+   "pid": "arxiv-2510-22961-sfmavsr",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t2 fc-vc2 a",
+   "value": 0.7,
+   "unit": "percent",
+   "raw": "0.7",
+   "pid": "arxiv-2405.12983",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "ours overlapped WER",
+   "value": 1.83,
+   "unit": "percent",
+   "raw": "1.83",
+   "pid": "arxiv-2403.16071",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t3 lipnet cer",
+   "value": 1.9,
+   "unit": "percent",
+   "raw": "1.9%",
+   "pid": "arxiv-2008.02516",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "2.3",
+   "value": 2.3,
+   "unit": "percent",
+   "raw": "AVEC WER on LRS2 test (1.8% on LRS3), state-of-the-art",
+   "pid": "cvf-burchi23-avec",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "impl imp LRS3 %",
+   "value": 2.7,
+   "unit": "percent",
+   "raw": "2.7%",
+   "pid": "arxiv-2110.07603",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "3",
+   "value": 3,
+   "unit": "percent",
+   "raw": "absolute CER reduction vs prior SOTA on MISP2021",
+   "pid": "cvf-dai24-modalitybias",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t1 autoavsr none",
+   "value": 3.5,
+   "unit": "percent",
+   "raw": "3.5",
+   "pid": "arxiv-2412.17129",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "perfect sentence decoding rate (%)",
+   "value": 4,
+   "unit": "percent",
+   "raw": "4",
+   "pid": "arxiv-2608.18114",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "arxiv-2606-31225-otcfm",
+  "doi-10.64898-2026.07.23.739430",
+  "pmc-13483768-speechnp",
+  "in24-syncvsr",
+  "isca-ahn24_interspeech",
+  "arxiv-2403.16071",
+  "isca-ahn24-syncvsr",
+  "arxiv-2607.08236-tvta",
+  "arxiv-2608.18114-brain2qwerty2",
+  "arxiv-2510.22961",
+  "arxiv-2607-08236-tvta",
+  "cvf-prajwal22-subword-vtp",
+  "arxiv-2008.02516",
+  "arxiv-2412.17129",
+  "arxiv-2108.13630",
+  "arxiv-2406.12233",
+  "arxiv-2607.08236",
+  "cvpr22-prajwal",
+  "arxiv-2608-18114-natsent",
+  "arxiv-2608.18114",
+  "arxiv-2206.02050",
+  "arxiv-2510-22961-sfmavsr",
+  "arxiv-2110.07603",
+  "cvf24-dai_modality",
+  "arxiv-2402.13152"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2008.02516",
+   "key": "t:fastlrnonautoregressivelipreadingmodelwithintegrateandfire",
+   "title": "FastLR: Non-Autoregressive Lipreading Model with Integrate-and-Fire",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2108.13630",
+   "key": "t:simullrsimultaneouslipreadingtransducerwithattentionguidedadaptivememory",
+   "title": "SimulLR: Simultaneous Lip Reading Transducer with Attention-Guided Adaptive Memory",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2110.07603",
+   "key": "t:subwordlevellipreadingwithvisualattention",
+   "title": "Sub-word Level Lip Reading With Visual Attention",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2204.01726",
+   "key": "t:liptospeechsynthesiswithvisualcontextattentionalgan",
+   "title": "Lip to Speech Synthesis with Visual Context Attentional GAN",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "attention + multi-scale generator + multi-discriminators; contrastive AV-sync loss with temperature; L1 reconstruction; auxiliary CTC lip-reading supervision | supervision_kind=paired_audio | TrainingRun.training_objective=Adam lr 1e-4; recon L1 + GAN +",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2206.02050",
+   "key": "t:learningspeakerspecificliptospeechgeneration",
+   "title": "Learning Speaker-specific Lip-to-Speech Generation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition",
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "t Speech Recognition | Study.research_objective=AV Efficient Conformer CTC on LRS2/3: patch attention replaces grouped, InterCTC every 3 blocks counters modality dominance; AO 2.8/2.1 VO 32.6/39.2 AV 2.5/1.9 WER, +neural LM 2.3/1.8; noise robustnes",
+   "decision": "include",
+   "design": "intermediate CTC with prediction feedback",
+   "timing": "prior",
+   "first_public": "2023-01"
+  },
+  {
+   "pid": "arxiv-2312.07254",
+   "key": "t:theguaspeechsystemdescriptionforcnvsrcchallenge2023",
+   "title": "The GUA-Speech System Description for CNVSRC Challenge 2023",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "tion'} | Claim.claim_scope=CER 38.09 beats official baseline 48.60 by 21.63% rel; ablations show RNNLM/char-unit/bi-dec/interCTC each contribute. | Study.unit_of_analysis=Baseline row descriptive; own ablations outcome. | t1 official baseline | t1",
+   "decision": "include",
+   "design": "intermediate CTC with prediction feedback",
+   "timing": "prior",
+   "first_public": "2023-12"
+  },
+  {
+   "pid": "arxiv-2402.13152",
+   "key": "t:annotheiaasemiautomaticannotationtoolkitforaudiovisualspeechtechnologies",
+   "title": "AnnoTheia: A Semi-Automatic Annotation Toolkit for Audio-Visual Speech Technologies",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "utterance-level video dropout (zero-pad Dprob=0.5 optimal) | technical_essence=dual-branch Conformer (N=3,M=9,K=6) ED + InterCTC lambda 0.7; dual cross-attention fusion (audio->video flow restricted in AV4) | technical_essence=MDA-KD: KD from compl",
+   "decision": "include",
+   "design": "intermediate CTC without feedback",
+   "timing": "prior",
+   "first_public": "2024-03"
+  },
+  {
+   "pid": "arxiv-2403.16071",
+   "key": "t:landmarkguidedcrossspeakerlipreadingwithmutualinformationregularization",
+   "title": "Landmark-Guided Cross-Speaker Lip Reading with Mutual Information Regularization",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "key": "t:multilingualaudiovisualspeechrecognitionwithhybridctcrnntfastconformer",
+   "title": "Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ripts (4957h total); LRS3 AV 0.8/A 0.7/V 25.5 SOTA; MuAViC -11.94 avg vs AV-HuBERT baseline; white/babble noise robust; InterCTC & modality-dropout enable unimodal inference. | task_family=sentence_recognition | extra.Task.scope=En LRS3 AV/A/V WER",
+   "decision": "include",
+   "design": "intermediate CTC without feedback",
+   "timing": "prior",
+   "first_public": "2024-05"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "key": "t:uncoveringthevisualcontributioninaudiovisualspeechrecognition",
+   "title": "Uncovering the Visual Contribution in Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2510-22961-sfmavsr",
+   "key": "t:adaptingspeechfoundationmodelsforunifiedmultimodalspeechrecognitionwithlargelang",
+   "title": "Adapting Speech Foundation Models for Unified Multimodal Speech Recognition with Large Language Models",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2510.22961",
+   "key": "t:adaptingspeechfoundationmodelsforunifiedmultimodalspeechrecognitionwithlargelang",
+   "title": "Adapting Speech Foundation Models for Unified Multimodal Speech Recognition with Large Language Models",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2606-31225-otcfm",
+   "key": "t:afirstexplorationofneuromorphicotcfmformultispeakervsr",
+   "title": "A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2606.31225",
+   "key": "t:afirstexplorationofneuromorphicotcfmformultispeakervsr",
+   "title": "A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "context. | technical_essence=Speaker-conditioned OT-CFM: TDNN-derived speaker embedding, monotonic token alignment and auxiliary CTC; 16-layer CFM-Former with BERT-space target/Gaussian source and deterministic two-step Euler integration (Δt=0.5) for t",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2607-08236-tvta",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2607.08236",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2607.08236-tvta",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "arxiv-2608-18114-natsent",
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasivebrainrecordings",
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "auxiliary CTC after the convolutional encoder only",
+   "timing": "concurrent",
+   "first_public": "2026-08"
+  },
+  {
+   "pid": "arxiv-2608.18114",
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasivebrainrecordings",
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "auxiliary CTC after the convolutional encoder only",
+   "timing": "concurrent",
+   "first_public": "2026-08"
+  },
+  {
+   "pid": "arxiv-2608.18114-brain2qwerty2",
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasivebrainrecordings",
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "auxiliary CTC after the convolutional encoder only",
+   "timing": "concurrent",
+   "first_public": "2026-08"
+  },
+  {
+   "pid": "cvf-burchi23-avec",
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition",
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ment | Study.research_objective=Make CTC-based Efficient Conformer AVSR noise-robust and faster to train via AV fusion, Inter CTC residual conditioning, and a cheaper patch attention replacing grouped attention | Study.unit_of_analysis=LRS2/LRS3 sen",
+   "decision": "include",
+   "design": "intermediate CTC with prediction feedback",
+   "timing": "prior",
+   "first_public": "2023-01"
+  },
+  {
+   "pid": "cvf-dai24-modalbias",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "gram variant) between ASR and AVSR at different dropout rates | ProcessingStep.architecture=Conformer encoder-decoder + InterCTC; MDA-KD: teacher trained on complete AV pairs, student on missing-video data, distribution approximation reducing audio",
+   "decision": "include",
+   "design": "intermediate CTC without feedback",
+   "timing": "prior",
+   "first_public": "2024-03"
+  },
+  {
+   "pid": "cvf-dai24-modalitybias",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "v3D/ResNet-18 frontends → Transformer/Conformer encoder-decoder with dual cross-attention, M shared + K decoder layers, InterCTC | EvaluationProtocol.experimental_design=Dropout-rate vs test-missing-rate CER sweeps; utterance- vs frame-dropout comp",
+   "decision": "include",
+   "design": "intermediate CTC without feedback",
+   "timing": "prior",
+   "first_public": "2024-03"
+  },
+  {
+   "pid": "cvf-prajwal22-subword-vtp",
+   "key": "t:subwordlevellipreadingwithvisualattention",
+   "title": "Sub-word Level Lip Reading With Visual Attention",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "cvf24-dai_modality",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "intermediate CTC without feedback",
+   "timing": "prior",
+   "first_public": "2024-03"
+  },
+  {
+   "pid": "cvpr22-prajwal",
+   "key": "t:subwordlevellipreadingwithvisualattention",
+   "title": "Sub-word Level Lip Reading With Visual Attention",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.ae8576",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech brain computer interfaces",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "wer | ProcessingStep.architecture=3 stacked GRUs; first two emit phoneme predictions p1/p2 fed back into hidden states; intermediate CTC; WFST phoneme->word | supervision_kind=paired_audio | TrainingRun.training_objective=joint multi-subject CTC phoneme de",
+   "decision": "include",
+   "design": "target",
+   "timing": "target",
+   "first_public": "2026-03"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11207165.v1",
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbanglataskprotocolandresults",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ture=3D conv + residual image encoder -> Zipformer temporal encoder -> prediction network + joiner (pruned RNN-T loss + auxiliary CTC branch); family follows Huu&Sy 2025 Vietnamese ResNet3D-Zipformer, retrained from scratch | TrainingRun.training_object",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.27.708564",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech Brain Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "rved_quantities=neural_activity | technical_essence=day/dataset-specific affine input alignment + hierarchical GRU with intermediate CTC and feedback | supervision_kind=phoneme_label | dataset_id=Willett et al. 2023 intracortical attempted-speech (Brain2Te",
+   "decision": "include",
+   "design": "target",
+   "timing": "target",
+   "first_public": "2026-03"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.23.739430",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "intermediate CTC without feedback (shared head)",
+   "timing": "concurrent",
+   "first_public": "2026-07"
+  },
+  {
+   "pid": "in24-syncvsr",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "isca-ahn24-syncvsr",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "isca-ahn24_interspeech",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  },
+  {
+   "pid": "pmc-13483768-speechnp",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "intermediate CTC without feedback (shared head)",
+   "timing": "concurrent",
+   "first_public": "2026-07"
+  },
+  {
+   "pid": "pmc-9844948-vsricu",
+   "key": "t:twostagevisualspeechrecognitionforintensivecarepatients",
+   "title": "Two-stage visual speech recognition for intensive care patients",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "patient–clinician communication for tracheotomized/speech-impaired patients | Claim.claim_scope=Low-dimensional MFCC as intermediate prediction target outperforms higher-dimensional audio representations under fixed model capacity, and models trained on small ICU",
+   "decision": "exclude",
+   "design": "CTC only at the encoder output, no CTC, synthesis, analysis or tool"
+  }
+ ],
+ "usual_approach": {
+  "design": "one CTC loss at the final layer of a GRU encoder",
+  "n": 9,
+  "tier": "confirmed",
+  "population_unique": 9,
+  "pids": [
+   "doi-10.1038-s41586-023-06377-x",
+   "pmc-11328962-rapidcal",
+   "arxiv-2403.05583",
+   "arxiv-2406.11568",
+   "arxiv-2411.10657"
+  ],
+  "basis": "one label per earlier T12/T15 text decoder (first public before 2025-09)"
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1088-1741-2552.ae8576",
+   "role": "target",
+   "loc": "Sec. 1",
+   "quote": "propose a novel hierarchical loss function"
+  },
+  {
+   "pid": "cvf-burchi23-avec",
+   "role": "prior",
+   "loc": "Abstract; Sec. 2",
+   "quote": "Inter CTC residual modules to relax the conditional"
+  },
+  {
+   "pid": "arxiv-2312.07254",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we use intermediate connectionist temporal classification (Inter CTC) residual modules to relax the condi"
+  },
+  {
+   "pid": "arxiv-2603.14002",
+   "role": "sota",
+   "loc": "Sec. 4.2",
+   "quote": "The mean WER across seeds with the noncausal Transformer was5.01%, 2.36%, and2.08%on B2T ’24 and B2T ’25 private and public, respectively"
+  }
+ ],
+ "prior_population": {
+  "denominator": 9,
+  "basis": "earlier text decoders of the T12/T15 intracortical recordings (Willett 2023, Card 2024, Benster 2024, Feng 2024, Li 2024, Willett 2024 benchmark report, Lamprou 2025, Fiedler 2025, Feghhi 2025)",
+  "pids": [
+   "doi-10.1038-s41586-023-06377-x",
+   "pmc-11328962-rapidcal",
+   "arxiv-2403.05583",
+   "arxiv-2406.11568",
+   "arxiv-2411.10657",
+   "arxiv-2412.17227",
+   "arxiv-2501.06326",
+   "arxiv-2501.09459",
+   "arxiv-2507.02800"
+  ],
+  "intermediate_ctc": 0,
+  "keyword_matches": 0,
+  "note": "keyword search of the nine main texts for intermediate, auxiliary, hierarchical or self-conditioned CTC and deep supervision: 0 matches; Li et al. 2024 adds a diphone output head at the final layer"
+ },
+ "design_tally": {
+  "any_signal_prior": {
+   "unique_studies": 4,
+   "intermediate_ctc_with_feedback": 2,
+   "intermediate_ctc_without_feedback": 2,
+   "with_feedback_pids": [
+    "arxiv-2301.01456",
+    "arxiv-2312.07254"
+   ],
+   "without_feedback_pids": [
+    "arxiv-2403.04245",
+    "arxiv-2405.12983"
+   ]
+  },
+  "concurrent": {
+   "intermediate_ctc_without_feedback": 1,
+   "pids": [
+    "doi-10.64898-2026.07.23.739430"
+   ]
+  },
+  "candidates_decided": 38,
+  "unclassified": 0,
+  "tier": "per-study label at the method passage; keyword population over the whole collection (main text), versions merged by title"
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2603.14002",
+  "year": 2026,
+  "timing": "concurrent",
+  "metric": "WER, Brain-to-Text '24 T12 competition holdout; noncausal Transformer with single final CTC, LightBeam decoding, 10 seed candidates merged by a fine-tuned LLM; mean over seeds",
+  "value": 5.01,
+  "unit": "%"
+ },
+ "known_item_recall": {
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": [],
+  "basis": "intermediate-CTC speech decoders known before the search: Burchi and Timofte 2023, Fogg et al. 2026"
+ },
+ "design_origin": "Burchi and Timofte credit the feedback design to acoustic ASR (self-conditioned CTC, Nozaki and Komatsu 2021).",
+ "used_by": [
+  "cross-subject-decoding-of-human-neural-data-for-speech-brain-computer-interfaces"
+ ]
+}
