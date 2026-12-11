@@ -1533,6 +1533,56 @@
    "loc": "Sec. 4; Sec. 5",
    "quote": "seen and unseen test sets with 1.3% WER and 8.6% WER",
    "by": "hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments"
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "LipNet 6.4% 11.4% 1.9% 4.8%",
+   "by": "lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks"
+  },
+  {
+   "pid": "arxiv-2302.02141",
+   "role": "sota",
+   "loc": "Table III; Table V",
+   "quote": "LipFormer 9.64 1.45",
+   "by": "lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks"
+  },
+  {
+   "pid": "arxiv-2403.16071",
+   "role": "prior",
+   "loc": "Sec. 3.1; Sec. 4.2",
+   "quote": "For the overlapped speaker setting, we randomly select 255 samples from each speaker for testing",
+   "by": "lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SIFLip 20.55 32.16 0.79 6.23",
+   "by": "lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks"
+  },
+  {
+   "pid": "aaai-38133-linprovsr",
+   "role": "sota",
+   "timing": "concurrent",
+   "loc": "Results; Table 3",
+   "quote": "it reaches a 0.99% WER",
+   "by": "lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks"
+  },
+  {
+   "pid": "arxiv-1806.06053",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Character error rates (CER) and word error rates (WER) on the LRS2 dataset",
+   "by": "lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks"
+  },
+  {
+   "pid": "arxiv-2102.06657",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "The best visual-only model has a WER of 43.3 %",
+   "by": "lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks"
   }
  ],
  "known_item_recall": {
@@ -1595,6 +1645,7 @@
  "used_by": [
   "hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments",
   "lcanet-end-to-end-lipreading-with-cascaded-attention-ctc",
+  "lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks",
   "lipnet-end-to-end-sentence-level-lipreading",
   "lipreading-architecture-based-on-multiple-convolutional-neural-networks",
   "pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading"
@@ -3255,5 +3306,73 @@
   "pids": [
    "pmc-8747278-multicnn (versions doi-10.3390-s22010072, pmc-8747278-mcnnlip)"
   ]
+ },
+ "inclusion_rule_lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks": "Published rule kept. For this review: the same 47 prior GRID text decoders as the M06 topic of this review (decisions there); the condition compared is whether a study reports its GRID error rate on a named split that other studies share (overlapped speakers with 255 random test sentences per speaker, the 24,408/8,415 overlap split, or held-out speakers 1, 2, 20 and 22) and compares only with results of the same split. Deciding studies read: LipNet, LipFormer and landmark-guided cross-speaker lip reading. Target first public 2026-05 (journal issue 38(4), issued 2026-05-21; submitted 2025-12-17): prior before 2025-11, [concurrent] 2025-11 to 2026-11, [later] after 2026-11; month from the arXiv id or the venue record, else year; 2026 without a month is concurrent or later.",
+ "usual_approach_lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks": {
+  "design": "GRID error rate reported per named shared split (overlapped speakers or held-out speakers), comparisons within one split",
+  "n": null,
+  "tier": "read (deciding studies)",
+  "population_unique": 47,
+  "pids": [
+   "arxiv-1611.01599",
+   "arxiv-2302.02141",
+   "arxiv-2403.16071"
+  ],
+  "note": "No population count is given for this condition; three read prior studies meet it (LipNet Table 2; LipFormer Table III and V; landmark-guided Sec. 3.1 and Table 4); others in the population, e.g. LCANet, Wand et al. 2016 and SIFLip, also do."
+ },
+ "state_of_the_art_lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks": {
+  "pid": "aaai-38133-linprovsr",
+  "year": 2025,
+  "metric": "GRID WER of CFLip (Li et al., IEEE TCSS, doi 10.1109/TCSS.2025.3586845, early access 2025-08), as listed in LinProVSR Table 3 in a column whose LipFormer and Wu et al. rows are their overlapped-speaker figures",
+  "value": 1.01,
+  "unit": "% WER",
+  "timing": "prior",
+  "confirmed_in_text": true,
+  "condition": "LipFormer (arxiv-2302.02141) 1.45% overlapped, 9.64% unseen. Lower prior figure: SIFLip (arxiv-2506.07572, 2025-06) 0.79 on seen speakers and 6.23 on unseen speakers, LipNet division, Table 1 column labelled CER while its LipNet row (4.8) equals LipNet's overlapped WER. [concurrent]: LinProVSR (aaai-38133-linprovsr) 0.99% WER, 24,750/8,250 split, speaker condition not named. Landmark-guided (arxiv-2403.16071) 1.83% overlapped, 10.21% unseen."
+ },
+ "tally_lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks": {
+  "population_unique": 47,
+  "usual_approach": {
+   "design": "GRID error rate reported per named shared split (overlapped speakers or held-out speakers), comparisons within one split",
+   "n": null,
+   "tier": "read (deciding studies)",
+   "population_unique": 47,
+   "pids": [
+    "arxiv-1611.01599",
+    "arxiv-2302.02141",
+    "arxiv-2403.16071"
+   ],
+   "note": "No population count is given for this condition; three read prior studies meet it (LipNet Table 2; LipFormer Table III and V; landmark-guided Sec. 3.1 and Table 4); others in the population, e.g. LCANet, Wand et al. 2016 and SIFLip, also do."
+  },
+  "state_of_the_art": {
+   "pid": "aaai-38133-linprovsr",
+   "year": 2025,
+   "metric": "GRID WER of CFLip (Li et al., IEEE TCSS, doi 10.1109/TCSS.2025.3586845, early access 2025-08), as listed in LinProVSR Table 3 in a column whose LipFormer and Wu et al. rows are their overlapped-speaker figures",
+   "value": 1.01,
+   "unit": "% WER",
+   "timing": "prior",
+   "confirmed_in_text": true,
+   "condition": "LipFormer (arxiv-2302.02141) 1.45% overlapped, 9.64% unseen. Lower prior figure: SIFLip (arxiv-2506.07572, 2025-06) 0.79 on seen speakers and 6.23 on unseen speakers, LipNet division, Table 1 column labelled CER while its LipNet row (4.8) equals LipNet's overlapped WER. [concurrent]: LinProVSR (aaai-38133-linprovsr) 0.99% WER, 24,750/8,250 split, speaker condition not named. Landmark-guided (arxiv-2403.16071) 1.83% overlapped, 10.21% unseen."
+  },
+  "read": [
+   "arxiv-1611.01599",
+   "arxiv-2302.02141",
+   "arxiv-2403.16071",
+   "arxiv-2506.07572",
+   "aaai-38133-linprovsr",
+   "arxiv-1806.06053",
+   "arxiv-2102.06657"
+  ],
+  "known_item_recall": 0.8
+ },
+ "known_item_recall_lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks": {
+  "seeds": "GRID decoders the target cites that are in the collection: arxiv-1611.01599 (LipNet), arxiv-1803.04988 (LCANet), arxiv-1601.08188 (Wand et al. 2016), arxiv-1611.05358 (WLAS), arxiv-1906.12170 (Margam et al. 2019)",
+  "seeds_in_wiki": 5,
+  "found": 4,
+  "recall": 0.8,
+  "missed": [
+   "arxiv-1906.12170"
+  ],
+  "note": "arxiv-1906.12170 added to the population by decision."
  }
 }

@@ -1,0 +1,12 @@
+{
+ "short": "Not the best GRID result when published: 1.7% WER trails CFLip's 1.01% and LipFormer's 1.45%, which already fused landmarks with video; a 2023 public release lists the same figures.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "GRID sentence-level lip reading, visual only, word error rate; overlapped-speaker protocol, the protocol of the paper's comparison rows and of the 2023 public release that reports the same figures",
+  "paper": "1.7% WER, 0.6% CER (own 1,000/202/240-video split described as speaker-disjoint)",
+  "prior_best": "1.01% WER, CFLip [@li2025cflip] (as listed in LinProVSR Table 3); 1.45% WER on overlapped speakers, LipFormer [@xue2023lipformer]; 0.79 on seen speakers, SIFLip [@li2025siflip] (column labelled CER)",
+  "today": "0.79 on seen speakers, SIFLip [@li2025siflip] (column labelled CER); [concurrent] 0.99% WER, LinProVSR [@xue2026linprovsr], in a table whose LipFormer and Wu et al. rows are their overlapped-speaker figures",
+  "basis": "The comparison is at protocol level, because LipFormer's 24,408/8,415 split, the release's 16,767/7,187 split and the paper's 1,000/202/240 split all differ; on the overlapped-speaker protocol against which the paper ranks itself, earlier systems report lower error, and under the speaker-disjoint split it describes the number has no matched earlier counterpart."
+ },
+ "position": "The 1.7% GRID word error rate (WER) of LipCoordNet [@karous2026lipcoordnet] was not the best result when it appeared in 2026: on the overlapped-speaker protocol of the rows it claims to beat, CFLip [@li2025cflip] had reached 1.01% and LipFormer [@xue2023lipformer] 1.45%, so the lowest-error claim fails on that protocol and has no matched support under the paper's own speaker-disjoint split, then and today. The one component it changes, a GRU over lip-landmark coordinates concatenated with a 3D-CNN video stream (M06), is standard: 3 of 47 earlier GRID decoders already fused landmark or shape coordinates with pixels (Appendix). Its WER, character error rate and validation loss equal, at the paper's reported precision, those of a public LipCoordNet model released in December 2023 [@silentspeak2023lipcoordnet] and labelled there as overlapped-speaker validation results, whereas the paper claims a speaker-disjoint split (Table 1) and does not cite the release. Evaluation (M12) is behind: the paper ranks an unshared split against rows from other protocols and datasets (Tables 3 and 4)."
+}
