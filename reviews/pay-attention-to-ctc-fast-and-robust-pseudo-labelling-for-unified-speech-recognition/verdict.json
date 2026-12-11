@@ -1,0 +1,12 @@
+{
+ "short": "New best LRS3 lip-reading WER on public data without a language model (17.6%); its CTC-guided pseudo-labels beat USR at matched data, but the headline also adds labels and model size.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 visual-only WER, public audio-visual data, no external language model",
+  "paper": "17.6% (one Huge model, 656 h labelled, 2,649 h unlabelled; Table 7)",
+  "prior_best": "18.2% SynthVSR without LM, 16.9% with LM [@liu2023synthvsr]; USR 21.5% with LM [@haliassos2024usr]",
+  "today": "17.6%, unchanged; the [later] DLLM-VSR reaches 19.5% with LRS3 labels on this encoder [@yeo2026dllmvsr]; non-public 100,000 h: 12.8% [@chang2023lpconformer]",
+  "basis": "Best public-data value without an external LM among prior, [concurrent] and [later] LRS3 studies in the population (Appendix); the label-matched gain over USR is 23.7% against 26.9% (Large, 30 h) and 21.5% against 22.3% (433 h)."
+ },
+ "position": "On LRS3 lip reading with public data and no external language model, the one Huge USR 2.0 model set a new best at 17.6% WER [@haliassos2026usr2] (Table 7), below SynthVSR's 18.2% [@liu2023synthvsr], and no concurrent or later study in that class reports lower (Appendix); SynthVSR reaches 16.9% with a language model, LP Conformer 12.8% on 100,000 non-public hours [@chang2023lpconformer]. The one component it changes, how pseudo-labels are built during training (M02), is ahead: neither of the two prior lip-reading studies that pseudo-label during training derives attention targets from teacher CTC output (Appendix), and at matched data, size and initialisation it lowers Large VSR WER from 26.9% to 23.7% (Table 2). The matched gain, not the headline, is the evidence: the Huge run also adds LRS2 labels (656 against 433 labelled hours) and has no USR counterpart. With in-domain unlabelled data the gain is gone (36.2% against 36.0% on Base, Table 2), as the authors' note on VoxCeleb2 implies (Sec. 6). The WildVSR state-of-the-art claim rests on 38.5% against Auto-AVSR's 38.6% [@ma2023autoavsr], a lead below the 0.5-point seed spread the paper reports for Base (Table 13)."
+}

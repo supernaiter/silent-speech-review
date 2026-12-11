@@ -1,0 +1,41 @@
+{
+ "target": "arxiv-2602.19316",
+ "first_public": "2025-10",
+ "window": "prior before 2025-04; [concurrent] 2025-04 to 2026-04; [later] after 2026-04",
+ "setting": "VSR/AVSR studies (index text or title names lip reading, VSR, AVSR or audio-visual speech recognition), one boundary for all slots; 1,048 unique studies without the target",
+ "changed": [
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "voiced LRS3, LRS2, English VoxCeleb2 and AVSpeech speech",
+  "M03": "one shared model for audio, visual and audio-visual input with EMA-teacher semi-supervised fine-tuning, from USR",
+  "M04": "voiced speech",
+  "M05": "mouth-region video and raw audio",
+  "M06": "hybrid CTC/attention Transformer, joint CTC/attention beam search (beam 40, CTC weight 0.1)",
+  "M07": "no external LM in the headline results",
+  "M08": "1,000 SentencePiece subword units",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS3, LRS2, WildVSR, LibriSpeech test-clean; Whisper-transcribed VoxCeleb2 and AVSpeech samples",
+  "M13": "parameter counts and wall-clock training time"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "in-training-pseudo-label-targets",
+   "reuse": "new topic",
+   "inclusion_rule": "VSR/AVSR studies that make text pseudo-labels for unlabelled video during training with a teacher that tracks the student, labelled by target construction (CTC only; decoupled CTC and autoregressive attention; attention targets from teacher CTC output); feature-regression teachers and citations excluded",
+   "metric": "LRS3 VSR/ASR/AVSR WER (%) at matched labelled and unlabelled data, size and initialisation"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs3-visual-only-wer",
+   "reuse": "topic table, appended under keys ending in the slug",
+   "inclusion_rule": "LRS3 visual-only WER; comparison class public data without an external LM, with hours, synthetic video and sharing stated",
+   "metric": "LRS3 VSR WER (%)"
+  }
+ ]
+}
