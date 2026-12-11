@@ -1,0 +1,12 @@
+{
+ "short": "No shared yardstick: Dice 0.855 ties the authors' own U-Net (0.853) within spread; 250 fps follows 287 fps in 2022; one annotator, no agreement band; widest one-source cross-corpus test.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "ultrasound tongue contour segmentation, single-dataset test on the authors' own MTID and UXTD splits (224x224), MSD in px and Dice",
+  "paper": "Dice 0.855, MSD 0.993 px (mean of two datasets, three runs)",
+  "prior_best": "no earlier result on these splits; closest comparable: DeepLabCut contours 0.93 mm MSD vs 0.96 mm between two labellers on unseen speakers [@wrench2022beyond]",
+  "today": null,
+  "basis": "The test sets and annotations are new, so no earlier or later number shares the measure; within the paper UltraUNet is level with its U-Net (0.853) and SE U-Net (0.852) baselines inside a 0.008 Dice spread."
+ },
+ "position": "The headline (Dice 0.855, MSD 0.993 px on the authors' own MTID and UXTD splits) has no shared measure with earlier trackers and is level with the authors' U-Net (0.853, 1.010 px) and SE U-Net (0.852, 0.994 px) inside a 0.008 Dice spread [@myrgyyassov2025ultraunet]; the closest earlier comparable, DeepLabCut keypoints, had already matched two human labellers (0.93 against 0.96 mm) on unseen speakers from the same UltraSuite and TaL corpora [@wrench2022beyond], and no later paper uses this protocol. The changed component, the segmentation network (M06), is standard: squeeze-and-excitation inside a U-Net predates it [@rundo2019usenet], and its gain is compute, not accuracy. Speed (M13) is standard: 250 fps on a desktop GPU follows 287 fps on a laptop GPU in 2022 [@wrench2022beyond], a study the paper never cites. The reference (M11) is behind: one annotation pass with no agreement measure, while the group's own later inter-rater MSD on MTID, 1.802 to 2.225 px [@myrgyyassov2026dualco], is over 100 times the 0.017 px lead over U-Net<!--calc-->. The cross-corpus test (M12) is the widest one-source test in this line of work, but its ranking rests on three-run means without spread."
+}
