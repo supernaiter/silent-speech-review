@@ -1,0 +1,566 @@
+{
+ "target": {
+  "pid": "arxiv-2504.07229",
+  "title": "Visual-Aware Speech Recognition for Noisy Scenarios",
+  "authors": [
+   "Darur, Balaji",
+   "Singla, Karan"
+  ],
+  "venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 16698-16706",
+  "first_public": "2025-04",
+  "doi": "10.18653/v1/2025.emnlp-main.845",
+  "version": "EMNLP 2025 proceedings version (9 pages); first public as arXiv:2504.07229v1, 9 April 2025 (7 pages), same Table 1 values; the SNR sweep with Whisper and Gemini baselines (Table 2) and the ablation (Table 3) appear only in the proceedings version",
+  "read": {
+   "text": true,
+   "pdf": "Tables 1-5 of the proceedings version and Tables 1-3 of v1 read in text; Fig. 2 of v1 (SNR sweep) superseded by Table 2",
+   "code": null
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "Uses broader scene video of the environment instead of lip motion",
+   "quote": "Unlike works that rely on lip motion and require the speaker’s visibility, we exploit broader visual information from the environment.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "t2",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M01",
+   "text": "Noisy speech made by mixing clean People's Speech with the noise audio of the same AudioSet clip whose video is shown",
+   "quote": "A noisy speech is obtained by mixing the clean speech recording with the original noisy audio extracted from the same video clip in a one-to-one correspondence.",
+   "loc": "Sec. 3.2"
+  },
+  {
+   "id": "t3",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "AudioSet filtered to single-label non-speech clips; labels with at least 750 samples; 44 noise labels",
+   "quote": "This filtered subset of AudioSet has 44 unique noise labels (e.g. car, water, fireworks).",
+   "loc": "Sec. 3.1"
+  },
+  {
+   "id": "t4",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "VANS size: 28K training samples (75 h), 2K samples each for validation and test (6.1 h)",
+   "value": "75",
+   "unit": "hours",
+   "quote": "",
+   "loc": "Sec. 3.2",
+   "quote_sha1": "cb62526be1f6f61d8a034dd07bd63cd331dfdd3c"
+  },
+  {
+   "id": "t5",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "Splits balanced by noise class",
+   "quote": "ensuring each set contains a uniform distribution of noise samples from AudioSet",
+   "loc": "Sec. 3.2"
+  },
+  {
+   "id": "t6",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Frozen Conformer-CTC encoder with adapters and frozen CLIP ViT-L/14; transformer self-attention over both; CTC decoder",
+   "quote": "Note that, both encoders remain frozen; however, to enhance learning from noisy speech, we finetune the speech encoder using adapters.",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "t7",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "CLIP features at 5 fps; 4-layer transformer, dimension 512",
+   "quote": "For visual information, we extract CLIP features at 5 fps. We use a Transformer Encoder with 4 layers with a dimensionality of 512.",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t8",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "Noise label appended as the last word of the transcript and predicted with CTC",
+   "quote": "",
+   "loc": "Sec. 3.2",
+   "quote_sha1": "5378ba1c3413867e2783602cd8cb2c86a8e5a27b"
+  },
+  {
+   "id": "t9",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Base model re-pretrained on 420 h of People's Speech with the extended tokenizer",
+   "value": "420",
+   "unit": "hours",
+   "quote": "",
+   "loc": "Sec. 4.2",
+   "quote_sha1": "2b77440a33e7cf6fe7ea08b32319a5528743321c"
+  },
+  {
+   "id": "t10",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Table 1 at 10 dB: Conformer-CTC 26.99; A-SNR 23.30 (ACC 2.98); A-UNI-SNR 23.11 (ACC 4.54); AV-SNR 21.83 (ACC 60.95); AV-SNR without pretraining 23.59 (58.59); AV-UNI-SNR 20.71 (54.23); AV-UNI-SNR audio-only inference 22.29 (2.36)",
+   "value": "20.71",
+   "unit": "% WER",
+   "condition": "VANS test, 2K samples, 10 dB SNR, one run per row",
+   "quote": "5 A V-UNI-SNR [-5,5] ✓ ✓ ✓ 20.71 54.23",
+   "loc": "Table 1 (v1)"
+  },
+  {
+   "id": "t11",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Audio-only rows of Table 1",
+   "quote": "2 A-SNR 10 ✓ - - 23.30 2.98 3 A-UNI-SNR [-5,5] ✓ - - 23.11 4.54",
+   "loc": "Table 1 (v1)"
+  },
+  {
+   "id": "t12",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Audio-visual rows of Table 1, incl. no-pretraining and audio-only inference",
+   "quote": "",
+   "loc": "Table 1 (v1)",
+   "quote_sha1": "256309adfe0b9145ca483ed6d4f7c6eba8e4249c"
+  },
+  {
+   "id": "t13",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "AV-UNI-SNR trained with video, tested on audio only",
+   "quote": "6 A V-UNI-SNR [-5,5] ✓ ✓ - 22.29 2.36",
+   "loc": "Table 1 (v1)"
+  },
+  {
+   "id": "t14",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Off-the-shelf Conformer-CTC on VANS at 10 dB",
+   "quote": "1 Conformer-CTC - - - - 26.99",
+   "loc": "Table 1 (v1)"
+  },
+  {
+   "id": "t15",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Authors read the noise-label gain as proof of the hypothesis",
+   "quote": "This proves our hypothesis that the correlation of noise with the visual cues helps with improved transcription and noise label predictions.",
+   "loc": "Sec. 5.1"
+  },
+  {
+   "id": "t16",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Authors' reading of the audio-only inference row",
+   "quote": "It shows that models trained with visual cues develop a more nuanced understanding of complex acoustic environments than audio-only models.",
+   "loc": "Sec. 5.1"
+  },
+  {
+   "id": "t17",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "LibriSpeech mixed with AudioSet at 0 dB: test-clean A-UNI-SNR 28.05 vs AV-UNI-SNR 27.86; test-other 37.91 vs 37.47; Conformer-CTC 31.07 / 39.89",
+   "quote": "2 A-UNI-SNR (Ours) 28.05 37.91 3 A V-UNI-SNR (Ours) 27.86 37.47",
+   "loc": "Table 2 (v1); Table 4 (proceedings)"
+  },
+  {
+   "id": "t18",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M01",
+   "text": "Authors concede AudioSet annotations may not capture real-world noisy environments",
+   "quote": "",
+   "loc": "Limitations",
+   "quote_sha1": "e20c81d32c1957bfd3dc2f983cc52f46fa9bde5f"
+  },
+  {
+   "id": "t19",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M13",
+   "text": "Authors concede CLIP adds inference cost",
+   "quote": "",
+   "loc": "Limitations",
+   "quote_sha1": "1a84bcafe34f779beece327f506d9c28e1fcc4b4"
+  },
+  {
+   "id": "t20",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "number",
+   "slot": "M13",
+   "text": "Parameters: AV-UNI-SNR 453M with video, 150M audio-only; Conformer-CTC XL 635M at 26.15; A-UNI-SNR XL backbone 665M at 22.34",
+   "quote": "",
+   "loc": "Table 3 (v1); Table 5 (proceedings)",
+   "quote_sha1": "f1609891440d3a7b268924cd509c2bc507faf3c6"
+  },
+  {
+   "id": "t21",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "Closest prior named by the authors: Luo et al. 2024, background scenes, manually collected data",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "6516d31ed5c380ce18cf848cce88e356201bd7ca"
+  },
+  {
+   "id": "t22",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Late fusion inspired by AVATAR and AVEC",
+   "quote": "",
+   "loc": "Sec. 4.1",
+   "quote_sha1": "e0542814d8e5251e5c26bce4133dddc86a6cfe29"
+  },
+  {
+   "id": "t23",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No repeated runs, seeds or confidence intervals for any row of Tables 1-5; no lip-based or enhancement front-end baseline on VANS; no audio event classifier baseline for the noise label",
+   "quote": "",
+   "loc": "Secs. 5, A (checked)"
+  },
+  {
+   "id": "t24",
+   "paper": "arxiv-2504.07229",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Authors' reading of the R2-R4 comparison",
+   "quote": "",
+   "loc": "Sec. 5.1",
+   "quote_sha1": "f5937c3a843e8924e02b34b7f3f73727e20df890"
+  },
+  {
+   "id": "e1",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Proceedings Table 2, WER at 10 dB on the VANS test: Whisper Large V3 16.64, Whisper Medium 19.31, Gemini 1.5 Flash 20.95, Gemini 2.0 Flash 21.26, AV-UNI-SNR 20.71, AV-SNR 21.83, Conformer-CTC 26.99",
+   "value": "16.64",
+   "unit": "% WER",
+   "condition": "same VANS test, 10 dB; Whisper and Gemini used off the shelf, audio only",
+   "quote": "Whisper Large V3 1550M 14.44 15.53 16.64 19.68 28.09 47.31 71.11 85.22 90.22",
+   "loc": "Table 2 (proceedings)"
+  },
+  {
+   "id": "e2",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "AV-UNI-SNR across SNRs 20 to -20 dB",
+   "quote": "A V-UNI-SNR(Ours) 453M 18.50 19.08 20.71 24.96 33.83 50.06 68.52 80.48 87.42",
+   "loc": "Table 2 (proceedings)"
+  },
+  {
+   "id": "e3",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "AV-SNR across SNRs",
+   "quote": "A V-SNR(Ours) 453M 21.76 20.85 21.83 25.38 33.72 50.01 65.70 78.53 87.62",
+   "loc": "Table 2 (proceedings)"
+  },
+  {
+   "id": "e4",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Gemini 1.5 Flash across SNRs",
+   "quote": "Gemini 1.5 Flash - 19.16 19.82 20.95 25.00 31.26 46.46 65.15 78.76 86.66",
+   "loc": "Table 2 (proceedings)"
+  },
+  {
+   "id": "e5",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Whisper Medium across SNRs",
+   "quote": "Whisper Medium 769M 17.15 17.47 19.31 24.96 35.72 53.03 80.43 94.87 97.92",
+   "loc": "Table 2 (proceedings)"
+  },
+  {
+   "id": "e6",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Authors claim second-best at 20, 15 and 5 dB and superiority over scaling",
+   "quote": "",
+   "loc": "Sec. 5.1 (proceedings)",
+   "quote_sha1": "719910319e302bea69aa3430052b645f60e9ee9f"
+  },
+  {
+   "id": "e7",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Authors claim the modelling beats scaling model size",
+   "quote": "This modeling is more effective than scaling model size alone for robustness in noisy speech scenarios.",
+   "loc": "Sec. 5.1 (proceedings)"
+  },
+  {
+   "id": "e8",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors note Whisper and Gemini have more data and compute",
+   "quote": "Compared to larger models like Gemini (Cloud, 2024) and Whisper (Radford et al., 2022), which have access to significantly larger datasets and compute costs, our models are more parameter-efficient and adaptable.",
+   "loc": "Sec. 5.1 (proceedings)"
+  },
+  {
+   "id": "e9",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M05",
+   "text": "Authors note visually ambiguous noise classes are predicted poorly",
+   "quote": "",
+   "loc": "Appendix A.2, Fig. 2 (proceedings)",
+   "quote_sha1": "6bfbe1c157bf8da01fa06e7c6b3de0c9c2b0c74c"
+  },
+  {
+   "id": "p1",
+   "paper": "isca-gabeur22_interspeech",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "AVATAR uses full frames rather than lips",
+   "quote": "Unlike works that simply focus on the lip motion, we investigate the contribution of entire visual frames (visual actions, objects, background etc.).",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p2",
+   "paper": "isca-gabeur22_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "AVATAR evaluates with AudioSet noise sampled at random, not from the clip shown",
+   "quote": "To simulate environment noise, we add audio noise randomly sampled from the ‘noise’ and ‘environmental’ classes in the AudioSet dataset [20].",
+   "loc": "Sec. 5.2"
+  },
+  {
+   "id": "p3",
+   "paper": "cvf-seo23-avformer",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "AVFormer injects frozen visual features into a frozen ASR model with adapters",
+   "quote": "We do this by (i) injecting visual embeddings into a frozen ASR model using lightweight trainable adaptors.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p4",
+   "paper": "cvf-seo23-avformer",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "AVFormer uses CLIP features of the full frame",
+   "quote": "we use features from CLIP [35], which is trained on image and text paired data",
+   "loc": "Sec. 2"
+  },
+  {
+   "id": "p5",
+   "paper": "arxiv-2408.00624",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "SynesLM uses CLIP features of entire frames for AVSR",
+   "quote": "our work explores more general visual information within entire frames, such as objects and actions.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p6",
+   "paper": "arxiv-2409.12370",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "EvitaAVSR: entire visual frame for in-the-wild AV-ASR",
+   "quote": "the entire visual frame contributes to ASR performance",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "c1",
+   "paper": "arxiv-2504.15066",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "Chinese-LiPS describes AVNS (Luo et al. 2024) as a background-scene AVSR dataset",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "0f77c249253169f3fe624270f8b12245e462a1ae"
+  },
+  {
+   "id": "e10",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M11",
+   "text": "Dataset and code not yet released",
+   "quote": "The dataset and code will be made publicly available.",
+   "loc": "Sec. 1 (proceedings)"
+  },
+  {
+   "id": "e11",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Authors' reading of the SNR sweep: uniform-SNR model better below -5 dB, fixed-SNR models better at high SNR",
+   "quote": "outperforming the individual models in lower SNR conditions (below -5 dB). However, models trained at fixed SNRs perform better at higher SNR values.",
+   "loc": "Sec. 5.1 (proceedings)"
+  },
+  {
+   "id": "e12",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Ablation text cites Row 3 for VL training, which is row 2 of Table 3",
+   "quote": "However, as seen in Row 3 (VL), this approach slightly degrades performance.",
+   "loc": "Sec. 5.2, Table 3 (proceedings)"
+  },
+  {
+   "id": "e13",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Table 3 rows: 2 VL 22.24/47.62; 3 Start 20.85/54.07; 4 default 20.71/54.23",
+   "quote": "2 A V-UNI-SNR (VL) 22.24 47.62",
+   "loc": "Table 3 (proceedings)"
+  },
+  {
+   "id": "e14",
+   "paper": "aclanthology-2025.emnlp-main.845",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No text normaliser named for Whisper, Gemini or own outputs; only the noise token is stripped",
+   "quote": "",
+   "loc": "Sec. 5, Table 2 (checked)"
+  },
+  {
+   "id": "l1",
+   "paper": "doi-10.1109-icassp48485.2024.10446142",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M01",
+   "text": "Luo et al.: AVNS records audio and video of background noise scenes (11 types, 31.3 h) and mixes the scene audio with LRS3 speech; visual information synchronized with the noise lowers WER by up to 4.9%",
+   "quote": "The results showed that incorporating visual information synchronized with background noises greatly improved model performance (reducing WER by up to 4.9%) in noisy environments.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "l2",
+   "paper": "doi-10.1109-icassp48485.2024.10446142",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "AVNS scene recordings combined with LRS3 target speech",
+   "quote": "we combined the AVNS dataset (providing background sound) with the largest benchmark LRS3 dataset (providing target speech) to create adverse noise conditions for the AVSR model.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "s1",
+   "paper": "arxiv-1907.00477",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "Srinivasan et al. 2019: visual-context models gain on clean How2 but ignore the image when audio is corrupted",
+   "quote": "they do not incorporate visual information when the audio signal has been corrupted",
+   "loc": "Abstract"
+  },
+  {
+   "id": "s2",
+   "paper": "arxiv-2002.05639",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "Srinivasan et al. 2020: visual context recovers masked words, up to 35% relative",
+   "quote": "We observe that integrating visual context can result in up to 35% relative improvement in masked word recovery.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "s3",
+   "paper": "arxiv-1804.09713",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "Palaskar et al. 2018: object and scene features adapt end-to-end recognisers on How2",
+   "quote": "the visual channel -- specifically object and scene features -- can help to adapt the acoustic model (AM) and language model (LM) of a recognizer",
+   "loc": "Abstract"
+  },
+  {
+   "id": "s4",
+   "paper": "doi-10.21437-interspeech.2016-412",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M05",
+   "text": "Miao and Metze 2016: utterance-level object and scene features for open-domain video ASR",
+   "quote": "These visual features are extracted using deep learning architectures which have been pre-trained on computer vision tasks, e.g., object recognition and scene labeling.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "l3",
+   "paper": "doi-10.1109-icassp48485.2024.10446142",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "AVNS: 11 natural scene types, about 31.3 h, audio and video recorded with professional devices",
+   "quote": "consists of 11 types of natural scenes (around 31.3 hours) and was recorded through professional recording devices",
+   "loc": "Abstract"
+  }
+ ],
+ "questions": [],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}

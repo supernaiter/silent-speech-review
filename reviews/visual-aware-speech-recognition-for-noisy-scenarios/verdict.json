@@ -1,0 +1,12 @@
+{
+ "short": "Behind an off-the-shelf audio model on its own test set: 20.71% WER against Whisper Large V3's 16.64% at 10 dB. The scene video always matches the noise class, so real-world benefit is untested.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "VANS test set (2K ten-second clips, 44 single-label AudioSet noise classes mixed into People's Speech) at 10 dB SNR, WER",
+  "paper": "AV-UNI-SNR 20.71% WER with scene video [@darur2025visualaware]",
+  "prior_best": "Whisper Large V3, audio only, 16.64% WER on the same test, measured by the authors in the proceedings version [@radford2023whisper]",
+  "today": "Whisper Large V3, 16.64% [@radford2023whisper]; no other work reports on this test set",
+  "basis": "The only results on VANS are the paper's own; its proceedings Table 2 evaluates earlier off-the-shelf recognisers on the same clips, and Whisper Large V3 (released before the arXiv version) is lower at every SNR from 20 to 0 dB."
+ },
+ "position": "On its own test set, 44 AudioSet noise classes mixed into People's Speech at 10 dB, the headline model reaches 20.71% word error rate (WER) [@darur2025visualaware], behind the 16.64% that the earlier Whisper Large V3 reaches on the same clips with audio alone in the authors' proceedings table [@radford2023whisper]; the set has no outside results, so that gap stands today. No changed component is new in kind: whole-frame video instead of the lips (M05) had six earlier recognisers and an earlier scene-of-the-environment system [@luo2024background], and the fusion (M06) repeats AVFormer's frozen speech model with injected CLIP features [@seo2023avformer]. The data pipeline (M01) is the one departure, taking the noise from the very clip shown, and it is also the main confound: the picture becomes a label of the noise class and no talker is ever visible. The visual gain is 2.40 points over the matched audio-only model at 10 dB and 0.19 to 0.44 points on LibriSpeech <!--calc-->. The claims that visual training improves the audio pathway and beats scaling the model rest on one run each and on rankings the paper's own Whisper rows contradict."
+}
