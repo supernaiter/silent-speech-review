@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Word classification on DVS-Lip"
+  ],
+  "field": "Supervised corpus training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "Augmentation follows SGRU (Sec. 4.2).",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Word labels plus viseme CTC targets"
+  ],
+  "field": "Word labels; EventLip adds viseme soft labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "Viseme table from EventLip.",
+  "sota": "79.85%, viseme soft labels [@zhang2025eventlip]"
+ },
+ "M03": {
+  "choice": [
+   "EMA teacher, KL consistency"
+  ],
+  "field": "One network with augmentation",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "Teacher adds 0.82 points; robustness not tested.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Spoken isolated words"
+  ],
+  "field": "Overt speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "DVS-Lip volunteers articulate each word.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "DAVIS-346 events, polarity voxels"
+  ],
+  "field": "DVS-Lip camera events",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "Same dataset as all compared systems.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Per-location Mamba before pooling; viseme-guided pooling"
+  ],
+  "field": "Spatial pooling before the sequence model (5 of 7 with text; 6 cited unclassified)",
+  "n": 7,
+  "matched": null,
+  "matched_tier": "confirmed (per-study design labels)",
+  "verdict": "standard",
+  "note": "4 of 6 earlier decoders already process time locally before pooling.",
+  "sota": "79.85% DVS-Lip accuracy [@zhang2025eventlip]"
+ },
+ "M07": {
+  "choice": [
+   "None"
+  ],
+  "field": "No language model",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "not_applicable",
+  "note": "Closed 100-word classifier.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "One of 100 words"
+  ],
+  "field": "Word class",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "Viseme string is an auxiliary output.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "DVS-Lip word labels; visemes from a fixed table"
+  ],
+  "field": "Corpus labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "Word selection set by DVS-Lip.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Acc1/Acc2/overall, official split, one run"
+  ],
+  "field": "Word accuracy, official split, one run (4 of 4 with text; 6 cited unclassified)",
+  "n": 4,
+  "matched": null,
+  "matched_tier": "confirmed (per-study design labels)",
+  "verdict": "standard",
+  "note": "2.36 points below EventLip; 0.43 above HFR-Lip.",
+  "sota": "79.85% DVS-Lip accuracy [@zhang2025eventlip]"
+ },
+ "M13": {
+  "choice": [
+   "One RTX 3090 GPU; no deployment hardware"
+  ],
+  "field": "Offline lab system",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "Offline GPU study, like the compared systems.",
+  "sota": "–"
+ }
+}

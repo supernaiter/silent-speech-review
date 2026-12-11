@@ -1,0 +1,130 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Word classification on DVS-Lip"
+     ],
+     "field": "Supervised corpus training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Augmentation follows SGRU (Sec. 4.2)."
+    },
+    "M02": {
+     "choice": [
+      "Word labels plus viseme CTC targets"
+     ],
+     "field": "Word labels; EventLip adds viseme soft labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Viseme table from EventLip."
+    },
+    "M03": {
+     "choice": [
+      "EMA teacher, KL consistency"
+     ],
+     "field": "One network with augmentation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Teacher adds 0.82 points; robustness not tested."
+    },
+    "M04": {
+     "choice": [
+      "Spoken isolated words"
+     ],
+     "field": "Overt speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "DVS-Lip volunteers articulate each word."
+    },
+    "M05": {
+     "choice": [
+      "DAVIS-346 events, polarity voxels"
+     ],
+     "field": "DVS-Lip camera events",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same dataset as all compared systems."
+    },
+    "M06": {
+     "choice": [
+      "Per-location Mamba before pooling; viseme-guided pooling"
+     ],
+     "field": "Spatial pooling before the sequence model (5 of 7 with text; 6 cited unclassified)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "4 of 6 earlier decoders already process time locally before pooling."
+    },
+    "M07": {
+     "choice": [
+      "None"
+     ],
+     "field": "No language model",
+     "matched": null,
+     "verdict": "na",
+     "note": "Closed 100-word classifier."
+    },
+    "M08": {
+     "choice": [
+      "One of 100 words"
+     ],
+     "field": "Word class",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Viseme string is an auxiliary output."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark study."
+    },
+    "M11": {
+     "choice": [
+      "DVS-Lip word labels; visemes from a fixed table"
+     ],
+     "field": "Corpus labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Word selection set by DVS-Lip."
+    },
+    "M12": {
+     "choice": [
+      "Acc1/Acc2/overall, official split, one run"
+     ],
+     "field": "Word accuracy, official split, one run (4 of 4 with text; 6 cited unclassified)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "2.36 points below EventLip; 0.43 above HFR-Lip."
+    },
+    "M13": {
+     "choice": [
+      "One RTX 3090 GPU; no deployment hardware"
+     ],
+     "field": "Offline lab system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Offline GPU study, like the compared systems."
+    }
+   }
+  }
+ ]
+}

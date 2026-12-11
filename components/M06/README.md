@@ -2337,6 +2337,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Surface-EMG-to-speech synthesis studies (audio or acoustic-feature output), classified by how the EMG time axis is mapped to the audio target: frame-synchronous regression on DTW-aligned targets, explicit duration prediction with a length regulator, or attention-based sequence-to-sequence. Boundary: EMG-to-text recognition, EMG used only as an auxiliary channel to audio, and reviews are excluded; versions counted once; pattern-match counts are upper bounds.
 - Used in: [Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language](../../reviews/sequence-to-sequence-voice-reconstruction-for-silent-speech-in-a-tonal-language/)
 
+## event-lip-temporal-aggregation
+
+- Table: [`event-lip-temporal-aggregation.csv`](event-lip-temporal-aggregation.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders that recognise speech (words, sentences or sounds) from lip event streams recorded by an event camera, visual-only or audio-visual. The design compared is where temporal modelling sits relative to spatial pooling. Boundary: event cameras used for faces without speech recognition (action units, facial analysis, speaker identity), speech enhancement, frame-video lip readers that only cite event work, and reviews are excluded; versions of one study count once.
+- Used in: [TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading](../../reviews/tvta-trajectory-aware-viseme-guided-temporal-aggregation-for-event-based-lip-reading/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| MTGA: Multi-View Temporal Granularity Aligned Aggregation for Event-Based Lip-Reading |  |  |
+| Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition |  |  |
+| A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR | 2026 |  |
+| A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR | 2026 |  |
+| TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading | 2026 |  |
+| TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading | 2026 |  |
+| TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading | 2026 |  |
+| Neuromorphic Lip-reading with signed spiking gated recurrent units | 2024 |  |
+| Multi-grained Spatio-Temporal Features Perceived Network for Event-based Lip-Reading | 2022 |  |
+| Multi-Grained Spatio-Temporal Features Perceived Network for Event-Based Lip-Reading | 2022 |  |
+| Isolated single sound lip-reading using a frame-based camera and event-based camera | 2022 |  |
+| End-to-end Neuromorphic Lip Reading | 2023 |  |
+| Isolated single sound lip-reading using a frame-based camera and event | 2023 |  |
+| LIPSFUS: A neuromorphic dataset for audio-visual sensory fusion of lip reading | 2023 |  |
+
 ## generative-text-decoder-vsr
 
 - Table: [`generative-text-decoder-vsr.csv`](generative-text-decoder-vsr.csv) (7345 slot-filled, 740 pattern match, usual design in 131, 2 read in full)

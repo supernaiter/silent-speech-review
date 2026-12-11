@@ -1,0 +1,734 @@
+{
+ "topic": "event-lip-temporal-aggregation",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*(dvs-lip|event[- ]based lip|neuromorphic lip|event camera|event stream|dynamic vision sensor|DAVIS346|Prophesee))(?=.*(lip|speech))",
+ "scope": "ledger",
+ "fulltext_pattern": "(event[- ]based lip|neuromorphic lip|dvs-lip|event[- ]camera[^.]{0,150}lip|lip[^.]{0,150}event[- ]camera)",
+ "inclusion_rule": "Decoders that recognise speech (words, sentences or sounds) from lip event streams recorded by an event camera, visual-only or audio-visual. The design compared is where temporal modelling sits relative to spatial pooling. Boundary: event cameras used for faces without speech recognition (action units, facial analysis, speaker identity), speech enhancement, frame-video lip readers that only cite event work, and reviews are excluded; versions of one study count once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 15,
+  "string_match_unique": 11,
+  "fulltext_only_folders": 14
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "representation_kind=other",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1912.02671"
+    ]
+   },
+   {
+    "design": "representation_kind=polarity-weighted event frames + temporally segmented voxel graph list",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2404.11979"
+    ]
+   },
+   {
+    "design": "representation_kind=event-segment + fbank frames",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2408.16564"
+    ]
+   },
+   {
+    "design": "representation_kind=causal timestep-aligned snn spikes",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2408.16564"
+    ]
+   },
+   {
+    "design": "representation_kind=tdaから出力される、時間位置ごとに空間特徴を重み付き集約したframe-level feature sequence h",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607.08236"
+    ]
+   },
+   {
+    "design": "representation_kind=単語ラベルを発音辞書で発音系列へ、固定conversion tableでviseme系列へ写像。segmentごとにvisemeとctc blankを予測。",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607.08236"
+    ]
+   },
+   {
+    "design": "representation_kind=固定長のdual-polarity event voxel; 正イベントと負イベントを別チャネルに累積",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607.08236"
+    ]
+   },
+   {
+    "design": "representation_kind=multi-grained spatio-temporal event features across temporal bins (30 and 210)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "cvf22-tan_eventlip"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture={'model': 'mstp'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "cvf22-tan_eventlip"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='branches': 'low_rate+high_rate'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "cvf22-tan_eventlip"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "accuracy|acc",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "sentence-level command accuracy (%)",
+   "value": 100.0,
+   "unit": "percent",
+   "raw": "100.0",
+   "pid": "arxiv-2609.24391",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t1 ours e-acc1",
+   "value": 97.4,
+   "unit": "percent",
+   "raw": "97.4",
+   "pid": "arxiv-2408.16564",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t2 mtga acc",
+   "value": 95.42,
+   "unit": "percent",
+   "raw": "95.42",
+   "pid": "arxiv-2404.11979",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "SpkVA (Speaker Verification Accuracy); decision protocol not reported",
+   "value": 93.8,
+   "unit": "%",
+   "raw": "93.8",
+   "pid": "arxiv-2606.31225",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Acc2 (%)",
+   "value": 87.79,
+   "unit": "percent",
+   "raw": "87.79",
+   "pid": "arxiv-2607.08236",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LipNet 2D-CNN accuracy",
+   "value": 81.97,
+   "unit": "percent",
+   "raw": "81.97%",
+   "pid": "pmc-13527132-urdu",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "SNN SpikGRU2+ accuracy",
+   "value": 75.3,
+   "unit": "percent",
+   "raw": "75.3%",
+   "pid": "cea-4613773-sgrulip",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "MSTP baseline accuracy",
+   "value": 72.1,
+   "unit": "% (from fraction)",
+   "raw": "0.721",
+   "pid": "hal-4183135-neurolip",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t2 transf acc",
+   "value": 69.27,
+   "unit": "percent",
+   "raw": "69.27",
+   "pid": "arxiv-2410.21958",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "w7164654225-urdu",
+  "pmc-13527132-urdulip",
+  "arxiv-2609-24391-navir",
+  "pmc-9874941-eventcam",
+  "pmc-11322636-spikingtrain",
+  "doi-10.3390-e27111121",
+  "doi-10.1038-s41598-026-53299-5",
+  "pmc-13527132-ulra",
+  "pmc-12651204-mviblip",
+  "pmc-13527132-urdulr",
+  "doi-10.3389-frai.2022.1070964",
+  "arxiv-2609.24391",
+  "pmc-13527132-urdu",
+  "arxiv-2609.24391-navir"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1912.02671",
+   "key": "p:arxiv-1912.02671",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=low-latency online audio-visual target speaker enhan",
+   "decision": "exclude",
+   "reason": "speech enhancement, no recognition decoder"
+  },
+  {
+   "pid": "arxiv-2404.11979",
+   "key": "t:mtgamultiviewtemporalgranularityalignedaggregationforeventbasedlipreading",
+   "title": "MTGA: Multi-View Temporal Granularity Aligned Aggregation for Event-Based Lip-Reading",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2404.11979 | title=MTGA: Multi-View Temporal Granularity Aligned Aggregation for Event-Based Lip-Reading",
+   "decision": "include",
+   "reason": "prior 2024-04",
+   "design": "segment features (frame and voxel graph) fed to Bi-GRU and self-attention"
+  },
+  {
+   "pid": "arxiv-2408.16564",
+   "key": "t:humaninspiredcomputingforrobustandefficientaudiovisualspeechrecognition",
+   "title": "Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2408.16564 | title=Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition | St",
+   "decision": "include",
+   "reason": "prior 2024-08",
+   "design": "audio-visual spiking network; visual pooling order not classified"
+  },
+  {
+   "pid": "arxiv-2409.10213",
+   "key": "t:neuromorphicfacialanalysiswithcrossmodalsupervision",
+   "title": "Neuromorphic Facial Analysis with Cross-Modal Supervision",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2409.10213 | title=Neuromorphic Facial Analysis with Cross-Modal Supervision | Study.research_objective=F",
+   "decision": "exclude",
+   "reason": "facial analysis, not speech recognition"
+  },
+  {
+   "pid": "arxiv-2410.21958",
+   "key": "t:spatiotemporaltransformersforactionunitclassificationwitheventcameras",
+   "title": "Spatio-temporal Transformers for Action Unit Classification with Event Cameras",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2410.21958 | title=Spatio-temporal Transformers for Action Unit Classification with Event Cameras | Study",
+   "decision": "exclude",
+   "reason": "action units, not speech recognition"
+  },
+  {
+   "pid": "arxiv-2604.15718-neurolip",
+   "key": "t:neurolipaneventdrivenspatiotemporallearningframeworkforcrossscenelipmotionbasedv",
+   "title": "NeuroLip: An Event-driven Spatiotemporal Learning Framework for Cross-Scene Lip-Motion-based Visual Speaker Recognition",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2604.15718-neurolip | title=NeuroLip: An Event-driven Spatiotemporal Learning Framework for Cross-Scene L",
+   "decision": "exclude",
+   "reason": "speaker identity, not speech recognition"
+  },
+  {
+   "pid": "arxiv-2606-31225-otcfm",
+   "key": "t:afirstexplorationofneuromorphicotcfmformultispeakervsr",
+   "title": "A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR | authors=Chen, Fang, Liu, Xu, Chen, Li, Cai, Che",
+   "decision": "include",
+   "reason": "concurrent 2026-06",
+   "design": "global 2D average pooling before a Conformer"
+  },
+  {
+   "pid": "arxiv-2606.31225",
+   "key": "t:afirstexplorationofneuromorphicotcfmformultispeakervsr",
+   "title": "A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_version=2606.31225v2 | source_url=https://arxiv.org/pdf/2606.31225v2 | title=A First Exploration of Neuromorphic O",
+   "decision": "include",
+   "reason": "version of arxiv-2606-31225-otcfm",
+   "design": "merged"
+  },
+  {
+   "pid": "arxiv-2607-08236-tvta",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading | authors=Zheng, Ren, Wu (Ha",
+   "decision": "include",
+   "reason": "target 2026-07",
+   "design": "bidirectional Mamba over time at each spatial location, then weighted spatial pooling"
+  },
+  {
+   "pid": "arxiv-2607.08236",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arXiv:2607.08236 | paper_version=arXiv:2607.08236v1 | title=TVTA: Trajectory-Aware Viseme-Guided Temporal Aggre",
+   "decision": "include",
+   "reason": "version of the target",
+   "design": "merged"
+  },
+  {
+   "pid": "arxiv-2607.08236-tvta",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2607.08236-tvta | title=TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Rea",
+   "decision": "include",
+   "reason": "version of the target",
+   "design": "merged"
+  },
+  {
+   "pid": "arxiv-2609-24391-navir",
+   "key": "t:navirneuromorphicaudiovisualspeechrecognitionforrobusthumanrobotinteractiononedg",
+   "title": "NAVIR: Neuromorphic Audio-Visual Speech Recognition for Robust Human-Robot Interaction on Edge Hardware",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "frame video input (GRID), cites event datasets only"
+  },
+  {
+   "pid": "arxiv-2609.24391",
+   "key": "t:navirneuromorphicaudiovisualspeechrecognitionforrobusthumanrobotinteractiononedg",
+   "title": "NAVIR: Neuromorphic Audio-Visual Speech Recognition for Robust Human–Robot Interaction on Edge Hardware",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of arxiv-2609-24391-navir"
+  },
+  {
+   "pid": "arxiv-2609.24391-navir",
+   "key": "t:navirneuromorphicaudiovisualspeechrecognitionforrobusthumanrobotinteractiononedg",
+   "title": "NAVIR: Neuromorphic Audio-Visual Speech Recognition for Robust Human-Robot Interaction on Edge Hardware",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of arxiv-2609-24391-navir"
+  },
+  {
+   "pid": "cea-4613773-sgrulip",
+   "key": "t:neuromorphiclipreadingwithsignedspikinggatedrecurrentunits",
+   "title": "Neuromorphic Lip-reading with signed spiking gated recurrent units",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Neuromorphic Lip-reading with signed spiking gated recurrent units | authors=Dampfhoffer Manon, Mesquida Thomas |",
+   "decision": "include",
+   "reason": "prior 2024-06",
+   "design": "3D 5-frame kernel and leaky spiking neurons, global average pooling, then Bi-GRU"
+  },
+  {
+   "pid": "cvf-tan22-dvs-lip-mstp",
+   "key": "t:multigrainedspatiotemporalfeaturesperceivednetworkforeventbasedlipreading",
+   "title": "Multi-grained Spatio-Temporal Features Perceived Network for Event-based Lip-Reading",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=cvf-tan22-dvs-lip-mstp | title=Multi-grained Spatio-Temporal Features Perceived Network for Event-based Lip-Rea",
+   "decision": "include",
+   "reason": "prior 2022-06",
+   "design": "spatial pooling before a Bi-GRU; 3D temporal kernel at each branch input"
+  },
+  {
+   "pid": "cvf22-tan_eventlip",
+   "key": "t:multigrainedspatiotemporalfeaturesperceivednetworkforeventbasedlipreading",
+   "title": "Multi-Grained Spatio-Temporal Features Perceived Network for Event-Based Lip-Reading",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=cvf22-tan_eventlip | title=Multi-Grained Spatio-Temporal Features Perceived Network for Event-Based Lip-Reading",
+   "decision": "include",
+   "reason": "version of cvf-tan22-dvs-lip-mstp",
+   "design": "merged"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-53299-5",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "frame-video Urdu lip reading, cites MSTP only"
+  },
+  {
+   "pid": "doi-10.3389-frai.2022.1070964",
+   "key": "t:isolatedsinglesoundlipreadingusingaframebasedcameraandeventbasedcamera",
+   "title": "Isolated single sound lip-reading using a frame-based camera and event-based camera",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior 2023-01",
+   "design": "3D first convolution, global average pooling, then MS-TCN"
+  },
+  {
+   "pid": "doi-10.3390-e27111121",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "frame-video lip reading, cites MTGA only"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "key": "t:endtoendneuromorphiclipreading",
+   "title": "End-to-end Neuromorphic Lip Reading",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=End-to-end Neuromorphic Lip Reading | authors=Bulzomi Hugo, Schweiker Marcel, Gruel Amelie, Martinet Jean | venue=",
+   "decision": "include",
+   "reason": "prior 2023-06",
+   "design": "spiking adaptation of MSTP: spiking neuron state per location, pooling, GRU near the output"
+  },
+  {
+   "pid": "pmc-11322636-spikingtrain",
+   "key": "t:directtraininghighperformancedeepspikingneuralnetworksareviewoftheoriesandmethod",
+   "title": "Direct training high-performance deep spiking neural networks: a review of theories and methods",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "pmc-12651204-mviblip",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the MVIB-Lip study"
+  },
+  {
+   "pid": "pmc-13527132-ulra",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the Urdu study"
+  },
+  {
+   "pid": "pmc-13527132-urdu",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the Urdu study"
+  },
+  {
+   "pid": "pmc-13527132-urdulip",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the Urdu study"
+  },
+  {
+   "pid": "pmc-13527132-urdulr",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the Urdu study"
+  },
+  {
+   "pid": "pmc-9874941-eventcam",
+   "key": "t:isolatedsinglesoundlipreadingusingaframebasedcameraandevent",
+   "title": "Isolated single sound lip-reading using a frame-based camera and event",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "version of doi-10.3389-frai.2022.1070964",
+   "design": "merged"
+  },
+  {
+   "pid": "w7164654225-urdu",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the Urdu study"
+  },
+  {
+   "pid": "arxiv-2304.01080",
+   "key": "t:lipsfus",
+   "title": "LIPSFUS: A neuromorphic dataset for audio-visual sensory fusion of lip reading",
+   "year": 2023,
+   "via": [
+    "known item"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior 2023-04",
+   "design": "2D CNN on stacked event histograms, no separate sequence model"
+  }
+ ],
+ "usual_approach": {
+  "design": "spatial pooling before the sequence-level temporal model",
+  "n": 5,
+  "n_confirmed": 5,
+  "tier": "confirmed",
+  "population_unique": 7,
+  "pids": [
+   "cvf-tan22-dvs-lip-mstp",
+   "doi-10.3389-frai.2022.1070964",
+   "hal-4183135-neurolip",
+   "arxiv-2404.11979",
+   "cea-4613773-sgrulip"
+  ],
+  "denominator_note": "7 earlier event lip-reading decoders with source text: 5 pool spatially before the sequence model, 1 has no sequence model, 1 not classified; 4 of the 6 classified already process time locally at each location before pooling (3D temporal kernels in 3, spiking neuron state in 2); 0 of 6 run a full-length sequence model at each location"
+ },
+ "read_fulltext": [
+  {
+   "pid": "cvf-tan22-dvs-lip-mstp",
+   "role": "prior",
+   "loc": "Sec. 3.2.3",
+   "quote": "Fout L is treated as a sequence of length T low, and the dimension of the feature at each time step is Co."
+  },
+  {
+   "pid": "cea-4613773-sgrulip",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The output of ResNet frontend goes through a global average pooling before being input to a 3-layer bi-directional GRU with hidden size 1024."
+  },
+  {
+   "pid": "arxiv-2404.11979",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "The result embeddings are appended to the temporal segment features and fed into the BiGRU and Self-Attention layers"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "One key difference between our spiking adaptation of MSTP and the original model lies in the GRU layer"
+  },
+  {
+   "pid": "doi-10.3389-frai.2022.1070964",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "After that, it is composed of MS-TCN and Softmax through the Global average pooling layer."
+  },
+  {
+   "pid": "arxiv-2304.01080",
+   "role": "prior",
+   "loc": "Sec. IV",
+   "quote": "Input(33,49,6)→ Conv2D(3,3,16)→ MaxPool(2,2)→ Conv2D(2,2,32)"
+  },
+  {
+   "pid": "arxiv-2607-08236-tvta",
+   "role": "sota",
+   "loc": "Sec. 4.3, Table 1",
+   "quote": "the proposed method achieves an overall accuracy of 77.49% with the student model"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 6,
+  "found": 5,
+  "recall": 0.83,
+  "missed": [
+   "arxiv-2304.01080"
+  ]
+ },
+ "cited_no_source_text": [
+  {
+   "title": "Tackling Event-Based Lip-Reading by Exploring Multigrained Spatiotemporal Clues (MSTP++)",
+   "doi": "10.1109/TNNLS.2024.3440495",
+   "first_public": "2024-09",
+   "decision": "include",
+   "timing": "prior",
+   "design": "spatial pooling before temporal reasoning (authors of the target, Sec. 1)"
+  },
+  {
+   "title": "Spectrum-guided Spatial Feature Enhancement Network for event-based lip-reading (SSE-Net)",
+   "doi": "10.1016/j.neucom.2025.129974",
+   "first_public": "2025-03",
+   "decision": "include",
+   "timing": "prior",
+   "design": "not classified"
+  },
+  {
+   "title": "Mamba-Based Temporal Modeling for Event-Based Lip Reading (E-Mamba)",
+   "first_public": "2025",
+   "decision": "include",
+   "timing": "prior",
+   "design": "spatial pooling before temporal reasoning (authors of the target, Sec. 1)"
+  },
+  {
+   "title": "Event-Based Binary Neural Networks for Efficient and Accurate Lip Reading (STCNet)",
+   "url": "https://proceedings.mlr.press/v278/zhang25c.html",
+   "first_public": "2025-10",
+   "decision": "include",
+   "timing": "prior",
+   "design": "not classified"
+  },
+  {
+   "title": "EventLip: Enhancing Event-Based Lip Reading via Frequency-Aware Spatiotemporal Hypergraph Modeling",
+   "doi": "10.1145/3746027.3755404",
+   "first_public": "2025-10",
+   "decision": "include",
+   "timing": "prior",
+   "design": "spatial pooling before temporal reasoning (authors of the target, Sec. 1)"
+  },
+  {
+   "title": "Semantics-Aware High-Frequency Enhancement for Event-Based Lip-Reading (HFR-Lip)",
+   "doi": "10.1016/j.ins.2025.123026",
+   "first_public": "2025-12",
+   "decision": "include",
+   "timing": "prior",
+   "design": "not classified"
+  },
+  {
+   "title": "Event-based Lip Reading with Triplane Fusion Network",
+   "first_public": "2026-02",
+   "decision": "include",
+   "timing": "concurrent",
+   "design": "spatial pooling before temporal reasoning (authors of the target, Sec. 1)",
+   "doi": "10.1145/3787856"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "doi-10.1145-3746027.3755404",
+  "year": 2025,
+  "metric": "word accuracy, DVS-Lip (EventLip / FAST-HG, abstract)",
+  "value": 79.85,
+  "unit": "%",
+  "timing": "prior",
+  "confirmed_in_text": "abstract, doi:10.1145/3746027.3755404"
+ },
+ "used_by": [
+  "tvta-trajectory-aware-viseme-guided-temporal-aggregation-for-event-based-lip-reading"
+ ]
+}
