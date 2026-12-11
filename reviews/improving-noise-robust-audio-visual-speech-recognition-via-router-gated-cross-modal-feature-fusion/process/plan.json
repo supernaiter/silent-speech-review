@@ -1,0 +1,41 @@
+{
+ "target": "arxiv-2508.18734",
+ "first_public": "2025-08",
+ "window": "prior before 2025-02; [concurrent] 2025-02 to 2026-02; [later] after 2026-02",
+ "population": "Shared AVSR decoder population dated against 2025-08, five version pairs merged, target excluded: 269 unique studies (191 prior, 34 [concurrent], 38 [later], 6 date unresolved).",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "voiced LRS3 speech (VoxCeleb2 and LRS3 pre-training)",
+  "M02": "sequence-to-sequence cross-entropy on transcripts",
+  "M03": "public AV-HuBERT Base, fine-tuned on LRS3 433 h clean or with MUSAN at 0 dB; router pre-trained separately",
+  "M04": "voiced speech, clean synchronized video assumed",
+  "M05": "microphone and mouth crops",
+  "M07": "no language model mentioned",
+  "M08": "text",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS3 transcripts",
+  "M13": "offline; router cost not reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "AVSR decoders of the shared population classified by whether fusion weights follow a reliability signal that varies within the utterance (frame, time step or token), every reliability, weighting and gated cross-attention keyword match classified on its passage; per-condition, per-utterance, per-speaker and fixed weights excluded.",
+   "metric": "LRS3 WER under MUSAN noise at 10, 5, 0 dB"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "Decoders tested with MUSAN noise added to the audio at stated SNRs; comparison rows read at the matching passage.",
+   "metric": "LRS3 WER per MUSAN noise type and SNR; ten-cell average"
+  }
+ ]
+}

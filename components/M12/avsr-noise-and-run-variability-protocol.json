@@ -6630,6 +6630,7 @@
   "end-to-end-audio-visual-speech-recognition-with-conformers",
   "end-to-end-audiovisual-speech-recognition",
   "how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition",
+  "improving-noise-robust-audio-visual-speech-recognition-via-router-gated-cross-modal-feature-fusion",
   "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition",
   "large-language-models-are-strong-audio-visual-speech-recognition-learners",
   "leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l",
@@ -12426,5 +12427,204 @@
   "missed": [],
   "found_in_published_population": 12,
   "note": "AVSR decoders cited by the target with source text: 14 of 14 in the population used here (12 of 14 in the earlier topic-table population; LP Conformer and GILA added); four cited decoders (PCD, Unified Cross-Modal Attention, MSHF, AVWhisper) have no source text and were added as included, with no source text."
+ },
+ "inclusion_rule_improving-noise-robust-audio-visual-speech-recognition-via-router-gated-cross-modal-feature-fusion": "Decoders of the shared AVSR population (269 unique) evaluated with MUSAN noise added to the audio at stated SNRs, the target protocol; every MUSAN keyword match in the main text classified (23 prior matches); the comparison rows read at the matching passage.",
+ "decisions_improving-noise-robust-audio-visual-speech-recognition-via-router-gated-cross-modal-feature-fusion": {
+  "arxiv-2201.01763": {
+   "decision": "include",
+   "design": "LRS3; MUSAN natural, music, babble and LRS3 speech at -10 to 10 dB; one value per cell (read)",
+   "timing": "prior"
+  },
+  "acl-2023-848-univpm": {
+   "decision": "include",
+   "design": "LRS3; MUSAN babble, speech, music and natural by SNR",
+   "timing": "prior"
+  },
+  "arxiv-2212.05301": {
+   "decision": "include",
+   "design": "LRS3; MUSAN babble, music, natural (seen) and LRS3 speech",
+   "timing": "prior"
+  },
+  "arxiv-2212.02782": {
+   "decision": "include",
+   "design": "LRS3; MUSAN noise following Shi et al.",
+   "timing": "prior"
+  },
+  "arxiv-2211.11275": {
+   "decision": "include",
+   "design": "LRS3; MUSAN noise in fine-tuning and test",
+   "timing": "prior"
+  },
+  "arxiv-2305.09212": {
+   "decision": "include",
+   "design": "LRS3; MUSAN noise following Shi et al.",
+   "timing": "prior"
+  },
+  "arxiv-2306.10567": {
+   "decision": "include",
+   "design": "LRS3; noisy test synthesised with MUSAN",
+   "timing": "prior"
+  },
+  "arxiv-2406.10082": {
+   "decision": "include",
+   "design": "LRS3; MUSAN babble, music and natural at -10 to 10 dB; one value per cell (read)",
+   "timing": "prior"
+  },
+  "arxiv-2407.03563": {
+   "decision": "include",
+   "design": "LRS3 and LRS2; MUSAN noise, N-WER",
+   "timing": "prior"
+  },
+  "arxiv-2207.07036": {
+   "decision": "include",
+   "design": "LRS3; MUSAN noise at 0 dB in training, noisy test",
+   "timing": "prior"
+  },
+  "arxiv-2303.00628": {
+   "decision": "include",
+   "design": "MuAViC (English from LRS3); MUSAN noise",
+   "timing": "prior"
+  },
+  "arxiv-2312.13873": {
+   "decision": "include",
+   "design": "LRS3; MUSAN speech, music, natural over SNRs",
+   "timing": "prior"
+  },
+  "in24-interleaved-av": {
+   "decision": "include",
+   "design": "babble from MUSAN speakers",
+   "timing": "prior"
+  },
+  "arxiv-2502.01547": {
+   "decision": "include",
+   "design": "MuAViC incl. English LRS3; MUSAN noise (arXiv v1 2025-02-03)",
+   "timing": "prior"
+  },
+  "arxiv-2502.01709": {
+   "decision": "include",
+   "design": "LRS3; MUSAN categories over SNRs (arXiv v1 2025-02-03)",
+   "timing": "prior"
+  },
+  "arxiv-2502.05766": {
+   "decision": "include",
+   "design": "LRS3; MUSAN noise augmentation and test (arXiv v1 2025-02-09)",
+   "timing": "prior"
+  },
+  "arxiv-2502.10447": {
+   "decision": "include",
+   "design": "LRS3 433 h; MUSAN babble, music, natural by SNR (Table 5; arXiv v1 2025-02-11)",
+   "timing": "prior"
+  },
+  "isca-li23k-avencoder": {
+   "decision": "include",
+   "design": "babble from MUSAN speakers",
+   "timing": "prior"
+  },
+  "arxiv-2007.14223": {
+   "decision": "exclude",
+   "reason": "LRS2, MUSAN ambient noise",
+   "timing": "prior"
+  },
+  "arxiv-2104.09482": {
+   "decision": "exclude",
+   "reason": "LRS2/LRS3, MUSAN ambient noise only",
+   "timing": "prior"
+  },
+  "arxiv-2109.04894": {
+   "decision": "exclude",
+   "reason": "LRS2, MUSAN ambient noise",
+   "timing": "prior"
+  },
+  "arxiv-2303.06341": {
+   "decision": "exclude",
+   "reason": "MISP (Mandarin), MUSAN simulation",
+   "timing": "prior"
+  },
+  "arxiv-2401.03424": {
+   "decision": "exclude",
+   "reason": "MISP (Mandarin), MUSAN simulation",
+   "timing": "prior"
+  },
+  "arxiv-2402.05457": {
+   "decision": "include",
+   "design": "LRS3; MUSAN babble -10 to 5 dB; one value per cell (read); cites Snyder et al. for the babble noise",
+   "timing": "prior"
+  }
+ },
+ "usual_approach_improving-noise-robust-audio-visual-speech-recognition-via-router-gated-cross-modal-feature-fusion": {
+  "design": "one WER per noise type and SNR, comparison with the authors' own re-trained baseline or with copied rows; no run spread",
+  "n": 5,
+  "tier": "studies with the same noise categories, read",
+  "population_unique": 5,
+  "pids": [
+   "arxiv-2201.01763",
+   "arxiv-2406.10082",
+   "arxiv-2402.05457",
+   "arxiv-2407.03563",
+   "arxiv-2502.10447"
+  ]
+ },
+ "state_of_the_art_improving-noise-robust-audio-visual-speech-recognition-via-router-gated-cross-modal-feature-fusion": {
+  "pid": "arxiv-2502.10447",
+  "year": 2025,
+  "timing": "prior",
+  "confirmed_in_text": true,
+  "metric": "LRS3 433 h, AV-HuBERT-BASE fine-tuned in MoHAVE (noise-augmented pre-training), MUSAN noise (Tables 2 and 5): 0 dB babble 6.1, clean 2.1; Shi et al. 2022 BASE 30 h (Table 6) 12.8 at 0 dB babble, 4.2 clean",
+  "value": 6.1,
+  "unit": "% WER"
+ },
+ "read_fulltext_improving-noise-robust-audio-visual-speech-recognition-via-router-gated-cross-modal-feature-fusion": [
+  {
+   "pid": "arxiv-2402.05457",
+   "role": "prior",
+   "loc": "Sec. 1; Table 6",
+   "quote": "we leverage the token-level uncertainty estimation to dynamically determine the fusion weight allocated to each modality in each decoding step"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "role": "prior",
+   "loc": "Table A2",
+   "quote": "Whisper-Flamingo 1.0 42.6 28.0 6.3 2.0 1.4 44.2 22.6 5.8 2.1 1.3"
+  },
+  {
+   "pid": "arxiv-2201.01763",
+   "role": "prior",
+   "loc": "Tables 5-6",
+   "quote": "0 42.0 38.8 32.4 30.7 12.8 10.0 7.9 7.4 9.9 6.7 6.5 6.2"
+  },
+  {
+   "pid": "arxiv-2407.03563",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "For evaluation, noise is sampled from the MUSAN [25] dataset"
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "role": "prior",
+   "loc": "Tables 2 and 5",
+   "quote": "A V-HuBERT-BASE 27.6 14.1 6.1 3.8 2.7 10.8"
+  }
+ ],
+ "known_item_recall_improving-noise-robust-audio-visual-speech-recognition-via-router-gated-cross-modal-feature-fusion": {
+  "seeds": [
+   "arxiv-2201.01763",
+   "arxiv-2406.10082",
+   "arxiv-2402.05457"
+  ],
+  "found": 3,
+  "recall": 1.0,
+  "note": "MUSAN-noise LRS3 AVSR studies cited by the target"
+ },
+ "tally_improving-noise-robust-audio-visual-speech-recognition-via-router-gated-cross-modal-feature-fusion": {
+  "musan_prior_matches": 23,
+  "musan_lrs3_protocol_prior": 19,
+  "read": [
+   "arxiv-2201.01763",
+   "arxiv-2406.10082",
+   "arxiv-2402.05457",
+   "arxiv-2407.03563",
+   "arxiv-2502.10447"
+  ],
+  "known_item_recall": 1.0
  }
 }

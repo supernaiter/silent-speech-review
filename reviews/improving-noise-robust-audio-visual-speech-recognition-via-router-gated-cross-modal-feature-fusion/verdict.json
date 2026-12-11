@@ -1,0 +1,12 @@
+{
+ "short": "Below the best on noisy LRS3 (12.3% WER at 0 dB babble vs 4.0% earlier, 6.1% with the same Base encoder); its gate follows earlier per-token weighting, and its baseline trails its own 30 h run.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRS3 audio-visual WER with MUSAN noise added to the audio, 433 h of transcribed LRS3; 0 dB babble cell and the average over clean speech and babble, music and natural at 10, 5 and 0 dB",
+  "paper": "12.30% at 0 dB babble with Whisper-Flamingo Small, 12.68% with AV-HuBERT Base; averages 3.85% and 7.18% (Tables I-II)",
+  "prior_best": "4.0% at 0 dB MUSAN babble, CMA, Large with noise-augmented pre-training [@kim2024cma]; 5.0%, Whisper-Flamingo Large with beam 15 [@rouditchenko2024whisperflamingo]; same Base encoder at 433 h: AV-HuBERT Base 6.1% at 0 dB babble and 3.29% over the ten conditions [@kim2025mohave]",
+  "today": "1.70% at 0 dB MUSAN babble, LRS3 433 h, Whisper Medium with LLaMA2-7B and visual-unit refinement [@su2026avur]",
+  "basis": "The best 0 dB babble cell is about 3.1 times the best earlier MUSAN-babble value on LRS3, and with the same AV-HuBERT Base encoder at 433 hours the earlier values (6.1% at 0 dB babble, 3.29% average) are about half the target's (12.68%, 7.18%)."
+ },
+ "position": "At publication the router-gated model [@lim2025routergated] was below the best on noisy LRS3: its best 0 dB MUSAN-babble WER, 12.30% (Whisper-Flamingo Small; 12.68% with AV-HuBERT Base), compares with 4.0% for CMA [@kim2024cma] and 5.0% for Whisper-Flamingo Large [@rouditchenko2024whisperflamingo]; with the same Base encoder at 433 hours, AV-HuBERT Base reached 6.1% there and 3.29% over the ten conditions, against 7.18% [@kim2025mohave]; the best value now is 1.70% [@su2026avur] [later]. The one changed component, a token-wise audio-reliability gate on gated cross-attention in every decoder layer, is standard: 19 of 196 earlier AVSR decoders already weight the streams within the utterance, learned or reliability-driven, among them UADF's per-token weights and MoHAVE's token-level router (Appendix). New are the signal, agreement between a visual latent and its prediction from audio in a frozen router that reuses a deepfake-detection architecture, retrained on LRS3, and its use inside gated cross-attention. The claim of outperforming AV-HuBERT rests on a 433-hour baseline weaker than the paper's own 30-hour one. On AV-HuBERT no ablation keeps gated cross-attention with a constant local gate (Table III), and no test varies noise within an utterance."
+}
