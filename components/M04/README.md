@@ -307,6 +307,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
 | Session Independent Non-Audible Speech Recognition Using Surface Electromyography | 2005 |  |
 
+## recalled-visual-content-to-text
+
+- Table: [`recalled-visual-content-to-text.csv`](recalled-visual-content-to-text.csv) (119 slot-filled, 688 pattern match, usual design in 31, 3 read in full)
+- Inclusion rule: Same 35-study population and window as the M07 topic. One label per study for the use-time task whose brain activity is decoded into text. Boundary: imagined speech (imagining telling a story) is language production, not visual recall; a cross-task test of a language-trained decoder on silent-film viewing counts as viewing silent video; visual imagery decoded only into object categories is outside the population (no multi-word output).
+- Used in: [Mind captioning: Evolving descriptive text of mental content from human brain activity](../../reviews/mind-captioning-evolving-descriptive-text-of-mental-content-from-human-brain-activity/)
+
 ## speech-or-motor-spelling-action
 
 - Table: [`speech-or-motor-spelling-action.csv`](speech-or-motor-spelling-action.csv) (5595 slot-filled, 0 pattern match, usual design in 8, 7 read in full)
