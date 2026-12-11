@@ -1798,5 +1798,70 @@
   "unread": 69,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
+ },
+ "dated_design_counts_lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear": {
+  "target_first_public": "2025-09",
+  "prior": "first public before 2025-03",
+  "concurrent": "2025-03 to 2026-03",
+  "later": "after 2026-03",
+  "unresolved": "year only, inside the window, or no year",
+  "tier": "keyword matches, main text (reference list removed), unique studies, versions merged by title; a study counts under every design its text names",
+  "regex": {
+   "hubert_unit_target": "HuBERT",
+   "f0_target": "\\bF0\\b|pitch (contour|target|predictor)",
+   "asr_finetuned_ssl_target": "ASR-fine-?tuned|fine-?tuned (for|on) ASR|w2v2-ft"
+  },
+  "population": {
+   "prior": 28,
+   "concurrent": 10,
+   "target": 1,
+   "later": 3,
+   "unresolved": 13
+  },
+  "designs": {
+   "hubert_unit_target": {
+    "prior": 21,
+    "concurrent": 8,
+    "target": 1,
+    "later": 2,
+    "unresolved": 11
+   },
+   "f0_target": {
+    "prior": 8,
+    "concurrent": 5,
+    "target": 1,
+    "unresolved": 2
+   },
+   "asr_finetuned_ssl_target": {
+    "target": 1
+   }
+  }
+ },
+ "usual_approach_at_target_time_lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear": {
+  "design": "hubert_unit_target",
+  "n": 21,
+  "population_prior": 28,
+  "tier": "pattern match (keyword matches, main text, prior studies)"
+ },
+ "dated_design_counts_strict_lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear": {
+  "tier": "keyword matches, main text, unique studies; stricter expressions that exclude AV-HuBERT encoder mentions and F0 as a metric",
+  "regex": {
+   "hubert_unit_target": "(?<!AV-)(?<!AV )HuBERT[- ](units?|tokens?|clusters?|codes?|labels?)|(discrete|speech|acoustic) units? (from|of|extracted from) (a |the )?(pre-?trained )?HuBERT|k-?means[^.]{0,60}(?<!AV-)HuBERT",
+   "f0_target": "(F0|pitch) (predictor|prediction|target|contour prediction)|predict(s|ed|ing)? (the )?(F0|pitch)|(F0|pitch) (is|are) predicted"
+  },
+  "population": {
+   "prior": 28
+  },
+  "designs": {
+   "hubert_unit_target": {
+    "prior": 6
+   },
+   "f0_target": {
+    "prior": 5
+   },
+   "asr_finetuned_ssl_target": {
+    "prior": 0
+   }
+  }
  }
 }

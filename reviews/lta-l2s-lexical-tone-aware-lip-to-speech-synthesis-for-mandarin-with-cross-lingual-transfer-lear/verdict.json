@@ -1,12 +1,12 @@
 {
- "short": "Best Mandarin lip-to-speech result of its time on CN-CVS (61.2% vs 74.9% character error), but the lead comes from English pretraining, not the tone modelling the title claims.",
- "standing": {
-  "at_publication": "new best",
-  "task": "Mandarin lip-to-speech on the CN-CVS speech subset, original unseen-speaker split, non-Mandarin sentences removed; CER and TER of FunASR transcripts of the output against FunASR re-transcribed test references (FunASR model unnamed, g2pM for tones); all systems trained and scored by the authors",
-  "paper": "61.2% CER and 40.9% TER (Table 1) [@yang2025ltal2s]",
-  "prior_best": "74.9% CER and 50.3% TER for Intelligible [@choi2023intelligible], retrained with its official code on the same split (Table 1)",
-  "today": null,
-  "basis": "The only CER and TER values on this protocol are the paper's and its retrained baselines', and the re-transcription model is not named (Sec. 3.4), so no later result is comparable; earlier Mandarin video-to-speech used ESTOI and PESQ on CMLR [@qu2021lipsound2] or WER on one CN-CVS speaker [@yang2024fagan]."
- },
- "position": "At first public (September 2025) LTA-L2S [@yang2025ltal2s] set the best Mandarin lip-to-speech result on CN-CVS unseen speakers under its own scoring, 61.2% character error rate (CER) and 40.9% tone error rate (TER) against 74.9% and 50.3% for Intelligible [@choi2023intelligible] retrained on the same split (Table 1), and it still stands, because no later study reports on its re-transcribed references, made by an unnamed FunASR model (Sec. 3.4). The lead comes from the English-pretrained encoder (M03, ahead on result): randomly initialized, the same model scores 74.6% CER (Table 4). The tone parts are standard: the unit target's 3.2-point CER gain over HuBERT units is not label-matched (M02), and removing the pitch predictor leaves TER at 40.9% (M06, Table 3)<!--calc-->. The test labels come without the recognizer's error on real audio (M11, behind), and earlier Mandarin video-to-speech, LipSound2 [@qu2021lipsound2] and FA-GAN [@yang2024fagan], goes uncited."
+  "short": "Best reported Mandarin lip-to-speech on CN-CVS (61.2% vs 74.9% character error), but the baseline's encoder start is unstated and the tone parts add little.",
+  "standing": {
+    "at_publication": "new best",
+    "task": "Mandarin lip-to-speech on the CN-CVS speech subset, original unseen-speaker split, non-Mandarin sentences removed; CER and TER of FunASR transcripts of the output against FunASR re-transcribed test labels (model unnamed, g2pM for tones); all systems trained and scored by the authors, baselines of unstated encoder initialization",
+    "paper": "61.2% CER and 40.9% TER (Table 1) [@yang2025ltal2s]",
+    "prior_best": "74.9% CER and 50.3% TER for Intelligible [@choi2023intelligible] as retrained by the authors (Table 1); its own paper also offers a pretrained AV-HuBERT front end, and LTA-L2S with a randomly initialized encoder scores 74.6% (Table 4)",
+    "today": null,
+    "basis": "New best only against baselines whose encoder initialization is unstated; with initialization matched the systems are level. No later value shares the measure because the FunASR labels are unpublished and their model unnamed (Secs. 3.1 and 3.4), including the later TriVisionTalk [@meng2026trivisiontalk]; earlier Mandarin results use ESTOI and PESQ on CMLR [@qu2021lipsound2] or WER on one CN-CVS speaker [@yang2024fagan]."
+  },
+  "position": "At first public (September 2025) LTA-L2S [@yang2025ltal2s] reported the best Mandarin lip-to-speech result on CN-CVS unseen speakers, 61.2% character error rate (CER) and 40.9% tone error rate (TER) against 74.9% and 50.3% for Intelligible [@choi2023intelligible] retrained by the authors (Table 1); today there is no shared measure, since its FunASR test labels are unpublished (Secs. 3.1 and 3.4), so the later TriVisionTalk [@meng2026trivisiontalk] cannot be set beside it. The lead is not matched: Intelligible's own paper also runs on a pretrained AV-HuBERT encoder, the retrain's initialization is unstated (Sec. 3.3), and with its own encoder randomly initialized LTA-L2S scores 74.6% CER, level with Intelligible (Table 4). No component is ahead: English-to-Mandarin transfer (M03) dates from LipSound2 [@qu2021lipsound2], the unit target's 3.2-point gain (M02) is not label-matched, and removing the pitch predictor leaves TER at 40.9% (M06, Table 3). The test labels replace human-checked CN-CVS transcripts [@chen2024cnvsrc] with no agreement figure (M11, not reported)."
 }

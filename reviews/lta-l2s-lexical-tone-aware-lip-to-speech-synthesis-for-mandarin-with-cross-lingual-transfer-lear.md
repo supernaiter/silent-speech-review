@@ -2,6 +2,6 @@
 
 **This review has moved to [reviews/lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear/](lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear/).**
 
-Mandarin lip-to-speech whose gain over Intelligible matches its English-initialization ablation; the tone components move CER little with no repeats reported, and pitch removal leaves TER at 40.9%.
+Best reported Mandarin lip-to-speech on CN-CVS (61.2% vs 74.9% character error), but the baseline's encoder start is unstated and the tone parts add little.
 
 [Read the full review](lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear/) · [All reviews](../README.md)
