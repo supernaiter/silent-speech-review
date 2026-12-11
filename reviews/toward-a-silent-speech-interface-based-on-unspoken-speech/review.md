@@ -1,0 +1,80 @@
+# Toward a Silent Speech Interface Based on Unspoken Speech
+
+Alejandro Antonio Torres García, Carlos Alberto Reyes García, Luis Villaseñor Pineda. Proceedings of the International Conference on Bio-inspired Systems and Signal Processing (BIOSIGNALS 2012), 370–373, 2012. [doi:10.5220/0003769603700373](https://doi.org/10.5220/0003769603700373)
+
+## Verdict
+
+At publication the headline, a mean of about 40% for bagged random forests over 21 subjects on five imagined Spanish words (10-fold cross-validation, chance 20%, Fig. 2) [[1]](#ref-1), sat below the 45.50% Porbadnigk et al. reported for five imagined words in 21 subjects under block presentation, a figure that fell to chance with interleaved words [[2]](#ref-2); today five imagined words or phrases reach 82.6% on held-out trials with randomised cues [[3]](#ref-3)<!--calc-->. The sensor (M05) is ahead: none of the three classifiable earlier decoders, and no earlier record in the collection, used a consumer wireless headset (Appendix), and the group's later 27-subject corpus kept the design [[4]](#ref-4). The decoder (M06) is standard: one more pipeline, not run against any earlier one on the same recordings (Sec. 3). The strongest confound is the trial window, bounded by the subject's mouse clicks and zero-padded to 256 samples, so clicks and word duration enter every feature vector (Sec. 2.1–2.2); the presentation order that decided Porbadnigk et al.'s result is not stated. Accuracy above 20% holds on group average; that it reflects imagined pronunciation is unsupported.
+
+## Against the field, component by component
+
+### M05 Sensors: consumer wireless headset, four a-priori channels
+
+**Usual approach:** the three earlier imagined-speech decoders with classifiable hardware used research-grade wired systems: 16 sensors in a shielded laboratory and a 64-channel NeuroScan [[5]](#ref-5), a 128-channel Geodesic net with an ANT amplifier [[6]](#ref-6), and 16 channels of a 128-position cap [[2]](#ref-2) (3 of 7 prior studies, Appendix). The paper uses a 14-electrode wireless Emotiv kit at 128 Hz and keeps F7, FC5, T7 and P7 on anatomical grounds (Sec. 2, 2.1).
+
+**State of the art:** on a consumer headset, 98.10% for five imagined commands with a 14-channel Emotiv Epoc X (2026) [[7]](#ref-7) [later], from a random 80/20 split with no held-out session; on a 64-channel amplifier with held-out trials, 82.6% (2022) [[3]](#ref-3) [later].
+
+None of the 163 records in the collection that name a consumer headset holds an imagined-speech decoder dated before this paper (Appendix). The corpus later grew to 27 subjects [[4]](#ref-4), with 70% reported for all 14 channels [[8]](#ref-8). Verdict: ahead, by design: imagined words separate above chance on group average with a headset a user could own (Appendix). The credit is narrow: four channels are not compared with all 14, nor the headset with an amplifier on the same subjects (Sec. 2.1, Fig. 2).
+
+### M06 Decoder: wavelet features and random-forest ensembles
+
+**Usual approach:** before 2012 the three classifiable decoders match trial-averaged prototypes by least squares [[5]](#ref-5), classify Hilbert-spectrum features with linear discriminant analysis [[6]](#ref-6), or train hidden Markov models from speech recognition [[2]](#ref-2) (Appendix); the paper uses six-level db2 wavelet coefficients with naive Bayes, SVM, random forest and bagged random forests (Sec. 2.3–2.5).
+
+**State of the art:** 82.6% on released test trials, BCI Competition 2020 Track 3 (2022), five imagined words or phrases [[3]](#ref-3) [later].
+
+The departure from speech-recognition models (Sec. 4) is not shown to matter. The details do not add up: four channels of 140 coefficients make 560 features (Sec. 2.4), not the 540 of the Table 2 caption, and after the 4–25 Hz band-pass (Sec. 2.2) the discarded band above 32 Hz holds only filter residue, so the selection removes nothing informative<!--calc-->. The bagging base classifier was chosen on S1–S3, who are among the 21 scored (Sec. 3.1), and bagging a forest gains about 7 points over RF in Fig. 2, with tree counts not given<!--calc-->. Verdict: standard.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Self-paced imagined pronunciation | Cued imagery trials | – | standard |
+| M02 Training-only supervision | Class labels only | Class labels | – | standard |
+| M03 Training and adaptation | Per-subject classifiers | Per-subject classifiers | – | standard |
+| M04 Use-time action | Five Spanish words, click-bounded windows | Cued imagined words or syllables | – | standard |
+| M05 Sensors | 14-electrode wireless headset, 4 channels used | Research-grade wired amplifier (3) | [[7]](#ref-7) (2026): 98.10%, Emotiv, five classes, random 80/20 split | ahead |
+| M06 Processing and decoding | db2 wavelets; RF and bagged RF | No shared pipeline | [[3]](#ref-3) (2022): 82.6%, five imagined words or phrases, test trials | standard |
+| M07 Lexicon and LM | None | None | – | not applicable |
+| M08 Output | One of five word labels | Class label | – | standard |
+| M09 Confirmation | Offline | Offline | – | not applicable |
+| M10 Correction | Offline | Offline | – | not applicable |
+| M11 Reference construction | Cue identity | Cue identity | – | standard |
+| M12 Evaluation | 10-fold accuracy vs 20% chance | Accuracy referenced to chance | – | standard |
+| M13 Device and cost | Offline analysis | Offline | – | not applicable |
+
+## Where the claims outrun the evidence
+
+- Window length and clicks. Instances run between the subject's clicks (Sec. 2.1) and are zero-padded to 256 samples (Sec. 2.2), so padding encodes each word's duration; "seleccionar" has four syllables against three for the others, and Bagging-RF ranks it first by F-measure (Sec. 3.2, Fig. 3)<!--calc-->. No duration-only or click-locked control separates imagery from timing and hand movement (Sec. 3).
+- Presentation order. Block presentation gave 45.50% for five words and interleaved orders gave chance [[2]](#ref-2); the paper cites that experiment (Sec. 3.2) without stating its own order, and a later description of the extended corpus says "the trials for each word were recorded in blocks, with 33 trials for each word" [[8]](#ref-8).
+- Chance. The paper states 20% without a test (Sec. 3.2); with at most 165 instances per subject the one-sided 5% binomial threshold is 26.1%<!--calc-->, and RF for S20 (about 22%) and Bagging-RF for S15 (about 24%) fall below it in Fig. 2, so "for all subjects both RF and Bagging-RF are kept above chance" does not hold<!--calc-->. Earlier work tested against chance [[5]](#ref-5) [[6]](#ref-6).
+- Contradiction. Sec. 3.2 calls F-measures above 0.4 "twice bigger than random"; Sec. 4 says "the average f-measure was below the percentages due to chance". The authors call the results preliminary (Abstract).
+
+## What the field needs next
+
+- M04 and M12: interleaved word order with fixed cue-locked windows, scored against duration-only and click-only baselines and per-subject binomial thresholds.
+- M05: the same subjects on the headset and an amplifier, and all 14 channels against the four chosen.
+
+## Questions for the authors
+
+- Were the five words presented in blocks, in sequence or at random?
+- How many instances per subject and word remained after the 256-sample cut, and how did window length differ between words?
+
+## Appendix: literature search
+
+- **M05 / imagined-speech-eeg-consumer-headset** (also used for M06). Inclusion rule: scalp-EEG decoders that classify imagined, unspoken, covert or inner speech into a closed set of words, syllables or vowels, first public before 2011-08 (prior; target first public 2012-02, [concurrent] 2011-08 to 2012-08, [later] after); taken from this topic's keyword population plus the target and every imagined-speech decoder the target cites; reviews, perception-only decoding, MEG-only and intracranial recordings excluded; versions and theses reporting the same experiment merged. Collection counts: 7,329 unique studies with the slot filled; 167 unique studies (256 records) from the topic keyword pattern, each given a decision: 1 prior (Deng 2010), 166 [later]. Added by identifier: the target and Suppes 1997 (both missed by the pattern). Added without a record in the collection: Porbadnigk et al. 2009 with the 2008 thesis it reports, Wester 2006 (thesis), DaSalla et al. 2009 [[9]](#ref-9), D'Zmura et al. 2009 [[10]](#ref-10), Brigham and Kumar 2010 [[11]](#ref-11). Population: 7 prior, 0 [concurrent]. Design counts, M05 (confirmed): research-grade wired amplifier 3 of 7, consumer or wireless headset 0 of 7, unclassified 4 (no text in the collection). Design counts, M06: trial-averaged prototypes 1, Hilbert-spectrum LDA 1, HMM 1, wavelet features with tree ensembles 0, unclassified 4. Usual design: research-grade wired amplifier, 3 of 3 classified. Absence check: 163 records in the whole collection name Emotiv, EPOC, NeuroSky, MindWave, OpenBCI or Muse in their text; the 9 dated before 2013 are the target, one 2010 review of BCI and assistive technology and 7 audiovisual speech papers; the earliest later imagined-speech records naming a consumer headset date from 2018 and 2019 [[4]](#ref-4) [[8]](#ref-8). Known-item recall 0.33 for this review's seeds (1 of 3: Deng 2010 found; the target and Suppes 1997 added by identifier); the topic table's stored recall is 0.5. Read in full or at the matching passage: [[5]](#ref-5), [[6]](#ref-6), [[2]](#ref-2) (abstract), [[3]](#ref-3), [[7]](#ref-7), [[8]](#ref-8), [[4]](#ref-4).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Torres García, A. A., Reyes García, C. A., Villaseñor Pineda, L. “Toward a Silent Speech Interface Based on Unspoken Speech.” *Proceedings of the International Conference on Bio-inspired Systems and Signal Processing (BIOSIGNALS 2012)*, 2012, 370–373. doi:[10.5220/0003769603700373](https://doi.org/10.5220/0003769603700373). Target; SciTePress proceedings, BIOSIGNALS 2012. [wiki: doi-10.5220-0003769603700373](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.5220-0003769603700373/article.md)
+2. <a id="ref-2"></a>Porbadnigk, A., Wester, M., Calliess, J., Schultz, T. “EEG-based speech recognition: Impact of temporal effects.” *Proceedings of the International Conference on Bio-inspired Systems and Signal Processing (BIOSIGNALS 2009)*, 2009, 376–381. doi:[10.5220/0001554303760381](https://doi.org/10.5220/0001554303760381). Prior; reports the five-word experiment of Porbadnigk's 2008 thesis cited by the target; block, sequential and random presentation.
+3. <a id="ref-3"></a>Jeong, J., Cho, J., Lee, Y., Lee, S., Shin, G., Kweon, Y., et al. “2020 International brain-computer interface competition: A review.” *Frontiers in Human Neuroscience*, 2022, 16, 898300. doi:[10.3389/fnhum.2022.898300](https://doi.org/10.3389/fnhum.2022.898300). Later; Track 3 five-class imagined speech, released test trials. [later] [wiki: pmc-9354666-bcicomp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-9354666-bcicomp/article.md)
+4. <a id="ref-4"></a>Moctezuma, L. A., Molinas, M. “EEG-based Subjects Identification based on Biometrics of Imagined Speech using EMD.” *arXiv preprint*, 2018. arXiv:[1809.06697](https://arxiv.org/abs/1809.06697). Later; uses the extended 27-subject Emotiv corpus of five Spanish words. [later] [wiki: arxiv-1809.06697](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-1809.06697/article.md)
+5. <a id="ref-5"></a>Suppes, P., Lu, Z., Han, B. “Brain wave recognition of words.” *Proceedings of the National Academy of Sciences*, 1997, 94(26), 14965–14969. doi:[10.1073/pnas.94.26.14965](https://doi.org/10.1073/pnas.94.26.14965). Prior; cited by the target. [wiki: pmc-25146-brainwave](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-25146-brainwave/article.md)
+6. <a id="ref-6"></a>Deng, S., Srinivasan, R., Lappas, T., D'Zmura, M. “EEG classification of imagined syllable rhythm using Hilbert spectrum methods.” *Journal of Neural Engineering*, 2010, 7(4), 046006. doi:[10.1088/1741-2560/7/4/046006](https://doi.org/10.1088/1741-2560/7/4/046006). Prior. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/eeg-classification-of-imagined-syllable-rhythm-using-hilbert-spectrum-methods) [wiki: doi-10.1088-1741-2560-7-4-046006](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2560-7-4-046006/article.md)
+7. <a id="ref-7"></a>Adedotun, H., Akah, P., Ali, N. O. “A Lightweight Real-Time EEG-Based Brain-Computer Interface for Imagined Speech-Controlled Robotics via Machine Learning.” *Emerging Science Innovation*, 2026, 6, 32–49. doi:[10.46604/emsi.2026.15979](https://doi.org/10.46604/emsi.2026.15979). Later; 14-channel Emotiv Epoc X, random 80/20 split. [later] [wiki: emsi-15979-lightweight](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/emsi-15979-lightweight/article.md)
+8. <a id="ref-8"></a>Alsaleh, M. M. “Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals.” *PhD thesis, University of Sheffield*, 2019. <http://etheses.whiterose.ac.uk/24588/> Later; describes the extended five-word Emotiv corpus and results reported on it. [later] [wiki: oa-W2975100131](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/oa-W2975100131/article.md)
+9. <a id="ref-9"></a>DaSalla, C. S., Kambara, H., Sato, M., Koike, Y. “Single-trial classification of vowel speech imagery using common spatial patterns.” *Neural Networks*, 2009, 22(9), 1334–1339. doi:[10.1016/j.neunet.2009.05.008](https://doi.org/10.1016/j.neunet.2009.05.008). Prior; cited by the target in its i-CREATe 2009 version; no text in the collection, unclassified.
+10. <a id="ref-10"></a>D'Zmura, M., Deng, S., Lappas, T., Thorpe, S., Srinivasan, R. “Toward EEG Sensing of Imagined Speech.” *Human-Computer Interaction. New Trends (HCI International 2009), LNCS*, 2009, 40–48. doi:[10.1007/978-3-642-02574-7_5](https://doi.org/10.1007/978-3-642-02574-7_5). Prior; cited by the target; no text in the collection, unclassified.
+11. <a id="ref-11"></a>Brigham, K., Kumar, B. V. K. V. “Imagined Speech Classification with EEG Signals for Silent Communication: A Preliminary Investigation into Synthetic Telepathy.” *2010 4th International Conference on Bioinformatics and Biomedical Engineering (iCBBE)*, 2010, 1–4. doi:[10.1109/ICBBE.2010.5515807](https://doi.org/10.1109/ICBBE.2010.5515807). Prior; cited by the target; no text in the collection, unclassified.
