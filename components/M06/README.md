@@ -4377,6 +4377,96 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include scalp-EEG decoders that classify imagined, covert, inner, unspoken or subvocalized speech units (vowels, syllables, words, rhythms) and report a classification result; classify each by its feature family: (A) empirical mode decomposition or Hilbert spectrum (Hilbert-Huang transform), (B) band envelopes or Fourier/band-pass waveforms with template or matched-filter matching, (C) spatial filters such as common spatial patterns with a classifier, (D) other hand-crafted features with HMM, kNN, SVM or LDA, (E) learned deep features. Boundary: reviews, datasets without a decoder, perception-only and overt-only studies, non-speech imagery (imagined beats, motor imagery) are excluded; versions merged by title; every decoder the target cites is decided, and priors the collection lacks are added from their own text or abstract.
 - Used in: [EEG classification of imagined syllable rhythm using Hilbert spectrum methods](../../reviews/eeg-classification-of-imagined-syllable-rhythm-using-hilbert-spectrum-methods/)
 
+## imagined-speech-eeg-metaheuristic-feature-and-channel-selection
+
+- Table: [`imagined-speech-eeg-metaheuristic-feature-and-channel-selection.csv`](imagined-speech-eeg-metaheuristic-feature-and-channel-selection.csv) (7345 slot-filled, 167 pattern match, usual design in 34, 7 read in full)
+- Inclusion rule: Scalp-EEG decoders of imagined, covert or inner speech content (closed-set classification or synthesis), first public before 2024-10 (prior; target first public 2025-04, [concurrent] 2024-10 to 2025-10, [later] after), from the ledger population of the published M06 imagined-speech-eeg-word-classification table (167 unique) plus every imagined-speech decoder the target cites. Excluded: reviews, datasets without a decoding result, neural analyses without a decoder, subject identification, speech-activity detection, synthetic data, intracranial recordings; versions merged by title. Design compared (M05 and M06): whether channels or features are chosen by a search scored on classifier accuracy (wrapper or metaheuristic: genetic algorithm, particle swarm, grey wolf, sequential forward or backward search) rather than fixed, chosen a priori, or ranked by a filter or embedded criterion. Design compared (M12): whether segments or trials used for testing are kept out of training and out of feature or channel selection.
+- Used in: [Feature Generation with Genetic Algorithms for Imagined Speech Electroencephalogram Signal Classification](../../reviews/feature-generation-with-genetic-algorithms-for-imagined-speech-eeg-signal-classification/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| The Performance of a Lip-Sync Imagery Model... (Naebi & Feng) | 2023 |  |
+| Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI | 2024 |  |
+| Hierarchical Deep Feature Learning For Decoding Imagined Speech From EEG |  |  |
+| A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG |  |  |
+| Correlation based Multi-phasal models for improved imagined speech EEG recognition |  |  |
+| DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder | 2021 |  |
+| DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder |  |  |
+| EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech |  |  |
+| Decoding Neural Correlation of Language-Specific Imagined Speech using EEG Signals | 2022 |  |
+| Decoding Neural Correlation of Language-Specific Imagined Speech using EEG Signals |  |  |
+| Inner speech recognition through electroencephalographic signals |  |  |
+| Towards Neural Decoding of Imagined Speech based on Spoken Speech |  |  |
+| NeuroTalk: Towards Voice Reconstruction from EEG during Imagined Speech | 2023 |  |
+| Towards Voice Reconstruction from EEG during Imagined Speech |  |  |
+| Performance of data-driven inner speech decoding with same-task EEG-fMRI data fusion and bimodal models |  |  |
+| Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG | 2023 |  |
+| Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG |  |  |
+| Neural Speech Embeddings for Speech Synthesis Based on Deep Generative Networks |  |  |
+| Imagined Speech Classification Using EEG and Deep Learning | 2023 |  |
+| Bimodal pilot study on inner speech decoding reveals the potential of combining EEG and fMRI | 2022 |  |
+| The Relative Contribution of High-Gamma Linguistic Processing Stages of Word Production, and Motor Imagery of Articulation in Class Separability of Covert Speech Tasks in EEG Data | 2018 |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+| The LightGBM-based classification algorithm for Chinese characters speech imagery BCI system | 2022 |  |
+| Multiclass covert speech classification using extreme learning machine | 2020 |  |
+| Neural decoding of imagined speech from EEG signals using the fusion of graph signal processing and graph learning techniques |  |  |
+| Exploring inter-trial coherence for inner speech classification in EEG-based brain-computer interface |  |  |
+| doi-10.1088-1741-2560-7-4-046006 |  |  |
+| Decoding Imagined Speech From EEG Using Transfer Learning |  |  |
+| Decoding Neural Correlation of Language-Specific Imagined Speech using EEG Signals |  |  |
+| EEG-Based Multiword Imagined Speech Classification for Persian Words | 2022 |  |
+| Adaptive multi-degree of freedom Brain Computer Interface using online feedback: Towards novel methods and metrics of mutual adaptation between humans and machines for BCI | 2019 |  |
+| Towards Voice Reconstruction from EEG during Imagined Speech | 2023 |  |
+| Inner speech classification based on electroencephalography (EEG) signals and support vector machine (SVM) | 2022 |  |
+| doi-10.21437-interspeech.2024-1289 |  |  |
+| Linguistic representation of vowels in speech imagery EEG | 2023 |  |
+| Multiclass classification of imagined speech EEG using noise-assisted multivariate empirical mode decomposition and multireceptive field convolutional neural network | 2023 |  |
+| Evaluation of an English language phoneme-based imagined speech brain computer interface with low-cost electroencephalography | 2023 |  |
+| Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI |  |  |
+| Imagined Speech Classification Using EEG and Deep Learning |  |  |
+| Rethinking the Methods and Algorithms for Inner Speech Decoding and Making It Reproducible | 2022 |  |
+| Evaluation of Hyperparameter Optimization in Machine and Deep Learning Methods for Decoding Imagined Speech EEG | 2020 |  |
+| A hybrid neural network based on the small-world network for inner speech recognition | 2024 |  |
+| Preliminary study for intonation classification of imagined speech for brain-computer interface applications | 2022 |  |
+| Using articulated speech EEG signals for imagined speech decoding | 2024 |  |
+| Using articulated speech EEG signals for imagined speech decoding |  |  |
+| Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG | 2023 |  |
+| Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG |  |  |
+| Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals | 2019 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Linguistic representation of vowels in speech imagery EEG | 2022 |  |
+| Linguistic representation of vowels in speech imagery EEG | 2023 |  |
+| Imagined Speech Classification Using EEG and Deep Learning | 2023 |  |
+| Imagined Speech Classification Using EEG and Deep Learning | 2023 |  |
+| Multiclass classification of imagined speech EEG using noise-assisted multivariate empirical mode decomposition and multireceptive field convolutional neural network | 2023 |  |
+| Multiclass classification of imagined speech EEG using noise-assisted | 2023 |  |
+| Evaluation of an English language phoneme-based imagined speech brain computer interface with low-cost electroencephalography | 2023 |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+| Multiclass covert speech classification using extreme learning machine | 2020 |  |
+| Evaluation of hyperparameter optimization in machine and deep learning methods for decoding imagined speech EEG | 2020 |  |
+| EEG-Based Multiword Imagined Speech Classification for Persian Words | 2021 |  |
+| EEG-Based Multiword Imagined Speech Classification for Persian Words | 2022 |  |
+| EEG-Based Multiword Imagined Speech Classification for Persian Words | 2022 |  |
+| Decoding covert speech for intuitive control of brain-computer | 2019 |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| Decoding Imagined Speech using Wavelet Features and Deep Neural Networks | 2019 |  |
+| Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts | 2019 |  |
+| Revisiting the Application of Feature Selection Methods to Speech Imagery BCI Datasets | 2020 |  |
+| Ensemble-based feature engineering mechanism to decode imagined speech from brain signals | 2024 |  |
+| A comparison of oscillatory characteristics in covert speech and speech perception tasks | 2020 |  |
+| Decoding Imagined Speech and Computer Control using Brain Waves | 2019 |  |
+| Speech Imagery Classification using Length-Wise Training based on Deep Learning | 2020 |  |
+| Toward asynchronous EEG-based BCI: Detecting imagined words segments in continuous EEG signals | 2021 |  |
+| A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech | 2016 |  |
+| Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features | 2017 |  |
+| Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset | 2020 |  |
+| Training a Covert Speech Brain-Computer Interface Through the Passive Perception of Speech | 2022 |  |
+| Decoding imagined speech with delay differential analysis | 2024 |  |
+| Decoding imagined speech with delay differential analysis | 2024 |  |
+| Adaptive LDA Classifier Enhances Real-Time Control of an EEG Brain-Computer Interface for Decoding Imagined Syllables | 2024 |  |
+| Adaptive LDA classifier enhances real-time control of an EEG Brain-computer interface | 2023 |  |
+| Adaptive LDA Classifier Enhances Real-Time Control of an EEG Brain-Computer Interface | 2025 |  |
+
 ## imagined-speech-eeg-metric-learning-encoder
 
 - Table: [`imagined-speech-eeg-metric-learning-encoder.csv`](imagined-speech-eeg-metric-learning-encoder.csv) (7345 slot-filled, 377 pattern match, usual design in 30, 3 read in full)
