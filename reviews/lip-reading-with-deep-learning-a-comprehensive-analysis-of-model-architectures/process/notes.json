@@ -1,0 +1,552 @@
+{
+ "target": {
+  "pid": "doi-10.21203-rs.3.rs-6502053.v1",
+  "title": "Lip Reading with Deep Learning: A Comprehensive Analysis of Model Architectures",
+  "authors": [
+   "Cherif, Ahmed"
+  ],
+  "venue": "Research Square preprint",
+  "first_public": "2025-04",
+  "version": "v1, posted April 23rd, 2025",
+  "read": {
+   "text": true,
+   "pdf": "Tables I-IV as extracted text; Figs. 4-7 not used for values",
+   "code": null
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Headline: peak validation accuracy 98.18%",
+   "quote": "achieving a peak validation accuracy of 98.18%",
+   "loc": "Abstract",
+   "value": 98.18,
+   "unit": "% validation accuracy",
+   "condition": "10 words, 20% random split used as validation set"
+  },
+  {
+   "id": "t2",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "Corpus: 546 clips, ten target words (DATA V1, newly constructed)",
+   "quote": "The dataset used for this project contains a total of 546 video clips, each labeled with one of ten target words.",
+   "loc": "Sec. III.B",
+   "value": 546,
+   "unit": "clips"
+  },
+  {
+   "id": "t3",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Random 80/20 split with fixed seed via train_test_split",
+   "quote": "with a test size of 20% and a ﬁxed random seed for reproducibility",
+   "loc": "Sec. III.C; Table II",
+   "value": 20,
+   "unit": "% test"
+  },
+  {
+   "id": "t4",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Learning rate adjusted on validation loss (ReduceLROnPlateau), no early stopping; the 20% split is the validation set",
+   "quote": "with adjustments made using only the ReduceLROnPlateau without EarlyStopping callback to dynamically adjust the learning rate based on validation loss",
+   "loc": "Sec. III.D"
+  },
+  {
+   "id": "t5",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "ResBlock3D + Conv3D: 13.64% validation accuracy, loss 18.3506",
+   "quote": "ResBlock3D + Conv3D 13.64 18.3506",
+   "loc": "Table IV",
+   "value": 13.64,
+   "unit": "% validation accuracy"
+  },
+  {
+   "id": "t6",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Conv3D + TimeDistributed + LSTM: 83.64%, loss 0.4423",
+   "quote": "Conv3D + TimeDistributed + LSTM 83.64 0.4423",
+   "loc": "Table IV",
+   "value": 83.64,
+   "unit": "% validation accuracy"
+  },
+  {
+   "id": "t7",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "TimeDistributed + LSTM + Conv2D: 95.45%, loss 0.4749",
+   "quote": "TimeDistributed + LSTM + Conv2D 95.45 0.4749",
+   "loc": "Table IV",
+   "value": 95.45,
+   "unit": "% validation accuracy"
+  },
+  {
+   "id": "t8",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "TimeDistributed + Conv3D + Attention + LSTM + BatchNormalization: 98.18%, loss 0.0823",
+   "quote": "TimeDistributed + Conv3D + Attention + LSTM + BatchNormalization 98.18 0.0823",
+   "loc": "Table IV",
+   "value": 98.18,
+   "unit": "% validation accuracy"
+  },
+  {
+   "id": "t9",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Epochs: 100 for Conv3D + TimeDistributed + LSTM, 50 for the others including the attention model",
+   "quote": "Conv3D + TimeDistributed + LSTM 100",
+   "loc": "Table III",
+   "value": 100,
+   "unit": "epochs"
+  },
+  {
+   "id": "t10",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Attention and batch normalization claimed pivotal",
+   "quote": "proves pivotal in achieving near-perfect validation accuracy",
+   "loc": "Sec. IV.B"
+  },
+  {
+   "id": "t11",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Conclusion: attention + BN model identified as optimal at 98.18%",
+   "quote": "achieving the highest validation accuracy of 98.18%",
+   "loc": "Sec. V"
+  },
+  {
+   "id": "t12",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "One-hot length stated as nine labels although Table I lists ten words",
+   "quote": "a length equal to the number of unique labels (9 in this case)",
+   "loc": "Sec. III.C"
+  },
+  {
+   "id": "t13",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Five architectures announced; Tables III and IV report four (TimeDistributed + LSTM absent)",
+   "quote": "ResBlock3D + Conv3D, TimeDistributed + LSTM, TimeDistributed + Conv3D + Attention + LSTM, Conv3D + TimeDistributed + LSTM, and TimeDistributed + LSTM + Conv2D",
+   "loc": "Sec. III.D; Tables III-IV"
+  },
+  {
+   "id": "t14",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M01",
+   "text": "Authors defer dataset expansion and robustness/generalization to future work",
+   "quote": "",
+   "loc": "Sec. VI",
+   "quote_sha1": "641e838dd3eb4c34c83c781b9f07647d8b94746b"
+  },
+  {
+   "id": "t15",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Related work credits LipNet to Chung and Zisserman",
+   "quote": "LipNet by Chung and Zisserman [2]",
+   "loc": "Sec. II"
+  },
+  {
+   "id": "t16",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Reference [1] given as Wand, Koutnik, Schmidhuber, \"Lip reading with CNNs\", ECCV 2016",
+   "quote": "Lip reading with CNNs",
+   "loc": "References [1]"
+  },
+  {
+   "id": "t17",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Cited prior: Rekik et al. 71.15% on MIRACL-VC1",
+   "quote": "reaching an overall accuracy of 71.15% on the MIRACL-VC1 Dataset",
+   "loc": "Sec. II",
+   "value": 71.15,
+   "unit": "% accuracy"
+  },
+  {
+   "id": "t18",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Authors present the work as model-selection insight for lip reading",
+   "quote": "This research provides valuable insights for model selection in lip reading tasks",
+   "loc": "Sec. V"
+  },
+  {
+   "id": "u1",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "Number of speakers and whether test speakers also appear in training",
+   "quote": "",
+   "loc": "Sec. III.B-C"
+  },
+  {
+   "id": "u2",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M04",
+   "text": "Whether words were spoken aloud, whispered or mouthed during capture",
+   "quote": "",
+   "loc": "Sec. III.A-B"
+  },
+  {
+   "id": "u3",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M05",
+   "text": "Recording conditions (camera, lighting, distance, sessions)",
+   "quote": "",
+   "loc": "Sec. III.A"
+  },
+  {
+   "id": "u4",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "Repeated runs or variability across runs not reported",
+   "quote": "",
+   "loc": "Sec. III.D; Sec. IV"
+  },
+  {
+   "id": "u5",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M13",
+   "text": "Dataset or code availability not stated",
+   "quote": "",
+   "loc": "whole paper"
+  },
+  {
+   "id": "u6",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "Size of the evaluation set (number of clips)",
+   "quote": "",
+   "loc": "Sec. III.C; Table II"
+  },
+  {
+   "id": "p1",
+   "paper": "doi-10.3390-app9081599",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Lu & Li 2019: self-recorded digits zero-nine, six speakers",
+   "quote": "were gathered from six diﬀerent speakers (three males and three females)",
+   "loc": "Sec. 3.1",
+   "value": 6,
+   "unit": "speakers"
+  },
+  {
+   "id": "p2",
+   "paper": "doi-10.3390-app9081599",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Lu & Li 2019: random 80/20 train/test split of shuffled data",
+   "quote": "The out-of-order dataset was randomly divided into 80% training dataset and 20% test dataset.",
+   "loc": "Sec. 3.2",
+   "value": 80,
+   "unit": "% training"
+  },
+  {
+   "id": "p3",
+   "paper": "doi-10.3390-app9081599",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Lu & Li 2019: CNN + attention-based LSTM 88.2% vs 84.9% without attention",
+   "quote": "the accuracy of the proposed model is 88.2% in the test dataset and 84.9% for the contrastive model",
+   "loc": "Abstract; Sec. 3.2",
+   "value": 88.2,
+   "unit": "% test accuracy",
+   "condition": "10 digits, 6 speakers, random 20% test"
+  },
+  {
+   "id": "p4",
+   "paper": "doi-10.3390-app9081599",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Lu & Li 2019: VGG19 per frame + attention-based LSTM",
+   "quote": "we proposed a hybrid neural network architecture combining CNN and attention-based LSTM",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "p5",
+   "paper": "doi-10.3389-frai.2022.1070964",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Kanamaru et al. 2022: 4-fold cross-validation with test subjects disjoint from training subjects",
+   "quote": "",
+   "loc": "Sec. 4",
+   "value": 20,
+   "unit": "subjects",
+   "quote_sha1": "a24aa5fdfc79bfc5c3db0bc85b145abc7c63acb6"
+  },
+  {
+   "id": "p6",
+   "paper": "lrec22-ciavsr",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "CI-AVSR 2022: train/validation/test split by speakers",
+   "quote": "",
+   "loc": "Sec. 3.2",
+   "quote_sha1": "c1244f466e8f9519abc6ca84234c598a9fc617fd"
+  },
+  {
+   "id": "p7",
+   "paper": "acisc-6479124-inlip",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "IndoLR 2024: separate training, validation and test sets (80:10:10)",
+   "quote": "it was split into three parts, training set, validation set, and test set for words and phrases",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "p8",
+   "paper": "w4400733400-turkish24",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Turkish words 2024: test set disjoint from training and validation",
+   "quote": "The test dataset is completely different and consists of data not found in the training and validation dataset.",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "p9",
+   "paper": "doi-10.3390-s22207738",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Noise-robust AV system 2022: training/validation split 7:3 only",
+   "quote": "divided the data into training and validation sets in a 7:3 ratio",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "p11",
+   "paper": "doi-10.3390-s22207738",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Noise-robust AV system 2022: spatial attention modules in the 3D-CNN front-end",
+   "quote": "modules are combined with spatial attention modules of the same structure",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "p12",
+   "paper": "acisc-6479124-inlip",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "IndoLR 2024: LRCN with three conv layers 95.42% words, 95.63% phrases on test data",
+   "quote": "achieving 95.42% accuracy for word test data and 95.63% for phrases",
+   "loc": "Abstract",
+   "value": 95.42,
+   "unit": "% test accuracy",
+   "condition": "Indonesian words, held-out test 10%"
+  },
+  {
+   "id": "p13",
+   "paper": "arxiv-1611.01599",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "LipNet authors are Assael, Shillingford, Whiteson, de Freitas",
+   "quote": "Yannis M. Assael1,†, Brendan Shillingford1,†, Shimon Whiteson1 & Nando de Freitas1,2,3",
+   "loc": "Title page"
+  },
+  {
+   "id": "p14",
+   "paper": "arxiv-1601.08188",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Wand, Koutnik and Schmidhuber 2016 is titled Lipreading with Long Short-Term Memory",
+   "quote": "LIPREADING WITH LONG SHORT-TERM MEMORY",
+   "loc": "Title page"
+  },
+  {
+   "id": "p15",
+   "paper": "doi-10.3390-app9081599",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Lu & Li 2019: VGG19 per-frame features",
+   "quote": "features were extracted from the original mouth image using the VGG19 network",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "p16",
+   "paper": "doi-10.3390-app9081599",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "Lu & Li 2019: ten digits zero to nine, self-recorded",
+   "quote": "10 independent digital English utterances (numbers from zero to nine)",
+   "loc": "Sec. 3.1",
+   "value": 10,
+   "unit": "classes"
+  },
+  {
+   "id": "p17",
+   "paper": "acisc-6479124-inlip",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "IndoLR 2024: LRCN with TimeDistributed layers",
+   "quote": "In LRCN, there is a TimeDistributed layer",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "p18",
+   "paper": "acisc-6479124-inlip",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "IndoLR 2024: 80:10:10 split",
+   "quote": "compositions for each part are 80:10:10 percent",
+   "loc": "Sec. 3",
+   "value": 80,
+   "unit": "% training"
+  },
+  {
+   "id": "p19",
+   "paper": "w4400733400-turkish24",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "Turkish 2024: self-created dataset, 72 people, 71 words",
+   "quote": "",
+   "loc": "Sec. 3",
+   "value": 72,
+   "unit": "people",
+   "quote_sha1": "e2b7142dc5cd3a4aee73e445bd51588f7efb38b9"
+  },
+  {
+   "id": "p20",
+   "paper": "acisc-6479124-inlip",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "IndoLR word set: 8 speakers, 10 classes, 2,400 clips",
+   "quote": "IndoLR Indonesia 2023 v Words 8 10 2400",
+   "loc": "Table 1",
+   "value": 10,
+   "unit": "classes"
+  },
+  {
+   "id": "p21",
+   "paper": "doi-10.3389-frai.2022.1070964",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Kanamaru et al.: targets are single sounds, a category distinct from words",
+   "quote": "The recognition targets in the lip-reading field are roughly classified into three categories: single sounds",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "p22",
+   "paper": "w4386214025-ifmo",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Axyonov et al. 2023: driver commands on RUSAVIC, 77.68% without vs 83.46% with BiLSTM and attention",
+   "quote": "the result of voice recognition of the driver was 77.68 %, which was lower by 5.78 % than when using the second one the accuracy of which was 83.46 %",
+   "loc": "Abstract",
+   "value": 83.46,
+   "unit": "% accuracy"
+  },
+  {
+   "id": "p23",
+   "paper": "w4386214025-ifmo",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Axyonov et al. 2023: BiLSTM with attention mechanism",
+   "quote": "Using neural network architecture with bi-directional LSTM model and attention mechanism allows achieving higher recognition accuracy",
+   "loc": "Abstract"
+  },
+  {
+   "id": "t19",
+   "paper": "doi-10.21203-rs.3.rs-6502053.v1",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Table II lists only training (80%) and testing (20%) parts",
+   "quote": "Dataset Percentage Training Dataset 80% Testing Dataset 20%",
+   "loc": "Table II"
+  }
+ ],
+ "questions": [
+  {
+   "q": "How many speakers recorded DATA V1 and do test clips share speakers with training clips?",
+   "answer": "Not stated anywhere in Sec. III or IV.",
+   "entry_ids": [
+    "u1"
+   ]
+  },
+  {
+   "q": "Is the 20% split also used for learning-rate scheduling?",
+   "answer": "Yes: ReduceLROnPlateau on validation loss (Sec. III.D); results reported as validation accuracy on that split (Table IV).",
+   "entry_ids": [
+    "t3",
+    "t4"
+   ]
+  }
+ ],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}
