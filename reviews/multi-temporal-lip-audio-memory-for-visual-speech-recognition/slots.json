@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced broadcast word clips (LRW, LRW-1000); no participant action"
+  ],
+  "field": "Recorded speech corpora",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Public benchmarks.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Paired audio stored as context-matched features in memories, recalled from video"
+  ],
+  "field": "Distillation from an audio or ASR teacher; of 14 prior",
+  "n": 14,
+  "matched": 5,
+  "matched_tier": "pattern match (unique studies, each classified)",
+  "verdict": "ahead",
+  "note": "91.7% against 90.4% best prior single model, same LRW data, no word boundaries.",
+  "sota": "[@ahn2024syncvsr] [later] 93.2% LRW, no word boundaries"
+ },
+ "M03": {
+  "choice": [
+   "End-to-end training per dataset with the Ma et al. 2022 recipe; audio stream with its own word loss"
+  ],
+  "field": "Per-corpus supervised training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Recipe of [@ma2022training].",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech; video only at test"
+  ],
+  "field": "Voiced articulation",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No audio at test.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Lip crops resized to 96x96 (LRW from 136x136, no face alignment)"
+  ],
+  "field": "Mouth crops",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "ResNet-18 front end.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "ResNet-18 + DC-TCN; audio TCN with matched receptive fields; three multi-head memories"
+  ],
+  "field": "Memories at several back-end levels holding fixed front-end audio (MVM)",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "Gain of context-matched audio not separated from multi-level querying.",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "None (word classification)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Closed word set.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Word class (500 / 1,000)"
+  ],
+  "field": "Word class",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Benchmark vocabularies.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Benchmark splits; LRW-1000 clips lengthened by 0.2 s"
+  ],
+  "field": "Benchmark splits",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Same extension as MVM.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Top-1 on LRW and LRW-1000; no repeated runs"
+  ],
+  "field": "One number per system",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "0.1-point lead over a four-model ensemble is within run spread.",
+  "sota": "[@ahn2024syncvsr] [later] 93.2 ± 0.1% LRW, three runs"
+ },
+ "M13": {
+  "choice": [
+   "Not addressed; about seven days on eight GPUs per model"
+  ],
+  "field": "Not addressed",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "No parameter count or inference cost for the memories.",
+  "sota": "–"
+ }
+}
