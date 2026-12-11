@@ -1,0 +1,39 @@
+{
+ "target": "doi-10.64898-2026.06.30.735633",
+ "changed": [
+  "M06",
+  "M02"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "cued attempted sentences (Wairagkar 2025 dataset)",
+  "M03": "single training run on the public dataset; manual tuning",
+  "M04": "attempted speech",
+  "M05": "four intracortical arrays, 256 electrodes",
+  "M07": "no language model in direct synthesis",
+  "M08": "pretrained LPCNet vocoder (Wairagkar 2025)",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "cued sentence text, synthetic targets",
+  "M12": "naive-listener open transcription as in Wairagkar 2025",
+  "M13": "offline simulated real time"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "sentence-level-neural-voice-synthesis-decoder",
+   "inclusion_rule": "Decoders that synthesize speech acoustics (vocoder features, spectrograms, speech units or waveforms) from intracranial recordings (ECoG, sEEG, intracortical arrays) made while the person produces sentences (overt, mimed or attempted speech), and score the synthesized audio by word error rate from transcription (naive listeners or ASR). Boundary: heard-speech reconstruction, isolated words or sounds, text decoding read out by TTS, correlation- or MCD-only evaluations, reviews and tools are excluded; versions of one study are merged by real title and counted once; prior = first public before 2026-01, [concurrent] = 2026-01 to 2027-01.",
+   "pattern": "intracranial or intracortical recording (modality or title) AND (synthes|vocoder|mel-spectro|LPCNet|speech reconstruction|reconstructed speech/audio/voice|brain-to-voice|brain-to-speech|waveform) in the ledger entry or title",
+   "design_field": "decoder output representation and causality (labels assigned per study)",
+   "metric": "word error rate of synthesized sentences from transcription"
+  },
+  {
+   "slot": "M02",
+   "topic": "sentence-level-neural-voice-synthesis-supervision",
+   "inclusion_rule": "Decoders that synthesize speech acoustics (vocoder features, spectrograms, speech units or waveforms) from intracranial recordings (ECoG, sEEG, intracortical arrays) made while the person produces sentences (overt, mimed or attempted speech), and score the synthesized audio by word error rate from transcription (naive listeners or ASR). Boundary: heard-speech reconstruction, isolated words or sounds, text decoding read out by TTS, correlation- or MCD-only evaluations, reviews and tools are excluded; versions of one study are merged by real title and counted once; prior = first public before 2026-01, [concurrent] = 2026-01 to 2027-01.",
+   "pattern": "intracranial or intracortical recording (modality or title) AND (synthes|vocoder|mel-spectro|LPCNet|speech reconstruction|reconstructed speech/audio/voice|brain-to-voice|brain-to-speech|waveform) in the ledger entry or title",
+   "design_field": "training target source and auxiliary phoneme loss (labels assigned per study)",
+   "metric": "word error rate of synthesized sentences from transcription"
+  }
+ ]
+}
