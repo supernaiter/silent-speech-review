@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "LRS2 and LRS3 overt speech video, paired audio"
+     ],
+     "field": "Recorded overt speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRS2 pre-train and train sets; LRS3."
+    },
+    "M02": {
+     "choice": [
+      "Mel targets; GE2E embeddings of the real audio as speaker targets"
+     ],
+     "field": "Acoustic targets from paired audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Frozen verification encoder."
+    },
+    "M03": {
+     "choice": [
+      "One training run, seeds not stated"
+     ],
+     "field": "Single training schedule, runs rarely stated",
+     "matched": null,
+     "verdict": "standard",
+     "note": "300k updates on one GPU; no spread."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech, audio muted"
+     ],
+     "field": "Overt speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio removed at test."
+    },
+    "M05": {
+     "choice": [
+      "88 x 88 lip crop, frozen AV-HuBERT LARGE"
+     ],
+     "field": "Lip or face crop",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same front end as ReVISE (2022)."
+    },
+    "M06": {
+     "choice": [
+      "Transformer diffusion over mel, 1000 DDIM steps"
+     ],
+     "field": "Non-diffusion acoustic decoder",
+     "n": 26,
+     "matched": 26,
+     "verdict": "ahead",
+     "note": "First diffusion decoder here; gain over other decoders untested."
+    },
+    "M07": {
+     "choice": [
+      "Video speaker embedding (prompt tuning), similarity guidance"
+     ],
+     "field": "No use-time speaker input (5 audio, 2 face or video)",
+     "n": 26,
+     "matched": 19,
+     "verdict": "standard",
+     "note": "Facetron (2021) trained face features toward acoustic speaker features."
+    },
+    "M08": {
+     "choice": [
+      "Mel spectrogram, HiFi-GAN"
+     ],
+     "field": "Spectrogram plus neural vocoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Waveform from HiFi-GAN."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline synthesis."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline synthesis."
+    },
+    "M11": {
+     "choice": [
+      "Corpus transcripts; SVTS split for LRS3"
+     ],
+     "field": "Corpus references",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRS2 official test set."
+    },
+    "M12": {
+     "choice": [
+      "WER (recognizer unnamed), SECS, MOS on 20 samples"
+     ],
+     "field": "Listener test plus objective scores",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No repeated runs."
+    },
+    "M13": {
+     "choice": [
+      "One A6000 GPU; 1000 sampling steps"
+     ],
+     "field": "Hardware and cost",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Sampling cost not reported."
+    }
+   }
+  }
+ ]
+}
