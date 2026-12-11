@@ -1,0 +1,42 @@
+{
+ "target": "doi-10.22452-mjcs.vol38no4.4",
+ "changed": {
+  "M06": {
+   "what": "lip-landmark coordinate Bi-GRU stream concatenated with a 3D-CNN/Bi-GRU pixel stream before a CTC output layer",
+   "topics": [
+    {
+     "topic": "lip-landmark-geometric-stream",
+     "inclusion_rule": "GRID sentence-level text decoders (visual or audio-visual) among the GRID records of the shared GRID topic table plus every GRID decoder the target cites, versions merged; labelled by whether landmark coordinates or geometric lip features enter the recognizer next to pixels. Landmarks used only to crop or align do not count.",
+     "pattern": "published M06/lip-landmark-geometric-stream pattern (lip reading, VSR, AVSR, LRS, LRW); GRID subset from M12/grid-sentence-lipreading-protocol",
+     "metric": "GRID WER"
+    }
+   ]
+  }
+ },
+ "incidental": {
+  "M12": {
+   "what": "non-standard speaker-disjoint 1,000/202/240 split ranked against overlapped-speaker and non-GRID rows; identical numbers to a 2023 overlapped-speaker release",
+   "topics": [
+    {
+     "topic": "grid-sentence-lipreading-protocol",
+     "inclusion_rule": "same GRID decoder population; condition: error rate reported on a named shared split and compared within it",
+     "metric": "GRID WER per split"
+    }
+   ]
+  }
+ },
+ "inherited": {
+  "M01": "GRID corpus",
+  "M02": "character transcripts with CTC (LipNet lineage)",
+  "M03": "training on GRID only; visual stream initialised from the baseline",
+  "M04": "voiced speech video",
+  "M05": "frontal studio video, grayscale lip crops plus dlib landmarks",
+  "M07": "not stated",
+  "M08": "character text",
+  "M09": "none",
+  "M10": "none",
+  "M11": "GRID transcripts",
+  "M13": "offline GPU inference"
+ },
+ "window": "prior before 2025-11; concurrent 2025-11 to 2026-11"
+}

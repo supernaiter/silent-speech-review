@@ -1,0 +1,12 @@
+{
+ "short": "Not the best GRID result when published: 1.7% WER trails LipFormer's 1.45% (2023), which already fused landmarks with video; the same figures sat in a 2023 public release as overlapped-speaker.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "GRID sentence-level lip reading, visual only, word error rate; overlapped-speaker protocol, the protocol of the paper's comparison rows and of the 2023 public release that reports the same figures",
+  "paper": "1.7% WER, 0.6% CER (own 1,000/202/240-video split described as speaker-disjoint)",
+  "prior_best": "1.45% WER on overlapped speakers, LipFormer [@xue2023lipformer]; 0.79 on seen speakers, SIFLip [@li2025siflip] (column labelled CER)",
+  "today": "0.79 on seen speakers, SIFLip [@li2025siflip]; [concurrent] 0.99% WER, LinProVSR [@xue2026linprovsr], speaker condition not named",
+  "basis": "The paper's split matches no shared GRID protocol; on the overlapped-speaker protocol against which it ranks itself, two earlier systems report lower error, and on unseen speakers its number would have no earlier counterpart from 1,000 training videos."
+ },
+ "position": "The 1.7% GRID word error rate (WER) of LipCoordNet [@karous2026lipcoordnet] was not the best result when it appeared in 2026: on the overlapped-speaker protocol of the rows it claims to beat, LipFormer [@xue2023lipformer] had reported 1.45% in 2023, and SIFLip 0.79 on seen speakers in 2025 in a column it labels CER [@li2025siflip], so the claim of the lowest GRID error is wrong at publication and today. The one component it changes, a GRU over lip-landmark coordinates concatenated with a 3D-CNN video stream (M06), is standard: 2 of 46 earlier GRID sentence decoders already fused landmark coordinates with pixels (Appendix). Its WER, character error rate and validation loss equal those of a public LipCoordNet model released in December 2023 [@silentspeak2023lipcoordnet] and labelled there as overlapped-speaker validation results, whereas the paper claims a speaker-disjoint split (Table 1) and does not cite the release. The 76.1% WER reduction credited to landmarks is confounded with five other changes (Table 2). Evaluation (M12) is behind: the paper ranks an unshared split against rows from other protocols and datasets (Tables 3 and 4)."
+}
