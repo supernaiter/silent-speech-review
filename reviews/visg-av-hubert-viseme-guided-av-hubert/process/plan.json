@@ -1,0 +1,36 @@
+{
+ "target": "arxiv-2604-00982-visg",
+ "first_public": "2026-04",
+ "window": "prior before 2025-10; [concurrent] 2025-10 to 2026-10",
+ "population": "AVSR decoders named in the title or study summary, surveys, datasets, perception studies and non-decoders removed, versions merged, AV-HuBERT added, target excluded: 281 unique studies (237 prior, 40 [concurrent], 4 date unresolved).",
+ "changed": [
+  "M02"
+ ],
+ "incidental": [
+  "M03"
+ ],
+ "unchanged": {
+  "M01": "AV-HuBERT fine-tuning",
+  "M04": "voiced speech",
+  "M05": "microphone and face video",
+  "M06": "AV-HuBERT encoder and Transformer decoder",
+  "M07": "no language model",
+  "M08": "subword output",
+  "M09": "not applicable",
+  "M10": "not applicable",
+  "M11": "corpus transcripts",
+  "M12": "noisy LRS3 benchmark",
+  "M13": "parameter count"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "avsr-visual-stream-auxiliary-supervision",
+   "inclusion_rule": "AVSR decoders classified by a training-only articulatory target on the encoder or visual stream besides the text loss (viseme or phoneme class targets, action-unit or landmark regression); pre-training cluster targets, main-output units, input features and cropping landmarks excluded.",
+   "pattern": "viseme/phoneme near auxiliary, multi-task, CTC or loss wording; action units; landmark regression",
+   "design_field": "M03 supervision_kind",
+   "metric": "LRS3 average noisy WER (four noise types x five SNRs)"
+  }
+ ],
+ "m03_note": "Noise-augmentation recipe judged against the AV-HuBERT recipe [@shi2022robust] and the target's own matched-recipe ablation (Table 7); no field count."
+}
