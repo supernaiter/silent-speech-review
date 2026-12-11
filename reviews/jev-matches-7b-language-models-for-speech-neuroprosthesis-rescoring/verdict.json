@@ -1,0 +1,12 @@
+{
+ "short": "A hosted decision model rescores brain-to-text candidate lists about as well as 7B language models, cheaper but slower; its margin was set after the results and list reading has precedents.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "rescoring identical cached 100-best lists for 978 held-out T15 validation sentences (Brain-to-Text '25 recordings), corpus WER, published and re-tuned decoder weight",
+  "paper": "7.46% (published weight), 6.93% (re-tuned) [@cina2026jev]",
+  "prior_best": "7.80% and 7.20% for OPT-6.7b, the reference pipeline's rescorer, on the same lists [@card2024]",
+  "today": "no later result on this split; full T15 systems reach a 10-seed mean of 2.36% on the hidden '25 private holdout with a different decoder [@feghhi2026lightbeam]",
+  "basis": "Paired differences against OPT-6.7b of -0.34 and -0.28 points have 95% intervals that include zero (Table 2), so the result is level, not better."
+ },
+ "position": "On identical 100-best lists for 978 held-out T15 sentences, Jev's 7.46% word error at the published decoder weight (6.93% re-tuned) is level with the reference rescorer OPT-6.7b at 7.80% (7.20%), paired 95% intervals including zero (Table 2); no other study reports on this split (Appendix), and full T15 systems now reach a 10-seed mean of 2.36% on the hidden '25 private holdout with another decoder. The language-model component (M07) is standard: reading the whole list in one call is the design of 5 of 11 prior benchmark studies; the typed output is new but only matches, on one participant. Deployment (M13) is ahead: no prior benchmark study prices or times the language stage (Appendix); this one does, with a mixed answer, $0.069 per thousand sentences but 282 ms against 27 ms median (Table 4). The strongest overreach is \"matches\": the 0.20-point margin was fixed after the results (Sec. 4), and at the published setting neither 7B rescorer separates from no rescoring (Holm p = 0.070, Table 1)."
+}
