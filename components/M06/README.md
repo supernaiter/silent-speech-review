@@ -3885,6 +3885,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Brain-CLIPLM: semantic compression for EEG-to-text decoding | 2026 |  |
 | Noninvasive decoding of typed sentences from human brain activity | 2026 |  |
 
+## eeg-text-generator-source-space-representation
+
+- Table: [`eeg-text-generator-source-space-representation.csv`](eeg-text-generator-source-space-representation.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Scalp-EEG or MEG decoders whose output is open-vocabulary multi-word text (sentence, word, character or phoneme sequence), from language that is read, heard, typed, spoken or imagined; versions merged by title. Excluded: other recording modalities (invasive, fMRI, fNIRS, non-brain), isolated-unit, closed-set or retrieval output, acoustic output only, datasets without a decoder of their own, reviews. Design compared: the representation the text decoder reads, either sensor-space signals (channels or features derived from them without a head model) or an anatomical source-space representation (inverse solution on a cortical head model). prior = first public before 2026-02; [concurrent] 2026-02 to 2027-02 (target first public 2026-08, Research Square v1); [later] after 2027-02.
+- Used in: [Reconstructing the brain's language network from non-invasive EEG enables interpretable speech decoding](../../reviews/reconstructing-the-brain-s-language-network-from-non-invasive-eeg-enables-interpretable-speech-decoding/)
+
 ## elm-classifier-imagined-speech-eeg
 
 - Table: [`elm-classifier-imagined-speech-eeg.csv`](elm-classifier-imagined-speech-eeg.csv) (7345 slot-filled, 167 pattern match, usual design in 4, 5 read in full)
