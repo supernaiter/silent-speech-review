@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "LRW, LRS2, LRS3, GRID; overt speech"
+     ],
+     "field": "Overt-speech video corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Standard benchmark corpora."
+    },
+    "M02": {
+     "choice": [
+      "Phoneme (audio-aligned), viseme and word targets with a consistency loss"
+     ],
+     "field": "Word labels only",
+     "n": 70,
+     "matched": 60,
+     "verdict": "standard",
+     "note": "Adds a phoneme head to the viseme-plus-word multitask design of [@chen2024collaborative]; 0.7 points over viseme+word in Table 7."
+    },
+    "M03": {
+     "choice": [
+      "AdamW, mixup, time masking, from scratch"
+     ],
+     "field": "Supervised training from scratch with mixup and time masking",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Common LRW recipe."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech video; audio unused at test"
+     ],
+     "field": "Overt-speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Visual-only at test."
+    },
+    "M05": {
+     "choice": [
+      "RGB mouth crop and 20 lip landmarks"
+     ],
+     "field": "Mouth-crop video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Landmarks come from the same video."
+    },
+    "M06": {
+     "choice": [
+      "Learned 20-node lip graph with graph-aware temporal attention"
+     ],
+     "field": "Pixel-only front end; landmark graph in 6 earlier lip readers",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Landmark-graph lip readers since 2020; none cited; 0.6 points above the best earlier one."
+    },
+    "M07": {
+     "choice": [
+      "Decoder and language model not stated"
+     ],
+     "field": "Stated decoding and language-model condition",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Sec. 4.3-4.4 give no decoding condition."
+    },
+    "M08": {
+     "choice": [
+      "Word class (LRW) or text (sentence corpora)"
+     ],
+     "field": "Word class or text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Standard outputs."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Not applicable (offline)",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Not applicable (offline)",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Dataset transcripts; phoneme labels by forced alignment"
+     ],
+     "field": "Dataset transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Standard references."
+    },
+    "M12": {
+     "choice": [
+      "Five runs on LRW; baselines misstated (Tables 3-4)"
+     ],
+     "field": "One value per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Run spread on LRW is better than usual; Tables 3-4 misstate baselines (see claims section)."
+    },
+    "M13": {
+     "choice": [
+      "Parameters, FLOPs, throughput; no hardware"
+     ],
+     "field": "Parameter count",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Cost table without measurement conditions."
+    }
+   }
+  }
+ ]
+}

@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **549 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **550 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (45) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (233) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (200) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (18) · [Other sensors](#other-sensors) (9)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (45) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (233) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (201) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (18) · [Other sensors](#other-sensors) (9)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 527; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 528; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
@@ -441,6 +441,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2026 | [M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition](reviews/m2s-avsr-modality-aware-multi-view-self-supervised-representation-for-robust-audio-visual-speech-rec/) | Sentence-level audio-visual speech recognition (English LRS3, Mandarin MISP2021 and AISHELL8-RealScene) | Open vocabulary | Speaker-independent | Public test splits; new corpus split by speaker and session | Offline | MISP2021-AVSR test 21.95% CER for one system and 18.82% with ROVER; LRS3 0-dB babble 3.00% WER at 433 h labels |
 | 2026 | [MA-LipNet: Multi-Dimensional Attention Networks for Robust Lipreading](reviews/ma-lipnet-multi-dimensional-attention-networks-for-robust-lipreading/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [Mitigating Attention Sinks and Massive Activations in Audio-Visual Speech Recognition with LLMs](reviews/mitigating-attention-sinks-and-massive-activations-in-audio-visual-speech-recognition-with-llms/) | Sentence-level ASR and AVSR on LRS2 and VSR on LRS3 with an LLM recogniser (Llama-AVSR, Llama 3.2-3B) at several token compression rates | Open vocabulary (English) | Not stated | Not stated | Not stated | A BOS-decorrelation loss lowers WER at the highest compression of each task: AVSR (16,5) 4.15 to 3.72%, ASR (32) 12.92 to 11.50%, VSR (5) 45.19 to 34.08% (Table 1) |
+| 2026 | [NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Learning for Robust Visual Speech Recognition](reviews/nestlipgnn-a-hierarchical-graph-neural-network-framework-with-nested-multi-granularity-learning-for/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [Neural Network Based on Convolutional, Recurrent Layers and an Attention Mechanism for Visual Speech Recognition](reviews/neural-network-based-on-convolutional-recurrent-layers-and-an-attention-mechanism-for-visual-spe/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models](reviews/omni-avsr-towards-unified-multimodal-speech-recognition-with-large-language-models/) |  |  | Not stated | Not stated | Not stated |  |
 | 2026 | [Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition](reviews/optimal-transport-based-semantic-alignment-for-llm-based-audio-visual-speech-recognition/) |  |  | Not stated | Not stated | Not stated |  |

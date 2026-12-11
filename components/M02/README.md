@@ -1789,7 +1789,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`word-lipreading-phonetic-auxiliary-targets.csv`](word-lipreading-phonetic-auxiliary-targets.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Word-level lip-reading decoders (visual-only or audio-visual) that report top-1 accuracy on English LRW or on LRW-1000, merged by real title, plus every decoder the target cites; each is classified by the supervision used in training besides the word label: phonetic units from a pronunciation dictionary (phonemes, visemes or pinyin, as main or auxiliary targets), audio-derived targets (distillation from audio or ASR models, acoustic features, audio tokens, audio memory), or word labels only. Boundary: sentence-level decoders that use LRW only for pre-training, keyword spotting, synthesis, enhancement, separation, forgery detection, other-language corpora and surveys are excluded; works with no source text are decided on the description in the citing paper.
-- Used in: [LipGen: Viseme-Guided Lip Video Generation for Enhancing Visual Speech Recognition](../../reviews/lipgen-viseme-guided-lip-video-generation-for-enhancing-visual-speech-recognition/)
+- Used in: [LipGen: Viseme-Guided Lip Video Generation for Enhancing Visual Speech Recognition](../../reviews/lipgen-viseme-guided-lip-video-generation-for-enhancing-visual-speech-recognition/), [NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Learning for Robust Visual Speech Recognition](../../reviews/nestlipgnn-a-hierarchical-graph-neural-network-framework-with-nested-multi-granularity-learning-for/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
