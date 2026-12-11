@@ -1,0 +1,44 @@
+{
+ "target": "arxiv-2602.02494",
+ "slug": "meg-xl-data-efficient-brain-to-text-via-long-context-pre-training",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Training-data actions come from the public CamCAN, MOUS, and SMN4Lang corpus lineage (rest/sensorimotor and perceived-speech recordings); no new user training action is introduced.",
+  "M04": "Perceived-speech evaluation follows the MEG-MASC, Armeni, and LibriBrain benchmark lineage; imagined-speech use is not part of this study.",
+  "M07": "The closed-set nearest-neighbor word-retrieval protocol is inherited from the perceived-word decoding benchmark lineage; T5 embeddings are training targets, not an inference-time language model.",
+  "M08": "Single-word labels retrieved from a fixed candidate set are inherited from the MEG-MASC, Armeni, and LibriBrain closed-set evaluation lineage.",
+  "M09": "The offline perceived-speech benchmark lineage has no user-facing presentation, confirmation, or commit step, and MEG-XL adds none.",
+  "M10": "The offline perceived-speech benchmark lineage has no online correction or re-entry loop, and MEG-XL adds none.",
+  "M11": "Evaluation references are perceived-word labels from the existing MEG-MASC, Armeni, and LibriBrain dataset lineage.",
+  "M13": "The work inherits the offline research-computing setting of the MEG benchmarks; it adds no user-facing device or operating, latency, power, or wearability measurements (GPU VRAM is noted only as a context-length experiment limit)."
+ },
+ "inherited_extra": {
+  "M02": "Masked code prediction follows the LaBraM tokenizer line; T5 word targets with a SigLIP loss follow d'Ascoli et al. 2025.",
+  "M05": "MEG as in the benchmark corpora.",
+  "M06": "Joint transformer over word-locked windows follows d'Ascoli et al. 2025 and the LibriBrain baseline."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "perceived-word-decoder-brain-encoder-pretraining",
+   "reuse": null,
+   "inclusion_rule": "Decoders of words, speech segments or sentences from scalp EEG or MEG recorded while participants perceive language (listening or reading), any decoder type; production-only tasks, reviews, datasets without a decoder, neurophysiology without a language decoder, acoustic or envelope reconstruction, sub-word units only, spellers and other signals excluded; versions merged. Population: the 39 prior perception decoders of this topic table's screen at 2026-05 plus the works the target cites that decode words (LibriBrain baseline, DeWave and Ridge and Parker Jones 2024 from the 2025-05 screen), re-dated to the target window. Design compared: whether the brain encoder is pre-trained with a self-supervised objective before supervised word or text decoding, on the task recordings or on other recordings; a pretrained speech or language model on the stimulus or output side does not count. prior = first public before 2025-08; [concurrent] 2025-08 to 2026-08 (target first public 2026-02, arXiv:2602.02494v1); [later] after 2026-08",
+   "metric": "top-10 balanced accuracy, 50-word retrieval, 13% of training data",
+   "better": "higher",
+   "query_from": "components/M03/brain-encoder-self-supervised-pretraining-for-text-decoding.json"
+  },
+  {
+   "slot": "M12",
+   "topic": "noninvasive-perceived-word-evaluation",
+   "reuse": "components/M12/noninvasive-perceived-word-evaluation.json",
+   "inclusion_rule": "Decoders of words, speech segments or sentences from scalp EEG or MEG recorded while participants perceive language (listening or reading), any decoder type; production-only tasks, reviews, datasets without a decoder, neurophysiology without a language decoder, acoustic or envelope reconstruction, sub-word units only, spellers and other signals excluded; versions merged. Population: the 39 prior perception decoders of this topic table's screen at 2026-05 plus the works the target cites that decode words (LibriBrain baseline, DeWave and Ridge and Parker Jones 2024 from the 2025-05 screen), re-dated to the target window. Design compared: whether a no-brain input control (noise, synthetic or shuffled brain input) is run. prior = first public before 2025-08; [concurrent] 2025-08 to 2026-08 (target first public 2026-02, arXiv:2602.02494v1); [later] after 2026-08",
+   "metric": "presence of a no-brain input control",
+   "better": "higher"
+  }
+ ]
+}
