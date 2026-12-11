@@ -126,7 +126,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`intracranial-self-paced-speech-command-control.csv`](intracranial-self-paced-speech-command-control.csv) (5595 slot-filled, 223 pattern match, usual design in 7, 2 read in full)
 - Inclusion rule: Setting above; classified by the use-time action: every attempt cued by a prompt or go signal; self-initiated start with cued items; or self-paced, uncued attempts; and by what the output drives (text or audio vs navigation or device control). Boundary: training-data collection is not the use-time action; cued items inside a self-started sequence count as cued.
-- Used in: [Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months](../../reviews/stable-decoding-from-a-speech-bci-enables-control-for-an-individual-with-als/)
+- Used in: [Self-paced silent speech brain-computer interface for device control](../../reviews/self-paced-silent-speech-brain-computer-interface-for-device-control/), [Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months](../../reviews/stable-decoding-from-a-speech-bci-enables-control-for-an-individual-with-als/)
 
 ## intracranial-word-meaning-decoding-task
 
