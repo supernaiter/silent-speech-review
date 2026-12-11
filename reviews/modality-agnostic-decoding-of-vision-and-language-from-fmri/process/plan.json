@@ -1,0 +1,41 @@
+{
+ "target": "pmc-13090028-semreps",
+ "aliases": [
+  "arxiv-2403.11771",
+  "arXiv:2403.11771v1",
+  "doi:10.1101/2025.06.08.658221",
+  "doi:10.7554/eLife.107933"
+ ],
+ "first_public": "2024-03",
+ "window": "prior = first public before 2023-09; [concurrent] 2023-09 to 2024-09; [later] after 2024-09",
+ "setting": "Neural decoders of semantic content (any recording method) whose brain data come from more than one stimulus presentation modality, either in training or in testing; one population for the audited M03 topic.",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M04",
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Viewing COCO images and reading their captions in random alternation with a cross-modal one-back task.",
+  "M02": "Pretrained vision, language or vision-language model features of the stimulus and its counterpart as regression targets.",
+  "M05": "3T fMRI, whole-brain beta values per stimulus, six subjects.",
+  "M06": "Linear ridge regression to pretrained features; retrieval by cosine similarity.",
+  "M07": "None at use time.",
+  "M08": "Identity of the stimulus among candidates (retrieval).",
+  "M09": "None.",
+  "M10": "None.",
+  "M11": "COCO image-caption pairs define the correct match.",
+  "M13": "Offline."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "semantic-decoder-training-across-stimulus-modalities",
+   "inclusion_rule": "Decoders of semantic content from neural recordings (fMRI, MEG, EEG or intracranial) whose training or test data include brain responses to the same content presented in two or more stimulus modalities (pictures or images, written text, speech, silent video), so that the decoder is trained on one modality and tested on another, or trained on several. Boundary: encoding-only models, decoders whose brain data come from one stimulus modality even if the target features come from another modality (image fMRI to text features), perception-to-imagery tests within one perceptual modality, recording-signal fusion, surveys and non-decoding studies are excluded; versions count once; decoders the target cites that lie outside the collection are added.",
+   "pattern": "neural recording + cross-modal or modality-invariant wording + decoding (index text); whole-collection sentence pattern for joint training on two stimulus modalities",
+   "design_field": "training data: one stimulus modality (cross-decoding) vs several modalities pooled into one decoder",
+   "metric": "pairwise or identification accuracy across modalities"
+  }
+ ]
+}
