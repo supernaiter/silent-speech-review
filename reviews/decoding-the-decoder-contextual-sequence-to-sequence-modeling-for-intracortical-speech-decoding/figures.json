@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Cued attempted sentences (T12)"
+     ],
+     "field": "Cued attempted speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M02": {
+     "choice": [
+      "Phoneme and word labels; auxiliary MFCC loss"
+     ],
+     "field": "Text-derived phoneme labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "MFCC loss as in Makin et al. 2020; 14.8 to 14.6% PER."
+    },
+    "M03": {
+     "choice": [
+      "Gated per-day affine and feature-wise transform"
+     ],
+     "field": "Per-day input layer, of 8",
+     "n": 8,
+     "matched": 6,
+     "verdict": "ahead",
+     "note": "14.5% vs 17.2% PER for the per-day linear layer, 5 seeds."
+    },
+    "M04": {
+     "choice": [
+      "Attempted speech"
+     ],
+     "field": "Attempted speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "128 area-6v electrodes"
+     ],
+     "field": "Intracortical arrays",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Transformer encoder, autoregressive phoneme and BART word decoders"
+     ],
+     "field": "Framewise CTC, of 8",
+     "n": 8,
+     "matched": 7,
+     "verdict": "ahead",
+     "note": "Ahead by design: 0 of 8 earlier decoders decode phonemes autoregressively."
+    },
+    "M07": {
+     "choice": [
+      "Direct BART; rescoring with phoneme consistency and LLM score"
+     ],
+     "field": "n-gram search, LLM rescoring",
+     "matched": null,
+     "verdict": "standard",
+     "note": "19.4% WER rescored."
+    },
+    "M08": {
+     "choice": [
+      "Phonemes and sentence text"
+     ],
+     "field": "Phonemes and text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Confirmation step",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Correction loop",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Benchmark labels"
+     ],
+     "field": "Cued sentence text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "880 sentences reported; no separate selection set described; 5 seeds"
+     ],
+     "field": "Held-out benchmark partition",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No competition-holdout result."
+    },
+    "M13": {
+     "choice": [
+      "Offline; one H100 GPU"
+     ],
+     "field": "Laboratory GPU and CPU",
+     "matched": null,
+     "verdict": "standard",
+     "note": "46 s per 880 sentences direct."
+    }
+   }
+  }
+ ]
+}
