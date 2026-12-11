@@ -1,0 +1,1294 @@
+{
+ "topic": "ultrasound-to-speech-temporal-self-attention",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*ultrasound_imaging)(?=.*(speech_reconstruction|to-speech|vocoder|speech synthesis|synthesi[sz]ed speech|articulatory-to-acoustic|waveform|mel-spectrogram|spectrogram))",
+ "scope": "ledger",
+ "fulltext_pattern": "whole collection, reference lists removed: ultrasound AND tongue AND (self-attention | Transformer encoder | Conformer | multi-head attention) AND a synthesis term (mel-spectrogram, vocoder, speech synthesis, synthesized speech, articulatory-to-acoustic, ultrasound-to-speech, speech reconstruction), at least 5 mentions of ultrasound",
+ "inclusion_rule": "Studies that map ultrasound tongue images (with or without lip video) to acoustic features or speech with a trained model, first public before 2026-03 (prior) or 2026-03 to 2027-03 ([concurrent]); the population and include decisions of the ultrasound-to-speech topic tables (34 prior studies with source text), plus works the target cites and works outside the collection found by title search. Design compared: how the mapping network integrates the frame sequence (learned temporal layer over frames: 3D convolution, ConvLSTM or convolution followed by a recurrent layer; self-attention over frames: Transformer or Conformer). Boundary: spatial transformer networks (an affine input warp) and cross-attention decoders that align to a text or articulatory sequence (TaLNet's forced attention) do not count as self-attention over frames; recognition-only, enhancement, inversion and reviews excluded; versions counted once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 70,
+  "string_match_unique": 51,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.step_role=generate",
+    "n": 24,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2506.03831",
+     "arxiv-2509.13145",
+     "doi-10.1109-tnsre.2024.3520498",
+     "doi-10.1609-aaai.v35i16.17693",
+     "doi-10.12700-aph.17.7.2020.7.6"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 20,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2506.03831",
+     "arxiv-2509.13145",
+     "doi-10.1587-transinf.2021edp7090",
+     "doi-10.1609-aaai.v35i16.17693",
+     "doi-10.12700-aph.17.7.2020.7.6"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 20,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.11877",
+     "doi-10.1038-s44460-025-00010-2",
+     "doi-10.1109-tnsre.2024.3520498",
+     "doi-10.14232-phd.11818",
+     "doi-10.21437-ssw-2023-36"
+    ]
+   },
+   {
+    "design": "model_family=other",
+    "n": 18,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-tnsre.2024.3520498",
+     "isca-ibrahimov25-usconformer",
+     "doi-10.14232-phd.11818",
+     "isca-beeson23-articssr",
+     "doi-10.12700-aph.17.7.2020.7.6"
+    ]
+   },
+   {
+    "design": "model_family=cnn",
+    "n": 13,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1038-s44460-025-00010-2",
+     "doi-10.1109-tnsre.2024.3520498",
+     "doi-10.14232-phd.11818",
+     "doi-10.21437-ssw-2023-36",
+     "doi-10.3390-s22228601"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 12,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1038-s44460-025-00010-2",
+     "arxiv-2506.03831",
+     "arxiv-2509.13145",
+     "doi-10.1109-tnsre.2024.3520498",
+     "sottovoce"
+    ]
+   },
+   {
+    "design": "decoder_route=direct_signal_to_audio",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.specom.2009.08.002",
+     "isca-csapo17_interspeech",
+     "isca-csapo19_interspeech",
+     "isca-hueber08_interspeech",
+     "isca-jaumardhakoun16_interspeech"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=postprocess",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-tnsre.2024.3520498",
+     "doi-10.12700-aph.17.7.2020.7.6",
+     "sottovoce",
+     "arxiv-2304.05574",
+     "arxiv-2309.10455"
+    ]
+   },
+   {
+    "design": "model_family=hmm",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.specom.2009.08.002",
+     "isca-hueber07_interspeech",
+     "doi-10.1109-access.2020.3026579",
+     "isca-hueber08_interspeech"
+    ]
+   },
+   {
+    "design": "model_family=transformer",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1038-s44460-025-00010-2",
+     "doi-10.14232-phd.11818",
+     "doi-10.1609-aaai.v35i16.17693",
+     "doi-10.1109-access.2020.3026579"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "fully_connected_dnn",
+    "n": 37,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2603.11877",
+     "isca-sonkar26_interspeech",
+     "arxiv-2506.03831",
+     "doi-10.1109-tnsre.2024.3520498",
+     "doi-10.14232-phd.11818"
+    ]
+   },
+   {
+    "design": "cnn_2d",
+    "n": 31,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2603.11877",
+     "doi-10.1038-s44460-025-00010-2",
+     "isca-sonkar26_interspeech",
+     "arxiv-2506.03831",
+     "doi-10.1109-tnsre.2024.3520498"
+    ]
+   },
+   {
+    "design": "recurrent",
+    "n": 25,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2603.11877",
+     "isca-sonkar26_interspeech",
+     "arxiv-2506.03831",
+     "doi-10.14232-phd.11818",
+     "doi-10.3390-s22228601"
+    ]
+   },
+   {
+    "design": "cnn_3d",
+    "n": 19,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2603.11877",
+     "doi-10.1038-s44460-025-00010-2",
+     "isca-sonkar26_interspeech",
+     "arxiv-2506.03831",
+     "doi-10.14232-phd.11818"
+    ]
+   },
+   {
+    "design": "transformer",
+    "n": 9,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2603.11877",
+     "doi-10.1038-s44460-025-00010-2",
+     "isca-sonkar26_interspeech",
+     "arxiv-2506.03831",
+     "doi-10.1109-tnsre.2024.3520498"
+    ]
+   },
+   {
+    "design": "conformer",
+    "n": 3,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2603.11877",
+     "isca-sonkar26_interspeech",
+     "arxiv-2506.03831"
+    ]
+   }
+  ],
+  "metric_pattern": "MCD|cepstral distortion",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "T3 MCD c",
+   "value": 1.34,
+   "unit": "dB",
+   "raw": "1.34",
+   "pid": "arxiv-2105.13718",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "mcd-02fe",
+   "value": 1.746,
+   "unit": "MCD",
+   "raw": "02fe best MCD (CTM)",
+   "pid": "doi-10.21437-ssw-2023-36",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "speaker-ID err 1.96%@2s; 31-heldout 0.70%; SSI MSE .265/.669/.653 (single/multi/+xvec), MCD 3.12",
+   "value": 1.96,
+   "unit": "%",
+   "raw": "speaker-ID error 3.16% (.25s) to 1.96% (2s) on 50-spk; held-out 31-spk 1-NN 0.70% best (FC#2 linear); SSI MSE single .265 vs multi .669 vs multi+xvec .653; MCD ",
+   "pid": "isca-shandiz21_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T6 MCD ft-tl",
+   "value": 2.72,
+   "unit": "dB",
+   "raw": "2.72",
+   "pid": "arxiv-2011.09804",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "prior English MCD",
+   "value": 2.99,
+   "unit": "dB",
+   "raw": "Ribeiro et al. MCD 2.99 English dataset (comparison baseline)",
+   "pid": "doi-10.14232-phd.11818",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "2D-CNN baseline MCD 02fe",
+   "value": 3.009,
+   "unit": "dB",
+   "raw": "3.009",
+   "pid": "arxiv-2506.03831",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "MCD",
+   "value": 3.03,
+   "unit": "dB",
+   "raw": "MCD=3.03 dB",
+   "pid": "arxiv-2603.11877",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "75spk MCD",
+   "value": 3.03,
+   "unit": "dB",
+   "raw": "75-spk TaLNet MCD (Table 2)",
+   "pid": "doi-10.1609-aaai.v35i16.17693",
+   "year": 2021,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T3 mcd eg",
+   "value": 3.229,
+   "unit": "1",
+   "raw": "3.229",
+   "pid": "arxiv-2104.11601",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Table1 ours-v mcd",
+   "value": 3.382,
+   "unit": "dB",
+   "raw": "3.382",
+   "pid": "arxiv-2304.05574",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "arxiv-2506.03831 / isca-ibrahimov25_interspeech / isca-ibrahimov25-usconformer: Conformer block over the ultrasound frame sequence (same design family, prior)",
+  "isca-ibrahimov26-tongueroi: cross-attention gating between two image encoders ([concurrent]); Conformer mentioned only as citation",
+  "arxiv-2305.14933 / isca-zheng23b-usenhance: multi-head attention in a cited enhancement network (excluded)",
+  "arxiv-2508.18127, arxiv-2603.11877, doi-10.20517-ss.2026.38, doi-10.1007-s00521-024-10456-z: reviews (excluded)",
+  "isca-sonkar26_interspeech: target"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "icassp2007-hueber-eigentongue-ssi",
+   "key": "t:eigentonguefeatureextractionforanultrasoundbasedsilentspeechinterface",
+   "versions": [
+    "icassp2007-hueber-eigentongue-ssi"
+   ],
+   "title": "Eigentongue feature extraction for an ultrasound-based silent speech interface",
+   "first_public": "2007-04",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "icphs2007-hueber-ouisper",
+   "key": "t:ouispercorpusbasedsynthesisdrivenbyarticulatorydata",
+   "versions": [
+    "icphs2007-hueber-ouisper"
+   ],
+   "title": "Ouisper: corpus based synthesis driven by articulatory data",
+   "first_public": "2007-08",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "isca-hueber08_segvocoder",
+   "key": "t:towardsasegmentalvocoderdrivenbyultrasoundandopticalimagesofthetongueandlips",
+   "versions": [
+    "isca-hueber08_segvocoder",
+    "isca-hueber08_interspeech"
+   ],
+   "title": "Towards a segmental vocoder driven by ultrasound and optical images of the tongue and lips",
+   "first_public": "2008-09",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.11.004",
+   "key": "t:developmentofasilentspeechinterfacedrivenbyultrasoundandopticalimagesofthetongue",
+   "versions": [
+    "doi-10.1016-j.specom.2009.11.004"
+   ],
+   "title": "Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips",
+   "first_public": "2009-11",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "isca-hueber11-usmapping",
+   "key": "t:statisticalmappingbetweenarticulatoryandacousticdataforanultrasoundbasedsilentsp",
+   "versions": [
+    "isca-hueber11-usmapping",
+    "doi-10.21437-interspeech.2011-239"
+   ],
+   "title": "Statistical mapping between articulatory and acoustic data for an ultrasound-based silent speech interface",
+   "first_public": "2011-08",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "isca-hueber12-trajhmm",
+   "key": "t:continuousarticulatorytoacousticmappingusingphonebasedtrajectoryhmmforasilentspe",
+   "versions": [
+    "isca-hueber12-trajhmm",
+    "doi-10.21437-interspeech.2012-225"
+   ],
+   "title": "Continuous articulatory-to-acoustic mapping using phone-based trajectory HMM for a silent speech interface",
+   "first_public": "2012-09",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2015.09.008",
+   "key": "t:statisticalconversionofsilentarticulationintoaudiblespeechusingfullcovariancehmm",
+   "versions": [
+    "doi-10.1016-j.csl.2015.09.008"
+   ],
+   "title": "Statistical conversion of silent articulation into audible speech using full-covariance HMM",
+   "first_public": "2015-10",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "isca-jaumardhakoun16_interspeech",
+   "key": "t:anarticulatorybasedsingingvoicesynthesisusingtongueandlipsimaging",
+   "versions": [
+    "isca-jaumardhakoun16_interspeech"
+   ],
+   "title": "An articulatory-based singing voice synthesis using tongue and lips imaging",
+   "first_public": "2016-09",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "isca-csapo17-us2speech",
+   "key": "t:dnnbasedultrasoundtospeechconversionforasilentspeechinterface",
+   "versions": [
+    "isca-csapo17-us2speech",
+    "isca-csapo17_interspeech",
+    "isca-csapo17_ussynth",
+    "isca-csapo17_ustospeech"
+   ],
+   "title": "DNN-based ultrasound-to-speech conversion for a silent speech interface",
+   "first_public": "2017-08",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "isca-toth18-multitask",
+   "key": "t:multitasklearningofspeechrecognitionandspeechsynthesisparametersforultrasoundbas",
+   "versions": [
+    "isca-toth18-multitask",
+    "isca-toth18_interspeech",
+    "isca-toth18_mtlussi"
+   ],
+   "title": "Multi-task learning of speech recognition and speech synthesis parameters for ultrasound-based silent speech interfaces",
+   "first_public": "2018-09",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "doi-10-1109-icassp-2018-8461732",
+   "key": "t:f0estimationfordnnbasedultrasoundsilentspeechinterfaces",
+   "versions": [
+    "doi-10-1109-icassp-2018-8461732"
+   ],
+   "title": "F0 estimation for DNN-based ultrasound silent speech interfaces",
+   "first_public": "2018-04",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "doi-10.1145-3290605.3300376",
+   "key": "t:sottovoceanultrasoundimagingbasedsilentspeechinteractionusingdeepneuralnetworks",
+   "versions": [
+    "doi-10.1145-3290605.3300376",
+    "arxiv-2303.01758",
+    "sottovoce"
+   ],
+   "title": "SottoVoce: an ultrasound imaging-based silent speech interaction using deep neural networks",
+   "first_public": "2019-05",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "yes",
+   "natural_speech_recognizer_reference": "yes"
+  },
+  {
+   "pid": "arxiv-1904.05259",
+   "key": "t:autoencoderbasedarticulatorytoacousticmappingforultrasoundsilentspeechinterfaces",
+   "versions": [
+    "arxiv-1904.05259"
+   ],
+   "title": "Autoencoder-based articulatory-to-acoustic mapping for ultrasound silent speech interfaces",
+   "first_public": "2019-04",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "isca-csapo19-usvocoder",
+   "key": "t:ultrasoundbasedsilentspeechinterfacebuiltonacontinuousvocoder",
+   "versions": [
+    "isca-csapo19-usvocoder",
+    "arxiv-1906.09885",
+    "doi-10.21437-interspeech.2019-2046",
+    "isca-csapo19_interspeech"
+   ],
+   "title": "Ultrasound-based silent speech interface built on a continuous vocoder",
+   "first_public": "2019-06",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "arxiv-2006.16367",
+   "key": "t:ultra2speechadeeplearningframeworkforformantfrequencyestimationandtrackingfromul",
+   "versions": [
+    "arxiv-2006.16367"
+   ],
+   "title": "Ultra2Speech: a deep learning framework for formant frequency estimation and tracking from ultrasound tongue images",
+   "first_public": "2020-06",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "isca-csapo20b-uswaveglow",
+   "key": "t:ultrasoundbasedarticulatorytoacousticmappingwithwaveglowspeechsynthesis",
+   "versions": [
+    "isca-csapo20b-uswaveglow",
+    "arxiv-2008.03152",
+    "isca-csapo20b_interspeech"
+   ],
+   "title": "Ultrasound-based articulatory-to-acoustic mapping with WaveGlow speech synthesis",
+   "first_public": "2020-08",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "doi-10.12700-aph.17.7.2020.7.6",
+   "key": "t:applyingdnnadaptationtoreducethesessiondependencyofultrasoundtongueimagingbaseds",
+   "versions": [
+    "doi-10.12700-aph.17.7.2020.7.6"
+   ],
+   "title": "Applying DNN adaptation to reduce the session dependency of ultrasound tongue imaging-based silent speech interfaces",
+   "first_public": "2020-12",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "arxiv-2011.09804",
+   "key": "t:talasynchronisedmultispeakercorpusofultrasoundtongueimagingaudioandlipvideos",
+   "versions": [
+    "arxiv-2011.09804"
+   ],
+   "title": "TaL: a synchronised multi-speaker corpus of ultrasound tongue imaging, audio, and lip videos",
+   "first_public": "2020-11",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "yes",
+   "natural_speech_recognizer_reference": "yes"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v35i16.17693",
+   "key": "t:talnetvoicereconstructionfromtongueandliparticulationwithtransferlearningfromtex",
+   "versions": [
+    "doi-10.1609-aaai.v35i16.17693"
+   ],
+   "title": "TaLNet: voice reconstruction from tongue and lip articulation with transfer learning from text-to-speech synthesis",
+   "first_public": "2021-02",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "yes",
+   "natural_speech_recognizer_reference": "yes"
+  },
+  {
+   "pid": "arxiv-2104.11532",
+   "key": "t:3dconvolutionalneuralnetworksforultrasoundbasedsilentspeechinterfaces",
+   "versions": [
+    "arxiv-2104.11532"
+   ],
+   "title": "3D convolutional neural networks for ultrasound-based silent speech interfaces",
+   "first_public": "2020-10",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "arxiv-2104.11601",
+   "key": "t:improvingneuralsilentspeechinterfacemodelsbyadversarialtraining",
+   "versions": [
+    "arxiv-2104.11601"
+   ],
+   "title": "Improving neural silent speech interface models by adversarial training",
+   "first_public": "2021-04",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "arxiv-2105.13718",
+   "key": "t:voiceactivitydetectionforultrasoundbasedsilentspeechinterfacesusingconvolutional",
+   "versions": [
+    "arxiv-2105.13718"
+   ],
+   "title": "Voice activity detection for ultrasound-based silent speech interfaces using convolutional neural networks",
+   "first_public": "2021-05",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2021-1466",
+   "key": "t:neuralspeakerembeddingsforultrasoundbasedsilentspeechinterfaces",
+   "versions": [
+    "doi-10.21437-interspeech.2021-1466",
+    "isca-shandiz21_interspeech",
+    "arxiv-2106.04552"
+   ],
+   "title": "Neural speaker embeddings for ultrasound-based silent speech interfaces",
+   "first_public": "2021-06",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "arxiv-2107.02003",
+   "key": "t:speechsynthesisfromtextandultrasoundtongueimagebasedarticulatoryinput",
+   "versions": [
+    "arxiv-2107.02003"
+   ],
+   "title": "Speech synthesis from text and ultrasound tongue image-based articulatory input",
+   "first_public": "2021-07",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "arxiv-2107.12051",
+   "key": "t:adaptationoftacotron2basedtexttospeechforarticulatorytoacousticmappingusingultra",
+   "versions": [
+    "arxiv-2107.12051"
+   ],
+   "title": "Adaptation of Tacotron2-based text-to-speech for articulatory-to-acoustic mapping using ultrasound tongue imaging",
+   "first_public": "2021-07",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "doi-10.1587-transinf.2021edp7090",
+   "key": "t:representationlearningoftonguedynamicsforasilentspeechinterface",
+   "versions": [
+    "doi-10.1587-transinf.2021edp7090"
+   ],
+   "title": "Representation learning of tongue dynamics for a silent speech interface",
+   "first_public": "2021-08",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "arxiv-2206.12947",
+   "key": "t:improvedprocessingofultrasoundtonguevideosbycombiningconvlstmand3dconvolutionaln",
+   "versions": [
+    "arxiv-2206.12947"
+   ],
+   "title": "Improved processing of ultrasound tongue videos by combining ConvLSTM and 3D convolutional networks",
+   "first_public": "2022-06",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "doi-10.3390-s22228601",
+   "key": "t:optimizingtheultrasoundtongueimagerepresentationforresidualnetworkbasedarticulat",
+   "versions": [
+    "doi-10.3390-s22228601",
+    "pmc-9696288-utiaam"
+   ],
+   "title": "Optimizing the ultrasound tongue image representation for residual network-based articulatory-to-acoustic mapping",
+   "first_public": "2022-12",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "arxiv-2304.05574",
+   "key": "t:speechreconstructionfromsilenttongueandliparticulationbypseudotargetgenerationan",
+   "versions": [
+    "arxiv-2304.05574"
+   ],
+   "title": "Speech reconstruction from silent tongue and lip articulation by pseudo target generation and domain adversarial training",
+   "first_public": "2023-04",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "yes",
+   "natural_speech_recognizer_reference": "yes"
+  },
+  {
+   "pid": "arxiv-2305.19130",
+   "key": "t:adaptationoftongueultrasoundbasedsilentspeechinterfacesusingspatialtransformerne",
+   "versions": [
+    "arxiv-2305.19130",
+    "isca-toth23_interspeech"
+   ],
+   "title": "Adaptation of tongue ultrasound-based silent speech interfaces using spatial transformer networks",
+   "first_public": "2023-05",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "doi-10.21437-ssw-2023-36",
+   "key": "t:dataaugmentationmethodsonultrasoundtongueimagesforarticulationtospeechsynthesis",
+   "versions": [
+    "doi-10.21437-ssw-2023-36"
+   ],
+   "title": "Data augmentation methods on ultrasound tongue images for articulation-to-speech synthesis",
+   "first_public": "2023-08",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "doi-10.1109-tnsre.2024.3520498",
+   "key": "t:endtoendmandarinspeechreconstructionbasedonultrasoundtongueimagesusingdeeplearni",
+   "versions": [
+    "doi-10.1109-tnsre.2024.3520498"
+   ],
+   "title": "End-to-end Mandarin speech reconstruction based on ultrasound tongue images using deep learning",
+   "first_public": "2024-12",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "yes",
+   "natural_speech_recognizer_reference": "yes"
+  },
+  {
+   "pid": "isca-ibrahimov25_interspeech",
+   "key": "t:conformerbasedultrasoundtospeechconversion",
+   "versions": [
+    "isca-ibrahimov25_interspeech",
+    "isca-ibrahimov25-usconformer",
+    "arxiv-2506.03831"
+   ],
+   "title": "Conformer-based ultrasound-to-speech conversion",
+   "first_public": "2025-06",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "yes",
+   "self_attention_over_frames": "yes",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "doi-10.21437-ssw.2025-25",
+   "key": "t:exploringlanguagedependencyinultrasoundtospeechsynthesis",
+   "versions": [
+    "doi-10.21437-ssw.2025-25"
+   ],
+   "title": "Exploring language dependency in ultrasound-to-speech synthesis",
+   "first_public": "2025-08",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "maps ultrasound tongue images to acoustic features or speech",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2004.1326078",
+   "key": "t:speechsynthesisfromrealtimeultrasoundimagesofthetongue",
+   "versions": [
+    "doi-10.1109-icassp.2004.1326078"
+   ],
+   "title": "Speech synthesis from real time ultrasound images of the tongue (Denby and Stone, ICASSP 2004)",
+   "first_public": "2004-05",
+   "timing": "prior",
+   "decision": "include",
+   "source_text": false,
+   "reason": "target ref. [18]; mapping by a multilayer perceptron as the target describes it (Sec. 2)",
+   "multi_frame_temporal_layer": "unclassified",
+   "self_attention_over_frames": "unclassified",
+   "recognizer_scores_output": "unclassified",
+   "natural_speech_recognizer_reference": "unclassified"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2006.1660033",
+   "key": "t:prospectsforasilentspeechinterfaceusingultrasoundimaging",
+   "versions": [
+    "doi-10.1109-icassp.2006.1660033"
+   ],
+   "title": "Prospects for a silent speech interface using ultrasound imaging (Denby et al., ICASSP 2006)",
+   "first_public": "2006-05",
+   "timing": "prior",
+   "decision": "include",
+   "source_text": false,
+   "reason": "target ref. [19]; design not classified",
+   "multi_frame_temporal_layer": "unclassified",
+   "self_attention_over_frames": "unclassified",
+   "recognizer_scores_output": "unclassified",
+   "natural_speech_recognizer_reference": "unclassified"
+  },
+  {
+   "pid": "doi-10.3813-aaa.919339",
+   "key": "t:ultrasoundbasedsilentspeechinterfaceusingconvolutionalandrecurrentneuralnetworks",
+   "versions": [
+    "doi-10.3813-aaa.919339"
+   ],
+   "title": "Ultrasound-based silent speech interface using convolutional and recurrent neural networks (Juanpere and Csapo, Acta Acustica 2019)",
+   "first_public": "2019-07",
+   "timing": "prior",
+   "decision": "include",
+   "source_text": false,
+   "reason": "target ref. [13]; convolutional encoder with recurrent layer as the target describes it (Sec. 1, Sec. 2); not classified",
+   "multi_frame_temporal_layer": "unclassified",
+   "self_attention_over_frames": "unclassified",
+   "recognizer_scores_output": "unclassified",
+   "natural_speech_recognizer_reference": "unclassified"
+  },
+  {
+   "pid": "doi-10.1145-3664647.3680770",
+   "key": "t:speechreconstructionfromsilentlipandtonguearticulationbydiffusionmodelsandtextgu",
+   "versions": [
+    "doi-10.1145-3664647.3680770"
+   ],
+   "title": "Speech reconstruction from silent lip and tongue articulation by diffusion models and text-guided pseudo target generation (Zheng et al., ACM Multimedia 2024)",
+   "first_public": "2024-10",
+   "timing": "prior",
+   "decision": "include",
+   "source_text": false,
+   "reason": "not cited by the target; tongue and lip input on TaL; not classified",
+   "multi_frame_temporal_layer": "unclassified",
+   "self_attention_over_frames": "unclassified",
+   "recognizer_scores_output": "unclassified",
+   "natural_speech_recognizer_reference": "unclassified"
+  },
+  {
+   "pid": "doi-10.21437-ssw.2025-24",
+   "key": "t:howsilentaresilentspeechinterfacesspeechreconstructionfromwhisperedandsilentultr",
+   "versions": [
+    "doi-10.21437-ssw.2025-24"
+   ],
+   "title": "How silent are silent speech interfaces? Speech reconstruction from whispered and silent ultrasound tongue images (Gosztolya et al., SSW 2025)",
+   "first_public": "2025-08",
+   "timing": "prior",
+   "decision": "include",
+   "source_text": false,
+   "reason": "not cited by the target; publisher PDF: 2D-CNN frame mapping, output scored by a phone-level ASR system (Abstract, Sec. 1)",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no",
+   "recognizer_scores_output": "yes",
+   "natural_speech_recognizer_reference": "not stated"
+  },
+  {
+   "pid": "isca-ibrahimov26-tongueroi",
+   "key": "t:ontheroleofthetongueregioninultrasoundtoacousticmapping",
+   "versions": [
+    "isca-ibrahimov26-tongueroi"
+   ],
+   "title": "On the role of the tongue region in ultrasound-to-acoustic mapping",
+   "first_public": "2026-09",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "Interspeech 2026, same conference as the target",
+   "multi_frame_temporal_layer": "no",
+   "self_attention_over_frames": "no (cross-attention gating between two image encoders)",
+   "recognizer_scores_output": "no",
+   "natural_speech_recognizer_reference": "n/a"
+  },
+  {
+   "pid": "isca-sonkar26_interspeech",
+   "key": "p:isca-sonkar26_interspeech",
+   "versions": [
+    "isca-sonkar26_interspeech"
+   ],
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2509.13145",
+   "key": "p:arxiv-2509.13145",
+   "versions": [
+    "arxiv-2509.13145"
+   ],
+   "decision": "exclude",
+   "reason": "articulation therapy assistant with a language model, no speech synthesis"
+  },
+  {
+   "pid": "arxiv-2103.00333",
+   "key": "p:arxiv-2103.00333",
+   "versions": [
+    "arxiv-2103.00333"
+   ],
+   "decision": "exclude",
+   "reason": "recognition only (target ref. [15])"
+  },
+  {
+   "pid": "isca-ribeiro21_interspeech",
+   "key": "p:isca-ribeiro21_interspeech",
+   "versions": [
+    "isca-ribeiro21_interspeech"
+   ],
+   "decision": "exclude",
+   "reason": "recognition only (target ref. [15])"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2023-1966",
+   "key": "p:doi-10.21437-interspeech.2023-1966",
+   "versions": [
+    "doi-10.21437-interspeech.2023-1966"
+   ],
+   "decision": "exclude",
+   "reason": "recognition only (target ref. [26])"
+  },
+  {
+   "pid": "isca-beeson23_interspeech",
+   "key": "p:isca-beeson23_interspeech",
+   "versions": [
+    "isca-beeson23_interspeech"
+   ],
+   "decision": "exclude",
+   "reason": "recognition only (target ref. [26])"
+  },
+  {
+   "pid": "arxiv-2206.07327",
+   "key": "p:arxiv-2206.07327",
+   "versions": [
+    "arxiv-2206.07327"
+   ],
+   "decision": "exclude",
+   "reason": "recognition features for dysarthric speech (target ref. [28])"
+  },
+  {
+   "pid": "arxiv-2305.14933",
+   "key": "p:arxiv-2305.14933",
+   "versions": [
+    "arxiv-2305.14933"
+   ],
+   "decision": "exclude",
+   "reason": "speech enhancement with ultrasound input (target ref. [10])"
+  },
+  {
+   "pid": "isca-zheng23b-usenhance",
+   "key": "p:isca-zheng23b-usenhance",
+   "versions": [
+    "isca-zheng23b-usenhance"
+   ],
+   "decision": "exclude",
+   "reason": "speech enhancement with ultrasound input (target ref. [10])"
+  },
+  {
+   "pid": "arxiv-2107.05550",
+   "key": "p:arxiv-2107.05550",
+   "versions": [
+    "arxiv-2107.05550"
+   ],
+   "decision": "exclude",
+   "reason": "predicts ultrasound from text, no synthesis from ultrasound"
+  },
+  {
+   "pid": "arxiv-2403.05820",
+   "key": "p:arxiv-2403.05820",
+   "versions": [
+    "arxiv-2403.05820"
+   ],
+   "decision": "exclude",
+   "reason": "speech-to-ultrasound generation"
+  },
+  {
+   "pid": "isca-wen26d_interspeech",
+   "key": "p:isca-wen26d_interspeech",
+   "versions": [
+    "isca-wen26d_interspeech"
+   ],
+   "decision": "exclude",
+   "reason": "recognition only"
+  },
+  {
+   "pid": "arxiv-2603.17543",
+   "key": "p:arxiv-2603.17543",
+   "versions": [
+    "arxiv-2603.17543"
+   ],
+   "decision": "exclude",
+   "reason": "formant-to-tongue inversion"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "key": "p:doi-10.1038-s44460-025-00010-2",
+   "versions": [
+    "doi-10.1038-s44460-025-00010-2"
+   ],
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2603.11877",
+   "key": "p:arxiv-2603.11877",
+   "versions": [
+    "arxiv-2603.11877"
+   ],
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.20517-ss.2026.38",
+   "key": "p:doi-10.20517-ss.2026.38",
+   "versions": [
+    "doi-10.20517-ss.2026.38"
+   ],
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "key": "p:doi-10.1007-s00521-024-10456-z",
+   "versions": [
+    "doi-10.1007-s00521-024-10456-z"
+   ],
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2508.18127",
+   "key": "p:arxiv-2508.18127",
+   "versions": [
+    "arxiv-2508.18127"
+   ],
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "isca-florescu10",
+   "key": "p:isca-florescu10",
+   "versions": [
+    "isca-florescu10"
+   ],
+   "decision": "exclude",
+   "reason": "recognition only"
+  },
+  {
+   "pid": "isca-hueber09_interspeech",
+   "key": "p:isca-hueber09_interspeech",
+   "versions": [
+    "isca-hueber09_interspeech"
+   ],
+   "decision": "exclude",
+   "reason": "recognition only"
+  },
+  {
+   "pid": "isca-hueber08b_interspeech",
+   "key": "p:isca-hueber08b_interspeech",
+   "versions": [
+    "isca-hueber08b_interspeech"
+   ],
+   "decision": "exclude",
+   "reason": "recognition only"
+  },
+  {
+   "pid": "arxiv-1709.06818",
+   "key": "p:arxiv-1709.06818",
+   "versions": [
+    "arxiv-1709.06818"
+   ],
+   "decision": "exclude",
+   "reason": "recognition only"
+  }
+ ],
+ "usual_approach": {
+  "design": "learned temporal layer over a window of frames: 3D convolution (12 of the 14, with or without a recurrent layer or ConvLSTM), 1D temporal convolution (1) or a Conformer (1)",
+  "n": 14,
+  "tier": "confirmed",
+  "population_unique": 34,
+  "pids": [
+   "arxiv-2006.16367",
+   "arxiv-2011.09804",
+   "doi-10.1609-aaai.v35i16.17693",
+   "arxiv-2104.11532",
+   "arxiv-2104.11601",
+   "arxiv-2105.13718",
+   "doi-10.21437-interspeech.2021-1466",
+   "arxiv-2107.12051",
+   "doi-10.1587-transinf.2021edp7090",
+   "arxiv-2206.12947",
+   "arxiv-2304.05574",
+   "arxiv-2305.19130",
+   "doi-10.1109-tnsre.2024.3520498",
+   "isca-ibrahimov25_interspeech"
+  ],
+  "note": "14 of 34 prior studies with source text use a learned temporal layer over frames; the other 20 map single frames or fixed windows with a DNN or CNN, or use HMM-based mapping. Self-attention over frames: 1 of 39 prior studies (Conformer-based ultrasound-to-speech conversion, 2025-06), with five studies without source text counted in the denominator; 3D convolution feeding a multi-layer self-attention encoder: 0 of 39."
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-ibrahimov25_interspeech",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3.3",
+   "quote": "Speaker-specific models were trained on the data of four speakers from the Ultrasuite-Tal80 dataset"
+  },
+  {
+   "pid": "arxiv-2011.09804",
+   "role": "sota",
+   "loc": "Table 6",
+   "quote": "Tongue 2.99 27.9"
+  },
+  {
+   "pid": "arxiv-2011.09804",
+   "role": "prior",
+   "loc": "Table 5",
+   "quote": "Decoder 2-layer BLSTM, 256 units in each direction"
+  },
+  {
+   "pid": "arxiv-2305.19130",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "might allow to reduce MSE by 88% on the average, compared to retraining the whole network"
+  },
+  {
+   "pid": "isca-sonkar26_interspeech",
+   "role": "target",
+   "loc": "Sec. 4",
+   "quote": "The resulting latent sequence is processed by an encoder-only Transformer with six layers, eight attention heads per layer"
+  },
+  {
+   "pid": "arxiv-2205.02058",
+   "role": "prior",
+   "loc": "Sec. 2.1",
+   "quote": "a visual encoder composed of a 3D convolutional stem"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-2011.09804",
+  "year": 2021,
+  "metric": "ASR WER on synthesized speech, TaL1 Days 2-6, speaker dependent, tongue only (ESPnet recognizer, STRAIGHT vocoder, leave-one-session-out); best earlier tongue-only value on this corpus and speaker",
+  "value": 27.9,
+  "unit": "%",
+  "timing": "prior",
+  "confirmed_in_text": true
+ },
+ "known_item_recall": {
+  "seeds_in_wiki": 9,
+  "found": 9,
+  "recall": 1.0,
+  "seeds": [
+   "isca-csapo17-us2speech",
+   "isca-ibrahimov25_interspeech",
+   "arxiv-2305.19130",
+   "arxiv-2107.12051",
+   "doi-10.21437-ssw-2023-36",
+   "isca-csapo20b-uswaveglow",
+   "isca-toth18-multitask",
+   "doi-10.21437-interspeech.2021-1466",
+   "arxiv-2011.09804"
+  ],
+  "note": "ultrasound-to-speech studies in the collection that the target cites"
+ },
+ "used_by": [
+  "tongue2speech-real-time-speech-synthesis-from-tongue-ultrasound-videos-via-spatiotemporal-transformers"
+ ],
+ "dated_counts": {
+  "prior_with_source_text": 34,
+  "prior_without_source_text": 5,
+  "prior_total": 39,
+  "concurrent": 1,
+  "later": 0,
+  "multi_frame_temporal_layer": 14,
+  "self_attention_over_frames": 1,
+  "three_d_conv_plus_multilayer_self_attention": 0,
+  "excluded_candidates_incl_target": 22,
+  "collection_keyword_records_checked": 11,
+  "cited_in_collection_found": 9,
+  "window": {
+   "prior_before": "2026-03",
+   "concurrent": "2026-03 to 2027-03"
+  }
+ },
+ "cross_signal_prior": {
+  "pid": "arxiv-2205.02058",
+  "note": "SVTS video-to-speech (Interspeech 2022): 3D convolutional stem plus ResNet-18 feeding a conformer, mel spectrogram and neural vocoder (Sec. 2.1). The design is transferred from video-to-speech; the ultrasound-only boundary is kept because ultrasound frames differ from lip video in geometry, frame rate and speaker dependence, and the verdict rests on first use for ultrasound-to-speech with a lead over its recurrent variant on all five sessions and on TaL80."
+ }
+}

@@ -7007,6 +7007,55 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips |  |  |
 | Ultra2Speech -- A Deep Learning Framework for Formant Frequency Estimation and Tracking from Ultrasound Tongue Images |  |  |
 
+## ultrasound-to-speech-temporal-self-attention
+
+- Table: [`ultrasound-to-speech-temporal-self-attention.csv`](ultrasound-to-speech-temporal-self-attention.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Studies that map ultrasound tongue images (with or without lip video) to acoustic features or speech with a trained model, first public before 2026-03 (prior) or 2026-03 to 2027-03 ([concurrent]); the population and include decisions of the ultrasound-to-speech topic tables (34 prior studies with source text), plus works the target cites and works outside the collection found by title search. Design compared: how the mapping network integrates the frame sequence (learned temporal layer over frames: 3D convolution, ConvLSTM or convolution followed by a recurrent layer; self-attention over frames: Transformer or Conformer). Boundary: spatial transformer networks (an affine input warp) and cross-attention decoders that align to a text or articulatory sequence (TaLNet's forced attention) do not count as self-attention over frames; recognition-only, enhancement, inversion and reviews excluded; versions counted once.
+- Used in: [Tongue2Speech: Real-Time Speech Synthesis from Tongue Ultrasound Videos via Spatiotemporal Transformers](../../reviews/tongue2speech-real-time-speech-synthesis-from-tongue-ultrasound-videos-via-spatiotemporal-transformers/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Eigentongue feature extraction for an ultrasound-based silent speech interface |  |  |
+| Ouisper: corpus based synthesis driven by articulatory data |  |  |
+| Towards a segmental vocoder driven by ultrasound and optical images of the tongue and lips |  |  |
+| Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips |  |  |
+| Statistical mapping between articulatory and acoustic data for an ultrasound-based silent speech interface |  |  |
+| Continuous articulatory-to-acoustic mapping using phone-based trajectory HMM for a silent speech interface |  |  |
+| Statistical conversion of silent articulation into audible speech using full-covariance HMM |  |  |
+| An articulatory-based singing voice synthesis using tongue and lips imaging |  |  |
+| DNN-based ultrasound-to-speech conversion for a silent speech interface |  |  |
+| Multi-task learning of speech recognition and speech synthesis parameters for ultrasound-based silent speech interfaces |  |  |
+| F0 estimation for DNN-based ultrasound silent speech interfaces |  |  |
+| SottoVoce: an ultrasound imaging-based silent speech interaction using deep neural networks |  |  |
+| Autoencoder-based articulatory-to-acoustic mapping for ultrasound silent speech interfaces |  |  |
+| Ultrasound-based silent speech interface built on a continuous vocoder |  |  |
+| Ultra2Speech: a deep learning framework for formant frequency estimation and tracking from ultrasound tongue images |  |  |
+| Ultrasound-based articulatory-to-acoustic mapping with WaveGlow speech synthesis |  |  |
+| Applying DNN adaptation to reduce the session dependency of ultrasound tongue imaging-based silent speech interfaces |  |  |
+| TaL: a synchronised multi-speaker corpus of ultrasound tongue imaging, audio, and lip videos |  |  |
+| TaLNet: voice reconstruction from tongue and lip articulation with transfer learning from text-to-speech synthesis |  |  |
+| 3D convolutional neural networks for ultrasound-based silent speech interfaces |  |  |
+| Improving neural silent speech interface models by adversarial training |  |  |
+| Voice activity detection for ultrasound-based silent speech interfaces using convolutional neural networks |  |  |
+| Neural speaker embeddings for ultrasound-based silent speech interfaces |  |  |
+| Speech synthesis from text and ultrasound tongue image-based articulatory input |  |  |
+| Adaptation of Tacotron2-based text-to-speech for articulatory-to-acoustic mapping using ultrasound tongue imaging |  |  |
+| Representation learning of tongue dynamics for a silent speech interface |  |  |
+| Improved processing of ultrasound tongue videos by combining ConvLSTM and 3D convolutional networks |  |  |
+| Optimizing the ultrasound tongue image representation for residual network-based articulatory-to-acoustic mapping |  |  |
+| Speech reconstruction from silent tongue and lip articulation by pseudo target generation and domain adversarial training |  |  |
+| Adaptation of tongue ultrasound-based silent speech interfaces using spatial transformer networks |  |  |
+| Data augmentation methods on ultrasound tongue images for articulation-to-speech synthesis |  |  |
+| End-to-end Mandarin speech reconstruction based on ultrasound tongue images using deep learning |  |  |
+| Conformer-based ultrasound-to-speech conversion |  |  |
+| Exploring language dependency in ultrasound-to-speech synthesis |  |  |
+| Speech synthesis from real time ultrasound images of the tongue (Denby and Stone, ICASSP 2004) |  |  |
+| Prospects for a silent speech interface using ultrasound imaging (Denby et al., ICASSP 2006) |  |  |
+| Ultrasound-based silent speech interface using convolutional and recurrent neural networks (Juanpere and Csapo, Acta Acustica 2019) |  |  |
+| Speech reconstruction from silent lip and tongue articulation by diffusion models and text-guided pseudo target generation (Zheng et al., ACM Multimedia 2024) |  |  |
+| How silent are silent speech interfaces? Speech reconstruction from whispered and silent ultrasound tongue images (Gosztolya et al., SSW 2025) |  |  |
+| On the role of the tongue region in ultrasound-to-acoustic mapping |  |  |
+
 ## ultrasound-tongue-contour-extraction
 
 - Table: [`ultrasound-tongue-contour-extraction.csv`](ultrasound-tongue-contour-extraction.csv) (7345 slot-filled, 48 pattern match, usual design in 1, 3 read in full)
