@@ -1,0 +1,12 @@
+{
+ "short": "Local MEG decoder level with the best earlier result on MEG-MASC (44% vs 41% top-1) and below it on MOUS; its confidence-gated set output is new, but most of its gain comes from pre-fusion scores.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "heard-speech MEG retrieval of 3-s audio segments, top-1 accuracy (MEG-MASC; MOUS), without and with a contextual prior",
+  "paper": "local 44.42% among 1,464 candidates on MEG-MASC and 21.72% among 825 on MOUS; 58.82% and 29.98% after the within-sentence history prior (Table 1)",
+  "prior_best": "41.3% among 1,363 MEG-MASC segments and 36.8% among 1,270 MOUS segments, no contextual prior [@defossez2023decoding]",
+  "today": "unchanged: 41.3% and 36.8% [@defossez2023decoding] remain the matched reference; the same group's [concurrent] context bias reaches 52% and 29% [@zhang2026what]",
+  "basis": "Pools and splits differ, so the local MEG-MASC figure is level rather than ahead, and the fused figures use a sentence-history prior the earlier result did not use; the selective-output headline has no earlier shared measure."
+ },
+ "position": "On heard-speech segment retrieval from MEG-MASC, the local decoder reaches 44.42% top-1 among 1,464 candidates (Table 1), level with the best earlier context-free result of 41.3% among 1,363 segments; on MOUS it is below that reference (21.72% among 825 versus 36.8% among 1,270), and these earlier figures remain the matched reference today [@defossez2023decoding]. The 58.82% after fusion rests on a within-sentence history prior that the earlier result did not use, so it is not a matched gain. The paper [@zhang2026confidence] changes one component, the output (M08): candidate sets gated by an estimator that reads the pre-fusion local scores and the prior's own scores, ahead of the three earlier confidence-gated neural decoders, which read one fused or single score (Appendix). Most of that gain comes from the local scores, not the prior (Table 2b). The contextual prior (M07) is standard additive fusion, and the history prior is the same group's [concurrent] sentence-context bias [@zhang2026what]. The fusion-weight \"causal intervention\" mostly confirms the arithmetic of the authors' own bound."
+}

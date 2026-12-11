@@ -1,0 +1,50 @@
+{
+ "target": "arxiv-2610-08229-priors",
+ "aliases": [
+  "arxiv-2610.08229"
+ ],
+ "first_public": "2026-10",
+ "changed": {
+  "M08": {
+   "topics": [
+    {
+     "topic": "neural-decoder-confidence-gated-output",
+     "inclusion_rule": "Language or communication decoders driven by a neural recording that accept, withhold, stop or expand their output according to a confidence or uncertainty score of the decoded content; speech-event detection thresholds, class decision thresholds, statistical or artefact thresholds, motor, perception and neurofeedback tasks, reviews and future-work mentions are excluded; versions merged; works the target cites screened by the same rule.",
+     "pattern": "neural modality AND (selective output | abstention | dynamic stopping | confidence threshold/aware/based | prediction sets | conformal | reject option | uncertainty-aware)",
+     "fulltext_pattern": "abstention | reject option | selective prediction/classification/output | prediction sets | conformal prediction/calibration | dynamic stopping | confidence threshold | probability threshold | uncertainty-aware decoding | confidence-aware",
+     "metric": "emission at matched coverage (no earlier shared measure)"
+    }
+   ]
+  }
+ },
+ "incidental": {
+  "M07": {
+   "topics": [
+    {
+     "topic": "noninvasive-language-decoding-lm-prior",
+     "reuse": "components/M07/noninvasive-language-decoding-lm-prior.json",
+     "inclusion_rule": "as published; this review adds a prior-time keyword tally (before 2026-04) under a slug-suffixed key",
+     "metric": "R@1 change from the prior (MEG-MASC, MOUS)"
+    }
+   ]
+  }
+ },
+ "inherited": {
+  "M01": "contrastive training of a MEG encoder against frozen wav2vec2 audio features (Defossez et al. 2023 lineage)",
+  "M02": "matched-window positives, in-batch negatives",
+  "M03": "participant-specific layer; validation selection of alpha and thresholds",
+  "M04": "passive listening to stories/sentences (MEG-MASC, MOUS)",
+  "M05": "208- and 272-channel MEG, 3-s word-aligned windows",
+  "M06": "Defossez et al. 2023 retrieval decoder",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "stimulus-identity split; participants shared across splits",
+  "M12": "repair-separation AUROC by initial rank; participant bootstrap; three decoders",
+  "M13": "offline study"
+ },
+ "standing_anchor": {
+  "pid": "arxiv-2208.12266-natmi",
+  "metric": "top-1 3-s segment identification",
+  "values": "41.3% Gwilliams (1,363 segments); 36.8% Schoffelen (1,270 segments)"
+ }
+}
