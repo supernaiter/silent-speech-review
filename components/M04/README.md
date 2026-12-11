@@ -349,6 +349,25 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Setting (one definition for all three topics): human studies, any signal type in the wiki, that close a loop from recorded activity to a device or display with feedback (online, real-time or closed-loop BCI/BMI/neuroprosthesis) in a speech-related context. Design of interest: the user's control action is a speech task (overt, attempted, mimed or imagined phonemes, vowels, words) rather than limb movement or imagery, a non-speech cognitive task or an evoked-potential selection. Boundary: reviews, offline-only decoders and perception studies are excluded from the prior population; reports of the same experiment are counted once; ledger and full-text pattern counts are upper bounds; earlier BCIs missing from the wiki are taken from the target's own citations and labelled so.
 - Used in: [Online classification of imagined speech using functional near-infrared spectroscopy signals](../../reviews/online-classification-of-imagined-speech-using-functional-near-infrared-spectroscopy-signals/), [Using the electrocorticographic speech network to control a brain-computer interface in humans](../../reviews/using-the-electrocorticographic-speech-network-to-control-a-brain-computer-interface-in-humans/)
 
+## thinking-out-loud-four-class-trial-pool
+
+- Table: [`thinking-out-loud-four-class-trial-pool.csv`](thinking-out-loud-four-class-trial-pool.csv) (5595 slot-filled, 78 pattern match, usual design in 4, 8 read in full)
+- Inclusion rule: Decoders that report four-class (up, down, right, left) accuracy on the Thinking Out Loud recordings, labelled by which trials enter the task (inner-speech trials only, or pooled with pronounced and visualized trials) and by the split; dataset papers without a decoder, other datasets, reviews and theses excluded. Boundary: binary or per-session-only results count when four classes are decoded; versions count once. Dated against 2025-10.
+- Used in: [STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition](../../reviews/stcca-spatial-temporal-coupled-cross-attention-through-hierarchical-network-for-eeg-based-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Inner speech recognition through electroencephalographic signals | 2022 |  |
+| Exploring inter-trial coherence for inner speech classification | 2024 |  |
+| Ensemble Machine Learning Model for Inner Speech Recognition | 2024 |  |
+| Stochasticity as a solution for overfitting | 2025 |  |
+| Inner speech classification based on EEG signals and SVM (Wei et al.) | 2022 |  |
+| van den Berg et al. 2021, EEGNet on Thinking Out Loud (29.67%), cited by Gasparini et al. and Lopez-Bernal et al. | 2021 |  |
+| STCCA (target) | 2025 |  |
+| The limits of imagined-speech decoding from EEG | 2026 |  |
+| Inner Speech Classification Using Deep Learning Techniques (Nayeemulla Khan et al.) | 2026 |  |
+| Decoding Brain Signals for Inner Speech: sub-band decomposition | 2026 |  |
+
 ## uncued-self-initiated-speech-production-decoding
 
 - Table: [`uncued-self-initiated-speech-production-decoding.csv`](uncued-self-initiated-speech-production-decoding.csv) (3232 slot-filled, 64 pattern match, usual design in 24, 5 read in full)
