@@ -4,7 +4,7 @@ Offenberg, Berezutskaya, Müller, Freudenburg, Ramsey, Vansteensel · Clinical N
 
 ## Verdict
 
-On its 12-word overt Dutch task the paper [[1]](#ref-1) reports 76±16% from the best 32-electrode subgrid against 75±17% from the full 64-128-electrode grid (Sec. 3.3), below the 92%-100% word identification the same group reached on five of the same participants through speech reconstruction with full grids [[2]](#ref-2); that remains the reference on this word set today. The one changed component, the sensor footprint (M05), is standard: contiguous sub-array sweeps appear in 2 of 41 earlier channel-subset speech decoders, one by the same group [[3]](#ref-3), [[4]](#ref-4) (Appendix); the addition is 12 words, eight participants and placements in a common brain space. The headline equality is not established: the 76% is the best 4×8 placement per test fold, and unlike regularisation and feature elimination the placement is not said to be chosen on the validation repetition (Secs. 2.5-2.7), so the evaluation (M12) is behind the 4 of 24 earlier subset decoders that state a training-only choice (Appendix). What survives is the electrode count: validation-selected feature elimination reached 80±20% with 23±8 electrodes (Sec. 3.4).
+On its 12-word overt Dutch task the paper [[1]](#ref-1) reports 76±16% from the best 32-electrode subgrid against 75±17% from the full 64-128-electrode grid (Sec. 3.3); no earlier footprint result exists on this task (Appendix), and the group's 92%-100% on five of the same participants [[2]](#ref-2) comes from audio-trained reconstruction, not a label-only word classifier, so there is no shared measure at publication or today. The one changed component, the sensor footprint (M05), is standard: contiguous sub-array sweeps appear in 2 of 41 earlier channel-subset speech decoders, one by the same group [[3]](#ref-3), [[4]](#ref-4) (Appendix); the addition is 12 words, eight participants and placements in a common brain space. The headline equality is not established: the 76% is reported as the best 4×8 placement across test sets, and unlike regularisation and feature elimination the placement is not said to be chosen on the validation repetition (Secs. 2.5-2.7); on that reading the evaluation (M12) is behind the 4 of 24 earlier subset decoders that state a training-only choice (Appendix). What survives is the electrode count: validation-selected feature elimination reached 80±20% with 23±8 electrodes (Sec. 3.4), within a 32-electrode cap that was itself read off accuracy over all subgrids (Sec. 2.6).
 
 ## Against the field, component by component
 
@@ -12,17 +12,17 @@ On its 12-word overt Dutch task the paper [[1]](#ref-1) reports 76±16% from the
 
 **Usual approach:** Of 41 earlier channel-subset speech decoders from neural recordings, 16 filter channels on data, 9 take an anatomical subset, 7 rank single channels, 4 search with the decoder, and 2 sweep contiguous sub-arrays (Appendix). The target sweeps every rectangle, then every 4×8 placement (Secs. 2.6, 3.3).
 
-**State of the art:** Duraivel et al. (2023) swept rectangular micro-ECoG subgrids from 2×4 to 8×16 electrodes for phonemes, and "decoding performance improved with increased coverage" [[4]](#ref-4). The target does not cite it and finds a plateau at 3-4 mm pitch; pitch, task and unit differ, so its claim is bounded to that pitch and 12 words.
+**State of the art:** Duraivel et al. (2023) swept rectangular micro-ECoG subgrids from 2×4 to 8×16 electrodes for phonemes, and "decoding performance improved with increased coverage" [[4]](#ref-4). Uncited by the target, it differs in pitch, task and unit, so the target's plateau is bounded to 3-4 mm pitch and 12 words.
 
-The design is the group's own: Salari et al. grew square subgrids "step-by-step" and found about 1 cm² enough for articulator movements [[3]](#ref-3), work the authors extend "to a larger number of classes (twelve words)" (Sec. 4). A subset already beat a full array on spoken words: the five best of 16 micro-ECoG electrodes gained up to 20 points (48% on ten words) [[5]](#ref-5). Verdict: standard. The vertical placement over the central sulcus in all eight participants (Sec. 3.3, Fig. 7) is the useful surgical result.
+The design is the group's own: Salari et al. grew square subgrids "step-by-step" and found about 1 cm² enough for articulator movements [[3]](#ref-3), work the authors extend "to a larger number of classes (twelve words)" (Sec. 4). A subset already beat a full array on spoken words: the five best of 16 micro-ECoG electrodes gained up to 20 points (48% on ten words), though chosen on the scored data [[5]](#ref-5). Verdict: standard. The vertical placement over the central sulcus (Sec. 3.3, Fig. 7) is the useful surgical result.
 
-### M12 Evaluation: footprint chosen on the scored folds
+### M12 Evaluation: footprint selection data not stated, reported on test sets
 
-**Usual approach:** Of the 24 earlier subset decoders through 2021, 8 do not state the selection data, 6 use anatomy, 4 state a training-only choice and 2 a choice on scored data (Appendix).
+**Usual approach:** Of the 24 earlier subset decoders through 2021, 8 do not state the selection data, 6 use anatomy, 4 state a training-only choice, 2 a choice on scored data and 4 other (Appendix).
 
 **State of the art:** Salari et al. (2019) kept selection inside each training fold for their main accuracies [[3]](#ref-3), as the target does for its feature elimination ("the validation set", Sec. 2.7).
 
-For the subgrid, "each of the 10 folds could yield a different best-performing subgrid based on classification performance" (Sec. 2.6), and the reported value is "the best-performing subgrids across cross-validation test sets" (Sec. 3.3). Each fold scores 12 trials (Sec. 2.5), and a grid offers 10 to 58 placements of a 4×8 block, so the maximum is biased upward against the unselected full grid<!--calc-->; a 1-point lead at p = 0.22 (Sec. 3.3) sits inside that bias<!--calc-->. Verdict: behind, against the best comparable work.
+For the subgrid, "each of the 10 folds could yield a different best-performing subgrid based on classification performance" (Sec. 2.6), and the reported value is "the best-performing subgrids across cross-validation test sets" (Sec. 3.3), and Fig. 9 shows "Individual 32-electrode subgrids across 10 cross-validation test folds". Each fold scores at most about 12 trials (Secs. 2.2, 2.5), and a grid offers 10 to 58 placements of a 4×8 block<!--calc-->; a maximum over that many placements scored on so few trials can by itself exceed a 1-point lead at p = 0.22 (Sec. 3.3). Verdict: behind, against the best comparable work, resting on the Sec. 3.3 and Fig. 9 wording; if the validation repetition was used, the cell is not reported.
 
 ## The 13 components
 
@@ -35,17 +35,17 @@ For the subgrid, "each of the 10 folds could yield a different best-performing s
 | M05 Sensors | Contiguous 4x8 HD-ECoG subgrid by exhaustive search | Data-driven filter (of 41 prior) (16) | – | standard |
 | M06 Processing and decoding | High-frequency-band power, linear one-vs-one SVM | Band-power features, linear classifier | – | standard |
 | M07 Lexicon and LM | None | None | – | standard |
-| M08 Output | One of 12 word labels | Closed word set | [[2]](#ref-2) (2023): 92-100%, same 12 words, 5 of the same participants, full grids | standard |
+| M08 Output | One of 12 word labels | Closed word set | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Voice onset and offset from microphone | Acoustic alignment | – | standard |
-| M12 Evaluation | Best 4x8 placement per test fold | Selection data not stated (of 24 prior) (8) | – | behind |
+| M12 Evaluation | Best 4x8 placement per fold; selection data not stated (reported on test sets) | Selection data not stated (of 24 prior) (8) | – | behind |
 | M13 Device and cost | Temporary clinical HD-ECoG grids | Clinical grids | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "A 32-electrode ECoG grid placed optimally can be sufficient" (Abstract) rests on placements found on each participant's own data; none is chosen in advance, though the authors propose fMRI for it (Sec. 4).
-- Non-significance is read as equality: 76±16% against 75±17%, Z = -1.2, p = 0.22 (Sec. 3.3), with no equivalence margin.
+- Non-significance (Z = -1.2, p = 0.22, Sec. 3.3) is read as equality, with no equivalence margin.
 - Placement "stayed consistent across cross-validation test folds" (Sec. 3.3), yet only 21% of P1's electrodes were chosen in every fold, and P7 had two subgrids tied at four folds each with one kept (Fig. 6).
 - Feature elimination against full grids was 80±20% against 75±17%, raw p = 0.04 (Sec. 3.4), non-significant only after correction, which leaves open that fewer non-contiguous electrodes do better.
 - The authors themselves concede eight able-bodied participants with 40-100% accuracy, a closed set of 12 words, and no test in people with paralysis (Sec. 4).
@@ -53,14 +53,14 @@ For the subgrid, "each of the 10 folds could yield a different best-performing s
 ## What the field needs next
 
 - M05: choose the 4×8 footprint from training data, from other participants or from preoperative fMRI, then score it on held-out sessions against random 4×8 placements.
-- M05: cross pitch with coverage on one task, to reconcile the plateau here with rising accuracy at micro-ECoG pitch [[4]](#ref-4).
+- M05: cross pitch with coverage on one task [[4]](#ref-4).
 - M12: nested selection with an equivalence margin for subgrid against full grid.
 - M04: the same sweep on attempted speech in people with paralysis and on larger vocabularies, as the authors propose (Sec. 4).
 
 ## Questions for the authors
 
 - On which data was each fold's best 4×8 subgrid chosen: the validation repetition or the test repetition?
-- How many 4×8 placements did each participant's grid allow (Table 1)?
+- On which data were the ten best subgrids that fixed the 32-electrode size chosen (Sec. 2.6, Fig. 5)?
 - What does the most frequent subgrid score when fixed for all folds?
 - How many sessions did each participant contribute, and were seeds fixed?
 
@@ -68,7 +68,7 @@ For the subgrid, "each of the 10 folds could yield a different best-performing s
 
 Prior means first public before 2024-09; [concurrent] 2024-09 to 2025-09 (target first public 2025-03, bioRxiv v1).
 
-- M05 and M12, neural-speech-channel-subset-selection. Inclusion rule: decoders of produced, attempted, imagined or covert speech (including articulator movements) from EEG, MEG, ECoG, sEEG or intracortical recordings that decode from a channel subset smaller than the recorded array or rank channels by decoding accuracy; perception-only decoding, reviews, analyses with no decoder on the subset, artifact-only removal, non-speech tasks and non-neural sensors excluded; a hardware-fixed montage is not a subset; versions once. Counts: 7,329 unique studies slot-filled for M05; 37 unique studies pattern match on the record text, plus 410 keyword matches in the main text; every candidate decided. Prior: 41 unique studies (the 24 of the earlier population with cutoff 2021-12, plus 17 first public 2021-12 to 2024-08); data-driven filter 16, anatomical subset 9, single-channel ranking 7, wrapper search 4, channel-count sweep over fixed montages 2, embedded sparsity 1, methods compared 1, contiguous sub-array sweep 1 as primary label and 2 in all (pattern match, designs read). Of the earlier 24, 4 state a training-only subset choice, 2 a choice on scored data, 6 an anatomical choice without data, 8 not stated, 4 other (screening before closed-loop use, selection inside cross-validation without holdout, no data-driven selection, not applicable). [concurrent]: 6. Read: [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5), [[2]](#ref-2). Known-item recall 1.0 (5 of 5 seeds for this target; 0.71 for the topic table's earlier seeds).
+- M05 and M12, neural-speech-channel-subset-selection. Inclusion rule: decoders of produced, attempted, imagined or covert speech (including articulator movements) from EEG, MEG, ECoG, sEEG or intracortical recordings that decode from a channel subset smaller than the recorded array or rank channels by decoding accuracy; perception-only decoding, reviews, analyses with no decoder on the subset, artifact-only removal, non-speech tasks and non-neural sensors excluded; a hardware-fixed montage is not a subset; versions once. Counts: 7,329 unique studies slot-filled for M05; 37 unique studies pattern match on the record text, plus 410 keyword matches in the main text; every candidate decided. Prior: 41 unique studies (the 24 of the earlier population with cutoff 2021-12, plus 17 first public 2021-12 to 2024-08); data-driven filter 16, anatomical subset 9, single-channel ranking 7, wrapper search 4, channel-count sweep over fixed montages 2, embedded sparsity 1, methods compared 1, contiguous sub-array sweep 1 as primary label and 2 in all (pattern match, designs read). Selection data are counted on the earlier 24, which carry that label; of these, 4 state a training-only subset choice, 2 a choice on scored data, 6 an anatomical choice without data, 8 not stated, 4 other (screening before closed-loop use, selection inside cross-validation without holdout, no data-driven selection, not applicable). [concurrent]: 6. Read: [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5), [[2]](#ref-2). Known-item recall 1.0 (5 of 5 seeds for this target; 0.71 for the topic table's earlier seeds).
 
 ## References
 
