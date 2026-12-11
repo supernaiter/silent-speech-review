@@ -1,0 +1,12 @@
+{
+ "short": "3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "GRID sentence-level lip reading, visual only, word error rate on unseen speakers",
+  "paper": "3.0% WER without a language model, 1.8% with a GRID trigram language model; own 28/2/3-speaker split, test speakers unnamed; mean of five runs",
+  "prior_best": "5.059% WER without adaptation to the test speakers, LipNet's held-out speakers 1, 2, 20 and 22 [@jeon2022multicnn]; LipNet 11.4% with a character language model [@assael2016lipnet]; 3.59% with 5 minutes of labelled test-speaker adaptation [@luo2023separable], a different condition",
+  "today": "5.059% WER without adaptation on the same split [@jeon2022multicnn]; no [concurrent] or [later] study in the population reports lower on that split without adaptation",
+  "basis": "Earlier unseen-speaker GRID figures are tied to LipNet's four held-out speakers; the paper tests on three unnamed speakers of its own split, so its lower number cannot be placed against them."
+ },
+ "position": "The headline 3.0% word error rate (WER) on unseen GRID speakers, 1.8% with a trigram language model [@eswar2026deep], is lower than the best earlier figure without adaptation to the test speakers, 5.059% on LipNet's held-out speakers 1, 2, 20 and 22 [@jeon2022multicnn], which still stands today without adaptation, but it comes from three unnamed test speakers of the paper's own split, so it has no matched counterpart at publication or now. The one changed component, soft attention between a 3D ResNet-18 and a Bi-GRU with CTC (M06), is standard: 12 of 42 earlier GRID decoders already learn attention over video time steps in the recognizer, LCANet with a 3D-CNN, Bi-GRU and CTC stack and attention in a cascaded decoder [@xu2018lcanet] (Appendix). As written (Sec. 3.3, 3.4), it appends one clip-level vector to every frame, and its credited gain also swaps the recurrent unit. Evaluation (M12) is behind: the paper ranks itself against two uncited rows while two works it cites report error on the shared split [@jeon2022multicnn], [@kim2022speaker]."
+}

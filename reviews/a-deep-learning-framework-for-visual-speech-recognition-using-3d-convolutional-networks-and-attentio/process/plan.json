@@ -1,0 +1,44 @@
+{
+ "target": "ijcisim-2026-2986",
+ "pid_aliases": [
+  "ijcisim-2986-3dconv"
+ ],
+ "changed": {
+  "M06": {
+   "what": "3D ResNet-18 front end, soft attention pooling into one context vector concatenated with every frame feature, 2-layer Bi-GRU, CTC",
+   "topics": [
+    {
+     "topic": "grid-cmlr-lipreading-front-end-attention",
+     "inclusion_rule": "GRID sentence-level text decoders (visual or audio-visual) among the GRID records of the shared GRID topic table plus every GRID decoder the target cites, versions merged; labelled by whether the recognizer learns weights over video time steps (frame attention or attention pooling, attention or attention-CTC decoder, self-attention temporal encoder). Attention named only in related or future work does not count.",
+     "pattern": "published M06/grid-cmlr-lipreading-front-end-attention pattern; GRID subset from M12/grid-sentence-lipreading-protocol",
+     "metric": "GRID WER"
+    }
+   ]
+  }
+ },
+ "incidental": {
+  "M12": {
+   "what": "own 28/2/3 speaker split with unnamed test speakers, called standard, ranked against two uncited baseline rows",
+   "topics": [
+    {
+     "topic": "grid-sentence-lipreading-protocol",
+     "inclusion_rule": "same GRID decoder population; condition: error rate reported on a named shared split and compared within it",
+     "metric": "GRID WER per split"
+    }
+   ]
+  }
+ },
+ "inherited": {
+  "M01": "GRID corpus",
+  "M02": "character transcripts with CTC (LipNet lineage)",
+  "M03": "training on GRID only from scratch",
+  "M04": "voiced speech video",
+  "M05": "mouth crop from face video, grayscale 96x96",
+  "M07": "beam search with a trigram language model (LipNet used a character 5-gram)",
+  "M08": "character text",
+  "M09": "none",
+  "M10": "none",
+  "M11": "GRID transcripts",
+  "M13": "GPU inference timing"
+ }
+}
