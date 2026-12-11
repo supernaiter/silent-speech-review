@@ -41,6 +41,7 @@
  },
  "used_by": [
   "a-novel-approach-for-visual-speech-recognition-using-the-partition-time-masking-and-swin-transformer-3d-convolutional-model",
+  "dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition",
   "swinlip-an-efficient-visual-speech-encoder-for-lip-reading-using-swin-transformer"
  ],
  "inclusion_rule": "Word-level lip-reading decoders (visual-only or audio-visual) reporting top-1 accuracy on English LRW or on Mandarin LRW-1000 (CAS-VSR-W1K), merged by real title, plus every decoder the target cites; candidates are the records whose title or component text names LRW, lip reading in the wild, LRW-1000 or CAS-VSR-W1K, the main-text LRW matches of the earlier word-level population, and the target reference list. Boundary: sentence-level systems that use LRW only for pre-training, keyword spotting, synthesis, enhancement, forgery detection, other-language corpora, datasets without a decoder and surveys are excluded; works with no source text are decided on the citing paper's description. Classified by the visual front end: 3D convolution with a ResNet trunk, other CNN front ends, a transformer front end, and specifically windowed (Swin-type) self-attention over image patches; related-work mentions of vision transformers do not count as a design (2 prior keyword hits, both mentions).",
@@ -3461,5 +3462,134 @@
    "arxiv-2506.16073": "59.20 ± 0.11, word boundaries, three runs (2025-06-19)",
    "arxiv-2505.04394": "59.41, word boundaries (2024-12-14)"
   }
- }
+ },
+ "inclusion_rule_dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition": "Reference population for the visual front end of word-level lip reading: word-level lip-reading decoders (visual-only or audio-visual) reporting top-1 accuracy on English LRW or Mandarin LRW-1000 (CAS-VSR-W1K), merged by real title, plus every word-level decoder the target cites; boundary cases as in the topic table (sentence-level systems that use LRW only for pre-training, keyword spotting, synthesis, enhancement, datasets without a decoder and surveys excluded). The target itself reports no LRW or LRW-1000 result and is classified by its front end only. Re-dated to the target's first public date 2025-09-09: prior before 2025-03-09, [concurrent] 2025-03-09 to 2026-03-09, [later] after.",
+ "dated_population_dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition": {
+  "cutoffs": "target first public 2025-09-09 (AI 6(9):222; received 2025-07-28; no preprint found); prior before 2025-03-09; [concurrent] 2025-03-09 to 2026-03-09; [later] after",
+  "included_prior": 69,
+  "included_prior_with_source_text": 59,
+  "prior_pids_added": [
+   "doi-10.28991-esj-2024-08-06-024",
+   "arxiv-2412.17129",
+   "arxiv-2502.04834",
+   "arxiv-2501.04204",
+   "arxiv-2505.04394"
+  ],
+  "added_without_record": {
+   "t:sheng2021crossmodalssl": "Sheng et al., ACM MM 2021, cross-modal self-supervised lip reading on LRW; cited by the target (ref. 29) among decoders built on the 3D convolution + ResNet backbone; no record in the collection, decided on the target's description"
+  },
+  "concurrent_pids": [
+   "doi-10.3390-s25082366",
+   "arxiv-2506.16073",
+   "arxiv-2508.02460",
+   "arxiv-2507.18863",
+   "arxiv-2508.07233",
+   "arxiv-2508.13576",
+   "arxiv-2508.17894",
+   "arxiv-2510.10069-synclipmae",
+   "doi-10.3390-e27111121"
+  ],
+  "included_concurrent": 9,
+  "note": "63 prior decoders of the ST3D re-dating (before 2024-10-08), plus five first public 2024-10-08 to 2025-03-09 (SlowFast-TCN, 2024-12; Uncovering the Visual Contribution in AVSR, 2024-12; Lightweight Operations for VSR, 2025-02; LipGen, 2025-01; SwinLip, SSRN 2024-12-14), plus one cited decoder without a record. Target excluded from the counts.",
+  "target_reference_decisions": {
+   "included": [
+    "arxiv-1611.05358",
+    "arxiv-1703.04105",
+    "arxiv-1802.06424",
+    "arxiv-2001.08702",
+    "arxiv-2007.06504",
+    "cvf-zhang19-stfcsl",
+    "arxiv-2011.07557",
+    "arxiv-2505.04394",
+    "t:arakane2023efficient",
+    "t:sheng2021crossmodalssl"
+   ],
+   "excluded": {
+    "arxiv-1611.01599": "GRID sentences",
+    "cvpr22-prajwal": "sentence level",
+    "arxiv-2102.06657": "sentence level; LRW only for pre-training",
+    "t:chang2024conformer": "sentence level (LRS3), no record",
+    "t:ma2022multilingual": "sentence level, no record",
+    "doi-10.3390-s22010072": "GRID sentences (same group)",
+    "t:jeon2024etri": "audio-visual system of the same group; no LRW result in the citing description; no record",
+    "t:petridis2018whisper": "AVDigits normal, whispered and silent digits, no LRW result; no record",
+    "datasets [35]-[40]": "datasets or dataset papers"
+   }
+  }
+ },
+ "design_counts_dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition": {
+  "prior_population": 69,
+  "with_source_text": 59,
+  "3d_conv_and_resnet": 46,
+  "swin_window_attention": 1,
+  "swin_with_conformer": 1,
+  "transformer_front_end": 3,
+  "concurrent_swin": 1,
+  "note": "3D convolution and ResNet trunk named (keyword matches): 43 of the 54 earlier ones plus LipGen, Uncovering the Visual Contribution and Lightweight Operations (ResNet variants); SlowFast-TCN is a SlowFast CNN. Transformer front ends: 3DCvT and Arakane and Saitoh 2023 (no windowed attention) and SwinLip (Swin windowed attention with Conformer blocks, Conformer back end for sentences). [concurrent]: ST3D (Swin with 3D convolution)."
+ },
+ "usual_approach_dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition": {
+  "design": "3D convolution stem followed by a ResNet trunk",
+  "n": 46,
+  "tier": "pattern match",
+  "population_unique": 59,
+  "pids": [
+   "arxiv-2001.08702",
+   "arxiv-2011.07557",
+   "arxiv-2209.01383",
+   "arxiv-1703.04105",
+   "arxiv-2501.04204"
+  ]
+ },
+ "state_of_the_art_dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition": {
+  "pid": "arxiv-2508.02460",
+  "year": 2025,
+  "metric": "LRW-1000 top-1 accuracy, visual only, word boundaries (91.98% on LRW)",
+  "value": 60.72,
+  "unit": "%",
+  "timing": "concurrent",
+  "note": "no system reports on the target's corpus; best public word-level result in the reference population"
+ },
+ "fulltext_step_dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition": {
+  "pattern": "\\bswin\\b|shifted window|video swin over the source text of every record (reference lists removed)",
+  "result": "before 2025-03-09 one lip-reading decoder with a Swin Transformer (SwinLip, SSRN 2024-12-14), which also uses Conformer temporal blocks; one earlier Swin lip-video encoder for synthesis (FA-GAN, 2024); [concurrent] ST3D (2025-04)"
+ },
+ "known_item_recall_dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition": {
+  "seeds": "word-level LRW / LRW-1000 decoders the target cites that have a record in the collection",
+  "seeds_in_wiki": 8,
+  "found": 8,
+  "recall": 1.0,
+  "missed": []
+ },
+ "read_dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition": [
+  {
+   "pid": "arxiv-2505.04394",
+   "role": "prior",
+   "loc": "Abstract; Sec. 4.3; Table 3",
+   "quote": "augmented Transformer (Conformer) temporal embeddings with conventional spatial embeddings in the hierarchical structure."
+  },
+  {
+   "pid": "doi-10.3390-s25082366",
+   "role": "concurrent",
+   "loc": "Table 4",
+   "quote": "Our work ST3D DC-TCN 91.8% 56.1%"
+  },
+  {
+   "pid": "arxiv-2508.02460",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "InfoSyncNet ✓ 91.98 60.72"
+  },
+  {
+   "pid": "arxiv-2109.09536",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we propose to replace the 3D convolutional visual"
+  },
+  {
+   "pid": "arxiv-2102.06657",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "In this work, we present a hybrid CTC/Attention model based on"
+  }
+ ]
 }
