@@ -396,6 +396,24 @@ Topics searched for this component across the whole field, and the confirmed pap
 | The Brain's Bitter Lesson: Scaling Speech Decoding With Self-Supervised Learning | 2024 |  |
 | Benchmarking Non-Invasive Speech BCIs: Lessons Learned from the 2025 PNPL Competition | 2026 |  |
 
+## multi-modality-brain-recording-fusion-for-speech-decoding
+
+- Table: [`multi-modality-brain-recording-fusion-for-speech-decoding.csv`](multi-modality-brain-recording-fusion-for-speech-decoding.csv) (7329 slot-filled, 118 pattern match, usual design in 5, 5 read in full)
+- Inclusion rule: Speech or language decoders whose input combines two or more brain-recording modalities (EEG, MEG, fMRI, fNIRS, ECoG, sEEG, intracortical) in one decoder, either as fused features or decisions or with one modality used as a prior for the other, first public before 2026-03. Boundary: a brain recording combined with a non-brain signal (EMG, audio, video) is excluded; studies that record two modalities but decode each separately, neuroscience mapping studies, non-speech BCI tasks, reviews and dataset papers are excluded; versions of one study count once; works cited by the target are included when they meet the rule.
+- Used in: [Subject-Invariant Cross-Modal Decoding of Perceived Speech from Brain Recordings](../../reviews/subject-invariant-cross-modal-decoding-of-perceived-speech-from-brain-recordings/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI | 2024 |  |
+| Performance of data-driven inner speech decoding with same-task EEG-fMRI data fusion and bimodal models |  |  |
+| Bimodal pilot study on inner speech decoding reveals the potential of combining EEG and fMRI | 2022 |  |
+| A Novel Multimodal Method for Decoding Speech Perception from Brain Activities | 2025 |  |
+| doi-10.1109-tbme.2021.3132861 |  |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents | 2016 |  |
+| Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech | 2026 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| A Pre-trained Framework for Multilingual Brain Decoding Using Non-invasive Recordings | 2025 |  |
+
 ## multi-view-camera-input
 
 - Table: [`multi-view-camera-input.csv`](multi-view-camera-input.csv) (7329 slot-filled, 787 pattern match, usual design in 693, 4 read in full)
