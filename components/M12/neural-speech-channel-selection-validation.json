@@ -5967,6 +5967,18 @@
    "snippet": "",
    "decision": "include",
    "reason": "prior (2019-10, EEG): anatomical subset (frontal and temporal electrodes); selection off test data: a priori (no data used)"
+  },
+  {
+   "pid": "pmc-3772685-vowelcons",
+   "key": "t:decodingvowelsandconsonantsinspokenandimaginedwordsusingelectrocorticographicsignal",
+   "title": "Decoding vowels and consonants in spoken and imagined words using electrocorticographic signals in humans",
+   "year": 2011,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (2011-07, ECoG): per-channel MRMR feature ranking; selection off test data: not stated; added from the reference list of joint-spatial-spectral-feature-space-clustering-for-speech-activity-detection-from-ecog-signals"
   }
  ],
  "usual_approach": {
@@ -6282,6 +6294,7 @@
   "classification-of-articulator-movements-and-movement-direction-from-se",
   "decoding-chinese-speech-across-multiple-neural-conditions-via-eeg",
   "decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human",
+  "joint-spatial-spectral-feature-space-clustering-for-speech-activity-detection-from-ecog-signals",
   "meg-sensor-selection-for-neural-speech-decoding"
  ],
  "inclusion_rule_classification-of-articulator-movements-and-movement-direction-from-se": "Published rule, unchanged (same population as M05); counted at the target time. Design compared: whether channel or patch selection is kept off the trials that score it (inner cross-validation, training folds, separate screening run), versus selection on the scored trials. A best-of-n null tests significance but does not remove the optimistic bias of selection on scored trials, so it is not counted as keeping selection off. The target is classified twice: its main decoder and its minimal-area estimate.",
@@ -6717,5 +6730,100 @@
    "subset_design": "union of SHAP and random-forest top-30 electrode lists (43 to 51 of 128 kept)",
    "selection_vs_scored_data": "not stated"
   }
+ },
+ "inclusion_rule_joint-spatial-spectral-feature-space-clustering-for-speech-activity-detection-from-ecog-signals": "Same rule as the topic table (speech decoders from EEG, MEG, ECoG or intracortical recordings that decode from a channel or feature subset smaller than the recorded array or rank channels by decoding), re-dated to this target (first public 2014-01); design compared: whether the selection of channels, features and settings is kept off the data that score the decoder.",
+ "target_time_population_joint-spatial-spectral-feature-space-clustering-for-speech-activity-detection-from-ecog-signals": {
+  "cutoff": {
+   "target_first_public": "2014-01",
+   "prior_before": "2013-07",
+   "concurrent": "2013-07 to 2014-07"
+  },
+  "prior": [
+   {
+    "pid": "pmc-25146-brainwave",
+    "first_public": "1997-12",
+    "signal": "EEG and MEG",
+    "selection_off_test_data": "on scored data, stated; best-of-n order-statistic null"
+   },
+   {
+    "pid": "pmc-2970568-lfpwords",
+    "first_public": "2010-09",
+    "signal": "micro-ECoG",
+    "selection_off_test_data": "on scored data, stated"
+   },
+   {
+    "pid": "pmc-3701859-ecognetwork",
+    "first_public": "2011-04",
+    "signal": "ECoG",
+    "selection_off_test_data": "screening run before closed-loop use (electrode-by-frequency-bin features, 0-550 Hz)"
+   },
+   {
+    "pid": "doi-10.5220-0003769603700373",
+    "first_public": "2012-02",
+    "signal": "EEG",
+    "selection_off_test_data": "a priori (no data used)"
+   },
+   {
+    "pid": "pmc-3772685-vowelcons",
+    "first_public": "2011-07",
+    "signal": "ECoG",
+    "selection_off_test_data": "not stated (per-channel MRMR ranking, best 35 or 40 features per location; cited by the target)"
+   }
+  ],
+  "prior_unique": 5,
+  "concurrent": 0,
+  "design_counts_prior": {
+   "classified": 5,
+   "on_scored_data_stated": 2,
+   "kept_off_scored_data": 1,
+   "a_priori_no_data": 1,
+   "not_stated": 1
+  },
+  "target_decision": "include: band count, cluster count, SVM C and gamma, and post-processing L and T each chosen as the setting with the best 10-fold cross-validated score that is also reported; whether the RelieF ranking sits inside the folds is not stated"
+ },
+ "usual_approach_joint-spatial-spectral-feature-space-clustering-for-speech-activity-detection-from-ecog-signals": {
+  "design": "data-driven selection on the scored data, stated",
+  "n": 2,
+  "tier": "pattern match",
+  "population_unique": 5,
+  "pids": [
+   "pmc-25146-brainwave",
+   "pmc-2970568-lfpwords"
+  ]
+ },
+ "read_fulltext_joint-spatial-spectral-feature-space-clustering-for-speech-activity-detection-from-ecog-signals": [
+  {
+   "pid": "pmc-3701859-ecognetwork",
+   "role": "prior",
+   "loc": "Methods, Screening for Control Features",
+   "quote": "were chosen as control features for subsequent closed-loop control experiments"
+  },
+  {
+   "pid": "pmc-3772685-vowelcons",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "we ranked the ECoG features using the MRMR (Maximum Relevance and Minimum Redundancy) criterion"
+  }
+ ],
+ "known_item_recall_joint-spatial-spectral-feature-space-clustering-for-speech-activity-detection-from-ecog-signals": {
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "missed": []
+ },
+ "tally_joint-spatial-spectral-feature-space-clustering-for-speech-activity-detection-from-ecog-signals": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 37,
+  "usual_approach": {
+   "design": "data-driven selection on the scored data, stated",
+   "n": 2,
+   "tier": "pattern match",
+   "population_unique": 5,
+   "pids": [
+    "pmc-25146-brainwave",
+    "pmc-2970568-lfpwords"
+   ]
+  },
+  "known_item_recall": 1.0
  }
 }

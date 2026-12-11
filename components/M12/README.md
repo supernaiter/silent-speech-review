@@ -1731,7 +1731,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`neural-speech-channel-selection-validation.csv`](neural-speech-channel-selection-validation.csv) (6960 slot-filled, 37 pattern match, usual design in 5, 7 read in full)
 - Inclusion rule: Decoders of produced, attempted, imagined or covert speech (including speech articulator movements) from EEG, MEG, ECoG or intracortical recordings that decode from a channel subset smaller than the recorded array or rank channels by decoding accuracy. Boundary: perception-only decoding, reviews, analyses with no decoder run on the subset, channel removal for artifacts only, and non-neural sensors (surface EMG, EMA) are excluded; a montage fixed by the hardware is not a subset; versions count once. Design compared: whether channel selection is kept off the data that score the decoder (inside training folds, nested or inner cross-validation, a separate screening run, or no preselection), or the paper does not state it.
-- Used in: [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../../reviews/classification-of-articulator-movements-and-movement-direction-from-se/), [Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization](../../reviews/decoding-chinese-speech-across-multiple-neural-conditions-via-eeg/), [Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex](../../reviews/decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human/), [MEG Sensor Selection for Neural Speech Decoding](../../reviews/meg-sensor-selection-for-neural-speech-decoding/)
+- Used in: [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../../reviews/classification-of-articulator-movements-and-movement-direction-from-se/), [Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization](../../reviews/decoding-chinese-speech-across-multiple-neural-conditions-via-eeg/), [Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex](../../reviews/decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human/), [Joint Spatial-Spectral Feature Space Clustering for Speech Activity Detection from ECoG Signals](../../reviews/joint-spatial-spectral-feature-space-clustering-for-speech-activity-detection-from-ecog-signals/), [MEG Sensor Selection for Neural Speech Decoding](../../reviews/meg-sensor-selection-for-neural-speech-decoding/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -1769,6 +1769,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding of Covert Vowel Articulation Using Electroencephalography Cor | 2016 |  |
 | doi-10.5220-0003769603700373 | 2012 |  |
 | Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+| Decoding vowels and consonants in spoken and imagined words using electrocorticographic signals in humans | 2011 |  |
 
 ## neural-speech-reconstruction-identification-test
 
