@@ -159,11 +159,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Lip & face video
 
 - [A Silent Speech System based on Permanent Magnet Articulography and Direct Synthesis](../a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis/) (2016). MFA mapping and whispered direct-synthesis output are standard; tested only on overt speech of non-impaired speakers, one speaker for intelligibility.
+- [Lip Reading in the Wild](../lip-reading-in-the-wild/) (2016). First result on the 500-word broadcast benchmark it built (61.1%, now 93.2%); the benchmark and its subtitle labels are the advance, not the network, and the OuluVS best-result claim is mismatched.
 - [LipNet: End-to-End Sentence-level Lipreading](../lipnet-end-to-end-sentence-level-lipreading/) (2016). First sentence-level lip reader with a CTC decoder, ahead of 67 earlier studies by design; its headline comparisons break: a word-level HMM baseline, a 10-minute panel, silent dictation untested.
 - [Lipreading with Long Short-Term Memory](../lipreading-with-long-short-term-memory/) (2016). Joint LSTM + pixel front end is ahead of 2015 lipreading, but pixel-input and recurrent word models predate it, and the 8.3-point gain is over linear SVMs, not HMMs.
 - [Combining Residual Networks with LSTMs for Lipreading](../combining-residual-networks-with-lstms-for-lipreading/) (2017). 3D-conv + ResNet + Bi-LSTM, which became the field default, and per-step training are standard only for lack of run counts; 83.0% trails audio-supervised 93.2% today.
 - [Comparing Phonemes and Visemes with DNN-based Lipreading](../comparing-phonemes-and-visemes-with-dnn-based-lipreading/) (2017). Phoneme vs viseme units and DNN-HMM are standard: Howell 2016 had the same direction and rejected the homophone account used here; word scores rest on an unablated bigram.
-- [Exploring ROI size in deep learning based lipreading](../exploring-roi-size-in-deep-learning-based-lipreading/) (2017). ROI coverage and resolution are standard: compared before, one corpus, no spread reported; the 27% gain mixes coverage with resolution; 5 of 7 within-row rank gaps are within test noise.
 
 ---
 
