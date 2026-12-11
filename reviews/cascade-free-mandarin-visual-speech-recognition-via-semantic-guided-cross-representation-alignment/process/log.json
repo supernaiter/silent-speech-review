@@ -1,0 +1,64 @@
+{
+ "slug": "cascade-free-mandarin-visual-speech-recognition-via-semantic-guided-cross-representation-alignment",
+ "stage": "final",
+ "steps": [
+  {
+   "step": "reading",
+   "by": "reader (language model)",
+   "output": "notes.json",
+   "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
+   "finished": "2026-12-11T03:56:58+00:00"
+  },
+  {
+   "step": "plan",
+   "by": "writer (language model)",
+   "output": "plan.json",
+   "what": "which of the 13 components the paper changes, and the topics to compare on",
+   "finished": "2026-12-11T03:46:41+00:00"
+  },
+  {
+   "step": "field counts",
+   "by": "script",
+   "output": "topic tables under components/",
+   "what": "ledger search per topic: population, usual approach, candidate state of the art",
+   "finished": "2026-12-11T03:56:37+00:00"
+  },
+  {
+   "step": "draft",
+   "by": "writer (language model)",
+   "output": "draft.md, claims-draft.md",
+   "what": "review written from the notes and counts only; every claim mapped to a note or a count",
+   "finished": "2026-12-11T03:51:02+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-11T03:55:30+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "9 accepted, 1 accepted in part, 0 rejected. Gates after triage: check_review 0 FAIL 0 WARN (body 6,964); verify_quotes 57 found, 0 missing; audit_tally exit 0 for both audits.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-11T03:57:27+00:00"
+  }
+ ],
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 57 found, 0 missing, 4 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-mandarin-sentence-lipreading-cascade-free-phonetic-supervision": "ok",
+  "topic counts M12-cmlr-lipreading-comparison-coverage": "ok"
+ },
+ "inputs": {
+  "notes_sha256": "8bbaf2dd32d6fa0474d11f334c8213a01a9d506dcaac175cc43400c00f681f02",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "method_sha256": "702806e32013d35a176e73807b42c4689d46a4dca1b860732dce3bfb23411183",
+  "method": "pipeline/SKILL.md"
+ },
+ "body_chars": {
+  "draft": 16249,
+  "final": 16616
+ }
+}

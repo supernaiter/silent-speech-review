@@ -285,6 +285,47 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Cross-brain transfer of high-performance intracortical speech and handwriting decoders |  |  |
 | Teaching Wav2Vec2 the language of the brain | 2025 |  |
 
+## cmlr-lipreading-comparison-coverage
+
+- Table: [`cmlr-lipreading-comparison-coverage.csv`](cmlr-lipreading-comparison-coverage.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Lip-reading decoders that report a character error rate on the CMLR test set (seen-speaker official split or an unseen-speaker split), including those the target cites (five with no source text, unclassified). Each study with text is labelled by: run-to-run spread reported for its CMLR result; an unseen-speaker CMLR test; and, for studies first public after Ma et al. (2022-02), whether its CMLR comparison lists Ma et al.'s result. Excluded: papers that mention CMLR without a CMLR lip-reading result, other languages, surveys, toolkits and the CMLR acronym used for other methods. Dated against 2026-03.
+- Used in: [Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment](../../reviews/cascade-free-mandarin-visual-speech-recognition-via-semantic-guided-cross-representation-alignment/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| LinProVSR: Linguistics-Knowledge Guided Progressive Disambiguation Network for Visual Speech Recognition | 2026 |  |
+| AudioVSR: Enhancing Video Speech Recognition with Audio Data | 2024 |  |
+| A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading |  |  |
+| Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading |  |  |
+| Visual Speech Recognition for Multiple Languages in the Wild |  |  |
+| LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers |  |  |
+| MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition |  |  |
+| Learning Cross-Lingual Visual Speech Representations | 2023 |  |
+| JEP-KD: Joint-Embedding Predictive Architecture Based Knowledge Distillation for Visual Speech Recognition |  |  |
+| Learning Speaker-Invariant Visual Features for Lipreading |  |  |
+| VALLR-Pin: Uncertainty-Factorized Visual Speech Recognition for Mandarin with Pinyin Guidance | 2025 |  |
+| VALLR-Pin: Uncertainty-Factorized Visual Speech Recognition for Mandarin with Pinyin Guidance |  |  |
+| MA-LipNet: Multi-Dimensional Attention Networks for Robust Lipreading | 2026 |  |
+| MA-LipNet: Multi-Dimensional Attention Networks for Robust Lipreading |  |  |
+| Multi-Dimensional Attention Networks for Robust Lipreading | 2026 |  |
+| Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment | 2026 |  |
+| Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment |  |  |
+| LoopVSR: A Loop Engineering Framework for Automated Repair of Visual Speech Recognition Inference Pipelines | 2026 |  |
+| LoopVSR: A Loop Engineering Framework for Automated Repair of Visual Speech Recognition Inference Pipelines | 2026 |  |
+| MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition | 2023 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers | 2023 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading | 2019 |  |
+| Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers | 2020 |  |
+| CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading | 2026 |  |
+| CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading | 2026 |  |
+| CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading | 2026 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading | 2026 |  |
+| CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading | 2026 |  |
+
 ## contactless-sensing-word-recognition-split
 
 - Table: [`contactless-sensing-word-recognition-split.csv`](contactless-sensing-word-recognition-split.csv) (6960 slot-filled, 49 pattern match, usual design in 8, 5 read in full)

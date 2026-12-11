@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-2603.21808",
+ "first_public": "2026-03",
+ "window": "prior before 2025-09; [concurrent] 2025-09 to 2026-09; [later] after 2026-09",
+ "setting": "Mandarin sentence-level lip reading (VSR and AVSR decoders with character output on Mandarin sentence corpora); CMLR decoders for the evaluation topic",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12",
+  "M13"
+ ],
+ "unchanged": {
+  "M01": "multitask training of character, phoneme and viseme branches",
+  "M02": "phoneme and viseme labels derived from the transcripts (pypinyin, fixed table)",
+  "M03": "length curriculum, AdamW, random crop and time masking",
+  "M04": "overt broadcast speech, audio removed",
+  "M05": "3D convolution plus pre-trained ResNet frames, Conformer",
+  "M07": "decoding and language model not stated",
+  "M08": "Chinese characters",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "CMLR references"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "mandarin-sentence-lipreading-cascade-free-phonetic-supervision",
+   "reuse": null,
+   "inclusion_rule": "Mandarin sentence-level lip-reading decoders labelled by intermediate-unit design (cascade, parallel phonetic supervision, direct characters, audio-unit alignment, speech intermediate)",
+   "metric": "CMLR CER (seen official split)"
+  },
+  {
+   "slot": "M12",
+   "topic": "cmlr-lipreading-comparison-coverage",
+   "reuse": null,
+   "inclusion_rule": "CMLR lip-reading decoders labelled by run spread, unseen-speaker test and whether the comparison lists Ma et al. 2022",
+   "metric": "CMLR CER seen and unseen"
+  }
+ ],
+ "standing": "CMLR seen 20.38 vs Ma et al. 9.1 (ten runs, prior) and 10.7 video-only no auxiliary; today 7.89 [concurrent] VALLR-Pin; unseen 38.23 vs SIFLip 32.16 (prior)"
+}

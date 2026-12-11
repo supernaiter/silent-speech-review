@@ -1,0 +1,12 @@
+{
+ "short": "Mandarin lip reading at 20.38% CER on CMLR, level with SIFLip but double the 9.1% of a cited, omitted earlier model; the cascade-free design is not shown to beat cascades.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "CMLR official seen-speaker split (20,418 test clips), video-only Mandarin sentence lip reading trained on CMLR alone, CER; unseen-speaker split with two held-out speakers as secondary",
+  "paper": "20.38% CER seen, 38.23% unseen, one run each [@yang2026cascadefree]",
+  "prior_best": "9.1±0.05% CER over ten runs, Ma et al., 61 h of CMLR video with audio-feature auxiliary targets and a language model trained on CMLR and news2016zh text; 10.7% for their predictor-free video model with the same language model [@ma2022visual]; unseen speakers 32.16%, SIFLip [@li2025siflip]",
+  "today": "7.89% CER, [concurrent] VALLR-Pin, Ma et al.'s model with a parallel toneless-pinyin decoder and LLM refinement [@sun2025vallrpin]",
+  "basis": "Same split and metric as Ma et al. (identical clip counts); Ma et al. decode with a Mandarin language model and the target states none, and the gap to their predictor-free video model is 9.68 points."
+ },
+ "position": "On the official CMLR split the paper's 20.38% CER [@yang2026cascadefree] (Table III) is level with SIFLip's 20.55% [@li2025siflip] but more than twice the 9.1% Ma et al. reported in 2022 over ten runs from the same 61 hours of video, with audio-derived auxiliary targets and an external-text language model [@ma2022visual]; the [concurrent] VALLR-Pin now reports 7.89% [@sun2025vallrpin], and on unseen speakers the paper's 38.23% trails SIFLip's 32.16%. Its phoneme and viseme branches with contrastive alignment (M06) are standard: 2 of 32 classified earlier Mandarin sentence decoders already supervise the visual encoder with phonetic units without a cascade (Appendix). The state-of-the-art claim (§I) fails: Table III omits Ma et al., which the paper cites, and the uncited SIFLip. Calling intermediate units \"essential\" (§III-D) rests on a direct baseline at 35.25%, while Ma et al.'s direct-character video model without audio targets reaches 10.7% on the same video. The within-model effects hold: the branches lower CER to 24.47% even when off at inference, and alignment is worth 3.96 points (Tables IV, V)<!--calc-->."
+}
