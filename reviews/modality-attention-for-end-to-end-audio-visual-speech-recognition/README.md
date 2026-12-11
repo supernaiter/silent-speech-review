@@ -146,11 +146,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Lip & face video
 
 - [A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading](../a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading/) (2019). Explicit tone stage is new in Mandarin lip reading but standard: no repeated runs, and its 1.59-point CER margin bundles tone with video attention; tone without video is worse (42.23%).
+- [Automatic Lip-Reading System Based on Deep Convolutional Neural Network and Attention-Based Long Short-Term Memory](../automatic-lip-reading-system-based-on-deep-convolutional-neural-network-and-attention-based-long-sho/) (2019). No shared measure: 88.2% on a private six-speaker digit set split at random by clip. Attention over frames had a 2016 precedent, and its 3.3-point lead rests on one run.
 - [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/) (2019). Deep 3D and flow each had priors, only their pairing was new; Kinetics pre-training is new and carries the gain, unrepeated; the margin over the published 83.0% is 1.07.
 - [Lipper: Synthesizing Thy Speech using Multi-View Lipreading](../lipper-synthesizing-thy-speech-using-multi-view-lipreading/) (2019). Multi-view input and LPC/LSP regression are standard; the view gain shrinks to +2-6% on two held-out speakers. Evaluation lacks STOI/ESTOI, ASR WER and transcription.
 - [Multi-Grained Spatio-temporal Modeling for Lip-reading](../multi-grained-spatio-temporal-modeling-for-lip-reading/) (2019). The 2D/3D mask fusion and Bi-ConvLSTM were new but are standard: 0.17-1.28-point LRW gains, LRW-1000 baseline copied, no spread; the SOTA claim fails against 84.33% (2018).
 - [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../recurrent-neural-network-transducer-for-audio-visual-speech-recognition/) (2019). First neural transducer for audio-visual speech, but the LRS3 gain mixes 31k h of data, external-LM baselines and the decoder; no spread, one test set: all changes standard.
-- [Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading](../spatio-temporal-fusion-based-convolutional-sequence-learning-for-lip-reading/) (2019). STFM and the convolutional encoder-decoder are standard: layout-keeping reduction predates it, baselines are weakened; LRW SOTA claim fails; LM use never stated.
 
 ---
 
