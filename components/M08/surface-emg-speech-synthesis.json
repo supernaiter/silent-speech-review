@@ -1,0 +1,432 @@
+{
+ "topic": "surface-emg-speech-synthesis",
+ "slot": "M08",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^title=[^|]*(synthes|to-speech|to speech|voicing|conversion|vocoder)(?=.*(surface_emg|muscle_activity|\\bs?EMG\\b|electromyograph|myoelectric))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Systems that produce audible speech (waveform or vocoder or spectral parameters rendered as audio) from surface EMG of the speaker's articulatory muscles, by direct mapping or by recognition then synthesis, classified by the unit they can output (phonemes or words from a small set versus read sentences) and by the speaking mode tested. Boundary: EMG recognizers with text or class output form the comparison population of all EMG speech decoders; EMG used beside audio, face-animation output, non-speech EMG and reviews are excluded; versions once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 3760,
+  "slot_filled_unique": 3268,
+  "string_match_folders": 14,
+  "string_match_unique": 13,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M08",
+  "design_slot_fill": 0.418,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "output_types=audio",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-taslp-2017-2738568",
+     "isca-diener15_interspeech",
+     "isca-diener20b_interspeech"
+    ]
+   },
+   {
+    "design": "output_types=other",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-kuratate99_eurospeech",
+     "isca-scheck23_interspeech"
+    ]
+   },
+   {
+    "design": "output_types=class_label",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.48550-arxiv.2407.21345"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "WER|MCD|word error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "mcdDb",
+   "value": 0,
+   "unit": null,
+   "raw": "EMG/audible unit selection: best MCD 5.75 and 5.19 (two sessions) on held-out data vs frame-based baseline (Fig 4); feasibility of proper speech output shown",
+   "pid": "isca-zahner14_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Env.CC 0.66 both datasets; PhonAcc 82.65% EMG-audio / 76.86% LibriTTS; WER 10.29/12.28",
+   "value": 0.66,
+   "unit": "Env.CC",
+   "raw": "best Env.CC=0.66 both datasets; PhonAcc 82.65% (EMG-test audio) / 76.86% (LibriTTS); WER 10.29/12.28 vs ~125 baseline",
+   "pid": "isca-scheck23_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER",
+   "value": 3.6,
+   "unit": null,
+   "raw": "closed-vocab human transcription WER (%): direct-transfer baseline 88.8, without throat electrode 64.6, ours 3.6 (94% relative error reduction); models pretrain",
+   "pid": "doi-10.18653-v1-2020.emnlp-main.445",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "MCD 4.71 vs 5.17 baseline (8.92% rel); AB 52.08/24.48/23.44%; speedup 93.7%",
+   "value": 4.71,
+   "unit": "MCD",
+   "raw": "mean MCD 4.71 vs baseline 5.17 (8.92% rel); conv ~3× realtime vs ~47.4× (93.7% faster); codebook ≤8000 vs 119800–159987 units",
+   "pid": "isca-diener15_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "session-dependent real-time baseline MCD (no normalization) ~7.4–9.8 typical, up to 17.14/14.71 for spk3 later blocks",
+   "value": 8.5,
+   "unit": "MCD",
+   "raw": "no-normalization dev MCD range 7.4–17.1 across blocks (spk3 17.14/14.71 at later blocks vs ~7.5–9.8 others); normalization + silent-mode eval shown in Fig2/Fig3",
+   "pid": "isca-diener20b_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER TAP-ETS",
+   "value": 19.77,
+   "unit": "wer_percent",
+   "raw": "19.77%",
+   "pid": "isca-han26f-tapets",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER",
+   "value": 32.3,
+   "unit": null,
+   "raw": "human transcription: evaluators 36.1% and 28.5% (avg 32.3%) vs 42.2% automatic; phoneme analysis: voicing and nasal-stop confusions; articulatory feature forced",
+   "pid": "doi-10.18653-v1-2021.acl-short.23",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "sEMG-only WER",
+   "value": 54.5,
+   "unit": "percent",
+   "raw": "~54.5% WER sEMG unimodal",
+   "pid": "arxiv-2606-09667-xmask",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "dtic-ada410037",
+  "isca-manabe03_eurospeech",
+  "doi-10.1109-asru.2005.1566521",
+  "doi-10.1109-icassp.2006.1660093",
+  "isca-jou06_interspeech",
+  "isca-walliczek06_interspeech",
+  "doi-10.1109-icassp.2007.366934",
+  "isca-wand07_interspeech",
+  "doi-10.5220-0001549601550162",
+  "isca-meltzner08_semgsubvoc",
+  "isca-hirayama94_icslp",
+  "isca-kuratate99_eurospeech"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2606-09667-xmask",
+   "key": "t:crossmodalmaskingforrobustsilentspeechsynthesisusingsemgandlipreading",
+   "title": "Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading | authors=del Blanco, Gimeno-Gomez, Navas, Martinez-Hinarejos, Hernaez | venue=arXiv 2606.0"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2738568",
+   "key": "t:emgtospeechdirectgenerationofspeechfromfacialelectromyographicsignals",
+   "title": "EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals | authors=M. Janke; L. Diener | venue=IEEE/ACM TASLP"
+  },
+  {
+   "pid": "doi-10.18653-v1-2020.emnlp-main.445",
+   "key": "t:digitalvoicingofsilentspeech",
+   "title": "Digital Voicing of Silent Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Digital Voicing of Silent Speech | intended_use_cases=noisy_environment, private_communication, speech_restoration, hands_busy_communic"
+  },
+  {
+   "pid": "doi-10.18653-v1-2021.acl-short.23",
+   "key": "t:animprovedmodelforvoicingsilentspeech",
+   "title": "An Improved Model for Voicing Silent Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An Improved Model for Voicing Silent Speech | intended_use_cases=speech_restoration, private_communication, noisy_environment | task_family=speech_re"
+  },
+  {
+   "pid": "doi-10.48550-arxiv.2407.21345",
+   "key": "t:towardsemgtospeechwithanecklaceformfactor",
+   "title": "Towards EMG-to-Speech with a Necklace Form Factor",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards EMG-to-Speech with a Necklace Form Factor | authors=P. Wu; R. Kaveh; R. Nautiyal; C. Zhang; A. Guo; A. Kachinthaya; T. Mishra; B. Yu;"
+  },
+  {
+   "pid": "isca-diener15_interspeech",
+   "key": "t:codebookclusteringforunitselectionbasedemgtospeechconversion",
+   "title": "Codebook Clustering for Unit Selection based EMG-to-Speech Conversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Codebook Clustering for Unit Selection based EMG-to-Speech Conversion | system_name=Unit-selection EMG-to-speech with two-stage k-means codebook clustering: sEMG (6-ch Varioport single elec"
+  },
+  {
+   "pid": "isca-diener18_interspeech",
+   "key": "t:investigatingobjectiveintelligibilityinrealtimeemgtospeechconversion",
+   "title": "Investigating Objective Intelligibility in Real-Time EMG-to-Speech Conversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Investigating Objective Intelligibility in Real-Time EMG-to-Speech Conversion | task_family=speech_reconstruction | Study.study_design=system_proposal | tested_population=healthy_volunteers | modal"
+  },
+  {
+   "pid": "isca-diener20b_interspeech",
+   "key": "t:cslemgarrayanopenaccesscorpusforemgtospeechconversion",
+   "title": "CSL-EMG Array: An Open Access Corpus for EMG-to-Speech Conversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=CSL-EMG Array: An Open Access Corpus for EMG-to-Speech Conversion | system_name=online EMG-to-Speech baseline: C-TD15 causal features (134Hz low/high split, 32ms/10ms Blackman, stacked"
+  },
+  {
+   "pid": "isca-han26f-tapets",
+   "key": "t:tapetstimealignedphonemeguidingforemgtospeechsynthesis",
+   "title": "TAP-ETS: Time Aligned Phoneme Guiding for EMG-to-Speech Synthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=TAP-ETS: Time Aligned Phoneme Guiding for EMG-to-Speech Synthesis | authors=Dongyub Han, Injune Hwang, Jaejun Lee, Jiwon Lee, Kyogu Lee | venue=Interspeech 2026 | doi=ISCA archive rec"
+  },
+  {
+   "pid": "isca-kuratate99_eurospeech",
+   "key": "t:audiovisualsynthesisoftalkingfacesfromspeechproductioncorrelates",
+   "title": "Audio-visual synthesis of talking faces from speech production correlates",
+   "year": 1999,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Audio-visual synthesis of talking faces from speech production correlates | authors=Takaaki Kuratate, Kevin G. Munhall, Philip E. Rubin, Eri"
+  },
+  {
+   "pid": "isca-scheck23_interspeech",
+   "key": "t:steganspeechtoelectromyographysignalconversionusinggenerativeadversarialnetworks",
+   "title": "STE-GAN: Speech-to-Electromyography Signal Conversion using Generative Adversarial Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=STE-GAN: Speech-to-Electromyography Signal Conversion using Generative Adversarial Networks | system_name=STE-GAN: vocoder-style GAN (HiFi-GAN/CARGAN-derived) generating 8ch"
+  },
+  {
+   "pid": "isca-scheck25_interspeech",
+   "key": "t:diffmvetsdiffusionbasedmultivoiceelectromyographytospeechconversionusingspeakeri",
+   "title": "DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets | venue=Proc. Interspeech 2025 | intended_use_cases=speech_restoratio"
+  },
+  {
+   "pid": "isca-wu24k_interspeech",
+   "key": "t:towardsemgtospeechwithanecklaceformfactor",
+   "title": "Towards EMG-to-Speech with a Necklace Form Factor",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards EMG-to-Speech with a Necklace Form Factor | system_name=wireless dry-electrode neckband EMG: 10 gold-plated 3D-printed electrodes (2c"
+  },
+  {
+   "pid": "isca-zahner14_interspeech",
+   "key": "t:conversionfromfacialmyoelectricsignalstospeechaunitselectionapproach",
+   "title": "Conversion from Facial Myoelectric Signals to Speech: A Unit Selection Approach",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Conversion from Facial Myoelectric Signals to Speech: A Unit Selection Approach | intended_use_cases=private_communication, noisy_environment, speech_restoration | task_fam"
+  }
+ ],
+ "usual_approach": {
+  "design": "recognition to text or class labels, no audible output",
+  "n": 10,
+  "tier": "confirmed",
+  "population_unique": 13,
+  "pids": [
+   "dtic-ada410037",
+   "isca-manabe03_eurospeech",
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.1109-icassp.2006.1660093",
+   "isca-jou06_interspeech"
+  ],
+  "note": "13 prior EMG speech decoders: 10 recognizers in the collection; 3 synthesizers below sentence level (Sugie 1985 five vowels; Lam 2006 eight words; Tsuji 2008 phoneme classification then synthesis)",
+  "tier_detail": "unique studies, classified by title and record text"
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-lee26r_interspeech",
+   "role": "sota",
+   "loc": "Abstract; Table 1",
+   "quote": "with a Word Error Rate (WER) of 11.89% on the"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2738568",
+   "role": "prior",
+   "loc": "Related Work, p. 37-38",
+   "quote": "70 % of these words can be synthesized",
+   "note": "describes the two earlier EMG synthesizers, Lam 2006 and Tsuji 2008"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "models trained on audible speech"
+  },
+  {
+   "pid": "isca-jou06_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the word error rate improves from 86.8% to 32.0% by using our"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2738568",
+   "role": "prior",
+   "loc": "Related Work, p. 35",
+   "quote": "Japanese vowels based on muscular",
+   "note": "describes Sugie and Tsunoda 1985"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 3,
+  "recall": 0.75,
+  "missed": [
+   "arxiv-2010.02960"
+  ]
+ },
+ "population_decisions": {
+  "included_prior_recognizers": {
+   "dtic-ada410037": "2001, HMM word classification",
+   "isca-manabe03_eurospeech": "2003, neural-network vowel classification (mimed)",
+   "doi-10.1109-asru.2005.1566521": "2005, HMM word recognition, audible and non-audible",
+   "doi-10.1109-icassp.2006.1660093": "2006, articulatory-feature classification",
+   "isca-jou06_interspeech": "2006, continuous HMM recognition, 108-word vocabulary",
+   "isca-walliczek06_interspeech": "2006, sub-word HMM recognition",
+   "doi-10.1109-icassp.2007.366934": "2007, multi-stream HMM decoding",
+   "isca-wand07_interspeech": "2007, wavelet front end for HMM recognition (merged with isca-wand07_emgwav)",
+   "doi-10.5220-0001549601550162": "2008, speaker-adaptive HMM recognition",
+   "isca-meltzner08_semgsubvoc": "2008, HMM word recognition in vocalized and subvocal modes (merged with isca-meltzner08_semg, isca-meltzner08-subvocal, isca-meltzner08_interspeech)"
+  },
+  "included_prior_synthesizers_cited": {
+   "Lam, Leong and Mak 2006 (doi:10.1109/MWSCAS.2006.382042)": "direct frame mapping, two channels, seven training phonemes, eight words; absent from the collection; described by Janke 2016",
+   "Tsuji, Bu, Arita and Ohga 2008 (doi:10.1142/S1469026808002119)": "phoneme classification then a synthesizer; absent from the collection; described by Janke 2016; the same group's EMBC 2005 phoneme classification for a speech synthesizer (doi:10.1109/IEMBS.2005.1615849) is merged into this line",
+   "Sugie and Tsunoda 1985 (doi:10.1109/TBME.1985.325564)": "vowel discrimination from perioral EMG driving a vowel synthesizer (speech prosthesis); absent from the collection; described by Janke 2016"
+  },
+  "excluded": {
+   "isca-hirayama94_icslp": "EMG to lip shape, no speech output",
+   "isca-kuratate99_eurospeech": "EMG to face motion (talking face), no acoustic output from EMG",
+   "isca-hussein07_interspeech": "electroglottograph pitch marking, no EMG decoder",
+   "isca-boucher07_interspeech": "acoustic correlates of muscle fatigue, no decoder"
+  },
+  "concurrent": {
+   "isca-deng09-semgdisord": "2009-09, recognition (merged with isca-deng09_interspeech)",
+   "isca-wand09_interspeech": "2009-09, recognition",
+   "doi-10.1016-j.specom.2009.12.002": "Speech Communication 2010, online 2009-12, recognition",
+   "doi-10.5220-0002814100220031": "BIOSIGNALS 2010-01, recognition of silent speech after spectral mapping",
+   "Lee 2010 (doi:10.1109/TBME.2010.2041455)": "online 2010-02, word-level acoustic feature prediction from EMG"
+  },
+  "later_synthesis": {
+   "isca-zahner14_interspeech": "2014, unit selection, same group",
+   "isca-diener15_interspeech": "2015, same group",
+   "doi-10.1109-taslp-2017-2738568": "2017, same group",
+   "arxiv-2010.02960": "2020, silent EMG with target transfer"
+  },
+  "named_by_janke_recognizers_not_in_collection": {
+   "Morse et al. 1986": "word recognition",
+   "Jorgensen et al. 2003": "non-audible word recognition"
+  }
+ },
+ "setting": "One setting across slots: speech decoders and synthesizers driven by surface EMG of the speaker's articulatory muscles; versions and further reports of one study merged by title; reviews, EMG used only beside audio, non-speech EMG and face-animation output excluded.",
+ "dated_counts": {
+  "cutoff": "prior = first public before 2009-03 (target first public 2009-09, Interspeech 2009, Brighton); [concurrent] = 2009-03 to 2010-03; [later] after 2010-03",
+  "population": "EMG speech decoders and synthesizers in the collection first public before 2009-03, plus synthesizers cited by Janke 2016 and not in the collection; speaking mode of the three cited synthesizers not established",
+  "prior_unique": 13,
+  "prior_text_or_class_output": 10,
+  "prior_audible_output": 3,
+  "prior_audible_output_sentence_level": 0,
+  "prior_audible_output_pids": [
+   "Sugie 1985",
+   "Lam 2006",
+   "Tsuji 2008"
+  ],
+  "prior_direct_mapping_emg": 1,
+  "prior_recognition_then_synthesis_emg": 2,
+  "concurrent_unique": 5,
+  "concurrent_audible_output": 1,
+  "all_signals_prior_synthesis_indexed": {
+   "n": 4,
+   "direct": 3,
+   "recognition_then_synthesis": 1,
+   "pids": [
+    "isca-kaburagi98_icslp",
+    "isca-engwall05_interspeech",
+    "icassp2007-hueber-eigentongue-ssi",
+    "icphs2007-hueber-ouisper"
+   ],
+   "note": "from the output-route topic table; none from EMG"
+  },
+  "target_cited_direct_priors": {
+   "Toda, Black and Tokuda 2004 (SSW5)": "EMA to spectrum by GMM, the method the target adapts",
+   "Nakagiri et al. 2006": "body-conducted unvoiced (acoustic) input, excluded"
+  }
+ },
+ "recall_note": "population: all EMG speech decoders in the collection first public before 2009-03",
+ "state_of_the_art": {
+  "pid": "isca-lee26r_interspeech",
+  "year": 2026,
+  "metric": "WER of speech synthesized from silent EMG, Gaddy single-speaker open-vocabulary test set, Whisper-medium, guided by an EMG-to-text recognizer refined by GPT-4 (8.93% on its own); no later result under the target condition",
+  "value": 11.89,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "used_by": [
+  "synthesizing-speech-from-electromyography-using-voice-transformation-techniques"
+ ]
+}

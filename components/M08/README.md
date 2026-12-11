@@ -362,6 +362,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Vocal-tract MRI studies (real-time, dynamic or cine MRI; 88 unique ledger studies whose ledger text names rtMRI, real-time or dynamic MRI, MRI-TIMIT, USC-TIMIT or the Vocal Tract Morphology MRI database), classified by what the study outputs: a descriptive analysis, an intermediate signal (contours, parameters), a phone/VCV/articulation-class label or class sequence, synthesized speech, or text scored by WER/CER/PER. Boundary: fMRI and structural-only MRI are outside unless the ledger names one of the rtMRI terms; synthesized speech scored by ASR WER counts as speech output, not text; a study can match several designs (full-text pattern counts, upper bounds); versions count once.
 - Used in: [Silent Speech and Emotion Recognition from Vocal Tract Shape Dynamics in Real-Time MRI](../../reviews/silent-speech-and-emotion-recognition-from-vocal-tract-shape-dynamics-in-real-time-mri/)
 
+## surface-emg-speech-synthesis
+
+- Table: [`surface-emg-speech-synthesis.csv`](surface-emg-speech-synthesis.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Systems that produce audible speech (waveform or vocoder or spectral parameters rendered as audio) from surface EMG of the speaker's articulatory muscles, by direct mapping or by recognition then synthesis, classified by the unit they can output (phonemes or words from a small set versus read sentences) and by the speaking mode tested. Boundary: EMG recognizers with text or class output form the comparison population of all EMG speech decoders; EMG used beside audio, face-animation output, non-speech EMG and reviews are excluded; versions once.
+- Used in: [Synthesizing Speech from Electromyography using Voice Transformation Techniques](../../reviews/synthesizing-speech-from-electromyography-using-voice-transformation-techniques/)
+
 ## ultrasound-to-speech-excitation-source
 
 - Table: [`ultrasound-to-speech-excitation-source.csv`](ultrasound-to-speech-excitation-source.csv) (3268 slot-filled, 51 pattern match, usual design in 3, 9 read in full)

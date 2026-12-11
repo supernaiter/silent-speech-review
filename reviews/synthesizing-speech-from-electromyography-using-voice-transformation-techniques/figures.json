@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Audible read Broadcast News sentences with parallel audio"
+     ],
+     "field": "Read sentences with parallel audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Training data from audible speech only."
+    },
+    "M02": {
+     "choice": [
+      "Parallel-audio MFCC 1-24 (0-24 for whisper) targets"
+     ],
+     "field": "Paired audio spectral targets",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Marker-offset alignment instead of DTW."
+    },
+    "M03": {
+     "choice": [
+      "Speaker- and session-dependent GMM"
+     ],
+     "field": "Speaker-dependent models",
+     "matched": null,
+     "verdict": "standard",
+     "note": "E4 normalization not reported."
+    },
+    "M04": {
+     "choice": [
+      "Audible test; silent test with audible-trained whisper mapping"
+     ],
+     "field": "Within one speaking mode; of 10 prior in the collection",
+     "n": 10,
+     "matched": 9,
+     "verdict": "standard",
+     "note": "Silent 79.8-94.90% WER against audible 33.3-91.90% over 27 sessions, both with predicted excitation."
+    },
+    "M05": {
+     "choice": [
+      "Five single-electrode EMG channels"
+     ],
+     "field": "Few-channel facial EMG",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Authors question whether five channels suffice."
+    },
+    "M06": {
+     "choice": [
+      "E4 features; joint-density GMM with MLPG and global variance"
+     ],
+     "field": "HMM recognizer; of 13 prior",
+     "n": 13,
+     "matched": 8,
+     "verdict": "standard",
+     "note": "GMM mapping from articulography moved to EMG; no later MCD on this corpus."
+    },
+    "M07": {
+     "choice": [
+      "Trigram Broadcast News LM, 108 words, in the ASR proxy only"
+     ],
+     "field": "None in synthesis",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LM weight selection data not stated."
+    },
+    "M08": {
+     "choice": [
+      "Sentence-level speech by direct mapping; F0 and power copied from audio, or noise excitation"
+     ],
+     "field": "Text or class output; of 13 prior",
+     "n": 13,
+     "matched": 10,
+     "verdict": "ahead",
+     "note": "First sentence-level speech output from EMG; prior EMG synthesis covered vowels, eight words or phonemes."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "–",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "–",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "One speaker (100.007, 100.018); 14 speakers, 27 sessions (EMG-PIT)"
+     ],
+     "field": "Per-speaker audible corpus",
+     "matched": null,
+     "verdict": "standard",
+     "note": "100.007 test: 12 distinct sentences read ten times."
+    },
+    "M12": {
+     "choice": [
+      "MCD; ASR WER on output; informal listening"
+     ],
+     "field": "Objective distortion plus ASR proxy",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Both sides of the 15.7% against 18.0% comparison are best-of figures; no significance test."
+    },
+    "M13": {
+     "choice": [
+      "Offline batch synthesis"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Real-time use discussed as future work."
+    }
+   }
+  }
+ ]
+}
