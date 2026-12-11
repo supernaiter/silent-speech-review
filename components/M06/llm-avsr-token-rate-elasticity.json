@@ -10255,6 +10255,42 @@
    "quote": "we reduce the length of AV speech units by removing adjacent repeating units",
    "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p",
    "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2510-04136-mome",
+   "role": "target",
+   "loc": "Sec. 4.1",
+   "quote": "For the main experiments, we compress the tokens via average pooling.",
+   "by": "mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2503.06362",
+   "role": "prior",
+   "loc": "Table I",
+   "quote": "SS 2.3 2.2 3.3 3.6",
+   "by": "mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "isca-koumparoulis20_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "During training, the decimation factor is selected uniformly over a 1-9 range, remaining constant within a batch.",
+   "by": "mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2503.11315",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Whisper A V-HuBERT LLaMA 3.2 3B 433 2.4 0.9",
+   "by": "mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2511.07253",
+   "role": "sota",
+   "loc": "Table IV",
+   "quote": "Omni-AVSR-ST(16,5) 58 433 2.0 27.1 1.9",
+   "by": "mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition",
+   "timing": "concurrent"
   }
  ],
  "known_item_recall": {
@@ -10520,6 +10556,7 @@
  },
  "used_by": [
   "adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms",
+  "mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition",
   "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p"
  ],
  "tally": {
@@ -11150,5 +11187,85 @@
    "unit": "% WER",
    "timing": "prior"
   }
+ },
+ "inclusion_rule_mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition": "Published rule (the same 739-study VSR/AVSR population classified by how the main text sets the token or frame sequence length given to the decoder), dated against 2025-10; adds sparse experts that run inside the LLM at every token rate. Boundary: a design counts once its passage is read; vision-language Matryoshka models are outside the population; versions count once.",
+ "dated_pattern_counts_mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition": {
+  "cutoffs": "first public relative to the target (2025-10): prior before 2025-04, [concurrent] 2025-04 to 2026-04, [later] after 2026-04; month from the arXiv id, else the year of any version of the study (2025 and 2026 without a month: date unresolved); versions grouped by record key; target excluded; keyword matches in the main text, related-work mentions included (upper bounds)",
+  "population_unique": 739,
+  "bins": {
+   "prior": 510,
+   "undated": 133,
+   "concurrent": 62,
+   "later": 34
+  },
+  "counts": {
+   "prior": {
+    "llm_decoder": 23,
+    "lora": 13,
+    "matryoshka": 1,
+    "elastic": 1,
+    "flops": 19,
+    "latency": 75
+   },
+   "concurrent": {
+    "llm_decoder": 24,
+    "matryoshka": 7,
+    "lora": 17,
+    "elastic": 1,
+    "latency": 19,
+    "flops": 8
+   },
+   "later": {
+    "llm_decoder": 24,
+    "lora": 15,
+    "matryoshka": 2,
+    "flops": 5,
+    "latency": 16
+   },
+   "undated": {
+    "llm_decoder": 18,
+    "lora": 5,
+    "latency": 25,
+    "flops": 10
+   }
+  },
+  "read_outcome": {
+   "prior": "matryoshka 1 and elastic inference 1, both Llama-MTSK (2025-03, same group): one LLM recogniser for four audio-video rate pairs with LoRA modules; the earlier one-model multi-rate VSR design is the MultiRate Ensemble (2020); LLM decoder named in 23",
+   "concurrent": "matryoshka 7 hits: Omni-AVSR (2025-11, same group, one model for three tasks and four rate pairs with LoRA), Llama-SMoP citing Llama-MTSK, and reference-list citations; elastic inference 1 (Omni-AVSR)",
+   "later": "matryoshka 2 hits, no matched multi-rate comparison with the target"
+  }
+ },
+ "usual_approach_mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition": {
+  "design": "a fixed token rate per trained model; one prior LLM recogniser serves several rates (Llama-MTSK, LoRA per scale)",
+  "n": 23,
+  "tier": "pattern match",
+  "population_unique": 510,
+  "pids": [
+   "arxiv-2409.12319",
+   "arxiv-2503.11315",
+   "arxiv-2503.06362"
+  ],
+  "note": "510 prior VSR/AVSR studies: LLM decoder named in 23; matryoshka 1; one-model multi-rate designs 2 (Llama-MTSK, MultiRate Ensemble); FLOPs 19, latency 75 (keyword matches, upper bounds)"
+ },
+ "state_of_the_art_mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition": {
+  "pid": "arxiv-2511.07253",
+  "year": 2025,
+  "metric": "LRS3 AVSR WER at (16,5), one model for three tasks and four rate pairs, Whisper-medium + Llama 3.2-1B, 433 h (Omni-AVSR-ST); a different encoder-LLM pair from any MoME result",
+  "value": 1.9,
+  "unit": "% WER",
+  "timing": "concurrent",
+  "confirmed_in_text": true
+ },
+ "known_item_recall_mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition": {
+  "seeds_in_wiki": 5,
+  "found": 5,
+  "recall": 1.0,
+  "seeds": [
+   "arxiv-2503.06362",
+   "arxiv-2409.12319",
+   "arxiv-2503.11315",
+   "arxiv-2511.07253",
+   "isca-koumparoulis20_interspeech"
+  ]
  }
 }
