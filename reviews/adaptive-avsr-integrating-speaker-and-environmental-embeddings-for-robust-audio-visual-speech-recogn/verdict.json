@@ -1,0 +1,12 @@
+{
+ "short": "Below the best noisy LRS3 results at publication (7.1% vs 4.1% word error at 0 dB babble); its noise and speaker embeddings each cut mean error by under 4%, and the speaker gain is noise information.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRS3 audio-visual WER with babble, side-speaker, music and natural noise added to the audio at -5 to 10 dB; LRS3 transcripts with VoxCeleb2 for pre-training",
+  "paper": "7.1% at 0 dB babble (mean of MUSAN and LRS3 babble), 3.4% side speaker, 2.8% music and natural, 1.58% clean, 87M parameters (Table 2)",
+  "prior_best": "MoHAVE-Large [@kim2025mohave]: 4.1% MUSAN babble, 2.3% LRS3 speech noise, 2.6% music and 2.6% natural at 0 dB (Table 5)",
+  "today": "1.7% at 0 dB MUSAN babble, the [concurrent] AVUR-LLM [@su2026avur] with an LLM decoder (Table 2)",
+  "basis": "Same corpus, test set and noise categories, but noise clips are drawn separately in each paper, the target's babble column averages MUSAN and LRS3 babble, and MoHAVE-Large is far larger; at base scale the target beats MoHAVE-Base on music and natural noise at 0 dB (2.8% vs 3.3% and 3.2%) and trails it on babble and speech noise."
+ },
+ "position": "On noisy LRS3 this system [@simic2026adaptive] was below the best when it appeared: 7.1% WER at 0 dB babble, 3.4% with a side speaker and 2.8% with music or natural noise, against 4.1%, 2.3% and 2.6% for MoHAVE-Large [@kim2025mohave] under the same four noise types, and the [concurrent] AVUR-LLM [@su2026avur] now reaches 1.7% at 0 dB babble. Both changed components are standard: 7 of 235 earlier AVSR decoders already condition on an acoustic-condition estimate and 3 on a speaker embedding (Appendix), and each embedding buys 0.15 to 0.16 points of mean WER (Table 1). The headline 13.4% reduction against AV-HuBERT is mostly the baseline: unadapted, the system already reaches 4.42% against 4.92% (Tables 1 and 2), a 10.2% reduction. By the authors' own analysis the \"speaker adaptation\" is noise conditioning carried by x-vectors (Sec. 5.3), and the noise embedding is trained and tested on the same four noise categories."
+}
