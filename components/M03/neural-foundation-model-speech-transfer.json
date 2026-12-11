@@ -800,6 +800,7 @@
   "decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models",
   "do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding",
   "eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding",
+  "leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces",
   "towards-unified-neural-decoding-with-brain-functional-network-modeling"
  ],
  "tally": {
@@ -1510,5 +1511,92 @@
    "arxiv-2511.21740"
   ],
   "recall": 1.0
+ },
+ "inclusion_rule_leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces": "As in the topic table (speech or language decoders from EEG, MEG or intracranial recordings that fine-tune a neural foundation model), with the chronology window of this target: prior = first public before 2025-03; [concurrent] 2025-03 to 2026-03 (target first public 2025-09, arXiv v1); [later] after 2026-03; training designs labelled per prior study.",
+ "prior_time_tally_leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces": {
+  "window": "prior = first public before 2025-03; [concurrent] 2025-03 to 2026-03 (target first public 2025-09, arXiv v1); [later] after 2026-03",
+  "population_prior_unique": 3,
+  "design_counts": [
+   {
+    "design": "single-dataset fine-tuning of the pretrained checkpoint",
+    "n": 3,
+    "of": 3,
+    "pids": [
+     "arxiv-2405.11459",
+     "arxiv-2501.06326",
+     "arxiv-2412.07236"
+    ]
+   },
+   {
+    "design": "multi-dataset instruction tuning before per-dataset fine-tuning",
+    "n": 0,
+    "of": 3
+   }
+  ],
+  "outside_population": [
+   {
+    "pid": "arxiv-2409.00101",
+    "first_public": "2024-09",
+    "timing": "prior",
+    "design": "multi-task instruction tuning across EEG datasets in one model",
+    "reason": "EEG tasks without speech decoding; cited by the target"
+   }
+  ],
+  "added": [
+   {
+    "pid": "arxiv-2412.07236",
+    "title": "CBraMod: A Criss-Cross Brain Foundation Model for EEG Decoding",
+    "first_public": "2024-12",
+    "timing": "prior",
+    "decision": "include (cited and rerun by the target; outside the collection)",
+    "design": "single-dataset fine-tuning of the pretrained checkpoint"
+   }
+  ]
+ },
+ "usual_approach_leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces": {
+  "design": "single-dataset fine-tuning of the pretrained checkpoint",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 3
+ },
+ "read_fulltext_leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces": [
+  {
+   "pid": "arxiv-2409.00101",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 2.3",
+   "quote": "we are the first to introduce instruction tuning to enable multi-task learning"
+  },
+  {
+   "pid": "arxiv-2412.07236",
+   "role": "prior",
+   "loc": "Appendix E.3; Table 9",
+   "quote": "CBraMod 4.0M 0.5373± 0.0108 0.4216± 0.0163 0.5383± 0.0096"
+  },
+  {
+   "pid": "arxiv-2506.23075",
+   "role": "sota",
+   "loc": "Appendix D.5; Table 14",
+   "quote": "CSBrain (Ours) 0.6004 ± 0.0187 0.5006 ± 0.0233 0.6003 ± 0.0192"
+  }
+ ],
+ "known_item_recall_leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces": {
+  "seeds": [
+   "arxiv-2405.11459",
+   "arxiv-2501.06326",
+   "arxiv-2412.07236"
+  ],
+  "found": 2,
+  "recall": 0.67,
+  "missed": [
+   "arxiv-2412.07236 (outside the collection)"
+  ]
+ },
+ "state_of_the_art_leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces": {
+  "pid": "arxiv-2506.23075",
+  "year": 2025,
+  "metric": "BCIC2020-3 five classes, participants pooled, competition test trials, balanced accuracy",
+  "value": 0.6004,
+  "unit": "balanced accuracy",
+  "timing": "concurrent"
  }
 }

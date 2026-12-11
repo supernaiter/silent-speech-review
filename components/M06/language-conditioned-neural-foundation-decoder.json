@@ -1228,7 +1228,8 @@
  },
  "deciding_priors_note": "Closest prior with the same design: arxiv-2509.24302 (LEAF, 2025-09, same group; not cited by the target), read in full.",
  "used_by": [
-  "eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding"
+  "eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding",
+  "leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces"
  ],
  "tally": {
   "slot_filled_unique": 7345,
@@ -1256,5 +1257,123 @@
   "unread": 0,
   "confirmed_unique": 25,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces": "As in the topic table (speech or language decoders from EEG, MEG or intracranial recordings that start from a checkpoint pretrained on large neural corpora, classified by how the class or text output is produced), with the chronology window of this target: prior = first public before 2025-03; [concurrent] 2025-03 to 2026-03 (target first public 2025-09, arXiv v1); [later] after 2026-03. The closest design cited by the target outside speech decoding (NeuroLM, EEG classification tasks) is labelled separately and not counted in the population.",
+ "prior_time_tally_leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces": {
+  "window": "prior = first public before 2025-03; [concurrent] 2025-03 to 2026-03 (target first public 2025-09, arXiv v1); [later] after 2026-03",
+  "population_prior_unique": 3,
+  "design_counts": [
+   {
+    "design": "per-task head on a fine-tuned or frozen neural checkpoint",
+    "n": 3,
+    "of": 3,
+    "pids": [
+     "arxiv-2405.11459",
+     "arxiv-2501.06326",
+     "arxiv-2412.07236"
+    ]
+   },
+   {
+    "design": "instruction-conditioned query transformer with text-label prototypes",
+    "n": 0,
+    "of": 3
+   }
+  ],
+  "concurrent_unique": 8,
+  "concurrent_pids": [
+   "arxiv-2504.21214",
+   "arxiv-2505.20480",
+   "arxiv-2506.12055",
+   "arxiv-2509.26301",
+   "arxiv-2511.21740",
+   "pmc-13521586-barista",
+   "arxiv-2601.21148",
+   "arxiv-2602.02494"
+  ],
+  "outside_population": [
+   {
+    "pid": "arxiv-2409.00101",
+    "title": "NeuroLM: A Universal Multi-task Foundation Model for Bridging the Gap between Language and EEG Signals",
+    "first_public": "2024-09",
+    "timing": "prior",
+    "design": "neural tokens added to the vocabulary of a pretrained language model that generates the answer; multi-task instruction tuning",
+    "reason": "EEG tasks without speech or language decoding; cited by the target as its closest precedent"
+   },
+   {
+    "pid": "arxiv-2103.00020",
+    "first_public": "2021-02",
+    "timing": "prior",
+    "design": "classification by cosine similarity to text embeddings of class names (images)",
+    "reason": "other signal; cited by the target"
+   },
+   {
+    "pid": "arxiv-2305.06500",
+    "first_public": "2023-05",
+    "timing": "prior",
+    "design": "instruction-aware Q-Former (images)",
+    "reason": "other signal"
+   }
+  ],
+  "added": [
+   {
+    "pid": "arxiv-2412.07236",
+    "title": "CBraMod: A Criss-Cross Brain Foundation Model for EEG Decoding",
+    "first_public": "2024-12",
+    "timing": "prior",
+    "decision": "include (cited and rerun by the target; outside the collection)",
+    "design": "per-task head on a fine-tuned neural checkpoint; BCIC2020-3 imagined speech"
+   }
+  ]
+ },
+ "usual_approach_leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces": {
+  "design": "per-task head on a fine-tuned or frozen neural checkpoint",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 3,
+  "pids": [
+   "arxiv-2405.11459",
+   "arxiv-2501.06326",
+   "arxiv-2412.07236"
+  ]
+ },
+ "state_of_the_art_leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces": {
+  "pid": "arxiv-2506.23075",
+  "year": 2025,
+  "metric": "BCIC2020-3 five classes, participants pooled, competition test trials, balanced accuracy (per-task head on a pretrained checkpoint); the target language path 0.5338 on its own split",
+  "value": 0.6004,
+  "unit": "balanced accuracy",
+  "timing": "concurrent"
+ },
+ "read_fulltext_leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces": [
+  {
+   "pid": "arxiv-2409.00101",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 2.2",
+   "quote": "we are the first to introduce instruction tuning to enable multi-task learning"
+  },
+  {
+   "pid": "arxiv-2509.24302",
+   "role": "target",
+   "loc": "v3 Sec. 2.4; v3 Table 7",
+   "quote": "The IQF and textual class prototypes are excluded from this classification path."
+  },
+  {
+   "pid": "arxiv-2412.07236",
+   "role": "prior",
+   "loc": "Appendix E.3; Table 9",
+   "quote": "Thus we get 6,000 64-channel 3-second EEG samples"
+  }
+ ],
+ "known_item_recall_leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces": {
+  "seeds": [
+   "arxiv-2405.11459",
+   "arxiv-2501.06326",
+   "arxiv-2412.07236"
+  ],
+  "found": 2,
+  "recall": 0.67,
+  "missed": [
+   "arxiv-2412.07236 (outside the collection)"
+  ]
  }
 }

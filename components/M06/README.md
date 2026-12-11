@@ -4643,7 +4643,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`language-conditioned-neural-foundation-decoder.csv`](language-conditioned-neural-foundation-decoder.csv) (7345 slot-filled, 62 pattern match, usual design in 7, 3 read in full)
 - Inclusion rule: Speech or language decoders from EEG, MEG or intracranial recordings that start from a checkpoint pretrained on large neural corpora (a neural foundation model), classified by how the class or text output is produced: a per-task head, a pretrained language model that generates text, or an instruction-conditioned query transformer that matches neural embeddings to text embeddings of class names. Boundary: speech-audio or video foundation models, reviews, surveys, data platforms and decoders trained from scratch are excluded; versions of one study count once; studies first public from 2026-02 on are concurrent or later and are not counted as prior.
-- Used in: [EEG-PRIME: Prototype-Aligned Representation Learning with Multi-Level Conditioning for EEG Decoding](../../reviews/eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding/)
+- Used in: [EEG-PRIME: Prototype-Aligned Representation Learning with Multi-Level Conditioning for EEG Decoding](../../reviews/eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding/), [LEAF: Language-EEG Aligned Foundation Model for Brain-Computer Interfaces](../../reviews/leaf-language-eeg-aligned-foundation-model-for-brain-computer-interfaces/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
