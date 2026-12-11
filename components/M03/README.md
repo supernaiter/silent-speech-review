@@ -6,7 +6,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`adversarial-speaker-removal-from-signal-encoder.csv`](adversarial-speaker-removal-from-signal-encoder.csv) (1526 slot-filled, 18 pattern match, usual design in 6, 3 read in full)
 - Inclusion rule: Studies that decode speech or text from a non-acoustic speech signal (lip or face video, articulatory imaging, EMG, EEG/ECoG/intracortical) and train the signal encoder against a speaker, subject or session classifier (gradient reversal, entropy-maximising or confusion loss, mutual-information penalty, or a VAE split of identity and content) to remove identity from the content representation. Boundary: GAN discriminators on the generated audio, plain multi-speaker training, and speaker classifiers used only for evaluation are excluded; versions count once; the pattern match is an upper bound.
-- Used in: [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../../reviews/cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/), [Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models](../../reviews/decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models/), [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../../reviews/improving-speaker-independent-lipreading-with-domain-adversarial-training/), [Speaker disentanglement in video-to-speech conversion](../../reviews/speaker-disentanglement-in-video-to-speech-conversion/), [Subject Disentanglement Neural Network for Speech Envelope Reconstruction from EEG](../../reviews/subject-disentanglement-neural-network-for-speech-envelope-reconstruction-from-eeg/), [Zero-Shot Personalized Lip-to-Speech Synthesis with Face Image Based Voice Control](../../reviews/zero-shot-personalized-lip-to-speech-synthesis-with-face-image-based-voice-control/)
+- Used in: [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../../reviews/cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/), [Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models](../../reviews/decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models/), [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../../reviews/improving-speaker-independent-lipreading-with-domain-adversarial-training/), [Learning Speaker-Invariant Visual Features for Lipreading](../../reviews/learning-speaker-invariant-visual-features-for-lipreading/), [Speaker disentanglement in video-to-speech conversion](../../reviews/speaker-disentanglement-in-video-to-speech-conversion/), [Subject Disentanglement Neural Network for Speech Envelope Reconstruction from EEG](../../reviews/subject-disentanglement-neural-network-for-speech-envelope-reconstruction-from-eeg/), [Zero-Shot Personalized Lip-to-Speech Synthesis with Face Image Based Voice Control](../../reviews/zero-shot-personalized-lip-to-speech-synthesis-with-face-image-based-voice-control/)
 
 ## articulatory-recognizer-speaker-adaptation
 
@@ -2835,6 +2835,72 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Table: [`lipreading-sequence-level-metric-training.csv`](lipreading-sequence-level-metric-training.csv) (1526 slot-filled, 1178 pattern match, usual design in 29, 9 read in full)
 - Inclusion rule: Lip-reading, VSR and AVSR decoders of the shared population (610 unique, dated against 2020-03), classified by whether training goes beyond token-level cross-entropy with teacher forcing or CTC through (a) a policy-gradient or other reinforcement-learning objective with a task-metric reward, (b) sequence-level expected-error training (MWER, minimum Bayes risk, sMBR, MPE), or (c) sampling from the decoder's own outputs during training (scheduled sampling, professor forcing). Boundary: MMI is sequence-discriminative but not error-based and is counted separately as a mention; reinforcement learning used only for fusion weights or attention boundaries counts as (a) only when its reward is a recognition metric; mentions in background or reference lists are not uses; versions merged; target excluded. A term step over the texts of the whole collection (all signal types) checks the same three designs.
 - Used in: [Leveraging Modality-specific Representations for Audio-visual Speech Recognition via Reinforcement Learning](../../reviews/leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l/), [Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading](../../reviews/pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading/)
+
+## lipreading-visual-text-contrastive-objective
+
+- Table: [`lipreading-visual-text-contrastive-objective.csv`](lipreading-visual-text-contrastive-objective.csv) (1526 slot-filled, 38 pattern match, usual design in 22, 5 read in full)
+- Inclusion rule: Visual speech decoders (lip or face video in, text out: lip reading, audio-visual speech recognition, cued speech) whose main text matches the keyword set for contrastive or alignment objectives with text, word or linguistic embeddings; each included study labelled by whether its training objective contrasts visual features with text or word embeddings (InfoNCE, CLIP-style matching, frame-level video-text similarity). Boundary: audio-visual contrastive or self-supervised pretraining without text, supervised contrastive among visual clips of the same word, contrastive decoding at inference, synthesis, separation, forgery detection, perception studies, surveys and non-video signals (EEG, MEG, fMRI, EMG) are excluded or labelled no; versions merged by title; dated against 2025-06 (prior before 2024-12, [concurrent] 2024-12 to 2025-12, [later] after 2025-12).
+- Used in: [Learning Speaker-Invariant Visual Features for Lipreading](../../reviews/learning-speaker-invariant-visual-features-for-lipreading/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| LinProVSR: Linguistics-Knowledge Guided Progressive Disambiguation Network for Visual Speech Recognition | 2026 |  |
+| VHASR: A Multimodal Speech Recognition System With Vision Hotwords |  |  |
+| MISP-Meeting: A Real-World Dataset with Multimodal Cues for Long-form Meeting Transcription and Summarization | 2025 |  |
+| Zero-shot keyword spotting for visual speech recognition in-the-wild | 2018 |  |
+| A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading |  |  |
+| Seeing wake words: Audio-visual Keyword Spotting | 2020 |  |
+| An Attention Self-supervised Contrastive Learning based Three-stage Model for Hand Shape Feature Representation in Cued Speech |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading |  |  |
+| arxiv-2206.07684 |  |  |
+| VATLM: Visual-Audio-Text Pre-Training with Unified Masked Prediction for Speech Representation Learning |  |  |
+| Cross-Modal Mutual Learning for Cued Speech Recognition |  |  |
+| A Multi-Purpose Audio-Visual Corpus for Multi-Modal Persian Speech Recognition: the Arman-AV Dataset |  |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices |  |  |
+| AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations |  |  |
+| Deep Visual Forced Alignment: Learning to Align Transcription with Talking Face Video |  |  |
+| SynthVSR: Scaling Up Visual Speech Recognition With Synthetic Supervision |  |  |
+| Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition |  |  |
+| MIR-GAN: Refining Frame-Level Modality-Invariant Representations with Adversarial Network |  |  |
+| AV-CPL: Continuous Pseudo-Labeling for Audio-Visual Speech Recognition |  |  |
+| Computation and Parameter Efficient Multi-Modal Fusion Transformer for Cued Speech Recognition |  |  |
+| Robust Audiovisual Speech Recognition Models with Mixture-of-Experts |  |  |
+| AVE Speech: A Comprehensive Multi-Modal Dataset for Speech Recognition Integrating Audio, Visual, and Electromyographic Signals |  |  |
+| Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation |  |  |
+| VALLR: Visual ASR Language Model for Lip Reading |  |  |
+| CoGenAV: Versatile Audio-Visual Representation Learning via Contrastive-Generative Synchronization |  |  |
+| UniCUE: Unified Recognition and Generation Framework for Chinese Cued Speech Video-to-Speech Generation |  |  |
+| Cued-Agent: A Collaborative Multi-Agent System for Automatic Cued Speech Recognition |  |  |
+| Scalable Frameworks for Real-World Audio-Visual Speech Recognition |  |  |
+| Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment | 2026 |  |
+| Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment |  |  |
+| Diffusion Large Language Models for Visual Speech Recognition | 2026 |  |
+| A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR | 2026 |  |
+| A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR | 2026 |  |
+| Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition | 2026 |  |
+| Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition |  |  |
+| Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition | 2026 |  |
+| Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition | 2026 |  |
+| Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition |  |  |
+| Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition | 2026 |  |
+| NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Learning for Robust Visual Speech Recognition | 2026 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| Not Only Vision: Evolve Visual Speech Recognition via Peripheral Information |  |  |
+| Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping | 2023 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| Visual Units and Confusion Modelling for Automatic Lip-reading | 2016 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
+| VALLR: Visual ASR Language Model for Lip Reading | 2025 |  |
+| Visual Units and Confusion Modelling for Automatic Lip-reading | 2016 |  |
+| MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation |  |  |
+| AVATAR: Unconstrained Audiovisual Speech Recognition | 2022 |  |
+| AVATAR: Unconstrained Audiovisual Speech Recognition | 2022 |  |
+| Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition | 2026 |  |
+| Speech Recognition Models are Strong Lip-readers |  |  |
+| CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading |  |  |
 
 ## llm-avsr-sparse-expert-adaptation
 
