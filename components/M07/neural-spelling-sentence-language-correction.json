@@ -1,0 +1,2637 @@
+{
+ "topic": "neural-spelling-sentence-language-correction",
+ "slot": "M07",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(spell|speller|letter-by-letter|handwrit|character-level|letters? (sequence|stream))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Neural decoders (intracortical, ECoG, sEEG, scalp EEG, MEG) that decode a sequence of letters, characters or syllables and turn it into sentences with a language model, first public before 2024-07 (target first public 2025-01: prior before 2024-07, [concurrent] 2024-07 to 2025-07, [later] after 2025-07). Boundary: selection interfaces with word completion only (cursor typing, switch scanning), word- or phoneme-level speech decoders, non-neural signals, reviews and data sets are excluded; versions and reports of one experiment count once. Design compared: how the language model meets the decoder (per-step probabilities into beam search, fusion or rescoring, versus a generative model fine-tuned on synthetic decoder errors that rewrites a discrete letter string).",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 120,
+  "slot_filled_unique": 119,
+  "string_match_folders": 188,
+  "string_match_unique": 159,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M07",
+  "design_slot_fill": 0.013,
+  "sparse": true,
+  "design_values": [
+   {
+    "design": "information_availability=runtime_available",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "rs-7306546-seeg-innerspeech",
+     "arxiv-2607.26751"
+    ]
+   },
+   {
+    "design": "target_relation=language_prior",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607.26751"
+    ]
+   },
+   {
+    "design": "InformationUse.use_stage=training",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.36687-myocodec"
+    ]
+   },
+   {
+    "design": "InformationUse.retrieval_scope=12 public emg corpora",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.36687-myocodec"
+    ]
+   },
+   {
+    "design": "InformationUse.retrieval_scope=official train partitions",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.36687-myocodec"
+    ]
+   },
+   {
+    "design": "InformationUse.access_class=normally_available",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.36687-myocodec"
+    ]
+   },
+   {
+    "design": "InformationUse.information_consumer=myocodec codec model",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.36687-myocodec"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "llm",
+    "n": 56,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2604.05605",
+     "arxiv-2604.15374-lfa",
+     "arxiv-2607-26751-phonchar",
+     "arxiv-2608-18114-natsent",
+     "arxiv-2609.36687-myocodec"
+    ]
+   },
+   {
+    "design": "ngram",
+    "n": 21,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2502.05762",
+     "arxiv-2607-26751-phonchar",
+     "arxiv-2608-18114-natsent",
+     "doi-10.1038-s41593-026-02303-2",
+     "doi-10.1109-tbme.2026.3691322"
+    ]
+   },
+   {
+    "design": "synthetic_noise",
+    "n": 11,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2608-18114-natsent",
+     "arxiv-2609.36736",
+     "doi-10.1109-tbme.2026.3691322",
+     "doi-10.1002-advs.202505492",
+     "pmc-12561361-handtraj"
+    ]
+   }
+  ],
+  "metric_pattern": "CER|character error|WER|word error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "WER on a single-word example; decimal edit-error score",
+   "value": 0.0,
+   "unit": "percent",
+   "raw": "0.0",
+   "pid": "arxiv-2606.07435",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "BTT-RNN Word-Recall err freq/infreq/rare = .020/.086/.184; Word-CER .010/.040/.079 — gap across tiers despite 4.2% WER",
+   "value": 0.184,
+   "unit": null,
+   "raw": "err",
+   "pid": "isca-huang25j_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "offline autocorrect: CER 0.89%, WER 3.4% (custom 50k-word bigram LM)",
+   "value": 0.89,
+   "unit": "percent",
+   "raw": "character error rate fell to 0.89%",
+   "pid": "doi-10.1038-s41586-021-03506-2",
+   "year": 2021,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "1.5",
+   "value": 1.5,
+   "unit": "% WER",
+   "raw": "attempted-handwriting WER (cited demo)",
+   "pid": "pmc-13317629-fullstack",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "word error rate",
+   "value": 1.6,
+   "unit": "percent",
+   "raw": "word error rate during typing",
+   "pid": "doi-10.1038-s41593-026-02218-y",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "CORP CER SD",
+   "value": 1.75,
+   "unit": "percent",
+   "raw": "1.75",
+   "pid": "arxiv-2311.03611",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "ours overlapped WER",
+   "value": 1.83,
+   "unit": "percent",
+   "raw": "1.83",
+   "pid": "arxiv-2403.16071",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "CER at best config (acoustic+ch1, 3 layers, 47min train)",
+   "value": 1.91,
+   "unit": "cer_percent",
+   "raw": "3 8.44 1.91 47",
+   "pid": "doi-10.15439-2017f153",
+   "year": 2017,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "CER %",
+   "value": 2.0,
+   "unit": null,
+   "raw": "seen-texts CER 7.3->2.0%",
+   "pid": "doi-10.1109-access.2025.3612004",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T18 handwriting CER %, decoder from scratch on one session",
+   "value": 2,
+   "unit": "percent",
+   "raw": "",
+   "pid": "pmc-12871243-xbrain",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1611.05358",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=edit-distance error rates and unigram BLEU | vocabulary_regime=open_vocabulary | technical_essence=Watch Listen Attend Spell: VGG-M conv front-end (5 gray frames, 512-dim fc6) + LSTM encoder; 13-dim MFCC LSTM encoder; LSTM transducer decoder wi",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "arxiv-1705.07771",
+   "key": "t:simulationexperimentofbcibasedonimaginedspeecheegdecoding",
+   "title": "Simulation Experiment of BCI Based on Imagined Speech EEG Decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "on synthetic pairs | technical_essence=max-probability label via greedy/dynamic programming | extra.Output.output_kind=character-level edit distance + training loss per iteration | extra.Configuration.configuration_scope=EEGnet on synthetic sentence sequ",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| title=Deep Audio-Visual Speech Recognition | Study.research_objective=TM-CTC and TM-seq2seq AVSR (Watch-Listen-Attend-Spell style dual encoders): LRS2-BBC release + LRS3-TED eval; V/A/AV WER with extLM; noisy-0dB-babble fine-tuning; MV-LRS/LRS",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera,microphone)"
+  },
+  {
+   "pid": "arxiv-1810.03414",
+   "key": "p:arxiv-1810.03414",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y densely stacking shared layers at multiple depths | task_family=isolated_word_recognition | task_encoding=letter_name_spelling | ProductionCondition.activity_origin=attempted_speech | elicitation=instructed_content | modalities=microphone, opt",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone,optical_camera)"
+  },
+  {
+   "pid": "arxiv-1811.05250",
+   "key": "t:modalityattentionforendtoendaudiovisualspeechrecognition",
+   "title": "Modality Attention for End-to-End Audio-visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "1-dim filterbanks (25ms win/10ms step) + lip ROI video | representation_kind=listener 4xBLSTM-256, watcher CNN+2xBLSTM, speller 1xLSTM-512; modality scoring 50 LSTM cells | representation_kind=CER% per SNR | technical_essence=per-timestep LSTM-s",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera,microphone)"
+  },
+  {
+   "pid": "arxiv-2002.01116",
+   "key": "t:abcibasedsmarthomesystemcombinedwitheventrelatedpotentialsandspeechimagerytask",
+   "title": "A BCI based Smart Home System Combined with Event-related Potentials and Speech Imagery Task",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s | Dataset.collection_protocol=36 target objects in 4-room Unity virtual smart home (door/light actions + alphanumeric speller); target vs non-target ERP with optional imagined-speech condition | Representation.transformation_definition=epochs",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "arxiv-2009.02110",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "isorder prevalence EU | speech-difficulties prevalence EU | WHO survey prevalence 70 countries | market annual growth | spelling accuracy (cited) | audio-only word acc (cited) | EMG-only word acc (cited) | audio+EMG word acc (cited) | cited data",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "arxiv-2210.06472",
+   "key": "t:innerspeechrecognitionthroughelectroencephalographicsignals",
+   "title": "Inner speech recognition through electroencephalographic signals",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "inner+pronounced+visualized, 3 sessions x 200 words, 3 sessions x 200 words; 50 trials/word (40 inner + 10 pronounced, spelled-out counts kept in description) | dataset_description=Imagined Speech: vowels a/e/i/o/u + 6 Spanish words incl adelan",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "arxiv-2308.06533",
+   "key": "t:knowledgedistilledensemblemodelforsemgbasedsilentspeechinterface",
+   "title": "Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ve=Lightweight sEMG SSI: classify 26 NATO-alphabet words (3900 samples, 5 subjects) via KD-distilled ResNet ensemble -> spelling-based unambiguous English word generation; end-to-end COTS solution. | task_family=spelling_text_entry | extra.Task.",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: surface_emg)"
+  },
+  {
+   "pid": "arxiv-2311.03611",
+   "key": "t:plugandplaystabilityforintracorticalbraincomputerinterfacesaoneyeardemonstration",
+   "title": "Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Brain-to-Text Communication | venue=NeurIPS 2023; v1 | Study.research_objective=CORP continual online recalibration for handwriting iBCI (T5, 403 days): unsupervised recalibration after each sentence maintains 93.84%±2.28 accuracy, CER 6.35±1.75 vs",
+   "decision": "include",
+   "reason": "prior: Fan et al. 2023, intracortical handwriting decoder with RNN and language model over 15 sessions",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2403.16071",
+   "key": "t:landmarkguidedcrossspeakerlipreadingwithmutualinformationregularization",
+   "title": "Landmark-Guided Cross-Speaker Lip Reading with Mutual Information Regularization",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "al speech recognition of GRID sentences from silent video; evaluated under overlapped (seen) and unseen speaker splits; character-level beam-10 decode, no external LM. | intended_use_cases=assistive_text_entry, noisy_environment, private_communication | e",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "arxiv-2406.00901",
+   "key": "t:robustmultimodalspeechinpaintingasequencetosequenceapproach",
+   "title": "Robust Multi-Modal Speech In-Painting: A Sequence-to-Sequence Approach",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ss); decoder 3x BLSTM-256 + dense-64 mel; lambda 0.001 multi-task CE+MSE | technical_essence=Mel in-painting + optional spell-check CE (Grid dictionary); seq2seq | extra.Output.output_kind=PESQ/STOI/PSNR/MSE + CER/WER | extra.Configuration.confi",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera,microphone)"
+  },
+  {
+   "pid": "arxiv-2408.12500",
+   "key": "t:whispermaskanoisesuppressivemasktypemicrophoneforwhisperspeech",
+   "title": "WhisperMask: A Noise Suppressive Mask-Type Microphone for Whisper Speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eriment | Study.unit_of_analysis=Acoustic impulse-response/SNR measurements; subjective audio-quality clip ratings; and character-level speech-recognition scoring from prompted utterances. | extra.Task.target=Capture audible natural or whispered speech wi",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone)"
+  },
+  {
+   "pid": "arxiv-2502.05762",
+   "key": "t:noninvasiveelectromyographicspeechneuroprosthesisageometricperspective",
+   "title": "Non-invasive electromyographic speech neuroprosthesis: a geometric perspective",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d WER 14%. | Claim.claim_scope=Appendix DATA SMALL-VOCAB; not main open-vocabulary speech result. | claim=NATO-codeword spelling experiments report per-subject CER below the source-reported 96% chance level in four participants. | Claim.claim_sc",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: surface_emg)"
+  },
+  {
+   "pid": "arxiv-2502.17480",
+   "key": "t:braintotextdecodinganoninvasiveapproachviatyping",
+   "title": "Brain-to-Text Decoding: A Non-invasive Approach via Typing",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "R 32%, EEG 67%; best MEG 19%, perfect sentences; decoding relies on motor processes + linguistic content. | task_family=spelling_text_entry | intended_use_cases=assistive_text_entry, research_of_inner_speech | language=Spanish (memorized sentenc",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "arxiv-2506.05320",
+   "key": "t:generalizablerealtimeneuraldecodingwithhybridstatespacemodels",
+   "title": "Generalizable, real-time neural decoding with hybrid state-space models",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "st causal online decoding + multi-dataset pretraining generalization across sessions/animals/tasks (NHP reaching, human handwriting, human attempted-speech phonemes) | Study.unit_of_analysis=per-task decoding: mean R2 NHP reaching, character acc ha",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2509.00030",
+   "key": "t:signbindllmmultistagemodalityfusionforsignlanguagetranslation",
+   "title": "SignBind-LLM: Multi-Stage Modality Fusion for Sign Language Translation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sion for Sign Language Translation | Study.research_objective=Decompose SLT into expert streams (continuous sign, fingerspelling, lipreading) -> gated fusion transformer with learned temporal alignment -> pretrained Flan-T5 LLM; SOTA on How2Sign",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "arxiv-2509.03111",
+   "key": "t:handwritingimageryeegclassificationbasedonconvolutionalneuralnetworks",
+   "title": "Handwriting Imagery EEG Classification based on Convolutional Neural Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2509.03111 | title=Handwriting Imagery EEG Classification based on Convolutional Neural Networks | venue=arXiv 2025; v1 | Study.research_objective=",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "arxiv-2510.19832",
+   "key": "t:lowlatencyneuralinferenceonanedgedeviceforrealtimehandwritingrecognitionfromeegs",
+   "title": "Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2510.19832 | title=Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals | authors=Ovishake Sen, Raghav Soni, Darpan Virmani, Akshar Parekh, Patrick Lehman, Sar",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2512.16518",
+   "key": "t:posterrecognizinghiddenintheearprivatekeyforreliablesilentspeechinterfaceusingmu",
+   "title": "Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r-ID, an ANC earbud SSI combining in-ear whisper audio and ultrasonic ear-canal dynamic motion (ECDM) features for word spelling and speaker authentication through shared/multi-task learning. | source_coverage={'checked_pages': [1, 2, 3, 4, 5],",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: active_acoustic_sensing)"
+  },
+  {
+   "pid": "arxiv-2604.05605",
+   "key": "t:interactanaidrivenextendedrealityframeworkforaccessiblecommunicationfeaturingrea",
+   "title": "INTERACT: An AI-Driven Extended Reality Framework for Accessible Communication Featuring Real-Time Sign Language Interpretation and Emotion Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nt users | extra.Limitation.limitation=750-sign ISL vocabulary insufficient for comprehensive business discourse; fingerspelling fallback reduces fluency | extra.Limitation.limitation=limited facial-expression integration (manual signing priorit",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone)"
+  },
+  {
+   "pid": "arxiv-2604.15374-lfa",
+   "key": "t:aligningtheimaginedlatentfunctionalalignmentinvisualimagerydecodingfromfmridata",
+   "title": "Aligning the Imagined: Latent Functional Alignment in Visual Imagery Decoding from fMRI Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cts 1,2,5,7 (most runs); retrieval pool = NSD train (excl. shared1000 test); COCO captions for 5 shared1000 stimuli + 1 handwritten | Claim.claim_scope=A small voxel-space latent functional alignment module added to a frozen perception decoder, wit",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: fmri)"
+  },
+  {
+   "pid": "arxiv-2606.07435",
+   "key": "t:thelipreadinggapdovsrmodelsperceivevisualspeechlikehumanlipreaders",
+   "title": "The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders?",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "subset (2,189 words); external pretrained model LRS3 WERs are quoted from original papers. | evaluator_chain=Word-level/character-level Levenshtein errors; Phonemizer + Azure 22-viseme mapping for phoneme/viseme scoring. | EvaluationProtocol.normalization",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: unknown)"
+  },
+  {
+   "pid": "arxiv-2607-26751-phonchar",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | authors=Zamora Vera (UOC), Gonzalez-Lopez (U",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2607.12071",
+   "key": "t:beyondparalleltrackinginteractivemultifeaturefusiondrivessemanticreconstructionf",
+   "title": "Beyond Parallel Tracking: Interactive Multi-Feature Fusion Drives Semantic Reconstruction from Non-invasive Brain Recordings",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Reference.reference_timing=Story transcripts aligned with spoken narrative content; text generation is compared over character-level local 20-second sliding windows. | representation_kind=Static 300-dimensional CBOW Word2Vec vectors; context window 10;",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "arxiv-2607.26751",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | arxiv_id=2607.26751v1 | paper_version=arXiv",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "arxiv-2607.26751-convmamba",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2607.26751-convmamba | title=Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | authors=Lucas Zamora Vera, Jose A. Gonzalez-",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2608-18114-natsent",
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasivebrainrecordings",
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ror; cross-subject generalization via uniform weight averaging | Study.study_design=controlled_experiment | task_family=spelling_text_entry | acoustic_mode=no_vocalization | elicitation=instructed_content | sensor_hardware=MEG recordings during",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2608.18114",
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasivebrainrecordings",
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "an bounded automated hyperparameter search improve subject validation and cross-subject test performance? | task_family=spelling_text_entry | production_instruction=Hear a spoken sentence, wait through a forced delay, then type its corresponding",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "arxiv-2609.03231",
+   "key": "t:the2026pnplcompetitionwordclassificationandefficientcrosssubjectgeneralisationin",
+   "title": "The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "on 11 data for fine-tuning and the other half for validation for the Broad reference procedure, but does not separately spell out model-specific settings. | reference_access=not_runtime_input | vocabulary_regime=closed_lexicon | EvaluationProtoc",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2609.36687-myocodec",
+   "key": "t:myocodecastreamingneuralcodecforelectromyography",
+   "title": "MYOCODEC: A Streaming Neural Codec for Electromyography",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "across downstream tasks | Study.study_design=system_proposal | task_family=intermediate_signal_processing | task_family=spelling_text_entry | task_family=speech_reconstruction | production_labels=ordinary_voiced_speech, silent_articulation, atte",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: surface_emg)"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ency, LM fluency vs faithful neural evidence | max accuracy perceived-Q dialogue | median WER Moses ECoG | median speed handwriting/attempted | WER 50-word vocab | WPM Card 2024 | WER 125,000-word vocab | Utah array electrodes | typical ECoG partic",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "cvf-chung17-lipreadwild",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Vinyals, Zisserman | Study.research_objective=Introduce LRS2-BBC sentence-level lip-reading dataset and a Watch-Attend-Spell (WAS) encoder-decoder decoding mouth video to text. | Study.study_design=controlled_experiment | extra.Production.scope",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "cvf-ren21-master-kd",
+   "key": "t:learningfromthemasterdistillingcrossmodaladvancedknowledgeforlipreading",
+   "title": "Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "4 → naive cross-modal KD hurt by domain gap; master adds ~6% over baseline | extra.Output.output_kind=500-class word or character-level English sentence text from silent lip video | Claim.claim_scope=A bimodal adaptive master (trained on A+V + student fee",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "doi-10.1001-jama.2019.19813",
+   "key": "t:towardaspeechneuroprosthesis",
+   "title": "Toward a Speech Neuroprosthesis",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "l vocal-tract gestures (Chartier et al. 2018) | InformationResource.resource_provenance=intracortical communication BCI spelling benchmarks: best rates under 10 wpm despite fast cursor control | InformationResource.resource_provenance=commercial",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1002-advs.202505492",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1002/advs.202505492 | title=Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication | authors=Guangxiang Xu, Zebin Wang, K",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "doi-10.1007-s00415-026-13734-z",
+   "key": "t:theevolutionofspeechcommunicationdevicesforanarthriaareview",
+   "title": "The evolution of speech communication devices for anarthria: a review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "event-related-potential letter selection on 5×5 grid; MI linear/nonlinear dependency decoding; intracortical attempted-handwriting and speech-gesture decoders | EvaluationProtocol.test_material_selection=communication rate/accuracy reported for co",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2025.2110942",
+   "key": "t:emergenttechnologiesinclinicalneurophysiologytostudythecentralnervoussystemifcnh",
+   "title": "Emergent technologies in clinical neurophysiology to study the central nervous system: IFCN handbook chapter",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "BCI progress | Study.unit_of_analysis=reviewed recording/decoding technologies and their applications (speech decoding, spelling, inner/attempted speech, seizure forecasting) | target_population=speech_impairment, motor_impairment | tested_popul",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1016-j.dcn.2016.11.007",
+   "key": "t:phonologicalabilitiesinliteracyimpairedchildrenbrainpotentialsrevealdeficientpho",
+   "title": "Phonological abilities in literacy-impaired children: Brain potentials reveal deficient phoneme discrimination, but intact prosodic processing",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Study.research_objective=obtain behavior-independent neural measures of segmental vs suprasegmental phonology in poor spellers | Study.unit_of_analysis=MMN to vowel-length deviants and CPS to prosodic boundaries per spelling group | task_encod",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "doi-10.1016-j.neuropsychologia.2018.01.009",
+   "key": "t:cathodaltdcsofthebilateralanteriortemporallobesfacilitatessemanticallydrivenverb",
+   "title": "Cathodal tDCS of the Bilateral Anterior Temporal Lobes Facilitates Semantically-Driven Verbal Fluency",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "f_analysis=words generated total/within-cluster/switches pre vs post tDCS per site and task | task_encoding=letter_name_spelling | task_family=isolated_word_recognition | target_population=general_population | intended_use_cases=speech_restorati",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: other)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-33611-3",
+   "key": "t:generalizablespellingusingaspeechneuroprosthesisinanindividualwithseverelimbandv",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41467-022-33611-3 | doi=10.1038/s41467-022-33611-3 | title=Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | venue=Nature Communications 1",
+   "decision": "include",
+   "reason": "prior: Metzger et al. 2022, ECoG spelling, beam search over letter probabilities with GPT-2 rescoring",
+   "timing": "prior"
+  },
+  {
+   "pid": "doi-10.1038-s41467-023-39814-6",
+   "key": "p:doi-10.1038-s41467-023-39814-6",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "xperiments; conformal in-ear SpiralE EEG; offline 9-target SSVEP 95% accuracy at 8 s; calibration-free 40-target online speller; 84% attended-speech classification in cocktail-party; in-ear SSVEP shows 2nd-harmonic dominance | Study.study_design",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-026-70536-7",
+   "key": "t:corticalrepresentationofmultidimensionalhandwritingmovementandimplicationsforneu",
+   "title": "Cortical representation of multidimensional handwriting movement and implications for neuroprostheses",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.1038/s41467-026-70536-7 | title=Cortical representation of multidimensional handwriting movement and implications for neuroprostheses | authors=Zebin Wang, Guangxiang Xu, Bowen Yu, Kedi Xu, Junming Zhu, G",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "doi-10.1038-s41586-021-03506-2",
+   "key": "t:highperformancebraintotextcommunicationviahandwriting",
+   "title": "High-performance brain-to-text communication via handwriting",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41586-021-03506-2 | title=High-performance brain-to-text communication via handwriting | authors=Francis R. Willett, Donald T. Avansino, Leigh R. Hochberg, Jaimie M. Henderson, Krishna V. Shenoy | review",
+   "decision": "include",
+   "reason": "prior: Willett et al. 2021, intracortical handwriting, character probabilities with a bigram language model",
+   "timing": "prior"
+  },
+  {
+   "pid": "doi-10.1038-s41593-026-02218-y",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "oding sessions; characters/words typed per minute and word error rate | task_encoding=attempted_utterance | task_family=spelling_text_entry | target_population=motor_impairment | intended_use_cases=assistive_text_entry | tested_population=target",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "doi-10.1038-s41593-026-02303-2",
+   "key": "t:noninvasivedecodingoftypedsentencesfromhumanbrainactivity",
+   "title": "Noninvasive decoding of typed sentences from human brain activity",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "classification accuracy; confusion vs QWERTY layout; data-scaling curve | task_encoding=natural_utterance | task_family=spelling_text_entry | target_population=motor_impairment | intended_use_cases=assistive_text_entry | tested_population=health",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-24972-y",
+   "key": "p:doi-10.1038-s41598-025-24972-y",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Scientific Reports 2025 | task_family=spelling_text_entry | vocabulary_regime=closed_lexicon | scope_limits=within-subject training only; imagined (not attempted)",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "doi-10.1080-2326263x.2023.2283345",
+   "key": "t:whatstakeholderswithneurodegenerativeconditionsvalueaboutspeechandaccuracyindeve",
+   "title": "What stakeholders with neurodegenerative conditions value about speech and accuracy in development of BCI systems for communication",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "qualitative, no quantitative performance measures; self-selected sample | themes + vignette responses | 90 WPM imagined-handwriting BCI",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-abc742",
+   "key": "t:brain2charadeeparchitecturefordecodingtextfrombrainrecordings",
+   "title": "Brain2Char: a deep architecture for decoding text from brain recordings",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "author manuscript) | paper_version=PMC author manuscript (NIH-funded fair-use text-mining copy) via BioC | task_family=spelling_text_entry | extra.Task.target=end-to-end decode character sequences/text from ECoG during prompted sentence reading",
+   "decision": "include",
+   "reason": "prior: Brain2Char 2020, ECoG character sequences, CTC beam search with a 4-gram language model",
+   "timing": "prior"
+  },
+  {
+   "pid": "doi-10.1101-2023.11.05.562313",
+   "key": "t:acousticinspiredbraintosentencedecoderforlogosyllabiclanguage",
+   "title": "Acoustic inspired brain-to-sentence decoder for logosyllabic language",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sequence to most probable sentence | extra.Protocol.evaluation_target=element-level accuracy, syllable-level accuracy, character-level accuracy (CLA) on 100 evaluation sentences per participant; significance vs chance | Study.negative_findings=tone predi",
+   "decision": "include",
+   "reason": "prior: Feng et al. 2023 (same group as the target), sEEG syllable elements selected by a language model from probability sequences",
+   "timing": "prior"
+  },
+  {
+   "pid": "doi-10.1101-2024.07.02.24309802",
+   "key": "t:decodingimaginaryhandwritingtrajectorieswithshapeandtimedistortionlossforbrainto",
+   "title": "Decoding imaginary handwriting trajectories with shape and time distortion loss for brain-to-text communication",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2024.07.02.24309802 | doi=10.1101/2024.07.02.24309802 | title=Decoding imaginary handwriting trajectories with shape and time distortion loss for brain-to-text communication | authors=Guangxiang Xu, Zebin Wang",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "doi-10.1101-2024.11.12.623096",
+   "key": "t:speechmotorcortexenablesbcicursorcontrolandclick",
+   "title": "Speech motor cortex enables BCI cursor control and click",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ck selection), Grid Evaluation (bitrate), Simultaneous Speech+Cursor interference test, free personal use (Netflix, NYT Spelling Bee, settings) | production_labels=attempted_speech, instructed_imagery | Cohort.demographics=T15: 45-year-old left-",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "doi-10.1109-access.2025.3612004",
+   "key": "t:silentwhisperenablinguserindependentultralowvolumewhisperedspeechrecognition",
+   "title": "SilentWhisper: Enabling User-Independent Ultra-Low Volume Whispered Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "texts to 2.0% | Claim.claim_scope=7.3% CER on 1002-word vocab (4.5% CER / 10.5% WER on extended set), approaching SilentSpeller 7.3% WER on 1164 words without user adaptation | Claim.claim_scope=45-50 dB target is effectively inaudible at short",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone)"
+  },
+  {
+   "pid": "doi-10.1109-msp.2024.3484629",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s, epilepsy ECoG patients, anarthric paralysis patient, healthy MEG/EEG listeners | Dataset.content_inventory=examples: handwriting-sentences BrainGate, ECoG overt/attempted speech, imagined speech, MEG/EEG story-listening | modalities=intracortica",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1109-slt.2018.8639643",
+   "key": "t:audiovisualspeechrecognitionwithahybridctcattentionarchitecture",
+   "title": "Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cognition in-the-wild | Study.study_design=controlled_experiment | task_family=sentence_recognition | extra.Task.target=character-level AVSR on in-the-wild broadcast speech | extra.Task.output_kind=character sequences / text | extra.Task.scope=audio-visua",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "doi-10.1109-tbme.2026.3691322",
+   "key": "t:neuralspellingaspellbasedbcisystemforlanguageneuraldecoding",
+   "title": "Neural Spelling: A Spell-Based BCI System for Language Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1109/tbme.2026.3691322 | title=Neural Spelling: A Spell-Based BCI System for Language Neural Decoding | authors=Xiaowei Jiang, Jinzhao Zhou, Yiqun Duan, Ziyi Zhao,",
+   "decision": "target",
+   "reason": "the target"
+  },
+  {
+   "pid": "doi-10.1145-3491102.3502015",
+   "key": "p:doi-10.1145-3491102.3502015",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=system_proposal | task_family=spelling_text_entry | vocabulary_regime=open_vocabulary | Cohort.recruitment=5 male non-native + 2 native English; limited by",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: electropalatography)"
+  },
+  {
+   "pid": "doi-10.1186-1475-925x-10-31",
+   "key": "t:alternativecommunicationsystemsforpeoplewithseveremotordisabilitiesasurvey",
+   "title": "Alternative communication systems for people with severe motor disabilities: a survey",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ": HMM phoneme mapping, Coupled-HMM audio+EMG, ANN/RMS vowels, RF/NN pointing & switch detectors, Morse decoders, NN EOG spellers, P300 BCI comparison | extra.Protocol.evaluation_target=surveyed performance measures: classification accuracy, info",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1186-s12984-025-01836-0",
+   "key": "t:visualerpbasedbraincomputerinterfaceusewithseverephysicalspeechandeyemovementimp",
+   "title": "Visual ERP-based brain–computer interface use with severe physical, speech and eye movement impairments: case studies",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "articipant per VSA condition; cross-condition train/test transfer | task_encoding=learned_code_or_gesture | task_family=spelling_text_entry | target_population=combined_impairments | intended_use_cases=assistive_text_entry | tested_population=ta",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "doi-10.15439-2017f153",
+   "key": "t:subvocalspeechrecognitionviaclosetalkmicrophoneandsurfaceelectromyogramusingdeep",
+   "title": "Subvocal Speech Recognition via Close-Talk Microphone and Surface Electromyogram Using Deep Learning",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Proc. FedCSIS 2017, pp. 165-168 | task_family=isolated_word_recognition | extra.Task.target=word-level output via letter sequence decoding (CTC letters→most probable word) | production_labels=silent_articulation | ProductionCondition.reported_experi",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: surface_emg)"
+  },
+  {
+   "pid": "doi-10.1586-erd.10.34",
+   "key": "t:developmentofspeechprosthesescurrentstatusandrecentadvances",
+   "title": "Development of speech prostheses: current status and recent advances",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ires invasive continuous decoding | Claim.claim_type=generalization | claim=existing communication BCIs (SCP/P300/SSVEP spellers, ECoG ERD/ERS) do not decode intended speech and are too slow (~1 word/min) for fluent real-time conversation | evid",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.18653-v1-2022.acl-long.308",
+   "key": "t:leveragingunimodalselfsupervisedlearningformultimodalaudiovisualspeechrecognitio",
+   "title": "Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "label smoothing 0.01, 4xA100 160GB ~1 week | vocabulary_regime=open_vocabulary | EvaluationProtocol.experimental_design=character-level outputs (40); LRS2 AO/VO/AV WER + noise robustness (babble SNR, human noise); LRW word-classification ablation; no exte",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera,microphone)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10426644-v1",
+   "key": "t:reconstructingthebrainslanguagenetworkfromnoninvasiveeegenablesinterpretablespee",
+   "title": "Reconstructing the brain’s language network from non-invasive EEG enables interpretable speech decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Dang, Changsong Zhou, Lan Wang, Nan Yan | venue=Research Square (preprint) | review_state=source_checked | task_family=spelling_text_entry | task_encoding=task_evoked_inner | production_labels=task_evoked_inner_speech | observed_quantities=neur",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11207165-v1",
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbanglataskprotocolandresults",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.21203/rs.3.rs-11207165/v1 | title=The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results | authors=Abdul Hasib Uddin, Abu Shamim Mohammad Arif",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11207165.v1",
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbanglataskprotocolandresults",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.21203/rs.3.rs-11207165/v1 | title=The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results | authors=Abdul Hasib Uddin, Abu Shamim Mohammad Arif",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-3852300-v1",
+   "key": "t:lip2textsentencelevellipreadingonenglishspeakersusingthedeeplearningapproach",
+   "title": "Lip2Text: Sentence-Level Lipreading on English Speakers Using the Deep Learning Approach",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ing speaker saying the same utterance (lip-sync canonicalization), then LipNet reads the canonical video, then TextBlob spell-corrector; 17.38% WER on LRS3-TED subset vs 23.8-38.9% prior VSR baselines | target_population=general_population | pop",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-7306546-v1",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nventory=15 bisyllabic Russian words, 5 presentations per session; 3 speech conditions (overt, articulated, imagined) + handwriting task; 75 trials/participant/session; 6s epochs | Acquisition.signal_quality=sEEG depth electrodes (Ad-Tech Probe Dep",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2018-1736",
+   "key": "t:ultrasuitearepositoryofultrasoundandacousticdatafromchildspeechtherapysessions",
+   "title": "UltraSuite: A Repository of Ultrasound and Acoustic Data from Child Speech Therapy Sessions",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "in + PF-STAR; utterances discarded if audio too short/unrelated; prompt text standardised (whitespace, proper nouns, misspellings); vocab sizes 296/1048/1437 | validation_state=demonstrated_test | % | hours",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: ultrasound_imaging,microphone)"
+  },
+  {
+   "pid": "doi-10.23939-mmc2025.01.090",
+   "key": "t:automaticlipreadingusingconvolutionalneuralnetworksandorthogonalmoments",
+   "title": "Automatic lipreading using convolutional neural networks and orthogonal moments",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nt filters optimized by GWO | Study.unit_of_analysis=26-class letter accuracy on AVLetters2 | task_encoding=letter_name_spelling | task_family=phoneme_or_character_classification | extra.Task.scope=visual-only lipreading of isolated letters A-Z",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-g34v7_v2",
+   "key": "t:anovelmachinelearningmodelfornoninvasiveeegbasedinnerspeechtranslationinals",
+   "title": "A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "asive EEG-Based Inner-Speech Translation in ALS | venue=PsyArXiv (preprint) | review_state=source_checked | task_family=spelling_text_entry | task_encoding=task_evoked_inner | model_family=cnn, transformer | production_labels=task_evoked_inner_s",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2016.00202",
+   "key": "p:doi-10.3389-fnhum.2016.00202",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y | representation_kind=neural_features | vocabulary_regime=open_vocabulary | dataset_description=expanded MMSE dialog: spelling, naming, memory, abstract naming, verbal analogies, sentence comprehension, fund of knowledge, favorite items; ~15 m",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2019.00245",
+   "key": "t:phonologicaltaskenhancesthefrequencyfollowingresponsetodevianttaskirrelevantspee",
+   "title": "Phonological Task Enhances the Frequency-Following Response to Deviant Task-Irrelevant Speech Sounds",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "asks | Dataset.content_inventory=binaural rapid /wa/ standard streams with p=0.2 /ba/ and /aw/ deviants plus concurrent letter stream | intrusiveness=skin_contact | sensor_hardware=EEG frequency-following response recording during syllable streams | Rep",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2016.00175",
+   "key": "t:decodingofcovertvowelarticulationusingelectroencephalographycorticalcurrents",
+   "title": "Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ective=classify covert vowel-articulation imagery from EEG cortical currents (fMRI-prior source reconstruction) for BCI spellers | Study.unit_of_analysis=3-class covert-articulation decoding (/a/, /i/, no-imagery) per participant, nested CV | ta",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2018.00422",
+   "key": "t:decodinginnerspeechusingelectrocorticographyprogressandchallengestowardaspeechpr",
+   "title": "Decoding Inner Speech Using Electrocorticography: Progress and Challenges Toward a Speech Prosthesis",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "spectrotemporal reconstruction) | InformationResource.resource_provenance=non-speech BCI communication precedent (P300-speller) as benchmark for imagined-speech prostheses | InformationResource.resource_provenance=covert articulation studies (v",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.3390-brainsci15040336",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain-Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ures | extra.Task.target=systematic scoping review of human clinical studies on invasive BCIs for communication: cursor/spelling tasks and direct speech-to-text/speech-to-audio decoding; PubMed + Ovid Embase, Jan 2005-Oct 2024, English human stu",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.3390-s23125575",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuralsignalsareview",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s23125575 | doi=10.3390/s23125575 | title=Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review | authors=Nigam, Singh, Mirza | venue=Sensors 23(12):5575 | extra.Task.targ",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.3390-s25082624",
+   "key": "t:awearablesilenttextinputsystemusingemgandpiezoelectricsensors",
+   "title": "A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | venue=Sensors (MDPI) 25(8):2624 | task_family=spelling_text_entry | extra.Task.target=silent text input: classify 8 most-frequent English letters (E T A O I N R S) from ch",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: surface_emg)"
+  },
+  {
+   "pid": "doi-10.3390-s25133987",
+   "key": "t:towardspredictivecommunicationthefusionoflargelanguagemodelsandbraincomputerinte",
+   "title": "Towards Predictive Communication: The Fusion of Large Language Models and Brain-Computer Interface",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ace | authors=Andrea Caria | review_state=source_checked | Study.research_objective=perspective on fusing LLMs with BCI spellers for predictive communication in motor/language impairment | Study.unit_of_analysis=reviewed speller paradigms and pi",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.5772-36466",
+   "key": "t:automaticvisualspeechrecognition",
+   "title": "Automatic Visual Speech Recognition",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "VSC corpus (Dutch AV speech) + NDUTAVSC extension under construction; DUTAVSC includes 80 phonetically rich sentences + spelled material; chapter surveys TULIPS1/AVletters/M2VTS/XM2VTSDB/DAVID/AVOZES corpora | Representation.windowing=visual fea",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera,microphone)"
+  },
+  {
+   "pid": "doi-10.63317-26hq9jzng47p",
+   "key": "t:avcaraspanishmultichannelmultimodalcorpusforinvehicleautomaticaudiovisualspeechr",
+   "title": "AV@CAR: A Spanish Multichannel Multimodal Corpus for In-Vehicle Automatic Audio-Visual Speech Recognition",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tasks (long text parked, 25 phonetic sentences parked, repeats while driving, noise-only) + car test tasks (app words, spelling, digits, city names) + matched lab session + 14-pose 3D set | vocabulary_regime=finite_command_set | claim=first Spa",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone,contact_microphone,optical_camera)"
+  },
+  {
+   "pid": "doi-10.64388-irev9i6-1713196",
+   "key": "t:visionbasedsilentspeechrecognitionusinghybrid3dcnnandbilstmarchitecture",
+   "title": "Vision-Based Silent Speech Recognition Using Hybrid 3D-CNN and Bi-LSTM Architecture",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ture vectors (final conv 256 filters) | ProcessingStep.architecture=ROI -> 3D-CNN spatiotemporal features -> Bi-LSTM -> character-level CTC; Adam lr 1e-3 decay 0.95/5ep, dropout 0.3, L2 1e-4, batch 8, 70 epochs | EvaluationProtocol.test_material_selection",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "ib22-vsr-sat",
+   "key": "t:speakeradaptedendtoendvisualspeechrecognitionforcontinuousspanish",
+   "title": "Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lines ~80% WER HMM speaker-dependent, ~95% SI HMM, ~60% SI e2e; per-speaker WER varies 0–60% | extra.Output.output_kind=Character-level transcripts decoded via CTC/attention joint scoring + char Transformer LM | Dataset.collection_protocol=LIP-RTVE newsca",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "isca-afouras18b_deeplipread",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: A Comparison of Models and an Online Application",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ages': ['visual front-end on mouth crops', 'BLSTM+CTC / FCx15+CTC / Transformer(6+6, d512, 8 heads)', 'beam decode with character-level LSTM shallow-fusion LM', 'online real-time lip-reading demo app']} | EvaluationProtocol.experimental_design=same LRS2 p",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "isca-andreobrecht97_avsp",
+   "key": "t:audiovisualspeechrecognitionandsegmentalmasterslavehmm",
+   "title": "Audio visual speech recognition and segmental master slave HMM",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ticulation | dataset_description=158 train sentences (632 letters) + 48 test sentences (192 letters) of 4-letter French spelled sequences | modalities=microphone, optical_camera | observed_quantities=shape, air_acoustics | Study.study_design=con",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone,optical_camera)"
+  },
+  {
+   "pid": "isca-auerjr01b-biomotion",
+   "key": "t:comparingcorticalactivityduringtheperceptionoftwoformsofbiologicalmotionforlangu",
+   "title": "Comparing cortical activity during the perception of two forms of biological motion for language communication",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "al language codes to dissect the cortical substrate: lipreading is a biological byproduct of speech articulation, fingerspelling a socially agreed orthographic code — do their networks share the superior-temporal-sulcus biology-motion substrate,",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: fmri)"
+  },
+  {
+   "pid": "isca-blanco98_icslp",
+   "key": "t:sivhavisualspeechsynthesissystem",
+   "title": "SIVHA, visual speech synthesis system",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ons | Study.study_design=system_proposal | Study.unit_of_analysis=gaze->sentence->speech pipeline modules | task_family=spelling_text_entry | extra.Task.scope=AAC: communication channel for patients with no motor/speech capacity beyond eye movem",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "isca-daubias02_icslp",
+   "key": "t:lipreadingbasedonafullyautomaticstatisticalmodel",
+   "title": "Lip-reading based on a fully automatic statistical model",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "pendent model) | ProductionCondition.activity_origin=overt_articulation | dataset_description=natural images of speaker spelling letters; companion blue-lipstick recordings used only to auto-label appearance training via acoustic DTW alignment |",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "isca-daubias03_eurospeech",
+   "key": "t:theliumavsdatabaseacorpustotestlipsegmentationandspeechreadingsystemsinnaturalco",
+   "title": "The LIUM-AVS database: a corpus to test lip segmentation and speechreading systems in natural conditions",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "7000 images; LET part ~10450 frames ~3.3 GB, PBS ~6600 frames ~2.1 GB | dataset_description=two French sub-corpora: LET spelled letters (5 subjects, 20-40 letters/session, subject BJ also 80 series of 4 bare-lip letters), PBS phonetically balanc",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera,microphone)"
+  },
+  {
+   "pid": "isca-duchnowski94_icslp",
+   "key": "t:seemehearmeintegratingautomaticspeechrecognitionandlipreading",
+   "title": "See me, hear me: integrating automatic speech recognition and lip-reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "me, hear me: integrating automatic speech recognition and lip-reading | venue=Proc. ICSLP 1994 (Yokohama) | task_family=spelling_text_entry | intended_use_cases=noisy_environment | ProductionCondition.activity_origin=overt_articulation | modalit",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone)"
+  },
+  {
+   "pid": "isca-engwall08_interspeech",
+   "key": "t:canaudiovisualinstructionshelplearnersimprovetheirarticulationanultrasoundstudyo",
+   "title": "Can audio-visual instructions help learners improve their articulation? - an ultrasound study of short term changes",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tions — clear for /r/ (lifted tongue tip, transferred across vowel contexts), less clear for the palatovelar fricative; spelling influenced pronunciation | evidence_relation=partially_supported | technical_limits=small scale short-term (7 subjec",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: ultrasound_imaging,optical_camera,microphone)"
+  },
+  {
+   "pid": "isca-engwall09_interspeech",
+   "key": "t:arerealtonguemovementseasiertospeechreadthansynthesized",
+   "title": "Are real tongue movements easier to speech read than synthesized?",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ion=counterbalanced sets x conditions across groups I-II; S1 in AO as baseline for groups I-II, group III hears all AO; spelling/alternative graphemes accepted; paired two-tailed t-tests | system_boundary=vocoded speech + AR side-view of talking",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera,magnetic_tracking,other)"
+  },
+  {
+   "pid": "isca-fang12_eog",
+   "key": "t:hmmbasedcontinuouseogrecognitionforeyeinputspeechinterface",
+   "title": "HMM Based Continuous EOG Recognition for Eye-input Speech Interface",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "multi-session; -> 48 Hiragana syllables -> HMM speech synthesizer | task_encoding=learned_code_or_gesture | task_family=spelling_text_entry | target_population=combined_impairments | tested_population=healthy_volunteers | intended_use_cases=assi",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: other,surface_emg)"
+  },
+  {
+   "pid": "isca-huang25j_interspeech",
+   "key": "t:wordlevelerroranalysisindecodingsystemsfromspeechrecognitiontobraincomputerinter",
+   "title": "Word-Level Error Analysis in Decoding Systems: From Speech Recognition to Brain-Computer Interfaces",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ations | representation_kind=phoneme sequences -> lexicon FST -> LM-rescored words (BTT); SentencePiece subwords (ASR); character-level alignment for word edits incl. compound split/merge | model_family=rnn, transformer, cnn | technical_essence=BTT-RNN: 5",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "isca-jourlin97_avsp",
+   "key": "t:worddependentacousticlabialweightsinhmmbasedspeechrecognition",
+   "title": "Word-dependent acoustic-labial weights in HMM-based speech recognition",
+   "year": 1997,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r model kind (synchronous vs product bimodal) under equal vs optimised weights, per speaker | task_encoding=letter_name_spelling | task_family=isolated_word_recognition | target_population=general_population | ProductionCondition.activity_origin",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone)"
+  },
+  {
+   "pid": "isca-matthews96_icslp",
+   "key": "t:audiovisualspeechrecognitionusingmultiscalenonlinearimagedecomposition",
+   "title": "Audiovisual speech recognition using multiscale nonlinear image decomposition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "speech recognition using multiscale nonlinear image decomposition | venue=Proc. ICSLP 1996 (Philadelphia) | task_family=spelling_text_entry | intended_use_cases=noisy_environment | ProductionCondition.activity_origin=overt_articulation | modalit",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone)"
+  },
+  {
+   "pid": "isca-meier97_avsp",
+   "key": "t:preprocessingofvisualspeechunderrealworldconditions",
+   "title": "PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS",
+   "year": 1997,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lus one speaker for the speaker-dependent recognizer'} | elicitation=instructed_content | production_instruction=German spelled letter sequences of arbitrary length and content, spelled without pauses | modalities=optical_camera, microphone | bo",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera,microphone)"
+  },
+  {
+   "pid": "isca-meister13_interspeech",
+   "key": "t:productionofestonianquantitycontrastsbynativespeakersoffinnish",
+   "title": "Production of Estonian quantity contrasts by native speakers of Finnish",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "stonian ternary quantity contrast (Q1/Q2/Q3) they failed on in vowel-peaked words: consonant-peaked words with plosives spell the contrast orthographically, non-plosives do not | Study.unit_of_analysis=segment durations (C1,V1,C2,V2) and syllabl",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone)"
+  },
+  {
+   "pid": "isca-ody26-khanday",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "niv. Granada + Hospital Virgen de las Nieves) | venue=ISCA Odyssey 2026 | Study.research_objective=End-to-end Conformer character-level neural decoder trained directly on intracortical recordings from an ALS participant, without any external language mode",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "isca-papadimitriou24-fingerspell",
+   "key": "t:multimodalcontinuousfingerspellingrecognitionviavisualalignmentlearning",
+   "title": "Multimodal Continuous Fingerspelling Recognition via Visual Alignment Learning",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Multimodal Continuous Fingerspelling Recognition via Visual Alignment Learning | authors=Papadimitriou, et-al | venue=Interspeech 2024 | Study.research_o",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "isca-rogozan97_avsp",
+   "key": "t:adaptivedeterminationofaudioandvisualweightsforautomaticspeechrecognition",
+   "title": "Adaptive determination of audio and visual weights for automatic speech recognition",
+   "year": 1997,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ct minus inserted) for equal vs adaptive weights across clean/10/0/-10 dB dining-hall noise | task_encoding=letter_name_spelling | task_family=isolated_word_recognition | target_population=general_population | ProductionCondition.activity_origin",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone)"
+  },
+  {
+   "pid": "isca-wojdel02_icslp",
+   "key": "t:anaudiovisualcorpusformultimodalspeechrecognitionindutchlanguage",
+   "title": "An audio-visual corpus for multimodal speech recognition in Dutch language",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tion=24 prompt sections each: 10 phoneme-target words + 10 phonetically-rich POLYPHONE sentences + 3 ten-digit seqs + 4 spelled words + 5 telebanking utterances; 87 sessions (58 normal/22 slow/7 whispered); 1300 sentences, 14149 words, 860 separ",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone,optical_camera)"
+  },
+  {
+   "pid": "isca-yang98_avsp",
+   "key": "p:isca-yang98_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "task_family=spelling_text_entry | Cohort.participant_expertise=speaker-dependent single talker | Dataset.counts_by_unit=200 sequences (17",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera,microphone)"
+  },
+  {
+   "pid": "isca-zelezny03_avsp",
+   "key": "p:isca-zelezny03_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "text while driving | Dataset.counts_by_unit={'speakers': 12, 'sentences_per_speaker': 200, 'isolated_per_speaker': 45, 'spelling_words': '7-10', 'hours': '4:40'} | Dataset.collection_protocol=three parts: 200 continuous sentences (triphone-balan",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera,microphone)"
+  },
+  {
+   "pid": "isca-zelezny08_avsp",
+   "key": "t:analysisoftechnologiesandresourcesformultimodalinformationkioskfordeafusers",
+   "title": "Analysis of technologies and resources for multimodal information kiosk for deaf users",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nel disambiguates confusable signs (similar manual gestures) | touch-screen choice selection more efficient than finger-spelled city names | kiosk scenario: train info/authorities, public-place install, GUI feedback loop",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera,microphone,other)"
+  },
+  {
+   "pid": "openaccess_avsp_talle99",
+   "key": "t:audiovisualsensorfusionwithneuralarchitectures",
+   "title": "AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES",
+   "year": 1999,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "oiced_speech | ProductionCondition.content_certainty=verbatim_reference | Cohort.demographics=one speaker uttering 1255 spelled letterwords (German alphabet, 25 monosyllabic classes; polysyllabic y excluded); data provided by Waibel group Karlsr",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone)"
+  },
+  {
+   "pid": "pmc-10303480-speechhand",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuraldata",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Data",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Machine-Learning Methods for Speech and Handwriting Detection Using Neural Data | authors=Sen, Sheehan, Raman | Study.research_objective=machine-learning methods for sp",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-10461632-namemd",
+   "key": "t:multiclassclassificationofimaginedspeecheegusingnoiseassistedmultivariateempiric",
+   "title": "Multiclass classification of imagined speech EEG using noise-assisted multivariate empirical mode decomposition and multireceptive field convolutional neural network",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "uency sub-bands | extra.Output.output_kind=Six-way class label — five imagined vowels plus mute/rest — viable for vowel-spelling BCI prototypes | Claim.claim_scope=Adaptive multivariate decomposition beats fixed wavelets for imagined vowels: NA-",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-10480564-eegspellers",
+   "key": "t:noninvasiveeegbasedbcispellersfromthebeginningtotodayaminireview",
+   "title": "Non-invasive EEG-based BCI spellers from the beginning to today: a mini-review",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Non-invasive EEG-based BCI spellers from the beginning to today: a mini-review | authors=Maslova, Komarova, Shusharina | venue=Frontiers in Human Neuros",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-11224314-imgchars",
+   "key": "t:temporalspatialcrossattentionnetworkforrecognizingimaginedcharacters",
+   "title": "Temporal-spatial cross attention network for recognizing imagined characters",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "le=implemented_evaluated | ProcessingStep.hyperparameters=temporal-spatial cross-attention network classifying imagined handwritten characters from EEG | Dataset.counts_by_unit=EEG recordings with 192 electrodes | tested_population=healthy_voluntee",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-11351292-av-side",
+   "key": "t:modulationofaudiovisualintegrationintheleftandrightsideseffectsofsideandspatialc",
+   "title": "Modulation of audiovisual integration in the left and right sides: effects of side and spatial coherency",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ates (16M/18F, ~20–21 y), normal/corrected vision and hearing; minimum sample 24 by G*Power | task_encoding=letter_name_spelling | task_family=intermediate_signal_processing | tested_population=healthy_volunteers | Cohort.demographics=34 randoml",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-11395392-bcilong",
+   "key": "t:longevityofabraincomputerinterfaceforamyotrophiclateralsclerosis",
+   "title": "Longevity of a Brain-Computer Interface for Amyotrophic Lateral Sclerosis",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tion_mode=live_interactive | EvaluationProtocol.experimental_design=longitudinal at-home usage logging + periodic click/spelling task accuracy + impedance + CT imaging | claim=implanted communication BCI supported ~7 years of independent at-home",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-11561076-icn-review",
+   "key": "t:implantedcorticalneuroprostheticsforspeechandmovementrestoration",
+   "title": "Implanted cortical neuroprosthetics for speech and movement restoration",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ntational drift countered by continuous online recalibration, achieving >90% accuracy without retraining for >1 year on handwriting | EvaluationProtocol.experimental_design=Decoding evaluated in laboratory trials: BrainGate cursor/handwriting tasks",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-11561076-impnp",
+   "key": "t:implantedcorticalneuroprostheticsforspeechandmovementrestoration",
+   "title": "Implanted cortical neuroprosthetics for speech and movement restoration",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=review of implanted cortical neuroprostheses covering handwriting and speech decoding demonstrations | Dataset.counts_by_unit=patients with paralysis or speech loss | tested_populati",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-11790102-p300lm",
+   "key": "t:comparingp300flashingparadigmsinonlinetypingwithlanguagemodels",
+   "title": "Comparing P300 flashing paradigms in online typing with language models",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ashing paradigms in online typing with language models | authors=Siddhartha, et al. | Study.research_objective=P300 ERP speller flashing-paradigm comparison for online typing augmented with language models | Study.study_design=controlled_experim",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-11964755-balinese",
+   "key": "t:acquisitionofbalineseimaginedspellingusingelectroencephalogram",
+   "title": "Acquisition Of Balinese Imagined Spelling using Electroencephalogram",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Acquisition Of Balinese Imagined Spelling using Electroencephalogram | authors=Balinese group | Study.research_objective=Balinese imagined-spelling EEG datase",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-11964755-bise",
+   "key": "t:acquisitionofbalineseimaginedspellingusingelectroencephalogrambisedataset",
+   "title": "Acquisition Of Balinese Imagined Spelling using Electroencephalogram (BISE) Dataset",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11964755-bise | title=Acquisition Of Balinese Imagined Spelling using Electroencephalogram (BISE) Dataset | authors=I. Made Agus Wirawan, Ketut Paramarta | venue=Data in Brief 60:1",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-11993746-eeg-fnirs-semantic",
+   "key": "t:simultaneouseegandfnirsrecordingsforsemanticdecodingofimaginedanimalsandtools",
+   "title": "Simultaneous EEG and fNIRS recordings for semantic decoding of imagined animals and tools",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ilent naming plus visual/auditory/tactile imagery — to support a concept-level BCI that bypasses character-by-character spelling | Study.unit_of_analysis=Dataset 1: 12 right-handed native-English participants (3M/9F, mean 32.75y, 20–57y) doing s",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12026362-invasive-bci-communication",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain–Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ch decoding remains in infancy | extra.Output.output_kind=Synthesis of invasive-communication-BCI progress: from cursor spelling to real-time sentence text and artificial-voice output, with patient counts, targets, and accuracies | Claim.claim_s",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-12031478-emg-pzt-siltext",
+   "key": "t:awearablesilenttextinputsystemusingemgandpiezoelectricsensors",
+   "title": "A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rials; chin-mounted EMG + PZT waveforms recorded at 4 kHz via RHD2216 16-channel/16-bit ADC | task_encoding=letter_name_spelling | task_family=phoneme_or_character_classification | tested_population=healthy_volunteers | Cohort.demographics=Volun",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: surface_emg,vibration_sensor)"
+  },
+  {
+   "pid": "pmc-12185313-hwstates",
+   "key": "t:humanmotorcortexencodescomplexhandwritingthroughasequenceofstableneuralstates",
+   "title": "Human motor cortex encodes complex handwriting through a sequence of stable neural states",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Human motor cortex encodes complex handwriting through a sequence of stable neural states | authors=Li, Wang, et al. | venue=Nature Human Behaviour | Study.researc",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12196818-lipfinger",
+   "key": "t:unsupervisedclusteringandensemblelearningforclassifyingliparticulationinfingersp",
+   "title": "Unsupervised Clustering and Ensemble Learning for Classifying Lip Articulation in Fingerspelling",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=pmc-12196818-lipfinger | title=Unsupervised Clustering and Ensemble Learning for Classifying Lip Articulation in Fingerspelling | authors=Nazgul Amangeldi, Bauyrzhan Kurmetbek, Nazyrova Aigerim, Marek Milosz, Nazym Gazizova | review_state=sourc",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "pmc-12252171-predcomm",
+   "key": "t:towardspredictivecommunicationthefusionoflargelanguagemodelsandbraincomputerinte",
+   "title": "Towards Predictive Communication: The Fusion of Large Language Models and Brain–Computer Interface",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ce_checked | Study.research_objective=survey how language models — from n-gram to transformer LLMs — are fused with BCI spellers to move toward predictive communication, and identify the remaining integration challenges | Study.unit_of_analysis=",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-12435780-p300aac",
+   "key": "t:identifyingp300braincomputerinterfacetrainingstrategiesforaacinchildrenafocusgro",
+   "title": "Identifying P300 Brain-Computer Interface Training Strategies for AAC in Children: A Focus Group Study",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t, modeling/physical supports, CVI accommodations); intercoder 100%/90% | task_encoding=task_evoked_inner | task_family=spelling_text_entry | target_population=combined_impairments | intended_use_cases=assistive_text_entry | production_labels=ta",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12452802-aac_access",
+   "key": "t:supportingeffectivealternativeaccessforindividualswithphysicaldisabilitiesstateo",
+   "title": "Supporting effective alternative access for individuals with physical disabilities: state of the science, emerging technologies, and future directions",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rging technologies | Study.unit_of_analysis=typing speed (wpm) per access method across published studies | task_family=spelling_text_entry | tested_population=target_users | modalities=scalp_eeg, surface_emg, intracortical_microelectrode, other",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "; imagined/attempted/overt speech production for inner-speech recognition, speech neuroprosthesis, brain-to-speech, and spelling; on invasive (ECoG, intracortical microelectrodes) and non-invasive (EEG, MEG, fMRI, fNIRS) recordings | task_family",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12561361-b2text",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication | authors=Xu, Wang, Xu, Zhu | venue=Ad",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12561361-handtraj",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignals",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding Handwriting Trajectories from Intracortical Brain Signals | authors=handwriting-traj group | Study.research_objective=intracorti",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12561361-handwrite-b2t",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12561361-handwrite-b2t | title=Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication | autho",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12635066-eeg-handwrite",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwritingrecognitionfromeegsigna",
+   "title": "A low-latency neural inference framework for real-time handwriting recognition from EEG signals on an edge device",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A low-latency neural inference framework for real-time handwriting recognition from EEG signals on an edge device | venue=Scientific Reports (2025) | doi=10.1038/s41598-025-24972-y |",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12635066-eeghandw",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwritingrecognitionfromeegsigna",
+   "title": "A low-latency neural inference framework for real-time handwriting recognition from EEG signals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A low-latency neural inference framework for real-time handwriting recognition from EEG signals | authors=Sen, Soni, Virmani, Parekh | venue=Scientific Reports | Study.research_object",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12635066-lowlat",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwriting",
+   "title": "A low-latency neural inference framework for real-time handwriting",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A low-latency neural inference framework for real-time handwriting | authors=low-latency group | Study.research_objective=low-latency real-time neural handwriting inference | Study.st",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12857845-alsrehab",
+   "key": "t:stagebasedcommunicationrehabilitationinamyotrophiclateralsclerosisalsareview",
+   "title": "Stage-Based Communication Rehabilitation in Amyotrophic Lateral Sclerosis (ALS): A Review",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "esearch | Study.research_objective=stage-based communication rehabilitation for ALS including AAC options | task_family=spelling_text_entry | extra.Production.scope_note=ALS communication/AAC review | SystemConfiguration.system_lifecycle=impleme",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-12871243-xbrain",
+   "key": "t:crossbraintransferofhighperformanceintracorticalspeechandhandwritingbcis",
+   "title": "Cross-brain transfer of high-performance intracortical speech and handwriting BCIs",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cross-brain transfer of high-performance intracortical speech and handwriting BCIs | authors=Levin AD; Avansino DT; Kamdar FB; Card NS; Wairagkar M; Jacques BG; Jude JJ; Iacobacci C; Lacayo BE;",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12966342-ccshi",
+   "key": "t:aneegdatasetforhandwritingimagerydecodingofchinesecharacterstrokesandpinyinsingl",
+   "title": "An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin single vowels",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12966342-ccshi | title=An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin single vowels | authors=Wang Fan, Chen Yanxiao, Wang Peng,",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12966342-hwieeg",
+   "key": "t:aneegdatasetforhandwritingimagerydecodingofchinesecharacterstrokesandpinyin",
+   "title": "An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin | authors=Wang, Chen, Wang, Gong, Xu | venue=Scientific Dat",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12987850-anarthria",
+   "key": "t:theevolutionofspeechcommunicationdevicesforanarthriaareview",
+   "title": "The evolution of speech communication devices for anarthria: a review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=Journal of Neurology | Study.research_objective=evolution of speech communication devices for anarthria | task_family=spelling_text_entry | extra.Production.scope_note=AAC/speech-device review for anarthria | SystemConfiguration.system_lifecyc",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-13006734-cvos-ssi",
+   "key": "t:softmultiaxialstrainmappinginterfacewithaidrivendecodingforsilentspeechinnoise",
+   "title": "Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ords pronounced with the CVOS patch below the laryngeal prominence under noise up to ~90 dB | task_encoding=letter_name_spelling | task_family=isolated_word_recognition | tested_population=healthy_volunteers | Cohort.demographics=Volunteers with",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: strain_sensor,optical_camera)"
+  },
+  {
+   "pid": "pmc-13133357-handwmv",
+   "key": "t:corticalrepresentationofmultidimensionalhandwritingmovementandi",
+   "title": "Cortical representation of multidimensional handwriting movement and i",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cortical representation of multidimensional handwriting movement and i | authors=handwriting group | Study.research_objective=handwriting-movement cortical 96.7% | Study.st",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-13133357-handwriting3d",
+   "key": "t:corticalrepresentationofmultidimensionalhandwritingmovementandimplicationsforneu",
+   "title": "Cortical representation of multidimensional handwriting movement and implications for neuroprostheses",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cortical representation of multidimensional handwriting movement and implications for neuroprostheses | authors=Wang, Xu, Yu, Xu, Zhu | venue=Nature Communications | Study.",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-13191437-somato",
+   "key": "t:towardsanunderstandingofsomatosensoryperturbationoncovertspeechproductionafuncti",
+   "title": "Towards an understanding of somatosensory perturbation on covert speech production: a functional near infrared spectroscopy study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "timulation) modulates SMG activity during covert speech production | Study.unit_of_analysis=30 adults performing covert spelling- and sound-judgment tasks under three perturbation conditions | task_encoding=task_evoked_inner | task_family=inner_",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: fnirs)"
+  },
+  {
+   "pid": "pmc-13229273-vsphon-read",
+   "key": "t:readingabilityinbothdeafandhearingadultsislinkedtoneuralrepresentationsofabstrac",
+   "title": "Reading ability in both deaf and hearing adults is linked to neural representations of abstract phonology derived from visual speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sen to share initial consonant/vowel/final subsets; three stimulus forms: visual-speech video, auditory speech, dynamic letter-by-letter text; 4 runs x178 vols (712) fMRI; offline Vernon-Warden reading + TAS speechreading scores | modalities=fmri, optical_",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: fmri,optical_camera)"
+  },
+  {
+   "pid": "pmc-13317629-fullstack",
+   "key": "t:fullstackarchitecturesforintelligentbraincomputerinterfaces",
+   "title": "Full-Stack Architectures for Intelligent Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "wireless, decoding algorithms (CNN/RNN/Transformer); benchmark table incl. brain-to-voice PER 37.1% <10ms and attempted-handwriting WER 1.5% | task_encoding=attempted_utterance | task_family=speech_reconstruction | target_population=combined_impair",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-13324327-sp3d",
+   "key": "t:anovel3dregionbasedspellerparadigmforbcisystems",
+   "title": "A novel 3D region-based speller paradigm for BCI systems",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13324327-sp3d | title=A novel 3D region-based speller paradigm for BCI systems | venue=Scientific Reports | review_state=source_checked | Study.study_design=controlled_exp",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-13324735-fingerspell",
+   "key": "t:fingerspellingasapathwaytodeafchildrensreadingascopingreview",
+   "title": "Fingerspelling as a pathway to deaf childrens reading: a scoping review.",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Fingerspelling as a pathway to deaf childrens reading: a scoping review. | authors=Schönström K; Holmström I | venue=Journal of dea",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-13416351-xrbciaac",
+   "key": "t:xrintegratedbraincomputerinterfacesforaugmentativeandalternativecommunicationasy",
+   "title": "XR-integrated brain-computer interfaces for augmentative and alternative communication: a systematic review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "included XR-BCI-AAC studies from 4,745 records (5 databases; 2,509 screened; 107 full-text) | task_encoding=letter_name_spelling | task_family=spelling_text_entry | target_population=speech_impairment, motor_impairment, combined_impairments | in",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-13601420-seeginner",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sis=11 epilepsy patients under presurgical sEEG monitoring; tasks: overt, articulated, and imagined (inner) speech plus handwriting; time/frequency spectral analyses in alpha 8-12 Hz and gamma 50-80 Hz over temporal/frontal regions; 3-way ML decodi",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-13630319-p300llm",
+   "key": "t:nearoptimalp300spellerperformanceusinglargelanguagemodelsamultimodelanalysiswith",
+   "title": "Near-optimal P300 speller performance using large language models: A multi-model analysis with performance bounds",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13630319-p300llm | title=Near-optimal P300 speller performance using large language models: A multi-model analysis with performance bounds | authors=Nithin Parthasarath",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-13633113-b2qwerty",
+   "key": "t:noninvasivedecodingoftypedsentencesfromhumanbrainactivity",
+   "title": "Noninvasive decoding of typed sentences from human brain activity",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ticipant per modality; keystroke/hand classification accuracy over time | task_encoding=natural_utterance | task_family=spelling_text_entry | tested_population=healthy_volunteers | Cohort.demographics=35 healthy volunteers; 20 recorded with EEG",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-13633126-bimantype",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "oding accuracy (offline) and online typing rate (WPM) per participant | task_encoding=attempted_utterance | task_family=spelling_text_entry | target_population=motor_impairment, speech_impairment | tested_population=target_users | intended_use_c",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-13633126-bitype",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "; per-block chars/min and raw/post-LM char+word error rates across sessions; calibration-scaling test (30→70 trials) vs handwriting decode | EvaluationRun.execution_artifacts=T18: peak 110 chars/min → 22 WPM (81% of able-bodied 27.3 WPM smartphone)",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-13633126-bityping",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "dy.unit_of_analysis=Characters/minute, WPM, word error rate on copy and free-typing tasks across sessions | task_family=spelling_text_entry | tested_population=target_users | Cohort.demographics=Two BrainGate iBCI participants with tetraplegia:",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: other)"
+  },
+  {
+   "pid": "pmc-13633126-ibcityping",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "typing speed (wpm) + error structure within/across fingers and hands | task_encoding=attempted_utterance | task_family=spelling_text_entry | target_population=speech_impairment, motor_impairment | tested_population=target_users | intended_use_c",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-2944670-bciat",
+   "key": "t:combiningbraincomputerinterfacesandassistivetechnologiesstateoftheartandchalleng",
+   "title": "Combining brain–computer interfaces and assistive technologies: state-of-the-art and challenges",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "se-BCI share) | EvaluationRun.execution_artifacts=Demonstrated reality: brain-controlled wheelchairs, virtual keyboards spelling via binary letter selection, FES+orthosis hybrids for standing/walking, hBCIs combining MI with ErrP/SSVEP; yet a qu",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-3989447-rsvpkbci",
+   "key": "t:braincomputerinterfacewithlanguagemodelelectroencephalographyfusionforlockedinsy",
+   "title": "Brain-computer interface with language model-electroencephalography fusion for locked-in syndrome",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nguage model during text generation for locked-in syndrome BCI | Study.study_design=controlled_experiment | task_family=spelling_text_entry | extra.Production.scope_note=RSVP Keyboard BCI combining EEG rapid-serial-visual-presentation classifica",
+   "decision": "include",
+   "reason": "prior: Oken et al. 2014, scalp EEG RSVP letter evidence fused with a language model",
+   "timing": "prior"
+  },
+  {
+   "pid": "pmc-4594437-winspeller",
+   "key": "t:thewinspelleranewintuitiveauditorybraincomputerinterfacespellingapplication",
+   "title": "The WIN-speller: a new intuitive auditory brain-computer interface spelling application",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-4594437-winspeller | title=The WIN-speller: a new intuitive auditory brain-computer interface spelling application | authors=Sonja C. Kl",
+   "decision": "exclude",
+   "reason": "selection interface (cursor, switch or auditory speller) with word completion at most; no decoded letter stream turned into sentences by a language model"
+  },
+  {
+   "pid": "pmc-5319839-ibcityping",
+   "key": "t:highperformancecommunicationbypeoplewithparalysisusinganintracorticalbraincomput",
+   "title": "High performance communication by people with paralysis using an intracortical brain-computer interface",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "T7), 2-minute blocks; grid-task click accuracy; free typing over days | task_encoding=attempted_utterance | task_family=spelling_text_entry | tested_population=target_users | Cohort.demographics=Three adults with severe motor impairment: T6 ALS,",
+   "decision": "exclude",
+   "reason": "selection interface (cursor, switch or auditory speller) with word completion at most; no decoded letter stream turned into sentences by a language model"
+  },
+  {
+   "pid": "pmc-5326682-als-implant-bci",
+   "key": "t:fullyimplantedbraincomputerinterfaceinalockedinpatientwithals",
+   "title": "Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS.",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Study.research_objective=als-implant-bci | task_family=command_selection | extra.Production.scope_note=motor-imagery spelling BCI for locked-in ALS home communication; brain-to-text route, NOT speech decoding | SystemConfiguration.system_life",
+   "decision": "exclude",
+   "reason": "selection interface (cursor, switch or auditory speller) with word completion at most; no decoded letter stream turned into sentences by a language model"
+  },
+  {
+   "pid": "pmc-5495144-lmbci",
+   "key": "t:integratinglanguagemodelsintoclassifiersforbcicommunicationareview",
+   "title": "Integrating Language Models into Classifiers for BCI Communication: A Review",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tically review how language models improve classifier performance in BCI communication systems | Study.unit_of_analysis=speller studies (P300, RSVP, SSVEP, AMUSE) integrating dictionaries/n-grams/word completion/error correction; improvements re",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-5522881-hybridbci",
+   "key": "t:hybridbraincomputerinterfacetechniquesforimprovedclassificationaccuracyandincrea",
+   "title": "Hybrid brain–computer interface techniques for improved classification accuracy and increased number of commands: a review",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "aradigm mix (active vs reactive vs passive brain signals), (iii) classifier/feature-fusion strategy, (iv) application — spellers, wheelchair/vehicle navigation, drowsiness monitoring; Pfurtscheller’s four hBCI criteria as the definitional frame",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-5788861-p300duchenne",
+   "key": "t:operationofap300basedbraincomputerinterfaceinpatientswithduchennemusculardystrop",
+   "title": "Operation of a P300-based brain-computer interface in patients with Duchenne muscular dystrophy",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ion for DMD patients | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=P300 spelling task | Dataset.counts_by_unit=DMD patients | tested_population=target_users | metric",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-5924393-bcispellers",
+   "key": "t:braincomputerinterfacespellersareview",
+   "title": "Brain-Computer Interface Spellers: A Review",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5924393-bcispellers | title=Brain-Computer Interface Spellers: A Review | authors=Aya Rezeika, Mihaly Benda, Piotr Stawicki, Felix Gembl",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-6123944-p300sca",
+   "key": "t:operationofap300basedbraincomputerinterfacebypatientswithspinocerebellarataxia",
+   "title": "Operation of a P300-based brain-computer interface by patients with spinocerebellar ataxia",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ign=controlled_experiment | Study.research_objective=test whether SCA patients can operate a region-based two-step P300 speller comparably to healthy controls | Study.unit_of_analysis=8 SCA patients needing ADL assistance + 8 age/gender-matched",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-6248919-ibci-tablet",
+   "key": "t:corticalcontrolofatabletcomputerbypeoplewithparalysis",
+   "title": "Cortical control of a tablet computer by people with paralysis",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nd=A general-purpose interface: full application control (typing, browsing, music, video, chat) rather than a dedicated speller — the decoder output rides a stock Bluetooth mouse profile | Claim.claim_scope=Intracortical BCI can drive an unmodif",
+   "decision": "exclude",
+   "reason": "selection interface (cursor, switch or auditory speller) with word completion at most; no decoded letter stream turned into sentences by a language model"
+  },
+  {
+   "pid": "pmc-6777004-avp300",
+   "key": "t:anovelaudiovisualp300spellerparadigmbasedoncrossmodalspatialandsemanticcongruenc",
+   "title": "A Novel Audiovisual P300-Speller Paradigm Based on Cross-Modal Spatial and Semantic Congruence",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Novel Audiovisual P300-Speller Paradigm Based on Cross-Modal Spatial and Semantic Congruence | venue=Frontiers in Neuroscience | Study.research_obje",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-7116116-imaginedchars",
+   "key": "t:towardsanintuitivecommunicationbcidecodingvisuallyimaginedcharactersfromtheearly",
+   "title": "Towards an intuitive communication-BCI: decoding visually imagined characters from the early visual cortex using high-field fMRI",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=towards an intuitive communication-bci: decoding visually im | Study.study_design=controlled_experiment | task_family=spelling_text_entry | extra.Production.scope_note=decoding visually imagined characters early visual | modalities=scalp_eeg,",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-7283463-eegbcirev",
+   "key": "t:currentstatuschallengesandpossiblesolutionsofeegbasedbraincomputerinterfaceacomp",
+   "title": "Current status, challenges, and possible solutions of EEG-based brain-computer interface: a comprehensive review",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e — 10/20 electrode systems, wet vs dry vs wireless devices; (iv) processing stages and classifiers; (v) applications — spellers, wheelchairs, rehabilitation, gaming, fatigue, biometrics, emotion | task_encoding=task_evoked_inner | task_family=c",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-7824107-bci50y",
+   "key": "t:summaryofoverfiftyyearswithbraincomputerinterfacesareview",
+   "title": "Summary of over fifty years with brain-computer interfaces—a review",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Narrate the ~50-year arc of BCI — Caton 1875, Berger EEG 1924/1930, Vidal’s 1973 coinage, Farwell & Donchin’s 1988 P300 speller, Birbaumer’s 1999 locked-in communication, BrainGate’s 2004 implant — and the paradigm/device landscape that made bra",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-7970827-nhptyping",
+   "key": "t:anonhumanprimatebraincomputertypinginterface",
+   "title": "A Non-Human Primate Brain-Computer Typing Interface",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_objective=a non-human primate brain-computer typing interface | Study.study_design=controlled_experiment | task_family=spelling_text_entry | extra.Production.scope_note=non-human primate brain-computer typing interface | modalities=intracortica",
+   "decision": "exclude",
+   "reason": "selection interface (cursor, switch or auditory speller) with word completion at most; no decoded letter stream turned into sentences by a language model"
+  },
+  {
+   "pid": "pmc-8163299-b2thand",
+   "key": "t:highperformancebraintotextcommunicationviahandwriting",
+   "title": "High-performance brain-to-text communication via handwriting",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=High-performance brain-to-text communication via handwriting | authors=Willett group | Study.research_objective=brain-to-text handwriting 90cpm 94.1% | Study.study_design=contro",
+   "decision": "merge",
+   "reason": "version of doi-10.1038-s41586-021-03506-2",
+   "timing": "prior"
+  },
+  {
+   "pid": "pmc-8226883-p300autoencoder",
+   "key": "t:asingletrialp300detectorbasedonsymbolizedeegandautoencoded1dcnntoimproveitrperfo",
+   "title": "A Single-Trial P300 Detector Based on Symbolized EEG and Autoencoded-(1D)CNN to Improve ITR Performance in BCIs",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=a single-trial p300 detector based on symbolized eeg and aut | Study.study_design=controlled_experiment | task_family=spelling_text_entry | extra.Production.scope_note=single-trial P300 detector symbolized EEG autoencoded CNN ITR | SystemConfi",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-8941070-clisspelling",
+   "key": "t:spellinginterfaceusingintracorticalsignalsinacompletelylockedinpatientenabledvia",
+   "title": "Spelling interface using intracortical signals in a completely locked-in patient enabled via auditory neurofeedback training",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Spelling interface using intracortical signals in a completely locked-in patient enabled via auditory neurofeedback training",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "pmc-9101004-eegbcirev2",
+   "key": "t:pastpresentandfutureofeegbasedbciapplications",
+   "title": "Past, present, and future of EEG-based BCI applications",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "erge as the recurring blockers | extra.Output.output_kind=A field census: application inventory from rehabilitation and spellers to drones, smart homes, games, neuromarketing and deceit/authentication — plus the obstacle list (throughput, calibr",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-9643551-bravospell",
+   "key": "t:generalizablespellingusingaspeechneuroprosthesisinanindividualwithseverelimbandv",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | authors=Metzger SL, Liu JR, M",
+   "decision": "merge",
+   "reason": "version of doi-10.1038-s41467-022-33611-3",
+   "timing": "prior"
+  },
+  {
+   "pid": "pmc-9643551-bravospelling",
+   "key": "t:generalizablespellingusingaspeechneuroprosthesisinanindividualwithseverelimbandv",
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-9643551-bravospelling | title=Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "decision": "merge",
+   "reason": "version of doi-10.1038-s41467-022-33611-3",
+   "timing": "prior"
+  },
+  {
+   "pid": "pmc-9844948-vsricu",
+   "key": "t:twostagevisualspeechrecognitionforintensivecarepatients",
+   "title": "Two-stage visual speech recognition for intensive care patients",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ing (2D+3D convolution) → recurrent GRU stack → MFCC prediction; Stage 2 STT: MFCC→text with CTC loss/decoding → 1-gram spell-correction LM; optional STT fine-tuning on AFE predictions | EvaluationProtocol.experimental_design=Both datasets rando",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "pmc-9959127-wav2lip-avsr",
+   "key": "t:multimodalsensorinputarchitecturewithdeeplearningforaudiovisualspeechrecognition",
+   "title": "Multimodal Sensor-Input Architecture with Deep Learning for Audio-Visual Speech Recognition in Wild",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rmer TM–CTC (self-attention + feedforward stacks emitting CTC posteriors); decoding = greedy or beam search width 100 + character-level output with external LM; trained on NVIDIA A100 80 GB (PyTorch) | EvaluationProtocol.experimental_design=AO/VO/AV × cle",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: microphone,optical_camera)"
+  },
+  {
+   "pid": "pmc-pmc11086983",
+   "key": "t:plugandplaystabilityforintracorticalbraincomputerinterfacesaoneyeardemonstration",
+   "title": "Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eudo-labels for continual online decoder updates | Study.unit_of_analysis=word error rate / decoding accuracy of online handwriting iBCI over 403 days vs recalibration baselines | task_encoding=attempted_utterance | task_family=spelling_text_entry",
+   "decision": "merge",
+   "reason": "version of arxiv-2311.03611",
+   "timing": "prior"
+  },
+  {
+   "pid": "pmc12909297-chatbci",
+   "key": "t:chatbciap300spellerbciwithcontextdrivenwordpredictionleveraginglargelanguagemode",
+   "title": "ChatBCI, a P300 speller BCI with context-driven word prediction leveraging large language models, from concept to evaluation",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc12909297-chatbci | title=ChatBCI, a P300 speller BCI with context-driven word prediction leveraging large language models, from concept to evaluation | authors=Hong J",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc13075287-cheonjiin",
+   "key": "t:acheonjiinlayoutmentalspellerdevelopingasimpleandcosteffectiveeegbasedbraincompu",
+   "title": "A Cheonjiin Layout Mental Speller: Developing a Simple and Cost-Effective EEG-Based Brain-Computer Interface System",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13075287-cheonjiin | title=A Cheonjiin Layout Mental Speller: Developing a Simple and Cost-Effective EEG-Based Brain-Computer Interface System | authors=Ji Won Ahn, Sang Hyeon Ch",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc2645675_lipnoise",
+   "key": "t:lipreadingaidswordrecognitionmostinmoderatenoiseabayesianexplanationusinghighdim",
+   "title": "Lip-Reading Aids Word Recognition Most in Moderate Noise: A Bayesian Explanation Using High-Dimensional Feature Space",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "periments | EvaluationProtocol.experimental_design=exp1 congruent AV vs A; exp2 adds incongruent + visual-only; correct-spelling scoring | representation_kind=high-dimensional feature-space Bayesian cue-combination model | ProcessingStep.archite",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "rs-10911750-eeg-handwriting-trie",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=rs-10911750-eeg-handwriting-trie | title=Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagin",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "rs-10911750-handwrieeg",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | Study.study_design=controlled_experiment | Study.research_objective=cross-subject personalization with",
+   "decision": "exclude",
+   "reason": "does not decode a letter, character or syllable sequence into sentences with a language model (keyword match only)"
+  },
+  {
+   "pid": "rs-10911750-xsadapt",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | authors=Soni, Sen, Chatterjee (University of Florida) | venue=Research Square preprint 10.21203/rs.3.r",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2026)",
+   "timing": "later"
+  },
+  {
+   "pid": "rs-11207165-bangla-vsr",
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbanglataskprotocolandresults",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=rs-11207165-bangla-vsr | title=The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results | authors=Abdul Hasib Uddin, Abu Shamim Mohammad Arif",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "rs-11207165-banglavsr",
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbangla",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The First Character-Level Visual Speech Recognition for Bangla | authors=Uddin, A. H., Arif, A. S. M. | venue=Research Square preprint 10.21203/r",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "rs-7306546-seeg-innerspeech",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "test whether imagined (inner) speech is a neurally distinct phenomenon vs overt/articulated speech and vs a motor task (handwriting). | Study.study_design=controlled_experiment | task_family=speech_activity_detection | elicitation=instructed_conten",
+   "decision": "exclude",
+   "reason": "first public after the prior window (2025)",
+   "timing": "later"
+  },
+  {
+   "pid": "rsquare-11207165-banglavsr",
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbanglataskprotocolandresults",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results | venue=Research Square preprint | doi=10.21203/rs.3.r",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  },
+  {
+   "pid": "w2594690981-lrw",
+   "key": "p:w2594690981-lrw",
+   "title": "Lip Reading in the Wild",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "hung; Zisserman (Oxford VGG) | venue=ACCV 2016 workshops | Study.research_objective=LRW benchmark + Watch-Listen-Attend-Spell: 500-word visual lipreading from BBC TV clips; WLAS-MT 61.1% top-1 / 90.4% top-10 (500-class), 65.4% (333-class) | Stud",
+   "decision": "exclude",
+   "reason": "not a neural decoder (signal: optical_camera)"
+  }
+ ],
+ "usual_approach": {
+  "design": "decoder per-step probabilities combined with a language model in beam search, Bayesian fusion or rescoring",
+  "n": 6,
+  "tier": "confirmed",
+  "population_unique": 6,
+  "pids": [
+   "doi-10.1088-1741-2552-abc742",
+   "doi-10.1038-s41586-021-03506-2",
+   "doi-10.1038-s41467-022-33611-3",
+   "pmc-3989447-rsvpkbci",
+   "arxiv-2311.03611",
+   "doi-10.1101-2023.11.05.562313"
+  ],
+  "note": "6 earlier neural letter, character or syllable decoders with a language model (all read at the passage that states the coupling): Oken et al. 2014, Brain2Char 2020, Willett et al. 2021, Metzger et al. 2022, Fan et al. 2023, Feng et al. 2023 (same group). 6 of 6 pass per-step probabilities to the language model; 0 of 6 fine-tune a generative model on synthetic decoder errors and give it a sampled letter string."
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1038-s41586-021-03506-2",
+   "role": "sota",
+   "loc": "Results",
+   "quote": "The character error rate fell to 0.89% and the word error rate fell to 3.4% averaged across all days"
+  },
+  {
+   "pid": "doi-10.1038-s41586-021-03506-2",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "the character probabilities were combined with a large-vocabulary language model to decode the most likely text that the participant wrote (using a custom 50,000-word bigram model)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-33611-3",
+   "role": "prior",
+   "loc": "Fig. 1 caption",
+   "quote": "the predicted letter probabilities are processed by a beam-search algorithm in real time"
+  },
+  {
+   "pid": "pmc-3989447-rsvpkbci",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Computer classification of letters as targets or non-targets based on EEG is performed using machine learning that incorporates a language model for letter prediction via Bayesian fusion"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-abc742",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "A 4 gram language model incorporated with beam search is applied to the outputs of CTC."
+  },
+  {
+   "pid": "arxiv-2311.03611",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "an RNN and a language model (LM)"
+  },
+  {
+   "pid": "doi-10.1101-2023.11.05.562313",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "each element is selected by the language model from the probability sequences"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": []
+ },
+ "state_of_the_art": {
+  "pid": "doi-10.1038-s41586-021-03506-2",
+  "year": 2021,
+  "metric": "WER after an offline bigram language model on sentences decoded from recorded attempted handwriting, one intracortical participant (not the target task or signal)",
+  "value": 3.4,
+  "unit": "% WER",
+  "timing": "prior"
+ },
+ "tally": {
+  "slot_filled_unique": 119,
+  "string_match_unique": 159,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "decoder per-step probabilities combined with a language model in beam search, Bayesian fusion or rescoring",
+   "n": 6,
+   "tier": "confirmed",
+   "population_unique": 6
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1038-s41586-021-03506-2",
+   "year": 2021,
+   "metric": "WER after an offline bigram language model on sentences decoded from recorded attempted handwriting, one intracortical participant (not the target task or signal)",
+   "value": 3.4,
+   "unit": "% WER",
+   "timing": "prior"
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-2311.03611",
+   "doi-10.1038-s41467-022-33611-3",
+   "doi-10.1038-s41586-021-03506-2",
+   "doi-10.1088-1741-2552-abc742",
+   "doi-10.1101-2023.11.05.562313",
+   "pmc-3989447-rsvpkbci"
+  ],
+  "unread": 5,
+  "confirmed_unique": 6,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "neural-spelling-a-spell-based-bci-system-for-language-neural-decoding"
+ ]
+}

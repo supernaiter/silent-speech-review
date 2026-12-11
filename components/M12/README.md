@@ -1366,6 +1366,21 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 |  |
 | Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset |  |  |
 
+## neural-spelling-sentence-evaluation-source
+
+- Table: [`neural-spelling-sentence-evaluation-source.csv`](neural-spelling-sentence-evaluation-source.csv) (119 slot-filled, 159 pattern match, usual design in 6, 6 read in full)
+- Inclusion rule: Neural decoders (intracortical, ECoG, sEEG, scalp EEG, MEG) that decode a sequence of letters, characters or syllables and turn it into sentences with a language model, first public before 2024-07 (target first public 2025-01: prior before 2024-07, [concurrent] 2024-07 to 2025-07, [later] after 2025-07). Boundary: selection interfaces with word completion only (cursor typing, switch scanning), word- or phoneme-level speech decoders, non-neural signals, reviews and data sets are excluded; versions and reports of one experiment count once. Design compared: where the sentence-level error rates come from (letter sequences decoded from neural recordings of the sentences, versus letter strings simulated from aggregated confusion statistics).
+- Used in: [Neural Spelling: A Spell-Based BCI System for Language Neural Decoding](../../reviews/neural-spelling-a-spell-based-bci-system-for-language-neural-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication |  |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2020 |  |
+| Acoustic inspired brain-to-sentence decoder for logosyllabic language | 2024 |  |
+| Brain-computer interface with language model-electroencephalography fusion for locked-in syndrome | 2014 |  |
+
 ## neural-text-unseen-sentence-test
 
 - Table: [`neural-text-unseen-sentence-test.csv`](neural-text-unseen-sentence-test.csv) (6960 slot-filled, 145 pattern match, usual design in 21, 4 read in full)

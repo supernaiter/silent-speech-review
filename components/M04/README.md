@@ -52,6 +52,24 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Ledger pattern: imagined, covert, inner or silent speech within 120 characters of EEG or MEG in the ledger text (202 unique studies, all years). Population: the 30 non-invasive covert-speech studies first public before 2020-03 (setting in prior_tally). Design of interest: a listening condition recorded and analysed against covert speech in the same participants, and whether the heard items are the items produced covertly. Boundary: listening that only serves as a cue and is not analysed does not count; versions count once.
 - Used in: [A comparison of oscillatory characteristics in covert speech and speech perception](../../reviews/a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/)
 
+## eeg-handwritten-letter-paradigm
+
+- Table: [`eeg-handwritten-letter-paradigm.csv`](eeg-handwritten-letter-paradigm.csv) (5595 slot-filled, 38 pattern match, usual design in 2, 5 read in full)
+- Inclusion rule: Decoders that classify letters or characters from scalp EEG recorded while a person writes them (on a tablet, on paper or in the air) or imagines them, first public before 2024-07 (target first public 2025-01 as arXiv 2501.17489 v1: prior before 2024-07, [concurrent] 2024-07 to 2025-07, [later] after 2025-07). Design compared: the letter set and how the classes are ordered during recording. Boundary: intracortical and ECoG handwriting decoders, speech imagery of letters, perception of displayed letters, fMRI, datasets without a decoder and reviews are excluded; versions count once; decoders cited by the target or found by citation search are added with a cite: id.
+- Used in: [Neural Spelling: A Spell-Based BCI System for Language Neural Decoding](../../reviews/neural-spelling-a-spell-based-bci-system-for-language-neural-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Handwriting Imagery EEG Classification based on Convolutional Neural Networks |  |  |
+| Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals | 2025 |  |
+| An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin | 2026 |  |
+| Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | 2026 |  |
+| Online recognition of handwritten characters from scalp-recorded brain activities during handwriting | 2021 |  |
+| NeuroAiR: Deep Learning Framework for Airwriting Recognition From Scalp-Recorded Neural Signals | 2023 |  |
+| Handwritten character classification from EEG through continuous kinematic decoding | 2024 |  |
+| Decoding Imagined Handwriting from EEG | 2025 |  |
+| Imagined character recognition through EEG signals using deep convolutional neural network | 2021 |  |
+
 ## imagined-speech-eeg-sessions-and-paired-overt-condition
 
 - Table: [`imagined-speech-eeg-sessions-and-paired-overt-condition.csv`](imagined-speech-eeg-sessions-and-paired-overt-condition.csv) (5595 slot-filled, 167 pattern match, usual design in 100, 5 read in full)
