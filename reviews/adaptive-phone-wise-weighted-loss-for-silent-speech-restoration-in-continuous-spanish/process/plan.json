@@ -1,0 +1,31 @@
+{
+ "target": "doi-10.21437-odyssey.2026-19",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "ReSSInt paired audible and silent Spanish sentences, six laryngeal speakers",
+  "M02": "DTW-transferred mel targets from the paired audible utterance plus a frame-level phone cross-entropy (Gaddy and Klein 2021 lineage)",
+  "M04": "Silent articulation at test",
+  "M05": "Eight bipolar sEMG channels or mouth-region video (RealSense, 30 fps)",
+  "M06": "ResNet front end, 12-layer E-Branchformer, linear mel and phone heads",
+  "M07": "No lexicon or language model in synthesis; Whisper only scores outputs",
+  "M08": "80-band mel spectrogram vocoded by a frozen HiFTNet",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Reference text and paired audible audio from the same session; forced-aligned phone labels",
+  "M12": "Whisper Large-V3 CER on silent test sentences, bootstrap standard errors, one run each; raised under claims because the pretraining-trend conclusion rests on differences below the error bars",
+  "M13": "Laboratory Quattrocento amplifier and RealSense camera"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "phone-class-loss-weighting",
+   "inclusion_rule": "Speech decoders or synthesizers whose input is a non-acoustic or articulatory signal (sEMG, lip or face video including audio-visual systems, ultrasound, articulography, EEG, MEG, ECoG or intracortical recordings) and whose training objective or matching cost is weighted per output class (phone, viseme, tone, word, speech or non-speech) or per example by frequency or difficulty. Boundary: weights that only balance separate loss terms (multi-task or uncertainty weighting), stream or modality fusion weights, image segmentation of ultrasound or MRI, acoustic-input systems, non-speech tasks (attention, seizure, comprehension state, active speaker detection), perceived-speech decoders (listening or viewing; the target is a production study), reviews and works that only cite or propose such weighting as future work are excluded; versions of one study count once; dated by first public version.",
+   "pattern": "ledger: focal loss, class-weighted or class-balanced loss, weighted cross-entropy, phone-wise or phone-dependent weights, hard-example mining, inverse frequency; main text of every paper with text: the same terms plus loss re-weighting and class-specific weights",
+   "design_field": "per-study labels: static class weights; difficulty-based weighting (focal loss, hard-example mining); phone-dependent weights in synthesis; weights recomputed from the running per-class error",
+   "metric": "CER of synthesized silent speech (task-specific)"
+  }
+ ]
+}
