@@ -1,0 +1,39 @@
+{
+ "target": "isca-otani26_interspeech",
+ "slug": "speaker-independent-speech-synthesis-from-real-time-mri-articulatory-data",
+ "first_public": "2026-09",
+ "window": {
+  "prior_before": "2026-03",
+  "concurrent": "2026-03 to 2027-03"
+ },
+ "slots": {
+  "changed": [
+   "M03",
+   "M12"
+  ],
+  "incidental": [],
+  "inherited": {
+   "M05": "USC 75-Speaker rtMRI corpus",
+   "M06": "group lineage: EfficientNetV2 encoder (Otani 2023), neural vocoder",
+   "M01": "corpus read and spontaneous material"
+  }
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "speaker-embedding-conditioning",
+   "inclusion_rule": "Systems that synthesize speech audio from a non-acoustic speech signal with one model shared across speakers and a speaker representation fed to the decoder, classified by the source of the representation at use time (reference audio, speaker label, input signal). Boundary: recognition-only, enhancement or separation with audio input, conversion from acoustic input and synthesis without a speaker representation are excluded.",
+   "pattern": "topic table pattern (published)",
+   "design_field": "source of the speaker representation",
+   "metric": "SECS; WER of the synthesized speech"
+  },
+  {
+   "slot": "M12",
+   "topic": "rtmri-decoding-test-split",
+   "inclusion_rule": "Systems that produce speech audio or vocoder-ready acoustic features from recorded vocal-tract MRI, classified by the speaker relation between training and test. Boundary: MRI recognition, inversion, segmentation, analysis, acquisition, articulatory synthesizers not driven by recorded MRI and non-MRI decoders are excluded.",
+   "pattern": "topic table pattern (published)",
+   "design_field": "speaker relation of training and test",
+   "metric": "WER/dWER of synthesized speech on held-out speakers"
+  }
+ ]
+}
