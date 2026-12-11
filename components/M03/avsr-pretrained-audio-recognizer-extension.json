@@ -6294,6 +6294,65 @@
    "loc": "Table 1",
    "quote": "Ours noisy 25.8 22.7 11.9 9.9 4.4 4.0",
    "by": "adapter-based-multi-agent-avsr-extension-for-pre-trained-asr-models"
+  },
+  {
+   "pid": "cvf-seo23-avformer",
+   "role": "target",
+   "loc": "Abstract",
+   "quote": "injecting visual embeddings into a frozen ASR model using lightweight trainable adaptors",
+   "by": "avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr"
+  },
+  {
+   "pid": "isca-miao16-opendomain",
+   "role": "prior",
+   "loc": "Sec. 3.2.2",
+   "quote": "Re-updating the parameters of the DNN in the nor- malized feature space gives us the adaptively trained VAT-DNN model.",
+   "by": "avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr"
+  },
+  {
+   "pid": "isca-gabeur22-avatar",
+   "role": "prior",
+   "loc": "Abstract; Table 3",
+   "quote": "which is trained end-to-end from spectrograms and full-frame RGB",
+   "by": "avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr"
+  },
+  {
+   "pid": "isca-sari18-avicar",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "we use the visual unit posteriors from neural networks trained on visual features to rescore audio-only recognition lat- tices",
+   "by": "avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr"
+  },
+  {
+   "pid": "arxiv-2203.07996",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "both the 1-D convolutional layers and the stacked Transformer encoder layers are transferred into our audio front-end",
+   "by": "avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr"
+  },
+  {
+   "pid": "arxiv-2305.11095",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "Whisper Medium.en A 8.35",
+   "by": "avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2409.12370",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "EV A-medium 9.5 14.8 57.2",
+   "by": "avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2412.19005",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "BPO-A V ASR medium A+V 9.2 (32.4%) 14.5 (11.6%) 56.5 (12.5%)",
+   "by": "avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -6412,6 +6471,134 @@
  },
  "unclassified": 0,
  "used_by": [
-  "adapter-based-multi-agent-avsr-extension-for-pre-trained-asr-models"
- ]
+  "adapter-based-multi-agent-avsr-extension-for-pre-trained-asr-models",
+  "avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr"
+ ],
+ "inclusion_rule_avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr": "The same 314-study AVSR population of this table (target outside it: scene video, no 'audio-visual speech recognition' wording), dated against the target's first public month 2023-03: prior before 2022-09 (114), [concurrent] 2022-09 to 2023-09 (32), [later] after 2023-09 (135), date unresolved 4, undated 29; month from the arXiv id or the issue month of the journal or conference, else the year. Design labels are those of this table (every main-text passage naming a pretrained audio-only model, Whisper, wav2vec 2.0, HuBERT, BEST-RQ, OWSM or a pretrained or off-the-shelf ASR model), plus Miao and Metze 2016, whose visual adaptive training starts from a well-trained audio-only DNN. Boundary: every context-aware (scene-video) AV-ASR system the target cites is decided; those outside the collection are labelled from the target's description; versions count once. Synonym boundary: scene-video work worded as multimodal or context-aware speech recognition can fall outside the keyword set; such priors found are decided separately.",
+ "dated_design_labels_avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr": {
+  "cutoffs": "first public relative to the target (2023-03, arXiv v1): prior before 2022-09, [concurrent] 2022-09 to 2023-09, [later] after 2023-09",
+  "population_unique": 314,
+  "bins": {
+   "prior": 114,
+   "concurrent": 32,
+   "later": 135,
+   "date_unresolved": 4,
+   "undated": 29
+  },
+  "reuse_designs_prior": 3,
+  "labels_prior": {
+   "trained_further_with_video": {
+    "n": 2,
+    "pids": [
+     "arxiv-2203.07996",
+     "isca-miao16-opendomain"
+    ],
+    "note": "wav2vec 2.0 front-end transferred and trained with new back-ends and decoders; visual adaptive training re-updates the audio DNN"
+   },
+   "frozen_without_trained_visual_modules": {
+    "n": 1,
+    "pids": [
+     "isca-sari18-avicar"
+    ],
+    "note": "audio-only lattices rescored with visual unit posteriors"
+   },
+   "frozen_with_modules_inside_recogniser": {
+    "n": 0,
+    "pids": []
+   },
+   "no_audio_only_pretrained_recogniser_named": {
+    "n": 111
+   }
+  },
+  "labels_concurrent": {
+   "trained_further_with_video": {
+    "n": 4,
+    "pids": [
+     "arxiv-2209.01768",
+     "doi-10.3390-s23042053",
+     "mdpi-math11071733",
+     "isca-yang23w-e2eavsr"
+    ]
+   },
+   "frozen_without_trained_visual_modules": {
+    "n": 1,
+    "pids": [
+     "arxiv-2305.11095"
+    ],
+    "note": "Whisper prompted with object words from CLIP"
+   }
+  },
+  "labels_later_frozen_with_modules_inside_recogniser": {
+   "pids": [
+    "arxiv-2406.10082"
+   ],
+   "note": "Whisper-Flamingo gated cross-attention"
+  },
+  "target_cited_scene_video": {
+   "isca-miao16-opendomain": "in the population; audio DNN re-updated after visual adaptive training (trained further)",
+   "isca-gabeur22-avatar": "in the population; trained end-to-end from spectrograms and full frames, HowTo100M pretraining, no audio-only pretrained recogniser",
+   "Ghorbani et al. 2021 (LLD)": "not in the collection; audio-only pretraining then end-to-end fine-tuning of the whole audio-visual model, per the target (trained further)",
+   "Caglayan et al. 2019": "not in the collection; visual adaptive training in a sequence-to-sequence model, per the target",
+   "Gupta et al. 2017": "not in the collection; visual features as the first token of a language-model framework, per the target",
+   "Palaskar et al. 2018": "not in the collection; trained on How2, per the target",
+   "Srinivasan et al. 2020": "not in the collection; trained on How2, per the target",
+   "Paraskevopoulos et al. 2020": "not in the collection; frozen visual features, trained on How2, per the target"
+  },
+  "target_cited_lip_works": "Afouras 2018, Chung 2017, Ma 2021, Makino 2019, Petridis 2018, Serdyuk 2021 are in the population with no audio-only pretrained recogniser named; Noda 2014 and Tamura 2015 are not in the collection",
+  "scene_video_prior_outside_keyword_set": {
+   "Oneata and Cucu 2022 (arXiv 2204.13206, CVPR Workshops)": "pretrained ASR system fine-tuned on How2 (trained further); worded as multimodal speech recognition, so outside the keyword set"
+  }
+ },
+ "usual_approach_avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr": {
+  "design": "audio-visual recogniser trained on audio-visual data without reusing a pretrained audio-only recogniser",
+  "n": 111,
+  "tier": "pattern match",
+  "population_unique": 114,
+  "pids": [
+   "arxiv-1809.02108",
+   "arxiv-2102.06657",
+   "isca-gabeur22-avatar"
+  ],
+  "note": "114 prior AVSR studies: 111 name no pretrained audio-only recogniser (keyword matches, upper bound), 2 train one further with video, 1 rescores a frozen recogniser's lattices; 0 keep one frozen with trained modules inside it"
+ },
+ "fulltext_pattern_avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr": {
+  "frozen_recogniser": "(frozen|freez*|fixed) within 60 characters of ASR / speech recognition / acoustic model / wav2vec / HuBERT / Whisper / Conformer / recogniser, or the reverse order, with visual / video / lip / image / frame within 300 characters",
+  "adapter_or_prompt": "adapter(s), adaptor, prompt tuning, visual prompt, prefix tuning with visual / video / lip / image / frame and ASR / speech recognition within 300 characters",
+  "scope": "main text (reference list removed) of every collection study with source text first public before 2022-09 (4,708 studies)"
+ },
+ "recall_sample_avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr": [
+  {
+   "pid": "arxiv-2005.01972",
+   "pattern": "frozen_recogniser",
+   "decision": "exclude",
+   "reason": "whispered-speech recognition with a frozen convolutional front-end; no visual input to the recogniser"
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "pattern": "frozen_recogniser",
+   "decision": "exclude",
+   "reason": "u-HuBERT frozen for speaker verification; not speech recognition"
+  }
+ ],
+ "recall_counts_avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr": {
+  "frozen_recogniser": 2,
+  "adapter_or_prompt": 0,
+  "same_design": 0
+ },
+ "known_item_recall_avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr": {
+  "seeds_in_wiki": 8,
+  "found": 8,
+  "recall": 1.0,
+  "seeds": "AVSR works the target cites that are in the collection: Afouras 2018, Chung 2017, Ma 2021, Makino 2019, Petridis 2018, Serdyuk 2021, Miao and Metze 2016, AVATAR",
+  "missed": []
+ },
+ "state_of_the_art_avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr": {
+  "pid": "arxiv-2412.19005",
+  "year": 2024,
+  "metric": "Ego4D validation WER without Ego4D fine-tuning (OWSM-based model fine-tuned on How2, BPO-AVASR medium); on VisSpeech the lowest value is 7.60 by training-free Whisper Medium.en prompting (arxiv-2305.11095, concurrent, 508 clips)",
+  "value": 56.5,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ }
 }

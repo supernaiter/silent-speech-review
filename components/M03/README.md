@@ -550,7 +550,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`avsr-pretrained-audio-recognizer-extension.csv`](avsr-pretrained-audio-recognizer-extension.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: AVSR studies of one filtered population (349 unique studies naming audio-visual speech recognition in title or record text; the target and 34 surveys, corpora, datasets, benchmarks or perception studies excluded, leaving 314; 173 first public before 2024-08), labelled from every main-text passage that names a pretrained audio-only model (Whisper, wav2vec 2.0, HuBERT, BEST-RQ, OWSM, a pretrained or off-the-shelf ASR model): does the recogniser reuse a model pretrained on audio alone, and if so is that model trained further together with the visual stream or kept frozen while added modules are trained. Boundary: a pretrained model used only to transcribe or filter training data, named only in related work or the reference list, or an audio-visual self-supervised model trained from scratch is excluded from the count; every AVSR work the target cites is decided, AVFormer (outside the population, scene video rather than lips) included; versions count once.
-- Used in: [Adapter-Based Multi-Agent AVSR Extension for Pre-Trained ASR Models](../../reviews/adapter-based-multi-agent-avsr-extension-for-pre-trained-asr-models/)
+- Used in: [Adapter-Based Multi-Agent AVSR Extension for Pre-Trained ASR Models](../../reviews/adapter-based-multi-agent-avsr-extension-for-pre-trained-asr-models/), [AVFormer: Injecting Vision into Frozen Speech Models for Zero-Shot AV-ASR](../../reviews/avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
