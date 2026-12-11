@@ -142,6 +142,34 @@
    "role": "prior",
    "loc": "Sec. 4.1, 4.3; Table 2",
    "quote": "letters spoken by four people are for training and the rest one is for testing"
+  },
+  {
+   "pid": "doi-10.23939-mmc2025.01.090",
+   "role": "target",
+   "loc": "Table 2",
+   "quote": "Proposed OQMMCNN Accuracy 44.64% 58.85% 58.10% 59.23% 98.65%",
+   "by": "automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments"
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "role": "prior",
+   "loc": "Table 4; Sec. 4.3",
+   "quote": "Table 4: Obtained results on AVLetters in comparison with other methods",
+   "by": "automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments"
+  },
+  {
+   "pid": "pei2013unsupervised",
+   "role": "prior",
+   "loc": "Table 4; Sec. 5",
+   "quote": "In our experiments, 60% extracted trajectories are used to learn the density random forest, and the remaining portion for testing.",
+   "by": "automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472088",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "The best performance obtained on the AVLetters (58.1%)",
+   "by": "automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments"
   }
  ],
  "candidates": [
@@ -737,6 +765,7 @@
   }
  ],
  "used_by": [
+  "automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments",
   "neural-network-based-on-convolutional-recurrent-layers-and-an-attention-mechanism-for-visual-spe"
  ],
  "tally": {
@@ -768,5 +797,90 @@
   "unread": 0,
   "confirmed_unique": 13,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments": "Recognizers that report a visual-only test result on AVLetters2 (any protocol, the A-F subset included), merged by real title, plus every AVLetters2 decoder the target cites and every earlier AVLetters2 result listed in the comparison table of the closest prior; each labelled by front-end design (hand-engineered features with HMM, kernel or forest classifier; learned features; orthogonal-moment transform; convolutional network) and by how test data are separated (repetitions of seen speakers, held-out speakers, or not stated). Boundary: audio at test, unsupervised-only use of the corpus, related-work or corpus-overview mentions, theses collecting included papers, and surveys are excluded. Dated against the target's first public month 2025-01: prior before 2024-07, [concurrent] 2024-07 to 2025-07, [later] after 2025-07. The same population carries the M12 split labels.",
+ "dated_population_automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments": {
+  "prior": 11,
+  "prior_in_collection": 8,
+  "prior_cited_outside": 3,
+  "concurrent": 0,
+  "later": 1,
+  "later_pids": [
+   "bguir-2026-makarvsr"
+  ],
+  "unresolved": 0,
+  "total_with_target": 13
+ },
+ "design_counts_automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments": {
+  "prior": {
+   "population": 11,
+   "hand-engineered features with HMM, kernel or forest classifier": 8,
+   "learned features (RBM, deep audio-visual fusion, fully connected encoder + BLSTM)": 3,
+   "orthogonal-moment transform": 0,
+   "convolutional network": 0,
+   "test split stated in own text": 10,
+   "seen-speaker split": 7,
+   "held-out speakers": 4,
+   "both (Cox 2008)": 1,
+   "split known only from a later comparison table (Frisky 2015)": 1
+  },
+  "later": {
+   "population": 1,
+   "held-out speakers": 1
+  }
+ },
+ "design_labels_automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments": {
+  "isca-cox08_avsp": "hand-engineered; both seen-speaker and held-out speakers (five-fold)",
+  "isca-hilder09_avsp": "hand-engineered; seen speakers, repetitions as folds",
+  "arxiv-1710.01093": "hand-engineered; seen speakers",
+  "isca-bear15b_avsp": "hand-engineered; seen speakers",
+  "arxiv-1805.02934": "hand-engineered; seen speakers",
+  "arxiv-1805.02948": "hand-engineered; seen speakers",
+  "pei2013unsupervised": "hand-engineered; seen speakers, 60/40 split (Sec. 5); read from the CVF open-access PDF",
+  "frisky2015lip": "hand-engineered; held-out row in Petridis et al. Table 4, split not confirmed in its own text",
+  "hu2016temporal": "learned; held-out speaker (four train, one test)",
+  "arxiv-1810.03414": "learned; held-out speaker (four train, one test)",
+  "arxiv-1904.01954": "learned; held-out speakers (five-fold, validation speaker)",
+  "doi-10.23939-mmc2025.01.090": "target: orthogonal-moment transform + convolutional network; split not stated",
+  "bguir-2026-makarvsr": "[later] convolutional network + recurrent back end; held-out speakers"
+ },
+ "usual_approach_automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments": {
+  "design": "hand-engineered visual features with an HMM, kernel or random-forest classifier (8 of 11 prior AVLetters2 recognizers); learned features 3 of 11; orthogonal moments 0 of 11; convolutional network 0 of 11; test split stated in own text in 10 of 11 (seen speakers 7, held-out 4, Cox 2008 both)",
+  "n": 8,
+  "tier": "pattern match",
+  "population_unique": 11,
+  "pids": [
+   "isca-cox08_avsp",
+   "isca-hilder09_avsp",
+   "isca-bear15b_avsp",
+   "arxiv-1805.02934",
+   "arxiv-1904.01954"
+  ],
+  "note": "labels per study from the result passages; 8 studies in the collection plus 3 cited outside it (Pei 2013, Frisky 2015, Hu 2016)"
+ },
+ "state_of_the_art_automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments": {
+  "pid": "arxiv-1904.01954",
+  "year": 2019,
+  "metric": "AVLetters2 26-letter accuracy, five-fold speaker-held-out with a validation speaker, video only in training and test, mean (s.d. 2.9) of ten runs, max 42.6; seen-speaker best 91.8 (Pei et al. 2013, Table 4)",
+  "value": 36.8,
+  "unit": "%",
+  "timing": "prior",
+  "confirmed_in_text": true
+ },
+ "moment_design_scan_automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments": {
+  "rule": "keyword scan over every source text (reference lists included) for Hahn, Krawtchouk, Tchebichef, Chebyshev, Zernike, Legendre, Charlier, Meixner or orthogonal moments; every record read at the matching passage",
+  "records": 16,
+  "lip_reading_decoders_using_moments_prior": 2,
+  "pids_using_moments": [
+   "arxiv-1407.1165",
+   "w3082193865-hahncnn"
+  ],
+  "note": "arxiv-1407.1165 Zernike moment lip features (vVISWa words); w3082193865-hahncnn Hahn moments as a fixed filter on concatenated frame images before a CNN (AVLetters, OuluVS2, LRW). The other records are the target, surveys, theses, related-work or reference-list mentions, and [later] mentions of the [concurrent] Knowledge-Based Systems paper."
+ },
+ "known_item_recall_automatic-lipreading-using-convolutional-neural-networks-and-orthogonal-moments": {
+  "items": "AVLetters2 decoders cited by the target and present in the collection (Cox 2008, Hilder 2009)",
+  "found": 2,
+  "of": 2,
+  "recall": 1.0
  }
 }
