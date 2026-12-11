@@ -1348,6 +1348,24 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Video-to-speech studies (the 165-study population of the M06 video-to-speech-synthesis table), classified by whether the waveform generator is trained together with the visual-to-acoustic path (joint end-to-end waveform training) or is a pre-trained or separately trained vocoder, and whether a DDSP or harmonic-plus-noise signal model is used. Boundary: a study counts under every design its full text names (related-work mentions included, upper bound); end-to-end training that stops at mel or units with a separate vocoder is not joint waveform training; versions count once.
 - Used in: [End-to-End Video-to-Speech Synthesis Using Generative Adversarial Networks](../../reviews/end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks/), [NaturalL2S: End-to-End High-quality Multispeaker Lip-to-Speech Synthesis with Differential Digital Signal Processing](../../reviews/naturall2s-end-to-end-high-quality-multispeaker-lip-to-speech-synthesis-with-differential-digita/), [SVTS: Scalable Video-to-Speech Synthesis](../../reviews/svts-scalable-video-to-speech-synthesis/)
 
+## kumar-envisioned-speech-eeg-features
+
+- Table: [`kumar-envisioned-speech-eeg-features.csv`](kumar-envisioned-speech-eeg-features.csv) (7345 slot-filled, 4 pattern match, usual design in 2, 5 read in full)
+- Inclusion rule: Same population as the M12 topic of this review; design compared: input representation and classifier, namely log band power per channel with a shallow classifier, statistical time-domain features with a shallow classifier, or band-filtered signal windows into a deep network. Boundary: band filtering used only for preprocessing before a deep network counts as band-filtered signals, not band power features; versions merged by title.
+- Used in: [Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG](../../reviews/decoding-imagined-speech-a-strictly-subject-independent-approach-using-eeg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Analysis of EEG frequency bands for Envisioned Speech Recognition | 2022 |  |
+| A Transparent Baseline for Subject-Independent Imagined Speech EEG Decoding | 2026 |  |
+| Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG |  |  |
+| Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG | 2026 |  |
+| Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG | 2026 |  |
+| EEG imagined speech neuro-signal preprocessing and deep learning classification | 2026 |  |
+| Speech Decoding from EEG Signals | 2025 |  |
+| EEG imagined speech neuro-signal preprocessing and deep learning classification | 2026 |  |
+| EEG imagined speech neuro-signal preprocessing and deep learning classification | 2025 |  |
+
 ## language-agnostic-intermediate-zero-shot-language-avsr
 
 - Table: [`language-agnostic-intermediate-zero-shot-language-avsr.csv`](language-agnostic-intermediate-zero-shot-language-avsr.csv) (7345 slot-filled, 95 pattern match, usual design in 23, 6 read in full)

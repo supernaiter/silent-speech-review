@@ -1,0 +1,642 @@
+{
+ "topic": "kumar-envisioned-speech-eeg-evaluation-protocol",
+ "slot": "M12",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "envisioned speech|Kumar et al\\.?[^|]{0,80}(EPOC|23 (subjects|participants))|letters?, digits? and objects|characters, digits(,)? and (objects|images)",
+ "scope": "ledger",
+ "fulltext_pattern": "envisioned speech|Kumar (EEG )?dataset|Kumar's EEG|ThoughtViz|CharDigObj",
+ "inclusion_rule": "Decoders evaluated on the Kumar et al. envisioned-speech EEG recordings (23 participants, 14-channel Emotiv EPOC+, ten characters, ten digits and ten everyday objects), at any class granularity; design compared: test data from subjects held out of training (leave-one-subject-out, subject-wise folds, fixed held-out subjects) versus a pooled split; calibration on the test subject recorded separately. Boundary: reviews, papers that only cite the dataset, and other envisioned-speech corpora (Arabic characters and words) excluded; versions merged by title; works the target cites that are absent from the collection listed by name with no design count.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8381,
+  "slot_filled_unique": 6960,
+  "string_match_folders": 4,
+  "string_match_unique": 4,
+  "fulltext_only_folders": 22
+ },
+ "ledger_tally": {
+  "design_slot": "M12",
+  "design_slot_fill": 0.932,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "EvaluationRun.execution_stage=executed",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2402.15733-areegchars",
+     "arxiv-2411.18888-areegwords",
+     "arxiv-2203.15250-eegbands"
+    ]
+   },
+   {
+    "design": "metric_value=14",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2402.15733-areegchars",
+     "arxiv-2411.18888-areegwords"
+    ]
+   },
+   {
+    "design": "metric_value=1",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2402.15733-areegchars",
+     "arxiv-2411.18888-areegwords"
+    ]
+   },
+   {
+    "design": "demonstrated_use_cases=other",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2402.15733-areegchars",
+     "arxiv-2411.18888-areegwords"
+    ]
+   },
+   {
+    "design": "metric_value=85.93",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2203.15250-eegbands"
+    ]
+   },
+   {
+    "design": "metric_value=69.34",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2203.15250-eegbands"
+    ]
+   },
+   {
+    "design": "metric_value=74.02",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2203.15250-eegbands"
+    ]
+   },
+   {
+    "design": "metric_value=58.23",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2203.15250-eegbands"
+    ]
+   },
+   {
+    "design": "metric_value=23",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2203.15250-eegbands"
+    ]
+   },
+   {
+    "design": "demonstrated_use_cases=assistive_text_entry",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2203.15250-eegbands"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "heldout_subject",
+    "n": 8,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2602.20932",
+     "arxiv-2609-29820-kumarsi",
+     "doi-10.1038-s41598-026-39395-6",
+     "pmc-11679664-eegrev",
+     "pmc-8433803-bciadv"
+    ]
+   },
+   {
+    "design": "random_split",
+    "n": 4,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1038-s41598-026-39395-6",
+     "ijacsa-160485-eeg-decode",
+     "arxiv-2203.15250-eegbands",
+     "arxiv-2002.03851"
+    ]
+   }
+  ],
+  "metric_pattern": "accura",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "Willett offline accuracy",
+   "value": 99,
+   "unit": "%",
+   "raw": "99",
+   "pid": "doi-10.3390-s23125575",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "best reported fine-grained accuracy (transformer, subject-dependent)",
+   "value": 97.0,
+   "unit": "percent",
+   "raw": "~97%",
+   "pid": "arxiv-2609-29820-strictimg",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "5-word DTW framework accuracy",
+   "value": 87.93,
+   "unit": "percent",
+   "raw": "87.93%",
+   "pid": "oa-W2975100131",
+   "year": 2019,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Baseline all-196-array articulation accuracy (pre-selection)",
+   "value": 76.62,
+   "unit": "percent",
+   "raw": "76.62% ± 12.53% (all 196 sensors, articulation)",
+   "pid": "doi-10.1109-access.2020.3028831",
+   "year": 2020,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-7668411-meg-sensor-selection",
+  "arxiv-2609.29820-siisr",
+  "pmc-10461632-namemd",
+  "doi-10.3390-s23125575",
+  "pmc-7668411-megsel",
+  "pmc-8433803-bciadv",
+  "oa-W2975100131",
+  "pmc-10303480-speechhand",
+  "arxiv-2002.03851",
+  "pmc-11679664-srcls",
+  "arxiv-2602.20932",
+  "pmc-13039726-eeg",
+  "doi-10.1038-s41598-026-39395-6",
+  "doi-10.7507-1001-5515.202107018",
+  "doi-10.1109-access.2020.3028831",
+  "pmc-10461632-noiseassist",
+  "pmc-11679664-eegrev",
+  "arxiv-2609-29820-strictimg",
+  "doi-10.3389-fnhum.2023.1186594",
+  "arxiv-2609-29820-kumarsi",
+  "pmc-13039726-imdl",
+  "arxiv-2609.29820"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2002.03851",
+   "key": "t:continuoussilentspeechrecognitionusingeeg",
+   "title": "Continuous Silent Speech Recognition using EEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "cites the dataset paper only; own continuous-speech recordings"
+  },
+  {
+   "pid": "arxiv-2203.15250-eegbands",
+   "key": "t:analysisofeegfrequencybandsforenvisionedspeechrecognition",
+   "title": "Analysis of EEG frequency bands for Envisioned Speech Recognition",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2203.15250-eegbands | title=Analysis of EEG frequency bands for Envisioned Speech Recognition | authors=Ayush Tripathi | review_state=source_checked | Study.study_design=controlled_experiment | Study.r",
+   "decision": "include",
+   "reason": "prior 2022-03; same dataset, ten-class per category, 80:20 split with no subject grouping"
+  },
+  {
+   "pid": "arxiv-2402.15733-areegchars",
+   "key": "t:areegcharsdatasetforenvisionedspeechrecognitionusingeegforarabiccharacters",
+   "title": "ArEEG_Chars: Dataset for Envisioned Speech Recognition using EEG for Arabic Characters",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2402.15733-areegchars | title=ArEEG_Chars: Dataset for Envisioned Speech Recognition using EEG for Arabic Characters | authors=Hazem Darwish, Abdalrahman Al Malah, Khloud Al Jallad, Nada Ghnei",
+   "decision": "exclude",
+   "reason": "different corpus (Arabic characters), dataset paper"
+  },
+  {
+   "pid": "arxiv-2411.18888-areegwords",
+   "key": "t:areegwordsdatasetforenvisionedspeechrecognitionusingeegforarabicwords",
+   "title": "ArEEG_Words: Dataset for Envisioned Speech Recognition using EEG for Arabic Words",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2411.18888-areegwords | title=ArEEG_Words: Dataset for Envisioned Speech Recognition using EEG for Arabic Words | authors=Hazem Darwish, Abdalrahman Al Malah, Khloud Al Jallad, Nada Ghneim | r",
+   "decision": "exclude",
+   "reason": "different corpus (Arabic words), dataset paper"
+  },
+  {
+   "pid": "arxiv-2602.20932",
+   "key": "t:hierarchiceeg2textassessingeegtotextdecodingacrosshierarchicalabstractionlevels",
+   "title": "Hierarchic-EEG2Text: Assessing EEG-To-Text Decoding across Hierarchical Abstraction Levels",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "cites the dataset as a visual-stimulus corpus; evaluates other data"
+  },
+  {
+   "pid": "arxiv-2609-29820-kumarsi",
+   "key": "t:atransparentbaselineforsubjectindependentimaginedspeecheegdecoding",
+   "title": "A Transparent Baseline for Subject-Independent Imagined Speech EEG Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "target (version)"
+  },
+  {
+   "pid": "arxiv-2609-29820-strictimg",
+   "key": "t:decodingimaginedspeechastrictlysubjectindependentapproachusingeeg",
+   "title": "Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "target (version)"
+  },
+  {
+   "pid": "arxiv-2609.29820",
+   "key": "t:decodingimaginedspeechastrictlysubjectindependentapproachusingeeg",
+   "title": "Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "target (version)"
+  },
+  {
+   "pid": "arxiv-2609.29820-siisr",
+   "key": "t:decodingimaginedspeechastrictlysubjectindependentapproachusingeeg",
+   "title": "Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "target (version)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-39395-6",
+   "key": "t:eegimaginedspeechneurosignalpreprocessinganddeeplearningclassification",
+   "title": "EEG imagined speech neuro-signal preprocessing and deep learning classification",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "[concurrent] 2026-03-30; same dataset, 30 classes; random split, grouped k-fold and leave-one-subject-out with calibration"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3028831",
+   "key": "t:megsensorselectionforneuralspeechdecoding",
+   "title": "MEG Sensor Selection for Neural Speech Decoding",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "MEG study; cites the dataset paper only"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1186594",
+   "key": "t:multiclassclassificationofimaginedspeecheegusingnoiseassistedmultivariateempiric",
+   "title": "Multiclass classification of imagined speech EEG using noise-assisted multivariate empirical mode decomposition and multireceptive field convolutional neural network",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "own recordings; cites a decoder on the dataset only"
+  },
+  {
+   "pid": "doi-10.3390-s23125575",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuralsignalsareview",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.7507-1001-5515.202107018",
+   "key": "t:keytechnologyofbraincomputerinteractionbasedonspeechimagery",
+   "title": "[Key technology of brain-computer interaction based on speech imagery] 基于言语想象的脑机交互关键技术",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "ijacsa-160485-eeg-decode",
+   "key": "t:speechdecodingfromeegsignals",
+   "title": "Speech Decoding from EEG Signals",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ment, general_population | tested_population=healthy_volunteers | Cohort.demographics=23 individuals aged 15–40 (public Envisioned Speech dataset) | intended_use_cases=speech_restoration, device_control | demonstrated_use_cases=device_control | production_l",
+   "decision": "include",
+   "reason": "prior 2025-04; same dataset, three-class and per-category tasks, train/test split with no subject grouping"
+  },
+  {
+   "pid": "oa-W2975100131",
+   "key": "t:towardanimaginedspeechbasedbraincomputerinterfaceusingeegsignals",
+   "title": "Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "own recordings; reuses the dataset paper's feature set only"
+  },
+  {
+   "pid": "pmc-10303480-speechhand",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuraldata",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Data",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review (version of doi-10.3390-s23125575)"
+  },
+  {
+   "pid": "pmc-10461632-namemd",
+   "key": "t:multiclassclassificationofimaginedspeecheegusingnoiseassistedmultivariateempiric",
+   "title": "Multiclass classification of imagined speech EEG using noise-assisted multivariate empirical mode decomposition and multireceptive field convolutional neural network",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "own recordings; version of doi-10.3389-fnhum.2023.1186594"
+  },
+  {
+   "pid": "pmc-10461632-noiseassist",
+   "key": "t:multiclassclassificationofimaginedspeecheegusingnoiseassisted",
+   "title": "Multiclass classification of imagined speech EEG using noise-assisted",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "own recordings; version of doi-10.3389-fnhum.2023.1186594"
+  },
+  {
+   "pid": "pmc-11679664-eegrev",
+   "key": "t:systematicreviewofeegbasedimaginedspeechclassificationmethods",
+   "title": "Systematic Review of EEG-Based Imagined Speech Classification Methods",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "systematic review"
+  },
+  {
+   "pid": "pmc-11679664-srcls",
+   "key": "t:systematicreviewofeegbasedimaginedspeechclassificationmethods",
+   "title": "Systematic Review of EEG-Based Imagined Speech Classification Methods",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "systematic review (version of pmc-11679664-eegrev)"
+  },
+  {
+   "pid": "pmc-13039726-eeg",
+   "key": "t:eegimaginedspeechneurosignalpreprocessinganddeeplearningclassification",
+   "title": "EEG imagined speech neuro-signal preprocessing and deep learning classification",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "[concurrent] 2026-03-30; same dataset, 30 classes; random split, grouped k-fold and leave-one-subject-out with calibration"
+  },
+  {
+   "pid": "pmc-13039726-imdl",
+   "key": "t:eegimaginedspeechneurosignalpreprocessinganddeeplearningclassification",
+   "title": "EEG imagined speech neuro-signal preprocessing and deep learning classification",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "[concurrent] 2026-03-30; same dataset, 30 classes; random split, grouped k-fold and leave-one-subject-out with calibration"
+  },
+  {
+   "pid": "pmc-7668411-meg-sensor-selection",
+   "key": "t:megsensorselectionforneuralspeechdecoding",
+   "title": "MEG Sensor Selection for Neural Speech Decoding",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "MEG study; cites the dataset paper only (version of doi-10.1109-access.2020.3028831)"
+  },
+  {
+   "pid": "pmc-7668411-megsel",
+   "key": "t:megsensorselectionforneuralspeechdecoding",
+   "title": "MEG Sensor Selection for Neural Speech Decoding",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "MEG study; cites the dataset paper only (version of doi-10.1109-access.2020.3028831)"
+  },
+  {
+   "pid": "pmc-8433803-bciadv",
+   "key": "t:braincomputerinterfaceadvancementandchallenges",
+   "title": "Brain-Computer Interface: Advancement and Challenges",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  }
+ ],
+ "usual_approach": {
+  "design": "pooled train/test split with no held-out subjects",
+  "n": 2,
+  "tier": "confirmed",
+  "population_unique": 2,
+  "pids": [
+   "arxiv-2203.15250-eegbands",
+   "ijacsa-160485-eeg-decode"
+  ],
+  "note": "both prior decoders on the dataset in the collection, read at the split passage; neither groups trials by subject"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2609-29820-strictimg",
+   "role": "target",
+   "loc": "Sec. II-F",
+   "quote": "Stratification and grouping by subject were implemented using Python scikit-learns StratifiedGroupKFold"
+  },
+  {
+   "pid": "arxiv-2203.15250-eegbands",
+   "role": "prior",
+   "loc": "Sec. III-C",
+   "quote": "The data in each of the three tasks is split into a training set and a test set in a ratio of 80 : 20."
+  },
+  {
+   "pid": "ijacsa-160485-eeg-decode",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "At each time, it was divided into testing and training."
+  },
+  {
+   "pid": "pmc-8512781-vowels",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "the training set is defined as the data from the other 14 subjects in database BD1, except for subject 1, and the testing set is defined as the data from subject 1"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-39395-6",
+   "role": "sota",
+   "loc": "Results, LOSO",
+   "quote": "CNN-2-Bi-LSTM achieves a cross-subject classification accuracy of 78.86% ± 4.73"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "doi-10.1038-s41598-026-39395-6",
+  "year": 2026,
+  "timing": "concurrent",
+  "metric": "30 classes of the same recordings, leave-one-subject-out with 20% of the held-out subject's trials used for fine-tuning",
+  "value": 78.86,
+  "unit": "% accuracy",
+  "note": "different class granularity and protocol from the target's three-class test without calibration; no earlier held-out-subject result on these recordings"
+ },
+ "at_target_time": {
+  "target_first_public": "2026-09",
+  "window": "prior before 2026-03-24; [concurrent] 2026-03-24 to 2027-03-24; [later] after 2027-03-24",
+  "population": "decoders evaluated on the Kumar et al. envisioned-speech EEG recordings; 26 candidate records, merged by title and file identity into 15 studies; 4 included (target, 2 prior, 1 [concurrent]), 11 excluded",
+  "prior_in_collection": [
+   "arxiv-2203.15250-eegbands",
+   "ijacsa-160485-eeg-decode"
+  ],
+  "concurrent_in_collection": [
+   "doi-10.1038-s41598-026-39395-6"
+  ],
+  "cited_by_target_not_in_collection": [
+   "Kumar et al. 2017 (doi:10.1007/s00779-017-1083-4), dataset paper, split not stated per the target",
+   "Tirupattur et al. 2018 ThoughtViz (doi:10.1145/3240508.3240641)",
+   "Gallo and Corchs 2024 (doi:10.1109/IJCNN60899.2024.10650922)"
+  ],
+  "cited_by_prior_not_in_collection": [
+   "Kumar and Scheme 2021 (ICASSP)"
+  ],
+  "design_counts_prior": {
+   "pooled_split": 2,
+   "heldout_subject": 0,
+   "population": 2
+  },
+  "prior_outside_collection_read": [
+   "Jolly et al. 2019, arXiv:1911.12152, same dataset, pooled split with 25% test data (Sec. IV)"
+  ],
+  "design_note": "With Jolly et al. 2019 the pooled-split design holds in 3 of 3 earlier decoders read at the split passage; feature designs outside the population vary (random forest, CNN, GRU, transformer).",
+  "subject_identity_note": "The concurrent study reads directory numbers as 25 participants, 20 with all 30 classes, conflicting with the target's re-indexing."
+ },
+ "known_item_recall": {
+  "seeds": [
+   "arxiv-2203.15250-eegbands"
+  ],
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "missed": [],
+  "basis": "decoders on the dataset cited by the target that are in the collection (1 of the 4 cited)"
+ },
+ "tally": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 4,
+  "fulltext_only_folders": 22,
+  "usual_approach": {
+   "design": "pooled train/test split with no held-out subjects",
+   "n": 2,
+   "tier": "confirmed",
+   "population_unique": 2
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1038-s41598-026-39395-6",
+   "year": 2026,
+   "timing": "concurrent",
+   "metric": "30 classes of the same recordings, leave-one-subject-out with 20% of the held-out subject's trials used for fine-tuning",
+   "value": 78.86,
+   "unit": "% accuracy",
+   "note": "different class granularity and protocol from the target's three-class test without calibration; no earlier held-out-subject result on these recordings"
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-2203.15250-eegbands",
+   "ijacsa-160485-eeg-decode",
+   "pmc-8512781-vowels"
+  ],
+  "unread": 0,
+  "confirmed_unique": 5,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "decoding-imagined-speech-a-strictly-subject-independent-approach-using-eeg"
+ ]
+}
