@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "LRW training clips"
+  ],
+  "field": "Benchmark speech video",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "LRW training split as released.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Word labels only"
+  ],
+  "field": "Word labels only",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "No audio, no distillation.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "From scratch; SGD, cosine, mixup"
+  ],
+  "field": "LRW recipe of the MS-TCN line",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "80 epochs, one run each.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Pre-cut 29-frame clips, audio unused"
+  ],
+  "field": "Pre-cut clips, offline",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Overt speech video.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Grayscale 88x88 mouth crops"
+  ],
+  "field": "Grayscale mouth crops",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "LRW preprocessing of the MS-TCN line.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Unpooled MobileNetV4-S + Star-V TCN"
+  ],
+  "field": "Full-size CNN front end",
+  "n": 79,
+  "matched": 70,
+  "matched_tier": "pattern",
+  "verdict": "standard",
+  "note": "Lightweight front ends in 8 of 79 earlier; Star-V tested only against a plain TCN.",
+  "sota": "90.67% LRW without boundaries, 53.84 M [@park2025swinlip]"
+ },
+ "M07": {
+  "choice": [
+   "None (closed 500-word softmax)"
+  ],
+  "field": "None",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "No language model or boundaries.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "One of 500 words"
+  ],
+  "field": "Word class",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "As released.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRW labels and splits"
+  ],
+  "field": "Benchmark labels",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Splits as released.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Top-1, one run each; choices on test set"
+  ],
+  "field": "One value, no run spread",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern",
+  "verdict": "standard",
+  "note": "Block, variant and TCN shape picked on LRW test.",
+  "sota": "89.54 ± 0.08% LRW without boundaries, three runs [@lee2025td3net]"
+ },
+ "M13": {
+  "choice": [
+   "FLOPs and parameters; no timing"
+  ],
+  "field": "No FLOPs reported",
+  "n": 61,
+  "matched": 55,
+  "matched_tier": "pattern",
+  "verdict": "standard",
+  "note": "Unpooled baseline inflates the FLOPs savings.",
+  "sota": "FLOPs, parameters and encoder timing [@park2025swinlip]"
+ }
+}
