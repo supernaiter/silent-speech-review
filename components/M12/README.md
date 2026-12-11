@@ -1023,7 +1023,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`imagined-speech-class-order-and-test-split.csv`](imagined-speech-class-order-and-test-split.csv) (6960 slot-filled, 7 pattern match, usual design in 4, 5 read in full)
 - Inclusion rule: Decoders of imagined or covert speech items from scalp EEG, fNIRS or both that the target cites (its Introduction and Sections 4.2-4.3), first public before 2025-08 (prior); versions once. Boundary: perception-only decoders (Kim et al. 2014; Moinnereau et al. 2018), intracranial (Martin et al. 2016), MEG (Orpella et al. 2022), fMRI and datasets cited only for a channel finding (Nieto et al. 2022) are excluded; cited decoders without source text in the collection are listed as unclassified. Design compared: whether all classes are interleaved within each block or run, or each block holds one class; and the unit that separates test from training trials (random trial split or k-fold; later blocks or sessions held out; held-out subjects).
-- Used in: [Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech](../../reviews/hybrid-eeg-fnirs-phoneme-classification-based-on-imagined-and-perceived-speech/)
+- Used in: [Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech](../../reviews/hybrid-eeg-fnirs-phoneme-classification-based-on-imagined-and-perceived-speech/), [Recognition of EEG Signals from Imagined Vowels Using Deep Learning Methods](../../reviews/recognition-of-eeg-signals-from-imagined-vowels-using-deep-learning-methods/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
