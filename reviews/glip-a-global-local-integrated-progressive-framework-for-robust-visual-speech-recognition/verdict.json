@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best LRS3-only lip reading of 2025 (30.1% vs 31.2% WER); its region branch adds 0.35 points, within run spread, and the robustness gains do not grow with degradation.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "Visual-only sentence recognition, WER on the LRS3 test set with LRS3 data only (433 h), and on LRS2 with LRS2 data only or with LRS3 video added",
+  "paper": "30.1% LRS3 (433 h); 28.1% LRS2 (LRS2 only); 27.4% LRS2 (LRS3 video in Stage 1) [@wang2025glip]",
+  "prior_best": "31.2% LRS3 and 28.9% LRS2 with an external LM, three-seed means [@ahn2024syncvsr]; 26.7% LRS2 with 433 h LRS3 unlabelled and 223 h labelled, ES3 Large [@zhang2024es3]",
+  "today": "17.6% LRS3 and 12.6% LRS2 with 656 h labelled and 2,649 h unlabelled public video, no LM [@haliassos2026usr2]",
+  "basis": "Leads of 1.1 (LRS3) and 0.8 (LRS2) points over SyncVSR come from one run each, with GLip's language-model condition unstated, against a five-seed standard deviation of 0.56 on LRS3 [@haliassos2024usr] and a ten-run 0.5 on LRS2 [@ma2022visual]; with LRS3 video added GLip is 0.7 points behind ES3 Large."
+ },
+ "position": "GLip's 30.1% LRS3 word error rate from LRS3 alone was level with the best earlier result in that setting, 1.1 points below SyncVSR's 31.2% [@wang2025glip; @ahn2024syncvsr], a lead inside twice the 0.56-point five-seed spread of a comparable LRS3 model [@haliassos2024usr]; on LRS2 with LRS3 video added, its 27.4% is 0.7 points behind ES3 Large's 26.7% from the same group [@zhang2024es3], and the [concurrent] USR 2.0 reaches 17.6% on LRS3 and 12.6% on LRS2 with about 3,300 h [@haliassos2026usr2]. Both changed components are standard: the first stage uses SyncVSR's loss of four vq-wav2vec units per frame [@ahn2024syncvsr], and pooling several learned attention maps per frame was done before [@elashmawy2021spatio]. The region branch adds 0.35 points on LRS2 (Table 2), below the 0.5-point ten-run spread for LRS2 [@ma2022visual], so \"local information provides complementary cues\" is not shown. The robustness claim overreaches: on LRS3 the gain over Auto-AVSR shrinks as blur grows (Table 3), and only GLip trains with random image degradation. Table 1's ES3 values, 28.7% and 37.9%, match no configuration in the ES3 paper [@zhang2024es3]."
+}
