@@ -1451,7 +1451,8 @@
   "cascade-free-mandarin-visual-speech-recognition-via-semantic-guided-cross-representation-alignment",
   "cmtd-cascaded-multi-token-disambiguation-model-for-lip-reading",
   "learning-speaker-invariant-visual-features-for-lipreading",
-  "linprovsr-linguistics-knowledge-guided-progressive-disambiguation-network-for-visual-speech-recognition"
+  "linprovsr-linguistics-knowledge-guided-progressive-disambiguation-network-for-visual-speech-recognition",
+  "lipformer-learning-to-lipread-unseen-speakers-based-on-visual-landmark-transformers"
  ],
  "inclusion_rule_linprovsr-linguistics-knowledge-guided-progressive-disambiguation-network-for-visual-speech-recognition": "Published rule, dated against 2026-03 (the same window as the table): CMLR lip-reading decoders, here also labelled by whether a CMLR comparison lists the strongest earlier CMLR-only results (Ma et al. 2022, 9.1 full model and 10.7 video-only; SIFLip 2025, 20.55 on another division). The target's homophene-specific metric is set against earlier homophene-specific evaluations (Kim et al. 2022, per-word homophene accuracy; SyncVSR 2024, F1 by grapheme edit distance) and its LRS2 claim against the cited Prajwal et al. 2022.",
  "dated_counts_linprovsr-linguistics-knowledge-guided-progressive-disambiguation-network-for-visual-speech-recognition": {
@@ -1832,5 +1833,64 @@
   "unit": "% CER",
   "timing": "prior",
   "confirmed_in_text": true
- }
+ },
+ "inclusion_rule_lipformer-learning-to-lipread-unseen-speakers-based-on-visual-landmark-transformers": "Published rule (lip-reading decoders reporting a CMLR CER), dated against the target: first public relative to the target (2023-02, arXiv v1): prior before 2022-08, [concurrent] 2022-08 to 2023-08, [later] after 2023-08; year-only dates that span two bins (2022, 2023) are date unresolved. Prior CMLR decoders: CSSMCM 2019-08, LIBS 2019-11, CTCH-LipNet 2020-07 (not in the collection), CALLip 2021-10 (not in the collection), LipSound2 2021-12, Ma et al. 2022-02. Labels per study: run-to-run spread; an unseen-speaker CMLR CER; whether the CMLR comparison lists the lowest earlier CER.",
+ "dated_counts_lipformer-learning-to-lipread-unseen-speakers-based-on-visual-landmark-transformers": {
+  "prior": 6,
+  "prior_classified": 4,
+  "prior_unclassified": 2,
+  "run_spread_reported": 1,
+  "unseen_speaker_cer": 1,
+  "note": "run spread: Ma et al. (ten runs); unseen-speaker CMLR CER: LipSound2, 36.56 (33.44 with a language model), speakers S1 and S6 held out, Table VII; the topic table's earlier label for LipSound2 (no CER) is superseded by that table",
+  "prior_below_target_seen_27.79": [
+   "arxiv-2202.13084 (9.1; 10.7 video-only model)",
+   "CTCH-LipNet 2020 (22.0, as listed in Ma et al. Table 3)",
+   "arxiv-2112.04748 (25.03; 22.93 with a language model; external pre-training)"
+  ],
+  "target": "cites Ma et al. [35] and CTCH-LipNet [34] but lists neither CMLR result; LipSound2 not cited"
+ },
+ "usual_approach_lipformer-learning-to-lipread-unseen-speakers-based-on-visual-landmark-transformers": {
+  "design": "one CER per system with no run-to-run spread",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 4,
+  "note": "prior classified CMLR decoders (CSSMCM, LIBS, LipSound2 without spread; Ma et al. with ten runs)"
+ },
+ "state_of_the_art_lipformer-learning-to-lipread-unseen-speakers-based-on-visual-landmark-transformers": {
+  "pid": "arxiv-2202.13084",
+  "year": 2022,
+  "metric": "CMLR CER, official split, CMLR-only training, audio-feature auxiliary targets and a language model, mean of ten runs (video-only model 10.7)",
+  "value": 9.1,
+  "unit": "% CER",
+  "timing": "prior",
+  "confirmed_in_text": true,
+  "condition": "today 7.89 with pinyin-guided LLM refinement on top of Ma et al.'s model (arxiv-2512.20032); unseen-speaker CMLR on the target's division: 32.16 (arxiv-2506.07572, [later])"
+ },
+ "read_fulltext_lipformer-learning-to-lipread-unseen-speakers-based-on-visual-landmark-transformers": [
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "sota",
+   "loc": "Table 3; Table S6",
+   "quote": "Ours - CMLR 61 9.1±0.05 9.1"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Table 3",
+   "quote": "CTCH [9] - CMLR 61 - 22.0"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "role": "prior",
+   "loc": "Table VII; Sec. V-A3",
+   "quote": "LipSound2 25.03 36.56"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "role": "sota",
+   "loc": "Table 1; Sec. 4.1.1",
+   "quote": "For both unseen and seen speakers, we follow the division method in [43].",
+   "timing": "later"
+  }
+ ]
 }
