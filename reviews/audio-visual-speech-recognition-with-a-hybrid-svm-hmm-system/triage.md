@@ -1,0 +1,14 @@
+# Triage of the independent evaluation (2026-12-11)
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept in part | Movellan and Mineiro 1998 (Machine Learning 32), Sec. 4 and Table 1, read: Tulips1, leave one speaker out, car noise; robustified fusion 97.92% at 12 dB, 94.80% at 6 dB, video-only 84.37%. The target's 91% at 10 dB lies below both. Movellan and Chadderdon 1996 open copy refused access (HTTP 403), so the reference stays the Crossref-verified NATO chapter and that paper stays unclassified; that part is not applied. | Verdict sentence 1, standing (at_publication "below the best", prior_best, today, basis), short, refs (movellan1998robust, doi:10.1023/A:1007468413059), Appendix standing line |
+| 2 | accept in part | Movellan and Mineiro 1998 added as a generative, automatic-weight prior and named as the same-corpus deciding prior for M03 behind (89.58% against 84.37% video-only at -6 dB). Movellan and Chadderdon 1996 not classified (no readable copy). The question to the authors is replaced by one on the missing Tulips1 comparison. The population scan was also widened: 8 further earlier audio-visual recognizers added (Cox 1997, Krone 1997, Berthommier 2001, Patterson 2001, Liu 2002, Huang 2003, Yoshinaga 2003, Hong 2004), giving 40 classified priors. | M03 section, Verdict sentence 4, audits, slots M03/M06, Appendix |
+| 3 | accept | isca-niyogi99_avsp: SVM is an acoustic detector, no audio-visual recognition result, excluded. isca-liu02_icslp is an audio-visual coupled-HMM recognizer whose SVMs only detect the mouth, so it is included as generative (not excluded, as the evaluator suggested). Keyword check redone: 332 files, 3 earlier matches, 0 audio-visual SVM recognizers. M06 stays ahead. | M06 audit candidates and fulltext_step, Appendix |
+| 4 | accept | Share stated: 15 of the 26 that state a rule (14 state none), after the recount. | M03 usual approach, slots M03 field and note, Appendix |
+| 5 | accept | Leave-one-speaker-out holds the test speaker out; what is missing is a separate tuning split for α. | Verdict last sentence, M06 verdict line, claims bullet 1 |
+| 6 | accept | 94.8% is from Vanegas 1998 Sec. 5, and Makkook's Table 5.7 has only Gordan's 90.6%. | Appendix standing line |
+| 7 | accept | The target says only that the feature type worked well with SVMs [6] (Sec. 3). | Verdict sentence 1 rewritten; M06 "whose feature type it follows (Sec. 3)"; notes t17 text |
+| 8 | accept | Makkook gives the 10 dB white-noise value only in Fig. 6.6, not in the text. The -12 dB figure is now labelled as a condition the paper does not report, and "today" is anchored on the earlier matched-corpus result. | Verdict sentence 1, standing.today, M06 state of the art |
+
+Counts: 6 accepted, 2 accepted in part (1: Movellan and Chadderdon reference not replaced; 2: Movellan and Chadderdon not classified), 0 rejected.
