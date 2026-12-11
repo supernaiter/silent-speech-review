@@ -1,0 +1,35 @@
+{
+ "target": "arxiv-2510-22603-atsink",
+ "first_public": "2025-10",
+ "window": "prior before 26 Apr 2025; [concurrent] 26 Apr 2025 to 26 Apr 2026; [later] after 26 Apr 2026",
+ "setting": "sentence-level VSR/AVSR with text output (LRS2/LRS3), one boundary for all slots",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "voiced LRS2/LRS3 speech (Llama-AVSR lineage)",
+  "M02": "transcripts with a task prompt",
+  "M04": "voiced speech",
+  "M05": "mouth-ROI video plus audio; AV-HuBERT and Whisper (size unstated)",
+  "M06": "Llama-AVSR average pooling at fixed rates, LLM decoder",
+  "M07": "no external LM",
+  "M08": "text",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS2 (ASR, AVSR) and LRS3 (VSR) test sets",
+  "M13": "no inference cost; training overhead not measured"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "llm-decoder-hidden-state-regularisation-avsr",
+   "inclusion_rule": "VSR/AVSR systems with a WER, CER or accuracy result; the studies whose main text names an LLM (LLaMA, Vicuna, Qwen, large language model) are labelled one by one as LLM-decoder recogniser, LLM post-hoc correction, prompting without training, or no LLM decoder; each recogniser is labelled by the losses applied during training and whether any acts on the LLM hidden states or attention. Boundary: post-hoc LLM correction of an ASR hypothesis and training-free prompting are excluded; losses on encoders, predictors or separate modules do not count as LLM hidden-state losses; versions count once.",
+   "pattern": "VSR/AVSR population pattern of M06/generative-text-decoder-vsr; fulltext pattern for attention sinks, massive activations and decorrelation loss over the whole collection",
+   "metric": "WER (%) at each compression rate; lower is better"
+  }
+ ],
+ "m12": "labels of the same seven LLM-decoder recognisers (run spread reported or not); no topic table of its own; matched null"
+}
