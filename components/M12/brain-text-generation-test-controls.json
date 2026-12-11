@@ -38693,6 +38693,7 @@
   "eeg2text-cn-an-exploratory-study-of-open-vocabulary-chinese-text-eeg-alignment-via-large-language-mo",
   "eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer",
   "escaping-the-bleu-trap-a-signal-grounded-framework-with-decoupled-semantic-guidance-for-eeg-to-text-decoding",
+  "on-creating-a-brain-to-text-decoder",
   "open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification"
  ],
  "tally": {
@@ -39566,5 +39567,121 @@
    "ref": "[18]-[20] PCA, teacher forcing, BLEU",
    "decision": "exclude: methods"
   }
- ]
+ ],
+ "screen_on-creating-a-brain-to-text-decoder": {
+  "window": "prior = first public before 2024-07; [concurrent] 2024-07 to 2025-07; [later] after 2025-07 (target first public 2025-01-10, arXiv v1)",
+  "population_note": "Two prior populations matching the target's two data sets. (a) The 13 earlier scalp-EEG text decoders of the M06 topic. (b) Text decoders on the intracortical attempted-speech recordings of participant T12 (Willett et al. 2023), from the shared Brain-to-Text benchmark decoder table (candidates screened there) plus this review's check: prior Willett et al. 2023 (2023-01), Benster et al. LISA (2024-03), Feng et al. (2024-06); [concurrent] DCoND (2024-11) and the Brain-to-Text '24 report (2024-12). Plug-and-Play Stability (2023-11) is excluded: handwriting decoder, participant T5.",
+  "t12_prior": [
+   "doi-10.1038-s41586-023-06377-x",
+   "arxiv-2403.05583",
+   "arxiv-2406.11568"
+  ],
+  "t12_concurrent": [
+   "arxiv-2411.10657",
+   "arxiv-2412.17227"
+  ],
+  "t12_excluded": {
+   "arxiv-2311.03611": "exclude:handwriting decoder, participant T5"
+  }
+ },
+ "design_labels_on-creating-a-brain-to-text-decoder": {
+  "t12_word_error_rate_on_held_out_sentences": {
+   "reported": [
+    "doi-10.1038-s41586-023-06377-x",
+    "arxiv-2403.05583",
+    "arxiv-2406.11568"
+   ],
+   "not_reported": []
+  },
+  "eeg_input_control": {
+   "shuffled or random input": [
+    "arxiv-2312.10987",
+    "pmc-12770527-eegnoise"
+   ],
+   "none reported": [
+    "arxiv-1908.05743-eegasr",
+    "arxiv-1911.11610-impeegasr",
+    "arxiv-1912.07730",
+    "arxiv-2001.00501-eegtransformer",
+    "arxiv-2002.03851",
+    "arxiv-2006.01260-eeggan",
+    "arxiv-2006.01261-eegsep",
+    "arxiv-2006.02902-eegvae",
+    "arxiv-2112.02690",
+    "arxiv-2309.14030",
+    "arxiv-2405.02165"
+   ]
+  },
+  "tier": "T12: confirmed at the deciding passage of each of the 3 prior studies; EEG input control: labels of the shared table's EEG population, re-dated to the target's window"
+ },
+ "prior_time_tally_on-creating-a-brain-to-text-decoder": {
+  "window": "prior = first public before 2024-07; [concurrent] 2024-07 to 2025-07; [later] after 2025-07 (target first public 2025-01-10, arXiv v1)",
+  "design_counts": [
+   {
+    "design": "T12 decoder reports word error rate on held-out sentences",
+    "n": 3,
+    "of": 3,
+    "tier": "confirmed (read at the deciding passage)"
+   },
+   {
+    "design": "EEG text decoder tests shuffled or random input",
+    "n": 2,
+    "of": 13,
+    "tier": "screen"
+   }
+  ]
+ },
+ "usual_approach_on-creating-a-brain-to-text-decoder": {
+  "design": "word error rate on held-out sentences (T12 recordings); no input control (EEG text decoders, 11 of 13)",
+  "n": 3,
+  "of": 3,
+  "tier": "confirmed (read at the deciding passage)",
+  "population_unique": 3,
+  "pids": [
+   "doi-10.1038-s41586-023-06377-x",
+   "arxiv-2403.05583",
+   "arxiv-2406.11568"
+  ]
+ },
+ "state_of_the_art_on-creating-a-brain-to-text-decoder": {
+  "pid": "arxiv-2603.14002",
+  "year": 2026,
+  "timing": "later",
+  "metric": "WER, Brain-to-Text '24 T12 holdout, mean of 10 seeds",
+  "value": 5.01,
+  "unit": "%"
+ },
+ "read_fulltext_on-creating-a-brain-to-text-decoder": [
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "role": "prior",
+   "loc": "Abstract; Results",
+   "quote": "achieve 9.1 and 23.8% word error rates on a 50- and 125,000-word vocabulary"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "LISA is the top-ranked model on the leaderboard, reducing the top WER from 9.8% to 8.9%"
+  },
+  {
+   "pid": "arxiv-2406.11568",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "(WER) of 26.3% on the test dataset"
+  },
+  {
+   "pid": "pmc-12770527-eegnoise",
+   "role": "prior",
+   "loc": "Results, Table 1",
+   "quote": "revealed no significant differences between EEG and Random conditions across all metrics and models"
+  },
+  {
+   "pid": "arxiv-2603.14002",
+   "role": "sota",
+   "loc": "Sec. 4.3; Fig. 1",
+   "quote": "The mean WER across seeds with the noncausal Transformer was5.01%"
+  }
+ ],
+ "behind_rule_on-creating-a-brain-to-text-decoder": "3 earlier text decoders on the same T12 recordings (Willett et al. 2023, Benster et al. 2024, Feng et al. 2024) report word error rate on held-out sentences; the target reports none and no split. All 3 read at the deciding passage; best comparable work: Benster et al., 8.9% on the competition holdout."
 }
