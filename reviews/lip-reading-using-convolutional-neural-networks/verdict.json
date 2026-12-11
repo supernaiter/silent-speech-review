@@ -1,0 +1,12 @@
+{
+ "short": "Its 17.06% unseen-speaker error, from one test speaker after training on two, trails LipNet's 11.4% and the best 5.059% without test-speaker data; the network is LipNet's design.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Sentence-level visual-only lip reading on GRID, word error rate on unseen speakers",
+  "paper": "17.06% WER, 7.12% CER on 50 videos of one held-out speaker, trained on two speakers (Sec. 3.3.3)",
+  "prior_best": "5.059% unseen-speaker WER without test-speaker data on LipNet's four-speaker split [@jeon2022multicnn]; LipNet 11.4%, 13.6% without a language model [@assael2016lipnet]; with 5 minutes of labelled data per test speaker 4.17% [@kim2023prompt]",
+  "today": "5.059% [@jeon2022multicnn] still lowest without test-speaker data; SIFLip 6.23 ([concurrent], column labelled CER) [@li2025siflip]",
+  "basis": "Every earlier unseen-speaker GRID figure holds out four or more speakers and trains on the rest; the paper trains on two and tests one, and reruns of LipNet on its split give 16.341-17.5, so its figure sits on no shared protocol."
+ },
+ "position": "No earlier GRID result shares this paper's protocol (two training speakers, 50 test videos of one held-out speaker); on the nearest measure, unseen-speaker word error rate, its 17.06% [@khatiwada2025lipcnn] is above LipNet's 11.4% (13.6% without a language model) on four held-out speakers [@assael2016lipnet] and the best earlier result without data from the test speakers, 5.059% [@jeon2022multicnn], still the lowest today; SIFLip reports 6.23 ([concurrent]) [@li2025siflip]. The recognition network (M06) is standard: three Conv3D and two bidirectional LSTM layers are LipNet's design with LSTM for GRU [@assael2016lipnet], also used by a [concurrent] GRID system [@metipatil2025hybatten], so the \"novel deep-learning architecture\" (Abstract) is not novel. Evaluation (M12) is behind: all 17 of the 37 earlier GRID decoders with an unseen-speaker result hold out four or more speakers (Appendix), while this paper tests one unnamed speaker after training on two. The strongest overreach is Sec. 3.3.3, which calls its 83% unseen-speaker word accuracy favourable against LipNet's 95.2%, an overlapped-speaker figure, while LipNet's unseen-speaker figure is 88.6% [@assael2016lipnet]. The same 17.06% and 7.12% reappear in a December 2025 paper by other authors with a different network and split, uncited [@kumar2025hybrid]."
+}
