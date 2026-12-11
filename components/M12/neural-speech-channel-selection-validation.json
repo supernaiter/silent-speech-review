@@ -6280,6 +6280,7 @@
  },
  "used_by": [
   "classification-of-articulator-movements-and-movement-direction-from-se",
+  "decoding-chinese-speech-across-multiple-neural-conditions-via-eeg",
   "decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human",
   "meg-sensor-selection-for-neural-speech-decoding"
  ],
@@ -6577,5 +6578,144 @@
   "unit": "% (binary)",
   "timing": "later",
   "note": "the published table entry; no later intracranial entry"
+ },
+ "inclusion_rule_decoding-chinese-speech-across-multiple-neural-conditions-via-eeg": "Published rule, applied at the target time (prior before 2026-01), kept to scalp-EEG speech decoders. Design compared: whether the data that choose the channel subset are kept apart from the trials that score the reduced decoder (chosen in advance; inside training folds or an inner loop; separate run), versus chosen on data that include the scored trials, or not stated. The target computes electrode importance in the STFT-SVM task without saying on which trials, then scores the reduced STFT-SVM and EEG-Conformer on the same recordings.",
+ "usual_approach_decoding-chinese-speech-across-multiple-neural-conditions-via-eeg": {
+  "design": "selection kept off scored trials or chosen in advance is the safer practice; several EEG reports do not state it",
+  "n": null,
+  "tier": "confirmed",
+  "note": "No count is given; labelled examples only."
+ },
+ "state_of_the_art_decoding-chinese-speech-across-multiple-neural-conditions-via-eeg": {
+  "pid": "pmc-13642280-megsensor",
+  "year": 2026,
+  "metric": "MEG forward selection on the training set only, chronological 70/30 split, binary yes/no, 7 participants: 7.4 sensors, 85.8% vs 62.1% with all 203",
+  "value": 85.8,
+  "unit": "% (binary)",
+  "timing": "concurrent"
+ },
+ "read_fulltext_decoding-chinese-speech-across-multiple-neural-conditions-via-eeg": [
+  {
+   "pid": "pmc-13642280-megsensor",
+   "role": "sota",
+   "loc": "Methods",
+   "quote": "The algorithm was run separately for each participant, speech segment, and classifier using only the training set."
+  },
+  {
+   "pid": "pmc-12263900-elecred",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "We initially calculated the mean classification accuracy on the test set for all participants in dataset 1"
+  }
+ ],
+ "known_item_recall_decoding-chinese-speech-across-multiple-neural-conditions-via-eeg": {
+  "seeds": [
+   "pmc-12263900-elecred",
+   "arxiv-2511.10935-catnet",
+   "pmc-4853397-covertvowel"
+  ],
+  "found": 3,
+  "recall": 1.0,
+  "note": "versions merged by title"
+ },
+ "target_time_population_decoding-chinese-speech-across-multiple-neural-conditions-via-eeg": {
+  "cutoff": {
+   "target_first_public": "2026-07",
+   "prior_before": "2026-01",
+   "concurrent": "2026-01 to 2027-01"
+  },
+  "eeg_studies_labelled": [
+   {
+    "pid": "pmc-25146-brainwave",
+    "first_public": "1997-12",
+    "signal": "EEG and MEG",
+    "subset_design": "single-channel ranking by decoding accuracy",
+    "selection_vs_scored_data": "on scored data, stated; best-of-n null",
+    "source": "topic table label"
+   },
+   {
+    "pid": "doi-10.5220-0003769603700373",
+    "first_public": "2012-02",
+    "signal": "EEG",
+    "subset_design": "anatomical subset chosen in advance",
+    "selection_vs_scored_data": "a priori (no data used)",
+    "source": "topic table label"
+   },
+   {
+    "pid": "pmc-4853397-covertvowel",
+    "first_public": "2016-05",
+    "signal": "EEG",
+    "subset_design": "embedded sparse selection (sparse logistic regression)",
+    "selection_vs_scored_data": "inside training folds",
+    "source": "topic table label"
+   },
+   {
+    "pid": "pmc-6974026-vowelcvc",
+    "first_public": "2019-10",
+    "signal": "EEG",
+    "subset_design": "anatomical subset chosen in advance",
+    "selection_vs_scored_data": "a priori (no data used)",
+    "source": "topic table label"
+   },
+   {
+    "pid": "arxiv-2003.09374",
+    "first_public": "2020-03",
+    "signal": "EEG",
+    "subset_design": "CSP-based channel filter",
+    "selection_vs_scored_data": "not stated",
+    "source": "topic table label"
+   },
+   {
+    "pid": "doi-10.1007-s13534-020-00152-x",
+    "first_public": "2020-03",
+    "signal": "EEG",
+    "subset_design": "anatomical subset chosen in advance",
+    "selection_vs_scored_data": "a priori (no data used)",
+    "source": "topic table label"
+   },
+   {
+    "pid": "isca-li20ma-eegtones",
+    "first_public": "2020-10",
+    "signal": "EEG",
+    "subset_design": "anatomical subsets chosen in advance (2 or 6 electrodes over Broca, Wernicke and motor cortex), imagined Mandarin tones",
+    "selection_vs_scored_data": "a priori (no data used)",
+    "source": "read for this review (Sec. 3.1)"
+   },
+   {
+    "pid": "pmc-12263900-elecred",
+    "first_public": "2025-07",
+    "signal": "EEG",
+    "subset_design": "iterative reduction (ICA, CSP, oCSP, grey wolf optimisation), three imagined-speech datasets",
+    "selection_vs_scored_data": "reduction curves and best subsets reported on test-set accuracy",
+    "source": "read for this review (Abstract; Results)"
+   },
+   {
+    "pid": "arxiv-2511.10935-catnet",
+    "first_public": "2025-11",
+    "signal": "EEG with EMG",
+    "subset_design": "ranking by trained channel-attention weights, top 5, 10 or 20 of 64 kept, Mandarin tones",
+    "selection_vs_scored_data": "not stated",
+    "source": "read for this review (Channel Selection)"
+   }
+  ],
+  "concurrent": [
+   {
+    "pid": "srep-66298-electrode-is",
+    "first_public": "2026-08",
+    "signal": "EEG",
+    "subset_design": "Gini-importance channel ranking, imagined words"
+   },
+   {
+    "pid": "pmc-13642280-megsensor",
+    "first_public": "2026-09",
+    "signal": "MEG",
+    "subset_design": "forward selection on the training set only"
+   }
+  ],
+  "target": {
+   "pid": "pmc-13453738-chineseds",
+   "subset_design": "union of SHAP and random-forest top-30 electrode lists (43 to 51 of 128 kept)",
+   "selection_vs_scored_data": "not stated"
+  }
  }
 }

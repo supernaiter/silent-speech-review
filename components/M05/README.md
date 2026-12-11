@@ -58,7 +58,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`attention-weight-eeg-channel-subset.csv`](attention-weight-eeg-channel-subset.csv) (7329 slot-filled, 34 pattern match, usual design in 6, 2 read in full)
 - Inclusion rule: Neural signal speech or tone decoding studies that shrink the recording set for the main experiment by ranking channels with trained-model attention weights (or similar attribution) and keeping a top subset, and that report a full-versus-reduced accuracy comparison. Boundary: hardware-only channel counts, exhaustive or greedy selection without attention, EMG-only electrode subsets and papers with no full-versus-reduced comparison are excluded; selecting channels with data spanning test folds or subjects is included but flagged; versions of one study count once.
-- Used in: [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../../reviews/cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/)
+- Used in: [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../../reviews/cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/), [Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization](../../reviews/decoding-chinese-speech-across-multiple-neural-conditions-via-eeg/)
 
 ## body-conducted-sensor-speech-recognition
 
