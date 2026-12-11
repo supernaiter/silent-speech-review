@@ -1,0 +1,32 @@
+{
+ "target": "arxiv-2311.03611",
+ "first_public": "2023-11",
+ "window": "prior before 2023-05; [concurrent] 2023-05 to 2024-05; [later] after 2024-05",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Seed data from Willett et al. 2021 plus later sessions, one participant.",
+  "M02": "Character CTC on cued text for the seed.",
+  "M04": "Attempted handwriting copy task (Willett et al. 2021).",
+  "M05": "Two 96-channel arrays, threshold crossings.",
+  "M06": "GRU with day-specific input layers (Willett et al. 2021).",
+  "M07": "3-gram with LLM rescoring, as in Willett et al. 2023.",
+  "M08": "Character sequence to text.",
+  "M09": "Verbal completion report.",
+  "M10": "No correction in the copy task.",
+  "M11": "Brown corpus sentences.",
+  "M12": "Monthly online sessions with an in-session frozen-seed block; offline 10 seeds.",
+  "M13": "GPU update between sentences."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "implanted-bci-cross-day-recalibration",
+   "reuse": "components/M03/implanted-bci-cross-day-recalibration.json (fresh copy of origin/main; this review only under slug-suffixed keys)",
+   "inclusion_rule": "Population as in the inclusion rule above (implanted BCIs used online by people with paralysis for communication or computer control; offline-only, neuroscience, hardware, non-human, review and non-paralysis studies excluded; versions merged), re-dated to this target: first public arXiv v1 2023-11; prior before 2023-05, [concurrent] 2023-05 to 2024-05, [later] after 2024-05. Every included study of the topic table and every implanted human BCI cited by the target was re-dated; cited non-human stabilizer and adaptation studies (refs. 10, 11, 24, 26, 27, 43, 44) and the non-invasive language-model-guided speller adaptation (ref. 6) are excluded from the count and compared. Design compared: recalibration from data of ordinary use without a calibration task, split by label source (task-outcome inference, unconfirmed language-model pseudo-labels, user-confirmed outputs); fixed decoder; neither term. A second count covers decoders that output text (handwriting, speech-to-text, spelling, finger typing). Offline simulations of unsupervised retraining (Willett et al. 2021, Fig. 3) do not count as online use and are compared.",
+   "metric": "online WER without supervised recalibration; duration"
+  }
+ ]
+}
