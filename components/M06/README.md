@@ -2084,6 +2084,42 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Introducing MEG-MASC a high-quality magneto-encephalography dataset |  |  |
 | Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks | 2021 |  |
 
+## perceived-speech-noninvasive-sensor-position-input-mapping
+
+- Table: [`perceived-speech-noninvasive-sensor-position-input-mapping.csv`](perceived-speech-noninvasive-sensor-position-input-mapping.csv) (7345 slot-filled, 85 pattern match, usual design in 12, 2 read in full)
+- Inclusion rule: Same population and window as the M03 topic. Design compared (M06): how sensors enter the network: a fixed electrode or sensor vector of one montage, or a learned mapping of sensors onto a fixed set of virtual channels conditioned on sensor positions (spatial attention over 2D or 3D coordinates).
+- Used in: [Cross-Subject Generalization in Decoding Perceived Speech from Non-Invasive Brain Recordings](../../reviews/cross-subject-generalization-in-decoding-perceived-speech-from-non-invasive-brain-recordings/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding speech perception from non-invasive brain recordings | 2023 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data | 2024 |  |
+| Subject Disentanglement Neural Network for Speech Envelope Reconstruction from EEG | 2025 |  |
+| LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale | 2025 |  |
+| DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction | 2025 |  |
+| DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction |  |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2023 |  |
+| Decoding Speech Comprehension from Continuous EEG recordings | 2019 |  |
+| Relating the Fundamental Frequency of Speech with EEG Using a Dilated Convolutional Network |  |  |
+| Speech prediction of a listener via EEG-based classification through subject-independent phase dissimilarity model | 2025 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Contrastive representation learning with transformers for robust auditory EEG decoding | 2025 |  |
+| Relating the fundamental frequency of speech with EEG using a dilated convolutional network | 2022 |  |
+| Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2022 |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| Enhancing the EEG Speech Match Mismatch Tasks With Word Boundaries | 2023 |  |
+| Enhancing the EEG Speech Match Mismatch Tasks With Word Boundaries | 2023 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals |  |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| Contrastive representation learning with transformers for robust auditory | 2025 |  |
+| A novel multimodal method for decoding speech perception from brain activities | 2025 |  |
+| ConvConcatNet: a deep convolutional neural network to reconstruct mel spectrogram from the EEG | 2024 |  |
+
 ## perception-imagery-cross-condition-model
 
 - Table: [`perception-imagery-cross-condition-model.csv`](perception-imagery-cross-condition-model.csv) (7345 slot-filled, 112 pattern match, usual design in 8, 5 read in full)

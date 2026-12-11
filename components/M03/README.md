@@ -870,6 +870,42 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Vowel decoding from single-trial speech-evoked electrophysiological responses: A feature-based machine learning approach | 2017 |  |
 | Sensorimotor Representation of Speech Perception. Cross-Decoding of Place | 2018 |  |
 
+## perceived-speech-noninvasive-new-listener-adaptation
+
+- Table: [`perceived-speech-noninvasive-new-listener-adaptation.csv`](perceived-speech-noninvasive-new-listener-adaptation.csv) (1526 slot-filled, 85 pattern match, usual design in 9, 8 read in full)
+- Inclusion rule: Population: EEG or MEG decoders of heard natural speech (stories, audiobooks or sentences; segment identification, match-mismatch, or reconstruction of envelope, spectrogram, speech features or words) whose text matches cross-listener terms, plus every such decoder the target cites, first public before 2026-02-23 (target 2026-08-23). Design compared (M03): which listeners' labelled data train the decoder used on a test listener: own listener only; one model pooled over listeners with the test listener in training; a model applied to held-out listeners without their data; a model pretrained on other listeners and then adapted with the held-out listener's labelled data. Excluded: auditory attention decoding, isolated syllable, vowel or cue classification, imagery and reading tasks, fMRI and fNIRS, neuroscience analyses without a decoder, datasets and competitions without a new decoder, reviews; versions merged.
+- Used in: [Cross-Subject Generalization in Decoding Perceived Speech from Non-Invasive Brain Recordings](../../reviews/cross-subject-generalization-in-decoding-perceived-speech-from-non-invasive-brain-recordings/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding speech perception from non-invasive brain recordings | 2023 |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data | 2024 |  |
+| Subject Disentanglement Neural Network for Speech Envelope Reconstruction from EEG | 2025 |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale | 2025 |  |
+| DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction | 2025 |  |
+| DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction |  |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2023 |  |
+| Decoding Speech Comprehension from Continuous EEG recordings | 2019 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals |  |  |
+| Relating the fundamental frequency of speech with EEG using a dilated convolutional network | 2022 |  |
+| Relating the Fundamental Frequency of Speech with EEG Using a Dilated Convolutional Network |  |  |
+| Enhancing the EEG Speech Match Mismatch Tasks With Word Boundaries | 2023 |  |
+| Enhancing the EEG Speech Match Mismatch Tasks With Word Boundaries | 2023 |  |
+| Speech prediction of a listener via EEG-based classification through subject-independent phase dissimilarity model | 2025 |  |
+| Contrastive representation learning with transformers for robust auditory | 2025 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Towards decoding individual words from non-invasive brain recordings | 2025 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2022 |  |
+| Contrastive representation learning with transformers for robust auditory EEG decoding | 2025 |  |
+| A novel multimodal method for decoding speech perception from brain activities | 2025 |  |
+| ConvConcatNet: a deep convolutional neural network to reconstruct mel spectrogram from the EEG | 2024 |  |
+
 ## phoneme-error-augmentation-for-text-reconstruction
 
 - Table: [`phoneme-error-augmentation-for-text-reconstruction.csv`](phoneme-error-augmentation-for-text-reconstruction.csv) (0 confirmed, 0 candidates read, 0 unread)
