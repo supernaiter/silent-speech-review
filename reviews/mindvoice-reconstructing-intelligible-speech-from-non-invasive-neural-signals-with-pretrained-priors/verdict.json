@@ -1,0 +1,12 @@
+{
+ "short": "Best speech-from-brain intelligibility on two EEG/MEG listening corpora at release (0.32 vs 0.19 on held-out MEG sentences), but the gain comes from routing decoded text through a TTS.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "speech reconstruction from listening EEG (Brennan) and MEG (Gwilliams MEG-MASC), strict held-out-sentence split, baseline-scaled ASR-BERTScore-F1 of the output speech",
+  "paper": "0.324 MEG, 0.120 EEG (three-seed means)",
+  "prior_best": "0.188 MEG, 0.103 EEG: FESDE [@lee2024fesde] re-run by the authors on the same splits",
+  "today": null,
+  "basis": "No earlier, concurrent or later study reports speech output on these two corpora; the only matched comparison is the authors' re-run of the 2024 FESDE design, which MindVoice beats by 0.136 on MEG and 0.017 on EEG."
+ },
+ "position": "On held-out sentences of the Gwilliams MEG corpus, MindVoice's speech [@bao2026mindvoice] scores 0.324 baseline-scaled ASR-BERTScore-F1 against 0.188 for the earlier FESDE design [@lee2024fesde] re-run by the authors on the same split (EEG: 0.120 against 0.103), the best and only speech-output result on these corpora at release and today (Appendix). The output stage (M08) carries the gain and is ahead as the first EEG or MEG system to voice decoded text through a voice-cloning TTS (none of 19 earlier decoders, Appendix), though the same dual pathway was posted for ECoG eight months earlier [@li2025dualpath], uncited. The semantic stream (M06) is standard, BrainECHO's recipe on the same corpora [@li2024brainecho], and no text decoder serves as a baseline. Quality and timbre gains are not evidence of decoding: fed Gaussian noise, the model still scores MOS 3.98, above every baseline on real recordings (at most 1.44) (Table 2). No listener- or session-held-out test is reported (Appendix A.1)."
+}

@@ -1,0 +1,43 @@
+{
+ "target": "arxiv-2605-31173-mindvoice",
+ "first_public": "2026-05",
+ "window": "prior before 2025-11-29; [concurrent] 2025-11-29 to 2026-11-29; [later] after 2026-11-29 (arXiv v1 2026-05-29)",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "passive listening to narratives, from the Brennan and MEG-MASC corpora",
+  "M02": "transcripts and paired speech features, as in BrainECHO",
+  "M03": "frozen Whisper-base, frozen codec and FishSpeech TTS; models trained per corpus",
+  "M04": "passive listening",
+  "M05": "Brennan EEG and 208-channel KIT MEG; filtering as in BrainECHO",
+  "M07": "beam 5, repetition penalty 5.0, no-repeat 2-gram, as in BrainECHO",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "corpus transcripts and stimulus audio",
+  "M13": "offline laboratory recordings"
+ },
+ "setting": "one population: decoders of listened speech from scalp EEG or MEG that generate text or acoustic speech (the M08 topic table population, re-dated to this target's window, plus target-cited additions); the M06 topic is its subset of text decoders on the target's two corpora; any-signal precedents are checked for novelty",
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "listened-speech-noninvasive-text-and-speech-output",
+   "inclusion_rule": "Decoders of listened speech from scalp EEG or MEG whose output is generated language or acoustic speech; retrieval, classification, envelope, attention, reading, production, imagery, intracranial and fMRI studies, datasets and reviews excluded; versions merged; target-cited works screened by the same rule. Design compared: how the output speech is produced (acoustic regression with a vocoder or decoder; text only; speech synthesised from decoded text with a pretrained TTS; output voice predicted from the neural signal).",
+   "design_field": "output_types",
+   "metric": "baseline-scaled ASR-BERTScore-F1 of the output speech on held-out sentences",
+   "better": "higher"
+  },
+  {
+   "slot": "M06",
+   "topic": "listened-speech-noninvasive-text-decoder-pretrained-speech-model",
+   "inclusion_rule": "Text-generating decoders of listened speech from the Brennan EEG or Gwilliams MEG-MASC corpora; design compared: Whisper route, pretrained text language model, or word-level retrieval or classification strung into text.",
+   "design_field": "ProcessingStep.architecture",
+   "metric": "text similarity of decoded sentences",
+   "better": "higher"
+  }
+ ]
+}
