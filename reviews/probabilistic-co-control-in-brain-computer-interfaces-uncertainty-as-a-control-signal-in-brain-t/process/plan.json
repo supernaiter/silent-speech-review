@@ -1,0 +1,39 @@
+{
+ "target": "doi-10.64898-2026.04.02.715749-cocontrol",
+ "first_public": "2026-04",
+ "slots": {
+  "M01": "inherited (attempted speech of prompted sentences, T12 and T15 releases)",
+  "M02": "inherited (prompt-derived phoneme labels)",
+  "M03": "inherited (pooled-day training on released data)",
+  "M04": "inherited",
+  "M05": "inherited (released Utah-array features)",
+  "M06": "changed: two-stage CTC alignment then framewise cross-entropy; product-of-experts fusion of CTC and CE",
+  "M07": "incidental: LM integration tested with lexicon WFST n-gram only",
+  "M08": "inherited",
+  "M09": "not applicable (offline)",
+  "M10": "not applicable (offline)",
+  "M11": "inherited (forced alignment as frame reference)",
+  "M12": "changed: frame- and word-level calibration error and resolution; accuracy-preserving oracle interventions",
+  "M13": "not reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "intracortical-text-decoder-training-objective",
+   "inclusion_rule": "Intracortical sentence or free-text decoders, first public before 2025-10; design = training objective (CTC vs framewise forced-alignment targets with cross-entropy).",
+   "metric": "WER on the benchmark holdout"
+  },
+  {
+   "slot": "M12",
+   "topic": "decoder-confidence-calibration-evaluation",
+   "inclusion_rule": "Speech or language decoders from any signal that measure calibration of their output confidence; prior before 2025-10.",
+   "metric": "calibration error"
+  },
+  {
+   "slot": "M07",
+   "topic": "brain-to-text-benchmark-language-model",
+   "inclusion_rule": "Published topic table reused; window moved to prior before 2025-10 under slug-suffixed keys.",
+   "metric": "WER"
+  }
+ ]
+}
