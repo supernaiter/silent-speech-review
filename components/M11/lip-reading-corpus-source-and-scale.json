@@ -1,0 +1,4854 @@
+{
+ "topic": "lip-reading-corpus-source-and-scale",
+ "slot": "M11",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "camera modality and (title or component text): lip ?read|speechreading|visual speech recog|audio-?visual speech recog|viseme|ouluvs|avletters|cuave|grid corpus|lrw|lip motion|visual-only",
+ "scope": "component records + main text (reference lists removed)",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_unique": 234,
+  "string_match_unique": 371,
+  "fulltext_only_folders": 0,
+  "note": "string_match_unique = 371 candidate studies after merging versions by real title, every one decided (131 prior included, 120 of them with source text); slot_filled_unique = studies in the whole collection with this component recorded"
+ },
+ "dated_population": {
+  "cutoffs": "target first public 2016-11 (ACCV 2016, Taipei, 20-24 November 2016; LNCS 10111 online 10 March 2017); prior before 2016-05, [concurrent] 2016-05 to 2017-05, [later] after; month from the arXiv id, the conference month (ICASSP March, Interspeech and AVSP September) or the publisher record; year-only records up to 2015 are prior",
+  "bins": {
+   "exclude prior": 201,
+   "include prior": 131,
+   "include concurrent": 16,
+   "exclude concurrent": 16,
+   "target target": 1,
+   "include later": 5,
+   "exclude later": 1
+  },
+  "included_prior": 131,
+  "included_prior_with_source_text": 120,
+  "included_concurrent": 16,
+  "excluded_total": 218,
+  "candidates_total": 371
+ },
+ "used_by": [
+  "lip-reading-in-the-wild"
+ ],
+ "inclusion_rule": "Machine lip-reading recognizers (visual-only or audio-visual) that recognise words, phrases, letters, digits, phones or sentences from lip or face video and report a recognition result, first public up to May 2017, merged by real title, plus every lip-reading corpus or decoder the target cites. Candidates: records with a camera modality whose title or component text names lip reading, speechreading, visual or audio-visual speech recognition, visemes, or a lip-reading corpus (OuluVS, AVLetters, CUAVE, GRID, LRW). Boundary: human speechreading and perception studies, neuroscience, synthesis and animation, enhancement and separation, voice-activity and prominence detection, lip tracking, tongue or ultrasound sensing and surveys are excluded; works with no source text are decided on the target's description. Classified by where the decoder's training and test video comes from (laboratory, studio or in-car recording versus broadcast or web video) and by its scale (speakers, classes). Every main-text keyword match for broadcast, television, TV, subtitle, YouTube, movie or film among the earlier studies is decided at the matching passage.",
+ "design_regex": {
+  "broadcast_or_web": "broadcast|television|\\bTV\\b|subtitle|youtube|news (program|footage|reader)|in the wild|movie|film"
+ },
+ "usual_approach": {
+  "design": "laboratory, studio or in-car recordings of a few dozen speakers and a closed set of at most a few dozen classes",
+  "n": 130,
+  "tier": "pattern match",
+  "population_unique": 131,
+  "pids": [
+   "arxiv-1601.08188",
+   "doi-10.1109-icassp.2016.7472088",
+   "isca-noda14_interspeech",
+   "oa-W3099202502"
+  ],
+  "note": "131 earlier lip-reading recognizers, 120 with source text: broadcast or web keyword matches in 20, decided at the matching passage; none of the 120 trains or tests on broadcast or web video. One further prior, Koller et al. 2015 (cited by the target; author PDF), classifies 12 mouth shapes of 7 sign-language interpreters in 190 German TV weather broadcasts: 1 of 131 on broadcast video, 130 of 131 laboratory, studio or in-car. The largest earlier corpus is the studio IBM ViaVoice set (290 subjects, about 10,500 words, 50 hours; JSALT 2000), whose 5-hour broadcast-news set was collected but not used for visual recognition. Corpora the target lists (Table 1): at most 100 subjects (AVICAR) and 26 isolated classes (AVLetters)."
+ },
+ "broadcast_hits_decided": {
+  "arxiv-1409.6689": "TV frame-rate remark; own camcorder recordings",
+  "avsp99-movellan99_avsp": "\"movies\" = Tulips1 video clips of students",
+  "intech2011_avsr": "broadcast frame-rate standard remark",
+  "doi-10.63317-26hq9jzng47p": "TV zoom lens of an in-car camera",
+  "isca-bhat15-visemecue": "\"visual subtitles\" displayed to users",
+  "isca-chaloupka08_avsp": "broadcast transcription system and TV as a controlled device",
+  "isca-galatas11_avsp": "stream multiplexing into a movie file",
+  "isca-gan07-af": "reference title only",
+  "isca-hilder09_avsp": "studio-filmed letters",
+  "isca-kalantari15-xdb": "TV noise added to audio",
+  "isca-lan10_avsp": "studio-filmed read sentences",
+  "isca-movellan99_avsp": "Tulips1 movies",
+  "isca-saitoh11_avsp": "USB camera movie capture",
+  "isca-shen10_avsp": "television news as audio noise",
+  "isca-tamura10_avsp": "lab colour and infrared movies",
+  "isca-tao14-digitlip": "reference title only",
+  "isca-wu07d_interspeech": "symbol in an equation",
+  "oa-W2257285929": "transcribing TV broadcasts named as an application",
+  "oa-W3099202502": "5-hour CNN and C-SPAN broadcast-news set collected, no visual features extracted; studio IBM ViaVoice data used for all results",
+  "oa-W629242906": "thesis wording, lab recordings"
+ },
+ "design_counts": {
+  "prior_population": 131,
+  "with_source_text": 120,
+  "broadcast_or_web_keyword_matches": 20,
+  "broadcast_or_web_decoder_data_with_source_text": 0,
+  "broadcast_decoder_data_all_priors": 1,
+  "laboratory_studio_in_car": 130,
+  "broadcast_collected_not_used": 1
+ },
+ "lineage": {
+  "lrw_studies_in_collection": 155,
+  "source": "topic table M12/lrw-word-accuracy, studies whose title or component text names LRW"
+ },
+ "sota_candidates": [
+  {
+   "pid": "arxiv-2406.12233",
+   "year": 2024,
+   "metric": "LRW top-1, no word boundaries (95.0% with), mean of three seeds",
+   "value": 93.2,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-2209.01383",
+   "year": 2022,
+   "metric": "LRW top-1, single model from scratch, no word boundaries",
+   "value": 90.4,
+   "unit": "%"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "metric": "best result on the benchmark the target built: LRW top-1, visual input, LRW video only (157 h) with audio-token targets, no word boundaries, mean of three seeds (95.0% with word boundaries)",
+  "value": 93.2,
+  "unit": "%",
+  "timing": "later"
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1007-978-3-319-54184-6_6",
+   "role": "target",
+   "loc": "Table 1",
+   "quote": "The reported performance is on speaker-\nindependent experiments."
+  },
+  {
+   "pid": "oa-W3099202502",
+   "role": "prior",
+   "loc": "Sec. 2.1; Table 2.1",
+   "quote": "T otal /2/4/3/2/5 /5/0/./6 hrs /2/9/0"
+  },
+  {
+   "pid": "oa-W3099202502",
+   "role": "prior",
+   "loc": "Sec. 2.1",
+   "quote": "Ho w ev er/, the short duration of the summer w orkshop did not allo wu s t o"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SyncVSR Transformer 157 93.2 ± 0.1 95.0 ± 0.0 58.2 ± 0.0"
+  }
+ ],
+ "read_prior_outside_collection": [
+  {
+   "pid": "t:koller2015mouth",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "The corpus consists of a total of 190 TV broadcasts of weather forecast recorded on German public TV."
+  }
+ ],
+ "known_item_recall": {
+  "seeds": "lip-reading corpora and decoders in the target reference list that have a record in the collection",
+  "seeds_in_wiki": 5,
+  "found": 5,
+  "recall": 1.0,
+  "missed": [],
+  "items": [
+   "w2076462394-ngiamavsr",
+   "isca-noda14_interspeech",
+   "doi-10.1109-icassp.2016.7472088",
+   "arxiv-1601.08188",
+   "doi-10.1109-tasl.2008.2011515"
+  ]
+ },
+ "candidates": [
+  {
+   "pid": "anderson-1997-viscontrol",
+   "pids": [
+    "anderson-1997-viscontrol"
+   ],
+   "key": "t:limitedvisualcontroloftheintelligibilityofspeechinfacetofacedialogue",
+   "title": "Limited visual control of the intelligibility of speech in face-to-face dialogue",
+   "first_public": "1997",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "arxiv-1301.4558",
+   "pids": [
+    "arxiv-1301.4558"
+   ],
+   "key": "t:liplocalizationandvisemeclassificationforvisualspeechrecognitionalife",
+   "title": "Lip Localization and Viseme Classification for Visual Speech Recognition (ALiFE)",
+   "first_public": "2013-01",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "arxiv-1407.1165",
+   "pids": [
+    "arxiv-1407.1165"
+   ],
+   "key": "t:recognitionofisolatedwordsusingzernikeandmfccfeaturesforaudiovisualspeechrecogni",
+   "title": "Recognition of Isolated Words using Zernike and MFCC features for Audio Visual Speech Recognition",
+   "first_public": "2014-07",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "arxiv-1409.0924",
+   "pids": [
+    "arxiv-1409.0924"
+   ],
+   "key": "t:visualpasswordsusingautomaticlipreadingijsbar2014",
+   "title": "Visual Passwords Using Automatic Lip Reading (IJSBAR 2014)",
+   "first_public": "2014-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "arxiv-1409.1411",
+   "pids": [
+    "arxiv-1409.1411"
+   ],
+   "key": "t:visualspeechrecognitionintechbookchapter",
+   "title": "Visual Speech Recognition (InTech book chapter)",
+   "first_public": "2014-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "arxiv-1409.6689",
+   "pids": [
+    "arxiv-1409.6689"
+   ],
+   "key": "t:visualwordsforautomaticlipreadingphdthesis204pp",
+   "title": "Visual Words for Automatic Lip-Reading (PhD thesis, 204pp)",
+   "first_public": "2014-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "arxiv-1411.4114",
+   "pids": [
+    "arxiv-1411.4114"
+   ],
+   "key": "t:definitionofvisualspeechelementandresearchonamethodofextractingfeaturevectorfork",
+   "title": "Definition of Visual Speech Element and Research on a Method of Extracting Feature Vector for Korean Lip-Reading",
+   "first_public": "2014-11",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "arxiv-1501.05396",
+   "pids": [
+    "arxiv-1501.05396"
+   ],
+   "key": "t:deepmultimodallearningforaudiovisualspeechrecognition",
+   "title": "Deep Multimodal Learning for Audio-Visual Speech Recognition",
+   "first_public": "2015-01",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "arxiv-1503.06699",
+   "pids": [
+    "arxiv-1503.06699"
+   ],
+   "key": "t:videobasedactionrecognitionusingrateinvariantanalysisofcovariancetrajectories",
+   "title": "Video-Based Action Recognition Using Rate-Invariant Analysis of Covariance Trajectories",
+   "first_public": "2015-03",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "arxiv-1601.05861",
+   "pids": [
+    "arxiv-1601.05861"
+   ],
+   "key": "t:manifoldkernelscomparisoninmkplsforvisualspeechrecognition",
+   "title": "Manifold-Kernels Comparison in MKPLS for Visual Speech Recognition",
+   "first_public": "2016-01",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "arxiv-1601.08188",
+   "pids": [
+    "arxiv-1601.08188",
+    "doi-10.1109-icassp.2016.7472852"
+   ],
+   "key": "t:lipreadingwithlongshorttermmemoryicassp2016",
+   "title": "Lipreading with Long Short-Term Memory (ICASSP 2016)",
+   "first_public": "2016-01",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "arxiv-1609.01932",
+   "pids": [
+    "arxiv-1609.01932"
+   ],
+   "key": "t:athreedimensionalapproachtovisualspeechrecognitionusingdiscretecosinetransforms",
+   "title": "A three-dimensional approach to Visual Speech Recognition using Discrete Cosine Transforms",
+   "first_public": "2016-09",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "pids": [
+    "arxiv-1611.01599"
+   ],
+   "key": "t:lipnetendtoendsentencelevellipreading2016",
+   "title": "LipNet: End-to-End Sentence-level Lipreading (2016)",
+   "first_public": "2016-11",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "arxiv-1611.02879",
+   "pids": [
+    "arxiv-1611.02879"
+   ],
+   "key": "t:audiovisualspeechrecognitionusingdeeprecurrentneuralnetworks2016",
+   "title": "Audio Visual Speech Recognition using Deep Recurrent Neural Networks (2016)",
+   "first_public": "2016-11",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "pids": [
+    "arxiv-1611.05358",
+    "cvf-chung17-lipreadwild"
+   ],
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "first_public": "2016-11",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "arxiv-1611.06986",
+   "pids": [
+    "arxiv-1611.06986"
+   ],
+   "key": "t:arxiv161106986",
+   "title": null,
+   "first_public": "2016-11",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "arxiv-1701.04224",
+   "pids": [
+    "arxiv-1701.04224"
+   ],
+   "key": "t:auxiliarymultimodallstmforaudiovisualspeechrecognitionandlipreadingicassp2017",
+   "title": "Auxiliary Multimodal LSTM for Audio-visual Speech Recognition and Lipreading (ICASSP 2017)",
+   "first_public": "2017-01",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "arxiv-1701.05847",
+   "pids": [
+    "arxiv-1701.05847"
+   ],
+   "key": "t:endtoendvisualspeechrecognitionwithlstmsicassp2017",
+   "title": "End-To-End Visual Speech Recognition With LSTMs (ICASSP 2017)",
+   "first_public": "2017-01",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "arxiv-1703.04105",
+   "pids": [
+    "arxiv-1703.04105",
+    "isca-stafylakis17-resnetlstm",
+    "isca-stafylakis17_lipread"
+   ],
+   "key": "t:combiningresidualnetworkswithlstmsforlipreadinginterspeech2017",
+   "title": "Combining Residual Networks with LSTMs for Lipreading (Interspeech 2017)",
+   "first_public": "2017-03",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "arxiv-1704.03152",
+   "pids": [
+    "arxiv-1704.03152"
+   ],
+   "key": "t:deepmultimodalrepresentationlearningfromtemporaldatacvprw2017",
+   "title": "Deep Multimodal Representation Learning from Temporal Data (CVPRW 2017)",
+   "first_public": "2017-04",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "arxiv-1704.08028",
+   "pids": [
+    "arxiv-1704.08028"
+   ],
+   "key": "t:towardsestimatingtheupperboundofvisualspeechrecognitionthevisuallipreadingfeasib",
+   "title": "Towards Estimating the Upper Bound of Visual-Speech Recognition: The Visual Lip-Reading Feasibility Database (FG 2017)",
+   "first_public": "2017-04",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "arxiv-1704.08035",
+   "pids": [
+    "arxiv-1704.08035"
+   ],
+   "key": "t:automaticvisemevocabularyconstructiontoenhancecontinuouslipreadingiccv2011study",
+   "title": "Automatic Viseme Vocabulary Construction to Enhance Continuous Lip-reading (ICCV 2011 study)",
+   "first_public": "2017-04",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-mccotter01-linedrawn",
+   "pids": [
+    "isca-mccotter01-linedrawn",
+    "avsp-mccotter01_luminance",
+    "isca-mccotter01_avsp"
+   ],
+   "key": "t:investigatingtheroleofluminanceboundariesinvisualandaudiovisualspeechrecognition",
+   "title": "Investigating the role of luminance boundaries in visual and audiovisual speech recognition using line drawn faces",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "avsp-reveret98-3dlip",
+   "pids": [
+    "avsp-reveret98-3dlip"
+   ],
+   "key": "t:anew3dlipmodelforanalysisandsynthesisoflipmotioninspeechproduction",
+   "title": "A New 3D Lip Model for Analysis and Synthesis of Lip Motion in Speech Production",
+   "first_public": "1998-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-schwartz01-selflipread",
+   "pids": [
+    "isca-schwartz01-selflipread",
+    "avsp-schwartz01_selflipread",
+    "isca-schwartz01_avsp"
+   ],
+   "key": "t:isiteasiertolipreadonesownspeechgesturesthanthoseofsomebodyelseitseemsnot",
+   "title": "Is it easier to lipread one’s own speech gestures than those of somebody else? it seems not!",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "avsp-vroomen03_recalibration",
+   "pids": [
+    "avsp-vroomen03_recalibration",
+    "isca-vroomen03_avsp"
+   ],
+   "key": "t:selectiveadaptationandrecalibrationofauditoryspeechbylipreadinformationdissipati",
+   "title": "Selective Adaptation and Recalibration of Auditory Speech by Lipread Information: Dissipation",
+   "first_public": "2003-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "avsp99-movellan99_avsp",
+   "pids": [
+    "avsp99-movellan99_avsp"
+   ],
+   "key": "t:adiffusionnetworkapproachtovisualspeechrecognition",
+   "title": "A Diffusion Network Approach to Visual Speech Recognition",
+   "first_public": "1999-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "bernstein-2000-nohearing",
+   "pids": [
+    "bernstein-2000-nohearing"
+   ],
+   "key": "t:speechperceptionwithouthearing",
+   "title": "Speech perception without hearing",
+   "first_public": "2000",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "campbell-1988-serialrecall",
+   "pids": [
+    "campbell-1988-serialrecall"
+   ],
+   "key": "t:addingsoundtolipreadliststheeffectsonserialrecallofaddinganauditorypulsetrainand",
+   "title": "Adding sound to lipread lists: the effects on serial recall of adding an auditory pulse train and a pure tone to silently lipread lists",
+   "first_public": "1988",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "conf-icphs2011-cai-visual-speech-recognition",
+   "pids": [
+    "conf-icphs2011-cai-visual-speech-recognition"
+   ],
+   "key": "t:avisualspeechrecognitionsystemforanultrasoundbasedsilentspeechinterface",
+   "title": "A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1007-978-3-319-54184-6_6",
+   "pids": [
+    "doi-10.1007-978-3-319-54184-6_6",
+    "w2594690981-lrw"
+   ],
+   "key": "t:doi10100797833195418466",
+   "title": null,
+   "first_public": "2016-11",
+   "bin": "target",
+   "decision": "target",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "doi-10.1007-s10844-016-0438-z",
+   "pids": [
+    "doi-10.1007-s10844-016-0438-z"
+   ],
+   "key": "t:anaudiovisualcorpusformultimodalautomaticspeechrecognition",
+   "title": "An audio-visual corpus for multimodal automatic speech recognition",
+   "first_public": "2016-11",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "doi-10.1016-j.bandl.2009.10.004",
+   "pids": [
+    "doi-10.1016-j.bandl.2009.10.004",
+    "pmc-3398390-stg"
+   ],
+   "key": "t:superiortemporalactivationasafunctionoflinguisticknowledgeinsightsfromdeafnative",
+   "title": "Superior temporal activation as a function of linguistic knowledge: Insights from deaf native signers who speechread",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1016-j.cortex.2015.03.006",
+   "pids": [
+    "doi-10.1016-j.cortex.2015.03.006"
+   ],
+   "key": "t:predictionandconstraintinaudiovisualspeechperception",
+   "title": "Prediction and constraint in audiovisual speech perception",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1016-j.neuropsychologia.2007.11.026",
+   "pids": [
+    "doi-10.1016-j.neuropsychologia.2007.11.026",
+    "pmc-2394569-cortcirc",
+    "pmc-2394569-deafspeech",
+    "pmc-2394569-speechreadcirc"
+   ],
+   "key": "t:corticalcircuitsforsilentspeechreadingindeafandhearingpeople",
+   "title": "Cortical circuits for silent speechreading in deaf and hearing people",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1016-j.ridd.2015.10.004",
+   "pids": [
+    "doi-10.1016-j.ridd.2015.10.004",
+    "pmc-4916263-speechread",
+    "pmc-4916263-srvocab"
+   ],
+   "key": "t:therelativecontributionsofspeechreadingandvocabularytodeafandhearingchildrensrea",
+   "title": "The relative contributions of speechreading and vocabulary to deaf and hearing children's reading ability",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2010.09.003",
+   "pids": [
+    "doi-10.1016-j.specom.2010.09.003"
+   ],
+   "key": "t:theregoestheneighborhoodlipreadingandthestructureofthementallexicon",
+   "title": "There Goes the Neighborhood: Lipreading and the Structure of the Mental Lexicon",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2017.01.005",
+   "pids": [
+    "doi-10.1016-j.specom.2017.01.005"
+   ],
+   "key": "t:acascadegraystereovisualfeatureextractionmethodforvisualandaudiovisualspeechreco",
+   "title": "A Cascade Gray-Stereo Visual Feature Extraction Method For Visual and Audio-Visual Speech Recognition",
+   "first_public": "2017-01",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "doi-10.1017-s030500091500077x",
+   "pids": [
+    "doi-10.1017-s030500091500077x"
+   ],
+   "key": "t:childrenperceivespeechonsetsbyearandeye",
+   "title": "Children perceive speech onsets by ear and eye",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1037-pag0000094",
+   "pids": [
+    "doi-10.1037-pag0000094",
+    "pmc-4910521-liplifespan",
+    "pmc-4910521-lifespan"
+   ],
+   "key": "t:lipreadingandaudiovisualspeechrecognitionacrosstheadultlifespanimplicationsforau",
+   "title": "Lipreading and Audiovisual Speech Recognition across the Adult Lifespan: Implications for Audiovisual Integration",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.1044-1092-4388-2009-08-0137",
+   "pids": [
+    "doi-10.1044-1092-4388-2009-08-0137",
+    "pmc-3119632-lipmem"
+   ],
+   "key": "t:lipreadingprocessingspeedandworkingmemoryinyoungerandolderadults",
+   "title": "Lipreading, Processing Speed, and Working Memory in Younger and Older Adults",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1044-1092-4388-2012-12-0039",
+   "pids": [
+    "doi-10.1044-1092-4388-2012-12-0039",
+    "pmc-4920223-tocs"
+   ],
+   "key": "t:speechreadingdevelopmentindeafandhearingchildrenintroducinganewtestofchildspeech",
+   "title": "Speechreading Development in Deaf and Hearing Children: Introducing a New Test of Child Speechreading",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1044-2013_jslhr-h-12-0273",
+   "pids": [
+    "doi-10.1044-2013_jslhr-h-12-0273",
+    "pmc-5736322-lipreadchildren",
+    "pmc-5736322-schoolip"
+   ],
+   "key": "t:lipreadinginschoolagechildrentherolesofagehearingstatusandcognitiveability",
+   "title": "Lipreading in School-age Children: The Roles of Age, Hearing Status, and Cognitive Ability",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1044-2015_jslhr-h-14-0360",
+   "pids": [
+    "doi-10.1044-2015_jslhr-h-14-0360"
+   ],
+   "key": "t:effectsofcontexttypeonlipreadingandlisteningperformanceandimplicationsforsentenc",
+   "title": "Effects of Context Type on Lipreading and Listening Performance and Implications for Sentence Processing",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.1044-2016-jslhr-h-15-0375",
+   "pids": [
+    "doi-10.1044-2016-jslhr-h-15-0375"
+   ],
+   "key": "t:ageneralaudiovisualtemporalprocessingdeficitinadultreaderswithdyslexia",
+   "title": "A General Audiovisual Temporal Processing Deficit in Adult Readers With Dyslexia",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.1097-aud.0b013e318294e3f5",
+   "pids": [
+    "doi-10.1097-aud.0b013e318294e3f5"
+   ],
+   "key": "t:effectofhearinglossonsemanticaccessbyauditoryandaudiovisualspeechinchildren",
+   "title": "Effect of hearing loss on semantic access by auditory and audiovisual speech in children",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1101-233676",
+   "pids": [
+    "doi-10.1101-233676"
+   ],
+   "key": "t:skilledlipreadersreadandlistentolips",
+   "title": "Skilled lipreaders read and listen to lips",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.1109-access.2017.2649838",
+   "pids": [
+    "doi-10.1109-access.2017.2649838"
+   ],
+   "key": "t:developmentofnovellipreadingrecognitionalgorithm",
+   "title": "Development of Novel Lip-Reading Recognition Algorithm",
+   "first_public": "2017-01",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "doi-10.1109-access.2017.2761539",
+   "pids": [
+    "doi-10.1109-access.2017.2761539"
+   ],
+   "key": "t:3dconvolutionalneuralnetworksforcrossaudiovisualmatchingrecognition",
+   "title": "3D Convolutional Neural Networks for Cross Audio-Visual Matching Recognition",
+   "first_public": "2017-10",
+   "bin": "later",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472088",
+   "pids": [
+    "doi-10.1109-icassp.2016.7472088"
+   ],
+   "key": "t:deepcomplementarybottleneckfeaturesforvisualspeechrecognition",
+   "title": "Deep Complementary Bottleneck Features for Visual Speech Recognition",
+   "first_public": "2016-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.1109-icip.2010.5650963",
+   "pids": [
+    "doi-10.1109-icip.2010.5650963"
+   ],
+   "key": "t:aninvestigationintofeaturesformultiviewlipreading",
+   "title": "An Investigation Into Features For Multi-View Lipreading",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.1109-icip.2014.7025274",
+   "pids": [
+    "doi-10.1109-icip.2014.7025274"
+   ],
+   "key": "t:resolutionlimitsonvisualspeechrecognition",
+   "title": "Resolution Limits on Visual Speech Recognition",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "doi-10.1109-tasl.2008.2011515",
+   "pids": [
+    "doi-10.1109-tasl.2008.2011515"
+   ],
+   "key": "t:adaptivemultimodalfusionbyuncertaintycompensationwithapplicationtoaudiovisualspe",
+   "title": "Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2716178",
+   "pids": [
+    "doi-10.1109-taslp-2017-2716178"
+   ],
+   "key": "t:doi101109taslp20172716178",
+   "title": null,
+   "first_public": "2017-06",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "video-to-speech synthesis, not a recognizer"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2716178",
+   "pids": [
+    "doi-10.1109-taslp.2017.2716178"
+   ],
+   "key": "t:generatingintelligibleaudiospeechfromvisualspeech",
+   "title": "Generating Intelligible Audio Speech from Visual Speech",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1109-tcyb.2013.2250954",
+   "pids": [
+    "doi-10.1109-tcyb.2013.2250954"
+   ],
+   "key": "t:robustaudiovisualspeechrecognitionundernoisyaudiovideoconditions",
+   "title": "Robust Audio-Visual Speech Recognition Under Noisy Audio-Video Conditions",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.1109-tsp.2009.2026513",
+   "pids": [
+    "doi-10.1109-tsp.2009.2026513"
+   ],
+   "key": "t:informationtheoreticfeatureextractionforaudiovisualspeechrecognition",
+   "title": "Information Theoretic Feature Extraction for Audio-Visual Speech Recognition",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.1111-cdev.12715",
+   "pids": [
+    "doi-10.1111-cdev.12715"
+   ],
+   "key": "t:theroleofauditoryandvisualspeechinwordlearningat18monthsandinadulthood",
+   "title": "The Role of Auditory and Visual Speech in Word Learning at 18 Months and in Adulthood",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.1121-1.4992026",
+   "pids": [
+    "doi-10.1121-1.4992026"
+   ],
+   "key": "t:recognitionofasynchronousauditoryvisualspeechbyyoungerandolderlistenersaprelimin",
+   "title": "Recognition of asynchronous auditory-visual speech by younger and older listeners: A preliminary study",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1155-2011-294010",
+   "pids": [
+    "doi-10.1155-2011-294010"
+   ],
+   "key": "t:onthesoftfusionofprobabilitymassfunctionsformultimodalspeechprocessing",
+   "title": "On the Soft Fusion of Probability Mass Functions for Multimodal Speech Processing",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.1155-s1110865702206046",
+   "pids": [
+    "doi-10.1155-s1110865702206046"
+   ],
+   "key": "t:doi101155s1110865702206046",
+   "title": null,
+   "first_public": "2002",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.1177-0956797614542132",
+   "pids": [
+    "doi-10.1177-0956797614542132",
+    "pmc-4303247-noawarn"
+   ],
+   "key": "t:lipreadingwithoutawareness",
+   "title": "Lip reading without awareness",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0080265",
+   "pids": [
+    "doi-10.1371-journal.pone.0080265"
+   ],
+   "key": "t:effectivecerebralconnectivityduringsilentspeechreadingrevealedbyfunctionalmagnet",
+   "title": "Effective Cerebral Connectivity during Silent Speech Reading Revealed by Functional Magnetic Resonance Imaging",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0107252",
+   "pids": [
+    "doi-10.1371-journal.pone.0107252"
+   ],
+   "key": "t:audiovisualspeechperceptionatvariouspresentationlevelsinmandarinspeakingadultswi",
+   "title": "Audiovisual speech perception at various presentation levels in Mandarin-speaking adults with cochlear implants",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0114439",
+   "pids": [
+    "doi-10.1371-journal.pone.0114439"
+   ],
+   "key": "t:nonnativeaudiovisualspeechperceptioninnoisedissociableeffectsofthespeakerandlist",
+   "title": "Nonnative Audiovisual Speech Perception in Noise: Dissociable Effects of the Speaker and Listener",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.14288-1.0094936",
+   "pids": [
+    "doi-10.14288-1.0094936"
+   ],
+   "key": "t:doi101428810094936",
+   "title": null,
+   "first_public": "1980",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.15760-etd.1475",
+   "pids": [
+    "doi-10.15760-etd.1475"
+   ],
+   "key": "t:implicationsofanoralgesturaltrainingprogramintheacquisitionofspeechreadingskills",
+   "title": "Implications of an Oral-Gestural Training Program in the Acquisition of Speechreading Skills",
+   "first_public": "1971",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.21437-icslp.2000-468",
+   "pids": [
+    "doi-10.21437-icslp.2000-468"
+   ],
+   "key": "t:streamweightoptimizationofspeechandlipimagesequenceforaudiovisualspeechrecogniti",
+   "title": "Stream weight optimization of speech and lip image sequence for audio-visual speech recognition",
+   "first_public": "2000-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2006-619",
+   "pids": [
+    "doi-10.21437-interspeech.2006-619",
+    "isca-almajai06_interspeech"
+   ],
+   "key": "t:analysisofcorrelationbetweenaudioandvisualspeechfeaturesforcleanaudiofeaturepred",
+   "title": "Analysis of Correlation between Audio and Visual Speech Features for Clean Audio Feature Prediction in Noise",
+   "first_public": "2006-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2015-139",
+   "pids": [
+    "doi-10.21437-interspeech.2015-139"
+   ],
+   "key": "t:reconstructingintelligibleaudiospeechfromvisualspeechfeatures",
+   "title": "Reconstructing intelligible audio speech from visual speech features",
+   "first_public": "2015-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2014.00677",
+   "pids": [
+    "doi-10.3389-fnhum.2014.00677"
+   ],
+   "key": "t:hearingrivalinglipsandseeingvoiceshowaudiovisualinteractionsmodulateperceptualst",
+   "title": "Hearing (rivaling) lips and seeing voices: how audiovisual interactions modulate perceptual stabilization in binocular rivalry",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2016.00679",
+   "pids": [
+    "doi-10.3389-fnhum.2016.00679",
+    "pmc-5225113-visentr"
+   ],
+   "key": "t:visualcorticalentrainmenttomotionandcategoricalspeechfeaturesduringsilentlipread",
+   "title": "Visual Cortical Entrainment to Motion and Categorical Speech Features during Silent Lipreading",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2014.00416",
+   "pids": [
+    "doi-10.3389-fpsyg.2014.00416"
+   ],
+   "key": "t:howisthemcgurkeffectmodulatedbycuedspeechindeafandhearingadults",
+   "title": "How is the McGurk effect modulated by Cued Speech in deaf and hearing adults?",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2014.00639",
+   "pids": [
+    "doi-10.3389-fpsyg.2014.00639",
+    "pmc-4068195-maskspeechread"
+   ],
+   "key": "t:comparisonofinformationalvsenergeticmaskingeffectsonspeechreadingperformance",
+   "title": "Comparison of informational vs. energetic masking effects on speechreading performance",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2015.00878",
+   "pids": [
+    "doi-10.3389-fpsyg.2015.00878",
+    "pmc-4499841-visemediscrim"
+   ],
+   "key": "t:visualspeechdiscriminationandidentificationofnaturalandsyntheticconsonantstimuli",
+   "title": "Visual speech discrimination and identification of natural and synthetic consonant stimuli",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2017.00106",
+   "pids": [
+    "doi-10.3389-fpsyg.2017.00106",
+    "pmc-5294775-srci"
+   ],
+   "key": "t:speechreadingindeafadultswithcochlearimplantsevidenceforperceptualcompensation",
+   "title": "Speechreading in Deaf Adults with Cochlear Implants: Evidence for Perceptual Compensation",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2017.00426",
+   "pids": [
+    "doi-10.3389-fpsyg.2017.00426",
+    "pmc-5371603-cuedfmri",
+    "pmc-5371603-lipmanual"
+   ],
+   "key": "t:theneuralbasisofspeechperceptionthroughlipreadingandmanualcuesevidencefromdeafna",
+   "title": "The Neural Basis of Speech Perception through Lipreading and Manual Cues: Evidence from Deaf Native Users of Cued Speech",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.3758-s13423-014-0774-3",
+   "pids": [
+    "doi-10.3758-s13423-014-0774-3"
+   ],
+   "key": "t:theselfadvantageinvisualspeechprocessingenhancesaudiovisualspeechrecognitioninno",
+   "title": "The self-advantage in visual speech processing enhances audiovisual speech recognition in noise",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.3766-jaaa.21.3.4",
+   "pids": [
+    "doi-10.3766-jaaa.21.3.4",
+    "pmc-3715375-invsr"
+   ],
+   "key": "t:investigatingspeechreadinganddeafness",
+   "title": "Investigating Speechreading and Deafness",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "doi-10.5220-0003731903220329",
+   "pids": [
+    "doi-10.5220-0003731903220329"
+   ],
+   "key": "t:phonemetovisememappingforvisualspeechrecognition",
+   "title": "Phoneme-to-Viseme Mapping for Visual Speech Recognition",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.5281-zenodo.38970",
+   "pids": [
+    "doi-10.5281-zenodo.38970"
+   ],
+   "key": "t:audiovisualspeechrecognitionwithahybridsvmhmmsystem",
+   "title": "Audio-Visual Speech Recognition with a Hybrid SVM-HMM System",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.5281-zenodo.40178",
+   "pids": [
+    "doi-10.5281-zenodo.40178"
+   ],
+   "key": "t:visualspeechdetectionusingmouthregionintensities",
+   "title": "Visual Speech Detection Using Mouth Region Intensities",
+   "first_public": "2006",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "doi-10.5281-zenodo.42298",
+   "pids": [
+    "doi-10.5281-zenodo.42298"
+   ],
+   "key": "t:multiposeaudiovisualspeechrecognition",
+   "title": "Multipose Audio-Visual Speech Recognition",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.5281-zenodo.43183",
+   "pids": [
+    "doi-10.5281-zenodo.43183"
+   ],
+   "key": "t:audiovisualspeechrecognitionincorporatingfacialdepthinformationcapturedbythekine",
+   "title": "Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "intech2011_avsr",
+   "pids": [
+    "intech2011_avsr",
+    "doi-10.5772-36466"
+   ],
+   "key": "t:automaticvisualspeechrecognition",
+   "title": "Automatic Visual Speech Recognition",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.5772-6364",
+   "pids": [
+    "doi-10.5772-6364"
+   ],
+   "key": "t:adaptivedecisionfusionforaudiovisualspeechrecognition",
+   "title": "Adaptive Decision Fusion for Audio-Visual Speech Recognition",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.63317-26hq9jzng47p",
+   "pids": [
+    "doi-10.63317-26hq9jzng47p"
+   ],
+   "key": "t:avcaraspanishmultichannelmultimodalcorpusforinvehicleautomaticaudiovisualspeechr",
+   "title": "AV@CAR: A Spanish Multichannel Multimodal Corpus for In-Vehicle Automatic Audio-Visual Speech Recognition",
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "doi-10.7888-juoeh.26.215",
+   "pids": [
+    "doi-10.7888-juoeh.26.215",
+    "hashimoto-2004-avtiming"
+   ],
+   "key": "t:intermodaltimingcuesforaudiovisualspeechrecognition",
+   "title": "Intermodal Timing Cues for Audio-Visual Speech Recognition",
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "easton-1982-percdom",
+   "pids": [
+    "easton-1982-percdom"
+   ],
+   "key": "t:perceptualdominanceduringlipreading",
+   "title": "Perceptual dominance during lipreading",
+   "first_public": "1982",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "iccv15-sui_dboltzmann",
+   "pids": [
+    "iccv15-sui_dboltzmann"
+   ],
+   "key": "t:listeningwithyoureyestowardsapracticalvisualspeechrecognitionsystemusingdeepbolt",
+   "title": "Listening With Your Eyes: Towards a Practical Visual Speech Recognition System Using Deep Boltzmann Machines",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "ihara-1963-hearingaidlip",
+   "pids": [
+    "ihara-1963-hearingaidlip"
+   ],
+   "key": "t:acaseofthedeafwhowasgiventheearlyspeechtherapybyhearingaidandlipreading",
+   "title": "A case of the deaf who was given the early speech therapy by hearing aid and lip reading",
+   "first_public": "1963",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "ihara-1966-heappraisal",
+   "pids": [
+    "ihara-1966-heappraisal"
+   ],
+   "key": "t:astudyofthemeasurementmethodforhearingaideffectandspeechreadingabilityincaseswit",
+   "title": "A study of the measurement method for hearing aid effect and speech reading ability in cases with hard of hearing",
+   "first_public": "1966",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "imavis-58310-visunits",
+   "pids": [
+    "imavis-58310-visunits"
+   ],
+   "key": "t:visualunitsandconfusionmodellingforautomaticlipreading",
+   "title": "Visual Units and Confusion Modelling for Automatic Lip-reading",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "ioa-23430-lipread-f0",
+   "pids": [
+    "ioa-23430-lipread-f0"
+   ],
+   "key": "t:ioa23430lipreadf0",
+   "title": null,
+   "first_public": "1979",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-abdelaziz13-twinhmm",
+   "pids": [
+    "isca-abdelaziz13-twinhmm",
+    "isca-abdelaziz13_interspeech"
+   ],
+   "key": "t:usingtwinhmmbasedaudiovisualspeechenhancementasafrontendforrobustaudiovisualspee",
+   "title": "Using Twin-HMM-Based Audio-Visual Speech Enhancement as a Front-End for Robust Audio-Visual Speech Recognition",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-abdelaziz14-streamw",
+   "pids": [
+    "isca-abdelaziz14-streamw",
+    "isca-abdelaziz14_interspeech"
+   ],
+   "key": "t:dynamicstreamweightestimationincoupledhmmbasedaudiovisualspeechrecognitionusingm",
+   "title": "Dynamic Stream Weight Estimation in Coupled-HMM-based Audio-visual Speech Recognition using Multimodal Trajectory Models",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-abdelaziz17-turboav",
+   "pids": [
+    "isca-abdelaziz17-turboav",
+    "isca-abdelaziz17_turboavsr"
+   ],
+   "key": "t:turbodecodersforaudiovisualcontinuousspeechrecognition",
+   "title": "Turbo Decoders for Audio-visual Continuous Speech Recognition",
+   "first_public": "2017-08",
+   "bin": "later",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "isca-abdelaziz17b-ntcdtimit",
+   "pids": [
+    "isca-abdelaziz17b-ntcdtimit",
+    "isca-abdelaziz17b_ntcd"
+   ],
+   "key": "t:ntcdtimitanewdatabaseandbaselinefornoiserobustaudiovisualspeechrecognition",
+   "title": "NTCD-TIMIT: A New Database and Baseline for Noise-robust Audio-visual Speech Recognition",
+   "first_public": "2017-08",
+   "bin": "later",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "isca-abdo17_avarabic",
+   "pids": [
+    "isca-abdo17_avarabic"
+   ],
+   "key": "t:buildingaudiovisualphoneticallyannotatedarabiccorpusforexpressivetexttospeech",
+   "title": "Building audio-visual phonetically annotated Arabic corpus for expressive text to speech",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-aboutabit06_interspeech",
+   "pids": [
+    "isca-aboutabit06_interspeech"
+   ],
+   "key": "t:iscaaboutabit06interspeech",
+   "title": null,
+   "first_public": "2006-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-aboutabit07-cued",
+   "pids": [
+    "isca-aboutabit07-cued",
+    "isca-aboutabit07_cuedcv",
+    "isca-aboutabit07_interspeech"
+   ],
+   "key": "t:ahmmrecognitionofconsonantvowelsyllablesfromlipcontoursthecuedspeechcase",
+   "title": "A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-aboutabit08_cuedspeech",
+   "pids": [
+    "isca-aboutabit08_cuedspeech"
+   ],
+   "key": "t:featureadaptationofhearingimpairedlipshapesthevowelcaseinthecuedspeechcontext",
+   "title": "Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-agelfors98_icslp",
+   "pids": [
+    "isca-agelfors98_icslp"
+   ],
+   "key": "t:syntheticfacesasalipreadingsupport",
+   "title": "Synthetic faces as a lipreading support",
+   "first_public": "1998-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-ali08b_interspeech",
+   "pids": [
+    "isca-ali08b_interspeech"
+   ],
+   "key": "t:iscaali08binterspeech",
+   "title": null,
+   "first_public": "2008-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-almajai07-avcorr",
+   "pids": [
+    "isca-almajai07-avcorr",
+    "isca-almajai07_avsp"
+   ],
+   "key": "t:maximisingaudiovisualspeechcorrelation",
+   "title": "Maximising audio-visual speech correlation",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-almajai09_avsp",
+   "pids": [
+    "isca-almajai09_avsp"
+   ],
+   "key": "t:iscaalmajai09avsp",
+   "title": null,
+   "first_public": "2009-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-almajai09_viswiener",
+   "pids": [
+    "isca-almajai09_viswiener"
+   ],
+   "key": "t:enhancingaudiospeechusingvisualspeechfeatures",
+   "title": "Enhancing Audio Speech using Visual Speech Features",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-andreobrecht97_avsp",
+   "pids": [
+    "isca-andreobrecht97_avsp"
+   ],
+   "key": "t:audiovisualspeechrecognitionandsegmentalmasterslavehmm",
+   "title": "Audio visual speech recognition and segmental master slave HMM",
+   "first_public": "1997-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-arb01-hmmviseme",
+   "pids": [
+    "isca-arb01-hmmviseme",
+    "isca-arb01_avsp"
+   ],
+   "key": "t:hiddenmarkovmodelsforvisualspeechsynthesiswithlimiteddata",
+   "title": "Hidden Markov models for visual speech synthesis with limited data",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-auerjr01-lexicon",
+   "pids": [
+    "isca-auerjr01-lexicon"
+   ],
+   "key": "t:theinfluenceofthelexicononvisualspokenwordrecognition",
+   "title": "The influence of the lexicon on visual spoken word recognition",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-auerjr07-lexuniq",
+   "pids": [
+    "isca-auerjr07-lexuniq",
+    "isca-auerjr07-speechread"
+   ],
+   "key": "t:furthermodelingoftheeffectsoflexicaluniquenessinspeechreadingexaminingindividual",
+   "title": "Further Modeling of the Effects of Lexical Uniqueness in Speechreading: Examining Individual Differences in Segmental Perception and Testing Predictions for Sentence Level Performance",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-bailly02_icslp",
+   "pids": [
+    "isca-bailly02_icslp"
+   ],
+   "key": "t:audiovisualspeechsynthesisfromgroundtruthtomodels",
+   "title": "Audiovisual speech synthesis. From ground truth to models",
+   "first_public": "2002-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-barker07_avsp",
+   "pids": [
+    "isca-barker07_avsp"
+   ],
+   "key": "t:iscabarker07avsp",
+   "title": null,
+   "first_public": "2007-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-bear15_avsp",
+   "pids": [
+    "isca-bear15_avsp"
+   ],
+   "key": "t:findingphonemesimprovingmachinelipreading",
+   "title": "Finding phonemes: improving machine lip-reading",
+   "first_public": "2015-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-bear15b_avsp",
+   "pids": [
+    "isca-bear15b_avsp"
+   ],
+   "key": "t:speakerindependentmachinelipreadingwithspeakerdependentvisemeclassifiers",
+   "title": "Speaker-independent machine lip-reading with speaker-dependent viseme classifiers",
+   "first_public": "2015-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-berthommier01-srs",
+   "pids": [
+    "isca-berthommier01-srs",
+    "openaccess_avsp_berthommier01"
+   ],
+   "key": "t:audiovisualrecognitionofspectrallyreducedspeech",
+   "title": "Audio-visual recognition of spectrally reduced speech",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-berthommier04_interspeech",
+   "pids": [
+    "isca-berthommier04_interspeech"
+   ],
+   "key": "t:iscaberthommier04interspeech",
+   "title": null,
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-beskow05_interspeech",
+   "pids": [
+    "isca-beskow05_interspeech"
+   ],
+   "key": "t:datadrivensynthesisofexpressivevisualspeechusinganmpeg4talkinghead",
+   "title": "Data-driven Synthesis of Expressive Visual Speech using an MPEG-4 Talking Head",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-bhat15-visemecue",
+   "pids": [
+    "isca-bhat15-visemecue",
+    "isca-bhat15_interspeech"
+   ],
+   "key": "t:visemecomparisonbasedonphoneticcuesforvaryingspeechaccents",
+   "title": "Viseme Comparison Based on Phonetic Cues for Varying Speech Accents",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-brungart03_eurospeech",
+   "pids": [
+    "isca-brungart03_eurospeech"
+   ],
+   "key": "t:crossmodalinformationalmaskingduetomismatchedaudiocuesinaspeechreadingtask",
+   "title": "Cross-modal informational masking due to mismatched audio cues in a speechreading task",
+   "first_public": "2003-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-brungart07-ratespd",
+   "pids": [
+    "isca-brungart07-ratespd",
+    "isca-brungart07-tcrate"
+   ],
+   "key": "t:theeffectsoftemporalaccelerationanddecelerationonavspeechperception",
+   "title": "The effects of temporal acceleration and deceleration on AV speech perception",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-burlick13_interspeech",
+   "pids": [
+    "isca-burlick13_interspeech"
+   ],
+   "key": "t:ontheimprovementofmultimodalvoiceactivitydetection",
+   "title": "On the improvement of multimodal voice activity detection",
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-burnham01-tone",
+   "pids": [
+    "isca-burnham01-tone"
+   ],
+   "key": "t:visualdiscriminationofcantonesetonebytonalbutnoncantonesespeakersandbynontonalla",
+   "title": "Visual Discrimination of Cantonese Tone by Tonal but Non-Cantonese Speakers, and by Non-Tonal Language Speakers",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-calabresi07-srerp",
+   "pids": [
+    "isca-calabresi07-srerp"
+   ],
+   "key": "t:speechreadingincontextanerpstudy",
+   "title": "Speechreading in context: an ERP study",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-caldognetto98_avsp",
+   "pids": [
+    "isca-caldognetto98_avsp"
+   ],
+   "key": "t:statisticaldefinitionofvisualinformationforitalianvowelsandconsonants",
+   "title": "STATISTICAL DEFINITION OF VISUAL INFORMATION FOR ITALIAN VOWELS AND CONSONANTS",
+   "first_public": "1998-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-callan01_avsp",
+   "pids": [
+    "isca-callan01_avsp"
+   ],
+   "key": "t:neuralareasunderlyingtheprocessingofvisualspeechinformationunderconditionsofdegr",
+   "title": "Neural Areas Underlying the Processing of Visual Speech Information Under Conditions of Degraded Auditory Information",
+   "first_public": "2001-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-campr07_czcorpus",
+   "pids": [
+    "isca-campr07_czcorpus"
+   ],
+   "key": "t:designandrecordingofczechsignlanguagecorpusforautomaticsignlanguagerecognition",
+   "title": "Design and Recording of Czech Sign Language Corpus for Automatic Sign Language Recognition",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-cathiard01-mcgurk",
+   "pids": [
+    "isca-cathiard01-mcgurk"
+   ],
+   "key": "t:askinganaivequestiontothemcgurkeffectwhydoesaudiobgivemoredperceptswithvisualgth",
+   "title": "Asking a naive question to the McGurk effect: why does audio [b] give more [d] percepts with visual [g] than with visual [d]?",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-cave07-mcgurkdys",
+   "pids": [
+    "isca-cave07-mcgurkdys"
+   ],
+   "key": "t:themcgurkeffectindyslexicandnormalreadingchildrenanexperimentalstudy",
+   "title": "The McGurk effect in dyslexic and normal-reading children: an experimental study",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-chaloupka04_interspeech",
+   "pids": [
+    "isca-chaloupka04_interspeech"
+   ],
+   "key": "t:automaticlipsreadingforaudiovisualspeechprocessingandrecognition",
+   "title": "Automatic lips reading for audio-visual speech processing and recognition",
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-chaloupka08_avsp",
+   "pids": [
+    "isca-chaloupka08_avsp"
+   ],
+   "key": "t:audiovisualvoicecommandrecognitioninnoisyconditions",
+   "title": "Audio-visual voice command recognition in noisy conditions",
+   "first_public": "2008-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-chandramohan96_icslp",
+   "pids": [
+    "isca-chandramohan96_icslp"
+   ],
+   "key": "t:amultipledeformabletemplateapproachforvisualspeechrecognition",
+   "title": "A multiple deformable template approach for visual speech recognition",
+   "first_public": "1996-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "pids": [
+    "isca-chao16-spktarget"
+   ],
+   "key": "t:speakertargetedaudiovisualmodelsforspeechrecognitionincocktailpartyenvironments",
+   "title": "Speaker-Targeted Audio-Visual Models for Speech Recognition in Cocktail-Party Environments",
+   "first_public": "2016-09",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "isca-chen07-devmcgurk",
+   "pids": [
+    "isca-chen07-devmcgurk"
+   ],
+   "key": "t:developmentalfactorinauditoryvisualspeechperceptionthemcgurkeffectinmandarinchin",
+   "title": "Developmental factor in auditory-visual speech perception---The McGurk effect in Mandarin-Chinese and English speakers",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-chetty08-avfusion",
+   "pids": [
+    "isca-chetty08-avfusion"
+   ],
+   "key": "t:audiovisualmultilevelfusionforspeechandspeakerrecognition",
+   "title": "Audio-Visual Multilevel Fusion for Speech and Speaker Recognition",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-cisar04_interspeech",
+   "pids": [
+    "isca-cisar04_interspeech"
+   ],
+   "key": "t:3dliptrackingforaudiovisualspeechrecognitioninrealapplications",
+   "title": "3D lip-tracking for audio-visual speech recognition in real applications",
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-cisar05-hscavc",
+   "pids": [
+    "isca-cisar05-hscavc"
+   ],
+   "key": "t:uwb05hscavcaczechaudiovisualcorpusforevaluationofvisualspeechparameterizations",
+   "title": "UWB-05-HSCAVC: A Czech audio-visual corpus for evaluation of visual speech parameterizations",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-cisar05_avsp",
+   "pids": [
+    "isca-cisar05_avsp"
+   ],
+   "key": "t:iscacisar05avsp",
+   "title": null,
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-cisar07-comb",
+   "pids": [
+    "isca-cisar07-comb"
+   ],
+   "key": "t:developmentandtestingofnewcombinedvisualspeechparameterization",
+   "title": "Development and Testing of New Combined Visual Speech Parameterization",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-colin00_icslp",
+   "pids": [
+    "isca-colin00_icslp"
+   ],
+   "key": "t:visuallipreadingofvoicingforfrenchstopconsonants",
+   "title": "Visual lipreading of voicing for French stop consonants",
+   "first_public": "2000-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-colin01-mcgurk-mmn",
+   "pids": [
+    "isca-colin01-mcgurk-mmn",
+    "isca-colin01-mmnmcgurk"
+   ],
+   "key": "t:themismatchnegativitymmnandthemcgurkeffect",
+   "title": "The Mismatch Negativity (MMN) and the McGurk Effect",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-colonius07-fechner",
+   "pids": [
+    "isca-colonius07-fechner"
+   ],
+   "key": "t:ameasureofauditoryvisualintegrationefficiencybasedonfechnerianscaling",
+   "title": "A Measure of Auditory-Visual Integration Efficiency Based on Fechnerian Scaling",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-daubias01_eurospeech",
+   "pids": [
+    "isca-daubias01_eurospeech"
+   ],
+   "key": "t:evaluationofanautomaticallyobtainedshapeandappearancemodelforautomaticaudiovisua",
+   "title": "Evaluation of an Automatically Obtained Shape and Appearance Model For Automatic Audio Visual Speech Recognition",
+   "first_public": "2001-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-daubias03_eurospeech",
+   "pids": [
+    "isca-daubias03_eurospeech"
+   ],
+   "key": "t:theliumavsdatabaseacorpustotestlipsegmentationandspeechreadingsystemsinnaturalco",
+   "title": "The LIUM-AVS database: a corpus to test lip segmentation and speechreading systems in natural conditions",
+   "first_public": "2003-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-davis04_interspeech",
+   "pids": [
+    "isca-davis04_interspeech"
+   ],
+   "key": "t:offthetopoftheheadaudiovisualspeechperceptionfromthenoseup",
+   "title": "Off the top of the head: audio-visual speech perception from the nose up",
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-davis13_interspeech",
+   "pids": [
+    "isca-davis13_interspeech"
+   ],
+   "key": "t:theeffectofvisualspeechtimingandformcuesontheprocessingofspeechandnonspeech",
+   "title": "The effect of visual speech timing and form cues on the processing of speech and nonspeech",
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-dean07-fhmm",
+   "pids": [
+    "isca-dean07-fhmm"
+   ],
+   "key": "t:fusedhmmadaptationofmultistreamhmmsforaudiovisualspeechrecognition",
+   "title": "Fused HMM-Adaptation of Multi-Stream HMMs for Audio-Visual Speech Recognition",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-dean07-mshmm",
+   "pids": [
+    "isca-dean07-mshmm"
+   ],
+   "key": "t:weightingandnormalisationofsynchronoushmmsforaudiovisualspeechrecognition",
+   "title": "Weighting and Normalisation of Synchronous HMMs for Audio-Visual Speech Recognition",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-ding15_avsp",
+   "pids": [
+    "isca-ding15_avsp"
+   ],
+   "key": "t:lipanimationsynthesisaunifiedframeworkforspeakingandlaughingvirtualagent",
+   "title": "Lip animation synthesis: a unified framework for speaking and laughing virtual agent",
+   "first_public": "2015-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-do09_avsp",
+   "pids": [
+    "isca-do09_avsp"
+   ],
+   "key": "t:areaofmouthopeningestimationfromspeechacousticsusingblinddeconvolution",
+   "title": "Area of mouth opening estimation from speech acoustics using blind deconvolution",
+   "first_public": "2009-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-eg09_voicedist",
+   "pids": [
+    "isca-eg09_voicedist"
+   ],
+   "key": "t:distortedvisualinformationinfluencesaudiovisualperceptionofvoicing",
+   "title": "Distorted visual information influences audiovisual perception of voicing",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-eger09_avsp",
+   "pids": [
+    "isca-eger09_avsp"
+   ],
+   "key": "t:strategiesandresultsforevaluationofthenaturalnessofthelippsfacialanimationsystem",
+   "title": "Strategies and results for evaluation of the naturalness of the LIPPS facial animation system",
+   "first_public": "2009-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-elisei01-vidtalkhead",
+   "pids": [
+    "isca-elisei01-vidtalkhead"
+   ],
+   "key": "t:creatingandcontrollingvideorealistictalkingheads",
+   "title": "Creating and controlling video-realistic talking heads",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-ellis01-tas",
+   "pids": [
+    "isca-ellis01-tas"
+   ],
+   "key": "t:tasanewtestofadultspeechreadingdeafpeoplereallycanbebetterspeechreaders",
+   "title": "TAS: A new test of adult speechreading — deaf people really can be better speechreaders",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-engwall09_interspeech",
+   "pids": [
+    "isca-engwall09_interspeech"
+   ],
+   "key": "t:arerealtonguemovementseasiertospeechreadthansynthesized",
+   "title": "Are real tongue movements easier to speech read than synthesized?",
+   "first_public": "2009-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-erdener05_avsp",
+   "pids": [
+    "isca-erdener05_avsp"
+   ],
+   "key": "t:developmentofauditoryvisualspeechperceptioninenglishspeakingchildrentheroleoflan",
+   "title": "Development of auditory-visual speech perception in English-speaking children: the role of language-specific factors",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-fagel03_avsp",
+   "pids": [
+    "isca-fagel03_avsp"
+   ],
+   "key": "t:twoarticulationmodelsforaudiovisualspeechsynthesisdescriptionanddetermination",
+   "title": "Two Articulation Models for Audiovisual Speech Synthesis - Description and Determination",
+   "first_public": "2003-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-franken17_avrecalib",
+   "pids": [
+    "isca-franken17_avrecalib"
+   ],
+   "key": "t:audiovisualrecalibrationofvowelcategories",
+   "title": "Audiovisual recalibration of vowel categories",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-gagne98_avsp",
+   "pids": [
+    "isca-gagne98_avsp"
+   ],
+   "key": "t:evaluationofavisualfmsystemtoenhancespeechreading",
+   "title": "Evaluation of a Visual-FM System to Enhance Speechreading",
+   "first_public": "1998-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-galatas11_avsp",
+   "pids": [
+    "isca-galatas11_avsp"
+   ],
+   "key": "t:bilingualcorpusforavasrusingmultiplesensorsanddepthinformation",
+   "title": "Bilingual corpus for AVASR using multiple sensors and depth information",
+   "first_public": "2011-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-gan07-af",
+   "pids": [
+    "isca-gan07-af",
+    "isca-gan07-afavsr"
+   ],
+   "key": "t:anaudiovisualspeechrecognitionframeworkbasedonarticulatoryfeatures",
+   "title": "An Audio-Visual Speech Recognition Framework based on Articulatory Features",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-gan07_avsp",
+   "pids": [
+    "isca-gan07_avsp"
+   ],
+   "key": "t:iscagan07avsp",
+   "title": null,
+   "first_public": "2007-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-gao00c_icslp",
+   "pids": [
+    "isca-gao00c_icslp"
+   ],
+   "key": "t:towardsrobustlipreading",
+   "title": "Towards robust lipreading",
+   "first_public": "2000-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-gergen16-streamw",
+   "pids": [
+    "isca-gergen16-streamw"
+   ],
+   "key": "t:dynamicstreamweightingforturbodecodingbasedaudiovisualasr",
+   "title": "Dynamic Stream Weighting for Turbo-Decoding-Based Audiovisual ASR",
+   "first_public": "2016-09",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "isca-gergen16_interspeech",
+   "pids": [
+    "isca-gergen16_interspeech"
+   ],
+   "key": "t:iscagergen16interspeech",
+   "title": null,
+   "first_public": "2016-09",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "isca-guitarteperez03_avsp",
+   "pids": [
+    "isca-guitarteperez03_avsp"
+   ],
+   "key": "t:lowresourcelipfindingandtrackingalgorithmforembeddeddevices",
+   "title": "Low Resource Lip Finding and Tracking Algorithm for Embedded Devices",
+   "first_public": "2003-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-gurbuz01_eurospeech",
+   "pids": [
+    "isca-gurbuz01_eurospeech"
+   ],
+   "key": "t:lipreadingfromparametriclipcontoursforaudiovisualspeechrecognition",
+   "title": "Lip-Reading from Parametric Lip Contours for Audio-Visual Speech Recognition",
+   "first_public": "2001-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-gurbuz05_interspeech",
+   "pids": [
+    "isca-gurbuz05_interspeech"
+   ],
+   "key": "t:realtimeouterlipcontourtrackingforhciapplications",
+   "title": "Real-time Outer Lip Contour Tracking for HCI Applications",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-hazan07-vistrain",
+   "pids": [
+    "isca-hazan07-vistrain",
+    "isca-hazan07b-visltr"
+   ],
+   "key": "t:theimpactofvisualtrainingontheperceptionandproductionofanonnativephoneticcontras",
+   "title": "The impact of visual training on the perception and production of a non-native phonetic contrast",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-heckmann00_icslp",
+   "pids": [
+    "isca-heckmann00_icslp"
+   ],
+   "key": "t:labelingaudiovisualspeechcorporaandtraininganannhmmaudiovisualspeechrecognitions",
+   "title": "Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system",
+   "first_public": "2000-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-heckmann01-annhmm",
+   "pids": [
+    "isca-heckmann01-annhmm"
+   ],
+   "key": "t:ahybridannhmmaudiovisualspeechrecognitionsystem",
+   "title": "A hybrid ANN/HMM audio-visual speech recognition system",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-heckmann01_eurospeech",
+   "pids": [
+    "isca-heckmann01_eurospeech"
+   ],
+   "key": "t:comparingaudioandaposterioriprobabilitybasedstreamconfidencemeasuresforaudiovisu",
+   "title": "Comparing Audio- and A-Posteriori-Probability-Based Stream Confidence Measures for Audio-Visual Speech Recognition",
+   "first_public": "2001-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-heckmann02_icslp",
+   "pids": [
+    "isca-heckmann02_icslp"
+   ],
+   "key": "t:dctbasedvideofeaturesforaudiovisualspeechrecognition",
+   "title": "DCT-based video features for audio-visual speech recognition",
+   "first_public": "2002-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-heckmann03_avsp",
+   "pids": [
+    "isca-heckmann03_avsp"
+   ],
+   "key": "t:iscaheckmann03avsp",
+   "title": null,
+   "first_public": "2003-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-heckmann12_interspeech",
+   "pids": [
+    "isca-heckmann12_interspeech"
+   ],
+   "key": "t:audiovisualevaluationanddetectionofwordprominenceinahumanmachineinteractionscena",
+   "title": "Audio-visual Evaluation and Detection of Word Prominence in a Human-Machine Interaction Scenario",
+   "first_public": "2012-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-heckmann13_avsp",
+   "pids": [
+    "isca-heckmann13_avsp"
+   ],
+   "key": "t:avdetectionofwordprominencejapanesevsenglish",
+   "title": "AV detection of word prominence: Japanese vs English",
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-heckmann13_interspeech",
+   "pids": [
+    "isca-heckmann13_interspeech"
+   ],
+   "key": "t:interspeakervariabilityinaudiovisualclassificationofwordprominence",
+   "title": "Inter-speaker variability in audio-visual classification of word prominence",
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-heracleous10_avsp",
+   "pids": [
+    "isca-heracleous10_avsp"
+   ],
+   "key": "t:investigatingtheroleofthelombardreflexinvisualandaudiovisualspeechrecognition",
+   "title": "Investigating the role of the Lombard reflex in visual and audiovisual speech recognition",
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-hilder09_avsp",
+   "pids": [
+    "isca-hilder09_avsp"
+   ],
+   "key": "t:iscahilder09avsp",
+   "title": null,
+   "first_public": "2009-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-hilder10_avsp",
+   "pids": [
+    "isca-hilder10_avsp"
+   ],
+   "key": "t:inpursuitofvisemes",
+   "title": "In pursuit of visemes",
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-hofer08_interspeech",
+   "pids": [
+    "isca-hofer08_interspeech"
+   ],
+   "key": "t:speechdrivenlipmotiongenerationwithatrajectoryhmm",
+   "title": "Speech-driven lip motion generation with a trajectory HMM",
+   "first_public": "2008-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-hofer10_interspeech",
+   "pids": [
+    "isca-hofer10_interspeech"
+   ],
+   "key": "t:comparisonofhmmandtmdnmethodsforlipsynchronisation",
+   "title": "Comparison of HMM and TMDN methods for lip synchronisation",
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-huang05d_interspeech",
+   "pids": [
+    "isca-huang05d_interspeech"
+   ],
+   "key": "t:iscahuang05dinterspeech",
+   "title": null,
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-huang05e_interspeech",
+   "pids": [
+    "isca-huang05e_interspeech"
+   ],
+   "key": "t:iscahuang05einterspeech",
+   "title": null,
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-huang09b-cdt",
+   "pids": [
+    "isca-huang09b-cdt",
+    "isca-huang09b_combineddt",
+    "isca-huang09b_msavsr"
+   ],
+   "key": "t:combineddiscriminativetrainingformultistreamhmmbasedaudiovisualspeechrecognition",
+   "title": "Combined Discriminative Training for Multi-Stream HMM-based Audio-Visual Speech Recognition",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-huang09b_interspeech",
+   "pids": [
+    "isca-huang09b_interspeech"
+   ],
+   "key": "t:iscahuang09binterspeech",
+   "title": null,
+   "first_public": "2009-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-huckvale13_interspeech",
+   "pids": [
+    "isca-huckvale13_interspeech"
+   ],
+   "key": "t:avatartherapyanaudiovisualdialoguesystemfortreatingauditoryhallucinations",
+   "title": "Avatar Therapy: an audio-visual dialogue system for treating auditory hallucinations",
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-hueber07_ssiphone",
+   "pids": [
+    "isca-hueber07_ssiphone"
+   ],
+   "key": "t:continuousspeechphonerecognitionfromultrasoundandopticalimagesofthetongueandlips",
+   "title": "Continuous-Speech Phone Recognition   from Ultrasound and Optical Images of the Tongue and Lips",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-hueber08_interspeech",
+   "pids": [
+    "isca-hueber08_interspeech"
+   ],
+   "key": "t:iscahueber08interspeech",
+   "title": null,
+   "first_public": "2008-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-hueber08_segvocoder",
+   "pids": [
+    "isca-hueber08_segvocoder"
+   ],
+   "key": "t:towardsasegmentalvocoderdrivenbyultrasoundandopticalimagesofthetongueandlips",
+   "title": "Towards a Segmental Vocoder Driven by Ultrasound and Optical Images of the Tongue and Lips",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-hueber08b_phonerec",
+   "pids": [
+    "isca-hueber08b_phonerec"
+   ],
+   "key": "t:phonerecognitionfromultrasoundandopticalvideosequencesforasilentspeechinterface",
+   "title": "Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-irwin07-accent",
+   "pids": [
+    "isca-irwin07-accent"
+   ],
+   "key": "t:regionalaccentfamiliarityandspeechreadingperformance",
+   "title": "Regional Accent Familiarity and Speechreading Performance",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-ishi11_avsp",
+   "pids": [
+    "isca-ishi11_avsp"
+   ],
+   "key": "t:speechdrivenlipmotiongenerationforteleoperatedhumanoidrobots",
+   "title": "Speech-driven lip motion generation for tele-operated humanoid robots",
+   "first_public": "2011-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-ishi12_interspeech",
+   "pids": [
+    "isca-ishi12_interspeech"
+   ],
+   "key": "t:evaluationofaformantbasedspeechdrivenlipmotiongeneration",
+   "title": "Evaluation of a formant-based speech-driven lip motion generation",
+   "first_public": "2012-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-joosten13_avsp",
+   "pids": [
+    "isca-joosten13_avsp"
+   ],
+   "key": "t:visualvoiceactivitydetectionatdifferentspeeds",
+   "title": "Visual voice activity detection at different speeds",
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-kalantari13_avsp",
+   "pids": [
+    "isca-kalantari13_avsp"
+   ],
+   "key": "t:visualfrontendwarsviolajonesvsfourierlucaskanade",
+   "title": "Visual front-end wars: Viola-Jones vs Fourier Lucas-Kanade",
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-kalantari15-xdb",
+   "pids": [
+    "isca-kalantari15-xdb"
+   ],
+   "key": "t:crossdatabasetrainingofaudiovisualhiddenmarkovmodelsforphonerecognition",
+   "title": "Cross database training of audio-visual hidden Markov models for phone recognition",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-kalantari15b-std",
+   "pids": [
+    "isca-kalantari15b-std"
+   ],
+   "key": "t:incorporatingvisualinformationforspokentermdetection",
+   "title": "Incorporating visual information for spoken term detection",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-karpov09_avasync",
+   "pids": [
+    "isca-karpov09_avasync",
+    "isca-karpov09_interspeech"
+   ],
+   "key": "t:audiovisualspeechasynchronymodelinginatalkinghead",
+   "title": "Audio-Visual Speech Asynchrony Modeling in a Talking Head",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-karpov10",
+   "pids": [
+    "isca-karpov10"
+   ],
+   "key": "t:iscakarpov10",
+   "title": null,
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-karpov10-viswopt",
+   "pids": [
+    "isca-karpov10-viswopt",
+    "isca-karpov10_interspeech"
+   ],
+   "key": "t:visemedependentweightoptimizationforchmmbasedaudiovisualspeechrecognition",
+   "title": "Viseme-Dependent Weight Optimization for CHMM-Based Audio-Visual Speech Recognition",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-karpov14-assistliving",
+   "pids": [
+    "isca-karpov14-assistliving"
+   ],
+   "key": "t:audiovisualsignalprocessinginamultimodalassistedlivingenvironment",
+   "title": "Audio-Visual Signal Processing in a Multimodal Assisted Living Environment",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-kawashima10_timstruct",
+   "pids": [
+    "isca-kawashima10_timstruct"
+   ],
+   "key": "t:speechestimationinnonstationarynoiseenvironmentsusingtimingstructuresbetweenmout",
+   "title": "Speech Estimation in Non-Stationary Noise Environments Using Timing Structures between Mouth Movements and Sound Signals",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-khan13_interspeech",
+   "pids": [
+    "isca-khan13_interspeech"
+   ],
+   "key": "t:speakerseparationusingvisualspeechfeaturesandsinglechannelaudio",
+   "title": "Speaker Separation Using Visual Speech Features and Single-channel Audio",
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-kim01-lipsynccorpus",
+   "pids": [
+    "isca-kim01-lipsynccorpus",
+    "isca-kim01_avsp"
+   ],
+   "key": "t:developmentofalipsyncalgorithmbasedonanaudiovisualcorpus",
+   "title": "Development of a lip-sync algorithm based on an audio-visual corpus",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-kim11f_interspeech",
+   "pids": [
+    "isca-kim11f_interspeech"
+   ],
+   "key": "t:auditoryspeechprocessingisaffectedbyvisualspeechintheperiphery",
+   "title": "Auditory speech processing is affected by visual speech in the periphery",
+   "first_public": "2011-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-kjellstrom07_capt",
+   "pids": [
+    "isca-kjellstrom07_capt"
+   ],
+   "key": "t:audiovisualphonemeclassicationforpronunciationtrainingapplications",
+   "title": "Audio-visual phoneme classiﬁcation for pronunciation training applications",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-kjellstrom07_interspeech",
+   "pids": [
+    "isca-kjellstrom07_interspeech"
+   ],
+   "key": "t:audiovisualphonemeclassificationforpronunciationtrainingapplications",
+   "title": "Audio-visual phoneme classification for pronunciation training applications",
+   "first_public": "2007-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-klintfors11_interspeech",
+   "pids": [
+    "isca-klintfors11_interspeech"
+   ],
+   "key": "t:parallelsininfantsattentiontospeecharticulationandtophysicalchangesinspeechunrel",
+   "title": "Parallels in infants' attention to speech articulation and to physical changes in speech-unrelated objects",
+   "first_public": "2011-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-kolossa10-manychmm",
+   "pids": [
+    "isca-kolossa10-manychmm"
+   ],
+   "key": "t:efficientmanycorechmmspeechrecognitionforaudiovisualandmultistreamdata",
+   "title": "Efficient Manycore CHMM Speech Recognition for Audiovisual and Multistream Data",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-kolossa12_avenh",
+   "pids": [
+    "isca-kolossa12_avenh"
+   ],
+   "key": "t:inventorybasedaudiovisualspeechenhancement",
+   "title": "Inventory-Based Audio-Visual Speech Enhancement",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-kshirsagar01-visemespace",
+   "pids": [
+    "isca-kshirsagar01-visemespace",
+    "isca-kshirsagar01_avsp"
+   ],
+   "key": "t:visemespaceforrealisticspeechanimation",
+   "title": "Viseme space for realistic speech animation",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-lan10_avsp",
+   "pids": [
+    "isca-lan10_avsp"
+   ],
+   "key": "t:iscalan10avsp",
+   "title": null,
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-lee01b_eurospeech",
+   "pids": [
+    "isca-lee01b_eurospeech"
+   ],
+   "key": "t:anefficientlipreadingmethodusingthesymmetryoflip",
+   "title": "An Efficient Lipreading Method Using the Symmetry of Lip",
+   "first_public": "2001-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-lidestam01-speechread",
+   "pids": [
+    "isca-lidestam01-speechread"
+   ],
+   "key": "t:speechreadingessentialssignalparalinguisticcuesandskill",
+   "title": "Speechreading essentials: signal, paralinguistic cues, and skill",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-lin01-mirror3d",
+   "pids": [
+    "isca-lin01-mirror3d",
+    "isca-lin01_avsp"
+   ],
+   "key": "t:extractionof3dfacialmotionparametersfrommirrorreflectedmultiviewvideoforaudiovis",
+   "title": "Extraction of 3D facial motion parameters from mirror-reflected multi-view video for audio-visual synthesis",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-ljolje11-visvoicemail",
+   "pids": [
+    "isca-ljolje11-visvoicemail"
+   ],
+   "key": "t:visualvoicemailtotextontheiphoneipad",
+   "title": "Visual Voice Mail to Text on the iPhone/iPad",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-lucey01_eurospeech",
+   "pids": [
+    "isca-lucey01_eurospeech"
+   ],
+   "key": "t:aninvestigationofhmmclassifiercombinationstrategiesforimprovedaudiovisualspeechr",
+   "title": "An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition",
+   "first_public": "2001-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-lucey02_icslp",
+   "pids": [
+    "isca-lucey02_icslp"
+   ],
+   "key": "t:alinkbetweencepstralshrinkingandtheweightedproductruleinaudiovisualspeechrecogni",
+   "title": "A link between cepstral shrinking and the weighted product rule in audio-visual speech recognition",
+   "first_public": "2002-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-lucey05_avsp",
+   "pids": [
+    "isca-lucey05_avsp"
+   ],
+   "key": "t:problemsassociatedwithcurrentareabasedvisualspeechfeatureextractiontechniques",
+   "title": "Problems associated with current area-based visual speech feature extraction techniques",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-lucey05b_avsp",
+   "pids": [
+    "isca-lucey05b_avsp"
+   ],
+   "key": "t:improvedspeechreadingthroughafreepartsrepresentation",
+   "title": "Improved speech reading through a free-parts representation",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-lucey07-multipose",
+   "pids": [
+    "isca-lucey07-multipose",
+    "isca-lucey07_poseinv"
+   ],
+   "key": "t:aunifiedapproachtomultiposeaudiovisualasr",
+   "title": "A Unified Approach to Multi-Pose Audio-Visual ASR",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-lucey07-pose",
+   "pids": [
+    "isca-lucey07-pose",
+    "isca-lucey07-poseinv",
+    "isca-lucey07-poselip"
+   ],
+   "key": "t:anextendedposeinvariantlipreadingsystem",
+   "title": "An Extended Pose-Invariant Lipreading System",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-lucey08-poseinv",
+   "pids": [
+    "isca-lucey08-poseinv",
+    "isca-lucey08_poselip"
+   ],
+   "key": "t:continuousposeinvariantlipreading",
+   "title": "Continuous Pose-Invariant Lipreading",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-lucey08_avsp",
+   "pids": [
+    "isca-lucey08_avsp"
+   ],
+   "key": "t:patchbasedanalysisofvisualspeechfrommultipleviews",
+   "title": "Patch-based analysis of visual speech from multiple views",
+   "first_public": "2008-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-lucey08_interspeech",
+   "pids": [
+    "isca-lucey08_interspeech"
+   ],
+   "key": "t:iscalucey08interspeech",
+   "title": null,
+   "first_public": "2008-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-luettin96_icslp",
+   "pids": [
+    "isca-luettin96_icslp"
+   ],
+   "key": "t:speechreadingusingshapeandintensityinformation",
+   "title": "Speechreading using shape and intensity information",
+   "first_public": "1996-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-luettin96b_icslp",
+   "pids": [
+    "isca-luettin96b_icslp"
+   ],
+   "key": "t:speakeridentificationbylipreading",
+   "title": "Speaker identification by lipreading",
+   "first_public": "1996-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-ma09_avcon",
+   "pids": [
+    "isca-ma09_avcon",
+    "isca-ma09_interspeech"
+   ],
+   "key": "t:humanaudiovisualconsonantrecognitionanalyzedwiththreebimodalintegrationmodels",
+   "title": "Human Audio-Visual Consonant Recognition Analyzed with Three Bimodal Integration Models",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-magnocaldognetto97_avsp",
+   "pids": [
+    "isca-magnocaldognetto97_avsp"
+   ],
+   "key": "t:italianconsonantalvisemesrelationshipsbetweenspatialtemporalarticulatorycharacte",
+   "title": "ITALIAN CONSONANTAL VISEMES: RELATIONSHIPS BETWEEN SPATIAL/ TEMPORAL ARTICULATORY CHARACTERISTICS AND COPRODUCED ACOUSTIC SIGNAL",
+   "first_public": "1997-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-mahajan14b-elderlyav",
+   "pids": [
+    "isca-mahajan14b-elderlyav"
+   ],
+   "key": "t:doeselderlyspeechrecognitioninnoisebenefitfromspectralandvisualcues",
+   "title": "Does elderly speech recognition in noise benefit from spectral and visual cues?",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-mana07_avsp",
+   "pids": [
+    "isca-mana07_avsp"
+   ],
+   "key": "t:modellingofemotionalfacialexpressionsduringspeechinsynthetictalkingheadsusingahy",
+   "title": "Modelling of Emotional Facial Expressions during Speech in Synthetic Talking Heads using a Hybrid Approach",
+   "first_public": "2007-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-marcheret04-interspeech",
+   "pids": [
+    "isca-marcheret04-interspeech"
+   ],
+   "key": "t:iscamarcheret04interspeech",
+   "title": null,
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-marcheret04_interspeech",
+   "pids": [
+    "isca-marcheret04_interspeech"
+   ],
+   "key": "t:efficientlikelihoodcomputationinmultistreamhmmbasedaudiovisualspeechrecognition",
+   "title": "Efficient Likelihood Computation in Multi-Stream HMM based Audio-Visual Speech Recognition",
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-marcheret15_interspeech",
+   "pids": [
+    "isca-marcheret15_interspeech"
+   ],
+   "key": "t:detectingaudiovisualsynchronyusingdeepneuralnetworks",
+   "title": "Detecting Audio-Visual Synchrony Using Deep Neural Networks",
+   "first_public": "2015-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-martinez04_interspeech",
+   "pids": [
+    "isca-martinez04_interspeech"
+   ],
+   "key": "t:speechrecognitionusingmotionbasedlipreading",
+   "title": "Speech recognition using motion based lipreading",
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-matthews98_avsp",
+   "pids": [
+    "isca-matthews98_avsp"
+   ],
+   "key": "t:iscamatthews98avsp",
+   "title": null,
+   "first_public": "1998-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-mattheyses11_interspeech",
+   "pids": [
+    "isca-mattheyses11_interspeech"
+   ],
+   "key": "t:automaticvisemeclusteringforaudiovisualspeechsynthesis",
+   "title": "Automatic Viseme Clustering for Audiovisual Speech Synthesis",
+   "first_public": "2011-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-meier97_avsp",
+   "pids": [
+    "isca-meier97_avsp"
+   ],
+   "key": "t:preprocessingofvisualspeechunderrealworldconditions",
+   "title": "PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS",
+   "first_public": "1997-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-melenchon07-vis",
+   "pids": [
+    "isca-melenchon07-vis",
+    "isca-melenchon07-viseme"
+   ],
+   "key": "t:objectivevisemeextractionandaudiovisualuncertaintyestimationlimitsbetweenauditor",
+   "title": "Objective Viseme Extraction and Audiovisual Uncertainty: Estimation Limits between Auditory and Visual Modes",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-melenchon07_avsp",
+   "pids": [
+    "isca-melenchon07_avsp"
+   ],
+   "key": "t:iscamelenchon07avsp",
+   "title": null,
+   "first_public": "2007-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-miao16-opendomain",
+   "pids": [
+    "isca-miao16-opendomain",
+    "isca-miao16_interspeech"
+   ],
+   "key": "t:opendomainaudiovisualspeechrecognitionadeeplearningapproach",
+   "title": "Open-Domain Audio-Visual Speech Recognition: A Deep Learning Approach",
+   "first_public": "2016-09",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "isca-millar04_speakingface",
+   "pids": [
+    "isca-millar04_speakingface"
+   ],
+   "key": "t:aspectsofspeakingfacedatacorpusdesignmethodology",
+   "title": "Aspects of Speaking-Face Data Corpus Design Methodology",
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-millar04b_avozes",
+   "pids": [
+    "isca-millar04b_avozes"
+   ],
+   "key": "t:theaudiovideoaustralianenglishspeechdatacorpusavozes",
+   "title": "The audio-video Australian English speech data corpus AVOZES",
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-milner07_avsp",
+   "pids": [
+    "isca-milner07_avsp"
+   ],
+   "key": "t:noisyaudiospeechenhancementusingwienerfiltersderivedfromvisualspeech",
+   "title": "Noisy audio speech enhancement using Wiener filters derived from visual speech",
+   "first_public": "2007-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-ming10b_dctlip",
+   "pids": [
+    "isca-ming10b_dctlip"
+   ],
+   "key": "t:estimationofspeechlipfeaturesfromdiscretecosinustransform",
+   "title": "Estimation of Speech Lip Features from Discrete Cosinus Transform",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-ming13_avsp",
+   "pids": [
+    "isca-ming13_avsp"
+   ],
+   "key": "t:gmmmappingofcsvisualfeaturesfromspeechspectralfeatures",
+   "title": "GMM mapping of CS visual features from speech spectral features",
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-miyajima00_icslp",
+   "pids": [
+    "isca-miyajima00_icslp"
+   ],
+   "key": "t:audiovisualspeechrecognitionusingmcebasedhmmsandmodeldependentstreamweights",
+   "title": "Audio-visual speech recognition using MCE-based HMMs and model-dependent stream weights",
+   "first_public": "2000-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-morishima01-mmodal",
+   "pids": [
+    "isca-morishima01-mmodal"
+   ],
+   "key": "t:multimodaltranslation",
+   "title": "Multimodal translation",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-movellan99_avsp",
+   "pids": [
+    "isca-movellan99_avsp"
+   ],
+   "key": "t:iscamovellan99avsp",
+   "title": null,
+   "first_public": "1999-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-musti10_interspeech",
+   "pids": [
+    "isca-musti10_interspeech"
+   ],
+   "key": "t:hmmbasedautomaticvisualspeechsegmentationusingfacialdata",
+   "title": "HMM-based Automatic Visual Speech Segmentation Using Facial Data",
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-navarathna10_avsp",
+   "pids": [
+    "isca-navarathna10_avsp"
+   ],
+   "key": "t:cascadingappearancebasedfeaturesforvisualvoiceactivitydetection",
+   "title": "Cascading appearance-based features for visual voice activity detection",
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-navarathna11-dsb",
+   "pids": [
+    "isca-navarathna11-dsb",
+    "isca-navarathna11_interspeech"
+   ],
+   "key": "t:canaudiovisualspeechrecognitionoutperformacousticallyenhancedspeechrecognitionin",
+   "title": "Can Audio-Visual Speech Recognition outperform Acoustically Enhanced Speech Recognition in Automotive Environments?",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-nicholson01-aprosodia",
+   "pids": [
+    "isca-nicholson01-aprosodia"
+   ],
+   "key": "t:acaseofmultimodalaprosodiaimpairedauditoryandvisualspeechprosodyperceptioninapat",
+   "title": "A case of multimodal aprosodia: impaired auditory and visual speech prosody perception in a patient with right hemisphere damage",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-ninomiya15-dbnf",
+   "pids": [
+    "isca-ninomiya15-dbnf",
+    "isca-ninomiya15_interspeech"
+   ],
+   "key": "t:integrationofdeepbottleneckfeaturesforaudiovisualspeechrecognition",
+   "title": "Integration of Deep Bottleneck Features for Audio-Visual Speech Recognition",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-noda14-cnnlip",
+   "pids": [
+    "isca-noda14-cnnlip",
+    "isca-noda14_interspeech"
+   ],
+   "key": "t:lipreadingusingconvolutionalneuralnetwork",
+   "title": "Lipreading using Convolutional Neural Network",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-olives99_avsp",
+   "pids": [
+    "isca-olives99_avsp"
+   ],
+   "key": "t:audiovisualspeechsynthesisforfinnish",
+   "title": "AUDIO-VISUAL SPEECH SYNTHESIS FOR FINNISH",
+   "first_public": "1999-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-ouni07-pharyngeal",
+   "pids": [
+    "isca-ouni07-pharyngeal",
+    "isca-ouni07_avsp"
+   ],
+   "key": "t:arabicpharyngealsinvisualspeech",
+   "title": "Arabic Pharyngeals in Visual Speech",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-ouni07_arabicvs",
+   "pids": [
+    "isca-ouni07_arabicvs"
+   ],
+   "key": "t:aspectsofvisualspeechinarabic",
+   "title": "Aspects of Visual Speech in Arabic",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-ouni07_interspeech",
+   "pids": [
+    "isca-ouni07_interspeech"
+   ],
+   "key": "t:iscaouni07interspeech",
+   "title": null,
+   "first_public": "2007-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-pachoud09_avsp",
+   "pids": [
+    "isca-pachoud09_avsp"
+   ],
+   "key": "t:iscapachoud09avsp",
+   "title": null,
+   "first_public": "2009-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-paris11_interspeech",
+   "pids": [
+    "isca-paris11_interspeech"
+   ],
+   "key": "t:visualspeechspeedsupauditoryidentificationresponses",
+   "title": "Visual Speech Speeds Up Auditory Identification Responses",
+   "first_public": "2011-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-parocosta13_avsp",
+   "pids": [
+    "isca-parocosta13_avsp"
+   ],
+   "key": "t:assessingvisualspeechperceptionofsampledbasedtalkingheads",
+   "title": "Assessing visual speech perception of sampled-based talking heads",
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-pelachaud01-italian",
+   "pids": [
+    "isca-pelachaud01-italian"
+   ],
+   "key": "t:modellinganitaliantalkinghead",
+   "title": "Modelling an Italian talking head",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-potamianos00c_icslp",
+   "pids": [
+    "isca-potamianos00c_icslp"
+   ],
+   "key": "t:streamconfidenceestimationforaudiovisualspeechrecognition",
+   "title": "Stream confidence estimation for audio-visual speech recognition",
+   "first_public": "2000-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-potamianos01-impaired",
+   "pids": [
+    "isca-potamianos01-impaired",
+    "isca-potamianos01_avsp"
+   ],
+   "key": "t:automaticspeechreadingofimpairedspeech",
+   "title": "Automatic speechreading of impaired speech",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-potamianos01_eurospeech",
+   "pids": [
+    "isca-potamianos01_eurospeech"
+   ],
+   "key": "t:largevocabularyaudiovisualspeechrecognitionbymachinesandhumans",
+   "title": "Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans",
+   "first_public": "2001-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-potamianos03_eurospeech",
+   "pids": [
+    "isca-potamianos03_eurospeech"
+   ],
+   "key": "t:audiovisualspeechrecognitioninchallengingenvironments",
+   "title": "Audio-Visual Speech Recognition in Challenging Environments",
+   "first_public": "2003-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-potamianos05-sym",
+   "pids": [
+    "isca-potamianos05-sym"
+   ],
+   "key": "t:exploitinglowerfacesymmetryinappearancebasedautomaticspeechreading",
+   "title": "Exploiting lower face symmetry in appearance-based automatic speechreading",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-potamianos05_avsp",
+   "pids": [
+    "isca-potamianos05_avsp"
+   ],
+   "key": "t:iscapotamianos05avsp",
+   "title": null,
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-rademan15_avsp",
+   "pids": [
+    "isca-rademan15_avsp"
+   ],
+   "key": "t:improvedvisualspeechsynthesisusingdynamicvisemekmeansclusteringanddecisiontrees",
+   "title": "Improved visual speech synthesis using dynamic viseme k-means clustering and decision trees",
+   "first_public": "2015-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-rao15_avsp",
+   "pids": [
+    "isca-rao15_avsp"
+   ],
+   "key": "t:combiningacousticandvisualfeaturestodetectlaughterinadultsspeech",
+   "title": "Combining acoustic and visual features to detect laughter in adults speech",
+   "first_public": "2015-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-rauber13_interspeech",
+   "pids": [
+    "isca-rauber13_interspeech"
+   ],
+   "key": "t:tp31softwareatoolfordesigningaudiovisualandaudiovisualperceptualtrainingtasksand",
+   "title": "TP 3.1 Software: A Tool for Designing Audio, Visual, and Audiovisual Perceptual Training Tasks and Perception Tests",
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-rivet07b-vvad",
+   "pids": [
+    "isca-rivet07b-vvad",
+    "isca-rivet07b_avsp"
+   ],
+   "key": "t:developmentandcomparisonoftwoapproachesforvisualspeechanalysiswithapplicationtov",
+   "title": "Development and comparison of two approaches for visual speech analysis with application to voice activity detection",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-roy05_interspeech",
+   "pids": [
+    "isca-roy05_interspeech"
+   ],
+   "key": "t:visualperceptionofanticipatoryroundinggesturesinfrench",
+   "title": "Visual perception of anticipatory rounding gestures in French",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-saitoh10_avsp",
+   "pids": [
+    "isca-saitoh10_avsp"
+   ],
+   "key": "t:iscasaitoh10avsp",
+   "title": null,
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-saitoh11_avsp",
+   "pids": [
+    "isca-saitoh11_avsp"
+   ],
+   "key": "t:developmentofcommunicationsupportsystemusinglipreading",
+   "title": "Development of communication support system using lip reading",
+   "first_public": "2011-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-saitoh13_avsp",
+   "pids": [
+    "isca-saitoh13_avsp"
+   ],
+   "key": "t:iscasaitoh13avsp",
+   "title": null,
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-sakamoto07-time",
+   "pids": [
+    "isca-sakamoto07-time"
+   ],
+   "key": "t:effectofspeeddifferencebetweentimeexpandedspeechandtalkersmovingimageonwordorsen",
+   "title": "Effect of speed difference between time-expanded speech and talker’s moving image on word or sentence intelligibility",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-scanlon03_avsp",
+   "pids": [
+    "isca-scanlon03_avsp"
+   ],
+   "key": "t:iscascanlon03avsp",
+   "title": null,
+   "first_public": "2003-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-scanlon04-interspeech",
+   "pids": [
+    "isca-scanlon04-interspeech"
+   ],
+   "key": "t:iscascanlon04interspeech",
+   "title": null,
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-scanlon04_interspeech",
+   "pids": [
+    "isca-scanlon04_interspeech"
+   ],
+   "key": "t:mutualinformationbasedvisualfeatureselectionforlipreading",
+   "title": "Mutual information based visual feature selection for lipreading",
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-schnall14_interspeech",
+   "pids": [
+    "isca-schnall14_interspeech"
+   ],
+   "key": "t:integratingsequenceinformationintheaudiovisualdetectionofwordprominenceinahumanm",
+   "title": "Integrating sequence information in the audio-visual detection of word prominence in a human-machine interaction scenario",
+   "first_public": "2014-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-schwartz02_icslp",
+   "pids": [
+    "isca-schwartz02_icslp"
+   ],
+   "key": "t:audiovisualsceneanalysisevidenceforaveryearlyintegrationprocessinaudiovisualspee",
+   "title": "Audio-visual scene analysis: evidence for a “very-early” integration process in audio-visual speech perception",
+   "first_public": "2002-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-sekiyama96_icslp",
+   "pids": [
+    "isca-sekiyama96_icslp"
+   ],
+   "key": "t:afewfactorswhichaffectthedegreeofincorporatinglipreadinformationintospeechpercep",
+   "title": "A few factors which affect the degree of incorporating lip-read information into speech perception",
+   "first_public": "1996-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-seymour07-mwsp",
+   "pids": [
+    "isca-seymour07-mwsp"
+   ],
+   "key": "t:audiovisualintegrationforrobustspeechrecognitionusingmaximumweightedstreamposter",
+   "title": "Audio-visual Integration for Robust Speech Recognition Using Maximum Weighted Stream Posteriors",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-shdaifat01_eurospeech",
+   "pids": [
+    "isca-shdaifat01_eurospeech"
+   ],
+   "key": "t:visemerecognitionusingmultiplefeaturematching",
+   "title": "Viseme Recognition Using Multiple Feature Matching",
+   "first_public": "2001-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-shen10_avsp",
+   "pids": [
+    "isca-shen10_avsp"
+   ],
+   "key": "t:iscashen10avsp",
+   "title": null,
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-shen13_avsp",
+   "pids": [
+    "isca-shen13_avsp"
+   ],
+   "key": "t:iscashen13avsp",
+   "title": null,
+   "first_public": "2013-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-siciliano03_avsp",
+   "pids": [
+    "isca-siciliano03_avsp"
+   ],
+   "key": "t:lipreadabilityofasynthetictalkingfaceinnormalhearingandhearingimpairedlisteners",
+   "title": "Lipreadability of a Synthetic Talking Face in Normal Hearing and Hearing-Impaired Listeners",
+   "first_public": "2003-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-stekelenburg07-n1",
+   "pids": [
+    "isca-stekelenburg07-n1"
+   ],
+   "key": "t:neuralcorrelatesofmultisensoryintegrationofecologicallyvalidaudiovisualevents",
+   "title": "Neural correlates of multisensory integration of ecologically valid audiovisual events",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-svanfeldt05_talkhead",
+   "pids": [
+    "isca-svanfeldt05_talkhead"
+   ],
+   "key": "t:perceptionexperimentcombiningaparametricloudspeakerandasynthetictalkinghead",
+   "title": "Perception Experiment Combining a Parametric Loudspeaker and a Synthetic Talking Head",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-takacs09_a2v",
+   "pids": [
+    "isca-takacs09_a2v",
+    "isca-takacs09_interspeech"
+   ],
+   "key": "t:directmodularandhybridaudiotovisualspeechconversionmethodsacomparativestudy",
+   "title": "Direct, Modular and Hybrid Audio to Visual Speech Conversion methods - a Comparative Study",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-takashima16-bimodalbnf",
+   "pids": [
+    "isca-takashima16-bimodalbnf",
+    "isca-takashima16_interspeech"
+   ],
+   "key": "t:audiovisualspeechrecognitionusingbimodaltrainedbottleneckfeaturesforapersonwiths",
+   "title": "Audio-Visual Speech Recognition Using Bimodal-Trained Bottleneck Features for a Person with Severe Hearing Loss",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-takeuchi09_avsp",
+   "pids": [
+    "isca-takeuchi09_avsp"
+   ],
+   "key": "t:voiceactivitydetectionbasedonfusionofaudioandvisualinformation",
+   "title": "Voice activity detection based on fusion of audio and visual information",
+   "first_public": "2009-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-tamura10_avsp",
+   "pids": [
+    "isca-tamura10_avsp"
+   ],
+   "key": "t:censrec1avanaudiovisualcorpusfornoisybimodalspeechrecognition",
+   "title": "CENSREC-1-AV: an audio-visual corpus for noisy bimodal speech recognition",
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-tamura10c_interspeech",
+   "pids": [
+    "isca-tamura10c_interspeech"
+   ],
+   "key": "t:arobustaudiovisualspeechrecognitionusingaudiovisualvoiceactivitydetection",
+   "title": "A Robust Audio-visual Speech Recognition Using Audio-visual Voice Activity Detection",
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-tao14-digitlip",
+   "pids": [
+    "isca-tao14-digitlip",
+    "isca-tao14_interspeech"
+   ],
+   "key": "t:lipreadingapproachforisolateddigitsrecognitionunderwhisperandneutralspeech",
+   "title": "Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-tao15-vvad",
+   "pids": [
+    "isca-tao15-vvad",
+    "isca-tao15_interspeech"
+   ],
+   "key": "t:anunsupervisedvisualonlyvoiceactivitydetectionapproachusingtemporalorofacialfeat",
+   "title": "An Unsupervised Visual-only Voice Activity Detection Approach Using Temporal Orofacial Features",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-terry10_interspeech",
+   "pids": [
+    "isca-terry10_interspeech"
+   ],
+   "key": "t:audiovisualanticipatorycoarticulationmodelingbyhumanandmachine",
+   "title": "Audio-Visual Anticipatory Coarticulation Modeling by Human and Machine",
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-thangthai15b_avsp",
+   "pids": [
+    "isca-thangthai15b_avsp"
+   ],
+   "key": "t:iscathangthai15bavsp",
+   "title": null,
+   "first_public": "2015-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-thangthai16_interspeech",
+   "pids": [
+    "isca-thangthai16_interspeech"
+   ],
+   "key": "t:visualspeechsynthesisusingdynamicvisemescontextualfeaturesanddnns",
+   "title": "Visual Speech Synthesis Using Dynamic Visemes, Contextual Features and DNNs",
+   "first_public": "2016-09",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-thangthai17-dnnsdt",
+   "pids": [
+    "isca-thangthai17-dnnsdt",
+    "isca-thangthai17_lipdnn",
+    "isca-thangthai17_lipread"
+   ],
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "first_public": "2017-08",
+   "bin": "later",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "isca-toutios10_avsp",
+   "pids": [
+    "isca-toutios10_avsp"
+   ],
+   "key": "t:towardsatrueacousticvisualspeechsynthesis",
+   "title": "Towards a true acoustic-visual speech synthesis",
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-toutios11_interspeech",
+   "pids": [
+    "isca-toutios11_interspeech"
+   ],
+   "key": "t:weightoptimizationforbimodalunitselectiontalkingheadsynthesis",
+   "title": "Weight Optimization for Bimodal Unit-Selection Talking Head Synthesis",
+   "first_public": "2011-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-turkmani07_lipcoart",
+   "pids": [
+    "isca-turkmani07_lipcoart",
+    "isca-turkmani07_interspeech"
+   ],
+   "key": "t:visualanalysisoflipcoarticulationinvcvutterances",
+   "title": "Visual Analysis of Lip Coarticulation in VCV Utterances",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-vogt97_avsp",
+   "pids": [
+    "isca-vogt97_avsp"
+   ],
+   "key": "t:interpretedmultistatelipmodelsforaudiovisualspeechrecognition",
+   "title": "INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION",
+   "first_public": "1997-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-vroomen07-24h",
+   "pids": [
+    "isca-vroomen07-24h",
+    "isca-vroomen07-recal",
+    "isca-vroomen07-recal24h"
+   ],
+   "key": "t:lipreadaftereffectsinauditoryspeechperceptionmeasuringaftereffectsafteratwentyfo",
+   "title": "Lipread aftereffects in auditory speech perception: measuring aftereffects after a twenty-four hours delay",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-walsh05_avsp",
+   "pids": [
+    "isca-walsh05_avsp"
+   ],
+   "key": "t:anagentbasedframeworkforauditoryvisualspeechinvestigation",
+   "title": "An agent-based framework for auditory-visual speech investigation",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-wand17-domainadv",
+   "pids": [
+    "isca-wand17-domainadv",
+    "isca-wand17_dalip",
+    "isca-wand17_lipread"
+   ],
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtraining",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training",
+   "first_public": "2017-08",
+   "bin": "later",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result"
+  },
+  {
+   "pid": "isca-wang09i_interspeech",
+   "pids": [
+    "isca-wang09i_interspeech"
+   ],
+   "key": "t:evaluationofexternalandinternalarticulatordynamicsforpronunciationlearning",
+   "title": "Evaluation of External and Internal Articulator Dynamics for Pronunciation Learning",
+   "first_public": "2009-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-wang11k_interspeech",
+   "pids": [
+    "isca-wang11k_interspeech"
+   ],
+   "key": "t:textdriven3dphotorealistictalkinghead",
+   "title": "Text Driven 3D Photo-Realistic Talking Head",
+   "first_public": "2011-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-websdale15_avsp",
+   "pids": [
+    "isca-websdale15_avsp"
+   ],
+   "key": "t:analysingtheimportanceofdifferentvisualfeaturecoefficients",
+   "title": "Analysing the importance of different visual feature coefficients",
+   "first_public": "2015-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-wiggers02_icslp",
+   "pids": [
+    "isca-wiggers02_icslp"
+   ],
+   "key": "t:mediumvocabularycontinuousaudiovisualspeechrecognition",
+   "title": "Medium vocabulary continuous audio-visual speech recognition",
+   "first_public": "2002-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-wik08_aughead",
+   "pids": [
+    "isca-wik08_aughead"
+   ],
+   "key": "t:canvisualizationofinternalarticulatorssupportspeechperception",
+   "title": "Can visualization of internal articulators support speech perception?",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-wrobeldautcourt05_avsp",
+   "pids": [
+    "isca-wrobeldautcourt05_avsp"
+   ],
+   "key": "t:alowcoststereovisionbasedsystemforacquisitionofvisiblearticulatorydata",
+   "title": "A low-cost stereovision based system for acquisition of visible articulatory data",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "isca-wu06d_interspeech",
+   "pids": [
+    "isca-wu06d_interspeech"
+   ],
+   "key": "t:iscawu06dinterspeech",
+   "title": null,
+   "first_public": "2006-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-wu07d-2dpca",
+   "pids": [
+    "isca-wu07d-2dpca",
+    "isca-wu07d_2dpca"
+   ],
+   "key": "t:anextension2dpcabasedvisualfeatureextractionmethodforaudiovisualspeechrecognitio",
+   "title": "An Extension 2DPCA based Visual Feature Extraction Method for Audio-Visual Speech Recognition",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-wu07d_interspeech",
+   "pids": [
+    "isca-wu07d_interspeech"
+   ],
+   "key": "t:iscawu07dinterspeech",
+   "title": null,
+   "first_public": "2007-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-wu11_avsp",
+   "pids": [
+    "isca-wu11_avsp"
+   ],
+   "key": "t:photorealisticvisualspeechsynthesisbasedonaamfeaturesandanarticulatorydbnmodelwi",
+   "title": "Photo-realistic visual speech synthesis based on AAM features and an articulatory DBN model with constrained asynchrony",
+   "first_public": "2011-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-xie12-avfusion",
+   "pids": [
+    "isca-xie12-avfusion"
+   ],
+   "key": "t:speechpatterndiscoveryusingaudiovisualfusionandcanonicalcorrelationanalysis",
+   "title": "Speech Pattern Discovery using Audio-Visual Fusion and Canonical Correlation Analysis",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-xue05_avsp",
+   "pids": [
+    "isca-xue05_avsp"
+   ],
+   "key": "t:consonantconfusionstructurebasedonmachineclassificationofvisualfeaturesincontinu",
+   "title": "Consonant confusion structure based on machine classification of visual features in continuous speech",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "isca-yamamoto98_avsp",
+   "pids": [
+    "isca-yamamoto98_avsp"
+   ],
+   "key": "t:subjectiveevaluationforhmmbasedspeechtolipmovementsynthesis",
+   "title": "SUBJECTIVE EVALUATION FOR HMM-BASED SPEECH-TO-LIP MOVEMENT SYNTHESIS",
+   "first_public": "1998-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "isca-yoshida10-twolayer",
+   "pids": [
+    "isca-yoshida10-twolayer"
+   ],
+   "key": "t:twolayeredaudiovisualintegrationinvoiceactivitydetectionandautomaticspeechrecogn",
+   "title": "Two-Layered Audio-Visual Integration in Voice Activity Detection and Automatic Speech Recognition",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a lip-reading recognizer (detection, synthesis, enhancement, tracking or analysis task)"
+  },
+  {
+   "pid": "isca-zoric08_avsp",
+   "pids": [
+    "isca-zoric08_avsp"
+   ],
+   "key": "t:towardsrealtimespeechbasedfacialanimationapplicationsbuiltonhugearchitecture",
+   "title": "Towards real-time speech-based facial animation applications built on HUGE architecture",
+   "first_public": "2008-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "massaro-1993-lttrain",
+   "pids": [
+    "massaro-1993-lttrain"
+   ],
+   "key": "t:longtermtrainingtransferandretentioninlearningtolipread",
+   "title": "Long-term training, transfer, and retention in learning to lipread",
+   "first_public": "1993",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "oa-W1607796654",
+   "pids": [
+    "oa-W1607796654"
+   ],
+   "key": "t:automaticlipreadinginthedutchlanguage",
+   "title": "Automatic Lipreading in the Dutch Language",
+   "first_public": "2003",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "oa-W2257285929",
+   "pids": [
+    "oa-W2257285929"
+   ],
+   "key": "t:amultimodalsensorfusionarchitectureforaudiovisualspeechrecognition",
+   "title": "A Multimodal Sensor Fusion Architecture for Audio-Visual Speech Recognition",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "oa-W2743633178",
+   "pids": [
+    "oa-W2743633178"
+   ],
+   "key": "t:relationshipofspeechreadingperformanceandfacialhair",
+   "title": "Relationship of Speechreading Performance and Facial Hair",
+   "first_public": "1975",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "oa-W2913918387",
+   "pids": [
+    "oa-W2913918387"
+   ],
+   "key": "t:towardsagreaterunderstandingoftheneurophysiologyofnaturalaudiovisualspeechproces",
+   "title": "Towards a Greater Understanding of the Neurophysiology of Natural Audiovisual Speech Processing: a System Identification Approach to EEG",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "oa-W3099202502",
+   "pids": [
+    "oa-W3099202502"
+   ],
+   "key": "t:audiovisualspeechrecognitionjsalt2000summerworkshopfinalreport",
+   "title": "Audio-visual speech recognition (JSALT 2000 summer workshop final report)",
+   "first_public": "2000",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "studio corpus; broadcast-news set collected but not used for visual recognition"
+  },
+  {
+   "pid": "oa-W36894164",
+   "pids": [
+    "oa-W36894164"
+   ],
+   "key": "t:corticalmechanismsofseeingandhearingspeech",
+   "title": "Cortical Mechanisms of Seeing and Hearing Speech",
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "oa-W629242906",
+   "pids": [
+    "oa-W629242906"
+   ],
+   "key": "t:amotionbasedapproachforaudiovisualautomaticspeechrecognition",
+   "title": "A Motion Based Approach for Audio-Visual Automatic Speech Recognition",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "oa-W650851844",
+   "pids": [
+    "oa-W650851844"
+   ],
+   "key": "t:visualspeechrecognitionusinghistogramoforienteddisplacements",
+   "title": "Visual Speech Recognition using Histogram of Oriented Displacements",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "pmc-2612128-devshift",
+   "pids": [
+    "pmc-2612128-devshift"
+   ],
+   "key": "t:developmentalshiftsinchildrenssensitivitytovisualspeechanewmultimodalpictureword",
+   "title": "Developmental shifts in children's sensitivity to visual speech: A new multimodal picture word task",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-2645675-lipbayes",
+   "pids": [
+    "pmc-2645675-lipbayes",
+    "pmc2645675_lipnoise"
+   ],
+   "key": "t:lipreadingaidswordrecognitionmostinmoderatenoiseabayesianexplanationusinghighdim",
+   "title": "Lip-reading aids word recognition most in moderate noise: a Bayesian explanation using high-dimensional feature space",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "pmc-2947151-vislangid",
+   "pids": [
+    "pmc-2947151-vislangid"
+   ],
+   "key": "t:languageidentificationfromvisualonlyspeechsignals",
+   "title": "Language identification from visual-only speech signals",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "pmc-3400256-kidentrain",
+   "pids": [
+    "pmc-3400256-kidentrain"
+   ],
+   "key": "t:neuralentrainmenttorhythmicallypresentedauditoryvisualandaudiovisualspeechinchil",
+   "title": "Neural entrainment to rhythmically presented auditory, visual, and audio-visual speech in children",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-3554620-vtel",
+   "pids": [
+    "pmc-3554620-vtel"
+   ],
+   "key": "t:internetvideotelephonyallowsspeechreadingbydeafindividualsandimprovesspeechperce",
+   "title": "Internet Video Telephony Allows Speech Reading by Deaf Individuals and Improves Speech Perception by Cochlear Implant Users",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-3709159-supramodal",
+   "pids": [
+    "pmc-3709159-supramodal"
+   ],
+   "key": "t:speechthroughearsandeyesinterfacingthesenseswiththesupramodalbrain",
+   "title": "Speech through ears and eyes: interfacing the senses with the supramodal brain",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-3799894-wordbyeye",
+   "pids": [
+    "pmc-3799894-wordbyeye"
+   ],
+   "key": "t:spokenwordrecognitionbyeye",
+   "title": "Spoken word recognition by eye",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "pmc-3810281-talkerxmod",
+   "pids": [
+    "pmc-3810281-talkerxmod",
+    "pmc3810281"
+   ],
+   "key": "t:experiencewithatalkercantransferacrossmodalitiestofacilitate",
+   "title": "Experience with a talker can transfer across modalities to facilitate",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "pmc-3995044-mcgurkaging",
+   "pids": [
+    "pmc-3995044-mcgurkaging"
+   ],
+   "key": "t:enhancedaudiovisualintegrationwithaginginspeechperceptionaheightenedmcgurkeffect",
+   "title": "Enhanced audiovisual integration with aging in speech perception: a heightened McGurk effect in older adults",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-4091305-mcgurkdef",
+   "pids": [
+    "pmc-4091305-mcgurkdef"
+   ],
+   "key": "t:whatisthemcgurkeffect",
+   "title": "What is the McGurk effect?",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-4248808-vispathways",
+   "pids": [
+    "pmc-4248808-vispathways"
+   ],
+   "key": "t:neuralpathwaysforvisualspeechperception",
+   "title": "Neural pathways for visual speech perception",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-4733636-senmotor",
+   "pids": [
+    "pmc-4733636-senmotor"
+   ],
+   "key": "t:perceptiondrivesproductionacrosssensorymodalitiesanetworkforsensorimotorintegrat",
+   "title": "Perception drives production across sensory modalities: A network for sensorimotor integration of visual speech",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-4900800-lipmeg",
+   "pids": [
+    "pmc-4900800-lipmeg"
+   ],
+   "key": "t:lipmovementsentraintheobserverslowfrequencybrainoscillationstofacilitatespeechin",
+   "title": "Lip movements entrain the observers’ low-frequency brain oscillations to facilitate speech intelligibility",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-5280058-gazestrat",
+   "pids": [
+    "pmc-5280058-gazestrat"
+   ],
+   "key": "t:spatialfrequencyrequirementsandgazestrategyinvisualonlyandaudiovisualspeechperce",
+   "title": "Spatial Frequency Requirements and Gaze Strategy in Visual-Only and Audiovisual Speech Perception",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-5300749-avsyncread",
+   "pids": [
+    "pmc-5300749-avsyncread"
+   ],
+   "key": "t:anassociationbetweenauditoryvisualsynchronyprocessingandreadingcomprehensionbeha",
+   "title": "An association between auditory-visual synchrony processing and reading comprehension: Behavioral and electrophysiological evidence",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "pmc-5350153-vspitg",
+   "pids": [
+    "pmc-5350153-vspitg"
+   ],
+   "key": "t:activationandfunctionalconnectivityoftheleftinferiortemporalgyrusduringvisualspe",
+   "title": "Activation and Functional Connectivity of the Left Inferior Temporal Gyrus during Visual Speech Priming in Healthy Listeners and Listeners with Schizophrenia",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-5390044-gazeemo",
+   "pids": [
+    "pmc-5390044-gazeemo"
+   ],
+   "key": "t:gazebehaviorconsistencyamongolderandyoungeradultswhenlookingatemotionalfaces",
+   "title": "Gaze Behavior Consistency among Older and Younger Adults When Looking at Emotional Faces",
+   "first_public": "2017",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-5703212-lipreadbabble",
+   "pids": [
+    "pmc-5703212-lipreadbabble",
+    "pmc5703212",
+    "pmc-5703212-crossmask"
+   ],
+   "key": "t:crossmodalinformationalmaskingoflipreadingbybabble",
+   "title": "Cross-modal Informational Masking of Lipreading by Babble",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "pmc-9443519-lipreadhafit",
+   "pids": [
+    "pmc-9443519-lipreadhafit"
+   ],
+   "key": "t:lipreadingroleinthehearingaidfittingprocess",
+   "title": "Lip reading role in the hearing aid fitting process",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a machine lip-reading decoder (perception, synthesis, training of human lipreaders, other articulators, or survey)"
+  },
+  {
+   "pid": "pmc-pmc3155585",
+   "pids": [
+    "pmc-pmc3155585"
+   ],
+   "key": "t:somenormativedataonlipreadingskills",
+   "title": "Some normative data on lip-reading skills",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "rs-19574628-saenko",
+   "pids": [
+    "rs-19574628-saenko"
+   ],
+   "key": "t:multistreamarticulatoryfeaturebasedmodelsforvisualspeechrecognition",
+   "title": "Multistream Articulatory Feature-Based Models for Visual Speech Recognition",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "sotofaraco-2007-langdisc",
+   "pids": [
+    "sotofaraco-2007-langdisc"
+   ],
+   "key": "t:discriminatinglanguagesbyspeechreading",
+   "title": "Discriminating languages by speech-reading",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "w1496682132-dcu",
+   "pids": [
+    "w1496682132-dcu"
+   ],
+   "key": "t:dictionarybasedlipreadingclassification",
+   "title": "Dictionary-Based Lip Reading Classification",
+   "first_public": "2006",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "w1502046690-nitech",
+   "pids": [
+    "w1502046690-nitech"
+   ],
+   "key": "t:liplocationnormalizedtrainingforvisualspeechrecognition",
+   "title": "Lip Location Normalized Training for Visual Speech Recognition",
+   "first_public": "2000",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "w2076462394-ngiamavsr",
+   "pids": [
+    "w2076462394-ngiamavsr"
+   ],
+   "key": "t:multimodaldeeplearning",
+   "title": "Multimodal Deep Learning",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "machine visual or audio-visual speech recognition from lip or face video with a recognition result",
+   "design": "laboratory, studio or in-car recordings"
+  },
+  {
+   "pid": "yakel-2000-talkervar",
+   "pids": [
+    "yakel-2000-talkervar"
+   ],
+   "key": "t:effectsoftalkervariabilityonspeechreading",
+   "title": "Effects of talker variability on speechreading",
+   "first_public": "2000",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no machine recognizer with a recognition result in the main text"
+  },
+  {
+   "pid": "t:pei2013rfma",
+   "pids": [
+    "t:pei2013rfma"
+   ],
+   "key": "t:unsupervisedrandomforestmanifoldalignmentforlipreadingpeikimandzhaiccv2013",
+   "title": "Unsupervised random forest manifold alignment for lipreading (Pei, Kim and Zha, ICCV 2013)",
+   "first_public": "2013-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "OuluVS1 89.7% speaker-independent, as listed by the target (Table 1); no source text in the collection",
+   "design": "laboratory, studio or in-car corpus (described by the target)"
+  },
+  {
+   "pid": "t:zhou2014compact",
+   "pids": [
+    "t:zhou2014compact"
+   ],
+   "key": "t:acompactrepresentationofvisualspeechdatausinglatentvariableszhouetalieeetpami201",
+   "title": "A compact representation of visual speech data using latent variables (Zhou et al., IEEE TPAMI 2014)",
+   "first_public": "2014-01",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "OuluVS1 85.6%, as listed by the target (Table 4); no source text in the collection",
+   "design": "laboratory, studio or in-car corpus (described by the target)"
+  },
+  {
+   "pid": "t:zhao2009lbptop",
+   "pids": [
+    "t:zhao2009lbptop"
+   ],
+   "key": "t:lipreadingwithlocalspatiotemporaldescriptorszhaobarnardandpietikainenieeetmm2009",
+   "title": "Lipreading with local spatiotemporal descriptors (Zhao, Barnard and Pietikainen, IEEE TMM 2009)",
+   "first_public": "2009-11",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "OuluVS1 corpus and decoder, as listed by the target; no source text in the collection",
+   "design": "laboratory, studio or in-car corpus (described by the target)"
+  },
+  {
+   "pid": "t:koller2015mouth",
+   "pids": [
+    "t:koller2015mouth"
+   ],
+   "key": "t:deeplearningofmouthshapesforsignlanguagekollerneyandbowdeniccvworkshops2015",
+   "title": "Deep learning of mouth shapes for sign language (Koller, Ney and Bowden, ICCV Workshops 2015)",
+   "first_public": "2015-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "CNN viseme classifier on mouth images of signers in weather-forecast broadcasts, as described by the target; no source text in the collection",
+   "design": "broadcast video (weather forecasts, German public TV; author PDF)"
+  },
+  {
+   "pid": "t:tamura2015dbf",
+   "pids": [
+    "t:tamura2015dbf"
+   ],
+   "key": "t:audiovisualspeechrecognitionusingdeepbottleneckfeaturesandhighperformancelipread",
+   "title": "Audio-visual speech recognition using deep bottleneck features and high-performance lipreading (Tamura et al., APSIPA 2015)",
+   "first_public": "2015-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "deep bottleneck features for word recognition, as described by the target; no source text in the collection",
+   "design": "laboratory, studio or in-car corpus (described by the target)"
+  },
+  {
+   "pid": "t:fu2008simplex",
+   "pids": [
+    "t:fu2008simplex"
+   ],
+   "key": "t:classificationandfeatureextractionbysimplexizationfuyanandhuangieeetifs2008",
+   "title": "Classification and feature extraction by simplexization (Fu, Yan and Huang, IEEE TIFS 2008)",
+   "first_public": "2008-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "AVICAR digits 37.9%, as listed by the target; no source text in the collection",
+   "design": "laboratory, studio or in-car corpus (described by the target)"
+  },
+  {
+   "pid": "t:anina2015ouluvs2",
+   "pids": [
+    "t:anina2015ouluvs2"
+   ],
+   "key": "t:ouluvs2amultiviewaudiovisualdatabasefornonrigidmouthmotionanalysisaninaetalfg201",
+   "title": "OuluVS2: a multi-view audiovisual database for non-rigid mouth motion analysis (Anina et al., FG 2015)",
+   "first_public": "2015-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "OuluVS2 corpus, as listed by the target; no source text in the collection",
+   "design": "laboratory, studio or in-car corpus (described by the target)"
+  },
+  {
+   "pid": "t:matthews2002avletters",
+   "pids": [
+    "t:matthews2002avletters"
+   ],
+   "key": "t:extractionofvisualfeaturesforlipreadingmatthewsetalieeetpami2002",
+   "title": "Extraction of visual features for lipreading (Matthews et al., IEEE TPAMI 2002)",
+   "first_public": "2002-02",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "AVLetters corpus and decoder, as listed by the target; no source text in the collection",
+   "design": "laboratory, studio or in-car corpus (described by the target)"
+  },
+  {
+   "pid": "t:lee2004avicar",
+   "pids": [
+    "t:lee2004avicar"
+   ],
+   "key": "t:avicaraudiovisualspeechcorpusinacarenvironmentleeetalinterspeech2004",
+   "title": "AVICAR: audio-visual speech corpus in a car environment (Lee et al., Interspeech 2004)",
+   "first_public": "2004-10",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "in-car corpus, as listed by the target; no source text in the collection",
+   "design": "laboratory, studio or in-car corpus (described by the target)"
+  },
+  {
+   "pid": "t:cooke2006grid",
+   "pids": [
+    "t:cooke2006grid"
+   ],
+   "key": "t:anaudiovisualcorpusforspeechperceptionandautomaticspeechrecognitioncookeetaljasa",
+   "title": "An audio-visual corpus for speech perception and automatic speech recognition (Cooke et al., JASA 2006)",
+   "first_public": "2006-11",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "GRID corpus, as listed by the target; no source text in the collection",
+   "design": "laboratory, studio or in-car corpus (described by the target)"
+  },
+  {
+   "pid": "t:patterson2002cuave",
+   "pids": [
+    "t:patterson2002cuave"
+   ],
+   "key": "t:cuaveanewaudiovisualdatabaseformultimodalhumancomputerinterfaceresearchpatterson",
+   "title": "CUAVE: a new audio-visual database for multimodal human-computer interface research (Patterson et al., ICASSP 2002)",
+   "first_public": "2002-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "CUAVE corpus, as listed by the target; no source text in the collection",
+   "design": "laboratory, studio or in-car corpus (described by the target)"
+  }
+ ],
+ "tally": {
+  "slot_filled_unique": 234,
+  "string_match_unique": 371,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "laboratory, studio or in-car recordings of a few dozen speakers and a closed set of at most a few dozen classes",
+   "n": 130,
+   "tier": "pattern match",
+   "population_unique": 131
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2406.12233",
+   "year": 2024,
+   "metric": "best result on the benchmark the target built: LRW top-1, visual input, LRW video only (157 h) with audio-token targets, no word boundaries, mean of three seeds (95.0% with word boundaries)",
+   "value": 93.2,
+   "unit": "%",
+   "timing": "later"
+  },
+  "read": 3,
+  "read_prior": [
+   "oa-W3099202502"
+  ],
+  "unread": 1,
+  "confirmed_unique": 152,
+  "known_item_recall": 1.0
+ }
+}

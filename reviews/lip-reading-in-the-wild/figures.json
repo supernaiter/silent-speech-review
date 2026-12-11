@@ -1,0 +1,139 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Ordinary voiced speech",
+      "BBC broadcast video"
+     ],
+     "field": "Voiced speech recorded in a laboratory",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Voiced speech, as in the field; the broadcast source is credited under M11."
+    },
+    "M02": {
+     "choice": [
+      "Subtitles OCR-read and force-aligned to audio",
+      "Checked by a speech recognizer"
+     ],
+     "field": "Corpus prompts or supplied transcripts",
+     "n": 131,
+     "matched": 131,
+     "verdict": "ahead",
+     "note": "All 131 earlier recognizers use corpus-supplied labels; subtitle supervision came from the same group's sign-language work (Appendix)."
+    },
+    "M03": {
+     "choice": [
+      "Trained from scratch on BBC",
+      "BBC pre-training, fully connected fine-tuning on OuluVS"
+     ],
+     "field": "Training on the target corpus",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Transfer by pre-training; credited here only as the source of the OuluVS gain."
+    },
+    "M04": {
+     "choice": [
+      "One-second clips centred on the word"
+     ],
+     "field": "Pre-segmented utterances",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Word position known from the alignment at test time."
+    },
+    "M05": {
+     "choice": [
+      "Face crop, mouth centred, 112x112 grey"
+     ],
+     "field": "Mouth region from a camera",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Camera mouth region; no tight registration."
+    },
+    "M06": {
+     "choice": [
+      "VGG-M towers per frame, fused after conv1",
+      "2D beats 3D variants"
+     ],
+     "field": "Hand-crafted features with HMM or SVM",
+     "n": 120,
+     "matched": 101,
+     "verdict": "standard",
+     "note": "CNNs on mouth images existed; later work moved to 3D stems with ResNet and temporal models."
+    },
+    "M07": {
+     "choice": [
+      "None"
+     ],
+     "field": "None for word classification",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Closed 500-word set, no language model."
+    },
+    "M08": {
+     "choice": [
+      "One of 500 or 333 word classes"
+     ],
+     "field": "Word or phrase class",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Closed-set word class."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None in offline studies",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None in offline studies",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark study."
+    },
+    "M11": {
+     "choice": [
+      "LRW: 500 words, 1,000+ speakers, BBC",
+      "Split by broadcast date; speaker overlap unstated"
+     ],
+     "field": "Laboratory corpora, dozens of speakers",
+     "n": 131,
+     "matched": 130,
+     "verdict": "ahead",
+     "note": "Only earlier broadcast-video recognizer: 12 mouth shapes of 7 sign-language interpreters (Appendix)."
+    },
+    "M12": {
+     "choice": [
+      "Top-1, top-10, edit distance; one run",
+      "OuluVS split unstated; mixed-protocol baselines"
+     ],
+     "field": "One value per system, protocol stated",
+     "matched": null,
+     "verdict": "missing",
+     "note": "The OuluVS state-of-the-art claim compares against speaker-dependent and misattributed numbers."
+    },
+    "M13": {
+     "choice": [
+      "One Titan X GPU, MatConvNet"
+     ],
+     "field": "Compute rarely reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Hardware named; no timing."
+    }
+   }
+  }
+ ]
+}

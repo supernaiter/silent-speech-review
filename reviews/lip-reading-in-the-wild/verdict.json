@@ -1,0 +1,12 @@
+{
+ "short": "First result on the 500-word broadcast benchmark it built (61.1%, now 93.2%); the benchmark and its subtitle labels are the advance, not the network, and the OuluVS best-result claim is mismatched.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "LRW: 500-word closed-set word classification from BBC broadcast video, top-1 on the test set, visual input only, no word-boundary input, trained on LRW only",
+  "paper": "61.1% [@chung2016lrw]",
+  "prior_best": null,
+  "today": "93.2% without word boundaries, 95.0% with them, mean of three seeds, with audio-token targets in training [@ahn2024syncvsr] [later]; without audio in training 90.67% without word boundaries [@park2025swinlip] [later]; [concurrent] 83.0% on LRW data alone [@stafylakis2017resnetlstm] and 76.2% after pre-training on a larger BBC sentence corpus [@chung2017was]",
+  "basis": "The paper defined the task, so no earlier system has a result on it; the closest earlier large-vocabulary visual result (IBM ViaVoice, 290 studio subjects) rescored audio lattices and is not comparable. Today's value is on the same released test split with visual input at test; its training adds audio-token targets from LRW audio."
+ },
+ "position": "On the 500-word broadcast test set it created, the multiple-tower network reached 61.1% top-1 [@chung2016lrw], with no earlier system on the same task; within four months [concurrent] work reached 83.0% on the same training data [@stafylakis2017resnetlstm] (76.2% after pre-training on a larger BBC corpus [@chung2017was]), and the best today is 93.2% without word boundaries and 95.0% with them, using audio-token targets in training [@ahn2024syncvsr]. The advance is the data, not the network: the benchmark (M11) and its subtitle-aligned word labels (M02) are ahead; the only earlier recognizer on broadcast video classified 12 mouth shapes of 7 sign-language interpreters [@koller2015mouth] (Appendix). The classifier (M06) is standard: CNNs on mouth images existed [@noda2014cnn]. Speaker independence rests on a date split (Table 3), and the OuluVS \"new state-of-the-art\" (Sec. 4.4) uses speaker-dependent and misattributed baselines."
+}
