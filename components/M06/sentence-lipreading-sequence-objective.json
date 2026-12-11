@@ -9782,6 +9782,41 @@
    "loc": "Table 8",
    "quote": "USR 2.0 656 2,649 ✗ ✓ 12.6 1.3 1.3",
    "by": "phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction"
+  },
+  {
+   "pid": "arxiv-2108.13630",
+   "role": "prior",
+   "loc": "Sec. 4.4",
+   "quote": "ing transducer, we first pre-train the model with an ordinary CTC",
+   "by": "multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer"
+  },
+  {
+   "pid": "arxiv-1911.04890",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "3.2. RNN-T for Audio-Visual Speech Recognition",
+   "by": "multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer"
+  },
+  {
+   "pid": "isca-rose21-overlapav",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "All parameters are trained end-to-end with the CTC loss function [19].",
+   "by": "multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer"
+  },
+  {
+   "pid": "arxiv-2201.10439",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "through the AV encoder to be used for the RNN-T loss.",
+   "by": "multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer"
+  },
+  {
+   "pid": "arxiv-2302.10915",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "and fine-tuning on TED-LRS3. For the decoder, we use RNN-T, a",
+   "by": "multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer"
   }
  ],
  "known_item_recall": {
@@ -9905,6 +9940,7 @@
   "lcanet-end-to-end-lipreading-with-cascaded-attention-ctc",
   "lip-reading-sentences-using-deep-learning-with-only-visual-cues",
   "lipnet-end-to-end-sentence-level-lipreading",
+  "multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer",
   "phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction",
   "recurrent-neural-network-transducer-for-audio-visual-speech-recognition",
   "vallr-visual-asr-language-model-for-lip-reading"
@@ -12039,5 +12075,57 @@
   "recall": 1.0,
   "missed": [],
   "seeds": "decoders and benchmark papers the target cites that are in the collection: arxiv-2110.07603, arxiv-2303.14307, arxiv-2303.17200, arxiv-2308.06112, arxiv-2312.09727, cvf-zhang19-stfcsl, arxiv-2409.00986, arxiv-2503.21408, arxiv-1611.05358, arxiv-1809.00496, arxiv-2102.06657, arxiv-2202.13084, arxiv-2201.10439, isca-liu20r-lipgraph"
+ },
+ "inclusion_rule_multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer": "Published population of this table (sentence-level or open-vocabulary lip reading, VSR and AVSR), merged by real title and dated against 2024-03: prior before 2023-09. Each prior study with source text whose main text names a neural transducer (RNN-T, neural transducer, transducer-based model) is read at the matching passage and labelled by whether it trains a transducer jointly with a CTC loss on the same encoder, trains them in sequence (CTC pre-training, then transducer), trains a transducer alone, or only mentions one. Audio-only recognizers are outside the population.",
+ "dated_counts_multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer": {
+  "unique_studies": 635,
+  "prior": 287,
+  "prior_with_source_text": 213,
+  "undated_or_year_2023_only": 71,
+  "prior_naming_neural_transducer": 26,
+  "prior_naming_transducer_and_ctc": 25,
+  "ctc_within_one_sentence_of_transducer_prior": 10,
+  "joint_ctc_transducer_training_prior": 0,
+  "sequential_ctc_then_transducer_prior": [
+   "arxiv-2108.13630"
+  ],
+  "transducer_alone_prior_read": [
+   "arxiv-1911.04890"
+  ],
+  "other_sentence_hits": "mentions or finite-state transducers: arxiv-1807.05162, arxiv-1811.05250, arxiv-1911.11502, arxiv-2107.00692, arxiv-2205.10839 (survey), arxiv-2208.13259, arxiv-2211.02133, arxiv-2305.09212",
+  "regex": "\\bRNN[- ]?T\\b|recurrent neural network transducer|neural transducer|lip reading transducer|transducer[- ]based; CTC within 150 characters of the transducer term",
+  "scope": "main text, reference list removed",
+  "prior_training_a_neural_transducer": [
+   "arxiv-1911.04890",
+   "isca-rose21-overlapav",
+   "arxiv-2109.09536",
+   "arxiv-2108.13630",
+   "isca-rose22-activespeaker",
+   "arxiv-2201.10439",
+   "arxiv-2302.10915"
+  ],
+  "prior_training_a_neural_transducer_n": 7,
+  "prior_mentioning_only": 19,
+  "note": "isca-rose21-overlapav calls its one training loss 'the CTC loss function', citing Graves's transducer paper; it trains a single transducer loss, not joint CTC/transducer"
+ },
+ "usual_approach_multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer": {
+  "design": "transducer trained with its own loss only (or CTC pre-training first); no joint CTC/transducer training",
+  "n": 7,
+  "tier": "confirmed",
+  "population_unique": 7,
+  "note": "7 prior systems train a neural transducer; 26 prior studies have transducer keyword matches; joint CTC/transducer 0; sequential 1 (arxiv-2108.13630)"
+ },
+ "state_of_the_art_multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer": {
+  "pid": "arxiv-2405.12983",
+  "year": 2024,
+  "timing": "target",
+  "metric": "LRS3 test WER of the RNN-T head with and without the added CTC loss, LRS3-only training, AV / A / V",
+  "value": 1.7,
+  "unit": "% WER",
+  "note": "1.9 / 1.8 / 47.7 without CTC, 1.7 / 1.6 / 45.9 with it (Table 5)"
+ },
+ "verdict_multilingual-audio-visual-speech-recognition-with-hybrid-ctc-rnn-t-fast-conformer": {
+  "M06": "standard",
+  "rule": "design new in this population (0 of 7 prior systems that train a neural transducer also train it jointly with CTC), but the added CTC loss gains 0.2 points (AV and A) and 1.8 points (V) on LRS3-only training, one run per setting; not supported well enough to call ahead"
  }
 }
