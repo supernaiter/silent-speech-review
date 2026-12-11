@@ -1,0 +1,20 @@
+# Triage of the independent evaluation
+
+12 findings: 10 accepted, 2 accepted in part, 0 rejected.
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 (major) | applied (accept) | Howell PhD thesis, UEA eprint 53395, title page "May 2015" (sha256 b3e1a2f4...d369, retrieved 2026-12-11); Table 7.4 (66.29 monophone, 75.58 triphone) and Table 7.7 (75.58, 76.14). Cited by the target (ref. 18). Same key and source as the companion review of the journal version. | refs.json (howell2015confusion, url only, first_public 2015-05, dated [concurrent] by the four-month gap); Verdict, M06, M12, Appendix; verdict.json standing.prior_best; slots M12; audit sota_candidates and an external read entry; journal version kept as [later] only. |
+| 2 (major) | applied in part (accept in part) | Thesis Ch. 6 "split randomly into 10 folds"; Sec. 7.3.1 bigram, grammar scale 30, insertion penalty searched "to produce the most accurate word decoding". Thangthai and Harvey 2018 Table 3: bigram 53.83, trigram 67.69 (13.86 points). Accepted: the margin is not like-for-like, "same split" removed, caveat in the standing and the Verdict. In part: M06 stays ahead, now by design (no earlier network scorer above 30 words), not by result. | Verdict sentences 1-2; M06 closing paragraph; verdict.json standing.basis and short; extra.json. |
+| 3 | applied (accept) | Audit labels: 9 continuous scorers, 6 from the Heckmann and Berthommier group, 2 Waibel group, 1 known from the target's citation. Denominator is decoders naming a network. | Verdict, M06 Usual approach, Appendix. |
+| 4 | applied (accept) | The 27 include "named only" and segmentation or stream-weight uses; not all are Gaussian-mixture recognizers. | M06 Usual approach ("use no network inside the recognizer"); slots M06 field and single count; audit usual_approach design. |
+| 5 | applied (accept) | Noda et al., Applied Intelligence, doi 10.1007/s10489-014-0629-7, online 2014-12-20 (Crossref); abstract: deep features into a multi-stream HMM, isolated words. | Audit include (features for a Gaussian-mixture HMM), population 46, features class 2; Appendix; notes n1. |
+| 6 | applied (accept) | Full-text search of the collection: 19 records naming RM-3000, about 11 studies; Websdale and Milner 2017 use it for mask estimation, not word recognition. | Verdict, M06 State of the art, Appendix, verdict.json standing.today, audit metric wording. |
+| 7 | applied in part (accept in part) | 37.19 / 9.09 is a ratio of differences across systems with other features and language models, so "fourfold" was too exact. Now "suggests ... several-fold". The M12 verdict `standard` stays and is now justified: sound ten-fold protocol with standard errors, and one corpus cannot meet the three-work condition for behind. | Verdict sentence 3; M12 closing sentence. |
+| 8 | applied (accept) | Target Sec. 3.1: Kaldi CD-GMMs use train-mono and train-delta; the deltas question applies only to the HTK baselines. | Questions; M12 text; notes t40. |
+| 9 | applied (accept) | Potamianos et al. 2001 Sec. 3: 12.4% audio-only and 13.3% concatenative at 19.5 dB SNR, not clean. | M06 fusion paragraph. |
+| 10 | applied (accept) | Target Sec. 4.2: each fold has 300 development utterances. The paper does not say the scale was chosen on them. | Claims bullet 2; notes t41. |
+| 11 | applied (accept) | Target Sec. 5.4: matched audio-visual is "significantly better than the audio-only system at lower SNR, and it close to the visual-only performance"; no gain over visual-only is reported. | Claims bullet 5. |
+| 12 | applied (accept) | Crossref: Duchnowski et al. 1994 pp. 547-550; Potamianos et al. 2001 pp. 1027-1030; thesis reference added. | refs.json, References, bib. |
+
+Checks after the changes: check_review 0 FAIL, 0 WARN (body 6,988 characters); verify_quotes 67 found, 0 missing, 11 unchecked (the thesis is not in the collection; its passages were checked against the downloaded PDF); audit_tally passes (46 confirmed, recall 1.0). verdict.json and the slug verdict file are identical.

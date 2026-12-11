@@ -6787,6 +6787,61 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same population as neural-text-output-unit: neural decoders (ECoG, intracortical, sEEG, EEG, MEG) that output text and report a word, character or phoneme error rate. The design compared is the sequence decoder: an autoregressive encoder-decoder (sequence-to-sequence, attention or Transformer decoder), a CTC-trained network, or HMM/Viterbi decoding. Boundary: a paper is counted under every decoder its full text names (upper bounds, including mentions of other work); reviews count as pattern matches only; versions count once.
 - Used in: [Machine translation of cortical activity to text with an encoder-decoder framework](../../reviews/machine-translation-of-cortical-activity-to-text-with-an-encoder-decoder-framework/)
 
+## neural-scorer-continuous-lipreading
+
+- Table: [`neural-scorer-continuous-lipreading.csv`](neural-scorer-continuous-lipreading.csv) (7345 slot-filled, 975 pattern match, usual design in 27, 5 read in full)
+- Inclusion rule: Earlier lip-reading, visual speech recognition and audio-visual speech recognition decoders (first public before 2015-03) of the lip-reading population (camera input with lip reading, VSR or AVSR named), whose main text names a neural network, each labelled for what the network does in the recognizer: state or word scorer for continuous speech (hybrid network-HMM, MS-TDNN), features for a Gaussian-mixture HMM, classifier of isolated units or frames, segmentation or stream weights only, or named only. Boundary: perception, neuroimaging, synthesis, tracking-only studies and overviews excluded; versions counted once; decoders the target cites added; one hybrid decoder outside the population added from the keyword check; target excluded; [concurrent] 2015-03 to 2016-03 and [later] work excluded from the counts.
+- Used in: [Improving Lip-reading Performance for Robust Audiovisual Speech Recognition using DNNs](../../reviews/improving-lip-reading-performance-for-robust-audiovisual-speech-recognition-using-dnns/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Lip Localization and Viseme Classification for Visual Speech Recognition (ALiFE) | 2013 |  |
+| Recognition of Isolated Words using Zernike and MFCC features for Audio Visual Speech Recognition | 2014 |  |
+| Visual Passwords Using Automatic Lip Reading (IJSBAR 2014) | 2014 |  |
+| Visual Words for Automatic Lip-Reading (PhD thesis, 204pp) | 2014 |  |
+| Definition of Visual Speech Element and Research on a Method of Extracting Feature Vector for Korean Lip-Reading | 2014 |  |
+| Deep Multimodal Learning for Audio-Visual Speech Recognition | 2015 |  |
+| Robust Audio-Visual Speech Recognition Under Noisy Audio-Video Conditions | 2014 |  |
+| Audio-Visual Speech Recognition with a Hybrid SVM-HMM System | 2008 |  |
+| Adaptive Decision Fusion for Audio-Visual Speech Recognition | 2008 |  |
+| Dynamic Stream Weight Estimation in Coupled-HMM-based Audio-visual Speech Recognition using Multimodal Trajectory Models | 2014 |  |
+| Audio visual speech recognition and segmental master slave HMM | 1997 |  |
+| A multiple deformable template approach for visual speech recognition | 1996 |  |
+| Audio-Visual Multilevel Fusion for Speech and Speaker Recognition | 2008 |  |
+| Evaluation of an Automatically Obtained Shape and Appearance Model For Automatic Audio Visual Speech Recognition | 2001 |  |
+| Lip-reading based on a fully automatic statistical model | 2002 |  |
+| The LIUM-AVS database: a corpus to test lip segmentation and speechreading systems in natural conditions | 2003 |  |
+| See me, hear me: integrating automatic speech recognition and lip-reading | 1994 |  |
+| An Audio-Visual Speech Recognition Framework based on Articulatory Features | 2007 |  |
+| Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system | 2000 |  |
+| A hybrid ANN/HMM audio-visual speech recognition system | 2001 |  |
+| Comparing Audio- and A-Posteriori-Probability-Based Stream Confidence Measures for Audio-Visual Speech Recognition | 2001 |  |
+| DCT-based video features for audio-visual speech recognition | 2002 |  |
+| Combined Discriminative Training for Multi-Stream HMM-based Audio-Visual Speech Recognition | 2009 |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Audio-Visual Signal Processing in a Multimodal Assisted Living Environment | 2014 |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | 1997 |  |
+| A Diffusion Network Approach to Visual Speech Recognition | 1999 |  |
+| Lipreading using Convolutional Neural Network | 2014 |  |
+| Audio-Visual Speech Recognition in Challenging Environments | 2003 |  |
+| A New Posterior Based Audio-Visual Integration Method for Robust Speech Recognition | 2005 |  |
+| Audio-visual Integration for Robust Speech Recognition Using Maximum Weighted Stream Posteriors | 2007 |  |
+| Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech | 2014 |  |
+| INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION | 1997 |  |
+| Lip-reading of Japanese Vowels Using Neural Networks | 1990 |  |
+| Using Aerial and Geometric Features in Automatic Lip-reading | 2001 |  |
+| Automatic Lipreading in the Dutch Language | 2003 |  |
+| A Multimodal Sensor Fusion Architecture for Audio-Visual Speech Recognition | 2007 |  |
+| Audio-visual speech recognition (JSALT 2000 summer workshop final report) | 2000 |  |
+| Audio-visual recognition of spectrally reduced speech | 2001 |  |
+| AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES | 1999 |  |
+| Multistream Articulatory Feature-Based Models for Visual Speech Recognition | 2009 |  |
+| Multimodal Deep Learning | 2011 |  |
+| Effects of Image Distortions on Audio-Visual Speech Recognition | 2003 |  |
+| Audio-visual deep learning for noise robust speech recognition | 2013 |  |
+| Multimodal learning with deep Boltzmann machines | 2014 |  |
+| Audio-visual speech recognition using deep learning | 2014 |  |
+
 ## neural-sentence-level-decoding
 
 - Table: [`neural-sentence-level-decoding.csv`](neural-sentence-level-decoding.csv) (7345 slot-filled, 929 pattern match, usual design in 2, 5 read in full)
