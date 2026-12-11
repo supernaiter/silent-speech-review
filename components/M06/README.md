@@ -4714,6 +4714,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Surface-EMG closed-set classifiers of isolated words, phrases, syllables, letters or commands, first public before 2025-11; the design compared is the classifier family: hand-crafted feature vectors with a classical or shallow classifier (HMM, SVM, LDA, DTW, naive Bayes, LVQ, random forest, small feed-forward network) versus a learned deep network on raw or spectral input. Boundary: same population as the M05 topic; a study comparing both counts as both compared.
 - Used in: [EMG Based Silent Speech Recognition](../../reviews/emg-based-silent-speech-recognition/), [Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities](../../reviews/silent-speech-decoding-using-spectrogram-features-based-on-neuromuscular-activities/)
 
+## emg-feature-temporal-context
+
+- Table: [`emg-feature-temporal-context.csv`](emg-feature-temporal-context.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Surface-EMG speech decoders classified by per-window input features and whether they add temporal context across windows (deltas or context differences of time-domain values). Boundary: EMG used only beside audio, gesture or non-speech EMG, and reviews excluded; versions count once; usual-approach counts use the surface-EMG decoders first public before 2006-03.
+- Used in: [Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography](../../reviews/sub-word-unit-based-non-audible-speech-recognition-using-surface-electromyography/)
+
 ## emg-feature-window-parameters
 
 - Table: [`emg-feature-window-parameters.csv`](emg-feature-window-parameters.csv) (7345 slot-filled, 126 pattern match, usual design in 16, 7 read in full)
@@ -4749,6 +4755,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Table: [`emg-to-speech-timing-alignment.csv`](emg-to-speech-timing-alignment.csv) (7345 slot-filled, 76 pattern match, usual design in 28, 4 read in full)
 - Inclusion rule: Surface-EMG-to-speech synthesis studies (audio or acoustic-feature output), classified by how the EMG time axis is mapped to the audio target: frame-synchronous regression on DTW-aligned targets, explicit duration prediction with a length regulator, or attention-based sequence-to-sequence. Boundary: EMG-to-text recognition, EMG used only as an auxiliary channel to audio, and reviews are excluded; versions counted once; pattern-match counts are upper bounds.
 - Used in: [Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language](../../reviews/sequence-to-sequence-voice-reconstruction-for-silent-speech-in-a-tonal-language/)
+
+## emg-word-recognition-beyond-training-vocabulary
+
+- Table: [`emg-word-recognition-beyond-training-vocabulary.csv`](emg-word-recognition-beyond-training-vocabulary.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Recognizers of words or phones from non-acoustic speech-production signals measured on the speaker (surface EMG, articulography, ultrasound, neural recordings), classified by the recognition unit (whole-word models, isolated phoneme classes, or words composed from sub-word models) and by whether any test word is absent from training. Boundary: acoustic-microphone and lip-video-only recognizers, reviews and non-decoders excluded; versions of one study count once; usual-approach counts use the surface-EMG decoders first public before 2006-03.
+- Used in: [Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography](../../reviews/sub-word-unit-based-non-audible-speech-recognition-using-surface-electromyography/)
 
 ## event-lip-temporal-aggregation
 
