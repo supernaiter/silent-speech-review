@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced LRS3 speech; VoxCeleb2 and LRS3 pre-training"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Sequence-to-sequence cross-entropy on transcripts"
+  ],
+  "field": "Transcript supervision",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Public AV-HuBERT Base; LRS3 433 h clean or with MUSAN at 0 dB; router pre-trained separately"
+  ],
+  "field": "Pre-trained encoder, noise-augmented fine-tuning",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "The router adds MARLIN, AudioMAE and LRS3 pre-training that the baseline lacks.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech; clean, synchronized video assumed"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Audio-only corruption, as the authors state (Sec. III-D).",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Microphone and mouth crops"
+  ],
+  "field": "Camera plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Token-wise audio-reliability gate from a frozen cross-modal router on gated cross-attention in every decoder layer"
+  ],
+  "field": "Fusion without a within-utterance reliability signal",
+  "n": 173,
+  "matched": 173,
+  "matched_tier": "pattern match (unique studies, all matches classified)",
+  "verdict": "standard",
+  "note": "18 of 191 earlier AVSR decoders weight streams by a within-utterance reliability signal, incl. per-token weights in UADF [@chen2024uadf]; no gated cross-attention control without the router.",
+  "sota": "[@su2026avur] 1.70% WER at 0 dB MUSAN babble, LRS3 433 h (2026)"
+ },
+ "M07": {
+  "choice": [
+   "No language model mentioned"
+  ],
+  "field": "Varies",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 transcripts"
+  ],
+  "field": "Corpus transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Clean and MUSAN babble, music, natural at 10, 5, 0 dB; own baselines; one value per cell"
+  ],
+  "field": "One WER per noise condition",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Noise-fine-tuned Base baseline averages 8.60% against 6.57% for the published Base at 30 h [@shi2022robust].",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "Offline; router encoders run at test time"
+  ],
+  "field": "Offline benchmark",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Inference cost of the router is not reported.",
+  "sota": "–"
+ }
+}
