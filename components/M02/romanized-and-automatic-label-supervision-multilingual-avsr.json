@@ -4297,6 +4297,7 @@
  },
  "used_by": [
   "a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit",
+  "vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition",
   "zero-avsr-zero-shot-audio-visual-speech-recognition-with-llms-by-learning-language-agnostic-speech-r"
  ],
  "inclusion_rule_a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit": "Same setting as the topic table, re-dated to this target; each prior study is classified by the script of its target-language training labels: native-script transcripts or word-class indices, or a shared Roman or phonetic Latin alphabet (Roman text, uroman, transliteration, pinyin, IPA or phonemes as the shared output unit). Boundary: a class list named in pinyin (LRW-1000 word labels) counts as word classes; single-language romanized intermediates (Mandarin pinyin cascades) are outside the setting and named separately.",
@@ -5438,5 +5439,118 @@
  "verdict_a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit": {
   "M02": "standard",
   "rule": "Roman or phonetic Latin targets for non-Latin languages predate the target in 3 of 30 prior cross-lingual studies (Zero-AVSR 2025 with Arabic) and in Mandarin pinyin lip reading since 2019; no matched prior result to beat"
+ },
+ "inclusion_rule_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": "The table's cross-lingual decoder population re-dated to 2025-06 (28 prior studies, merged by real title), each prior study classified by the source of its target-language training transcripts: automatic ASR transcripts of unlabelled video against human transcripts, word classes or synthetic data. Boundary: automatic labels mentioned only in related work do not count; the one prior study without source text (Kondo and Tamura 2024) is left unclassified.",
+ "dated_population_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": {
+  "cutoffs": "Target first public 2025-06 (arXiv v1, 5 Jun 2025; Interspeech 2025). Prior: first public before 2024-12; [concurrent]: 2024-12 to 2025-12; [later]: after 2025-12; month from the arXiv id or the earliest version; versions merged by real title.",
+  "setting": "lip-reading, VSR and AVSR decoders with text output whose own experiments share or transfer a model across two or more languages (this table's inclusion rule, unchanged), merged by real title, re-dated to this target; the candidate decisions of the table and of its 2026-12 appendix are kept",
+  "bins": {
+   "prior": 28,
+   "concurrent": 4,
+   "later": 2,
+   "prior_with_source_text": 27,
+   "prior_without_source_text": 1
+  },
+  "prior_included": [
+   "arxiv-1901.10139",
+   "arxiv-2005.03846",
+   "arxiv-2109.06692",
+   "arxiv-2110.06507",
+   "doi-10.1109-tnnls.2022.3191677",
+   "arxiv-2201.02184",
+   "arxiv-2202.13084",
+   "arxiv-2202.13403",
+   "arxiv-2207.02663",
+   "ib22-vsr-sat",
+   "arxiv-2302.05907",
+   "doi-10.3390-s23042071",
+   "arxiv-2303.00628",
+   "arxiv-2303.09455",
+   "doi-10.3390-app13116521",
+   "arxiv-2308.09311",
+   "arxiv-2309.08535",
+   "arxiv-2310.04858",
+   "arxiv-2310.14946",
+   "arxiv-2401.09802",
+   "arxiv-2403.14402",
+   "arxiv-2405.12983",
+   "arxiv-2406.00038",
+   "arxiv-2407.06606",
+   "in24-interleaved-av",
+   "isca-prajwal24_interspeech",
+   "acl-2024emnlp858-audiovsr",
+   "kondo-tamura-2024-sigul"
+  ],
+  "concurrent_included": [
+   "arxiv-2502.01547",
+   "arxiv-2502.10447",
+   "arxiv-2503.06273",
+   "prajwal-hegde-zisserman-2025-multivsr"
+  ],
+  "later_included": [
+   "arxiv-2609.28988",
+   "doi-10.21437-interspeech.2026-1163"
+  ],
+  "target_reference_check": "target refs. [18] AV-HuBERT (arxiv-2201.02184) and [34] MuAViC (arxiv-2303.00628) are in the population; [20] Auto-AVSR, [31] Conformer AVSR, [19] Whisper-Flamingo, [5]-[7] and [17] are English-only; [10]-[16] are single-language corpora; [21], [22] are audio-only; no target reference is a Vietnamese decoder.",
+  "same_group_priors": "no earlier lip-reading or AVSR decoder by the target authors in the collection; their cited earlier work [28], [29] is audio-only multi-talker ASR"
+ },
+ "design_counts_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": {
+  "population_prior": 28,
+  "classified": 27,
+  "unclassified_no_source_text": 1,
+  "automatic_asr_transcripts_of_unlabelled_video": 3,
+  "automatic_pids": [
+   "arxiv-2309.08535",
+   "arxiv-2405.12983",
+   "arxiv-2406.00038"
+  ],
+  "human_transcripts_word_classes_or_synthetic": 24,
+  "design_check": "the three automatic-label priors use Whisper on YouTube, VoxCeleb2 or AVSpeech video (Yeo et al. 2023, Burchi et al. 2024, ViSpeR 2024); ViSpeR also builds the collection chain itself (scene detection, face tracks, SyncNet with active speaker detection); Speech Recognition Models are Strong Lip-readers (2024) uses Whisper as decoder on human-labelled data and counts under human transcripts; the [concurrent] Zero-AVSR builds MARC (Vietnamese 32.9 h) the same way."
+ },
+ "usual_approach_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": {
+  "design": "human target-language transcripts, word classes or synthetic data",
+  "n": 24,
+  "tier": "confirmed",
+  "population_unique": 27,
+  "pids": [
+   "arxiv-2202.13084",
+   "arxiv-2303.00628",
+   "arxiv-2303.09455",
+   "arxiv-2308.09311",
+   "in24-interleaved-av"
+  ],
+  "note": "prior studies with source text (27 of 28); automatic ASR transcripts 3 of 27"
+ },
+ "state_of_the_art_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": {
+  "pid": "arxiv-2405.12983",
+  "year": 2024,
+  "timing": "prior",
+  "metric": "multilingual AV model on clean MuAViC, Whisper-generated transcriptions added (German 46.8% WER without them)",
+  "value": 23.6,
+  "unit": "% WER, German"
+ },
+ "read_fulltext_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": [
+  {
+   "pid": "arxiv-2406.00038",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "leveraging active speaker detection to isolate face track segments featuring speakers corresponding to th e audio content"
+  },
+  {
+   "pid": "arxiv-2309.08535",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "producing 1,002 hours of data for four low VSR resource languages, French, Italian, Spanish, and Portuguese"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "role": "sota",
+   "loc": "Sec. 3.1",
+   "quote": "We detect language ids and generate transcriptions for each audio segment using Whisper Large"
+  }
+ ],
+ "verdict_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": {
+  "M02": "standard",
+  "rule": "automatic ASR transcripts of unlabelled non-English video were used by 3 of 27 prior cross-lingual decoders (Yeo 2023, Burchi 2024, ViSpeR 2024), ViSpeR with the same collection chain; manual test transcripts are a test-set choice (M11)"
  }
 }

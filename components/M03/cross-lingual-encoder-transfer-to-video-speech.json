@@ -6007,7 +6007,8 @@
  },
  "used_by": [
   "a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit",
-  "lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear"
+  "lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear",
+  "vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition"
  ],
  "inclusion_rule_a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit": "The cross-lingual decoder population of the M02 entry for this target (32 prior studies, merged by real title), classified by how the target-language model is initialised: an encoder trained on another language (mostly English) or on external multilingual video and then fine-tuned on the target language, against joint multilingual training, synthetic data, domain adaptation or bilingual training without such an initialisation. Boundary: transfer described only in related work does not count; a study counts once under the design of its own experiments. The two prior studies without source text (Kondo and Tamura 2024; MultiVSR 2025) are classified by the target's own account of them (Sec. 2), so this denominator is 32 while M02 and M12 classify 30.",
  "dated_population_a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit": {
@@ -6154,5 +6155,89 @@
    "quote": "LipSound2 0.36 1.43 0.28 1.21"
   }
  ],
- "deciding_priors_note_lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear": "Target first public 2025-09. Deciding priors: LipSound2 (first public 2021-12) pretrains its video-to-speech model on multilingual VoxCeleb2 and fine-tunes it on Mandarin CMLR, tested on unseen speakers; Learning Cross-Lingual Visual Speech Representations (2023-03) compares English-only, multilingual and Mandarin-only pretraining for Mandarin recognition. Transfer into Mandarin is therefore prior design; the target's component is credited on its matched-split result."
+ "deciding_priors_note_lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear": "Target first public 2025-09. Deciding priors: LipSound2 (first public 2021-12) pretrains its video-to-speech model on multilingual VoxCeleb2 and fine-tunes it on Mandarin CMLR, tested on unseen speakers; Learning Cross-Lingual Visual Speech Representations (2023-03) compares English-only, multilingual and Mandarin-only pretraining for Mandarin recognition. Transfer into Mandarin is therefore prior design; the target's component is credited on its matched-split result.",
+ "inclusion_rule_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": "The cross-lingual decoder population of the M02 entry for this target (28 prior studies, merged by real title), classified by how the target-language model is initialised: an encoder trained on another language (mostly English) or on external multilingual video and then fine-tuned on the target language, against joint multilingual training, synthetic data, domain adaptation or bilingual training without such an initialisation. Boundary: transfer described only in related work does not count; Kondo and Tamura 2024 (no source text) is classified as English-to-Japanese transfer from the account in the topic table.",
+ "dated_population_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": {
+  "cutoffs": "Target first public 2025-06 (arXiv v1, 5 Jun 2025; Interspeech 2025). Prior: first public before 2024-12; [concurrent]: 2024-12 to 2025-12; [later]: after 2025-12; month from the arXiv id or the earliest version; versions merged by real title.",
+  "population": "see the M02 entry dated_population for this target",
+  "prior": 28,
+  "classified": 28
+ },
+ "design_counts_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": {
+  "population_prior": 28,
+  "transfer_from_other_language": 15,
+  "other_designs": 13,
+  "transfer_pids": [
+   "arxiv-2109.06692",
+   "doi-10.1109-tnnls.2022.3191677",
+   "arxiv-2202.13084",
+   "arxiv-2202.13403",
+   "ib22-vsr-sat",
+   "arxiv-2303.00628",
+   "arxiv-2303.09455",
+   "doi-10.3390-app13116521",
+   "arxiv-2308.09311",
+   "arxiv-2309.08535",
+   "arxiv-2407.06606",
+   "in24-interleaved-av",
+   "acl-2024emnlp858-audiovsr",
+   "arxiv-2403.14402",
+   "kondo-tamura-2024-sigul"
+  ],
+  "audio_visual_transfer_pids": [
+   "arxiv-2303.00628",
+   "arxiv-2403.14402",
+   "in24-interleaved-av",
+   "arxiv-2407.06606"
+  ],
+  "english_vs_multilingual_initialisation_compared": [
+   "arxiv-2303.09455"
+  ],
+  "design_check": "MuAViC fine-tunes the English AV-HuBERT on each of eight languages, the recipe of the target's AV1; Zinonos et al. 2023 compare English-only with multilingual pretraining of the same size and find multilingual better in every non-English language (Mandarin CER 16.2 against 15.9)."
+ },
+ "usual_approach_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": {
+  "design": "encoder trained on English or external video, then fine-tuned on the target language",
+  "n": 15,
+  "tier": "confirmed",
+  "population_unique": 28,
+  "pids": [
+   "arxiv-2202.13084",
+   "arxiv-2303.00628",
+   "arxiv-2303.09455",
+   "in24-interleaved-av"
+  ],
+  "note": "prior studies (before 2024-12)"
+ },
+ "state_of_the_art_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": {
+  "pid": "arxiv-2303.09455",
+  "year": 2023,
+  "timing": "prior",
+  "metric": "CMLR Mandarin VSR CER, English-only pretraining 16.2 against multilingual pretraining of equal hours 15.9",
+  "value": 15.9,
+  "unit": "% CER"
+ },
+ "read_fulltext_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": [
+  {
+   "pid": "arxiv-2303.00628",
+   "role": "prior",
+   "loc": "Sec. 4.2.1",
+   "quote": "either separately on each language (8 monolingual models) or jointly on all the 8 non-English languages"
+  },
+  {
+   "pid": "arxiv-2303.09455",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Multilingual RE 32.8 35.1 38.7 43.3 32.8 15.9"
+  },
+  {
+   "pid": "in24-interleaved-av",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "noisy benchmark (babble 0dB, 53.9% vs. 65.9%) and in clean condition (34.9% vs. 48.1%) on the German MuAVIC test set"
+  }
+ ],
+ "verdict_vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition": {
+  "M03": "standard",
+  "rule": "English-pretrained transfer is the usual design (15 of 28 prior), the English AV-HuBERT-to-new-language recipe is MuAViC's (2023); the English-over-multilingual result runs against Zinonos et al. 2023 and rests on two checkpoints that differ in data as well as languages"
+ }
 }

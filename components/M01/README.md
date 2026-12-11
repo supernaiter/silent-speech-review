@@ -67,3 +67,14 @@ Topics searched for this component across the whole field, and the confirmed pap
 | How are visual words represented? Insights from EEG-based visual word decoding, feature derivation and image reconstruction | 2019 |  |
 | Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
 | Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+
+## vietnamese-audio-visual-speech-recognition
+
+- Table: [`vietnamese-audio-visual-speech-recognition.csv`](vietnamese-audio-visual-speech-recognition.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Sentence-level lip-reading, VSR and AVSR decoders with text output trained or tested on in-the-wild Vietnamese speech, found by the study-record term 'vietnam' and the source-text term 'Vietnamese' over the whole collection, plus the language coverage of the 28 prior cross-language decoders of the M02 entry for this target; boundary: datasets without a decoder, perception, prosody, articulatory, audio-only and sign-language studies are excluded; versions merged by real title.
+- Used in: [ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition](../../reviews/vicocktail-automated-multi-modal-data-collection-for-vietnamese-audio-visual-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations | 2025 |  |
+| A Novel Sentence-Level Visual Speech Recognition System for Vietnamese Language Using ResNet3D and Zipformer | 2025 |  |
