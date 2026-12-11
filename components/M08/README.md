@@ -95,6 +95,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same intracranial imagined-speech decoder population. Design of interest: the decoded output unit of imagined trials: task versus rest, phoneme or vowel class, consonant class, whole-word identity, continuous acoustic features, sentence text. Boundary: word stimuli whose sub-word units are classified (Pei 2011) count as sub-word output. Population: human intracranial (ECoG, sEEG, depth, intracortical) decoders of imagined, covert or inner speech; excluded are attempted speech decoded from unit firing (Guenther 2009, Brumberg 2011), scalp EEG/MEG, listening-only reconstruction, overt-only studies, analyses without a decoder and reviews; versions count once. Priors: first public before 2015-11; [concurrent] 2015-11 to 2016-11. Pattern-match studies first public up to 2015 (Leuthardt 2011 undated in the ledger, resolved from its text): 8 unique; excluded listening-only (Pasley 2012, Yang 2015), no decoder (Leuthardt 2012 gamma time course), overt-only (Lotte 2015), leaving 4 decoders.
 - Used in: [Word pair classification during imagined speech using direct brain recordings](../../reviews/word-pair-classification-during-imagined-speech-using-direct-brain-recordings/)
 
+## intracranial-semantic-category-decoding
+
+- Table: [`intracranial-semantic-category-decoding.csv`](intracranial-semantic-category-decoding.csv) (3268 slot-filled, 17 pattern match, usual design in 3, 4 read in full)
+- Inclusion rule: Decoders that output the semantic category, semantic class or semantic feature vector of single words or objects from human intracranial recordings (ECoG, sEEG, depth or microelectrode arrays), any task (reading, naming, listening, silent judgment, conversation). Boundary: encoding models that predict neural activity from embeddings, activation contrasts without a decoder, phonetic or word-identity classifiers, non-human recordings, reviews and datasets are excluded; versions merged by title; first-public dates from the earliest version. Design compared: whether the decoding window is locked to an external stimulus that shows or names the concept (cue present) or to self-initiated speech without such a cue.
+- Used in: [Spatiotemporal Dynamics in Prespeech Semantic Category Decoding: An Intracranial EEG Study](../../reviews/spatiotemporal-dynamics-in-prespeech-semantic-category-decoding-an-intracranial-eeg-study/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+| All spectral frequencies of neural activity reveal semantic representation in the human anterior ventral temporal cortex | 2025 |  |
+| Decoding semantics from natural speech using human intracranial EEG | 2025 |  |
+| Representational similarity learning reveals a graded multidimensional semantic space in the human brain | 2024 |  |
+| All spectral frequencies of neural activity reveal semantic representation in the human anterior temporal lobe | 2026 |  |
+| Evidence for a deep, distributed and dynamic code for animacy in human ventral anterior temporal cortex | 2021 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract concepts | 2022 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+| Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
+| First-Pass Selectivity for Semantic Categories in Human Anteroventral Temporal Lobe | 2011 |  |
+| Decoding semantic information from human electrocorticographic (ECoG) signals | 2011 |  |
+| Semantic attributes are encoded in human electrocorticographic signals during visual object recognition | 2017 |  |
+
 ## intracranial-synthesis-waveform-generation
 
 - Table: [`intracranial-synthesis-waveform-generation.csv`](intracranial-synthesis-waveform-generation.csv) (3268 slot-filled, 180 pattern match, usual design in 51, 2 read in full)
