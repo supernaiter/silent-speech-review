@@ -1748,6 +1748,38 @@
    "loc": "Sec. 4.1.1; Table 1",
    "quote": "SIFLip 20.55 32.16 0.79 6.23",
    "by": "lip-reading-model-convert-silent-video-to-text"
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "role": "prior",
+   "loc": "Sec. 4.1; Table 2",
+   "quote": "data of two male speakers (1 and 2) and two female speakers (20 and 22) for evaluation",
+   "by": "a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio",
+   "timing": "prior"
+  },
+  {
+   "pid": "pmc-8747278-multicnn",
+   "role": "sota",
+   "loc": "Sec. 3; Table 2",
+   "quote": "3971 videos were used for the evaluation data relevant to male speakers (1 and 2)",
+   "by": "a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "that speakers 1, 2, 20, and 22 are used for test",
+   "by": "a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2310.05058",
+   "role": "sota",
+   "loc": "Sec. 4; Table 6",
+   "quote": "of 3.59% respectively with only about 5 minutes of training data.",
+   "by": "a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio",
+   "timing": "prior"
   }
  ],
  "known_item_recall": {
@@ -1808,6 +1840,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio",
   "hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments",
   "lcanet-end-to-end-lipreading-with-cascaded-attention-ctc",
   "lip-reading-model-convert-silent-video-to-text",
@@ -4760,5 +4793,49 @@
    "arxiv-1803.04988",
    "arxiv-2112.04748"
   ]
+ },
+ "inclusion_rule_a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio": "Topic rule kept. For this review: the same prior GRID text decoders as the M06 topic of this review (decisions there); the condition compared is whether a study reports its GRID error rate on a named split that other studies share (held-out speakers 1, 2, 20 and 22, or overlapped speakers with 255 test sentences per speaker) and compares only with results of the same split. Deciding studies read: LipNet, Jeon et al. 2021 and speaker-adaptive lip reading with user-dependent padding (the last two cited by the target). Target first public 2026-07 (IJCISIM 18(6s), issued 2026-07-08, online 2026-07-10): prior before 2026-01, [concurrent] 2026-01 to 2027-01, [later] after 2027-01; month from the arXiv id or the venue record, else year; 2026 without a month is concurrent or later.",
+ "usual_approach_a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio": {
+  "design": "strongest earlier GRID decoders report error on LipNet's held-out speakers 1, 2, 20 and 22 and compare within that split",
+  "n": null,
+  "tier": "confirmed",
+  "population_unique": 42,
+  "pids": [
+   "arxiv-1611.01599",
+   "pmc-8747278-multicnn",
+   "arxiv-2208.04498"
+  ],
+  "note": "No population count is given: several prior decoders use their own random or single-speaker splits. The behind rule is met by three read prior studies on the shared split, best Jeon et al.; three read prior studies meet it on the unseen-speaker split (LipNet Sec. 4.1 and Table 2; Jeon et al. Sec. 3 and Table 2; user-dependent padding Sec. 4); LCANet meets it on the overlapped split."
+ },
+ "state_of_the_art_a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio": {
+  "pid": "pmc-8747278-multicnn",
+  "year": 2021,
+  "metric": "GRID WER, visual only, held-out speakers 1, 2, 20 and 22 (LipNet unseen split); overlapped 1.011%",
+  "value": 5.059,
+  "unit": "% WER (unseen speakers)",
+  "timing": "prior",
+  "confirmed_in_text": true,
+  "condition": "Without adaptation to the test speakers. With 5 minutes of labelled test-speaker video, speaker-adapted decoders reach 3.59% on the same split (arxiv-2310.05058, Table 6; 9.59% unadapted), a different condition. Closest attention design: LCANet (arxiv-1803.04988), 3.0% WER on overlapped speakers, 255 test sentences per speaker. No [concurrent] or [later] study in the population reports a lower unseen-speaker WER on that split."
+ },
+ "tally_a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio": {
+  "population_unique": 42,
+  "deciding_studies_read": [
+   "arxiv-1611.01599",
+   "pmc-8747278-multicnn",
+   "arxiv-2208.04498"
+  ],
+  "state_of_the_art": {
+   "pid": "pmc-8747278-multicnn",
+   "value": 5.059,
+   "unit": "% WER (unseen speakers)",
+   "timing": "prior"
+  }
+ },
+ "known_item_recall_a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio": {
+  "seeds": "GRID decoders the target cites that are in the collection: pmc-8747278-multicnn ([11]), arxiv-2208.04498 ([15])",
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": []
  }
 }
