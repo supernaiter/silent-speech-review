@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-2503.16956",
+ "changed": [
+  "M02",
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Taken from LRS3 paired video-audio video-to-speech training convention (no novel training-time user action).",
+  "M03": "Supervised training on LRS3 with a frozen AV-HuBERT Large lip encoder; guidance scale selected on LRS3 validation.",
+  "M04": "Taken from silent talking-face video-to-speech use (silent video input at inference; sampling-step choice is a decoder parameter).",
+  "M07": "No lexicon or language model; Whisper Medium only for scoring.",
+  "M08": "Taken from video-to-speech systems that output synthesized speech waveform via a neural vocoder.",
+  "M09": "Unchanged (no presentation/confirmation/commit interface).",
+  "M10": "Unchanged (no correction or re-entry mechanism).",
+  "M11": "Taken from LRS3/LRS2 paired talking-face video-audio evaluation with text labels (LRS3 train/test speaker-disjoint).",
+  "M13": "Unchanged (no device, cost, latency, power, or wearability constraints reported)."
+ },
+ "topics": [
+  {
+   "reuse": "components/M06/video-to-speech-flow-matching-decoder.json",
+   "slot": "M06",
+   "topic": "video-to-speech-flow-matching-decoder",
+   "inclusion_rule": "The 54 video-to-speech systems of the shared population (speech synthesized from talking-face or lip video, audio muted at test), classified in the main text by how the acoustic decoder models the one-to-many mapping: flow matching or rectified flow, normalizing flow decoder or post-net, diffusion, adversarial training with a discriminator, classifier-free guidance. Boundary: a system counts under every design its main text names (upper bound, related-work mentions included); audio-visual enhancement with noisy audio at test, talking-head generation and other tasks excluded; versions once. For this target the prior window ends 2024-08."
+  },
+  {
+   "reuse": "components/M05/video-to-speech-visual-input-stream.json",
+   "slot": "M05",
+   "topic": "video-to-speech-visual-input-stream",
+   "inclusion_rule": "The 54 video-to-speech systems of the shared population (speech synthesized from talking-face or lip video, audio muted at test), prior window before 2024-09, classified in the main text by the visual streams named: a mouth or lip crop; the full face; a face-identity cue for the voice (face image, face-recognition or identity embedding); a facial-expression or emotion stream (expression or emotion encoder, embedding, feature or recognizer, or expression tied to prosody). Boundary: a system counts under every stream its main text names (upper bound, related-work mentions included); the four expression keyword matches were each read at the matching passage and none is a stream used by the system; versions once."
+  },
+  {
+   "reuse": "components/M02/video-to-speech-decomposed-speech-targets.json",
+   "slot": "M02",
+   "topic": "video-to-speech-decomposed-speech-targets",
+   "inclusion_rule": "The same 54 video-to-speech systems, classified in the main text by the training targets derived from the paired audio: mel-spectrogram, self-supervised speech units (HuBERT, wav2vec, soft units), pitch or F0, and a speaker embedding; a decomposed design predicts content, pitch and speaker targets separately from video. Boundary: targets the model generates itself and reference audio used only at inference are excluded; a system counts under every target its main text names (upper bound); versions once. For this target the prior window ends 2024-08."
+  }
+ ]
+}
