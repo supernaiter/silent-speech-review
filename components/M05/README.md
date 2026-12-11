@@ -947,6 +947,58 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding | 2025 |  |
 | Determining the Optimal Number of MEG Trials: A Machine Learning and | 2019 |  |
 
+## mouth-channel-in-sign-language-decoding
+
+- Table: [`mouth-channel-in-sign-language-decoding.csv`](mouth-channel-in-sign-language-decoding.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Sign-language recognition or translation and cued-speech recognition systems with text, gloss or word output, from the collection (keyword matches for sign language, cued speech, How2Sign, PHOENIX-2014 or mouthing), from the target's reference list, or found as the closest prior (Camgoz et al. 2020; Shi et al. 2022; Gueuwou et al. 2024; Koller et al. 2019), classified from each system's own paper by whether the mouth or face region enters as a separate stream beside the manual stream. Boundary: perception and neuroimaging studies, datasets without a decoder, sign or cue synthesis, speech separation, surveys and keyword hits in motivation sentences or citations are excluded; versions of one study are merged by real title.
+- Used in: [Towards Inclusive Communication: A Unified Framework for Generating Spoken Language from Sign, Lip, and Audio](../../reviews/towards-inclusive-communication-a-unified-framework-for-generating-spoken-language-from-sign-lip-and-audio/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Re-synchronization using the Hand Preceding Model for Multi-modal Fusion in Automatic Continuous Cued Speech Recognition |  |  |
+| Cross-Modal Knowledge Distillation Method for Automatic Cued Speech Recognition | 2021 |  |
+| An Attention Self-supervised Contrastive Learning based Three-stage Model for Hand Shape Feature Representation in Cued Speech |  |  |
+| Multistream neural architectures for cued-speech recognition using a pre-trained visual feature extractor and constrained CTC decoding |  |  |
+| arxiv-2210.13326 |  |  |
+| Cross-Modal Mutual Learning for Cued Speech Recognition | 2022 |  |
+| A Novel Interpretable and Generalizable Re-synchronization Model for Cued Speech based on a Multi-Cuer Corpus |  |  |
+| Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and CTC-based decoding |  |  |
+| Cuing Without Sharing: A Federated Cued Speech Recognition Framework via Mutual Knowledge Distillation |  |  |
+| Computation and Parameter Efficient Multi-Modal Fusion Transformer for Cued Speech Recognition |  |  |
+| Lend a Hand: Semi Training-Free Cued Speech Recognition via MLLM-Driven Hand Modeling for Barrier-free Communication |  |  |
+| Transfer Learning from Visual Speech Recognition to Mouthing Recognition in German Sign Language |  |  |
+| UniCUE: Unified Recognition and Generation Framework for Chinese Cued Speech Video-to-Speech Generation |  |  |
+| Cued-Agent: A Collaborative Multi-Agent System for Automatic Cued Speech Recognition |  |  |
+| SignBind-LLM: Multi-Stage Modality Fusion for Sign Language Translation |  |  |
+| INTERACT: An AI-Driven Extended Reality Framework for Accessible Communication Featuring Real-Time Sign Language Interpretation and Emotion Recognition | 2026 |  |
+| A multistream attention based neural network for visual speech recognition and sign language understanding | 2025 |  |
+| Automatic Recognition of Gesture Identity and Onset of Cued-Speech | 2023 |  |
+| AUTOMATIC RECOGNITION OF GESTURE IDENTITY AND ONSET OF CUED-SPEECH | 2024 |  |
+| Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devices | 2023 |  |
+| A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | 2007 |  |
+| A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | 2007 |  |
+| A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | 2007 |  |
+| Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context | 2008 |  |
+| Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context | 2008 |  |
+| HMM-based continuous sign language recognition using a fast optical flow parameterization of visual information | 2006 |  |
+| A Novel Interpretable and Generalizable Re-synchronization Model for Cued Speech based on a Multi-Cuer Corpus | 2023 |  |
+| Cued Speech Recognition for Augmentative Communication in Normal-hearing and Hearing-impaired Subjects | 2009 |  |
+| isca-heracleous09_interspeech |  |  |
+| Visual recognition of continuous Cued Speech using a tandem CNN-HMM approach | 2018 |  |
+| Visual Recognition of Continuous Cued Speech Using a Tandem CNN-HMM Approach | 2018 |  |
+| A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition | 2025 |  |
+| Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and transformers | 2023 |  |
+| Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and CTC-based decoding | 2023 |  |
+| Novel Wearable System to Recognize Sign Language in Real Time | 2024 |  |
+| Continuous sign language recognition algorithm based on object detection and variable-length coding sequence | 2024 |  |
+| Efficient spatio-temporal modeling for sign language recognition using CNN and RNN architectures. | 2025 |  |
+| A multistream attention based neural network for visual speech recognition and sign language understanding. | 2025 |  |
+| A multistream attention based neural network for visual speech recognition and sign language understanding | 2025 |  |
+| A multistream attention based neural network for visual speech recognition and sign language understanding | 2025 |  |
+| Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devices | 2023 |  |
+| Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devic | 2023 |  |
+| Audio-visual speech and gesture recognition by sensors of mobile devices | 2023 |  |
+
 ## multi-view-camera-input
 
 - Table: [`multi-view-camera-input.csv`](multi-view-camera-input.csv) (7329 slot-filled, 787 pattern match, usual design in 693, 4 read in full)
