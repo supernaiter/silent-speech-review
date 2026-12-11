@@ -21,6 +21,55 @@ Topics searched for this component across the whole field, and the confirmed pap
 | SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces | 2026 | Abstract, Table 3 |
 | Multimodal Speech Recognition with Ultrasonic Sensors |  | Sec. 5.1, Table 1 |
 
+## articulator-point-sensor-subset
+
+- Table: [`articulator-point-sensor-subset.csv`](articulator-point-sensor-subset.csv) (7329 slot-filled, 328 pattern match, usual design in 12, 8 read in full)
+- Inclusion rule: Decoders that recognise or classify speech units (phonemes, words, phrases, sentences) from measured articulator point tracking (electromagnetic articulography coils, X-ray microbeam pellets, or magnets on the articulators sensed by magnetometers), alone or with audio, classified by whether they compare subsets of their articulator sensors by decoding accuracy. Boundary: acoustic input at test with articulation used only in training, acoustic-to-articulatory inversion, synthesis or animation from articulation, phonetic and motor analyses without a decoder, corpora, tools, reviews, and non-point-tracking signals (surface EMG, video, radar, neural recordings) are excluded; surface-EMG subset studies are named only as cross-signal comparisons. Versions merged by title and counted once. Decoders the target cites are added when absent from the collection. Prior = first public before 2015-05 (target first public 2015-11, journal online-first); [concurrent] 2015-05 to 2016-05; [later] after 2016-05.
+- Used in: [An Optimal Set of Flesh Points on Tongue and Lips for Speech-Movement Classification](../../reviews/an-optimal-set-of-flesh-points-on-tongue-and-lips-for-speech-movement-classification/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Towards an Intraoral-based Silent Speech Restoration System for Post-Laryngectomy Voice Replacement | 2017 |  |
+| doi-10.1044-1092-4388-2013-12-0030 | 2013 |  |
+| An Optimal Set of Flesh Points on Tongue and Lips for Speech-Movement Classification | 2016 |  |
+| MagTrack: A Wearable Tongue Motion Tracking System for Silent Speech Interfaces |  |  |
+| Speaker-Independent Silent Speech Recognition from Flesh-Point Articulatory Movements Using an LSTM Neural Network | 2017 |  |
+| Determining an Optimal Set of Flesh Points on Tongue, Lips, and Jaw for Continuous Silent Speech Recognition |  |  |
+| Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph |  |  |
+| Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing | 2016 |  |
+| Data Augmentation for End-to-End Silent Speech Recognition for Laryngectomees |  |  |
+| Analysis of Phonetic Similarity in a Silent Speech Interface based on Permanent Magnetic Articulography | 2014 |  |
+| Analysis of Phonetic Similarity in a Silent Speech Interface based on Permanent Magnetic Articulography |  |  |
+| isca-hofe10 |  |  |
+| Evaluation of a Silent Speech Interface Based on Magnetic Sensing | 2010 |  |
+| Evaluation of a Silent Speech Interface Based on Magnetic Sensing | 2010 |  |
+| Performance of the MVOCA Silent Speech Interface Across Multiple Speakers | 2013 |  |
+| Performance of the MVOCA Silent Speech Interface Across Multiple Speakers |  |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition | 2017 |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition |  |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition | 2017 |  |
+| A study of the effectiveness of articulatory strokes for phonemic recognition | 2011 |  |
+| isca-newman10_avsp |  |  |
+| Cross-Speaker Articulatory Position Data for Phonetic Feature Prediction | 2005 |  |
+| Automatic Speech Recognition Experiments with Articulatory Data | 2006 |  |
+| Quantifying Articulatory Distinctiveness of Vowels | 2011 |  |
+| Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces | 2012 |  |
+| Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces |  |  |
+| Contribution of tongue lateral to consonant production | 2014 |  |
+| Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition | 2014 |  |
+| Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition |  |  |
+| Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training | 2015 |  |
+| Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training |  |  |
+| Continuous Speech Recognition Using Articulatory Data | 2000 |  |
+| Vowel recognition from articulatory position time-series data | 2009 |  |
+| Sentence recognition from articulatory movements for silent speech interfaces | 2012 |  |
+| Word recognition from continuous articulatory movement time-series data using symbolic representations | 2013 |  |
+| Development of a (silent) speech recognition system for patients following laryngectomy | 2008 |  |
+| Small-vocabulary speech recognition using a silent speech interface based on magnetic sensing | 2013 |  |
+| Vocal tract representation in the recognition of cerebral palsied speech | 2012 |  |
+| Silent speech recognition from articulatory movements using deep neural network | 2015 |  |
+| Recognizing dysarthric speech due to amyotrophic lateral sclerosis with across-speaker articulatory normalization | 2015 |  |
+
 ## articulography-recognizer-sensing
 
 - Table: [`articulography-recognizer-sensing.csv`](articulography-recognizer-sensing.csv) (7329 slot-filled, 88 pattern match, usual design in 3, 6 read in full)
