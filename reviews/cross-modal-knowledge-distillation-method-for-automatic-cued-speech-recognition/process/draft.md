@@ -1,0 +1,88 @@
+# Cross-Modal Knowledge Distillation Method for Automatic Cued Speech Recognition
+
+Jianrong Wang, Ziyue Tang, Xuewei Li, Mei Yu, Qiang Fang, Li Liu. Interspeech 2021, pp. 2986-2990. [doi:10.21437/Interspeech.2021-432](https://doi.org/10.21437/Interspeech.2021-432) · [arXiv:2106.13686](https://arxiv.org/abs/2106.13686)
+
+## Verdict
+
+On the one-cuer French corpus the paper [[1]](#ref-1) reports 79% phoneme accuracy with CTC plus a cosine teacher term and 74.2% with frame-level distillation, against 61.5% for the best earlier system [[2]](#ref-2), which averaged ten sentence-disjoint splits; today the best later figure on that corpus is 24.8% phoneme error under a sentence-disjoint split [[3]](#ref-3), and later tables carry this paper only at 74.2% [[4]](#ref-4). The training component is ahead by design for cued speech: none of the 6 earlier cued speech recognisers (Appendix) trained a neural sequence model or used an audio teacher. The gain, however, comes from the CTC-trained student (77% without any teacher, Table 2), not from the teacher, which adds 2 points on French and loses on the five-cuer British set. The teacher-student design was [prior] practice in lip reading [[5]](#ref-5), [[6]](#ref-6), uncited by the paper. The strongest confound is one 80/10/10 split with no statement on the repeated recording of each French sentence, on a corpus where shuffling repeated sentences adds more than 8 points [[4]](#ref-4).
+
+## Against the field, component by component
+
+### M03 Training: sequence training with an audio-teacher term
+
+**Usual approach:** All 6 earlier cued speech recognisers (Appendix) were trained as HMMs [[7]](#ref-7), [[2]](#ref-2), [[8]](#ref-8); the paper keeps the 2018 visual front-ends (Sec. 2.2), replaces the HMM with a BiLSTM student trained by cross entropy or CTC, and adds a KL or cosine term towards a speech-recognition teacher trained on Common Voice audio.
+
+**State of the art:** On the same corpus the best later figure is 24.8% phoneme-level error (2024) with a 4:1 sentence-disjoint split [[3]](#ref-3), 1.0 point below the 25.8% at which that table lists this paper <!--calc-->. The [later] successors dropped the audio teacher for a second CTC on a linguistic codebook [[9]](#ref-9) or distillation between visual and linguistic models [[10]](#ref-10), or used CTC alone [[11]](#ref-11).
+
+CTC alone reaches 77% on French, 15.5 points above the HMM system's 61.5% <!--calc-->; the cosine term adds 2 points (79%) and the KL term loses 2 (75%) (Table 2). On the five-cuer British set both teacher terms fall below CTC alone (77.5% and 75.2% against 78.6%); the authors blame an English teacher weaker than the student (Sec. 3.3.2). The frame-level gain (64.4% to 74.2%, Table 1) starts from a cross-entropy student 12.6 points below the CTC student <!--calc-->: the teacher repairs a weak objective.
+
+Verdict: ahead by design. None of the 6 earlier cued speech recognisers (Appendix) trained a neural sequence model or distilled from audio, both deciding priors [[2]](#ref-2), [[8]](#ref-8) decode with HMMs, and the CTC student holds on three data sets. The "first attempt" claim (Sec. 1) holds for cued speech only: ASR teachers had been distilled into lip readers with CTC plus KL to the teacher posteriors [[5]](#ref-5) and at sequence, context and frame levels [[6]](#ref-6).
+
+### M12 Evaluation: one split on a corpus of repeated sentences
+
+**Usual approach:** Both earlier recognisers on this corpus kept each sentence and its repetition on one side of the split and averaged ten partitions [[2]](#ref-2), [[8]](#ref-8); the paper uses one 80/10/10 partition whose parts "do not overlap" (Sec. 3.2), with no repeated runs.
+
+**State of the art:** [later] work fixes a 4:1 split without repeated sentences (2024) [[3]](#ref-3) and shows that shuffling repeated sentences inflates accuracy on this corpus by more than 8 points [[4]](#ref-4).
+
+This undoes two named conclusions. "We verify the effectiveness of knowledge distillation" (Sec. 3.3.2): a 10% test set of the corpus of about 11,770 phonemes [[2]](#ref-2) holds about 1,180 phonemes, so the 95% interval around 79% is about ±2.3 points, wider than the 2-point cosine gain <!--calc-->. And the size of the lead: the CTC-only 77% is level with the 77.1% that the CTC recogniser of [[4]](#ref-4) obtains on the original corpus only after shuffling, and 12.1 points above its order-preserving 64.9% <!--calc-->. Verdict: not reported.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | French one-cuer corpus; British one-cuer and new five-cuer sets | Recorded cued sentences | – | standard |
+| M02 Training-only supervision | Phoneme sequences, plus the cuer's audio through a speech-recognition teacher at training only | Phoneme labels | – | standard |
+| M03 Training and adaptation | BiLSTM student trained with CE or CTC plus a KL or cosine teacher term | HMM training (6) | 24.8% phoneme-level error, French one cuer [[3]](#ref-3) | ahead |
+| M04 Use-time action | Recorded cuers producing sentences | Recorded cuers | – | standard |
+| M05 Sensors | RGB video at 25 fps; audio for the teacher | RGB video | – | standard |
+| M06 Processing and decoding | 2018 CNN lip and hand-shape features plus hand position, concatenated | Segmented hand and lip regions | – | standard |
+| M07 Lexicon and LM | No lexicon or language model | No lexicon or language model | – | standard |
+| M08 Output | Phoneme sequence | Phoneme sequence | – | standard |
+| M09 Confirmation | None | None | – | not applicable |
+| M10 Correction | None | None | – | not applicable |
+| M11 Reference construction | Text converted to phonemes by LIA_PHON and eSpeak | Corpus transcriptions | – | standard |
+| M12 Evaluation | One 80/10/10 split; repeated-sentence handling and run spread not stated | Ten sentence-disjoint splits | 24.8% error, 4:1 sentence-disjoint split [[3]](#ref-3) | not reported |
+| M13 Device and cost | Not reported | Not reported | – | not reported |
+
+## Where the claims outrun the evidence
+
+- "By a large margin" over the state of the art (Abstract; 8.12 points at sequence level, Sec. 1): Fully Conv [[12]](#ref-12) is [concurrent] and used a shuffled split according to [[4]](#ref-4).
+- "New SOTA ... in the multi-speaker scenario" (Sec. 4) is the first result on a new set, and "good generalization performance for different speakers" (Sec. 3.3.2) is untested: the split pools the five cuers.
+- The label-matched baseline for the 79% is the CTC student at 77%, not the HMM system or the cross-entropy student (Table 1; Table 2).
+- Later tables of the same group list only the frame-level rows (25.8% error, French) [[9]](#ref-9), [[3]](#ref-3); the 79% was not rerun under a sentence-disjoint split.
+
+## What the field needs next
+
+- M03: the teacher term on a CTC student under ten sentence-disjoint splits, with spread.
+- M02: a dialect-matched speech teacher, and the teacher gain traced against student training size.
+- M12: a held-out-cuer test on the five-cuer British set.
+
+## Questions for the authors
+
+- Was the second recording of each French test sentence excluded from training and validation?
+- Which data selected the temperature, α and the balance coefficient, which were tuned "manually" (Sec. 2.3.1)?
+- How is phoneme error computed for the frame-level students, and are insertions counted?
+- What is the run-to-run spread of the 77% and 79% results?
+
+## Appendix: literature search
+
+**Population.** Automatic cued speech recognisers (hand cues, lips or both, from video to phonemes, syllables or words), as in the topic table: 165 candidates (keyword matches in 44 unique studies, main text, plus 103 further entries naming cued speech in the main text), each given an include or exclude decision. For this paper, prior means first public before 2020-12: 6 unique systems [[7]](#ref-7), [[2]](#ref-2), [[8]](#ref-8) and three HMM studies from 2006-2008. Concurrent: [[12]](#ref-12) (2021-01, no source text, excluded from the count) and the same group's contrastive hand-shape system (2021-06). References of the target without source text, excluded from the count: Heracleous et al. 2010 and 2012, both HMM recognisers. Known-item recall 1.0 (2 of 2 cited recognisers with source text found).
+
+**M03 / cued-speech-auxiliary-alignment-losses.** Inclusion rule: the prior systems classified by training objective: HMM training; one sequence loss on the final layer; final-layer CTC plus distillation from an audio teacher; extra CTC or distillation terms on non-output representations; segment classifiers. Counts: slot-filled 1,526 unique studies; keyword matches 44 unique studies (main text). Usual design at the paper's date (confirmed): HMM training 6 of 6; neural sequence loss 0 of 6; audio-teacher distillation 0 of 6. Over the whole topic population (15 unique systems before 2025-02): HMM training 6, single final-layer sequence loss 4, audio-teacher distillation 1 (this paper), extra CTC or distillation on non-output representations 2. Outside cued speech, read as the two earliest audio-teacher designs for lip reading: [[5]](#ref-5), [[6]](#ref-6). Read: [[2]](#ref-2), [[8]](#ref-8), [[3]](#ref-3), [[4]](#ref-4), [[11]](#ref-11), [[9]](#ref-9), [[10]](#ref-10). Known-item recall 1.0.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition.bib](cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition.bib).
+
+1. <a id="ref-1"></a>Wang, J., Tang, Z., Li, X., Yu, M., Fang, Q., Liu, L. “Cross-Modal Knowledge Distillation Method for Automatic Cued Speech Recognition.” *Interspeech 2021*, 2021, 2986-2990. doi:[10.21437/Interspeech.2021-432](https://doi.org/10.21437/Interspeech.2021-432). arXiv:[2106.13686](https://arxiv.org/abs/2106.13686). [wiki: arxiv-2106.13686-cmkdcs](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2106.13686-cmkdcs/article.md)
+2. <a id="ref-2"></a>Liu, L., Hueber, T., Feng, G., Beautemps, D. “Visual Recognition of Continuous Cued Speech Using a Tandem CNN-HMM Approach.” *Interspeech 2018*, 2018, 2643-2647. doi:[10.21437/Interspeech.2018-2434](https://doi.org/10.21437/Interspeech.2018-2434). [wiki: isca-liu18h_cuedspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-liu18h_cuedspeech/article.md) [wiki: isca-liu18h-cuedspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-liu18h-cuedspeech/article.md)
+3. <a id="ref-3"></a>Liu, L., Liu, L., Li, H. “Computation and Parameter Efficient Multi-Modal Fusion Transformer for Cued Speech Recognition.” *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 2024, 32, 1559-1572. doi:[10.1109/TASLP.2024.3363446](https://doi.org/10.1109/TASLP.2024.3363446). arXiv:[2401.17604](https://arxiv.org/abs/2401.17604). [later] [wiki: arxiv-2401.17604](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2401.17604/article.md)
+4. <a id="ref-4"></a>Sankar, S., Beautemps, D., Hueber, T. “Multistream Neural Architectures for Cued Speech Recognition Using a Pre-trained Visual Feature Extractor and Constrained CTC Decoding.” *IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP 2022)*, 2022, 8477-8481. doi:[10.1109/ICASSP43922.2022.9746976](https://doi.org/10.1109/ICASSP43922.2022.9746976). arXiv:[2204.04965](https://arxiv.org/abs/2204.04965). [later] [wiki: arxiv-2204.04965](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2204.04965/article.md)
+5. <a id="ref-5"></a>Afouras, T., Chung, J. S., Zisserman, A. “ASR is All You Need: Cross-Modal Distillation for Lip Reading.” *IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP 2020)*, 2020, 2143-2147. doi:[10.1109/ICASSP40776.2020.9054253](https://doi.org/10.1109/ICASSP40776.2020.9054253). arXiv:[1911.12747](https://arxiv.org/abs/1911.12747). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/asr-is-all-you-need-cross-modal-distillation-for-lip-reading) [wiki: arxiv-1911.12747](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-1911.12747/article.md)
+6. <a id="ref-6"></a>Zhao, Y., Xu, R., Wang, X., Hou, P., Tang, H., Song, M. “Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers.” *Proceedings of the AAAI Conference on Artificial Intelligence 34(04)*, 2020, 6917-6924. doi:[10.1609/aaai.v34i04.6174](https://doi.org/10.1609/aaai.v34i04.6174). arXiv:[1911.11502](https://arxiv.org/abs/1911.11502). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/hearing-lips-improving-lip-reading-by-distilling-speech-recognizers) [wiki: arxiv-1911.11502](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-1911.11502/article.md) [wiki: doi-10.1609-aaai.v34i04.6174](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1609-aaai.v34i04.6174/article.md)
+7. <a id="ref-7"></a>Heracleous, P., Beautemps, D., Aboutabit, N. “Cued Speech Recognition for Augmentative Communication in Normal-hearing and Hearing-impaired Subjects.” *Interspeech 2009*, 2009, 1383-1386. doi:[10.21437/Interspeech.2009-427](https://doi.org/10.21437/Interspeech.2009-427). [wiki: isca-heracleous09_cuedrecog](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heracleous09_cuedrecog/article.md) [wiki: isca-heracleous09_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heracleous09_interspeech/article.md)
+8. <a id="ref-8"></a>Liu, L., Feng, G., Beautemps, D., Zhang, X. “Re-synchronization Using the Hand Preceding Model for Multi-modal Fusion in Automatic Continuous Cued Speech Recognition.” *IEEE Transactions on Multimedia*, 2021, 23, 292-305. doi:[10.1109/TMM.2020.2976493](https://doi.org/10.1109/TMM.2020.2976493). arXiv:[2001.00854](https://arxiv.org/abs/2001.00854). First version: EUSIPCO 2019, doi:10.23919/EUSIPCO.2019.8903053. [wiki: arxiv-2001.00854](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2001.00854/article.md)
+9. <a id="ref-9"></a>Liu, L., Liu, L. “Cross-Modal Mutual Learning for Cued Speech Recognition.” *IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP 2023)*, 2023, 1-5. doi:[10.1109/ICASSP49357.2023.10095271](https://doi.org/10.1109/ICASSP49357.2023.10095271). arXiv:[2212.01083](https://arxiv.org/abs/2212.01083). [later] [wiki: arxiv-2212.01083-cmlcsr](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2212.01083-cmlcsr/article.md)
+10. <a id="ref-10"></a>Zhang, Y., Liu, L., Liu, L. “Cuing Without Sharing: A Federated Cued Speech Recognition Framework via Mutual Knowledge Distillation.” *Proceedings of the 31st ACM International Conference on Multimedia (MM '23)*, 2023, 8781-8789. doi:[10.1145/3581783.3612134](https://doi.org/10.1145/3581783.3612134). arXiv:[2308.03432](https://arxiv.org/abs/2308.03432). [later] [wiki: arxiv-2308.03432](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2308.03432/article.md)
+11. <a id="ref-11"></a>Sankar, S., Beautemps, D., Elisei, F., Perrotin, O., Hueber, T. “Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and CTC-based decoding.” *Interspeech 2023*, 2023, 4978-4982. doi:[10.21437/Interspeech.2023-1669](https://doi.org/10.21437/Interspeech.2023-1669). arXiv:[2306.08290](https://arxiv.org/abs/2306.08290). [later] [wiki: arxiv-2306.08290](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2306.08290/article.md) [wiki: isca-sankar23-cuedspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-sankar23-cuedspeech/article.md) [wiki: isca-sankar23_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-sankar23_interspeech/article.md)
+12. <a id="ref-12"></a>Papadimitriou, K., Potamianos, G. “A Fully Convolutional Sequence Learning Approach for Cued Speech Recognition from Videos.” *28th European Signal Processing Conference (EUSIPCO 2020)*, 2021, 326-330. doi:[10.23919/EUSIPCO47968.2020.9287365](https://doi.org/10.23919/EUSIPCO47968.2020.9287365). [concurrent]

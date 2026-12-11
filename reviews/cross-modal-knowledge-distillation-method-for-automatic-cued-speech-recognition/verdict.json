@@ -1,0 +1,12 @@
+{
+ "short": "New best French cued speech accuracy in 2021 (79% vs 61.5%), but a CTC student gives 77% without the audio teacher, and the single split may mix repeated sentences.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "French cued speech phoneme recognition, one cuer (238 sentences recorded twice), phoneme accuracy with insertions, no lexicon or language model",
+  "paper": "79% (CTC plus cosine teacher term), 74.2% (frame-level distillation), one 80/10/10 split",
+  "prior_best": "61.5% accuracy, ten sentence-disjoint 80/20 splits [@liu2018tandem]",
+  "today": "24.8% phoneme-level error, 4:1 sentence-disjoint split [@liu2024ecocued], which lists this paper at 25.8%",
+  "basis": "Protocols differ: the prior averaged ten sentence-disjoint splits, the paper reports one split without stating how repeated sentences were assigned; the [concurrent] Fully Conv result (70.88%) is excluded as not prior."
+ },
+ "position": "On the one-cuer French corpus the paper [@wang2021cmkd] reports 79% phoneme accuracy with CTC plus a cosine teacher term and 74.2% with frame-level distillation, against 61.5% for the best earlier system [@liu2018tandem], which averaged ten sentence-disjoint splits; today the best later figure on that corpus is 24.8% phoneme error under a sentence-disjoint split [@liu2024ecocued], and later tables carry this paper only at 74.2% [@sankar2022multistream]. The training component is ahead by design for cued speech: none of the 6 earlier cued speech recognisers (Appendix) trained a neural sequence model or used an audio teacher. The gain, however, comes from the CTC-trained student (77% without any teacher, Table 2), not from the teacher, which adds 2 points on French and loses on the five-cuer British set. The teacher-student design was [prior] practice in lip reading [@afouras2020asr; @zhao2020hearing], uncited by the paper. The strongest confound is one 80/10/10 split with no statement on the repeated recording of each French sentence, on a corpus where shuffling repeated sentences adds more than 8 points [@sankar2022multistream]."
+}
