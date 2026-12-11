@@ -10530,6 +10530,41 @@
    "loc": "Sec. 5.1",
    "quote": "achieving a WER of 0.72% when trained on 1,759 hours of data.",
    "by": "mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2503.06362",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "we propose to learn “expert” LoRA modules, which specialize to each scale",
+   "by": "not-only-vision-evolve-visual-speech-recognition-via-peripheral-information"
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "a hierarchical gating mechanism that dynamically utilizes the expert groups based on input context",
+   "by": "not-only-vision-evolve-visual-speech-recognition-via-peripheral-information"
+  },
+  {
+   "pid": "arxiv-2409.12319",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "Llama-AVSR only trains the projectors and the LLM’s LoRA module",
+   "by": "not-only-vision-evolve-visual-speech-recognition-via-peripheral-information"
+  },
+  {
+   "pid": "arxiv-2510.22961",
+   "role": "sota",
+   "loc": "Table II",
+   "quote": "UASR-LLM-L (Ours)✓21.40.87 0.8035.42.7",
+   "by": "not-only-vision-evolve-visual-speech-recognition-via-peripheral-information"
+  },
+  {
+   "pid": "arxiv-2605.28456",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Ours – AV-HuBERT Dream-7B 1,759 433 21.9",
+   "by": "not-only-vision-evolve-visual-speech-recognition-via-peripheral-information"
   }
  ],
  "known_item_recall": {
@@ -10754,7 +10789,8 @@
   "confirmed_in_text": true
  },
  "used_by": [
-  "mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition"
+  "mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition",
+  "not-only-vision-evolve-visual-speech-recognition-via-peripheral-information"
  ],
  "recall_sample_check": {
   "scope": "main text of every study in the collection, reference list removed",
@@ -10763,5 +10799,69 @@
   "examined": 22,
   "result": "speech-recognition hits are the [concurrent] Llama-SMoP, a thesis containing MoHAVE and an attribution study describing Llama-SMoP; the rest are neuroscience, EEG and statistics uses; none shares experts or a router across token rates of a recogniser"
  },
- "target_reference_check": "the target cites expert mixtures for parameter-efficient fine-tuning of frozen backbones outside AVSR (Sec. 2.1, refs. 13, 54, 55, 56; ref. 55 by its first author) and DeepSeekMoE shared experts (ref. 38); none is a speech recogniser with several token rates"
+ "target_reference_check": "the target cites expert mixtures for parameter-efficient fine-tuning of frozen backbones outside AVSR (Sec. 2.1, refs. 13, 54, 55, 56; ref. 55 by its first author) and DeepSeekMoE shared experts (ref. 38); none is a speech recogniser with several token rates",
+ "dated_pattern_counts_not-only-vision-evolve-visual-speech-recognition-via-peripheral-information": {
+  "cutoffs": "first public relative to the target (2025-10): prior before 2025-04, [concurrent] 2025-04 to 2026-04, [later] after 2026-04; month from the arXiv id, else the year of any version (2025 and 2026 without a month: date unresolved); versions grouped by record key; both records of the target excluded; keyword matches in the main text, related-work mentions included (upper bounds)",
+  "population_unique": 739,
+  "bins": {
+   "prior": 491,
+   "undated": 152,
+   "concurrent": 62,
+   "later": 34
+  },
+  "prior": {
+   "lora": 12,
+   "llm_decoder": 22,
+   "moe": 6,
+   "modality_specific_adapter": 1,
+   "lora_experts": 1
+  },
+  "concurrent": {
+   "llm_decoder": 25,
+   "lora": 18,
+   "moe": 10,
+   "lora_experts": 4
+  },
+  "regex": {
+   "lora": "LoRA or low-rank adaptation",
+   "llm_decoder": "LLaMA, Vicuna, Qwen, large language model",
+   "moe": "mixture of experts, MoE, mixture of adapters/projectors/LoRA",
+   "lora_experts": "LoRA or low-rank within 60 characters of expert, router, routing or gating; HydraLoRA; MoE-LoRA; mixture of LoRA",
+   "modality_specific_adapter": "modality-, vision-, visual- or audio-specific LoRA, adapter or low-rank adaptation; separate LoRA or adapters per modality; partial LoRA"
+  },
+  "design_checks": "lora_experts prior match read: arxiv-2503.06362 (Llama-MTSK) trains one LoRA module per compression scale and selects it by the scale, with no router over tokens. modality_specific_adapter prior match: arxiv-2403.04245, a modality-specific adapter in a non-LLM audio-visual target-speaker recognizer. moe prior matches: 2 designs, MoHAVE (arxiv-2502.10447, modality-grouped FFN experts in a non-LLM decoder) and EVA (arxiv-2409.12370, FFN experts); neither routes LoRA experts inside an LLM. No prior study in the population routes tokens among LoRA experts or gives visual tokens their own LoRA path inside an LLM recognizer."
+ },
+ "usual_approach_not-only-vision-evolve-visual-speech-recognition-via-peripheral-information": {
+  "design": "among LLM recognizers for lip video, one LoRA module shared by all input tokens on a frozen LLM (VSP-LLM, Llama-AVSR); scale-selected LoRA experts in Llama-MTSK; expert layers outside LLMs in MoHAVE and EVA",
+  "n": 12,
+  "tier": "pattern match",
+  "population_unique": 491,
+  "pids": [
+   "arxiv-2409.12319",
+   "acl-emnlp24-vspll",
+   "arxiv-2503.06362",
+   "arxiv-2502.10447",
+   "arxiv-2409.12370"
+  ],
+  "note": "prior studies (before 2025-04): LoRA named in 12 of 491, an LLM named in 22, mixture of experts 6 keyword matches (2 designs), LoRA experts 1 keyword match (Llama-MTSK, scale-selected), modality-specific adapter 1 (non-LLM); upper bounds"
+ },
+ "state_of_the_art_not-only-vision-evolve-visual-speech-recognition-via-peripheral-information": {
+  "pid": "arxiv-2510.22961",
+  "year": 2025,
+  "metric": "LRS3 VSR WER, LLM decoder, 1,759 h pretraining and 433 h labelled, no side information (UASR-LLM-L, [concurrent]); [later] DLLM-VSR 21.9 with the same AV-HuBERT encoder; Llama-AVSR 25.3 (prior)",
+  "value": 21.4,
+  "unit": "% WER",
+  "timing": "concurrent"
+ },
+ "known_item_recall_not-only-vision-evolve-visual-speech-recognition-via-peripheral-information": {
+  "seeds": [
+   "arxiv-2409.12319",
+   "arxiv-2503.06362",
+   "arxiv-2502.10447",
+   "arxiv-2409.12370",
+   "arxiv-2402.15151"
+  ],
+  "found": 5,
+  "recall": 1.0
+ }
 }
