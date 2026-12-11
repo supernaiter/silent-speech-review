@@ -1,0 +1,12 @@
+{
+ "short": "First text decoder for held-out stories from listened MEG (2024), but its 6.86 BLEU-1 beats random sentences by one point and the headline fell from 10.44 between versions.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "free-running open-vocabulary text from listened MEG without word timings, MEG-MASC story-held-out split (test story cable spool fort), BLEU-1",
+  "paper": "10.44 BLEU-1 at first public (v1, June 2024); 6.86 in v2 (Dec 2025); random test sentences 5.86",
+  "prior_best": null,
+  "today": "0.18 BLEU for a word-level decoder using word onsets, against 0.07 for MAD and 0.04 for random selection in the same table [@jayalath2025unlocking]; NeuGPT 12.92 BLEU-1 on the same split [@yang2024neugpt]",
+  "basis": "No earlier decoder generated text from listened MEG on held-out stories without word timings (Appendix); the closest, Wang et al. [@wang2023semantic], used word timings on another corpus and scored BERTScore."
+ },
+ "position": "When it appeared in June 2024, MAD [@yang2024mad] was the first decoder to generate text from listened MEG on held-out stories without word timings (Appendix), reporting 10.44 BLEU-1 (v1 Abstract); the current version reports 6.86 against 5.86 for random test sentences (Table 2), and the best result on that split today is 0.18 BLEU for a [later] word-level decoder that uses word onsets, against 0.07 for MAD and 0.04 for random selection [@jayalath2025unlocking]. The changed component, the training target (M02), is ahead by design: none of the 4 earlier listened-speech text decoders trains on targets derived from the heard audio (Appendix), and the ablation places the gain on alignment to Whisper encoder states (6.42 BLEU-1 alone against 1.48 for the Mel target alone, Table 4). The headline does not support \"significantly outperforming\" (Abstract): MAD leads random sentences by 1.00 BLEU-1 point, trails them on ROUGE-1, BERTScore and CER (Table 2), and its BLEU-1 has been reported as 10.44, 6.94 and 6.86 with the other cells unchanged (v1 Table 2; [@yang2024neugpt], Table 3). The claim that speech alignment beats text alignment (Sec. 1) lacks a text-only row on the same trainable module (Table 4)."
+}

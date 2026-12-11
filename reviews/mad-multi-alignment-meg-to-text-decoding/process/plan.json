@@ -1,0 +1,40 @@
+{
+ "target": "arxiv-2406.01512",
+ "first_public": "2024-06",
+ "window": "prior = first public before 2023-12; [concurrent] 2023-12 to 2024-12; [later] after 2024-12",
+ "changed": [
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "carried_over": {
+  "M01": "Passive listening to stories (MEG-MASC)",
+  "M03": "Pooled 27 listeners; brain module trained, Whisper frozen in the best configuration",
+  "M04": "Perception only",
+  "M05": "MEG-MASC MEG, 1-40 Hz, 100 Hz",
+  "M06": "Brain module of Defossez et al. feeding Whisper, as in the group's NeuSpeech",
+  "M07": "Whisper decoder's own language model, no external model",
+  "M08": "Open-vocabulary text",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Story transcripts in 4-second windows",
+  "M13": "Laboratory MEG"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "listened-speech-text-decoder-speech-derived-training-target",
+   "inclusion_rule": "Decoders of listened speech from scalp EEG or MEG with generated language or acoustic output (population of the route topic table), re-windowed at 2024-06; boundary cases: retrieval and closed-set decoders, reading, production, intracranial and fMRI excluded; target-cited works screened.",
+   "design_compared": "training-only supervision of the text decoder",
+   "metric": "BLEU-1 on the story-held-out split"
+  },
+  {
+   "slot": "M12",
+   "topic": "listened-speech-text-generation-test-controls",
+   "inclusion_rule": "Same population and window as M02.",
+   "design_compared": "text overlap between training and test; brain-free control; random-sentence baseline; repeated runs",
+   "metric": "margin over brain-free and random-sentence baselines"
+  }
+ ]
+}
