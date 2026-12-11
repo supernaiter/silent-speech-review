@@ -1,0 +1,40 @@
+{
+ "target": "arxiv-1808.10687",
+ "changed": [
+  "M02",
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Six healthy British speakers reading CMU Arctic sentences aloud with PMA magnets (Gonzalez et al. 2017 database); two speakers used",
+  "M03": "Speaker-dependent training, Adam with two-timescale learning rates, spectral normalization (SEGAN lineage)",
+  "M04": "PMA-decoded whisper from audible reading as input; no silent or laryngectomee test",
+  "M05": "Permanent magnet articulography on lips and tongue (Fagan et al. 2008 device)",
+  "M06": "Fully convolutional waveform encoder-decoder with learnable summed skips and a noise latent (SEGAN, adapted)",
+  "M07": "No lexicon or language model",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "The speaker's own recorded speech as reference",
+  "M13": "Laboratory PMA with glued magnets"
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "articulatory-f0-prediction",
+   "inclusion_rule": "Decoders that synthesize speech audio or vocoder parameters from a measured non-acoustic speech signal, classified by where F0 and voicing of the output come from; larynx-recording signals, acoustic-input conversion, talking heads, inversion, model-driven synthesizers, text-to-speech, recognizers, perceived-speech decoders and reviews excluded; the target counts as a PMA decoder; versions merged; every decoder the target cites decided.",
+   "pattern": "published topic table re-dated to 2018-02 (prior) with the target reference list added",
+   "design_field": "per-study labels: F0 copied from the recording; constant or template pitch; noise excitation; regressed F0 with voicing; implicit in a regressed spectrogram; unit selection; not stated; adversarially generated voicing",
+   "metric": "F0 RMSE (Hz) and voicing error (%)"
+  },
+  {
+   "slot": "M02",
+   "topic": "adversarial-loss-non-acoustic-to-speech",
+   "inclusion_rule": "The same 44-study prior population, classified by whether the mapping network is trained with an adversarial (discriminator or critic) loss.",
+   "pattern": "main-text keywords adversarial, GAN, discriminator over every prior study with text; pre-2014 studies without text labelled non-adversarial by date",
+   "design_field": "adversarial loss on the mapping network: yes / no / unclassified",
+   "metric": "listener or ASR WER of synthesized speech"
+  }
+ ]
+}
