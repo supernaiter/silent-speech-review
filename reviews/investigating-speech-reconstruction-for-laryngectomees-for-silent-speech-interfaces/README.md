@@ -173,11 +173,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Lip & face video
 
 - [Audio-Visual Information Fusion Using Cross-modal Teacher-Student Learning for Voice Activity Detection in Realistic Environments](../audio-visual-information-fusion-using-cross-modal-teacher-student-learning-for-voice-activity-detect/) (2021). No shared benchmark: 95.73% frame accuracy on a private car test set, 0.99 points over its own audio-only detector. Bilinear fusion and teacher-student training each add under a point.
+- [Audio-Visual Multi-Talker Speech Recognition in A Cocktail Party](../audio-visual-multi-talker-speech-recognition-in-a-cocktail-party/) (2021). With a same-conference rival, first to transcribe two overlapping talkers from every face in one encoder: 9.10% WER, half its audio-only baseline. No matched earlier result or face-order control.
 - [Audio-Visual Speech Recognition is Worth 32x32x8 Voxels](../audio-visual-speech-recognition-is-worth-32x32x8-voxels/) (2021). Tubelet-transformer lip-reading front end with no prior match (decoding, Appendix), but standard: 5.3x baseline parameters, no spread; video-only gain on two test sets, AV gain absent.
 - [End-to-end audio-visual speech recognition for overlapping speech](../end-to-end-audio-visual-speech-recognition-for-overlapping-speech/) (2021). First end-to-end audio-visual model to transcribe both overlapping talkers jointly: 17.2% vs 20.7% WER without video. Out-of-sync filler frames can mark who is talking; no control isolates lips.
 - [End-to-End Audio-Visual Speech Recognition with Conformers](../end-to-end-audio-visual-speech-recognition-with-conformers/) (2021). Conformer back-end on raw inputs and Transformer LM are standard: raw-input AVSR predates it, and the Conformer gain is one unrepeated step confounded with a decoder swap.
 - [Large-vocabulary Audio-visual Speech Recognition in Noisy Environments](../large-vocabulary-audio-visual-speech-recognition-in-noisy-environments/) (2021). Behind the best clean LRS2 results of 2021 (7.84% WER against 4.2%), but its frame-level fusion network beat stream weighting in noise (16.1% against 24.7%); its reliability inputs added nothing.
-- [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master is new for lip reading but shown on one LRS2 run; confidence curriculum adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
 
 ---
 

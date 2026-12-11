@@ -27,6 +27,7 @@
   "missed": []
  },
  "used_by": [
+  "audio-visual-multi-talker-speech-recognition-in-a-cocktail-party",
   "end-to-end-audio-visual-speech-recognition-for-overlapping-speech",
   "unified-audio-visual-modeling-for-recognizing-which-face-spoke-when-and-what-in-multi-talker-overlap"
  ],
@@ -101,6 +102,63 @@
    "role": "sota",
    "loc": "Table 1",
    "quote": "Proposed method 25.4 27.9 3.6"
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "role": "prior",
+   "loc": "Sec. 3.1.1; Table 3",
+   "quote": "vt is the mouth ROI of the target speaker.",
+   "by": "audio-visual-multi-talker-speech-recognition-in-a-cocktail-party"
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "The visual features are raw pixel values of the mouth ROI images of the target speaker whose speech the system is expected to recognize.",
+   "by": "audio-visual-multi-talker-speech-recognition-in-a-cocktail-party"
+  },
+  {
+   "pid": "arxiv-2005.08571",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "a LipNet consisting of a 3D convolutional layer and a 18-layer ResNet is used to extract the lip embeddings from the lip region of the target speaker.",
+   "by": "audio-visual-multi-talker-speech-recognition-in-a-cocktail-party"
+  },
+  {
+   "pid": "isca-rose21-overlapav",
+   "role": "prior",
+   "timing": "concurrent",
+   "loc": "Sec. 1; Sec. 3.2",
+   "quote": "the paper is the ﬁrst to present techniques for exploit- ing both audio and visual features for decoding overlapping ut- terances from multiple speakers.",
+   "by": "audio-visual-multi-talker-speech-recognition-in-a-cocktail-party"
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "+concat 7.55 8.77 10.71 14.22 10.31",
+   "by": "audio-visual-multi-talker-speech-recognition-in-a-cocktail-party"
+  },
+  {
+   "pid": "isca-barker07_avsp",
+   "role": "prior",
+   "loc": "Abstract; Sec. 2",
+   "quote": "The system has been evaluated using an audio-visual version of Pascal Speech Separation Challenge.",
+   "by": "audio-visual-multi-talker-speech-recognition-in-a-cocktail-party"
+  },
+  {
+   "pid": "isca-li20q-cocktail",
+   "role": "prior",
+   "loc": "Sec. 2, Eq. 3",
+   "quote": "MA, MB = Net(|Y|, VA, VB)",
+   "by": "audio-visual-multi-talker-speech-recognition-in-a-cocktail-party"
+  },
+  {
+   "pid": "arxiv-1804.03619",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "Given multiple detected speakers’ face streams as input, the network outputs a separate mask for each speaker",
+   "by": "audio-visual-multi-talker-speech-recognition-in-a-cocktail-party"
   }
  ],
  "candidates": [
@@ -1864,5 +1922,282 @@
    "isca-ganesh16_interspeech": "exclude, perception study",
    "other": "perception, neural, separation-only, synthesis and single-talker records excluded"
   }
- }
+ },
+ "inclusion_rule_audio-visual-multi-talker-speech-recognition-in-a-cocktail-party": "Audio-visual speech recognizers whose test input contains two or more simultaneously transcribed talkers (overlapped or multi-talker speech) and whose output transcripts are tied to talkers, merged by real title, plus every decoder the target cites. Boundary: single-target systems that treat interfering speech as noise, multi-person video with one talker at a time, separation or extraction without transcription, active speaker detection or diarization without transcription, synthesis, datasets, perception studies and audio-only systems are excluded. Dated for this target: first public 2021-08 (Interspeech 2021, 30 August 2021; no preprint found); prior before 2021-03, [concurrent] 2021-03 to 2022-02, [later] after.",
+ "dated_population_audio-visual-multi-talker-speech-recognition-in-a-cocktail-party": {
+  "cutoffs": "target first public 2021-08; prior before 2021-03, [concurrent] 2021-03 to 2022-02, [later] after",
+  "included_prior": 5,
+  "included_prior_pids": [
+   "isca-barker07_avsp",
+   "isca-chao16-spktarget",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571",
+   "t:yu2021avmcjournal"
+  ],
+  "included_concurrent": 1,
+  "included_concurrent_pids": [
+   "isca-rose21-overlapav"
+  ],
+  "included_later": 12,
+  "included_later_pids": [
+   "arxiv-2204.01977",
+   "isca-rose22-activespeaker",
+   "arxiv-2303.06341",
+   "isca-li24v-multichannelav",
+   "arxiv-2505.13971",
+   "arxiv-2506.02178",
+   "isca-makishima25b-unifiedav",
+   "arxiv-2603.21664",
+   "arxiv-2603-01415-mcorec",
+   "isca-njuaalab-chime9",
+   "isca-sustech-chime9",
+   "isca-makishima26b_interspeech"
+  ],
+  "candidates_decided": 101,
+  "note": "same candidate decisions as the topic table; dates re-binned for this target; date-unresolved candidates are all excluded on content, so their dates do not change the counts",
+  "added_after_review": "Barker and Shao 2007 (isca-barker07_avsp / isca-barker07-avsfd: target-talker recognition against one masker with the target's video) and Yu et al. 2020-11 (arXiv 2011.07755, TASLP 2021: journal extension of the multi-channel system with new integration experiments, counted as a distinct report with no source text in the collection)",
+  "recognizer_terms_added": "speech fragment decoding, target speaker, masker"
+ },
+ "design_counts_audio-visual-multi-talker-speech-recognition-in-a-cocktail-party": {
+  "prior_population": 5,
+  "target_face_features_without_separation": 3,
+  "separation_conditioned_on_one_face": 2,
+  "joint_encoder_over_mixture_and_all_lip_streams": 0,
+  "concurrent": "Rose 2021: all mouth tracks as direct input or attention-weighted input, with a mask model separating encoded audio; output scored by minimum permutation",
+  "later_joint_encoder_over_mixture_and_all_faces": 2,
+  "later_population": 12,
+  "note": "prior: Barker 2007, Chao 2016 and Yu 2020 (LRS2) feed one target face without separation; Yu 2020 (multi-channel) and its 2020-11 journal extension separate with one target face; none transcribes with all faces in one encoder. Outside the recognizer boundary, all-face fusion with face-ordered outputs already existed in separation: Ephrat et al. 2018 and the same group's Li and Qian 2020. Later: Makishima 2025 and 2026 use one encoder over the mixture and all faces"
+ },
+ "usual_approach_at_target_time_audio-visual-multi-talker-speech-recognition-in-a-cocktail-party": {
+  "design": "one target face per pass (target-face features or face-conditioned separation), then recognition",
+  "n": 5,
+  "tier": "pattern match",
+  "population_unique": 5,
+  "pids": [
+   "isca-barker07_avsp",
+   "isca-chao16-spktarget",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571",
+   "t:yu2021avmcjournal"
+  ],
+  "note": "joint encoder over the mixture and all lip streams in a recognizer: 0 of 5 prior"
+ },
+ "state_of_the_art_audio-visual-multi-talker-speech-recognition-in-a-cocktail-party": {
+  "pid": "arxiv-2001.01656",
+  "year": 2020,
+  "metric": "WER on two-speaker LRS2 overlap, average over 10, 5, 0 and -5 dB, one target face, hybrid LF-MMI TDNN with 4-gram LM; the target's own mixtures (-10 to 10 dB, both faces, end-to-end with RNN LM) differ, as its authors state",
+  "value": 10.31,
+  "unit": "% WER",
+  "timing": "prior",
+  "note": "no later system reports on the target's mixtures; later two-talker audio-visual results use other data and metrics"
+ },
+ "known_item_recall_audio-visual-multi-talker-speech-recognition-in-a-cocktail-party": {
+  "seeds": "overlapped-speech audio-visual recognizers cited by the target with a record in the collection (Yu et al. 2020, LRS2)",
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "missed": [],
+  "note": "recall sample over the target's citations; Barker and Shao 2007 was found only through the evaluation, so the title search missed at least 1 of 5 prior recognizers"
+ },
+ "target_references_audio-visual-multi-talker-speech-recognition-in-a-cocktail-party": [
+  {
+   "ref": "[1] Cherry 1953",
+   "pid": "t:cherry1953cocktail",
+   "decision": "exclude",
+   "reason": "perception study, no recognizer"
+  },
+  {
+   "ref": "[2] Yu et al. 2017, permutation invariant training",
+   "pid": "t:yu2017pit",
+   "decision": "exclude",
+   "reason": "audio-only separation"
+  },
+  {
+   "ref": "[3]-[6] Graves 2014, Chan 2016, Kim 2017, Karita 2019",
+   "pid": "t:wu21e-refs-3-6",
+   "decision": "exclude",
+   "reason": "audio-only single-talker ASR"
+  },
+  {
+   "ref": "[7]-[14] Seki 2018, Qian 2018, Settle 2018, Chang 2018, Chang 2019 (two), Tripathi 2020, Zhang 2020",
+   "pid": "t:wu21e-refs-7-14",
+   "decision": "exclude",
+   "reason": "audio-only multi-talker ASR"
+  },
+  {
+   "ref": "[15]-[17] von Neumann 2020 (two), Li 2021 ESPnet-SE",
+   "pid": "t:wu21e-refs-15-17",
+   "decision": "exclude",
+   "reason": "audio-only separation for ASR"
+  },
+  {
+   "ref": "[18] Mesgarani and Chang 2012",
+   "pid": "t:mesgarani2012selective",
+   "decision": "exclude",
+   "reason": "neural perception study"
+  },
+  {
+   "ref": "[19] McGurk and MacDonald 1976",
+   "pid": "t:mcgurk1976hearing",
+   "decision": "exclude",
+   "reason": "perception study"
+  },
+  {
+   "ref": "[20] Stafylakis and Tzimiropoulos 2017",
+   "pid": "isca-stafylakis17-resnetlstm",
+   "decision": "exclude",
+   "reason": "single-talker lip reading"
+  },
+  {
+   "ref": "[21] Michelsanti et al. 2021 overview",
+   "pid": "doi-10.1109-taslp.2021.3066303",
+   "decision": "exclude",
+   "reason": "review of audio-visual enhancement and separation"
+  },
+  {
+   "ref": "[22] Petridis et al. 2018 ICASSP",
+   "pid": "arxiv-1802.06424",
+   "decision": "exclude",
+   "reason": "single-talker AVSR"
+  },
+  {
+   "ref": "[23] Petridis et al. 2018 SLT",
+   "pid": "doi-10.1109-slt.2018.8639643",
+   "decision": "exclude",
+   "reason": "single-talker AVSR"
+  },
+  {
+   "ref": "[24] Afouras et al. 2018",
+   "pid": "arxiv-1809.02108",
+   "decision": "exclude",
+   "reason": "single-talker AVSR; babble as noise"
+  },
+  {
+   "ref": "[25] Zhou et al. 2019",
+   "pid": "arxiv-1811.05250",
+   "decision": "exclude",
+   "reason": "single-talker AVSR"
+  },
+  {
+   "ref": "[26] Hershey et al. 2016, deep clustering",
+   "pid": "t:hershey2016deepclustering",
+   "decision": "exclude",
+   "reason": "audio-only separation"
+  },
+  {
+   "ref": "[27] Hou et al. 2018",
+   "pid": "t:hou2018avse",
+   "decision": "exclude",
+   "reason": "audio-visual enhancement without transcription"
+  },
+  {
+   "ref": "[28] Afouras et al. 2018, The Conversation",
+   "pid": "isca-afouras18-conversation",
+   "decision": "exclude",
+   "reason": "audio-visual enhancement without transcription"
+  },
+  {
+   "ref": "[29] Ephrat et al. 2018",
+   "pid": "arxiv-1804.03619",
+   "decision": "exclude",
+   "reason": "audio-visual separation without transcription; takes every detected face and outputs one mask per face (origin of all-face fusion, named in the review)"
+  },
+  {
+   "ref": "[30] Li and Qian 2020",
+   "pid": "t:li2020avss",
+   "decision": "exclude",
+   "reason": "audio-visual separation without transcription; same group"
+  },
+  {
+   "ref": "[31] Yu et al. 2020, LRS2 overlap",
+   "pid": "arxiv-2001.01656",
+   "decision": "include",
+   "reason": "prior overlapped-speech audio-visual recognizer"
+  },
+  {
+   "ref": "[32] Vaswani et al. 2017",
+   "pid": "t:vaswani2017attention",
+   "decision": "exclude",
+   "reason": "architecture reference"
+  },
+  {
+   "ref": "[33] Chang et al. 2020",
+   "pid": "t:chang2020mstransformer",
+   "decision": "exclude",
+   "reason": "audio-only multi-talker ASR (baseline lineage)"
+  },
+  {
+   "ref": "[34] Graves et al. 2013",
+   "pid": "t:graves2013rnn",
+   "decision": "exclude",
+   "reason": "audio-only ASR"
+  },
+  {
+   "ref": "[35] Chung et al. 2017, LRS2",
+   "pid": "arxiv-1611.05358",
+   "decision": "exclude",
+   "reason": "single-talker lip reading and dataset"
+  },
+  {
+   "ref": "[36] Chung and Zisserman 2016, LRW",
+   "pid": "t:chung2016lrw",
+   "decision": "exclude",
+   "reason": "word lip-reading dataset"
+  },
+  {
+   "ref": "[37] Watanabe et al. 2018, ESPnet",
+   "pid": "t:watanabe2018espnet",
+   "decision": "exclude",
+   "reason": "toolkit"
+  }
+ ],
+ "same_group_priors_audio-visual-multi-talker-speech-recognition-in-a-cocktail-party": [
+  {
+   "pid": "isca-li20q-cocktail",
+   "decision": "exclude",
+   "reason": "audio-visual-contextual separation with both talkers' lip streams in one network, masks ordered by face, no transcription (Li and Qian 2020, same group); excluded from the recognizer count but named as the origin of the all-face fusion"
+  },
+  {
+   "pid": "t:li2020avss",
+   "decision": "exclude",
+   "reason": "audio-visual separation with attention (Li and Qian 2020, same group), no transcription"
+  },
+  {
+   "pid": "t:chang2020mstransformer",
+   "decision": "exclude",
+   "reason": "audio-only Transformer multi-speaker ASR (same group), the baseline"
+  }
+ ],
+ "target_references_count_audio-visual-multi-talker-speech-recognition-in-a-cocktail-party": {
+  "references": 37,
+  "rows": 25,
+  "included": 1
+ },
+ "candidates_added_audio-visual-multi-talker-speech-recognition-in-a-cocktail-party": [
+  {
+   "pid": "isca-barker07_avsp",
+   "pids": [
+    "isca-barker07_avsp",
+    "isca-barker07-avsfd"
+   ],
+   "title": "Audio-Visual Speech Fragment Decoding",
+   "first_public": "2007-08",
+   "bin": "prior",
+   "decision": "include",
+   "design_m06": "target-face features without separation (fragment decoding)",
+   "reason": "two-talker Pascal Speech Separation Challenge, target talker transcribed"
+  },
+  {
+   "pid": "t:yu2021avmcjournal",
+   "pids": [
+    "t:yu2021avmcjournal"
+   ],
+   "title": "Audio-Visual Multi-Channel Integration and Recognition of Overlapped Speech",
+   "first_public": "2020-11",
+   "bin": "prior",
+   "decision": "include",
+   "design_m06": "separation front end conditioned on the target face",
+   "reason": "journal extension of the multi-channel system; no source text in the collection"
+  }
+ ]
 }
