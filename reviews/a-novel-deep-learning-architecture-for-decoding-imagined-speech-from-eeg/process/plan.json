@@ -1,0 +1,35 @@
+{
+ "target": "arxiv-2003.09374",
+ "first_public": "2019-10",
+ "date_basis": "presented at the IEEE Austria International Biomedical Engineering Conference (AIBEC 2019), Vienna, 20-21 October 2019; arXiv:2003.09374v1 2020-03-19 states it is the preprint of that paper; no proceedings DOI",
+ "window": "prior before 2019-04; [concurrent] 2019-04 to 2020-04; [later] after 2020-04",
+ "setting": "scalp-EEG decoders of imagined, covert or inner speech into a closed set of words, syllables, vowels or commands",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "ASU dataset protocol: visual cue, paced beeps, prompt imagined three times; no user training.",
+  "M02": "Class labels with a sigmoid output.",
+  "M03": "Per-participant training from scratch.",
+  "M04": "Cued imagined words, offline.",
+  "M05": "64-channel EEG of the public dataset, 256 Hz, 8-70 Hz; 9 + 9 channels ranked by CSP filter weights; count chosen on S9.",
+  "M07": "None (two words).",
+  "M08": "Class label.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Cued prompt identity.",
+  "M12": "Per-participant 10-fold CV with all channels of a trial in one fold; four participants; no chance level or test.",
+  "M13": "Offline analysis."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-channel-as-sample-vote",
+   "inclusion_rule": "Scalp-EEG decoders of imagined, covert or inner speech into a closed set of words, syllables, vowels or commands that report accuracy, first public before 2019-04. Design compared: whether channels (or channel groups) are classified as separate samples whose decisions are fused by a vote per trial, against one feature vector or matrix per trial from all channels; decoder family (hand-crafted features with a shallow classifier, deep network, other) recorded. Boundary: per-sensor classifiers reported only for the best sensor count as per-channel, not as a vote; reviews, overt-only, perception-only, MEG, intracranial and synthetic-data studies excluded; versions once; distinct papers of one group counted separately.",
+   "pattern": "imagined/covert/inner speech or speech imagery with EEG in the study records (same pattern as the M06 imagined-speech-eeg-word-classification topic table)",
+   "design_field": "model_family",
+   "metric": "accuracy, in vs cooperate (ASU dataset)"
+  }
+ ]
+}
