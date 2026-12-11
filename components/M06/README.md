@@ -2205,6 +2205,73 @@ Topics searched for this component across the whole field, and the confirmed pap
 | pmc-9396306-cientrain |  |  |
 | pmc-9874229-bimodal |  |  |
 
+## eeg-text-decoder-language-model-conditioning
+
+- Table: [`eeg-text-decoder-language-model-conditioning.csv`](eeg-text-decoder-language-model-conditioning.csv) (7345 slot-filled, 688 pattern match, usual design in 11, 3 read in full)
+- Inclusion rule: Population: decoders of scalp EEG or MEG whose output is open-vocabulary multi-word text (token, word or character sequences generated or decoded for sentences that are read, heard, typed or imagined). Excluded: invasive and fMRI-only studies, isolated-unit or closed-set classifiers, sentence or word retrieval without generated text, acoustic output, neurophysiology, datasets, reviews. Studies the target cites are included even without source text in the collection. Versions merged by title. Design compared: how the decoded brain information reaches the language model (A continuous representation into a pretrained LM; B decoded units then LM search, rescoring or rewriting; C decoded labels as a text prompt beside the embeddings; D decoder trained from scratch). Boundary: a domain prompt naming the recording task, dataset or subject is recording information, not a decoded label. Window: prior = first public before 2025-08; [concurrent] 2025-08 to 2026-08 (target first public 2026-02, arXiv v1); [later] after 2026-08.
+- Used in: [Escaping the BLEU Trap: A Signal-Grounded Framework with Decoupled Semantic Guidance for EEG-to-Text Decoding](../../reviews/escaping-the-bleu-trap-a-signal-grounded-framework-with-decoupled-semantic-guidance-for-eeg-to-text-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| NeuSpeech: Decode Neural signal as Speech |  |  |
+| EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer |  |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024 |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| EEG-to-words/sentences decoding: AugVAE-EEG pipeline with EMG-adapted transformer | 2025 |  |
+| Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation |  |  |
+| On Creating A Brain-To-Text Decoder |  |  |
+| Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding |  |  |
+| Brain-to-Text Decoding: A Non-invasive Approach via Typing |  |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG |  |  |
+| Reconstructing Unseen Sentences from Speech-related Biosignals for Open-vocabulary Neural Communication | 2025 |  |
+| DELTA: Language Diffusion-based EEG-to-Text Architecture | 2025 |  |
+| Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding | 2026 |  |
+| MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training |  |  |
+| Hierarchic-EEG2Text: Assessing EEG-To-Text Decoding across Hierarchical Abstraction Levels | 2026 |  |
+| Escaping the BLEU Trap: A Signal-Grounded Framework with Decoupled Semantic Guidance for EEG-to-Text Decoding | 2026 |  |
+| SENSE: Efficient EEG-to-Text via Privacy-Preserving Semantic Retrieval | 2026 |  |
+| SENSE: Efficient EEG-to-Text via Privacy-Preserving Semantic Retrieval | 2026 |  |
+| Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding | 2026 |  |
+| Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding | 2026 |  |
+| RAG-based EEG-to-Text Translation Using Deep Learning and LLMs | 2026 |  |
+| RAG-Based EEG-to-Text Translation Using Deep Learning and LLMs | 2026 |  |
+| Beyond Parallel Tracking: Interactive Multi-Feature Fusion Drives Semantic Reconstruction from Non-invasive Brain Recordings |  |  |
+| Beyond Parallel Tracking: Interactive Multi-Feature Fusion Drives Semantic Reconstruction from Non-invasive Brain Recordings | 2026 |  |
+| Is EEG-to-Text Feasible in Real-World Scenarios? An In-Depth Analysis Using a Neuropsychology-Inspired Benchmark | 2026 |  |
+| COFETT: Re-examining EEG-to-Text Feasibility with a Teacher-Forcing-Free Benchmark | 2026 |  |
+| Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception | 2026 |  |
+| Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception | 2026 |  |
+| Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings | 2026 |  |
+| Decoding silent reading from non-invasive EEG | 2026 |  |
+| Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings |  |  |
+| Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings | 2026 |  |
+| Decoding silent reading from non-invasive EEG |  |  |
+| Decoding silent reading from non-invasive EEG | 2026 |  |
+| Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text | 2026 |  |
+| Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text | 2026 |  |
+| The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding |  |  |
+| Integrating Language Models into Listened and Imagined Speech Decoding from MEG | 2026 |  |
+| Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text |  |  |
+| Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text | 2026 |  |
+| Noninvasive decoding of typed sentences from human brain activity | 2026 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Non-Invasive Brain-to-Text BCIs: Phoneme-Level Sentence Reconstruction from MEG | 2026 |  |
+| A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS | 2026 |  |
+| A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS | 2026 |  |
+| Brain-CLIPLM: semantic compression for EEG-to-text decoding | 2026 |  |
+| Towards Sentence Level Imagined Speech Generation from EEG signals |  |  |
+| A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS | 2026 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Brain-CLIPLM: semantic compression for EEG-to-text decoding | 2026 |  |
+| Brain-CLIPLM: semantic compression for EEG-to-text decoding | 2026 |  |
+| Noninvasive decoding of typed sentences from human brain activity | 2026 |  |
+
 ## elm-classifier-imagined-speech-eeg
 
 - Table: [`elm-classifier-imagined-speech-eeg.csv`](elm-classifier-imagined-speech-eeg.csv) (7345 slot-filled, 167 pattern match, usual design in 4, 5 read in full)
