@@ -1,0 +1,12 @@
+{
+ "short": "Best low-data MEG word decoding at release (57.3% vs 40.3% for the best prior model, 13% of data) via long-context pre-training; no no-brain control despite overlapping windows that leak word timing.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "listening-MEG word retrieval, top-10 balanced accuracy over the 50 most frequent words, 13% of training data, sentence-level split (LibriBrain; also MEG-MASC and Armeni)",
+  "paper": "57.3% LibriBrain (47.0% MEG-MASC, 54.9% Armeni)",
+  "prior_best": "40.3% LibriBrain (33.2% MEG-MASC, 26.3% Armeni), LaBraM re-trained in the target [@jiang2024labram]",
+  "today": "0.478 vs 0.328 for the supervised decoder on 32 shallow subjects, 0.585 vs 0.739 on the deep subject, LibriBrain100 [@mantegna2026libribrain]",
+  "basis": "Table 1 compares all models on the same corpora, split, metric and three seeds; no earlier paper reports this low-data condition, and the concurrent LibriBrain100 benchmark from the same lab confirms the shallow-data lead and the deep-data loss."
+ },
+ "position": "At first public, MEG-XL [@jayalath2026megxl] set the best low-data result on its listening-MEG word-retrieval benchmark: with 13% of the training data it reaches 57.3% top-10 balanced accuracy over the 50 most frequent LibriBrain words against 40.3% for the best re-trained earlier model, LaBraM [@jiang2024labram] (47.0% and 54.9% against 33.2% and 26.3% on MEG-MASC and Armeni, Table 1); today a [concurrent] benchmark from the same lab keeps it ahead of supervised training on 32 shallow subjects (0.478 vs 0.328) but behind on the deep subject (0.585 vs 0.739) [@mantegna2026libribrain]. The changed component, pre-training (M03), is ahead by result; 33 of 35 earlier perception decoders train the brain encoder on the task alone (Appendix), and the rest follows d'Ascoli et al. [@dascoli2025]. The evaluation (M12) is behind: the decoder reads overlapping 3-second windows jointly, a design that scores 22.0% with no brain signal against 22.3% on real MEG in a [later] test by the same authors [@jayalath2026shortcuts], yet no no-brain control is run, although 6 of 35 earlier decoders ran one [@jayalath2025unlocking]. The gain over foundation models fed the same input format holds; the absolute \"47–57% against a 20% random baseline\" (Sec. 3.1) and the \"1hr vs 50hrs\" match with supervised training (Abstract) are not shown to come from the brain."
+}
