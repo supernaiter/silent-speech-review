@@ -2229,6 +2229,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Brain-to-Text Benchmark '24: Lessons Learned |  |  |
 | A high-performance speech neuroprosthesis | 2023 |  |
 
+## brain-to-text-benchmark-state-space-encoder
+
+- Table: [`brain-to-text-benchmark-state-space-encoder.csv`](brain-to-text-benchmark-state-space-encoder.csv) (7345 slot-filled, 19 pattern match, usual design in 6, 4 read in full)
+- Inclusion rule: Sentence or phoneme-sequence decoders trained and scored on the attempted-speech recordings of the Brain-to-Text benchmark participants (T12, Willett 2023; T15, Card 2024), first public before 2026-01; reviews, handwriting, synthesis-only and non-invasive studies excluded; versions merged. Design compared: the neural encoder family (GRU or other RNN, Transformer, selective or structured state-space model, hybrids). Boundary: a state-space model tried and reported inside a study counts as tested.
+- Used in: [Phoneme- vs. character-level targets and selective state-space models for intracortical brain-to-text](../../reviews/phoneme-vs-character-level-targets-and-selective-state-space-models-for-intracortical-brain-to-text/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| arxiv-2501.09459 |  |  |
+| Generalizable, real-time neural decoding with hybrid state-space models | 2025 |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| An accurate and rapidly calibrating speech neuroprosthesis | 2023 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| On Creating A Brain-To-Text Decoder | 2025 |  |
+
 ## causal-closed-loop-speech-synthesis
 
 - Table: [`causal-closed-loop-speech-synthesis.csv`](causal-closed-loop-speech-synthesis.csv) (7345 slot-filled, 87 pattern match, usual design in 24, 3 read in full)

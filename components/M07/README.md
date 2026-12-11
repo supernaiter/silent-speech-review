@@ -1001,6 +1001,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Brain-to-Text Benchmark '24: Lessons Learned |  |  |
 | A high-performance speech neuroprosthesis | 2023 |  |
 
+## brain-to-text-benchmark-phoneme-decoder-language-model
+
+- Table: [`brain-to-text-benchmark-phoneme-decoder-language-model.csv`](brain-to-text-benchmark-phoneme-decoder-language-model.csv) (119 slot-filled, 19 pattern match, usual design in 7, 4 read in full)
+- Inclusion rule: Same population, restricted to studies that convert phoneme outputs to words. Design compared: the language model used to turn phonemes into words (unigram, higher-order n-gram with a lexicon, n-gram plus LLM rescoring or merging).
+- Used in: [Phoneme- vs. character-level targets and selective state-space models for intracortical brain-to-text](../../reviews/phoneme-vs-character-level-targets-and-selective-state-space-models-for-intracortical-brain-to-text/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| An accurate and rapidly calibrating speech neuroprosthesis | 2023 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Teaching Wav2Vec2 the Language of the Brain | 2025 |  |
+| On Creating A Brain-To-Text Decoder | 2025 |  |
+| Generalizable, real-time neural decoding with hybrid state-space models | 2025 |  |
+
 ## brain-to-text-benchmark-use-time-language-model
 
 - Table: [`brain-to-text-benchmark-use-time-language-model.csv`](brain-to-text-benchmark-use-time-language-model.csv) (119 slot-filled, 19 pattern match, usual design in 15, 3 read in full)

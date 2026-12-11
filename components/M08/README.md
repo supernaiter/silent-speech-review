@@ -57,6 +57,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
 | Speech Recognition via fNIRS Based Brain Signals | 2018 |  |
 
+## brain-to-text-benchmark-phoneme-vs-character-target
+
+- Table: [`brain-to-text-benchmark-phoneme-vs-character-target.csv`](brain-to-text-benchmark-phoneme-vs-character-target.csv) (3268 slot-filled, 19 pattern match, usual design in 8, 3 read in full)
+- Inclusion rule: Same population. Design compared: the unit the neural decoder emits before any lexicon or language model (phonemes or diphones, characters, words or LLM tokens), and whether the study compares phoneme and character targets with the same encoder and data. Boundary: a study counts under every unit it trains and reports.
+- Used in: [Phoneme- vs. character-level targets and selective state-space models for intracortical brain-to-text](../../reviews/phoneme-vs-character-level-targets-and-selective-state-space-models-for-intracortical-brain-to-text/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| An accurate and rapidly calibrating speech neuroprosthesis | 2023 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Teaching Wav2Vec2 the Language of the Brain | 2025 |  |
+| On Creating A Brain-To-Text Decoder | 2025 |  |
+| Generalizable, real-time neural decoding with hybrid state-space models | 2025 |  |
+
 ## content-and-identity-output
 
 - Table: [`content-and-identity-output.csv`](content-and-identity-output.csv) (3268 slot-filled, 75 pattern match, usual design in 67, 4 read in full)
