@@ -1,0 +1,47 @@
+{
+ "target": "pmc-11523721-rethink",
+ "all_pids": [
+  "pmc-11523721-rethink",
+  "pmc-11523721-ispeechcnn",
+  "doi-10.3390-neurosci3020017",
+  "doi-10.1101-2022.03.22.485286"
+ ],
+ "first_public": "2022-03",
+ "window": "prior before 2021-09; concurrent 2021-09 to 2022-09; later after 2022-09",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "silent pronunciation of a cued vowel or word, from the public recordings",
+  "M02": "class labels only",
+  "M03": "per-subject models; leave-one-subject-out and pooled models for vowels only, no calibration",
+  "M04": "offline inner speech, five vowels and six words, 15 participants (UNL-CONICET recordings)",
+  "M05": "six scalp electrodes as recorded",
+  "M07": "none, closed set",
+  "M08": "one of five vowels or six words",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "cue codes of the recordings",
+  "M13": "offline; code and processed data public"
+ },
+ "population": "Decoders evaluated on the UNL-CONICET imagined-speech EEG recordings (Pressel Coretto et al. 2017; five Spanish vowels, six Spanish words, 15 participants, six electrodes), any class set; versions merged by title; reviews, dataset descriptions without a decoder, subject identification and decoders on other recordings excluded; every decoder on these recordings that the target cites is checked against the same rule.",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "unl-conicet-imagined-speech-classification",
+   "inclusion_rule": "Population above (topic table reused, append-only). Design compared at the target's time: decoder family (shallow classifier on hand-crafted features; convolutional network; metric-learning network) and the sampling rate fed to the decoder (downsampled to 128 Hz; native 1024 Hz; not stated). Boundary: a study that reports several decoders is labelled by its main decoder.",
+   "pattern": "ledger: Coretto|UNL-CONICET|Pressel; main text: same",
+   "metric": "within-subject multi-class accuracy per class set (higher), six words and five vowels kept apart"
+  },
+  {
+   "slot": "M12",
+   "topic": "unl-conicet-model-selection-and-split",
+   "inclusion_rule": "Same population. Design compared: how the test data are separated from the data used to choose hyperparameters and architecture (nested cross-validation; held-out selection split stated; selection data not stated) and the test protocol (per-subject k-fold; repeated random split; leave-one-subject-out). Boundary: early stopping on a validation split alone does not count as stated selection data for the architecture.",
+   "pattern": "same as M06",
+   "metric": "within-subject multi-class accuracy; pairwise balanced accuracy only against itself"
+  }
+ ]
+}
