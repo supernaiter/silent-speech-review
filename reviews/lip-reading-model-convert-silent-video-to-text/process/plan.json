@@ -1,0 +1,40 @@
+{
+ "target": "irjmets-86256-lipmodel",
+ "first_public": "2025-11",
+ "prior_before": "2025-05",
+ "changed": {
+  "M06": [
+   {
+    "topic": "grid-sentence-lipreading-network-family",
+    "inclusion_rule": "GRID text-output lip-reading decoders (visual-only, or audio-visual with lip video at test), first public 2016-01 to 2025-04 (prior to the target, first public 2025-11; [concurrent] 2025-05 to 2026-05), each labelled by the method passage that defines its recognition network: 3D-convolution front-end (3D, (2+1)D or 3D-plus-2D stack) followed by a bidirectional recurrent back-end (BiLSTM or BiGRU) trained with CTC (alone or with attention), or another design. Boundary: speech synthesis without a text output, enhancement, studies that only mention GRID, the Lombard GRID corpus and pre-2016 HMM systems are excluded; a synthesis-then-recognition system that reports GRID word error rates is included; versions merged; every work the target cites gets a decision, and a cited GRID decoder with no source text in the collection is included and labelled from its abstract and the description of a later study.",
+    "pattern": "(?s)^(?=.*modalities=[^|]*optical_camera)(?=.*(?-i:GRID)|.*grid (audio-?visual )?(corpus|dataset))(?=.*(lip[- ]?read|visual speech recognition|\\bvsr\\b|sentence_recognition))",
+    "design_field": "network family from the method passage",
+    "metric": "GRID WER by split",
+    "better": "lower"
+   }
+  ]
+ },
+ "incidental": {
+  "M12": [
+   {
+    "topic": "grid-sentence-lipreading-protocol",
+    "inclusion_rule": "The prior population of M06/grid-sentence-lipreading-network-family of this review (GRID text decoders first public 2016-01 to 2025-04; target first public 2025-11), each labelled by reading the passage that describes its evaluation data: states the test partition or speaker condition (held-out speakers, overlapped speakers with 255 sentences each, or a stated train/test ratio) or states none. Labels for studies to 2024-07 follow the published decisions of this topic; LipSound2 is labelled here (published as synthesis, it reports GRID word error rates); a cited decoder with no source text in the collection is unclassified. Deciding priors for the comparison claimed by the target (LipNet, LCANet) and the best earlier result were read at the split and result passages.",
+    "metric": "GRID WER by split",
+    "better": "lower"
+   }
+  ]
+ },
+ "inherited": {
+  "M01": "GRID read sentences",
+  "M02": "GRID transcripts",
+  "M03": "supervised training on GRID",
+  "M04": "voiced speech video",
+  "M05": "mouth crop from facial landmarks",
+  "M07": "not reported",
+  "M08": "characters",
+  "M09": "not applicable",
+  "M10": "not applicable",
+  "M11": "GRID transcripts",
+  "M13": "offline evaluation with a web demo"
+ }
+}
