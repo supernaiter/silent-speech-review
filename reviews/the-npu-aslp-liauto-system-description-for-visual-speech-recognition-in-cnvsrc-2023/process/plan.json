@@ -1,0 +1,44 @@
+{
+ "target": "arxiv-2401.06788",
+ "changed": [
+  "M05",
+  "M06",
+  "M07"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Voiced read speech (studio, one speaker) and internet speech (multi-speaker) video, CNVSRC 2023.",
+  "M02": "No training-only supervision.",
+  "M03": "Kornia augmentation, threefold speed perturbation, training on CN-CVS and the CNVSRC development sets.",
+  "M04": "Voiced speech, offline.",
+  "M08": "Chinese character transcript.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Challenge transcripts.",
+  "M12": "One CER per system on Dev and Eval of each task.",
+  "M13": "No size or cost figures."
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "visual-speech-roi-selection",
+   "reuse": "components/M05/visual-speech-roi-selection.json",
+   "inclusion_rule": "Lip-reading and AVSR decoders of the shared sentence-level population dated against 2024-01, classified by whether they compare crop size or facial coverage and whether they fuse systems trained on different crops.",
+   "metric": "CNVSRC-Single.Eval CER"
+  },
+  {
+   "slot": "M06",
+   "topic": "sentence-lipreading-encoder-architecture",
+   "reuse": "components/M06/sentence-lipreading-encoder-architecture.json",
+   "inclusion_rule": "Same population, classified by the temporal encoder and front end named (recurrent, Transformer, Conformer, Branchformer family, 3D convolution).",
+   "metric": "single-system CNVSRC-Single.Eval CER"
+  },
+  {
+   "slot": "M07",
+   "topic": "avsr-rover-system-combination",
+   "reuse": "components/M07/avsr-rover-system-combination.json",
+   "inclusion_rule": "Same population, classified by use-time combination of several recognisers' outputs and whether all members are visual-only open-vocabulary recognisers.",
+   "metric": "CNVSRC-Single.Eval CER after combination"
+  }
+ ]
+}
