@@ -1,0 +1,12 @@
+{
+ "short": "No shared measure: 0.723 F1 on ternary ZuCo sentiment vs 60.3% for the group's 2019 EEG system on other folds (now 0.816). Not the first EEG-for-NLP study; gains untested against noise.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "ZuCo movie-review sentences, ternary sentiment, sentence text plus EEG averaged over readers, macro F1",
+  "paper": "0.723 F1, BERT text with the convolutional EEG network and broadband EEG, five seeds (arXiv v1 Table 8; journal Table 8) [@hollenstein2021decoding]",
+  "prior_best": "60.3% F1 with EEG (57.2% text only), BiLSTM with attention and 300-dimensional pretrained vectors, 10-fold cross-validation [@hollenstein2019advancing]",
+  "today": "0.816 F1 with word-level EEG and BERT text, 80/10/10 split with class oversampling, listing the target at 0.723 [@han2022brain]",
+  "basis": "Same sentences and labels but different folds and text encoders; the target's own BERT text-only baseline (0.710) already exceeds the 2019 EEG system, so the difference is not attributable to EEG."
+ },
+ "position": "On ternary ZuCo sentiment with text plus reader-averaged EEG, the paper's best model reached 0.723 macro F1 (BERT with the convolutional EEG network, arXiv v1 Table 8) [@hollenstein2021decoding] against 60.3% for the group's 2019 text-plus-EEG system [@hollenstein2019advancing], but folds and text encoders differ and its own BERT text-only baseline scores 0.710 (Table 8), so there is no shared measure; today Han et al. report 0.816 [@han2022brain] [later]. The one changed component, an EEG network fused with the text network at a hidden layer, is standard: the two earlier EEG-reading NLP classifiers (Appendix) concatenate EEG with word embeddings [@hollenstein2019advancing] or use it to supervise attention [@muttenthaler2020human], and the paper does not test its fusion point against input concatenation (Sec. 2.3.3). The claim to study EEG augmentation of NLP \"for the first time\" (Sec. 1.2) is contradicted by the 2019 paper on the same tasks. The largest gain, up to +7% F1 for relation detection with BERT (Sec. 4.3), rests on a text-only baseline of 0.623 that was 0.731 in arXiv v1, above every EEG model. EEG is tested against text alone, not against the noise input that matches it for binary sentiment with BERT (0.913 vs 0.915, Table 4)."
+}
