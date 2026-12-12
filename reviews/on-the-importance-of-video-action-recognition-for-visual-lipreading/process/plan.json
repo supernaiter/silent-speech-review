@@ -1,0 +1,49 @@
+{
+ "target": "arxiv-1903.09616",
+ "versions": [
+  "arxiv-1903.09616"
+ ],
+ "first_public": "2019-03",
+ "first_public_note": "arXiv:1903.09616v1 (22 Mar 2019), single author. The BMVC 2019 paper by Weng and Kitani (arXiv:1905.02540) is a separate same-group study with different title, authors, input, back end and results.",
+ "chronology": "prior = first public before 2018-09; [concurrent] = 2018-09 to 2019-09; [later] = after 2019-09",
+ "setting": "One shared population of lip-reading, VSR and AVSR decoders (610 unique), with the LRW / LRW-1000 subset (100 unique) where a count concerns the benchmark. The optical-flow and deep-3D claims are stated for lipreading in general (Sec. 1, Sec. 2), so they are counted on the whole population.",
+ "changed": [
+  "M06",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRW broadcast speech video",
+  "M02": "Word-class labels only",
+  "M04": "Overt speech; audio unused; no word boundaries",
+  "M05": "Fixed 96 x 96 RGB mouth crop",
+  "M07": "Closed 500-class softmax",
+  "M08": "One word class per clip",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "LRW labels and splits",
+  "M13": "No cost figures"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "visual-speech-optical-flow-input",
+   "inclusion_rule": "Decoders of the shared population classified by optical flow named in the main text (classified as used or mentioned) and by a fully 3D front end deeper than three layers (keywords, classified).",
+   "metric": "LRW top-1 accuracy"
+  },
+  {
+   "slot": "M03",
+   "topic": "visual-front-end-external-pretraining",
+   "inclusion_rule": "Decoders of the shared population classified by Kinetics or other video pre-training, or ImageNet initialisation, of the visual front end (classified as used or mentioned).",
+   "metric": "LRW top-1 accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrw-word-accuracy",
+   "inclusion_rule": "Prior decoders reporting top-1 on the full LRW test set, classified by whether they list published results of earlier systems.",
+   "metric": "LRW top-1 accuracy"
+  }
+ ]
+}

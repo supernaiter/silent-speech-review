@@ -4628,7 +4628,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`visual-front-end-external-pretraining.csv`](visual-front-end-external-pretraining.csv) (1526 slot-filled, 1178 pattern match, usual design in 174, 7 read in full)
 - Inclusion rule: Decoders of the shared population and its LRW subset classified by whether their full text names Kinetics pre-training or ImageNet initialisation of the visual front end; hits read and classified as used or mentioned; the whole wiki searched for the same patterns before 2019-06. Boundary: pre-training on the target corpus itself or on another lip-reading corpus does not count; audio pre-training does not count.
-- Used in: [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../../reviews/learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/), [Lip Reading Using Convolutional Neural Networks with and without Pre-Trained Models](../../reviews/lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation/)
+- Used in: [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../../reviews/learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/), [Lip Reading Using Convolutional Neural Networks with and without Pre-Trained Models](../../reviews/lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation/), [On the Importance of Video Action Recognition for Visual Lipreading](../../reviews/on-the-importance-of-video-action-recognition-for-visual-lipreading/)
 
 ## visual-speech-speaker-adaptation
 
