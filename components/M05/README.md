@@ -119,7 +119,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`av-recognition-recording-environment.csv`](av-recognition-recording-environment.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Automatic speech recognizers that take video of the speaker's face or mouth (audio-visual or visual-only), output speech units and report a recognition result, first public up to 2004 and dated against the target; one label per study for where the evaluated video was recorded: controlled studio or laboratory recording; uncontrolled lighting or head movement within one indoor setting; real-use environments (office webcam, moving vehicle) compared with a studio baseline by one system; not determined. Boundary: perception studies, synthesis, corpora without a recognition result, lip tracking or analysis without recognition, speaker identification and systems without face video are excluded; artificial distortion of laboratory video counts as controlled recording.
-- Used in: [Audio-Visual Speech Recognition in Challenging Environments](../../reviews/audio-visual-speech-recognition-in-challenging-environments/)
+- Used in: [Audio-Visual Speech Recognition in Challenging Environments](../../reviews/audio-visual-speech-recognition-in-challenging-environments/), [Improving Audio-Visual Speech Recognition with an Infrared Headset](../../reviews/improving-audio-visual-speech-recognition-with-an-infrared-headset/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
