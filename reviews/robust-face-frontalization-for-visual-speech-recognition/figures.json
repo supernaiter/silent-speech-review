@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "LRW and OuluVS2 (public)"
+     ],
+     "field": "Public read-speech or broadcast lip-reading corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No new recording."
+    },
+    "M02": {
+     "choice": [
+      "Word labels"
+     ],
+     "field": "Word classes",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in LRW."
+    },
+    "M03": {
+     "choice": [
+      "Pre-trained lip reader of Ma et al., fine-tuned on frontalized clips"
+     ],
+     "field": "Training on the target corpus with the pipeline's own alignment",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No fine-tuning control with the original alignment."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech, video only"
+     ],
+     "field": "Voiced speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in the field."
+    },
+    "M05": {
+     "choice": [
+      "One RGB camera; frontalized face, then mouth crop"
+     ],
+     "field": "Single camera, face or mouth crop",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Frontalization tested on the 30-degree view only."
+    },
+    "M06": {
+     "choice": [
+      "Robust 3D landmark fit to a deformable face model, warp to frontal (published by the same group in 2020)"
+     ],
+     "field": "Single-camera deep lip readers: landmark alignment to a reference face, no 3D warp",
+     "n": 7,
+     "matched": 5,
+     "verdict": "standard",
+     "note": "Frontalizer predates the paper; on its own test it trails the alignment it replaces (82 vs 87; 85 vs 88)."
+    },
+    "M07": {
+     "choice": [
+      "None (word classification)"
+     ],
+     "field": "None for word classification",
+     "matched": null,
+     "verdict": "na",
+     "note": "Word boundaries not mentioned."
+    },
+    "M08": {
+     "choice": [
+      "500 word classes (100 in Appendix F.1)"
+     ],
+     "field": "500 LRW word classes",
+     "matched": null,
+     "verdict": "standard",
+     "note": "100 classes in Appendix F.1; the two Table 3 rows may differ in class count."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None in offline benchmarks",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None in offline benchmarks",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Word labels; synchronized frontal camera as ZNCC reference"
+     ],
+     "field": "Corpus transcripts or labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "15 OuluVS2 speakers, 30-degree view."
+    },
+    "M12": {
+     "choice": [
+      "Accuracy on 20 of 50 LRW test clips per word; one run per cell"
+     ],
+     "field": "Top-1 accuracy on the full LRW test set",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Test clips and run count unstated; the credited gain lacks a fine-tuning control."
+    },
+    "M13": {
+     "choice": [
+      "Per-frame iterative fit; runtime not given"
+     ],
+     "field": "Not reported in most lip-reading studies",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Cost matters for video."
+    }
+   }
+  }
+ ]
+}
