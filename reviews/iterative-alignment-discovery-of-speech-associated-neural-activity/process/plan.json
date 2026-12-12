@@ -1,0 +1,42 @@
+{
+ "target": "doi-10.1088-1741-2552-ad663c",
+ "versions_merged": [
+  "pmc-11351572-iad-dtw",
+  "pmc-11351572-iaddtw"
+ ],
+ "first_public": "2024-08",
+ "window": "prior before 2024-02; [concurrent] 2024-02 to 2025-02; [later] after 2025-02",
+ "changed": [
+  "M02"
+ ],
+ "incidental": [
+  "M06"
+ ],
+ "unchanged": {
+  "M01": "Cued single-syllable trials.",
+  "M03": "Per-patient 5-fold training.",
+  "M04": "Overt syllables, offline.",
+  "M05": "Clinical high-density ECoG grids.",
+  "M07": "No lexicon.",
+  "M08": "Speech or non-speech per 10 ms frame.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Hand-annotated audio labels as evaluation reference.",
+  "M12": "5 folds x 5 runs, frame accuracy with majority-class chance.",
+  "M13": "Offline; public data and code."
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "neural-detector-training-label-timing",
+   "inclusion_rule": "Same population as M06 neural-speech-event-detection re-dated to this target; design classified by where the per-frame training labels get their timing: audio-derived, fixed cue or task-state windows, copied or paced from another condition, or learned during training. DTW target alignment in other decoders (silent EMG, imagined EEG) recorded as boundary priors.",
+   "reuse": "new topic on the candidate set and decisions of components/M06/neural-speech-event-detection.json"
+  },
+  {
+   "slot": "M06",
+   "topic": "neural-speech-event-detection",
+   "inclusion_rule": "Same rule as the topic table, re-dated to this target (first public 2024-08).",
+   "reuse": "components/M06/neural-speech-event-detection.json, appended under keys suffixed with the slug"
+  }
+ ]
+}

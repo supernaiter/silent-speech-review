@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Cued single consonant-vowel syllables, one per trial; text or auditory prompts"
+  ],
+  "field": "Cued task trials",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "The method requires one cued utterance per trial; self-paced speech is out of scope by the authors' statement.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Per-trial timing learned in training (shift search, then Soft-DTW duration warping) from one median onset and duration"
+  ],
+  "field": "Audio-derived labels, among 12 classified earlier detectors",
+  "n": 7,
+  "matched": 7,
+  "matched_tier": "pattern match (unique studies, prior to target)",
+  "verdict": "ahead",
+  "note": "No earlier speech detector learns its label timing during training; DTW target alignment in silent EMG and imagined EEG needed a paired recording of the same utterance.",
+  "sota": "No timing labels: clustering, about 0.5 s median boundary error, one ALS participant [@angrick2024realtime] [concurrent]"
+ },
+ "M03": {
+  "choice": [
+   "Per-patient models, 5-fold cross-validation, 80 epochs"
+  ],
+  "field": "Within-participant training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Phase lengths 10, 20 and 50 epochs chosen empirically.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Overt syllables from patients who could speak; missing labels simulated"
+  ],
+  "field": "Cued overt or attempted speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No attempted or silent speech was tested.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "High-density ECoG grids (4 mm), 3 patients; two public datasets"
+  ],
+  "field": "Clinical ECoG grids",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Grids over vSMC and STG chosen for ideal coverage.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Frame-wise DenseNet on 13 causal band-power envelopes of the grid, no temporal convolution"
+  ],
+  "field": "Overt or attempted speech from ECoG, among 24 earlier detectors",
+  "n": 15,
+  "matched": 15,
+  "matched_tier": "pattern match (unique studies, prior to target)",
+  "verdict": "standard",
+  "note": "Architecture taken from an earlier synthesis model with 2 outputs instead of 40.",
+  "sota": "Overt words, 5 ECoG participants: 94.1% mean accuracy [@stuart2022interpretable]"
+ },
+ "M07": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "No lexicon in speech detection.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Speech or non-speech per 10 ms frame"
+  ],
+  "field": "Speech/non-speech state",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Discovered per-trial onset and duration are a by-product.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Hand-annotated onsets and offsets of the microphone audio, used only for evaluation"
+  ],
+  "field": "Audio-annotated speech labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "The duration prior is the median of these same annotations.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "5 folds x 5 runs; frame accuracy, all-silence chance"
+  ],
+  "field": "Within-participant cross-validation with a chance level",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No onset or offset error of the discovered labels is reported.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "Offline; public datasets and public code"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Causal filters and 10 ms frames are compatible with real time, untested online.",
+  "sota": "–"
+ }
+}
