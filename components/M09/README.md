@@ -2,6 +2,35 @@
 
 Topics searched for this component across the whole field, and the confirmed papers. Each table lists every candidate found in the ledgers and full texts, read and marked include or exclude.
 
+## closed-loop-synthesis-feedback-modality
+
+- Table: [`closed-loop-synthesis-feedback-modality.csv`](closed-loop-synthesis-feedback-modality.csv) (82 slot-filled, 63 pattern match, usual design in 3, 6 read in full)
+- Inclusion rule: Population: the closed-loop speech synthesizers of the M06 topic causal-closed-loop-speech-synthesis (synthesis from a non-acoustic signal played back to the user in real time), first public before 2017-08, plus closed loops the target cites from outside the collection (Hands et al. 2014). Designs compared: auditory feedback only; auditory plus a visual cursor in the formant or articulatory space; a comparison of feedback conditions (within participant or between groups); a visual-only arm. Boundary: continuous-control BCIs with non-speech sounds (Nijboer et al. 2008; Hinterberger et al. 2004) are outside the population and named as the non-speech precedents for feedback-modality group comparisons; offline studies, reviews and acoustic-input systems excluded; versions counted once. Candidates: study records with synthesizer and real-time terms (63 unique) and main-text keyword matches for visual, audio-visual or audio-only feedback (447 records); every candidate decided.
+- Used in: [A Non-Invasive Brain-Computer Interface for Real-Time Speech Synthesis: The Importance of Multimodal Feedback](../../reviews/a-non-invasive-brain-computer-interface-for-real-time-speech-synthesis-the-importance-of-multimodal/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.1038-s41586-025-09127-3 |  |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| Towards Closed-Loop Speech Synthesis From Stereotactic EEG: A Unit Selection Approach | 2022 |  |
+| Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces | 2016 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Acoustic and kinematic characteristics of vowel production through a virtual vocal tract in dysarthria | 2014 |  |
+| Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a Pilot Study | 2015 |  |
+| Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a pilot study |  |  |
+| Artificial speech synthesizer control by brain-computer interface | 2009 |  |
+| Tongue2Speech: Real-Time Speech Synthesis from Tongue Ultrasound Videos via Spatiotemporal Transformers | 2026 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface | 2024 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| An instantaneous voice-synthesis neuroprosthesis | 2025 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2025 |  |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Brain-Machine Interfaces for Real-time Speech Synthesis | 2011 |  |
+
 ## decoded-speech-route-to-voice-controlled-device
 
 - Table: [`decoded-speech-route-to-voice-controlled-device.csv`](decoded-speech-route-to-voice-controlled-device.csv) (82 slot-filled, 183 pattern match, usual design in 43, 2 read in full)
