@@ -9299,7 +9299,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`noninvasive-speech-decoding-source-space-features.csv`](noninvasive-speech-decoding-source-space-features.csv) (7345 slot-filled, 655 pattern match, usual design in 8, 6 read in full)
 - Inclusion rule: Decoders that classify or reconstruct speech units (imagined, covert, overt or perceived speech) from scalp EEG or MEG, whose ledger names the signal, a speech unit and decoding or classification. Design compared: features computed in an anatomical source space (inverse solution on a head model: cortical currents, minimum-norm, sLORETA, beamformer, VBMEG) versus sensor-space features (channels, or statistical components such as ICA or SOBI without a head model). Boundary: ECoG and intracortical recordings are outside this topic because they need no inverse model; encoding-only analyses, ERP studies without a classifier, reviews, toolboxes and surveys are excluded; a source term used only in related work does not count; versions count once. target first public 2016-05 (Frontiers in Neuroscience, online 2016-05-03); prior before 2015-11; [concurrent] 2015-11 to 2016-11; [later] after 2016-11.
-- Used in: [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../../reviews/decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/), [Spatiotemporal encoding signatures of covert speech revealed by source-localized EEG and fMRI](../../reviews/spatiotemporal-encoding-signatures-of-covert-speech-revealed-by-source-localized-eeg-and-fmri/)
+- Used in: [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../../reviews/decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/), [Decoding Semantics from Dynamic Brain Activation Patterns: From Trials to Task in EEG/MEG Source Space](../../reviews/decoding-semantics-from-dynamic-brain-activation-patterns-from-trials-to-task-in-eeg/), [Spatiotemporal encoding signatures of covert speech revealed by source-localized EEG and fMRI](../../reviews/spatiotemporal-encoding-signatures-of-covert-speech-revealed-by-source-localized-eeg-and-fmri/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -9312,6 +9312,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Brain wave recognition of words | 1997 |  |
 | Decoding Speech Perception by Native and Non-Native Speakers Using | 2013 |  |
 | EEG decoding of spoken words in bilingual listeners | 2015 |  |
+| Brain wave recognition of words | 1997 |  |
 
 ## online-speech-decoder-architecture
 
