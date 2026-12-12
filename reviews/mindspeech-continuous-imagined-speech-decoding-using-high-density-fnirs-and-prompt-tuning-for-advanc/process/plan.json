@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-2408.05362",
+ "first_public": "2024-07",
+ "window": "prior before 2024-01; concurrent 2024-01 to 2025-01; later after 2025-01",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "cued imagined sentences (topic word plus keyword), typed afterwards",
+  "M02": "typed text of the imagined sentence; MSE pretraining to the mean continuation embedding",
+  "M03": "per-participant training; multi-participant ridge alignment with 100-trial fine-tuning",
+  "M04": "imagined sentence, offline",
+  "M05": "whole-head 388-channel high-density fNIRS, HbO and HbR",
+  "M07": "frozen Llama2-7b conditioned on the true first part of the sentence",
+  "M08": "text continuation",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "sentence typed after each topic block",
+  "M13": "offline; four healthy adults"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "fnirs-language-decoder-training-objective",
+   "inclusion_rule": "Published topic table rule (decoders of language content from fNIRS or diffuse optical signals, alone or with EEG, any task; versions merged; reviews, datasets without a decoder, activation studies and non-language BCIs excluded), with this review's window: prior = first public before 2024-01. Design compared: what the decoder outputs and is trained for: classification into fixed classes, regression onto a pretrained embedding, similarity matching, contrastive alignment, or open-vocabulary text generation with a language model.",
+   "pattern": "modalities=[^|]*\\bfnirs\\b",
+   "design_field": "technical_essence|architecture",
+   "metric": "BLEU-1 / BERTScore against the permuted-brain control"
+  },
+  {
+   "slot": "M12",
+   "topic": "fnirs-language-decoder-test-vocabulary",
+   "inclusion_rule": "Same population and window as the M06 topic. Design compared: whether the test items were seen in training (closed class set) or held out (held-out words or categories, held-out sentences).",
+   "pattern": "same as M06",
+   "design_field": "split",
+   "metric": "brain versus permuted-brain difference"
+  }
+ ]
+}

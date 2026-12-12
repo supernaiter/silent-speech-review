@@ -854,7 +854,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`fnirs-language-decoder-test-vocabulary.csv`](fnirs-language-decoder-test-vocabulary.csv) (7345 slot-filled, 45 pattern match, usual design in 8, 5 read in full)
 - Inclusion rule: Same population and window as the M06 topic. Design compared: whether the reported test items were seen in training (closed class set, or retrieval over training words) or held out (leave-two-words-out, held-out categories or unseen sentences).
-- Used in: [Towards semantic reconstruction of individual words from fNIRS using CLIP loss](../../reviews/towards-semantic-reconstruction-of-individual-words-from-fnirs-using-clip-loss/)
+- Used in: [MindSpeech: Continuous imagined speech decoding using high-density fNIRS and prompt tuning for advanced human-AI interaction](../../reviews/mindspeech-continuous-imagined-speech-decoding-using-high-density-fnirs-and-prompt-tuning-for-advanc/), [Towards semantic reconstruction of individual words from fNIRS using CLIP loss](../../reviews/towards-semantic-reconstruction-of-individual-words-from-fnirs-using-clip-loss/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

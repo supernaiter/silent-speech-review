@@ -1,0 +1,12 @@
+{
+ "short": "First fNIRS decoder to generate free text (sentence continuations); its gain over shuffled brain input is small and, corrected over seven metrics, holds for two of four participants.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "free-text generation (language-model sentence continuations) from fNIRS recorded during imagined sentences, scored against the participant's typed sentence with a permuted-brain control (individual decoders, 200 test sentences each)",
+  "paper": "BLEU-1 0.265, 0.308, 0.191, 0.230 against 0.224, 0.253, 0.189, 0.206 for permuted brain input (participants 1-4, Table 2)",
+  "prior_best": null,
+  "today": null,
+  "basis": "None of 9 earlier and none of 3 later fNIRS language decoders generates free text; the closest design, on fMRI, reached BLEU-1 leads of 0.008 to 0.023 over its permuted control across three datasets in its 2023 preprint (0.3333 against 0.3249 on Pereira) [@ye2023brainllm], a different signal and task."
+ },
+ "position": "MindSpeech is the first fNIRS decoder to generate free text, as language-model sentence continuations: none of 9 earlier and none of 3 later fNIRS language decoders does (Appendix), so its BLEU-1 of 0.191 to 0.308 against 0.189 to 0.253 for permuted brain input (four participants, Table 2) [@zhang2024mindspeech] has no matched comparison then or now. The decoder (M06) is standard: it is the BrainLLM prompt-tuning design [@ye2023brainllm], credited in Sec. 4, and imagined speech had been decoded into text from fMRI [@tang2023semantic]. The brain contribution is small: the lead over the permuted control is 0.002 to 0.055 BLEU-1, and brain input alone scores below context-only output for every participant, as the authors concede (Sec. 5.1)<!--calc-->. Evaluation (M12) undoes the headline \"three out of four participants\" under a Bonferroni correction over the seven metrics the paper tests, which leaves only the BLEU-1 lead of participants 1 and 2<!--calc-->. \"Open-vocabulary\" is not shown: the decoder completes a sentence whose true opening it is given, and the test split is not reported at the topic level."
+}
