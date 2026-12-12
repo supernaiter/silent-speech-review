@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced read and internet speech video"
+  ],
+  "field": "Recorded or challenge corpus",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "CNVSRC 2023 tasks.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "None"
+  ],
+  "field": "None for visual-only recognisers",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "None.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Augmentation, threefold speed perturbation, development sets in training"
+  ],
+  "field": "Supervised training on the benchmark split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Speed perturbation gives 1.81 points (Table 1).",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech, offline"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Lip crops of 48 to 112 pixels, one system per size"
+  ],
+  "field": "One fixed facial region per system",
+  "n": 191,
+  "matched": 189,
+  "matched_tier": "pattern",
+  "verdict": "standard",
+  "note": "Coverage and resolution not separated.",
+  "sota": "[@wang2024cnvsrc] 34.27% single system at crop 128 after development-set fine-tuning (CNVSRC-Single.Eval)"
+ },
+ "M06": {
+  "choice": [
+   "5-layer ResNet3D; E-Branchformer, Branchformer or Conformer; joint CTC/attention"
+  ],
+  "field": "Transformer named by 61 of 80 decoders since 2021; Conformer 33",
+  "n": 80,
+  "matched": 61,
+  "matched_tier": "pattern",
+  "verdict": "standard",
+  "note": "From the authors' MISP 2022 system [@guo2023npu]; encoder order reverses on the multi-speaker task.",
+  "sota": "[@wang2024cnvsrc] 34.27% best single system (CNVSRC-Single.Eval)"
+ },
+ "M07": {
+  "choice": [
+   "ROVER over visual-only systems; 24-layer Transformer LM, beam 48"
+  ],
+  "field": "One recogniser output, no combination",
+  "n": 191,
+  "matched": 184,
+  "matched_tier": "pattern",
+  "verdict": "ahead",
+  "note": "No earlier decoder votes without audio members over open-vocabulary visual-only recognisers.",
+  "sota": "[@wang2024cnvsrc] 30.47% (leaderboard 30.46%) after two rounds of ROVER (CNVSRC-Single.Eval)"
+ },
+ "M08": {
+  "choice": [
+   "Chinese character transcript"
+  ],
+  "field": "Transcript",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "Offline output"
+  ],
+  "field": "No confirmation step",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline challenge system.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "Offline output"
+  ],
+  "field": "No correction loop",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline challenge system.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Challenge transcripts"
+  ],
+  "field": "Dataset transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One CER per system on Dev and Eval; development data also used for training"
+  ],
+  "field": "One error rate per system",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_reported",
+  "note": "No repeated runs; held-out status of the Dev column not stated.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "No size, compute or decoding cost"
+  ],
+  "field": "Offline benchmark studies",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_reported",
+  "note": "Cost of decoding several systems not given.",
+  "sota": "–"
+ }
+}
