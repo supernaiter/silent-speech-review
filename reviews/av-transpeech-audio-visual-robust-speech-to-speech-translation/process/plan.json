@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-2305.15403",
+ "changed": [
+  "M08",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "supervised sequence-to-sequence translation training on parallel data (S2UT lineage)",
+  "M02": "target-language speech units from multilingual HuBERT (S2UT lineage)",
+  "M04": "overt read speech in TED talks (LRS3)",
+  "M05": "lip regions of interest and 80-dimensional filterbanks (AV-HuBERT lineage)",
+  "M06": "AV-HuBERT encoder, autoregressive unit decoder, unit HiFi-GAN vocoder (S2UT lineage)",
+  "M07": "beam search over units, no external language model",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "references from the machine-translation cascade that built the dataset",
+  "M13": "offline GPU study"
+ },
+ "topics": [
+  {
+   "new": false,
+   "slot": "M08",
+   "topic": "audio-visual-speech-translation-output",
+   "inclusion_rule": "The topic table's population of VSR/AVSR studies, dated against 2023-05 (prior before 2022-11, [concurrent] 2022-11 to 2023-11); every prior, [concurrent] and date-unresolved keyword match for speech-to-text or speech-to-speech translation, BLEU, AVST, VST or S2ST decided at the matching passage: does the system output a translation into another language, as text or speech, and from which input. Boundary for this review: speech-to-speech translation is included (the table's earlier rule excluded it); BLEU as a transcription metric, related-work mentions, reviews, surveys and sign-language translation are excluded; the target is excluded. A collection-wide search for speech-to-speech or visual speech translation outside this population is decided the same way.",
+   "pattern": "as published",
+   "design_field": "per-study labels: translation output (none, text, speech) and input (audio, video, audio-visual)",
+   "metric": "ASR-BLEU on LRS3-T"
+  },
+  {
+   "new": false,
+   "slot": "M03",
+   "topic": "audio-only-decoder-pretraining",
+   "inclusion_rule": "The topic table's population of speech-generating systems from non-acoustic signals, dated against 2023-05: the 35 systems labelled for TaLNet (2015-01 to 2020-07) plus the table's systems first public 2020-08 to 2022-10; design labelled at the passage that says how the speech generator is trained: paired corpus only, audio autoencoder on corpus speech, decoder trained on corpus speech alone, external pretrained vocoder only, paired audio-visual pre-training, or a decoder trained on an external speech-only corpus and transferred. Boundary: corpora without a system are excluded; versions merged by title.",
+   "pattern": "as published",
+   "design_field": "per-study labels: source of the speech generator's training data",
+   "metric": "ASR-BLEU or WER gain from the transfer"
+  }
+ ]
+}
