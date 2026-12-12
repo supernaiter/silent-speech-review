@@ -30,6 +30,7 @@
   "candidates_total": 39
  },
  "used_by": [
+  "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone",
   "unvoiced-speech-recognition-using-tissue-conductive-acoustic-sensor"
  ],
  "inclusion_rule": "Speech recognizers with text output whose test input is a skin-, bone- or tissue-conducted acoustic sensor (NAM, throat, earplug or bone-conduction microphone) in any speaking mode, or an acoustic recording of unvoiced speech (whisper, murmur); merged by real title, plus every recognizer the target cites. Candidates: records whose title or component text names murmur, NAM, whisper, throat, bone-, body- or tissue-conducted speech, and the target reference list. Boundary: enhancement, conversion, speaker recognition, mode classification without a recognizer, one-page abstracts, theses that compile counted papers, and non-acoustic silent-speech recognizers (EMG, ultrasound, video) are excluded; works with no record in the collection are decided on the citing paper's description. Classified by whether one system accepts both audible speech and an unvoiced mode at test and decides between them (mode selection, parallel decoding or one shared model). Boundary: recognizing each mode in separate experiments does not count.",
@@ -641,5 +642,781 @@
    "decision": "include",
    "reason": ""
   }
- ]
+ ],
+ "inclusion_rule_audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone": "Speech recognizers with text output whose test input is a skin-, bone- or tissue-conducted acoustic sensor (NAM, throat, earplug or bone-conduction microphone) in any speaking mode, or an acoustic recording of unvoiced speech (whisper, murmur); merged by real title, plus every recognizer the target cites. Candidates: records whose title or component text names murmur, NAM, whisper, throat, bone-, body- or tissue-conducted speech, and the target reference list. Boundary: enhancement, conversion, speaker recognition, mode classification without a recognizer, one-page abstracts, theses that compile counted papers, and non-acoustic silent-speech recognizers (EMG, ultrasound, video) are excluded; works with no record in the collection are decided on the citing paper's description. Classified by whether one system accepts both audible speech and an unvoiced mode at test and decides between them (mode selection, parallel decoding or one shared model). Boundary: recognizing each mode in separate experiments does not count. For this review the population is dated at the target first-public month (2004-09) and extended with later whisper recognizers and detection or classification works found by a main-text keyword scan (normal or audible speech beside whisper or murmur, mode detection or classification) over the whole collection, and with every work the target cites.",
+ "dated_population_audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone": {
+  "cutoffs": "target first public 2004-09 (EUSIPCO 2004, 6-10 September 2004); prior = before 2004-03; [concurrent] = 2004-03 to 2005-03; [later] = after 2005-03",
+  "bins": {
+   "exclude concurrent": 2,
+   "include concurrent": 6,
+   "exclude date unresolved": 1,
+   "exclude later": 15,
+   "include later": 27,
+   "exclude prior": 8,
+   "include prior": 7,
+   "include target": 1
+  },
+  "candidates_total": 67,
+  "included_prior": 7,
+  "included_concurrent": 6,
+  "included_later": 27,
+  "prior_designs": {
+   "single mode": 4,
+   "one mode per test (separate normal and whispered HMMs, cross-mode test, no automatic selection)": 1,
+   "one mode (normal speech in noise; body-conducted sensor combined with a standard microphone)": 1,
+   "one mode (normal speech in extreme noise; in-ear earplug sensor)": 1
+  },
+  "concurrent_designs": {
+   "single mode": 6
+  },
+  "later_designs": {
+   "one mode (murmur)": 6,
+   "one mode (throat-microphone normal speech)": 1,
+   "one mode (murmur, audio-visual)": 2,
+   "one mode (throat-microphone commands)": 1,
+   "one mode at test (murmur; transformed normal speech used for training only)": 1,
+   "one mode (throat-microphone speech)": 2,
+   "normal and whispered input through one general-purpose recognizer, scored per mode, no mode decision (air mask microphone)": 1,
+   "whispered input; normal speech recorded as comparison condition": 1,
+   "normal and whispered input through one general-purpose recognizer, scored per mode, no mode decision (nose-pad microphone and vibration sensor); argues for a mode-selection mechanism": 1,
+   "audible and murmur in one system (GMM selection, parallel recognizers, combined HMM set); repeats the target results": 1,
+   "one mode per test (Mandarin digits, normal and whispered)": 1,
+   "one mode (whispered speech through a NAM microphone)": 1,
+   "one mode (whispered speech of one individual)": 1,
+   "one mode at test (whispered; normal speech for pre-training)": 1,
+   "one mode at test (whispered; converted normal speech for training)": 1,
+   "normal and whispered input, mode classifier then mode-specific recognizer (air microphone)": 1,
+   "one mode at test (whispered; pseudo-whispered training data)": 1,
+   "one recognizer trained on whispered and normal speech together": 2,
+   "whispered and normal recordings with recognition baselines; mode handling not used for any verdict": 1
+  },
+  "later_summary": {
+   "both modes in one system with a mode decision": 2,
+   "one recognizer for both modes without a mode decision": 4,
+   "one mode at test or per test": 20,
+   "not classified": 1
+  }
+ },
+ "candidates_audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone": [
+  {
+   "pid": "t:itoh2001whisper",
+   "first_public": "2001-12",
+   "bin": "prior",
+   "decision": "include",
+   "design": "single mode",
+   "reason": "no record in the collection; decided on the citing paper's description (Tatara 2002 ref. [5])"
+  },
+  {
+   "pid": "isca-tatara02_icslp",
+   "first_public": "2002-09",
+   "bin": "prior",
+   "decision": "include",
+   "design": "one mode per test (separate normal and whispered HMMs, cross-mode test, no automatic selection)",
+   "reason": ""
+  },
+  {
+   "pid": "t:graciarena2003combining",
+   "first_public": "2003-03",
+   "bin": "prior",
+   "decision": "include",
+   "design": "one mode (normal speech in noise; body-conducted sensor combined with a standard microphone)",
+   "reason": "no record in the collection; decided on Graciarena 2004 Sec. 1 (isca-graciarena04_interspeech, read) and SPECOM 2005 ref. [7]"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2003.1200069",
+   "first_public": "2003-04",
+   "bin": "prior",
+   "decision": "include",
+   "design": "single mode",
+   "reason": "ICASSP 2003 only; the Eurospeech 2003 paper is a separate prior with added sensing-position and prosody work"
+  },
+  {
+   "pid": "asru2003-heracleous-iterative-mllr-nam",
+   "first_public": "2003-12",
+   "bin": "prior",
+   "decision": "include",
+   "design": "single mode",
+   "reason": ""
+  },
+  {
+   "pid": "t:strand2003parat",
+   "first_public": "2003-12",
+   "bin": "prior",
+   "decision": "include",
+   "design": "one mode (normal speech in extreme noise; in-ear earplug sensor)",
+   "reason": "no record in the collection; decided on SPECOM 2005 Sec. 1 (ref. [8] there) and EURASIP 2007"
+  },
+  {
+   "pid": "ieice2004-nakajima-nam-recognition",
+   "first_public": "2004-09",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "single mode",
+   "reason": "Japanese 2004 and English 2006 versions merged"
+  },
+  {
+   "pid": "naist-4544",
+   "first_public": "2004-09",
+   "bin": "target",
+   "decision": "include",
+   "design": "target: audible and murmur in one system (GMM selection; parallel recognizers)",
+   "reason": ""
+  },
+  {
+   "pid": "isca-heracleous04_interspeech",
+   "first_public": "2004-10",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "single mode",
+   "reason": ""
+  },
+  {
+   "pid": "isca-jou04_interspeech",
+   "first_public": "2004-10",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "single mode",
+   "reason": ""
+  },
+  {
+   "pid": "isca-graciarena04_interspeech",
+   "first_public": "2004-10",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "single mode",
+   "reason": ""
+  },
+  {
+   "pid": "naist-msc2005-takenae-nam-noise",
+   "first_public": "2005-02",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "single mode",
+   "reason": "spectral-subtraction models built from adaptation data with superimposed noise (Sec. 5.4.1)"
+  },
+  {
+   "pid": "isca-whispery05",
+   "first_public": "2005-03",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "single mode",
+   "reason": ""
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2005-215",
+   "first_public": "2005-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (murmur)",
+   "reason": ""
+  },
+  {
+   "pid": "isca-heracleous05b_interspeech",
+   "first_public": "2005-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (murmur)",
+   "reason": "Lombard murmur used for testing only"
+  },
+  {
+   "pid": "isca-heracleous05_interspeech",
+   "first_public": "2005-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (murmur)",
+   "reason": "three reports of one experiment (silicon 93.9% and stethoscope 88.9%, 350 adaptation and 48 test utterances) counted once"
+  },
+  {
+   "pid": "naist-phd2005-nakajima-nam-interface",
+   "first_public": "2005",
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "design": null,
+   "reason": "compiles experiments counted under the 2003-2005 Nakajima papers"
+  },
+  {
+   "pid": "t:zheng2003airbone",
+   "first_public": "2003-12",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": null,
+   "reason": "detection and enhancement (described in Graciarena 2004 Sec. 1 as feature combination by SPLICE); no record in the collection, recognition results not verified"
+  },
+  {
+   "pid": "t:liu2005leakage",
+   "first_public": "2005-03",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "design": null,
+   "reason": "enhancement, no recognizer (EURASIP 2007 ref. [3])"
+  },
+  {
+   "pid": "isca-yegnanarayana04_interspeech",
+   "first_public": "2004-10",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "design": null,
+   "reason": "speaker recognition"
+  },
+  {
+   "pid": "isca-manabe03_eurospeech",
+   "first_public": "2003-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": null,
+   "reason": "non-acoustic signal; sensor, mode-switching and training-condition designs not comparable"
+  },
+  {
+   "pid": "asa2006-kojima-nam-speaker-verification",
+   "first_public": "2006",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "speaker verification"
+  },
+  {
+   "pid": "isca-nakagiri06_interspeech",
+   "first_public": "2006-09",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "conversion, no recognizer"
+  },
+  {
+   "pid": "isca-nakamura06b_interspeech",
+   "first_public": "2006-09",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "conversion, no recognizer"
+  },
+  {
+   "pid": "asa2006-nakajima-urethane-nam-mic",
+   "first_public": "2006-12",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "one-page abstract on microphone fitting"
+  },
+  {
+   "pid": "ieice2006-nakajima-soft-silicone-nam-mic",
+   "first_public": "2006-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (murmur)",
+   "reason": ""
+  },
+  {
+   "pid": "doi-10.4218-etrij.07.0506.0040",
+   "first_public": "2007-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (throat-microphone normal speech)",
+   "reason": ""
+  },
+  {
+   "pid": "isca-zhang07d_interspeech",
+   "first_public": "2007-08",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "mode classification, no recognizer"
+  },
+  {
+   "pid": "doi-10.1587-elex.6.77",
+   "first_public": "2009-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (murmur, audio-visual)",
+   "reason": ""
+  },
+  {
+   "pid": "naist-msc2009-nagai-nam-sat",
+   "first_public": "2009-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (murmur)",
+   "reason": ""
+  },
+  {
+   "pid": "isca-heracleous10_interspeech",
+   "first_public": "2010-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (murmur, audio-visual)",
+   "reason": ""
+  },
+  {
+   "pid": "isca-cai10_interspeech",
+   "first_public": "2010-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (throat-microphone commands)",
+   "reason": ""
+  },
+  {
+   "pid": "icassp2011-babani-transformed-nam-sat",
+   "first_public": "2011-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode at test (murmur; transformed normal speech used for training only)",
+   "reason": ""
+  },
+  {
+   "pid": "doi-10.4236-cs.2016.710247",
+   "first_public": "2016-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (murmur)",
+   "reason": ""
+  },
+  {
+   "pid": "isca-suzuki19_interspeech",
+   "first_public": "2019-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (throat-microphone speech)",
+   "reason": ""
+  },
+  {
+   "pid": "doi-10.1121-10.0020988",
+   "first_public": "2023-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (throat-microphone speech)",
+   "reason": ""
+  },
+  {
+   "pid": "arxiv-2408.12500",
+   "first_public": "2024-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "normal and whispered input through one general-purpose recognizer, scored per mode, no mode decision (air mask microphone)",
+   "reason": ""
+  },
+  {
+   "pid": "arxiv-2501.01636",
+   "first_public": "2025-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "whispered input; normal speech recorded as comparison condition",
+   "reason": ""
+  },
+  {
+   "pid": "arxiv-2603.10324",
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "normal and whispered input through one general-purpose recognizer, scored per mode, no mode decision (nose-pad microphone and vibration sensor); argues for a mode-selection mechanism",
+   "reason": ""
+  },
+  {
+   "pid": "isca-nakajima03_eurospeech",
+   "first_public": "2003-09",
+   "bin": "prior",
+   "decision": "include",
+   "design": "single mode",
+   "reason": "separate paper from ICASSP 2003 (DOI 10.21437/Eurospeech.2003-717); murmur only",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "isca-wenndt02_icslp",
+   "first_public": "2002-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": null,
+   "reason": "normal/whisper classification without a recognizer; empty index year, real year 2002",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "t:leggetter1995mllr",
+   "first_public": "1995",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": null,
+   "reason": "target ref. [3]: adaptation method, no recognizer of the population",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "t:woodland1996iterative",
+   "first_public": "1996-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": null,
+   "reason": "target ref. [4]: adaptation method on normal speech",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "t:itou1999jnas",
+   "first_public": "1999",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": null,
+   "reason": "target ref. [5]: normal-speech corpus",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "t:kawahara2000julius",
+   "first_public": "2000-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": null,
+   "reason": "target ref. [6]: decoder toolkit",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "t:lee2000ptm",
+   "first_public": "2000-06",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": null,
+   "reason": "target ref. [7]: acoustic-model method on normal speech",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "doi-10.1155-2007-94068",
+   "first_public": "2006-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "audible and murmur in one system (GMM selection, parallel recognizers, combined HMM set); repeats the target results",
+   "reason": "",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "isca-ru08_interspeech",
+   "first_public": "2008-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode per test (Mandarin digits, normal and whispered)",
+   "reason": "",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "doi-10.1109-iscslp.2012.6423522",
+   "first_public": "2012-12",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (whispered speech through a NAM microphone)",
+   "reason": "",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "pmc-5800526-whisperrec",
+   "first_public": "2018",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode (whispered speech of one individual)",
+   "reason": "",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "arxiv-2005.01972",
+   "first_public": "2020-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode at test (whispered; normal speech for pre-training)",
+   "reason": "",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "isca-gudepu20-whispercyc",
+   "first_public": "2020-10",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode at test (whispered; converted normal speech for training)",
+   "reason": "",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "arxiv-2208.10499",
+   "first_public": "2022-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "normal and whispered input, mode classifier then mode-specific recognizer (air microphone)",
+   "reason": "merged with doi-10.1145-3526113.3545685",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "arxiv-2311.05179",
+   "first_public": "2023-11",
+   "bin": "later",
+   "decision": "include",
+   "design": "one mode at test (whispered; pseudo-whispered training data)",
+   "reason": "",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "arxiv-2407.21211",
+   "first_public": "2024-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "one recognizer trained on whispered and normal speech together",
+   "reason": "",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "arxiv-2506.16969",
+   "first_public": "2025-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "one recognizer trained on whispered and normal speech together",
+   "reason": "",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "arxiv-2509.23833",
+   "first_public": "2025-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "whispered and normal recordings with recognition baselines; mode handling not used for any verdict",
+   "reason": "merged with arxiv-2509-23833-aishell6w, arxiv-2509.23833-aishell6",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "isca-zhang09_interspeech",
+   "first_public": "2009-09",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "whisper-island detection without a recognizer",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "isca-zhang11j_interspeech",
+   "first_public": "2011-08",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "whisper-island detection without a recognizer",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "isca-ashihara19-whisperdet",
+   "first_public": "2019-09",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "whisper detection without a recognizer",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "isca-naini20-whisperactivity",
+   "first_public": "2020-10",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "whisper activity detection without a recognizer",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "arxiv-2408.13746",
+   "first_public": "2024-08",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "normal/whisper classification without a recognizer",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "arxiv-2408.14777",
+   "first_public": "2024-08",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "normal/whisper classification without a recognizer",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "isca-carlin06_interspeech",
+   "first_public": "2006-09",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "whisper/normal segment classification without a recognizer",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "isca-obin12_interspeech",
+   "first_public": "2012-09",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "vocal-effort classification without a recognizer",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "isca-tao14_interspeech",
+   "first_public": "2014-09",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "visual-only recognizer (non-acoustic)",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  },
+  {
+   "pid": "arxiv-1802.06399",
+   "first_public": "2018-04",
+   "bin": "later",
+   "decision": "exclude",
+   "design": null,
+   "reason": "visual-only recognizer (non-acoustic)",
+   "added_by": "audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone"
+  }
+ ],
+ "usual_approach_audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone": {
+  "design": "one speaking mode per recognizer",
+  "n": 7,
+  "tier": "pattern match",
+  "population_unique": 7,
+  "pids": [
+   "isca-tatara02_icslp",
+   "doi-10.1109-icassp.2003.1200069",
+   "isca-nakajima03_eurospeech",
+   "asru2003-heracleous-iterative-mllr-nam"
+  ],
+  "note": "7 prior recognizers at 2004-09: one mode per system 6, one mode per test with separate normal and whispered models 1 (Tatara 2002); both modes in one system 0. [concurrent]: 6, all one mode."
+ },
+ "fulltext_step_audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone": {
+  "pattern": "normal|audible|voiced|vocalized|overt|loud within a few words of and/or/vs + whisper|murmur|silent|mouthed|inaudible|unvoiced|subvocal|mime|NAM (either order); speaking mode; mode switch/select/detect/identify/classify; main text, reference list removed",
+  "scope": "every record with source text whose index year is 2005 or earlier or empty (207 records with a hit), any signal",
+  "prior_hits_decided": [
+   {
+    "pid": "isca-tatara02_icslp",
+    "decision": "separate normal and whispered models, cross-mode test, no selection"
+   },
+   {
+    "pid": "asru2003-heracleous-iterative-mllr-nam",
+    "decision": "close-talking normal speech as a comparison condition; murmur recognizer"
+   },
+   {
+    "pid": "isca-wenndt02_icslp",
+    "decision": "classification without a recognizer"
+   },
+   {
+    "pid": "doi-10.1002-hbm.1060",
+    "decision": "neuroimaging, not a recognizer"
+   },
+   {
+    "pid": "pmc-6871953-silovert",
+    "decision": "neuroimaging, not a recognizer"
+   },
+   {
+    "pid": "bernstein-2000-nohearing",
+    "decision": "perception study"
+   },
+   {
+    "pid": "pmc-5630088-intellspeech",
+    "decision": "perception study"
+   },
+   {
+    "pid": "isca-schwartz02_icslp",
+    "decision": "perception study"
+   },
+   {
+    "pid": "isca-fagel03_avsp",
+    "decision": "synthesis"
+   },
+   {
+    "pid": "isca-pelachaud01-italian",
+    "decision": "synthesis"
+   },
+   {
+    "pid": "isca-perrier98_icslp",
+    "decision": "articulatory model"
+   },
+   {
+    "pid": "isca-wakumoto98_icslp",
+    "decision": "articulatory measurement"
+   },
+   {
+    "pid": "isca-espywilson96_icslp",
+    "decision": "enhancement"
+   },
+   {
+    "pid": "isca-nabelek92b_icslp",
+    "decision": "perception study"
+   },
+   {
+    "pid": "isca-estill90_icslp",
+    "decision": "voice-quality study"
+   },
+   {
+    "pid": "doi-10.14288-1.0094936",
+    "decision": "lipreading perception study"
+   }
+  ],
+  "decision": "no record first public before 2004-03 accepts both audible and unvoiced input in one recognizer, in any signal"
+ },
+ "recall_sample_audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone": {
+  "size": 16,
+  "from": "all prior-era keyword hits of the scan above",
+  "same_design_found": 0
+ },
+ "known_item_recall_audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone": {
+  "seeds": [
+   "doi-10.1109-icassp.2003.1200069",
+   "asru2003-heracleous-iterative-mllr-nam"
+  ],
+  "found": 2,
+  "recall": 1.0,
+  "note": "seeds = recognizers the target cites (refs. [1], [2])"
+ },
+ "read_fulltext_audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone": [
+  {
+   "pid": "isca-tatara02_icslp",
+   "role": "prior",
+   "loc": "Sec. 5.2-5.3, Table 3",
+   "quote": "This gave a 27% recognition rate"
+  },
+  {
+   "pid": "asru2003-heracleous-iterative-mllr-nam",
+   "role": "prior",
+   "loc": "Sec. 3, 3.3",
+   "quote": "a recognition accuracy of 95.7%"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2003.1200069",
+   "role": "prior",
+   "loc": "Sec. 4.6",
+   "quote": "As a result we got above 90% accuracy even with the monophone models."
+  },
+  {
+   "pid": "isca-nakajima03_eurospeech",
+   "role": "prior",
+   "loc": "Sec. 4.6",
+   "quote": "As a result we got above 90% accuracy even with the monophone models."
+  },
+  {
+   "pid": "doi-10.1155-2007-94068",
+   "role": "sota",
+   "loc": "Sec. 6.1-6.3",
+   "quote": "A single recognizer using the same NAM models and the same NAM test utterances achieved a 90.4% word accuracy."
+  },
+  {
+   "pid": "arxiv-2208.10499",
+   "role": "later",
+   "loc": "Sec. 5.2",
+   "quote": "classification of normal and whispered speech was possible with a 96.7 % accuracy."
+  },
+  {
+   "pid": "arxiv-2603.10324",
+   "role": "later",
+   "loc": "Sec. 6",
+   "quote": "We argue that it is desirable to provide either a user interface that allows flexible selection of the optimal input mode or an automatic mechanism that determines the"
+  },
+  {
+   "pid": "arxiv-2407.21211",
+   "role": "later",
+   "loc": "Abstract",
+   "quote": "combination of whispered and normal speech data from the wTIMIT and CHAINS datasets"
+  }
+ ],
+ "state_of_the_art_audible-normal-speech-and-inaudible-murmur-recognition-using-nam-microphone": {
+  "pid": "doi-10.1155-2007-94068",
+  "year": 2006,
+  "metric": "average word accuracy over 24 murmur and 30 audible test utterances, one NAM microphone, GMM selection or parallel recognizers, speaker-dependent 20k-word Japanese dictation; repeats the target result, combined HMM set 91.4%",
+  "value": 92.1,
+  "unit": "%",
+  "timing": "later"
+ }
 }
