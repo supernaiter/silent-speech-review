@@ -361,7 +361,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`intraoral-sensing-unit-for-speech-decoding.csv`](intraoral-sensing-unit-for-speech-decoding.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Speech decoders (any signal) that recognise or synthesise speech from sensors mounted on an appliance inside the mouth (pseudopalate, retainer or palatal plate); classified by whether the sensing electronics, power and radio are sealed in the mouth or the plate is read by equipment outside it. Boundary: phonetic studies with palatography but no decoder, acoustic-to-articulatory inversion, feedback displays and animation, corpora, reviews and non-speech intraoral interfaces (tongue-computer interfaces) are excluded; versions merged by title. Prior = first public before 2015-08 (target first public 2016-02, BIOSTEC 2016, Rome, February); [concurrent] 2015-08 to 2016-08; [later] after 2016-08.
-- Used in: [Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing](../../reviews/preliminary-evaluation-of-a-silent-speech-interface-based-on-intra-oral-magnetic-sensing/)
+- Used in: [Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing](../../reviews/preliminary-evaluation-of-a-silent-speech-interface-based-on-intra-oral-magnetic-sensing/), [Towards an Intraoral-Based Silent Speech Restoration System for Post-laryngectomy Voice Replacement](../../reviews/towards-an-intraoral-based-silent-speech-restoration-system-for-post-laryngectomy-voice-replacement/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

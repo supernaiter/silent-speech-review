@@ -136,7 +136,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing](../preliminary-evaluation-of-a-silent-speech-interface-based-on-intra-oral-magnetic-sensing/) (2016). Below the best at publication (75.7% vs 95.90% word accuracy for the group's earlier magnet system on digits), but the first speech recognizer fed by a sealed in-mouth sensor unit; one speaker.
 - [Structured neuronal encoding and decoding of human speech features](../structured-neuronal-encoding-and-decoding-of-human-speech-features/) (2012). Single units from STG and rAC/MOF and a sparse linear decoder are standard; the 93% vowel accuracy pools 606 units over 11 patients, behind per-patient decoding.
 - [Toward a Silent Speech Interface Based on Unspoken Speech](../toward-a-silent-speech-interface-based-on-unspoken-speech/) (2012). About 40% on five imagined words with a consumer headset, below an earlier 45.5% from block-ordered recordings; this corpus was also block-recorded, so the result does not isolate imagery.
-- [Multimodal Deep Learning](../multimodal-deep-learning/) (2011). Best visual-only AVLetters result when published (64.4% vs 58.85%), now well behind (81.85%); the lead comes from audio used only in training, with extra unlabeled data.
+- [Towards an Intraoral-Based Silent Speech Restoration System for Post-laryngectomy Voice Replacement](../towards-an-intraoral-based-silent-speech-restoration-system-for-post-laryngectomy-voice-replacement/) (2017). Below the best at publication (about 85.5% vs 92.5% word accuracy on digits for the group's headset, same speaker), yet the best figure with magnets in the mouth; one speaker.
 
 ---
 
