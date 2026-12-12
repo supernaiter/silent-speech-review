@@ -1,0 +1,30 @@
+{
+ "target": "arxiv-2005.10903",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "lineage": {
+  "M01": "LRW BBC broadcast speech.",
+  "M02": "Word-label cross-entropy with label smoothing.",
+  "M03": "Kinetics-pretrained 3D front end as in Weng and Kitani 2019; three-phase training as in Petridis et al. 2017.",
+  "M04": "Pre-cut LRW clips.",
+  "M05": "Mouth crops; RGB for the Kinetics model.",
+  "M07": "No boundary input at test.",
+  "M08": "500-word class.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "LRW labels.",
+  "M12": "Top-1 accuracy, one run per configuration.",
+  "M13": "Not addressed."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "word-lipreading-temporal-backend",
+   "reuse": "components/M06/word-lipreading-temporal-backend.json",
+   "inclusion_rule": "English LRW 500-word decoders plus every decoder the target cites, re-dated to this target (prior before 2019-11), classified by back end, memory layer, number of front-end pathways and fixed-window restriction, and action-recognition pretraining.",
+   "metric": "LRW top-1 accuracy, visual only, no word-boundary input"
+  }
+ ]
+}
