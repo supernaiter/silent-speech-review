@@ -218,6 +218,23 @@ Topics searched for this component across the whole field, and the confirmed pap
 | SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition | 2022 | Ledger M06 |
 | Reliability-Based Large-Vocabulary Audio-Visual Speech Recognition | 2022 | §3 |
 
+## audio-inverted-articulatory-features-for-recognition
+
+- Table: [`audio-inverted-articulatory-features-for-recognition.csv`](audio-inverted-articulatory-features-for-recognition.csv) (7345 slot-filled, 88 pattern match, usual design in 9, 8 read in full)
+- Inclusion rule: Speech recognition systems (word, character or phone recognition) whose use-time input is audio only and which add to the acoustic features articulatory or visual-articulatory features generated from that audio by a model trained on parallel acoustic-articulatory (EMA, ultrasound, X-ray microbeam, MRI) or audio-video data, plus every such system the target cites. Design compared: the modality of the generated features (EMA, ultrasound, lip video, other) and whether the inversion model crosses corpus, speaker group or language. Boundary: excluded are systems that record articulation or video at test time, inversion studies scored only by RMSE or correlation, recognisers of phonological feature classes trained from phone labels, synthesis, enhancement and neural decoding studies, reviews; versions merged by title. Chronology from the target's first public date 2022-06 (arXiv v1): prior before 2021-12, [concurrent] 2021-12 to 2022-12, [later] after 2022-12.
+- Used in: [Exploiting Cross-Domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech Recognition](../../reviews/exploiting-cross-domain-and-cross-lingual-ultrasound-tongue-imaging-features-for-elderly-and-dysarth/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Recent Progress in the CUHK Dysarthric Speech Recognition System |  |  |
+| Relevance-weighted acoustic-to-articulatory mapping for DNN-HMM phone recognition | 2013 |  |
+| An automatic speech recognition system using neural networks and linear dynamic models to recover and model articulatory traces | 2000 |  |
+| Exploiting Cross-Domain Visual Feature Generation for Disordered Speech Recognition | 2020 |  |
+| Robust Word Recognition using articulatory trajectories and Gestures | 2010 |  |
+| Semi-supervised Cross-domain Visual Feature Learning for Audio-Visual Broadcast Speech Transcription | 2018 |  |
+| isca-su18b_interspeech |  |  |
+| Continuous Speech Recognition Using Articulatory Data | 2000 |  |
+
 ## audio-visual-speech-activity-fusion
 
 - Table: [`audio-visual-speech-activity-fusion.csv`](audio-visual-speech-activity-fusion.csv) (0 confirmed, 0 candidates read, 0 unread)
