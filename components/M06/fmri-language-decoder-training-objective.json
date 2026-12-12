@@ -81,6 +81,13 @@
    "role": "sota",
    "loc": "Sec. 4",
    "quote": "using the CLIP contrastive loss"
+  },
+  {
+   "pid": "arxiv-2009.04765",
+   "role": "target",
+   "loc": "Results; Table 1; Figs. 2-4",
+   "quote": "we use all subjects except one for training and we evaluate on this left-out subject",
+   "by": "brain2word-decoding-brain-activity-for-language-generation"
   }
  ],
  "candidates": [
@@ -948,6 +955,998 @@
   }
  ],
  "used_by": [
+  "brain2word-decoding-brain-activity-for-language-generation",
   "optimizing-fmri-data-acquisition-for-decoding-natural-speech-with-limited-participants"
+ ],
+ "inclusion_rule_brain2word-decoding-brain-activity-for-language-generation": "fMRI decoders of linguistic content (read or heard words, sentences or passages) whose output is an identified stimulus, a semantic vector or text, first public before 2021-03: prior before 2020-03, [concurrent] 2020-03 to 2021-03 (target first public 2020-09). Boundary: encoding-only and neuroscience analyses without a stimulus decoder, non-linguistic stimuli (movies, images, imagined letter shapes), other signals (EEG, MEG, intracranial), simulations without fMRI data, vocal-tract MRI and reviews are excluded; versions of one study count once; every decoder the target cites is screened by the same rule.",
+ "window_brain2word-decoding-brain-activity-for-language-generation": "prior: first public before 2020-03; [concurrent]: 2020-03 to 2021-03; [later]: after 2021-03",
+ "screen_brain2word-decoding-brain-activity-for-language-generation": {
+  "keyword_run": "fMRI entries of the collection with year up to 2021 (or empty) whose title names decoding, semantics, words, language, meaning, reading, sentences, concepts, text or stories, vocal-tract MRI removed: 82 candidates, each decided; plus the 18 works the target cites in its related-work and evaluation sections; plus 2 earlier decoders found by citation search (Shinkareva et al. 2011; Pereira, Detre and Botvinick 2011)",
+  "candidates": [
+   {
+    "pid": "doi-10.1126-science.1152876",
+    "title": "Predicting human brain activity associated with the meanings of nouns",
+    "year": 2008,
+    "decision": "include",
+    "period": "prior",
+    "reason": "within-subject; encoding model from corpus features, leave-two-out matching of 60 nouns",
+    "cited_by_target": true,
+    "regime": "within_subject",
+    "objective": "regression_to_semantic_vectors",
+    "lm_at_decoding": "none"
+   },
+   {
+    "pid": "neurips-2009-palatucci-zero-shot",
+    "title": "Zero-shot learning with semantic output codes",
+    "year": 2009,
+    "decision": "include",
+    "period": "prior",
+    "reason": "within-subject; regression to semantic features, nearest-neighbour identification",
+    "cited_by_target": true,
+    "regime": "within_subject",
+    "objective": "regression_to_semantic_vectors",
+    "lm_at_decoding": "none"
+   },
+   {
+    "pid": "doi-10.1371-journal.pone.0008622",
+    "title": "A neurosemantic theory of concrete noun representation based on the underlying brain codes",
+    "year": 2010,
+    "decision": "include",
+    "period": "prior",
+    "reason": "Gaussian Naive Bayes over 60 nouns, within and across participants (train on 10, test on the 11th)",
+    "cited_by_target": true,
+    "regime": "cross_subject_no_target_data",
+    "objective": "classification_fixed_words",
+    "lm_at_decoding": "none"
+   },
+   {
+    "pid": "doi-10.18653-v1-d17-1113",
+    "title": "Speaking, seeing, understanding: Correlating semantic models with conceptual representation in the brain",
+    "year": 2017,
+    "decision": "include",
+    "period": "prior",
+    "reason": "within-subject regression from fMRI to semantic models, pairwise evaluation",
+    "cited_by_target": true,
+    "regime": "within_subject",
+    "objective": "regression_to_semantic_vectors",
+    "lm_at_decoding": "none"
+   },
+   {
+    "pid": "doi-10.1038-s41467-018-03068-4",
+    "title": "Toward a universal decoder of linguistic meaning from brain activation",
+    "year": 2018,
+    "decision": "include",
+    "period": "prior",
+    "reason": "within-subject ridge regression to GloVe, pairwise and rank evaluation, sentence identification by rank",
+    "cited_by_target": true,
+    "regime": "within_subject",
+    "objective": "regression_to_semantic_vectors",
+    "lm_at_decoding": "pretrained neural encoder or language model as target space"
+   },
+   {
+    "pid": "arxiv-1806.00591",
+    "title": "Does the brain represent words? An evaluation of brain decoding studies of language understanding",
+    "year": 2018,
+    "decision": "include",
+    "period": "prior",
+    "reason": "within-subject regression to sentence encoders on the Pereira data",
+    "cited_by_target": true,
+    "regime": "within_subject",
+    "objective": "regression_to_semantic_vectors",
+    "lm_at_decoding": "pretrained neural encoder or language model as target space"
+   },
+   {
+    "pid": "doi-10.1609-aaai.v33i01.33017047",
+    "title": "Towards sentence-level brain decoding with distributed representations",
+    "year": 2019,
+    "decision": "include",
+    "period": "prior",
+    "reason": "within-subject regression to sentence representations",
+    "cited_by_target": true,
+    "regime": "within_subject",
+    "objective": "regression_to_semantic_vectors",
+    "lm_at_decoding": "pretrained neural encoder or language model as target space"
+   },
+   {
+    "pid": "doi-10.18653-v1-d19-1050",
+    "title": "Linking artificial and human neural representations of language",
+    "year": 2019,
+    "decision": "include",
+    "period": "prior",
+    "reason": "within-subject regression to language-model representations on the Pereira data",
+    "cited_by_target": true,
+    "regime": "within_subject",
+    "objective": "regression_to_semantic_vectors",
+    "lm_at_decoding": "pretrained neural encoder or language model as target space"
+   },
+   {
+    "pid": "doi-10.1038-nature17637",
+    "title": "Natural speech reveals the semantic maps that tile human cerebral cortex",
+    "year": 2016,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "voxelwise encoding maps; no stimulus decoder evaluated",
+    "cited_by_target": true
+   },
+   {
+    "pid": "doi-10.1016-j.neuroimage.2016.04.063",
+    "title": "How concepts are encoded in the human brain: a modality independent, category-based cortical organization of semantic knowledge",
+    "year": 2016,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of cortical semantic organization",
+    "cited_by_target": true
+   },
+   {
+    "pid": "doi-10.3389-fnins.2018.00437",
+    "title": "Modeling semantic encoding in a common neural representational space",
+    "year": 2018,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "movie stimuli; between-subject encoding models with anatomical normalization or hyperalignment",
+    "cited_by_target": true
+   },
+   {
+    "pid": "doi-10.1016-j.neuroimage.2020.116865",
+    "title": "Leveraging shared connectivity to aggregate heterogeneous datasets into a common response space",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "alignment method; no language-content decoder",
+    "cited_by_target": true
+   },
+   {
+    "pid": "t:reconstructingmeaningfrombitsofinformation",
+    "title": "Reconstructing meaning from bits of information",
+    "year": 2019,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "MEG, outside the signal boundary",
+    "cited_by_target": true
+   },
+   {
+    "pid": "neurips-2019-toneva-wehbe",
+    "title": "Interpreting and improving natural-language processing (in machines) with natural language-processing (in the brain)",
+    "year": 2019,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "brain data used to interpret and fine-tune BERT; no stimulus decoder",
+    "cited_by_target": true
+   },
+   {
+    "pid": "neurips-2019-schwartz-toneva-wehbe",
+    "title": "Inducing brain-relevant bias in natural language processing models",
+    "year": 2019,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "language-model fine-tuning on brain data; no stimulus decoder",
+    "cited_by_target": true
+   },
+   {
+    "pid": "doi-10.1609-aaai.v34i05.6457",
+    "title": "Probing brain activation patterns by dissociating semantics and syntax in sentences",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "probing analysis",
+    "cited_by_target": true
+   },
+   {
+    "pid": "arxiv-2006.05113",
+    "title": "Human brain activity for machine attention",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "EEG features for NLP attention",
+    "cited_by_target": true
+   },
+   {
+    "pid": "doi-10.1016-j.cub.2011.08.031",
+    "title": "Reconstructing visual experiences from brain activity evoked by natural movies",
+    "year": 2011,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "visual movie reconstruction",
+    "cited_by_target": true
+   },
+   {
+    "pid": "arxiv-2009.04765",
+    "title": "Brain2Word: Decoding Brain Activity for Language Generation",
+    "year": 2020,
+    "decision": "target",
+    "period": "target",
+    "reason": null,
+    "regime": "cross_subject_no_target_data",
+    "objective": "classification_fixed_words",
+    "lm_at_decoding": "GPT-2 small steered by top-5 decoded words"
+   },
+   {
+    "pid": "arxiv-2306.10854",
+    "title": "Performance of data-driven inner speech decoding with same-task EEG-fMRI data fusion and bimodal models",
+    "year": null,
+    "decision": "exclude",
+    "period": "later",
+    "reason": "inner-speech EEG-fMRI decoding, first public after 2021-03"
+   },
+   {
+    "pid": "arxiv-2312.10987",
+    "title": "Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding",
+    "year": null,
+    "decision": "exclude",
+    "period": "later",
+    "reason": "first public 2023-12"
+   },
+   {
+    "pid": "arxiv-2403.17516",
+    "title": "MapGuide: A Simple yet Effective Method to Reconstruct Continuous Language from Brain Activities",
+    "year": null,
+    "decision": "exclude",
+    "period": "later",
+    "reason": "first public 2024-03"
+   },
+   {
+    "pid": "arxiv-2405.14055",
+    "title": "How Many Bytes Can You Take Out Of Brain-To-Text Decoding?",
+    "year": null,
+    "decision": "exclude",
+    "period": "later",
+    "reason": "first public 2024-05"
+   },
+   {
+    "pid": "arxiv-2505.10356",
+    "title": "Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing",
+    "year": null,
+    "decision": "exclude",
+    "period": "later",
+    "reason": "first public 2025-05"
+   },
+   {
+    "pid": "avsp-capek05-stillfaces",
+    "title": "Reading speech and emotion from still faces: fMRI findings",
+    "year": 2005,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "doi-10.1002-hbm.25603",
+    "title": "A dual-channel language decoding from brain activity with progressive transfer training",
+    "year": 2021,
+    "decision": "exclude",
+    "period": "later",
+    "reason": "first public 2021-07, after the window"
+   },
+   {
+    "pid": "doi-10.1016-j.bandl.2013.05.009",
+    "title": "Neural correlates of audiovisual speech processing in a second language",
+    "year": 2013,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "doi-10.1016-j.neuropsychologia.2007.11.026",
+    "title": "Cortical circuits for silent speechreading in deaf and hearing people",
+    "year": 2008,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "doi-10.1016-j.tics.2023.08.014",
+    "title": "Inner speech as language process and cognitive tool",
+    "year": null,
+    "decision": "exclude",
+    "period": "later",
+    "reason": "review, 2023"
+   },
+   {
+    "pid": "doi-10.1101-2021.05.23.445249",
+    "title": "A note on decoding elicited and self-generated inner speech",
+    "year": null,
+    "decision": "exclude",
+    "period": "later",
+    "reason": "inner-speech decoding, first public 2021-05"
+   },
+   {
+    "pid": "doi-10.1371-journal.pone.0080265",
+    "title": "Effective Cerebral Connectivity during Silent Speech Reading Revealed by Functional Magnetic Resonance Imaging",
+    "year": 2013,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "doi-10.1371-journal.pone.0223782",
+    "title": "Visual inputs decrease brain activity in frontal areas during silent lipreading",
+    "year": 2019,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "doi-10.1371-journal.pone.0234695",
+    "title": "Sensitivity of occipito-temporal cortex, premotor and Broca’s areas to visible speech gestures in a familiar language",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "doi-10.3389-fnsys.2020.522384",
+    "title": "Transition From Sublexical to Lexico-Semantic Stimulus Processing",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "doi-10.3389-fpsyg.2017.00426",
+    "title": "The Neural Basis of Speech Perception through Lipreading and Manual Cues: Evidence from Deaf Native Users of Cued Speech",
+    "year": 2017,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "isca-auerjr01b-biomotion",
+    "title": "Comparing cortical activity during the perception of two forms of biological motion for language communication",
+    "year": 2001,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "isca-grootswagers13_interspeech",
+    "title": "Word Identification using Phonetic Features: towards a method to support multivariate fMRI speech decoding",
+    "year": null,
+    "decision": "exclude",
+    "period": null,
+    "reason": "simulation of word identification from phonetic labels; no fMRI data decoded"
+   },
+   {
+    "pid": "isca-kim04i_avspintro",
+    "title": "Audio-visual spoken language processing",
+    "year": 2004,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-2291537-narrativeasl",
+    "title": "NARRATIVE SPEECH PRODUCTION: AN fMRI STUDY USING CONTINUOUS ARTERIAL SPIN LABELING",
+    "year": 2008,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-2394569-cortcirc",
+    "title": "Cortical circuits for silent speechreading in deaf and hearing people",
+    "year": 2008,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-2394569-deafspeech",
+    "title": "Cortical circuits for silent speechreading in deaf and hearing people",
+    "year": 2008,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-2394569-speechreadcirc",
+    "title": "Cortical circuits for silent speechreading in deaf and hearing people",
+    "year": 2008,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-3127251-tempo",
+    "title": "Linking speech perception and neurophysiology: speech decoding guided by cascaded oscillators locked to the input rhythm",
+    "year": 2011,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-3370423-handmouth",
+    "title": "Hand and mouth: Cortical correlates of lexical processing in British Sign Language and speechreading English",
+    "year": 2008,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-3398395-price20yr",
+    "title": "A review and synthesis of the first 20 years of PET and fMRI studies of heard speech, spoken language and reading",
+    "year": 2012,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-3398395-pricereview",
+    "title": "A review and synthesis of the first 20 years of PET and fMRI studies of heard speech, spoken language and reading",
+    "year": 2012,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-3837007-fmrispeechread",
+    "title": "Effective cerebral connectivity during silent speech reading revealed by functional magnetic resonance imaging",
+    "year": 2013,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-3837007-silentconn",
+    "title": "Effective Cerebral Connectivity during Silent Speech Reading Revealed by Functional Magnetic Resonance Imaging",
+    "year": 2013,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-3951481-metaphor",
+    "title": "Creating metaphors: the neural basis of figurative language production",
+    "year": 2014,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-4245107-storyfmri",
+    "title": "Simultaneously uncovering the patterns of brain regions involved in different story reading subprocesses",
+    "year": 2014,
+    "decision": "include",
+    "period": "prior",
+    "reason": "within-subject encoding model, two-passage identification",
+    "regime": "within_subject",
+    "objective": "regression_to_semantic_vectors",
+    "lm_at_decoding": "none",
+    "cited_by_target": true
+   },
+   {
+    "pid": "pmc-4385754-vislex",
+    "title": "The role of visual representations during the lexical access of spoken words",
+    "year": 2015,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-4923723-deafgm",
+    "title": "Grey matter connectivity within and between auditory, language and visual systems in prelingually deaf adolescents",
+    "year": 2015,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-4980767-avconn",
+    "title": "Impact of language on functional connectivity for audiovisual speech i",
+    "year": 2016,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-4985237-lang-subnet",
+    "title": "Cortical subnetwork dynamics during human language tasks.",
+    "year": 2016,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-5371603-cuedfmri",
+    "title": "The Neural Basis of Speech Perception through Lipreading and Manual Cues: Evidence from Deaf Native Users of Cued Speech",
+    "year": 2017,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-5371603-lipmanual",
+    "title": "The Neural Basis of Speech Perception through Lipreading and Manual Cues: Evidence from Deaf Native Users of Cued Speech",
+    "year": 2017,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-5489556-music-taskctx",
+    "title": "Task Context Influences Brain Activation during Music Listening.",
+    "year": 2017,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-5506038-readingshift",
+    "title": "Reading-induced shifts of perceptual speech representations in auditory cortex",
+    "year": 2017,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-5543089-semips",
+    "title": "Representation of Semantic Similarity in the Left Intraparietal Sulcus: Functional Magnetic Resonance Imaging Evidence.",
+    "year": 2017,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-5558154-eventstruct",
+    "title": "Discovering Event Structure in Continuous Narrative Perception and Memory.",
+    "year": 2017,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-5705443-multiconn",
+    "title": "Multi-Connection Pattern Analysis: Decoding the representational content of neural communication.",
+    "year": 2017,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-5769874-aslenglishsim",
+    "title": "Simultaneous perception of a spoken and a signed language: The brain basis of ASL-English code-blends",
+    "year": 2015,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-5864512-covertatt",
+    "title": "Real-time decoding of covert attention in higher-order visual areas.",
+    "year": 2018,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-5880028-crossdec",
+    "title": "Sensorimotor Representation of Speech Perception. Cross-Decoding of Place",
+    "year": 2018,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-5906442-mtlparietal",
+    "title": "Differential Medial Temporal Lobe and Parietal Cortical Contributions to Real-world Autobiographical Episodic and Autobiographical Semantic Memory.",
+    "year": 2018,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-5954881-deafstc",
+    "title": "Language and Sensory Neural Plasticity in the Superior Temporal Cortex of the Deaf",
+    "year": 2018,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-6197258-motorint",
+    "title": "Feasibility of identifying the ideal locations for motor intention decoding using unimodal and multimodal classification at 7T-fMRI.",
+    "year": 2018,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-6597252-sentenceale",
+    "title": "Neural networks for sentence comprehension and production: An ALE-based meta-analysis of neuroimaging studies",
+    "year": 2019,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-6606454-langdisorders",
+    "title": "What Do Language Disorders Reveal about Brain-Language Relationships? From Classic Models to Network Approaches.",
+    "year": 2017,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-6687846-concreteabs",
+    "title": "Concrete vs. Abstract Semantics: From Mental Representations to Functional Brain Mapping.",
+    "year": 2019,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-6819260-interpfmri",
+    "title": "Interpretable, highly accurate brain decoding of subtly distinct brain states from functional MRI using intrinsic functional networks and long short-term memory recurrent neural networks",
+    "year": 2019,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-6858272-spokenlang",
+    "title": "From speech and talkers to the social world: The neural processing of human spoken language",
+    "year": 2019,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-6868994-priorinfo",
+    "title": "Effects of prior information on decoding degraded speech: an fMRI study",
+    "year": 2019,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-6965097-letterctx",
+    "title": "Word contexts enhance the neural representation of individual letters in early visual cortex",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7052247-motorread",
+    "title": "Motor representations underlie the reading of unfamiliar letter combinations",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7116116-imaginedchars",
+    "title": "Towards an intuitive communication-BCI: decoding visually imagined characters from the early visual cortex using high-field fMRI",
+    "year": 2019,
+    "decision": "exclude",
+    "period": "prior",
+    "reason": "visual imagery of letter shapes in early visual cortex, not language content"
+   },
+   {
+    "pid": "pmc-7140726-langpred",
+    "title": "fMRI reveals language-specific predictive coding during naturalistic sentence comprehension",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7302856-limbdecode",
+    "title": "Is an artificial limb embodied as a hand? Brain decoding in prosthetic limb users",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7304574-visspeech",
+    "title": "Sensitivity of occipito-temporal cortex, premotor and Broca's areas to visible speech gestures in a familiar language",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7335069-transcriptomic",
+    "title": "Transcriptomic and cellular decoding of regional brain vulnerability to neurogenetic disorders",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7358332-decodestates",
+    "title": "Decoding Task-Specific Cognitive States with Slow, Directed Functional Networks in the Human Brain",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7374611-moviesemantic",
+    "title": "Cortical network responses map onto data-driven features that capture visual semantics of movie fragments",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7446031-atlsemantics",
+    "title": "Dynamic activity patterns in the anterior temporal lobe represents object semantics",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7470824-avmodal",
+    "title": "Shared and modality-specific brain regions that mediate auditory and visual word",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7483589-syntaxselect",
+    "title": "Lack of selectivity for syntax relative to word meanings throughout the language network",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7519967-cerebellumloop",
+    "title": "The prominent role of the cerebellum in the social learning of the phonological loop in working memory: How language was adaptively built from cerebellar inner speech required during stone-tool making",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7650109-strokerec",
+    "title": "Recovery from stroke: current concepts and future perspectives",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7669264-readnet",
+    "title": "A universal reading network and its modulation by writing system and reading ability in French and Chinese children",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7878427-readingcircuitry",
+    "title": "Automaticity in the reading circuitry",
+    "year": 2021,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-7907898-letterspeech",
+    "title": "Cortical responses to letters and ambiguous speech vary with reading skills in dyslexic and typical readers",
+    "year": 2021,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-8011946-aberrant",
+    "title": "Aberrant connectivity of areas for decoding degraded speech in patients with",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-8025291-langdev",
+    "title": "Language development and brain reorganization in a child born without the left hemisphere",
+    "year": 2021,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-8196308-conceptconnectivity",
+    "title": "Task-Dependent Functional and Effective Connectivity during Conceptual Processing",
+    "year": 2021,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-8209179-whitematterlanguage",
+    "title": "White matter in infancy is prospectively associated with language outcomes in kindergarten",
+    "year": 2021,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-8319115-langmodularity",
+    "title": "MODULARITY AND GRANULARITY ACROSS THE LANGUAGE NETWORK-A PRIMARY PROGRESSIVE APHASIA PERSPECTIVE",
+    "year": 2021,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-8343564-decodedneurofeedback",
+    "title": "Conducting decoded neurofeedback studies",
+    "year": 2021,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-8418594-corticothalamiclang",
+    "title": "The Role of Cortico-Thalamo-Cortical Circuits in Language: Recurrent Circuits Revisited",
+    "year": 2021,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-8527985-signphonology",
+    "title": "Sign Language: How the Brain Represents Phonology without Sound",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-8845234-cereb",
+    "title": "Decoding the role of the cerebellum in the early stages of reading",
+    "year": 2021,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "pmc-8947253-phonologyscaffold",
+    "title": "Neural representations of phonology in temporal cortex scaffold longitudinal reading gains in 5- to 7-year-old children",
+    "year": 2020,
+    "decision": "exclude",
+    "period": "concurrent",
+    "reason": "analysis of speech, reading or language processing without a decoder of language content (title and recorded design)"
+   },
+   {
+    "pid": "doi-10.1016-j.neuroimage.2010.10.042",
+    "title": "Commonality of neural representations of words and pictures",
+    "year": 2011,
+    "first_public": "2010-10",
+    "decision": "include",
+    "period": "prior",
+    "reason": "category identification of viewed words and pictures within and across participants (2 categories, 10 words)",
+    "cited_by_target": false,
+    "regime": "cross_subject_no_target_data",
+    "objective": "classification_fixed_words",
+    "lm_at_decoding": "none"
+   },
+   {
+    "pid": "doi-10.3389-fnhum.2011.00072",
+    "title": "Generating text from functional brain images",
+    "year": 2011,
+    "first_public": "2011-08",
+    "decision": "include",
+    "period": "prior",
+    "reason": "within-subject mapping from fMRI of read nouns (Mitchell 2008 data) to Wikipedia topic-model topics; generates topic words",
+    "cited_by_target": false,
+    "regime": "within_subject",
+    "objective": "regression_to_semantic_vectors",
+    "lm_at_decoding": "topic-model word generation"
+   }
+  ],
+  "decisions": {
+   "include": 11,
+   "exclude": 90,
+   "target": 1
+  },
+  "prior_included": 11,
+  "concurrent_included": 0
+ },
+ "known_item_recall_brain2word-decoding-brain-activity-for-language-generation": {
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "items": [
+   "arxiv-2009.04765",
+   "pmc-4245107-storyfmri"
+  ],
+  "note": "of the target cites, only Wehbe et al. 2014 is in the collection"
+ },
+ "prior_time_tally_brain2word-decoding-brain-activity-for-language-generation": {
+  "objective_counts": {
+   "regression_to_semantic_vectors": 9,
+   "classification_fixed_words": 2
+  },
+  "population_unique": 11
+ },
+ "usual_approach_brain2word-decoding-brain-activity-for-language-generation": {
+  "design": "regression to semantic vectors or topic weights, evaluated by pairwise, rank or nearest-neighbour matching",
+  "n": 9,
+  "population": 11,
+  "tier": "design counts, one label per study",
+  "note": "classifier over a fixed word or category set: 2 of 11 (Just et al. 2010; Shinkareva et al. 2011)",
+  "pids": [
+   "doi-10.1126-science.1152876",
+   "neurips-2009-palatucci-zero-shot",
+   "doi-10.1371-journal.pone.0008622",
+   "doi-10.18653-v1-d17-1113",
+   "doi-10.1038-s41467-018-03068-4",
+   "arxiv-1806.00591",
+   "doi-10.1609-aaai.v33i01.33017047",
+   "doi-10.18653-v1-d19-1050",
+   "pmc-4245107-storyfmri",
+   "doi-10.1016-j.neuroimage.2010.10.042",
+   "doi-10.3389-fnhum.2011.00072"
+  ]
+ },
+ "state_of_the_art_brain2word-decoding-brain-activity-for-language-generation": {
+  "pid": "doi-10.1109-icassp43922.2022.9747137",
+  "year": 2022,
+  "timing": "later",
+  "metric": "Top-1 / Top-5, 180-word direct classification, unseen subjects (Pereira et al. experiment 1); authors follow-up, abstract",
+  "value": 2.62,
+  "unit": "% Top-1 (9.76% Top-5)",
+  "note": "the only later value under the same leave-one-subject-out condition is the authors' own"
+ },
+ "read_fulltext_brain2word-decoding-brain-activity-for-language-generation": [
+  {
+   "pid": "doi-10.1371-journal.pone.0008622",
+   "role": "prior",
+   "loc": "Results, section 4",
+   "quote": "The mean across-participant identification accuracy, averaged across the 11 participants, was .720"
+  },
+  {
+   "pid": "doi-10.1038-s41467-018-03068-4",
+   "role": "prior",
+   "loc": "Results, Fig. 4a",
+   "quote": "(mean accuracies: 0.77, 0.73, 0.69, and 0.64"
+  },
+  {
+   "pid": "pmc-4245107-storyfmri",
+   "role": "prior",
+   "loc": "Fig. 2b caption",
+   "quote": "We test the predictive model by its ability to determine which of two candidate story passages is being read"
+  },
+  {
+   "pid": "doi-10.1109-icassp43922.2022.9747137",
+   "role": "later",
+   "loc": "Abstract",
+   "quote": "decode fMRI data from unseen subjects with 2.62% Top-1 and 9.76% Top5 accuracy in this challenging task"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2011.00072",
+   "role": "prior",
+   "loc": "Introduction",
+   "quote": "we were able to generate from each one a collection of semantically pertinent words"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2010.10.042",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "by that participant or by all other participants"
+  },
+  {
+   "pid": "doi-10.18653-v1-d19-1050",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "We take a pre-trained BERT architecture as a baseline sentence encoding model"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v33i01.33017047",
+   "role": "prior",
+   "loc": "Sec. Results",
+   "quote": "InferSent, consistently outperforms other baselines in nearly all experiments"
+  },
+  {
+   "pid": "arxiv-1806.06053",
+   "role": "prior",
+   "loc": "Sec. 2.5",
+   "quote": "During inference we use a character-level language model"
+  }
  ]
 }

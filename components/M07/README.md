@@ -1119,7 +1119,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`fmri-language-decoder-use-time-language-model.csv`](fmri-language-decoder-use-time-language-model.csv) (119 slot-filled, 47 pattern match, usual design in 11, 4 read in full)
 - Inclusion rule: fMRI decoders of language stimuli (heard, read or imagined words, sentences or stories) whose output is multi-word language: generated word sequences, language-model candidates selected by a brain model, or retrieval of sentences or captions, first public before 2026-01 (prior); 2026-01 to 2027-01 is [concurrent] (target first public 2026-07). Boundary: decoders of image- or video-evoked activity into captions are excluded (non-linguistic stimuli); EEG, MEG and intracranial decoders are excluded; encoding-only and neuroscience studies, commentaries, reviews, theses and datasets are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule.
-- Used in: [The Capacity of Thought: Benchmarking Llama 3.2 in Semantic fMRI Neural Language Decoding and Improving the Huth Encoding-Model Baseline](../../reviews/the-capacity-of-thought-benchmarking-llama-3-2-in-semantic-fmri-neural-language-decoding-and-improvi/)
+- Used in: [Brain2Word: Decoding Brain Activity for Language Generation](../../reviews/brain2word-decoding-brain-activity-for-language-generation/), [The Capacity of Thought: Benchmarking Llama 3.2 in Semantic fMRI Neural Language Decoding and Improving the Huth Encoding-Model Baseline](../../reviews/the-capacity-of-thought-benchmarking-llama-3-2-in-semantic-fmri-neural-language-decoding-and-improvi/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
