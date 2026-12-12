@@ -1,0 +1,38 @@
+{
+ "target": "arxiv-2410-16438-alignvsr",
+ "changed": [
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRS2 and CNVSRC.Single voiced speech corpora.",
+  "M03": "Curriculum from the CNVSRC 2023 baseline recipe.",
+  "M04": "Voiced speech video, offline.",
+  "M05": "96x96 lip crop (Auto-AVSR preprocessing).",
+  "M06": "ResNet-18 + Conformer CTC/attention with AKVSR-style cross-attention.",
+  "M07": "Decoding and language model not stated.",
+  "M08": "Text transcript.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Dataset transcripts.",
+  "M13": "Code released; compute not stated."
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "audio-knowledge-transfer-to-video",
+   "reuse": "components/M02/audio-knowledge-transfer-to-video.json",
+   "inclusion_rule": "Video-only-at-test models trained with targets computed from the paired audio, dated against 2024-10; classified by design, and within memory recall by whether per-frame addressing is supervised from the time-aligned audio.",
+   "metric": "LRS2 visual-only WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs2-visual-only-sentence-evaluation",
+   "reuse": "components/M12/lrs2-visual-only-sentence-evaluation.json",
+   "inclusion_rule": "Visual-only LRS2 decoders before 2024-04 classified by training-run spread, intervals only, or one value per system.",
+   "metric": "run spread"
+  }
+ ]
+}

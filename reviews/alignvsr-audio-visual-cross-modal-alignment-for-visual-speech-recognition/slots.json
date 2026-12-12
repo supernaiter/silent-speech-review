@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "LRS2 (BBC); CNVSRC.Single, one Mandarin speaker"
+  ],
+  "field": "Voiced-speech corpora",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "200 HuBERT units as an attention bank; per-frame cross-entropy of the attention against aligned units"
+  ],
+  "field": "Discrete audio-unit prediction among 26 transfer designs",
+  "n": 26,
+  "matched": 9,
+  "matched_tier": "pattern",
+  "verdict": "standard",
+  "note": "Per-frame supervision of memory addressing from the paired audio was shown in 2021 [@kim2021mab]; global stage follows AKVSR [@yeo2024akvsr].",
+  "sota": "[@wang2025glip] LRS2-only 28.1% WER (2025)"
+ },
+ "M03": {
+  "choice": [
+   "Curriculum: clips under 4 s, then all"
+  ],
+  "field": "Supervised benchmark training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Recipe of the CNVSRC 2023 baseline [@chen2024cnvsrc].",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech video"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "96x96 lip crop (RetinaFace, FAN alignment)"
+  ],
+  "field": "Mouth crop",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Auto-AVSR preprocessing.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "ResNet-18 + Conformer with cross-attention to the unit bank; CTC/attention"
+  ],
+  "field": "CNN front end + Conformer, CTC/attention",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Cross-attention as in AKVSR plus positional encoding, not ablated alone.",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "External language model and beam not stated"
+  ],
+  "field": "External LM in sentence decoding",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_reported",
+  "note": "Table 2 mixes a with-LM row (Ma) and a without-LM row (Ahn).",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Transcript (English words; Mandarin characters)"
+  ],
+  "field": "Transcript",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "Offline output"
+  ],
+  "field": "No confirmation step",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "Offline output"
+  ],
+  "field": "No correction loop",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Dataset transcripts"
+  ],
+  "field": "Dataset transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One value per system; ablation on a 69 h subset"
+  ],
+  "field": "One WER per system, no run spread, among 56 prior LRS2 decoders",
+  "n": 56,
+  "matched": 53,
+  "matched_tier": "pattern",
+  "verdict": "not_reported",
+  "note": "A 0.5-point lead over SyncVSR is within its stated spread.",
+  "sota": "[@wang2025glip] LRS2-only 28.1% WER (2025)"
+ },
+ "M13": {
+  "choice": [
+   "Code released; compute not stated"
+  ],
+  "field": "Offline benchmark studies",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_reported",
+  "note": "Parameter count and training cost absent.",
+  "sota": "–"
+ }
+}
