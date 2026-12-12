@@ -1,0 +1,85 @@
+# Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography
+
+Wand, M., Schultz, T. · BIOSIGNALS 2009 (Porto) · 2009 · [doi:10.5220/0001549601550162](https://doi.org/10.5220/0001549601550162)
+
+## Verdict
+
+At publication this paper [[1]](#ref-1) gave the first recognition of continuous speech from surface EMG on speakers left out of training (Appendix): about 83% WER unadapted and about 66% after MLLR adaptation on one session, against 57.27% for speaker-dependent models (Fig. 4, Sec. 4.1); the best earlier continuous EMG result, 32% WER, is speaker-dependent with about 10 times the training data [[2]](#ref-2); today held-out-speaker sEMG decoding reaches 31.9% WER after calibration, on a closed 50-sentence corpus where it rises to 99.9% once the test sentences leave training [[3]](#ref-3). Cross-speaker training with adaptation (M03) is ahead as a first demonstration, but on the same 40 target sentences a speaker-dependent model beats the adapted one in most sessions, as the authors concede (Sec. 4.3). The context-dependent acoustic model (M06) is standard, and "the first report ever on context-dependent modeling for an EMG recognizer" (Sec. 4.5) is contradicted by a paper in its own reference list [[4]](#ref-4). Its 11.5% relative gain is on a pooled model that trains on the test speakers' sentences and still trails speaker-dependent models (60.97% against 57.27% WER).
+
+## Against the field, component by component
+
+### M03 Training and adaptation: held-out speakers and MLLR
+
+**Usual approach:** Of 11 surface-EMG decoders first public before 2008-07, 9 train per speaker or on one speaker and 2 are unresolved; none tests a speaker left out of training (Appendix). The paper trains on all speakers but the test speaker and adapts with MLLR on one session (Secs. 3.4, 4.3).
+
+**State of the art:** Later work kept the recipe [[5]](#ref-5), [[6]](#ref-6); Le et al. [[3]](#ref-3) [later] (2026) pretrain on 26 participants and calibrate on the held-out one: 31.9% WER on a closed 50-sentence corpus, 99.9% once the test sentences leave all training.
+
+Among 15 earlier recognizers from speech-production signals, one tested across subjects, on averaged EEG trials of 7 isolated words (16 and 18 of 35 correct for internal speech) [[7]](#ref-7); the group itself had written that "speaker independence is not crucial" [[8]](#ref-8). Continuous decoding on a held-out speaker is thus a first demonstration (Appendix), over 13 speakers and 26 sessions.
+
+Against per-speaker training the comparison is label-matched, both using one session's 40 sentences (Sec. 4.3), and adaptation is about 9 points worse<!--calc-->. Adaptation wins mainly where speaker-dependent training fails (speakers 8 and 9, partly 2 and 4, Sec. 4.3) and, on the larger speaker 14 set, only at 10 training sentences (Sec. 4.4, Fig. 5). Verdict: ahead (first demonstration); a benefit of adaptation over per-speaker training is not shown.
+
+### M06 Decoding: context-dependent phone units
+
+**Usual approach:** Of the same 11 decoders, 7 classify whole words or isolated vowels and phonemes, 3 decode continuous speech with context-independent phones because "the training set is very small" [[2]](#ref-2), [[9]](#ref-9), and 1 trains context-dependent and clustered phone models [[4]](#ref-4) (Appendix). The paper uses 600 tree-clustered generalized triphones (Sec. 4.5).
+
+**State of the art:** Neural EMG ensembles with LLM rescoring, no HMM units: 3.7% WER vocal and 12.2% silent, one speaker, open vocabulary [[10]](#ref-10) [later] (2024), no common measure.
+
+Walliczek et al., cited here for the frame size (Sec. 3.2), clustered context-dependent phoneme models on mouthed EMG words, from 60.5% to 69.1% word accuracy (Table 2 there); decision-tree tied triphones on articulatory data date from 2000 [[11]](#ref-11). New is the use in continuous surface-EMG decoding. The pooled model trains on the test speaker's data too (Sec. 4.5) and stays worse than speaker-dependent context-independent models (57.27%, Sec. 4.1). Verdict: standard.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Read Broadcast News sentences, 40 per session for training | Read prompted sentences | – | standard |
+| M02 Training-only supervision | Time alignment from the simultaneously recorded audio | Labels from parallel audio | – | standard |
+| M03 Training and adaptation | Training on other speakers, held-out test speaker, MLLR on one session | Per-speaker models; no held-out speaker (9) | 31.9% WER on held-out speakers, closed 50-sentence corpus [[3]](#ref-3) | ahead |
+| M04 Use-time action | Audible speech; mouthed half not evaluated | Audible or mouthed speech | – | standard |
+| M05 Sensors | Five facial EMG channels, 600 Hz | Facial surface-EMG electrode pairs | – | standard |
+| M06 Processing and decoding | Decision-tree clustered generalized triphones, 600 codebooks | Whole-word or context-independent units (7) | – | standard |
+| M07 Lexicon and LM | Trigram Broadcast News LM, decoding list = 101 test words | Closed decoding list | – | standard |
+| M08 Output | Word sequence | Word sequence | – | standard |
+| M09 Confirmation | None (offline) | None | – | not applicable |
+| M10 Correction | None (offline) | None | – | not applicable |
+| M11 Reference construction | Read prompt text | Prompt text | – | standard |
+| M12 Evaluation | WER per session, 26 sessions, 10 test sentences each | Per-session or per-speaker WER | – | standard |
+| M13 Device and cost | Wired laboratory recording, offline | Wired laboratory set-up | – | standard |
+
+## Where the claims outrun the evidence
+
+- "First report ever on context-dependent modeling for an EMG recognizer" (Sec. 4.5; Abstract) holds only for continuous decoding [[4]](#ref-4).
+- The context-dependent system is called "Speaker-Independent Training" yet trains on the test speaker's data (Sec. 4.5), so 60.97% is no held-out-speaker result.
+- "The MLLR adaptation method ... generally yields good results" (Sec. 5) against the authors' own statement that speaker-dependent training is better "for most of the speakers and sessions" (Sec. 4.3).
+- "Significantly" (Abstract; Secs. 4.4, 4.5, 5) rests on no test or spread, with 10 test sentences per session (Sec. 3.5); Sec. 4.4 says "beyond 120 words" where Fig. 5 counts sentences.
+- The language-model weight (Sec. 3.5), 50 ms delay (Sec. 3.1) and 600 leaves (Sec. 4.5) are set without a named development set, and the decoding list equals the 101 test words: comparisons stand, absolute WERs are optimistic.
+
+## What the field needs next
+
+- M03: adaptation against per-speaker training at matched target data (10 to 40 sentences), tested on sentences outside every training pool, unlike [[3]](#ref-3).
+- M04: the recorded mouthed half of each session (Sec. 2), decoded with cross-speaker models.
+- M06: context-dependent against context-independent units on held-out speakers, tuned on a development set.
+
+## Questions for the authors
+
+- Does the cross-speaker pool include speaker 14, and other speakers' base sentences, which are the test sentences (Secs. 2, 3.4)?
+- On which data were the language-model weight, the 50 ms delay and the 600-leaf tree chosen?
+
+## Appendix: literature search
+
+- M03, held-out-speaker training and adaptation (topic emg-cross-speaker-training-and-calibration). Inclusion rule: surface-EMG speech decoders that train on several speakers and test on a speaker held out of training, with or without calibration or adaptation; per-speaker models averaged over speakers and speaker-mixed random splits excluded; versions count once. Counts: 1,526 unique studies slot-filled (M03); 64 unique keyword-match candidates, 76 with keyword matches in the main text; all-years usual design a held-out-speaker test of a pooled model (40 of 76 keyword matches). Dated population, one setting for both topics: recognizers from speech-production signals measured on the speaker, first public before 2008-07 (target first public 2009-01); lip-video-only recognizers, acoustic and body-conducted microphones, perception studies and reviews excluded; 15 prior unique studies, 11 of them surface EMG (7 with source text, 4 from citations). Surface EMG: 9 per-speaker or one-speaker, 2 unresolved, 0 held-out-speaker tests, 1 session adaptation within speakers. Whole setting: 1 held-out-subject test (EEG, isolated words, averaged trials), 0 continuous recognition on a held-out speaker. Main-text keyword matches on speaker-independent, cross-speaker, speaker adaptation or MLLR together with a production-signal term, papers up to 2009: 33, all with an include or exclude decision; excluded boundary cases are cross-speaker articulatory feature prediction with no recognizer (Toth and Black 2005) and cross-subject EEG sentence perception (Suppes et al. 1999). Known-item recall 1.0 (4 of 4 surface-EMG decoders known to test held-out speakers after pretraining on others). Read: [[8]](#ref-8), [[7]](#ref-7), [[11]](#ref-11) (priors), [[3]](#ref-3) (state of the art).
+- M06, recognizer unit and context modeling (topic articulatory-recognizer-unit-and-context-modeling). Inclusion rule: recognizers of phones, words or sentences from speech-production signals, classified by unit: whole words, isolated units, context-independent phones, context-dependent or decision-tree clustered phones; acoustic-input and lip-video-only recognizers excluded; versions count once. Counts: 7,345 unique studies slot-filled (M06); 118 unique keyword-match candidates. Dated population: the same 15 priors; surface EMG 5 whole-word, 2 isolated vowels or phonemes, 3 context-independent phones (continuous decoding), 1 context-dependent and clustered phones (isolated words); whole setting 3 with context-dependent units (one surface-EMG, two articulographic with decision-tree tied triphones). Known-item recall 0.33 in this run (2 of 6 decoders the target cites; the other 4 added from its reference list), 0.75 in the topic table's earlier run. Read: [[4]](#ref-4), [[2]](#ref-2), [[9]](#ref-9), [[11]](#ref-11) (priors), [[10]](#ref-10) (state of the art).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Wand, M., Schultz, T. “Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography.” *Proceedings of the International Conference on Bio-inspired Systems and Signal Processing (BIOSIGNALS 2009)*, 2009, 155-162. doi:[10.5220/0001549601550162](https://doi.org/10.5220/0001549601550162). [wiki: doi-10.5220-0001549601550162](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.5220-0001549601550162/article.md)
+2. <a id="ref-2"></a>Jou, S., Schultz, T., Walliczek, M., Kraft, F., Waibel, A. “Towards Continuous Speech Recognition Using Surface Electromyography.” *Proc. Interspeech 2006 - ICSLP*, 2006, 573-576. doi:[10.21437/Interspeech.2006-212](https://doi.org/10.21437/Interspeech.2006-212). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/towards-continuous-speech-recognition-using-surface-electromyography) [wiki: isca-jou06_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-jou06_interspeech/article.md)
+3. <a id="ref-3"></a>Le, C., Fumagalli, B., Esmaeili, Y., Chen, X., He, T., Emami, N., et al. “Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding.” *arXiv preprint*, 2026. arXiv:[2609.21288](https://arxiv.org/abs/2609.21288). [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/multi-subject-pretraining-enables-short-calibration-personalization-for-closed-corpus-surface-emg-speech-decoding) [wiki: arxiv-2609.21288](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2609.21288/article.md)
+4. <a id="ref-4"></a>Walliczek, M., Kraft, F., Jou, S., Schultz, T., Waibel, A. “Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography.” *Proc. Interspeech 2006 - ICSLP*, 2006, 1487-1490. doi:[10.21437/Interspeech.2006-425](https://doi.org/10.21437/Interspeech.2006-425). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/sub-word-unit-based-non-audible-speech-recognition-using-surface-electromyography) [wiki: isca-walliczek06_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-walliczek06_interspeech/article.md)
+5. <a id="ref-5"></a>Wu, J., Zhang, Y., Xie, L., Yan, Y., Zhang, X., Liu, S., et al. “A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient.” *Frontiers in Neurorobotics*, 2022, 16, 971446. doi:[10.3389/fnbot.2022.971446](https://doi.org/10.3389/fnbot.2022.971446). [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-novel-silent-speech-recognition-approach-based-on-parallel-inception-convolutional-neural-network) [wiki: doi-10.3389-fnbot.2022.971446](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3389-fnbot.2022.971446/article.md)
+6. <a id="ref-6"></a>Scheck, K., Ren, Z., Dombeck, T., Sonnert, J., van Gogh, S., Hou, Q., et al. “Cross-Speaker Training and Adaptation for Electromyography-to-Speech Conversion.” *Proc. 46th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC 2024)*, 2024. doi:[10.1109/EMBC53108.2024.10781707](https://doi.org/10.1109/EMBC53108.2024.10781707). [later] [wiki: doi-10.26092-elib.5498](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.26092-elib.5498/article.md)
+7. <a id="ref-7"></a>Suppes, P., Lu, Z., Han, B. “Brain wave recognition of words.” *Proceedings of the National Academy of Sciences*, 1997, 94(26), 14965-14969. doi:[10.1073/pnas.94.26.14965](https://doi.org/10.1073/pnas.94.26.14965). [wiki: pmc-25146-brainwave](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-25146-brainwave/article.md)
+8. <a id="ref-8"></a>Maier-Hein, L., Metze, F., Schultz, T., Waibel, A. “Session Independent Non-Audible Speech Recognition Using Surface Electromyography.” *Proc. IEEE Workshop on Automatic Speech Recognition and Understanding (ASRU 2005)*, 2005, 331-336. doi:[10.1109/ASRU.2005.1566521](https://doi.org/10.1109/ASRU.2005.1566521). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/session-independent-non-audible-speech-recognition-using-surface-electromyography) [wiki: doi-10.1109-asru.2005.1566521](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-asru.2005.1566521/article.md)
+9. <a id="ref-9"></a>Wand, M., Jou, S. S., Schultz, T. “Wavelet-based Front-End for Electromyographic Speech Recognition.” *Proc. Interspeech 2007*, 2007, 686-689. doi:[10.21437/Interspeech.2007-290](https://doi.org/10.21437/Interspeech.2007-290). [wiki: isca-wand07_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-wand07_interspeech/article.md)
+10. <a id="ref-10"></a>Benster, T., Wilson, G., Elisha, R., Willett, F. R., Druckmann, S. “A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition.” *arXiv preprint*, 2024. arXiv:[2403.05583](https://arxiv.org/abs/2403.05583). [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition) [wiki: arxiv-2403.05583](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2403.05583/article.md)
+11. <a id="ref-11"></a>Wrench, A. A., Richmond, K. “Continuous Speech Recognition Using Articulatory Data.” *Proc. ICSLP 2000*, 2000, 4, 145-148. doi:[10.21437/ICSLP.2000-772](https://doi.org/10.21437/ICSLP.2000-772). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/continuous-speech-recognition-using-articulatory-data) [wiki: isca-wrench00_icslp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-wrench00_icslp/article.md)
