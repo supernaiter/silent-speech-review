@@ -1,6 +1,6 @@
 {
  "slug": "lip-reading-using-deep-learning-in-turkish-language",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,28 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-12T05:18:33+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-12T05:23:46+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "7 findings; 6 accepted, 1 accepted in part, 0 rejected.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-12T05:27:08+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 52 found, 0 missing, 12 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-self-recorded-word-lipreading-cnn-recurrent": "ok",
+  "topic counts M12-self-recorded-word-lipreading-test-separation": "ok"
+ },
  "inputs": {
   "notes_sha256": "07c2bb7cdadd6bec3615d00f965c349a12be395280cc57232a494db38b46d300",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +59,6 @@
  },
  "body_chars": {
   "draft": 14064,
-  "final": null
+  "final": 14976
  }
 }
