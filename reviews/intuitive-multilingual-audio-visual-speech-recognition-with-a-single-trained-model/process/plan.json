@@ -1,0 +1,38 @@
+{
+ "target": "arxiv-2310.14946",
+ "aliases": [],
+ "first_public": "2023-10",
+ "window": "prior before 2023-04-23; [concurrent] 2023-04-23 to 2024-04-23; [later] after 2024-04-23",
+ "changed": [
+  "M03",
+  "M07"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Voiced speech in TED and TEDx talks (MuAViC)",
+  "M02": "Human transcripts and language labels",
+  "M04": "Voiced speech, audio and video at test, clean and noisy",
+  "M05": "Face video and audio from MuAViC",
+  "M06": "AV-HuBERT front ends and encoder with a transformer decoder (Shi et al. 2022)",
+  "M08": "Text in nine languages",
+  "M09": "None (offline)",
+  "M10": "None (offline)",
+  "M11": "MuAViC human-labelled test sets",
+  "M12": "WER per language, one result per configuration, baselines re-tested",
+  "M13": "Not stated"
+ },
+ "topics": [
+  {
+   "slot": "M07",
+   "topic": "multilingual-output-language-selection",
+   "metric": "MuAViC clean and noisy AV WER; language-identification accuracy (not reported by the target)",
+   "inclusion_rule": "Lip-video decoders (VSR and AVSR) with text or word-class output whose own experiments decode two or more languages, merged by real title, dated against 2023-10; each labelled by how the output language is set (separate model per language, joint model with the language implicit, joint model predicting the language from the input and using it at decoding, shared decoder given the language)."
+  },
+  {
+   "slot": "M03",
+   "topic": "cross-language-decoder-training",
+   "metric": "MuAViC clean and noisy AV WER, per language and non-English average",
+   "inclusion_rule": "Same population; each labelled by how training treats the languages (per-language fine-tuning or transfer, joint training without reweighting, joint training with language-balanced batches or loss weights) and whether prompts are tuned."
+  }
+ ]
+}
