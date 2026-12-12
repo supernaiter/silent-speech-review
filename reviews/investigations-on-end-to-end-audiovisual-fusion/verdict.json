@@ -1,0 +1,12 @@
+{
+ "short": "First post hoc measure of audio against video reliance in a jointly trained audio-visual recognizer (GRID words, babble); the claimed adaptation to noise rests on video saliency alone.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "speaker-dependent 51-word GRID recognition from mouth video and audio with babble at -5, 0 and 5 dB, 13 evaluation speakers",
+  "paper": "fusion 86.9% against audio-only 74.4% at -5 dB; 96.2% against 95.3% on clean audio (Table 3, single-noise-level training)",
+  "prior_best": null,
+  "today": "98.0% with clean-audio training and test on the same split (two-step trainable fusion); the 2018 network, rerun as the 2020 baseline, reaches 97.3%; no later result with babble training [@wand2020fusion]",
+  "basis": "Earlier speaker-dependent GRID audio-visual results under babble (Gergen et al. 2016: 92.81% at 0 dB with dynamic stream weights [@gergen2016dynamic]; Abdelaziz and Kolossa 2014 [@abdelaziz2014dynamic]) decode connected sentences with word HMMs at 0-15 dB, while this paper classifies pre-segmented words at -5 to 5 dB, so the numbers do not compare; its 0 dB fusion result is 90.9%."
+ },
+ "position": "At publication the headline had no shared measure: fusion reaches 86.9% word accuracy against 74.4% audio-only at -5 dB and 96.2% against 95.3% on clean audio for pre-segmented GRID words, while earlier GRID audio-visual results under babble decode connected sentences at 0-15 dB (92.81% at 0 dB); today the authors' follow-up leads the same split on clean audio at 98.0%, with the 2018 network, rerun as its baseline, at 97.3%. The changed component is the fusion network and the measurement of its reliance on each modality; one jointly trained network is standard, used by 7 of 92 earlier audio-visual recognizers, among them and (Appendix). Measuring that reliance post hoc, by input-gradient saliency in a network without explicit stream weights, is ahead by design: none of the 92 earlier studies did so (Appendix), although stream-weight systems had already shown that babble shifts the best weighting toward video. The adaptation claim outruns its evidence: in the network trained on all noise levels, audio saliency also rises at -5 dB (Table 4), and babble is always a trained noise; the clean-audio gain carries no significance mark (Table 3)."
+}
