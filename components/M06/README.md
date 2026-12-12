@@ -8287,6 +8287,35 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Decoders that output text or classes (phones, words, phrases, sentences) from non-acoustic speech signals measured on the speaker (flesh-point magnetic sensing, EMG, ultrasound, lip video, neural recordings) with an LSTM or GRU recurrent network as the recognizer, classified by direction (unidirectional or bidirectional) and signal. Boundary: audio-visual systems count only with a reported video-only recognizer; synthesis or conversion without text output, acoustic-to-articulatory inversion, emotion and voice-activity detection, and papers that only mention LSTMs are excluded; versions of one study count once.
 - Used in: [Speaker-Independent Silent Speech Recognition From Flesh-Point Articulatory Movements Using an LSTM Neural Network](../../reviews/speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm/)
 
+## rtmri-to-speech-input-representation
+
+- Table: [`rtmri-to-speech-input-representation.csv`](rtmri-to-speech-input-representation.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Systems that produce speech audio or vocoder-ready acoustic features from recorded vocal-tract MRI (real-time, dynamic, cine or tagged), classified by the input representation fed to the synthesis stage (image frames or image sequences; tracked contour or landmark coordinates; tagged-MRI motion fields) and by the synthesis path (learned network to spectral features then vocoder; learned network to waveform; physical acoustic simulation). Boundary: MRI recognition and classification, inversion, segmentation, analysis, acquisition, articulatory synthesizers not driven by a recorded MRI sequence, X-ray and non-MRI decoders are excluded; the MRI decoders the target cites are added; versions count once; prior = first public before 2023-01 (target first public 2023-07); [concurrent] 2023-01 to 2024-01; [later] after 2024-01.
+- Used in: [Deep Speech Synthesis from MRI-Based Articulatory Representations](../../reviews/deep-speech-synthesis-from-mri-based-articulatory-representations/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Speaker dependent articulatory-to-acoustic mapping using real-time MRI of the vocal tract |  |  |
+| Reconstructing Speech from Real-Time Articulatory MRI Using Neural Vocoders |  |  |
+| Deep Speech Synthesis from Multimodal Articulatory Representations | 2024 |  |
+| isca-csapo20_interspeech |  |  |
+| Speech Synthesis from Articulatory Movements Recorded by Real-time MRI | 2023 |  |
+| Speaker-Independent Speech Synthesis from Real-time MRI Articulatory Data | 2026 |  |
+| Articulatory Synthesis based on Real-Time Magnetic Resonance Imaging Data |  |  |
+| Deep Speech Synthesis from MRI-Based Articulatory Representations | 2023 |  |
+| CMRI2SPEC: CINE MRI SEQUENCE TO SPECTROGRAM SYNTHESIS VIA A PAIRWISE | 2022 |  |
+| cited by the target [7]; same group; speaker setting not stated in the target's description | 2021 |  |
+| cited by the target [8]; speaker setting not stated in the target's description | 2024 |  |
+| cited by the target [15]; same group; the target describes it as speaker-dependent (Sec. 1) | 2025 |  |
+| ten leave-one-speaker-out folds on USC-TIMIT; held-out results are for predicted text; output voice LJSpeech | 2024 |  |
+| USC 75-speaker data split 8:2; the target describes it as speaker-independent | 2025 |  |
+| cited by the target [16]; same group | 2026 |  |
+| tagged MRI, leave-one-subject-out, two utterances; same group as CMRI2SPEC | 2022 |  |
+| tagged-MRI motion fields, leave-one-subject-out | 2023 |  |
+| tagged MRI, subject-independent leave-one-out | 2023 |  |
+| articulatory synthesis benchmark on one speaker | 2025 |  |
+| leave-one-subject-out with MRI-free controls | 2026 |  |
+
 ## self-recorded-word-lipreading-attention
 
 - Table: [`self-recorded-word-lipreading-attention.csv`](self-recorded-word-lipreading-attention.csv) (6960 slot-filled, 407 pattern match, usual design in 6, 3 read in full)

@@ -1391,6 +1391,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "deep-speech-synthesis-from-mri-based-articulatory-representations",
   "silent-speech-and-emotion-recognition-from-vocal-tract-shape-dynamics-in-real-time-mri",
   "speaker-independent-speech-synthesis-from-real-time-mri-articulatory-data"
  ],
@@ -2011,5 +2012,44 @@
    "isca-wu23k_interspeech"
   ],
   "missed": []
- }
+ },
+ "inclusion_rule_deep-speech-synthesis-from-mri-based-articulatory-representations": "Same population and decisions as the M06 rtmri-to-speech-input-representation audit of this review: systems that produce speech audio or vocoder-ready acoustic features from recorded vocal-tract MRI, restricted to trained decoders (Toutios 2016 excluded) and classified by the speaker relation between training and test (per-speaker models, held-out test speakers, unit not stated); prior = first public before 2023-01 (target first public 2023-07).",
+ "dated_counts_deep-speech-synthesis-from-mri-based-articulatory-representations": {
+  "prior_systems": 5,
+  "classified": 5,
+  "by_design": {
+   "per-speaker models": 3,
+   "held-out speakers": 2
+  },
+  "excluded": "Toutios 2016 (no trained model)",
+  "note": "Trained decoders only. Per-speaker: Csapo 2020, Yu 2021, Tanji 2021 (speaker-specific models, Sec. 4.4). Held-out speakers: CMRI2SPEC 2022 and Liu 2022 (two nonce words, spectrogram error)."
+ },
+ "usual_approach_at_target_time_deep-speech-synthesis-from-mri-based-articulatory-representations": {
+  "design": "per-speaker models (one speaker, or one model per speaker)",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 5
+ },
+ "state_of_the_art_deep-speech-synthesis-from-mri-based-articulatory-representations": {
+  "pid": "arxiv-2412.13387",
+  "year": 2024,
+  "metric": "Whisper-Large WER on the target speaker and split, 12 sentence test utterances",
+  "value": 33.4,
+  "unit": "% WER",
+  "timing": "later"
+ },
+ "read_fulltext_deep-speech-synthesis-from-mri-based-articulatory-representations": [
+  {
+   "pid": "arxiv-2412.13387",
+   "role": "sota",
+   "loc": "Sec. 4.1.2",
+   "quote": "but omit single-word gibberish test set utterances unsuitable for the speech recognition metric in [4], yielding 12 test utterances"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2021-906",
+   "role": "prior",
+   "loc": "Sec. 4.4",
+   "quote": "speaker-specific models were trained using 80% of the data"
+  }
+ ]
 }
