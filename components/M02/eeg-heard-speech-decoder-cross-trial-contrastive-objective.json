@@ -2459,7 +2459,8 @@
   "note": "the one extra hit is a version of Bollens et al.; its positives are time-matched EEG and stimulus segments"
  },
  "used_by": [
-  "contrastive-learning-with-variational-regularization-for-multi-session-eeg-to-speech-decoding"
+  "contrastive-learning-with-variational-regularization-for-multi-session-eeg-to-speech-decoding",
+  "contrastive-representation-learning-with-transformers-for-robust-auditory-eeg-decoding"
  ],
  "tally": {
   "slot_filled_unique": 31,
@@ -2499,5 +2500,1290 @@
   "[16]-[18], [21], [26] VAE, ContrastVAE, VIB, MoCo, CR-VAE": "exclude: machine-learning methods outside neural decoding",
   "[19] SpREAD": "exclude: dataset report by the same group; it applies the same Transformer baseline to SpREAD (target Sec. II), but the target quotes no result from it",
   "[20], [22]-[25] guided attention, ASJ corpus, VTN, HiFi-GAN, ECAPA-TDNN": "exclude: speech tools and corpora"
+ },
+ "inclusion_rule_contrastive-representation-learning-with-transformers-for-robust-auditory-eeg-decoding": "Neural networks that relate scalp EEG recorded while people listen to continuous speech to the heard speech, either by regressing a stimulus feature (envelope, mel spectrogram, f0 or other acoustic features) or by matching EEG segments to speech segments (match-mismatch classification, segment identification). Boundary: linear backward decoders, TRF and CCA without a neural network, attention classifiers without a speech input, intracranial, MEG-only and fMRI recordings, imagery, covert and production tasks, text or semantic output, EEG denoising or normalization without a stimulus output, datasets, challenge overviews and reviews are excluded; versions of one study are merged by title; every decoder the target cites is screened by the same rule, also when the collection holds no source text for it. This review's window: prior = first public before 2024-04; [concurrent] 2024-04 to 2025-04; [later] after 2025-04 (target first public 2024-10-04, Research Square preprint rs-5013011 v1; Scientific Reports 2025-08-06).",
+ "screen_contrastive-representation-learning-with-transformers-for-robust-auditory-eeg-decoding": {
+  "window": "prior = first public before 2024-04; [concurrent] 2024-04 to 2025-04; [later] after 2025-04 (target first public 2024-10-04, Research Square preprint rs-5013011 v1; Scientific Reports 2025-08-06)",
+  "population_prior_unique": 25,
+  "matching_models_prior_unique": 11,
+  "concurrent_format_note": "The 2024 challenge task (one of five candidates, four mismatched segments) was first public in 2024-04, inside the concurrent window; its baseline and entries are not counted as prior. Wang et al. (WA24, arXiv 2024-01) is a prior entry of that format.",
+  "concurrent_unique": 10,
+  "later_unique": 5,
+  "labels": [
+   {
+    "group": "DT17",
+    "pids": [
+     "nosrc-detaillez2017"
+    ],
+    "first_public": "2017-03",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "fully connected network",
+    "basis": "topic tables; target ref. 19"
+   },
+   {
+    "group": "SA19",
+    "pids": [
+     "ext-sakthi2019-icassp"
+    ],
+    "first_public": "2019-05",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "unclassified (no source text)",
+    "eeg_encoder": "unclassified (no source text)",
+    "basis": "target ref. 17"
+   },
+   {
+    "group": "K19",
+    "pids": [
+     "arxiv-1908.05743-eegasr"
+    ],
+    "first_public": "2019-08",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "LSTM",
+    "basis": "topic tables"
+   },
+   {
+    "group": "CI19",
+    "pids": [
+     "doi-10.1038-s41598-019-47795-0",
+     "pmc-6687829-twotalker"
+    ],
+    "first_public": "2019-08",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "convolutional network",
+    "basis": "topic tables"
+   },
+   {
+    "group": "KR20",
+    "pids": [
+     "ext-krishna2020-icassp"
+    ],
+    "first_public": "2020-05",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "regression to the stimulus feature (speech synthesis)",
+    "eeg_encoder": "unclassified (no source text)",
+    "basis": "target ref. 16"
+   },
+   {
+    "group": "MO20",
+    "pids": [
+     "ext-monesi2020-icassp"
+    ],
+    "first_public": "2020-05",
+    "timing": "prior",
+    "task": "match-mismatch",
+    "objective": "binary match/mismatch loss, one mismatched segment",
+    "eeg_encoder": "LSTM",
+    "basis": "target ref. 27; described as binary cross-entropy by isca-soman23-matchmismatch Sec. 2.5.1"
+   },
+   {
+    "group": "ZH20",
+    "pids": [
+     "isca-zhang20t_interspeech"
+    ],
+    "first_public": "2020-10",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "convolutional network",
+    "basis": "topic tables"
+   },
+   {
+    "group": "AC21",
+    "pids": [
+     "ext-accou2021-eusipco"
+    ],
+    "first_public": "2021-01",
+    "timing": "prior",
+    "task": "match-mismatch",
+    "objective": "binary match/mismatch loss, one mismatched segment",
+    "eeg_encoder": "dilated convolutional network",
+    "basis": "target ref. 26"
+   },
+   {
+    "group": "AC21b",
+    "pids": [
+     "ext-arxiv-2105.06844"
+    ],
+    "first_public": "2021-05",
+    "timing": "prior",
+    "task": "match-mismatch",
+    "objective": "binary match/mismatch loss, one mismatched segment",
+    "eeg_encoder": "dilated convolutional network",
+    "basis": "target ref. 72 and Baseline methods"
+   },
+   {
+    "group": "MO21",
+    "pids": [
+     "isca-monesi21-eeglstm",
+     "isca-monesi21_interspeech"
+    ],
+    "first_public": "2021-08",
+    "timing": "prior",
+    "task": "match-mismatch",
+    "objective": "binary match/mismatch loss, one mismatched segment",
+    "eeg_encoder": "LSTM",
+    "basis": "source text"
+   },
+   {
+    "group": "KA21",
+    "pids": [
+     "ext-katthi2021-tnsre"
+    ],
+    "first_public": "2021-11",
+    "timing": "prior",
+    "task": "correlation",
+    "objective": "deep canonical-correlation objective",
+    "eeg_encoder": "unclassified (no source text)",
+    "basis": "target ref. 14"
+   },
+   {
+    "group": "KE22",
+    "pids": [
+     "doi-10.31234-osf.io-a6qfw",
+     "doi-10.1016-j.jneumeth.2023.110036"
+    ],
+    "first_public": "2022-02",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "convolutional network",
+    "basis": "topic tables"
+   },
+   {
+    "group": "TH22",
+    "pids": [
+     "nosrc-thornton2022"
+    ],
+    "first_public": "2022-07",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "convolutional and fully connected networks",
+    "basis": "topic tables"
+   },
+   {
+    "group": "PU22",
+    "pids": [
+     "isca-puffay22-f0eeg",
+     "isca-puffay22_interspeech"
+    ],
+    "first_public": "2022-07",
+    "timing": "prior",
+    "task": "match-mismatch",
+    "objective": "binary match/mismatch loss, one mismatched segment",
+    "eeg_encoder": "dilated convolutional network",
+    "basis": "source text"
+   },
+   {
+    "group": "DF22",
+    "pids": [
+     "arxiv-2208.12266-natmi"
+    ],
+    "first_public": "2022-08",
+    "timing": "prior",
+    "task": "segment identification",
+    "objective": "multi-negative contrastive (CLIP, in-batch negatives)",
+    "eeg_encoder": "convolutional network with subject layer",
+    "basis": "source text, Methods"
+   },
+   {
+    "group": "VL22",
+    "pids": [
+     "pmc-9842721-vlaai",
+     "doi-10.1038-s41598-022-27332-2"
+    ],
+    "first_public": "2022-09",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "convolutional network",
+    "basis": "topic tables"
+   },
+   {
+    "group": "HQ23",
+    "pids": [
+     "nosrc-arxiv-2305.06806"
+    ],
+    "first_public": "2023-05",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "pre-layer-normalized transformer",
+    "basis": "topic tables; target Baseline methods"
+   },
+   {
+    "group": "CU23",
+    "pids": [
+     "ext-arxiv-2303.10897"
+    ],
+    "first_public": "2023-03",
+    "timing": "prior",
+    "task": "match-mismatch",
+    "objective": "binary match/mismatch loss, one mismatched segment",
+    "eeg_encoder": "dilated convolutions with attention blocks in the EEG branch",
+    "basis": "source text (arXiv 2303.10897v1), Sec. 2.1-2.2, 3.1"
+   },
+   {
+    "group": "BO23",
+    "pids": [
+     "ext-borsdorf2023-icassp"
+    ],
+    "first_public": "2023-06",
+    "timing": "prior",
+    "task": "match-mismatch",
+    "objective": "binary match/mismatch loss, one mismatched segment",
+    "eeg_encoder": "multi-head attention and GRU on both EEG and speech",
+    "basis": "target ref. 41 and the published abstract (multi-head attention and GRU process both EEG and speech); objective per the challenge baseline format"
+   },
+   {
+    "group": "SW23",
+    "pids": [
+     "nosrc-vandyck2023seawave"
+    ],
+    "first_public": "2023-06",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "WaveNet",
+    "basis": "topic tables"
+   },
+   {
+    "group": "SO23",
+    "pids": [
+     "isca-soman23-matchmismatch",
+     "isca-soman23_interspeech"
+    ],
+    "first_public": "2023-08",
+    "timing": "prior",
+    "task": "match-mismatch",
+    "objective": "binary match/mismatch loss, one mismatched sentence",
+    "eeg_encoder": "convolutional and LSTM layers",
+    "basis": "source text, Sec. 2.5"
+   },
+   {
+    "group": "TC23",
+    "pids": [
+     "ext-arxiv-2312.09768"
+    ],
+    "first_public": "2023-12",
+    "timing": "prior",
+    "task": "match-mismatch",
+    "objective": "binary match/mismatch loss, one mismatched segment (ensemble of sigmoid outputs)",
+    "eeg_encoder": "dilated convolutional network",
+    "basis": "target Baseline methods; topic table read entry"
+   },
+   {
+    "group": "CC24",
+    "pids": [
+     "nosrc-arxiv-2401.04965"
+    ],
+    "first_public": "2024-01",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "convolutional network",
+    "basis": "topic tables"
+   },
+   {
+    "group": "WA24",
+    "pids": [
+     "ext-arxiv-2401.04964"
+    ],
+    "first_public": "2024-01",
+    "timing": "prior",
+    "task": "match-mismatch (one of five)",
+    "objective": "multi-negative contrastive (InfoNCE, 32 segments of the same stimulus)",
+    "eeg_encoder": "residual convolutional network",
+    "basis": "source text, Sec. 2.1, 2.4"
+   },
+   {
+    "group": "MZ24",
+    "pids": [
+     "nosrc-mizuno2024apsipa"
+    ],
+    "first_public": "2024-02",
+    "timing": "prior",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "unclassified (no source text)",
+    "basis": "topic tables"
+   },
+   {
+    "group": "LI24",
+    "pids": [
+     "isca-li24ga-eeg2mel",
+     "isca-li24ga_interspeech",
+     "nosrc-fang2024icasspw"
+    ],
+    "first_public": "2024-04",
+    "timing": "concurrent",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "WaveNet with cross-attention",
+    "basis": "topic tables"
+   },
+   {
+    "group": "QI24",
+    "pids": [
+     "ext-qiu2024-icasspw"
+    ],
+    "first_public": "2024-04",
+    "timing": "concurrent",
+    "task": "match-mismatch",
+    "objective": "not classified (concurrent)",
+    "eeg_encoder": "not classified (concurrent)",
+    "basis": "target ref. 50"
+   },
+   {
+    "group": "TG24",
+    "pids": [
+     "ext-thornton2024-icasspw"
+    ],
+    "first_public": "2024-04",
+    "timing": "concurrent",
+    "task": "match-mismatch",
+    "objective": "not classified (concurrent)",
+    "eeg_encoder": "not classified (concurrent)",
+    "basis": "target ref. 44"
+   },
+   {
+    "group": "FE24",
+    "pids": [
+     "arxiv-2406.08644",
+     "isca-lee24c-e2eeeg",
+     "isca-lee24c_interspeech"
+    ],
+    "first_public": "2024-06",
+    "timing": "concurrent",
+    "task": "regression",
+    "objective": "cross-modal KL term",
+    "eeg_encoder": "convolution with S4 layers",
+    "basis": "topic tables"
+   },
+   {
+    "group": "SL24",
+    "pids": [
+     "arxiv-2407.07595"
+    ],
+    "first_public": "2024-07",
+    "timing": "concurrent",
+    "task": "segment identification",
+    "objective": "not classified (concurrent)",
+    "eeg_encoder": "not classified (concurrent)",
+    "basis": "contrastive keyword scan"
+   },
+   {
+    "group": "AD24",
+    "pids": [
+     "doi-10.1177-23312165241282872",
+     "pmc-11489951-adt",
+     "pmc-11489951-adt-envelope"
+    ],
+    "first_public": "2024-10",
+    "timing": "concurrent",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "ADT network",
+    "basis": "topic tables"
+   },
+   {
+    "group": "TGT",
+    "pids": [
+     "scirep-13646-eegcontrast",
+     "pmc-12329020-contrastaad"
+    ],
+    "first_public": "2024-10",
+    "timing": "target",
+    "task": "match-mismatch and regression",
+    "objective": "multi-negative contrastive (CLIP, other segments of the same recording)",
+    "eeg_encoder": "convolution plus 10-block transformer",
+    "basis": "source text"
+   },
+   {
+    "group": "SD25",
+    "pids": [
+     "arxiv-2501.08693-sdnnet"
+    ],
+    "first_public": "2024-12",
+    "timing": "concurrent",
+    "task": "regression",
+    "objective": "subject-identity removal",
+    "eeg_encoder": "convolutional codec",
+    "basis": "topic tables"
+   },
+   {
+    "group": "LE25",
+    "pids": [
+     "arxiv-2501.04844"
+    ],
+    "first_public": "2025-01",
+    "timing": "concurrent",
+    "task": "regression",
+    "objective": "cross-modal KL term and CTC phoneme loss",
+    "eeg_encoder": "FESDE modules",
+    "basis": "topic tables"
+   },
+   {
+    "group": "SSM25",
+    "pids": [
+     "arxiv-2501.10402",
+     "arxiv-2501-10402-ssm2mel"
+    ],
+    "first_public": "2025-01",
+    "timing": "concurrent",
+    "task": "regression",
+    "objective": "regression to the stimulus feature",
+    "eeg_encoder": "Mamba and attention hybrid",
+    "basis": "topic tables"
+   },
+   {
+    "group": "TP25",
+    "pids": [
+     "arxiv-2501.04359"
+    ],
+    "first_public": "2025-01",
+    "timing": "concurrent",
+    "task": "not classified",
+    "objective": "not classified (concurrent)",
+    "eeg_encoder": "transformer",
+    "basis": "contrastive keyword scan"
+   },
+   {
+    "group": "DM25",
+    "pids": [
+     "arxiv-2507.07526",
+     "arxiv-2507-07526-dmf2mel"
+    ],
+    "first_public": "2025-07",
+    "timing": "later",
+    "task": "regression",
+    "objective": "cross-modal EEG-speech InfoNCE",
+    "eeg_encoder": "multiscale fusion with convMamba",
+    "basis": "topic tables"
+   },
+   {
+    "group": "DE26",
+    "pids": [
+     "arxiv-2602.19395"
+    ],
+    "first_public": "2026-02",
+    "timing": "later",
+    "task": "regression",
+    "objective": "not classified (later)",
+    "eeg_encoder": "envelope context fusion",
+    "basis": "topic tables"
+   },
+   {
+    "group": "SC26",
+    "pids": [
+     "isca-hassan26-scans",
+     "isca-hassan26_interspeech"
+    ],
+    "first_public": "2026-09",
+    "timing": "later",
+    "task": "match-mismatch",
+    "objective": "supervised contrastive alignment plus cross-entropy",
+    "eeg_encoder": "not classified (later)",
+    "basis": "source text, Sec. 2.2, 3.3.1"
+   },
+   {
+    "group": "SP26",
+    "pids": [
+     "arxiv-2608.16360"
+    ],
+    "first_public": "2026-08",
+    "timing": "later",
+    "task": "regression",
+    "objective": "same-stimulus cross-session InfoNCE",
+    "eeg_encoder": "not classified (later)",
+    "basis": "topic table"
+   },
+   {
+    "group": "KA26",
+    "pids": [
+     "uef-20261375-listenss",
+     "uef-kapoor26_thesis"
+    ],
+    "first_public": "2026",
+    "timing": "later",
+    "task": "speech output",
+    "objective": "not classified (later)",
+    "eeg_encoder": "pretrained EEG model",
+    "basis": "topic tables"
+   }
+  ],
+  "new_candidates": [
+   {
+    "pid": "isca-puffay22_interspeech",
+    "decision": "include",
+    "reason": "version of PU22"
+   },
+   {
+    "pid": "pmc-5272846-phonol-wm",
+    "decision": "exclude",
+    "reason": "neurophysiology of verbal working memory; no decoder"
+   },
+   {
+    "pid": "pmc-5714499-efference",
+    "decision": "exclude",
+    "reason": "inner-speech neurophysiology; no decoder"
+   },
+   {
+    "pid": "pmc-5714499-efferenceinner",
+    "decision": "exclude",
+    "reason": "inner-speech neurophysiology; no decoder"
+   },
+   {
+    "pid": "pmc-5735133-frontalpredict",
+    "decision": "exclude",
+    "reason": "neurophysiology of prediction; no decoder"
+   },
+   {
+    "pid": "pmc-6639789-topdownav",
+    "decision": "exclude",
+    "reason": "audiovisual neurophysiology; no decoder"
+   },
+   {
+    "pid": "pmc-7209925-memreact",
+    "decision": "exclude",
+    "reason": "memory neurophysiology; no decoder"
+   },
+   {
+    "pid": "pmc-7291706-phonstm",
+    "decision": "exclude",
+    "reason": "neurophysiology of phonological memory; no decoder"
+   },
+   {
+    "pid": "pmc-7641582-speerrdeg",
+    "decision": "exclude",
+    "reason": "MEG and EEG neurophysiology of prediction error; no decoder"
+   },
+   {
+    "pid": "pmc-8365753-dualspk",
+    "decision": "exclude",
+    "reason": "attention classifier; mention only"
+   },
+   {
+    "pid": "pmc-10573703-embodiedsem",
+    "decision": "exclude",
+    "reason": "consensus paper; no decoder"
+   },
+   {
+    "pid": "pmc-10751289-innerspeech-rp",
+    "decision": "exclude",
+    "reason": "inner-speech neurophysiology; no decoder"
+   },
+   {
+    "pid": "doi-10.1093-cercor-bhad389",
+    "decision": "exclude",
+    "reason": "inner-speech neurophysiology; no decoder"
+   },
+   {
+    "pid": "pmc-11324895-coherent",
+    "decision": "exclude",
+    "reason": "classifies coherent versus nonsense speech; no stimulus matching or regression"
+   },
+   {
+    "pid": "pmc-11574182-prederr",
+    "decision": "exclude",
+    "reason": "neurophysiology of prediction error; no decoder"
+   },
+   {
+    "pid": "pmc-12036944-rtaad",
+    "decision": "exclude",
+    "reason": "attention decoding; mention only"
+   },
+   {
+    "pid": "doi-10.1523-eneuro.0297-24.2025",
+    "decision": "exclude",
+    "reason": "inner-speech content oscillations; no decoder"
+   },
+   {
+    "pid": "pmc-11810546-gammatheta",
+    "decision": "exclude",
+    "reason": "inner-speech content oscillations; no decoder"
+   },
+   {
+    "pid": "pmc-13645647-avh-corollary",
+    "decision": "exclude",
+    "reason": "inner-speech neurophysiology; no decoder"
+   },
+   {
+    "pid": "rs-40737525-tonalpred",
+    "decision": "exclude",
+    "reason": "neurophysiology of tonal prediction; no decoder"
+   },
+   {
+    "pid": "arxiv-2608.22420",
+    "decision": "exclude",
+    "reason": "later; perceived-speech decoding across subjects, mention only"
+   },
+   {
+    "pid": "pmc-13431270-inner-supp",
+    "decision": "exclude",
+    "reason": "inner-speech suppression; no decoder"
+   },
+   {
+    "pid": "pmc-13431270-innersupp",
+    "decision": "exclude",
+    "reason": "inner-speech suppression; no decoder"
+   },
+   {
+    "pid": "arxiv-2505.10356",
+    "decision": "exclude",
+    "reason": "later; text output"
+   },
+   {
+    "pid": "arxiv-2510.24733",
+    "decision": "exclude",
+    "reason": "later; thesis on brain decoding, mention only"
+   },
+   {
+    "pid": "isca-li24l-brainssr",
+    "decision": "exclude",
+    "reason": "concurrent; refines a speech model with brain activity, no stimulus decoder"
+   },
+   {
+    "pid": "arxiv-2511.04691",
+    "decision": "exclude",
+    "reason": "later; consumer-grade EEG speech decoding, mention only"
+   },
+   {
+    "pid": "isca-shams25-neuro2sem",
+    "decision": "exclude",
+    "reason": "semantic text output"
+   },
+   {
+    "pid": "pmc-12213747-hypoxia-listening",
+    "decision": "exclude",
+    "reason": "listening comprehension under hypoxia; no stimulus decoder"
+   },
+   {
+    "pid": "pmc-12460843-lingdecode",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-12658044-worddec",
+    "decision": "exclude",
+    "reason": "word decoding, text output"
+   },
+   {
+    "pid": "pmc-13254259-foundinner",
+    "decision": "exclude",
+    "reason": "review of inner speech"
+   },
+   {
+    "pid": "arxiv-2603.11877",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "arxiv-2605-31173-mindvoice",
+    "decision": "exclude",
+    "reason": "later; speech reconstruction, counted under its other version"
+   },
+   {
+    "pid": "arxiv-2605.31173-mindvoice",
+    "decision": "exclude",
+    "reason": "later; speech reconstruction"
+   },
+   {
+    "pid": "arxiv-2608-20186-silentread",
+    "decision": "exclude",
+    "reason": "silent reading, not listening"
+   },
+   {
+    "pid": "arxiv-2609-36736-bcreview",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "arxiv-2609.36736",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "arxiv-2609-40359-timingshort",
+    "decision": "exclude",
+    "reason": "text output"
+   },
+   {
+    "pid": "isca-shin26-eegxtr",
+    "decision": "exclude",
+    "reason": "target speech extraction guided by EEG; no stimulus decoder"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ace73f",
+    "decision": "exclude",
+    "reason": "review (target ref. 20)"
+   },
+   {
+    "pid": "arxiv-2302.01736",
+    "decision": "exclude",
+    "reason": "review, other version of target ref. 20"
+   },
+   {
+    "pid": "ext-monesi2024-ojsp",
+    "decision": "exclude",
+    "reason": "challenge overview (target ref. 37)"
+   },
+   {
+    "pid": "ext-bollens2022-icassp",
+    "decision": "exclude",
+    "reason": "EEG representation learning without a stimulus output (target ref. 23, described there as EEG signal enhancement)"
+   },
+   {
+    "pid": "ext-katthi2021-icassp-multiway",
+    "decision": "exclude",
+    "reason": "multi-subject EEG normalization (target ref. 22)"
+   },
+   {
+    "pid": "ext-hosseini2021-icassp",
+    "decision": "exclude",
+    "reason": "brain-informed speech denoising (target ref. 21)"
+   },
+   {
+    "pid": "ext-krishna2021-eusipco",
+    "decision": "exclude",
+    "reason": "forward model generating EEG features from acoustics (target ref. 24)"
+   },
+   {
+    "pid": "ext-banville2021-jne",
+    "decision": "exclude",
+    "reason": "self-supervised learning on clinical EEG, no speech (target ref. 57)"
+   },
+   {
+    "pid": "ext-decheveigne2018-neuroimage",
+    "decision": "exclude",
+    "reason": "linear CCA (target refs. 25, 74)"
+   },
+   {
+    "pid": "ext-decheveigne2021-jne",
+    "decision": "exclude",
+    "reason": "linear match-mismatch models (target ref. 75)"
+   },
+   {
+    "pid": "ext-song2022-tnsre",
+    "decision": "exclude",
+    "reason": "EEG Conformer, motor-imagery and emotion EEG, no speech (target ref. 67)"
+   },
+   {
+    "pid": "nosrc-detaillez2017",
+    "decision": "include",
+    "group": "DT17",
+    "timing": "prior"
+   },
+   {
+    "pid": "ext-sakthi2019-icassp",
+    "decision": "include",
+    "group": "SA19",
+    "timing": "prior"
+   },
+   {
+    "pid": "arxiv-1908.05743-eegasr",
+    "decision": "include",
+    "group": "K19",
+    "timing": "prior"
+   },
+   {
+    "pid": "doi-10.1038-s41598-019-47795-0",
+    "decision": "include",
+    "group": "CI19",
+    "timing": "prior"
+   },
+   {
+    "pid": "pmc-6687829-twotalker",
+    "decision": "include",
+    "group": "CI19",
+    "timing": "prior"
+   },
+   {
+    "pid": "ext-krishna2020-icassp",
+    "decision": "include",
+    "group": "KR20",
+    "timing": "prior"
+   },
+   {
+    "pid": "ext-monesi2020-icassp",
+    "decision": "include",
+    "group": "MO20",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-zhang20t_interspeech",
+    "decision": "include",
+    "group": "ZH20",
+    "timing": "prior"
+   },
+   {
+    "pid": "ext-accou2021-eusipco",
+    "decision": "include",
+    "group": "AC21",
+    "timing": "prior"
+   },
+   {
+    "pid": "ext-arxiv-2105.06844",
+    "decision": "include",
+    "group": "AC21b",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-monesi21-eeglstm",
+    "decision": "include",
+    "group": "MO21",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-monesi21_interspeech",
+    "decision": "include",
+    "group": "MO21",
+    "timing": "prior"
+   },
+   {
+    "pid": "ext-katthi2021-tnsre",
+    "decision": "include",
+    "group": "KA21",
+    "timing": "prior"
+   },
+   {
+    "pid": "doi-10.31234-osf.io-a6qfw",
+    "decision": "include",
+    "group": "KE22",
+    "timing": "prior"
+   },
+   {
+    "pid": "doi-10.1016-j.jneumeth.2023.110036",
+    "decision": "include",
+    "group": "KE22",
+    "timing": "prior"
+   },
+   {
+    "pid": "nosrc-thornton2022",
+    "decision": "include",
+    "group": "TH22",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-puffay22-f0eeg",
+    "decision": "include",
+    "group": "PU22",
+    "timing": "prior"
+   },
+   {
+    "pid": "arxiv-2208.12266-natmi",
+    "decision": "include",
+    "group": "DF22",
+    "timing": "prior"
+   },
+   {
+    "pid": "pmc-9842721-vlaai",
+    "decision": "include",
+    "group": "VL22",
+    "timing": "prior"
+   },
+   {
+    "pid": "doi-10.1038-s41598-022-27332-2",
+    "decision": "include",
+    "group": "VL22",
+    "timing": "prior"
+   },
+   {
+    "pid": "nosrc-arxiv-2305.06806",
+    "decision": "include",
+    "group": "HQ23",
+    "timing": "prior"
+   },
+   {
+    "pid": "ext-arxiv-2303.10897",
+    "decision": "include",
+    "group": "CU23",
+    "timing": "prior"
+   },
+   {
+    "pid": "ext-borsdorf2023-icassp",
+    "decision": "include",
+    "group": "BO23",
+    "timing": "prior"
+   },
+   {
+    "pid": "nosrc-vandyck2023seawave",
+    "decision": "include",
+    "group": "SW23",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-soman23-matchmismatch",
+    "decision": "include",
+    "group": "SO23",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-soman23_interspeech",
+    "decision": "include",
+    "group": "SO23",
+    "timing": "prior"
+   },
+   {
+    "pid": "ext-arxiv-2312.09768",
+    "decision": "include",
+    "group": "TC23",
+    "timing": "prior"
+   },
+   {
+    "pid": "nosrc-arxiv-2401.04965",
+    "decision": "include",
+    "group": "CC24",
+    "timing": "prior"
+   },
+   {
+    "pid": "ext-arxiv-2401.04964",
+    "decision": "include",
+    "group": "WA24",
+    "timing": "prior"
+   },
+   {
+    "pid": "nosrc-mizuno2024apsipa",
+    "decision": "include",
+    "group": "MZ24",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-li24ga-eeg2mel",
+    "decision": "include",
+    "group": "LI24",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "isca-li24ga_interspeech",
+    "decision": "include",
+    "group": "LI24",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "nosrc-fang2024icasspw",
+    "decision": "include",
+    "group": "LI24",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "ext-qiu2024-icasspw",
+    "decision": "include",
+    "group": "QI24",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "ext-thornton2024-icasspw",
+    "decision": "include",
+    "group": "TG24",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "arxiv-2406.08644",
+    "decision": "include",
+    "group": "FE24",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "isca-lee24c-e2eeeg",
+    "decision": "include",
+    "group": "FE24",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "isca-lee24c_interspeech",
+    "decision": "include",
+    "group": "FE24",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "arxiv-2407.07595",
+    "decision": "include",
+    "group": "SL24",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "doi-10.1177-23312165241282872",
+    "decision": "include",
+    "group": "AD24",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "pmc-11489951-adt",
+    "decision": "include",
+    "group": "AD24",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "pmc-11489951-adt-envelope",
+    "decision": "include",
+    "group": "AD24",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "scirep-13646-eegcontrast",
+    "decision": "include",
+    "group": "TGT",
+    "timing": "target"
+   },
+   {
+    "pid": "pmc-12329020-contrastaad",
+    "decision": "include",
+    "group": "TGT",
+    "timing": "target"
+   },
+   {
+    "pid": "arxiv-2501.08693-sdnnet",
+    "decision": "include",
+    "group": "SD25",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "arxiv-2501.04844",
+    "decision": "include",
+    "group": "LE25",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "arxiv-2501.10402",
+    "decision": "include",
+    "group": "SSM25",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "arxiv-2501-10402-ssm2mel",
+    "decision": "include",
+    "group": "SSM25",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "arxiv-2501.04359",
+    "decision": "include",
+    "group": "TP25",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "arxiv-2507.07526",
+    "decision": "include",
+    "group": "DM25",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2507-07526-dmf2mel",
+    "decision": "include",
+    "group": "DM25",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2602.19395",
+    "decision": "include",
+    "group": "DE26",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-hassan26-scans",
+    "decision": "include",
+    "group": "SC26",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-hassan26_interspeech",
+    "decision": "include",
+    "group": "SC26",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2608.16360",
+    "decision": "include",
+    "group": "SP26",
+    "timing": "later"
+   },
+   {
+    "pid": "uef-20261375-listenss",
+    "decision": "include",
+    "group": "KA26",
+    "timing": "later"
+   },
+   {
+    "pid": "uef-kapoor26_thesis",
+    "decision": "include",
+    "group": "KA26",
+    "timing": "later"
+   }
+  ],
+  "note": "Earlier decisions of this topic table are kept; groups follow the screened populations of the EEG acoustic-regression topic tables, re-dated to this target, plus match-mismatch and segment-identification models from two keyword scans and from the target's reference list."
+ },
+ "fulltext_scans_contrastive-representation-learning-with-transformers-for-robust-auditory-eeg-decoding": [
+  {
+   "pattern": "match[- ]?(?:/|and |or |vs\\.? )?mis-?match|mismatched (?:speech )?segment",
+   "scope": "main text of scalp EEG, ear EEG and MEG records with source text",
+   "hits_records": 32
+  },
+  {
+   "pattern": "\\bCLIP[- ]?(?:loss|style|objective)|InfoNCE|contrastive (?:loss|learning|objective), with at least five listening terms",
+   "scope": "main text of scalp EEG records with source text",
+   "hits_records": 27
+  }
+ ],
+ "known_item_recall_contrastive-representation-learning-with-transformers-for-robust-auditory-eeg-decoding": {
+  "seeds": [
+   "isca-monesi21-eeglstm",
+   "isca-puffay22-f0eeg",
+   "pmc-9842721-vlaai",
+   "arxiv-2208.12266-natmi"
+  ],
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "note": "seeds = decoders cited by the target that the collection holds; found by the two keyword scans of this review"
+ },
+ "read_fulltext_contrastive-representation-learning-with-transformers-for-robust-auditory-eeg-decoding": [
+  {
+   "pid": "scirep-13646-eegcontrast",
+   "role": "target",
+   "loc": "Dataset; Training details; Results",
+   "quote": "the negative pairs are chosen as the other segments within the same stimulus/EEG recording."
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "loc": "Methods, Contrastive loss",
+   "quote": "Following [80], we use the other elements of the batch as negative samples at train time."
+  },
+  {
+   "pid": "ext-arxiv-2401.04964",
+   "role": "prior",
+   "loc": "Sec. 2.1 and 2.4 (arXiv 2401.04964v1)",
+   "quote": "These mismatched speech segments are randomly sampled from other segments of the same stimulus."
+  },
+  {
+   "pid": "isca-soman23-matchmismatch",
+   "role": "prior",
+   "loc": "Sec. 2.5.1",
+   "quote": "The model is trained with binary cross entropy loss [27]."
+  },
+  {
+   "pid": "ext-arxiv-2303.10897",
+   "role": "prior",
+   "loc": "Sec. 2.1 (arXiv 2303.10897v1)",
+   "quote": "Except for the four convolutional blocks, ACM blocks are introduced in the EEG encoder branch."
+  },
+  {
+   "pid": "isca-hassan26-scans",
+   "role": "sota",
+   "loc": "Sec. 3.3.1; Table 3",
+   "quote": "Most notably, SCANS achieves a Total Score of 86.1,"
+  }
+ ],
+ "prior_time_tally_contrastive-representation-learning-with-transformers-for-robust-auditory-eeg-decoding": {
+  "window": "prior = first public before 2024-04; [concurrent] 2024-04 to 2025-04; [later] after 2025-04 (target first public 2024-10-04, Research Square preprint rs-5013011 v1; Scientific Reports 2025-08-06)",
+  "population_prior_unique": 25,
+  "classified": 24,
+  "unclassified": 1,
+  "design_counts": [
+   {
+    "design": "regression to the stimulus feature",
+    "n": 12,
+    "of": 25,
+    "groups": [
+     "DT17",
+     "K19",
+     "CI19",
+     "KR20",
+     "ZH20",
+     "KE22",
+     "TH22",
+     "VL22",
+     "HQ23",
+     "SW23",
+     "CC24",
+     "MZ24"
+    ]
+   },
+   {
+    "design": "binary match/mismatch loss",
+    "n": 9,
+    "of": 25,
+    "groups": [
+     "MO20",
+     "AC21",
+     "AC21b",
+     "MO21",
+     "PU22",
+     "CU23",
+     "BO23",
+     "SO23",
+     "TC23"
+    ]
+   },
+   {
+    "design": "multi-negative contrastive",
+    "n": 2,
+    "of": 25,
+    "groups": [
+     "DF22",
+     "WA24"
+    ]
+   },
+   {
+    "design": "deep canonical-correlation objective",
+    "n": 1,
+    "of": 25,
+    "groups": [
+     "KA21"
+    ]
+   },
+   {
+    "design": "unclassified",
+    "n": 1,
+    "of": 25,
+    "groups": [
+     "SA19"
+    ]
+   }
+  ],
+  "matching_models": {
+   "population_prior_unique": 11,
+   "design_counts": [
+    {
+     "design": "binary match/mismatch loss, one mismatched segment",
+     "n": 9,
+     "of": 11
+    },
+    {
+     "design": "multi-negative contrastive (CLIP or InfoNCE)",
+     "n": 2,
+     "of": 11,
+     "groups": [
+      "DF22",
+      "WA24"
+     ]
+    }
+   ]
+  }
+ },
+ "usual_approach_contrastive-representation-learning-with-transformers-for-robust-auditory-eeg-decoding": {
+  "design": "binary match/mismatch loss with one mismatched segment (matching models); regression to the stimulus feature (regression models)",
+  "n": 9,
+  "of": 11,
+  "tier": "confirmed",
+  "population_unique": 11,
+  "note": "9 of 11 prior matching models; 12 of 25 prior models overall regress the stimulus feature"
+ },
+ "state_of_the_art_contrastive-representation-learning-with-transformers-for-robust-auditory-eeg-decoding": {
+  "pid": "scirep-13646-eegcontrast",
+  "year": 2024,
+  "timing": "target",
+  "metric": "official ICASSP 2023 match-mismatch test set, final score (2/3 held-out stories, 1/3 held-out subjects), 16-model ensemble trained on 180 subjects (109 not public); single model 85.72 / 84.37; prior best 82.13 (challenge winner, 71 training subjects); [later] SCANS 86.1 (87.09 / 84.12) trained on the 71 challenge subjects with its own impostor sampling, above the target single model",
+  "value": 87.01,
+  "unit": "% accuracy"
  }
 }
