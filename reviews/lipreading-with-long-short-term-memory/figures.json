@@ -11,66 +11,65 @@
      "choice": [
       "GRID read sentences"
      ],
-     "field": "Read speech",
+     "field": "Corpus read speech",
      "matched": null,
      "verdict": "standard",
-     "note": "Unchanged."
+     "note": "Six-slot GRID grammar."
     },
     "M02": {
      "choice": [
-      "GRID labels, alignments"
+      "GRID word labels and alignments"
      ],
      "field": "Corpus labels",
      "matched": null,
      "verdict": "standard",
-     "note": "Unchanged."
+     "note": "No extra training target."
     },
     "M03": {
      "choice": [
-      "Per-speaker training"
+      "Per-speaker training, speakers 1-9 for tuning"
      ],
      "field": "Per-speaker training",
      "matched": null,
      "verdict": "standard",
-     "note": "No seeds stated."
+     "note": "No seeds or repeats stated."
     },
     "M04": {
      "choice": [
       "Word clips cut from corpus alignments"
      ],
-     "field": "Both common: continuous decoding named",
-     "n": 159,
-     "matched": 65,
+     "field": "Pre-cut word clips",
+     "matched": null,
      "verdict": "standard",
-     "note": "Isolated input named in 41 of 159 (mentions)."
+     "note": "Boundaries given, not found."
     },
     "M05": {
      "choice": [
       "40 x 40 gray mouth crop"
      ],
-     "field": "Camera video",
+     "field": "Camera mouth region",
      "matched": null,
      "verdict": "standard",
-     "note": "Unchanged."
+     "note": "Audio unused."
     },
     "M06": {
      "choice": [
-      "FF + 2 LSTM layers, joint training"
+      "Feed-forward + 2 LSTM layers, trained jointly on pixels"
      ],
-     "field": "HMM named (mentions included)",
-     "n": 159,
-     "matched": 113,
+     "field": "HMM-family decoder, mostly on hand-crafted features",
+     "n": 120,
+     "matched": 84,
      "verdict": "ahead",
-     "note": "Joint recurrent + pixel front end not in read priors; pixel-input MS-TDNN 1994."
+     "note": "No earlier recurrent decoder on pixels."
     },
     "M07": {
      "choice": [
-      "None, 51-way softmax"
+      "None; 51-way softmax per clip"
      ],
-     "field": "No LM",
+     "field": "No language model",
      "matched": null,
      "verdict": "standard",
-     "note": "No grammar at test."
+     "note": "Grammar use at test not stated."
     },
     "M08": {
      "choice": [
@@ -79,7 +78,7 @@
      "field": "Word classes",
      "matched": null,
      "verdict": "standard",
-     "note": "Unchanged."
+     "note": "Word accuracy only."
     },
     "M09": {
      "choice": [
@@ -88,7 +87,7 @@
      "field": "Offline",
      "matched": null,
      "verdict": "na",
-     "note": "Offline."
+     "note": "Offline study."
     },
     "M10": {
      "choice": [
@@ -97,7 +96,7 @@
      "field": "Offline",
      "matched": null,
      "verdict": "na",
-     "note": "Offline."
+     "note": "Offline study."
     },
     "M11": {
      "choice": [
@@ -106,17 +105,16 @@
      "field": "Corpus references",
      "matched": null,
      "verdict": "standard",
-     "note": "Unchanged."
+     "note": "No sentence scoring."
     },
     "M12": {
      "choice": [
-      "Per-speaker split, SDs, t-test"
+      "Per-speaker split, 5 test clips per word, 10 evaluation speakers, SDs, t-test"
      ],
-     "field": "Both common: speaker-independent named",
-     "n": 159,
-     "matched": 52,
+     "field": "Per-speaker splits",
+     "matched": null,
      "verdict": "standard",
-     "note": "Speaker-dependent named in 37 of 159 (mentions)."
+     "note": "Held out from tuning only; no seeds."
     },
     "M13": {
      "choice": [
@@ -125,7 +123,7 @@
      "field": "Offline",
      "matched": null,
      "verdict": "na",
-     "note": "Offline."
+     "note": "No latency reported."
     }
    }
   }
