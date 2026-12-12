@@ -179,6 +179,65 @@
    "role": "sota",
    "loc": "Table 2",
    "quote": "USR 2.0 ✓ 23.7 2.3 2.2"
+  },
+  {
+   "pid": "arxiv-1911.12747",
+   "role": "prior",
+   "loc": "Sec. 5, Table 3",
+   "quote": "without any ground truth transcriptions, we further reduce the WER to 54.2% and 61.7% for LRS2 and LRS3 respectively.",
+   "by": "litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat"
+  },
+  {
+   "pid": "arxiv-2306.06410",
+   "role": "prior",
+   "timing": "concurrent",
+   "loc": "Table 2",
+   "quote": "OpenSR(ours) ✘ 224 36.0",
+   "by": "litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "role": "prior",
+   "loc": "Sec. V-B",
+   "quote": "we perform lip reading experiments in two steps, i.e. video-to-wav and wav-to-text.",
+   "by": "litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat"
+  },
+  {
+   "pid": "pmc-9844948-icuvsr",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "frames of the patient’s face are used to infer audio features as an intermediate prediction target, which are then used to predict the uttered text.",
+   "by": "litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat"
+  },
+  {
+   "pid": "arxiv-2308.06112",
+   "role": "sota",
+   "loc": "Sec. 4.1, Table 3",
+   "quote": "433h, our approach achieves the best WER score of 26.0",
+   "timing": "concurrent",
+   "by": "litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat"
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "role": "prior",
+   "loc": "App. B.4, Table 15",
+   "quote": "LRS3+VC2-En TD 1.24± 0.06 3.33 ± 0.10 1.37 ± 0.07 15.43 ± 0.09 27.30 ± 0.12",
+   "by": "litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat"
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "role": "prior",
+   "loc": "Table 3",
+   "quote": "LRS3+VC2-En LibriSpeech A 4.5 8.9 4.8 27.6 39.4",
+   "by": "litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat"
+  },
+  {
+   "pid": "arxiv-2409.07210",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "LiteVSR2-96x96 639 0 40.6 47.4",
+   "timing": "later",
+   "by": "litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat"
   }
  ],
  "known_item_recall": {
@@ -2120,7 +2179,8 @@
   "not in collection": "Huang et al. 2023 (target ref. 19, audio-only student), Li et al. unified cross-modal attention (ref. 29), Chang et al. 2024 (ref. 43): outside the collection; all excluded (audio-only or supervised)"
  },
  "used_by": [
-  "audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models"
+  "audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models",
+  "litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat"
  ],
  "recall_sample": {
   "pattern": "main text (reference lists removed) naming lip reading, VSR or audio-visual speech, with a speech-model name (WavLM, wav2vec, HuBERT, Whisper, PASE+, pretrained ASR or speech model, speech foundation model) or several teachers within one sentence of 'teacher' or 'distil'",
@@ -2129,5 +2189,244 @@
   "read": "every hit read at the matching passage",
   "result": "No study first public before 2024-08-09 pre-trains an audio-visual lip-reading encoder on targets from a frozen speech model trained elsewhere. Same-design or closest hits: Lip2Vec (frozen wav2vec 2.0, visual-only student, in population); Kim et al. 2023 (two teachers, ASR and lip reading, in a supervised distillation baseline, in population); Li et al. 2023 Interspeech (audio-visual AV-HuBERT teacher compressed into a smaller AVSR encoder, AVSR only); AKVSR, JEP-KD and the homophene-memory study (ASR teacher in supervised lip-reading training). The remaining hits are reference-like passages, later works or other tasks.",
   "same_design_prior": 0
+ },
+ "inclusion_rule_litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat": "Lip-reading systems (visual-only recognition of sentences or words, scored against human transcripts) that use the audio track of unlabelled or untranscribed audio-visual video as a training target: the self-supervised and frozen-teacher encoders of this table, plus systems that obtain text output without transcribed video (ASR-teacher transcripts or posteriors, a decoder trained on audio only, or a cascade through predicted acoustic features). Classified by how text output is reached without transcribed video. Dated to the target (first public 2023-12-15): prior before 2023-06, [concurrent] 2023-06 to 2024-06 (month granularity), [later] after. Boundary: label-supervised distillation, AVSR-only evaluation, word-level supervised knowledge distillation and video-to-speech systems with no text output are excluded; versions merged by title; every decoder the target cites is decided.",
+ "dated_population_litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat": {
+  "cutoffs": "target first public 2023-12 (arXiv:2312.09727v1, 15 December 2023; ICASSP 2024); prior before 2023-06; [concurrent] 2023-06 to 2024-06 (month granularity); [later] after",
+  "prior_unique": 16,
+  "prior_pids": [
+   "arxiv-1809.08001",
+   "arxiv-2104.05418",
+   "isca-ma21c-lira",
+   "arxiv-2112.04748",
+   "arxiv-2201.02184",
+   "arxiv-2202.07428",
+   "arxiv-2205.14295",
+   "arxiv-2207.07036",
+   "arxiv-2211.11275",
+   "arxiv-2212.02782",
+   "arxiv-2212.06246",
+   "arxiv-2302.06419",
+   "arxiv-2303.09455",
+   "mdpi-math11071733",
+   "arxiv-1911.12747",
+   "pmc-9844948-icuvsr"
+  ],
+  "prior_from_table": 14,
+  "prior_added": {
+   "arxiv-1911.12747": "lip reader trained on ASR-teacher transcripts and posteriors with no ground-truth transcripts (target ref. 19)",
+   "pmc-9844948-icuvsr": "same group: frames to audio features to a CTC speech-to-text model trained on transcripts (target ref. 1; also doi-10.1038-s41598-022-26155-5, pmc-9844948-vsricu)"
+  },
+  "concurrent_pids": [
+   "arxiv-2308.06112",
+   "arxiv-2306.06410",
+   "doi-10.1109-iccv51070.2023.01409"
+  ],
+  "concurrent_added": {
+   "arxiv-2306.06410": "OpenSR: decoder trained on transcribed audio only, zero-shot transfer to video (arXiv 2023-06-10, not cited by the target)"
+  },
+  "later_examples": {
+   "arxiv-2409.07210": "same group, CTC follow-up with the same base/head split",
+   "arxiv-2505.03186": "CoGenAV, frozen pre-trained ASR as recognition head",
+   "arxiv-2503.21408": "VALLR"
+  },
+  "note": "versions merged: LiRA (3 ids), LipSound2 (2), Lip2Vec (2), Laux et al. 2023 (3)"
+ },
+ "design_counts_litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat": {
+  "prior_population": 16,
+  "text output requires transcribed video": 12,
+  "cascade through predicted acoustic features into a recognizer trained or fine-tuned on transcripts": 2,
+  "ASR-teacher transcripts and posteriors, no ground-truth transcripts": 1,
+  "shared self-supervised encoder with its own head fine-tuned on audio only, zero-shot to video": 1,
+  "intermediate-layer regression to a frozen external ASR with the teacher's unchanged head kept as decoder": 0,
+  "regression to a frozen speech model trained elsewhere (any layer)": 1,
+  "pids": {
+   "cascade": [
+    "arxiv-2112.04748",
+    "pmc-9844948-icuvsr"
+   ],
+   "teacher transcripts": [
+    "arxiv-1911.12747"
+   ],
+   "audio-only fine-tuned head": [
+    "arxiv-2207.07036"
+   ],
+   "frozen speech model regression": [
+    "isca-ma21c-lira"
+   ]
+  },
+  "concurrent_close_designs": {
+   "arxiv-2306.06410": "OpenSR: decoder trained on transcribed in-domain audio, zero-shot to video (2023-06)",
+   "arxiv-2308.06112": "Lip2Vec: maps frozen AV-HuBERT video latents to wav2vec 2.0 latents and decodes with the frozen wav2vec 2.0 ASR, no video-text labels (2023-08)"
+  },
+  "closest_prior": "arxiv-2207.07036 (u-HuBERT): zero-shot visual-only recognition from a head fine-tuned on audio only; differs in using one shared self-supervised encoder and its own head rather than a frozen external ASR split at an intermediate layer"
+ },
+ "usual_approach_litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat": {
+  "design": "text output requires transcribed video (self-supervised encoder fine-tuned on labelled video)",
+  "n": 12,
+  "tier": "confirmed",
+  "population_unique": 16,
+  "pids": [
+   "arxiv-1809.08001",
+   "arxiv-2104.05418",
+   "isca-ma21c-lira",
+   "arxiv-2201.02184",
+   "arxiv-2202.07428",
+   "arxiv-2205.14295",
+   "arxiv-2211.11275",
+   "arxiv-2212.02782",
+   "arxiv-2212.06246",
+   "arxiv-2302.06419",
+   "arxiv-2303.09455",
+   "mdpi-math11071733"
+  ],
+  "note": "label-free routes among the 16 prior studies: 4 (teacher transcripts 1, cascades 2 with transcripts for the recognizer, audio-only fine-tuned head 1); frozen external ASR split at an intermediate layer with its unchanged head 0"
+ },
+ "state_of_the_art_litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat": {
+  "pid": "arxiv-2308.06112",
+  "year": 2023,
+  "metric": "LRS3 visual-only WER with no labelled video-text pairs (Large encoder, 1,759 h unlabelled, prior network on 433 h unlabelled pairs, frozen wav2vec 2.0 ASR); the target: 54.7%",
+  "value": 26.0,
+  "unit": "% WER",
+  "timing": "concurrent"
+ },
+ "state_of_the_art_lrs2_litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat": {
+  "pid": "arxiv-2409.07210",
+  "year": 2024,
+  "metric": "LRS2 visual-only WER, 639 h unlabelled, no labelled data (same group, 96x96 input); the target: 47.4%",
+  "value": 40.6,
+  "unit": "% WER",
+  "timing": "later"
+ },
+ "matched_prior_litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat": {
+  "LRS2": {
+   "pid": "arxiv-1911.12747",
+   "year": 2019,
+   "metric": "LRS2 test WER with no ground-truth transcripts (VoxCeleb2 + LRS2 unlabelled, Jasper teacher, 6-gram LM); the target: 47.4",
+   "value": 54.2,
+   "unit": "% WER",
+   "timing": "prior"
+  },
+  "LRS3": {
+   "pid": "arxiv-2207.07036",
+   "year": 2022,
+   "metric": "LRS3 test visual-only WER, head fine-tuned on LibriSpeech audio only, 1,759 h unlabelled LRS3+VoxCeleb2, no external LM; the target: 54.7 (Afouras et al. 61.7)",
+   "value": 39.4,
+   "unit": "% WER",
+   "timing": "prior"
+  }
+ },
+ "run_spread_litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat": {
+  "pid": "arxiv-2207.07036",
+  "value": "0.12 / 0.29",
+  "unit": "WER points, s.d. over five fine-tuning runs, LRS3 visual-only, two pre-training variants"
+ },
+ "target_reference_decisions_litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat": {
+  "arxiv-2109.09536": "exclude: supervised AVSR (target ref. 2)",
+  "cvf-xu20-msr": "exclude: supervised AVSR (target ref. 3; also cvf-xu20-aemsr)",
+  "arxiv-1611.05358": "exclude: supervised lip reading (target ref. 5)",
+  "arxiv-1807.05162": "exclude: supervised lip reading on proprietary data (target ref. 6)",
+  "arxiv-2201.02184": "include: cluster-unit self-supervised encoder, fine-tuned on transcribed video (target ref. 7)",
+  "arxiv-2303.17200": "exclude: supervised training with synthetic video (target ref. 8)",
+  "arxiv-2110.07603": "exclude: supervised lip reading (target ref. 9)",
+  "arxiv-1911.04890": "exclude: supervised AVSR (target ref. 11)",
+  "arxiv-1611.01599": "exclude: supervised lip reading on GRID (target ref. 12)",
+  "arxiv-2102.06657": "exclude: supervised AVSR and lip reading (target ref. 18)",
+  "arxiv-1911.12747": "include: ASR-teacher transcripts and posteriors, no ground-truth transcripts (target ref. 19)",
+  "isca-ma21c-lira": "include: regression to frozen PASE+ features, fine-tuned on transcribed video (target ref. 20)",
+  "arxiv-2202.13084": "exclude: supervised lip reading (target ref. 21)",
+  "arxiv-1809.02108": "exclude: supervised lip reading and AVSR (target ref. 22)",
+  "arxiv-1810.00108": "exclude: supervised AVSR (target ref. 33)",
+  "cvf-zhang19-stfcsl": "exclude: supervised lip reading (target ref. 34)",
+  "pmc-9844948-icuvsr": "include: same group, cascade through predicted audio features, recognizer trained on transcripts (target ref. 1)",
+  "not in collection": "Chung and Zisserman 2017, Lip Reading in Profile (target ref. 10): supervised, excluded"
+ },
+ "recall_sample_litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat": {
+  "pattern": "main text of 1,881 lip-reading records (reference lists removed): a frozen, pre-trained or off-the-shelf ASR or acoustic model within 160 characters of head, decoder, top layers or back-end; or visual features mapped into the latent or input space of a pre-trained speech model; or zero-shot lip reading; or training without transcribed or labelled video; or zero-shot modality transfer, training on audio only, or unimodal labelled data",
+  "scope": "whole collection",
+  "hits_records": 16,
+  "decisions": [
+   {
+    "pid": "acl-2024-emnlp-main-821-vhasr",
+    "decision": "later; AVSR with hotwords, excluded"
+   },
+   {
+    "pid": "arxiv-2207.05692",
+    "decision": "prior (2022-06); word-level lip reading with supervised encoder and decoder distillation from an ASR, excluded"
+   },
+   {
+    "pid": "arxiv-2409.07210",
+    "decision": "later; same group, same base/head split"
+   },
+   {
+    "pid": "arxiv-2503.21408",
+    "decision": "later; CTC head initialised from a pre-trained ASR, trained with labels"
+   },
+   {
+    "pid": "arxiv-2505.03186",
+    "decision": "later; frozen pre-trained ASR as recognition head"
+   },
+   {
+    "pid": "arxiv-2512.14083",
+    "decision": "later; AVSR fine-tuning, excluded"
+   },
+   {
+    "pid": "arxiv-2605.28456-dllmvsr",
+    "decision": "later; related-work mention"
+   },
+   {
+    "pid": "arxiv-2606-29632-vibavsr",
+    "decision": "later; AVSR, excluded"
+   },
+   {
+    "pid": "arxiv-2606.29632",
+    "decision": "later; AVSR, excluded"
+   },
+   {
+    "pid": "arxiv-2302-05907-liplearner",
+    "decision": "prior (2023-02); few-shot command lip reading, excluded"
+   },
+   {
+    "pid": "arxiv-2302.05907",
+    "decision": "prior (2023-02); same study as arxiv-2302-05907-liplearner, excluded"
+   },
+   {
+    "pid": "arxiv-2306.06410",
+    "decision": "[concurrent] (2023-06-10); decoder trained on transcribed audio, zero-shot to video; included as concurrent"
+   },
+   {
+    "pid": "arxiv-2001.08702",
+    "decision": "prior (2020-01); supervised word lip reading, excluded"
+   },
+   {
+    "pid": "arxiv-2207.07036",
+    "decision": "prior (2022-07); zero-shot visual-only recognition from an audio-only fine-tuned head; included"
+   },
+   {
+    "pid": "arxiv-2305.11095",
+    "decision": "prior (2023-05); prompting a speech model for AVSR and other tasks, excluded"
+   },
+   {
+    "pid": "arxiv-2309.17395",
+    "decision": "[concurrent] (2023-09); pseudo-labelling seeded with labelled data, excluded"
+   }
+  ],
+  "result": "No prior hit regresses an intermediate layer of a frozen external ASR and decodes through its unchanged head; the closest prior hit is u-HuBERT (zero-shot transfer from an audio-only fine-tuned head of a shared self-supervised encoder); OpenSR is [concurrent]."
+ },
+ "known_item_recall_litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat": {
+  "seeds": "decoders cited by the target that belong to the topic population",
+  "seeds_in_collection": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": [],
+  "pids": [
+   "arxiv-2201.02184",
+   "arxiv-1911.12747",
+   "isca-ma21c-lira",
+   "pmc-9844948-icuvsr"
+  ]
+ },
+ "verdict_litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat": {
+  "M02": "ahead"
  }
 }

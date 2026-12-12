@@ -1,0 +1,12 @@
+{
+ "short": "Best label-free LRS2 result at publication (47.4% vs 54.2% WER); on LRS3 its 54.7% trails u-HuBERT's 39.4%, and the \"first\" claim ignores 2019 and 2022 label-free systems.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRS2 and LRS3 test WER, visual-only, trained without transcripts of any audio-visual data",
+  "paper": "47.4% (LRS2) and 54.7% (LRS3) from 639 h of unlabelled LRS2 and LRS3 video [@laux2024litevsr]",
+  "prior_best": "LRS3 39.4%, u-HuBERT with a head fine-tuned on LibriSpeech audio only and 1,759 h of unlabelled video [@hsu2022uhubert]; LRS2 54.2%, Afouras et al. with ASR-teacher transcripts [@afouras2020asr], which LiteVSR beats",
+  "today": "LRS3 26.0% without labelled video, Lip2Vec [concurrent] [@djilali2023lip2vec]; LRS2 40.6%, LiteVSR2 [later] [@laux2024litevsr2]",
+  "basis": "Same test sets, metric and no-transcribed-video condition; new best on LRS2 by 6.8 points, below the best on LRS3 by 15.3 points, with about a third of u-HuBERT's unlabelled video."
+ },
+ "position": "Trained without a single transcribed video, LiteVSR reached 47.4% WER on LRS2 [@laux2024litevsr], the best label-free LRS2 result at publication against 54.2% for Afouras et al. [@afouras2020asr], but its 54.7% on LRS3 was below u-HuBERT's 39.4% with a head fine-tuned only on out-of-domain audio [@hsu2022uhubert]; the [concurrent] Lip2Vec, public four months earlier, had reached 26.0% on LRS3 without labelled video [@djilali2023lip2vec], and the group's own [later] LiteVSR2 reaches 40.6% on LRS2 [@laux2024litevsr2]. The changed component, the training-only supervision (regressing an intermediate layer of a frozen external speech recognizer and decoding with its unchanged upper layers), is narrowly ahead by design: u-HuBERT, the closest of 16 earlier studies (Appendix), decodes video through its own audio-fine-tuned head on a shared encoder. The \"first attempt\" claim (Sec. 1.2) is wrong: Afouras et al. in 2019 and u-HuBERT in 2022 already produced text from video without transcribed video [@afouras2020asr; @hsu2022uhubert]. The authors' own Sec. 4.1 puts label-free training below 50% on LRS2 at 16 days, so the \"few days\" of the abstract applies only to the fine-tuned model<!--calc-->. With 59 h of labels, 45.7% on LRS3 is level with earlier self-supervised lip readers, not ahead."
+}
