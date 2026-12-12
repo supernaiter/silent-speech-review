@@ -1,0 +1,15 @@
+# Triage of the independent evaluation
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | Nguyen et al. 2018, Sec. 1: the blocked-versus-random finding is credited to Porbadnigk et al. [9]; Discussion: blocked vowels in one subject 99.3 ± 1.4% with the same pipeline, against 49.0 ± 2.4% for random-order vowels (Table 2), "the high recognition rate is erroneously optimistic". | Verdict sentence 3; M12 Usual approach (Porbadnigk credited) and State of the art (Nguyen blocked control replaces the Jahangiri contrast); Appendix M12; notes p7-p10; M12 audit keys |
+| 2 | accept | Nguyen et al. 2018 name Wester 2006, Porbadnigk 2009, D'Zmura 2009, DaSalla 2009, Brigham and Kumar 2010, Chi 2011, Wang 2013 (BSPC), Salama 2014, Riaz 2015, Mohanchandra 2016 and González-Castañeda 2017; Wester and González-Castañeda ("repeated 33 times in succession") recorded one word per block. | Population is 19 known prior decoders (7 with source text, 12 without); M04 count 1 of 19 combine motor and speech imagery; M12 counts interleaved 4, blocked 2, both compared 1, not stated 12; slots n/matched; Appendix; audits; extra.json |
+| 3 | accept | PubMed abstract of Wang, Zhang and Zhang 2013 (PMID 24111370): motor and speech imagery "merged"; two-intention accuracies 79.33% to 88.26%. | Cited directly in Verdict and M04; read entry (role prior, abstract) in the M04 audit; notes w1; "as reported by" removed from Reference 3 and the Appendix |
+| 4 | accept | § I reads "To the authors' knowledge, this is the first attempt ..."; a six-class mixed set would be a first at this scale (0 of 19), but the blocked recording (M12) prevents it from showing that the speech classes are decoded. | M04 discussion quotes the full claim and states why the verdict stays standard |
+| 5 | accept | Imani 2017, Methods: signs "randomly projected" and participants told "not to repeat the corresponding word in his brain" (conceptual imagery). | Imani excluded from the population (audit decision, notes i1); counts updated |
+| 6 | accept | Nguyen 2018 Table 2, "S & L (Method 2)" is a short versus a long word; data non-release supports only same-data comparisons. | Verdict sentence 1 and verdict.json standing (prior_best, basis); "(Appendix)" on later results dropped |
+| 7 | accept | Jahangiri and Sepulveda, J Med Syst 43 (2019), online 2018-12; the 85% comes from a different study with fewer channels and trials and does not test order. | Removed from the M12 State of the art; Appendix gives "(2019, online 2018-12)"; reference note |
+| 8 | accept | Nguyen et al. 2019 Table 1: 52.5 is the average of run D6; runs D1-D5 average 44.1-51.6%. | M04 State of the art: "52.5% in the final run (Table 1)"; notes c3; audit metric |
+| 9 | accept | § II.D, Figs. 3 and 5: four-class speech is three words plus idle; three-class movement is two motor-imagery classes plus idle. | M04 discussion wording |
+
+Counts: 9 accepted, 0 accepted in part, 0 rejected. Standing unchanged (no shared measure); slot verdicts unchanged (M04 standard, M12 behind).

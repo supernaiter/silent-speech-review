@@ -54,6 +54,35 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Whisphone: whispering input earbuds |  |  |
 | NasoVoce: a nose-mounted low-audibility speech interface |  |  |
 
+## covert-speech-and-motor-imagery-combined-class-set
+
+- Table: [`covert-speech-and-motor-imagery-combined-class-set.csv`](covert-speech-and-motor-imagery-combined-class-set.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders that classify imagined, covert or inner speech units (vowels, syllables, words or commands) from scalp EEG, alone or with another signal, first public before 2018-12 (prior); 2018-12 to 2019-12 is [concurrent], later is [later] (target first public 2019-06); versions of one study count once. Boundary: intracranial and fNIRS-only or MEG-only decoders, reviews, analyses without a decoder, biometric identification and motor-imagery-only systems are excluded; works the target cites are given a decision. Design compared: whether one decoder scores speech-imagery classes together with motor-imagery classes. Works cited by other papers but absent from the collection are named separately and not counted. Known earlier decoders named by Nguyen et al. 2018 and 2019 without source text in the collection are counted as having no source text. Conceptual imagery with instructions not to rehearse the word is excluded.
+- Used in: [Decoding covert speech for intuitive control of brain-computer interfaces based on single-trial EEG: a feasibility study](../../reviews/decoding-covert-speech-for-intuitive-control-of-brain-computer-interfaces-based-on-single-trial-eeg-/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Simulation Experiment of BCI Based on Imagined Speech EEG Decoding |  |  |
+| Hierarchical Deep Feature Learning For Decoding Imagined Speech From EEG |  |  |
+| Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts |  |  |
+| SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning |  |  |
+| The Relative Contribution of High-Gamma Linguistic Processing Stages of Word Production, and Motor Imagery of Articulation in Class Separability of Covert Speech Tasks in EEG Data | 2018 |  |
+| doi-10.1088-1741-2552-aa8235 |  |  |
+| doi-10.1088-1741-2560-7-4-046006 |  |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| Adaptive multi-degree of freedom Brain Computer Interface using online feedback: Towards novel methods and metrics of mutual adaptation between humans and machines for BCI | 2019 |  |
+| Electroencephalogram (EEG) Based Imagined Speech Decoding and Recognition | 2019 |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents | 2016 |  |
+| doi-10.5220-0003769603700373 | 2012 |  |
+| SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning |  |  |
+| Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals | 2019 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cor | 2016 |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2017 |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| The Relative Contribution of High-Gamma Linguistic Processing Stages | 2018 |  |
+| Decoding covert speech for intuitive control of brain-computer | 2019 |  |
+
 ## covert-speech-decoding-with-paired-overt-condition
 
 - Table: [`covert-speech-decoding-with-paired-overt-condition.csv`](covert-speech-decoding-with-paired-overt-condition.csv) (5595 slot-filled, 777 pattern match, usual design in 10, 6 read in full)
