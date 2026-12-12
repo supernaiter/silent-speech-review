@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best word-level lip readers of 2022 (88.52% LRW, 58.17% LRW-1000); its two-rate front end had precedents, and no matched single-stream control shows the second stream helps.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "Word-level lip reading on LRW (500 English words) and LRW-1000 (1000 Mandarin words), video only, word-boundary input at test, top-1 accuracy",
+  "paper": "88.52% LRW, 58.17% LRW-1000 (Table 8)",
+  "prior_best": "88.4% LRW and 55.7% LRW-1000 with word boundaries, the single-stream recipe the paper reuses [@feng2020pains]; the same authors' CE-TSM listed at 88.6% / 57.8% [@haq2022dmclr]",
+  "today": "95.0% LRW with word boundaries and audio-token training targets [@ahn2024syncvsr]; 59.41% LRW-1000 with word boundaries, video only [@park2025swinlip]",
+  "basis": "The LRW margin over the matched prior is 0.12 points with no runs and the same authors' earlier single-stream model is listed higher, while the 2.47-point LRW-1000 margin over the read prior shrinks to 0.37 points against that model and has no ablation."
+ },
+ "position": "At publication its 88.52% on LRW and 58.17% on LRW-1000 [@li2022lsf] were level with the best: the single-stream recipe it reuses scored 88.4% and 55.7% with the same word-boundary input [@feng2020pains], and the same authors' uncited single-stream CE-TSM [@li2021cetsm] is listed at 88.6% and 57.8% by [concurrent] work [@haq2022dmclr]; today LRW stands at 95.0% with boundary input and audio-token training targets [@ahn2024syncvsr] and LRW-1000 at 59.41% [@park2025swinlip]. The one changed component, a SlowFast-style front end with two ResNet-18 streams at a 1:3 frame ratio (M06), is standard: 6 of 41 earlier LRW / LRW-1000 decoders ran two visual streams, two of them at two temporal rates [@wiriyathammabhum2020spotfast; @ma2021globallocal] (Appendix). The paper does not isolate what the second stream adds: its single-stream rows reach only 83.14% to 84.14% (Tables 3-4), about four points below the recipe it copies, so the 4.38-point gap to the two-stream model measures a weak baseline. The \"new state-of-the-art\" (Abstract) rests on a 0.12-point LRW lead with no run count, about the ±0.1-point three-seed spread a later system reports [@ahn2024syncvsr], and on an LRW-1000 gain with no ablation (Sec. 3.3)."
+}
