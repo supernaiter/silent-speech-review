@@ -435,6 +435,30 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Multiclass covert speech classification using extreme learning machine | 2020 |  |
 | Decoding covert speech for intuitive control of brain-computer | 2019 |  |
 
+## non-acoustic-speech-recognition-in-dysarthric-speakers
+
+- Table: [`non-acoustic-speech-recognition-in-dysarthric-speakers.csv`](non-acoustic-speech-recognition-in-dysarthric-speakers.csv) (6075 slot-filled, 157 pattern match, usual design in 10, 6 read in full)
+- Inclusion rule: Speech recognizers or decoders, first public before 2010-03 (prior before 2009-03, [concurrent] 2009-03 to 2010-03), that report decoding results from speakers with a neurological motor speech impairment (dysarthria from cerebral palsy, stroke, ALS, Parkinson's disease or brain injury, or anarthria after brainstem stroke), labelled by input signal: acoustic only, or including a non-acoustic signal (surface EMG, articulography, lip video, ultrasound, wearable motion or strain sensors, or a neural recording). Boundary: studies of healthy speakers that name dysarthria only as motivation, laryngectomy, tracheostomy or voice-loss studies (a separate topic), intelligibility or severity assessment without a decoder, perception studies, reviews and theses repeating a published study are excluded; versions are merged by title; every work the target cites on disordered or sEMG speech recognition is dispositioned. Later works (after 2010-03) are listed only for the standing today: non-acoustic decoders tested with dysarthric speakers.
+- Used in: [Disordered Speech Recognition Using Acoustic and sEMG Signals](../../reviews/disordered-speech-recognition-using-acoustic-and-semg-signals/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.1038-s41467-025-68228-9 |  |  |
+| An accurate and rapidly calibrating speech neuroprosthesis | 2024 |  |
+| Disordered Speech Recognition Using Acoustic and sEMG Signals | 2009 |  |
+| Integration of Metamodel and Acoustic Model for Speech Recognition |  |  |
+| Universal Access: Speech Recognition for Talkers with Spastic Dysarthria | 2009 |  |
+| Polynomial Dynamic Time Warping Kernel Support Vector Machines for Dysarthric Speech Recognition with Sparse Training Data | 2005 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Polur and Miller 2005, dysarthric speech recognition with FFT, LPC and cepstral features and HMMs | 2005 |  |
+| Kotler and Thomas-Stonell 1997, speech training and recognition accuracy for one speaker with impairment | 1997 |  |
+| Green et al. 2003, recognition with sparse training data for dysarthric speakers | 2003 |  |
+| Chen and Kostov 1997, optimization of dysarthric speech recognition | 1997 |  |
+| Deller et al. 1991, hidden Markov modeling for recognition of dysarthric speech | 1991 |  |
+| HMM-Based and SVM-Based Recognition of the Speech of Talkers With Spastic Dysarthria (Hasegawa-Johnson et al., ICASSP 2006, doi 10.1109/ICASSP.2006.1660840) | 2006 |  |
+| A speech-controlled environmental control system for people with severe dysarthria (Hawley et al., Med. Eng. Phys., online 2006-10, doi 10.1016/j.medengphy.2006.06.009) | 2006 |  |
+| Comparing speaker-dependent and speaker-adaptive acoustic models for recognizing dysarthric speech (Rudzicz, ASSETS 2007, doi 10.1145/1296843.1296899) | 2007 |  |
+
 ## online-imagined-speech-eeg
 
 - Table: [`online-imagined-speech-eeg.csv`](online-imagined-speech-eeg.csv) (6075 slot-filled, 167 pattern match, usual design in 112, 3 read in full)
