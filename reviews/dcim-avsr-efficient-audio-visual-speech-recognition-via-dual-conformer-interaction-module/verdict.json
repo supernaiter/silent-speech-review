@@ -1,0 +1,12 @@
+{
+ "short": "Lowest audio-visual LRS3 WER at 818 hours (1.62% vs 1.8%), one run per row, above a 1.5% audio-only model on the same data; its fusion layout repeats an uncited 2023 design.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "clean LRS3 (and LRS2) audio-visual WER, 818 public training hours (LRW, LRS2, LRS3), no pretrained speech models, external language model",
+  "paper": "1.62% LRS3, 1.95% LRS2 (arXiv v1 and v5, Table I) [@wang2025dcim]",
+  "prior_best": "1.8% LRS3, 2.3% LRS2, AVEC [@burchi2023avec]",
+  "today": "0.56% clean LRS3 with Whisper Large-V2 and an AV-HuBERT Large visual encoder, 433 labelled hours, against 0.54% for its own audio-only model [@yang2025visually]",
+  "basis": "Same test sets, training hours and language-model use; the margin (0.18-0.20 points LRS3, 0.36 LRS2) comes from one run per row with no paired test, and an audio-only model trained on the same 818 hours already reached 1.5% on LRS3 [@ma2023autoavsr]."
+ },
+ "position": "On clean LRS3 with 818 public training hours, the paper's 1.62% (1.95% on LRS2) [@wang2025dcim] is the lowest audio-visual WER reported at that scale, 0.18-0.20 points under AVEC's 1.8% and 0.36 under its 2.3% on LRS2<!--calc--> [@burchi2023avec], from one run per row with no paired test; an audio-only model trained on the same 818 hours already had 1.5% on LRS3 [@ma2023autoavsr], and the best clean LRS3 audio-visual figure is now 0.56% [@yang2025visually]. No component earns credit for that lead. The fusion design is standard: at least 6 of 174 earlier AVSR decoders exchanged information at several encoder depths (Appendix), and CMFE [@dai2023improving] already had the audio-dominant layout with a shortened visual branch, yet is not cited. The one new element, a bottleneck adapter in place of cross-attention, is tested only against single-level cross-attention inside AVEC (the target's ref. 25), a swap that changes operator and depth together and gives 1.70% against 1.74% on LRS3 (Table I). The three-stage training is standard in the MISP line (CMFE; MLCA-AVSR [@wang2024mlca]), and the efficiency claim rests on parameter count alone (53M against 61M), with the training-cost saving not measured."
+}
