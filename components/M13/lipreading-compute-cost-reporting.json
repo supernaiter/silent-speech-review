@@ -3967,6 +3967,7 @@
  "used_by": [
   "deformation-flow-based-two-stream-network-for-lip-reading",
   "lightweight-operations-for-visual-speech-recognition",
+  "resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug",
   "towards-practical-lipreading-with-distilled-and-efficient-models"
  ],
  "tally": {
@@ -4718,6 +4719,134 @@
   "recall": 0.5,
   "missed": [
    "arxiv-1905.03968"
+  ]
+ },
+ "inclusion_rule_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": "Lip-reading, visual speech recognition and audio-visual speech recognition decoders of the shared lip-reading population (index rows whose record names lip reading, VSR or AVSR; surveys, datasets, perception, neuroimaging, enhancement or separation without recognition, synthesis, talking heads, forgery, synchronisation and keyword spotting removed; non-decoders removed on reading; versions merged by title, key and a merge list; target excluded), labelled per study by what the main text reports about inference cost: a FLOP or multiply-add count, a parameter count or model size of the recogniser, and a timing of the recogniser on named hardware. Boundary: a design counts only when the study reports it for its own recogniser; parameter counts of AAM shape or appearance models and related-work mentions do not count; reference lists removed.",
+ "dated_population_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": {
+  "cutoffs": "first public relative to the target (2018-03, arXiv:1803.04840v1, 13 Mar 2018): prior before 2017-09, [concurrent] 2017-09 to 2018-09, [later] after 2018-09; month from the arXiv id or the venue (ISCA papers dated September of their year), else year; arxiv-1710.01169 (ICASSP 2016 paper posted to arXiv in 2017-10) counted as prior",
+  "population": 610,
+  "status": {
+   "prior": 132,
+   "concurrent": 34,
+   "later": 442,
+   "unresolved": 2
+  }
+ },
+ "design_labels_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": {
+  "prior_population": 132,
+  "flops_or_mac_count": {
+   "n": 0,
+   "pids": [],
+   "note": "no prior or [concurrent] decoder matches FLOPs, MACs, multiply-add or multiply-accumulate in its main text"
+  },
+  "parameter_count_of_own_recogniser": {
+   "n": 1,
+   "pids": [
+    "arxiv-1703.04105"
+   ],
+   "note": "front-end parameter count only (about 16K); the other 6 parameter-wording matches (doi-10.1007-978-3-319-54184-6_6, intech2011_avsr, isca-huang05d_interspeech, isca-lee01b_eurospeech, oa-W1607796654, w1502046690-nitech) give no count for their recogniser"
+  },
+  "memory_or_model_size": {
+   "n": 0,
+   "pids": [],
+   "note": "the 2 matches (arxiv-1409.6689, doi-10.1109-tcyb.2013.2250954) are a table of contents and a mixture count"
+  },
+  "timed_on_named_hardware": {
+   "n": 2,
+   "pids": [
+    "isca-kolossa10-manychmm",
+    "isca-saitoh11_avsp"
+   ],
+   "note": "GPU speedup of a coupled-HMM decoder; 15.4 fps of a lip-reading support system on a laptop"
+  },
+  "accuracy_cost_tradeoff_across_architectures": {
+   "n": 0,
+   "pids": []
+  },
+  "concurrent": {
+   "population": 34,
+   "parameter_count_of_own_recogniser": [
+    "arxiv-1710.11201",
+    "arxiv-1806.06053",
+    "arxiv-1807.05162"
+   ],
+   "timed": [
+    "arxiv-1806.06053"
+   ],
+   "flops": []
+  },
+  "note": "FLOP count from keyword matches (FLOP, FLOPs, MAC, multiply-add, multiply-accumulate) over the main text; operations per second, MIPS, computational complexity and real-time factor not covered; parameter, memory and timing matches checked"
+ },
+ "usual_approach_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": {
+  "design": "no inference cost reported: 0 of 132 prior lip-reading and AVSR decoders name a FLOP or multiply-add count; 1 gives a front-end parameter count; 2 time a recogniser on named hardware; none relates accuracy to compute and memory across architectures",
+  "n": 132,
+  "tier": "pattern match (keyword matches over the main text, matches checked)",
+  "population_unique": 132,
+  "pids": [
+   "arxiv-1703.04105",
+   "isca-kolossa10-manychmm",
+   "isca-saitoh11_avsp"
+  ]
+ },
+ "state_of_the_art_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": {
+  "pid": "doi-10.3390-s23042284",
+  "year": 2023,
+  "timing": "later",
+  "metric": "audio-visual recogniser timed on a mobile device with an Intel i7: 1.2 s of video in 0.7 s; not the target's task",
+  "value": 0.7,
+  "unit": "s per 1.2 s of video",
+  "confirmed_in_text": true
+ },
+ "read_fulltext_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": [
+  {
+   "pid": "arxiv-1703.04105",
+   "role": "prior",
+   "loc": "Sec. 4.2",
+   "quote": "The number of parameters of the spatiotemporal frontend is∼16K"
+  },
+  {
+   "pid": "isca-kolossa10-manychmm",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "with parallelization leading to a maximum speedup factor of 32 and 25, respectively"
+  },
+  {
+   "pid": "isca-saitoh11_avsp",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "time is 15.4 fps with a laptop"
+  },
+  {
+   "pid": "doi-10.3390-s23042284",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "the proposed AVSR NN model can process a 1.2-s video recording in 0.7 s on mobile devices equipped with an Intel i7 processor"
+  }
+ ],
+ "known_item_recall_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": {
+  "seeds": [
+   "arxiv-1601.08188",
+   "arxiv-1611.01599",
+   "arxiv-1611.05358"
+  ],
+  "seed_basis": "lip-reading decoders the target cites (its references 5, 6, 7) that are in the collection",
+  "found": 3,
+  "recall": 1.0,
+  "missed": []
+ },
+ "tally_resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug": {
+  "population_prior": 132,
+  "concurrent": 34,
+  "flops": 0,
+  "parameter_count": 1,
+  "timed": 2,
+  "tradeoff": 0,
+  "usual_n": 132,
+  "read": [
+   "arxiv-1703.04105",
+   "isca-kolossa10-manychmm",
+   "isca-saitoh11_avsp",
+   "doi-10.3390-s23042284"
   ]
  }
 }
