@@ -1,6 +1,6 @@
 {
  "slug": "deep-word-embeddings-for-visual-speech-recognition",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,29 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-11T12:37:49+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-11T12:42:22+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-12T01:10:30+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 49 found, 0 missing, 3 unchecked (unstated, figure-only or no source)",
+  "topic counts M03-few-shot-user-vocabulary-enrollment": "ok",
+  "topic counts M06-word-lipreading-temporal-backend": "ok",
+  "topic counts M07-lrw-word-boundary-input": "ok"
+ },
  "inputs": {
   "notes_sha256": "7fa2290b17e0d48467191fb46cd93e1d61e807e4c2ec9706cb6405a137cfecdc",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +60,6 @@
  },
  "body_chars": {
   "draft": 14849,
-  "final": null
+  "final": 15153
  }
 }

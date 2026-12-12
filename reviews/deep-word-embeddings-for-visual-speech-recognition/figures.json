@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "BBC TV speech (LRW)"
+     ],
+     "field": "Benchmark broadcast speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "From LRW."
+    },
+    "M02": {
+     "choice": [
+      "Word labels, cross-entropy"
+     ],
+     "field": "Word-class labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in earlier LRW work."
+    },
+    "M03": {
+     "choice": [
+      "PLDA on embeddings; 1-16 examples per unseen word"
+     ],
+     "field": "No enrolment of unseen words, 11 of 11 earlier visual-speech papers",
+     "n": 11,
+     "matched": 11,
+     "verdict": "ahead",
+     "note": "Closest prior: held-out digits reconstructed as audio [@ephrat2017vid2speech]."
+    },
+    "M04": {
+     "choice": [
+      "Pre-cut 1.16 s word clips"
+     ],
+     "field": "Pre-cut word clips",
+     "matched": null,
+     "verdict": "standard",
+     "note": "From LRW."
+    },
+    "M05": {
+     "choice": [
+      "Grayscale mouth crops"
+     ],
+     "field": "Mouth crops",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Preprocessing as in [@stafylakis2017combining]."
+    },
+    "M06": {
+     "choice": [
+      "3D conv, ResNet-18, BiLSTM pooled into one embedding"
+     ],
+     "field": "CNN front end with recurrent back end, 2 of 3 earlier LRW decoders",
+     "n": 3,
+     "matched": 2,
+     "verdict": "standard",
+     "note": "Matched 1.36-point gain, not attributable to one change."
+    },
+    "M07": {
+     "choice": [
+      "Binary in/out boundary indicator per frame"
+     ],
+     "field": "No boundary input, 3 of 3 earlier LRW decoders",
+     "n": 3,
+     "matched": 3,
+     "verdict": "ahead",
+     "note": "Indicator beats frame removal in the later journal extension."
+    },
+    "M08": {
+     "choice": [
+      "500-word argmax; PLDA likelihood for new words"
+     ],
+     "field": "Closed-set word class",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRW task plus low-shot scoring."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRW labels and boundaries"
+     ],
+     "field": "Benchmark labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Boundaries come with LRW."
+    },
+    "M12": {
+     "choice": [
+      "Top-1/top-5 error, EER; one run each"
+     ],
+     "field": "Top-1 on LRW test",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No spread; no gap it would undo."
+    },
+    "M13": {
+     "choice": [
+      "Parameter count only"
+     ],
+     "field": "Not addressed",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark study."
+    }
+   }
+  }
+ ]
+}

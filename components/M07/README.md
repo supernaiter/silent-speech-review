@@ -1257,7 +1257,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`lrw-word-boundary-input.csv`](lrw-word-boundary-input.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: English LRW (500-word) word-recognition decoders, visual-only or audio-visual, merged by real title, plus every decoder the target cites; each is classified by how target-word boundaries enter the recognizer at test: a binary in/out indicator concatenated to the features, removal of out-of-boundary frames, or no boundary input. Boundary: other-language LRW variants, keyword spotting, synthesis, enhancement, separation, forgery detection and surveys are excluded; corpus boundaries used only to cut clips do not count.
-- Used in: [Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs](../../reviews/pushing-the-boundaries-of-audiovisual-word-recognition-using-residual-networks-and-lstms/)
+- Used in: [Deep Word Embeddings for Visual Speech Recognition](../../reviews/deep-word-embeddings-for-visual-speech-recognition/), [Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs](../../reviews/pushing-the-boundaries-of-audiovisual-word-recognition-using-residual-networks-and-lstms/)
 
 ## multilingual-output-language-selection
 
