@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced phrases, broadcast speech"
+     ],
+     "field": "Voiced read or broadcast speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio unused at test."
+    },
+    "M02": {
+     "choice": [
+      "Viseme transcriptions; CTC loss as auxiliary task"
+     ],
+     "field": "Text or phoneme-level labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio alignment only for the attention analysis."
+    },
+    "M03": {
+     "choice": [
+      "Trained from scratch per corpus"
+     ],
+     "field": "Pre-training on larger corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "CTC weights tuned on unstated data."
+    },
+    "M04": {
+     "choice": [
+      "Offline recognition of recorded clips"
+     ],
+     "field": "Offline recognition",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No real-time use."
+    },
+    "M05": {
+     "choice": [
+      "Five OuluVS2 views; one view on LRW and LRS3"
+     ],
+     "field": "One camera view",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Five views as in earlier OuluVS2 work; no subset test."
+    },
+    "M06": {
+     "choice": [
+      "Per-step view attention over per-view context vectors (hybrid CTC/attention)"
+     ],
+     "field": "Concatenated per-view streams, of 10",
+     "n": 10,
+     "matched": 4,
+     "verdict": "standard",
+     "note": "Same weighting as audio-visual and microphone-array stream attention; not compared with concatenation."
+    },
+    "M07": {
+     "choice": [
+      "No language model or lexicon; beam width 5"
+     ],
+     "field": "No language model on closed sets",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Closed phrase set."
+    },
+    "M08": {
+     "choice": [
+      "Viseme sequence, 12 classes"
+     ],
+     "field": "Viseme labels from a phoneme-to-viseme map",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Viseme map not given."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Viseme transcriptions of the prompts"
+     ],
+     "field": "Prompted transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Phoneme-to-viseme mapping not given."
+    },
+    "M12": {
+     "choice": [
+      "Viseme error rate; test speakers and runs not stated"
+     ],
+     "field": "Phrase accuracy, stated test speakers, of 9",
+     "n": 9,
+     "matched": 7,
+     "verdict": "behind",
+     "note": "Headline margin is over the authors' own single-view model."
+    },
+    "M13": {
+     "choice": [
+      "Not reported"
+     ],
+     "field": "Not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No hardware or latency figures for the compression use."
+    }
+   }
+  }
+ ]
+}
