@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Corpus video, no user training"
+     ],
+     "field": "Not applicable for corpus lip reading",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M02": {
+     "choice": [
+      "Frozen ASR encoder (8 of 17 layers) as regression target on 639 h unlabelled video; ASR head kept as decoder"
+     ],
+     "field": "Self-supervised encoder fine-tuned on transcribed video (12 of 16 earlier studies)",
+     "n": 16,
+     "matched": 12,
+     "verdict": "ahead",
+     "note": "LRS2 47.4 vs 54.2 (Afouras et al.); LRS3 54.7 vs 39.4 (u-HuBERT)."
+    },
+    "M03": {
+     "choice": [
+      "639 h unlabelled pre-training, then 59 h labelled CTC fine-tuning"
+     ],
+     "field": "Self-supervised pre-training then fine-tuning on LRS3 30 h or 433 h",
+     "matched": null,
+     "verdict": "standard",
+     "note": "59 h, not the 30 h split."
+    },
+    "M04": {
+     "choice": [
+      "Ordinary voiced speech video (BBC, TED), audio removed at test"
+     ],
+     "field": "Voiced-speech video corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No silent articulation."
+    },
+    "M05": {
+     "choice": [
+      "Grayscale 64 x 64 mouth crop from dlib landmarks, 25 fps"
+     ],
+     "field": "Mouth region-of-interest crop",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Swept in Fig. 3."
+    },
+    "M06": {
+     "choice": [
+      "3D convolutions, ResNet-18, 12 Conformer layers, then the ASR's 9 Conformer layers and CTC output"
+     ],
+     "field": "Conformer or Transformer with CTC or attention",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Head reuse credited under M02."
+    },
+    "M07": {
+     "choice": [
+      "CTC decoding; beam width and language model not stated"
+     ],
+     "field": "Beam search, often with an external language model",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Afouras et al. use a 6-gram LM."
+    },
+    "M08": {
+     "choice": [
+      "Text (1,025 byte-pair units)"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in the teacher ASR."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRS2 and LRS3 test sets, corpus transcripts"
+     ],
+     "field": "LRS2 / LRS3 test sets",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Official test splits."
+    },
+    "M12": {
+     "choice": [
+      "One WER per configuration on LRS2 and LRS3 test; no repeated runs"
+     ],
+     "field": "One WER per system on the test set",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Selection split for Fig. 3 not stated."
+    },
+    "M13": {
+     "choice": [
+      "One RTX 3090; 250 ms per second of video on a laptop CPU"
+     ],
+     "field": "Multi-GPU training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Label-free headline needs over 16 days (Sec. 4.1)."
+    }
+   }
+  }
+ ]
+}

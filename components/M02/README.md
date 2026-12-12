@@ -688,7 +688,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`frozen-speech-model-teachers-for-lip-reading-pretraining.csv`](frozen-speech-model-teachers-for-lip-reading-pretraining.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Lip-reading systems whose visual encoder is pre-trained with a self-supervised objective on unlabelled video or audio-visual data and evaluated on visual-only recognition (the M03 population), classified by the source of the pretraining targets (built during pretraining from the same audio-visual corpus by iterated clustering or a momentum teacher; a frozen speech model trained elsewhere; raw acoustic features; contrastive pairing), by student input (visual only or audio-visual) and by teacher count. Boundary: AVSR-only systems and label-supervised distillation are excluded and named separately when they share the teacher design.
-- Used in: [Audio-Visual Representation Learning via Knowledge Distillation from Speech Foundation Models](../../reviews/audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models/)
+- Used in: [Audio-Visual Representation Learning via Knowledge Distillation from Speech Foundation Models](../../reviews/audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models/), [LiteVSR: Efficient Visual Speech Recognition by Learning from Speech Representations of Unlabeled Data](../../reviews/litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
