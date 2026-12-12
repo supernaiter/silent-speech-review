@@ -1,0 +1,12 @@
+{
+ "short": "First open-vocabulary text from listened MEG for unseen speech (2023), a port of an fMRI decoder that beats brain-free text by only 0.004 BERTScore, with true word timings and test-set stopping.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "open-vocabulary text generated for held-out continuous speech from listened scalp MEG or EEG, scored against brain-free (language-model-only) text",
+  "paper": "BERTScore 0.816 against 0.812 for language-model-only nulls; 20.8% of 20-s windows and 100% of trials significant; Armeni MEG, 3 listeners, true word timings",
+  "prior_best": null,
+  "today": "BERTScore 0.81 against 0.79 for noise inputs and 0.77 for random selection, one LibriBrain listener, 250-word retrieval set, word onsets given [@jayalath2025unlocking]; another dataset and protocol; higher BERTScores of earlier MEG preprints do not beat random selection in that comparison",
+  "basis": "A result-level first for listening: the 2 earlier listened-speech EEG text decoders recognise 9 sentences also present in training [@krishna2019sota] [@krishna2020separation] (Appendix); open-vocabulary EEG text existed for reading [@wang2022open] and the same route for listened fMRI [@tang2023semantic], so no component is ahead."
+ },
+ "position": "In September 2023 this paper [@wang2024semantic] gave the first open-vocabulary text for held-out speech from listened MEG or EEG (an earlier EEG decoder did so for reading [@wang2022open]), where the 2 earlier listened-EEG text decoders recognise 9 sentences seen in training [@krishna2019sota], [@krishna2020separation] (Appendix), but it leads brain-free text by 0.004 BERTScore (0.816 against 0.812, Table 2), against 0.018 to 0.022 for the fMRI decoder it adapts [@tang2023semantic]; today a [later] MEG decoder reports 0.81 against 0.79 for noise inputs (0.77 for random words) on another dataset, with word onsets given [@jayalath2025unlocking]. Counting precedents from any signal, every changed component is standard: the search is Tang et al.'s fMRI route with true word times, the decoder builds on Défossez et al. [@defossez2023decoding], the null is Tang et al.'s. The comparison with fMRI in the abstract fails, because the paper's own null (0.812) exceeds the 0.810 it quotes for fMRI (Sec. 4.2). Early stopping on the test session with no repeated runs (Sec. 3.3) selected the model behind both the 0.004 lead and the subject-layer claim, and decoding without known word timings, which the authors flag (Sec. 4.2), is not shown."
+}
