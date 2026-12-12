@@ -1,0 +1,12 @@
+{
+ "short": "No earlier score to compare: the first learned MRI-to-speech model fed tracked contours, at 69.2% character error on one speaker; a later model halves it. Contours never tested against images.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "speech synthesized from midsagittal rtMRI of one speaker of the USC 75-speaker corpus, random utterance split, scored by MCD and Whisper CER",
+  "paper": "6.64 dB MCD and 69.2% CER on 25 test utterances [@wu2023deep]",
+  "prior_best": "4.02 dB average MCD on four USC-TIMIT speakers with the recorded excitation and the 0th coefficient excluded; other corpus and recipe [@csapo2020speaker]",
+  "today": "33.4% WER (20.1% CER) on the 12 sentence test utterances of the same speaker and split, against 69.5% WER (48.2% CER) for this model [@wu2024multimodal]",
+  "basis": "No earlier system reports an intelligibility score on MRI-synthesized speech of this corpus; the later same-group system reuses the speaker, split and enhancement."
+ },
+ "position": "No earlier result shares the paper's measure: its 6.64 dB MCD and 69.2% CER on 25 utterances of one speaker [@wu2023deep] have no counterpart, the closest earlier MRI system scoring 4.02 dB MCD on another corpus with the recorded excitation kept [@csapo2020speaker]; today, on the same speaker and split, a later model of the group reaches 33.4% WER against 69.5% for this one [@wu2024multimodal]. The input representation (M06) is ahead by design: none of the five earlier learned MRI-to-speech decoders takes tracked vocal-tract contours, and the one earlier contour-driven system used a physical simulator, not a learned mapping [@toutios2016articulatory] (Appendix). The direct waveform decoder is the group's EMA design moved to MRI [@wu2022deep], and enhanced training audio (M02) follows earlier denoising of scanner audio [@tanji2021transposed], so both are standard. The strongest confound: both baselines take the same contour vectors (Sec. 3.2), so the paper shows that contours can be decoded, not that they beat image input. The conclusion that MRI features are more complete than EMA (Sec. 6) rests on 0.35 dB MCD and 4.0 CER points between one run each, against an EMA set with 12 of the 230 input dimensions<!--calc-->."
+}
