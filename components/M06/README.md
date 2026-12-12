@@ -6720,7 +6720,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`lip-image-input-reduction-pre-1995.csv`](lip-image-input-reduction-pre-1995.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Visual and audio-visual speech decoders (lip or face video in, speech units, letters or words out) first public before 1995-03, from collection records whose title or component text names lip, lipreading, speechreading, visual or audio-visual speech, face or mouth, plus every decoder the target cites; merged by real title; perception, memory, clinical and production studies without a decoder excluded; target excluded. Dates against the target (1994-09): prior before 1994-03, [concurrent] 1994-03 to 1995-03, [later] after. Classified by the visual input the recognizer receives: raw or filtered lip pixels, transform magnitudes (FFT), hand-measured or thresholded lip geometry, markers, optical flow, or a learned linear projection of lip pixels (PCA, LDA). Boundary: projections of contour points, not pixels, are recorded separately; a design counts only when the study uses it, not when it mentions it.
-- Used in: [See me, hear me: integrating automatic speech recognition and lip-reading](../../reviews/see-me-hear-me-integrating-automatic-speech-recognition-and-lip-reading/)
+- Used in: [Audiovisual Speech Recognition Using Multiscale Nonlinear Image Decomposition](../../reviews/audiovisual-speech-recognition-using-multiscale-nonlinear-image-decomposition/), [See me, hear me: integrating automatic speech recognition and lip-reading](../../reviews/see-me-hear-me-integrating-automatic-speech-recognition-and-lip-reading/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -6735,6 +6735,39 @@ Topics searched for this component across the whole field, and the confirmed pap
 | cited:yuhas-1989 | 1989 |  |
 | doi-10.1109-icassp.1996.543250 | 1996 |  |
 | doi-10.1109-icassp.1994.389567 | 1994 |  |
+| avsp99-movellan99_avsp |  |  |
+| isca-andreobrecht97_avsp |  |  |
+| isca-baldwin99_avsp |  |  |
+| isca-chandramohan96_icslp |  |  |
+| isca-duchnowski94_icslp |  |  |
+| isca-dupont98_icslp |  |  |
+| isca-jourlin97_avsp |  |  |
+| isca-krone97_avsp |  |  |
+| isca-luettin96_icslp |  |  |
+| isca-matthews98_avsp |  |  |
+| isca-movellan99_avsp |  |  |
+| isca-niyogi99_avsp |  |  |
+| isca-potamianos97_avsp |  |  |
+| isca-rogozan97_avsp |  |  |
+| isca-vanegas98_icslp |  |  |
+| isca-vogt97_avsp |  |  |
+| isca-xu98_icslp |  |  |
+| openaccess_avsp_talle99 |  |  |
+| isca-cox08_avsp |  |  |
+| isca-lan09_avsp |  |  |
+| oa-W2257285929 |  |  |
+| doi-10.1155-2011-294010 |  |  |
+| arxiv-1805.02934 |  |  |
+| arxiv-1805.02948 |  |  |
+| cited:bregler-omohundro-konig-1994 |  |  |
+| cited:petajan-1988 |  |  |
+| cited:adjoudani-benoit-1995 |  |  |
+| cited:brooke-tomlinson-moore-1994 |  |  |
+| cited:robert-ribes-1995 |  |  |
+| cited:silsbee-su-1995 |  |  |
+| cited:luettin-icassp-1996 |  |  |
+| cited:kaucic-1996 |  |  |
+| cited:tomlinson-1996 |  |  |
 
 ## lip-landmark-geometric-stream
 

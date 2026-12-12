@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **755 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-12.
+Reviews of **756 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-12.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (31) · [Surface EMG](#surface-emg) (55) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (309) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (8) · [Lip & face video](#lip--face-video) (295) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (27) · [Other sensors](#other-sensors) (21)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (31) · [Surface EMG](#surface-emg) (55) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (309) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (8) · [Lip & face video](#lip--face-video) (296) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (27) · [Other sensors](#other-sensors) (21)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 733; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 734; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms](reviews/a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio/) (2026). 3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.
@@ -806,6 +806,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2002 | [DCT-based video features for audio-visual speech recognition](reviews/dct-based-video-features-for-audio-visual-speech-recognition/) | Continuous number recognition, 30-number vocabulary, video-only and audio-visual with added noise | 30 numbers | One female speaker (AVNB-Laurie) | Not stated | Not stated | 28% video-only WER with 30 highest-energy DCT coefficients; 31.6% average over 20-100 coefficients |
 | 2001 | [Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans](reviews/large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans/) | Speaker-independent large-vocabulary continuous audio-visual speech recognition in speech babble, machine against human listeners | 10,400 words (IBM ViaVoice read dictation) | Speaker-independent: 239 training and 26 test speakers; listeners heard one speaker | Not stated | Offline single-stream HMM decoding of HiLDA audio-visual features; noise-matched and clean-trained models | 25.6% WER at 8.5 dB babble against 38.5% audio-only; about 6 dB effective SNR gain for machine and listeners |
 | 2000 | [Audio-Visual Speech Modeling for Continuous Speech Recognition](reviews/audio-visual-speech-modeling-for-continuous-speech-recognition/) | Audio-visual recognition of continuous French digit strings in noise (M2VTS) | ten French digits | Multispeaker: same 37 speakers in training and test | Test recording from a session not used in training | Offline |  |
+| 1996 | [Audiovisual Speech Recognition Using Multiscale Nonlinear Image Decomposition](reviews/audiovisual-speech-recognition-using-multiscale-nonlinear-image-decomposition/) | Isolated letter recognition (A-Z), visual-only and audio-visual | 26 letters | Four talkers, seen in training | One recording session per talker | Offline | 50.00% visual-only accuracy (Table 1) |
 | 1994 | [See me, hear me: integrating automatic speech recognition and lip-reading](reviews/see-me-hear-me-integrating-automatic-speech-recognition-and-lip-reading/) | Continuous spelled German letter recognition, visual-only and audio-visual | German alphabet letters | One male speaker, speaker-dependent | Two sessions on one day | Voiced speech, offline | 38-55% visual-only letter accuracy across input codings; audio-visual fusion cuts audio-only errors by 30-40% |
 
 ## Acoustic, whisper & wearable motion sensors
