@@ -7598,6 +7598,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 | CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading | 2026 |  |
 | CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading | 2026 |  |
 
+## measured-articulation-recognizer-front-end
+
+- Table: [`measured-articulation-recognizer-front-end.csv`](measured-articulation-recognizer-front-end.csv) (7329 slot-filled, 343 pattern match, usual design in 3, 5 read in full)
+- Inclusion rule: Same population as the M05 measured-articulation topic table: recognizers of phones or words that take directly measured internal-articulator signals at test (EMA, EPG, laryngograph or other flesh-point tracking; lip images excluded), alone or appended to acoustic features, and report a score against an acoustic-only baseline on the same recordings; versions merged by real title; every work the target cites decided. Classified by the articulatory front-end (positions used directly, PCA-reduced, hand-designed summary coefficients) and by whether the articulatory-only score reaches the acoustic baseline. Boundary: estimated articulation, training-only use, phonetic-feature frame prediction without a recognizer, synthesis, phonetics, corpora and surveys excluded. Prior = first public before 2006-03 (target first public 2006-09, Interspeech 2006); [concurrent] 2006-03 to 2007-03; [later] after 2007-03.
+- Used in: [Automatic Speech Recognition Experiments with Articulatory Data](../../reviews/automatic-speech-recognition-experiments-with-articulatory-data/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Relevance-weighted acoustic-to-articulatory mapping for DNN-HMM phone recognition |  |  |
+| A new Italian dataset of parallel acoustic and articulatory data |  |  |
+| A study of the effectiveness of articulatory strokes for phonemic recognition |  |  |
+| Continuous Speech Recognition Using Articulatory Data |  |  |
+| An automatic speech recognition system using neural networks and linear dynamic models to recover and model articulatory traces |  |  |
+| Adding articulatory features to acoustic features for automatic speech recognition (Zlokarnik, ASA abstract) |  |  |
+| Complementary cues for speech recognition (Soquet, Saerens, Lecuit, ICPhS 1999) |  |  |
+| A multichannel articulatory speech database and its application for automatic speech recognition (Wrench and Hardcastle, 2000) |  |  |
+| Experiments with an articulatory speech recognizer (Zlokarnik, Eurospeech 1993) |  |  |
+| Determining an Optimal Set of Flesh Points on Tongue, Lips, and Jaw for Continuous Silent Speech Recognition |  |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition |  |  |
+| A new resource for speech production modelling in speech technology (Wrench 2001) |  |  |
+
 ## measured-tongue-data-to-3d-tongue-model
 
 - Table: [`measured-tongue-data-to-3d-tongue-model.csv`](measured-tongue-data-to-3d-tongue-model.csv) (7345 slot-filled, 145 pattern match, usual design in 5, 4 read in full)
