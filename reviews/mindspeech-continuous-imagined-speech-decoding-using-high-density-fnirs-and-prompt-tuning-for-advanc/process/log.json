@@ -1,6 +1,6 @@
 {
  "slug": "mindspeech-continuous-imagined-speech-decoding-using-high-density-fnirs-and-prompt-tuning-for-advanc",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,28 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-12T03:23:30+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-12T03:28:42+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-12T03:30:01+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 65 found, 0 missing, 8 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-fnirs-language-decoder-training-objective": "ok",
+  "topic counts M12-fnirs-language-decoder-test-vocabulary": "ok"
+ },
  "inputs": {
   "notes_sha256": "896121f076dc0791f5ef1969915b6df44c46065d7d085cde7454567a5854afce",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +59,6 @@
  },
  "body_chars": {
   "draft": 19535,
-  "final": null
+  "final": 19730
  }
 }
