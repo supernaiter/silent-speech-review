@@ -4268,7 +4268,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`cued-speech-lip-hand-asynchrony.csv`](cued-speech-lip-hand-asynchrony.csv) (7345 slot-filled, 44 pattern match, usual design in 4, 7 read in full)
 - Inclusion rule: Automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables or words) classified by how lip and hand streams are combined in time: lip only; synchronous fusion with no lag compensation at decoding; hand lag compensated at decoding (isolated targets or continuous decoding); learned alignment. Boundary: cue synthesis, perception and neuroimaging studies, temporal segmentation or hand-only classification without a lip-hand recogniser, and system definitions without a recogniser are excluded; versions count once (EUSIPCO 2019 is the first version of the target, first public 2019-09); first public within six months of 2019-09 is concurrent.
-- Used in: [Re-synchronization Using the Hand Preceding Model for Multi-modal Fusion in Automatic Continuous Cued Speech Recognition](../../reviews/re-synchronization-using-the-hand-preceding-model-for-multi-modal-fusion-in-automatic-continuous-cue/)
+- Used in: [Automatic Detection of the Temporal Segmentation of Hand Movements in British English Cued Speech](../../reviews/automatic-detection-of-the-temporal-segmentation-of-hand-movements-in-british-english-cued-speech/), [Re-synchronization Using the Hand Preceding Model for Multi-modal Fusion in Automatic Continuous Cued Speech Recognition](../../reviews/re-synchronization-using-the-hand-preceding-model-for-multi-modal-fusion-in-automatic-continuous-cue/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
