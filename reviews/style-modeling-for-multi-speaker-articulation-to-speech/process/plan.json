@@ -1,0 +1,73 @@
+{
+ "target": "arxiv-2312.13603",
+ "first_public": "2023-05",
+ "window": "prior before 2022-11; [concurrent] 2022-11 to 2023-11; [later] after 2023-11",
+ "slots": {
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "speaker-embedding-conditioning",
+     "reuse": "components/M03/speaker-embedding-conditioning.json",
+     "inclusion_rule": "Synthesizers from a non-acoustic speech signal with one model shared across speakers and a speaker or style input to the decoder, classified by the source of that input (reference audio, speaker label, input signal); synthesis without a speaker input excluded; every decoder the target cites decided.",
+     "metric": "MCD change from adding the speaker or style input, same corpus and model"
+    }
+   ]
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "articulography-to-speech-synthesis",
+     "reuse": "components/M06/articulography-to-speech-synthesis.json",
+     "inclusion_rule": "Speech synthesizers driven by measured EMA or PMA that generate a waveform, classified by vocoder (parametric or neural).",
+     "metric": "intelligibility (WER or CER) and MCD"
+    }
+   ]
+  },
+  "M12": {
+   "class": "incidental",
+   "note": "split not stated; ablation differences without run spread undo the conclusion that both embeddings are effective"
+  },
+  "M01": {
+   "class": "inherited",
+   "lineage": "Haskins Production Rate Comparison corpus, read Harvard sentences"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "paired audio; pitch and energy targets from the same audio"
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "vocalized speech"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "six EMA sensors, 3-D"
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "speaker label at use time"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "mel spectrogram and HiFi-GAN waveform in the recorded speaker voice"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "offline"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "offline"
+  },
+  "M11": {
+   "class": "incidental",
+   "note": "no natural or resynthesized reference scores"
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "laboratory EMA"
+  }
+ }
+}

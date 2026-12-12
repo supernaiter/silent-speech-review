@@ -1,0 +1,12 @@
+{
+ "short": "Multi-speaker EMA-to-speech with 6.44 dB distortion and 26% CER, compared only with its own baseline; the style embedding adds 0.04 dB and worsens CER, so the gain is the generator.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "multi-speaker EMA-to-speech synthesis on the Haskins Production Rate Comparison corpus, 8 speakers all seen in training; MCD and ASR character error rate",
+  "paper": "MCD 6.436 dB, wav2vec CER 26.01%, MOS 3.24, against 6.809 dB, 31.14% and 2.67 for the authors' retrained transformer baseline (Tables 1-2) [@kim2023style]",
+  "prior_best": "6.56 dB mean MCD for multi-speaker training that includes the test speaker, same corpus, MCD over 13 MFCCs on 50 held-out sentences per speaker [@cao2022speaker]; not a matched protocol",
+  "today": null,
+  "basis": "The paper compares only with its own baseline and states neither its MCD definition nor its split, so the one earlier number on this corpus cannot be ranked against it; no later EMA synthesizer in the Appendix population reports a result on this corpus and condition."
+ },
+ "position": "The paper reports 6.436 dB mel-cepstral distortion (MCD) and 26.01% ASR character error rate (CER) for eight-speaker synthesis from articulography (EMA) on the Haskins corpus, against 6.809 dB and 31.14% for its own retrained baseline [@kim2023style], but it shares no measure with earlier work: the one earlier result on this corpus, 6.56 dB MCD over 13 cepstra on 50 held-out sentences per speaker [@cao2022speaker], cannot be ranked against a paper that states neither its MCD definition nor its split, and no later study in the Appendix population reports a matched number. Both changed components are standard: a shared multi-speaker EMA model with a speaker vector computed from the EMA itself already existed [@katsurada2020speaker], and the neural vocoder follows the three most recent of 14 earlier EMA or PMA synthesizers with a stated vocoder (Appendix). Of the 0.373 dB MCD gain over the baseline, the conformer generator gives 0.296 dB and the title's style embedding 0.038 dB, while the style embedding raises CER from 25.68% to 26.01% <!--calc-->. The claims that both embeddings are \"definitely effective\" (Sec. 5.2) and that the style embedding \"exactly captures\" speaker style (Sec. 5.3) outrun one trained model per row and one plotted sentence."
+}
