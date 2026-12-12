@@ -1,0 +1,3275 @@
+{
+ "topic": "continuous-lipreading-language-model-text-source",
+ "slot": "M07",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*optical_camera)(?=.*(lip[- ]?read|visual speech recognition|\\bvsr\\b|speechreading|visual-only))(?=.*(\\bHMMs?\\b|hidden markov|GMM|kaldi))(?=.*(continuous|sentence|large[- ]vocabulary|connected))",
+ "scope": "ledger",
+ "fulltext_pattern": "(language model|grammar|n-gram|bigram|trigram|bi-gram|tri-gram)[^.]{0,100}(test (set|partition|sentences|data|transcri|utterances)|evaluation (set|sentences))",
+ "inclusion_rule": "Visual-only machine lip-reading recognisers that decode open sentence text (read, broadcast or in-the-wild sentences; not digit strings, letters, GRID command sentences, isolated words or phrase classification) and report a word-level result, from two record patterns over the collection (camera modality with a lip-reading or visual speech recognition term and either an HMM, GMM or Kaldi recogniser with continuous or sentence speech, or a sentence corpus such as LRS, LRS2, LRS3, LSVSR or TCD-TIMIT), plus the decoders the target cites and a whole-collection main-text keyword scan for language models tied to test data; versions merged by real title; dated against 2021-03 (prior before 2020-09, [concurrent] 2020-09 to 2021-09, [later] after). Each included study is labelled by the text its word language model is estimated from: training-set or external text with no test sentences among the stated sources; text that includes the test sentences; no external or word-level language model; or not stated. Boundary: audio-lattice rescoring is not visual-only decoding; viseme-, phone- or character-level results do not count.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 120,
+  "slot_filled_unique": 119,
+  "string_match_folders": 142,
+  "string_match_unique": 124,
+  "fulltext_only_folders": 33
+ },
+ "ledger_tally": {
+  "design_slot": "M07",
+  "design_slot_fill": 0.013,
+  "sparse": true,
+  "design_values": [
+   {
+    "design": "InformationUse.use_stage=training",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "entropy-27-01121-mviblip",
+     "pmc-8659639-vis2word"
+    ]
+   },
+   {
+    "design": "InformationUse.access_class=normally_available",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "entropy-27-01121-mviblip",
+     "pmc-8659639-vis2word"
+    ]
+   },
+   {
+    "design": "InformationUse.information_consumer=mvib-lip classifier",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "entropy-27-01121-mviblip"
+    ]
+   },
+   {
+    "design": "InformationUse.information_consumer=viseme classifier and viseme-to-word converter",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-8659639-vis2word"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "lm_named",
+    "n": 77,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.64898-2026.07.23.739430",
+     "doi-10.64388-irev9i6-1713196",
+     "eurasip-2024-25-vitaal",
+     "doi-10.1038-s41586-023-06377-x",
+     "doi-10.1038-s41593-023-01304-9"
+    ]
+   },
+   {
+    "design": "lm_from_test",
+    "n": 17,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1038-s41586-023-06377-x",
+     "doi-10.1038-s41593-023-01304-9",
+     "doi-10.5220-0003169702950300",
+     "doi-10.5220-0002814100220031",
+     "isca-janke10-emgfeedback"
+    ]
+   }
+  ],
+  "metric_pattern": null,
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [
+  "arxiv-2311.12468",
+  "isca-graciarena04-interspeech",
+  "doi-10.5220-0002814100220031",
+  "pmc-13483768-speechnp",
+  "isca-wand18_interspeech",
+  "isca-kaufmann09_interspeech",
+  "doi-10.1038-s41593-023-01304-9",
+  "isca-cooke05_gazeasr",
+  "doi-10.1016-j.csl.2015.09.008",
+  "arxiv-2301.01456",
+  "doi-10.1101-2024.03.16.585337",
+  "isca-janke10_interspeech",
+  "isca-graciarena04_interspeech",
+  "doi-10.5220-0003169702950300",
+  "zenodo-22441724-leakctrl",
+  "isca-wand16_interspeech",
+  "isca-janke10",
+  "eurasip2007-heracleous-tissue-conductive",
+  "isca-neiberg06_interspeech",
+  "arxiv-1811.05250",
+  "isca-wand11_interspeech",
+  "pmc-11304553-fmri-semrec",
+  "doi-10.1038-s41586-023-06377-x",
+  "doi-10.64898-2026.07.23.739430",
+  "isca-janke10-emgfeedback",
+  "pmc-10468393-neuroprosthesis",
+  "isca-cai11-lightssi",
+  "isca-ore07_interspeech",
+  "isca-cai11_interspeech",
+  "cvf-burchi23-avec"
+ ],
+ "candidates": [
+  {
+   "pid": "arxiv-1411.4114",
+   "key": "t:definitionofvisualspeechelementandresearchonamethodofextractingfeaturevectorfork",
+   "title": "Definition of Visual Speech Element and Research on a Method of Extracting Feature Vector for Korean Lip-Reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2014-11",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-1609.01932",
+   "key": "t:athreedimensionalapproachtovisualspeechrecognitionusingdiscretecosinetransforms",
+   "title": "A three-dimensional approach to Visual Speech Recognition using Discrete Cosine Transforms",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2016-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2016-11",
+   "design": "no external or word-level language model",
+   "reason": "Watch, Listen, Attend and Spell on LRS sentences; no external language model"
+  },
+  {
+   "pid": "arxiv-1704.08028",
+   "key": "t:towardsestimatingtheupperboundofvisualspeechrecognitionthevisuallipreadingfeasib",
+   "title": "Towards Estimating the Upper Bound of Visual-Speech Recognition: The Visual Lip-Reading Feasibility Database (FG 2017)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2017-04",
+   "design": "no external or word-level language model",
+   "reason": "VLRF Spanish sentences, 20% word recognition rate; no word- or phrase-level constraints (Sec. V)"
+  },
+  {
+   "pid": "arxiv-1704.08035",
+   "key": "t:automaticvisemevocabularyconstructiontoenhancecontinuouslipreadingiccv2011study",
+   "title": "Automatic Viseme Vocabulary Construction to Enhance Continuous Lip-reading (ICCV 2011 study)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2017-04",
+   "design": "word language model or word network used; text source not stated",
+   "reason": "AV@CAR Spanish sentences, 23% of words recognised, speaker-dependent split (Sec. 3.1); decoding constraints not described"
+  },
+  {
+   "pid": "arxiv-1710.01142",
+   "key": "t:findingphonemesimprovingmachinelipreadingfaavsp",
+   "title": "Finding phonemes: improving machine lip-reading (FAAVSP)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "design": "version of isca-bear15_avsp",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-1710.01288",
+   "key": "t:decodingvisemesimprovingmachinelipreadingphdthesisbear2017",
+   "title": "Decoding visemes: improving machine lipreading (PhD thesis, Bear 2017)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2017-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "doctoral thesis; its word-level results appear in the included papers of the same author",
+   "design": null
+  },
+  {
+   "pid": "arxiv-1710.01292",
+   "key": "t:visualspeechrecognitionaligningterminologiesforbetterunderstandingminireview",
+   "title": "Visual speech recognition: aligning terminologies for better understanding (mini review)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2017-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-1710.07161",
+   "key": "t:visualspeechrecognitionusingpcanetworksandlstmsinatandemgmmhmmsystem",
+   "title": "Visual Speech Recognition Using PCA Networks and LSTMs in a Tandem GMM-HMM System",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2017-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-1710.07168",
+   "key": "t:combiningmultipleviewsforvisualspeechrecognition",
+   "title": "Combining Multiple Views for Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2017-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-1805.02934",
+   "key": "t:phonemetovisememappingsthegoodthebadandtheugly",
+   "title": "Phoneme-to-viseme mappings: the good, the bad, and the ugly",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2018-05",
+   "design": "word language model or word network used; text source not stated",
+   "reason": "word-level results on RMAV sentences"
+  },
+  {
+   "pid": "arxiv-1805.11685",
+   "key": "t:candnnslearntolipreadfullsentences",
+   "title": "Can DNNs Learn to Lipread Full Sentences?",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2018-05",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "no word-level result reported",
+   "design": null
+  },
+  {
+   "pid": "arxiv-1805.11688",
+   "key": "t:towardslipreadingsentenceswithactiveappearancemodels",
+   "title": "Towards Lipreading Sentences with Active Appearance Models",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "reason": "version of isca-sterpu17_avsp: viseme-level result only",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-1809.00496",
+   "key": "t:lrs3tedalargescaledatasetforvisualspeechrecognition",
+   "title": "LRS3-TED: a large-scale dataset for visual speech recognition",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2018-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-1810.10597",
+   "key": "t:thespeakerindependentlipreadingplayoffasurveyoflipreadingmachines",
+   "title": "The speaker-independent lipreading play-off; a survey of lipreading machines",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2018-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-1811.05250",
+   "key": "t:modalityattentionforendtoendaudiovisualspeechrecognition",
+   "title": "Modality Attention for End-to-End Audio-visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2018-11",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-1906.02112",
+   "key": "t:investigatingthelombardeffectinfluenceonendtoendaudiovisualspeechrecognition",
+   "title": "Investigating the Lombard Effect Influence on End-to-End Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2019-06",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-1906.12170",
+   "key": "t:lipreadingwith3d2dcnnblstmhmmandwordctcmodels",
+   "title": "LipReading with 3D-2D-CNN BLSTM-HMM and word-CTC models",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2019-06",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-1909.07147",
+   "key": "t:alternativevisualunitsforanoptimizedphonemebasedlipreadingsystem",
+   "title": "Alternative Visual Units for an Optimized Phoneme-Based Lipreading System",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2019-09",
+   "design": "word language model or word network used; text source not stated",
+   "reason": "bigram language models over viseme, phoneme and word units, RMAV"
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "key": "t:audiovisualrecognitionofoverlappedspeechforthelrs2dataset",
+   "title": "Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2020-01",
+   "bin": "concurrent or later",
+   "decision": "exclude",
+   "reason": "audio-visual recognition of overlapped speech; no visual-only word result",
+   "design": null
+  },
+  {
+   "pid": "arxiv-2007.14223",
+   "key": "t:multimodalintegrationforlargevocabularyaudiovisualspeechrecognition",
+   "title": "Multimodal Integration for Large-Vocabulary Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2020-07",
+   "bin": "concurrent or later",
+   "decision": "exclude",
+   "reason": "audio-visual recognition; no visual-only word result",
+   "design": null
+  },
+  {
+   "pid": "arxiv-2106.13686-cmkdcs",
+   "key": "t:crossmodalknowledgedistillationmethodforautomaticcuedspeechrecognition",
+   "title": "Cross-Modal Knowledge Distillation Method for Automatic Cued Speech Recognition",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2021-06",
+   "bin": "concurrent or later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition",
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023-01",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-2306.08314",
+   "key": "t:automatedspeakerindependentvisualspeechrecognitionacomprehensivesurvey",
+   "title": "Automated Speaker Independent Visual Speech Recognition: A Comprehensive Survey",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2023-06",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-2311.12457",
+   "key": "t:liprtveanaudiovisualdatabaseforcontinuousspanishinthewild",
+   "title": "LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "design": "version of lrec22-liprtve",
+   "reason": "merged version",
+   "bin": "later"
+  },
+  {
+   "pid": "arxiv-2311.12468",
+   "key": "t:analysisofvisualfeaturesforcontinuouslipreadinginspanish",
+   "title": "Analysis of Visual Features for Continuous Lipreading in Spanish",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023-11",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "target (arXiv version)",
+   "design": null
+  },
+  {
+   "pid": "arxiv-2402.13004",
+   "key": "t:comparisonofconventionalhybridandctcattentiondecodersforcontinuousvisualspeechre",
+   "title": "Comparison of Conventional Hybrid and CTC/Attention Decoders for Continuous Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "later",
+   "first_public": "2024-02",
+   "design": "word language model from other newscast text (about 80k sentences)",
+   "reason": "LIP-RTVE phrases provided by the corpus authors"
+  },
+  {
+   "pid": "avsp99-movellan99_avsp",
+   "key": "t:adiffusionnetworkapproachtovisualspeechrecognition",
+   "title": "A Diffusion Network Approach to Visual Speech Recognition",
+   "year": 1999,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "1999",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "conf-icphs2011-cai-visual-speech-recognition",
+   "key": "t:avisualspeechrecognitionsystemforanultrasoundbasedsilentspeechinterface",
+   "title": "A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "ultrasound tongue plus lip images, not camera lip reading alone",
+   "design": null
+  },
+  {
+   "pid": "cvf-burchi23-avec",
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition",
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2024.114924",
+   "key": "p:doi-10.1016-j.celrep.2024.114924",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2015.09.008",
+   "key": "t:statisticalconversionofsilentarticulationintoaudiblespeechusingfullcovariancehmm",
+   "title": "Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1016-j.imavis.2016.03.003",
+   "key": "t:visualunitsandconfusionmodellingforautomaticlipreading",
+   "title": "Visual Units and Confusion Modelling for Automatic Lip-reading",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2016-03",
+   "design": "word language model or word network used; text source not stated",
+   "reason": "weighted finite-state transducer decoding with a language model, ISO-211 and RM sentences"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2017.01.005",
+   "key": "t:acascadegraystereovisualfeatureextractionmethodforvisualandaudiovisualspeechreco",
+   "title": "A Cascade Gray-Stereo Visual Feature Extraction Method For Visual and Audio-Visual Speech Recognition",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "key": "t:ahighperformancespeechneuroprosthesis",
+   "title": "A high-performance speech neuroprosthesis",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1038-s41593-023-01304-9",
+   "key": "t:semanticreconstructionofcontinuouslanguagefromnoninvasivebrainrecordings",
+   "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1101-2022.09.29.509744",
+   "key": "t:semanticreconstructionofcontinuouslanguagefromnoninvasivebrainrecordings",
+   "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1101-2024.03.16.585337",
+   "key": "p:doi-10.1101-2024.03.16.585337",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3026579",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472852",
+   "key": "t:lipreadingwithlongshorttermmemory",
+   "title": "Lipreading with Long Short-Term Memory",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1109-icip.2014.7025274",
+   "key": "t:resolutionlimitsonvisualspeechrecognition",
+   "title": "Resolution Limits on Visual Speech Recognition",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2014-10",
+   "design": "word language model or word network used; text source not stated",
+   "reason": "unigram and bigram word networks built with HLStats/HBuild"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2018.2835719",
+   "key": "t:usingvisualspeechinformationinmaskingmethodsforaudiospeakerseparation",
+   "title": "Using Visual Speech Information in Masking Methods for Audio Speaker Separation",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1109-tcyb.2013.2250954",
+   "key": "t:robustaudiovisualspeechrecognitionundernoisyaudiovideoconditions",
+   "title": "Robust Audio-Visual Speech Recognition Under Noisy Audio-Video Conditions",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1109-tsp.2009.2026513",
+   "key": "t:informationtheoreticfeatureextractionforaudiovisualspeechrecognition",
+   "title": "Information Theoretic Feature Extraction for Audio-Visual Speech Recognition",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.1155-2011-294010",
+   "key": "t:onthesoftfusionofprobabilitymassfunctionsformultimodalspeechprocessing",
+   "title": "On the Soft Fusion of Probability Mass Functions for Multimodal Speech Processing",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.17586-2226-1494-2018-18-2-346-349",
+   "key": "t:accuracyincreaseforautomaticvisualrussianspeechrecognitionoptimizationofvisemecl",
+   "title": "Accuracy increase for automatic visual Russian speech recognition: optimization of viseme classes",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.21437-iberspeech.2021-47",
+   "key": "t:analysisofvisualfeaturesforcontinuouslipreadinginspanish",
+   "title": "Analysis of Visual Features for Continuous Lipreading in Spanish",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "first_public": "2021",
+   "bin": "concurrent or later",
+   "decision": "exclude",
+   "reason": "target",
+   "design": null
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2015-139",
+   "key": "t:reconstructingintelligibleaudiospeechfromvisualspeechfeatures",
+   "title": "Reconstructing intelligible audio speech from visual speech features",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.23939-mmc2025.01.090",
+   "key": "t:automaticlipreadingusingconvolutionalneuralnetworksandorthogonalmoments",
+   "title": "Automatic lipreading using convolutional neural networks and orthogonal moments",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.3390-e27111121",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.5194-isprs-archives-xliv-2-w1-2021-85-2021",
+   "key": "t:anoveltaskorientedapproachtowardautomatedlipreadingsystemimplementation",
+   "title": "A Novel Task-Oriented Approach Toward Automated Lip-Reading System Implementation",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2021",
+   "bin": "concurrent or later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.5220-0002814100220031",
+   "key": "t:aspectralmappingmethodforemgbasedrecognitionofsilentspeech",
+   "title": "A Spectral Mapping Method for EMG-based Recognition of Silent Speech",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.5220-0003169702950300",
+   "key": "t:sessionindependentemgbasedspeechrecognition",
+   "title": "Session-Independent EMG-Based Speech Recognition",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.5220-0003731903220329",
+   "key": "t:phonemetovisememappingforvisualspeechrecognition",
+   "title": "Phoneme-to-Viseme Mapping for Visual Speech Recognition",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.5281-zenodo.43183",
+   "key": "t:audiovisualspeechrecognitionincorporatingfacialdepthinformationcapturedbythekine",
+   "title": "Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.5772-36466",
+   "key": "t:automaticvisualspeechrecognition",
+   "title": "Automatic Visual Speech Recognition",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.64388-irev9i6-1713196",
+   "key": "t:visionbasedsilentspeechrecognitionusinghybrid3dcnnandbilstmarchitecture",
+   "title": "Vision-Based Silent Speech Recognition Using Hybrid 3D-CNN and Bi-LSTM Architecture",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.64898-2026.07.23.739430",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "doi-10.9766-kimst.2024.27.2.167",
+   "key": "t:koreanlipreadingdataconstructionandsentencelevellipreading",
+   "title": "Korean Lip-Reading: Data Construction and Sentence-Level Lip-Reading",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "entropy-27-01121-mviblip",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "entropy-27-1121-mvib",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "eurasip-2024-25-vitaal",
+   "key": "t:continuouslipreadingbasedonacoustictemporalalignments",
+   "title": "Continuous lipreading based on acoustic temporal alignments",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "later",
+   "first_public": "2024",
+   "design": "not labelled (later)",
+   "reason": "visual-only recogniser of open sentence text with a word-level result"
+  },
+  {
+   "pid": "eurasip2007-heracleous-tissue-conductive",
+   "key": "t:unvoicedspeechrecognitionusingtissueconductiveacousticsensor",
+   "title": "Unvoiced Speech Recognition Using Tissue-Conductive Acoustic Sensor",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "ib22-lleer",
+   "key": "t:spanishlipreadinginrealisticscenariosthelleerproject",
+   "title": "Spanish Lipreading in Realistic Scenarios: the LLEER project",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "ib22-vsr-sat",
+   "key": "t:speakeradaptedendtoendvisualspeechrecognitionforcontinuousspanish",
+   "title": "Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "later",
+   "first_public": "2022-11",
+   "design": "not labelled (later)",
+   "reason": "visual-only recogniser of open sentence text with a word-level result"
+  },
+  {
+   "pid": "icassp2017-tatulli-multimodal-cnn-vsr",
+   "key": "t:featureextractionusingmultimodalconvolutionalneuralnetworksforvisualspeechrecogn",
+   "title": "Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "iccv15-sui_dboltzmann",
+   "key": "t:listeningwithyoureyestowardsapracticalvisualspeechrecognitionsystemusingdeepbolt",
+   "title": "Listening With Your Eyes: Towards a Practical Visual Speech Recognition System Using Deep Boltzmann Machines",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "icphs2007-hueber-ouisper",
+   "key": "t:ouispercorpusbasedsynthesisdrivenbyarticulatorydata",
+   "title": "Ouisper: Corpus Based Synthesis Driven by Articulatory Data",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "intech2011_avsr",
+   "key": "t:automaticvisualspeechrecognition",
+   "title": "Automatic Visual Speech Recognition",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-abdelaziz13_interspeech",
+   "key": "t:usingtwinhmmbasedaudiovisualspeechenhancementasafrontendforrobustaudiovisualspee",
+   "title": "Using Twin-HMM-Based Audio-Visual Speech Enhancement as a Front-End for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-abdelaziz14_interspeech",
+   "key": "t:dynamicstreamweightestimationincoupledhmmbasedaudiovisualspeechrecognitionusingm",
+   "title": "Dynamic Stream Weight Estimation in Coupled-HMM-based Audio-visual Speech Recognition Using Multilayer Perceptrons",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-abdelaziz17_turboavsr",
+   "key": "t:turbodecodersforaudiovisualcontinuousspeechrecognition",
+   "title": "Turbo Decoders for Audio-visual Continuous Speech Recognition",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "audio-visual decoder; no visual-only word result",
+   "design": null
+  },
+  {
+   "pid": "isca-abdelaziz17b_interspeech",
+   "key": "t:ntcdtimitanewdatabaseandbaselinefornoiserobustaudiovisualspeechrecognition",
+   "title": "NTCD-TIMIT: A New Database and Baseline for Noise-Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "audio-visual baseline with a phone-level language model; no visual-only word result",
+   "design": null
+  },
+  {
+   "pid": "isca-almajai09_avsp",
+   "key": "p:isca-almajai09_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-andreobrecht97_avsp",
+   "key": "t:audiovisualspeechrecognitionandsegmentalmasterslavehmm",
+   "title": "Audio visual speech recognition and segmental master slave HMM",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-bear15_avsp",
+   "key": "t:findingphonemesimprovingmachinelipreading",
+   "title": "Finding phonemes: improving machine lip-reading",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2015-09",
+   "design": "word language model or word network used; text source not stated",
+   "reason": "bigram word network, LiLiR sentences"
+  },
+  {
+   "pid": "isca-cai11-lightssi",
+   "key": "t:recognitionandrealtimeperformancesofalightweightultrasoundbasedsilentspeechinter",
+   "title": "Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "ultrasound tongue plus lip images, not camera lip reading alone",
+   "design": null
+  },
+  {
+   "pid": "isca-cai11_interspeech",
+   "key": "t:recognitionandrealtimeperformancesofalightweightultrasoundbasedsilentspeechinter",
+   "title": "Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface Employing a Language Model",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "ultrasound tongue plus lip images, not camera lip reading alone",
+   "design": null
+  },
+  {
+   "pid": "isca-chen22o_interspeech",
+   "key": "t:audiovisualspeechrecognitioninmisp2021challengedatasetreleaseanddeepanalysis",
+   "title": "Audio-Visual Speech Recognition in MISP2021 Challenge: Dataset Release and Deep Analysis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-cisar04_interspeech",
+   "key": "t:3dliptrackingforaudiovisualspeechrecognitioninrealapplications",
+   "title": "3D lip-tracking for audio-visual speech recognition in real applications",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-cisar07-comb",
+   "key": "t:developmentandtestingofnewcombinedvisualspeechparameterization",
+   "title": "Development and Testing of New Combined Visual Speech Parameterization",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-cisar07-combvis",
+   "key": "t:developmentandtestingofnewcombinedvisualspeechparameterization",
+   "title": "Development and testing of new combined visual speech parameterization",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-cisar07_avsp",
+   "key": "t:developmentandtestingofnewcombinedvisualspeechparameterization",
+   "title": "Development and Testing of New Combined Visual Speech Parameterization",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-cooke05_gazeasr",
+   "key": "t:usingthefocusofvisualattentiontoimprovespontaneousspeechrecognition",
+   "title": "Using the focus of visual attention to improve spontaneous speech recognition",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-cornu15_interspeech",
+   "key": "t:reconstructingintelligibleaudiospeechfromvisualspeechfeatures",
+   "title": "Reconstructing intelligible audio speech from visual speech features",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-dean05_avsp",
+   "key": "t:audiovisualspeakeridentificationusingthecuavedatabase",
+   "title": "Audio-visual speaker identification using the CUAVE database",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-dean07-mshmm",
+   "key": "t:weightingandnormalisationofsynchronoushmmsforaudiovisualspeechrecognition",
+   "title": "Weighting and Normalisation of Synchronous HMMs for Audio-Visual Speech Recognition",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-dupont98_icslp",
+   "key": "t:usingthemultistreamapproachforcontinuousaudiovisualspeechrecognitionexperimentso",
+   "title": "Using the multi-stream approach for continuous audio-visual speech recognition: experiments on the M2VTS database",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "1998",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-galatas11_avsp",
+   "key": "t:bilingualcorpusforavasrusingmultiplesensorsanddepthinformation",
+   "title": "Bilingual corpus for AVASR using multiple sensors and depth information",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-gan07-af",
+   "key": "t:anaudiovisualspeechrecognitionframeworkbasedonarticulatoryfeatures",
+   "title": "An Audio-Visual Speech Recognition Framework based on Articulatory Features",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-gan07-afavsr",
+   "key": "t:anaudiovisualspeechrecognitionframeworkbasedonarticulatoryfeatures",
+   "title": "An audio-visual speech recognition framework based on articulatory features",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-graciarena04-interspeech",
+   "key": "p:isca-graciarena04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-graciarena04_interspeech",
+   "key": "t:combinationofstandardandthroatmicrophonesforrobustspeechrecognitioninhighlynoisy",
+   "title": "Combination of Standard and Throat Microphones for Robust Speech Recognition in Highly Noisy Environments",
+   "year": 2004,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-heckmann00_icslp",
+   "key": "t:labelingaudiovisualspeechcorporaandtraininganannhmmaudiovisualspeechrecognitions",
+   "title": "Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-heckmann01-annhmm",
+   "key": "t:ahybridannhmmaudiovisualspeechrecognitionsystem",
+   "title": "A hybrid ANN/HMM audio-visual speech recognition system",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-heracleous10",
+   "key": "p:isca-heracleous10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-heracleous10_avsp",
+   "key": "t:investigatingtheroleofthelombardreflexinvisualandaudiovisualspeechrecognition",
+   "title": "Investigating the role of the Lombard reflex in visual and audiovisual speech recognition",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-huang09b_combineddt",
+   "key": "t:combineddiscriminativetrainingformultistreamhmmbasedaudiovisualspeechrecognition",
+   "title": "Combined Discriminative Training for Multi-Stream HMM-based Audio-Visual Speech Recognition",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-huang09b_msavsr",
+   "key": "t:combineddiscriminativetrainingformultistreamhmmbasedaudiovisualspeechrecognition",
+   "title": "Combined Discriminative Training for Multi-Stream HMM-based Audio-Visual Speech Recognition",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-hueber07_interspeech",
+   "key": "t:continuousspeechphonerecognitionfromultrasoundandopticalimagesofthetongueandlips",
+   "title": "Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-hueber07_ssiphone",
+   "key": "t:continuousspeechphonerecognitionfromultrasoundandopticalimagesofthetongueandlips",
+   "title": "Continuous-Speech Phone Recognition   from Ultrasound and Optical Images of the Tongue and Lips",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-hueber08b_phonerec",
+   "key": "t:phonerecognitionfromultrasoundandopticalvideosequencesforasilentspeechinterface",
+   "title": "Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-janke10",
+   "key": "p:isca-janke10",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-janke10-emgfeedback",
+   "key": "t:impactoflackofacousticfeedbackinemgbasedsilentspeechrecognition",
+   "title": "Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-janke10_interspeech",
+   "key": "t:impactoflackofacousticfeedbackinemgbasedsilentspeechrecognition",
+   "title": "Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-kalantari15_interspeech",
+   "key": "t:crossdatabasetrainingofaudiovisualhiddenmarkovmodelsforphonerecognition",
+   "title": "Cross database training of audio-visual hidden Markov models for phone recognition",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-kandala19_interspeech",
+   "key": "t:speakeradaptationforlipreadingusingvisualidentityvectors",
+   "title": "Speaker Adaptation for Lip-reading Using Visual Identity Vectors",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "GRID command grammar and an in-house corpus; fixed-grammar task",
+   "design": null
+  },
+  {
+   "pid": "isca-karpov10_interspeech",
+   "key": "t:visemedependentweightoptimizationforchmmbasedaudiovisualspeechrecognition",
+   "title": "Viseme-Dependent Weight Optimization for CHMM-Based Audio-Visual Speech Recognition",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-kaufmann09_interspeech",
+   "key": "t:improvingbroadcastnewstranscriptionwithaprecisiongrammaranddiscriminativereranki",
+   "title": "Improving Broadcast News Transcription with a Precision Grammar and Discriminative Reranking",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-khan13_avsp",
+   "key": "t:speakerseparationusingvisuallyderivedbinarymasks",
+   "title": "Speaker separation using visually-derived binary masks",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-kolossa10-manychmm",
+   "key": "t:efficientmanycorechmmspeechrecognitionforaudiovisualandmultistreamdata",
+   "title": "Efficient Manycore CHMM Speech Recognition for Audiovisual and Multistream Data",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-kolossa12_avenh",
+   "key": "t:inventorybasedaudiovisualspeechenhancement",
+   "title": "Inventory-Based Audio-Visual Speech Enhancement",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-krnoul07_avsp",
+   "key": "t:innovationsinczechaudiovisualspeechsynthesisforprecisearticulation",
+   "title": "Innovations in Czech Audio-Visual Speech Synthesis for Precise Articulation",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-lan10_avsp",
+   "key": "p:isca-lan10_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "exclude",
+   "bin": "prior",
+   "first_public": "2010-09",
+   "design": null,
+   "reason": "viseme accuracy only, no word-level result (Sec. 5); its bigram is built from the training data"
+  },
+  {
+   "pid": "isca-liu18h-cuedspeech",
+   "key": "t:visualrecognitionofcontinuouscuedspeechusingatandemcnnhmmapproach",
+   "title": "Visual recognition of continuous Cued Speech using a tandem CNN-HMM approach",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-liu18h_cuedspeech",
+   "key": "t:visualrecognitionofcontinuouscuedspeechusingatandemcnnhmmapproach",
+   "title": "Visual Recognition of Continuous Cued Speech Using a Tandem CNN-HMM Approach",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-lucey07-pose",
+   "key": "t:anextendedposeinvariantlipreadingsystem",
+   "title": "An Extended Pose-Invariant Lipreading System",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-lucey07-poseinv",
+   "key": "t:anextendedposeinvariantlipreadingsystem",
+   "title": "An Extended Pose-Invariant Lipreading System",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-lucey07-poselip",
+   "key": "t:anextendedposeinvariantlipreadingsystem",
+   "title": "An Extended Pose-Invariant Lipreading System",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-lucey07_poseinv",
+   "key": "t:aunifiedapproachtomultiposeaudiovisualasr",
+   "title": "A Unified Approach to Multi-Pose Audio-Visual ASR",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-lucey08_avsp",
+   "key": "t:patchbasedanalysisofvisualspeechfrommultipleviews",
+   "title": "Patch-based analysis of visual speech from multiple views",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-lucey08_interspeech",
+   "key": "p:isca-lucey08_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-lucey08_poselip",
+   "key": "t:continuousposeinvariantlipreading",
+   "title": "Continuous pose-invariant lipreading",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-ma09_avcon",
+   "key": "t:humanaudiovisualconsonantrecognitionanalyzedwiththreebimodalintegrationmodels",
+   "title": "Human Audio-Visual Consonant Recognition Analyzed with Three Bimodal Integration Models",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-marcheret04_interspeech",
+   "key": "t:efficientlikelihoodcomputationinmultistreamhmmbasedaudiovisualspeechrecognition",
+   "title": "Efficient Likelihood Computation in Multi-Stream HMM based Audio-Visual Speech Recognition",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-martinez04_interspeech",
+   "key": "t:speechrecognitionusingmotionbasedlipreading",
+   "title": "Speech recognition using motion based lipreading",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-movellan99_avsp",
+   "key": "p:isca-movellan99_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-musti10_interspeech",
+   "key": "t:hmmbasedautomaticvisualspeechsegmentationusingfacialdata",
+   "title": "HMM-based Automatic Visual Speech Segmentation Using Facial Data",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-navarathna11_interspeech",
+   "key": "t:canaudiovisualspeechrecognitionoutperformacousticallyenhancedspeechrecognitionin",
+   "title": "Can Audio-Visual Speech Recognition outperform Acoustically Enhanced Speech Recognition in Automotive Environment?",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-neiberg06_interspeech",
+   "key": "p:isca-neiberg06_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-ninomiya15_interspeech",
+   "key": "t:integrationofdeepbottleneckfeaturesforaudiovisualspeechrecognition",
+   "title": "Integration of Deep Bottleneck Features for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-noda14_interspeech",
+   "key": "t:lipreadingusingconvolutionalneuralnetwork",
+   "title": "Lipreading using Convolutional Neural Network",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-ore07_interspeech",
+   "key": "t:scorefusionforarticulatoryfeaturedetection",
+   "title": "Score Fusion for Articulatory Feature Detection",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-pachoud09_avsp",
+   "key": "p:isca-pachoud09_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-potamianos01-impaired",
+   "key": "t:automaticspeechreadingofimpairedspeech",
+   "title": "Automatic speechreading of impaired speech",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-potamianos01_avsp",
+   "key": "t:automaticspeechreadingofimpairedspeech",
+   "title": "AUTOMATIC SPEECHREADING OF IMPAIRED SPEECH",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-potamianos01_eurospeech",
+   "key": "t:largevocabularyaudiovisualspeechrecognitionbymachinesandhumans",
+   "title": "Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "visual model used only to rescore lattices produced from audio; no independent visual-only decoding",
+   "design": null
+  },
+  {
+   "pid": "isca-potamianos03_avsp",
+   "key": "p:isca-potamianos03_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "audio-visual recognition; visual-only results on connected digits only",
+   "design": null
+  },
+  {
+   "pid": "isca-potamianos03_eurospeech",
+   "key": "t:audiovisualspeechrecognitioninchallengingenvironments",
+   "title": "Audio-Visual Speech Recognition in Challenging Environments",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "audio-visual recognition; visual-only results on connected digits only",
+   "design": null
+  },
+  {
+   "pid": "isca-potamianos05-sym",
+   "key": "t:exploitinglowerfacesymmetryinappearancebasedautomaticspeechreading",
+   "title": "Exploiting lower face symmetry in appearance-based automatic speechreading",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-potamianos05_avsp",
+   "key": "p:isca-potamianos05_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-potamianos97_avsp",
+   "key": "t:speakerindependentaudiovisualdatabaseforbimodalasr",
+   "title": "Speaker independent audio-visual database for bimodal ASR",
+   "year": 1997,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "1997",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-scanlon03_avsp",
+   "key": "p:isca-scanlon03_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-shen10_avsp",
+   "key": "p:isca-shen10_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-shen13_avsp",
+   "key": "p:isca-shen13_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-sterpu17_avsp",
+   "key": "t:towardslipreadingsentenceswithactiveappearancemodels",
+   "title": "Towards Lipreading Sentences with Active Appearance Models",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "viseme-level result only, no language model (no word-level result)",
+   "design": null
+  },
+  {
+   "pid": "isca-tamura10_avsp",
+   "key": "t:censrec1avanaudiovisualcorpusfornoisybimodalspeechrecognition",
+   "title": "CENSREC-1-AV: an audio-visual corpus for noisy bimodal speech recognition",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-tamura17_avsp",
+   "key": "p:isca-tamura17_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-thangthai15b_avsp",
+   "key": "p:isca-thangthai15b_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2015-09",
+   "design": "word language model from training-set or external text; test sentences not among the stated sources",
+   "reason": "trigram language model trained on 5000 RM sentences held out from the recorded RM-3000 set (Sec. 4.3); the only prior stating that the test sentences are kept out"
+  },
+  {
+   "pid": "isca-thangthai17_interspeech",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving Computer Lipreading via DNN Sequence Discriminative Training Techniques",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2017-08",
+   "design": "word language model from training-set or external text; test sentences not among the stated sources",
+   "reason": "bigram language models from training-set text only (Sec. 4); TCD-TIMIT prompts overlap across speakers and no disjointness statement is made"
+  },
+  {
+   "pid": "isca-thangthai17_lipdnn",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "design": "version of isca-thangthai17_interspeech",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "isca-thangthai17_lipread",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "design": "version of isca-thangthai17_interspeech",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "isca-thangthai18_lipread",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building Large-vocabulary Speaker-independent Lipreading Systems",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2018-09",
+   "design": "word language model or word network used; text source not stated",
+   "reason": "word n-gram language models of orders 0-4 on TCD-TIMIT; the text source is described only as usual practice (Sec. 5.3)"
+  },
+  {
+   "pid": "isca-tran08_interspeech",
+   "key": "t:improvementtoanamcapturedwhispertospeechsystem",
+   "title": "Improvement to a NAM captured whisper-to-speech system",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-wand11_interspeech",
+   "key": "t:investigationsonspeakingmodediscrepanciesinemgbasedspeechrecognition",
+   "title": "Investigations on Speaking Mode Discrepancies in EMG-based Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-wand16_interspeech",
+   "key": "t:deepneuralnetworkfrontendforcontinuousemgbasedspeechrecognition",
+   "title": "Deep Neural Network Frontend for Continuous EMG-based Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-wand17_lipread",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtraining",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-wand18_interspeech",
+   "key": "t:domainadversarialtrainingforsessionindependentemgbasedspeechrecognition",
+   "title": "Domain-Adversarial Training for Session Independent EMG-based Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-wang11k_interspeech",
+   "key": "t:textdriven3dphotorealistictalkinghead",
+   "title": "Text Driven 3D Photo-Realistic Talking Head",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-wojdel01_eurospeech",
+   "key": "t:usingaerialandgeometricfeaturesinautomaticlipreading",
+   "title": "Using Aerial and Geometric Features in Automatic Lip-reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-wu07d_interspeech",
+   "key": "p:isca-wu07d_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-xue05_avsp",
+   "key": "t:consonantconfusionstructurebasedonmachineclassificationofvisualfeaturesincontinu",
+   "title": "Consonant confusion structure based on machine classification of visual features in continuous speech",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "isca-zimmermann17_avsp",
+   "key": "t:combiningmultipleviewsforvisualspeechrecognition",
+   "title": "Combining Multiple Views for Visual Speech Recognition",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "lrec22-liprtve",
+   "key": "t:liprtveanaudiovisualdatabaseforcontinuousspanishinthewild",
+   "title": "LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "decision": "include",
+   "bin": "later",
+   "first_public": "2022-06",
+   "design": "word language model from other newscast text (about 80k sentences)",
+   "reason": "4-gram model from other RTVE news programmes (Sec. 4.5)"
+  },
+  {
+   "pid": "oa-W1607796654",
+   "key": "t:automaticlipreadinginthedutchlanguage",
+   "title": "Automatic Lipreading in the Dutch Language",
+   "year": 2003,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2003",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "oa-W3099202502",
+   "key": "t:audiovisualspeechrecognitionjsalt2000summerworkshopfinalreport",
+   "title": "Audio-visual speech recognition (JSALT 2000 summer workshop final report)",
+   "year": 2000,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2000",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "visual model used only to rescore lattices produced from audio; no independent visual-only decoding",
+   "design": null
+  },
+  {
+   "pid": "oa-W629242906",
+   "key": "t:amotionbasedapproachforaudiovisualautomaticspeechrecognition",
+   "title": "A Motion Based Approach for Audio-Visual Automatic Speech Recognition",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "pmc-10468393-neuroprosthesis",
+   "key": "t:ahighperformancespeechneuroprosthesis",
+   "title": "A high-performance speech neuroprosthesis",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "pmc-11304553-fmri-semrec",
+   "key": "t:semanticreconstructionofcontinuouslanguagefromnoninvasivebrainrecordings",
+   "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "pmc-13483768-speechnp",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "pmc-8659639-vis2word",
+   "key": "t:aneffectiveconversionofvisemestowordsforhighperformanceautomaticlipreading",
+   "title": "An Effective Conversion of Visemes to Words for High-Performance Automatic Lipreading",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "decision": "include",
+   "bin": "concurrent",
+   "first_public": "2021",
+   "design": "not labelled ([concurrent])",
+   "reason": "visual-only recogniser of open sentence text with a word-level result"
+  },
+  {
+   "pid": "pmc-8816571-mouthlyrics",
+   "key": "t:collaborativeresearchonmouthshapeandlyricsinsingingpracticebasedonimageprocessin",
+   "title": "Collaborative Research on Mouth Shape and Lyrics in Singing Practice Based on Image Processing",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "pmc-9370936-reliability-avsr",
+   "key": "t:reliabilitybasedlargevocabularyaudiovisualspeechrecognition",
+   "title": "Reliability-Based Large-Vocabulary Audio-Visual Speech Recognition",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "zenodo-22441724-leakctrl",
+   "key": "t:doesspokenspeechteachimaginedspeechleakagecontrolledlinearbaselinesonthreepublic",
+   "title": "Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG)",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "zenodo-imgspeech-baselines",
+   "key": "t:doesspokenspeechteachimaginedspeechleakagecontrolledlinearbaselinesonthreepublic",
+   "title": "Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG)",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "not a visual-only recogniser of open sentence text with a word-level result (audio-visual only, digits, letters, GRID command grammar, phrase classification, phone or viseme level, other sensors, synthesis, corpus description, survey or non-decoder)",
+   "design": null
+  },
+  {
+   "pid": "ext:thangthai2018thesis",
+   "title": "Computer lipreading via hybrid deep neural network hidden markov models (PhD thesis, UEA 2018), target ref. [3]",
+   "decision": "exclude",
+   "reason": "cited by the target; thesis, no record in the collection; its published parts are included",
+   "bin": "prior",
+   "via": [
+    "cited"
+   ],
+   "key": "t:computerlipreadingviahybriddeepneuralnetworkhiddenmarkovmode"
+  },
+  {
+   "pid": "ext:fernandezlopez2017optimizing",
+   "title": "Optimizing phoneme-to-viseme mapping for continuous lip-reading in Spanish (VISIGRAPP 2017 chapter), target ref. [2]",
+   "decision": "include",
+   "design": "version of arxiv-1704.08035",
+   "reason": "extended version of the AV@CAR study; counted once",
+   "bin": "prior",
+   "via": [
+    "cited"
+   ],
+   "key": "t:optimizingphonemetovisememappingforcontinuouslipreadinginspa"
+  },
+  {
+   "pid": "ext:fung2018maxout",
+   "title": "End-to-end low-resource lip-reading with maxout CNN and LSTM (ICASSP 2018), target ref. [25]",
+   "decision": "exclude",
+   "reason": "cited by the target; phrase-level classification, no record",
+   "bin": "prior",
+   "via": [
+    "cited"
+   ],
+   "key": "t:endtoendlowresourcelipreadingwithmaxoutcnnandlstmicassp2018t"
+  },
+  {
+   "pid": "ext:palecek2014autoencoders",
+   "title": "Extraction of features for lip-reading using autoencoders (SPECOM 2014), target ref. [26]",
+   "decision": "exclude",
+   "reason": "cited by the target; isolated units, no record",
+   "bin": "prior",
+   "via": [
+    "cited"
+   ],
+   "key": "t:extractionoffeaturesforlipreadingusingautoencodersspecom2014"
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "title": "Lip Reading Using Convolutional Auto Encoders as Feature Extractor, target ref. [5]",
+   "decision": "exclude",
+   "reason": "cited by the target; word classification (LRW, MIRACL-VC1, GRID), no sentence decoding",
+   "bin": "prior",
+   "via": [
+    "cited"
+   ],
+   "key": "t:lipreadingusingconvolutionalautoencodersasfeatureextractorta"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "title": "Tailored Design of Audio-Visual Speech Recognition Models using Branchformers",
+   "decision": "include",
+   "design": "external character language model released by Ma et al.",
+   "reason": "later state of the art on LIP-RTVE",
+   "bin": "later",
+   "first_public": "2024-07",
+   "via": [
+    "cited"
+   ],
+   "key": "t:tailoreddesignofaudiovisualspeechrecognitionmodelsusingbranc"
+  },
+  {
+   "pid": "arxiv-1806.06053",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "design": "word language model or word network used; text source not stated",
+   "first_public": "2018-06",
+   "reason": "LRS2; external character language model trained on an unnamed corpus"
+  },
+  {
+   "pid": "arxiv-1807.05162",
+   "key": "t:largescalevisualspeechrecognition",
+   "title": "Large-Scale Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "design": "word language model or word network used; text source not stated",
+   "first_public": "2018-07",
+   "reason": "LSVSR and LRS3; 5-gram word language model, text source not stated; a no-LM arm also reported"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "design": "word language model from training-set or external text; test sentences not among the stated sources",
+   "first_public": "2018-09",
+   "reason": "LRS2 and LRS3; language model from the full subtitles of the training-set source videos (Sec. 4)"
+  },
+  {
+   "pid": "arxiv-1810.00108",
+   "key": "t:audiovisualspeechrecognitionwithahybridctcattentionarchitecture",
+   "title": "Audio-Visual Speech Recognition With A Hybrid CTC/Attention Architecture",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "design": "word language model from training-set or external text; test sentences not among the stated sources",
+   "first_public": "2018-09",
+   "reason": "LRS2; language model from LibriSpeech and LRS2 pre-train transcriptions (Sec. 5.3)"
+  },
+  {
+   "pid": "arxiv-1911.12747",
+   "key": "t:asrisallyouneedcrossmodaldistillationforlipreading",
+   "title": "ASR is all you need: cross-modal distillation for lip reading",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "design": "word language model from training-set or external text; test sentences not among the stated sources",
+   "first_public": "2019-11",
+   "reason": "LRS2 and LRS3; 6-gram language model trained on LibriSpeech text (Sec. 4.1)"
+  },
+  {
+   "pid": "arxiv-1911.11502",
+   "key": "t:hearinglipsimprovinglipreadingbydistillingspeechrecognizers",
+   "title": "Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "design": "no external or word-level language model",
+   "first_public": "2019-11",
+   "reason": "LRS2 word error rate; no language model described"
+  },
+  {
+   "pid": "arxiv-2008.02516",
+   "key": "t:fastlrnonautoregressivelipreadingmodelwithintegrateandfire",
+   "title": "FastLR: Non-Autoregressive Lipreading Model with Integrate-and-Fire",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "design": "no external or word-level language model",
+   "first_public": "2020-08",
+   "reason": "LRS2 word error rate; non-autoregressive, no language model"
+  },
+  {
+   "pid": "cvf-zhang19-stfcsl",
+   "key": "t:spatiotemporalfusionbasedconvolutionalsequencelearningforlipreading",
+   "title": "Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading",
+   "year": 2019,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "design": "no external or word-level language model",
+   "first_public": "2019-10",
+   "reason": "LRS3 word error rate; no language model described"
+  },
+  {
+   "pid": "arxiv-1805.02924",
+   "key": "t:comparingphonemesandvisemeswithdnnbasedlipreading",
+   "title": "Comparing phonemes and visemes with DNN-based lipreading",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "bin": "prior",
+   "design": "word language model or word network used; text source not stated",
+   "first_public": "2018-05",
+   "reason": "TCD-TIMIT word error rate after word bigram rescoring; text source not stated"
+  },
+  {
+   "pid": "arxiv-2102.06657",
+   "key": "t:endtoendaudiovisualspeechrecognitionwithconformers",
+   "title": "End-to-End Audio-Visual Speech Recognition with Conformers",
+   "year": 2021,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "bin": "concurrent",
+   "design": "not labelled ([concurrent])",
+   "first_public": "2021-02",
+   "reason": "external transformer language model, LRS2 and LRS3"
+  },
+  {
+   "pid": "ieee-9272286-vislrs2",
+   "key": "t:lipreadingsentencesusingdeeplearningwithonlyvisualcues",
+   "title": "Lip Reading Sentences Using Deep Learning With Only Visual Cues",
+   "year": 2020,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "bin": "concurrent",
+   "design": "not labelled ([concurrent])",
+   "first_public": "2020-11",
+   "reason": "LRS2 sentences, visual only"
+  },
+  {
+   "pid": "isca-afouras18b-deeplip",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "year": 2018,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "design": "version of arxiv-1806.06053",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "isca-afouras18b_deeplipread",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: A Comparison of Models and an Online Application",
+   "year": 2018,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "design": "version of arxiv-1806.06053",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "isca-afouras18b_interspeech",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "design": "version of arxiv-1806.06053",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "isca-shillingford19-largescale",
+   "key": "t:largescalevisualspeechrecognition",
+   "title": "Large-Scale Visual Speech Recognition",
+   "year": 2019,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "design": "version of arxiv-1807.05162",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "isca-shillingford19_interspeech",
+   "key": "p:isca-shillingford19_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "design": "version of arxiv-1807.05162",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "doi-10.1109-tpami.2018.2889052",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "year": 2019,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "design": "version of arxiv-1809.02108",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "doi-10.1109-slt.2018.8639643",
+   "key": "t:audiovisualspeechrecognitionwithahybridctcattentionarchitecture",
+   "title": "Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture",
+   "year": 2018,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "design": "version of arxiv-1810.00108",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v34i04.6174",
+   "key": "t:hearinglipsimprovinglipreadingbydistillingspeechrecognizers",
+   "title": "Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers",
+   "year": 2020,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "design": "version of arxiv-1911.11502",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "isca-thangthai18-largevocab",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building large-vocabulary speaker-independent lipreading systems",
+   "year": 2018,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "design": "version of isca-thangthai18_lipread",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "isca-thangthai18_interspeech",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building Large-Vocabulary Speaker-Independent Lipreading Systems",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "design": "version of isca-thangthai18_lipread",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3040906",
+   "key": "t:lipreadingsentencesusingdeeplearningwithonlyvisualcues",
+   "title": "Lip Reading Sentences Using Deep Learning With Only Visual Cues",
+   "year": 2020,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "design": "version of ieee-9272286-vislrs2",
+   "reason": "merged version",
+   "bin": "concurrent"
+  },
+  {
+   "pid": "cvf-chung17-lipreadwild",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "year": 2017,
+   "via": [
+    "index scan"
+   ],
+   "decision": "include",
+   "design": "version of arxiv-1611.05358",
+   "reason": "merged version",
+   "bin": "prior"
+  },
+  {
+   "pid": "arxiv-2005.09297",
+   "key": "t:shouldwehardcodetherecurrenceconceptorlearnitinsteadexploringthetransformerarchi",
+   "title": "Should we hard-code the recurrence concept or learn it instead? Exploring the Transformer architecture for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "no word-level result"
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "key": "t:lipnetendtoendsentencelevellipreading2016",
+   "title": "LipNet: End-to-End Sentence-level Lipreading (2016)",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "GRID command grammar"
+  },
+  {
+   "pid": "arxiv-1803.04988",
+   "key": "t:lcanetendtoendlipreadingwithcascadedattentionctc",
+   "title": "LCANet: End-to-End Lipreading with Cascaded Attention-CTC",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "GRID command grammar"
+  },
+  {
+   "pid": "arxiv-1908.04917",
+   "key": "t:acascadesequencetosequencemodelforchinesemandarinlipreading",
+   "title": "A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "Mandarin character-level result, no word-level result"
+  },
+  {
+   "pid": "doi-10.1145-3338533.3366579",
+   "key": "t:acascadesequencetosequencemodelforchinesemandarinlipreading",
+   "title": "A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading",
+   "year": 2019,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "Mandarin character-level result, no word-level result"
+  },
+  {
+   "pid": "isca-stafylakis17_lipread",
+   "key": "t:combiningresidualnetworkswithlstmsforlipreading",
+   "title": "Combining Residual Networks with LSTMs for Lipreading",
+   "year": 2017,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "isolated-word classification (LRW)"
+  },
+  {
+   "pid": "arxiv-2003.03983",
+   "key": "t:pseudoconvolutionalpolicygradientforsequencetosequencelipreading",
+   "title": "Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "word classification and GRID"
+  },
+  {
+   "pid": "arxiv-2003.03206",
+   "key": "t:canwereadspeechbeyondthelipsrethinkingroiselectionfordeepvisualspeechrecognition",
+   "title": "Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "word classification and GRID"
+  },
+  {
+   "pid": "arxiv-1810.06178",
+   "key": "t:3dfeaturepyramidattentionmoduleforrobustvisualspeechrecognition",
+   "title": "3D Feature Pyramid Attention Module for Robust Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "word classification and GRID"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v33i01.33019211",
+   "key": "t:understandingpictographwithfacialfeaturesendtoendsentencelevellipreadingofchines",
+   "title": "Understanding Pictograph with Facial Features: End-to-End Sentence-Level Lip Reading of Chinese",
+   "year": 2019,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "GRID command grammar"
+  },
+  {
+   "pid": "arxiv-1709.00443",
+   "key": "t:endtoendmultiviewlipreadingpetridispanticbmvc2017",
+   "title": "End-to-End Multi-View Lipreading (Petridis & Pantic BMVC 2017)",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "phrase classification"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "key": "t:endtoendvisualspeechrecognitionforsmallscaledatasets",
+   "title": "End-to-End Visual Speech Recognition for Small-Scale Datasets",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "letters and phrase classification"
+  },
+  {
+   "pid": "isca-miao16-opendomain",
+   "key": "t:opendomainaudiovisualspeechrecognitionadeeplearningapproach",
+   "title": "Open-Domain Audio-Visual Speech Recognition: A Deep Learning Approach",
+   "year": 2016,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "audio-visual recognition only"
+  },
+  {
+   "pid": "isca-su18b-crossdomain",
+   "key": "t:semisupervisedcrossdomainvisualfeaturelearningforaudiovisualbroadcastspeechtrans",
+   "title": "Semi-supervised Cross-domain Visual Feature Learning for Audio-Visual Broadcast Speech Transcription",
+   "year": 2018,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "audio-visual recognition only"
+  },
+  {
+   "pid": "isca-sari18_avicar",
+   "key": "t:speakeradaptiveaudiovisualfusionfortheopenvocabularysectionofavicar",
+   "title": "Speaker Adaptive Audio-Visual Fusion for the Open-Vocabulary Section of AVICAR",
+   "year": 2018,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "audio-visual recognition only"
+  },
+  {
+   "pid": "arxiv-1911.04890",
+   "key": "t:recurrentneuralnetworktransducerforaudiovisualspeechrecognition",
+   "title": "Recurrent Neural Network Transducer for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "audio-visual recognition only"
+  },
+  {
+   "pid": "doi-10.1109-asru46091.2019.9004036",
+   "key": "t:recurrentneuralnetworktransducerforaudiovisualspeechrecognition",
+   "title": "Recurrent Neural Network Transducer for Audio-Visual Speech Recognition",
+   "year": 2019,
+   "via": [
+    "index scan"
+   ],
+   "decision": "exclude",
+   "design": null,
+   "bin": "prior",
+   "reason": "audio-visual recognition only"
+  }
+ ],
+ "usual_approach": {
+  "design": "word language model or word network used; text source not stated",
+  "n": 10,
+  "tier": "confirmed",
+  "population_unique": 20,
+  "pids": [
+   "isca-thangthai18_lipread",
+   "arxiv-1806.06053",
+   "arxiv-1807.05162",
+   "arxiv-1704.08035",
+   "isca-bear15_avsp"
+  ],
+  "note": "10 of 20 earlier visual-only sentence recognisers do not state their language-model text, 5 use training-set or external text, 5 use no external or word-level language model; 0 state text that includes the test sentences; 1 states that the test sentences are kept out."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2311.12468",
+   "role": "target",
+   "loc": "Sec. 5",
+   "quote": "a Language Model estimated only from the text included in the test partition"
+  },
+  {
+   "pid": "isca-thangthai15b_avsp",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "The 5000 sentences in the original RM corpus [19] that were held-out from RM-3000 were used to train a trigram language model"
+  },
+  {
+   "pid": "isca-thangthai17_interspeech",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "To make it fair we use only text provided in the training set, thus we have two bi-gram LMs; one for SD and one for SI"
+  },
+  {
+   "pid": "arxiv-1704.08028",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the visual only automatic system achieved 20% of word recognition rate"
+  },
+  {
+   "pid": "arxiv-1704.08035",
+   "role": "prior",
+   "loc": "Sec. 6",
+   "quote": "Using 19 different speakers we reach a 58% of recognition accuracy in terms of viseme units, 47% in terms of phoneme units and 23% in terms of words units"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "role": "sota",
+   "loc": "Table II (LIP-RTVE, video-only)",
+   "quote": "Ours V 60.7M 1,021 LRW, LRS2&3 58.4±1.0"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "we use a text corpus containing the full subtitles of the videos from which the dataset’s training set was generated"
+  },
+  {
+   "pid": "arxiv-1810.00108",
+   "role": "prior",
+   "loc": "Sec. 5.3",
+   "quote": "The language model is trained by combining two different text corpora"
+  }
+ ],
+ "population": {
+  "description": "124 HMM-pattern candidates, a further sentence-corpus pattern scan, 33 further records from the main-text keyword scan and the decoders cited by the target, every one decided; dated against 2021-03",
+  "prior_included_unique": 20,
+  "concurrent_included": 3,
+  "later_included": 5,
+  "excluded_note": "audio-visual-only, digit, letter, GRID, phrase, viseme-level, other-sensor, synthesis, corpus, survey and non-decoder records"
+ },
+ "design_counts": {
+  "denominator": 20,
+  "no external or word-level language model": 5,
+  "word language model or word network used; text source not stated": 10,
+  "word language model from training-set or external text; test sentences not among the stated sources": 5,
+  "word language model estimated from text that includes the test sentences": 0,
+  "pids_test_sentences_explicitly_kept_out": [
+   "isca-thangthai15b_avsp"
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2407.06606",
+  "year": 2024,
+  "metric": "video-only WER, LIP-RTVE speaker-independent test, decoded with the external character language model released by Ma et al.",
+  "value": 58.4,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "recall_sample_review": {
+  "read": 30,
+  "same_design_prior": 0,
+  "note": "30 sampled whole-collection main-text matches of a language model or n-gram tied to test sentences, each read at the matching passage: the target; electromyography silent-speech recognisers that use a Broadcast News trigram and restrict the decoding vocabulary to the test words; ultrasound-plus-lip recognisers with task bigrams; neural, audio and audio-visual decoders. No earlier camera lip-reading recogniser estimates its language model from test sentences."
+ },
+ "known_item_recall": {
+  "seeds_in_wiki": 5,
+  "found": 5,
+  "recall": 1.0,
+  "missed": [],
+  "note": "seeds: decoders the target cites that meet the rule and exist in the collection (isca-thangthai15b_avsp, doi-10.1016-j.imavis.2016.03.003, arxiv-1704.08028, arxiv-1704.08035, arxiv-1611.05358); uncited end-to-end sentence recognisers were added by the sentence-corpus pattern scan"
+ },
+ "used_by": [
+  "analysis-of-visual-features-for-continuous-lipreading-in-spanish"
+ ]
+}
