@@ -1,0 +1,45 @@
+{
+ "target": "acisc-6479124-inlip",
+ "first_public": "2024-04",
+ "prior_before": "2023-10",
+ "changed": {
+  "M05": [
+   {
+    "topic": "visual-speech-roi-selection",
+    "inclusion_rule": "Visual speech decoders (lip reading, visual or audio-visual speech recognition, cued speech) in the collection whose main text names MediaPipe and that were first public before 2023-10 (prior to the target, first public 2024-04), each labelled from its own method by how the mouth is localised: mouth or lip crop from MediaPipe landmarks or detector / MediaPipe landmark coordinates as input / dlib in its own pipeline / named only. Boundary: speech separation, enhancement, animation, perception and neural-recording studies are excluded; versions merged. Whole-collection keyword matches for MediaPipe: 63 folders.",
+    "design_field": "mouth localisation from the method text",
+    "metric": "word accuracy",
+    "better": "higher"
+   }
+  ],
+  "M06": [
+   {
+    "topic": "self-recorded-word-lipreading-cnn-recurrent",
+    "inclusion_rule": "Topic-table population restricted to studies first public 2016-01 to 2023-09 (prior to the target, first public 2024-04; [concurrent] 2023-10 to 2024-10): 7 studies with source text plus the two earlier Turkish studies labelled from the description in Pourmousa and Özen 2024; labels as in the topic table (convolutional front-end followed by a recurrent back-end / other design). Pourmousa and Özen 2024 (online 2024-09) is [concurrent]; the Assamese digit study (2025-01) is [later]; the target is excluded from its own count. Works the target cites are decided below.",
+    "design_field": "network family from the method section",
+    "metric": "test accuracy",
+    "better": "higher"
+   }
+  ]
+ },
+ "incidental": {
+  "M12": [
+   {
+    "topic": "self-recorded-word-lipreading-test-separation",
+    "inclusion_rule": "Two populations. (1) Topic-table population restricted to studies first public 2016-01 to 2023-09 (prior to the target, first public 2024-04; [concurrent] 2023-10 to 2024-10): 7 studies with source text, labels as in the topic table (test set kept apart from training and tuning data / training and validation division only, or train/test with no tuning set / not stated); the two Turkish studies labelled in the M06 topic from a description are unclassified here. (2) MIRACL-VC1 word classifiers: every study in the collection whose main text names MIRACL-VC1 (whole-collection keyword scan), decided as word-classification decoder on MIRACL-VC1 / excluded, and labelled by test division (speaker-dependent, speaker-independent, not stated). Boundary: authentication systems, surveys and studies that only cite the corpus are excluded; versions merged.",
+    "metric": "test accuracy",
+    "better": "higher"
+   }
+  ]
+ },
+ "inherited": {
+  "M01": "voiced words and phrases recorded by the authors",
+  "M02": "prompted labels",
+  "M03": "supervised training from scratch",
+  "M04": "voiced speech video",
+  "M07": "closed class set",
+  "M08": "class output",
+  "M11": "prompted label",
+  "M13": "offline evaluation"
+ }
+}
