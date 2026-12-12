@@ -1491,6 +1491,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Camera-based lip-reading or silent-speech studies whose ledger names word, phrase or command classification (closed lexicon); the design compared is how test data are separated from enrollment or training data (speaker-disjoint, within-speaker, session- or condition-disjoint) and whether chance level is reported. Boundary: a study counts under every split its full text (reference list removed) names (upper bound); human lipreading perception studies are pattern hits only; versions count once.
 - Used in: [LipLearner: Customizable Silent Speech Interactions on Mobile Devices](../../reviews/liplearner-customizable-silent-speech-interactions-on-mobile-devices/)
 
+## lip-motion-authentication-impostor-test
+
+- Table: [`lip-motion-authentication-impostor-test.csv`](lip-motion-authentication-impostor-test.csv) (6960 slot-filled, 26 pattern match, usual design in 4, 5 read in full)
+- Inclusion rule: Systems that authenticate a person from lip or mouth motion (camera, ultrasonic or acoustic sensing; silent or voiced), first public before 2019-09 (prior to the target, first public 2020-03; [concurrent] 2019-09 to 2020-09), from the collection and from the decoders the target cites; each labelled by whether it reports an impostor or attack trial (false acceptance, equal error rate, or verification accuracy over impostors) or only recognition of the password content. Boundary: audio-visual voice biometrics and synchrony liveness checks where the voice carries the decision, murmur, articulograph or EEG speaker identification, mouth-motion stability analyses without an accept or reject decision, separation and recognition systems without authentication, and datasets without a decoder are excluded.
+- Used in: [A Silent Password Recognition Framework Based on Lip Analysis](../../reviews/a-silent-password-recognition-framework-based-on-lip-analysis/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Visual Passwords Using Automatic Lip Reading (IJSBAR 2014) |  |  |
+| Three-Dimensional Lip Motion Network for Text-Independent Speaker Recognition | 2021 |  |
+| AuthNet: A Deep Learning based Authentication Mechanism using Temporal Facial Feature Movements |  |  |
+| Deep Learning-based Spatio Temporal Facial Feature Visual Speech Recognition |  |  |
+| NeuroLip: An Event-driven Spatiotemporal Learning Framework for Cross-Scene Lip-Motion-based Visual Speaker Recognition | 2026 |  |
+| isca-dean08_interspeech |  |  |
+| Static and dynamic lip feature analysis for speaker verification | 2008 |  |
+| ext:liu2014lippassword |  |  |
+| ext:tan2018silentkey |  |  |
+| ext:lu2019lippass |  |  |
+| ext:rabaneda2018 |  |  |
+| ext:shubhangi2017 |  |  |
+
 ## lipreading-speaker-dependence-protocol
 
 - Table: [`lipreading-speaker-dependence-protocol.csv`](lipreading-speaker-dependence-protocol.csv) (6960 slot-filled, 975 pattern match, usual design in 52, 1 read in full)

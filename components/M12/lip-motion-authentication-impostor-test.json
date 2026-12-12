@@ -1,0 +1,880 @@
+{
+ "topic": "lip-motion-authentication-impostor-test",
+ "slot": "M12",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(passw|authenticat|biometric|speaker verification|liveness|spoof|identity verif|user verif)[^|]{0,300}(lip|mouth|visual speech|silent)|(lip|mouth|visual speech|silent)[^|]{0,300}(passw|authenticat|biometric|speaker verification|liveness|spoof|identity verif|user verif)",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Systems that authenticate a person from lip or mouth motion (camera, ultrasonic or acoustic sensing; silent or voiced), first public before 2019-09 (prior to the target, first public 2020-03; [concurrent] 2019-09 to 2020-09), from the collection and from the decoders the target cites; each labelled by whether it reports an impostor or attack trial (false acceptance, equal error rate, or verification accuracy over impostors) or only recognition of the password content. Boundary: audio-visual voice biometrics and synchrony liveness checks where the voice carries the decision, murmur, articulograph or EEG speaker identification, mouth-motion stability analyses without an accept or reject decision, separation and recognition systems without authentication, and datasets without a decoder are excluded.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8381,
+  "slot_filled_unique": 6960,
+  "string_match_folders": 27,
+  "string_match_unique": 26,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M12",
+  "design_slot_fill": 0.932,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "demonstrated_use_cases=other",
+    "n": 6,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.15718-neurolip",
+     "pmc-13527132-urdulr",
+     "isca-aides16_avsync",
+     "isca-kumar09_avsync",
+     "isca-chetty08_avfusion"
+    ]
+   },
+   {
+    "design": "evaluation_mode=offline",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-davis15_avsp",
+     "isca-wang08_avsp",
+     "isca-chetty07_avsp",
+     "arxiv-2005.07074",
+     "isca-dean08_interspeech"
+    ]
+   },
+   {
+    "design": "target_unit=other",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2010.06363",
+     "doi-10.1609-aaai.v35i18.17933",
+     "doi-10.1109-access.2020.2982359",
+     "doi-10.1016-j.dib.2018.10.043",
+     "doi-10.2991-jcis.2008.61"
+    ]
+   },
+   {
+    "design": "EvaluationRun.execution_stage=executed",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.15718-neurolip",
+     "ib24-liprtve-ext",
+     "pmc-11124924-csteng-mask",
+     "isca-kumar09_avsync",
+     "isca-chetty08_avfusion"
+    ]
+   },
+   {
+    "design": "validation_dimension=other",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2010.06363",
+     "doi-10.1609-aaai.v35i18.17933",
+     "doi-10.1109-access.2020.2982359",
+     "doi-10.1016-j.dib.2018.10.043"
+    ]
+   },
+   {
+    "design": "metric_value=3",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-chetty08_avfusion",
+     "isca-wang08_avsp",
+     "arxiv-2012.02515",
+     "arxiv-2305.00552"
+    ]
+   },
+   {
+    "design": "metric_value=10",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-davis15_avsp",
+     "isca-chetty07_avsp",
+     "arxiv-2012.02515",
+     "arxiv-2305.00552"
+    ]
+   },
+   {
+    "design": "vocabulary_regime=finite_command_set",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-access.2020.2982359",
+     "doi-10.1016-j.dib.2018.10.043",
+     "doi-10.2991-jcis.2008.61",
+     "isca-dean08_interspeech"
+    ]
+   },
+   {
+    "design": "metric_value=40",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.dib.2018.10.043",
+     "isca-wang08_avsp",
+     "arxiv-2004.14326"
+    ]
+   },
+   {
+    "design": "metric_value=2",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-chetty07_avsp",
+     "arxiv-2005.07074",
+     "arxiv-2305.00552"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "error rate|EER|accuracy|FAR",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "t3 mir eer",
+   "value": 0.021,
+   "unit": null,
+   "raw": "0.021",
+   "pid": "arxiv-2305.00552",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t3 eer mir",
+   "value": 0.023,
+   "unit": "eer",
+   "raw": "0.023",
+   "pid": "arxiv-2012.02515",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "0.8",
+   "value": 0.8,
+   "unit": "% EER",
+   "raw": "photo-spoof liveness EER; 2.7% video attack",
+   "pid": "isca-aides16_avsync",
+   "year": 2016,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "hybrid fusion (CFA correlated + RWS late fusion of independent MFCC/eigen-lip) achieves EER <2% on VidTIMIT + UCBN",
+   "value": 2,
+   "unit": "percent",
+   "raw": "EER ceiling with correlated-component hybrid fusion",
+   "pid": "isca-chetty07_avsp",
+   "year": 2007,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Studio-corpus EERs across the four DNNs",
+   "value": 2.61,
+   "unit": "percent",
+   "raw": "best Studio EER (AV-pinch); AV-feats 2.90, AVf-hid 3.57, AVf-out 3.77",
+   "pid": "isca-marcheret15_interspeech",
+   "year": 2015,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "overall FAR unknown",
+   "value": 15.0,
+   "unit": "percent",
+   "raw": "15.0",
+   "pid": "arxiv-1409.0924",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "VER (Viseme Error Rate, %); formula/viseme inventory not specified",
+   "value": 19.8,
+   "unit": "percent",
+   "raw": "19.8",
+   "pid": "arxiv-2606.31225",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "word-recognition EER",
+   "value": 26.9,
+   "unit": "%",
+   "raw": "equal error rate for plain word recognition",
+   "pid": "doi-10.1109-access.2020.2982359",
+   "year": 2020,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Top-1 word accuracy",
+   "value": 67.3,
+   "unit": "percent",
+   "raw": "67.3",
+   "pid": "arxiv-2512.16518",
+   "year": 2025,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1409.0924",
+   "key": "t:visualpasswordsusingautomaticlipreadingijsbar2014",
+   "title": "Visual Passwords Using Automatic Lip Reading (IJSBAR 2014)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1409.0924 | title=Visual Passwords Using Automatic Lip Reading (IJSBAR 2014) | Study.research_objective=lip-read visual password (VP): per-speaker Vword signature + threshold",
+   "decision": "include",
+   "period": "prior",
+   "reason": "impostor trial reported: impostors who know and who do not know the password (Sec. 4)"
+  },
+  {
+   "pid": "arxiv-2004.14326",
+   "key": "t:seeingvoicesandhearingvoiceslearningdiscriminativeembeddingsusingcrossmodalselfs",
+   "title": "Seeing voices and hearing voices: learning discriminative embeddings using cross-modal self-supervision",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "pairs (different timesteps OK, pairs from same video=pos); sync task same-facetrack same-timestep to force phonetic not biometric features; random single-frame face emb to block lipreading leak in identity task. | Cohort.demographics=VoxCeleb2 train; VoxCeleb1 test 40 speakers; LRS2 pretrain 96,318 c",
+   "decision": "exclude",
+   "period": "concurrent",
+   "reason": "voice-face embeddings; voice carries the decision"
+  },
+  {
+   "pid": "arxiv-2005.07074",
+   "key": "p:arxiv-2005.07074",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "speech 2020) | reproduction_status=original_report | EvaluationProtocol.experimental_design=VoxCeleb2: 1,092,009 train clips / 118 spk x 36,237 test clips; pair mixes; cross-modal biometric train 2M/100k val; eval seen-heard + unseen-unheard each x4 gender pairs x1000; metrics SDR improvement + speaker-isola",
+   "decision": "exclude",
+   "period": "concurrent",
+   "reason": "audio-visual speech separation"
+  },
+  {
+   "pid": "arxiv-2010.06363",
+   "key": "t:threedimensionallipmotionnetworkfortextindependentspeakerrecognition",
+   "title": "Three-Dimensional Lip Motion Network for Text-Independent Speaker Recognition",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| technical_essence=fluctuation prior over lip points complements RFM; landmark+frame-level merge | system_boundary=3D lip-point sequence -> normalize -> 3LMNet+RFM+prior -> speaker verification (text-dep/indep) | SystemConfiguration.system_lifecycle=implemented_evaluated | EvaluationProtocol.experimental_design=",
+   "decision": "include",
+   "period": "later",
+   "reason": "lip-motion speaker recognition, 2020-10"
+  },
+  {
+   "pid": "arxiv-2012.02515",
+   "key": "t:authnetadeeplearningbasedauthenticationmechanismusingtemporalfacialfeaturemoveme",
+   "title": "AuthNet: A Deep Learning based Authentication Mechanism using Temporal Facial Feature Movements",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Deep Learning based Authentication Mechanism using Temporal Facial Feature Movements | Study.research_objective=Person-password (user-word) authentication from temporal facial feature movements: VGGFace frame embeddings -> LSTM -> binary accept/reject on MIRACL-VC1 lip videos + collated smartphone set; open-password (person and word must both match). | extra.Task.scope=T1 dataset stats",
+   "decision": "include",
+   "period": "later",
+   "reason": "face and lip-movement password authentication with impostor cases (AuthNet)"
+  },
+  {
+   "pid": "arxiv-2305.00552",
+   "key": "t:deeplearningbasedspatiotemporalfacialfeaturevisualspeechrecognition",
+   "title": "Deep Learning-based Spatio Temporal Facial Feature Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Temporal Facial Feature Visual Speech Recognition | Study.research_objective=VGGFace frame feats + LSTM for binary user-password verification from lip motion; MIRACL-VC1+assembled datasets; 0.96 acc / EER 0.021, resists imposter attacks. | task_family=isolated_word_reco",
+   "decision": "include",
+   "period": "later",
+   "reason": "spatio-temporal facial feature lip password verification, 2023"
+  },
+  {
+   "pid": "arxiv-2512.16518",
+   "key": "t:posterrecognizinghiddenintheearprivatekeyforreliablesilentspeechinterfaceusingmu",
+   "title": "Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e whether paired in-ear whisper and ultrasonic ECDM features with shared multi-task learning can support user-dependent silent spelling and speaker authentication on commodity earbuds. | Study.unit_of_analysis=Repeated word-spelling sessions and genuine/impostor authentication a",
+   "decision": "exclude",
+   "period": "later",
+   "reason": "in-ear sensing, not lip or mouth motion"
+  },
+  {
+   "pid": "arxiv-2604.15718-neurolip",
+   "key": "t:neurolipaneventdrivenspatiotemporallearningframeworkforcrossscenelipmotionbasedv",
+   "title": "NeuroLip: An Event-driven Spatiotemporal Learning Framework for Cross-Scene Lip-Motion-based Visual Speaker Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "unseen viewpoints and low-light scenes where frame cameras degrade | Claim.claim_scope=Articulation patterns around the lip and chin are subject-specific and consistent across viewpoints — lip motion is a stable behavioral biometric | extra.Limitation.status=acknowledged | extra.Limitation.limitation=No prior event-based cross-scene lip-motion datase",
+   "decision": "include",
+   "period": "later",
+   "reason": "event-camera lip-motion authentication, 2026"
+  },
+  {
+   "pid": "arxiv-2606.31225",
+   "key": "t:afirstexplorationofneuromorphicotcfmformultispeakervsr",
+   "title": "A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n_fidelity=Source-reported table result transcribed by this review; no independent rerun is represented. Condition: DVS-Lip loss/training ablation; speaker verification metric protocol not reported. | system_name=OT-CFM / Single | system_name=+ Speaker Contrastive / Single | system_name=",
+   "decision": "exclude",
+   "period": "later",
+   "reason": "visual speech recognition without authentication"
+  },
+  {
+   "pid": "doi-10.1016-j.dib.2018.10.043",
+   "key": "t:correlatedlipmotionandvoiceaudiodata",
+   "title": "Correlated lip motion and voice audio data",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "a | venue=Data in Brief 21:856-860 (2018) | doi=10.1016/j.dib.2018.10.043 | Study.research_objective=correlated audio + lip-motion video corpus for training/testing a compound lip-motion+voice biometric system | Study.study_design=dataset_resource | production_labels=ordinary_voiced_speech | elicitation=instructed_conten",
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "dataset without a decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41467-026-74035-7",
+   "key": "t:aninsensorcommunicationelectronictextileforimperceptibleandultrarobustsilentspee",
+   "title": "An in-sensor communication electronic textile for imperceptible and ultrarobust silent speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "uction_labels=silent_articulation | intrusiveness=skin_contact | technical_essence=In-sensor communication (ISC) scarf: spoof-surface-plasmon-driven in-sensor electromagnetics fused into a textile, capturing multi-muscle (laryngeal/mandibular) activities imperceptibly — 98.7% silent-speech recognition, anti-motion-artifact 24,300%, anti-EMI 46.4 dB, anti-noise 33.44 dB; supports assistive interaction",
+   "decision": "exclude",
+   "period": "later",
+   "reason": "silent speech textile without authentication"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.2982359",
+   "key": "t:asilentpasswordrecognitionframeworkbasedonlipanalysis",
+   "title": "A Silent Password Recognition Framework Based on Lip Analysis",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1109-access.2020.2982359 | title=A Silent Password Recognition Framework Based on Lip Analysis | authors=Mahmoud Ezz, Ayman Mohamed Mostafa, Sami Abdel-Nabi, Ahmed Abd",
+   "decision": "exclude",
+   "period": "target",
+   "reason": "target"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v35i18.17933",
+   "key": "t:authnetadeeplearningbasedauthenticationmechanismusingtemporalfacialfeaturemoveme",
+   "title": "AuthNet: A Deep Learning Based Authentication Mechanism Using Temporal Facial Feature Movements (Student Abstract)",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nt Abstracts (Vol 35 No 18) | doi=10.1609/aaai.v35i18.17933 | Study.research_objective=language-independent contactless authentication from temporal facial/lip movements while uttering a password | Study.study_design=controlled_experiment | language=English, other | production_l",
+   "decision": "exclude",
+   "period": "later",
+   "reason": "version of arxiv-2012.02515"
+  },
+  {
+   "pid": "doi-10.2991-jcis.2008.61",
+   "key": "t:hitavdbiianewmultiviewandextremefeaturecasescontainedaudiovisualdatabaseforbiome",
+   "title": "HIT-AVDB-II: A New Multi-view and Extreme Feature Cases Contained Audio-Visual Database for Biometrics",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ess | doi=10.2991/jcis.2008.61 | Study.research_objective=multi-view multi-language AV corpus with deliberate \"extreme\" mouth-movement cases + view/intersection protocols + DCT baseline for AV biometrics and lipreading | Study.study_design=dataset_resource | language=Chinese, English | production_labels=ordinary_voiced_s",
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "dataset without a decoder"
+  },
+  {
+   "pid": "ib24-liprtve-ext",
+   "key": "t:extendingliprtvetowardsalargescaleaudiovisualdatasetforcontinuousspanishinthewil",
+   "title": "Extending LIP-RTVE: Towards A Large-Scale Audio-Visual Dataset for Continuous Spanish in the Wild",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nto spontaneous game-show/talk formats | Claim.claim_scope=The AnnoTheia assistive workflow (auto pre-annotation + face/lip/speaker verification) lifts annotation productivity ~300% — about 11 hours per month at 5 h/day versus ~8 hours previously, while keeping ma",
+   "decision": "exclude",
+   "period": "later",
+   "reason": "dataset"
+  },
+  {
+   "pid": "isca-aides16_avsync",
+   "key": "t:textdependentaudiovisualsynchronydetectionforspoofingdetectioninmobilepersonreco",
+   "title": "Text-Dependent Audiovisual Synchrony Detection for Spoofing Detection in Mobile Person Recognition",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed | Study.study_design=controlled_experiment | Study.research_objective=text-dependent audiovisual synchrony check for liveness/spoof detection in mobile person recognition, using deep-learned lip features | Study.unit_of_analysis=per-clip synchrony score (audio-vs-lip alignment) for genuine vs photo/video spoof at",
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "audio-visual synchrony liveness check; voice carries the decision"
+  },
+  {
+   "pid": "isca-chetty07_avsp",
+   "key": "t:audiovisualspeakeridentityverificationbasedoncrossmodalfusion",
+   "title": "Audiovisual speaker identity verification based on cross modal fusion",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "agner | venue=Proc. AVSP 2007, Hilvarenbeek, Netherlands | Study.research_objective=fuse correlated + independent audio-lip info for robust speaker verification/liveness | Study.study_design=controlled_experiment | Study.unit_of_analysis=EER on gender-specific VidTIMIT + UCBN trials | tas",
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "audio-visual voice biometric"
+  },
+  {
+   "pid": "isca-chetty08_avfusion",
+   "key": "t:audiovisualmultilevelfusionforspeechandspeakerrecognition",
+   "title": "Audio-Visual Multilevel Fusion for Speech and Speaker Recognition",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "trolled_experiment | Study.research_objective=multilevel AV fusion for robust speech (digit) + speaker recognition with liveness anti-spoofing; new tensor lip-motion representation from 3D video | Study.unit_of_analysis=AVOZES stereovision speaking-face DB (Module-4 CVC eval /",
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "audio-visual voice biometric"
+  },
+  {
+   "pid": "isca-davis15_avsp",
+   "key": "t:thestabilityofmouthmovementsformultipletalkersovermultiplesessions",
+   "title": "The stability of mouth movements for multiple talkers over multiple sessions",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tra.Limitation.status=acknowledged | extra.Limitation.limitation=only mouth component reported here | extra.Task.target=biometric use of visual speech dynamics | author_claimed_contribution=first multi-session gPCA mouth-stability study | extra.Protocol.evaluation_targe",
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "mouth-motion stability analysis without an accept or reject decision"
+  },
+  {
+   "pid": "isca-dean08_interspeech",
+   "key": "p:isca-dean08_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=evaluate CAB visual speech features for speaker verification stage-by-stage | task_encoding=natural_utterance | ProductionCondition.activity_origin=overt_articulation | elicitation",
+   "decision": "include",
+   "period": "prior",
+   "reason": "impostor trial reported: visual speaker verification from the lip region, XM2VTSDB clients and impostors"
+  },
+  {
+   "pid": "isca-eveno05_liveness",
+   "key": "t:aspeakerindependentlivenesstestforaudiovisualbiometrics",
+   "title": "A Speaker independent “Liveness” Test for Audio-Visual Biometrics",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "omes from a live person rather than a replay, without per-speaker training | Study.unit_of_analysis=speaker-independent lip-speech synchronism score; compare CANCOR vs COIA on XM2VTS session 1 (295 subjects); EER of liveness verification | task_encoding=natural_utterance | target_population=general_population | production_labels=ordinary_voic",
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "audio-visual synchrony liveness check"
+  },
+  {
+   "pid": "isca-garnier06_interspeech",
+   "key": "t:anacousticandarticulatorystudyoflombardspeechglobaleffectsontheutterance",
+   "title": "An Acoustic and Articulatory Study of Lombard Speech: Global Effects on the Utterance",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "unteers | modalities=optical_camera, microphone, other | intrusiveness=skin_contact | Acquisition.sensor_geometry=ICP labiometric device: video of lips 25fps (lip spreading A, aperture B, inter-lip area S, pinching types); AKG mic 20cm; EGG EG2; both audio+EGG digitized 44.1kHz/16bit; noise via 2 loudspeakers 2m, ca",
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "Lombard speech study, no authentication"
+  },
+  {
+   "pid": "isca-kumar09_avsync",
+   "key": "t:robustaudiovisualspeechsynchronydetectionbygeneralizedbimodallinearprediction",
+   "title": "Robust Audio-Visual Speech Synchrony Detection by Generalized Bimodal Linear Prediction",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "V misalignment | Claim.claim_scope=AV sync detection enables source localization, VAD, diarization, separation and anti-spoofing when lips and audio disagree | extra.Limitation.limitation=single speaker, frontal pose only; synthetic async made by random mix",
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "audio-visual synchrony detection"
+  },
+  {
+   "pid": "isca-marcheret15_interspeech",
+   "key": "t:detectingaudiovisualsynchronyusingdeepneuralnetworks",
+   "title": "Detecting Audio-Visual Synchrony Using Deep Neural Networks",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ce_checked | Study.study_design=controlled_experiment | Study.research_objective=automatically detect whether audio and visual speech modalities in frontal-pose videos are synchronous, for applications like biometric spoof detection, lip-syncing, speaker detection/diarization and video QA — using DNNs on wide AV contexts or on internal laye",
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "audio-visual synchrony detection"
+  },
+  {
+   "pid": "isca-wang08_avsp",
+   "key": "t:staticanddynamiclipfeatureanalysisforspeakerverification",
+   "title": "Static and dynamic lip feature analysis for speaker verification",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Static and dynamic lip feature analysis for speaker verification | authors=S.L. Wang; A.W.C. Liew | venue=Proc. AVSP 2008, Moreton Island, Australia | Study.research_objective=compare",
+   "decision": "include",
+   "period": "prior",
+   "reason": "closed-set identification only: each test sequence assigned to the most likely enrolled speaker; no impostor trial (Sec. 3.2-3.3)"
+  },
+  {
+   "pid": "pmc-11124924-csteng-mask",
+   "key": "t:flexibleselfpoweredlowdecibelvoicerecognitionmask",
+   "title": "Flexible Self-Powered Low-Decibel Voice Recognition Mask",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ns a per-user one-to-one model for identity verification | EvaluationProtocol.experimental_design=Lab bench: CS-TENG on mouthpiece at 52 dB ambient while a volunteer articulates 3 word categories + 7 sentences; per-category accuracy reported (92.4%, 95.7%, 96.2% words, 88.2% sentences) plus 89% on the combined 29-term vocabulary, with confusion matrices; identity verification over 4 users × 10 vocabulary sets (100 words) → 90.6%; durability verified by re-measuring signals after 30 days",
+   "decision": "exclude",
+   "period": "later",
+   "reason": "voice recognition mask without authentication"
+  },
+  {
+   "pid": "pmc-13527132-urdulr",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "TM reaches 92.15% on Urdu lipreading — first successful Urdu system after prior failed attempt | Claim.claim_scope=Urdu lipreading serves deaf access, noisy-environment reconstruction, silent password entry for 230M speakers | extra.Limitation.limitation=validation lags training (fluctuations through epoch 60); odd",
+   "decision": "exclude",
+   "period": "later",
+   "reason": "lip reading without authentication"
+  },
+  {
+   "pid": "isca-chetty05_liveness",
+   "key": "added:isca-chetty05_liveness",
+   "title": null,
+   "year": null,
+   "via": [
+    "title search"
+   ],
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "audio-visual voice biometric liveness"
+  },
+  {
+   "pid": "isca-chetty06_speakface",
+   "key": "added:isca-chetty06_speakface",
+   "title": null,
+   "year": null,
+   "via": [
+    "title search"
+   ],
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "audio-visual voice biometric"
+  },
+  {
+   "pid": "isca-chetty09_avsp",
+   "key": "added:isca-chetty09_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "title search"
+   ],
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "audio-visual voice biometric liveness"
+  },
+  {
+   "pid": "asa2006-kojima-nam-speaker-verification",
+   "key": "added:asa2006-kojima-nam-speaker-verification",
+   "title": null,
+   "year": null,
+   "via": [
+    "title search"
+   ],
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "murmur speaker verification, not lip motion"
+  },
+  {
+   "pid": "isca-kojima06_interspeech",
+   "key": "added:isca-kojima06_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "title search"
+   ],
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "murmur speaker verification, not lip motion"
+  },
+  {
+   "pid": "isca-okamoto07_interspeech",
+   "key": "added:isca-okamoto07_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "title search"
+   ],
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "murmur speaker verification, not lip motion"
+  },
+  {
+   "pid": "naist-msc2007-kojima-nam-verification",
+   "key": "added:naist-msc2007-kojima-nam-verification",
+   "title": null,
+   "year": null,
+   "via": [
+    "title search"
+   ],
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "murmur speaker verification, not lip motion"
+  },
+  {
+   "pid": "naist-msc2008-okamoto-nam-verification",
+   "key": "added:naist-msc2008-okamoto-nam-verification",
+   "title": null,
+   "year": null,
+   "via": [
+    "title search"
+   ],
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "murmur speaker verification, not lip motion"
+  },
+  {
+   "pid": "isca-li13d_interspeech",
+   "key": "added:isca-li13d_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "title search"
+   ],
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "acoustic and articulograph speaker verification"
+  },
+  {
+   "pid": "arxiv-1809.06697",
+   "key": "added:arxiv-1809.06697",
+   "title": null,
+   "year": null,
+   "via": [
+    "title search"
+   ],
+   "decision": "exclude",
+   "period": "prior",
+   "reason": "EEG subject identification"
+  },
+  {
+   "pid": "ext:liu2014lippassword",
+   "key": "added:ext:liu2014lippassword",
+   "title": null,
+   "year": null,
+   "via": [
+    "cited by the target"
+   ],
+   "decision": "include",
+   "period": "prior",
+   "reason": "impostor error reported: equal error rate 9.78% to 4.06% on digit lip-passwords as described by the target (Sec. X) and by arxiv-2012.02515; no source text in the collection"
+  },
+  {
+   "pid": "ext:tan2018silentkey",
+   "key": "added:ext:tan2018silentkey",
+   "title": null,
+   "year": null,
+   "via": [
+    "cited by the target"
+   ],
+   "decision": "include",
+   "period": "prior",
+   "reason": "unclassified: ultrasonic lip-reading authentication (target ref. 48); no source text in the collection"
+  },
+  {
+   "pid": "ext:lu2019lippass",
+   "key": "added:ext:lu2019lippass",
+   "title": null,
+   "year": null,
+   "via": [
+    "cited by the target"
+   ],
+   "decision": "include",
+   "period": "prior",
+   "reason": "unclassified: acoustic-sensing lip-reading authentication (target ref. 49); no source text in the collection"
+  },
+  {
+   "pid": "ext:rabaneda2018",
+   "key": "added:ext:rabaneda2018",
+   "title": null,
+   "year": null,
+   "via": [
+    "cited by the target"
+   ],
+   "decision": "include",
+   "period": "prior",
+   "reason": "impostor error reported: equal error rate 26.9% as described by the target (Sec. II); no source text in the collection"
+  },
+  {
+   "pid": "ext:shubhangi2017",
+   "key": "added:ext:shubhangi2017",
+   "title": null,
+   "year": null,
+   "via": [
+    "cited by the target"
+   ],
+   "decision": "include",
+   "period": "prior",
+   "reason": "unclassified: lip movement biometric authentication (target ref. 57); no source text in the collection"
+  }
+ ],
+ "usual_approach": {
+  "design": "impostor error reported",
+  "n": 4,
+  "tier": "confirmed",
+  "population_unique": 8,
+  "classified": 5,
+  "pids": [
+   "isca-dean08_interspeech",
+   "arxiv-1409.0924",
+   "ext:liu2014lippassword",
+   "ext:rabaneda2018"
+  ],
+  "note": "8 prior lip-motion authentication systems: impostor error reported 4 (Dean et al. 2008 and Hassanat 2014 from their own text; Liu and Cheung 2014 and the Rabaneda thesis from the equal error rates the target reports); closed-set identification only 1 (Wang and Liew 2008); unclassified 3 (SilentKey, the acoustic-sensing system of Lu et al., Shubhangi and Balbhim). Labels assigned per study."
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1109-access.2020.2982359",
+   "role": "target",
+   "loc": "Sec. IX",
+   "quote": "The proposed model is tested using test dataset for Arabic silent passwords from 0 to 9 with different evaluation parameters such as: accuracy, true positive rate (TPR), false negative rate (FNR)"
+  },
+  {
+   "pid": "arxiv-1409.0924",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "There are 2 scenarios to be considered, the first being if the impostor knows the password and wants to produce it visually"
+  },
+  {
+   "pid": "isca-wang08_avsp",
+   "role": "prior",
+   "loc": "Sec. 3.3",
+   "quote": "the testing lip sequence is assigned to the speaker model with maximum likelihood"
+  },
+  {
+   "pid": "isca-dean08_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "200 speakers were designated clients, and 95 were used as impostors"
+  },
+  {
+   "pid": "arxiv-2012.02515",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "When evaluated on the standard MIRACL-VC1 dataset, the proposed model achieved an accuracy of 98.1%"
+  },
+  {
+   "pid": "arxiv-2012.02515",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "Equal Error Rate 0.023 0.037"
+  }
+ ],
+ "known_item_recall": {
+  "seeds": "lip-motion authentication systems with source text (Hassanat 2014, Wang and Liew 2008)",
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "note": "the five lip-authentication works the target cites have no source text in the collection and were added by name"
+ },
+ "dated_population": {
+  "window": "prior before 2019-09; [concurrent] 2019-09 to 2020-09; [later] after 2020-09",
+  "prior_included": 8,
+  "prior_with_source_text": 3,
+  "prior_cited_without_source_text": 5,
+  "labels": {
+   "impostor_error_reported": 4,
+   "impostor_error_from_own_text": 2,
+   "impostor_error_from_target_description": 2,
+   "closed_set_identification_only": 1,
+   "content_recognition_only": 0,
+   "unclassified": 3
+  },
+  "excluded": 29,
+  "later_included": 4
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2012.02515",
+  "year": 2020,
+  "metric": "equal error rate on MIRACL-VC1 with impostor cases (another person; the same person uttering a different word); face plus lip movement; accuracy 98.0% in Table 3 (98.1% in the abstract)",
+  "value": 2.3,
+  "unit": "% EER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "recall_check": {
+  "method": "main-text keyword scan for lip passwords and lip-based authentication over the whole collection (reference lists removed)",
+  "matches": 51,
+  "added": 0,
+  "note": "matches outside the population are lip-reading decoders, surveys and datasets that name authentication as an application"
+ },
+ "tally": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 26,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "impostor error reported",
+   "n": 4,
+   "tier": "confirmed",
+   "population_unique": 8
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2012.02515",
+   "year": 2020,
+   "metric": "equal error rate on MIRACL-VC1 with impostor cases (another person; the same person uttering a different word); face plus lip movement; accuracy 98.0% in Table 3 (98.1% in the abstract)",
+   "value": 2.3,
+   "unit": "% EER",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-1409.0924",
+   "isca-dean08_interspeech",
+   "isca-wang08_avsp"
+  ],
+  "unread": 0,
+  "confirmed_unique": 12,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "a-silent-password-recognition-framework-based-on-lip-analysis"
+ ]
+}
