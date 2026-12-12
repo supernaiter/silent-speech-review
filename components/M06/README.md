@@ -5941,6 +5941,45 @@ Topics searched for this component across the whole field, and the confirmed pap
 | EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech | 2021 |  |
 | EEG-Based Multiword Imagined Speech Classification for Persian Words | 2022 |  |
 
+## imagined-speech-eeg-per-band-accuracy-comparison
+
+- Table: [`imagined-speech-eeg-per-band-accuracy-comparison.csv`](imagined-speech-eeg-per-band-accuracy-comparison.csv) (7345 slot-filled, 171 pattern match, usual design in 15, 5 read in full)
+- Inclusion rule: Scalp-EEG decoders of imagined, covert, inner or envisioned speech items (including silent reading of presented letters), first public before 2021-09-29 (target arXiv v1 2022-03-29; [concurrent] to 2022-09-29); versions merged by title. Design compared: accuracy or class separability reported per EEG band, against one broadband input or a fixed filter-bank feature set. Boundary: band features used only jointly as classifier input count as no per-band comparison; reviews, simulations, intracranial recordings, analyses without a decoder, dataset papers without a decoder and non-speech mental tasks excluded; decoders cited by the target or a read prior with no text in the collection are counted as unclassified.
+- Used in: [Analysis of EEG frequency bands for Envisioned Speech Recognition](../../reviews/analysis-of-eeg-frequency-bands-for-envisioned-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Hierarchical Deep Feature Learning For Decoding Imagined Speech From EEG |  |  |
+| A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG |  |  |
+| The "Sound of Silence" in EEG -- Cognitive voice activity detection |  |  |
+| Correlation based Multi-phasal models for improved imagined speech EEG recognition |  |  |
+| Voice of Your Brain: Cognitive Representations of Imagined Speech, Overt Speech, and Speech Perception Based on EEG |  |  |
+| DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder | 2021 |  |
+| DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder |  |  |
+| The Relative Contribution of High-Gamma Linguistic Processing Stages of Word Production, and Motor Imagery of Articulation in Class Separability of Covert Speech Tasks in EEG Data | 2018 |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+| Multiclass covert speech classification using extreme learning machine | 2020 |  |
+| doi-10.1088-1741-2560-7-4-046006 |  |  |
+| Electroencephalogram (EEG) Based Imagined Speech Decoding and Recognition | 2019 |  |
+| Evaluation of Hyperparameter Optimization in Machine and Deep Learning Methods for Decoding Imagined Speech EEG | 2020 |  |
+| Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals | 2019 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Decoding English Alphabet Letters Using EEG Phase Information. | 2018 |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+| Multiclass covert speech classification using extreme learning machine | 2020 |  |
+| Evaluation of hyperparameter optimization in machine and deep learning methods for decoding imagined speech EEG | 2020 |  |
+| Decoding covert speech for intuitive control of brain-computer | 2019 |  |
+| Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts | 2019 |  |
+| Universal EEG encoder for learning diverse intelligent tasks (Jolly et al. 2019) | 2019 |  |
+| Kumar et al. 2018 |  |  |
+| Tirupattur et al. 2018 |  |  |
+| Kumar and Scheme 2021 |  |  |
+| Gonzalez-Castaneda et al. 2017 |  |  |
+| Hashim et al. 2017 |  |  |
+| AlSaleh et al. 2018 |  |  |
+| Nguyen et al. 2017 |  |  |
+| Jahangiri and Sepulveda 2017 (EMBC, cited by Jahangiri 2018) |  |  |
+
 ## imagined-speech-eeg-self-attention-decoder
 
 - Table: [`imagined-speech-eeg-self-attention-decoder.csv`](imagined-speech-eeg-self-attention-decoder.csv) (7345 slot-filled, 167 pattern match, usual design in 22, 5 read in full)
@@ -6569,7 +6608,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`kumar-envisioned-speech-eeg-decoder.csv`](kumar-envisioned-speech-eeg-decoder.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Decoders evaluated on the Kumar et al. (2018) envisioned-speech EEG recordings (Emotiv EPOC+, 14 channels, 128 Hz, 23 participants, 10 characters, 10 digits and 10 objects, one 10 s imagination period per class per participant), first public before 2025-10 (prior); 2025-10 to 2026-09 is [concurrent]. Versions of one study count once. Boundary: works that only cite the dataset, other Emotiv or Arabic envisioned-speech recordings, reviews, and subject-identification studies are excluded; decoders on these recordings that the target cites are included even without source text in the collection, with their design taken from the target's description. Design compared: decoder family and preprocessing (band filtering, ICA artifact removal) on 10-class and 30-class accuracy.
-- Used in: [EEG imagined speech neuro-signal preprocessing and deep learning classification](../../reviews/eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification/), [Speech decoding from EEG signals](../../reviews/speech-decoding-from-eeg-signals/)
+- Used in: [Analysis of EEG frequency bands for Envisioned Speech Recognition](../../reviews/analysis-of-eeg-frequency-bands-for-envisioned-speech-recognition/), [EEG imagined speech neuro-signal preprocessing and deep learning classification](../../reviews/eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification/), [Speech decoding from EEG signals](../../reviews/speech-decoding-from-eeg-signals/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

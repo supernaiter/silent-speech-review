@@ -1516,6 +1516,7 @@
  },
  "recall_sample_check": "all 85 keyword candidates (13 from the record pattern, 72 from the main-text pattern) were given an include or exclude decision from their main text; 4 studies (9 entries including versions) decode the Kumar recordings",
  "used_by": [
+  "analysis-of-eeg-frequency-bands-for-envisioned-speech-recognition",
   "eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification",
   "speech-decoding-from-eeg-signals"
  ],
@@ -1778,5 +1779,121 @@
    "loc": "Sec. 2; Sec. 4.1",
    "quote": "99.40% (Characters), 99.17% (Digits), and 99.29% (Objects)"
   }
- ]
+ ],
+ "inclusion_rule_analysis-of-eeg-frequency-bands-for-envisioned-speech-recognition": "Decoders evaluated on the Kumar et al. (2018) envisioned-speech EEG recordings (Emotiv EPOC+, 14 channels, 128 Hz, 23 participants, ten digits, ten characters and ten objects, one 10 s imagination period per class per participant); prior before 2021-09-29; [concurrent] 2021-09-29 to 2022-09-29; [later] after 2022-09-29 (target arXiv v1 2022-03-29). Versions of one study count once. Boundary: works that only cite the dataset, other envisioned-speech recordings, reviews and subject-identification studies are excluded; decoders on these recordings that the target cites are included with the design the target gives. Design compared: decoder family (CNN followed by a recurrent layer, against random forest or CNN alone) and whether the input is split into EEG bands; metric 10-class accuracy per category.",
+ "at_target_time_analysis-of-eeg-frequency-bands-for-envisioned-speech-recognition": {
+  "target_first_public": "2022-03",
+  "window": "prior before 2021-09-29; [concurrent] 2021-09-29 to 2022-09-29; [later] after 2022-09-29 (target arXiv v1 2022-03-29)",
+  "population": 4,
+  "with_source_text": 1,
+  "prior": [
+   {
+    "name": "Kumar et al. 2018",
+    "pid": "doi-10.1007-s00779-017-1083-4",
+    "first_public": "2017-09",
+    "design_m06": "random forest",
+    "design_m12": "unclassified (no source text)",
+    "source": "target Table IV"
+   },
+   {
+    "name": "Tirupattur et al. 2018 (ThoughtViz)",
+    "pid": "doi-10.1145-3240508.3240641",
+    "first_public": "2018-10",
+    "design_m06": "CNN",
+    "design_m12": "unclassified (no source text)",
+    "source": "target Table IV"
+   },
+   {
+    "name": "Jolly et al. 2019",
+    "pid": "doi-10.1109-bigmm.2019.00-23",
+    "first_public": "2019-11",
+    "design_m06": "CNN and GRU on 32-sample windows, no band filtering stated",
+    "design_m12": "25% of the windowed data held out, unit not stated",
+    "source": "arXiv:1911.12152v1, Sec. III.C and IV"
+   },
+   {
+    "name": "Kumar and Scheme 2021",
+    "pid": "doi-10.1109-icassp39728.2021.9413989",
+    "first_public": "2021-06",
+    "design_m06": "CNN followed by LSTM with majority vote over 32-sample windows",
+    "design_m12": "unclassified (no source text)",
+    "source": "target Sec. III.A and Table IV"
+   }
+  ],
+  "concurrent": [],
+  "later": [
+   "Gallo and Corchs 2024 (NetTraST)",
+   "Altharmani and Althobaiti 2025",
+   "Elwasify et al. 2026",
+   "Trier et al. 2026"
+  ],
+  "design_counts_prior": {
+   "cnn_then_recurrent": 2,
+   "random_forest": 1,
+   "cnn_only": 1,
+   "band_split_input": 0,
+   "band_split_unclassified": 3
+  },
+  "basis": "designs of Kumar et al. 2018, Tirupattur et al. 2018 and Kumar and Scheme 2021 as the target describes them (Table IV, Sec. III.A); Jolly et al. 2019 read at its methods; the target takes its windows from Kumar and Scheme 2021"
+ },
+ "usual_approach_analysis-of-eeg-frequency-bands-for-envisioned-speech-recognition": {
+  "design": "CNN and recurrent layers (LSTM or GRU) on 32-sample windows",
+  "n": 2,
+  "tier": "confirmed",
+  "population_unique": 4,
+  "pids": [
+   "doi-10.1109-bigmm.2019.00-23",
+   "doi-10.1109-icassp39728.2021.9413989"
+  ]
+ },
+ "state_of_the_art_analysis-of-eeg-frequency-bands-for-envisioned-speech-recognition": {
+  "at_publication": {
+   "pid": "doi-10.1109-icassp39728.2021.9413989",
+   "year": 2021,
+   "metric": "10-class accuracy per category, Kumar recordings, as copied in the target's Table IV: per-window CNN-LSTM 87.1 / 82.8 / 86.6; with majority vote 90.1 / 85.1 / 89.4",
+   "value": "87.1 / 82.8 / 86.6 (per window); 90.1 / 85.1 / 89.4 (majority vote)",
+   "unit": "% accuracy",
+   "timing": "prior",
+   "confirmed_in_text": "values as listed in the target, Table IV (adapted from Kumar and Scheme 2021)"
+  },
+  "today": {
+   "pid": "doi-10.1038-s41598-026-39395-6",
+   "year": 2026,
+   "metric": "10-class accuracy per category, Kumar recordings, stratified 90:10 random split of overlapping 32-sample windows, five seeds, ICA-based filtering",
+   "value": "99.40 / 99.17 / 99.29",
+   "unit": "% accuracy (characters / digits / objects)",
+   "timing": "later"
+  }
+ },
+ "read_fulltext_analysis-of-eeg-frequency-bands-for-envisioned-speech-recognition": [
+  {
+   "pid": "arxiv-2203.15250-eegbands",
+   "role": "target",
+   "loc": "Sec. III.A, Tables I-IV",
+   "quote": "85.93%, 87.27% and 87.51% for the three tasks respectively"
+  },
+  {
+   "pid": "doi-10.1109-bigmm.2019.00-23",
+   "role": "prior",
+   "loc": "arXiv:1911.12152v1, Sec. IV",
+   "quote": "we reserve 25% of data for testing and 25% of train data for validation"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-39395-6",
+   "role": "sota",
+   "loc": "Sec. 4.1",
+   "quote": "99.40% (Characters), 99.17% (Digits), and 99.29% (Objects)"
+  }
+ ],
+ "known_item_recall_analysis-of-eeg-frequency-bands-for-envisioned-speech-recognition": {
+  "seeds": [
+   "arxiv-2203.15250-eegbands",
+   "doi-10.1038-s41598-026-39395-6",
+   "arxiv-2609.29820",
+   "ijacsa-160485-eeg-decode"
+  ],
+  "found": 4,
+  "recall": 1.0,
+  "missed": []
+ }
 }

@@ -1391,7 +1391,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`kumar-envisioned-speech-eeg-test-partition.csv`](kumar-envisioned-speech-eeg-test-partition.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Same population as the M06 topic (decoders on the Kumar et al. 2018 envisioned-speech EEG recordings, prior before 2025-10). Design compared: the unit that separates test from training data: windows of the same 10 s recording on both sides; whole recordings held out; or held-out subjects with no data of the test subject in training or calibration. Boundary: a split stated only as a percentage of "the data" after windowing, with no unit, is counted as unit not stated.
-- Used in: [EEG imagined speech neuro-signal preprocessing and deep learning classification](../../reviews/eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification/), [Speech decoding from EEG signals](../../reviews/speech-decoding-from-eeg-signals/)
+- Used in: [Analysis of EEG frequency bands for Envisioned Speech Recognition](../../reviews/analysis-of-eeg-frequency-bands-for-envisioned-speech-recognition/), [EEG imagined speech neuro-signal preprocessing and deep learning classification](../../reviews/eeg-imagined-speech-neuro-signal-preprocessing-and-deep-learning-classification/), [Speech decoding from EEG signals](../../reviews/speech-decoding-from-eeg-signals/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
