@@ -1,0 +1,12 @@
+{
+ "short": "One model for nine languages that trails MuAViC's published multilingual baseline on clean MuAViC (39.45% vs 33.8% WER), level only on the authors' re-test; the language prompts are not shown to help.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "MuAViC clean test, audio-visual, average WER over the 8 non-English languages, one model for all languages",
+  "paper": "39.45% (computed from Table 1 over the 8 languages; the table's 35.34% includes English)",
+  "prior_best": "39.51% for the MuAViC multilingual AV-HuBERT model as re-tested by the authors (Table 1); 33.8% as published by MuAViC [@anwar2023muavic]",
+  "today": "20.4% mWhisper-Flamingo [@rouditchenko2025mwhisper]; [concurrent] XLAVS-R 2B 26.4% [@han2024xlavsr], non-English average as listed by [@rouditchenko2025mwhisper]",
+  "basis": "Same test set and metric: MuAViC published 33.8% clean and 52.7% noisy for its multilingual model, against the paper's 39.45% and 57.18%; the paper is level only with its own re-test of the released model (39.51%), and an independent re-test lists that model at 39.1% [@rouditchenko2025mwhisper], so the paper is behind under the published and the independent values."
+ },
+ "position": "On the clean MuAViC test the paper's [@hong2023intuitive] single model averages 39.45% word error rate (WER) over the eight non-English languages, behind the 33.8% MuAViC published for its earlier multilingual model [@anwar2023muavic] and level only with the authors' own re-test of that model (39.51%), while an independent re-test lists it at 39.1%; the [later] mWhisper-Flamingo now reaches 20.4% [@rouditchenko2025mwhisper]<!--calc-->. Neither changed component is new: predicting the language and passing it to the decoder (M07) repeats the language-identity task of an earlier joint English-Mandarin lip reader [@luo2020synchronous], and prompt fine-tuning with a language-balanced loss (M03) combines the same group's speaker prompts [@kim2023prompt] with language-balanced batches [@afouras2020vlid]; both are standard. The main overreach is attribution: with the attention-only loss the prompted model is worse than the baseline, 42.04% against 39.51% clean and 61.38% against 59.75% noisy, so Table 1 shows no gain from the prompts on their own; a gain appears only once the CTC loss is added, while Sec. 4 credits the prompts<!--calc-->. The low-resource claim holds for German only (Table 1)."
+}
