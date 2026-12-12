@@ -1,0 +1,12 @@
+{
+ "short": "Best label-free lip reader at publication (LRS2 47.4%, LRS3 54.7% WER vs 54.2%/61.7%); the concurrent Lip2Vec reaches 26.0% on LRS3, and the \"first\" claim ignores a 2019 label-free system.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS2 and LRS3 test WER, visual-only, trained without transcripts of any audio-visual data",
+  "paper": "47.4% (LRS2) and 54.7% (LRS3) from 639 h of unlabelled LRS2 and LRS3 video [@laux2024litevsr]",
+  "prior_best": "54.2% (LRS2) and 61.7% (LRS3) with ASR-teacher transcripts and posteriors, no ground-truth transcripts [@afouras2020asr]",
+  "today": "LRS3 26.0% with no labelled video-text pairs, Lip2Vec [concurrent] [@djilali2023lip2vec]",
+  "basis": "Same test sets, metric and no-transcribed-video condition; Afouras et al. add VoxCeleb2, a 6-gram language model and a word-level pre-trained front end, while LiteVSR's teacher saw 16,000 h of transcribed audio."
+ },
+ "position": "Trained without a single transcribed video, LiteVSR reached 47.4% WER on LRS2 and 54.7% on LRS3 [@laux2024litevsr], a new best for label-free lip reading at publication against 54.2% and 61.7% for the ASR-teacher system of Afouras et al. [@afouras2020asr]; today the [concurrent] Lip2Vec reaches 26.0% on LRS3 under the same condition [@djilali2023lip2vec]. The changed component, the training-only supervision (regressing an intermediate layer of a frozen speech recognizer and decoding with its upper layers), is ahead: none of the 16 earlier studies in the Appendix decodes through the teacher's own head, and the 7-point lead far exceeds the run spread on LRS3. The \"first attempt\" claim (Sec. 1.2) is wrong: Afouras et al. trained lip readers without ground-truth transcripts in 2019 [@afouras2020asr]. The label-free headline needs weeks of single-GPU pre-training, not the claimed few days. With 59 h of labels, 45.7% on LRS3 is level with earlier self-supervised lip readers, not ahead."
+}

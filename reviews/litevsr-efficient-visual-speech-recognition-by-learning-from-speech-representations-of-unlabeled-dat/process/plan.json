@@ -1,0 +1,32 @@
+{
+ "slug": "litevsr-efficient-visual-speech-recognition-by-learning-from-speech-representations-of-unlabeled-dat",
+ "target": "arxiv-2312.09727",
+ "first_public": "2023-12",
+ "window": "prior before 2023-06; [concurrent] 2023-06 to 2024-06; [later] after 2024-06",
+ "changed": {
+  "M02": {
+   "topic": "frozen-speech-model-teachers-for-lip-reading-pretraining",
+   "inclusion_rule": "Lip-reading systems (visual-only recognition of sentences or words, scored against human transcripts) that use the audio track of unlabelled or untranscribed audio-visual video as a training target: the self-supervised and frozen-teacher encoders of this table, plus systems that obtain text output without transcribed video (ASR-teacher transcripts or posteriors, a decoder trained on audio only, or a cascade through predicted acoustic features). Classified by how text output is reached without transcribed video. Dated to the target (first public 2023-12-15): prior before 2023-06, [concurrent] 2023-06 to 2024-06 (month granularity), [later] after. Boundary: label-supervised distillation, AVSR-only evaluation, word-level supervised knowledge distillation and video-to-speech systems with no text output are excluded; versions merged by title; every decoder the target cites is decided.",
+   "reuse": "components/M02/frozen-speech-model-teachers-for-lip-reading-pretraining.json (append-only, slug-suffixed keys)",
+   "metric": "LRS2 / LRS3 test WER without transcribed video",
+   "better": "lower"
+  }
+ },
+ "incidental": {},
+ "inherited": {
+  "M03": "self-supervised pre-training then fine-tuning (AV-HuBERT, LiRA)",
+  "M04": "voiced-speech corpus video",
+  "M05": "mouth region-of-interest crop",
+  "M06": "Conformer-CTC (NeMo)",
+  "M07": "CTC decoding",
+  "M08": "text",
+  "M11": "LRS2 / LRS3 test sets",
+  "M12": "one WER per configuration",
+  "M13": "single-GPU training"
+ },
+ "not_applicable": [
+  "M01",
+  "M09",
+  "M10"
+ ]
+}
