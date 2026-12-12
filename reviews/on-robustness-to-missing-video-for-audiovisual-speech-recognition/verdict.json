@@ -1,0 +1,12 @@
+{
+ "short": "First AVSR shown never worse than its audio-only baseline as video goes missing (31.08% vs 33.54% WER, 0 dB). Reservation: on clean speech it passes by gaining nothing from video.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "audio-visual recognition with partly or wholly missing video, judged against the same model trained on audio only (YouTube test set, babble noise)",
+  "paper": "Cascade Utt robust in all architecture and noise settings of Table 3; 0 dB: 31.08% WER with all video dropped vs 33.54% audio-only",
+  "prior_best": "Makino et al. 2019: audio-visual model tested without video 24.0% vs 21.5% audio-only, not robust [@makino2019rnnt]",
+  "today": "no matched later number; clean LRS3 best is 0.65% [@su2026m2savsr] vs 0.92% here",
+  "basis": "No earlier recogniser kept its audio-visual model at or below its audio-only baseline across missing-video conditions; the nearest prior failed the simplest such test."
+ },
+ "position": "At publication this paper [@chang2022robustness] gave the first audio-visual recogniser shown never to fall below its own audio-only baseline across a family of missing-video conditions: with every frame dropped at 0 dB its cascade scores 31.08% WER against 33.54% for the audio-only model (Table 2), whereas the closest prior system, the same group's RNN-T, fell from 21.5% audio-only to 24.0% when its audio-visual model lost the video [@makino2019rnnt]. The changed component is training for missing video (M03): utterance-level video dropout routed to an audio-only path under the audio-visual encoder, which is ahead, because none of 168 earlier audio-visual recognisers routes inputs this way (Appendix) and plain dropout fails on two of the three architectures the paper tests (Table 3). The strongest overreach is the meaning of \"robust\": on clean and 20 dB speech the cascade gains nothing from video (17.34% against 17.27%, 17.48% against 17.47%; Tables 4 and 10), so it passes there by ignoring the camera, and at 0 dB with full video it trails the plain dropout variants it outlasts (26.12% against 23.64%). Its clean LRS3 record (0.92%, App. F) beats the best prior 1.4% [@shi2022robust] through 100,000 hours of YouTube pre-training, sits inside the interval of its audio-only baseline (0.99%), and now trails the [later] 0.65% [@su2026m2savsr]."
+}
