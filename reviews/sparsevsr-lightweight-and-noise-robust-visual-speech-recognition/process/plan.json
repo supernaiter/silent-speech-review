@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-2307.04552",
+ "pids": [
+  "arxiv-2307.04552",
+  "isca-fernandezlopez23_interspeech",
+  "isca-fernandezlopez23-sparsevsr"
+ ],
+ "first_public": "2023-07",
+ "window": {
+  "prior": "before 2023-01",
+  "concurrent": "2023-01 to 2024-01",
+  "later": "after 2024-01"
+ },
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "LRS3 plus VoxCeleb2 and AVSpeech (3,068 h), Auto-AVSR lineage",
+  "M02": "Automatic transcripts from a Wav2Vec2.0 ASR model for VoxCeleb2 and AVSpeech (Auto-AVSR lineage)",
+  "M03": "Hybrid CTC/attention training, 75 epochs; visual corruption augmentation; iterative pruning rounds of 50 epochs with learning-rate rewinding",
+  "M04": "Overt speech of TED and YouTube speakers",
+  "M05": "Grayscale 96x96 mouth crop video",
+  "M07": "5,000 subword units, no LM",
+  "M08": "Text transcript",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "LRS3 test transcripts (1,321 utterances)",
+  "M12": "WER on LRS3 test, clean and 7 visual corruptions at 10 levels; one model per configuration",
+  "M13": "Nonzero parameter counts only"
+ },
+ "setting_boundary": "One population of lip-video recognisers (lip reading, VSR, AVSR, audio-visual keyword and wake-word spotting), versions merged by title, target excluded: prior 369, [concurrent] 96, [later] 258, date unresolved 32. Wider than the topic's sentence-level population so that the closest prior, a pruned wake-word spotter, is counted.",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-encoder-compression",
+   "inclusion_rule": "Lip-video recognisers labelled by the compression stage applied to the trained recogniser: weight pruning or sparsity, distillation into a smaller student, weight quantisation, or none; labels from reading every main-text keyword match (prune, sparsity, lottery ticket, magnitude-based, quantisation, model compression, distillation). Boundary: beam or lattice pruning, vector quantisation of features, mentions, cross-modal distillation that does not shrink the model, and efficient architectures designed from scratch are not compression stages.",
+   "pattern": "prune|sparsif|sparse model|lottery ticket|magnitude-based|quantiz|model compression|distil",
+   "metric": "LRS3 test visual-only WER at a stated nonzero parameter count, public data, no LM"
+  }
+ ]
+}
