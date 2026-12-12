@@ -1,0 +1,12 @@
+{
+ "short": "New best clean LRS2 result in 2021 (2.4% word error rate against 5.93%), mostly from a strong audio model; its reliability-guided fusion is new, but the reliability inputs also carry speech features.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Audio-visual speech recognition on the LRS2 test set, clean audio (the paper's noise protocol is matched only by the authors' later paper)",
+  "paper": "2.4% WER clean; 6.10% average under ambient noise with clean video (Table 2) [@yu2021fusing]",
+  "prior_best": "5.93% WER, Kaldi hybrid trained on LRS2 [@yu2020overlapped]; 7.0% for the best earlier end-to-end model, trained on LRS2 [@petridis2018hybrid]",
+  "today": "1.5% WER clean with 3,448 h [@ma2023autoavsr]",
+  "basis": "Clean LRS2 test WER compared across audio-visual systems first public before 2020-10, with training data named on each side; the paper used about 634 hours of LRS2 and LRS3 pretraining data and a LibriSpeech language model."
+ },
+ "position": "On clean LRS2 the fused system reaches 2.4% WER (Table 2) [@yu2021fusing], a new best at the time against 5.93% for a Kaldi hybrid [@yu2020overlapped] and 7.0% for the best earlier end-to-end model [@petridis2018hybrid]; today the best is 1.5% with 3,448 hours of training data [@ma2023autoavsr]. Most of that margin comes from the audio recognizer: the paper's audio-only model reaches 4.2% and its audio-visual baseline 4.0% (Table 2). The changed component, networks that map each stream's output posteriors plus reliability measures to fused posteriors, re-timed to output tokens through the decoder's attention matrix, is ahead by design: none of 97 earlier audio-visual recognizers does this, and the 14 that steer fusion by reliability are all HMM-based (Appendix). It beats the authors' end-to-end baseline in all 40 conditions of Table 2 and cuts clean WER by 40% relative<!--calc-->. The paper never isolates the reliability inputs; the authors' [later] ablation credits them with under half of the gain in noise but 1.3 of 1.6 points in clean speech, which suggests they act as extra speech features<!--calc-->. The abstract's \"significant improvements\" on \"LRS2 and LRS3\" outrun a paper with no significance test and no LRS3 test result."
+}
