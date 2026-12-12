@@ -1,0 +1,61 @@
+Evaluator: a language model separate from the writer
+
+# Evaluation: using-aerial-and-geometric-features-in-automatic-lip-reading
+
+Target: Wojdeł and Rothkrantz, "Using Aerial and Geometric Features in Automatic Lip-reading", Eurospeech 2001 (wiki pid isca-wojdel01_eurospeech). Version check: the wiki source text is the 4-page Eurospeech 2001 paper itself (DOI 10.21437/Eurospeech.2001-581 printed on page 1; Crossref title and date 2001-09-03 match). Not an arXiv paper; no linkedin.txt exists in the work dir, the aux dir or the wiki folder (correct).
+
+Checked against the paper: every number in the body (Table 1: 80.0/36.7/7/11/39, 91.1/60.0/4/4/28, 75.6/64.4/10/12/10, 86.7/81.1/5/7/5; 30 sets, 9 test sets, 90 words; 18 sampling points, 42 dimensions, 25 frames/s) and every calc (errors 32 to 17; +11.1 points correct in both modes = 10 words; accuracy gains 16.7 and 23.3) are correct. Quotes "has to be proven as such yet" and "almost real-time operation" are exact. Comparator values verified in their own texts: Heckmann 2000 Table 1 video-only WER 35.1%, chroma key with blue-inked lips, one English speaker, 30-number dictionary; Luettin 1996 Table 1 81.25 vs 90.62 (Double model); Movellan 1999 Table 1 85.4 vs 91.7; Czap 2000 one female speaker, nine vowels, 81%, intensity factor k "carries information on the visibility of the teeth and tongue"; Baldwin 1999 tongue and teeth heights as "additional features", lip/skin/teeth pixel classes; Lan 2009 Fig. 6(a) shape 0.42 vs aam_pca 0.65, 15-fold speaker-independent. Neither Baldwin nor Czap runs a with/without test of the inner-mouth measures (confirmed). DOIs for the target, Heckmann, Czap and Luettin match their titles in Crossref; ISCA Archive pages for Baldwin, Movellan, Matthews and Lan resolve to the right titles. Prior/later labels are right (Heckmann and Czap Oct 2000 are 11 months before Sept 2001: prior). Body length about 6,650 characters; no banned or pipeline words found before the Appendix.
+
+## Findings
+
+1. **major — M12 verdict and its "usual approach" are unsupported and contradicted by the papers the review read.**
+   Text at fault: table row `M12 Evaluation | HTK correct and accuracy, 90 test words, one split | One split, one score per system | – | standard` (slots.json M12, n=null, matched=null).
+   Evidence: of the priors the review itself read, Luettin 1996 (Sec. 6: leave-one-speaker-out, "repeated 12 times"), Movellan 1999 (same Tulips1 leave-one-out protocol) and Baldwin 1999 (Tulips1, "leaving one out for testing. The process is repeated by including each speaker in the test set") all rotate the test data; Dupont and Luettin 1998 (isca-dupont98_icslp, in the review's own population) uses five database cuts covering all 185 utterances. The target uses one random 9-of-30 split of one speaker (Sec. 4.1). "One split, one score per system" is not the usual 1996-2001 evaluation design among the review's own comparators, and no count backs it. This is not a seeds point: the review itself says the single split leaves the size of the gain unestablished, i.e. it undoes the paper's named "10-15%" conclusion (Sec. 5), which meets the M12 rule.
+   Fix: count evaluation designs over the 21 classified priors (repeated folds / leave-one-speaker-out vs one fixed split) and give the denominator; if at least three read priors rotate the test set (Luettin, Movellan, Baldwin already qualify), set M12 to `behind` with Luettin 1996 named as the best read comparator and say "typical of the field"; otherwise rewrite the usual-approach cell with the actual count and keep `standard` only with that count.
+
+2. **minor — Standing compares numbers in two different forms and under a condition the comparator did not have.**
+   Text at fault: "its best figure, 81.1% word accuracy ... with ten digits per set imposed (60.0% without, Table 1) ...; the nearest earlier visual-only connected-number result, 35.1% word error ..."
+   Evidence: 81.1% is HTK accuracy with an oracle digit count (Sec. 4.2); Heckmann's 35.1% is a word error rate from continuous number recognition with no imposed word count (Heckmann Sec. 2: "Complete sentences containing a sequence of numbers were presented"). The paper's figure that corresponds in form and condition is the unconstrained 40.0% word error (60.0% accuracy). The headline choice (81.1% as the paper's best, with 60.0% beside it) is acceptable and the "no shared measure" call is fair, and the basis sentence correctly says the comparison "places the result but does not rank it"; but setting an accuracy beside an error rate invites the reader to compare 81.1 with 64.9.
+   Fix: state both in word error: "18.9% word error with the digit count imposed, 40.0% without (Table 1)<!--calc-->", and say the 40.0% is the figure that matches Heckmann's free decoding.
+
+3. **minor — A closer earlier connected-digit result is in the review's own population but not mentioned.**
+   Text at fault: "the nearest earlier visual-only connected-number result, 35.1% word error for one English speaker with blue-inked lips [2]" and standing.prior_best.
+   Evidence: Dupont and Luettin, ICSLP 1998 (isca-dupont98_icslp, included in the audit as a prior appearance recognizer): M2VTS, French digits 0-9 spoken as ten-digit strings, unmarked lips, 25 Hz, 37 speakers (multi-speaker, speaker-dependent), five cuts, video-only mean word error 43.9%. Its vocabulary (ten digits) and string length match the target more closely than Heckmann's 30 English numbers with inked lips, although its digit order is fixed (0 to 9), which simplifies the task. The target's unconstrained 40.0% WER sits between the two (35.1 and 43.9), which is a more informative placement than a single anchor.
+   Fix: add Dupont and Luettin 1998 as a second, labelled non-matched anchor (different language, fixed digit order, 37 speakers) in the standing and Verdict, or justify choosing Heckmann over it.
+
+4. **minor — Population misses two prior recognizers that are in the collection; the 15-of-21 count needs a re-run.**
+   Text at fault: "Of 21 classified lip-reading recognizers first public before March 2001, 15 put appearance information into the visual features ..., 4 use lip geometry alone" and Appendix counts.
+   Evidence: isca-rogozan97_avsp (Rogozan, Deléglise, Alissali, AVSP 1997, an audio-visual recognizer using "internal lip shape (height, width and area)": geometry only) and isca-cox97_avsp (Cox, Matthews, Bangham, AVSP 1997, AV isolated-word recognition with one-dimensional sieve features of the mouth image: appearance) are absent from the 786 decided candidates; their titles ("audio and visual weights", "visual information") escape the title rule. Adding them gives roughly 16 appearance and 5 geometry-only of 23<!--calc-->; the M06 conclusion (appearance is the usual approach; `standard`) does not change, but the stated counts are wrong for the stated inclusion rule.
+   Fix: widen the title terms (audio and visual, visual information, bimodal) or take every AVSP/ICSLP/Eurospeech record up to 2001 with a camera input, decide these two, and update 15/21, 4/21 and the Appendix counts.
+
+5. **minor — M06 `standard` holds, but the paper's novelty framing and missing citations are not raised.**
+   Text at fault: M06 section ("The paper's separate bright and dark thresholds refine Czap's single factor ... hence standard") and "Where the claims outrun the evidence" (no item on this).
+   Evidence: the verdict is right: Baldwin 1999 and Czap 2000 already feed explicit teeth/tongue or cavity-brightness measures to recognizers (2 of 21 by design), three matched shape-versus-appearance tests already showed the direction, and the target's single with/without test on one split is neither a matched-condition win nor a new capability. Both priors are characterised correctly (Baldwin: tongue and teeth heights from colour-classified pixels; Czap: inner-lip ellipse axes plus intensity factor k, 81% on nine vowels, one female speaker). However, the target presents the aerial features as its own proposal ("We propose here an additional set of features", Sec. 1) and states "it is common use that the geometry of the lips is being extracted" (Sec. 1), citing neither Baldwin nor Czap; the review's own count (15 of 21 already used appearance) contradicts the authors' framing. This is exactly a "claim that exceeds the evidence" and belongs in the claims section.
+   Fix: add one bullet: the paper frames geometry as the common practice and the aerial features as new, while 15 of 21 earlier recognizers used appearance and two (Baldwin 1999, Czap 2000, neither cited) already used explicit inner-mouth measures.
+
+6. **minor — Internal inconsistency in the paper missed.**
+   Text at fault: "Headline condition" bullet.
+   Evidence: Sec. 4.2 says that with the digit count imposed "Quite obviously the recognition efficiency in this case improved a bit", but Table 1 shows percent correct falling (combined 91.1 to 86.7; geometric 80.0 to 75.6) and deletions rising (4 to 5; 7 to 10); only accuracy rises because insertions drop. The review reports the numbers but not that the authors' statement is only half true.
+   Fix: add a clause: "the authors' 'improved a bit' (Sec. 4.2) holds for accuracy only; percent correct falls by 4.4 points in both feature sets<!--calc-->."
+
+7. **minor — Same-group concurrent paper not named.**
+   Text at fault: "Generality and speed" bullet; JSON verification_status "Same-group earlier papers: none in the collection before 2001-03 ...".
+   Evidence: Wojdeł and Rothkrantz, "Obtaining person-independent feature space for lip reading", AVSP 2001 (Aalborg, September 2001; isca-wojdel01_avsp, no source text in the collection) is same-group [concurrent] work that addresses exactly the person independence the target says "has to be proven as such yet". The statement in verification_status is true for prior work but omits it.
+   Fix: name it in the References as [concurrent] same-group work and mention it in the generality bullet (without claiming its results), and in verification_status.
+
+8. **minor — M13 `not reported` is defensible but the cell understates what the paper does report.**
+   Text at fault: `M13 Device and cost | Workstation; near-real-time claimed, not timed | Offline workstation processing | – | not reported`.
+   Evidence: the paper names a consumer-quality CCD PAL camera with MPEG1 storage (Sec. 4.1) and a Sparc Ultra workstation running HTK (Sec. 4), and claims features extractable "without too much computational overhead" and "almost real-time operation on available hardware" (Sec. 5) with no timing or cost. `not reported` is right for the speed/cost claim the paper makes and does not support; but the skill checklist warns against `not_reported` beside a filled cell, and "Workstation" drops the stated device.
+   Fix: cell "Consumer CCD PAL camera, Sparc Ultra workstation; real-time claim with no timing or cost" and keep `not reported`, stating in one clause that the verdict refers to the untimed real-time claim.
+
+9. **minor — State-of-the-art line for M06 stops at 2009.**
+   Text at fault: "**State of the art:** In the largest later matched comparison (2009), on GRID with 15 speakers ... 0.42 ... against 0.65 ..."
+   Evidence: the format asks where the best work stands now. Since about 2016 lip readers learn features end-to-end from mouth-region pixels, so hand-defined inner-mouth areas are superseded by learned appearance features; Lan 2009 shows the direction but is not the current state of the art, and "largest" is asserted without a comparison set.
+   Fix: drop "largest", and add one sentence that current lip readers learn from raw mouth pixels (cite one read later work from the collection with its year), so explicit teeth/cavity measures have no successor design.
+
+10. **minor — Luettin protocol worded ambiguously.**
+    Text at fault: "on Tulips1, 12 speakers tested one at a time".
+    Evidence: Luettin Sec. 6: speaker-independent leave-one-out, 11 speakers train, the 12th tests, repeated 12 times.
+    Fix: "12 speakers, leave-one-speaker-out (speaker-independent)". This also strengthens the contrast with the target's single-speaker split (Finding 1).
+
+Count: 10 findings (1 major, 9 minor).
