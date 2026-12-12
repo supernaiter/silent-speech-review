@@ -1146,6 +1146,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same population as the M06 topic. Design compared: how test data are separated from training data (within-subject k-fold, leave-one-out or random trial split; held-out session or day; held-out subject) and whether imagery is separated from movement (EMG recorded during the covert condition). Boundary: a term used only in related work, or EMG mentioned only as an artifact-removal step or as another modality, does not count as the design; versions once.
 - Used in: [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../../reviews/darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/), [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../../reviews/decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/), [Decoding Imagined Speech From EEG Using Transfer Learning](../../reviews/decoding-imagined-speech-from-eeg-using-transfer-learning/), [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../../reviews/decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/), [Neural Speech Decoding for Amyotrophic Lateral Sclerosis](../../reviews/neural-speech-decoding-for-amyotrophic-lateral-sclerosis/), [SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning](../../reviews/speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning/)
 
+## imagined-speech-online-adaptive-vs-fixed-decoder-comparison
+
+- Table: [`imagined-speech-online-adaptive-vs-fixed-decoder-comparison.csv`](imagined-speech-online-adaptive-vs-fixed-decoder-comparison.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Human closed-loop BCIs (online, real-time or closed-loop with feedback to the user) whose control action is imagined, covert, inner or internal speech, any signal type; same population as the closed-loop imagined-speech BCI table of the M09 topic, screened again for this target's window: prior = first public before 2023-06 (target bioRxiv v1, 2023-12); [concurrent] 2023-06 to 2024-06; [later] after. Excluded: offline decoders, reviews, perception or evoked-potential paradigms, attempted or overt speech control, limb motor imagery driving a speech synthesizer. Versions and repeated reports of one experiment counted once. Designs compared: (1) decoder fixed during closed-loop use; (2) decoder retrained or updated with labelled online trials between blocks, runs or sessions; (3) decoder parameters updated recursively within the online session after every new trial; and whether an adaptive and a fixed decoder were compared online in the same users.
+- Used in: [Adaptive LDA Classifier Enhances Real-Time Control of an EEG Brain-Computer Interface for Decoding Imagined Syllables](../../reviews/adaptive-lda-classifier-enhances-real-time-control-of-an-eeg-brain-computer-interface-for-decoding-i/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Online classification of imagined speech using functional near-infrared spectroscopy signals |  |  |
+| Representation of internal speech by single neurons in human supramarginal gyrus | 2024 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| Online decoding of covert speech based on the passive perception of speech | 2022 |  |
+| Adaptive multi-degree of freedom Brain Computer Interface using online feedback: Towards novel methods and metrics of mutual adaptation between humans and machines for BCI | 2019 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Training a Covert Speech Brain-Computer Interface Through the Passive Perception of Speech | 2022 |  |
+| Representation of internal speech by single neurons in human supramarginal gyrus | 2024 |  |
+| Using the Electrocorticographic Speech Network to Control a Brain-Computer Interface | 2014 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
+
 ## implanted-communication-bci-chance-and-false-positives
 
 - Table: [`implanted-communication-bci-chance-and-false-positives.csv`](implanted-communication-bci-chance-and-false-positives.csv) (6960 slot-filled, 382 pattern match, usual design in 169, 1 read in full)

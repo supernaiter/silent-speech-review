@@ -1798,6 +1798,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech or language decoders from EEG, MEG or intracranial recordings that initialize a vision backbone pretrained on natural images (ImageNet CNN or ViT) and fine-tune it, or train a head on it, using time-frequency or other image-like neural inputs. Boundary: decoding of images viewed during EEG (ImageNet as stimulus set) is excluded; non-speech imagery (e.g. visual arrows) and reviews remain as pattern matches (upper bound); versions of one study count once.
 - Used in: [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../../reviews/decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/), [Decoding Imagined Speech From EEG Using Transfer Learning](../../reviews/decoding-imagined-speech-from-eeg-using-transfer-learning/), [Transfer Learning from ImageNet for MEG-Based Decoding of Imagined Speech](../../reviews/transfer-learning-from-imagenet-for-meg-based-decoding-of-imagined-speech/)
 
+## imagined-speech-closed-loop-decoder-adaptation
+
+- Table: [`imagined-speech-closed-loop-decoder-adaptation.csv`](imagined-speech-closed-loop-decoder-adaptation.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Human closed-loop BCIs (online, real-time or closed-loop with feedback to the user) whose control action is imagined, covert, inner or internal speech, any signal type; same population as the closed-loop imagined-speech BCI table of the M09 topic, screened again for this target's window: prior = first public before 2023-06 (target bioRxiv v1, 2023-12); [concurrent] 2023-06 to 2024-06; [later] after. Excluded: offline decoders, reviews, perception or evoked-potential paradigms, attempted or overt speech control, limb motor imagery driving a speech synthesizer. Versions and repeated reports of one experiment counted once. Designs compared: (1) decoder fixed during closed-loop use; (2) decoder retrained or updated with labelled online trials between blocks, runs or sessions; (3) decoder parameters updated recursively within the online session after every new trial; and whether an adaptive and a fixed decoder were compared online in the same users.
+- Used in: [Adaptive LDA Classifier Enhances Real-Time Control of an EEG Brain-Computer Interface for Decoding Imagined Syllables](../../reviews/adaptive-lda-classifier-enhances-real-time-control-of-an-eeg-brain-computer-interface-for-decoding-i/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Online classification of imagined speech using functional near-infrared spectroscopy signals |  |  |
+| Representation of internal speech by single neurons in human supramarginal gyrus | 2024 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| Online decoding of covert speech based on the passive perception of speech | 2022 |  |
+| Adaptive multi-degree of freedom Brain Computer Interface using online feedback: Towards novel methods and metrics of mutual adaptation between humans and machines for BCI | 2019 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Training a Covert Speech Brain-Computer Interface Through the Passive Perception of Speech | 2022 |  |
+| Representation of internal speech by single neurons in human supramarginal gyrus | 2024 |  |
+| Using the Electrocorticographic Speech Network to Control a Brain-Computer Interface | 2014 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
+
 ## imagined-speech-decoder-neuroimaging-prior-calibration
 
 - Table: [`imagined-speech-decoder-neuroimaging-prior-calibration.csv`](imagined-speech-decoder-neuroimaging-prior-calibration.csv) (1526 slot-filled, 309 pattern match, usual design in 7, 4 read in full)

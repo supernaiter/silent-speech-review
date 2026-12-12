@@ -1,0 +1,1917 @@
+{
+ "topic": "imagined-speech-closed-loop-decoder-adaptation",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*(imagin\\w* speech|covert speech|inner speech|internal speech|speech imagery|imagined (word|syllable|vowel|phoneme)))(?=.*(\\bonline\\b|real-time|closed-loop|closed loop))",
+ "scope": "ledger",
+ "fulltext_pattern": "(imagined|covert|inner|internal) speech.{0,300}(closed-loop|online (session|block|control|bci|classification)|real-time feedback)",
+ "inclusion_rule": "Human closed-loop BCIs (online, real-time or closed-loop with feedback to the user) whose control action is imagined, covert, inner or internal speech, any signal type; same population as the closed-loop imagined-speech BCI table of the M09 topic, screened again for this target's window: prior = first public before 2023-06 (target bioRxiv v1, 2023-12); [concurrent] 2023-06 to 2024-06; [later] after. Excluded: offline decoders, reviews, perception or evoked-potential paradigms, attempted or overt speech control, limb motor imagery driving a speech synthesizer. Versions and repeated reports of one experiment counted once. Designs compared: (1) decoder fixed during closed-loop use; (2) decoder retrained or updated with labelled online trials between blocks, runs or sessions; (3) decoder parameters updated recursively within the online session after every new trial; and whether an adaptive and a fixed decoder were compared online in the same users.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 82,
+  "string_match_unique": 70,
+  "fulltext_only_folders": 40
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1038-s41598-026-39395-6",
+     "doi-10.31234-osf.io-g34v7_v2",
+     "arxiv-2509.24700",
+     "biorxiv-2023.09.11.557181"
+    ]
+   },
+   {
+    "design": "supervision_kind=other",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.29820",
+     "doi-10.12688-openresafrica.16257.3",
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "adaptation=machine_finetuning",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2509.24700",
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "supervision_kind=phoneme_label",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.18299",
+     "isca-saha19_interspeech"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization={'optimizer': 'adam'",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.05751",
+     "arxiv-2606.05763"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=supervised classification; loss/objective and fitting details are not stated.",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2112.08569"
+    ]
+   },
+   {
+    "design": "TrainingRun.augmentation={'augmentation': 'none'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2311.05179"
+    ]
+   },
+   {
+    "design": "TrainingRun.augmentation='speed_perturbation_rates': none",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2311.05179"
+    ]
+   },
+   {
+    "design": "TrainingRun.augmentation='specaugment_time_mask_max': none",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2311.05179"
+    ]
+   },
+   {
+    "design": "TrainingRun.augmentation='specaugment_frequency_mask_max': none}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2311.05179"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "accura",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "intra-subject accuracy",
+   "value": 99.38,
+   "unit": "acc_pct",
+   "raw": "30-class random-split, FD-F + CNN-2-Bi-LSTM",
+   "pid": "doi-10.1038-s41598-026-39395-6",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "accuracy %",
+   "value": 99.05,
+   "unit": null,
+   "raw": "hybrid facial deformation + subcutaneous vibration 99.05% on basic speech elements (as cited)",
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "XGBoost classification accuracy",
+   "value": 98.1,
+   "unit": "percent",
+   "raw": "98.10% accuracy, 98.51% weighted precision, 98.43% F1 (15 subjects, 4 commands+neutral)",
+   "pid": "emsi-15979-lightweight",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "spoken-phrase accuracy",
+   "value": 96.0,
+   "unit": "percent",
+   "raw": "average decoding accuracy up to 96% for spoken phrases (CNN)",
+   "pid": "doi-10.3389-fnhum.2020.00290",
+   "year": 2020,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "subject-dependent decoding",
+   "value": 95.16,
+   "unit": "accuracy_pct",
+   "raw": "DS1 social-word S-d accuracy (95.96 numerical; DS2 90.23)",
+   "pid": "doi-10.12688-openresafrica.16257.3",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Kanas detection accuracy",
+   "value": 92,
+   "unit": "%",
+   "raw": "92",
+   "pid": "doi-10.3389-fnhum.2023.1298129",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "overt yes/no decoding accuracy, 1D CNN",
+   "value": 90.4,
+   "unit": "percent",
+   "raw": "90.40%",
+   "pid": "pmc-12379578-spont-intend",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "EEG deep capsule network higher-level phoneme-category decoding accuracy lower bound (%)",
+   "value": 90,
+   "unit": null,
+   "raw": "High (>90%) levels of accuracy",
+   "pid": "doi-10.1016-j.tics.2023.08.014",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "peak accuracy",
+   "value": 90,
+   "unit": "percent",
+   "raw": "peak single-participant decoding accuracy (lower bound)",
+   "pid": "doi-10.3389-fnins.2026.1816455",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "5-word DTW framework accuracy",
+   "value": 87.93,
+   "unit": "percent",
+   "raw": "87.93%",
+   "pid": "oa-W2975100131",
+   "year": 2019,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-12263900-elecred",
+  "arxiv-2609-36736-bcreview",
+  "doi-10.21203-rs.3.rs-9365678-v1",
+  "arxiv-2510.24733",
+  "pmc-8116487-covertrev",
+  "pmc-13306267-softrobot",
+  "doi-10.1016-j.neubiorev.2022.104783",
+  "doi-10.1186-s12911-026-03552-8",
+  "doi-10.3389-fnrgo.2026.1696865",
+  "pmc-12929534-hybrideegfnirs",
+  "pmc-13383455-b2srev",
+  "oa-W2975100131",
+  "pmc-9086783-sotarev",
+  "pmc-11842755-bcilearn",
+  "pmc-12379578-spont-intend",
+  "pmc-12110241-nibsneuro",
+  "doi-10.20517-ss.2026.38",
+  "pmc-13383455-b2s",
+  "doi-10.3390-s26103212",
+  "pmc-3701859-ecognetwork",
+  "pmc-9307753-spproddata",
+  "doi-10.3389-fnins.2021.642251",
+  "pmc-12379578-dashspont",
+  "doi-10.3724-sp.j.1042.2023.00608",
+  "doi-10.3389-fnhum.2022.867281",
+  "doi-10.25777-he41-jj63",
+  "arxiv-2501.14790",
+  "doi-10.3389-fnins.2026.1816455",
+  "doi-10.1007-s11571-022-09819-w",
+  "doi-10.1038-s44460-025-00010-2"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1809.00395",
+   "key": "t:onlineclassificationofimaginedspeechusingfunctionalnearinfraredspectroscopysigna",
+   "title": "Online classification of imagined speech using functional near-infrared spectroscopy signals",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-1809.00395 | title=Online classification of imagined speech using functional near-infrared spectroscopy s",
+   "decision": "include",
+   "reason": "prior 2018 (Sereshkeh et al. fNIRS online 3-class); classifier retrained after each online block; no adaptive-vs-fixed comparison"
+  },
+  {
+   "pid": "arxiv-2002.01116",
+   "key": "t:abcibasedsmarthomesystemcombinedwitheventrelatedpotentialsandspeechimagerytask",
+   "title": "A BCI based Smart Home System Combined with Event-related Potentials and Speech Imagery Task",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2002.01116 | doi=arXiv:2002.01116 | title=A BCI based Smart Home System Combined with Event-related Poten",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "arxiv-2112.08569",
+   "key": "t:towardimaginedspeechbasedsmartcommunicationsystempotentialapplicationsonmetavers",
+   "title": "Toward Imagined Speech based Smart Communication System: Potential Applications on Metaverse Conditions",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2112.08569 | paper_version=2112.08569v3 | title=Toward Imagined Speech based Smart Communication System:",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "arxiv-2311.05179",
+   "key": "t:improvingwhisperedspeechrecognitionperformanceusingpseudowhisperedbaseddataaugme",
+   "title": "IMPROVING WHISPERED SPEECH RECOGNITION PERFORMANCE USING PSEUDO-WHISPERED BASED DATA AUGMENTATION",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2311.05179v1 | source_url=https://arxiv.org/pdf/2311.05179v1 | title=IMPROVING WHISPERED SPEECH RECOGNITIO",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "arxiv-2501.14790",
+   "key": "t:towardsdynamicneuralcommunicationandspeechneuroprosthesisbasedonvisemedecoding",
+   "title": "Towards Dynamic Neural Communication and Speech Neuroprosthesis Based on Viseme Decoding",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "arxiv-2509-26301-neurottt",
+   "key": "t:neurotttbridgingthegapfrompretrainingtodownstreamtasksforeegfoundationmodels",
+   "title": "NeuroTTT: bridging the gap from pretraining to downstream tasks for EEG foundation models",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2509-26301-neurottt | title=NeuroTTT: bridging the gap from pretraining to downstream tasks for EEG found",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "arxiv-2509.24700",
+   "key": "t:arobustmultiscaleframeworkwithtesttimeadaptationforseegbasedspeechdecoding",
+   "title": "A Robust Multi-Scale Framework with Test-Time Adaptation for sEEG-Based Speech Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2509.24700v1 | title=A Robust Multi-Scale Framework with Test-Time Adaptation for sEEG-Based Speech Decod",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "arxiv-2510.24733",
+   "key": "t:decodingnoninvasivebrainactivitywithnoveldeeplearningapproaches",
+   "title": "Decoding non-invasive brain activity with novel deep-learning approaches",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "arxiv-2511-07936-rtlwireless",
+   "key": "t:towardpracticalbciarealtimewirelessimaginedspeecheegdecodingsystem",
+   "title": "Toward practical BCI: a real-time wireless imagined speech EEG decoding system",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2511-07936-rtlwireless | title=Toward practical BCI: a real-time wireless imagined speech EEG decoding sy",
+   "decision": "exclude",
+   "reason": "later (2025-2026) online imagined-speech EEG system; excluded from the prior count"
+  },
+  {
+   "pid": "arxiv-2511-07936-wirelessimg",
+   "key": "t:towardpracticalbciarealtimewirelessimaginedspeecheegdecodingsystem",
+   "title": "Toward Practical BCI: A Real-time Wireless Imagined Speech EEG Decoding System",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Toward Practical BCI: A Real-time Wireless Imagined Speech EEG Decoding System | authors=Park, Kwak, Shin (Korea U",
+   "decision": "exclude",
+   "reason": "later (2025-2026) online imagined-speech EEG system; excluded from the prior count"
+  },
+  {
+   "pid": "arxiv-2511.07920",
+   "key": "t:lightweightdiffusionbasedframeworkforonlineimaginedspeechdecodinginaphasia",
+   "title": "Lightweight Diffusion-based Framework for Online Imagined Speech Decoding in Aphasia",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2511.07920 | title=Lightweight Diffusion-based Framework for Online Imagined Speech Decoding in Aphasia |",
+   "decision": "exclude",
+   "reason": "later (2025-2026) online imagined-speech EEG system; excluded from the prior count"
+  },
+  {
+   "pid": "arxiv-2511.07936",
+   "key": "t:towardpracticalbciarealtimewirelessimaginedspeecheegdecodingsystem",
+   "title": "Toward Practical BCI: A Real-time Wireless Imagined Speech EEG Decoding System",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2511.07936 | title=Toward Practical BCI: A Real-time Wireless Imagined Speech EEG Decoding System | venue",
+   "decision": "exclude",
+   "reason": "later (2025-2026) online imagined-speech EEG system; excluded from the prior count"
+  },
+  {
+   "pid": "arxiv-2512.03458-imaud",
+   "key": "t:aconvolutionalframeworkformappingimaginedauditorymegintolistenedbrainresponses",
+   "title": "A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2512.03458-imaud | title=A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "arxiv-2602.01247",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2602.01247 | paper_version=2602.01247v1 | title=Mechanistic Interpretability of Brain-to-Speech Models Ac",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "arxiv-2603.18299",
+   "key": "t:alignadversariallearningforgeneralizablespeechneuroprosthesis",
+   "title": "ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2603.18299v1 | title=ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis | authors=Zhanqi",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "arxiv-2604.05751",
+   "key": "t:braintospeechprosodyfeatureengineeringandtransformerbasedreconstruction",
+   "title": "Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2604.05751 | paper_version=arXiv:2604.05751v1; Springer edited-volume chapter PDF | title=Brain-to-Speech",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "arxiv-2604.16370",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2604.16370 | title=Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding | authors=Xiaoli Yang, Hui",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "arxiv-2604.16370-bcliplm",
+   "key": "t:braincliplmsemanticcompressionforeegtotextdecoding",
+   "title": "Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2604.16370-bcliplm | title=Brain-CLIPLM: Semantic Compression for EEG-to-Text Decoding | authors=Xiaoli Y",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "arxiv-2605.08075-i2lmeg",
+   "key": "t:imaginedspeechdecodingviaimaginedtolistenedmegmapping",
+   "title": "Imagined Speech Decoding via Imagined-to-Listened MEG Mapping",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2605.08075-i2lmeg | title=Imagined Speech Decoding via Imagined-to-Listened MEG Mapping | authors=Maryam",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "arxiv-2606.05763",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2606.05763v2 | title=M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-V",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "arxiv-2607.03844",
+   "key": "t:eegbasedimaginedspeechdecodingusingahybridcnnsnnarchitecture",
+   "title": "EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2607.03844 | paper_version=2607.03844v1 | title=EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "arxiv-2607.26751",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | arxiv_id=2",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "arxiv-2608.18114",
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasivebrainrecordings",
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings | arxiv_id=2608.18114v1 | paper_version=",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "arxiv-2609-36736-bcreview",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "arxiv-2609-36736-speechbcirev",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=From Neurons to Conversation: Speech Brain-Computer Interfaces | authors=Khajehnejad, Habibollahi, Boccato, Sousa,",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "arxiv-2609.29820",
+   "key": "t:decodingimaginedspeechastrictlysubjectindependentapproachusingeeg",
+   "title": "Decoding Imagined Speech: A Strictly Subject-Independent Approach Using EEG",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.29820 | paper_version=2609.29820v1 | source_url=https://arxiv.org/pdf/2609.29820v1 | title=Decoding",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "biorxiv-2023.09.11.557181",
+   "key": "t:learningtooperateanimaginedspeechbraincomputerinterfaceinvolvesthespatialandfreq",
+   "title": "Learning to operate an imagined speech Brain-Computer Interface involves the spatial and frequency tuning of neural activity",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=biorxiv-2023.09.11.557181 | title=Learning to operate an imagined speech Brain-Computer Interface involves the",
+   "decision": "exclude",
+   "reason": "concurrent (bioRxiv 2023-09; Bhadra et al., same group, the target Study 1 data); static decoder over five days; excluded from the prior count"
+  },
+  {
+   "pid": "cell-40816265-innersp",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Inner speech in motor cortex and implications for speech neuroprostheses | authors=Kunz, Krasa, Kamdar, ... Hender",
+   "decision": "exclude",
+   "reason": "later (bioRxiv 2024-10; Cell 2025): online intracortical inner-speech sentence decoder; excluded from the prior count, named as later state of the art"
+  },
+  {
+   "pid": "doi-10.1001-jama.2019.19813",
+   "key": "t:towardaspeechneuroprosthesis",
+   "title": "Toward a Speech Neuroprosthesis",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1001-jama.2019.19813 | doi=10.1001/jama.2019.19813 | title=Toward a Speech Neuroprosthesis | venue=JAMA",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.1007-s11571-022-09819-w",
+   "key": "t:thelightgbmbasedclassificationalgorithmforchinesecharactersspeechimagerybcisyste",
+   "title": "The LightGBM-based classification algorithm for Chinese characters speech imagery BCI system",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "doi-10.1007-s11571-024-10167-0",
+   "key": "t:advancesinbraincomputerinterfacefordecodingspeechimageryfromeegsignalsasystemati",
+   "title": "Advances in brain-computer interface for decoding speech imagery from EEG signals: a systematic review",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1007/s11571-024-10167-0 | title=Advances in brain-computer interface for decoding speech imagery from EEG si",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.1007-s40820-025-02042-2",
+   "key": "t:noninvasivebraincomputerinterfacesconvergingfrontiersinneuralsignaldecodingandfl",
+   "title": "Non-Invasive Brain-Computer Interfaces: Converging Frontiers in Neural Signal Decoding and Flexible Bioelectronics Integration",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1007/s40820-025-02042-2 | title=Non-Invasive Brain-Computer Interfaces: Converging Frontiers in Neural Signa",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.1016-j.cell.2025.06.015",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=10.1016/j.cell.2025.06.015 | title=Inner speech in motor cortex and implications for speech neuroprostheses | a",
+   "decision": "exclude",
+   "reason": "later (bioRxiv 2024-10; Cell 2025): online intracortical inner-speech sentence decoder; excluded from the prior count, named as later state of the art"
+  },
+  {
+   "pid": "doi-10.1016-j.isci.2018.09.016",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.1016-j.jphysparis.2017.07.002",
+   "key": "t:keyconsiderationsindesigningaspeechbraincomputerinterface",
+   "title": "Key considerations in designing a speech brain-computer interface",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.jphysparis.2017.07.002 | doi=10.1016/j.jphysparis.2017.07.002 | title=Key considerations in desig",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.1016-j.neubiorev.2022.104783",
+   "key": "t:opportunitiespitfallsandtradeoffsindesigningprotocolsformeasuringtheneuralcorrel",
+   "title": "Opportunities, pitfalls and trade-offs in designing protocols for measuring the neural correlates of speech",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.1016-j.tics.2023.08.014",
+   "key": "t:innerspeechaslanguageprocessandcognitivetool",
+   "title": "Inner speech as language process and cognitive tool",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Trends in Cognitive Sciences 27(12):1180-1192 (Dec 2023), Review article, CC BY open access | title=Inner speech a",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.1016-j.xcrm.2023.101115",
+   "key": "t:reconstructinglanguagefrombrainsignalsanddeconstructingadversarialthoughtreading",
+   "title": "Reconstructing language from brain signals and deconstructing adversarial thought-reading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.xcrm.2023.101115 | doi=10.1016/j.xcrm.2023.101115 | title=Reconstructing language from brain sign",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.1038-s41398-021-01670-7",
+   "key": "t:areviewoffunctionalandstructuralneuroimagingstudiestoinvestigatetheinnerspeechmo",
+   "title": "A review of functional and structural neuroimaging studies to investigate the inner speech model of auditory verbal hallucinations in schizophrenia",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s41398-021-01670-7 | title=A review of functional and structural neuroimaging studies to investigate th",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.1038-s41562-024-01867-y",
+   "key": "t:representationofinternalspeechbysingleneuronsinhumansupramarginalgyrus",
+   "title": "Representation of internal speech by single neurons in human supramarginal gyrus",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41562-024-01867-y | title=Representation of internal speech by single neurons in human supramargin",
+   "decision": "include",
+   "reason": "prior (medRxiv 2022-11; Wandelt et al.), intracortical internal speech; classifier retrained after each online run; no adaptive-vs-fixed comparison"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-39395-6",
+   "key": "t:eegimaginedspeechneurosignalpreprocessinganddeeplearningclassification",
+   "title": "EEG imagined speech neuro-signal preprocessing and deep learning classification",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s41598-026-39395-6 | title=EEG imagined speech neuro-signal preprocessing and deep learning classificat",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "key": "t:realtimesynthesisofimaginedspeechprocessesfromminimallyinvasiverecordingsofneura",
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1038-s42003-021-02578-0 | doi=10.1038-s42003-021-02578-0 | title=Real-time synthesis of imagined speech",
+   "decision": "include",
+   "reason": "prior 2021 (Angrick et al.), sEEG; decoder trained on the first open-loop run and fixed; no adaptive-vs-fixed comparison"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-07464-7",
+   "key": "t:learningtooperateanimaginedspeechbraincomputerinterfaceinvolvesthespatialandfreq",
+   "title": "Learning to operate an imagined speech Brain-Computer Interface involves the spatial and frequency tuning of neural activity",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1038-s42003-025-07464-7 | doi=10.1038/s42003-025-07464-7 | title=Learning to operate an imagined speech",
+   "decision": "exclude",
+   "reason": "later published version of Bhadra et al. (concurrent preprint), merged; excluded from the prior count"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "key": "t:sensingtechnologiesforsilentspeechinterfaces",
+   "title": "Sensing technologies for silent speech interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.1088-1741-2560-7-4-046006",
+   "key": "p:doi-10.1088-1741-2560-7-4-046006",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Journal of Neural Engineering 7(2010)046006; DOI 10.1088/1741-2560/7/4/046006; UCI Deng/Srinivasan/Lappas/DZmura |",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "doi-10.1088-1741-2560-8-3-036004",
+   "key": "p:doi-10.1088-1741-2560-8-3-036004",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "system_name=ECoG phoneme-driven 1D cursor BCI | intended_use_cases=device_control, speech_restoration | observed_quantit",
+   "decision": "include",
+   "reason": "prior 2011 (Leuthardt et al.), ECoG imagined phoneme vs rest; decoder and normalization fixed after a one-minute training period; no adaptive-vs-fixed comparison"
+  },
+  {
+   "pid": "doi-10.1101-2022.06.07.495084",
+   "key": "t:speechdecodingfromasmallsetofspatiallysegregatedminimallyinvasiveintracranialeeg",
+   "title": "Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1101/2022.06.07.495084 | title=Speech decoding from a small set of spatially segregated minimally invasive i",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "doi-10.1101-2022.11.13.516334",
+   "key": "t:onlinedecodingofcovertspeechbasedonthepassiveperceptionofspeech",
+   "title": "Online decoding of covert speech based on the passive perception of speech",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1101-2022.11.13.516334 | title=Online decoding of covert speech based on the passive perception of speec",
+   "decision": "include",
+   "reason": "prior 2022 (Moon and Chau), EEG online ternary covert speech; classifiers trained on same-day data before the online blocks and fixed; no adaptive-vs-fixed comparison"
+  },
+  {
+   "pid": "doi-10.1101-2024.10.04.616375",
+   "key": "t:representationofverbalthoughtinmotorcortexandimplicationsforspeechneuroprosthese",
+   "title": "Representation of verbal thought in motor cortex and implications for speech neuroprostheses",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1101-2024.10.04.616375 | doi=10.1101/2024.10.04.616375 | title=Representation of verbal thought in motor",
+   "decision": "exclude",
+   "reason": "later (bioRxiv 2024-10; Cell 2025): online intracortical inner-speech sentence decoder; excluded from the prior count, named as later state of the art"
+  },
+  {
+   "pid": "doi-10.1109-embc48229.2022.9871767",
+   "key": "t:neuralentrainmenttorhythmsofimaginedsyllables",
+   "title": "Neural Entrainment to Rhythms of Imagined Syllables",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.1109/embc48229.2022.9871767 | title=Neural Entrainment to Rhythms of Imagined Syllables | authors=Changj",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "doi-10.1109-icassp43922.2022.9747300",
+   "key": "t:towardsclosedloopspeechsynthesisfromstereotacticeegaunitselectionapproach",
+   "title": "Towards Closed-Loop Speech Synthesis From Stereotactic EEG: A Unit Selection Approach",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "doi-10.1109-msp.2024.3484629",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1109/msp.2024.3484629 | title=Emerging Brain-to-Content Technologies from Generative AI and Deep Representat",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2738568",
+   "key": "t:emgtospeechdirectgenerationofspeechfromfacialelectromyographicsignals",
+   "title": "EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals | authors=M. Janke; L. Diener | v",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2752365",
+   "key": "t:biosignalbasedspokencommunicationasurvey",
+   "title": "Biosignal-based Spoken Communication: A Survey",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.1109-tnsre.2021.3096874",
+   "key": "t:decodingimaginedspeechbasedondeepmetriclearningforintuitivebcicommunication",
+   "title": "Decoding Imagined Speech Based on Deep Metric Learning for Intuitive BCI Communication",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding Imagined Speech Based on Deep Metric Learning for Intuitive BCI Communication | venue=IEEE Transactions o",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "doi-10.1186-s12911-026-03552-8",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.12688-openresafrica.16257.3",
+   "key": "t:eegbasedinnerspeechdecodingusingphaselockingandspatialfeatureswithadualbranchdee",
+   "title": "EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features with a Dual-Branch Deep Learning Model",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.12688/openresafrica.16257.3 | title=EEG-Based Inner Speech Decoding Using Phase-Locking and Spatial Features",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0212620",
+   "key": "t:adaptivemultidegreeoffreedombraincomputerinterfaceusingonlinefeedbacktowardsnove",
+   "title": "Adaptive multi-degree of freedom Brain Computer Interface using online feedback: Towards novel methods and metrics of mutual adaptation between humans and machines for BCI",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1371/journal.pone.0212620 | title=Adaptive multi-degree of freedom Brain Computer Interface using online fee",
+   "decision": "include",
+   "reason": "prior 2019 (Nguyen et al.), EEG online feedback with two speech-imagery and two motor-imagery classes; adaptive mixture of RVM models updated every run; no fixed-decoder arm"
+  },
+  {
+   "pid": "doi-10.20517-ss.2026.38",
+   "key": "t:biointegratedsystemsforsilentspeechrecognitionfromadvancedbioplatformstomedicala",
+   "title": "Bio-integrated systems for silent speech recognition: from advanced bioplatforms to medical applications",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9365678-v1",
+   "key": "t:semanticawaredecodingofcovertinnerspeechamultimodaleegemgaudioframework",
+   "title": "Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Audio Framework",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "doi-10.25777-he41-jj63",
+   "key": "t:characterizationanddecodingofspeechrepresentationsfromtheelectrocorticogram",
+   "title": "Characterization and Decoding of Speech Representations From the Electrocorticogram",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-g34v7_v2",
+   "key": "t:anovelmachinelearningmodelfornoninvasiveeegbasedinnerspeechtranslationinals",
+   "title": "A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Translation in ALS",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.31234-osf.io-g34v7_v2 | title=A Novel Machine Learning Model for Non-Invasive EEG-Based Inner-Speech Tra",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2020.00290",
+   "key": "t:decodingimaginedandspokenphrasesfromnoninvasiveneuralmegsignals",
+   "title": "Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3389/fnhum.2020.00290 | title=Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals |",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2022.867281",
+   "key": "t:astateoftheartreviewofeegbasedimaginedspeechdecoding",
+   "title": "A State-of-the-Art Review of EEG-Based Imagined Speech Decoding",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1298129",
+   "key": "t:recommendationsforpromotinguseragencyinthedesignofspeechneuroprostheses",
+   "title": "Recommendations for promoting user agency in the design of speech neuroprostheses",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnhum.2023.1298129 | doi=10.3389/fnhum.2023.1298129 | title=Recommendations for promoting user agen",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2021.642251",
+   "key": "t:decodingcovertspeechfromeegacomprehensivereview",
+   "title": "Decoding Covert Speech From EEG-A Comprehensive Review",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2026.1816455",
+   "key": "t:distributedcorticosubcorticalnetworksenablerobustspeechstatedetectionfromsparsei",
+   "title": "Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "doi-10.3389-fnrgo.2025.1578586",
+   "key": "t:howlowcanyougoevaluatingelectrodereductionmethodsforeegbasedspeechimagerybcis",
+   "title": "How low can you go: evaluating electrode reduction methods for EEG-based speech imagery BCIs",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "doi-10.3389-fnrgo.2026.1696865",
+   "key": "t:hybrideegfnirsphonemeclassificationbasedonimaginedandperceivedspeech",
+   "title": "Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "doi-10.3390-bioengineering10060649",
+   "key": "t:imaginedspeechclassificationusingeeganddeeplearning",
+   "title": "Imagined Speech Classification Using EEG and Deep Learning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Imagined Speech Classification Using EEG and Deep Learning | venue=Bioengineering 10(6):649 (MDPI) | intended_use_",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "doi-10.3390-brainsci14030196",
+   "key": "t:adaptiveldaclassifierenhancesrealtimecontrolofaneegbraincomputerinterfacefordeco",
+   "title": "Adaptive LDA Classifier Enhances Real-Time Control of an EEG Brain-Computer Interface for Decoding Imagined Syllables",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-brainsci14030196 | doi=10.3390/brainsci14030196 | title=Adaptive LDA Classifier Enhances Real-Time",
+   "decision": "exclude",
+   "reason": "target (published version)"
+  },
+  {
+   "pid": "doi-10.3390-s25216541",
+   "key": "t:stccaspatialtemporalcoupledcrossattentionthroughhierarchicalnetworkforeegbasedsp",
+   "title": "STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3390/s25216541 | title=STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "doi-10.3390-s26092749",
+   "key": "t:decodingmandarinactionverbsfromeegusingaduallstmnetworktowardspracticalassistive",
+   "title": "Decoding Mandarin Action Verbs from EEG Using a Dual-LSTM Network: Towards Practical Assistive Brain–Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3390/s26092749 | title=Decoding Mandarin Action Verbs from EEG Using a Dual-LSTM Network: Towards Practical",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "doi-10.3390-s26103212",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.3724-sp.j.1042.2023.00608",
+   "key": "t:neuralmechanismofspeechimagery",
+   "title": "Neural mechanism of speech imagery (言语想象的神经机制)",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "doi-10.7507-1001-5515.202107018",
+   "key": "t:keytechnologyofbraincomputerinteractionbasedonspeechimagery",
+   "title": "[Key technology of brain-computer interaction based on speech imagery] 基于言语想象的脑机交互关键技术",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.7507-1001-5515.202107018 | doi=10.7507/1001-5515.202107018 | title=[Key technology of brain-computer int",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "emsi-15979-lightweight",
+   "key": "t:alightweightrealtimeeegbasedbraincomputerinterfaceforimaginedspeechcontrolledrob",
+   "title": "A Lightweight Real-Time EEG-Based Brain-Computer Interface for Imagined Speech-Controlled Robotics via Machine Learning",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Lightweight Real-Time EEG-Based Brain-Computer Interface for Imagined Speech-Controlled Robotics via Machine Lea",
+   "decision": "exclude",
+   "reason": "later (2025-2026) online imagined-speech EEG system; excluded from the prior count"
+  },
+  {
+   "pid": "essex-43322-tates-thesis",
+   "key": "t:researchingtheviabilityofspeechimageryasabciparadigm",
+   "title": "Researching The Viability of Speech Imagery as a BCI Paradigm",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Researching The Viability of Speech Imagery as a BCI Paradigm | authors=Tates (University of Essex; sup. Matran-Fe",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "isca-duraisamy25_interspeech",
+   "key": "t:functionalconnectivityandhilbertbasedfeaturesforcovertspeecheegvariabilityanalys",
+   "title": "Functional Connectivity and Hilbert-Based Features for Covert Speech EEG Variability Analysis and Classification",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Functional Connectivity and Hilbert-Based Features for Covert Speech EEG Variability Analysis and Classification |",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "isca-lee26b-rtmrieeg",
+   "key": "t:anapproachtosimultaneousacquisitionofrealtimemrivideoeegandsurfaceemgforarticula",
+   "title": "An Approach to Simultaneous Acquisition of Real-Time MRI Video, EEG, and Surface EMG for Articulatory, Brain, and Muscle Activity During Speech Production",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An Approach to Simultaneous Acquisition of Real-Time MRI Video, EEG, and Surface EMG for Articulatory, Brain, and",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "isca-saha19_interspeech",
+   "key": "t:speakyourmindtowardsimaginedspeechrecognitionwithhierarchicaldeeplearning",
+   "title": "SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning | system_name=imagined-speech",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "oa-W2975100131",
+   "key": "t:towardanimaginedspeechbasedbraincomputerinterfaceusingeegsignals",
+   "title": "Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "oa-W3088488915",
+   "key": "t:developmentofahybridbcibasedonimaginedspeechusingeegandfnirsphdthesis",
+   "title": "Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis)",
+   "year": 2018,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=oa-W3088488915 | title=Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) |",
+   "decision": "include",
+   "reason": "prior 2017 (Sereshkeh et al. EEG yes/no, thesis Ch. 4); classifier retrained after the first online block with its trials; no adaptive-vs-fixed comparison"
+  },
+  {
+   "pid": "oa-W7132988407",
+   "key": "t:trainingacovertspeechbraincomputerinterfacethroughthepassiveperceptionofspeech",
+   "title": "Training a Covert Speech Brain-Computer Interface Through the Passive Perception of Speech",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=oa-W7132988407 | doi=TSpace handle (University of Toronto) | title=Training a Covert Speech Brain-Computer Inte",
+   "decision": "include",
+   "reason": "prior; thesis version of Moon and Chau 2022, merged"
+  },
+  {
+   "pid": "pmc-10295790-eegwst",
+   "key": "t:imaginedspeechclassificationusingeeganddeeplearning",
+   "title": "Imagined Speech Classification Using EEG and Deep Learning",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-10295790-eegwst | title=Imagined Speech Classification Using EEG and Deep Learning | authors=Mokhles M. Abd",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "pmc-10773705-phoneme44",
+   "key": "t:evaluationofanenglishlanguagephonemebasedimaginedspeechbraincomputerinterfacewit",
+   "title": "Evaluation of an English language phoneme-based imagined speech brain computer interface with low-cost electroencephalography",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-10773705-phoneme44 | title=Evaluation of an English language phoneme-based imagined speech brain computer i",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "pmc-11188989-als-meg",
+   "key": "t:automaticdetectionofalsfromsingletrialmegsignalsduringspeechtasksapilotstudy",
+   "title": "Automatic detection of ALS from single-trial MEG signals during speech tasks: a pilot study",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11188989-als-meg | title=Automatic detection of ALS from single-trial MEG signals during speech tasks: a pi",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-11199147-internalsmg",
+   "key": "t:representationofinternalspeechbysingleneuronsinhumansupramarginalgyrus",
+   "title": "Representation of internal speech by single neurons in human supramarginal gyrus",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Representation of internal speech by single neurons in human supramarginal gyrus | authors=Wandelt, Bjånes, Pejsa",
+   "decision": "include",
+   "reason": "prior; version of Wandelt et al., merged"
+  },
+  {
+   "pid": "pmc-11449488-avhmotorsensory",
+   "key": "t:impairedmotortosensorytransformationmediatesauditoryhallucinations",
+   "title": "Impaired motor-to-sensory transformation mediates auditory hallucinations",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11449488-avhmotorsensory | title=Impaired motor-to-sensory transformation mediates auditory hallucinations",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-11842755-bcilearn",
+   "key": "t:learningtooperateanimaginedspeechbraincomputerinterfaceinvolvesthespatialandfreq",
+   "title": "Learning to operate an imagined speech Brain-Computer Interface involves the spatial and frequency tuning of neural activity",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later published version of Bhadra et al. (concurrent preprint), merged; excluded from the prior count"
+  },
+  {
+   "pid": "pmc-11842755-bcilearning",
+   "key": "t:learningtooperateanimaginedspeechbraincomputerinterfaceinvolvesthespatialandfreq",
+   "title": "Learning to operate an imagined speech Brain-Computer Interface involves the spatial and frequency tuning of neural activity",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-11842755-bcilearning | title=Learning to operate an imagined speech Brain-Computer Interface involves the s",
+   "decision": "exclude",
+   "reason": "later published version of Bhadra et al. (concurrent preprint), merged; excluded from the prior count"
+  },
+  {
+   "pid": "pmc-12026362-invasive-bci-communication",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain–Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12026362-invasive-bci-communication | title=Invasive Brain–Computer Interface for Communication: A Scoping",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "pmc-12110241-nibsneuro",
+   "key": "t:noninvasivebrainstimulationandartificialintelligenceincommunicationneuroprosthet",
+   "title": "Non-Invasive Brain Stimulation and Artificial Intelligence in Communication Neuroprosthetics",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "pmc-12263900-elecred",
+   "key": "t:howlowcanyougoevaluatingelectrodereductionmethodsforeeg",
+   "title": "How low can you go: evaluating electrode reduction methods for EEG",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-12263900-electrode",
+   "key": "t:howlowcanyougoevaluatingelectrodereductionmethodsforeegbasedspeechimagerybcis",
+   "title": "How low can you go: evaluating electrode reduction methods for EEG-based speech imagery BCIs",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-12337102-sharedpercept",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12337102-sharedpercept | title=Implications of shared motor and perceptual activations on the sensorimotor",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-12360486-inner-motor",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-12360486-inner-motor | title=Inner speech in motor cortex and implications for speech neuroprostheses | aut",
+   "decision": "exclude",
+   "reason": "later (bioRxiv 2024-10; Cell 2025): online intracortical inner-speech sentence decoder; excluded from the prior count, named as later state of the art"
+  },
+  {
+   "pid": "pmc-12360486-innercell",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (bioRxiv 2024-10; Cell 2025): online intracortical inner-speech sentence decoder; excluded from the prior count, named as later state of the art"
+  },
+  {
+   "pid": "pmc-12360486-innermtrcx",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-12360486-innermtrcx | title=Inner speech in motor cortex and implications for speech neuroprostheses | auth",
+   "decision": "exclude",
+   "reason": "later (bioRxiv 2024-10; Cell 2025): online intracortical inner-speech sentence decoder; excluded from the prior count, named as later state of the art"
+  },
+  {
+   "pid": "pmc-12379578-dashspont",
+   "key": "t:neuraldecodingofspontaneousovertandintendedspeech",
+   "title": "Neural Decoding of Spontaneous Overt and Intended Speech",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-12379578-spont-intend",
+   "key": "t:neuraldecodingofspontaneousovertandintendedspeech",
+   "title": "Neural Decoding of Spontaneous Overt and Intended Speech",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-12379578-spontaneous",
+   "key": "t:neuraldecodingofspontaneousovertandintendedspeech",
+   "title": "Neural Decoding of Spontaneous Overt and Intended Speech",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-12498939-voichearing",
+   "key": "t:voicehearinginthegeneralpopulationtherelationshipbetweeninnerspeechabsorptionand",
+   "title": "Voice-Hearing in the General Population: The Relationship Between Inner Speech, Absorption, and Voice-Like Hallucinations",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12498939-voichearing | title=Voice-Hearing in the General Population: The Relationship Between Inner Speech",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-12589180-egx",
+   "key": "t:deeplearningforinnerspeechrecognitionapilotcomparativestudyofeegnetandaspectrote",
+   "title": "Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer on bimodal EEG-fMRI data",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12589180-egx | title=Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-12929534-hybrideegfnirs",
+   "key": "t:hybrideegfnirsphonemeclassificationbasedonimaginedandperceivedspeech",
+   "title": "Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-13194996-seeg-ssd",
+   "key": "t:distributedcorticosubcorticalnetworksenablerobustspeechstatedetectionfromsparsei",
+   "title": "Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-13194996-sparseintr",
+   "key": "t:distributedcorticosubcorticalnetworksenablerobustspeechstatedetectionfromsparsei",
+   "title": "Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech (later)"
+  },
+  {
+   "pid": "pmc-13306267-softrobot",
+   "key": "t:rethinkingbraincomputerinterfacesforsoftroboticsystemsaunifiedframeworkandperspe",
+   "title": "Rethinking Brain–Computer Interfaces for Soft Robotic Systems: A Unified Framework and Perspective",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "pmc-13383455-b2s",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "pmc-13383455-b2srev",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "pmc-3701859-ecognetwork",
+   "key": "t:usingtheelectrocorticographicspeechnetworktocontrolabraincomputerinterface",
+   "title": "Using the Electrocorticographic Speech Network to Control a Brain-Computer Interface",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior; version of Leuthardt et al. 2011, merged"
+  },
+  {
+   "pid": "pmc-5119784-spatio",
+   "key": "t:spatiotemporalprogressionofcorticalactivityrelatedtocontinuousovertandcovertspee",
+   "title": "Spatio-Temporal Progression of Cortical Activity Related to Continuous Overt and Covert Speech Production in a Reading Task",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5119784-spatio | title=Spatio-Temporal Progression of Cortical Activity Related to Continuous Overt and Cov",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "pmc-6021529-innerspeechreview",
+   "key": "t:decodinginnerspeechusingelectrocorticographyprogressandchallengestowardaspeechpr",
+   "title": "Decoding Inner Speech Using Electrocorticography: Progress and Challenges Toward a Speech Prosthesis",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-6021529-innerspeechreview | title=Decoding Inner Speech Using Electrocorticography: Progress and Challenges",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "pmc-6174918-directspeech",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "pmc-8116487-coverteeg-review",
+   "key": "t:decodingcovertspeechfromeegacomprehensivereview",
+   "title": "Decoding Covert Speech From EEG—A Comprehensive Review",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Decoding Covert Speech From EEG—A Comprehensive Review | authors=Panachakel JT, Ramakrishnan AG | venue=Frontiers",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "pmc-8116487-covertrev",
+   "key": "t:decodingcovertspeechfromeegacomprehensivereview",
+   "title": "Decoding Covert Speech From EEG-A Comprehensive Review",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "pmc-8460739-realtimesynth",
+   "key": "t:realtimesynthesisofimaginedspeechprocessesfromminimallyinvasiverecordingsofneura",
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-8460739-realtimesynth | title=Real-time synthesis of imagined speech processes from minimally invasive reco",
+   "decision": "include",
+   "reason": "prior; version of Angrick et al. 2021, merged"
+  },
+  {
+   "pid": "pmc-9086783-eegimgspeech",
+   "key": "t:astateoftheartreviewofeegbasedimaginedspeechdecoding",
+   "title": "A state-of-the-art review of EEG-based imagined speech decoding",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-9086783-eegimgspeech | title=A state-of-the-art review of EEG-based imagined speech decoding | authors=D. L",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "pmc-9086783-sotarev",
+   "key": "t:astateoftheartreviewofeegbasedimaginedspeechdecoding",
+   "title": "A State-of-the-Art Review of EEG-Based Imagined Speech Decoding",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or thesis chapter summarising others' work, or offline analysis only"
+  },
+  {
+   "pid": "pmc-9307753-spproddata",
+   "key": "t:datasetofspeechproductioninintracranialelectroencephalography",
+   "title": "Dataset of Speech Production in intracranial Electroencephalography",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "pmc-pmc10620514",
+   "key": "t:twosecondsdecreasingencodingtimefortwochoicefunctionalnearinfraredspectroscopybr",
+   "title": "Two (seconds): decreasing encoding time for two-choice functional near-infrared spectroscopy brain-computer interface communication",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-pmc10620514 | title=Two (seconds): decreasing encoding time for two-choice functional near-infrared spectro",
+   "decision": "exclude",
+   "reason": "offline decoder, dataset, perception, attempted or overt speech, or non-speech control task; no closed loop driven by imagined speech"
+  },
+  {
+   "pid": "pmc-pmc11842755",
+   "key": "t:learningtooperateanimaginedspeechbraincomputerinterfaceinvolvesthespatialandfreq",
+   "title": "Learning to operate an imagined speech Brain-Computer Interface involves the spatial and frequency tuning of neural activity",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-pmc11842755 | title=Learning to operate an imagined speech Brain-Computer Interface involves the spatial an",
+   "decision": "exclude",
+   "reason": "later published version of Bhadra et al. (concurrent preprint), merged; excluded from the prior count"
+  },
+  {
+   "pid": "pmc-5283652-clisfnirs",
+   "key": "t:braincomputerinterfacebasedcommunicationinthecompletelylockedinstate",
+   "title": "Brain-Computer Interface-Based Communication in the Completely Locked-In State",
+   "year": 2017,
+   "via": [
+    "target citation of an earlier topic"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior 2017 (Chaudhary et al.), fNIRS yes/no thought; classifier rebuilt from new open-loop training sessions with known answers between sessions; no adaptive-vs-fixed comparison"
+  }
+ ],
+ "usual_approach": {
+  "design": "decoder retrained or updated between blocks, runs or sessions",
+  "n": 5,
+  "n_confirmed": 5,
+  "tier": "confirmed",
+  "tier_detail": "screened study by study: 11 prior studies (8 in the collection, 3 outside it and unclassified)",
+  "population_unique": 11,
+  "pids": [
+   "oa-W3088488915",
+   "arxiv-1809.00395",
+   "doi-10.1371-journal.pone.0212620",
+   "doi-10.1038-s41562-024-01867-y",
+   "pmc-5283652-clisfnirs"
+  ],
+  "note": "Four of the five update from labelled online-phase data, one (Chaudhary et al. 2017) from new open-loop training sessions; fixed during closed-loop use 3 of 8; recursive within-session update after every trial 0 of 8; online adaptive-versus-fixed comparison in the same users 0 of 8."
+ },
+ "read_fulltext": [
+  {
+   "pid": "oa-W3088488915",
+   "role": "prior",
+   "loc": "Thesis Sec. 4.3.5",
+   "quote": "At the end of the first online block, the trials from this block (40 trials, 20 per class) were added to the previous dataset and the classifier was again re -trained."
+  },
+  {
+   "pid": "oa-W3088488915",
+   "role": "prior",
+   "loc": "Thesis Ch. 4 abstract",
+   "quote": "The online classification of yes vs. no yielded an average accuracy of 69.3%±14.1, with 8 participants exceeding the chance level."
+  },
+  {
+   "pid": "arxiv-1809.00395",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "The 3-class classifier was re-trained after each block using the data from all previous blocks."
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0212620",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "an online classifier which is an adaptively-weighted mixture of RVM models"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0212620",
+   "role": "prior",
+   "loc": "Discussion",
+   "quote": "RVM model every run"
+  },
+  {
+   "pid": "doi-10.1038-s41562-024-01867-y",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "The classifier was retrained after each run of the online task, adding the newly recorded data."
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "trained on the open-loop data from the first experimental run"
+  },
+  {
+   "pid": "doi-10.1088-1741-2560-8-3-036004",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "After the training period (approximately 1 minute), the mean and variance of the weighted and summed features from the training trials were calculated."
+  },
+  {
+   "pid": "doi-10.1101-2022.11.13.516334",
+   "role": "prior",
+   "loc": "Methods, Online Experimental Procedure",
+   "quote": "After the participant-specific classifiers had been trained, participants underwent a 1-minute baseline"
+  },
+  {
+   "pid": "oa-W3088488915",
+   "role": "sota",
+   "loc": "Thesis Ch. 4 abstract",
+   "quote": "The online classification of yes vs. no yielded an average accuracy of 69.3%±14.1, with 8 participants exceeding the chance level.",
+   "note": "best earlier online binary imagined-speech EEG result, scored per trial"
+  },
+  {
+   "pid": "pmc-5283652-clisfnirs",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "Feedback was driven by the fNIRS classifier, calculated using the data acquired during the training sessions."
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 8,
+  "found": 7,
+  "recall": 0.88,
+  "missed": [
+   "pmc-5283652-clisfnirs"
+  ]
+ },
+ "tally_at_target_time": {
+  "window": "prior = first public before 2023-06; [concurrent] 2023-06 to 2024-06 (target first public 2023-12, bioRxiv v1); [later] after 2024-06",
+  "population_prior_unique": 11,
+  "classified": 8,
+  "unclassified_outside_collection": [
+   "Yoo et al. 2004",
+   "Gallegos-Ayala et al. 2014",
+   "Kaongoen et al. 2022 (ear-EEG, cited by the target)"
+  ],
+  "candidates_decided": 123,
+  "no_candidate_first_public_2023_03_to_2023_06": true,
+  "design_counts": [
+   {
+    "design": "decoder fixed during closed-loop use",
+    "n": 3,
+    "of": 8
+   },
+   {
+    "design": "decoder retrained or updated between blocks, runs or sessions (4 from labelled online-phase data, 1 from new open-loop training sessions)",
+    "n": 5,
+    "of": 8
+   },
+   {
+    "design": "decoder parameters updated recursively within the session after every new trial",
+    "n": 0,
+    "of": 8
+   },
+   {
+    "design": "adaptive and fixed decoders compared online in the same users",
+    "n": 0,
+    "of": 8
+   }
+  ],
+  "labels": [
+   {
+    "study": "Leuthardt et al. 2011",
+    "design": "fixed"
+   },
+   {
+    "study": "Chaudhary et al. 2017",
+    "design": "between sessions, from open-loop training sessions"
+   },
+   {
+    "study": "Sereshkeh et al. 2017 (EEG)",
+    "design": "between blocks"
+   },
+   {
+    "study": "Sereshkeh et al. 2018 (fNIRS)",
+    "design": "between blocks"
+   },
+   {
+    "study": "Nguyen et al. 2019",
+    "design": "adaptive RVM mixture, every run"
+   },
+   {
+    "study": "Angrick et al. 2021",
+    "design": "fixed"
+   },
+   {
+    "study": "Moon and Chau 2022",
+    "design": "fixed"
+   },
+   {
+    "study": "Wandelt et al. 2022",
+    "design": "between runs"
+   }
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "oa-W3088488915",
+  "year": 2017,
+  "timing": "prior",
+  "metric": "online binary imagined-speech EEG accuracy (yes vs no), one decision per 10-s trial, 12 participants, chance 50%",
+  "value": 69.3,
+  "unit": "%"
+ },
+ "recall_sample_read": "The 30 recall-sample records (seed 1) were checked at the matching passage: none is a further closed-loop imagined-speech BCI before 2023-06; the in-population records are already listed above; the rest are reviews, offline decoders, datasets or later work.",
+ "target_reference_list_check": "Closed-loop imagined-speech BCIs cited by the target: Sereshkeh et al. 2017 (included), Bhadra et al. 2023 ([concurrent]), Kaongoen et al. 2022 (outside the collection, unclassified). Not cited: Leuthardt et al. 2011, Chaudhary et al. 2017, Sereshkeh et al. fNIRS, Nguyen et al. 2019, Angrick et al. 2021, Moon and Chau 2022, Wandelt et al. 2022.",
+ "used_by": [
+  "adaptive-lda-classifier-enhances-real-time-control-of-an-eeg-brain-computer-interface-for-decoding-i"
+ ]
+}
