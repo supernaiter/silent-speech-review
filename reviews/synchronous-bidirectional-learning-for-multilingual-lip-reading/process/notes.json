@@ -1,0 +1,596 @@
+{
+ "target": {
+  "pid": "arxiv-2005.03846",
+  "pid_aliases": [],
+  "title": "Synchronous Bidirectional Learning for Multilingual Lip Reading",
+  "authors": [
+   "Luo, Mingshuang",
+   "Yang, Shuang",
+   "Chen, Xilin",
+   "Liu, Zitao",
+   "Shan, Shiguang"
+  ],
+  "venue": "British Machine Vision Conference (BMVC) 2020",
+  "doi": "10.5244/C.34.172",
+  "arxiv": "2005.03846",
+  "first_public": "2020-05",
+  "version": "arXiv v4 (14 Aug 2020); headline values identical in v1 (8 May 2020)",
+  "read": {
+   "text": true,
+   "pdf": "Tables 1-5 and Fig. 1-2 as extracted text; v1 PDF compared for the headline values",
+   "code": null
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Headline: SBL-All-Flag 87.32% on LRW and 56.85% on LRW-1000",
+   "quote": "Ours (SBL-All-Flag) Decoding 87.32% 56.85%",
+   "loc": "Table 5",
+   "value": "87.32; 56.85",
+   "unit": "% accuracy",
+   "condition": "LRW test set, 500 English words, visual only, no word-boundary input, trained on LRW plus LRW-1000, accuracy = 1 - WER over the phoneme sequence"
+  },
+  {
+   "id": "t2",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Best prior row in the paper's own comparison: [21] 85.02% LRW, 45.24% LRW-1000 (word classification)",
+   "quote": "[21]-2020 Classifying 85.02% 45.24%",
+   "loc": "Table 5",
+   "value": "85.02; 45.24",
+   "unit": "% accuracy",
+   "condition": "Zhang et al. 2020, word classification, as listed by the target"
+  },
+  {
+   "id": "t3",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Accuracy is scored as 1 - WER on the predicted phoneme sequence, not by 500- or 1000-way word classification",
+   "quote": "For our model, Acc.=1 - WER where WER is computed by comparing the predicted and ground truth phoneme sequence.",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "t4",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M02",
+   "text": "Phoneme inventories: 40 English, 48 Chinese, 56 in the union",
+   "quote": "In our paper, we use 40, 48, and 56 phonemes for only English, only Chinese and the union of English and Chinese respectively.",
+   "loc": "Sec. 4.1",
+   "value": "40; 48; 56",
+   "unit": "phonemes"
+  },
+  {
+   "id": "t5",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Monolingual Transformer baseline: 76.22% LRW, 41.83% LRW-1000",
+   "quote": "TM(Baseline) EN/CN - - 76.22% - - 41.83%",
+   "loc": "Table 3",
+   "value": "76.22; 41.83",
+   "unit": "% accuracy",
+   "condition": "one model per language, same encoder, Transformer decoder"
+  },
+  {
+   "id": "t6",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Same model trained on LRW plus LRW-1000: 81.03% LRW, 44.58% LRW-1000",
+   "quote": "TM-ML EN+CN - - 81.03% - - 44.58%",
+   "loc": "Table 3",
+   "value": "81.03; 44.58",
+   "unit": "% accuracy",
+   "condition": "joint training on the union of both training sets"
+  },
+  {
+   "id": "t7",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Adding the language-identity flag: 82.17% LRW, 45.24% LRW-1000",
+   "quote": "TM-ML-Flag EN+CN - - 82.17% - - 45.24%",
+   "loc": "Table 3",
+   "value": "82.17; 45.24",
+   "unit": "% accuracy"
+  },
+  {
+   "id": "t8",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Two separate unidirectional decoders (L2R, R2L) combined by entropy: 84.12% LRW, 52.61% LRW-1000",
+   "quote": "",
+   "loc": "Table 3",
+   "value": "84.12; 52.61",
+   "unit": "% accuracy",
+   "condition": "columns L2R, R2L, C-Bi per dataset",
+   "quote_sha1": "5ffcc0bd113249451dde944da60cca6b1d3ea6bc"
+  },
+  {
+   "id": "t9",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Separate bidirectional decoders plus flag: 84.63% LRW, 53.29% LRW-1000",
+   "quote": "TM-ML-BD-Flag EN+CN 84.04% 83.26% 84.63% 50.35% 52.67% 53.29%",
+   "loc": "Table 3",
+   "value": "84.63; 53.29",
+   "unit": "% accuracy"
+  },
+  {
+   "id": "t10",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "SBL blocks throughout the decoder, no flag: 86.78% LRW, 56.12% LRW-1000",
+   "quote": "SBL-All EN+CN 86.21% 85.04% 86.78% 52.78% 55.63% 56.12%",
+   "loc": "Table 4",
+   "value": "86.78; 56.12",
+   "unit": "% accuracy"
+  },
+  {
+   "id": "t11",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "SBL block in the first decoder layer only: 85.26% LRW, 54.35% LRW-1000",
+   "quote": "",
+   "loc": "Table 5",
+   "value": "85.26; 54.35",
+   "unit": "% accuracy",
+   "quote_sha1": "d95a05942a214f6d5349a557462271c8b51bc07d"
+  },
+  {
+   "id": "t12",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Multilingual models are trained and tested on the union of both datasets' training and test sets; metric computed per language",
+   "quote": "When we train multilingual lip reading models, the training and test data is composed by the union of the training and test set of each language respectively.",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t13",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "The authors attribute the multilingual gain to more and more diverse phoneme samples as well as to transfer",
+   "quote": "The multilingual setting would increase both the quantity and the diversity of each phoneme shared among different languages.",
+   "loc": "Sec. 4.2"
+  },
+  {
+   "id": "t14",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Claims the first multilingual lip reading with large-scale datasets",
+   "quote": "As far as we know, it is the ﬁrst time to tackle the lip reading problem in a multilingual setting with large-scale lip reading datasets.",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t15",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Claims its LRW result over [20], which pre-trained on LRS2-BBC and LRS3-TED, supports multilingual training",
+   "quote": "This result could provide another support to the beneﬁts of multilingual training.",
+   "loc": "Sec. 4.3"
+  },
+  {
+   "id": "t16",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Each SBL block sums the reversed R2L branch output with the L2R branch output",
+   "quote": "For all the SBL blocks , the output of R2L would be reversed at ﬁrst to perform an element-wise summation with the output of L2R branch.",
+   "loc": "Sec. 3.2"
+  },
+  {
+   "id": "t17",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "At test time each output step takes the branch with the lower prediction entropy",
+   "quote": "For the test process, we introduce the entropy of the prediction results of each branch to measure the quality of the corresponding branch.",
+   "loc": "Sec. 3.3"
+  },
+  {
+   "id": "t18",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "Authors state the evaluation is limited to two languages by the available datasets",
+   "quote": "Limited by the existing available large-scale lip reading datasets, we evaluate the proposed SBL framework with two languages, the English dataset LRW, and the Mandarin dataset LRW-1000.",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t19",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Phoneme error rates on common and unique phonemes, baseline vs multilingual (LRW 16.12/17.58 to 13.85/14.97; LRW-1000 48.03/48.90 to 46.81/47.55)",
+   "quote": "TM-ML EN+CN 13.85% 14.97% 46.81% 47.55%",
+   "loc": "Table 1",
+   "value": "13.85; 14.97; 46.81; 47.55",
+   "unit": "% PER"
+  },
+  {
+   "id": "t20",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Baseline phoneme error rates on common and unique phonemes",
+   "quote": "TM(Baseline) EN/CN 16.12% 17.58% 48.03% 48.90%",
+   "loc": "Table 1",
+   "value": "16.12; 17.58; 48.03; 48.90",
+   "unit": "% PER"
+  },
+  {
+   "id": "t21",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "number",
+   "slot": "M02",
+   "text": "Language-flag gain with SBL: SBL-All-Flag 87.32 / 56.85 vs SBL-All 86.78 / 56.12",
+   "quote": "SBL-All-Flag EN+CN 86.88% 85.64% 87.32% 53.41% 56.29% 56.85%",
+   "loc": "Table 4",
+   "value": "87.32; 56.85",
+   "unit": "% accuracy"
+  },
+  {
+   "id": "t22",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Paper reports [20] reached 83.7% on LRW after pre-training on LRS2-BBC and LRS3-TED",
+   "quote": "after pre-training on two extra large-scale English lip reading datasets, LRS2-BBC and LRS3-TED",
+   "loc": "Sec. 4.3",
+   "value": "83.7",
+   "unit": "% accuracy"
+  },
+  {
+   "id": "t23",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No number of training runs, seeds or spread is given for any table row",
+   "quote": "",
+   "loc": "Sec. 4.1-4.3, Tables 1-5"
+  },
+  {
+   "id": "t24",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No equal-data control: the multilingual models see both training sets, the baselines one; no model trained on the same amount of single-language data",
+   "quote": "",
+   "loc": "Sec. 4.2, Tables 1-3"
+  },
+  {
+   "id": "t25",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "How many LRW-1000 classes share a toneless phoneme string, and how predicted phoneme strings outside the vocabulary are scored, are not stated; the Chinese inventory carries no tone marks",
+   "quote": "",
+   "loc": "Sec. 4.1, Fig. 1"
+  },
+  {
+   "id": "t26",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M06",
+   "text": "Parameter counts of the TM-ML-BD and SBL decoders are not given; no word-class or character-target version of the SBL model is reported",
+   "quote": "",
+   "loc": "Sec. 3, Sec. 4.2"
+  },
+  {
+   "id": "t27",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M06",
+   "text": "The reference list cites no synchronous bidirectional decoding work from machine translation or speech recognition",
+   "quote": "",
+   "loc": "References [1]-[25]"
+  },
+  {
+   "id": "t28",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Probabilistic teacher forcing with rate 0.5",
+   "quote": "",
+   "loc": "Sec. 4.1",
+   "value": "0.5",
+   "quote_sha1": "bcc5a86f9317c15501df410391ba295a9238b473"
+  },
+  {
+   "id": "t29",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "The model-selection data (validation set use, stopping epoch) is not stated",
+   "quote": "",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "t30",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Conclusion: the method can be applied directly to three or more languages (untested)",
+   "quote": "so it can be directly employed to three or more languages",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t31",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Chinese phoneme inventory in Fig. 1(a) lists initials and finals without tone marks",
+   "quote": "",
+   "loc": "Fig. 1",
+   "quote_sha1": "b4f9cbc3700513909ae66e4d18d4a33315dce02d"
+  },
+  {
+   "id": "t32",
+   "paper": "arxiv-2005.03846",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Authors state multilingual lip reading had not been considered before",
+   "quote": "which has not been considered before to the best of our knowledge",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "p11",
+   "paper": "arxiv-1810.06990",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "LRW-1000 classes are defined by the syllables of a Mandarin word",
+   "quote": "Each class corresponds to the syllables of a Mandarin word composed of one or several Chinese characters.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p12",
+   "paper": "arxiv-1810.06990",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "LRW-1000 baseline 3D+2D top-1 38.19%",
+   "quote": "3D+2D 38.19% 63.50% 73.30% 0.37",
+   "loc": "Table IV",
+   "value": "38.19",
+   "unit": "% top-1"
+  },
+  {
+   "id": "p13",
+   "paper": "arxiv-1905.02540",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Two-stream 3D CNN: 84.07% LRW test, LRW only",
+   "quote": "Ours 84.11 84.07",
+   "loc": "Table 1",
+   "value": "84.07",
+   "unit": "% top-1"
+  },
+  {
+   "id": "p1",
+   "paper": "arxiv-1901.10139",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "GAN zero-shot paper: the second-language classes are three Hindi phrases generated from English-trained models, added to an OuluVS2 phrase classifier",
+   "quote": "In this set of experiments, our unseen classes are classes from a different language, Hindi.",
+   "loc": "Sec. 6.3"
+  },
+  {
+   "id": "p2",
+   "paper": "arxiv-1901.10139",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Unseen Hindi phrase top-1 accuracy 96.3% with TC-GAN data",
+   "quote": "",
+   "loc": "Table 6",
+   "value": "96.3",
+   "unit": "% top-1",
+   "condition": "three Hindi phrases plus OuluVS2 phrases",
+   "quote_sha1": "797ad0db1b04157a5d4656219452048b4d73b303"
+  },
+  {
+   "id": "p3",
+   "paper": "arxiv-1901.10139",
+   "role": "prior",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "Authors note the language pair is phonetically close",
+   "quote": "Although in this work, we explored the phonetically close language pair of English and Hindi",
+   "loc": "Sec. 7"
+  },
+  {
+   "id": "p4",
+   "paper": "arxiv-1611.05358",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "WAS decodes each character conditioned on the previous characters (left-to-right attention decoder)",
+   "quote": "as a conditional distribution of the previous characters",
+   "loc": "Sec. 2"
+  },
+  {
+   "id": "p5",
+   "paper": "cvf-zhang19-stfcsl",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Zhang et al. 2019: the seq2seq decoder on LRW fuses only forward (left-to-right)",
+   "quote": "while the decoder only performs for- ward fusion",
+   "loc": "Sec. 3.3"
+  },
+  {
+   "id": "p6",
+   "paper": "arxiv-2001.08702",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "MS-TCN: 85.3% LRW, 41.4% LRW-1000, word classification, LRW / LRW-1000 training only",
+   "quote": "Multi-Scale TCN (Ours) ResNet18∗ 85.3 41.4",
+   "loc": "Table 1",
+   "value": "85.3; 41.4",
+   "unit": "% top-1",
+   "condition": "first public 2020-01 ([concurrent] to the target)"
+  },
+  {
+   "id": "p7",
+   "paper": "arxiv-2001.08702",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "WAS on LRW: 76.2% as tabulated by MS-TCN",
+   "quote": "",
+   "loc": "Table 1",
+   "value": "76.2",
+   "unit": "% top-1",
+   "quote_sha1": "eb1c5e5d5a49e5af04660ddc20be855b75adb270"
+  },
+  {
+   "id": "p8",
+   "paper": "arxiv-1904.04817",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "ConvLSTM: 83.4% LRW from scratch, 85.2% after LRS2 pre-training",
+   "quote": "The same model sets the new state of the art with 85.2% accuracy after pretraining on the LRS2 dataset.",
+   "loc": "Sec. 5",
+   "value": "85.2",
+   "unit": "% top-1"
+  },
+  {
+   "id": "p9",
+   "paper": "arxiv-1904.04817",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "ConvLSTM from scratch 83.4% vs 83.0%",
+   "quote": "previous state of the art (83.4% vs. 83.0%)",
+   "loc": "Abstract",
+   "value": "83.4",
+   "unit": "% top-1"
+  },
+  {
+   "id": "s1",
+   "paper": "arxiv-2406.12233",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "SyncVSR: LRW 93.2 +- 0.1 without word boundaries, 95.0 with; CAS-VSR-W1K (LRW-1000) 58.2; LRW video only (157 h) with audio-token targets; three seeds",
+   "quote": "SyncVSR Transformer 157 93.2 ± 0.1 95.0 ± 0.0 58.2 ± 0.0",
+   "loc": "Table 1",
+   "value": "93.2; 95.0; 58.2",
+   "unit": "% top-1"
+  },
+  {
+   "id": "s2",
+   "paper": "arxiv-2505.04394",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "SwinLip on LRW-1000: 48.09% without word boundaries",
+   "quote": "SwinLip + Bi-GRU (Ours) 48.09",
+   "loc": "Table 10",
+   "value": "48.09",
+   "unit": "% top-1"
+  },
+  {
+   "id": "s3",
+   "paper": "arxiv-2505.04394",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "SwinLip on LRW-1000: 59.41% with word boundaries",
+   "quote": "SwinLip + Bi-GRU + WB (Ours) 59.41",
+   "loc": "Table 10",
+   "value": "59.41",
+   "unit": "% top-1"
+  },
+  {
+   "id": "p10",
+   "paper": "isca-bear15_avsp",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M02",
+   "text": "Bear et al. 2015: phoneme classifiers for word recognition from lip video, often better than viseme classifiers (12 LiLIR speakers, speaker-dependent)",
+   "quote": "word recognition with phoneme classiﬁers is not just possible, but often better than word recognition with viseme classiﬁers",
+   "loc": "Abstract"
+  },
+  {
+   "id": "x1",
+   "paper": "ext-zhou2019sbnmt",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "SB-NMT (TACL 2019, arXiv 1905.04847): Transformer translation decoder generating left-to-right and right-to-left simultaneously and interactively",
+   "quote": "predicts its outputs using left-to-right and right-to-left decoding simultaneously and interactively",
+   "loc": "Abstract"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Do the first-public (v1) numbers differ from v4?",
+   "answer": "No: v1 Table 4 lists SBL-All-LF 87.32% LRW and 56.85% LRW-1000, the same values as v4 Table 5.",
+   "entry_ids": [
+    "t1"
+   ]
+  },
+  {
+   "q": "Does the Chinese phoneme inventory carry tones?",
+   "answer": "Fig. 1(a) lists initials and finals without tone marks; Sec. 4.1 gives 48 Chinese phonemes.",
+   "entry_ids": [
+    "t4",
+    "t25"
+   ]
+  }
+ ],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}

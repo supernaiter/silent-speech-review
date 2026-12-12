@@ -1594,6 +1594,13 @@
    "role": "sota",
    "loc": "Table 4",
    "quote": "Proposed Method ES MT ES + VCES + A VES 3,448 384 - 45.71 25.90"
+  },
+  {
+   "pid": "arxiv-1901.10139",
+   "role": "prior",
+   "loc": "Sec. 6.3",
+   "quote": "In this set of experiments, our unseen classes are classes from a different language, Hindi.",
+   "by": "synchronous-bidirectional-learning-for-multilingual-lip-reading"
   }
  ],
  "known_item_recall": {
@@ -1661,6 +1668,1032 @@
   ]
  },
  "used_by": [
-  "efficient-training-for-multilingual-visual-speech-recognition-pre-training-with-discretized-visual-s"
- ]
+  "efficient-training-for-multilingual-visual-speech-recognition-pre-training-with-discretized-visual-s",
+  "synchronous-bidirectional-learning-for-multilingual-lip-reading"
+ ],
+ "inclusion_rule_synchronous-bidirectional-learning-for-multilingual-lip-reading": "Published rule kept; population re-dated to the target (2020-05): lip-reading, VSR and AVSR decoders with text output whose own experiments train or test on two or more languages, labelled by how the languages are served (one shared visual-only model, one shared audio-visual model, a separate model per language, English output only). For this target the design is one visual-only text decoder trained jointly on real video of two languages at benchmark scale. Absence check: whole-collection keyword search (multilingual, cross-lingual, bilingual, two languages, language-independent, language-agnostic, different languages, new language) over lip-reading texts first public before 2019-11, every hit read at the matching passage. Boundary: video-to-speech, perception studies, corpora without a decoder and single-language decoders excluded.",
+ "dated_population_synchronous-bidirectional-learning-for-multilingual-lip-reading": {
+  "cutoffs": "Target first public 2020-05 (arXiv v1, 8 May 2020; BMVC 2020). Prior: first public before 2019-11; [concurrent]: 2019-11 to 2020-11; [later]: after 2020-11; month from the arXiv id, the earliest version or the venue, else year (2019 or 2020 without a month: date unresolved); versions merged by real title; the target excluded.",
+  "prior_included": [
+   "arxiv-1901.10139"
+  ],
+  "concurrent_included": [],
+  "unresolved_included": [],
+  "later_included_count": 43,
+  "decisions": [
+   {
+    "pid": "acl-2024emnlp858-audiovsr",
+    "title": "AudioVSR: Enhancing Video Speech Recognition with Audio Data",
+    "first_public": "2024-11",
+    "bin": "later",
+    "decision": "include",
+    "reason": "VSR with multilingual audio-lip alignment pre-training",
+    "design": null
+   },
+   {
+    "pid": "acl-emnlp24-vspll",
+    "title": "Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "English-only VSR with an LLM",
+    "design": null
+   },
+   {
+    "pid": "arxiv-1901.10139",
+    "title": "Harnessing GANs for Zero-shot Learning of New Classes in Visual Speech Recognition",
+    "first_public": "2019-01",
+    "bin": "prior",
+    "decision": "include",
+    "reason": "phrase classifier trained on English video with Hindi phrases added as generated video; one classifier for both languages",
+    "design": "one shared visual-only model across languages (word, phrase or command level)"
+   },
+   {
+    "pid": "arxiv-2005.03846",
+    "title": "Synchronous Bidirectional Learning for Multilingual Lip Reading",
+    "first_public": "2020-05",
+    "bin": "concurrent",
+    "decision": "exclude",
+    "reason": "the target",
+    "design": "one shared visual-only model across languages (word, phrase or command level)"
+   },
+   {
+    "pid": "arxiv-2109.06692",
+    "title": "LRWR: Large-Scale Benchmark for Lip Reading in Russian language",
+    "first_public": "2021-09",
+    "bin": "later",
+    "decision": "include",
+    "reason": "Russian word lip reading with networks pretrained on English LRW",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "arxiv-2110.06507",
+    "title": "Perception Point: Identifying Critical Learning Periods in Speech for Bilingual Networks",
+    "first_public": "2021-10",
+    "bin": "later",
+    "decision": "include",
+    "reason": "monolingual and bilingual English-Mandarin word-level models",
+    "design": "one shared visual-only model across languages (word, phrase or command level)"
+   },
+   {
+    "pid": "arxiv-2201.02184",
+    "title": "Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction",
+    "first_public": "2022-01",
+    "bin": "later",
+    "decision": "include",
+    "reason": "AV-HuBERT: multilingual versus English-only pre-training, English output",
+    "design": "recognition output in English only (multilingual data used only for pre-training)"
+   },
+   {
+    "pid": "arxiv-2202.13084",
+    "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+    "first_public": "2022-02",
+    "bin": "later",
+    "decision": "include",
+    "reason": "VSR for six languages, one model per language",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "arxiv-2202.13403",
+    "title": "A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning",
+    "first_public": "2022-02",
+    "bin": "later",
+    "decision": "include",
+    "reason": "German word lip reading transferred from English LRW",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "arxiv-2205.10839-vsa-survey",
+    "title": "Deep Learning for Visual Speech Analysis: A Survey",
+    "first_public": "2022-05",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "survey",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2207.02663",
+    "title": "Kaggle Competition: Cantonese Audio-Visual Speech Recognition for In-car Commands",
+    "first_public": "2022-07",
+    "bin": "later",
+    "decision": "include",
+    "reason": "Cantonese in-car command AVSR with English code-switched words, one joint model",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "arxiv-2211.10999",
+    "title": "LA-VocE: Low-SNR Audio-Visual Speech Enhancement Using Neural Vocoders",
+    "first_public": "2022-11",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "speech enhancement, no recognizer",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2302.05907",
+    "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+    "first_public": "2023-02",
+    "bin": "later",
+    "decision": "include",
+    "reason": "LipLearner: one shared visual encoder; users register commands in their own languages",
+    "design": "one shared visual-only model across languages (word, phrase or command level)"
+   },
+   {
+    "pid": "arxiv-2303.00628",
+    "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+    "first_public": "2023-03",
+    "bin": "later",
+    "decision": "include",
+    "reason": "MuAViC: monolingual and one multilingual AV-HuBERT model; audio-only and audio-visual modes, no video-only result",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "arxiv-2303.09455",
+    "title": "Learning Cross-Lingual Visual Speech Representations",
+    "first_public": "2023-03",
+    "bin": "later",
+    "decision": "include",
+    "reason": "multilingual self-supervised pre-training, fine-tuned on each language independently",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "arxiv-2305.11095",
+    "title": "Prompting the Hidden Talent of Web-Scale Speech Models for Zero-Shot Task Generalization",
+    "first_public": "2023-05",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "audio-visual prompting of a speech model, no lip-reading model trained across languages",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2307.07748",
+    "title": "Leveraging Self-Supervised Audio-Visual Pretrained Models to Improve Vocoded Speech Intelligibility in Cochlear Implant Simulation",
+    "first_public": "2023-07",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "speech enhancement for cochlear-implant simulation, no recognizer",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2308.09311",
+    "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+    "first_public": "2023-08",
+    "bin": "later",
+    "decision": "include",
+    "reason": "low-resource lip reading, language-specific models",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "arxiv-2309.08535",
+    "title": "Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper",
+    "first_public": "2023-09",
+    "bin": "later",
+    "decision": "include",
+    "reason": "VSR for four languages with Whisper labels, one model per language",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "arxiv-2310-04858-romanian",
+    "title": "End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition",
+    "first_public": "2023-10",
+    "bin": "later",
+    "decision": "include",
+    "reason": "version of arXiv 2310.04858",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "arxiv-2310.04858",
+    "title": "End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition",
+    "first_public": "2023-10",
+    "bin": "later",
+    "decision": "include",
+    "reason": "Romanian lip reading with cross-lingual domain adaptation",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "arxiv-2310.14946",
+    "title": "Intuitive Multilingual Audio-Visual Speech Recognition with a Single-Trained Model",
+    "first_public": "2023-10",
+    "bin": "later",
+    "decision": "include",
+    "reason": "one multilingual AVSR model that also predicts the language",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "arxiv-2312.02512",
+    "title": "AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation",
+    "first_public": "2023-12",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "speech-to-speech translation, no text recognizer",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2401.09802",
+    "title": "Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation",
+    "first_public": "2024-01",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "the target",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2402.13152",
+    "title": "AnnoTheia: A Semi-Automatic Annotation Toolkit for Audio-Visual Speech Technologies",
+    "first_public": "2024-02",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "annotation toolkit, no recognizer",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2403.14402",
+    "title": "XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception",
+    "first_public": "2024-03",
+    "bin": "later",
+    "decision": "include",
+    "reason": "XLAVS-R multilingual audio-visual model",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "arxiv-2405.12983",
+    "title": "Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer",
+    "first_public": "2024-03",
+    "bin": "later",
+    "decision": "include",
+    "reason": "multilingual Fast Conformer AVSR, one model for six languages",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "arxiv-2406.00038",
+    "title": "ViSpeR: Multilingual Audio-Visual Speech Recognition",
+    "first_public": "2024-05",
+    "bin": "later",
+    "decision": "include",
+    "reason": "ViSpeR multilingual VSR and AVSR",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "arxiv-2407.06606",
+    "title": "Tailored Design of Audio-Visual Speech Recognition Models using Branchformers",
+    "first_public": "2024-07",
+    "bin": "later",
+    "decision": "include",
+    "reason": "English and Spanish AVSR, separate models",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "arxiv-2410-16438-alignvsr",
+    "title": "ALIGNVSR: Audio-Visual Cross-Modal Alignment for Visual Speech Recognition",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "English-only VSR",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2411.02256",
+    "title": "Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs",
+    "first_public": "2024-11",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "English-only unified speech recognition",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2502.01547",
+    "title": "mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition",
+    "first_public": "2025-02",
+    "bin": "later",
+    "decision": "include",
+    "reason": "mWhisper-Flamingo multilingual AVSR",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "arxiv-2502.05758",
+    "title": "Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation",
+    "first_public": "2025-02",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "English target-speaker lip reading",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2502.10447",
+    "title": "MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition",
+    "first_public": "2025-02",
+    "bin": "later",
+    "decision": "include",
+    "reason": "MoHAVE multilingual AVSR",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "arxiv-2503.06273",
+    "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+    "first_public": "2025-03",
+    "bin": "later",
+    "decision": "include",
+    "reason": "Zero-AVSR",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "arxiv-2503.11315",
+    "title": "MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens",
+    "first_public": "2025-03",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "English-only LLM-based AVSR",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2503.21785",
+    "title": "Lend a Hand: Semi Training-Free Cued Speech Recognition via MLLM-Driven Hand Modeling for Barrier-free Communication",
+    "first_public": "2025-03",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "cued speech recognition, one language per model",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2506.04635-vicocktail",
+    "title": "ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition",
+    "first_public": "2025-06",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "Vietnamese-only AVSR dataset",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2510.13281",
+    "title": "Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses",
+    "first_public": "2025-10",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "audio-visual error correction, English",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2512.14083",
+    "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+    "first_public": "2025-12",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "thesis on English AVSR frameworks",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2601.20881-malipnet",
+    "title": "Multi-Dimensional Attention Networks for Robust Lipreading",
+    "first_public": "2026-01",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "single-language lip reading",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2604.09111",
+    "title": "arxiv-2604.09111",
+    "first_public": "2026-04",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "not a multilingual lip-reading decoder",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2606.07259",
+    "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+    "first_public": "2026-06",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "generalisation study of English AVSR",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2606.07259-mv2lrs3",
+    "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+    "first_public": "2026-06",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "version of arXiv 2606.07259",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2607.29112-doublehelix",
+    "title": "DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs",
+    "first_public": "2026-07",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "English AVSR",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2608.13610",
+    "title": "LoopVSR: A Loop Engineering Framework for Automated Repair of Visual Speech Recognition Inference Pipelines",
+    "first_public": "2026-08",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "repair framework for English VSR",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2609.20839",
+    "title": "Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition",
+    "first_public": "2026-09",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "phoneme-to-text reconstruction, one language",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2609.31961",
+    "title": "Improving Audiovisual Speech Recognition through Synthetic Visual Data Augmentation",
+    "first_public": "2026-09",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "synthetic visual data for English AVSR",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2610-00825-lipsyncjudge",
+    "title": "Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "lip-sync judging, no recognizer",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2610.00825",
+    "title": "arxiv-2610.00825",
+    "first_public": "2026-10",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "lip-sync judging, no recognizer",
+    "design": null
+   },
+   {
+    "pid": "arxiv-2610.00825-atr",
+    "title": "Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing",
+    "first_public": "2026-10",
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "lip-sync judging, no recognizer",
+    "design": null
+   },
+   {
+    "pid": "cvf-kim23-lowresource-lipread",
+    "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+    "first_public": "2023-08",
+    "bin": "later",
+    "decision": "include",
+    "reason": "version of arXiv 2308.09311",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "cvf-yeo25-zeroavsr",
+    "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+    "first_public": "2025-03",
+    "bin": "later",
+    "decision": "include",
+    "reason": "version of arXiv 2503.06273",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "cvf23-cheng_mixspeech",
+    "title": "MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition",
+    "first_public": "2023-03",
+    "bin": "later",
+    "decision": "include",
+    "reason": "MixSpeech: English (LRS2, LRS3) and Mandarin (CMLR) lip reading with separate models",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "cvf23-kim_lowres",
+    "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+    "first_public": "2023-08",
+    "bin": "later",
+    "decision": "include",
+    "reason": "version of arXiv 2308.09311",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "cvf24-choi_av2av",
+    "title": "A V2A V: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "version of arXiv 2312.02512; speech-to-speech translation",
+    "design": null
+   },
+   {
+    "pid": "cvpr26-huang-mldvc",
+    "title": "When AVSR Meets Video Conferencing: Dataset, Degradation, and the Hidden Mechanism Behind Performance Collapse",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "AVSR dataset and degradation study, one language per model",
+    "design": null
+   },
+   {
+    "pid": "doi-10.1016-j.bandl.2013.05.009",
+    "title": "Neural correlates of audiovisual speech processing in a second language",
+    "first_public": null,
+    "bin": "prior",
+    "decision": "exclude",
+    "reason": "perception study",
+    "design": null
+   },
+   {
+    "pid": "doi-10.1016-j.eswa.2025.126741",
+    "title": "Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "version of arXiv 2502.05758; English only",
+    "design": null
+   },
+   {
+    "pid": "doi-10.1038-s42256-022-00550-z",
+    "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+    "first_public": "2022-02",
+    "bin": "later",
+    "decision": "include",
+    "reason": "journal version of arXiv 2202.13084; one model per language",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "doi-10.1093-deafed-enac019",
+    "title": "Predicting Early Literacy: Auditory and Visual Speech Decoding in Deaf and Hard-of-Hearing Children",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "perception study",
+    "design": null
+   },
+   {
+    "pid": "doi-10.1109-iccv51070.2023.01409",
+    "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+    "first_public": "2023-08",
+    "bin": "later",
+    "decision": "include",
+    "reason": "version of arXiv 2308.09311",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "doi-10.1109-tnnls.2022.3191677",
+    "title": "LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading",
+    "first_public": "2021-12",
+    "bin": "later",
+    "decision": "include",
+    "reason": "LipSound2: VoxCeleb2 pre-training, then English and Chinese lip reading fine-tuned separately",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "doi-10.1145-3544548.3581465",
+    "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+    "first_public": "2023-02",
+    "bin": "later",
+    "decision": "include",
+    "reason": "version of arXiv 2302.05907",
+    "design": "one shared visual-only model across languages (word, phrase or command level)"
+   },
+   {
+    "pid": "doi-10.21203-rs.3.rs-11207165.v1",
+    "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "Bangla-only character-level VSR",
+    "design": null
+   },
+   {
+    "pid": "doi-10.21203-rs.3.rs-1386805-v1",
+    "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+    "first_public": "2022-02",
+    "bin": "later",
+    "decision": "include",
+    "reason": "preprint version of arXiv 2202.13084",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "doi-10.21437-interspeech.2026-1163",
+    "title": "Cross-Lingual Compositional Learning for Code-Switched Lip Reading",
+    "first_public": "2026-08",
+    "bin": "later",
+    "decision": "include",
+    "reason": "code-switched lip reading",
+    "design": null
+   },
+   {
+    "pid": "doi-10.21437-interspeech.2026-266",
+    "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "compressed-token AVSR and translation; recognition in English",
+    "design": null
+   },
+   {
+    "pid": "doi-10.3390-app13116521",
+    "title": "doi-10.3390-app13116521",
+    "first_public": "2023-05",
+    "bin": "later",
+    "decision": "include",
+    "reason": "Spanish VSR speaker adaptation on an English-pretrained model",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "doi-10.3390-math11122665",
+    "title": "A Review of Recent Advances on Deep Learning Methods for Audio-Visual Speech Recognition",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "review",
+    "design": null
+   },
+   {
+    "pid": "doi-10.3390-s23042071",
+    "title": "Improvement of Acoustic Models Fused with Lip Visual Information for Low-Resource Speech",
+    "first_public": "2023-02",
+    "bin": "later",
+    "decision": "include",
+    "reason": "Tujia AV-ASR with Chinese corpora added for transfer; Tujia output only",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "doi-10.5281-zenodo.43183",
+    "title": "Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect",
+    "first_public": null,
+    "bin": "prior",
+    "decision": "exclude",
+    "reason": "single-language AVSR with depth",
+    "design": null
+   },
+   {
+    "pid": "doi-10.54105-ijdm.a1632.04010524",
+    "title": "doi-10.54105-ijdm.a1632.04010524",
+    "first_public": null,
+    "bin": "date unresolved",
+    "decision": "exclude",
+    "reason": "not a multilingual lip-reading decoder",
+    "design": null
+   },
+   {
+    "pid": "doi-10.64898-2026.05.26.727650",
+    "title": "Visual speech supports phonetic attunement in the absence of early auditory input",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "perception study",
+    "design": null
+   },
+   {
+    "pid": "ib22-lleer",
+    "title": "Spanish Lipreading in Realistic Scenarios: the LLEER project",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "Spanish-only lip-reading project",
+    "design": null
+   },
+   {
+    "pid": "ib22-vsr-sat",
+    "title": "Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish",
+    "first_public": "2022-11",
+    "bin": "later",
+    "decision": "include",
+    "reason": "Spanish VSR initialised from an English-pretrained model",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "iccv25-yeo_zeroavsr",
+    "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations",
+    "first_public": "2025-03",
+    "bin": "later",
+    "decision": "include",
+    "reason": "version of arXiv 2503.06273",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "ijfmr-62938-lip-reading-ai",
+    "title": "AI for Silent Speech Recognition ( Lip Reading AI )",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "single-language lip reading",
+    "design": null
+   },
+   {
+    "pid": "in24-whisperflamingo",
+    "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "English recognition with translation outputs",
+    "design": null
+   },
+   {
+    "pid": "irjmets-83126-lipdecoder",
+    "title": "LIP DECODER: Converting Lip Movements to Text Using NLP and Deep Learning",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "single-language lip reading",
+    "design": null
+   },
+   {
+    "pid": "isca-a26-mtcavsr",
+    "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "version of Interspeech 2026-266",
+    "design": null
+   },
+   {
+    "pid": "isca-ahn24_interspeech",
+    "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "English and Mandarin VSR with separate models",
+    "design": null
+   },
+   {
+    "pid": "isca-anwar23-muavic",
+    "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+    "first_public": "2023-03",
+    "bin": "later",
+    "decision": "include",
+    "reason": "version of arXiv 2303.00628",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "isca-anwar23_interspeech",
+    "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+    "first_public": "2023-03",
+    "bin": "later",
+    "decision": "include",
+    "reason": "version of arXiv 2303.00628",
+    "design": "one shared audio-visual model across languages"
+   },
+   {
+    "pid": "isca-cisar07-comb",
+    "title": "Development and Testing of New Combined Visual Speech Parameterization",
+    "first_public": null,
+    "bin": "prior",
+    "decision": "exclude",
+    "reason": "single-language visual parameterisation",
+    "design": null
+   },
+   {
+    "pid": "isca-ghosh26b_interspeech",
+    "title": "LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "lip-to-speech synthesis, no text recognizer",
+    "design": null
+   },
+   {
+    "pid": "isca-joo26-codeswitch",
+    "title": "Cross-Lingual Compositional Learning for Code-Switched Lip Reading",
+    "first_public": "2026-08",
+    "bin": "later",
+    "decision": "include",
+    "reason": "version of Interspeech 2026-1163",
+    "design": null
+   },
+   {
+    "pid": "isca-joo26_interspeech",
+    "title": "Cross-Lingual Compositional Learning for Code-Switched Lip Reading",
+    "first_public": "2026-08",
+    "bin": "later",
+    "decision": "include",
+    "reason": "version of Interspeech 2026-1163",
+    "design": null
+   },
+   {
+    "pid": "isca-li24i-interleavedav",
+    "title": "Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages",
+    "first_public": "2024-09",
+    "bin": "later",
+    "decision": "include",
+    "reason": "German and French AV-ASR transferred from English",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "isca-mitsumori25-crosslingual",
+    "title": "Cross-lingual Data Selection Using Clip-level Acoustic Similarity for Enhancing Low-resource Audiovisual",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "cross-lingual data selection for audio ASR",
+    "design": null
+   },
+   {
+    "pid": "isca-nguyen25d_interspeech",
+    "title": "ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "version of ViCocktail; Vietnamese only",
+    "design": null
+   },
+   {
+    "pid": "isca-prajwal24_interspeech",
+    "title": "Speech Recognition Models are Strong Lip-readers",
+    "first_public": "2024-09",
+    "bin": "later",
+    "decision": "include",
+    "reason": "speech recognition models as lip readers, multilingual",
+    "design": null
+   },
+   {
+    "pid": "isca-rosenblum02_icslp",
+    "title": "The perceptual basis for audiovisual speech integration",
+    "first_public": null,
+    "bin": "prior",
+    "decision": "exclude",
+    "reason": "perception study",
+    "design": null
+   },
+   {
+    "pid": "isca-rouditchenko24_interspeech",
+    "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "version of Whisper-Flamingo; English recognition",
+    "design": null
+   },
+   {
+    "pid": "isca-sekiyama04_interspeech",
+    "title": "Issues in the development of auditory-visual speech perception: adults, infants, and children",
+    "first_public": null,
+    "bin": "prior",
+    "decision": "exclude",
+    "reason": "perception study",
+    "design": null
+   },
+   {
+    "pid": "isca-terissi18_frescorpus",
+    "title": "A French-Spanish Multimodal Speech Communication Corpus Incorporating Acoustic Data, Facial, Hands and Arms Gestures Information",
+    "first_public": null,
+    "bin": "prior",
+    "decision": "exclude",
+    "reason": "corpus without a multilingual decoder",
+    "design": null
+   },
+   {
+    "pid": "isca-wang08l_interspeech",
+    "title": "isca-wang08l_interspeech",
+    "first_public": null,
+    "bin": "date unresolved",
+    "decision": "exclude",
+    "reason": "not a multilingual lip-reading decoder",
+    "design": null
+   },
+   {
+    "pid": "lrec22-ciavsr",
+    "title": "CI-AVSR: A Cantonese Audio-Visual Speech Dataset for In-car Command Recognition",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "Cantonese in-car command dataset; the decoder study is arXiv 2207.02663",
+    "design": null
+   },
+   {
+    "pid": "lrec22-glips",
+    "title": "A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning",
+    "first_public": "2022-02",
+    "bin": "later",
+    "decision": "include",
+    "reason": "version of arXiv 2202.13403",
+    "design": "a separate model per language (transfer or per-language fine-tuning)"
+   },
+   {
+    "pid": "osf-s8x49-uzchild",
+    "title": "Exploring audiovisual speech perception in monolingual and bilingual children in Uzbekistan",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "perception study",
+    "design": null
+   },
+   {
+    "pid": "pmc-10719268-rvtall",
+    "title": "A comprehensive multimodal dataset for contactless lip reading and acoustic analysis",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "single-language multimodal dataset",
+    "design": null
+   },
+   {
+    "pid": "pmc-11458425-visual-hl-review",
+    "title": "The impact of visual information in speech perception for individuals with hearing loss: a mini review",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "review",
+    "design": null
+   },
+   {
+    "pid": "pmc-12750410-infant-facescan",
+    "title": "No Difference in Face Scanning Patterns Between Monolingual and Bilingual Infants at 5 Months of Age",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "perception study",
+    "design": null
+   },
+   {
+    "pid": "pmc-12843577-av-srt-review",
+    "title": "Audio-visual speech-in-noise tests for evaluating speech reception thresholds: A scoping review",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "review of clinical speech-in-noise tests",
+    "design": null
+   },
+   {
+    "pid": "pmc-9486589-dhhlipread",
+    "title": "Predicting Early Literacy: Auditory and Visual Speech Decoding in Deaf and Hard-of-Hearing Children",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "perception study",
+    "design": null
+   },
+   {
+    "pid": "rsquare-10510743-cmtd",
+    "title": "CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading",
+    "first_public": null,
+    "bin": "later",
+    "decision": "exclude",
+    "reason": "single-language lip reading",
+    "design": null
+   },
+   {
+    "pid": "sotofaraco-2007-langdisc",
+    "title": "Discriminating languages by speech-reading",
+    "first_public": null,
+    "bin": "prior",
+    "decision": "exclude",
+    "reason": "perception study",
+    "design": null
+   }
+  ]
+ },
+ "design_counts_synchronous-bidirectional-learning-for-multilingual-lip-reading": {
+  "prior": 1,
+  "shared_visual_only_phrase_classifier_with_generated_second_language": 1,
+  "shared_model_on_real_video_of_two_languages": 0,
+  "concurrent": 0,
+  "note": "the one prior (Kumar et al. 2019) adds three Hindi phrases synthesised by a GAN trained on English video to an OuluVS2 phrase classifier; no real Hindi video in training"
+ },
+ "fulltext_step_synchronous-bidirectional-learning-for-multilingual-lip-reading": {
+  "hits_prior": 52,
+  "same_design": 0,
+  "labels": {
+   "GAN zero-shot Hindi phrases (arxiv-1901.10139), read": 1,
+   "audio-visual recognition on one language of a bilingual corpus (doi-10.5281-zenodo.43183, English part only; isca-galatas11_avsp corpus)": 2,
+   "switchable per-language acoustic model, two English accents (doi-10.1007-s10844-016-0438-z)": 1,
+   "video-to-speech systems (arxiv-1807.00619, arxiv-1907.01367, isca-uttam19-hushhush and its version)": 4,
+   "works whose index carries no year and that are later on reading (doi-10.54105-ijdm.a1632.04010524, isca-prajwal24_interspeech)": 2,
+   "perception, neuroimaging, education, talking heads, corpora and mentions of languages in passing": 42
+  },
+  "read_at_passage": "all 52 hits"
+ },
+ "usual_approach_synchronous-bidirectional-learning-for-multilingual-lip-reading": {
+  "design": "one language per decoder (no earlier text decoder trained jointly on real video of two languages)",
+  "n": 0,
+  "tier": "confirmed",
+  "population_unique": 1,
+  "pids": [
+   "arxiv-1901.10139"
+  ]
+ },
+ "state_of_the_art_synchronous-bidirectional-learning-for-multilingual-lip-reading": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "timing": "later",
+  "metric": "per-dataset single-language models: LRW 93.2 (no word boundaries), CAS-VSR-W1K / LRW-1000 58.2, LRW video only with audio-token targets, three seeds; no later study in the population trains one model jointly on LRW and LRW-1000",
+  "value": 93.2,
+  "unit": "%"
+ },
+ "verdict_synchronous-bidirectional-learning-for-multilingual-lip-reading": {
+  "M03": "ahead",
+  "rule": "(c) first demonstration: one visual-only word decoder trained on real video of two languages at benchmark scale, with gains on both test sets; the one prior (GAN zero-shot, read) uses three generated Hindi phrases; gain measured on a weak baseline and not separated from data volume"
+ },
+ "known_item_recall_synchronous-bidirectional-learning-for-multilingual-lip-reading": {
+  "seeds": [
+   "arxiv-1901.10139"
+  ],
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "note": "multilingual lip-reading text decoders first public before 2020-11 known before the search"
+ }
 }
