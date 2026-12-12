@@ -219,7 +219,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`imagined-speech-eeg-sessions-and-paired-overt-condition.csv`](imagined-speech-eeg-sessions-and-paired-overt-condition.csv) (5595 slot-filled, 167 pattern match, usual design in 100, 5 read in full)
 - Inclusion rule: Scalp-EEG imagined, covert or inner-speech classifiers and corpora with a decoder (ledger pattern of the M06 imagined-speech-eeg-word-classification table), first public before 2026-06. Design compared: whether the recording pairs the imagined condition with an overt (articulated, pronounced) condition on the same items, and whether one participant is recorded over several sessions or days. Boundary: pattern counts are upper bounds (an overt-speech or session term in related work counts); reviews, surveys and intracranial studies excluded; versions once.
-- Used in: [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../../reviews/darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/)
+- Used in: [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../../reviews/darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/), [Towards Unified Neural Decoding of Perceived, Spoken and Imagined Speech from EEG Signals](../../reviews/towards-unified-neural-decoding-of-perceived-spoken-and-imagined-speech-from-eeg-signals/)
 
 ## imagined-speech-test-trial-averaging
 
