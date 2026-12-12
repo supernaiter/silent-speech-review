@@ -1,0 +1,12 @@
+{
+ "short": "Set new bests on the 2023 Auditory EEG Challenge test sets (87.01% vs 82.13% matching; r 0.1762 vs 0.1589), but trained on 180 subjects against the winners' 71, so the gain is not attributable.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "official ICASSP 2023 Auditory EEG Decoding Challenge test sets: match-mismatch (3-s segments, one mismatched segment) and envelope regression (Pearson r), final score weighting held-out stories 2/3 and held-out subjects 1/3",
+  "paper": "87.01% match-mismatch (87.32% / 86.40%); 0.1762 Pearson r regression (0.1992 / 0.1301), 16-model ensemble trained on 180 subjects [@bollens2025]",
+  "prior_best": "82.13% (82.71% / 80.98%) for the match-mismatch winner [@thornton2024]; 0.1589 (0.1895 / 0.0976) for the regression winner [@piao2023]; both trained on the 71 challenge subjects",
+  "today": "87.01% and 0.1762 [@bollens2025]; the [later] SCANS reaches 86.1 on the challenge training split with its own impostor sampling [@hassan2026]",
+  "basis": "Same test sets, metrics and scoring rule on both sides; the training data differ (180 against 71 subjects), and the paper reports no matched-data run."
+ },
+ "position": "At first public, the paper set new bests on the official 2023 Auditory EEG Decoding Challenge test sets, 87.01% match-mismatch final score against 82.13% for the winner and 0.1762 Pearson r for envelope regression against 0.1589 [@bollens2025; @thornton2024; @piao2023], and both still stand, the [later] SCANS reaching 86.1 [@hassan2026]. No component earns the record: the model trained on 180 subjects, the winners on the 71 challenge subjects, and no matched-data run is reported (Dataset; Fig. 7). The contrastive objective (M02) is standard: a CLIP loss with wav2vec 2.0 targets on listening EEG [@defossez2023] and an InfoNCE loss over 32 segments of the same story with the same Dutch wav2vec 2.0 model [@wang2024] preceded it, 2 of 10 earlier matching models (Appendix). The transformer encoder (M06) is standard: a transformer won the 2023 regression task [@piao2023], and the paper's ablation shows no significant depth gain on held-out subjects (Results, Ablation Study)."
+}

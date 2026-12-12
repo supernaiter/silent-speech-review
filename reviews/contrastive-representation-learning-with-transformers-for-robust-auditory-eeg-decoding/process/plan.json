@@ -1,0 +1,41 @@
+{
+ "target": "scirep-13646-eegcontrast",
+ "first_public": "2024-10",
+ "window": "prior before 2024-04; concurrent 2024-04 to 2025-04; later after 2025-04",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "listening to Flemish stories",
+  "M03": "pooled subject-independent training on 180 subjects; per-subject fine-tuning on test-set-1 subjects (as the 2023 winner did)",
+  "M04": "listening, offline",
+  "M05": "64-channel scalp EEG, 64 Hz",
+  "M07": "none",
+  "M08": "match decision; reconstructed envelope",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "time-aligned stimulus segment",
+  "M12": "official challenge test sets, 16 runs averaged",
+  "M13": "offline; 3.5M parameters"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "eeg-heard-speech-decoder-cross-trial-contrastive-objective",
+   "inclusion_rule": "Topic table rule widened, under this review's slug, to neural networks that relate listening scalp EEG to heard speech by regression or by segment matching; window prior before 2024-04. Design compared: training objective (regression, binary match/mismatch with one negative, multi-negative contrastive, correlation).",
+   "pattern": "topic table pattern plus match-mismatch and contrastive keyword scans",
+   "design_field": "training objective",
+   "metric": "match-mismatch accuracy on the official 2023 challenge test set"
+  },
+  {
+   "slot": "M06",
+   "topic": "eeg-speech-envelope-decoder-architecture",
+   "inclusion_rule": "Same population and window as the M02 topic. Design compared: EEG encoder backbone (convolutional, LSTM, self-attention, fully connected, WaveNet).",
+   "pattern": "topic table pattern",
+   "design_field": "architecture",
+   "metric": "envelope Pearson r on the official 2023 challenge regression test set"
+  }
+ ]
+}
