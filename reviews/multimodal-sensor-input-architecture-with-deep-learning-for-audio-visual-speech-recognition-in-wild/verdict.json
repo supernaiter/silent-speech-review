@@ -1,0 +1,12 @@
+{
+ "short": "Below the best of its time on LRS2 (8.4% vs 4.2% audio-visual WER); its generated-video augmentation makes audio-visual and lip-reading errors worse in every test it can affect.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRS2 sentence-level audio-visual recognition, clean test set, WER with beam search and an external language model",
+  "paper": "8.4% with generated-video augmentation; 7.1% for the same TM-CTC recogniser without it; one run each",
+  "prior_best": "4.2% trained on LRS2 only, 3.7% with LRW pre-training [@ma2021conformers]",
+  "today": "1.3% without an external language model [@haliassos2026usr2]",
+  "basis": "Same LRS2 test set and metric; the prior and current systems use conformer encoders and, for the current one, far more unlabelled data, so the gap mixes architecture and data."
+ },
+ "position": "At publication the proposed system's 8.4% word error rate (WER) on clean LRS2, audio-visual with beam search and a language model (7.1% without the generated video) [@he2023multimodal], was below the best earlier LRS2-trained system, 4.2% (3.7% with LRW pre-training) [@ma2021conformers]; today the same test stands at 1.3% [@haliassos2026usr2]. The one changed component, Wav2Lip-generated lip video in the training set (M03), is standard: generated lip video had trained lip readers before, once with the same generator [@sen2021personalized], and generated visual input had trained audio-visual recognisers [@su2018semi]; only the combination is new (Appendix). The paper's own tables contradict its central claim: with the generated video, audio-visual WER rises in all four conditions by 1.3 to 4.2 points, visual-only WER by 6.5 (LRS2) and 7 points (LRS3)<!--calc-->. Only audio-only rows improve (Tables 2 and 3), and those models take no video, so the \"noise-rejection advantage\" credited to the augmentation is not its effect. The recogniser is a faithful copy of the 2018 TM-CTC [@afouras2018deep]."
+}
