@@ -1,0 +1,12 @@
+{
+ "short": "84% EEG match-mismatch accuracy with mel input in 2021 (82% with the envelope); first such network fed phonetic and word streams, yet silence alone gives 75% and no repeated runs back the ranking.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "binary EEG match-mismatch, matched segment against one segment 1 s later, 5 s windows, 86 listeners of Flemish stories, test windows from the middle of each recording",
+  "paper": "84% median accuracy with the mel spectrogram (82% with the envelope, same model and split), Sec. 4",
+  "prior_best": "74% at 5 s for the group's envelope LSTM pooled across subjects on a one-candidate task [@monesi2020]; the task differs",
+  "today": "76.12% at 5 s for the same mel recipe on another corpus with listeners unseen in training [@soman2023]; no later result on the original corpus and condition",
+  "basis": "The only earlier result on the corpus uses a one-candidate task that its authors call harder; the paper's own envelope run gives the matched comparison (82% against 84%)."
+ },
+ "position": "At publication the headline, 84% median match-mismatch accuracy with a mel spectrogram on 5 s windows across 86 listeners [@monesi2021], had no shared yardstick: the group's earlier envelope network scored 74% at 5 s on a one-candidate task that its authors call harder [@monesi2020], and on the paper's own two-candidate task the envelope gives 82%, so the representation is worth 2 points on matched data and model<!--calc-->. Today the same mel recipe, adopted as a [later] baseline, scores 76.12% at 5 s on another corpus with unseen listeners, and pooling over word boundaries lifts whole-sentence accuracy to 93.97% [@soman2023]; no later result exists on the original corpus and condition. The changed component, the speech representation fed to the network (M06), is ahead by design: none of 27 earlier listening-EEG decoders, 6 of them networks, gave a network a phonetic or word-level stream (Appendix). The strongest finding is a deflation: voice activity alone reaches 75%, about three quarters of the mel model's margin over the 50% chance level<!--calc-->, so silence tracking carries most of the task (§3.1, §4). The feature ranking is weaker than its wording, because layers change with each feature (§2.3), no repeated training runs are reported, and the word-level null rests on one pre-trained embedding that scores below voice activity."
+}

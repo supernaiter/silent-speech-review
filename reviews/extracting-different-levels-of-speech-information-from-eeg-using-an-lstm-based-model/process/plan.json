@@ -1,0 +1,31 @@
+{
+ "target": "isca-monesi21-eeglstm",
+ "first_public": "2021-06",
+ "window": "prior before 2020-12; concurrent 2020-12 to 2021-12; later after 2021-12",
+ "changed": {
+  "M06": {
+   "topic": "eeg-speech-envelope-decoder-architecture",
+   "what": "speech representations of different levels (voice activity, envelope, mel spectrogram, phoneme identity and reduced phonetic codes, word embeddings) fed to the speech path of a match-mismatch LSTM",
+   "inclusion_rule": "decoders relating continuous speech to scalp or ear EEG during listening (topic population), labelled by speech representation (acoustic only vs including a linguistic level) and by network vs non-network; forward-only encoding, evoked-response analyses, MEG, intracranial and speaking-EEG text recognizers excluded",
+   "pattern": "topic pattern of the published table; main-text keyword scan for linguistic, network and listening terms",
+   "design_field": "speech representation related to EEG",
+   "metric": "binary match-mismatch accuracy, 5 s windows",
+   "better": "higher"
+  }
+ },
+ "incidental": {},
+ "lineage": {
+  "M01": "listening to stories",
+  "M02": "match/mismatch labels from segment timing (Monesi 2020 lineage)",
+  "M03": "one model pooled across listeners, tested on held-out segments of the same listeners (Monesi 2020 lineage)",
+  "M04": "listening",
+  "M05": "64-channel BioSemi scalp EEG",
+  "M07": "none",
+  "M08": "binary decision",
+  "M09": "none",
+  "M10": "none",
+  "M11": "stimulus segments",
+  "M12": "median accuracy across listeners, Wilcoxon tests",
+  "M13": "laboratory, offline"
+ }
+}
