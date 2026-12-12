@@ -1,0 +1,49 @@
+{
+ "target": "arxiv-2005.03846",
+ "pid_aliases": [],
+ "changed": {
+  "M06": {
+   "what": "synchronous bidirectional (L2R + R2L) Transformer decoder over phonemes, branch outputs summed per block, entropy choice per output step",
+   "topics": [
+    {
+     "topic": "word-lipreading-temporal-backend",
+     "inclusion_rule": "Word-level LRW / LRW-1000 decoders of the shared population re-dated to 2020-05, classified by output scheme: word classification, left-to-right sequence decoder, decoder generating in both directions; whole-collection term search for bidirectional decoding.",
+     "pattern": "published M06/word-lipreading-temporal-backend; population of M02/word-lipreading-phonetic-auxiliary-targets",
+     "metric": "LRW / LRW-1000 top-1"
+    }
+   ]
+  },
+  "M03": {
+   "what": "one visual-only model trained jointly on LRW and LRW-1000",
+   "topics": [
+    {
+     "topic": "single-shared-model-multilingual-lip-reading",
+     "inclusion_rule": "Lip-reading text decoders whose own experiments train or test on two or more languages, re-dated to 2020-05; design: one visual-only decoder trained on real video of two languages; whole-collection term search for earlier multilingual lip reading.",
+     "pattern": "published M03/single-shared-model-multilingual-lip-reading",
+     "metric": "per-language top-1"
+    }
+   ]
+  },
+  "M02": {
+   "what": "phoneme-sequence targets shared across languages plus a language-identity token",
+   "topics": [
+    {
+     "topic": "word-lipreading-phonetic-auxiliary-targets",
+     "inclusion_rule": "Word-level LRW / LRW-1000 decoders re-dated to 2020-05, classified by training target (word labels, dictionary phonetic units, audio-derived targets).",
+     "pattern": "published M02/word-lipreading-phonetic-auxiliary-targets",
+     "metric": "LRW / LRW-1000 top-1"
+    }
+   ]
+  }
+ },
+ "incidental": {
+  "M12": {
+   "what": "Table 5 ranks phoneme-string accuracy against word classifiers; MS-TCN omitted",
+   "topics": []
+  }
+ },
+ "inherited": {
+  "M05": "mouth-crop front end of the LRW lineage (3D conv + ResNet-18, Stafylakis and Tzimiropoulos 2017)",
+  "M01": "LRW and LRW-1000 benchmarks"
+ }
+}
