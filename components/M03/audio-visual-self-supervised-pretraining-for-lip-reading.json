@@ -2218,6 +2218,28 @@
    "role": "sota",
    "loc": "Table 2",
    "quote": "USR 2.0 ✓ 23.7 2.3 2.2"
+  },
+  {
+   "pid": "arxiv-2004.14326",
+   "role": "prior",
+   "loc": "Abstract; Table",
+   "quote": "lip reading using the features trained on audio-visual synchronisation",
+   "by": "learning-contextually-fused-audio-visual-representations-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "isca-ma21c-lira",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "LiRA-FineTuned Self-supervised 88.1",
+   "by": "learning-contextually-fused-audio-visual-representations-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "USR 2.0 ✓ 36.2 3.0 2.9",
+   "by": "learning-contextually-fused-audio-visual-representations-for-audio-visual-speech-recognition",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -2283,6 +2305,7 @@
  },
  "used_by": [
   "audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models",
+  "learning-contextually-fused-audio-visual-representations-for-audio-visual-speech-recognition",
   "synclipmae-contrastive-masked-pretraining-for-audio-visual-talking-face-representation"
  ],
  "inclusion_rule_audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models": "Lip-reading systems whose visual encoder is pre-trained with a self-supervised objective on unlabelled video or audio-visual data (no transcripts) and evaluated on visual-only recognition; AVSR-only evaluation, label-supervised training, auxiliary losses during supervised training and checkpoint reuse without a new objective excluded; every work the target cites decided; versions merged by title; re-dated to the target's window.",
@@ -2403,5 +2426,131 @@
   "read": "every hit read at the matching passage",
   "result": "No study first public before 2024-08-09 pre-trains an audio-visual lip-reading encoder on targets from a frozen speech model trained elsewhere. Same-design or closest hits: Lip2Vec (frozen wav2vec 2.0, visual-only student, in population); Kim et al. 2023 (two teachers, ASR and lip reading, in a supervised distillation baseline, in population); Li et al. 2023 Interspeech (audio-visual AV-HuBERT teacher compressed into a smaller AVSR encoder, AVSR only); AKVSR, JEP-KD and the homophene-memory study (ASR teacher in supervised lip-reading training). The remaining hits are reference-like passages, later works or other tasks.",
   "same_design_prior": 0
+ },
+ "inclusion_rule_learning-contextually-fused-audio-visual-representations-for-audio-visual-speech-recognition": "Lip-reading systems whose visual encoder is pre-trained with a self-supervised objective on unlabelled video or audio-visual data (no transcripts or word labels) and evaluated on visual-only recognition; AVSR-only evaluation, label-supervised training, distillation from a supervised recogniser and checkpoint reuse excluded; every work the target cites decided; versions merged by title; re-dated to the target (first public 2022-02-15).",
+ "dated_population_learning-contextually-fused-audio-visual-representations-for-audio-visual-speech-recognition": {
+  "cutoffs": "target first public 2022-02 (arXiv:2202.07428v1, 15 February 2022; ICIP 2022); prior before 2021-08-15, [concurrent] 2021-08-15 to 2022-08-15, [later] after; versions merged by title (LiRA 3 ids, LipSound2 2 ids)",
+  "prior_unique": 4,
+  "prior_pids": [
+   "arxiv-1809.08001",
+   "arxiv-2004.14326",
+   "arxiv-2104.05418",
+   "isca-ma21c-lira"
+  ],
+  "out_of_collection_prior": {
+   "AV-PPC (Tellamekala et al., ICPR 2020)": "listed in LiRA Table 1 at 84.8% on LRW; no record in the collection; not cited by the target; design unclassified"
+  },
+  "concurrent_unique": 4,
+  "concurrent_pids": [
+   "arxiv-2112.04748",
+   "arxiv-2201.02184",
+   "arxiv-2205.14295",
+   "arxiv-2207.07036"
+  ],
+  "note": "Included studies of the topic table re-dated to the target; every other candidate keeps its include/exclude decision except arxiv-2004.14326 (see decisions key)."
+ },
+ "decisions_learning-contextually-fused-audio-visual-representations-for-audio-visual-speech-recognition": {
+  "arxiv-2004.14326": "include: features trained on audio-visual synchronisation evaluated on LRW lip reading (75.9% top-1); prior (2020-04); contrastive",
+  "arxiv-1809.08001": "include: prior (2018-09); contrastive; target ref. 9",
+  "arxiv-2104.05418": "include: prior (2021-04); contrastive; target ref. 13",
+  "isca-ma21c-lira": "include: prior (2021-06); regression to audio features; target ref. 18",
+  "arxiv-2201.02184": "include: [concurrent] (2022-01); masked unit prediction; target ref. 27",
+  "target ref. 19 (Shukla et al. 2020, no record)": "exclude: audio representation learning evaluated on audio tasks",
+  "target ref. 20 (Morrone et al. 2021, no record)": "exclude: audio-visual speech inpainting, no recognition pre-training",
+  "arxiv-1802.06424": "exclude: supervised AVSR (target ref. 2)",
+  "arxiv-1809.02108": "exclude: supervised AVSR (target ref. 3)",
+  "arxiv-2102.06657": "exclude: supervised AVSR (target ref. 6)",
+  "target refs. 4, 5 (no records)": "exclude: supervised AVSR fusion",
+  "arxiv-2001.08702": "exclude: supervised word lip reading (target ref. 26)",
+  "arxiv-2007.06504": "exclude: supervised self-distillation (target ref. 36)",
+  "arxiv-2009.14233": "exclude: supervised (target ref. 37)",
+  "target refs. 22, 23, 30 (wav2vec 2.0, HuBERT, wav2vec)": "exclude: audio only",
+  "arxiv-1911.12747": "exclude: distillation from a supervised recogniser (not cited by the target)",
+  "target ref. 25 (Lee et al., arXiv:2012.04124, ICLR 2021, no record)": "exclude: masked embedding prediction scored contrastively over audio-visual sequences, evaluated on video and sound classification only; nearest design outside the lip-reading population",
+  "target refs. 8, 10, 11, 12, 14, 15, 16, 17, 24 (no records)": "exclude: synchronisation, correspondence, clustering, instance discrimination, discrete or co-attention audio-visual representation learning without a lip-reading evaluation of a self-supervised visual encoder",
+  "arxiv-2205.14295": "[concurrent] (2022-05): Zhang, Wan and Pan, AV-HuBERT re-trained on full-face input; counted as masked unit prediction"
+ },
+ "design_counts_learning-contextually-fused-audio-visual-representations-for-audio-visual-speech-recognition": {
+  "prior_population": 4,
+  "contrastive on synchronisation or clip-level correspondence": 3,
+  "regression to audio features": 1,
+  "masked prediction over a sequence": 0,
+  "unclassified (no record)": 1,
+  "concurrent_population": 4,
+  "concurrent masked unit prediction": 3,
+  "concurrent regression to audio features": 1,
+  "note": "design labels per study"
+ },
+ "usual_approach_learning-contextually-fused-audio-visual-representations-for-audio-visual-speech-recognition": {
+  "design": "contrastive on synchronisation or clip-level audio-visual correspondence",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 4,
+  "pids": [
+   "arxiv-1809.08001",
+   "arxiv-2004.14326",
+   "arxiv-2104.05418"
+  ],
+  "note": "4 prior self-supervised lip-reading encoders with a record: contrastive 3, regression to audio features 1, masked prediction 0"
+ },
+ "state_of_the_art_learning-contextually-fused-audio-visual-representations-for-audio-visual-speech-recognition": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 lip-reading WER, base model (86 M parameters), LRS3 unlabelled, 30 h labelled, attention decoding (ASR 3.0, AVSR 2.9; the target: 67.8, 10.9, 9.1 with greedy CTC, about 60 M parameters)",
+  "value": 36.2,
+  "unit": "% WER",
+  "timing": "later"
+ },
+ "known_item_recall_learning-contextually-fused-audio-visual-representations-for-audio-visual-speech-recognition": {
+  "seeds": "self-supervised lip-reading encoders cited by the target with a record in the collection",
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": []
+ },
+ "recall_sample_learning-contextually-fused-audio-visual-representations-for-audio-visual-speech-recognition": {
+  "pattern": "main-text sentences (reference lists removed) naming masked or masking together with audio-visual speech, lip reading, VSR or AVSR and pre-training or self-supervision",
+  "scope": "whole collection",
+  "hits_records": 30,
+  "read": "every keyword match read at the matching passage",
+  "prior_hits": 0,
+  "earliest": [
+   "arxiv-2201.02184",
+   "arxiv-2201.01763"
+  ],
+  "result": "No study first public before 2021-08-15 matches; the earliest matches are AV-HuBERT and its noise-robust AVSR version (both January 2022, [concurrent]); the rest are the target and later work.",
+  "same_design_prior": 0,
+  "pids": [
+   "arxiv-2201.01763",
+   "arxiv-2201.02184",
+   "arxiv-2202.07428",
+   "arxiv-2205.07180",
+   "arxiv-2206.07684",
+   "arxiv-2211.11275",
+   "arxiv-2303.17200",
+   "arxiv-2305.15403",
+   "arxiv-2308.07593",
+   "arxiv-2308.09311",
+   "arxiv-2401.09802",
+   "arxiv-2403.14402",
+   "arxiv-2411.02256",
+   "arxiv-2502.12002",
+   "arxiv-2504.18539",
+   "arxiv-2510-22961-sfmavsr",
+   "arxiv-2510.22961",
+   "arxiv-2512.14083",
+   "arxiv-2602.19316",
+   "arxiv-2603-01415-mcorec",
+   "arxiv-2603-12046-drshapav",
+   "arxiv-2603.01415",
+   "arxiv-2603.12046",
+   "arxiv-2606-31225-otcfm",
+   "arxiv-2606.31225",
+   "entropy-27-01121-mviblip",
+   "isca-ishikawa25-avmae",
+   "isca-shi22-robustav",
+   "isca-shi22_interspeech",
+   "mdpi-math11071733"
+  ]
  }
 }
