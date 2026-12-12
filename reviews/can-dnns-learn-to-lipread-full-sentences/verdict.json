@@ -1,0 +1,12 @@
+{
+ "short": "New best on speaker-dependent TCD-TIMIT viseme accuracy (66.27% vs 46.61%), but a decoder given no video already scores 45.87%, so much of the lead is a learnt sentence prior.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "TCD-TIMIT speaker-dependent sentence lip reading, visual only, 12-class viseme accuracy, no external language model",
+  "paper": "66.27% viseme accuracy (2D CNN + BiLSTM encoder-decoder, system K)",
+  "prior_best": "46.61% (Eigenlips + CD-DNN-HMM, no dictionary or language model) [@thangthai2017phonemes]",
+  "today": "66.27% [@sterpu2018dnns]; no later study reports this measure, the group's later TCD-TIMIT work scores characters [@sterpu2020teach]",
+  "basis": "Same corpus, speaker-dependent lists, viseme set and metric, no language model on either side; the earlier test list holds 1,736 utterances and the paper gives no count, and a zero-input decoder scores 45.87%, so the lead mixes visual gain with a learnt sentence prior."
+ },
+ "position": "On speaker-dependent TCD-TIMIT sentence lip reading scored as 12-class viseme accuracy, the paper's best system (66.27%) was a new best, 19.66 points above the best earlier system, a DNN-HMM with no language model at 46.61% [@thangthai2017phonemes], and no later study reports this measure, so the number still stands. The changed component is the decoder: an attention encoder-decoder where 44 of 48 earlier sentence-level lip readers decoded with HMMs (Appendix), and it is ahead both by that result and by design, since none of the 48 used monotonic attention or a joint CTC term. The strongest confound is the authors' own zero-input control: a decoder fed only zeros scores 45.87%, 0.74 points short of the earlier best, so most of the margin over HMM systems is a learnt sentence prior on a split whose sentence texts recur across speakers [@sterpu2020teach]. The claim that the network \"actually\" learns to lipread holds only in the weak form the zero-input control supports (15.65 points from DCT video), not through the per-viseme comparison offered for it. The joint CTC term lowered accuracy at the one weight tried, and online decoding is asserted, not measured."
+}
