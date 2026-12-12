@@ -863,6 +863,20 @@
    "role": "prior",
    "loc": "Sec. 3",
    "quote": "passed through a gradient reversal layer to a domain discriminator that encourages subject-invariant feature learning"
+  },
+  {
+   "pid": "arxiv-1708.01565",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "causes the joint part of the network to learn to confuse speakers instead of separating them",
+   "by": "landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SIFLip 20.55 32.16 0.79 6.23",
+   "by": "landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization"
   }
  ],
  "known_item_recall": {
@@ -913,6 +927,7 @@
   "decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models",
   "domain-adversarial-training-for-session-independent-emg-based-speech-recognition",
   "improving-speaker-independent-lipreading-with-domain-adversarial-training",
+  "landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization",
   "learning-speaker-invariant-visual-features-for-lipreading",
   "speaker-disentanglement-in-video-to-speech-conversion",
   "subject-disentanglement-neural-network-for-speech-envelope-reconstruction-from-eeg",
@@ -1796,5 +1811,203 @@
  "state_of_the_art_domain-adversarial-training-for-session-independent-emg-based-speech-recognition": {
   "note": "no later EMG study in this topic reports a matched session-adversarial result; the later EMG entries remove subjects, not sessions (CAT-Net 2025, EEG-EMG tones)",
   "value": null
+ },
+ "inclusion_rule_landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization": "As the topic rule (non-acoustic speech decoders whose signal encoder is trained against a speaker, subject or session classifier, by gradient reversal, confusion loss, mutual-information penalty or an identity/content split), applied to the 18 unique keyword-matched studies of this table (keyword matches without an identity adversary excluded) plus every speaker-independent lip-reading decoder the target cites; pair-based disentanglement and speaker normalization aimed at identity count; the target is excluded from the count. first public relative to the target (2024-03, arXiv v1): prior before 2023-09, [concurrent] 2023-09 to 2024-09, [later] after 2024-09; year-only dates 2023 and 2024 are date unresolved; versions merged by title.",
+ "decisions_landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization": [
+  {
+   "id": "isca-noda14_interspeech",
+   "date": "2014-09",
+   "period": "prior",
+   "signal": "lip video",
+   "design": "no identity adversary",
+   "decision": "exclude",
+   "reason": "keyword match only; the encoder is not trained against an identity classifier"
+  },
+  {
+   "id": "doi-10.1007-s10489-014-0629-7",
+   "date": "2014",
+   "period": "prior",
+   "signal": "lip video",
+   "design": "no identity adversary",
+   "decision": "exclude",
+   "reason": "keyword match only; the encoder is not trained against an identity classifier"
+  },
+  {
+   "id": "doi-10.1109-tasl.2008.2011515",
+   "date": "2009",
+   "period": "prior",
+   "signal": "audio-visual",
+   "design": "no identity adversary",
+   "decision": "exclude",
+   "reason": "keyword match only; the encoder is not trained against an identity classifier"
+  },
+  {
+   "id": "arxiv-1708.01565",
+   "date": "2017-08",
+   "period": "prior",
+   "signal": "lip video (GRID lipreading)",
+   "design": "speaker classifier with gradient reversal on the visual encoder",
+   "decision": "include"
+  },
+  {
+   "id": "isca-wand18_interspeech",
+   "date": "2018-09",
+   "period": "prior",
+   "signal": "EMG",
+   "design": "session classifier with gradient reversal",
+   "decision": "include"
+  },
+  {
+   "id": "arxiv-2105.09652-spkdisent",
+   "date": "2021-05",
+   "period": "prior",
+   "signal": "lip video (video-to-speech)",
+   "design": "speaker classifier with gradient reversal on the visual encoder",
+   "decision": "include"
+  },
+  {
+   "id": "arxiv-2208.04498",
+   "date": "2022-08",
+   "period": "prior",
+   "signal": "lip video",
+   "design": "no identity adversary (user-dependent padding)",
+   "decision": "exclude",
+   "reason": "keyword match only; the encoder is not trained against an identity classifier"
+  },
+  {
+   "id": "arxiv-2302.02141",
+   "date": "2023-02",
+   "period": "prior",
+   "signal": "lip video",
+   "design": "no identity adversary (landmark stream)",
+   "decision": "exclude",
+   "reason": "keyword match only; the encoder is not trained against an identity classifier"
+  },
+  {
+   "id": "arxiv-2304.05574",
+   "date": "2023-04",
+   "period": "prior",
+   "signal": "tongue and lip imaging",
+   "design": "speaking-mode domain adversary, not speaker",
+   "decision": "include"
+  },
+  {
+   "id": "arxiv-2305.14359",
+   "date": "2023-05",
+   "period": "prior",
+   "signal": "lip video (lip-to-speech)",
+   "design": "VAE split of identity and content",
+   "decision": "include"
+  },
+  {
+   "id": "arxiv-2505.13784",
+   "date": "2025-05",
+   "period": "later",
+   "signal": "lip video (mouthing)",
+   "design": "dataset-domain gradient reversal",
+   "decision": "include"
+  },
+  {
+   "id": "arxiv-2506.07572",
+   "date": "2025-06",
+   "period": "later",
+   "signal": "lip video (GRID, CMLR lipreading)",
+   "design": "speaker classifier with gradient reversal on the visual encoder",
+   "decision": "include"
+  },
+  {
+   "id": "arxiv-2511.10935-catnet",
+   "date": "2025-11",
+   "period": "later",
+   "signal": "EEG-EMG",
+   "design": "subject gradient reversal",
+   "decision": "include"
+  },
+  {
+   "id": "arxiv-2603.18299-align",
+   "date": "2026-03",
+   "period": "later",
+   "signal": "neural",
+   "design": "subject adversary",
+   "decision": "include"
+  },
+  {
+   "id": "cited-zhang-2021",
+   "date": "2021",
+   "period": "prior",
+   "signal": "lip video (lipreading)",
+   "design": "identity/content disentanglement with same/different-speaker pairs",
+   "decision": "include",
+   "note": "Zhang et al. 2021, disentangled representation learning for speaker-independent lipreading (GRID); cited by the target (Sec. 1, Sec. 4.1); not in the collection"
+  },
+  {
+   "id": "cited-lu-2022",
+   "date": "2022",
+   "period": "prior",
+   "signal": "lip video (lipreading)",
+   "design": "identity/content decoupling with Siamese pairs",
+   "decision": "include",
+   "note": "Lu et al. 2022, Siamese decoupling network for speaker-independent lipreading; cited by the target (Sec. 1, Sec. 4.1); not in the collection"
+  },
+  {
+   "id": "cited-yang-2020",
+   "date": "2020",
+   "period": "prior",
+   "signal": "lip video (lipreading)",
+   "design": "speaker normalization",
+   "decision": "include",
+   "note": "Yang et al. 2020, speaker-independent lipreading with limited data (ICIP); cited by the target (Sec. 1, Sec. 4.1); not in the collection"
+  },
+  {
+   "id": "cited-callip-2021",
+   "date": "2021-10",
+   "period": "prior",
+   "signal": "lip video (lipreading)",
+   "design": "attribute learning module that extracts speaker identity features to remove cross-speaker variation",
+   "decision": "include",
+   "note": "Huang et al. 2021, CALLip (ACM MM); cited by the target (Sec. 1, Sec. 4.1); not in the collection"
+  },
+  {
+   "id": "cited-zhao-2020-mi",
+   "date": "2020",
+   "period": "prior",
+   "signal": "lip video (word-level LRW)",
+   "design": "mutual-information maximization between features and labels, no speaker removal",
+   "decision": "exclude",
+   "note": "Zhao et al. 2020 (FG), cited by the target in Sec. 4.3; MI maximization in lip reading, outside the speaker-removal rule"
+  }
+ ],
+ "design_counts_landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization": {
+  "prior_meeting_rule": 9,
+  "in_collection": 5,
+  "cited_by_target_outside_collection": 4,
+  "lip_video_identity_removed_or_normalised": 7,
+  "of_which_lipreading_text_decoders": 5,
+  "emg_session_or_speaking_mode_adversary": 2,
+  "speaker_content_mutual_information_penalty": 0,
+  "keyword_matches_excluded_no_identity_adversary": 5,
+  "later": 4,
+  "mi_maximization_in_lip_reading_prior": "Zhao et al. 2020 (cited by the target), excluded from the speaker-removal count"
+ },
+ "usual_approach_landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization": {
+  "design": "speaker identity removed or normalised in a lip-video decoder (adversarial classifier, identity/content split, pair-based disentanglement, speaker normalization)",
+  "n": 7,
+  "tier": "confirmed",
+  "population_unique": 9,
+  "pids": [
+   "arxiv-1708.01565",
+   "arxiv-2105.09652-spkdisent",
+   "arxiv-2305.14359"
+  ],
+  "note": "9 prior decoders meet the rule: 5 in the collection (3 lip-video identity removers, 2 EMG or speaking-mode adversaries) and 4 lipreaders cited by the target (Zhang 2021, Lu 2022, Yang 2020, CALLip 2021); 7 lip-video decoders remove or normalise identity; speaker-content mutual-information penalty 0 of 9. MI maximization in lip reading predates the target (Zhao et al. 2020)."
+ },
+ "state_of_the_art_landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization": {
+  "pid": "arxiv-2506.07572",
+  "year": 2025,
+  "metric": "GRID unseen speakers (LipNet split), visual only, gradient-reversal speaker branch plus text-embedding alignment; Table 1 header says CER, text names WER",
+  "value": 6.23,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
  }
 }

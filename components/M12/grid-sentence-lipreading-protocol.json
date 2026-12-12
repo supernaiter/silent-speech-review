@@ -1808,6 +1808,34 @@
    "loc": "Abstract",
    "quote": "system achieves a 1.3 % CER and 3.0 % WER on the GRID",
    "by": "a-robust-and-integrated-speech-recognition-tool-for-dysarthria-patients-using-lip-movement-recog"
+  },
+  {
+   "pid": "pmc-8747278-multicnn",
+   "role": "sota",
+   "loc": "Results; Table 2; Sec. 4.1",
+   "quote": "3971 videos were used for the evaluation data relevant to male speakers (1 and 2) and female speakers (20 and 22)",
+   "by": "landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization"
+  },
+  {
+   "pid": "arxiv-1906.12170",
+   "role": "prior",
+   "loc": "Sec. 6",
+   "quote": "seen and unseen test sets with 1.3% WER and 8.6% WER",
+   "by": "landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization"
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "role": "prior",
+   "loc": "Sec. 4.2",
+   "quote": "whereas for LipNet it is2.3× lower, at 11.4%",
+   "by": "landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization"
+  },
+  {
+   "pid": "arxiv-2302.02141",
+   "role": "prior",
+   "loc": "Table III; Table V",
+   "quote": "LipFormer 9.64 1.45",
+   "by": "landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization"
   }
  ],
  "known_item_recall": {
@@ -1872,6 +1900,7 @@
   "a-robust-and-integrated-speech-recognition-tool-for-dysarthria-patients-using-lip-movement-recog",
   "duallip-a-system-for-joint-lip-reading-and-generation",
   "hybrid-attention-mechanisms-in-3d-cnn-for-noise-resilient-lip-reading-in-complex-environments",
+  "landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization",
   "lcanet-end-to-end-lipreading-with-cascaded-attention-ctc",
   "lip-reading-model-convert-silent-video-to-text",
   "lip-reading-using-convolutional-neural-networks",
@@ -5909,5 +5938,76 @@
   ],
   "note": "this review's check of the topic's keyword candidates; missed items are present in the topic table's earlier decisions",
   "recall": 0.8
- }
+ },
+ "inclusion_rule_landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization": "GRID visual-only text decoders evaluated on the unseen-speaker split that holds out speakers 1, 2, 20 and 22 with no transcribed data from the test speakers, drawn from the GRID decoder population of this table and of M06/grid-sentence-lipreading-network-family; each result is taken from the reporting paper's own text; results quoted only in other papers' tables, and results after adaptation on test-speaker data, are excluded. first public relative to the target (2024-03, arXiv v1): prior before 2023-09, [concurrent] 2023-09 to 2024-09, [later] after 2024-09; year-only dates 2023 and 2024 are date unresolved; versions merged by title.",
+ "unseen_split_results_landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization": [
+  {
+   "pid": "arxiv-1611.01599",
+   "date": "2016-11",
+   "period": "prior",
+   "wer": 11.4,
+   "condition": "LipNet with a character 5-gram language model; 13.6 without it"
+  },
+  {
+   "pid": "arxiv-1906.12170",
+   "date": "2019-06",
+   "period": "prior",
+   "wer": 8.6,
+   "condition": "3D-2D-CNN BLSTM with word-level CTC"
+  },
+  {
+   "pid": "pmc-8747278-multicnn",
+   "date": "2021-12",
+   "period": "prior",
+   "wer": 5.059,
+   "condition": "multiple 3D CNN branches, BiGRU, CTC beam search; 3,971 test videos"
+  },
+  {
+   "pid": "arxiv-2302.02141",
+   "date": "2023-02",
+   "period": "prior",
+   "wer": 9.64,
+   "condition": "lip-image and landmark streams, sequence-to-sequence; 3,986 test sentences"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "date": "2025-06",
+   "period": "later",
+   "wer": 6.23,
+   "condition": "gradient-reversal speaker branch; Table 1 header says CER"
+  }
+ ],
+ "usual_approach_landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization": {
+  "design": "unseen-speaker split with speakers 1, 2, 20 and 22 held out, beside an overlapped-speaker split",
+  "n": 54,
+  "tier": "pattern match",
+  "population_unique": 93,
+  "note": "the topic table's all-years keyword count over the 93 GRID lip-reading studies (later studies and the target included): unseen-speaker split 54, overlapped split 41; no recount at the target's date"
+ },
+ "state_of_the_art_landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization": {
+  "pid": "pmc-8747278-multicnn",
+  "year": 2021,
+  "metric": "GRID unseen-speaker WER, speakers 1, 2, 20, 22, visual only, CTC beam search; first public 2021-12",
+  "value": 5.059,
+  "unit": "% WER",
+  "timing": "prior",
+  "confirmed_in_text": true,
+  "note": "prior results read on the same split: 4, three below the target's 10.21 (8.6, 5.059, 9.64)"
+ },
+ "excluded_results_landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization": [
+  {
+   "pid": "isca-kandala19_interspeech",
+   "value": 7.3,
+   "unit": "% WER",
+   "reason": "visual i-vectors estimated from test-speaker video (adaptation); same held-out speakers; baseline 8.6"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "reason": "adaptation on labelled test-speaker data"
+  },
+  {
+   "pid": "arxiv-2302.08102",
+   "reason": "adaptation on labelled test-speaker data"
+  }
+ ]
 }
