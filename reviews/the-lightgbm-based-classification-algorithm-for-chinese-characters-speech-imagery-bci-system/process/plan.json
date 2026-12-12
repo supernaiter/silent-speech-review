@@ -1,0 +1,44 @@
+{
+ "target": "doi-10.1007-s11571-022-09819-w",
+ "first_public": "2022-06",
+ "window": "prior before 2021-12; [concurrent] 2021-12 to 2022-12; [later] after 2022-12",
+ "setting": "Scalp-EEG imagined, covert or inner speech closed-set decoders first public before 2021-12, one population for M06 and M12: 38 in the collection plus 16 decoders cited by the target or by earlier topic entries and Balaji 2017 reported in a read prior (54).",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Healthy right-handed adults; no training schedule stated.",
+  "M02": "Class labels only.",
+  "M03": "Per-subject models; LightGBM settings set empirically.",
+  "M04": "Cued silent reading of two Chinese characters, 2-6 s imagery, offline; data from Wang 2013.",
+  "M05": "Neuroscan, 30 whole-head channels (2 subjects) or 15 left-hemisphere channels (6 subjects), from Wang 2013.",
+  "M07": "None; binary decisions.",
+  "M08": "One of two labels.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Cue-defined labels; rest from the post-imagery relaxation period.",
+  "M13": "Offline."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "elm-classifier-imagined-speech-eeg",
+   "reuse": "components/M06/elm-classifier-imagined-speech-eeg.json",
+   "inclusion_rule": "Scalp-EEG imagined, covert or inner speech closed-set decoders first public before 2021-12; design compared: gradient-boosted decision trees (LightGBM, XGBoost, GBDT) or other boosting as the classifier, against non-boosted shallow classifiers (SVM, LDA, KNN, naive Bayes, ELM, random forest) and neural networks. Boundary: boosting named only in related work or references does not count; versions once.",
+   "term_search": "LightGBM, XGBoost, CatBoost, gradient boost, GBDT, AdaBoost, boosted trees over the article text of all records, reference lists removed",
+   "metric": "accuracy (%) against chance",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-split-repetition-and-selection",
+   "reuse": "components/M12/imagined-speech-eeg-split-repetition-and-selection.json",
+   "inclusion_rule": "Same population; design compared: selection data (development set, nested cross-validation) named apart from the test data and applied to every compared classifier, against settings chosen without stated selection data.",
+   "metric": "accuracy (%)",
+   "better": "higher"
+  }
+ ]
+}
