@@ -1800,6 +1800,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Lee et al. 2025 (articulatory features) | 2025 |  |
 | Zeng et al. 2025 (11 speakers) | 2025 |  |
 
+## event-lip-reading-training-augmentation
+
+- Table: [`event-lip-reading-training-augmentation.csv`](event-lip-reading-training-augmentation.csv) (1526 slot-filled, 11 pattern match, usual design in 4, 6 read in full)
+- Inclusion rule: Lip reading or audio-visual speech recognition decoders whose visual input is an event stream (event camera or converted), classified by the training-time augmentation their text names: none stated, spatial crop and flip, spatial masking (cutout), zoom, time masking (one or several masked intervals). Boundary: event-camera speech enhancement, facial action units and speaker recognition are excluded; datasets count only with a recognition result; versions count once; works the target cites that are outside the collection are listed separately and left unclassified. Dating: prior before 2023-12; [concurrent] 2023-12 to 2024-12; [later] after 2024-12 (target first public 2024-06).
+- Used in: [Neuromorphic Lip-Reading with Signed Spiking Gated Recurrent Units](../../reviews/neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| MTGA: Multi-View Temporal Granularity Aligned Aggregation for Event-Based Lip-Reading |  |  |
+| Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition |  |  |
+| A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR | 2026 |  |
+| A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR | 2026 |  |
+| TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading | 2026 |  |
+| TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading | 2026 |  |
+| TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading | 2026 |  |
+| Neuromorphic Lip-reading with signed spiking gated recurrent units | 2024 |  |
+| Multi-grained Spatio-Temporal Features Perceived Network for Event-based Lip-Reading | 2022 |  |
+| Multi-Grained Spatio-Temporal Features Perceived Network for Event-Based Lip-Reading | 2022 |  |
+| End-to-end Neuromorphic Lip Reading | 2023 |  |
+| Isolated single sound lip-reading using a frame-based camera and event-based camera | 2022 |  |
+| LIPSFUS: A neuromorphic dataset for audio-visual sensory fusion of lip reading | 2023 |  |
+
 ## few-shot-user-vocabulary-enrollment
 
 - Table: [`few-shot-user-vocabulary-enrollment.csv`](few-shot-user-vocabulary-enrollment.csv) (1526 slot-filled, 30 pattern match, usual design in 7, 3 read in full)

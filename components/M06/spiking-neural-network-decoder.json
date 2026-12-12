@@ -625,6 +625,34 @@
    "loc": "Sec. 2.3",
    "quote": "2.3. Few-Shot Learning: Siamese Neural Network (SNN)",
    "note": "pattern-match false positive (Siamese), not a spiking decoder"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "Spiking MSTP Stateful synapse 0.602",
+   "by": "neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "Spiking MSTP Spiking bi-GRU 0.463",
+   "by": "neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2023.1132269",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "applied into the recurrent connection at the hidden layer",
+   "by": "neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units"
+  },
+  {
+   "pid": "arxiv-2607.08236",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SpikingGRU2+ [7]",
+   "by": "neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units"
   }
  ],
  "state_of_the_art": {
@@ -670,6 +698,276 @@
   "known_item_recall": 1.0
  },
  "used_by": [
-  "eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture"
- ]
+  "eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture",
+  "neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units"
+ ],
+ "inclusion_rule_neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units": "Same population (29 unique keyword-matched studies), classified for this review by whether the spiking decoder decodes speech (lip video, event stream, audio, EEG) and by its temporal unit: feed-forward or stateful synapses, spiking recurrence with spiking gates, gated recurrence with spiking output only, and signed (ternary) spikes. Dating: prior before 2023-12; [concurrent] 2023-12 to 2024-12; [later] after 2024-12 (target first public 2024-06).",
+ "decisions_neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units": {
+  "arxiv-2204.02090": {
+   "decision": "exclude",
+   "reason": "audio-visual synchronisation, no spiking decoder"
+  },
+  "arxiv-2304.01080": {
+   "decision": "exclude",
+   "reason": "neuromorphic dataset with a CNN classifier, no spiking decoder"
+  },
+  "arxiv-2408.16564": {
+   "decision": "include",
+   "reason": "[concurrent] 2024-08: spiking audio-visual recognition on DVS-Lip audio",
+   "timing": "concurrent",
+   "design": "not classified"
+  },
+  "arxiv-2409.10213": {
+   "decision": "exclude",
+   "reason": "neuromorphic facial analysis, no speech"
+  },
+  "arxiv-2606-31225-otcfm": {
+   "decision": "exclude",
+   "reason": "event input with a non-spiking decoder"
+  },
+  "arxiv-2606.31225": {
+   "decision": "exclude",
+   "reason": "event input with a non-spiking decoder"
+  },
+  "arxiv-2607-03844-cnnsnn": {
+   "decision": "include",
+   "reason": "[later] 2026 CNN-SNN imagined-speech EEG; versions counted once",
+   "timing": "later",
+   "design": "not classified"
+  },
+  "arxiv-2607.03844": {
+   "decision": "include",
+   "reason": "[later] 2026; same study as arxiv-2607-03844-cnnsnn",
+   "timing": "later",
+   "design": "not classified"
+  },
+  "arxiv-2607.03844-cnnsnn": {
+   "decision": "include",
+   "reason": "[later] 2026; same study as arxiv-2607-03844-cnnsnn",
+   "timing": "later",
+   "design": "not classified"
+  },
+  "arxiv-2609-24391-navir": {
+   "decision": "include",
+   "reason": "[later] 2026 neuromorphic AVSR; versions counted once",
+   "timing": "later",
+   "design": "not classified"
+  },
+  "arxiv-2609.24391": {
+   "decision": "include",
+   "reason": "[later] 2026; same study as arxiv-2609-24391-navir",
+   "timing": "later",
+   "design": "not classified"
+  },
+  "arxiv-2609.24391-navir": {
+   "decision": "include",
+   "reason": "[later] 2026; same study as arxiv-2609-24391-navir",
+   "timing": "later",
+   "design": "not classified"
+  },
+  "cea-4613773-sgrulip": {
+   "decision": "include",
+   "reason": "target",
+   "timing": "target",
+   "design": "gated recurrence with signed spiking output"
+  },
+  "doi-10.3389-fnins.2023.1132269": {
+   "decision": "include",
+   "reason": "prior 2023-03: motif-topology SNN with recurrent hidden-layer connections for noise-robust spoken digits (audio); unsigned",
+   "timing": "prior",
+   "design": "recurrent hidden layer; unsigned"
+  },
+  "doi-10.3389-fnins.2026.1928223": {
+   "decision": "exclude",
+   "reason": "review"
+  },
+  "doi-10.3390-s25082624": {
+   "decision": "exclude",
+   "reason": "'SNN' means Siamese network"
+  },
+  "doi-10.3390-s25196168": {
+   "decision": "exclude",
+   "reason": "'SNN' means Siamese network"
+  },
+  "doi-10.54254-2755-2721-42-20230786": {
+   "decision": "include",
+   "reason": "[concurrent] 2024 (month unresolved, after the 2023 conference): SNN-CNN hybrid, inner-speech EEG, 4 classes",
+   "timing": "concurrent",
+   "design": "feed-forward; unsigned"
+  },
+  "hal-4183135-neurolip": {
+   "decision": "include",
+   "reason": "prior 2023-06: event lip reading; stateful-synapse FC backend best (60.2%); spiking bi-GRU with spiking gates 46.3%; unsigned spikes",
+   "timing": "prior",
+   "design": "stateful synapses; unsigned"
+  },
+  "isca-kroger06_interspeech": {
+   "decision": "exclude",
+   "reason": "SNNS simulator, not spiking"
+  },
+  "isca-richmond99_eurospeech": {
+   "decision": "exclude",
+   "reason": "SNNS simulator, not spiking"
+  },
+  "pmc-10213428-neuromorphic": {
+   "decision": "exclude",
+   "reason": "review"
+  },
+  "pmc-11075527-sneditorial": {
+   "decision": "exclude",
+   "reason": "editorial"
+  },
+  "pmc-11322636-spikingtrain": {
+   "decision": "exclude",
+   "reason": "review"
+  },
+  "pmc-12031478-emg-pzt-siltext": {
+   "decision": "exclude",
+   "reason": "'SNN' means Siamese network (version of doi-10.3390-s25082624)"
+  },
+  "pmc-12290705-pcddenoise": {
+   "decision": "exclude",
+   "reason": "iEEG artifact denoising, no spiking decoder"
+  },
+  "pmc-12526642-emg-eeg-ssi": {
+   "decision": "exclude",
+   "reason": "'SNN' means Siamese network (version of doi-10.3390-s25196168)"
+  },
+  "pmc-12526642-emgeeg-snn": {
+   "decision": "exclude",
+   "reason": "'SNN' means Siamese network (version of doi-10.3390-s25196168)"
+  },
+  "pmc-13346406-lingbrain": {
+   "decision": "exclude",
+   "reason": "perspective article"
+  },
+  "pmc-13493818-bibci": {
+   "decision": "exclude",
+   "reason": "review"
+  },
+  "pmc-7614138-neuromorphic": {
+   "decision": "exclude",
+   "reason": "neuromorphic sensing hardware, no speech decoder"
+  },
+  "pmc-7844055-spikingkinematics": {
+   "decision": "exclude",
+   "reason": "spiking EEG decoder of hand kinematics, not speech; both threshold polarities encoded as positive spikes"
+  },
+  "pmc-8149394-hfoelectronic": {
+   "decision": "exclude",
+   "reason": "HFO detection hardware, not speech"
+  },
+  "pmc-9047904-whisker": {
+   "decision": "exclude",
+   "reason": "whisker deflection decoding, not speech"
+  },
+  "pmc-9642903-colorperception": {
+   "decision": "exclude",
+   "reason": "color perception model, not speech"
+  },
+  "pmc-9688667-neuromorphrewire": {
+   "decision": "exclude",
+   "reason": "review"
+  }
+ },
+ "prior_outside_collection_neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units": [
+  {
+   "pid": "cited:spikgru-icann2022",
+   "work": "Dampfhoffer et al., ICANN 2022, doi:10.1007/978-3-031-15934-3_30 (same group): SpikGRU, gated recurrence with spiking output only, unsigned",
+   "timing": "prior",
+   "design": "gated recurrence with spiking output only, unsigned (target Sec. 2.1 and Eq. 5-8)",
+   "counted": true
+  },
+  {
+   "pid": "cited:kws-icassp2023",
+   "work": "Dampfhoffer et al., ICASSP 2023, doi:10.1109/ICASSP49357.2023.10097174 (same group): spiking recurrent keyword spotting",
+   "timing": "prior",
+   "design": "not classified"
+  },
+  {
+   "pid": "cited:yin2021-nmi",
+   "work": "Yin et al., Nature Machine Intelligence 2021: adaptive spiking recurrent networks, audio speech",
+   "timing": "prior",
+   "design": "not classified"
+  },
+  {
+   "pid": "cited:pellegrini2021-slt",
+   "work": "Pellegrini et al., SLT 2021: spiking CNN, speech commands",
+   "timing": "prior",
+   "design": "not classified"
+  },
+  {
+   "pid": "cited:rezaabad2020-icons",
+   "work": "Lotfi Rezaabad and Vishwanath, ICONS 2020: spiking LSTM with spiking gates",
+   "timing": "prior",
+   "design": "not classified"
+  }
+ ],
+ "usual_approach_neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units": {
+  "design": "unsigned spikes with recurrent or stateful temporal units",
+  "n": 3,
+  "n_confirmed": 3,
+  "tier": "confirmed",
+  "population_unique": 3,
+  "pids": [
+   "hal-4183135-neurolip",
+   "doi-10.3389-fnins.2023.1132269",
+   "cited:spikgru-icann2022"
+  ],
+  "note": "29 keyword-matched keys merge to 28 studies by title. Included 7 spiking speech decoders: 2 prior, 2 [concurrent], 2 [later], the target; 21 excluded (reviews, editorials and perspectives 6; Siamese-network \"SNN\" 2; SNNS simulator 2; no spiking decoder or not speech 11). Prior denominator 3: the 2 prior in the collection (stateful synapses 1, recurrent hidden layer 1) and the same group's SpikGRU 2022 as the target describes it (Sec. 2.1); 3 of 3 unsigned, 0 of 3 signed. 4 further prior spiking speech works cited by the target are outside the collection and unclassified."
+ },
+ "state_of_the_art_neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units": {
+  "pid": "arxiv-2607.08236",
+  "year": 2026,
+  "metric": "best spiking result in the 2026 DVS-Lip comparison table (Table 1): the target, 75.30; Spiking MSTP 60.20",
+  "value": 75.3,
+  "unit": "%",
+  "timing": "later table"
+ },
+ "known_item_recall_neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units": {
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": [],
+  "seeds": [
+   "hal-4183135-neurolip",
+   "arxiv-2408.16564"
+  ]
+ },
+ "tally_neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 29,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "spiking decoders on event-camera or video lip reading and audio-visual speech (3 prior studies); on scalp EEG speech, one prior hybrid SNN-CNN for inner speech",
+   "n": 3,
+   "tier": "pattern match",
+   "population_unique": 29
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.54254-2755-2721-42-20230786",
+   "year": 2024,
+   "metric": "only prior spiking decoder of imagined or inner speech EEG: SNN-CNN hybrid, 4 direction words, 10 participants, 128 channels (chance 25%)",
+   "value": 27.66,
+   "unit": "%",
+   "timing": "prior"
+  },
+  "read": 6,
+  "read_prior": [
+   "doi-10.3389-fnins.2023.1132269",
+   "doi-10.3390-s25196168",
+   "doi-10.54254-2755-2721-42-20230786",
+   "hal-4183135-neurolip",
+   "pmc-7844055-spikingkinematics"
+  ],
+  "unread": 36,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ },
+ "keyword_check_neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units": {
+  "pattern": "signed spik|negative spikes|ternary spik|SpikGRU|spiking GRU|spiking gated recurrent|spiking LSTM",
+  "scope": "all source texts",
+  "result": "no prior speech decoder with signed spiking activations; hits are later citations of the target, signal polarity descriptions, spike sorting, stimulation hardware, and one non-speech EEG decoder that encodes both threshold polarities as positive spikes (pmc-7844055-spikingkinematics)",
+  "texts_hit": 16
+ }
 }

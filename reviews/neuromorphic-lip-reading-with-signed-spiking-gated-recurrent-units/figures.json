@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Spoken words, 40 speakers, event camera"
+     ],
+     "field": "Spoken-word video corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Corpus from MSTP 2022."
+    },
+    "M02": {
+     "choice": [
+      "Word labels only"
+     ],
+     "field": "Word labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M03": {
+     "choice": [
+      "Spatial masks, zoom, 6 time masks; spike-loss fine-tuning"
+     ],
+     "field": "No time masking",
+     "n": 4,
+     "matched": 4,
+     "verdict": "standard",
+     "note": "Transfer of RGB time masking; one run on the ANN, setting chosen on test accuracy."
+    },
+    "M04": {
+     "choice": [
+      "Spoken words, video only"
+     ],
+     "field": "Same",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M05": {
+     "choice": [
+      "Event camera, 90 bins of 13 ms"
+     ],
+     "field": "Event camera, DVS-Lip",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Sensor and split from MSTP 2022."
+    },
+    "M06": {
+     "choice": [
+      "Spiking ResNet-18 + signed spiking GRU"
+     ],
+     "field": "Unsigned spikes, recurrent or stateful units",
+     "n": 3,
+     "matched": 3,
+     "verdict": "standard",
+     "note": "Signed output new for speech; 7.0-point gain from one run per variant, compared on the test speakers."
+    },
+    "M07": {
+     "choice": [
+      "Closed 100-word softmax"
+     ],
+     "field": "Same",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M08": {
+     "choice": [
+      "Word class"
+     ],
+     "field": "Same",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "–",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "–",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Dataset labels"
+     ],
+     "field": "Same",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M12": {
+     "choice": [
+      "Top-1 accuracy, 10 test speakers, one run, test-set tuning"
+     ],
+     "field": "One accuracy per model, no repeats",
+     "n": 2,
+     "matched": 2,
+     "verdict": "standard",
+     "note": "No validation split; leads of 0.2 to 3.2 points are unranked."
+    },
+    "M13": {
+     "choice": [
+      "Modelled operations and energy"
+     ],
+     "field": "Model size or operations",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No hardware measurement; the authors defer it (Sec. 5)."
+    }
+   }
+  }
+ ]
+}

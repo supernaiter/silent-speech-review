@@ -1,0 +1,538 @@
+{
+ "topic": "event-lip-reading-training-augmentation",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*(dvs-lip|event[- ]based lip|neuromorphic lip|event camera|event stream|dynamic vision sensor|DAVIS346|Prophesee))(?=.*(lip|speech))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Lip reading or audio-visual speech recognition decoders whose visual input is an event stream (event camera or converted), classified by the training-time augmentation their text names: none stated, spatial crop and flip, spatial masking (cutout), zoom, time masking (one or several masked intervals). Boundary: event-camera speech enhancement, facial action units and speaker recognition are excluded; datasets count only with a recognition result; versions count once; works the target cites that are outside the collection are listed separately and left unclassified. Dating: prior before 2023-12; [concurrent] 2023-12 to 2024-12; [later] after 2024-12 (target first public 2024-06).",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 15,
+  "string_match_unique": 11,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "TrainingRun.training_hardware=not reported",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2409.10213",
+     "arxiv-2410.21958"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=ce classification; same epochs as mstp (10ep gait compare)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2404.11979"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware=not specified",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2404.11979"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=adam + cosine; pretrain lr 0.001 150ep",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2408.16564"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=finetune 0.0005 50ep",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2408.16564"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=bs16; thresh 0.5 post-qkt else 1.0",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2408.16564"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware=nvidia rtx 3090 24gb",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2408.16564"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware=pytorch",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2408.16564"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=multi-task l=l_au+lambda*l_alpha; adam lr 0.001; resnet18 frozen",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2409.10213"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=adam lr 0.001 multi-task (au cls + alphaau regression)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2410.21958"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "acc|accuracy",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "t1 ours e-acc1",
+   "value": 97.4,
+   "unit": "percent",
+   "raw": "97.4",
+   "pid": "arxiv-2408.16564",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t2 mtga acc",
+   "value": 95.42,
+   "unit": "percent",
+   "raw": "95.42",
+   "pid": "arxiv-2404.11979",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "SpkVA (Speaker Verification Accuracy); decision protocol not reported",
+   "value": 93.8,
+   "unit": "%",
+   "raw": "93.8",
+   "pid": "arxiv-2606.31225",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Acc2 (%)",
+   "value": 87.79,
+   "unit": "percent",
+   "raw": "87.79",
+   "pid": "arxiv-2607.08236",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "SNN SpikGRU2+ accuracy",
+   "value": 75.3,
+   "unit": "percent",
+   "raw": "75.3%",
+   "pid": "cea-4613773-sgrulip",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Acc 72.10",
+   "value": 72.1,
+   "unit": "acc_pct",
+   "raw": "MSTP overall accuracy on DVS-Lip test",
+   "pid": "cvf22-tan_eventlip",
+   "year": 2022,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "MSTP baseline accuracy",
+   "value": 72.1,
+   "unit": "% (from fraction)",
+   "raw": "0.721",
+   "pid": "hal-4183135-neurolip",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t2 transf acc",
+   "value": 69.27,
+   "unit": "percent",
+   "raw": "69.27",
+   "pid": "arxiv-2410.21958",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1912.02671",
+   "key": "p:arxiv-1912.02671",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=low-latency online audio-visual target speaker enhan",
+   "decision": "exclude",
+   "reason": "audio-visual speech enhancement, no recognition decoder"
+  },
+  {
+   "pid": "arxiv-2404.11979",
+   "key": "t:mtgamultiviewtemporalgranularityalignedaggregationforeventbasedlipreading",
+   "title": "MTGA: Multi-View Temporal Granularity Aligned Aggregation for Event-Based Lip-Reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2404.11979 | title=MTGA: Multi-View Temporal Granularity Aligned Aggregation for Event-Based Lip-Reading",
+   "decision": "include",
+   "reason": "[concurrent] (arXiv 2024-04); no training augmentation named",
+   "timing": "concurrent",
+   "design": "none stated"
+  },
+  {
+   "pid": "arxiv-2408.16564",
+   "key": "t:humaninspiredcomputingforrobustandefficientaudiovisualspeechrecognition",
+   "title": "Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2408.16564 | title=Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition | St",
+   "decision": "include",
+   "reason": "[concurrent] (arXiv 2024-08); audio augmentation only (polarity, noise, volume, reverb); no event time masking",
+   "timing": "concurrent",
+   "design": "audio-side augmentation only"
+  },
+  {
+   "pid": "arxiv-2409.10213",
+   "key": "t:neuromorphicfacialanalysiswithcrossmodalsupervision",
+   "title": "Neuromorphic Facial Analysis with Cross-Modal Supervision",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2409.10213 | title=Neuromorphic Facial Analysis with Cross-Modal Supervision | Study.research_objective=F",
+   "decision": "exclude",
+   "reason": "facial analysis (action units, 3D shape), not speech recognition"
+  },
+  {
+   "pid": "arxiv-2410.21958",
+   "key": "t:spatiotemporaltransformersforactionunitclassificationwitheventcameras",
+   "title": "Spatio-temporal Transformers for Action Unit Classification with Event Cameras",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2410.21958 | title=Spatio-temporal Transformers for Action Unit Classification with Event Cameras | Study",
+   "decision": "exclude",
+   "reason": "facial action unit classification, not speech"
+  },
+  {
+   "pid": "arxiv-2604.15718-neurolip",
+   "key": "t:neurolipaneventdrivenspatiotemporallearningframeworkforcrossscenelipmotionbasedv",
+   "title": "NeuroLip: An Event-driven Spatiotemporal Learning Framework for Cross-Scene Lip-Motion-based Visual Speaker Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2604.15718-neurolip | title=NeuroLip: An Event-driven Spatiotemporal Learning Framework for Cross-Scene L",
+   "decision": "exclude",
+   "reason": "speaker recognition from lip motion, not speech decoding"
+  },
+  {
+   "pid": "arxiv-2606-31225-otcfm",
+   "key": "t:afirstexplorationofneuromorphicotcfmformultispeakervsr",
+   "title": "A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR | authors=Chen, Fang, Liu, Xu, Chen, Li, Cai, Che",
+   "decision": "include",
+   "reason": "[later] 2026; version of arxiv-2606.31225",
+   "timing": "later",
+   "design": "not classified"
+  },
+  {
+   "pid": "arxiv-2606.31225",
+   "key": "t:afirstexplorationofneuromorphicotcfmformultispeakervsr",
+   "title": "A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2606.31225v2 | source_url=https://arxiv.org/pdf/2606.31225v2 | title=A First Exploration of Neuromorphic O",
+   "decision": "include",
+   "reason": "[later] 2026; same study as arxiv-2606-31225-otcfm (counted once)",
+   "timing": "later",
+   "design": "not classified"
+  },
+  {
+   "pid": "arxiv-2607-08236-tvta",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading | authors=Zheng, Ren, Wu (Ha",
+   "decision": "include",
+   "reason": "[later] 2026; same study as arxiv-2607.08236 (counted once)",
+   "timing": "later",
+   "design": "not classified"
+  },
+  {
+   "pid": "arxiv-2607.08236",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2607.08236 | paper_version=arXiv:2607.08236v1 | title=TVTA: Trajectory-Aware Viseme-Guided Temporal Aggre",
+   "decision": "include",
+   "reason": "[later] 2026; best DVS-Lip accuracy today",
+   "timing": "later",
+   "design": "not classified"
+  },
+  {
+   "pid": "arxiv-2607.08236-tvta",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading",
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2607.08236-tvta | title=TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Rea",
+   "decision": "include",
+   "reason": "[later] 2026; same study as arxiv-2607.08236 (counted once)",
+   "timing": "later",
+   "design": "not classified"
+  },
+  {
+   "pid": "cea-4613773-sgrulip",
+   "key": "t:neuromorphiclipreadingwithsignedspikinggatedrecurrentunits",
+   "title": "Neuromorphic Lip-reading with signed spiking gated recurrent units",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Neuromorphic Lip-reading with signed spiking gated recurrent units | authors=Dampfhoffer Manon, Mesquida Thomas |",
+   "decision": "include",
+   "reason": "target: crop and flip, 4 spatial masks, zoom, 6 time masks of up to 18 frames",
+   "timing": "target",
+   "design": "several time masks + spatial masks + zoom"
+  },
+  {
+   "pid": "cvf-tan22-dvs-lip-mstp",
+   "key": "t:multigrainedspatiotemporalfeaturesperceivednetworkforeventbasedlipreading",
+   "title": "Multi-grained Spatio-Temporal Features Perceived Network for Event-based Lip-Reading",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-tan22-dvs-lip-mstp | title=Multi-grained Spatio-Temporal Features Perceived Network for Event-based Lip-Rea",
+   "decision": "include",
+   "reason": "prior 2022: random crop and horizontal flip only (Sec. 4.2)",
+   "timing": "prior",
+   "design": "crop and flip"
+  },
+  {
+   "pid": "cvf22-tan_eventlip",
+   "key": "t:multigrainedspatiotemporalfeaturesperceivednetworkforeventbasedlipreading",
+   "title": "Multi-Grained Spatio-Temporal Features Perceived Network for Event-Based Lip-Reading",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf22-tan_eventlip | title=Multi-Grained Spatio-Temporal Features Perceived Network for Event-Based Lip-Reading",
+   "decision": "include",
+   "reason": "prior 2022; same study as cvf-tan22-dvs-lip-mstp (counted once)",
+   "timing": "prior",
+   "design": "crop and flip"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "key": "t:endtoendneuromorphiclipreading",
+   "title": "End-to-end Neuromorphic Lip Reading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=End-to-end Neuromorphic Lip Reading | authors=Bulzomi Hugo, Schweiker Marcel, Gruel Amelie, Martinet Jean | venue=",
+   "decision": "include",
+   "reason": "prior 2023-06: no training augmentation named in the text",
+   "timing": "prior",
+   "design": "none stated"
+  },
+  {
+   "pid": "doi-10.3389-frai.2022.1070964",
+   "key": "t:isolatedsinglesoundlipreadingusingaframebasedcameraandeventbasedcamera",
+   "year": 2022,
+   "title": "Isolated single sound lip-reading using a frame-based camera and event-based camera",
+   "via": [
+    "known item"
+   ],
+   "decision": "include",
+   "reason": "prior (published 2023-01): event-camera lip reading of Japanese single sounds; no augmentation named",
+   "timing": "prior",
+   "design": "none stated"
+  },
+  {
+   "pid": "arxiv-2304.01080",
+   "key": "t:lipsfusaneuromorphicdatasetforaudiovisualsensoryfusionoflipreading",
+   "year": 2023,
+   "title": "LIPSFUS: A neuromorphic dataset for audio-visual sensory fusion of lip reading",
+   "via": [
+    "population of the M06 spiking-decoder topic"
+   ],
+   "decision": "include",
+   "reason": "prior (arXiv 2023-03): event and spiking-audio digit dataset with a CNN classification result; augmentation by shifting and enlarging the temporal window around each word",
+   "timing": "prior",
+   "design": "temporal window shift"
+  }
+ ],
+ "usual_approach": {
+  "design": "no time masking: crop and flip (1), temporal window shift (1), no augmentation named (2)",
+  "n": 4,
+  "n_confirmed": 4,
+  "tier": "confirmed",
+  "population_unique": 4,
+  "pids": [
+   "cvf-tan22-dvs-lip-mstp",
+   "hal-4183135-neurolip",
+   "doi-10.3389-frai.2022.1070964",
+   "arxiv-2304.01080"
+  ],
+  "note": "11 keyword-matched studies plus 2 added (one known item, one from the spiking-decoder population): 9 included (4 prior, 2 [concurrent], 2 [later], the target), 4 excluded (speech enhancement, facial analysis, action units, speaker recognition). 0 of 4 prior mask time intervals or spatial patches; crop and flip 1 (MSTP), temporal window shift 1 (LIPSFUS), no augmentation named 2; 2 prior works cited by the target outside the collection unclassified; neither [concurrent] study in the collection time-masks event frames; MSTP++ (TNNLS 2024, [concurrent], 75.06%) is outside the collection."
+ },
+ "read_fulltext": [
+  {
+   "pid": "cvf-tan22-dvs-lip-mstp",
+   "role": "prior",
+   "loc": "Sec. 4.2",
+   "quote": "random flip them with a probability of 0.5 horizontally for data argumentation in the training phase"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "role": "prior",
+   "loc": "Sec. 3.1-3.3",
+   "quote": "to experiment using T = 30"
+  },
+  {
+   "pid": "doi-10.3389-frai.2022.1070964",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the highest recognition accuracy was obtained in the image of the event-based camera at 60 fps"
+  },
+  {
+   "pid": "arxiv-2304.01080",
+   "role": "prior",
+   "loc": "Sec. II",
+   "quote": "a data augmentation process has been carried out"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Supp. S6",
+   "quote": "we set the number of masks proportional to the sequence length.",
+   "note": "RGB video lip reading, outside the event population: several time masks per sequence"
+  },
+  {
+   "pid": "arxiv-2607.08236",
+   "role": "sota",
+   "loc": "Sec. 4.3, Table 1",
+   "quote": "Table 1 shows that the proposed method achieves an overall accuracy of 77.49% with the student"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 3,
+  "found": 2,
+  "recall": 0.67,
+  "missed": [
+   "doi-10.3389-frai.2022.1070964"
+  ],
+  "note": "missed item added from the known-item list"
+ },
+ "outside_collection_cited_by_target": [
+  {
+   "pid": "cited:g2n2-bmvc2023",
+   "work": "Mesquida et al., G2N2, BMVC 2023 (same group), 69.4% on DVS-Lip with under 1M parameters",
+   "timing": "prior",
+   "design": "not classified"
+  },
+  {
+   "pid": "cited:rnnet-arxiv2303.10770",
+   "work": "Yoo et al., RN-Net, arXiv 2303.10770, reservoir backend on event data",
+   "timing": "prior",
+   "design": "not classified"
+  },
+  {
+   "pid": "cited:eventdrop-ijcai2021",
+   "work": "Gu et al., EventDrop, IJCAI 2021, event dropping in one time interval (event recognition, not speech)",
+   "timing": "prior",
+   "design": "excluded: not a speech decoder"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-2607.08236",
+  "year": 2026,
+  "metric": "top-1 word accuracy, DVS-Lip 10-speaker test set (TVTA student, knowledge distillation)",
+  "value": 77.49,
+  "unit": "%",
+  "timing": "later"
+ },
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 11,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "no time masking: crop and flip (1) or no augmentation named (3)",
+   "n": 4,
+   "tier": "confirmed",
+   "population_unique": 4
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2607.08236",
+   "year": 2026,
+   "metric": "top-1 word accuracy, DVS-Lip 10-speaker test set (TVTA student, knowledge distillation)",
+   "value": 77.49,
+   "unit": "%",
+   "timing": "later"
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-2202.13084",
+   "arxiv-2304.01080",
+   "cvf-tan22-dvs-lip-mstp",
+   "doi-10.3389-frai.2022.1070964",
+   "hal-4183135-neurolip"
+  ],
+  "unread": 0,
+  "confirmed_unique": 9,
+  "known_item_recall": 0.67
+ },
+ "used_by": [
+  "neuromorphic-lip-reading-with-signed-spiking-gated-recurrent-units"
+ ]
+}
