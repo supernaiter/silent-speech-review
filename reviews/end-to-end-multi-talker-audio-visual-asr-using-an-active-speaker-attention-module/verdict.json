@@ -1,0 +1,12 @@
+{
+ "short": "Level with the group's 2021 design on new encoders (14.1% vs 14.5% WER); the encoder swap, not the attention module, carries most of the gain. Face attribution is never scored.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "Two-talker simulated YouTube overlap test set (3601 utterances), WER of end-to-end audio-visual multi-talker recognition with transformer-transducer encoders",
+  "paper": "14.1% WER with the visual context attention model [@rose2022vcam]",
+  "prior_best": "14.5% WER for the 2021 attention-weighted audio-visual multi-talker design [@rose2021overlap] rebuilt with the same encoders in the paper's Table 1",
+  "today": null,
+  "basis": "The 0.4-point (3% relative) lead comes from one run each with no spread, and the 2021 direct-input variant, 6% relative better than attention weighting in 2021, is not rerun; no later work reports on this test set, and later face-attributed results use LRS3 mixtures and another metric."
+ },
+ "position": "On the group's two-talker YouTube overlap test the visual context attention model reaches 14.1% WER against 14.5% for the group's 2021 audio-visual multi-talker design rebuilt with the same transformer encoders [@rose2022vcam; @rose2021overlap], a 3% relative lead from one run each that this review counts as level with the best; no later system reports on this test set. Most of the gain over the 2021 system is the encoder swap, 17.4% to 14.5%, with the attention module adding the last 0.4 points (Tables 1-2)<!--calc-->. Both changed components are standard: one decoding pass per mouth track ties transcripts to faces as 8 of the 10 earlier audio-visual recognizers of simultaneous talkers already did (Appendix), and frame-level face activity read off a recognizer's attention was measured by the same group in 2021 [@braga2021closer], a paper the target does not cite. The matched baseline is missing: like VCAM, the 2021 direct-input variant gives each channel one face, and it beat attention weighting, 16.2% against 17.2% [@rose2021overlap], yet only the weaker variant is rerun. The title claim, text assigned to the correct face, goes unscored in Secs. 3-4, which give no wrong-face rate and no rule for matching hypotheses to references."
+}
