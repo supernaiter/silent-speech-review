@@ -1,0 +1,40 @@
+{
+ "target": "arxiv-2012.03632",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "cued imagery trials (competition recordings)",
+  "M02": "class labels",
+  "M03": "per-subject training",
+  "M04": "five imagined words and phrases",
+  "M05": "64-channel scalp EEG",
+  "M07": "none",
+  "M08": "class label",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "cue identity",
+  "M13": "offline"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-coarse-to-fine-class-grouping",
+   "inclusion_rule": "Decoders that classify imagined, covert or inner speech from scalp EEG into a closed set (words, phrases, syllables, vowels, tones or commands); design compared is the class structure of the decoder: one classifier over the full class set, a coarse group or attribute predicted first and used for the word or token decision, or trials routed to group-specific classifiers. Boundary: intracranial, MEG, fMRI and fNIRS-only studies, perception-only decoding, reviews, datasets without a decoder and analyses without a decoder are excluded; a coarse contrast classified as its own task (for example short versus long word) is not a group step; versions count once; prior = first public before 2020-06; [concurrent] 2020-06 to 2021-06 (target first public 2020-12, arXiv v1); [later] after 2021-06.",
+   "pattern": "(?is)(?=.*\\b(EEG|electroenceph\\w*))(?=.*(imagin\\w* (speech|speaking|word|syllab|vowel|phonem|phrase|pronunciation)|covert(ly)? (speech|speak\\w*|articulat\\w*|word|vowel)|inner speech|unspoken speech|speech imagery|internal(ly)? speech))",
+   "design_field": "class structure (single-stage, group step, routing)",
+   "metric": "five-class accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "bci2020-imagined-speech-benchmark",
+   "inclusion_rule": "As in the topic table, with the window of this target",
+   "pattern": "published pattern",
+   "design_field": "trials scored, subject scope",
+   "metric": "five-class accuracy"
+  }
+ ]
+}

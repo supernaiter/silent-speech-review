@@ -1,0 +1,79 @@
+# Speech Imagery Classification using Length-Wise Training based on Deep Learning
+
+Byeong-Hoo Lee, Do-Yeun Lee, Byeong-Hee Kwon, Ji-Hoon Jeong. 2021 9th International Winter Conference on Brain-Computer Interface (BCI), 2021 (arXiv 2020). [doi:10.1109/BCI51272.2021.9385347](https://doi.org/10.1109/BCI51272.2021.9385347) · [arXiv:2012.03632](https://arxiv.org/abs/2012.03632)
+
+## Verdict
+
+At publication, the 59.47% five-class accuracy on the 2020 BCI Competition Track 3 imagined words and phrases (per subject, 15 subjects, validation trials) [[1]](#ref-1) had no earlier result on these recordings to beat (Appendix) and sat 1.2 points above the authors' own EEGNet rerun at 58.27%<!--calc-->; today the best on the same five classes is 82.6%, the top competition entry on the released test trials [[2]](#ref-2). The one changed component, a length classifier that routes each trial to a short-word or long-word classifier, is standard: predicting a coarse group before the word was done by Saha, Abdul-Mageed and Fels, whose same-model control gained 25 points on 11 tokens [[3]](#ref-3)<!--calc-->, and word length as a cue was reported by Nguyen et al. [[4]](#ref-4). The claim that length-wise training is "proved" efficient does not hold: the lead is far inside the subject spread and no flat model with the same backbone is trained (§ III, Table II). Whether the length contrast is imagery at all is open, since a later analysis of these recordings decoded above chance after imagery had ended and traced short-versus-long decoding to duration-linked artifacts [[5]](#ref-5).
+
+## Against the field, component by component
+
+### M06 Processing and decoding: length-gated word classifiers
+
+**Usual approach:** 20 of the 21 earlier scalp-EEG imagined-speech classifiers (Appendix) train one classifier over the whole class set; Saha, Abdul-Mageed and Fels first predict six binary phonological categories and feed their features to an 11-token classifier [[3]](#ref-3); none routes trials to group-specific classifiers (Appendix). The paper predicts a short (stop, yes) or long group from raw EEG and weights each word classifier's loss by that probability (§ II).
+
+**State of the art:** 82.6% on the five Track 3 classes, the top competition entry (2022 report) with per-subject models on the released test trials [[2]](#ref-2); 23.1 points above the paper on other trials<!--calc-->.
+
+Saha et al. had the control this paper lacks: one model on covariance input versus phonological features, 28.08% against 53.36% on 11 tokens [[3]](#ref-3). Length as the cue is prior too. Nguyen et al. found their highest kappa for one short against one long word, up to 95% on two words, and concluded that "different complexity of the words add an extra degree to discriminate speech imagery" [[4]](#ref-4); Alsaleh's duration feature gained 2.25 to 3.94 points on five words, not significant [[6]](#ref-6). What is new is hard routing with a probability-weighted loss, and nothing isolates it: the backbone is never trained flat, and the length classifier, whose majority rate is 60% since three of five balanced classes are long<!--calc-->, has no reported accuracy (§ III). The authors concede that it confuses same-length words: thank you goes to help me in 0.60 of trials (§ III, Fig. 2). Verdict: standard; the group step and the length cue precede the paper, and the routing has no evidence of its own.
+
+### M12 Evaluation: a 1.2-point lead read as proof
+
+**Usual approach:** No study on the Track 3 recordings preceded this one (Appendix); the competition entries were scored on the released test trials [[2]](#ref-2). The paper uses folds of 48 and 12 trials per class within the 300 training trials and treats the 50 released validation trials as its test set (§ III).
+
+**State of the art:** 82.6% on the released test trials (2022 report) [[2]](#ref-2), unchanged today; the paper never scores them, as the test set was not yet released (§ III).
+
+Table II gives 59.47% (SD 6.86) against EEGNet at 58.27% (SD 9.62), equal medians of 62%, and the paper concludes "it has been proved that length-wise training is efficient" (§ III) with "remarkable improvement" (§ I). The lead is a fifth of either standard deviation; at 50 test trials one trial is 2 points, so the lead is under one trial per subject<!--calc-->, with no seeds or paired test. Fig. 2 disagrees with the table: the proposed model's diagonal averages 54.4% and the three baselines' 51.8%, 48.4% and 53.4%, each 4.3 to 5.1 points below its Table II mean<!--calc-->. With balanced classes that average is accuracy, so the matrices come from another evaluation. Verdict: standard for the protocol; the comparison does not carry the conclusion.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Cued imagined words | Cued imagery trials | – | standard |
+| M02 Training-only supervision | Class labels and a syllable-group label | Class labels | – | standard |
+| M03 Training and adaptation | Per-subject training, AdamW | Per-subject models | – | standard |
+| M04 Use-time action | Five imagined words and phrases | Closed word set | – | standard |
+| M05 Sensors | 64-channel scalp EEG | Multichannel wet EEG | – | standard |
+| M06 Processing and decoding | Length classifier routes to two word CNNs | Single-stage classifier (20) | [[2]](#ref-2) (2022): 82.6%, five classes, released test trials | standard |
+| M07 Lexicon and LM | None | None | – | not applicable |
+| M08 Output | One of five class labels | Class label | – | standard |
+| M09 Confirmation | Offline | Offline | – | not applicable |
+| M10 Correction | Offline | Offline | – | not applicable |
+| M11 Reference construction | Cue identity | Cue identity | – | standard |
+| M12 Evaluation | 5 folds; 50 validation trials as test | No earlier Track 3 study | [[2]](#ref-2) (2022): 82.6%, released test trials | standard |
+| M13 Device and cost | Laboratory EEG amplifier | Laboratory EEG | – | not applicable |
+
+## Where the claims outrun the evidence
+
+- "The length of the word is a clue" (Abstract, § IV) restates Nguyen et al. [[4]](#ref-4). On these recordings Tates et al. kept a median 0.71 for hello versus thank you in the 500 ms after imagery; on Nguyen's data only the short-versus-long condition was elevated (median 0.75), which they attribute to "task-related artifacts introduced by the contrast in word length" [[5]](#ref-5).
+- The hyper-label reads "one syllable and more than two-syllable" (§ I), yet hello, help me and thank you have two syllables each.
+- The temporal kernel "sets the receptive field from 4 Hz to remove ocular artifacts" (§ II.A); a kernel length removes no ocular activity, and the paper reports no artifact handling.
+
+## What the field needs next
+
+- M06: train the same backbone flat and routed on the same folds, and report the length classifier against its 60% majority rate<!--calc-->.
+- M12: score the released Track 3 test trials with repeated seeds and a paired test across the 15 subjects.
+- M12: decode a post-imagery window, as Tates et al. did [[5]](#ref-5), before crediting word length to imagery.
+
+## Questions for the authors
+
+- What accuracy does the length classifier reach, and how often is a trial routed to the wrong word classifier?
+- Were Table II and Fig. 2 computed on the same trials?
+- Why are two-syllable items labelled "more than two-syllable"?
+
+## Appendix: literature search
+
+Target date: arXiv v1, 2020-12; [concurrent] window 2020-06 to 2021-06.
+
+- **M06 / imagined-speech-eeg-coarse-to-fine-class-grouping** (new topic table). Inclusion rule: decoders that classify imagined, covert or inner speech from scalp EEG into a closed set (words, phrases, syllables, vowels, tones or commands); design compared is the class structure: one classifier over the full class set, a coarse group or attribute predicted first and used for the word or token decision, or trials routed to group-specific classifiers; intracranial, MEG, fMRI and fNIRS-only studies, perception-only decoding, reviews, datasets without a decoder and analyses without a decoder excluded; a coarse contrast classified as its own task (for example short versus long word) is not a group step; versions count once. Collection counts: 7,345 unique studies with the slot filled; 377 unique studies from the main-text keyword pattern for scalp EEG and imagined speech over the whole collection; 129 candidates first public by 2022-01 or with an unresolved month (population shared with the imagined-speech EEG classifier table) plus 3 works cited by the target, each given a decision: included 21 prior, 10 [concurrent], 9 [later] and the target; 85 excluded; 5 versions; 1 date unresolved. Design counts (21 prior, labelled per study from the main text, read at the matching passages): single-stage classifier over the full class set 20 of 21; coarse category step feeding word or token classification 1 of 21 [[3]](#ref-3); routing to group-specific classifiers 0 of 21; word length used as a cue 2 of 21 [[4]](#ref-4) [[6]](#ref-6). [concurrent]: 0 of 10 with a group step. The 3 cited works (DaSalla et al. 2009, Torres-García et al. 2016, Chi et al. 2011) have no record in the collection and are excluded from the count. Known-item recall 1.0 (3 of 3). Read: [[3]](#ref-3), [[4]](#ref-4), [[6]](#ref-6) (prior); [[2]](#ref-2) (state of the art).
+- **M12 / bci2020-imagined-speech-benchmark** (topic table, appended). Inclusion rule kept: studies reporting classification results on the 2020 International BCI Competition Track 3 imagined-speech data, classified by the trials scored and the subject scope of training; window of this target added. Collection counts: 6,960 unique studies with the slot filled; 16 unique studies from the record keyword pattern (all years). First public before the target window: 0; [concurrent]: the competition entries (final round 2021-02, report 2022). Known-item recall 0.33 (1 of 3; the target and Lee et al. 2021 were missed and added by identifier). Read: [[2]](#ref-2) (state of the art); [[5]](#ref-5) ([later]).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [speech-imagery-classification-using-length-wise-training-based-on-deep-learning.bib](speech-imagery-classification-using-length-wise-training-based-on-deep-learning.bib).
+
+1. <a id="ref-1"></a>Lee, B., Lee, D., Kwon, B., Jeong, J. “Speech Imagery Classification using Length-Wise Training based on Deep Learning.” *2021 9th International Winter Conference on Brain-Computer Interface (BCI)*, 2021, 1-5. doi:[10.1109/BCI51272.2021.9385347](https://doi.org/10.1109/BCI51272.2021.9385347). arXiv:[2012.03632](https://arxiv.org/abs/2012.03632). Target. arXiv v1 (7 December 2020). [wiki: arxiv-2012.03632](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2012.03632/article.md)
+2. <a id="ref-2"></a>Jeong, J., Cho, J., Lee, Y., Lee, S., Shin, G., Kweon, Y., et al. “2020 International brain-computer interface competition: A review.” *Frontiers in Human Neuroscience*, 2022, 16, 898300. doi:[10.3389/fnhum.2022.898300](https://doi.org/10.3389/fnhum.2022.898300). Later report of the competition entries (final round 2021-02); state of the art for M06 and M12. [later] [wiki: pmc-9354666-bcicomp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-9354666-bcicomp/article.md) [wiki: pmc-9354666-bci2020](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-9354666-bci2020/article.md) [wiki: doi-10.3389-fnhum.2022.898300](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3389-fnhum.2022.898300/article.md)
+3. <a id="ref-3"></a>Saha, P., Abdul-Mageed, M., Fels, S. “SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning.” *Interspeech 2019*, 2019, 141-145. doi:[10.21437/Interspeech.2019-3041](https://doi.org/10.21437/Interspeech.2019-3041). arXiv:[1904.05746](https://arxiv.org/abs/1904.05746). Prior; deciding prior for M06 (phonological categories predicted first as an intermediate step for 11 tokens). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning) [wiki: arxiv-1904.05746](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-1904.05746/article.md) [wiki: isca-saha19_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-saha19_interspeech/article.md)
+4. <a id="ref-4"></a>Nguyen, C. H., Karavas, G. K., Artemiadis, P. “Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features.” *Journal of Neural Engineering*, 2018, 15(1), 016002. doi:[10.1088/1741-2552/aa8235](https://doi.org/10.1088/1741-2552/aa8235). Prior; cited by the target as [27]; word complexity as a discrimination cue. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features) [wiki: doi-10.1088-1741-2552-aa8235](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2552-aa8235/article.md)
+5. <a id="ref-5"></a>Tates, A., Matran-Fernandez, A., Halder, S., Daly, I. “Unpacking the Success of Riemannian Tangent Space Decoding for Speech Imagery.” *IEEE MetroXRAINE 2026 (in press)*, 2026. <https://repository.essex.ac.uk/43678/> Later; post-imagery window control on the Track 3 recordings and on the Nguyen data. [later] [wiki: essex-43678-riemann](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/essex-43678-riemann/article.md)
+6. <a id="ref-6"></a>Alsaleh, M. M. “Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals.” *PhD thesis, The University of Sheffield*, 2019. <https://etheses.whiterose.ac.uk/24588/> Prior; imagination duration as a classification feature. [wiki: oa-W2975100131](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/oa-W2975100131/article.md)
