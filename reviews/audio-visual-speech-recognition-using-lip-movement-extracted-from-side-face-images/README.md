@@ -142,11 +142,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Lip & face video
 
 - [Audio-Visual Speech Recognition in Challenging Environments](../audio-visual-speech-recognition-in-challenging-environments/) (2003). First audio-visual recognizer tested on office-webcam and moving-car video: vision cut babble-noise error in both, but on real car audio its gain was small and inconsistent.
+- [Improving Audio-Visual Speech Recognition with an Infrared Headset](../improving-audio-visual-speech-recognition-with-an-infrared-headset/) (2003). A worn infrared mouth camera cut lip-reading digit error from 31.68% to 22.08% against studio video, but speakers, light and resolution changed too; the authors' later study found it only comparable.
 - [Automatic Lips Reading for Audio-Visual Speech Processing and Recognition](../automatic-lips-reading-for-audio-visual-speech-processing-and-recognition/) (2004). No shared measure: 53.8% on its own 10 words with 5 unseen speakers, below 74.5% for an earlier 10-digit lip reader on unseen speakers; its four lip height and width features explain much of the gap.
 - [DCT-based video features for audio-visual speech recognition](../dct-based-video-features-for-audio-visual-speech-recognition/) (2002). First video-only result on its one-speaker number corpus (28% WER); its finding that DCT beats geometric lip features rests on two different speakers and corpora.
 - [Medium vocabulary continuous audio-visual speech recognition](../medium-vocabulary-continuous-audio-visual-speech-recognition/) (2002). No shared measure: the only result on its Dutch corpus. Video helps in noise, but clean accuracy falls (82.09% vs 83.82% audio-only) and noise weights are set manually from the known noise level.
 - [A New Posterior Based Audio-Visual Integration Method for Robust Speech Recognition](../a-new-posterior-based-audio-visual-integration-method-for-robust-speech-recognition/) (2005). No shared benchmark: tested only on the authors' ten-speaker digit set. Per-frame choice among audio, video and joint streams echoes earlier multi-stream rules; compared only with fixed weights.
-- [A System for Audio-Visual Speech Recognition](../a-system-for-audio-visual-speech-recognition/) (2005). No shared benchmark at publication: 41% visual-only word accuracy on its own 100-word German corpus. Its lip feature had close 1996-97 precursors; no mouth-box DCT baseline, no audio-visual numbers.
 
 ---
 
