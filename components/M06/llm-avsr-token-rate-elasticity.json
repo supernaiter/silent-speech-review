@@ -10327,6 +10327,37 @@
    "quote": "MoME-23/4-MHSA 14.1M 1.9 1.8 2.3 2.2 0.9 0.9 1.3 1.5",
    "by": "omni-avsr-towards-unified-multimodal-speech-recognition-with-large-language-models",
    "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2312.08850",
+   "role": "target",
+   "loc": "Sec. 2.2; Table 2",
+   "quote": "we propose a residual-based prediction module to utilize the video sequence before downsampling for residual calculating",
+   "by": "hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni"
+  },
+  {
+   "pid": "isca-koumparoulis20_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "The FullCNN features are provided at a lower frame rate (decimated by factor d), thus need to be upsampled to match the input video rate.",
+   "by": "hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni",
+   "timing": "prior"
+  },
+  {
+   "pid": "isca-wu21e-cocktail",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "length of the visual features are upsampled by 2 using nearest interpolating strategy",
+   "by": "hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "role": "sota",
+   "loc": "Sec. 7",
+   "quote": "we secure a ROVER cpCER score of 28.06% and obtain the best system score with a cpCER of 28.55%",
+   "by": "hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni",
+   "timing": "concurrent"
   }
  ],
  "known_item_recall": {
@@ -10592,6 +10623,7 @@
  },
  "used_by": [
   "adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms",
+  "hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni",
   "mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition",
   "omni-avsr-towards-unified-multimodal-speech-recognition-with-large-language-models",
   "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p"
@@ -15913,5 +15945,87 @@
   "found": 6,
   "recall": 1.0,
   "missed": []
+ },
+ "inclusion_rule_hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni": "The same VSR/AVSR population of the topic table (739 unique records without the target), classified by whether the recogniser lowers the frame rate of the visual stream inside the network to save computation and restores the full rate before fusion or decoding (down-up sampling), lowers it without restoring it, or only matches stream rates. Labels come from reading every main-text keyword match (down-, sub- or up-sampling, decimation, lower or reduced frame rate, frame skipping, within 160 characters of a video, visual, lip, mouth or frame term; reference lists cut) for prior, [concurrent] and date-unresolved records. Boundary: rate matching between audio and video by interpolation, repetition, deconvolution or audio subsampling is not a down-up design; spatial image resizing and frame-rate normalisation of the data are not; perception, neuroimaging, enhancement, separation, resynthesis and survey records are excluded; duplicate records of one paper count once.",
+ "dated_design_counts_hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni": {
+  "cutoffs": "first public relative to the target (2023-12, arXiv:2312.08850v1, 14 Dec 2023): prior before 2023-06, [concurrent] 2023-06 to 2024-06, [later] after 2024-06; month from the arXiv id, else the year in the conference id or record (2023 or 2024 without a month: date unresolved); versions merged by record key and by real title; target excluded",
+  "population_unique": 739,
+  "bins": {
+   "prior": 398,
+   "concurrent": 52,
+   "unresolved": 70,
+   "later": 219
+  },
+  "with_text": {
+   "prior": 258,
+   "concurrent": 49,
+   "unresolved": 24,
+   "later": 168
+  },
+  "keyword_matches": {
+   "prior": 59,
+   "concurrent": 11,
+   "unresolved": 5,
+   "later": 40
+  },
+  "prior_read": {
+   "records_with_matches": 59,
+   "duplicate_records_merged": 3,
+   "excluded_non_recognisers": 7,
+   "recognisers": 49,
+   "down_up_for_computation": 1,
+   "down_up_pids": [
+    "isca-koumparoulis20_interspeech"
+   ],
+   "reduced_rate_without_restoration": 0,
+   "other": 48,
+   "other_note": "stream-rate matching (video interpolated, repeated or deconvolved up to the audio rate, or audio subsampled to the video rate), image resizing, frame-rate normalisation of the data, or a face-detector frame-rate mention (isca-koumparoulis19_interspeech)"
+  },
+  "concurrent_read": {
+   "records_with_matches": 11,
+   "excluded_non_recognisers": 2,
+   "down_up_for_computation": 0,
+   "reduced_rate_without_restoration": 1,
+   "reduced_rate_pids": [
+    "arxiv-2405.12983"
+   ],
+   "note": "arXiv:2405.12983 subsamples both streams to an 80 ms rate inside a Fast Conformer AVSR encoder and does not restore it; IIANet (separation) and Learn2Talk (talking-face synthesis) excluded"
+  },
+  "unresolved_read": {
+   "records_with_matches": 5,
+   "down_up_for_computation": 0
+  },
+  "later": "keyword matches, not classified"
+ },
+ "usual_approach_hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni": {
+  "design": "visual stream kept at the camera frame rate through front-end and encoder; streams aligned by upsampling video or subsampling audio",
+  "n": 48,
+  "tier": "pattern match",
+  "population_unique": 49,
+  "pids": [
+   "arxiv-2102.06657",
+   "arxiv-1810.00108",
+   "isca-wu21e_interspeech"
+  ],
+  "note": "49 prior recognisers with a main-text keyword match read at the matching passage: 48 keep the full visual rate (rate matching, resizing, data frame-rate normalisation); 1 runs its expensive visual CNN at a decimated rate and restores it with a cheap per-frame CNN (same principle, different design: only one CNN decimated) (MultiRate Ensemble, isca-koumparoulis20_interspeech, VSR on TCD-TIMIT). [Concurrent] 0 down-up designs; 1 lowers both rates without restoring them (arXiv:2405.12983)."
+ },
+ "state_of_the_art_hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni": {
+  "pid": "arxiv-2403.04245",
+  "year": 2024,
+  "timing": "concurrent",
+  "confirmed_in_text": true,
+  "metric": "MISP2022 session-level AVSR cpCER, best single system (own diarization, 1,000 h, full-rate visual stream); 28.06% with ROVER. No matched-condition result exists for a down-up sampled AVSR model other than the target (32.0% Eval_sd at full rate, 4x down-up results only on dev sets)",
+  "value": 28.55,
+  "unit": "% cpCER"
+ },
+ "known_item_recall_hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni": {
+  "seeds": [
+   "isca-koumparoulis20_interspeech"
+  ],
+  "matched": [
+   "isca-koumparoulis20_interspeech"
+  ],
+  "recall": 1.0,
+  "note": "known earlier down-up design found by the keyword run"
  }
 }
