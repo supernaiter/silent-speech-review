@@ -1,0 +1,12 @@
+{
+ "short": "Best result at publication for speech from one speaker's vocal-tract MRI (33.4% WER vs 69.5%), but half the gain comes from the new decoding path, not the multi-sensor pre-training it credits.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "speech synthesized from midsagittal MRI contours of one speaker of the USC 75-speaker corpus, the 200-11-25 split of the group's 2023 system, scored by Whisper Large WER on the 12 sentence test utterances",
+  "paper": "33.4% WER (20.1% CER) [@wu2024multimodal]",
+  "prior_best": "69.5% WER (48.2% CER) for the re-run of the group's 2023 vocoder on the same 12 utterances; that paper reported 69.2% CER on all 25 test utterances [@wu2023deep]",
+  "today": "no later result on this split; under other conditions image input reaches 4.5-11.1% read-speech dWER on held-out speakers of the same corpus [@otani2026speaker]",
+  "basis": "The only earlier system scored on this speaker is the group's 2023 vocoder, re-run by the authors with the same recognizer and test utterances."
+ },
+ "position": "On the one-speaker MRI split of the group's 2023 system, the best model reaches 33.4% Whisper WER on the 12 sentence test utterances against 69.5% for a re-run of that system (Table 3) [@wu2024multimodal], whose own paper reported 69.2% CER on all 25 [@wu2023deep]: the best result on this speaker at publication and still the reference for this split, while image input on held-out speakers of the same corpus now reaches 4.5-11.1% dWER [@otani2026speaker]. The changed component, pre-training one encoder on articulatory datasets recorded separately with different sensors (M03), is ahead by design: none of 68 earlier articulatory-to-speech studies trains across separately recorded sensor datasets (Appendix). The new MRI decoding path, speech units followed by a vocoder trained on audio alone (M06), is standard, taken from EMG work [@scheck2023multi], and carries more than half of the headline gain<!--calc-->. The abstract credits all 36 WER points to transfer learning, the claim that every multimodal model beats the unimodal one on every metric is contradicted by Table 4, and the 33.4% is the best of four configurations scored on 12 utterances."
+}
