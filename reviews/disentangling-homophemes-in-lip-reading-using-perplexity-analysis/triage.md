@@ -1,0 +1,10 @@
+# Triage of the evaluation (2026-12-12)
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accepted | The IEEE Access paper (Sec. II, ref [26]) describes the group's 2019 ICSIE LSTM as taking visemes as input and predicting words; Sensors 2021 cites it as [20]. It is a prior with a separate unit-to-word stage and a recurrent network trained on the task's text. Added to the population (14 decoders: statistical 11, recurrent 1, not named 2, pre-trained 0; perfect-input tests 2) and cited; the design claim is narrowed to "pre-trained language model". M07 stays ahead on that wording. A question about the uncited 2019 converter was added. | Verdict s2, M07 Usual approach, Appendix, slots M07, audit slug keys, extra.json, verdict.short, linkedin.txt, Questions |
+| 2 | accepted | Earlier character decoders [afouras2018deeplip, afouras2018deep] decode with recurrent LMs trained on corpus text (topic-table reads). | M07 Usual approach |
+| 3 | accepted | The concurrent IEEE Access system contains the same GPT converter. M07 now says the design appeared publicly days earlier there, and that concurrent work does not take it away; the verdict stays ahead. Aligning the published Access review's M07 verdict is left to the caller. | M07 evidence paragraph |
+| 4 | accepted | Peymanfard arXiv v1 is 2021-04, which is concurrent; the audit is moved to concurrent. Table II gives 37% WER (26% CER) on known LRS2 visemes for a model trained on LRS2 text; this is added to the standing as a concurrent comparator. The OpenSubtitles row is not used. | Verdict s1, verdict.json standing basis, audit design_counts and read_fulltext, Appendix counts, refs note |
+| 5 | accepted | The Sec. 1 sentence is a typo, since Sec. 3.5 defines Scenario 1 with known boundaries. It is dropped from the claims list and asked as a wording question. | Claims bullet 3, Questions |
+| 6 | accepted | The 9.9% result is boundary-given, so the M06 state-of-the-art cell is set to "–". | slots M06 sota, M06 State of the art line |
