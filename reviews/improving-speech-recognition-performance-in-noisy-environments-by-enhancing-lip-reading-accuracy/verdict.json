@@ -1,0 +1,12 @@
+{
+ "short": "Nominally best at 0 dB babble on LRS2 in early 2023 (22.4% error vs a copied 24.5%) but behind on clean speech (2.8% vs 2.6%); both new parts are borrowed and the fusion is never tested alone.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Audio-visual speech recognition on the LRS2 test set without an external language model, with babble synthesized from 20 LRS2 utterances at 0 dB SNR (clean speech as the second condition)",
+  "paper": "22.4% WER at 0 dB babble, 2.8% clean (Tables 4-5) [@li2023improving]",
+  "prior_best": "24.5% at 0 dB babble and 2.6% clean [@pan2022unimodal]",
+  "today": "19.5% at 0 dB and 2.1% clean under the same babble recipe [@yang2023improved]; 1.4% clean LRS2 with Whisper pre-training [@rouditchenko2024whisperflamingo]",
+  "basis": "A nominal 2.1-point lead at 0 dB, but the baseline value is copied from its paper rather than rerun on the authors own noise draw (their audio-only row differs at 5 dB), and the system is 0.2 points behind the same baseline on clean speech."
+ },
+ "position": "On LRS2 audio-visual recognition without a language model the system [@li2023improving] was nominally the best at 0 dB babble when it appeared, 22.4% WER against 24.5% for its baseline (copied, not rerun on the same noise draw), but behind it on clean speech, 2.8% against 2.6% [@pan2022unimodal]; today the same 0 dB recipe stands at 19.5% [@yang2023improved] [later] and clean LRS2 at 1.4% with Whisper's 680k-hour audio pre-training [@rouditchenko2024whisperflamingo] [later]. Both changed components are borrowed and standard: the lip reader's audio memory is MVM's [@kim2022distinguishing], adopted unchanged (Sec. 3.2.2), and the fusion is a joint cross-attention model from emotion recognition [@praveen2022joint], new to 131 earlier audio-visual recognisers (Appendix) but never tested on its own; neither carries a demonstrated share of the lead. The best-supported result is the lip reader's 43.2% to 40.1% over the front end it reuses; clean-speech parity rests on listing the baseline at 2.8% although Sec. 2.2 gives 2.6%."
+}
