@@ -140,12 +140,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Other sensors
 
+- [Towards an Intraoral-Based Silent Speech Restoration System for Post-laryngectomy Voice Replacement](../towards-an-intraoral-based-silent-speech-restoration-system-for-post-laryngectomy-voice-replacement/) (2017). Below the best at publication (about 85.5% vs 92.5% word accuracy on digits for the group's headset, same speaker), yet the best figure with magnets in the mouth; one speaker.
 - [A Real-Time Silent Speech System for Voice Restoration after Total Laryngectomy](../a-real-time-silent-speech-system-for-voice-restoration-after-total-laryngectomy/) (2018). Adds no new result: its 75% and 92% intelligibility repeat the group's 2017 test, from whispered output its methods never mention; the phone app's real-time claim has no timings or scored output.
 - [Articulatory-to-Speech Conversion Using Bi-directional Long Short-term Memory](../articulatory-to-speech-conversion-using-bi-directional-long-short-term-memory/) (2018). No matched benchmark at the time: 30.1% listener WER from EMA alone on the full mngu0 split; predicting F0 and voicing from articulation predates it, and its superiority claims rest on other data.
 - [BioKIT - Real-time Decoder for Biosignal Processing](../biokit-real-time-decoder-for-biosignal-processing/) (2014). EMG word error rate of 20.88% came within a point of the group's earlier 19.96% on other sessions; the new decoder runs an old recipe, and real time is never measured on EMG.
 - [Conversion from Facial Myoelectric Signals to Speech: A Unit Selection Approach](../conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach/) (2014). Level with the group's earlier Gaussian mapping on two shared sessions (5.75/5.19 vs 5.92/5.6 dB), on 20 and 13 utterances that also set the unit settings; claimed naturalness gain unmeasured.
 - [Permanent Magnetic Articulograph (PMA) vs Electromagnetic Articulograph (EMA) in Articulation-to-Speech Synthesis for Silent Speech Interface](../permanent-magnetic-articulograph-pma-vs-electromagnetic-articulograph-ema-in-articulation-to-speech/) (2019). First test of a wireless magnet tongue tracker against a commercial coil tracker for speech synthesis; the ranking is confounded by different speakers, labs and audio rates.
-- [Performance of the MVOCA Silent Speech Interface Across Multiple Speakers](../performance-of-the-mvoca-silent-speech-interface-across-multiple-speakers/) (2013). Three speakers reached 82.7-91.0% on a new 71-word minimal-pair set, matching no earlier test; ten-speaker magnetic recognition existed, and the voicing claim rests on read-aloud speech.
 
 ---
 
