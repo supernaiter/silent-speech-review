@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-2306.10567",
+ "first_public": "2023-06",
+ "window": "prior before 2022-12; [concurrent] 2022-12 to 2023-12; [later] after 2023-12",
+ "population": "AVSR decoders named in the title or study summary (shared population of the fusion and auxiliary-supervision topic tables), versions merged, target excluded, Ngiam et al. 2011 added: 275 unique studies (127 prior, 24 [concurrent], 113 [later], 11 date unresolved).",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "voiced LRS3 and LRS2 speech",
+  "M03": "from scratch, or AV-HuBERT Large noise-augmented fine-tuning; MUSAN 0 dB at probability 0.25",
+  "M04": "voiced speech, face visible",
+  "M05": "microphone and face video",
+  "M07": "no language model, beam 50",
+  "M08": "1,000 unigram subword units",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS3 and LRS2 transcripts",
+  "M12": "four noise types at five SNRs, one run per result",
+  "M13": "469M parameters, offline"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "avsr-visual-stream-auxiliary-supervision",
+   "reuse": "components/M02/avsr-visual-stream-auxiliary-supervision.json",
+   "inclusion_rule": "AVSR decoders of the shared population labelled for (a) a training-only adversarial objective against a modality discriminator and (b) a training-only contrastive or mutual-information term between audio, visual or fused frames in decoder training (pre-training-only use recorded separately); GAN losses on generated signals, GAN augmentation, MMI training and feature selection are other senses; whole collection searched for discriminator wording.",
+   "metric": "N-WER (%) on LRS3, four noise types x five SNRs, and clean WER",
+   "better": "lower"
+  },
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "AVSR decoders of the shared population labelled for a shared (modality-invariant or joint) representation of both streams that is fused or decoded from; concatenation with a projection or a fusion network excluded.",
+   "metric": "N-WER (%) on LRS3, same protocol",
+   "better": "lower"
+  }
+ ]
+}

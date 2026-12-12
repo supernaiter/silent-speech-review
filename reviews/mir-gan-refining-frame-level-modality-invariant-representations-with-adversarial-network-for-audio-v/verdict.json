@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best on noisy LRS3 at publication (5.6% vs 5.8% word error); its adversarial modality discriminator is new and helps untrained encoders but adds 0.2 points or less to pre-trained ones.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "LRS3 AVSR, N-WER averaged over babble, speech, music and natural noise at -10 to 10 dB; AV-HuBERT Large pre-trained on noise-augmented LRS3 + VoxCeleb2, 433 h labelled, no language model",
+  "paper": "5.6% N-WER, 1.2% clean (Table 1)",
+  "prior_best": "5.8% N-WER, 1.4% clean AV-HuBERT [@shi2022robust]; 1.2% clean u-HuBERT [@hsu2022uhubert] and VATLM [@zhu2024vatlm]",
+  "today": "4.2% N-WER [@kim2025mohave]",
+  "basis": "Same encoder, labels and noise protocol; the 0.2-point noisy lead comes from one run per result and shrinks to 0.1 against a later re-measurement of the same encoder (5.7%), and the clean result ties earlier systems."
+ },
+ "position": "On the shared noisy LRS3 protocol (word error averaged over four noise types at -10 to 10 dB, noise-augmented AV-HuBERT Large encoder, 433 h labelled, no language model), MIR-GAN [@hu2023mirgan] stood level with the best at publication, 5.6% against 5.8% for AV-HuBERT [@shi2022robust] and 1.2% clean, equal to u-HuBERT [@hsu2022uhubert] and VATLM [@zhu2024vatlm]; today the best on this protocol is 4.2% [@kim2025mohave] [later]. The new component is the training-only adversarial objective against a per-frame modality discriminator (M02): ahead by design, since none of 127 earlier audio-visual recognizers trains one (Appendix), and without pre-training removing it raises noisy WER from 11.7% to 13.3% (Table 3). The shared stream that the discriminator acts on, fused with the two per-modality streams (M06), is standard: shared audio-visual representations date back to a 2011 bimodal autoencoder [@ngiam2011multimodal]. With the pre-trained encoder the whole method moves the result by 0.2 points from one run per result, and a later re-measurement of the same encoder at 5.7% leaves 0.1 point [@kim2025mohave]. The LRS2 lead of 2.2% against 2.6% omits VATLM at 2.3% and AV-HuBERT Large at 2.5% [@zhu2024vatlm]."
+}
