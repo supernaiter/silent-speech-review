@@ -1,0 +1,11 @@
+# Triage of the independent evaluation
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accepted | Cho and Brennan 2025 (Neuropsychologia 213:109150, DOI checked; abstract): EEG of 18 Korean-English bilinguals reading words; "decoding of lexical items and tense did not generalize between the two languages". Written words, so not a matched condition, but it is the closest later test. | Verdict sentence 1; M03 State of the art; standing.today and basis; slots M03 note; short; audit candidates (later) and read_fulltext; linkedin.txt |
+| 2 | accepted | Methods: group statistics are a binomial count of individually significant subjects, n = 16, p = 0.05. Three significant of 16 give p of about 0.04 and four about 0.007 (own arithmetic, marked). The per-window count is not reported (Fig. 4). M03 stays ahead under first demonstration. | M03 verdict paragraph; claims bullet "Effect size against wording"; linkedin.txt |
+| 3 | accepted | Simanova et al. 2014 (Cereb. Cortex, online 2012-10) and Akama et al. 2012 (Front. Neuroinform.). Abstracts checked: both decode semantic category across spoken and written word sessions or modalities from fMRI, so both fall inside the stated rule. The prior population becomes 6; category-level transfer 4 of 6; the verdict is unchanged. | M03 Usual approach; Appendix counts; audit dated_population, usual_approach and candidates; slots M03 counts; extra.json |
+| 4 | accepted | Buchweitz et al. 2012 (Brain Lang. 120:282-289; PMC4620940 checked). Participants viewed written Portuguese and English nouns; cross-language rank accuracy was .68 and .72. It is the design origin but lies outside the heard-word rule. | Verdict sentence 2; standing.prior_best; Appendix ("reading studies outside the rule"); audit candidates (excluded) |
+| 5 | accepted in part | The process-note wording is removed from the Appendix sentence and the six reference notes; each now states its substance (signal, task). The references are kept, because the ahead verdict depends on the topic table's earlier reads being cited. | Appendix last sentence; refs.json notes |
+| 6 | accepted | Crossref: TNNLS 35(2):2772-2782, 2024. | refs.json (LipSound2) |
+| 7 | accepted | Discussion: "may reflect effects specific to our paradigm ... may have led to e.g., subvocal rehearsal". | Claims bullet "One window carries the claim" |

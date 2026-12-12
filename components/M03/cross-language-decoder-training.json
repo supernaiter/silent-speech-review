@@ -17738,6 +17738,13 @@
    "loc": "Table 7",
    "quote": "Proposed Method 5,512 152 ✓ 49.7",
    "timing": "concurrent"
+  },
+  {
+   "pid": "pmc-25146-brainwave",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The analysis consisted of averaging over trials to create prototypes and test samples",
+   "used_by": "eeg-decoding-of-spoken-words-in-bilingual-listeners"
   }
  ],
  "known_item_recall": {
@@ -17846,6 +17853,7 @@
  },
  "used_by": [
   "a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages",
+  "eeg-decoding-of-spoken-words-in-bilingual-listeners",
   "exploring-language-dependency-in-ultrasound-to-speech-synthesis",
   "lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua"
  ],
@@ -18194,5 +18202,681 @@
    "[32] Chen 2019"
   ],
   "decision": "none of the cited articulatory or video decoders tests a language absent from training; [18] compares an English-trained and a Hungarian-trained vocoder on Hungarian speakers; [32] is acoustic text-to-speech (outside the setting)."
- }
+ },
+ "inclusion_rule_eeg-decoding-of-spoken-words-in-bilingual-listeners": "Setting widened for this target (first public 2015-02-06): non-invasive neural decoders (scalp EEG, MEG, fMRI, fNIRS) of heard words or of the meaning of heard words (word identity or semantic category), in addition to the two-language production decoders of the topic table. Design compared: what the decoder is trained on relative to the test items: the same word forms only (held-out trials of the trained words); a different word form of the trained meaning at category level (other modality or unseen exemplar); or a different word form at item level (translation equivalent in another language). Boundary: speech sounds, syllables, vowels, voices and sentences without word-level classes, reading-only or picture-only studies, intracranial recordings (checked separately for cross-language precedents), studies without a decoder, reviews and simulations are excluded; versions counted once. prior = first public before 2014-08-06, [concurrent] 2014-08-06 to 2015-08-06, [later] after 2015-08-06.",
+ "dated_population_eeg-decoding-of-spoken-words-in-bilingual-listeners": {
+  "prior_unique": 6,
+  "prior": {
+   "pmc-25146-brainwave": {
+    "first_public": "1997",
+    "signal": "EEG and MEG",
+    "same_forms": true,
+    "category_transfer": false,
+    "item_cross_language": false
+   },
+   "simanova2010identifying": {
+    "first_public": "2010-12",
+    "signal": "scalp EEG",
+    "same_forms": true,
+    "category_transfer": true,
+    "item_cross_language": false,
+    "note": "unseen-exemplar category test; one model fitted jointly on three modalities for four selected subjects"
+   },
+   "chan2011decoding": {
+    "first_public": "2010-10",
+    "signal": "MEG and scalp EEG",
+    "same_forms": true,
+    "category_transfer": true,
+    "item_cross_language": false,
+    "note": "trained on spoken words, tested on written words, living versus non-living, 67.7%"
+   },
+   "simanova2014modality": {
+    "first_public": "2012-10",
+    "signal": "fMRI",
+    "same_forms": true,
+    "category_transfer": true,
+    "item_cross_language": false
+   },
+   "akama2012decoding": {
+    "first_public": "2012-08",
+    "signal": "fMRI",
+    "same_forms": true,
+    "category_transfer": true,
+    "item_cross_language": false
+   },
+   "correia2014brain": {
+    "first_public": "2014-01",
+    "signal": "fMRI",
+    "same_forms": true,
+    "category_transfer": false,
+    "item_cross_language": true,
+    "note": "same group; same four animal nouns, three speakers, Dutch and English"
+   }
+  },
+  "two_language_production_decoders_prior": 0,
+  "two_language_production_note": "All two-language decoders in the topic table are first public in 2019 or later.",
+  "concurrent": 0,
+  "later_cross_language_neural": [
+   "doi-10.1038-s41551-024-01207-5",
+   "pmc-13326865-grammar",
+   "cho2025decoding"
+  ],
+  "design_origin": "buchweitz2012identifying (fMRI, written nouns, item-level cross-language decoding; outside the heard-word rule)",
+  "intracranial_check": "Whole-collection main-text search over intracranial studies finds no cross-language decoder before 2016."
+ },
+ "usual_approach_eeg-decoding-of-spoken-words-in-bilingual-listeners": {
+  "design": "decoder scored on held-out trials of the same word forms it was trained on",
+  "n": 6,
+  "tier": "confirmed",
+  "population_unique": 6,
+  "pids": [
+   "pmc-25146-brainwave",
+   "simanova2010identifying",
+   "chan2011decoding",
+   "akama2012decoding",
+   "simanova2014modality",
+   "correia2014brain"
+  ],
+  "note": "Same word forms 6 of 6 prior studies; transfer of meaning to another word form at category level 4 of 6 (Chan et al. 2011; Simanova et al. 2010; Akama et al. 2012; Simanova et al. 2014); item-level transfer across languages 1 of 6 (Correia et al. 2014, fMRI, same group); item-level transfer across languages from scalp EEG or MEG 0 of 3."
+ },
+ "state_of_the_art_eeg-decoding-of-spoken-words-in-bilingual-listeners": {
+  "pid": "chan2011decoding",
+  "year": 2011,
+  "timing": "prior",
+  "metric": "nearest earlier transfer of word meaning across input forms from MEG and EEG: binary living versus non-living category, trained on spoken words, tested on written words, 9 participants",
+  "value": 67.7,
+  "unit": "% accuracy (mean over 9 participants)",
+  "note": "Not the same task: category level, not item level, and across modality, not across language. No earlier or later study in the population reports item-level cross-language decoding of heard words from scalp EEG or MEG; the closest [later] test, EEG of bilinguals reading words (Cho and Brennan 2025), found no transfer of lexical items between languages; [later] cross-language transfer exists for attempted speech from ECoG (Silva et al. 2024) and for grammatical inflection in produced speech from MEG (Chen and Blanco-Elorrieta 2026)."
+ },
+ "candidates_eeg-decoding-of-spoken-words-in-bilingual-listeners": [
+  {
+   "pid": "arxiv-2003.09374",
+   "year": null,
+   "title": "A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "arxiv-2003.10433",
+   "year": null,
+   "title": "Decoding Imagined Speech using Wavelet Features and Deep Neural Networks",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "arxiv-2009.02110",
+   "year": null,
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "arxiv-2306.10854",
+   "year": null,
+   "title": "Performance of data-driven inner speech decoding with same-task EEG-fMRI data fusion and bimodal mod",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "arxiv-2405.02165",
+   "year": null,
+   "title": "EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "arxiv-2410.20916",
+   "year": null,
+   "title": "NeuGPT: Unified multi-modal Neural GPT",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "arxiv-2412.06695",
+   "year": null,
+   "title": "Towards Brain Passage Retrieval -- An Investigation of EEG Query Representations",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "year": null,
+   "title": "",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "arxiv-2501.10402",
+   "year": null,
+   "title": "SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "arxiv-2506.00854",
+   "year": null,
+   "title": "EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language M",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "arxiv-2510.24733",
+   "year": null,
+   "title": "Decoding non-invasive brain activity with novel deep-learning approaches",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "arxiv-2602.02494",
+   "year": null,
+   "title": "MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "arxiv-2609.10296",
+   "year": null,
+   "title": "The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "doi-10.1016-j.bandl.2013.05.009",
+   "year": 2013,
+   "title": "Neural correlates of audiovisual speech processing in a second language",
+   "via": "main-text keyword match",
+   "decision": "exclude",
+   "reason": "fMRI activation study of audiovisual speech in a second language; no decoder"
+  },
+  {
+   "pid": "doi-10.1016-j.bspc.2026.109475",
+   "year": null,
+   "title": "Progressive transfer learning Unifies Multi-Corpus EEG for robust and scalable Imagined-Speech decod",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06213-z",
+   "year": null,
+   "title": "",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06346-1",
+   "year": null,
+   "title": "",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "doi-10.1038-s41598-021-03611-2",
+   "year": null,
+   "title": "",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3026579",
+   "year": null,
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3116196",
+   "year": null,
+   "title": "Decoding Imagined Speech From EEG Using Transfer Learning",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2025.1565848",
+   "year": null,
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "doi-10.3390-app14177720",
+   "year": null,
+   "title": "Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "isca-dash19_interspeech",
+   "year": null,
+   "title": "Towards a Speaker Independent Speech-BCI Using Speaker Adaptation",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "isca-geng25b_interspeech",
+   "year": null,
+   "title": "EEG-based Voice Conversion: Hearing the Voice of Your Brain",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "isca-grootswagers13_interspeech",
+   "year": null,
+   "title": "Word Identification using Phonetic Features: towards a method to support multivariate fMRI speech de",
+   "via": "main-text keyword match",
+   "decision": "exclude",
+   "reason": "word identification simulated from articulatory class labels on a text corpus; no brain recordings"
+  },
+  {
+   "pid": "oa-W138214614",
+   "year": 2011,
+   "title": "Multi-Level Audio-Visual Interactions in Speech and Language Perception",
+   "via": "main-text keyword match",
+   "decision": "exclude",
+   "reason": "review chapter on audiovisual speech perception"
+  },
+  {
+   "pid": "oa-W1487129581",
+   "year": 2007,
+   "title": "FMRI Studies of Effects of Hearing Status on",
+   "via": "main-text keyword match",
+   "decision": "exclude",
+   "reason": "review of fMRI studies of hearing status"
+  },
+  {
+   "pid": "pmc-2394569-cortcirc",
+   "year": 2008,
+   "title": "Cortical circuits for silent speechreading in deaf and hearing people",
+   "via": "main-text keyword match",
+   "decision": "exclude",
+   "reason": "fMRI activation study of speechreading; no decoder"
+  },
+  {
+   "pid": "pmc-2394569-speechreadcirc",
+   "year": 2008,
+   "title": "Cortical circuits for silent speechreading in deaf and hearing people",
+   "via": "main-text keyword match",
+   "decision": "exclude",
+   "reason": "version of pmc-2394569-cortcirc"
+  },
+  {
+   "pid": "pmc-3398395-pricereview",
+   "year": 2012,
+   "title": "A review and synthesis of the first 20 years of PET and fMRI studies of heard speech, spoken languag",
+   "via": "main-text keyword match",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "pmc-4319403-bilingual",
+   "year": 2015,
+   "title": "EEG decoding of spoken words in bilingual listeners",
+   "via": "main-text keyword match",
+   "decision": "target",
+   "reason": "target"
+  },
+  {
+   "pid": "pmc-4538954-innerspeechrev",
+   "year": 2015,
+   "title": "Inner Speech: Development, Cognitive Functions, Phenomenology, and Neurobiology",
+   "via": "main-text keyword match",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "pmc-4569142-presrate",
+   "year": 2015,
+   "title": "Effects of Presentation Rate and Attention on Auditory Discrimination",
+   "via": "main-text keyword match",
+   "decision": "exclude",
+   "reason": "ERP study; term appears in background only"
+  },
+  {
+   "pid": "pmc-4872821-rhymedeaf",
+   "year": 2013,
+   "title": "The neurobiology of rhyme judgment by deaf and hearing adults: an ERP study",
+   "via": "main-text keyword match",
+   "decision": "exclude",
+   "reason": "ERP study; term appears in discussion only"
+  },
+  {
+   "pid": "pmc-5618253-covertverb",
+   "year": 2010,
+   "title": "A group independent component analysis of covert verb generation in children: a functional magnetic ",
+   "via": "main-text keyword match",
+   "decision": "exclude",
+   "reason": "fMRI independent component analysis; no decoder"
+  },
+  {
+   "pid": "zenodo-23184990-lingframe",
+   "year": null,
+   "title": "Machines Can Produce What We Speak in the Brain: A Linguistic Framework for Decoding Inner Speech",
+   "via": "main-text keyword match",
+   "decision": "later",
+   "reason": "first public 2016 or later"
+  },
+  {
+   "pid": "correia2014brain",
+   "year": 2014,
+   "first_public": "2014-01",
+   "title": "Brain-based translation: fMRI decoding of spoken words in bilinguals",
+   "via": "target reference list",
+   "decision": "include",
+   "reason": "fMRI decoder of heard nouns; item-level test across Dutch and English and leave-one-speaker-out (target ref.; read at the abstract)"
+  },
+  {
+   "pid": "chan2011decoding",
+   "year": 2010,
+   "first_public": "2010-10",
+   "title": "Decoding word and category-specific spatiotemporal representations from MEG and EEG",
+   "via": "target reference list",
+   "decision": "include",
+   "reason": "MEG and EEG decoder of heard and read words; spoken-to-written transfer of semantic category (target ref.; read)"
+  },
+  {
+   "pid": "simanova2010identifying",
+   "year": 2010,
+   "first_public": "2010-12",
+   "title": "Identifying object categories from event-related EEG",
+   "via": "target reference list",
+   "decision": "include",
+   "reason": "EEG decoder of semantic category from spoken words, written words and pictures; unseen-exemplar test and joint cross-modal model (target ref.; read)"
+  },
+  {
+   "pid": "formisano2008who",
+   "year": 2008,
+   "first_public": "2008",
+   "title": "formisano2008who",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "fMRI decoding of vowels and speaker identity; speech sounds, not words"
+  },
+  {
+   "pid": "hausfeld2012pattern",
+   "year": 2012,
+   "first_public": "2012",
+   "title": "hausfeld2012pattern",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "EEG decoding of vowels and speakers; speech sounds, not words"
+  },
+  {
+   "pid": "bonte2009dynamic",
+   "year": 2009,
+   "first_public": "2009",
+   "title": "bonte2009dynamic",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "EEG analysis of vowel and speaker encoding; speech sounds, not words"
+  },
+  {
+   "pid": "bonte2014task",
+   "year": 2014,
+   "first_public": "2014",
+   "title": "bonte2014task",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "fMRI decoding of speaker and vowel identity; speech sounds, not words"
+  },
+  {
+   "pid": "kilianhutten2011auditory",
+   "year": 2011,
+   "first_public": "2011",
+   "title": "kilianhutten2011auditory",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "fMRI decoding of the perceived category of ambiguous speech sounds; not words"
+  },
+  {
+   "pid": "luo2007phase",
+   "year": 2007,
+   "first_public": "2007",
+   "title": "luo2007phase",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "MEG discrimination of heard sentences; sentence identity, not words"
+  },
+  {
+   "pid": "herrmann2012auditory",
+   "year": 2012,
+   "first_public": "2012",
+   "title": "herrmann2012auditory",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "decoding of syntactic violations in heard sentences; not word identity or meaning"
+  },
+  {
+   "pid": "pmc-3708957-native",
+   "year": 2013,
+   "first_public": "2013",
+   "title": "pmc-3708957-native",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "EEG decoding of perceived phoneme categories; not words"
+  },
+  {
+   "pid": "shinkareva2011commonality",
+   "year": 2011,
+   "first_public": "2011",
+   "title": "shinkareva2011commonality",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "fMRI of written words and pictures; no heard words"
+  },
+  {
+   "pid": "sudre2012tracking",
+   "year": 2012,
+   "first_public": "2012",
+   "title": "sudre2012tracking",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "MEG of visually presented concrete nouns; no heard words"
+  },
+  {
+   "pid": "chan2011first",
+   "year": 2011,
+   "first_public": "2011",
+   "title": "chan2011first",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "intracranial recordings; outside the non-invasive population (category level, one language)"
+  },
+  {
+   "pid": "haxby2011common",
+   "year": 2011,
+   "first_public": "2011",
+   "title": "haxby2011common",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "visual object and movie responses; no speech"
+  },
+  {
+   "pid": "demartino2011predicting",
+   "year": 2011,
+   "first_public": "2011",
+   "title": "demartino2011predicting",
+   "via": "target reference list",
+   "decision": "exclude",
+   "reason": "EEG-fMRI regression of single-trial responses; no speech decoder"
+  },
+  {
+   "pid": "simanova2014modality",
+   "year": 2012,
+   "first_public": "2012-10",
+   "title": "Modality-independent decoding of semantic information from the human brain",
+   "via": "cross-modal semantic decoding literature",
+   "decision": "include",
+   "reason": "fMRI category decoding from spoken and written names, photographs and sounds, trained and tested across modalities"
+  },
+  {
+   "pid": "akama2012decoding",
+   "year": 2012,
+   "first_public": "2012-08",
+   "title": "Decoding semantics across fMRI sessions with different stimulus modalities",
+   "via": "cross-modal semantic decoding literature",
+   "decision": "include",
+   "reason": "fMRI category decoding, spoken-word session to written-word session and back, 65-75%"
+  },
+  {
+   "pid": "buchweitz2012identifying",
+   "year": 2011,
+   "first_public": "2011-10",
+   "title": "Identifying bilingual semantic neural representations across languages",
+   "via": "cross-language semantic decoding literature",
+   "decision": "exclude",
+   "reason": "written words (reading); fMRI item-level cross-language decoding, rank accuracy 0.68 and 0.72; origin of the cross-language design"
+  },
+  {
+   "pid": "cho2025decoding",
+   "year": 2025,
+   "first_public": "2025-04",
+   "title": "Decoding of lexical items and grammatical features in EEG: A cross-linguistic study",
+   "via": "cross-language semantic decoding literature",
+   "decision": "later",
+   "reason": "first public 2016 or later; EEG of reading bilinguals; lexical items did not transfer between languages"
+  },
+  {
+   "pid": "pmc-25146-brainwave",
+   "year": 1997,
+   "first_public": "1997",
+   "title": "Brain wave recognition of words",
+   "via": "heard-speech decoder population (M12 and M03 perceived-speech topic tables)",
+   "decision": "include",
+   "reason": "EEG and MEG recognition of seven heard words; prototypes and test samples averaged from trials of the same words"
+  },
+  {
+   "pid": "pmc-23179-invariance",
+   "year": 1999,
+   "first_public": "1999-10",
+   "title": "pmc-23179-invariance",
+   "via": "heard-speech decoder population (M12 and M03 perceived-speech topic tables)",
+   "decision": "exclude",
+   "reason": "EEG recognition of heard and read sentences; sentences, not word classes"
+  },
+  {
+   "pid": "doi-10.1093-cercor-bht355",
+   "year": 2014,
+   "first_public": "2014-01",
+   "title": "doi-10.1093-cercor-bht355",
+   "via": "heard-speech decoder population (M12 and M03 perceived-speech topic tables)",
+   "decision": "exclude",
+   "reason": "attended-talker decoding; no word classes"
+  }
+ ],
+ "screen_eeg-decoding-of-spoken-words-in-bilingual-listeners": {
+  "decisions": {
+   "include": 6,
+   "exclude": 27,
+   "target": 1,
+   "later": 25
+  },
+  "keyword_match_unique": 36,
+  "keyword_pattern": "bilingual, cross-language, across languages, translation equivalent, language-independent or language-invariant, across modalities, cross-modal generalization, generalization across speakers or stimuli, speaker-invariant, left-out or new speakers; main text of scalp EEG, MEG, fMRI or fNIRS studies dated 2015 or earlier or undated, with decoder terms"
+ },
+ "recall_sample_check_eeg-decoding-of-spoken-words-in-bilingual-listeners": "All 36 main-text keyword matches received a decision: the target, 11 excluded (reviews, activation or ERP studies, one simulation, one version), 24 first public 2016 or later; none dated before the target has a decoder tested across languages or input forms.",
+ "known_item_recall_eeg-decoding-of-spoken-words-in-bilingual-listeners": {
+  "seeds": [
+   "pmc-4319403-bilingual",
+   "pmc-11554235-bilingual",
+   "pmc-13326865-grammar",
+   "doi-10.1101-2023.03.22.533825-bilingmeg"
+  ],
+  "found": 4,
+  "recall": 1.0,
+  "note": "cross-language keyword set run over the whole collection"
+ },
+ "same_group_priors_eeg-decoding-of-spoken-words-in-bilingual-listeners": {
+  "n": 1,
+  "pids": [
+   "correia2014brain"
+  ],
+  "note": "Correia et al. 2014 (fMRI) used the same within-language and across-language design with four animal nouns and three speakers."
+ },
+ "target_reference_check_eeg-decoding-of-spoken-words-in-bilingual-listeners": {
+  "refs_total": 83,
+  "decoders_among_refs": 16,
+  "included": 3,
+  "excluded": 13,
+  "note": "Every decoder the target cites received a decision (candidates list); Correia 2014, Chan 2011 and Simanova 2010 are included and were read."
+ },
+ "read_fulltext_eeg-decoding-of-spoken-words-in-bilingual-listeners": [
+  {
+   "pid": "buchweitz2012identifying",
+   "role": "prior",
+   "loc": "Results 3.1",
+   "quote": "The mean rank accuracy for Pt–Eng single word classification was .72 ( SD = 0.08).",
+   "used_by": "eeg-decoding-of-spoken-words-in-bilingual-listeners"
+  },
+  {
+   "pid": "akama2012decoding",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "achieving 65-75%",
+   "used_by": "eeg-decoding-of-spoken-words-in-bilingual-listeners"
+  },
+  {
+   "pid": "simanova2014modality",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Modality-independent decoding was implemented by training and testing the searchlight method across modalities.",
+   "used_by": "eeg-decoding-of-spoken-words-in-bilingual-listeners"
+  },
+  {
+   "pid": "cho2025decoding",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "decoding of lexical items and tense did not generalize between the two languages",
+   "used_by": "eeg-decoding-of-spoken-words-in-bilingual-listeners"
+  },
+  {
+   "pid": "correia2014brain",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "response patterns to individual spoken nouns in one language (e.g., “horse” in English) accurately predict the response patterns to equivalent nouns in the other language (e.g., “paard” in Dutch)",
+   "used_by": "eeg-decoding-of-spoken-words-in-bilingual-listeners"
+  },
+  {
+   "pid": "chan2011decoding",
+   "role": "prior",
+   "loc": "Sec. 3.8",
+   "quote": "When training on the auditory modality and testing on the visual modality, data from 5 of 9 subjects showed significant decode accuracies with a mean accuracy across all subjects of 67.7±4.1%.",
+   "used_by": "eeg-decoding-of-spoken-words-in-bilingual-listeners"
+  },
+  {
+   "pid": "chan2011decoding",
+   "role": "prior",
+   "loc": "Sec. 2.6",
+   "quote": "Because no word overlap was present between the SV and SA versions of the task, this could only be done for the classification of categories (animals versus non-living objects).",
+   "used_by": "eeg-decoding-of-spoken-words-in-bilingual-listeners"
+  },
+  {
+   "pid": "simanova2010identifying",
+   "role": "prior",
+   "loc": "Results, Classification between modalities",
+   "quote": "The mean classification accuracy on the entire trial up to 700 ms after stimulus onset was 0.83 (SD = 0.06) for pictures, 0.66 (SD = 0.02) for audio and 0.62 (SD = 0.03) for text",
+   "used_by": "eeg-decoding-of-spoken-words-in-bilingual-listeners"
+  }
+ ]
 }
