@@ -81,6 +81,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same verification population as the M03 topic; the design compared is what the deployed system returns: an identity decision only, or decoded content (word, digit, password, command) together with an identity decision from the same utterance; also whether silent or unvoiced input, EER and attack or liveness tests are named. Boundary: content and identity produced by separately trained stages still count as joint output; a study counts under every design its full text names.
 - Used in: [Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning](../../reviews/poster-recognizing-hidden-in-the-ear-private-key-for-reliable-silent-speech-interface-using-mult/)
 
+## fmri-viewed-image-question-answering
+
+- Table: [`fmri-viewed-image-question-answering.csv`](fmri-viewed-image-question-answering.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: fMRI decoders of activity evoked by viewed natural images whose output is language (generated or retrieved captions, descriptions, or answers to questions about the image), first public before 2023-12-10 (target first public 2024-06-10; [concurrent] 2023-12-10 to 2024-12-10); design compared: whether the decoder takes a question about the viewed image and returns an answer scored against reference answers. Boundary: image reconstruction and category or feature decoding without language output, language-stimulus decoders, EEG, MEG and intracranial decoders, yes/no communication by mental tasks, reviews and datasets excluded; versions merged; every decoder the target cites screened by the same rule.
+- Used in: [BrainChat: Decoding Semantic Information from fMRI using Vision-language Pretrained Models](../../reviews/brainchat-decoding-semantic-information-from-fmri-using-vision-language-pretrained-models/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Generation of Viewed Image Captions From Human Brain Activity Via Unsupervised Text Latent Space | 2020 |  |
+| A neural decoding algorithm that generates language from visual activity evoked by natural images | 2021 |  |
+| A dual-channel language decoding from brain activity with progressive transfer training | 2021 |  |
+| A CNN-transformer hybrid approach for decoding visual neural activity into text | 2022 |  |
+| Semantic scene descriptions as an objective of human vision | 2022 |  |
+| High-resolution image reconstruction with latent diffusion models from human brain activity | 2022 |  |
+| Brain captioning: Decoding human brain activity into images and text | 2023 |  |
+| DreamCatcher: Revealing the Language of the Brain with fMRI using GPT Embedding | 2023 |  |
+| UniBrain: Unify Image Reconstruction and Captioning All in One Diffusion Model from Human Brain Activity | 2023 |  |
+| MindGPT: Interpreting What You See with Non-invasive Brain Recordings | 2023 |  |
+| OneLLM: One Framework to Align All Modalities with Language | 2023 |  |
+| Estimation Of Visual Contents Based On Question Answering From Human Brain Activity | 2020 |  |
+| Question Answering for Estimation of Seen Image Contents from Multi-subject fMRI Responses | 2020 |  |
+| Estimation of Visual Contents from Human Brain Signals via VQA Based on Brain-Specific Attention | 2023 |  |
+
 ## handwriting-bci-text-output
 
 - Table: [`handwriting-bci-text-output.csv`](handwriting-bci-text-output.csv) (3268 slot-filled, 32 pattern match, usual design in 2, 3 read in full)
