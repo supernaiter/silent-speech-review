@@ -1,0 +1,43 @@
+{
+ "target": "arxiv-2406.07584",
+ "first_public": "2024-06",
+ "date_basis": "arXiv:2406.07584v1, 2024-06-10; later version ICASSP 2025 (DOI 10.1109/icassp49660.2025.10889434, 2025-04-06) with different numbers",
+ "window": "prior before 2023-12-10; [concurrent] 2023-12-10 to 2024-12-10; [later] after 2024-12-10 (target first public 2024-06-10)",
+ "setting": "fMRI decoders that turn activity evoked by viewed natural images into language (captions, descriptions or answers)",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "NSD: viewing COCO natural images.",
+  "M02": "COCO captions and VQA answers as targets; CoCa image embeddings as a training-only target.",
+  "M03": "Masked brain modelling pretraining on HCP and NSD as in MinD-Vis, then joint contrastive and caption training.",
+  "M04": "Passive viewing.",
+  "M05": "7T fMRI, NSD subject 1, 15,724 voxels.",
+  "M07": "No separate language model at use time.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "COCO captions and VQA v2 answers.",
+  "M13": "Offline."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "fmri-viewed-image-caption-decoder-modality-fusion",
+   "reuse": "components/M06 topic table, append-only with slug-suffixed keys",
+   "inclusion_rule": "fMRI decoders whose output is free text describing viewed natural images, scored against reference descriptions, first public before 2023-12-10 (target first public 2024-06-10); design compared: the target space the brain encoder is trained against (one pretrained feature space; image and text targets together; router over experts; no pretrained target). Boundary: language-stimulus decoders, retrieval without generated text, image reconstruction, EEG, MEG and intracranial decoders, reviews and datasets excluded; versions merged; every caption decoder the target cites screened by the same rule.",
+   "metric": "METEOR and BLEU-4 on NSD against COCO captions"
+  },
+  {
+   "slot": "M08",
+   "topic": "fmri-viewed-image-question-answering",
+   "inclusion_rule": "fMRI decoders of activity evoked by viewed natural images whose output is language (generated or retrieved captions, descriptions, or answers to questions about the image), first public before 2023-12-10; design compared: whether the decoder takes a question about the viewed image and returns an answer scored against reference answers. Boundary: image reconstruction and category or feature decoding without language output, language-stimulus decoders, EEG, MEG and intracranial decoders, yes/no communication by mental tasks, reviews and datasets excluded; versions merged; every decoder the target cites screened by the same rule.",
+   "pattern": "NSD, brain captioning or fMRI-to-text in the study records; main-text keyword: question answering or VQA within a sentence of fMRI or brain activity",
+   "design_field": "output_types",
+   "metric": "answer accuracy on VQA-style questions from fMRI"
+  }
+ ]
+}
