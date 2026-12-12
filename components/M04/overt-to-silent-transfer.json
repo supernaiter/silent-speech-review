@@ -1822,6 +1822,7 @@
   "statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm",
   "statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int",
   "synthesizing-speech-from-electromyography-using-voice-transformation-techniques",
+  "towards-a-practical-silent-speech-interface-based-on-vocal-tract-imaging",
   "towards-neural-decoding-of-imagined-speech-based-on-spoken-speech",
   "transfer-learning-for-covert-speech-classification-using-eeg-hilbert-envelope-and-temporal-fine-",
   "visual-only-recognition-of-normal-whispered-and-silent-speech"
@@ -2606,6 +2607,27 @@
    "loc": "Sec. 3.1",
    "quote": "discard silent, spontaneous, whispered, and other shared prompts",
    "by": "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video"
+  },
+  {
+   "pid": "isca-florescu10-silentvocal",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "45.7% ± 7.4% (33.8% ± 7.1%)",
+   "used_by": "towards-a-practical-silent-speech-interface-based-on-vocal-tract-imaging"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "loc": "Table 5",
+   "quote": "audible on non-audible 72.8 84.5 64.3 73.8",
+   "used_by": "towards-a-practical-silent-speech-interface-based-on-vocal-tract-imaging"
+  },
+  {
+   "pid": "arxiv-2103.00333",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "silent 52.64 38.42 49.28 (-3.36) 37.94 (-0.48)",
+   "used_by": "towards-a-practical-silent-speech-interface-based-on-vocal-tract-imaging"
   }
  ],
  "tally_by": {
@@ -3724,5 +3746,65 @@
   "found": 3,
   "recall": 1.0,
   "missed": []
+ },
+ "dated_counts_towards-a-practical-silent-speech-interface-based-on-vocal-tract-imaging": {
+  "target_first_public": "2011-06",
+  "prior_before": "2010-12",
+  "concurrent_window": "2010-12 to 2011-12",
+  "prior_unique": 4,
+  "prior_pids": [
+   "doi-10.1109-asru.2005.1566521",
+   "isca-toth09_interspeech",
+   "doi-10.5220-0002814100220031",
+   "isca-florescu10-silentvocal"
+  ],
+  "by_signal": {
+   "surface EMG": 3,
+   "ultrasound and lip video": 1
+  },
+  "concurrent_pids": [
+   "doi-10.5220-0003169702950300"
+  ],
+  "target_decision": "include: one vocalized template per digit, DTW, tested on silent digits online",
+  "target_meets": "vocalized templates tested on silent digits after practice; 100% claimed, no trial count"
+ },
+ "usual_approach_at_target_time_towards-a-practical-silent-speech-interface-based-on-vocal-tract-imaging": {
+  "design": "overt-trained decoder tested on silent data without retraining, reported as a degradation",
+  "n": 4,
+  "tier": "confirmed",
+  "population_unique": 4,
+  "pids": [
+   "doi-10.1109-asru.2005.1566521",
+   "isca-toth09_interspeech",
+   "doi-10.5220-0002814100220031",
+   "isca-florescu10-silentvocal"
+  ],
+  "note": "the population holds crossed overt-to-silent tests only (4 of 4); silent decoders of the period otherwise trained on silent data"
+ },
+ "state_of_the_art_towards-a-practical-silent-speech-interface-based-on-vocal-tract-imaging": {
+  "pid": "arxiv-2103.00333",
+  "year": 2021,
+  "metric": "WER on matched silent vs modal sentences, ultrasound and lip video, speaker-dependent TaL1, trained on modal speech only, fMLLR",
+  "value": "38.42 (silent) vs 29.59 (modal)",
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "verdict_towards-a-practical-silent-speech-interface-based-on-vocal-tract-imaging": "standard: the crossed design ran on EMG digits in 2005 and on the group's own helmet in 2010; the 100% after practice has no trial count",
+ "known_item_recall_towards-a-practical-silent-speech-interface-based-on-vocal-tract-imaging": {
+  "seeds": [
+   "doi-10.1109-asru.2005.1566521",
+   "isca-florescu10-silentvocal",
+   "doi-10.5220-0002814100220031"
+  ],
+  "found": 3,
+  "recall": 1.0
+ },
+ "closest_prior_towards-a-practical-silent-speech-interface-based-on-vocal-tract-imaging": {
+  "pid": "doi-10.1109-asru.2005.1566521",
+  "year": 2005,
+  "metric": "10 English digits, EMG, audible-trained on non-audible",
+  "value": 73.8,
+  "unit": "%"
  }
 }

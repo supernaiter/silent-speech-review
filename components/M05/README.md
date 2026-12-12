@@ -1389,7 +1389,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`ultrasound-probe-head-stabilization.csv`](ultrasound-probe-head-stabilization.csv) (7329 slot-filled, 94 pattern match, usual design in 7, 6 read in full)
 - Inclusion rule: Ultrasound tongue-imaging speech decoders (recognition, classification of speech units, or synthesis from tongue images, with or without lip video), classified by how probe and head are held: head-and-transducer support fixing the head, probe stabilization helmet or headset leaving the head free, hand-held or unfixed probe, or head-motion tracking. Excluded: phonetics, tongue modelling, contour tracking, biofeedback, clinical classification, corpora without a decoder, reviews; versions merged by title.
-- Used in: [Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface](../../reviews/silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface/)
+- Used in: [Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface](../../reviews/silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface/), [Towards a Practical Silent Speech Interface Based on Vocal Tract Imaging](../../reviews/towards-a-practical-silent-speech-interface-based-on-vocal-tract-imaging/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
