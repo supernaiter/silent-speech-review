@@ -1,0 +1,12 @@
+{
+ "short": "No shared benchmark: per-viseme audio-video weights add 0.7-2.4 points on a private Russian digit test, but earlier per-unit weights were fitted on training data and these were tuned on the test set.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "audio-visual connected-digit recognition on a private ten-speaker Russian corpus (multi-speaker, 60% of each speaker's utterances for training), babble noise added at 5, 10 and 25 dB, coupled-HMM recognizer, word recognition rate",
+  "paper": "97.3% at 25 dB, 80.4% at 10 dB and 65.0% at 5 dB with per-viseme weights, against 96.6%, 79.4% and 62.6% with one global weight pair [@karpov2010viseme]",
+  "prior_best": null,
+  "today": null,
+  "basis": "The corpus is private and used only by the group; the closest earlier per-unit design, model-dependent weights trained by discriminative descent, reported 47-81% error reduction on speaker-independent French digits with added Gaussian noise [@miyajima2000audio], a different corpus, noise and baseline, so no number is shared."
+ },
+ "position": "No other result shares the headline's condition: per-viseme weights give 97.3% word recognition at 25 dB and 65.0% at 5 dB babble noise against 96.6% and 62.6% with one global weight pair on a private ten-speaker Russian digit test (Table 2) [@karpov2010viseme]; the closest earlier per-unit design reported a 47–81% error reduction on other data, speaker-independent French digits [@miyajima2000audio]. The changed component, a separate audio-video weight pair for each of ten viseme classes (M03), is not new: 4 of 64 classified earlier audio-visual recognizers already used per-unit weights (Appendix), two of them fitted on training data [@jourlin1997word; @miyajima2000audio]. It is behind that best comparable work on protocol: per-viseme and global weights are both picked by minimizing WER, with only a training and a test split named (Secs. 3.1-3.3). The coupled-HMM decoder (M06) follows [@liu2002audio]. The headline \"relative reduction of WER by 20%\" (Abstract) holds only at 25 dB; at 5 and 10 dB the reduction is 5-6%<!--calc-->, and those gains were selected on the data that measure them."
+}
