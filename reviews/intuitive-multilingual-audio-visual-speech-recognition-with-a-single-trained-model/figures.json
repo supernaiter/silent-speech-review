@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced speech in TED and TEDx talks"
+     ],
+     "field": "Voiced speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "MuAViC corpus [@anwar2023muavic]."
+    },
+    "M02": {
+     "choice": [
+      "Human transcripts; language labels for the classifier"
+     ],
+     "field": "Human transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Language labels come with the corpus."
+    },
+    "M03": {
+     "choice": [
+      "Prompts in every layer of English-pretrained AV-HuBERT; joint CTC/attention plus language-class loss; inverse-square-root language weight"
+     ],
+     "field": "Separate fine-tuning or transfer per language, 8 of 14 earlier multilingual lip-video decoders",
+     "n": 14,
+     "matched": 8,
+     "verdict": "standard",
+     "note": "No ablation of prompts or weighting; with the baseline's attention-only objective the model is worse than the baseline (Table 1)."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; audio and video at test, clean and MuAViC noise"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Noise type and SNR left to the MuAViC protocol."
+    },
+    "M05": {
+     "choice": [
+      "Face video plus audio"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from MuAViC."
+    },
+    "M06": {
+     "choice": [
+      "AV-HuBERT front ends and encoder, transformer decoder"
+     ],
+     "field": "AV-HuBERT encoder with a transformer decoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in [@shi2022learning] and [@anwar2023muavic]."
+    },
+    "M07": {
+     "choice": [
+      "Language predicted from the audio-visual input by a classifier; class passed to the decoder"
+     ],
+     "field": "Separate model per language, 8 of 14 earlier multilingual lip-video decoders",
+     "n": 14,
+     "matched": 8,
+     "verdict": "standard",
+     "note": "Language prediction in a joint lip-reading model already in [@luo2020synchronous], with an ablation; no identification accuracy or ablation here."
+    },
+    "M08": {
+     "choice": [
+      "Text in nine languages"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Output vocabulary not stated."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "MuAViC human-labelled test sets"
+     ],
+     "field": "Corpus test sets",
+     "matched": null,
+     "verdict": "standard",
+     "note": "1.2 to 2.0 h per non-English language [@anwar2023muavic]."
+    },
+    "M12": {
+     "choice": [
+      "WER per language; one result per configuration; baselines re-tested by the authors"
+     ],
+     "field": "WER per language, no run spread",
+     "matched": null,
+     "verdict": "standard",
+     "note": "The table's average includes English for the proposed model only; the text's noisy average (47.18) disagrees with the table."
+    },
+    "M13": {
+     "choice": [
+      "Not stated"
+     ],
+     "field": "Parameter count or compute often stated",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No parameter count, training time or hardware."
+    }
+   }
+  }
+ ]
+}

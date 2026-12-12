@@ -4,25 +4,25 @@ Joanna Hong, Se Jin Park, Yong Man Ro. Findings of the Association for Computati
 
 ## Verdict
 
-On the clean MuAViC test the paper's [[1]](#ref-1) single model averages 39.45% word error rate (WER) over the eight non-English languages, level with the 39.51% the authors measure for the earlier MuAViC multilingual model but worse than the 33.8% MuAViC published for it [[2]](#ref-2); the [later] mWhisper-Flamingo now reaches 20.4% [[3]](#ref-3)<!--calc-->. Neither changed component is new: predicting the language and passing it to the decoder (M07) repeats the language-identity task of an earlier joint English-Mandarin lip reader [[4]](#ref-4), and prompt fine-tuning with a language-balanced loss (M03) combines the same group's speaker prompts [[5]](#ref-5) with language-balanced batches [[6]](#ref-6); both are standard. The main overreach is attribution: with the attention-only loss the prompted model is worse than the baseline, 42.04% against 39.51% clean, so the gains in Table 1 arrive with the added CTC loss, not with the prompts that Sec. 4 credits<!--calc-->. The low-resource claim holds for German only (Table 1).
+On the clean MuAViC test the paper's [[1]](#ref-1) single model averages 39.45% word error rate (WER) over the eight non-English languages, behind the 33.8% MuAViC published for its earlier multilingual model [[2]](#ref-2) and level only with the authors' own re-test of that model (39.51%), while an independent re-test lists it at 39.1%; the [later] mWhisper-Flamingo now reaches 20.4% [[3]](#ref-3)<!--calc-->. Neither changed component is new: predicting the language and passing it to the decoder (M07) repeats the language-identity task of an earlier joint English-Mandarin lip reader [[4]](#ref-4), and prompt fine-tuning with a language-balanced loss (M03) combines the same group's speaker prompts [[5]](#ref-5) with language-balanced batches [[6]](#ref-6); both are standard. The main overreach is attribution: with the attention-only loss the prompted model is worse than the baseline, 42.04% against 39.51% clean and 61.38% against 59.75% noisy, so Table 1 shows no gain from the prompts on their own; a gain appears only once the CTC loss is added, while Sec. 4 credits the prompts<!--calc-->. The low-resource claim holds for German only (Table 1).
 
 ## Against the field, component by component
 
-### M07 Use-time auxiliary information: setting the output language
+### M07 Use-time lexicon and auxiliary information: the output language
 
-**Usual approach:** 8 of 14 earlier multilingual lip-video decoders train a separate model per language, as in MuAViC's monolingual baselines; 5 train one joint model with the language implicit, MuAViC's multilingual model among them [[2]](#ref-2); 1 predicts the language identity [[4]](#ref-4) (Appendix). The paper predicts the language class from the prompted encoder and gives it to the decoder (Sec. 2, Fig. 1).
+**Usual approach:** 8 of 14 earlier multilingual lip-video decoders train a separate model per language, like MuAViC's monolingual baselines; 5 train one joint model with the language implicit, MuAViC's multilingual model among them [[2]](#ref-2); 1 predicts the language identity [[4]](#ref-4) (Appendix). The paper predicts the language class from the prompted encoder and gives it to the decoder (Sec. 2, Fig. 1).
 
-**State of the art:** the paper reports no identification accuracy, so there is no shared measure for this component; on recognition the [later] mWhisper-Flamingo (2025) leads it by about 19 points on the same clean test [[3]](#ref-3)<!--calc-->.
+**State of the art:** no shared measure, as the paper reports no identification accuracy; on recognition mWhisper-Flamingo (2025) leads by about 19 points [[3]](#ref-3)<!--calc-->.
 
-Luo et al. used the predicted language at inference to arbitrate between decoder branches, and the language task raised word accuracy from 86.78% to 87.32% on LRW and from 56.12% to 56.85% on LRW-1000 (Table 4) [[4]](#ref-4). The target cites neither this nor visual language identification across 14 languages [[6]](#ref-6), and isolates neither prompt nor classifier in any table. Of 7 [concurrent] systems, 2 give the language to a shared decoder and none predicts it (Appendix). Verdict: standard.
+Luo et al. used the predicted language at inference to arbitrate between decoder branches, and the language task raised word accuracy from 86.78% to 87.32% on LRW and from 56.12% to 56.85% on LRW-1000 (Table 4) [[4]](#ref-4). The target cites neither this nor visual language identification [[6]](#ref-6), and no table isolates prompt or classifier. Verdict: standard.
 
-### M03 Training: prompt fine-tuning and language-balanced loss
+### M03 Training and adaptation: prompts and language-balanced loss
 
 **Usual approach:** 8 of the 14 earlier decoders fine-tune or transfer per language; 6 train jointly without reweighting languages, including the MuAViC baseline fine-tuned from English AV-HuBERT [[7]](#ref-7) on about 0.7K hours [[2]](#ref-2); none balances languages or tunes prompts (Appendix). The paper keeps that backbone and adds prompts, an inverse-square-root language weight (Eq. 11), CTC and language-class losses, and English training data.
 
-**State of the art:** mWhisper-Flamingo (2025) at 20.4% [[3]](#ref-3) and the [concurrent] XLAVS-R 2B (2024) at 26.4% [[8]](#ref-8) both change the pre-training, which this paper leaves English-only (Sec. 3.2).
+**State of the art:** mWhisper-Flamingo (2025), a 1.39B model initialised from Whisper's 680k-hour audio pre-training and fine-tuned on the same 1,141 h of MuAViC video, reaches 20.4%, and audio-only fine-tuned Whisper Medium 20.1% [[3]](#ref-3); the [concurrent] XLAVS-R 2B (2024) reaches 26.4% [[8]](#ref-8) [[3]](#ref-3).
 
-Prompts on a lip-reading network were tuned per speaker by the same group [[5]](#ref-5), and batches balanced per language for lip-video language identification [[6]](#ref-6). The comparison is not label-matched: only the proposed model trains on the 436 h English set, 62% more hours than the 708 h of the eight scored languages<!--calc-->. The weight targets small languages (Sec. 2.2.1), yet against the baseline German (10 h) gains 7.91 points while Arabic (16 h), Greek (25 h) and Russian (49 h) lose 0.45, 4.45 and 8.62<!--calc-->. Verdict: standard.
+The same group tuned prompts of a lip-reading network per speaker, in every CNN layer and at the Transformer input [[5]](#ref-5); batches were balanced per language for lip-video language identification [[6]](#ref-6), and the inverse-square-root weight is the loss form of the square-root language sampling common in multilingual audio recognition, outside this population. The comparison is not label-matched: only the proposed model also trains on the 436 h English set, which adds 62% to the 708 h of the eight scored languages<!--calc-->. The weight targets small languages (Sec. 2.2.1), yet against the baseline German (10 h) gains 7.91 points while Arabic (16 h), Greek (25 h) and Russian (49 h) lose 0.45, 4.45 and 8.62<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -30,7 +30,7 @@ Prompts on a lip-reading network were tuned per speaker by the same group [[5]](
 |---|---|---|---|---|
 | M01 Training-time action | Voiced speech in TED and TEDx talks | Voiced speech video | – | standard |
 | M02 Training-only supervision | Human transcripts; language labels for the classifier | Human transcripts | – | standard |
-| M03 Training and adaptation | Prompts in every layer of English-pretrained AV-HuBERT; joint CTC/attention plus language-class loss; inverse-square-root language weight | Separate fine-tuning or transfer per language, 8 of 14 earlier multilingual lip-video decoders (8) | [[3]](#ref-3) 20.4% clean non-English average WER | standard |
+| M03 Training and adaptation | Prompts in every layer of English-pretrained AV-HuBERT; joint CTC/attention plus language-class loss; inverse-square-root language weight | Separate fine-tuning or transfer per language, 8 of 14 earlier multilingual lip-video decoders (8) | [[3]](#ref-3) 20.4% clean non-English average WER (Whisper-initialised, 1.39B) | standard |
 | M04 Use-time action | Voiced speech; audio and video at test, clean and MuAViC noise | Voiced speech | – | standard |
 | M05 Sensors | Face video plus audio | Camera plus microphone | – | standard |
 | M06 Processing and decoding | AV-HuBERT front ends and encoder, transformer decoder | AV-HuBERT encoder with a transformer decoder | – | standard |
@@ -46,29 +46,26 @@ Prompts on a lip-reading network were tuned per speaker by the same group [[5]](
 
 - Table 1's Avg includes English for the proposed models (35.34%) but not for the baseline (39.51%); on matched languages the gap is 0.06 points, on test sets of 7 to 13 speakers per language and no repeated runs<!--calc-->.
 - Sec. 4 gives the noisy average as 47.18%; the table entries average 57.18%, the value that fits the stated 4.31% relative gain<!--calc-->. The authors concede a 2.4% relative gap to monolingual models in noise.
-- The baselines are re-tests of the released models ("we test the provided trained model", Sec. 4): 39.51% clean and 59.75% noisy against MuAViC's published 33.8% and 52.7% (Tables 3 and 4); against the published values the proposed model loses on both, and the paper is silent on the difference<!--calc-->.
-- With the attention-only loss the noisy average is 61.38%, also worse than the baseline (Table 1)<!--calc-->.
+- The baselines are re-tests of the released models ("we test the provided trained model", Sec. 4): 39.51% clean and 59.75% noisy against MuAViC's published 33.8% and 52.7% (Tables 3 and 4); the paper loses against both published values and does not mention them<!--calc-->. An independent re-test gives 39.1% clean [[3]](#ref-3), so neither group reproduces the published value.
 
 ## What the field needs next
 
 - M07: report identification accuracy and WER with predicted, oracle and no language class, as Luo et al. did at word level [[4]](#ref-4).
 - M03: at a fixed loss, remove prompts, language weight and English data one at a time.
-- M03: start from multilingual pre-training, where the later gains come from [[8]](#ref-8) [[3]](#ref-3).
 - M12: average over matched languages with repeated runs.
 
 ## Questions for the authors
 
-- Which noise type and signal-to-noise ratio were used?
+- Did training use MuAViC's noise mix on a share of samples, as MuAViC did, or babble only?
 - How many prompts, which vocabulary, beam and training length?
 - How does the predicted class enter the decoder, and is the true language used in training?
-- Why do the released MuAViC models score 39.51% and 59.75% in your tests against the published 33.8% and 52.7%?
-- What is the language-identification accuracy per language?
+- Which scorer, text normalization and checkpoint gave 39.51% and 59.75% for the released MuAViC model, against the published 33.8% and 52.7%?
 
 ## Appendix: literature search
 
 - Setting, the same for both topics: lip-video decoders (VSR and AVSR) with text or word-class output whose own experiments decode two or more languages, versions merged by real title, dated against 2023-10 (prior before 2023-04-23; [concurrent] 2023-04-23 to 2024-04-23; [later] after). Candidates: 107 records from the multilingual lip-reading search plus 3 studies named here; 110 records, each with an include or exclude decision: 14 prior, 7 [concurrent] and 9 [later] unique studies included, the target, 65 records excluded (English-only output such as AV-HuBERT, language-label output such as Afouras 2020, translation or speech output, perception studies, surveys, single-language decoders), 0 unclassified.
 - M07, multilingual-output-language-selection (topic table, appended). Inclusion rule: the setting above, labelled by how the output language is set. Of 14 prior: separate model per language 8; joint model, language implicit 5; joint model predicting the language and using it at decoding 1 [[4]](#ref-4); shared decoder given the language 0. [Concurrent], 7: per language 4, implicit 1, given to a shared decoder 2, predicted 0. The topic table's broader production setting (119 studies with this component recorded, slot-filled, unique studies; 24 earlier decoders, 16 with the language given) is unchanged. Check over the 14 prior source texts for language identity, identification, token, tag, embedding, label or classifier wording: 1 study. Read: [[4]](#ref-4) (Sec. 3, Table 4), [[6]](#ref-6) (Sec. 1), [[2]](#ref-2) (Tables 1, 3 and 4), [[3]](#ref-3) (Table I). Known-item recall 1.0 (3 of 3 multilingual decoders the target cites).
-- M03, cross-language-decoder-training (topic table, appended). Inclusion rule: the same population, labelled by how training treats the languages, with prompt tuning as a second label. Of 14 prior: per-language fine-tuning or transfer 8; joint training without language reweighting 6; joint training with language-balanced batches or loss weights 0; prompt tuning 0. The topic table's broader setting (1,526 studies with this component recorded, slot-filled, unique studies; pretraining then transfer 12 of 24 earlier decoders) is unchanged. Keyword matches over the whole collection for language-imbalance and language-balancing wording in lip-video studies: 16 records, 8 unique studies, of which only [[6]](#ref-6) precedes the target (a language classifier, no recognizer). Read: [[6]](#ref-6) (Sec. 3), [[5]](#ref-5) (Abstract), [[2]](#ref-2) (Sec. 4.1). Known-item recall 1.0.
+- M03, cross-language-decoder-training (topic table, appended). Inclusion rule: the same population, labelled by how training treats the languages, with prompt tuning as a second label. Of 14 prior: per-language fine-tuning or transfer 8; joint training without language reweighting 6; joint training with language-balanced batches or loss weights 0; prompt tuning 0. The topic table's broader setting (1,526 studies with this component recorded, slot-filled, unique studies; pretraining then transfer 12 of 24 earlier decoders) is unchanged. Keyword matches over the whole collection for language-imbalance and language-balancing wording in lip-video studies: 16 records, 8 unique studies, of which only [[6]](#ref-6) precedes the target (a language classifier, no recognizer). Read: [[6]](#ref-6) (Sec. 3), [[5]](#ref-5) (Secs. 1 and 3), [[2]](#ref-2) (Sec. 4.1). Known-item recall 1.0.
 
 ## References
 
