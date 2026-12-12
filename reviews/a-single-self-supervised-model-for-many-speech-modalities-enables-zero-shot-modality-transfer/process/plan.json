@@ -1,0 +1,36 @@
+{
+ "target": "arxiv-2207.07036",
+ "versions": [
+  "arxiv-2207.07036"
+ ],
+ "first_public": "2022-07",
+ "window": "prior before 2022-01-14; [concurrent] 2022-01-14 to 2023-01-14; [later] after 2023-01-14",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Voiced LRS3 and VoxCeleb2-En video; 452 h TED-LIUM3 audio",
+  "M02": "LRS3 transcripts (433 h); LibriSpeech transcripts in one out-of-domain test",
+  "M04": "Voiced speech at test; video only for VSR",
+  "M05": "Lip region at 25 Hz; filterbank audio",
+  "M06": "AV-HuBERT Large encoder, 9-layer Transformer decoder",
+  "M07": "No external language model",
+  "M08": "Text, 1,000 subword units",
+  "M09": "None (offline)",
+  "M10": "None (offline)",
+  "M11": "LRS3 test split; VoxCeleb1 test",
+  "M12": "One WER or EER per cell, hyperparameter sweep per row",
+  "M13": "64 V100 GPUs, 1M pre-training updates"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "audio-only-speech-corpus-in-non-acoustic-recognizer-training",
+   "inclusion_rule": "Lip-reading, VSR and AVSR decoders of the shared population (606 unique studies), classified by whether speech audio with no video of the speaker enters training of the recognizer itself, and in which of three designs: (a) an audio-only corpus in recognizer training through a shared encoder, a pre-trained front end, joint training or the recognition stage of a cascade; (b) joint self-supervised pre-training of one encoder on audio-visual pairs plus audio-only data with shared targets; (c) a text head trained only on audio transcripts and then applied to video input with no transcribed video and no video-side task training. Boundary: corpora used only for an external language model, an audio recognizer used only as teacher, labeller or data filter (distillation counts as the closest design to (c) but not as (c)), audio used only as interfering noise, and synthetic video generated from audio are excluded; versions of one study count once.",
+   "pattern": "shared lip-reading population; regex term search audio_train, modality_dropout, zero_shot_modality, one_model",
+   "design_field": "regex term search (sparse)",
+   "metric": "LRS3 VSR, ASR and AVSR WER"
+  }
+ ]
+}
