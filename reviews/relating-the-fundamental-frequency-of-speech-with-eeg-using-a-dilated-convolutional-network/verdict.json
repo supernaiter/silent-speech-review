@@ -1,0 +1,12 @@
+{
+ "short": "First EEG decoder to feed the voice-fundamental (f0) band into a neural network; with the envelope it lifts 2 s match-mismatch accuracy from about 0.64 to 0.71, but lacks artifact and linear controls.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "EEG match-mismatch on 2 s segments of male-narrated stories, one mismatched segment 1 s later, 64-channel scalp EEG",
+  "paper": "median accuracy about 0.71 (envelope plus f0 stream) on both male stories, Fig. 5",
+  "prior_best": "about 0.64 median with the envelope-only dilated design [@accou2020], rerun on the same split (Fig. 5)",
+  "today": null,
+  "basis": "No earlier network relates an f0-band stream to EEG (0 of 38 earlier decoders), and no later study reports accuracy under the same corpus, segment length and mismatch rule."
+ },
+ "position": "At publication the paper [@puffay2022] was the first to feed an f0-band stream to a neural network in an EEG match-mismatch task (Appendix), and its two-stream model raised median accuracy on 2 s segments from about 0.64 with the group's envelope-only dilated design [@accou2020] to about 0.71 on both male-narrated stories (Fig. 5); no later study reports a number under the same corpus, segment length and mismatch rule (Appendix). The changed component is the stream related to EEG (M06), ahead by design because none of 38 earlier listening decoders gives that band to a network (Appendix); training one model across listeners (M03) is standard. The f0 evidence rests on two male stories with no artifact control and no linear f0 decoder on the same task, so the network measures f0 tracking but is not shown to beat the linear method [@vancanneyt2021]; the two-stream gain also adds a second EEG stream, and \"subject-specific training data is not required\" rests on a non-significant test across 20 listeners (Fig. 6)."
+}
