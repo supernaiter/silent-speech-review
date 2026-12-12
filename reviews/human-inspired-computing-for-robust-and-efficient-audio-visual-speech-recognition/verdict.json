@@ -1,0 +1,12 @@
+{
+ "short": "Opened a new event-camera audio-visual benchmark at 86.5%, unmatched since, but its own non-spiking model scores higher and the lead over other spiking fusions is about one point.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "100-word audio-visual word recognition on DVS-Lip lip events with their audio (DVSlip-Audio), 4,975 test samples from 10 held-out speakers, top-1 accuracy",
+  "paper": "86.53% (first version, Aug 2024); 86.41% in the journal version [@liu2025hiavsnn]",
+  "prior_best": null,
+  "today": null,
+  "basis": "No earlier or later work reports on DVSlip-Audio; on the same split the strongest re-implemented spiking fusion reaches 85.21% and the authors' own non-spiking ResNet+LSTM 87.34%."
+ },
+ "position": "The paper's 86.53% (86.41% in the journal version) [@liu2025hiavsnn] is the first and still the only published audio-visual result on DVSlip-Audio (DVS-Lip lip events with audio, 100 words, 10 held-out speakers), so it opened a benchmark rather than beating a system; on the same split its best re-implemented spiking fusion reaches 85.21% and the authors' own non-spiking model 87.34%. The changed component, spiking attention in which visual cues query the speech features under a causal mask (M06), is standard: it departs from the concatenation used by 3 of 6 earlier spiking audio-visual recognisers (Appendix), but cross-modal attention was already in one of them [@guo2023spikingav], and the 1.2-point lead over the best re-implemented fusion comes from one run per system. The real gain is in babble noise: 3.0 and 4.1 points over concatenation at -5 dB. The visual cue is weak: the visual stream alone scores 50.03%, against 72.10% [@tan2022mstp] and 60.2% for a spiking reader [@bulzomi2023neurolip] on the same test speakers. Causality stops at the network's input."
+}
