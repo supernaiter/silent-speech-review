@@ -1,0 +1,12 @@
+{
+ "short": "No shared benchmark: 72% lip-only on five speakers' Bosnian digits trails 84.9% for the same design on English digits; 100% audio-visual ties audio on a test set drawn after augmentation.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Visual-only and audio-visual classification of ten isolated digits recorded by the authors, test accuracy",
+  "paper": "72% visual-only (ResNet-50 with LSTM), 100% audio-visual equal to 100% audio-only; five speakers, 150 clips expanded to 750 by noise augmentation, random 80/10/10 division [@fazlic2024bosnian]",
+  "prior_best": "84.9% CNN-LSTM and 88.2% with attention on ten English digits, six speakers, up to 100 repetitions each, random 80/20 division [@lu2019attlstm]",
+  "today": "88.2% [@lu2019attlstm] remains the closest matched figure; 95.42% on ten Indonesian words with a separate test set [@aripin2024indolr] [concurrent]",
+  "basis": "Different language, speakers and corpus size and an unreleased corpus, so no figure is directly comparable; the closest earlier design on digits reports 12.9 to 16.2 points more under the same kind of random division."
+ },
+ "position": "The 72% visual-only accuracy on ten self-recorded Bosnian digits (ResNet-50 with an LSTM) [@fazlic2024bosnian] shares no measure with earlier work; the closest earlier task and design, ten self-recorded English digits from six speakers under a random 80/20 division, gave 84.9% for a CNN-LSTM and 88.2% with attention [@lu2019attlstm], and that remains the closest comparison today, while the 100% audio-visual figure only equals the paper's own audio-only 100%. The recognition network (M06) is standard: 4 of 8 earlier classifiers of self-recorded word or digit sets put a recurrent layer after a convolutional front-end (Appendix), and the score-sum fusion is never tested with noisy audio. Evaluation (M12) is standard: none of 6 earlier studies with source text keeps a test set apart (Appendix), and the paper's 10% test set is drawn after noise augmentation has turned 150 recordings into 750 samples, so copies of one recording can sit on both sides. That undoes the conclusion that the combination \"was successful\" (Conclusion), and the ResNet-50 lead over GoogLeNet rests on about seven test clips<!--calc-->. No release of the five-speaker corpus is stated."
+}
