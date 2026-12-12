@@ -1,0 +1,12 @@
+{
+ "short": "Well below the best LRS3 lip-reading result of its time (45.3% vs 23.1% WER); new in relabelling unlabelled video during training, but no more accurate than one offline labelling round.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRS3 test visual-only WER, 433 h labelled LRS3 plus 1,326 h unlabelled English VoxCeleb2 (public data)",
+  "paper": "45.3% (Large, one model, 4-gram LM; 51.0% without LM; Tables 3 and H1)",
+  "prior_best": "23.1% RAVEn with offline self-training and LM [@haliassos2023raven]; one-model prior 29.1% u-HuBERT without LM [@hsu2022uhubert]",
+  "today": "21.5% USR 2.0, one Large model, same labelled and unlabelled data [@haliassos2026usr2] [later]; USR 22.3% [@haliassos2024usr] [later]",
+  "basis": "Same labelled and unlabelled hours on both sides; the paper's 45.3% uses a language model and the 23.1% does too, while u-HuBERT's 29.1% does not; at matched hours without LM AV-CPL ties one offline self-training round (51.0% against 51.7%) [@shi2022avhubert]."
+ },
+ "position": "On LRS3 lip reading with 433 labelled hours and VoxCeleb2 as unlabelled video, AV-CPL's best result, 45.3% WER with a language model (51.0% without; Table H1) [@rouditchenko2023avcpl], was well below the best prior result, 23.1% for RAVEn with self-training [@haliassos2023raven], and below u-HuBERT's 29.1% for one model serving all three inputs [@hsu2022uhubert]; today the [later] USR 2.0 reaches 21.5% with one model on the same data [@haliassos2026usr2]. Its changed component, pseudo-labels regenerated during training by the model's own EMA teacher (M02), is ahead by design: none of the 530 earlier lip-reading and audio-visual recognition studies relabels during training, and the seven that use pseudo-labels all label offline (Appendix). It is not ahead on result: without a language model it ties AV-HuBERT's single offline round without pre-training at 433 hours (51.0% against 51.7%) and trails it at 30 hours (63.1% against 53.0%) [@shi2022avhubert], although that labeller used no labelled data beyond the same hours. One model for all three inputs (M03) is standard: u-HuBERT's was lower on each (29.1/1.5/1.3% against 47.4/2.3/2.2%) [@hsu2022uhubert]."
+}

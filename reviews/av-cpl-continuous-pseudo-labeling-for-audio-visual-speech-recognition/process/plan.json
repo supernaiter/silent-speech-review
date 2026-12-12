@@ -1,0 +1,34 @@
+{
+ "target": "arxiv-2309.17395",
+ "first_public": "2023-09",
+ "window": "prior before 2023-03; [concurrent] 2023-03 to 2024-03; [later] after 2024-03",
+ "setting": "VSR/AVSR studies (index text or title names lip reading, VSR, AVSR or audio-visual speech recognition), one boundary for all slots; 1,048 unique studies without the target, plus u-HuBERT cited by the target",
+ "changed": [
+  "M02",
+  "M03"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "voiced LRS3 and English VoxCeleb2 speech",
+  "M04": "voiced speech",
+  "M05": "88x88 grayscale mouth crops at 25 fps and 16 kHz audio",
+  "M06": "CTC Transformer encoder with additive audio-visual fusion, 20 ms stride",
+  "M07": "4-gram word LM, beam 1,500",
+  "M08": "characters",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS3 test",
+  "M12": "one WER per cell, checkpoint chosen on validation",
+  "M13": "96M and 315M parameters"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "in-training-pseudo-label-targets",
+   "reuse": "topic table, appended under keys ending in the slug",
+   "inclusion_rule": "VSR/AVSR studies training on text pseudo-labels for unlabelled video, labelled by how and when labels are made (in training; one offline round by an audio or fine-tuned recogniser; offline lip-reader adaptation); feature or cluster targets, annotation, language-ID and translation labels and citations excluded",
+   "metric": "LRS3 VSR/ASR/AVSR WER (%) at matched labelled and unlabelled hours, with and without LM"
+  }
+ ],
+ "M03_note": "one model for three inputs; deciding prior u-HuBERT read at Table 2; no count"
+}
