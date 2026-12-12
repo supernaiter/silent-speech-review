@@ -5371,6 +5371,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Isolated single sound lip-reading using a frame-based camera and event | 2023 |  |
 | LIPSFUS: A neuromorphic dataset for audio-visual sensory fusion of lip reading | 2023 |  |
 
+## fmri-language-decoder-ensembling
+
+- Table: [`fmri-language-decoder-ensembling.csv`](fmri-language-decoder-ensembling.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: fMRI decoders of language stimuli (heard, read or imagined words, sentences or stories) whose output is multi-word language, labelled by whether the test-time output combines several independently fitted decoders (ensemble, consensus or minimum-Bayes-risk selection) or comes from one fitted decoder. Window at the target's first public date (arXiv v1 2024-05-22): prior before 2023-11, [concurrent] 2023-11 to 2024-11, [later] after. Boundary: image- or video-evoked caption decoders and EEG, MEG or intracranial decoders are excluded from the population; ensembles in other recording types are counterexamples, not counted. Versions of one study count once.
+- Used in: [How Many Bytes Can You Take Out Of Brain-To-Text Decoding?](../../reviews/how-many-bytes-can-you-take-out-of-brain-to-text-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Language Reconstruction with Brain Predictive Coding from fMRI Data | 2026 |  |
+| Brain2Word: Decoding Brain Activity for Language Generation | 2020 |  |
+| BrainLLM: Generative Language Decoding from Brain Recordings | 2023 |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| Modality-Agnostic fMRI Decoding of Vision and Language | 2024 |  |
+| MapGuide: A Simple yet Effective Method to Reconstruct Continuous Language from Brain Activities |  |  |
+| Open-vocabulary Auditory Neural Decoding Using fMRI-prompted LLM | 2024 |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| Optimizing fMRI Data Acquisition for Decoding Natural Speech with Limited Participants | 2025 |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2023 |  |
+| Semantic language decoding across participants and stimulus modalities | 2025 |  |
+
 ## fmri-language-decoder-training-objective
 
 - Table: [`fmri-language-decoder-training-objective.csv`](fmri-language-decoder-training-objective.csv) (0 confirmed, 0 candidates read, 0 unread)

@@ -1,0 +1,73 @@
+{
+ "target": "arxiv-2405.14055",
+ "first_public": "2024-05",
+ "window": "prior = first public before 2023-11; [concurrent] 2023-11 to 2024-11; [later] after 2024-11",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "LeBel et al. 2022 listening data, as in Tang et al. 2023"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "story transcripts; no auxiliary training target"
+  },
+  "M03": {
+   "class": "inherited",
+   "lineage": "per-subject training on about 20 hours of stories (Tang et al. 2023); leave-one-out refits for the ensemble"
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "passive listening at test"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "3T whole-brain BOLD, 2.6 mm voxels"
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "fmri-language-decoder-ensembling",
+     "inclusion_rule": "fMRI decoders of language stimuli (heard, read or imagined words, sentences or stories) whose output is multi-word language, labelled by whether the test-time output combines several independently fitted decoders (ensemble, consensus or minimum-Bayes-risk selection) or comes from one fitted decoder, and by the language model whose features feed the brain model. Boundary: image- or video-evoked caption decoders, EEG, MEG and intracranial decoders are excluded from the population; ensembles in other recording types are recorded as counterexamples, not counted.",
+     "pattern": "fMRI language decoding (same pattern as the M06 pretrained-language-model topic table)",
+     "design_field": "full-text keywords: ensembl*, minimum Bayes risk, MBR",
+     "metric": "story-level BERTScore in standard deviations above a brain-free null on the LeBel et al. test story"
+    }
+   ]
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "fine-tuned GPT-1 proposals as in Tang et al. 2023"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "word sequences"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "offline study"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "offline study"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "story transcripts as reference"
+  },
+  "M12": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "fmri-language-decoder-brain-free-control",
+     "inclusion_rule": "Same population as the topic table, at the target's first public date (prior before 2023-11): fMRI decoders of language stimuli with multi-word output, labelled by the reference their scores are compared against (brain-free language-model null, permuted or mismatched input, chance) and by whether they rank the true stimulus among alternatives.",
+     "metric": "control design"
+    }
+   ]
+  },
+  "M13": {
+   "class": "incidental",
+   "note": "decoding cost of the 50-member ensemble, stated by the authors"
+  }
+ }
+}
