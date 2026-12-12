@@ -1,0 +1,1734 @@
+{
+ "topic": "imagined-speech-eeg-coarse-to-fine-class-grouping",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?is)(?=.*\\b(EEG|electroenceph\\w*))(?=.*(imagin\\w* (speech|speaking|word|syllab|vowel|phonem|phrase|pronunciation)|covert(ly)? (speech|speak\\w*|articulat\\w*|word|vowel)|inner speech|unspoken speech|speech imagery|internal(ly)? speech))",
+ "scope": "main text over the whole collection; population of the M06 imagined-speech EEG classifier topic, every candidate decided",
+ "fulltext_pattern": "(?i)hierarch|two-stage|two stage|coarse|first stage|second stage|syllab|word length|length of the word|short word|long word|group of (words|classes)|phonological categor",
+ "inclusion_rule": "Decoders that classify imagined, covert or inner speech from scalp EEG into a closed set (words, phrases, syllables, vowels, tones or commands); design compared is the class structure of the decoder: one classifier over the full class set, a coarse group or attribute predicted first and used for the word or token decision, or trials routed to group-specific classifiers. Boundary: intracranial, MEG, fMRI and fNIRS-only studies, perception-only decoding, reviews, datasets without a decoder and analyses without a decoder are excluded; a coarse contrast classified as its own task (for example short versus long word) is not a group step; versions count once; prior = first public before 2020-06; [concurrent] 2020-06 to 2021-06 (target first public 2020-12, arXiv v1); [later] after 2021-06.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 466,
+  "string_match_unique": 377,
+  "fulltext_only_folders": 0,
+  "target_time_candidates": 128,
+  "target_time_included_unique": 41,
+  "prior_unique": 21,
+  "concurrent_unique": 10,
+  "population_candidates": 129,
+  "cited_added": 3,
+  "candidates_decided": 132,
+  "excluded": 85,
+  "later_included": 9
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "sparse": false,
+  "design_values": [],
+  "pattern_counts": [
+   {
+    "design": "single-stage classifier over the full class set",
+    "n": 20,
+    "tier": "pattern match",
+    "pids": [
+     "pmc-25146-brainwave",
+     "doi-10.1088-1741-2560-7-4-046006",
+     "doi-10.1155-2016-2618265",
+     "pmc-4853397-covertvowel",
+     "doi-10.1007-s41133-016-0001-z",
+     "pmc-5551297-icaconcept",
+     "arxiv-1705.07771",
+     "doi-10.1088-1741-2552-aa8235",
+     "oa-W3088488915",
+     "pmc-6299054-highgammastage",
+     "oa-W2975100131",
+     "rs-31374711-coverteegltj",
+     "arxiv-1904.04352",
+     "arxiv-1904.04358",
+     "arxiv-1911.04255",
+     "pmc-6974026-vowelcvc",
+     "pmc-7235109-elm",
+     "arxiv-2002.01116",
+     "arxiv-2003.09374",
+     "arxiv-2003.10433"
+    ]
+   },
+   {
+    "design": "coarse category step feeding word or token classification",
+    "n": 1,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-1904.05746"
+    ]
+   },
+   {
+    "design": "routing to group-specific word classifiers",
+    "n": 0,
+    "tier": "pattern match",
+    "pids": []
+   },
+   {
+    "design": "word length used as a cue (task contrast or feature)",
+    "n": 5,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1088-1741-2552-aa8235",
+     "oa-W2975100131",
+     "arxiv-1911.04255",
+     "arxiv-2003.09374",
+     "arxiv-2003.10433"
+    ]
+   }
+  ],
+  "metric_pattern": "(?i)accuracy",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "best five-class accuracy, Track 3 competition entries, released test trials",
+   "value": 82.6,
+   "unit": "%",
+   "pid": "pmc-9354666-bcicomp",
+   "year": 2022,
+   "tier": "read"
+  }
+ ],
+ "recall_sample": [
+  {
+   "pid": "arxiv-1904.05746",
+   "timing": null,
+   "hit": "read at the matching passage"
+  },
+  {
+   "pid": "arxiv-1904.04352",
+   "timing": null,
+   "hit": "read at the matching passage"
+  },
+  {
+   "pid": "arxiv-1904.04358",
+   "timing": null,
+   "hit": "read at the matching passage"
+  },
+  {
+   "pid": "arxiv-1911.04255",
+   "timing": null,
+   "hit": "read at the matching passage"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aa8235",
+   "timing": "prior",
+   "hit": "read at the matching passage"
+  },
+  {
+   "pid": "oa-W2975100131",
+   "timing": "prior",
+   "hit": "read at the matching passage"
+  },
+  {
+   "pid": "arxiv-2011.02195",
+   "timing": null,
+   "hit": "read at the matching passage"
+  },
+  {
+   "pid": "arxiv-2010.03360",
+   "timing": null,
+   "hit": "read at the matching passage"
+  },
+  {
+   "pid": "arxiv-2009.02816",
+   "timing": null,
+   "hit": "read at the matching passage"
+  },
+  {
+   "pid": "isca-clayton20_interspeech",
+   "timing": null,
+   "hit": "read at the matching passage"
+  }
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "pmc-25146-brainwave",
+   "title": "Brain wave recognition of words",
+   "first_public": "1997",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG and MEG word recognition",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:brainwaverecognitionofwords",
+   "year": 1997
+  },
+  {
+   "pid": "pmc-2677137-fmritask",
+   "title": "Automated Classification of fMRI Data Employing Trial-based Imagery Tasks",
+   "first_public": "2009",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "fMRI",
+   "design": null,
+   "key": "t:automatedclassificationoffmridataemployingtrialbasedimagerytasks",
+   "year": 2009
+  },
+  {
+   "pid": "pmc-2832801-puretones",
+   "title": "Lipreading and Covert Speech Production Similarly Modulate Human Auditory-Cortex Responses to Pure Tones",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "MEG, no imagined-speech decoder",
+   "design": null,
+   "key": "t:lipreadingandcovertspeechproductionsimilarlymodulatehumanauditorycortexresponsestopuretones",
+   "year": 2010
+  },
+  {
+   "pid": "pmc-3342676-gammaev",
+   "title": "Temporal evolution of gamma activity in human cortex during an overt a",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG",
+   "design": null,
+   "key": "t:temporalevolutionofgammaactivityinhumancortexduringanoverta",
+   "year": 2010
+  },
+  {
+   "pid": "w-2246823171",
+   "title": "Silent Communication: whispered speech-to-clear speech conversion",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "whisper conversion, not EEG decoding",
+   "design": null,
+   "key": "t:silentcommunicationwhisperedspeechtoclearspeechconversion",
+   "year": 2010
+  },
+  {
+   "pid": "pmc-3096823-phonintent",
+   "title": "Classification of intended phoneme production from chronic intracortic",
+   "first_public": "2011",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "intracortical",
+   "design": null,
+   "key": "t:classificationofintendedphonemeproductionfromchronicintracortic",
+   "year": 2011
+  },
+  {
+   "pid": "pmc-3368321-speechosc",
+   "title": "Setting Up the Speech Production Network: How Oscillations Contribute",
+   "first_public": "2012",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:settingupthespeechproductionnetworkhowoscillationscontribute",
+   "year": 2012
+  },
+  {
+   "pid": "pmc-3772685-vowelcons",
+   "title": "Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic",
+   "first_public": "2013",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG",
+   "design": null,
+   "key": "t:decodingvowelsandconsonantsinspokenandimaginedwordsusingelectrocorticographic",
+   "year": 2013
+  },
+  {
+   "pid": "pmc-4424044-cogmotor",
+   "title": "Cognitive-motor brain-machine interfaces",
+   "first_public": "2013",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:cognitivemotorbrainmachineinterfaces",
+   "year": 2013
+  },
+  {
+   "pid": "pmc-3701859-ecognetwork",
+   "title": "Using the Electrocorticographic Speech Network to Control a Brain-Computer Interface",
+   "first_public": "2014",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG",
+   "design": null,
+   "key": "t:usingtheelectrocorticographicspeechnetworktocontrolabraincomputerinterface",
+   "year": 2014
+  },
+  {
+   "pid": "pmc-3945950-covertvowel",
+   "title": "Neural decoding of single vowels during covert articulation using",
+   "first_public": "2014",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG",
+   "design": null,
+   "key": "t:neuraldecodingofsinglevowelsduringcovertarticulationusing",
+   "year": 2014
+  },
+  {
+   "pid": "pmc-3945950-covertvowl",
+   "title": "Neural decoding of single vowels during covert articulation using elec",
+   "first_public": "2014",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG",
+   "design": null,
+   "key": "t:neuraldecodingofsinglevowelsduringcovertarticulationusingelec",
+   "year": 2014
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2014.00125",
+   "title": "",
+   "first_public": "2014-03",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG",
+   "design": null,
+   "key": "t:doi103389fnhum201400125",
+   "year": 2014
+  },
+  {
+   "pid": "pmc-4091311-tdsim",
+   "title": "Temporal dynamics of sensorimotor integration in speech perception and production",
+   "first_public": "2014",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "analysis without decoder",
+   "design": null,
+   "key": "t:temporaldynamicsofsensorimotorintegrationinspeechperceptionandproduction",
+   "year": 2014
+  },
+  {
+   "pid": "doi-10.25777-he41-jj63",
+   "title": "Characterization and Decoding of Speech Representations From the Electrocorticogram",
+   "first_public": "2015",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG thesis",
+   "design": null,
+   "key": "t:characterizationanddecodingofspeechrepresentationsfromtheelectrocorticogram",
+   "year": 2015
+  },
+  {
+   "pid": "pmc-4464168-brain2text15",
+   "title": "Brain-to-text: decoding spoken phrases from phone representations in the brain",
+   "first_public": "2015",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG",
+   "design": null,
+   "key": "t:braintotextdecodingspokenphrasesfromphonerepresentationsinthebrain",
+   "year": 2015
+  },
+  {
+   "pid": "pmc-4465382-selfmon",
+   "title": "Dynamics of Self-monitoring and Error Detection in Speech Production: Evidence from Mental Imagery",
+   "first_public": "2015",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "analysis without decoder",
+   "design": null,
+   "key": "t:dynamicsofselfmonitoringanderrordetectioninspeechproductionevidencefrommentalimagery",
+   "year": 2015
+  },
+  {
+   "pid": "pmc-4597480-auddeac",
+   "title": "Auditory cortical deactivation during speech production and following speech perception",
+   "first_public": "2015",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "analysis without decoder",
+   "design": null,
+   "key": "t:auditorycorticaldeactivationduringspeechproductionandfollowingspeechperception",
+   "year": 2015
+  },
+  {
+   "pid": "pmc-5580037-neuralact",
+   "title": "NeuralAct: A Tool to Visualize Electrocortical (ECoG) Activity on a Three-Dimensional Model of the Cortex.",
+   "first_public": "2015",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "visualisation tool",
+   "design": null,
+   "key": "t:neuralactatooltovisualizeelectrocorticalecogactivityonathreedimensionalmodelofthecortex",
+   "year": 2015
+  },
+  {
+   "pid": "doi-10.1088-1741-2560-7-4-046006",
+   "title": "",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG imagined syllables",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:doi1010881741256074046006",
+   "year": 2010
+  },
+  {
+   "pid": "doi-10.1155-2016-2618265",
+   "title": "Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram",
+   "first_public": "2016",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG imagined vowels, ELM",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:vowelimagerydecodingtowardsilentspeechbciusingextremelearningmachinewithelectroencephalogram",
+   "year": 2016
+  },
+  {
+   "pid": "pmc-5206788-kumar",
+   "title": "Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram",
+   "first_public": "2016",
+   "timing": "prior",
+   "decision": "version",
+   "reason": "version of doi-10.1155-2016-2618265",
+   "design": null,
+   "key": "v:pmc-5206788-kumar",
+   "year": 2016
+  },
+  {
+   "pid": "oa-W2913918387",
+   "title": "Towards a Greater Understanding of the Neurophysiology of Natural Audiovisual Speech Processing: a System Identification Approach to EEG",
+   "first_public": "2016",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "thesis on audiovisual speech perception",
+   "design": null,
+   "key": "t:towardsagreaterunderstandingoftheneurophysiologyofnaturalaudiovisualspeechprocessingasystemidentificationapproachtoeeg",
+   "year": 2016
+  },
+  {
+   "pid": "pmc-4853397-covertvowel",
+   "title": "Decoding of Covert Vowel Articulation Using Electroencephalography Cor",
+   "first_public": "2016",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG covert vowels",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:decodingofcovertvowelarticulationusingelectroencephalographycor",
+   "year": 2016
+  },
+  {
+   "pid": "pmc-4912924-alpha-ecog-scale",
+   "title": "Alpha power indexes task-related networks on large and small scales: A multimodal ECoG study in humans and a non-human primate.",
+   "first_public": "2016",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG",
+   "design": null,
+   "key": "t:alphapowerindexestaskrelatednetworksonlargeandsmallscalesamultimodalecogstudyinhumansandanonhumanprimate",
+   "year": 2016
+  },
+  {
+   "pid": "pmc-5037201-herffrev",
+   "title": "Automatic Speech Recognition from Neural Signals: A Focused Review",
+   "first_public": "2016",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:automaticspeechrecognitionfromneuralsignalsafocusedreview",
+   "year": 2016
+  },
+  {
+   "pid": "pmc-5119784-cortprog",
+   "title": "Spatio-Temporal Progression of Cortical Activity Related to Continuous Overt and Covert Speech Production in a Reading Task",
+   "first_public": "2016",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG",
+   "design": null,
+   "key": "t:spatiotemporalprogressionofcorticalactivityrelatedtocontinuousovertandcovertspeechproductioninareadingtask",
+   "year": 2016
+  },
+  {
+   "pid": "doi-10.1007-s41133-016-0001-z",
+   "title": "A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech",
+   "first_public": "2016-10",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG subvocalized words",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:acommunicationparadigmusingsubvocalizedspeechtranslatingbrainsignalsintospeech",
+   "year": 2016
+  },
+  {
+   "pid": "doi-10.1016-j.jphysparis.2017.07.002",
+   "title": "Key considerations in designing a speech brain-computer interface",
+   "first_public": "2017",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:keyconsiderationsindesigningaspeechbraincomputerinterface",
+   "year": 2017
+  },
+  {
+   "pid": "doi-10.5075-epfl-thesis-7740",
+   "title": "",
+   "first_public": "2017",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG thesis",
+   "design": null,
+   "key": "t:doi105075epflthesis7740",
+   "year": 2017
+  },
+  {
+   "pid": "pmc-5551297-icaconcept",
+   "title": "ICA-Based Imagined Conceptual Words Classification on EEG Signals",
+   "first_public": "2017",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG imagined conceptual words",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:icabasedimaginedconceptualwordsclassificationoneegsignals",
+   "year": 2017
+  },
+  {
+   "pid": "pmc-5660237-langmeg",
+   "title": "Non-invasive detection of language-related prefrontal high gamma band activity with beamforming MEG.",
+   "first_public": "2017",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "MEG",
+   "design": null,
+   "key": "t:noninvasivedetectionoflanguagerelatedprefrontalhighgammabandactivitywithbeamformingmeg",
+   "year": 2017
+  },
+  {
+   "pid": "pmc-5693371-bcimeeting",
+   "title": "Workshops of the Sixth International Brain-Computer Interface Meeting: brain-computer interfaces past, present, and future.",
+   "first_public": "2017",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "workshop report",
+   "design": null,
+   "key": "t:workshopsofthesixthinternationalbraincomputerinterfacemeetingbraincomputerinterfacespastpresentandfuture",
+   "year": 2017
+  },
+  {
+   "pid": "pmc-5714499-efference",
+   "title": "Neurophysiological evidence of efference copies to inner speech",
+   "first_public": "2017",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ERP analysis without decoder",
+   "design": null,
+   "key": "t:neurophysiologicalevidenceofefferencecopiestoinnerspeech",
+   "year": 2017
+  },
+  {
+   "pid": "pmc-5714499-efferenceinner",
+   "title": "Neurophysiological evidence of efference copies to inner speech",
+   "first_public": "2017",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ERP analysis without decoder",
+   "design": null,
+   "key": "t:neurophysiologicalevidenceofefferencecopiestoinnerspeech",
+   "year": 2017
+  },
+  {
+   "pid": "pmc-6178143-betaimagery",
+   "title": "Beta Oscillations Distinguish Between Two Forms of Mental Imagery",
+   "first_public": "2017",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "analysis without decoder",
+   "design": null,
+   "key": "t:betaoscillationsdistinguishbetweentwoformsofmentalimagery",
+   "year": 2017
+  },
+  {
+   "pid": "arxiv-1705.07771",
+   "title": "Simulation Experiment of BCI Based on Imagined Speech EEG Decoding",
+   "first_public": "2017-05",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:simulationexperimentofbcibasedonimaginedspeecheegdecoding",
+   "year": 2017
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aa8235",
+   "title": "",
+   "first_public": "2017-12",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG imagined vowels and words",
+   "design": "single-stage classifier per condition; a short-versus-long word contrast classified as its own two-class task",
+   "key": "t:doi10108817412552aa8235",
+   "year": 2017
+  },
+  {
+   "pid": "doi-10.1016-j.isci.2018.09.016",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterface",
+   "year": 2018
+  },
+  {
+   "pid": "pmc-6174918-directspeech",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface.",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterface",
+   "year": 2018
+  },
+  {
+   "pid": "pmc-6174918-dsbci",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterface",
+   "year": 2018
+  },
+  {
+   "pid": "doi-10.25777-yhb9-vq36",
+   "title": "Characterization of Language Cortex Activity During Speech Production and Perception",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG thesis",
+   "design": null,
+   "key": "t:characterizationoflanguagecortexactivityduringspeechproductionandperception",
+   "year": 2018
+  },
+  {
+   "pid": "doi-10.3389-fnins.2018.00422",
+   "title": "Decoding Inner Speech Using Electrocorticography: Progress and Challenges Toward a Speech Prosthesis",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG review",
+   "design": null,
+   "key": "t:decodinginnerspeechusingelectrocorticographyprogressandchallengestowardaspeechprosthesis",
+   "year": 2018
+  },
+  {
+   "pid": "pmc-6021529-innerecog",
+   "title": "Decoding Inner Speech Using Electrocorticography: Progress and Challenges",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG review",
+   "design": null,
+   "key": "t:decodinginnerspeechusingelectrocorticographyprogressandchallenges",
+   "year": 2018
+  },
+  {
+   "pid": "pmc-6021529-innerecogrev",
+   "title": "Decoding Inner Speech Using Electrocorticography: Progress and Challen",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG review",
+   "design": null,
+   "key": "t:decodinginnerspeechusingelectrocorticographyprogressandchallen",
+   "year": 2018
+  },
+  {
+   "pid": "oa-W3088488915",
+   "title": "Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis)",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "thesis, EEG and fNIRS imagined speech with EEG results",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:developmentofahybridbcibasedonimaginedspeechusingeegandfnirsphdthesis",
+   "year": 2018
+  },
+  {
+   "pid": "pmc-5623038-encdec",
+   "title": "Encoding and Decoding Models in Cognitive Electrophysiology",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:encodinganddecodingmodelsincognitiveelectrophysiology",
+   "year": 2018
+  },
+  {
+   "pid": "pmc-5895763-hybridsig",
+   "title": "Decoding Speech With Integrated Hybrid Signals Recorded From the Human",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "intracranial",
+   "design": null,
+   "key": "t:decodingspeechwithintegratedhybridsignalsrecordedfromthehuman",
+   "year": 2018
+  },
+  {
+   "pid": "pmc-5927827-rtperception",
+   "title": "Real-time detection and discrimination of visual perception using electrocorticographic signals.",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG, visual perception",
+   "design": null,
+   "key": "t:realtimedetectionanddiscriminationofvisualperceptionusingelectrocorticographicsignals",
+   "year": 2018
+  },
+  {
+   "pid": "pmc-5986168-stuttmu",
+   "title": "Trait related sensorimotor deficits in people who stutter",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "stuttering analysis",
+   "design": null,
+   "key": "t:traitrelatedsensorimotordeficitsinpeoplewhostutter",
+   "year": 2018
+  },
+  {
+   "pid": "pmc-6189799-fnirsspeech",
+   "title": "Speech Recognition via fNIRS Based Brain Signals.",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "fNIRS",
+   "design": null,
+   "key": "t:speechrecognitionviafnirsbasedbrainsignals",
+   "year": 2018
+  },
+  {
+   "pid": "pmc-6299054-highgammastage",
+   "title": "The Relative Contribution of High-Gamma Linguistic Processing Stages",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG covert syllables",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:therelativecontributionofhighgammalinguisticprocessingstages",
+   "year": 2018
+  },
+  {
+   "pid": "pmc-6433278-hdecog",
+   "title": "Decoding spoken phonemes from sensorimotor cortex with High-Density ECoG",
+   "first_public": "2018",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG",
+   "design": null,
+   "key": "t:decodingspokenphonemesfromsensorimotorcortexwithhighdensityecog",
+   "year": 2018
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2017.10.011",
+   "title": "",
+   "first_public": "2018-10",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG",
+   "design": null,
+   "key": "t:doi101016jneuroimage201710011",
+   "year": 2018
+  },
+  {
+   "pid": "arxiv-1809.00395",
+   "title": "Online classification of imagined speech using functional near-infrared spectroscopy signals",
+   "first_public": "2018-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "fNIRS",
+   "design": null,
+   "key": "t:onlineclassificationofimaginedspeechusingfunctionalnearinfraredspectroscopysignals",
+   "year": 2018
+  },
+  {
+   "pid": "arxiv-1809.06697",
+   "title": "EEG-based Subjects Identification based on Biometrics of Imagined Speech using EMD",
+   "first_public": "2018-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "subject identification, not speech decoding",
+   "design": null,
+   "key": "t:eegbasedsubjectsidentificationbasedonbiometricsofimaginedspeechusingemd",
+   "year": 2018
+  },
+  {
+   "pid": "doi-10.31258-jamt.2.2.74-84",
+   "title": "Electroencephalogram (EEG) Based Imagined Speech Decoding and Recognition",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:electroencephalogrameegbasedimaginedspeechdecodingandrecognition",
+   "year": 2019
+  },
+  {
+   "pid": "oa-W2975100131",
+   "title": "Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals",
+   "first_public": "2019-07",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "thesis, EEG imagined words",
+   "design": "single-stage classifier; imagination duration added as an extra feature",
+   "key": "t:towardanimaginedspeechbasedbraincomputerinterfaceusingeegsignals",
+   "year": 2019
+  },
+  {
+   "pid": "pmc-5203979-icdecode",
+   "title": "The use of intracranial recordings to decode human language: Challenges and opportunities",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "intracranial review",
+   "design": null,
+   "key": "t:theuseofintracranialrecordingstodecodehumanlanguagechallengesandopportunities",
+   "year": 2019
+  },
+  {
+   "pid": "pmc-5203979-langdecode",
+   "title": "The use of intracranial recordings to decode human language: Challenges and opportunities",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "intracranial review",
+   "design": null,
+   "key": "t:theuseofintracranialrecordingstodecodehumanlanguagechallengesandopportunities",
+   "year": 2019
+  },
+  {
+   "pid": "pmc-6533110-hddot",
+   "title": "High-density diffuse optical tomography for imaging human brain function.",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "optical imaging",
+   "design": null,
+   "key": "t:highdensitydiffuseopticaltomographyforimaginghumanbrainfunction",
+   "year": 2019
+  },
+  {
+   "pid": "pmc-6822609-3dcnn",
+   "title": "Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "ECoG",
+   "design": null,
+   "key": "t:speechsynthesisfromecogusingdenselyconnected3dconvolutionalneuralnetworks",
+   "year": 2019
+  },
+  {
+   "pid": "pmc-6876632-megtrials",
+   "title": "Determining the Optimal Number of MEG Trials: A Machine Learning and",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "MEG",
+   "design": null,
+   "key": "t:determiningtheoptimalnumberofmegtrialsamachinelearningand",
+   "year": 2019
+  },
+  {
+   "pid": "rs-31374711-coverteegltj",
+   "title": "Decoding covert speech for intuitive control of brain-computer",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG covert speech",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:decodingcovertspeechforintuitivecontrolofbraincomputer",
+   "year": 2019
+  },
+  {
+   "pid": "arxiv-1904.04352",
+   "title": "Hierarchical Deep Feature Learning For Decoding Imagined Speech From EEG",
+   "first_public": "2019-04",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:hierarchicaldeepfeaturelearningfordecodingimaginedspeechfromeeg",
+   "year": 2019
+  },
+  {
+   "pid": "arxiv-1904.04358",
+   "title": "Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts",
+   "first_public": "2019-04",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:deeplearningtheeegmanifoldforphonologicalcategorizationfromactivethoughts",
+   "year": 2019
+  },
+  {
+   "pid": "arxiv-1904.05746",
+   "title": "SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning",
+   "first_public": "2019-04",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "coarse category step feeding token classification: six binary phonological categories predicted first, their latent features concatenated for 11 tokens (no routing)",
+   "key": "t:speakyourmindtowardsimaginedspeechrecognitionwithhierarchicaldeeplearning",
+   "year": 2019
+  },
+  {
+   "pid": "isca-saha19_interspeech",
+   "title": "SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning",
+   "first_public": "2019-04",
+   "timing": "prior",
+   "decision": "version",
+   "reason": "version of arxiv-1904.05746",
+   "design": null,
+   "key": "v:isca-saha19_interspeech",
+   "year": 2019
+  },
+  {
+   "pid": "isca-dash19_interspeech",
+   "title": "Towards a Speaker Independent Speech-BCI Using Speaker Adaptation",
+   "first_public": "2019",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "MEG",
+   "design": null,
+   "key": "t:towardsaspeakerindependentspeechbciusingspeakeradaptation",
+   "year": 2019
+  },
+  {
+   "pid": "arxiv-1911.04255",
+   "title": "Decoding Imagined Speech and Computer Control using Brain Waves",
+   "first_public": "2019-11",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "single-stage classifier; one short against one long word classified as its own task (85%)",
+   "key": "t:decodingimaginedspeechandcomputercontrolusingbrainwaves",
+   "year": 2019
+  },
+  {
+   "pid": "doi-10.3389-fnins.2020.00290",
+   "title": "Decoding Imagined and Spoken Phrases From Non-invasive Magnetoencephalography Signals",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "MEG",
+   "design": null,
+   "key": "t:decodingimaginedandspokenphrasesfromnoninvasivemagnetoencephalographysignals",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-7154084-megphrases",
+   "title": "Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "MEG",
+   "design": null,
+   "key": "t:decodingimaginedandspokenphrasesfromnoninvasiveneuralmegsignals",
+   "year": 2020
+  },
+  {
+   "pid": "isca-dash20_interspeech",
+   "title": "Neural Speech Decoding for Amyotrophic Lateral Sclerosis",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "MEG",
+   "design": null,
+   "key": "t:neuralspeechdecodingforamyotrophiclateralsclerosis",
+   "year": 2020
+  },
+  {
+   "pid": "isca-li20ma-eegtones",
+   "title": "Classify Imaginary Mandarin Tones with Cortical EEG Signals",
+   "first_public": "2020-09",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "EEG imagined Mandarin tones",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:classifyimaginarymandarintoneswithcorticaleegsignals",
+   "year": 2020
+  },
+  {
+   "pid": "isca-li20ma_interspeech",
+   "title": "Classify Imaginary Mandarin Tones with Cortical EEG Signals",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "version",
+   "reason": "version of isca-li20ma-eegtones",
+   "design": null,
+   "key": "v:isca-li20ma_interspeech",
+   "year": 2020
+  },
+  {
+   "pid": "isca-clayton20_interspeech",
+   "title": "Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset",
+   "first_public": "2020-10",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "EEG imagined, heard and spoken speech",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:decodingimaginedheardandspokenspeechclassificationandregressionofeegusinga14channeldrycontactmobileheadset",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-6805153-innercount",
+   "title": "Neural tracking of speech mental imagery during rhythmic inner countin",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "tracking analysis without decoder",
+   "design": null,
+   "key": "t:neuraltrackingofspeechmentalimageryduringrhythmicinnercountin",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-6974026-vowelcvc",
+   "title": "Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals",
+   "first_public": "2019-10",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG imagined vowels in CVC words",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:identificationofvowelsinconsonantvowelconsonantwordsfromspeechimagerybasedeegsignals",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-7006387-soundimg",
+   "title": "Comparison between covert sound-production task (sound-imagery) vs. motor-imagery for onset detection in real-life online self-paced BCIs",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "onset detection, not class decoding",
+   "design": null,
+   "key": "t:comparisonbetweencovertsoundproductiontasksoundimageryvsmotorimageryforonsetdetectioninreallifeonlineselfpacedbcis",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-7139369-innerprep",
+   "title": "The Brain Differentially Prepares Inner and Overt Speech Production",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "ERP analysis without decoder",
+   "design": null,
+   "key": "t:thebraindifferentiallypreparesinnerandovertspeechproduction",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-7187752-neurotrophic",
+   "title": "Histological Confirmation of Myelinated Neural Filaments Within the Tip of the Neurotrophic Electrode After a Decade of Neural Recordings",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "intracortical histology",
+   "design": null,
+   "key": "t:histologicalconfirmationofmyelinatedneuralfilamentswithinthetipoftheneurotrophicelectrodeafteradecadeofneuralrecordings",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-7235109-elm",
+   "title": "Multiclass covert speech classification using extreme learning machine",
+   "first_public": "2020-03",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG covert speech, ELM",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:multiclasscovertspeechclassificationusingextremelearningmachine",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-7291706-phonstm",
+   "title": "Better Phonological Short-Term Memory Is Linked to Improved Cortical Memory Representations for Frequently Attested Phonemic Patterns",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "analysis without decoder",
+   "design": null,
+   "key": "t:betterphonologicalshorttermmemoryislinkedtoimprovedcorticalmemoryrepresentationsforfrequentlyattestedphonemicpatterns",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-7417394-mindreadethics",
+   "title": "Brain Recording, Mind-Reading, and Neurotechnology: Ethical Issues from Consumer Devices to Brain-Based Speech Decoding",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "ethics",
+   "design": null,
+   "key": "t:brainrecordingmindreadingandneurotechnologyethicalissuesfromconsumerdevicestobrainbasedspeechdecoding",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-7472624-hyperopt",
+   "title": "Evaluation of Hyperparameter Optimization in Machine and Deep Learning",
+   "first_public": "2020-08",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "EEG imagined speech hyperparameter study",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:evaluationofhyperparameteroptimizationinmachineanddeeplearning",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-7561264-rhythm",
+   "title": "Mental operations in rhythm: Motor-to-sensory transformation mediates",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "analysis without decoder",
+   "design": null,
+   "key": "t:mentaloperationsinrhythmmotortosensorytransformationmediates",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-7668411-megsel",
+   "title": "MEG Sensor Selection for Neural Speech Decoding",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "MEG",
+   "design": null,
+   "key": "t:megsensorselectionforneuralspeechdecoding",
+   "year": 2020
+  },
+  {
+   "pid": "pmc-7762104-innerovertdev",
+   "title": "Inner versus Overt Speech Production: Does This Make a Difference in",
+   "first_public": "2020",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "analysis without decoder",
+   "design": null,
+   "key": "t:innerversusovertspeechproductiondoesthismakeadifferencein",
+   "year": 2020
+  },
+  {
+   "pid": "arxiv-2002.01116",
+   "title": "A BCI based Smart Home System Combined with Event-related Potentials and Speech Imagery Task",
+   "first_public": "2020-02",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG speech imagery commands",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:abcibasedsmarthomesystemcombinedwitheventrelatedpotentialsandspeechimagerytask",
+   "year": 2020
+  },
+  {
+   "pid": "arxiv-2003.09374",
+   "title": "A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG",
+   "first_public": "2020-03",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "single-stage classifier; short-long word pair (in, cooperate) classified as its own task",
+   "key": "t:anoveldeeplearningarchitecturefordecodingimaginedspeechfromeeg",
+   "year": 2020
+  },
+  {
+   "pid": "arxiv-2003.10433",
+   "title": "Decoding Imagined Speech using Wavelet Features and Deep Neural Networks",
+   "first_public": "2020-03",
+   "timing": "prior",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "single-stage classifier; short-long word pair (in, cooperate) classified as its own task",
+   "key": "t:decodingimaginedspeechusingwaveletfeaturesanddeepneuralnetworks",
+   "year": 2020
+  },
+  {
+   "pid": "arxiv-2008.07660",
+   "title": "Revisiting the Application of Feature Selection Methods to Speech Imagery BCI Datasets",
+   "first_public": "2020-08",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "EEG speech imagery datasets",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:revisitingtheapplicationoffeatureselectionmethodstospeechimagerybcidatasets",
+   "year": 2020
+  },
+  {
+   "pid": "arxiv-2008.12487",
+   "title": "Classification of Imagined Speech Using Siamese Neural Network",
+   "first_public": "2020-08",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "EEG imagined words, same group",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:classificationofimaginedspeechusingsiameseneuralnetwork",
+   "year": 2020
+  },
+  {
+   "pid": "arxiv-2009.02816",
+   "title": "A comparison of oscillatory characteristics in covert speech and speech perception tasks",
+   "first_public": "2020-09",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "EEG covert speech and perception",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:acomparisonofoscillatorycharacteristicsincovertspeechandspeechperceptiontasks",
+   "year": 2020
+  },
+  {
+   "pid": "arxiv-2010.03360",
+   "title": "Interpreting Imagined Speech Waves with Machine Learning techniques",
+   "first_public": "2020-10",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:interpretingimaginedspeechwaveswithmachinelearningtechniques",
+   "year": 2020
+  },
+  {
+   "pid": "arxiv-2010.05497",
+   "title": "The \"Sound of Silence\" in EEG -- Cognitive voice activity detection",
+   "first_public": "2020-10",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "speech-activity detection, not class decoding",
+   "design": null,
+   "key": "t:thesoundofsilenceineegcognitivevoiceactivitydetection",
+   "year": 2020
+  },
+  {
+   "pid": "isca-sharon20_interspeech",
+   "title": "The “Sound of Silence” in EEG — Cognitive voice activity detection",
+   "first_public": "2020-10",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "speech-activity detection, not class decoding",
+   "design": null,
+   "key": "t:thesoundofsilenceineegcognitivevoiceactivitydetection",
+   "year": 2020
+  },
+  {
+   "pid": "arxiv-2011.02195",
+   "title": "Correlation based Multi-phasal models for improved imagined speech EEG recognition",
+   "first_public": "2020-11",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:correlationbasedmultiphasalmodelsforimprovedimaginedspeecheegrecognition",
+   "year": 2020
+  },
+  {
+   "pid": "arxiv-2012.03507",
+   "title": "Design of an EEG-based Drone Swarm Control System using Endogenous BCI Paradigms",
+   "first_public": "2020-12",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "EEG endogenous paradigms incl. imagined speech",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:designofaneegbaseddroneswarmcontrolsystemusingendogenousbciparadigms",
+   "year": 2020
+  },
+  {
+   "pid": "arxiv-2012.03520",
+   "title": "Functional Connectivity of Imagined Speech and Visual Imagery based on Spectral Dynamics",
+   "first_public": "2020-12",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "connectivity analysis without decoder",
+   "design": null,
+   "key": "t:functionalconnectivityofimaginedspeechandvisualimagerybasedonspectraldynamics",
+   "year": 2020
+  },
+  {
+   "pid": "arxiv-2012.03632",
+   "title": "Speech Imagery Classification using Length-Wise Training based on Deep Learning",
+   "first_public": "2020-12",
+   "timing": "target",
+   "decision": "include",
+   "reason": "EEG Track 3 imagined speech",
+   "design": "target: length classifier routes each trial to one of two group-specific word classifiers; word losses weighted by the length probability",
+   "key": "t:speechimageryclassificationusinglengthwisetrainingbasedondeeplearning",
+   "year": 2020
+  },
+  {
+   "pid": "doi-10.1007-s13347-019-00389-0",
+   "title": "Control and Ownership of Neuroprosthetic Speech",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "ethics",
+   "design": null,
+   "key": "t:controlandownershipofneuroprostheticspeech",
+   "year": 2021
+  },
+  {
+   "pid": "pmc-8550345-speechownership",
+   "title": "Control and Ownership of Neuroprosthetic Speech",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "ethics",
+   "design": null,
+   "key": "t:controlandownershipofneuroprostheticspeech",
+   "year": 2021
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2021.117724",
+   "title": "Neural representations of imagined speech revealed by frequency-tagged magnetoencephalography responses",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "MEG",
+   "design": null,
+   "key": "t:neuralrepresentationsofimaginedspeechrevealedbyfrequencytaggedmagnetoencephalographyresponses",
+   "year": 2021
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "sEEG",
+   "design": null,
+   "key": "t:realtimesynthesisofimaginedspeechprocessesfromminimallyinvasiverecordingsofneuralactivity",
+   "year": 2021
+  },
+  {
+   "pid": "doi-10.1101-2021.01.26.428315",
+   "title": "Imagined speech can be decoded from low- and cross-frequency features in perceptual space",
+   "first_public": "2021-01",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "intracranial",
+   "design": null,
+   "key": "t:imaginedspeechcanbedecodedfromlowandcrossfrequencyfeaturesinperceptualspace",
+   "year": 2021
+  },
+  {
+   "pid": "doi-10.3389-fnins.2021.642251",
+   "title": "Decoding Covert Speech From EEG-A Comprehensive Review",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:decodingcovertspeechfromeegacomprehensivereview",
+   "year": 2021
+  },
+  {
+   "pid": "pmc-8116487-coverteeg-review",
+   "title": "Decoding Covert Speech From EEG—A Comprehensive Review",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:decodingcovertspeechfromeegacomprehensivereview",
+   "year": 2021
+  },
+  {
+   "pid": "pmc-8116487-covertrev",
+   "title": "Decoding Covert Speech From EEG-A Comprehensive Review",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:decodingcovertspeechfromeegacomprehensivereview",
+   "year": 2021
+  },
+  {
+   "pid": "pmc-8293867-dorsal",
+   "title": "Decoding spoken English from intracortical electrode arrays in dorsal motor cortex",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "intracortical",
+   "design": null,
+   "key": "t:decodingspokenenglishfromintracorticalelectrodearraysindorsalmotorcortex",
+   "year": 2021
+  },
+  {
+   "pid": "pmc-8319030-bcichildren",
+   "title": "Brain-Computer Interfaces for Children With Complex Communication Needs and Limited Mobility: A Systematic Review",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "review",
+   "design": null,
+   "key": "t:braincomputerinterfacesforchildrenwithcomplexcommunicationneedsandlimitedmobilityasystematicreview",
+   "year": 2021
+  },
+  {
+   "pid": "biorxiv-2021.04.19.440473",
+   "title": "Thinking out loud: an open-access EEG-based BCI dataset for inner speech recognition",
+   "first_public": "2021-04",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "dataset without decoder results",
+   "design": null,
+   "key": "t:thinkingoutloudanopenaccesseegbasedbcidatasetforinnerspeechrecognition",
+   "year": 2021
+  },
+  {
+   "pid": "arxiv-2105.04294",
+   "title": "Toward asynchronous EEG-based BCI: Detecting imagined words segments in continuous EEG signals",
+   "first_public": "2021-05",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "reason": "segment detection, not class decoding",
+   "design": null,
+   "key": "t:towardasynchronouseegbasedbcidetectingimaginedwordssegmentsincontinuouseegsignals",
+   "year": 2021
+  },
+  {
+   "pid": "arxiv-2105.14787",
+   "title": "Voice of Your Brain: Cognitive Representations of Imagined Speech, Overt Speech, and Speech Perception Based on EEG",
+   "first_public": "2021-05",
+   "timing": "concurrent",
+   "decision": "include",
+   "reason": "EEG imagined, overt and perceived speech",
+   "design": "single-stage classifier over the full class set",
+   "key": "t:voiceofyourbraincognitiverepresentationsofimaginedspeechovertspeechandspeechperceptionbasedoneeg",
+   "year": 2021
+  },
+  {
+   "pid": "arxiv-2107.07064",
+   "title": "DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder",
+   "first_public": "2021-07",
+   "timing": "later",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "outside the window (later); not labelled",
+   "key": "t:dalfeaturelearningfromovertspeechtodecodeimaginedspeechbasedeegsignalswithconvolutionalautoencoder",
+   "year": 2021
+  },
+  {
+   "pid": "arxiv-2107.07335",
+   "title": "Towards Natural Brain-Machine Interaction using Endogenous Potentials based on Deep Neural Networks",
+   "first_public": "2021-07",
+   "timing": "later",
+   "decision": "include",
+   "reason": "EEG endogenous paradigms incl. speech imagery",
+   "design": "outside the window (later); not labelled",
+   "key": "t:towardsnaturalbrainmachineinteractionusingendogenouspotentialsbasedondeepneuralnetworks",
+   "year": 2021
+  },
+  {
+   "pid": "pmc-8512781-vowels",
+   "title": "Recognition of EEG Signals from Imagined Vowels Using Deep Learning Methods",
+   "first_public": "2021-09",
+   "timing": "later",
+   "decision": "include",
+   "reason": "EEG imagined vowels",
+   "design": "outside the window (later); not labelled",
+   "key": "t:recognitionofeegsignalsfromimaginedvowelsusingdeeplearningmethods",
+   "year": 2021
+  },
+  {
+   "pid": "doi-10.3390-s21196503",
+   "title": "Recognition of EEG Signals from Imagined Vowels Using Deep Learning Methods",
+   "first_public": "2021-09",
+   "timing": "later",
+   "decision": "version",
+   "reason": "version of pmc-8512781-vowels",
+   "design": null,
+   "key": "v:doi-10.3390-s21196503",
+   "year": 2021
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3116196",
+   "title": "Decoding Imagined Speech From EEG Using Transfer Learning",
+   "first_public": "2021-09",
+   "timing": "later",
+   "decision": "include",
+   "reason": "EEG imagined speech, transfer learning",
+   "design": "outside the window (later); not labelled",
+   "key": "t:decodingimaginedspeechfromeegusingtransferlearning",
+   "year": 2021
+  },
+  {
+   "pid": "pmc-8541074-silentcnn",
+   "title": "Silent EEG-Speech Recognition Using Convolutional and Recurrent Neural Network",
+   "first_public": "2021-10",
+   "timing": "later",
+   "decision": "include",
+   "reason": "EEG silent speech words",
+   "design": "outside the window (later); not labelled",
+   "key": "t:silenteegspeechrecognitionusingconvolutionalandrecurrentneuralnetwork",
+   "year": 2021
+  },
+  {
+   "pid": "arxiv-2111.01457",
+   "title": "Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework",
+   "first_public": "2021-11",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "sEEG",
+   "design": null,
+   "key": "t:synthesizingspeechfromintracranialdepthelectrodesusinganencoderdecoderframework",
+   "year": 2021
+  },
+  {
+   "pid": "arxiv-2112.02690",
+   "title": "Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification",
+   "first_public": "2021-12",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "reading, not imagined speech",
+   "design": null,
+   "key": "t:openvocabularyelectroencephalographytotextdecodingandzeroshotsentimentclassification",
+   "year": 2021
+  },
+  {
+   "pid": "arxiv-2112.06922",
+   "title": "Decoding High-level Imagined Speech using Attention-based Deep Neural Networks",
+   "first_public": "2021-12",
+   "timing": "later",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "outside the window (later); not labelled",
+   "key": "t:decodinghighlevelimaginedspeechusingattentionbaseddeepneuralnetworks",
+   "year": 2021
+  },
+  {
+   "pid": "arxiv-2112.08569",
+   "title": "Toward Imagined Speech based Smart Communication System: Potential Applications on Metaverse Conditions",
+   "first_public": "2021-12",
+   "timing": "later",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "outside the window (later); not labelled",
+   "key": "t:towardimaginedspeechbasedsmartcommunicationsystempotentialapplicationsonmetaverseconditions",
+   "year": 2021
+  },
+  {
+   "pid": "arxiv-2112.09239",
+   "title": "EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech",
+   "first_public": "2021-12",
+   "timing": "later",
+   "decision": "include",
+   "reason": "EEG imagined speech",
+   "design": "outside the window (later); not labelled",
+   "key": "t:eegtransformerselfattentionfromtransformerarchitecturefordecodingeegofimaginedspeech",
+   "year": 2021
+  },
+  {
+   "pid": "doi-10.1109-tbme.2021.3132861",
+   "title": "",
+   "first_public": "2021-12",
+   "timing": "later",
+   "decision": "exclude",
+   "reason": "EEG-fNIRS fusion decoder",
+   "design": null,
+   "key": "t:doi101109tbme20213132861",
+   "year": 2021
+  },
+  {
+   "pid": "pmc-8791746-persian",
+   "title": "EEG-Based Multiword Imagined Speech Classification for Persian Words",
+   "first_public": "2022-01",
+   "timing": "later",
+   "decision": "include",
+   "reason": "EEG imagined Persian words",
+   "design": "outside the window (later); not labelled",
+   "key": "t:eegbasedmultiwordimaginedspeechclassificationforpersianwords",
+   "year": 2022
+  },
+  {
+   "pid": "rs-36086641-langspec",
+   "title": "Decoding Neural Correlation of",
+   "first_public": "?",
+   "timing": "date unresolved",
+   "decision": "date_unresolved",
+   "reason": "EEG imagined speech; preprint month unresolved",
+   "design": null,
+   "key": "t:decodingneuralcorrelationof",
+   "year": null
+  },
+  {
+   "pid": "doi-10.3390-s20164629",
+   "title": "Evaluation of Hyperparameter Optimization in Machine and Deep Learning Methods for Decoding Imagined Speech EEG",
+   "first_public": "2020-08",
+   "timing": "concurrent",
+   "decision": "version",
+   "reason": "version of pmc-7472624-hyperopt",
+   "design": null,
+   "key": "v:doi-10.3390-s20164629",
+   "year": 2020
+  },
+  {
+   "pid": "cite:dasalla2009",
+   "title": "DaSalla et al., Single-trial classification of vowel speech imagery using common spatial patterns (Neural Netw. 2009), cited as [30]",
+   "first_public": "2009",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "cited by the target; no record in the collection; not counted"
+  },
+  {
+   "pid": "cite:torresgarcia2016",
+   "title": "Torres-Garcia et al., fuzzy inference in a multi-objective EEG channel selection model for imagined speech (Expert Syst. Appl. 2016), cited as [31]",
+   "first_public": "2016",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "cited by the target; no record in the collection; not counted"
+  },
+  {
+   "pid": "cite:chi2011",
+   "title": "Chi et al., EEG-based discrimination of imagined speech phonemes (Int. J. Bioelectromagn. 2011), cited as [28]",
+   "first_public": "2011",
+   "timing": "prior",
+   "decision": "exclude",
+   "reason": "cited by the target; no record in the collection; not counted"
+  }
+ ],
+ "usual_approach": {
+  "design": "single-stage classifier over the full class set (no coarse group step)",
+  "n": 20,
+  "tier": "pattern match",
+  "population_unique": 21,
+  "pids": [
+   "pmc-25146-brainwave",
+   "doi-10.1088-1741-2560-7-4-046006",
+   "doi-10.1155-2016-2618265",
+   "pmc-4853397-covertvowel",
+   "doi-10.1007-s41133-016-0001-z",
+   "pmc-5551297-icaconcept",
+   "arxiv-1705.07771",
+   "doi-10.1088-1741-2552-aa8235"
+  ],
+  "note": "21 prior scalp-EEG imagined-speech classifiers, each labelled from its main text read at the matching passages: single-stage over the full class set 20 of 21; coarse group step feeding word or token classification 1 of 21 (Saha, Abdul-Mageed and Fels 2019, phonological categories, no routing); routing to group-specific classifiers 0 of 21; word length used as a cue 5 of 21 (Nguyen et al. 2017, Singh and Gumaste 2019 and Panachakel et al. 2020 twice, short-versus-long tasks; Alsaleh 2019 duration feature). [concurrent] 10, none with a group step."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-1904.05746",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 2.1; Table 5",
+   "quote": "we attempt to first predict phonological categories and then use these predictions to aid recognition of imagined speech at the token level"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aa8235",
+   "role": "prior",
+   "loc": "Abstract; Sec. 6.3",
+   "quote": "different complexity of the words add an extra degree to discriminate speech imagery"
+  },
+  {
+   "pid": "oa-W2975100131",
+   "role": "prior",
+   "loc": "Sec. 5.3.4; Tables 5.6-5.7",
+   "quote": "adding the imagination length as an extra feature improves the average classification accuracy for SVM, NB, and RF classifiers by an average of 2.25% - 3.94%"
+  },
+  {
+   "pid": "pmc-9354666-bcicomp",
+   "role": "sota",
+   "loc": "Sec. 2.3.5; Fig. 8A",
+   "quote": "a classification accuracy of 82.6% represented the best performance"
+  }
+ ],
+ "known_item_recall": {
+  "seeds": [
+   "arxiv-1904.05746",
+   "doi-10.1088-1741-2552-aa8235",
+   "oa-W2975100131"
+  ],
+  "found": 3,
+  "recall": 1.0,
+  "note": "this review's own screen of the population main texts"
+ },
+ "prior_tally": {
+  "window": "prior = first public before 2020-06; [concurrent] 2020-06 to 2021-06 (target first public 2020-12, arXiv v1); [later] after 2021-06",
+  "population_prior_unique": 21,
+  "design_counts": [
+   {
+    "design": "single-stage classifier over the full class set",
+    "n": 20,
+    "of": 21
+   },
+   {
+    "design": "coarse category step feeding word or token classification",
+    "n": 1,
+    "of": 21,
+    "pids": [
+     "arxiv-1904.05746"
+    ]
+   },
+   {
+    "design": "routing to group-specific classifiers",
+    "n": 0,
+    "of": 21
+   },
+   {
+    "design": "word length used as a cue",
+    "n": 5,
+    "of": 21,
+    "pids": [
+     "doi-10.1088-1741-2552-aa8235",
+     "oa-W2975100131",
+     "arxiv-1911.04255",
+     "arxiv-2003.09374",
+     "arxiv-2003.10433"
+    ]
+   }
+  ],
+  "concurrent_unique": 10,
+  "concurrent_group_step": 0,
+  "not_counted": [
+   "DaSalla et al. 2009",
+   "Torres-Garcia et al. 2016",
+   "Chi et al. 2011 (cited by the target, no record in the collection)",
+   "Lee S.-H. et al., IEEE SMC 2019, doi:10.1109/SMC.2019.8914645 (same group, prior, no record in the collection)",
+   "Lee S.-H. et al., IEEE TNSRE 2020, doi:10.1109/TNSRE.2020.3040289 (same group, concurrent, no record in the collection)"
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "pmc-9354666-bcicomp",
+  "year": 2022,
+  "timing": "concurrent (entries); report later",
+  "metric": "best five-class accuracy on the Track 3 imagined words and phrases, top entry of the 2020 competition scored on the released test trials (10 per class), 15 subjects; reported 2022; best on those trials today; 91.37% on the released validation trials by doi-10.1016-j.bspc.2026.109475 (2026, pretraining on three other corpora, early stopping on the scored split)",
+  "value": 82.6,
+  "unit": "%"
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 377,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "single-stage classifier over the full class set (no coarse group step)",
+   "n": 20,
+   "tier": "pattern match",
+   "population_unique": 21
+  },
+  "state_of_the_art": {
+   "pid": "pmc-9354666-bcicomp",
+   "year": 2022,
+   "timing": "concurrent (entries); report later",
+   "metric": "best five-class accuracy on the Track 3 imagined words and phrases, top entry of the 2020 competition scored on the released test trials (10 per class), 15 subjects; reported 2022; best on those trials today; 91.37% on the released validation trials by doi-10.1016-j.bspc.2026.109475 (2026, pretraining on three other corpora, early stopping on the scored split)",
+   "value": 82.6,
+   "unit": "%"
+  },
+  "read": 4,
+  "read_prior": [
+   "arxiv-1904.05746",
+   "doi-10.1088-1741-2552-aa8235",
+   "oa-W2975100131"
+  ],
+  "unread": 6,
+  "confirmed_unique": 41,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "speech-imagery-classification-using-length-wise-training-based-on-deep-learning"
+ ]
+}
