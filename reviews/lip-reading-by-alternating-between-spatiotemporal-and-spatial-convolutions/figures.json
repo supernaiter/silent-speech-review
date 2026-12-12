@@ -1,0 +1,105 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": "LRW broadcast word clips; LRGW-10 smartphone clips of 10 speakers",
+     "field": "As in the benchmarks",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark recordings; LRGW-10 from the group's earlier work."
+    },
+    "M02": {
+     "choice": "Word labels only",
+     "field": "Word labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No auxiliary targets."
+    },
+    "M03": {
+     "choice": "ResNet-18 initialised from ImageNet; LRW warm-up; LRW pretraining before LRGW-10",
+     "field": "As in [@martinez2020tcn], which trains from scratch",
+     "matched": null,
+     "verdict": "standard",
+     "note": "ImageNet initialisation departs from the recipe it compares with (Sec. 4.1); which LRW warm-up was used is not stated."
+    },
+    "M04": {
+     "choice": "Overt speech video, visual only",
+     "field": "As in LRW",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio unused."
+    },
+    "M05": {
+     "choice": "Grey-scale mouth crops, aligned 88x88 (LRW), 112x112 (LRGW-10)",
+     "field": "As in [@martinez2020tcn]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Pre-processing of the baseline."
+    },
+    "M06": {
+     "choice": "ALSOS modules (3D, 2D, 3D convolution) between ResNet-18 stages; MS-TCN back end",
+     "field": "Temporal convolution only at the input stage, of 33 prior LRW decoders",
+     "n": 33,
+     "matched": 23,
+     "verdict": "standard",
+     "note": "87.01% on LRW, below the prior 88.36% (DC-TCN); 3D modules between ResNet stages existed (3D feature-pyramid attention, Xiao et al. 2018), as did factorised filters in every block (P3D) and deep 3D trunks (6/33); the 1.71-point lead over the published MS-TCN value adds ImageNet initialisation."
+    },
+    "M07": {
+     "choice": "No lexicon or LM; no word-boundary input",
+     "field": "As in [@martinez2020tcn]",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Headline without boundary input."
+    },
+    "M08": {
+     "choice": "One of 500 English words (LRW); one of 10 Greek words (LRGW-10)",
+     "field": "As in the benchmarks",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Closed vocabulary."
+    },
+    "M09": {
+     "choice": "Offline",
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline classification."
+    },
+    "M10": {
+     "choice": "Offline",
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline classification."
+    },
+    "M11": {
+     "choice": "Benchmark labels and splits; LRGW-10 one sequence per word in test",
+     "field": "As in the benchmarks",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRGW-10 test-set size not stated."
+    },
+    "M12": {
+     "choice": "Top-1 and top-K on the LRW test set; LRGW-10 accuracy; one value per system",
+     "field": "Single value per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No run count; MS-TCN row is the published value; top-3 and top-5 columns of Table 5 inconsistent."
+    },
+    "M13": {
+     "choice": "GMACs, run time and parameters per system (Table 1)",
+     "field": "Often reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Alternating system 41.23M parameters against 36.36M for the MS-TCN system."
+    }
+   }
+  }
+ ]
+}
