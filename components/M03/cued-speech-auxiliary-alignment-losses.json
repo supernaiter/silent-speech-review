@@ -2490,6 +2490,7 @@
  },
  "used_by": [
   "a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition",
+  "an-attention-self-supervised-contrastive-learning-based-three-stage-model-for-hand-shape-feature-rep",
   "cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition"
  ],
  "inclusion_rule_cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition": "Same design classes as the topic (HMM training; one sequence loss on the final layer; final-layer CTC plus distillation from an audio teacher; extra CTC or distillation terms on non-output representations; segment-level classifiers). Population for this target: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables or words) first public before 2020-12; first public 2020-12 to 2021-12 is concurrent and later ones are later; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once. Boundary: audio-teacher distillation into lip-only recognisers is outside this population and is checked separately against the two earliest lip-only audio-teacher designs.",
@@ -2619,5 +2620,284 @@
   "value": 24.8,
   "unit": "%",
   "timing": "later"
- }
+ },
+ "inclusion_rule_an-attention-self-supervised-contrastive-learning-based-three-stage-model-for-hand-shape-feature-rep": "Same population as the topic (automatic cued speech recognition systems, hand cues, lips or both, from video to phonemes, syllables or words; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions excluded; versions count once). For this target the prior systems are those first public before 2020-12-26 (six months before 2021-06-26); later first public within six months is concurrent. Known recognisers without source text in the collection are counted, with their design taken from the descriptions in the read priors. Systems with a hand-shape stream are classified by how the hand-shape features are obtained and trained: coordinates of markers placed on the fingers; a CNN trained with supervision on frame-level hand-shape classes derived from the audio segmentation; an encoder pretrained on another video or image corpus (Kinetics, ImageNet); contrastive self-supervised pretraining on the corpus's own hand crops then fine-tuning on manually relabelled frames. Label-free hand features compared as variants (PCA, auto-encoder) are recorded separately. Lip-only recognisers are in the population but have no hand-shape design.",
+ "prior_time_tally_an-attention-self-supervised-contrastive-learning-based-three-stage-model-for-hand-shape-feature-rep": {
+  "population_unique_prior": 9,
+  "with_hand_shape_stream": 6,
+  "members": [
+   {
+    "pid": "isca-aboutabit06_interspeech",
+    "first_public": "2006-09",
+    "hand_shape_design": "no hand-shape stream (vowels from inner-lip parameters)"
+   },
+   {
+    "pid": "isca-aboutabit07-cued",
+    "first_public": "2007-08",
+    "hand_shape_design": "no hand-shape stream (HMM on lip contours)"
+   },
+   {
+    "pid": "isca-aboutabit08_cuedspeech",
+    "first_public": "2008-09",
+    "hand_shape_design": "no hand-shape stream (lip-shape vowel classification)"
+   },
+   {
+    "pid": "isca-heracleous09_cuedrecog",
+    "first_public": "2009-09",
+    "hand_shape_design": "finger-marker coordinates"
+   },
+   {
+    "pid": "ext-heracleous2010-speechcomm",
+    "first_public": "2010",
+    "hand_shape_design": "finger-marker coordinates (no source text; markers per Liu 2018 Sec. 1)"
+   },
+   {
+    "pid": "ext-heracleous2012-eusipco",
+    "first_public": "2012-08",
+    "hand_shape_design": "finger-marker coordinates (no source text; markers per Liu 2018 Sec. 1)"
+   },
+   {
+    "pid": "isca-liu18h_cuedspeech",
+    "first_public": "2018-09",
+    "hand_shape_design": "CNN supervised on audio-derived hand-shape labels; PCA hand features compared"
+   },
+   {
+    "pid": "arxiv-2001.00854",
+    "first_public": "2020-01",
+    "hand_shape_design": "CNN supervised on audio-derived hand-shape labels"
+   },
+   {
+    "pid": "ext-papadimitriou2020-eusipco",
+    "first_public": "2020-10",
+    "hand_shape_design": "Kinetics-pretrained 3D ResNet-34; auto-encoder and ImageNet ResNet-18 compared"
+   }
+  ],
+  "design_counts": {
+   "no_hand_shape_stream": 3,
+   "finger_marker_coordinates": 3,
+   "cnn_supervised_on_audio_derived_labels": 2,
+   "pretrained_on_other_video_or_image_corpus": 1,
+   "self_supervised_contrastive_on_own_crops_then_manual_labels": 0
+  },
+  "label_free_hand_features_compared": {
+   "n": 2,
+   "pids": [
+    "isca-liu18h_cuedspeech",
+    "ext-papadimitriou2020-eusipco"
+   ]
+  },
+  "concurrent": [
+   "arxiv-2106.13686-cmkdcs"
+  ],
+  "later_in_topic": [
+   "arxiv-2204.04965",
+   "arxiv-2212.01083-cmlcsr",
+   "arxiv-2306.02596",
+   "arxiv-2306.08290",
+   "arxiv-2308.03432",
+   "arxiv-2401.17604",
+   "doi-10.31234-osf.io-2bmdh"
+  ],
+  "note": "denominator for the hand-shape design is the 6 prior systems with a hand-shape stream; the two supervised-CNN systems are by the target's corresponding author's group"
+ },
+ "usual_approach_at_target_time_an-attention-self-supervised-contrastive-learning-based-three-stage-model-for-hand-shape-feature-rep": {
+  "design": "finger-marker coordinates (3 of 6 with a hand-shape stream); CNN supervised on audio-derived labels (2 of 6); Kinetics-pretrained 3D CNN (1 of 6); contrastive pretraining then manual labels 0 of 6",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 6,
+  "pids": [
+   "isca-heracleous09_cuedrecog",
+   "ext-heracleous2010-speechcomm",
+   "ext-heracleous2012-eusipco",
+   "isca-liu18h_cuedspeech",
+   "arxiv-2001.00854",
+   "ext-papadimitriou2020-eusipco"
+  ]
+ },
+ "cited_by_target_decided_an-attention-self-supervised-contrastive-learning-based-three-stage-model-for-hand-shape-feature-rep": [
+  {
+   "pid": "ext-cornett1967-cuedspeech",
+   "title": "Cornett 1967, Cued speech (ref. 1)",
+   "decision": "exclude",
+   "reason": "system definition"
+  },
+  {
+   "pid": "ext-liu2017-eurasip-clnf",
+   "title": "Liu, Feng, Beautemps 2017, inner-lip CLNF features (ref. 2)",
+   "decision": "exclude",
+   "reason": "lip feature extraction without recognition; no source text"
+  },
+  {
+   "pid": "isca-liu18h_cuedspeech",
+   "title": "Liu et al. 2018, Interspeech, tandem CNN-HMM (ref. 3)",
+   "decision": "include",
+   "reason": "prior; CNN supervised on audio-derived hand-shape labels"
+  },
+  {
+   "pid": "ext-yolov5-zenodo2021",
+   "title": "Jocher et al. 2021, YOLOv5 (ref. 4)",
+   "decision": "exclude",
+   "reason": "general object detector"
+  },
+  {
+   "pid": "ext-liu2018-icassp",
+   "title": "Liu, Feng, Beautemps 2018, ICASSP, hand position segmentation (ref. 5)",
+   "decision": "exclude",
+   "reason": "hand position classifier without phoneme recognition; no source text"
+  },
+  {
+   "pid": "ext-liu2019-eusipco",
+   "title": "Liu et al. 2019, EUSIPCO, re-synchronisation (ref. 6)",
+   "decision": "exclude",
+   "reason": "first version of arxiv-2001.00854; counted once"
+  },
+  {
+   "pid": "ext-tranter2004-icassp",
+   "title": "Tranter et al. 2004, segmentation for telephone ASR (ref. 7)",
+   "decision": "exclude",
+   "reason": "not cued speech"
+  },
+  {
+   "pid": "ext-rastgoo2021-mtap",
+   "title": "Rastgoo et al. 2021, hand-pose sign language recognition (ref. 8)",
+   "decision": "exclude",
+   "reason": "not cued speech"
+  },
+  {
+   "pid": "ext-papadimitriou2020-eusipco",
+   "title": "Papadimitriou and Potamianos, EUSIPCO 2020 proceedings, PDF online 2020-10 (ref. 9)",
+   "decision": "include",
+   "reason": "prior (first public 2020-10); Kinetics-pretrained 3D CNN hand-shape stream"
+  },
+  {
+   "pid": "arxiv-2001.00854",
+   "title": "Liu et al., IEEE Transactions on Multimedia (ref. 10)",
+   "decision": "include",
+   "reason": "prior; CNN supervised on audio-derived hand-shape labels"
+  },
+  {
+   "pid": "isca-liu19e_cshandseg",
+   "title": "Liu et al. 2019, Interspeech, British hand segmentation (ref. 11)",
+   "decision": "exclude",
+   "reason": "temporal segmentation without recognition"
+  },
+  {
+   "pid": "ext-chen2020-simclr",
+   "title": "Chen et al. 2020, SimCLR (ref. 12)",
+   "decision": "exclude",
+   "reason": "general self-supervised image method, not cued speech"
+  },
+  {
+   "pid": "ext-graves2013-icassp",
+   "title": "Graves et al. 2013, deep RNN ASR (ref. 13)",
+   "decision": "exclude",
+   "reason": "not cued speech"
+  },
+  {
+   "pid": "ext-vaswani2017-attention",
+   "title": "Vaswani et al. 2017, Transformer (ref. 14)",
+   "decision": "exclude",
+   "reason": "not cued speech"
+  },
+  {
+   "pid": "ext-burger2005-eusipco",
+   "title": "Burger et al. 2005, EUSIPCO, hand gesture tool (ref. 15)",
+   "decision": "exclude",
+   "reason": "hand gesture classification only, no phoneme or word recognition"
+  },
+  {
+   "pid": "ext-aboutabit2006-icassp",
+   "title": "Aboutabit et al. 2006, ICASSP, hand-lip desynchronisation (ref. 16)",
+   "decision": "exclude",
+   "reason": "temporal segmentation without recognition"
+  },
+  {
+   "pid": "ext-gesture-sign-refs-17-26",
+   "title": "Refs. 17-26: gesture and sign-language recognition and hand detection",
+   "decision": "exclude",
+   "reason": "not cued speech"
+  },
+  {
+   "pid": "ext-jachimski2018-mtap",
+   "title": "Jachimski et al. 2018, English viseme recognition (ref. 27)",
+   "decision": "exclude",
+   "reason": "lip-only English visemes, not cued speech"
+  },
+  {
+   "pid": "ext-graves2006-ctc",
+   "title": "Graves et al. 2006, CTC (ref. 28)",
+   "decision": "exclude",
+   "reason": "method"
+  },
+  {
+   "pid": "ext-tool-refs-29-32",
+   "title": "Refs. 29-32: dlib, hand detection data, Grad-CAM++ and Grad-CAM",
+   "decision": "exclude",
+   "reason": "tools"
+  }
+ ],
+ "known_item_recall_an-attention-self-supervised-contrastive-learning-based-three-stage-model-for-hand-shape-feature-rep": {
+  "seeds": [
+   "isca-liu18h_cuedspeech",
+   "arxiv-2001.00854"
+  ],
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": [],
+  "note": "seeds: the cued speech recognisers with source text that the target cites"
+ },
+ "state_of_the_art_an-attention-self-supervised-contrastive-learning-based-three-stage-model-for-hand-shape-feature-rep": {
+  "pid": "arxiv-2401.17604",
+  "year": 2024,
+  "metric": "character (phoneme) error rate on the 238 distinct French sentences, 4:1 split without repeated sentences; another protocol than the target's random 80/20 split",
+  "value": 24.8,
+  "unit": "%",
+  "timing": "later"
+ },
+ "read_fulltext_an-attention-self-supervised-contrastive-learning-based-three-stage-model-for-hand-shape-feature-rep": [
+  {
+   "pid": "isca-liu18h_cuedspeech",
+   "role": "prior",
+   "loc": "Sec. 2.1.3; Tables 1-2",
+   "quote": "a discrete set of 5 positions and 8 shapes for the hand"
+  },
+  {
+   "pid": "arxiv-2001.00854",
+   "role": "prior",
+   "loc": "Sec. IV-C; Sec. V-B",
+   "quote": "This temporal segmentation of hand shape will be used in the CNN training for hand shape feature extraction"
+  },
+  {
+   "pid": "isca-heracleous09_cuedrecog",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "For handshape modeling the xy coordinates of the landmarks placed on the ﬁngers were used"
+  },
+  {
+   "pid": "arxiv-2204.04965",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Mediapipe CSF18 3-streams Bi-GRUs (unconstrained) Yes 77.1"
+  },
+  {
+   "pid": "arxiv-2212.01083-cmlcsr",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The transformer is randomly initialized while the front-end is pretrained on ImageNet."
+  },
+  {
+   "pid": "arxiv-2401.17604",
+   "role": "sota",
+   "loc": "Table IV",
+   "quote": "Ours 24.8 33.0"
+  },
+  {
+   "pid": "ext-papadimitriou2020-eusipco",
+   "role": "prior",
+   "loc": "Sec. III-A; Sec. IV-A; Table I",
+   "quote": "we apply a pretrained 3D ResNet-34 [16] trained on the Kinetics dataset [17]",
+   "url": "https://www.eurasip.org/Proceedings/Eusipco/Eusipco2020/pdfs/0000326.pdf"
+  }
+ ]
 }
