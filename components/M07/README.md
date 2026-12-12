@@ -1360,7 +1360,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`neural-word-decoder-vocabulary-selection.csv`](neural-word-decoder-vocabulary-selection.csv) (119 slot-filled, 127 pattern match, usual design in 21, 5 read in full)
 - Inclusion rule: Decoders of words or sentences from brain recordings (EEG, MEG, ECoG, stereo-EEG, intracortical, fMRI, fNIRS) whose own experiment restricts output to a fixed word set at use time (classification, retrieval or lexicon-constrained decoding), labelled by how that set was built. Boundary: open-vocabulary text or acoustic output, phoneme or character output, word sets named only for earlier work, handwriting and typing decoders, listener-test vocabularies, reviews and theses without own decoding are excluded; versions count once; candidates are main-text keyword matches for N-word vocabularies, closed vocabularies and most-frequent-word sets, plus the decoders the target cites.
-- Used in: [A Common Measure of Communication for Speech Brain-Computer Interfaces](../../reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/)
+- Used in: [A Common Measure of Communication for Speech Brain-Computer Interfaces](../../reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/), [Imagined Speech Classification Using Six Phonetically Distributed Words](../../reviews/imagined-speech-classification-using-six-phonetically-distributed-words/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
