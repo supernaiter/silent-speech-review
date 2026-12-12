@@ -650,6 +650,37 @@ Topics searched for this component across the whole field, and the confirmed pap
 | doi-10.1109-tbme.2021.3132861 |  |  |
 | Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
 
+## inaudible-artificial-excitation-body-conducted-capture
+
+- Table: [`inaudible-artificial-excitation-body-conducted-capture.csv`](inaudible-artificial-excitation-body-conducted-capture.csv) (7329 slot-filled, 105 pattern match, usual design in 3, 7 read in full)
+- Inclusion rule: Speech systems (enhancement, conversion, recognition, or an excitation device with its evaluation) whose input is speech articulated over an external artificial excitation source of the electrolarynx type; merged by real title; every candidate decided, including those without a year (year then checked), and every system the target cites. Classified by how the radiated source sound is handled: an audible source recorded in air (with or without shielding, filtering or pitch control) or a source too weak to be heard with a body-conducted pickup. Boundary: esophageal, tracheoesophageal and whispered alaryngeal speech without an artificial source, perception and phonetics studies, reviews, and theses that compile counted papers are excluded; silent-speech interfaces that only name the electrolarynx as an alternative are excluded.
+- Used in: [Speaking Aid System for Total Laryngectomees Using Voice Conversion of Body Transmitted Artificial Speech](../../reviews/speaking-aid-system-for-total-laryngectomees-using-voice-conversion-of-body-transmitted-artificial-s/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Time Alignment using Lip Images for Frame-based Electrolaryngeal Voice Conversion | 2021 |  |
+| Audio-Visual Mandarin Electrolaryngeal Speech Voice Conversion | 2023 |  |
+| Mandarin Electrolaryngeal Speech Voice Conversion using Cross-domain Features | 2023 |  |
+| Evaluation of extremely small sound source signals used in speaking-aid system with statistical voice conversion | 2010 |  |
+| Development and evaluation of pitch adjustable electrolarynx |  |  |
+| A Speech Communication Aid System for Total Laryngectomees Using Voice Conversion of Body-Transmitted Artificial Speech | 2007 |  |
+| Audio-Visual Mandarin Electrolaryngeal Speech Voice Conversion | 2023 |  |
+| Enhancement of alaryngeal speech by adaptive filtering |  |  |
+| A Digital Signal Processor Implementation of Silent/Electrolaryngeal Speech Enhancement | 2013 |  |
+| A Digital Signal Processor Implementation of Silent/Electrolaryngeal Speech Enhancement based on Real-Time Statistical Voice Conversion |  |  |
+| Perceived naturalness of electrolaryngeal speech produced using sEMG-controlled vs. manual pitch control | 2016 |  |
+| Perceived naturalness of electrolaryngeal speech produced using sEMG-controlled vs. manual pitch modulation |  |  |
+| isca-nakamura06b_interspeech |  |  |
+| Impact of Various Small Sound Source Signals on Voice Conversion Accuracy in Speech Communication Aid for Laryngectomees | 2007 |  |
+| Evaluation of Speaking-Aid System with Voice Conversion for Laryngectomees Toward Its Use in Practical Environments | 2008 |  |
+| Electrolaryngeal Speech Enhancement Based on Statistical Voice Conversion | 2009 |  |
+| The Use of Air-Pressure Sensor in Electrolaryngeal Speech Enhancement Based on Statistical Voice Conversion | 2010 |  |
+| A Hybrid Approach to Electrolaryngeal Speech Enhancement Based on Spectral Subtraction and Statistical Voice Conversion | 2013 |  |
+| Direct F0 Control of an Electrolarynx based on Statistical Excitation Feature Prediction and its Evaluation through Simulation |  |  |
+| Physically Constrained Statistical F0 Prediction for Electrolaryngeal Speech Enhancement |  |  |
+| Humanizing bionic voice: interactive demonstration of aesthetic design and control factors influencing the devices assembly and waveshape engineering |  |  |
+| A hands-free wearable electrolarynx for communication in tracheostomized mechanically ventilated critically ill patients: a case series. | 2025 |  |
+
 ## inner-speech-decoder-sensor-type
 
 - Table: [`inner-speech-decoder-sensor-type.csv`](inner-speech-decoder-sensor-type.csv) (7329 slot-filled, 369 pattern match, usual design in 76, 2 read in full)
