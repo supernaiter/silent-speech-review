@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced broadcast word clips (LRW); no participant action"
+  ],
+  "field": "Recorded speech corpora",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Public benchmark.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Paired audio as a separately trained audio-word teacher; sequence-vector and frame-level hidden-state distillation"
+  ],
+  "field": "Distillation from an audio or audio-visual teacher; of 7 prior",
+  "n": 7,
+  "matched": 4,
+  "matched_tier": "pattern match (unique studies, each classified)",
+  "verdict": "standard",
+  "note": "Design already applied to LRW by Ren et al. and in the group's own 2021 preprint; 0.24-point lead over the best prior figure is below the paper's 0.58-point re-run gap.",
+  "sota": "[@ahn2024syncvsr] [later] 95.0% LRW with word boundaries"
+ },
+ "M03": {
+  "choice": [
+   "End-to-end training on LRW with the Feng et al. recipe (mixup, label smoothing, cosine schedule); teacher trained first on LRW audio"
+  ],
+  "field": "Per-corpus supervised training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Recipe of [@feng2020pains].",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech; video only at test"
+  ],
+  "field": "Voiced articulation",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No audio at test.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Grey-scale 88x88 mouth crops with a word-boundary indicator"
+  ],
+  "field": "Mouth crops",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Input of [@feng2020pains].",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "SE-ResNet-18 + three-layer BiGRU; fixed 7-point Gaussian window maps audio to video frames for distillation"
+  ],
+  "field": "Learned audio-video alignment for frame-level distillation [@zhao2020hearing]",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "Only window widths 3 and 2 compared; no comparison with learned alignment.",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "None (word classification)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Closed word set.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Word class (500)"
+  ],
+  "field": "Word class",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Benchmark vocabulary.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRW benchmark splits"
+  ],
+  "field": "Benchmark splits",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Standard test set.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Top-1 on LRW; no repeated runs, seeds or spread reported"
+  ],
+  "field": "One number per system",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Sub-point leads stated without spread.",
+  "sota": "[@ahn2024syncvsr] [later] 95.0 ± 0.0% LRW, three runs"
+ },
+ "M13": {
+  "choice": [
+   "Not addressed; about 2.7 h per epoch on two GPUs"
+  ],
+  "field": "Not addressed",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "No inference cost.",
+  "sota": "–"
+ }
+}
