@@ -1,4 +1,4 @@
-% Entry order = reference numbers [1]-[9] in braintalker-low-resource-brain-to-speech-synthesis-with-transfer-learning-using-wav2vec-2-0.md. UTF-8.
+% Entry order = reference numbers [1]-[10] in braintalker-low-resource-brain-to-speech-synthesis-with-transfer-learning-using-wav2vec-2-0.md. UTF-8.
 
 @inproceedings{kim2023braintalker,
   author = {Kim, Miseul and Piao, Zhenyu and Lee, Jihyun and Kang, Hong-Goo},
@@ -32,6 +32,20 @@
   pages = {1--5},
   doi = {10.1109/ICASSP49357.2023.10097004},
   note = {Concurrent; the target's baseline, re-implemented by the target.}
+}
+
+@article{sun2020brain2char,
+  author = {Sun, Pengfei and Anumanchipalli, Gopala K. and Chang, Edward F.},
+  title = {{Brain2Char: a deep architecture for decoding text from brain recordings}},
+  journal = {Journal of Neural Engineering},
+  year = {2020},
+  volume = {17},
+  number = {6},
+  pages = {066015},
+  doi = {10.1088/1741-2552/abc742},
+  eprint = {1909.01401},
+  archivePrefix = {arXiv},
+  note = {Prior; ECoG encoder trained through a frozen pretrained DeepSpeech recognizer (baseline DS_1).}
 }
 
 @article{wang2023distributed,
@@ -68,6 +82,17 @@
   note = {Concurrent; HuBERT units of a speech waveform as decoding targets.}
 }
 
+@misc{fiedler2025teaching,
+  author = {Fiedler, Tobias and Hermann, Leon and Müller, Florian and Cohen, Sarel and Chin, Peter and Friedrich, Tobias and Vaadia, Eilon},
+  title = {{Teaching Wav2Vec2 the Language of the Brain}},
+  howpublished = {arXiv},
+  year = {2025},
+  eprint = {2501.09459},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2501.09459},
+  note = {Later; pretrained wav2vec 2.0 behind a trained brain feature extractor, intracortical brain-to-text.}
+}
+
 @article{defossez2023decoding,
   author = {Défossez, Alexandre and Caucheteux, Charlotte and Rapin, Jérémy and Kabeli, Ori and King, Jean-Rémi},
   title = {{Decoding speech perception from non-invasive brain recordings}},
@@ -92,16 +117,5 @@
   doi = {10.1609/aaai.v37i5.25745},
   eprint = {2301.07173},
   archivePrefix = {arXiv},
-  note = {Prior; EEG; HuBERT only inside the ASR used for scoring.}
-}
-
-@article{dash2020decoding,
-  author = {Dash, Debadatta and Ferrari, Paul and Wang, Jun},
-  title = {{Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals}},
-  journal = {Frontiers in Neuroscience},
-  year = {2020},
-  volume = {14},
-  pages = {290},
-  doi = {10.3389/fnins.2020.00290},
-  note = {Prior; ImageNet-pretrained CNNs fine-tuned on MEG scalograms.}
+  note = {Prior; EEG; a frozen pretrained HuBERT recognizer supplies a CTC training loss on the synthesized voice.}
 }

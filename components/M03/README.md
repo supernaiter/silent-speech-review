@@ -4471,6 +4471,19 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Neural speech-decoding studies (intracortical, ECoG, sEEG, EEG) that state how much same-participant calibration or training data the decoder needs, or how it is recalibrated across days. Included: daily supervised recalibration, cumulative multi-day training, unsupervised or no recalibration, cross-participant pretraining. Excluded: non-neural silent-speech sensors; perception-only recalibration studies; cursor or handwriting BCIs unless they decode speech.
 - Used in: [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../../reviews/an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/)
 
+## speech-pretrained-network-on-neural-input
+
+- Table: [`speech-pretrained-network-on-neural-input.csv`](speech-pretrained-network-on-neural-input.csv) (0 slot-filled, 186 pattern match, usual design in 9, 5 read in full)
+- Inclusion rule: Speech decoders from neural recordings first public before 2023-04-15, labelled by where a network pretrained on speech audio sits: directly on the raw neural signal as the input front end (the target design), after a neural encoder trained on the participant data (end-to-end through a frozen recognizer), on the audio or output side only (targets, losses on synthesized speech, vocoders), or nowhere. Population: the 12 intracranial speech-synthesis decoders of the decoder population plus every earlier neural speech decoder whose main text names a speech self-supervised model or a pretrained recognizer; image-pretrained networks are outside the boundary; encoding studies, reviews and name-only matches excluded; versions merged.
+- Used in: [BrainTalker: Low-Resource Brain-to-Speech Synthesis with Transfer Learning using Wav2Vec 2.0](../../reviews/braintalker-low-resource-brain-to-speech-synthesis-with-transfer-learning-using-wav2vec-2-0/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding speech perception from non-invasive brain recordings | 2022-08 |  |
+| Towards Voice Reconstruction from EEG during Imagined Speech | 2023-01 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2020 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2023 |  |
+
 ## speech-signal-verification-enrollment
 
 - Table: [`speech-signal-verification-enrollment.csv`](speech-signal-verification-enrollment.csv) (1526 slot-filled, 75 pattern match, usual design in 27, 3 read in full)

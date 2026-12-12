@@ -828,6 +828,7 @@
  },
  "used_by": [
   "a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis",
+  "braintalker-low-resource-brain-to-speech-synthesis-with-transfer-learning-using-wav2vec-2-0",
   "ema2s-an-end-to-end-multimodal-articulatory-to-speech-system",
   "lip-to-speech-synthesis-for-arbitrary-speakers-in-the-wild",
   "lip2audspec-speech-reconstruction-from-silent-lip-movements-video",
@@ -1205,5 +1206,89 @@
   "unit": "%",
   "timing": "later",
   "note": "different loss target from EMA2S; the topic table's speech-unit state of the art (lip video, LRS3) is another task"
+ },
+ "inclusion_rule_braintalker-low-resource-brain-to-speech-synthesis-with-transfer-learning-using-wav2vec-2-0": "Same rule as the topic table; setting for this review: intracranial speech-synthesis decoders first public before 2023-04-15 (one population with the M03 topic speech-pretrained-network-on-neural-input), labelled by training target: regression of acoustic, vocoder, formant or articulatory-then-acoustic targets from paired audio, unit selection, or a pretrained speech-encoder representation as target; earlier non-invasive decoders whose training is supervised through a pretrained speech network are counted apart: wav2vec 2.0 representations of heard speech as target, and a CTC loss from a frozen HuBERT recognizer on synthesized speech.",
+ "prior_time_tally_braintalker-low-resource-brain-to-speech-synthesis-with-transfer-learning-using-wav2vec-2-0": {
+  "cutoff": "2023-04-15",
+  "population_unique": 12,
+  "design_counts": [
+   {
+    "design": "regression of acoustic, vocoder, formant or articulatory-then-acoustic targets from paired audio",
+    "n": 8
+   },
+   {
+    "design": "unit selection from paired audio",
+    "n": 3
+   },
+   {
+    "design": "pretrained speech-encoder representation as training target",
+    "n": 1
+   }
+  ],
+  "tier": "confirmed for the 7 studies with source text; labels of the 5 others as in the published decoder population",
+  "pids_speech_encoder_target": [
+   "pmc-10589651-ffwd"
+  ],
+  "counted_apart": [
+   "arxiv-2208.12266-natmi (2022-08, MEG/EEG, heard speech: wav2vec 2.0 representations of the audio as contrastive target)",
+   "arxiv-2301.07173 (2023-01, EEG, imagined and spoken speech: frozen HuBERT recognizer supplies a CTC loss on the synthesized voice)"
+  ],
+  "concurrent": [
+   "arxiv-2310.04644 (Neural2Speech, 2023-10: ECoG features aligned to wav2vec 2.0 features of heard speech)",
+   "doi-10.1038-s41586-023-06443-4 (2023-08: HuBERT units as target)"
+  ]
+ },
+ "usual_approach_at_target_time_braintalker-low-resource-brain-to-speech-synthesis-with-transfer-learning-using-wav2vec-2-0": {
+  "design": "regression of acoustic, vocoder, formant or articulatory-then-acoustic targets from paired audio",
+  "n": 8,
+  "population": 12,
+  "tier": "confirmed"
+ },
+ "read_fulltext_braintalker-low-resource-brain-to-speech-synthesis-with-transfer-learning-using-wav2vec-2-0": [
+  {
+   "pid": "pmc-10589651-ffwd",
+   "role": "prior",
+   "loc": "Materials and Methods, Speech encoder",
+   "quote": "This pretrained encoder generates reference speech parameters from actual speech signals used for the training of the ECoG decoder."
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "loc": "Introduction",
+   "quote": "trained with a contrastive objective to predict the representations of the audio waveform learnt by wav2vec 2.0"
+  },
+  {
+   "pid": "arxiv-2310.04644",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "the LSTM module aligned the spatiotemporal neural features to the extracted speech features in Wav2Vec 2.0 encoder",
+   "note": "[concurrent] (2023-10)"
+  },
+  {
+   "pid": "arxiv-2301.07173",
+   "role": "prior",
+   "loc": "Method",
+   "quote": "The pre-trained ASR model transforms the voice into text, and calculates the CTC loss for the generator."
+  }
+ ],
+ "known_item_recall_braintalker-low-resource-brain-to-speech-synthesis-with-transfer-learning-using-wav2vec-2-0": {
+  "seeds": [
+   "pmc-10589651-ffwd",
+   "arxiv-2310.04644",
+   "arxiv-2208.12266-natmi",
+   "arxiv-2301.07173"
+  ],
+  "found": 0,
+  "recall": 0.0,
+  "missed": [
+   "pmc-10589651-ffwd",
+   "arxiv-2310.04644",
+   "arxiv-2208.12266-natmi",
+   "arxiv-2301.07173"
+  ],
+  "note": "none of the four is among the topic table keyword matches; all four are taken into this review from the M03 search and the decoder population"
+ },
+ "state_of_the_art_braintalker-low-resource-brain-to-speech-synthesis-with-transfer-learning-using-wav2vec-2-0": {
+  "note": "the table state of the art is LRS3 lip-to-speech (another task); no later intracranial synthesis result on the target recording or at 13 mel bins"
  }
 }
