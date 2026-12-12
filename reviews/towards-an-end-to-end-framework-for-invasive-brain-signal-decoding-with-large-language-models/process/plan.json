@@ -1,0 +1,37 @@
+{
+ "slug": "towards-an-end-to-end-framework-for-invasive-brain-signal-decoding-with-large-language-models",
+ "pid": "arxiv-2406.11568",
+ "first_public": "2024-06",
+ "window": "by first-public month: prior before 2023-12; [concurrent] 2023-12 to 2024-12; [later] from 2025-01 (arXiv v1 posted 2024-06-17)",
+ "scope_note": "Open-vocabulary attempted-speech text decoding from intracortical arrays (participant T12, Willett et al. 2023 data).",
+ "changed": {
+  "M06": "GRU feature extractor projected into a pretrained LLM decoder (GPT-2, OPT, Llama 2), modality alignment then LoRA fine-tuning",
+  "M07": "no external n-gram language model"
+ },
+ "incidental": {
+  "M12": "offline own split compared with online cascade figures; no same-split cascade, no seeds"
+ },
+ "inherited": {
+  "M01": "attempted sentences from the released T12 data",
+  "M02": "CTC phoneme or BPE pretraining",
+  "M03": "one participant, day-specific input layers",
+  "M04": "vocalized and mouthed attempted speech",
+  "M05": "intracortical arrays, 256 of 512 features",
+  "M08": "text",
+  "M09": "offline",
+  "M10": "none",
+  "M11": "released sentence labels",
+  "M13": "one participant with ALS"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "brain-to-text-benchmark-decoder",
+   "reuse": "components/M06/brain-to-text-benchmark-decoder.json (slug-suffixed keys)",
+   "inclusion_rule": "Decoders that turn intracranial recordings (ECoG, sEEG or intracortical arrays) taken during produced speech (overt, attempted or mouthed) into word sequences (sentences or phrases, closed or open set), including the Brain-to-Text recordings of this topic. Excluded: perception or listening studies, isolated-unit classifiers (phonemes, vowels, syllables, single words or commands), acoustic synthesis or reconstruction, handwriting, typing and cursor BCIs, reviews and neural analyses. Versions of one study count once. Design compared: how the decoder turns neural features into text: a unit decoder (phone, phoneme, character, syllable or word) followed by an external language-model search; closed-set classification of whole utterances; an end-to-end sequence decoder with no external language model; and, within that, a pretrained language model used as the decoder.",
+   "pattern": "keyword run: intracranial modality AND sentence/WER/brain-to-text/text decoding/phrase",
+   "design_field": "one decoder-design label per study at its decoder passage",
+   "metric": "WER on T12 sentences; Brain-to-Text '24 holdout"
+  }
+ ]
+}
