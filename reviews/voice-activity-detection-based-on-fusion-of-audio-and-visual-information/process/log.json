@@ -1,0 +1,64 @@
+{
+ "slug": "voice-activity-detection-based-on-fusion-of-audio-and-visual-information",
+ "stage": "final",
+ "steps": [
+  {
+   "step": "reading",
+   "by": "reader (language model)",
+   "output": "notes.json",
+   "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
+   "finished": "2026-12-12T02:20:29+00:00"
+  },
+  {
+   "step": "plan",
+   "by": "writer (language model)",
+   "output": "plan.json",
+   "what": "which of the 13 components the paper changes, and the topics to compare on",
+   "finished": null
+  },
+  {
+   "step": "field counts",
+   "by": "script",
+   "output": "topic tables under components/",
+   "what": "ledger search per topic: population, usual approach, candidate state of the art",
+   "finished": "2026-12-12T02:21:48+00:00"
+  },
+  {
+   "step": "draft",
+   "by": "writer (language model)",
+   "output": "draft.md, claims-draft.md",
+   "what": "review written from the notes and counts only; every claim mapped to a note or a count",
+   "finished": "2026-12-12T02:15:11+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-12T02:18:45+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-12T02:22:09+00:00"
+  }
+ ],
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 50 found, 0 missing, 7 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-non-acoustic-speech-activity-detection": "ok",
+  "topic counts M12-non-acoustic-speech-activity-evaluation-protocol": "ok"
+ },
+ "inputs": {
+  "notes_sha256": "1e8a1b9c71738e9f044e74412e3f4ef872c49090c7a7d0ec5008976910fa0098",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "method_sha256": "702806e32013d35a176e73807b42c4689d46a4dca1b860732dce3bfb23411183",
+  "method": "pipeline/SKILL.md"
+ },
+ "body_chars": {
+  "draft": 14186,
+  "final": 14254
+ }
+}

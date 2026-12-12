@@ -1908,7 +1908,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`non-acoustic-speech-activity-evaluation-protocol.csv`](non-acoustic-speech-activity-evaluation-protocol.csv) (6960 slot-filled, 119 pattern match, usual design in 46, 5 read in full)
 - Inclusion rule: Same population as M06/non-acoustic-speech-activity-detection; classify the evaluation protocol of the detector: held-out speakers (speaker-independent, leave-one-subject-out), held-out sessions, or a single speaker. Boundary: a pattern hit in a paper that uses VAD only as preprocessing counts toward the upper bound.
-- Used in: [Real-time audio-visual voice activity detection for speech recognition in noisy environments](../../reviews/real-time-audio-visual-voice-activity-detection-for-speech-recognition-in-noisy-environments/), [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../../reviews/voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/)
+- Used in: [Real-time audio-visual voice activity detection for speech recognition in noisy environments](../../reviews/real-time-audio-visual-voice-activity-detection-for-speech-recognition-in-noisy-environments/), [Voice activity detection based on fusion of audio and visual information](../../reviews/voice-activity-detection-based-on-fusion-of-audio-and-visual-information/), [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../../reviews/voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/)
 
 ## noninvasive-perceived-word-evaluation
 
