@@ -29,6 +29,7 @@
  "used_by": [
   "audio-visual-multi-talker-speech-recognition-in-a-cocktail-party",
   "end-to-end-audio-visual-speech-recognition-for-overlapping-speech",
+  "speaker-targeted-audio-visual-models-for-speech-recognition-in-cocktail-party-environments",
   "unified-audio-visual-modeling-for-recognizing-which-face-spoke-when-and-what-in-multi-talker-overlap"
  ],
  "design_counts": {
@@ -2199,5 +2200,187 @@
    "design_m06": "separation front end conditioned on the target face",
    "reason": "journal extension of the multi-channel system; no source text in the collection"
   }
- ]
+ ],
+ "inclusion_rule_speaker-targeted-audio-visual-models-for-speech-recognition-in-cocktail-party-environments": "Audio-visual speech recognizers whose test input contains two or more simultaneous talkers and that transcribe at least one of them as a named talker, with visual input from the talkers (lips, face position or identity), merged by real title, plus every decoder the target cites; dated against the target first public 2016-09: prior before 2016-03, [concurrent] 2016-03 to 2017-03. Classified by how the competing talker is handled: separation before recognition; a recogniser trained on clean speech with stream weighting or fragment selection; or one recogniser trained on the mixtures themselves with the target lips as direct input and no separation stage. Boundary: separation or enhancement without transcription, recognition in babble or non-speech noise, perception studies, multi-person video with one talker at a time, audio-only multi-talker recognizers and datasets are excluded.",
+ "dated_population_speaker-targeted-audio-visual-models-for-speech-recognition-in-cocktail-party-environments": {
+  "cutoffs": "prior before 2016-03; [concurrent] 2016-03 to 2017-03; [later] after",
+  "prior": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp",
+   "isca-khan13-vissep",
+   "isca-khan13_avsp",
+   "isca-khan15-avsep"
+  ],
+  "concurrent": [],
+  "later_first": [
+   "arxiv-1904.08248",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571"
+  ],
+  "versions_merged": {
+   "avsp-nakadai03-humanoidavsr": "Speech Communication 44 (2004), doi 10.1016/j.specom.2004.10.010, no record in the collection",
+   "isca-shao06_interspeech": "Speech Communication 50 (2008), doi 10.1016/j.specom.2007.11.002, no record in the collection",
+   "isca-barker07_avsp": "alias isca-barker07-avsfd; IEEE TASLP 17 (2009), doi 10.1109/TASL.2008.2011534, no record in the collection",
+   "isca-khan13-vissep": "alias isca-khan13_interspeech"
+  },
+  "target_reference_decisions": {
+   "[1] Bregler 1994; [13] Nefian 2002; [14] Ngiam 2011; [15] Mroueh 2015; [16] Noda 2015; [17] Biswas 2016": "exclude, single-talker recognition in non-speech noise",
+   "[3] Choi et al. 2002; [18] Schmidt and Olsson 2006; [20] Jang and Lee 2002": "exclude, separation (audio-only)",
+   "[4]-[11] speaker adaptation of audio-only recognisers": "exclude, audio-only"
+  },
+  "excluded_examples": {
+   "isca-kristjansson06_interspeech": "audio-only multi-talker recognizer",
+   "isca-coy05_interspeech": "audio-only",
+   "isca-raj05_interspeech": "audio-only",
+   "isca-ganesh16_interspeech": "perception study",
+   "isca-andreobrecht97_avsp": "cocktail-party babble, not a competing talker"
+  },
+  "outside_population_prior": {
+   "Weng et al. 2015, IEEE/ACM TASLP 23(10), doi 10.1109/TASLP.2015.2444659": "audio-only DNN recognition of single-channel multi-talker speech; no record in the collection"
+  }
+ },
+ "design_counts_speaker-targeted-audio-visual-models-for-speech-recognition-in-cocktail-party-environments": {
+  "prior_population": 6,
+  "separation_then_recognition": 4,
+  "separation_by_direction_with_models_trained_on_separated_speech": 1,
+  "visually_derived_mask_or_filter_then_clean_trained_recogniser": 3,
+  "clean_trained_multistream_hmm_with_estimated_stream_weights": 1,
+  "clean_trained_fragment_decoding_with_visual_scaffold": 1,
+  "target_lips_input_to_recogniser_trained_on_raw_mixture": 0,
+  "concurrent": 0,
+  "note": "Nakadai 2003 (direction-pass filter; direction- and speaker-dependent models trained on separated recordings, chosen by face recognition); Khan and Milner 2013 Interspeech (visually derived Wiener filter) and 2013 AVSP (visually derived binary masks), each then a clean-trained monophone recogniser; Khan et al. 2015 (audio-visual soft mask, GRID, 0 dB, then a GRID whole-word recogniser); Shao and Barker 2006 (stream weight from estimated SNR, clean-trained models); Barker and Shao 2007 (fragment decoding with clean-trained audio-visual models)."
+ },
+ "usual_approach_speaker-targeted-audio-visual-models-for-speech-recognition-in-cocktail-party-environments": {
+  "design": "separate the target first or reweight clean-trained models; no recogniser trained on the raw mixture with the target lips as input",
+  "n": 6,
+  "tier": "pattern match",
+  "population_unique": 6,
+  "pids": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp",
+   "isca-khan13-vissep",
+   "isca-khan13_avsp",
+   "isca-khan15-avsep"
+  ]
+ },
+ "state_of_the_art_speaker-targeted-audio-visual-models-for-speech-recognition-in-cocktail-party-environments": {
+  "pid": "arxiv-2502.10447",
+  "year": 2025,
+  "timing": "later",
+  "confirmed_in_text": true,
+  "metric": "LRS3 audio-visual WER with one LRS3 speech interferer at 0 dB, MoHAVE-Large (Table 5); 2.9 for AV-HuBERT 433 h (arxiv-2201.01763, Table 2); 3.5 on LRS2 with one interfering talker (isca-nguyen25b-cocktail, Table 1); no later result on GRID two-talker mixtures",
+  "value": 2.3,
+  "unit": "% WER"
+ },
+ "read_fulltext_speaker-targeted-audio-visual-models-for-speech-recognition-in-cocktail-party-environments": [
+  {
+   "pid": "isca-chao16_interspeech",
+   "role": "target",
+   "loc": "Sec. 2.1",
+   "quote": "The acoustic and visual features are concatenated directly as DNN inputs for the audio-visual model."
+  },
+  {
+   "pid": "isca-shao06_interspeech",
+   "role": "prior",
+   "loc": "Abstract; Table 3",
+   "quote": "ANN-AV 95.54 93.07 90.00 85.36 79.81 76.44 73.58"
+  },
+  {
+   "pid": "isca-barker07_avsp",
+   "role": "prior",
+   "loc": "Abstract; Sec. 4",
+   "quote": "the visual signal is used in the model-driven stage improving the ability of the decoder to distinguish"
+  },
+  {
+   "pid": "avsp-nakadai03-humanoidavsr",
+   "role": "prior",
+   "loc": "Abstract; Sec. 4",
+   "quote": "To create training datasets for acoustic models, each speech is separated from recorded data (single, double and triple) by the ADPF"
+  },
+  {
+   "pid": "isca-khan13-vissep",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "an unconstrained mono- phone speech recogniser was employed"
+  },
+  {
+   "pid": "isca-khan13_avsp",
+   "role": "prior",
+   "loc": "Sec. 4.4",
+   "quote": "an estimate of speech intelligibility is made using an unconstrained monophone speech recogniser"
+  },
+  {
+   "pid": "isca-khan15-avsep",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "Recog- nition performance peaks at α=0.35 with an accuracy of 72%"
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "role": "sota",
+   "loc": "Table 5",
+   "quote": "MoHA VE-LARGE 21.0 9.8 4.1 2.2 1.6 7.7 5.0 3.6 2.3 2.0 1.9 3.0"
+  },
+  {
+   "pid": "arxiv-2201.01763",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "A V-HuBERT A V 433 34.9 16.6 5.8 2.6 2.0 12.4 11.4 4.6 2.9 2.2 1.8"
+  },
+  {
+   "pid": "isca-nguyen25b-cocktail",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "1 6.4 3.5 3.4 2.8"
+  }
+ ],
+ "fulltext_step_speaker-targeted-audio-visual-models-for-speech-recognition-in-cocktail-party-environments": {
+  "terms": "title, or main text (reference list removed) with 2 or more matches, together with an audio-visual term (lip, mouth, visual, video, face) and a recognition term: two-talker or two-speaker, competing speaker/talker/speech, simultaneous speaker/talker/speech, overlapped or overlapping speech, speech separation challenge, interfering speaker/talker, cocktail party, multi-talker, masking talker, target speaker",
+  "records_up_to_2016": 80,
+  "included": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp (alias isca-barker07-avsfd)",
+   "isca-khan13-vissep (alias isca-khan13_interspeech)",
+   "isca-khan13_avsp",
+   "isca-khan15-avsep"
+  ],
+  "target_and_alias": 2,
+  "excluded": {
+   "audio-only": "isca-coy05_interspeech, isca-raj05_interspeech",
+   "babble or non-speech noise": "isca-andreobrecht97_avsp, isca-yoshida10_avsp, isca-mahajan14b-elderlyav, oa-W2551678814",
+   "perception, neuroscience, articulatory or other single-talker records": "the remaining 64 records"
+  }
+ },
+ "known_item_recall_speaker-targeted-audio-visual-models-for-speech-recognition-in-cocktail-party-environments": {
+  "seeds": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp",
+   "isca-khan13-vissep",
+   "isca-khan15-avsep"
+  ],
+  "found": 5,
+  "recall": 1.0,
+  "note": "seeds: the three pre-2016 members of the earlier dated population of this topic table (built by another search) and two separation-then-recognition studies identified independently of this search"
+ },
+ "tally_speaker-targeted-audio-visual-models-for-speech-recognition-in-cocktail-party-environments": {
+  "population_prior": 6,
+  "target_lips_into_mixture_trained_recogniser_prior": 0,
+  "concurrent": 0,
+  "read": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp",
+   "isca-khan13-vissep",
+   "isca-khan13_avsp",
+   "isca-khan15-avsep",
+   "arxiv-2502.10447",
+   "arxiv-2201.01763",
+   "isca-nguyen25b-cocktail"
+  ],
+  "known_item_recall": 1.0
+ }
 }
