@@ -17306,6 +17306,24 @@
    "role": "prior",
    "loc": "Abstract",
    "quote": "EarSSR can achieve an accuracy of 82% for single alphabetic letter recognition and an accuracy of 93% for word recognition."
+  },
+  {
+   "pid": "doi-10.1145-3379337.3415879",
+   "role": "prior",
+   "loc": "Applications, Evaluation",
+   "quote": "the average silent speech word accuracy is 84.7%(SD = 7.8%)"
+  },
+  {
+   "pid": "doi-10.1145-2634317.2634322",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the Outer Ear Interface (OEI), which measures the deformation in the ear canal caused by jaw movements using proximity sensors embedded in a set of earmolds"
+  },
+  {
+   "pid": "doi-10.1109-tmc.2024.3356719",
+   "role": "prior",
+   "loc": "Sec. VI-A",
+   "quote": "we design EarSSR by attaching a cheap low-end microphone chip (10 cents) to the front side of the earphone's speaker"
   }
  ],
  "known_item_recall": {
@@ -17493,6 +17511,394 @@
   "timing": "prior"
  },
  "used_by": [
+  "hpspeech-silent-speech-interface-for-commodity-headphones",
   "large-scale-training-data-enhances-silent-speech-decoding-with-around-ear-eeg"
- ]
+ ],
+ "inclusion_rule_hpspeech-silent-speech-interface-for-commodity-headphones": "Same population as this topic, dated against 2023-10: decoders of silently articulated or imagined words or commands whose sensors are worn at, in or around the ear, any signal, first public before 2023-04 (prior), 2023-04 to 2024-04 (concurrent) or later; the design compared is the sensing principle and whether the transducers are those already built into a consumer headphone. Boundary: whispered and murmured speech, perception decoding, facial-expression tracking without speech decoding, reviews, and sensors on the neck, chin, glasses or inside the mouth are excluded; versions count once.",
+ "filtered_population_hpspeech-silent-speech-interface-for-commodity-headphones": {
+  "target": "doi-10.1145-3594738.3611365",
+  "target_first_public": "2023-10",
+  "prior_unique": 7,
+  "concurrent_unique": 1,
+  "later_unique": 9,
+  "prior_design_counts": {
+   "proximity sensors at the ear canal": 2,
+   "ear-mounted cameras": 1,
+   "ear-EEG": 1,
+   "in-ear active acoustic": 1,
+   "jaw motion sensors (IMU or accelerometer)": 2
+  },
+  "prior_with_headphone_builtin_transducers": 0,
+  "prior_headphone_form_for_speech": 0,
+  "note": "No in-collection ear-worn decoder is first public before 2023-04; the seven priors are works the target cites, works earlier decisions of this topic found, and the same group's earlier jaw-sensing work, each decided from its abstract or text; the MuteIt demo of 2022-06 is counted with MuteIt. Smartphone systems that reuse the phone's own speaker (EchoWhisper 2020) are outside the ear-worn population.",
+  "members": [
+   {
+    "pid": "doi-10.1145-2634317.2634322",
+    "first_public": "2014-09",
+    "timing": "prior",
+    "signal": "infrared proximity sensors in earmolds (ear-canal deformation) plus tongue magnet",
+    "task": "11 silently mouthed phrases, six participants",
+    "headphone_builtin_transducers": false,
+    "in_collection": false,
+    "decided_from": "abstract"
+   },
+   {
+    "pid": "doi-10.1109-mc.2015.310",
+    "first_public": "2015-10",
+    "timing": "prior",
+    "signal": "earphones with added proximity sensors (jaw), tongue magnet",
+    "task": "silent-speech control of a head-worn display",
+    "headphone_builtin_transducers": false,
+    "in_collection": false,
+    "decided_from": "abstract and the target's citation"
+   },
+   {
+    "pid": "doi-10.1145-3379337.3415879",
+    "first_public": "2020-10",
+    "timing": "prior",
+    "signal": "two ear-mounted miniature cameras (earphone form for the speech task)",
+    "task": "8 silent music-player commands, 84.7%, nine participants",
+    "headphone_builtin_transducers": false,
+    "in_collection": false,
+    "decided_from": "text at the matching passage"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-abd10e",
+    "first_public": "2021-02",
+    "timing": "prior",
+    "signal": "ear-EEG",
+    "task": "imagined speech, 4 words plus rest, 38.2%",
+    "headphone_builtin_transducers": false,
+    "in_collection": false,
+    "decided_from": "abstract"
+   },
+   {
+    "pid": "doi-10.1145-3446382.3448363",
+    "first_public": "2021-02",
+    "timing": "prior",
+    "signal": "ear-worn jaw motion sensing (JawSense)",
+    "task": "nine unvoiced phonemes, 92%, six subjects",
+    "headphone_builtin_transducers": false,
+    "in_collection": false,
+    "decided_from": "abstract"
+   },
+   {
+    "pid": "doi-10.1145-3534613",
+    "first_public": "2022-07",
+    "timing": "prior",
+    "signal": "earphone active acoustic sensing inside the ear canal",
+    "task": "32 word and 25 sentence commands, WER 10.02% (words)",
+    "headphone_builtin_transducers": false,
+    "in_collection": false,
+    "decided_from": "abstract",
+    "hardware_note": "custom earbud emitting into the ear canal, as described by a later paper (arxiv-2512.16518, Sec. 2.1)"
+   },
+   {
+    "pid": "doi-10.1145-3550281",
+    "first_public": "2022-09",
+    "timing": "prior",
+    "signal": "twin IMU on an ear hook (jaw motion)",
+    "task": "100 command words, 94.8%, 20 subjects",
+    "headphone_builtin_transducers": false,
+    "in_collection": false,
+    "decided_from": "abstract",
+    "versions": [
+     "doi-10.1145-3498361.3538665 (MobiSys 2022 demo, 2022-06, same authors and jaw-motion design, counted once)"
+    ]
+   },
+   {
+    "pid": "doi-10.1109-tmc.2024.3356719",
+    "first_public": "2024-01",
+    "timing": "concurrent",
+    "signal": "earphone's own speaker with an added microphone at the speaker, ear canal",
+    "task": "letters and words, 93% words",
+    "in_collection": false,
+    "decided_from": "text at the matching passage"
+   },
+   {
+    "pid": "doi-10.1145-3613904.3642095",
+    "first_public": "2024-05",
+    "timing": "later",
+    "signal": "earbud ultrasonic ear-canal sensing",
+    "task": "100 unseen spelled words, 89.3%",
+    "in_collection": false
+   },
+   {
+    "pid": "doi-10.3390-s24227368",
+    "first_public": "2024-11",
+    "timing": "later",
+    "signal": "eyewear infrared distance sensors plus ear-mounted microphone",
+    "task": "21 commands, 0.76 stationary",
+    "in_collection": true
+   },
+   {
+    "pid": "doi-10.1145-3666025.3699374",
+    "first_public": "2024-11",
+    "timing": "later",
+    "signal": "earable IMU (jaw motion)",
+    "task": "unvoiced phrases with language-model assistance",
+    "in_collection": false
+   },
+   {
+    "pid": "arxiv-2504.13921",
+    "first_public": "2025-04",
+    "timing": "later",
+    "signal": "textile EMG electrodes in headphone earmuffs",
+    "task": "10 words, 96%, four subjects, random split",
+    "in_collection": true
+   },
+   {
+    "pid": "doi-10.1101-2025.08.04.668236",
+    "first_public": "2025-08",
+    "timing": "later",
+    "signal": "optically pumped magnetometers in over-ear headphones, shielded room",
+    "task": "12 commands, 85.95%, nine participants",
+    "in_collection": true
+   },
+   {
+    "pid": "arxiv-2512.16518",
+    "first_public": "2025-10",
+    "timing": "later",
+    "signal": "commodity earbuds, ultrasonic plus whisper features",
+    "task": "silent spelling and words",
+    "in_collection": true
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ae54d0",
+    "first_public": "2026-04",
+    "timing": "later",
+    "signal": "cEEGrid around-ear EEG",
+    "task": "64 words",
+    "in_collection": true
+   },
+   {
+    "pid": "arxiv-2609.21436",
+    "first_public": "2026-09",
+    "timing": "later",
+    "signal": "cEEGrid",
+    "task": "25 sentences",
+    "in_collection": true
+   },
+   {
+    "pid": "doi-10.1145-3678957.3685720",
+    "first_public": "2024-11",
+    "timing": "later",
+    "signal": "IMU on headphones plus ExG electrodes (QuietSync)",
+    "task": "12 commands, 94.2% (abstract), headphone form about 80% user-dependent per a later citing paper",
+    "in_collection": false
+   }
+  ]
+ },
+ "cited_decisions_hpspeech-silent-speech-interface-for-commodity-headphones": [
+  {
+   "pid": "doi-10.1109-mc.2015.310",
+   "decision": "include",
+   "reason": "ear-worn prior (proximity sensors in earphones)"
+  },
+  {
+   "pid": "doi-10.1145-2634317.2634322",
+   "decision": "include",
+   "reason": "ear-worn prior (ear-canal proximity sensing)"
+  },
+  {
+   "pid": "doi-10.1145-3379337.3415879",
+   "decision": "include",
+   "reason": "ear-worn prior (ear-mounted cameras, silent commands)"
+  },
+  {
+   "pid": "doi-10.1145-3534613",
+   "decision": "include",
+   "reason": "ear-worn prior (in-ear acoustic)"
+  },
+  {
+   "pid": "doi-10.1145-3550281",
+   "decision": "include",
+   "reason": "ear-worn prior (jaw IMU)"
+  },
+  {
+   "pid": "doi-10.1145-3534621",
+   "decision": "exclude",
+   "reason": "facial movement tracking, no speech decoding"
+  },
+  {
+   "pid": "doi-10.1145-3494987",
+   "decision": "exclude",
+   "reason": "neck-worn camera"
+  },
+  {
+   "pid": "doi-10.1145-3544548.3580801",
+   "decision": "exclude",
+   "reason": "eyewear; concurrent"
+  },
+  {
+   "pid": "doi-10.1145-3460418.3480163",
+   "decision": "exclude",
+   "reason": "VR headset lip reading, not at the ear"
+  },
+  {
+   "pid": "doi-10.1145-3399715.3399852",
+   "decision": "exclude",
+   "reason": "neck-mounted camera"
+  },
+  {
+   "pid": "doi-10.5220-0006573200560062",
+   "decision": "exclude",
+   "reason": "magnetic articulography"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2757263",
+   "decision": "exclude",
+   "reason": "magnetic articulography"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2012.02.001",
+   "decision": "exclude",
+   "reason": "magnetic articulography"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2758999",
+   "decision": "exclude",
+   "reason": "articulograph flesh points"
+  },
+  {
+   "pid": "doi-10.1109-biocas.2018.8584786",
+   "decision": "exclude",
+   "reason": "magnetic tongue tracking"
+  },
+  {
+   "pid": "doi-10.1145-3411763.3451552",
+   "decision": "exclude",
+   "reason": "intraoral palate sensing"
+  },
+  {
+   "pid": "doi-10.1145-3491102.3502015",
+   "decision": "exclude",
+   "reason": "intraoral palate sensing"
+  },
+  {
+   "pid": "doi-10.1145-3311823.3311831",
+   "decision": "exclude",
+   "reason": "intraoral sensing"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2017-939",
+   "decision": "exclude",
+   "reason": "ultrasound tongue imaging"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2006.1660033",
+   "decision": "exclude",
+   "reason": "ultrasound tongue imaging"
+  },
+  {
+   "pid": "acta-acustica-105-4-587",
+   "decision": "exclude",
+   "reason": "ultrasound tongue imaging"
+  },
+  {
+   "pid": "doi-10.1145-3290605.3300376",
+   "decision": "exclude",
+   "reason": "ultrasound tongue imaging"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2018-1078",
+   "decision": "exclude",
+   "reason": "ultrasound tongue imaging"
+  },
+  {
+   "pid": "doi-10.1145-3343031.3350596",
+   "decision": "exclude",
+   "reason": "ultrasound tongue imaging"
+  },
+  {
+   "pid": "doi-10.1145-3172944.3172977",
+   "decision": "exclude",
+   "reason": "facial surface EMG"
+  },
+  {
+   "pid": "pmlr-v116-kapur20a",
+   "decision": "exclude",
+   "reason": "facial surface EMG"
+  },
+  {
+   "pid": "doi-10.1145-765891.765996",
+   "decision": "exclude",
+   "reason": "facial surface EMG"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aac965",
+   "decision": "exclude",
+   "reason": "facial and neck surface EMG"
+  },
+  {
+   "pid": "springer-icchp-2010-schultz",
+   "decision": "exclude",
+   "reason": "surface EMG keynote"
+  },
+  {
+   "pid": "doi-10.3390-brainsci10070442",
+   "decision": "exclude",
+   "reason": "facial surface EMG"
+  },
+  {
+   "pid": "howard-2005-ultrasound-limits",
+   "decision": "exclude",
+   "reason": "exposure review, not a decoder"
+  },
+  {
+   "pid": "doi-10.1145-3446382.3448363",
+   "decision": "include",
+   "reason": "same group as MuteIt; ear-worn jaw sensing of unvoiced phonemes"
+  },
+  {
+   "pid": "doi-10.1145-3498361.3538665",
+   "decision": "include",
+   "reason": "earlier report of the MuteIt system, counted once"
+  },
+  {
+   "pid": "doi-10.1145-3678957.3685720",
+   "decision": "include",
+   "reason": "later headphone-form decoder"
+  },
+  {
+   "pid": "doi-10.1145-3411830",
+   "decision": "exclude",
+   "reason": "smartphone, not ear-worn"
+  }
+ ],
+ "known_item_recall_hpspeech-silent-speech-interface-for-commodity-headphones": {
+  "seeds": "the target and the two later headphone decoders in the collection",
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "missed": [],
+  "ids": [
+   "doi-10.1145-3594738.3611365",
+   "arxiv-2504.13921",
+   "doi-10.1101-2025.08.04.668236"
+  ]
+ },
+ "usual_approach_hpspeech-silent-speech-interface-for-commodity-headphones": {
+  "design": "sensors placed for the purpose at the ear (earmold proximity sensors, cameras, in-ear acoustic transducers, jaw motion sensors, ear-EEG); none uses the transducers built into an over-ear headphone",
+  "n": 7,
+  "tier": "confirmed",
+  "population_unique": 7,
+  "pids": [
+   "doi-10.1145-2634317.2634322",
+   "doi-10.1109-mc.2015.310",
+   "doi-10.1145-3379337.3415879",
+   "doi-10.1088-1741-2552-abd10e",
+   "doi-10.1145-3446382.3448363",
+   "doi-10.1145-3534613",
+   "doi-10.1145-3550281"
+  ]
+ },
+ "state_of_the_art_hpspeech-silent-speech-interface-for-commodity-headphones": {
+  "pid": "doi-10.1145-3379337.3415879",
+  "year": 2020,
+  "metric": "accuracy, 8 silent music-player commands (6 shared with the target), ear-mounted cameras, per-participant model, separate test video, 9 participants",
+  "value": 84.7,
+  "unit": "%",
+  "timing": "prior"
+ }
 }
