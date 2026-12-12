@@ -1,0 +1,12 @@
+{
+ "short": "Below the best of its time: 27.66% on four inner-speech words vs 36.1% before; its spiking small-world front end shows no gain, and its comparison table mixes recordings.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "Four-word inner-speech classification (up, down, right, left) on the Thinking Out Loud EEG recordings, mean over 10 participants, chance 25%",
+  "paper": "27.66% mean accuracy, partition unit not stated [@sun2024hybrid]",
+  "prior_best": "36.1% (BiLSTM on raw signals, per-subject four-fold splits) [@gasparini2022inner]; 29.67% (EEGNet) [@vandenberg2021inner]",
+  "today": "90.23% per participant under 5-fold cross-validation [@abdalla2025dualbranch] (later); 25.2% balanced accuracy under nested cross-validation, chance 25% [@vandyck2026limits] (later)",
+  "basis": "The target states no partition, but its mean is below every earlier figure on the same recordings whatever their protocol, so it ranks below the best at publication."
+ },
+ "position": "At first public in February 2024 the paper's 27.66% mean four-word accuracy on the Thinking Out Loud recordings [@sun2024hybrid; @nieto2022thinking] was below every earlier figure on the same recordings, including 36.1% for a BiLSTM on raw signals under per-subject four-fold splits [@gasparini2022inner] and 29.67% for EEGNet [@vandenberg2021inner]; today the best per-participant figure is 90.23% under 5-fold cross-validation [@abdalla2025dualbranch], while nested cross-validation gives at best 25.2% balanced accuracy against 25% chance [@vandyck2026limits]. The changed decoder, a spiking layer wired as a small-world network on the electrode positions and read out by a CNN, is standard: it is the first spiking decoder on these recordings (0 of 4 priors, Appendix), but the same recipe was applied to scalp EEG in 2021 [@kumarasinghe2021brain], and no run shows that the spiking layer adds anything. The claim of above-chance decoding that compares well with LSTM and EEGNet (Sec. 5.3, Table 2) does not hold: the LSTM row is the weaker network of its source, the EEGNet row comes from six-word recordings with 16.67% chance [@cooney2020evaluation], and no test size or significance test backs a 2.66-point margin over chance."
+}
