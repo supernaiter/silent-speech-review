@@ -1109,6 +1109,60 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The same CMLR population as M06/cmlr-lipreading-decoder-future-token-prediction (prior before 2026-03), each prior decoder with source text labelled by the language information it uses at test time (none stated; n-gram; neural language model; LLM refinement) and by whether that use is gated on visual confidence. Language-model mentions in related work, BLEU and tone-attention described as a language model are not counted.
 - Used in: [CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading](../../reviews/cmtd-cascaded-multi-token-disambiguation-model-for-lip-reading/)
 
+## continuous-lipreading-language-model-text-source
+
+- Table: [`continuous-lipreading-language-model-text-source.csv`](continuous-lipreading-language-model-text-source.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Visual-only machine lip-reading recognisers that decode open sentence text (read, broadcast or in-the-wild sentences; not digit strings, letters, GRID command sentences, isolated words or phrase classification) and report a word-level result, from two record patterns over the collection (camera modality with a lip-reading or visual speech recognition term and either an HMM, GMM or Kaldi recogniser with continuous or sentence speech, or a sentence corpus such as LRS, LRS2, LRS3, LSVSR or TCD-TIMIT), plus the decoders the target cites and a whole-collection main-text keyword scan for language models tied to test data; versions merged by real title; dated against 2021-03 (prior before 2020-09, [concurrent] 2020-09 to 2021-09, [later] after). Each included study is labelled by the text its word language model is estimated from: training-set or external text with no test sentences among the stated sources; text that includes the test sentences; no external or word-level language model; or not stated. Boundary: audio-lattice rescoring is not visual-only decoding; viseme-, phone- or character-level results do not count.
+- Used in: [Analysis of Visual Features for Continuous Lipreading in Spanish](../../reviews/analysis-of-visual-features-for-continuous-lipreading-in-spanish/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Lip Reading Sentences in the Wild | 2017 |  |
+| Towards Estimating the Upper Bound of Visual-Speech Recognition: The Visual Lip-Reading Feasibility Database (FG 2017) |  |  |
+| Automatic Viseme Vocabulary Construction to Enhance Continuous Lip-reading (ICCV 2011 study) |  |  |
+| Finding phonemes: improving machine lip-reading (FAAVSP) |  |  |
+| Phoneme-to-viseme mappings: the good, the bad, and the ugly | 2018 |  |
+| Alternative Visual Units for an Optimized Phoneme-Based Lipreading System |  |  |
+| LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild |  |  |
+| Comparison of Conventional Hybrid and CTC/Attention Decoders for Continuous Visual Speech Recognition |  |  |
+| Visual Units and Confusion Modelling for Automatic Lip-reading | 2016 |  |
+| Resolution Limits on Visual Speech Recognition | 2014 |  |
+| Continuous lipreading based on acoustic temporal alignments | 2024 |  |
+| Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish | 2022 |  |
+| Finding phonemes: improving machine lip-reading | 2015 |  |
+| isca-thangthai15b_avsp |  |  |
+| Improving Computer Lipreading via DNN Sequence Discriminative Training Techniques |  |  |
+| Improving computer lipreading via DNN sequence discriminative training techniques | 2017 |  |
+| Improving computer lipreading via DNN sequence discriminative training techniques | 2017 |  |
+| Building Large-vocabulary Speaker-independent Lipreading Systems | 2018 |  |
+| LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild | 2022 |  |
+| An Effective Conversion of Visemes to Words for High-Performance Automatic Lipreading | 2021 |  |
+| Optimizing phoneme-to-viseme mapping for continuous lip-reading in Spanish (VISIGRAPP 2017 chapter), target ref. [2] |  |  |
+| Tailored Design of Audio-Visual Speech Recognition Models using Branchformers |  |  |
+| Deep Lip Reading: a comparison of models and an online application |  |  |
+| Large-Scale Visual Speech Recognition |  |  |
+| Deep Audio-Visual Speech Recognition |  |  |
+| Audio-Visual Speech Recognition With A Hybrid CTC/Attention Architecture |  |  |
+| ASR is all you need: cross-modal distillation for lip reading |  |  |
+| Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers |  |  |
+| FastLR: Non-Autoregressive Lipreading Model with Integrate-and-Fire |  |  |
+| Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading | 2019 |  |
+| Comparing phonemes and visemes with DNN-based lipreading |  |  |
+| End-to-End Audio-Visual Speech Recognition with Conformers | 2021 |  |
+| Lip Reading Sentences Using Deep Learning With Only Visual Cues | 2020 |  |
+| Deep Lip Reading: a comparison of models and an online application | 2018 |  |
+| Deep Lip Reading: A Comparison of Models and an Online Application | 2018 |  |
+| Deep Lip Reading: a comparison of models and an online application |  |  |
+| Large-Scale Visual Speech Recognition | 2019 |  |
+| isca-shillingford19_interspeech |  |  |
+| Deep Audio-Visual Speech Recognition | 2019 |  |
+| Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture | 2018 |  |
+| Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers | 2020 |  |
+| Building large-vocabulary speaker-independent lipreading systems | 2018 |  |
+| Building Large-Vocabulary Speaker-Independent Lipreading Systems |  |  |
+| Lip Reading Sentences Using Deep Learning With Only Visual Cues | 2020 |  |
+| Lip Reading Sentences in the Wild | 2017 |  |
+
 ## emg-recognition-grammar-and-language-model
 
 - Table: [`emg-recognition-grammar-and-language-model.csv`](emg-recognition-grammar-and-language-model.csv) (119 slot-filled, 64 pattern match, usual design in 21, 2 read in full)
