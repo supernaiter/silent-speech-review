@@ -1281,6 +1281,69 @@
    "role": "sota",
    "loc": "Sec. 4.1 (arXiv:2610.20954v1)",
    "quote": "No cross-subject cell reached its per-participant threshold on any corpus"
+  },
+  {
+   "pid": "pmc-9268757-eeg-cnn-imagined",
+   "role": "target",
+   "loc": "Sec. 3.2",
+   "quote": "All signals were segmented using these timeframes, and 50% of the timeframes from each recording were randomly distributed in the training set and 50% in the testing set.",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2003.10433",
+   "role": "prior",
+   "loc": "Sec. V",
+   "quote": "This is important, since the presence of a couple of channels from the test trials in the training set can lead to high spurious accuracy due to data leakage.",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2003.10433",
+   "role": "sota",
+   "loc": "Table I",
+   "quote": "Average: 22.43 21.20 57.15",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2011.02195",
+   "role": "prior",
+   "loc": "Sec. 5.1",
+   "quote": "the 11 prompts in the database yielded a leave-one-subject out average accuracy of 35.82%.",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "arxiv-1904.05746",
+   "role": "prior",
+   "loc": "Sec. 3.2; Table 5",
+   "quote": "We randomly shufﬂe and divide the data (1913 signals from 14 individuals) into train (80%), development (10%) and test sets (10%).",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "arxiv-1904.04358",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "leave-one-subject out cross-validation experiment",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2010.03360",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "We call EEG data corresponding to an output label, a trial.",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3116196",
+   "role": "prior",
+   "loc": "Fig. 2 caption",
+   "quote": "data augmentation is performed only for the training data and not for the test data.",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "pmc-12610093-stcca",
+   "role": "sota",
+   "loc": "Sec. 3.2",
+   "quote": "Specifically, all EEG trials of a subject are pooled and then randomly divided into five folds.",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
   }
  ],
  "known_item_recall": {
@@ -1561,6 +1624,7 @@
   "unit": "%"
  },
  "used_by": [
+  "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition",
   "multidiffnet-a-multi-objective-diffusion-framework-for-generalizable-brain-decoding"
  ],
  "tally": {
@@ -1590,5 +1654,611 @@
   "unread": 0,
   "confirmed_unique": 19,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition": "Decoders that classify imagined speech from the KARA ONE EEG corpus, first public before 2021-12: this table's candidates plus the KARA ONE decoders the target cites without source text in the collection (Sun and Qin 2016, Cooney et al. 2018, Rusnac and Grigore 2020). Design compared: whether every test trial is absent from training (held-out subjects, or folds over whole trials) or segments of one trial fall on both sides. Boundary: studies that only cite or compare with KARA ONE are excluded; versions merged by title; a split described only as random or k-fold without its unit is 'split unit not stated'.",
+ "at_target_time_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition": {
+  "target_first_public": "2022-06",
+  "window": "target first public 2022-06 (Sensors, online 21 June 2022; no earlier version); prior before 2021-12; [concurrent] 2021-12 to 2022-12; [later] after 2022-12",
+  "prior_unique": 10,
+  "unclassified": 4,
+  "design_counts_prior": {
+   "denominator": 10,
+   "held_out_subjects_only": 2,
+   "whole_recording_split_with_held_out_subject_comparison": 2,
+   "whole_trial_folds": 2,
+   "every_test_trial_out_of_training": 6,
+   "segments_of_one_trial_on_both_sides": 0,
+   "split_unit_not_stated": 4
+  },
+  "groups": {
+   "SA19a": "whole-recording split with held-out-subject comparison",
+   "SA19b": "whole-recording split with held-out-subject comparison",
+   "PA20b": "whole-trial folds",
+   "FS20": "split unit not stated",
+   "IW20": "whole-trial folds",
+   "SH20": "held-out subjects",
+   "ZR15": "held-out subjects",
+   "SQ16": "split unit not stated",
+   "CO18": "split unit not stated",
+   "RG20": "split unit not stated"
+  },
+  "design_note": "Every test trial absent from training in 6 of 10 (held-out subjects only 2: ZR15, SH20; whole-recording 80/10/10 splits with held-out-subject comparisons 2: SA19a, SA19b; whole-trial folds 2: PA20b, IW20); split unit not stated 4 (SQ16, CO18, FS20, RG20); segments of one trial on both sides 0. Target: non-overlapping windows of each recording assigned 50/50 at random to training and test (Sec. 3.2).",
+  "decisions": [
+   {
+    "pid": "arxiv-1904.04358",
+    "decision": "include",
+    "group": "SA19a",
+    "timing": "prior",
+    "design": "whole-recording split with held-out-subject comparison",
+    "basis": "leave-one-subject-out experiment for comparison (Sec. 3)"
+   },
+   {
+    "pid": "arxiv-1904.05746",
+    "decision": "include",
+    "group": "SA19b",
+    "timing": "prior",
+    "design": "whole-recording split with held-out-subject comparison",
+    "basis": "leave-one-subject-out for comparisons; 11 tokens on whole recordings split 80/10/10 (Sec. 3.2)"
+   },
+   {
+    "pid": "arxiv-2003.09374",
+    "decision": "exclude",
+    "reason": "decodes the ASU corpus"
+   },
+   {
+    "pid": "arxiv-2003.10433",
+    "decision": "include",
+    "group": "PA20b",
+    "timing": "prior",
+    "design": "whole-trial folds",
+    "basis": "within-participant five-fold, all channels of a trial on one side (Sec. V)"
+   },
+   {
+    "pid": "arxiv-2008.07660",
+    "decision": "include",
+    "group": "FS20",
+    "timing": "prior",
+    "design": "split unit not stated",
+    "basis": "70/30 split; samples (1197) and trials (165) both listed (Sec. IV, Table I)"
+   },
+   {
+    "pid": "arxiv-2010.03360",
+    "decision": "include",
+    "group": "IW20",
+    "timing": "prior",
+    "design": "whole-trial folds",
+    "basis": "10-fold CV on pooled data, a trial being the data of one label (Sec. 4.1-4.2)"
+   },
+   {
+    "pid": "arxiv-2011.02195",
+    "decision": "include",
+    "group": "SH20",
+    "timing": "prior",
+    "design": "held-out subjects",
+    "basis": "leave-one-subject-out in all experiments (Sec. 4)"
+   },
+   {
+    "pid": "arxiv-2412.17824",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "arxiv-2501-09700-cueless",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "arxiv-2501.09700",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "arxiv-2511.18294-multidiff",
+    "decision": "exclude",
+    "group": "MD25",
+    "reason": "[later] (first public 2025-11)"
+   },
+   {
+    "pid": "arxiv-2601.21148",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "arxiv-2603.11877",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "arxiv-2606.01264",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "doi-10.1007-s11571-022-09819-w",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "doi-10.1016-j.bspc.2026.109475",
+    "decision": "exclude",
+    "group": "PT26",
+    "reason": "[later] (first public 2026-05)"
+   },
+   {
+    "pid": "doi-10.1016-j.neubiorev.2022.104783",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "doi-10.1038-s41597-022-01542-9",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "doi-10.1038-s41597-023-02286-w",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "doi-10.1038-s41597-026-07704-3",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "doi-10.1038-s41597-026-07809-9",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ad3f50",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "doi-10.1101-2022.04.05.487183",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "doi-10.1155-2022-8333084",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "doi-10.1186-s12911-026-03552-8",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "doi-10.14569-ijacsa.2026.0170136",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+    "decision": "exclude",
+    "group": "VD26",
+    "reason": "[later] (first public 2026-05)"
+   },
+   {
+    "pid": "doi-10.3389-fnhum.2022.867281",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "doi-10.3389-fnhum.2024.1398065",
+    "decision": "exclude",
+    "group": "DD24",
+    "reason": "[later] (first public 2024)"
+   },
+   {
+    "pid": "doi-10.3389-fnins.2020.00290",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "doi-10.3389-fnins.2021.642251",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "doi-10.3389-fnrgo.2025.1578586",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "doi-10.3389-fpsyg.2026.1833448",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "doi-10.3389-frsip.2022.760643",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "doi-10.3390-s21206744",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "doi-10.3390-s25216541",
+    "decision": "exclude",
+    "group": "ST25",
+    "reason": "[later] (first public 2025)"
+   },
+   {
+    "pid": "doi-10.3390-s26103212",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "doi-10.7717-peerj-cs.2938",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "essex-43322-tates-thesis",
+    "decision": "exclude",
+    "group": "TT26",
+    "reason": "[later] (first public 2026)"
+   },
+   {
+    "pid": "ijsce-bisla26_connectivity",
+    "decision": "exclude",
+    "group": "BI26",
+    "reason": "[later] (first public 2026)"
+   },
+   {
+    "pid": "isca-clayton20_interspeech",
+    "decision": "exclude",
+    "reason": "decodes the FEIS corpus; KARA ONE only compared"
+   },
+   {
+    "pid": "isca-saha19_interspeech",
+    "decision": "include",
+    "group": "SA19b",
+    "timing": "prior",
+    "design": "whole-recording split with held-out-subject comparison",
+    "basis": "leave-one-subject-out for comparisons; 11 tokens on whole recordings split 80/10/10 (Sec. 3.2)"
+   },
+   {
+    "pid": "isca-sharon25-syllabic",
+    "decision": "exclude",
+    "group": "SR25",
+    "reason": "[later] (first public 2025-08)"
+   },
+   {
+    "pid": "isca-sharon25_interspeech",
+    "decision": "exclude",
+    "group": "SR25",
+    "reason": "[later] (first public 2025-08)"
+   },
+   {
+    "pid": "oa-W2975100131",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "oa-W7132988407",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "peerj-40989443-eegimgrev",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-10264396-bimodal",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "pmc-10264396-bimodal-innerspeech",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "pmc-11140152-dda-imagined-speech",
+    "decision": "exclude",
+    "group": "DD24",
+    "reason": "[later] (first public 2024)"
+   },
+   {
+    "pid": "pmc-11140152-delaydiff",
+    "decision": "exclude",
+    "group": "DD24",
+    "reason": "[later] (first public 2024)"
+   },
+   {
+    "pid": "pmc-11595501-eegdl",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "pmc-11595501-hybdl-imgspeech",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "pmc-11595501-hybriddl",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "pmc-11655741-eeg-imagery-review",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-12263900-elecred",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "pmc-12263900-electrode",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "pmc-12453656-eegsirev",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-12453656-eegspeech-review",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-12610093-stcca",
+    "decision": "exclude",
+    "group": "ST25",
+    "reason": "[later] (first public 2025)"
+   },
+   {
+    "pid": "pmc-13211074-imgrev",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-13211074-isbcirev",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-13211074-isreview",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-13258914-diagpat",
+    "decision": "exclude",
+    "group": "DP26",
+    "reason": "[later] (first public 2026)"
+   },
+   {
+    "pid": "pmc-13383455-aibrain2speech",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-13383455-b2s",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-13383455-b2srev",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-13453738-chinese-eeg",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "pmc-13453738-chineseds",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "pmc-13482365-dirword",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "pmc-13482365-dirwordeeg",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "pmc-13524925-mmds",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "pmc-6174918-dsbci",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-6174918-dsbci-review",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-7154084-megphrases",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "pmc-8116487-coverteeg-review",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-8116487-covertrev",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-8541074-silentcnn",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "pmc-8791746-persian",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "pmc-8791746-persianwords",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "pmc-9086783-eegimgspeech",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-9086783-sotarev",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "pmc-9268757-eeg-cnn-imagined",
+    "decision": "exclude",
+    "reason": "target"
+   },
+   {
+    "pid": "pmc-9307753-spproddata",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "pmc8791746-persian",
+    "decision": "exclude",
+    "reason": "KARA ONE cited only; decodes another corpus or none"
+   },
+   {
+    "pid": "pmcid-PMC13453738",
+    "decision": "exclude",
+    "reason": "dataset paper"
+   },
+   {
+    "pid": "sut-warren26_thesis",
+    "decision": "exclude",
+    "group": "WA26",
+    "reason": "[later] (first public 2026)"
+   },
+   {
+    "pid": "nosrc-zhao-rudzicz-2015-icassp",
+    "decision": "include",
+    "group": "ZR15",
+    "timing": "prior",
+    "design": "held-out subjects",
+    "basis": "leave-one-subject-out (14-fold), as described by Saha et al. 2019 (Sec. 3.3)"
+   },
+   {
+    "pid": "nosrc-sun-qin-2016-arxiv-1612.05369",
+    "decision": "include",
+    "group": "SQ16",
+    "timing": "prior",
+    "design": "split unit not stated",
+    "basis": "\"Leave-One-Out\" per the target's Table 1, unit not stated; uses spoken-phase EEG (41.5%, 11 prompts)"
+   },
+   {
+    "pid": "nosrc-cooney-2018-issc",
+    "decision": "include",
+    "group": "CO18",
+    "timing": "prior",
+    "design": "split unit not stated",
+    "basis": "five-fold CV, patient specific, per the target's Table 1"
+   },
+   {
+    "pid": "nosrc-rusnac-grigore-2020-cscc",
+    "decision": "include",
+    "group": "RG20",
+    "timing": "prior",
+    "design": "split unit not stated",
+    "basis": "random 80/10/10 per the target's Table 1; same group"
+   },
+   {
+    "pid": "nosrc-hernandez-galvan-2023-bspc-105154",
+    "decision": "exclude",
+    "group": "HG23",
+    "reason": "[later]"
+   },
+   {
+    "pid": "nosrc-zhang-2025-apsipa-teleprotnet",
+    "decision": "exclude",
+    "group": "TP25",
+    "reason": "[later]"
+   },
+   {
+    "pid": "nosrc-arxiv-2610.20954",
+    "decision": "exclude",
+    "group": "AO26",
+    "reason": "[later]"
+   }
+  ]
+ },
+ "usual_approach_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition": {
+  "design": "every test trial absent from training (held-out subjects or whole-trial folds)",
+  "n": 6,
+  "tier": "confirmed",
+  "population_unique": 10,
+  "unclassified": 4
+ },
+ "state_of_the_art_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition": {
+  "pid": "arxiv-2003.10433",
+  "year": 2019,
+  "timing": "prior",
+  "metric": "KARA ONE, 11 prompts, 8 participants, within-participant five-fold, whole test trials; held-out-subject best for 11 prompts 35.82% (Sharon and Murthy 2020, 10 channels, spoken-phase EEG in training); later trial-level STCCA 25.91% (6 subjects); few-shot systems with labelled test-subject trials report up to 93.84% (TeleProNet 2025)",
+  "value": 57.15,
+  "unit": "% accuracy"
+ },
+ "known_item_recall_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition": {
+  "seeds": [
+   "arxiv-1904.04358",
+   "arxiv-1904.05746"
+  ],
+  "found": 2,
+  "recall": 1.0,
+  "basis": "KARA ONE decoders the target cites that have source text in the collection"
+ },
+ "later_screen_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition": {
+  "window": "after 2022-12",
+  "later_unique": 13,
+  "groups": [
+   "HG23",
+   "DD24",
+   "ST25",
+   "SR25",
+   "MD25",
+   "TP25",
+   "PT26",
+   "VD26",
+   "TT26",
+   "WA26",
+   "BI26",
+   "DP26",
+   "AO26"
+  ],
+  "eleven_prompt_whole_trial_with_source_text": {
+   "pid": "pmc-12610093-stcca",
+   "value": 25.91,
+   "unit": "% accuracy",
+   "condition": "within subject five-fold, six subjects"
+  },
+  "test_subject_labelled_few_shot": [
+   "HG23",
+   "TP25 (93.84%)"
+  ],
+  "not_classified": 5,
+  "note": "no later 11-prompt result on whole held-out trials above 57.15% in the screen"
  }
 }

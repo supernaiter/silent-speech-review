@@ -1309,7 +1309,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`kara-one-imagined-speech-cross-subject-test.csv`](kara-one-imagined-speech-cross-subject-test.csv) (6960 slot-filled, 16 pattern match, usual design in 6, 5 read in full)
 - Inclusion rule: Decoders that report classification of imagined speech from the KARA ONE EEG corpus (Zhao and Rudzicz 2015), any class subset. Boundary: reviews, dataset papers, studies that only cite KARA ONE or decode other corpora, overt-only analyses and neurophysiology without a decoder are excluded; versions of one study are merged by title; the target reference list is screened by the same rule, also when the collection has no source text. Design compared: whether accuracy is reported on subjects absent from training, and whether that result covers all 11 prompts.
-- Used in: [MultiDiffNet: A Multi-Objective Diffusion Framework for Generalizable Brain Decoding](../../reviews/multidiffnet-a-multi-objective-diffusion-framework-for-generalizable-brain-decoding/)
+- Used in: [CNN Architectures and Feature Extraction Methods for EEG Imaginary Speech Recognition](../../reviews/cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition/), [MultiDiffNet: A Multi-Objective Diffusion Framework for Generalizable Brain Decoding](../../reviews/multidiffnet-a-multi-objective-diffusion-framework-for-generalizable-brain-decoding/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

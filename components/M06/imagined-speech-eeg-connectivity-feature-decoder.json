@@ -3430,6 +3430,41 @@
    "loc": "Table 2.2",
    "quote": "Covariance-based connectivity, and maximum cross-correlation",
    "used_by": "decoding-imagined-speech-from-eeg-using-transfer-learning"
+  },
+  {
+   "pid": "pmc-9268757-eeg-cnn-imagined",
+   "role": "target",
+   "loc": "Sec. 3.2",
+   "quote": "In this study, we also used this technique of feature extraction and expanded it in the frequency domain.",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3116196",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Mean phase coherence and magnitude-squared coherence, two popular measures used in EEG connectivity analysis, are used as features.",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "arxiv-1904.05746",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "We randomly shufﬂe and divide the data (1913 signals from 14 individuals) into train (80%), development (10%) and test sets (10%).",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2003.10433",
+   "role": "sota",
+   "loc": "Table I",
+   "quote": "Average: 22.43 21.20 57.15",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "pmc-12610093-stcca",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "STCCA is validated on three EEG-based speech datasets, achieving accuracies of 45.45%, 25.91%, and 29.07%",
+   "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
   }
  ],
  "known_item_recall": {
@@ -3532,6 +3567,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition",
   "decoding-imagined-speech-from-eeg-using-transfer-learning",
   "identification-of-vowels-in-consonant-vowel-consonant-words-from-speech-imagery-based-eeg-signals"
  ],
@@ -3901,5 +3937,634 @@
   "pattern_counts": [],
   "metric_pattern": "(?i)accura",
   "better": "higher"
+ },
+ "inclusion_rule_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition": "Decoders of imagined, covert, inner or silent speech from human electrophysiological recordings (scalp EEG, MEG, ECoG, depth or intracortical) first public before 2021-12: the 58-study population carried from this table's entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03), its decoders first public 2021-03 to 2021-11, and every decoder the target cites. Design compared: a cross-channel estimator (covariance, cross-correlation or coherence between channels) as decoder input, split by time or frequency domain, against per-channel features. Boundary: connectivity used only for analysis or in related work counts as per-channel; covariance used only inside CSP is per-channel; reviews, overt-only, perception-only and cursor or P300 spellers excluded; versions once. Bakhshali et al. 2020 (outside the collection) added at evaluation.",
+ "at_target_time_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition": {
+  "target_first_public": "2022-06",
+  "window": "target first public 2022-06 (Sensors, online 21 June 2022; no earlier version); prior before 2021-12; [concurrent] 2021-12 to 2022-12; [later] after 2022-12",
+  "prior_unique": 71,
+  "unclassified": 0,
+  "design_counts_prior": {
+   "denominator": 71,
+   "per_channel": 61,
+   "cross_channel_input": 10,
+   "cross_channel_time_domain": 7,
+   "cross_channel_frequency_domain": 3,
+   "unclassified": 0
+  },
+  "design_note": "Frequency-domain cross-channel input in Bakhshali et al. 2020 (correntropy spectral density, from its title), Chengaiyan et al. 2020 (band-wise magnitude-squared coherence) and Panachakel and Ganesan 2021 (band-wise mean phase coherence and magnitude-squared coherence arranged as an image for ResNet-50); neither is cited by the target. Time-domain channel covariance in seven, three of them on KARA ONE (Saha et al. 2019 twice, Singh and Gumaste 2020). Target: cross-covariance of channel spectra over the whole band, 62 x 62 image into a two-layer CNN.",
+  "tier": "confirmed: labels from methods passages for studies with source text, from the target's Table 1 and Sec. 2 for three cited decoders without it",
+  "decisions": [
+   {
+    "pid": "arxiv-1904.04352",
+    "decision": "include",
+    "timing": "prior",
+    "design": "cross-channel input: channel covariance, time domain",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-1904.04358",
+    "decision": "include",
+    "timing": "prior",
+    "design": "cross-channel input: channel cross-covariance, time domain",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-1904.05746",
+    "decision": "include",
+    "timing": "prior",
+    "design": "cross-channel input: channel cross-covariance, time domain",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-1911.04255",
+    "decision": "include",
+    "timing": "prior",
+    "design": "cross-channel input: channel covariance, time domain",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-2002.03851",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-2003.09374",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-2003.10433",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-2008.07660",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-2008.12487",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-2009.02816",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-2010.03360",
+    "decision": "include",
+    "timing": "prior",
+    "design": "cross-channel input: channel covariance, time domain",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-2010.05497",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-2011.02195",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-2012.03632",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref11-balaji2017",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref12-jahangiri2019",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref13-jahangiri2018",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref14-jahangiri2017",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref17-koizumi2018",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref19-zhang2020",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref20-zhao2015",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref21-sereshkeh2017b",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref3-garcia2012",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref33-cooney2019",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref4-brigham2010",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref6-sereshkeh2017a",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref8-cooney2018",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "cited-ref9-garciasalinas2019",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "doi-10.1007-s10916-018-1137-9",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "doi-10.1007-s41133-016-0001-z",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "doi-10.1038-srep25803",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-aa8235",
+    "decision": "include",
+    "timing": "prior",
+    "design": "cross-channel input: channel covariance (tangent space), time domain",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "doi-10.1088-1741-2560-7-4-046006",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "doi-10.1088-1741-2560-8-3-036004",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "doi-10.1101-2021.01.26.428315",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "doi-10.1109-tbme.2017.2786251",
+    "decision": "include",
+    "timing": "prior",
+    "design": "cross-channel input: covariance-based connectivity and maximum cross-correlation, time domain",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "doi-10.1155-2016-2618265",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "doi-10.31258-jamt.2.2.74-84",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "doi-10.3389-fneng.2014.00014",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "doi-10.5220-0003769603700373",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "isca-clayton20_interspeech",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "isca-dash19_interspeech",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "isca-dash20_interspeech",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "isca-li20ma-eegtones",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "oa-W2975100131",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "oa-W3088488915",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "pmc-25146-brainwave",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "pmc-3772685-vowelcons",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "pmc-3945950-covertvowel",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "pmc-4853397-covertvowel",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "pmc-5551297-icaconcept",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "pmc-6876632-megtrials",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "pmc-6974026-vowelcvc",
+    "decision": "include",
+    "timing": "prior",
+    "design": "cross-channel input: band-wise magnitude-squared coherence (frequency domain)",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "pmc-7154084-megphrases",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "pmc-7235109-elm",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "pmc-7472624-hyperopt",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "pmc-7668411-megsel",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "rs-31374711-coverteegltj",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "label carried from the topic table entry for decoding-imagined-speech-from-eeg-using-transfer-learning (prior before 2021-03)"
+   },
+   {
+    "pid": "arxiv-2105.04294",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2021-05",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "no covariance, coherence or connectivity term in the main text"
+   },
+   {
+    "pid": "arxiv-2105.14787",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2021-05",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "phase locking value computed for analysis only"
+   },
+   {
+    "pid": "arxiv-2107.07064",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2021-07",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "no covariance, coherence or connectivity term in the main text"
+   },
+   {
+    "pid": "arxiv-2107.07335",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2021-07",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "no covariance, coherence or connectivity term in the main text"
+   },
+   {
+    "pid": "doi-10.1038-s42003-021-02578-0",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2021-09",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "covariance appears only in the activation-pattern analysis"
+   },
+   {
+    "pid": "doi-10.1109-tnsre.2021.3096874",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2021-07",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "channel cross-covariance named only in related work"
+   },
+   {
+    "pid": "pmc-8512781-vowels",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2021-09",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "CNN on channel time series"
+   },
+   {
+    "pid": "pmc-8541074-silentcnn",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2021-10",
+    "design": "per-channel features, no cross-channel estimator",
+    "basis": "covariance named only in related work; spectral input per channel"
+   },
+   {
+    "pid": "doi-10.1109-access.2021.3116196",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2021-09",
+    "design": "cross-channel input: band-wise mean phase coherence and magnitude-squared coherence image (frequency domain) into ResNet-50",
+    "basis": "Abstract; Fig. 2"
+   },
+   {
+    "pid": "nosrc-wester-schultz-2006-thesis",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel features, no cross-channel estimator (as described by the target, Sec. 2)",
+    "basis": "cited by the target as [5]; no source text in the collection"
+   },
+   {
+    "pid": "nosrc-sun-qin-2016-arxiv-1612.05369",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel input, no cross-channel estimator (target Table 1: imagined and spoken EEG signals into NES models)",
+    "basis": "cited by the target as [8]; first public 2016-12"
+   },
+   {
+    "pid": "nosrc-rusnac-grigore-2020-cscc",
+    "decision": "include",
+    "timing": "prior",
+    "design": "per-channel MFCC features into a CNN (target Table 1)",
+    "basis": "same group; cited by the target as [11]; 2020-07"
+   },
+   {
+    "pid": "pmc-9268757-eeg-cnn-imagined",
+    "decision": "exclude",
+    "reason": "target"
+   },
+   {
+    "pid": "doi-10.1038-s41467-021-27725-3",
+    "decision": "exclude",
+    "reason": "[concurrent] (Proix et al., online 2022-01); cited by the target as [16]"
+   },
+   {
+    "pid": "pmc-7154084-megphrases",
+    "decision": "exclude",
+    "reason": "already in the carried population (Dash et al. 2020, MEG)"
+   },
+   {
+    "pid": "nosrc-herff-2019-fnins",
+    "decision": "exclude",
+    "reason": "overt speech; cited by the target as [15]"
+   },
+   {
+    "pid": "nosrc-krishna-2019-arxiv-1908.05743",
+    "decision": "exclude",
+    "reason": "overt speech recognition from EEG; cited by the target as [21]"
+   },
+   {
+    "pid": "nosrc-kennedy-2000-tre",
+    "decision": "exclude",
+    "reason": "cursor control, not speech decoding; cited by the target as [3]"
+   },
+   {
+    "pid": "nosrc-jayabhavani-2013-ijet",
+    "decision": "exclude",
+    "reason": "P300 speller; cited by the target as [4]"
+   },
+   {
+    "pid": "nosrc-dewan-1967-nature",
+    "decision": "exclude",
+    "reason": "alpha-rhythm Morse code; cited by the target as [2]"
+   },
+   {
+    "pid": "arxiv-2112.06922",
+    "decision": "exclude",
+    "reason": "[concurrent] (first public 2021-12)"
+   },
+   {
+    "pid": "arxiv-2112.08569",
+    "decision": "exclude",
+    "reason": "[concurrent] (first public 2021-12)"
+   },
+   {
+    "pid": "arxiv-2112.09239",
+    "decision": "exclude",
+    "reason": "[concurrent] (first public 2021-12)"
+   },
+   {
+    "pid": "doi-10.1101-2022.03.22.485286",
+    "decision": "exclude",
+    "reason": "[concurrent] (first public 2022-03)"
+   },
+   {
+    "pid": "doi-10.1109-tbme.2021.3132861",
+    "decision": "exclude",
+    "reason": "[concurrent] (first public 2021-12)"
+   },
+   {
+    "pid": "doi-10.3389-frsip.2022.760643",
+    "decision": "exclude",
+    "reason": "[concurrent] (first public 2022-03)"
+   },
+   {
+    "pid": "pmc-8791746-persian",
+    "decision": "exclude",
+    "reason": "[concurrent] (first public 2022-01)"
+   },
+   {
+    "pid": "nosrc-bakhshali-2020-bspc-101899",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2020-02",
+    "design": "cross-channel input: correntropy spectral density matrices with Riemannian distance (frequency domain)",
+    "basis": "title and DOI record (Biomed. Signal Process. Control 59:101899, doi 10.1016/j.bspc.2020.101899); outside the collection"
+   }
+  ]
+ },
+ "usual_approach_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition": {
+  "design": "per-channel features without a cross-channel estimator",
+  "n": 61,
+  "tier": "confirmed",
+  "population_unique": 71,
+  "unclassified": 0,
+  "note": "10 of 71 priors feed cross-channel input (time-domain covariance or cross-correlation 7, frequency-domain channel-pair measures 3)"
+ },
+ "state_of_the_art_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition": {
+  "pid": "arxiv-2003.10433",
+  "year": 2019,
+  "timing": "prior",
+  "metric": "KARA ONE imagined speech, 11 prompts, 8 participants, within-participant five-fold CV with every part of a test trial out of training; per-channel wavelet features, DNN, channel vote",
+  "value": 57.15,
+  "unit": "% accuracy",
+  "note": "no later 11-prompt KARA ONE result on whole held-out trials is higher in the population; STCCA (2025) 25.91% within-subject five-fold, 6 subjects"
+ },
+ "known_item_recall_cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition": {
+  "seeds": [
+   "arxiv-1904.04358",
+   "arxiv-1904.05746",
+   "pmc-7154084-megphrases",
+   "pmc-8541074-silentcnn"
+  ],
+  "found": 4,
+  "recall": 1.0,
+  "basis": "imagined-speech decoders the target cites that have source text in the collection"
  }
 }
