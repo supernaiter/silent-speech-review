@@ -1,0 +1,249 @@
+{
+ "topic": "viseme-initialised-phoneme-model-training",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*modalities=[^|]*optical_camera)(?=.*(lip[- ]?read|visual speech recognition|\\bvsr\\b|\\bavsr\\b|audio[- ]?visual speech recognition|visual[- ]only speech))(?=.*viseme)(?=.*phonem)",
+ "scope": "ledger",
+ "inclusion_rule": "The one filtered lip-reading decoder population (the record names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; non-decoders removed by a checked list and a recognizer-term filter; versions merged by key, real title and a checked pair list; target excluded), dated against 2019-09 (Applied Sciences and arXiv v1, 16 September 2019): 238 prior with source text (before 2019-03), 40 [concurrent] (2019-03 to 2020-03), 549 [later], 21 date unresolved; six decoders the target cites that the collection lacks (Shaikh et al. 2010, Potamianos et al. 1998, Lan et al. 2012, Hazen et al. 2004, Finn and Montgomery 1988, Matthews et al. 2002) are added as prior decoders with no source text, giving 244 prior, 242 after counting the thesis and 2017 summary that re-report the ICASSP 2016 experiment with it; none of them is described by the target or by the read priors as sweeping unit-set size or copying viseme models into phoneme models. A decoder has the design when its own experiment trains models of a coarse visual unit (visemes or other phoneme clusters) and copies them as the starting point of finer phoneme models that are then retrained. Boundary: cloning monophone models into context-dependent models (a coarse-to-fine copy along the context axis, standard in HMM toolkits) is recorded as a related design; label bootstrapping from audio, coarse-to-fine image search in trackers and mentions of the idea as future work do not count.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 104,
+  "string_match_unique": 91,
+  "fulltext_only_folders": 0
+ },
+ "dated_pattern_counts": {
+  "cutoffs": "first public relative to the target (2019-09, Applied Sciences and arXiv v1, 16 September 2019): prior before 2019-03, [concurrent] 2019-03 to 2020-03, [later] after 2020-03; month from the arXiv id, ICASSP month by year, ISCA venues September, checked overrides for journal and conference items and for arXiv postings of earlier papers, else year (2019 and 2020 without a month: date unresolved)",
+  "population": "one filtered lip-reading decoder population: record names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; versions merged by record key, by real title and by a checked pair list; non-decoders removed by a checked list (perception, neuroimaging, synthesis, voice-activity detection, enhancement, surveys) and by a recognizer-term filter; target excluded; 238 prior, 40 [concurrent], 549 [later], 21 date unresolved",
+  "design_regex": {
+   "viseme_initialisation": "(initiali[sz]\\w*|bootstrap\\w*|seed(ed|s)?)\\W[^.]{0,150}viseme|viseme[^.]{0,150}\\W(initiali[sz]\\w*|bootstrap\\w*)",
+   "hierarchical_or_two_pass": "hierarchical (training|classifiers?|models?)|two[- ]pass (training|method|scheme)|weak(ly)?[- ]learn|weakly[- ]train|coarse[- ]to[- ]fine",
+   "model_cloning": "clon(e|ed|ing)[^.]{0,100}(monophone|mono-?viseme|model)|(monophone|mono-?viseme)s?[^.]{0,100}(clon|initiali[sz]|copied|duplicat)",
+   "context_dependent_units": "triphone|tri-?viseme|context[- ]dependent (phone|viseme|model|HMM|unit)|biphone"
+  },
+  "false_hits_removed": {},
+  "counts": {
+   "prior": {
+    "population": 238,
+    "viseme_initialisation": 6,
+    "hierarchical_or_two_pass": 5,
+    "model_cloning": 1,
+    "context_dependent_units": 31
+   },
+   "concurrent": {
+    "population": 40,
+    "viseme_initialisation": 0,
+    "hierarchical_or_two_pass": 0,
+    "model_cloning": 0,
+    "context_dependent_units": 5
+   },
+   "later": {
+    "population": 549,
+    "viseme_initialisation": 0,
+    "hierarchical_or_two_pass": 14,
+    "model_cloning": 0,
+    "context_dependent_units": 15
+   },
+   "unresolved": {
+    "population": 21,
+    "viseme_initialisation": 0,
+    "hierarchical_or_two_pass": 0,
+    "model_cloning": 0,
+    "context_dependent_units": 1
+   }
+  },
+  "prior_pids": {
+   "viseme_initialisation": [
+    "arxiv-1710.01169",
+    "arxiv-1710.01288",
+    "arxiv-1710.01351",
+    "arxiv-1805.02924",
+    "arxiv-1805.11688",
+    "isca-heckmann00_icslp"
+   ],
+   "hierarchical_or_two_pass": [
+    "arxiv-1710.01169",
+    "arxiv-1710.01288",
+    "arxiv-1805.02924",
+    "arxiv-1805.05682",
+    "isca-matthews98_avsp"
+   ],
+   "model_cloning": [
+    "oa-W3099202502"
+   ],
+   "context_dependent_units": [
+    "arxiv-1409.6689",
+    "arxiv-1411.4114",
+    "arxiv-1501.05396",
+    "arxiv-1609.01932",
+    "arxiv-1805.02924",
+    "arxiv-1807-08469-zeroshotkws",
+    "arxiv-1807.05162",
+    "arxiv-1811.01194",
+    "conf-icphs2011-cai-visual-speech-recognition",
+    "doi-10.1007-s10844-016-0438-z",
+    "doi-10.1016-j.imavis.2016.03.003",
+    "doi-10.5220-0003731903220329",
+    "doi-10.5281-zenodo.43183",
+    "doi-10.5772-36466",
+    "doi-10.7494-csci.2018.19.1.2398",
+    "icassp2017-tatulli-multimodal-cnn-vsr",
+    "isca-gan07-af",
+    "isca-huang09b-cdt",
+    "isca-liu18h-cuedspeech",
+    "isca-martinez04_interspeech",
+    "isca-newman10_avsp",
+    "isca-sari18-avicar",
+    "isca-scanlon04-interspeech",
+    "isca-shdaifat05_interspeech",
+    "isca-shen10_avsp",
+    "isca-su18b-crossdomain",
+    "isca-thangthai15b_avsp",
+    "isca-thangthai17-dnnsdt",
+    "isca-xue05_avsp",
+    "oa-W3099202502",
+    "oa-W650851844"
+   ]
+  },
+  "concurrent_pids": {
+   "viseme_initialisation": [],
+   "hierarchical_or_two_pass": [],
+   "model_cloning": [],
+   "context_dependent_units": [
+    "arxiv-1904.03760",
+    "arxiv-1906.12170",
+    "isca-kandala19-vivectors",
+    "isca-koumparoulis19-mobilipnet",
+    "isca-liu19j-bayesianav"
+   ]
+  },
+  "note": "keyword matches over the main text with reference lists removed and ligatures normalised; related-work mentions included, so counts are mention counts and upper bounds over the stated population; a study counts under every design its text names"
+ },
+ "checked_design_counts": {
+  "population_prior": 242,
+  "viseme_models_copied_into_phoneme_models_and_retrained": {
+   "n": 1,
+   "reports": 3,
+   "pids": [
+    "arxiv-1710.01169"
+   ],
+   "re_reports": [
+    "arxiv-1710.01288",
+    "arxiv-1710.01351"
+   ],
+   "note": "one design by the target's authors (ICASSP 2016), re-reported in the 2016 PhD thesis (Fig. 9.16) and a 2017 summary; the two re-reports are counted with it, giving 242 prior decoders"
+  },
+  "related_monophone_to_context_dependent_cloning": {
+   "n": 1,
+   "pids": [
+    "oa-W3099202502"
+   ],
+   "note": "JSALT 2000 audio-visual HMM recipe clones trained monophone models into context-dependent models before retraining; context-dependent units are named by 31 of 241 prior decoders (keyword matches), so cloning-based initialisation is part of the usual HMM recipe there"
+  },
+  "concurrent": "0 of 40 [concurrent] decoders match the initialisation or two-pass keywords",
+  "later": "0 of 549 [later] decoders copy viseme models into phoneme models; the 14 later hierarchical or two-pass matches are routing, coarse-to-fine resolution or loss-weighting designs (checked at the matching passage)"
+ },
+ "recall_sample": {
+  "rule": "every prior decoder matching the initialisation, two-pass, hierarchical or cloning keywords (9 studies) read at the matching passage and given a design label",
+  "items": [
+   {
+    "pid": "arxiv-1710.01169",
+    "label": "has the design (two-pass training from viseme HMMs)"
+   },
+   {
+    "pid": "arxiv-1710.01288",
+    "label": "has the design (thesis chapter, same experiment)"
+   },
+   {
+    "pid": "arxiv-1710.01351",
+    "label": "has the design (summary of the same experiment)"
+   },
+   {
+    "pid": "arxiv-1805.02924",
+    "label": "names viseme initialisation of phoneme recognisers as future work only"
+   },
+   {
+    "pid": "arxiv-1805.11688",
+    "label": "flat-start viseme HMMs; no initialisation of phoneme models"
+   },
+   {
+    "pid": "isca-heckmann00_icslp",
+    "label": "bootstraps video labels from audio labels; no model copying"
+   },
+   {
+    "pid": "arxiv-1805.05682",
+    "label": "neuroscience discussion of hierarchical models; not a training design"
+   },
+   {
+    "pid": "isca-matthews98_avsp",
+    "label": "coarse-to-fine image search in lip tracking; not a training design"
+   },
+   {
+    "pid": "oa-W3099202502",
+    "label": "related design: monophone models cloned into context-dependent models"
+   }
+  ]
+ },
+ "usual_approach": {
+  "design": "recognition models trained from a flat start in their own unit; viseme models copied into phoneme models in 1 of 242 prior decoders (the target authors' 2016 design, re-reported twice); monophone-to-context-dependent cloning in the usual HMM recipe",
+  "n": 1,
+  "tier": "pattern match",
+  "population_unique": 242,
+  "pids": [
+   "arxiv-1710.01169",
+   "oa-W3099202502"
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-1710.01169",
+  "year": 2016,
+  "metric": "RMAV 12 speakers, speaker-dependent, ten folds, all-speaker mean word correctness of viseme-initialised phoneme HMMs with a word bigram network",
+  "value": "0.0905-0.0995",
+  "unit": "mean word correctness (fraction)",
+  "timing": "prior",
+  "note": "no later decoder in the population reports this design"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-1710.01169",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "In this work we present a novel two-pass method of training phoneme classiﬁers which uses previously trained visemes in the ﬁrst pass."
+  },
+  {
+   "pid": "arxiv-1710.01169",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "WLT phonemes + word net 0.0905 0.0995 0.0090"
+  },
+  {
+   "pid": "arxiv-1710.01288",
+   "role": "prior",
+   "loc": "Fig. 9.16",
+   "quote": "Hierarchical training strategy for weak learning of visemes HHMs into phoneme labelled HMM classiﬁers."
+  },
+  {
+   "pid": "arxiv-1710.01351",
+   "role": "prior",
+   "loc": "Sec. on hierarchical training",
+   "quote": "Phoneme HMMs initialised with visemes achieve higher accuracy."
+  },
+  {
+   "pid": "oa-W3099202502",
+   "role": "prior",
+   "loc": "training flow figure",
+   "quote": "Clone monophone models into context dependent models"
+  }
+ ],
+ "used_by": [
+  "alternative-visual-units-for-an-optimized-phoneme-based-lipreading-system"
+ ],
+ "known_item_recall": {
+  "value": 0.7,
+  "found": 14,
+  "cited_decoders": 20,
+  "note": "lip-reading decoders the target cites (refs. 5, 8, 14, 17, 18, 22, 23, 24, 27, 28, 31, 35, 36, 37, 38, 40, 50, 53, 55, 59): 14 held in the population, 6 absent and added by citation; this review's own run"
+ }
+}
