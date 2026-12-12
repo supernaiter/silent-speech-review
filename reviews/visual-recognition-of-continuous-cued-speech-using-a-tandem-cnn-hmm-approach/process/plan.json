@@ -1,0 +1,39 @@
+{
+ "target": "isca-liu18h-cuedspeech",
+ "first_public": "2018-09",
+ "changed": [
+  "M01",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M02": "audio-derived phonetic segmentation as frame labels, as in earlier HMM cued speech work",
+  "M03": "supervised CNN training plus HTK HMM-GMM training",
+  "M04": "one recorded cuer",
+  "M05": "RGB video, 50 fps",
+  "M07": "no lexicon or language model, as in earlier cued speech phoneme recognisers",
+  "M08": "phoneme sequence",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "automatic transcription, manually post-checked",
+  "M13": "not reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "cued-speech-visual-input-region",
+   "reuse": "components/M06/cued-speech-visual-input-region.json",
+   "inclusion_rule": "Systems classified by the visual region their streams read: lip contours or marker parameters; lip and/or hand crops; landmark coordinates; the whole upper-body frame. Population: automatic cued speech recognisers (hand cues, lips or both, from video to phonemes, syllables or words) first public before 2018-03; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2018-09 is concurrent; the target's reference list is checked for recognisers.",
+   "metric": "phoneme correctness / accuracy, or phoneme-level error rate"
+  },
+  {
+   "slot": "M01",
+   "topic": "cued-speech-recognition-material",
+   "inclusion_rule": "Systems classified by the material they are trained and tested on and the unit decoded: isolated vowels or CV syllables classified at known instants; isolated words; continuous phoneme decoding of isolated words or short phrases; continuous phoneme decoding of connected sentences. Boundary: a corpus of sentences used only to extract isolated tokens at known instants counts as isolated tokens. Population: automatic cued speech recognisers (hand cues, lips or both, from video to phonemes, syllables or words) first public before 2018-03; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2018-09 is concurrent; the target's reference list is checked for recognisers.",
+   "pattern": "(cued[- ]speech|\\bcuers?\\b|cued-speech)",
+   "metric": "phoneme correctness / accuracy, or phoneme-level error rate"
+  }
+ ]
+}
