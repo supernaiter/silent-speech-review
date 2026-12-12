@@ -8,7 +8,7 @@
   "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "standard",
-  "note": "Unchanged.",
+  "note": "Challenge data only; no external pretraining.",
   "sota": "–"
  },
  "M02": {
@@ -56,20 +56,20 @@
   "matched": 197,
   "matched_tier": "pattern",
   "verdict": "standard",
-  "note": "Coverage comparison on aligned faces since 2020 [@zhang2020can]; multi-scale crops fused in the authors' CNVSRC 2023 system [@wang2024npu]; face-size scaling not tested against a fixed crop.",
-  "sota": "[@zhang2025target] lip-RoI plus whole-face ensemble, 77.3% CER (2025)"
+  "note": "Mean-face registration before a fixed crop already removes size differences [@ma2022training]; multi-scale crops fused in the authors' CNVSRC 2023 system [@wang2024npu]; face-box scaling tested against neither.",
+  "sota": "[@zhang2025target] lip and face ensemble with LRS3 and CN-CVS pretraining, 77.3% CER (2025)"
  },
  "M06": {
   "choice": [
    "Deeper ResNet3D front end; Branchformer, E-Branchformer, Conformer, Transformer encoders at about 50 M parameters"
   ],
-  "field": "Recurrent encoder named by 126; Conformer by 39",
-  "n": 199,
-  "matched": 126,
+  "field": "Transformer named by 69 of 88 decoders since 2021; Conformer 39",
+  "n": 88,
+  "matched": 69,
   "matched_tier": "pattern",
   "verdict": "standard",
-  "note": "ResNet3D with Branchformer encoders in the authors' MISP 2022 system [@guo2023npu]; encoder gaps of 0.04 to 0.42 points without repeated runs.",
-  "sota": "[@zhang2025target] single system, 81.4% CER (2025)"
+  "note": "ResNet3D with Branchformer encoders in the authors' MISP 2022 system [@guo2023npu]; Branchformer family leads Conformer and Transformer by 1.27 to 3.41 points; order within the family is not backed by repeated runs.",
+  "sota": "[@zhang2025target] single system with CN-CVS pretraining, 81.4% CER (2025)"
  },
  "M07": {
   "choice": [
@@ -81,7 +81,7 @@
   "matched_tier": "pattern",
   "verdict": "standard",
   "note": "ROVER over AVSR systems in the authors' MISP 2022 system [@guo2023npu] and over multi-scale visual-only systems in their CNVSRC 2023 system [@wang2024npu].",
-  "sota": "[@zhang2025target] four-system ensemble, 77.3% CER (2025)"
+  "sota": "[@zhang2025target] four externally pretrained systems, 77.3% CER (2025)"
  },
  "M08": {
   "choice": [
@@ -140,8 +140,8 @@
   "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "not_reported",
-  "note": "Encoder conclusions rest on gaps of 0.04 to 0.42 points (Sec. 3.3.1).",
-  "sota": "[@zhang2025target] 95% confidence intervals on the same set (2025)"
+  "note": "Branchformer over E-Branchformer by 0.04 to 1.05 points with no repeated runs (Sec. 3.3.1); development data choose checkpoints and train the LM.",
+  "sota": "–"
  },
  "M13": {
   "choice": [

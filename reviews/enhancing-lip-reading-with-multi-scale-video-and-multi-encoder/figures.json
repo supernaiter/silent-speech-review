@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "ChatCLR Task 2: 110.95 h free-talk Mandarin video, 2 to 6 speakers, far-field camera"
+     ],
+     "field": "Recorded or challenge corpus",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Challenge data only; no external pretraining."
+    },
+    "M02": {
+     "choice": [
+      "None"
+     ],
+     "field": "None for visual-only recognisers",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No training-only audio or other supervision."
+    },
+    "M03": {
+     "choice": [
+      "Augmentation, threefold speed perturbation, fine-tuning on evaluation speakers and 90% of the development set"
+     ],
+     "field": "Supervised training on the benchmark split",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Recipe of the authors' CNVSRC 2023 system [@wang2024npu]."
+    },
+    "M04": {
+     "choice": [
+      "Voiced conversational speech"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Lip-centred square sized from the mean face box, six scales (0.6 to 1.75), 112x112"
+     ],
+     "field": "One fixed facial region per system",
+     "n": 199,
+     "matched": 197,
+     "verdict": "standard",
+     "note": "Mean-face registration before a fixed crop already removes size differences [@ma2022training]; multi-scale crops fused in the authors' CNVSRC 2023 system [@wang2024npu]; face-box scaling tested against neither."
+    },
+    "M06": {
+     "choice": [
+      "Deeper ResNet3D front end; Branchformer, E-Branchformer, Conformer, Transformer encoders at about 50 M parameters"
+     ],
+     "field": "Transformer named by 69 of 88 decoders since 2021; Conformer 39",
+     "n": 88,
+     "matched": 69,
+     "verdict": "standard",
+     "note": "ResNet3D with Branchformer encoders in the authors' MISP 2022 system [@guo2023npu]; Branchformer family leads Conformer and Transformer by 1.27 to 3.41 points; order within the family is not backed by repeated runs."
+    },
+    "M07": {
+     "choice": [
+      "ROVER over 16 systems; 16-layer Transformer LM, beam 64"
+     ],
+     "field": "One recogniser output, no combination",
+     "n": 199,
+     "matched": 192,
+     "verdict": "standard",
+     "note": "ROVER over AVSR systems in the authors' MISP 2022 system [@guo2023npu] and over multi-scale visual-only systems in their CNVSRC 2023 system [@wang2024npu]."
+    },
+    "M08": {
+     "choice": [
+      "Chinese character transcript"
+     ],
+     "field": "Transcript",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "Offline output"
+     ],
+     "field": "No confirmation step",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline challenge system."
+    },
+    "M10": {
+     "choice": [
+      "Offline output"
+     ],
+     "field": "No correction loop",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline challenge system."
+    },
+    "M11": {
+     "choice": [
+      "Challenge transcripts"
+     ],
+     "field": "Dataset transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "One CER per system, no run spread; checkpoints and LM chosen on development data"
+     ],
+     "field": "One error rate per system",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Branchformer over E-Branchformer by 0.04 to 1.05 points with no repeated runs (Sec. 3.3.1); development data choose checkpoints and train the LM."
+    },
+    "M13": {
+     "choice": [
+      "Parameter counts (47.3 to 53.3 M); compute not stated"
+     ],
+     "field": "Offline benchmark studies",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Cost of decoding 16 systems for one transcript is not given."
+    }
+   }
+  }
+ ]
+}
