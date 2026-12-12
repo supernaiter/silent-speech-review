@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "DVSlip-Audio (DVS-Lip events with their audio) and EventLRW (100 LRW words converted to events by simulation)"
+     ],
+     "field": "Existing recorded corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No new recording; EventLRW split sizes not stated."
+    },
+    "M02": {
+     "choice": [
+      "Word labels only"
+     ],
+     "field": "Word labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No auxiliary supervision."
+    },
+    "M03": {
+     "choice": [
+      "Each branch pre-trained alone, then fine-tuned jointly; babble noise added for the noise tests"
+     ],
+     "field": "Training on the target corpus",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Speaker-independent split from DVS-Lip."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech: audio plus lip events"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in the field."
+    },
+    "M05": {
+     "choice": [
+      "DAVIS346 lip events downsampled to 44x44; 40-dimensional filterbank audio"
+     ],
+     "field": "Event-camera lip crops; filterbank audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Downsampling below the 88x88 used by earlier event lip readers."
+    },
+    "M06": {
+     "choice": [
+      "Spiking network; visual cues query speech features in two attention blocks under a causal mask"
+     ],
+     "field": "Concatenation of the two spiking streams",
+     "n": 6,
+     "matched": 3,
+     "verdict": "standard",
+     "note": "Leads re-implemented fusions by 0.74-1.2 points; visual stream 50.03% against 72.10% prior and 75.3% concurrent spiking."
+    },
+    "M07": {
+     "choice": [
+      "None (closed-vocabulary classifier)"
+     ],
+     "field": "None for word classification",
+     "matched": null,
+     "verdict": "na",
+     "note": "Word classification."
+    },
+    "M08": {
+     "choice": [
+      "One of 100 words"
+     ],
+     "field": "Word class",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in the field."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None in offline studies",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None in offline studies",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Corpus word labels"
+     ],
+     "field": "Corpus labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in the field."
+    },
+    "M12": {
+     "choice": [
+      "Held-out speakers, top-1 accuracy; re-implemented baselines; one run each"
+     ],
+     "field": "Held-out test set, one run per system",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Run spread not given for leads of about one point; cue configuration fixed on test subsets."
+    },
+    "M13": {
+     "choice": [
+      "Causal network but per-clip input segmentation; energy from 45 nm operation counts"
+     ],
+     "field": "Operation-count energy estimates",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Not measured on hardware."
+    }
+   }
+  }
+ ]
+}
