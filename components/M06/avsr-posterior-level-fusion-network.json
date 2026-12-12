@@ -4739,6 +4739,3059 @@
   }
  ],
  "used_by": [
+  "fusing-information-streams-in-end-to-end-audio-visual-speech-recognition",
   "large-vocabulary-audio-visual-speech-recognition-in-noisy-environments"
+ ],
+ "inclusion_rule_fusing-information-streams-in-end-to-end-audio-visual-speech-recognition": "Same population and labels as this topic, re-dated against the target's first public month 2021-04 (arXiv v1, 19 April 2021): prior before 2020-10, [concurrent] 2020-10 to 2021-10, [later] after. Audio-visual speech recognizers that output words, characters or phones and report an error rate, merged by real title, plus every audio-visual recognizer the target cites; one fusion label per study. The design under test is a trained network that maps the streams' output posteriors and signal-based reliability measures to fused posteriors inside an end-to-end (CTC or attention sequence-to-sequence) recognizer. Boundary: perception studies, corpora without a recognizer, visual-only lip reading and enhancement-only systems excluded; learned modality weights computed from the stream encodings (modality attention, gated or dynamic weighting) count as neural fusion of stream encodings, not as reliability-guided decision fusion; Interspeech 2020 papers are dated 2020-10.",
+ "dated_population_fusing-information-streams-in-end-to-end-audio-visual-speech-recognition": {
+  "cutoffs": "target first public 2021-04 (arXiv v1 2021-04-19; ICASSP 2021, 2021-06-06); prior before 2020-10, [concurrent] 2020-10 to 2021-10, [later] after",
+  "included_prior": 97,
+  "included_concurrent": 11,
+  "included_later": 190,
+  "included_date_unresolved": 1,
+  "moved_from_prior_to_concurrent": [
+   "arxiv-2012.07467",
+   "arxiv-2102.06657",
+   "isca-liu20d_interspeech",
+   "isca-liu20r-lipgraph",
+   "isca-wand20-fusionarch"
+  ],
+  "cited_without_record_added": [
+   "nowiki-estellers2011-taslp",
+   "nowiki-zeiler2016-icassp"
+  ]
+ },
+ "design_counts_fusing-information-streams-in-end-to-end-audio-visual-speech-recognition": {
+  "prior_population": 97,
+  "stream_weighted_decision_fusion_fixed_or_tuned": 33,
+  "neural_fusion_of_stream_encodings": 21,
+  "feature_concatenation": 9,
+  "fusion_design_not_determined": 19,
+  "reliability_driven_time_varying_stream_weights": 14,
+  "trained_network_over_single_modality_outputs": 1,
+  "trained_network_over_stream_posteriors_with_reliability_inputs_in_end_to_end_recognizer": 0,
+  "note": "One label per study. Reliability-driven weights (14): all inside HMM or hybrid DNN-HMM recognizers (Potamianos 2000, Heckmann 2001 two papers, Heckmann 2002 two papers, Seymour 2007, Makkook 2007, Lee and Park 2008, Gurban 2008, Estellers 2011, Abdelaziz 2014, Abdelaziz 2015, Meutzner 2017, Yu 2020). Trained network over single-modality outputs (1): Talle and Wichert 1999, no reliability input. Among the 21 neural fusions of stream encodings, Zhou et al. 2019 (modality attention over decoder context vectors, end-to-end) and Yang et al. 2017 (dynamic weighting from input agreement) learn time-varying modality weights from the encodings, with no signal-based reliability measures. [concurrent]: Wand and Schmidhuber 2020 (network over frozen word logits), Ma et al. 2021, Yu et al. 2021 MMSP (same group, hybrid)."
+ },
+ "usual_approach_fusing-information-streams-in-end-to-end-audio-visual-speech-recognition": {
+  "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)",
+  "n": 33,
+  "tier": "pattern match",
+  "population_unique": 97,
+  "pids": [
+   "isca-potamianos03_eurospeech",
+   "isca-dupont98_icslp",
+   "isca-dean07-mshmm",
+   "isca-abdelaziz17-turboav"
+  ],
+  "note": "33 of 97 prior recognizers; among end-to-end recognizers the default is neural fusion of stream encodings (21), e.g. encoder concatenation in Afouras et al. 2018"
+ },
+ "state_of_the_art_fusing-information-streams-in-end-to-end-audio-visual-speech-recognition": {
+  "pid": "pmc-9370936-reliability-avsr",
+  "year": 2022,
+  "metric": "average WER on the target's own LRS2 protocol (music or ambient noise -12 to 12 dB plus clean): end-to-end DFN with all reliability inputs, numbers equal to the target's Table 2; same group",
+  "value": 6.1,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true,
+  "clean_lrs2_best": {
+   "pid": "arxiv-2303.14307",
+   "year": 2023,
+   "value": 1.5,
+   "unit": "% WER",
+   "condition": "clean LRS2 test, 3,448 h"
+  }
+ },
+ "read_fulltext_fusing-information-streams-in-end-to-end-audio-visual-speech-recognition": [
+  {
+   "pid": "arxiv-1811.05250",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "We replace the context vector concatenation process by the modality attention"
+  },
+  {
+   "pid": "arxiv-1704.03152",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The dynamic weights assigned to the input modalities are based on the agreement between their current input and the fused data representation from the previous time step."
+  },
+  {
+   "pid": "arxiv-2007.14223",
+   "role": "prior",
+   "loc": "Sec. III-A, Fig. 1",
+   "quote": "is used as the input for the stream integration net, which uses these to obtain weights"
+  },
+  {
+   "pid": "openaccess_avsp_talle99",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "combination of the class hypothesis of the trained MLPs for each channel by means of a single layer perceptron (late integration, C)"
+  },
+  {
+   "pid": "doi-10.5772-6364",
+   "role": "prior",
+   "loc": "Sec. 3.3, Fig. 6",
+   "quote": "Neural network for estimating integration weights."
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "TM-CTC A V 13.7% 8.2% 12.3% 7.5%"
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "LF-MMI TDNN 48.86 6.71 5.93"
+  },
+  {
+   "pid": "pmc-9370936-reliability-avsr",
+   "role": "sota",
+   "loc": "Table 10",
+   "quote": "(a.vc) 14.3 11.9 8.1 4.8 4.0 5.4 3.7 2.8 3.6 2.4 6.1 ***"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "CM-seq2seq [22] 380 3.9 Ours 3 448 1.5"
+  },
+  {
+   "pid": "arxiv-1810.00108",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "A + V (Early Fusion) 3.6 7.0"
+  }
+ ],
+ "fulltext_step_fusing-information-streams-in-end-to-end-audio-visual-speech-recognition": {
+  "pattern": "(reliab*, confidence measure/score/estimate, estimated SNR, SNR estimat*, stream weight*, dynamic weight*) within 150 characters of (end-to-end, attention, transformer, CTC, seq2seq, sequence-to-sequence, encoder-decoder), either order; main text (reference list removed) of the prior population",
+  "searched": 88,
+  "hits": 6,
+  "result": "6 hits, each read at the matching passage: Zhou et al. 2019 (modality attention, learned weights from context vectors) and Yang et al. 2017 (dynamic weighting from input agreement) learn modality weights without reliability measures; Yu et al. 2020 and Heckmann et al. 2001 use reliability in hybrid HMM recognizers; Sterpu et al. 2020 and Vogt 1997 are false matches. None feeds signal-based reliability measures to an end-to-end recognizer.",
+  "hit_pids": [
+   "arxiv-1811.05250",
+   "arxiv-1704.03152",
+   "arxiv-2007.14223",
+   "isca-heckmann01-annhmm",
+   "arxiv-2004.08250",
+   "isca-vogt97_avsp"
+  ]
+ },
+ "known_item_recall_fusing-information-streams-in-end-to-end-audio-visual-speech-recognition": {
+  "seeds": "audio-visual recognizers cited by the target with a record in the collection (refs [7], [15], [16], [21])",
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": []
+ },
+ "target_reference_decisions_fusing-information-streams-in-end-to-end-audio-visual-speech-recognition": [
+  [
+   "[7], [15], [16], [21]",
+   "include",
+   "prior recognizers in the collection"
+  ],
+  [
+   "[12], [13], [14]",
+   "include",
+   "prior recognizers without a record (Meutzner 2017, Estellers 2011, Zeiler 2016)"
+  ],
+  [
+   "[1], [2], [8], [17]",
+   "exclude",
+   "audio-only recognizers"
+  ],
+  [
+   "[3], [4], [5], [6], [19], [20], [22], [23], [24], [25]",
+   "exclude",
+   "models, tools, front-end or enhancement methods"
+  ],
+  [
+   "[9], [10]",
+   "exclude",
+   "perception studies"
+  ],
+  [
+   "[11]",
+   "exclude",
+   "review"
+  ],
+  [
+   "[18]",
+   "exclude",
+   "visual-only lip reading"
+  ],
+  [
+   "[26], [27], [28]",
+   "exclude",
+   "corpora"
+  ]
+ ],
+ "decisions_fusing-information-streams-in-end-to-end-audio-visual-speech-recognition": [
+  {
+   "pid": "aaai-29882-lips-occlusion-avsr",
+   "key": "t:restoringspeakinglipsfromocclusionforaudiovisualspeechrecognition",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "aaai-29926-vishallu",
+   "key": "t:visualhallucinationelevatesspeechrecognition",
+   "first_public": "2024-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "acl-2023-848-univpm",
+   "key": "t:hearinglipsinnoiseuniversalvisemephonememappingandtransferforrobustaudiovisualsp",
+   "first_public": "2023-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "acl-2024-acl-long-489-m3av",
+   "key": "t:m3avamultimodalmultigenreandmultipurposeaudiovisualacademiclecturedataset",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "acl-2024-emnlp-main-821-vhasr",
+   "key": "t:vhasramultimodalspeechrecognitionsystemwithvisionhotwords",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "acl-2024emnlp858-audiovsr",
+   "key": "t:audiovsrenhancingvideospeechrecognitionwithaudiodata",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "acl-2025-mms-llama",
+   "key": "t:mmsllamaefficientllmbasedaudiovisualspeechrecognitionwithminimalmultimodalspeech",
+   "first_public": "2025-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "acl-2025acl753-misp",
+   "key": "t:mispmeetingarealworlddatasetwithmultimodalcuesforlongformmeetingtranscriptionand",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "apsipa-2025-p302-clinavsr",
+   "key": "t:robustaudiovisualspeechrecognitioninnoisyclinicalenvironments",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-1407.1165",
+   "key": "t:recognitionofisolatedwordsusingzernikeandmfccfeaturesforaudiovisualspeechrecogni",
+   "first_public": "2014-07",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "arxiv-1501.05396",
+   "key": "t:deepmultimodallearningforaudiovisualspeechrecognition",
+   "first_public": "2015-01",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1611.02879",
+   "key": "t:audiovisualspeechrecognitionusingdeeprecurrentneuralnetworks2016",
+   "first_public": "2016-11",
+   "bin": "prior",
+   "decision": "include",
+   "design": "feature concatenation (early integration) into one recognizer"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "key": "t:lipreadingsentencesinthewild",
+   "first_public": "2016-11",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1611.06986",
+   "key": "p:arxiv-1611.06986",
+   "first_public": "2016-11",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1701.04224",
+   "key": "t:auxiliarymultimodallstmforaudiovisualspeechrecognitionandlipreadingicassp2017",
+   "first_public": "2017-01",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1704.03152",
+   "key": "t:deepmultimodalrepresentationlearningfromtemporaldatacvprw2017",
+   "first_public": "2017-04",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "key": "t:endtoendaudiovisualspeechrecognition",
+   "first_public": "2018-02",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1803.04840",
+   "key": "t:resourceawaredesignofadeepconvolutionalrecurrentneuralnetworkforspeechrecognitio",
+   "first_public": "2018-03",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1804.11127",
+   "key": "p:arxiv-1804.11127",
+   "first_public": "2018-04",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1807.07860",
+   "key": "p:arxiv-1807.07860",
+   "first_public": "2018-07",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "talking-face generation"
+  },
+  {
+   "pid": "arxiv-1809.00496",
+   "key": "t:lrs3tedalargescaledatasetforvisualspeechrecognition",
+   "first_public": "2018-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "visual-only dataset"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "first_public": "2018-09",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1810.00108",
+   "key": "t:audiovisualspeechrecognitionwithahybridctcattentionarchitecture",
+   "first_public": "2018-10",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1810.03414",
+   "key": "p:arxiv-1810.03414",
+   "first_public": "2018-10",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "key": "t:lrw1000anaturallydistributedlargescalebenchmarkforlipreadinginthewild",
+   "first_public": "2018-10",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "visual-only dataset"
+  },
+  {
+   "pid": "arxiv-1811.05250",
+   "key": "t:modalityattentionforendtoendaudiovisualspeechrecognition",
+   "first_public": "2018-11",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1812.09336",
+   "key": "t:anempiricalanalysisofdeepaudiovisualmodelsforspeechrecognition",
+   "first_public": "2018-12",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1906.02112",
+   "key": "t:investigatingthelombardeffectinfluenceonendtoendaudiovisualspeechrecognition",
+   "first_public": "2019-06",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-1911.04890",
+   "key": "t:recurrentneuralnetworktransducerforaudiovisualspeechrecognition",
+   "first_public": "2019-11",
+   "bin": "prior",
+   "decision": "include",
+   "design": "feature concatenation (early integration) into one recognizer"
+  },
+  {
+   "pid": "arxiv-1912.08639",
+   "key": "p:arxiv-1912.08639",
+   "first_public": "2019-12",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "adversarial-attack detection, no recognizer result"
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "key": "t:audiovisualrecognitionofoverlappedspeechforthelrs2dataset",
+   "first_public": "2020-01",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-2004.08250",
+   "key": "t:howtoteachdnnstopayattentiontothevisualmodalityinspeechrecognition",
+   "first_public": "2020-04",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-2005.08571",
+   "key": "t:audiovisualmultichannelrecognitionofoverlappedspeech",
+   "first_public": "2020-05",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-2005.09297",
+   "key": "t:shouldwehardcodetherecurrenceconceptorlearnitinsteadexploringthetransformerarchi",
+   "first_public": "2020-05",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-2007.14223",
+   "key": "t:multimodalintegrationforlargevocabularyaudiovisualspeechrecognition",
+   "first_public": "2020-07",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "arxiv-2012.07467",
+   "key": "t:avtarisonlineaudiovisualspeechrecognition",
+   "first_public": "2020-12",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-2102.06657",
+   "key": "t:endtoendaudiovisualspeechrecognitionwithconformers",
+   "first_public": "2021-02",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "arxiv-2104.09482",
+   "key": "t:fusinginformationstreamsinendtoendaudiovisualspeechrecognition",
+   "first_public": "2021-04",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "design": "the target itself"
+  },
+  {
+   "pid": "arxiv-2109.04894",
+   "key": "t:largevocabularyaudiovisualspeechrecognitioninnoisyenvironments",
+   "first_public": "2021-09",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "frame-level recurrent network over HMM state posteriors with reliability inputs (same group)"
+  },
+  {
+   "pid": "arxiv-2109.09536",
+   "key": "t:audiovisualspeechrecognitionisworth32x32x8voxels",
+   "first_public": "2021-09",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2201.01763",
+   "key": "t:robustselfsupervisedaudiovisualspeechrecognition",
+   "first_public": "2022-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2201.03804",
+   "key": "t:ciavsracantoneseaudiovisualspeechdatasetforincarcommandrecognition",
+   "first_public": "2022-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2201.05845",
+   "key": "t:recentprogressinthecuhkdysarthricspeechrecognitionsystem",
+   "first_public": "2022-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2201.10439",
+   "key": "t:transformerbasedvideofrontendsforaudiovisualspeechrecognitionforsingleandmultipe",
+   "first_public": "2022-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2202.07428",
+   "key": "t:learningcontextuallyfusedaudiovisualrepresentationsforaudiovisualspeechrecogniti",
+   "first_public": "2022-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2203.07996",
+   "key": "t:leveragingunimodalselfsupervisedlearningformultimodalaudiovisualspeechrecognitio",
+   "first_public": "2022-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2207.02663",
+   "key": "t:kagglecompetitioncantoneseaudiovisualspeechrecognitionforincarcommands",
+   "first_public": "2022-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2207.06020",
+   "key": "t:visualcontextdrivenaudiofeatureenhancementforrobustendtoendaudiovisualspeechreco",
+   "first_public": "2022-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2209.01768",
+   "key": "t:predictandupdatenetworkaudiovisualspeechrecognitioninspiredbyhumanspeechpercepti",
+   "first_public": "2022-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2210.13326",
+   "key": "p:arxiv-2210.13326",
+   "first_public": "2022-10",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2211.02133",
+   "key": "t:streamingaudiovisualspeechrecognitionwithalignmentregularization",
+   "first_public": "2022-11",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2211.11275",
+   "key": "t:vatlmvisualaudiotextpretrainingwithunifiedmaskedpredictionforspeechrepresentatio",
+   "first_public": "2022-11",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2212.02782",
+   "key": "t:selfsupervisedaudiovisualspeechrepresentationslearningbymultimodalselfdistillati",
+   "first_public": "2022-12",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2212.05301",
+   "key": "t:leveragingmodalityspecificrepresentationsforaudiovisualspeechrecognitionviareinf",
+   "first_public": "2022-12",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2212.11377",
+   "key": "t:reviseselfsupervisedspeechresynthesiswithvisualinputforuniversalandgeneralizedsp",
+   "first_public": "2022-12",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2301.06375",
+   "key": "t:olkavsanopenlargescalekoreanaudiovisualspeechdataset",
+   "first_public": "2023-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2301.10180",
+   "key": "t:amultipurposeaudiovisualcorpusformultimodalpersianspeechrecognitionthearmanavdat",
+   "first_public": "2023-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2302.06419",
+   "key": "t:avdata2vecselfsupervisedlearningofaudiovisualspeechrepresentationswithcontextual",
+   "first_public": "2023-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2302.10915",
+   "key": "t:conformersareallyouneedforvisualspeechrecognition",
+   "first_public": "2023-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2303.00628",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "first_public": "2023-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2303.06341",
+   "key": "t:thenpuaslpsystemforaudiovisualspeechrecognitioninmisp2022challenge",
+   "first_public": "2023-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2303.08536",
+   "key": "t:watchorlistenrobustaudiovisualspeechrecognitionwithvisualcorruptionmodelingandre",
+   "first_public": "2023-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "reliability-guided fusion"
+  },
+  {
+   "pid": "arxiv-2305.09212",
+   "key": "t:crossmodalglobalinteractionandlocalalignmentforaudiovisualspeechrecognition",
+   "first_public": "2023-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2305.11095",
+   "key": "t:promptingthehiddentalentofwebscalespeechmodelsforzeroshottaskgeneralization",
+   "first_public": "2023-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2306.02263",
+   "key": "t:mavdthefirstopenlargescalemandarinaudiovisualdatasetwithdepthinformation",
+   "first_public": "2023-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2306.06410",
+   "key": "t:opensropenmodalityspeechrecognitionviamaintainingmultimodalityalignment",
+   "first_public": "2023-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2306.10567",
+   "key": "t:mirganrefiningframelevelmodalityinvariantrepresentationswithadversarialnetworkfo",
+   "first_public": "2023-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2307.10157",
+   "key": "t:leveragingvisemesforbettervisualspeechrepresentationandlipreading",
+   "first_public": "2023-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2307.14491",
+   "key": "t:aunifiedframeworkformodalityagnosticdeepfakesdetection",
+   "first_public": "2023-07",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "arxiv-2308.08488",
+   "key": "t:improvingaudiovisualspeechrecognitionbylipsubwordcorrelationbasedvisualpretraini",
+   "first_public": "2023-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2309.17395",
+   "key": "t:avcplcontinuouspseudolabelingforaudiovisualspeechrecognition",
+   "first_public": "2023-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2310.14946",
+   "key": "t:intuitivemultilingualaudiovisualspeechrecognitionwithasingletrainedmodel",
+   "first_public": "2023-10",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2311.14063",
+   "key": "t:dovsrmodelsgeneralizebeyondlrs3",
+   "first_public": "2023-11",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2312.08850",
+   "key": "t:hourglassavsrdownupsamplingbasedcomputationalefficiencymodelforaudiovisualspeech",
+   "first_public": "2023-12",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2312.10088",
+   "key": "t:onrobustnesstomissingvideoforaudiovisualspeechrecognition",
+   "first_public": "2023-12",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2312.13873",
+   "key": "t:selfsupervisedadaptiveavfusionmoduleforpretrainedasrmodels",
+   "first_public": "2023-12",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2401.03424",
+   "key": "t:mlcaavsrmultilayercrossattentionfusionbasedaudiovisualspeechrecognition",
+   "first_public": "2024-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2401.03468",
+   "key": "t:multichannelavwav2vec2aframeworkforlearningmultichannelmultimodalspeechrepresent",
+   "first_public": "2024-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2401.06390",
+   "key": "t:lcbnetlongcontextbiasingforaudiovisualspeechrecognition",
+   "first_public": "2024-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2401.09759",
+   "key": "t:slideavsradatasetofpaperexplanationvideosforaudiovisualspeechrecognition",
+   "first_public": "2024-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2401.09802",
+   "key": "t:efficienttrainingformultilingualvisualspeechrecognitionpretrainingwithdiscretize",
+   "first_public": "2024-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2401.17604",
+   "key": "t:computationandparameterefficientmultimodalfusiontransformerforcuedspeechrecognit",
+   "first_public": "2024-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2402.05457",
+   "key": "t:itsnevertoolatefusingacousticinformationintolargelanguagemodelsforautomaticspeec",
+   "first_public": "2024-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "first_public": "2024-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2403.14402",
+   "key": "t:xlavsrcrosslingualaudiovisualspeechrepresentationlearningfornoiserobustspeechper",
+   "first_public": "2024-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2404.12888",
+   "key": "t:learn2talk3dtalkingfacelearnsfrom2dtalkingface",
+   "first_public": "2024-04",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "key": "t:multilingualaudiovisualspeechrecognitionwithhybridctcrnntfastconformer",
+   "first_public": "2024-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2406.00038",
+   "key": "t:vispermultilingualaudiovisualspeechrecognition",
+   "first_public": "2024-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "first_public": "2024-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2406.10313",
+   "key": "t:cnvsrc2023thefirstchinesecontinuousvisualspeechrecognitionchallenge",
+   "first_public": "2024-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2406.17614",
+   "key": "t:msrstrainingmultimodalspeechrecognitionmodelsfromscratchwithsparsemaskoptimizati",
+   "first_public": "2024-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2407.01034",
+   "key": "p:arxiv-2407.01034",
+   "first_public": "2024-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2407.03563",
+   "key": "t:learningvideotemporaldynamicswithcrossmodalattentionforrobustaudiovisualspeechre",
+   "first_public": "2024-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "key": "t:tailoreddesignofaudiovisualspeechrecognitionmodelsusingbranchformers",
+   "first_public": "2024-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2408.00624",
+   "key": "t:syneslmaunifiedapproachforaudiovisualspeechrecognitionandtranslationvialanguagem",
+   "first_public": "2024-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2408.16564",
+   "key": "t:humaninspiredcomputingforrobustandefficientaudiovisualspeechrecognition",
+   "first_public": "2024-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2409.00481",
+   "key": "t:dcimavsrefficientaudiovisualspeechrecognitionviadualconformerinteractionmodule",
+   "first_public": "2024-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2409.12319",
+   "key": "t:largelanguagemodelsarestrongaudiovisualspeechrecognitionlearners",
+   "first_public": "2024-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2409.12370",
+   "key": "t:robustaudiovisualspeechrecognitionmodelswithmixtureofexperts",
+   "first_public": "2024-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2410-16438-alignvsr",
+   "key": "t:alignvsraudiovisualcrossmodalalignmentforvisualspeechrecognition",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "key": "t:unifiedspeechrecognitionasinglemodelforauditoryvisualandaudiovisualinputs",
+   "first_public": "2024-11",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "key": "t:uncoveringthevisualcontributioninaudiovisualspeechrecognition",
+   "first_public": "2024-12",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2412.19005",
+   "key": "t:enhancingaudiovisualspeechrecognitionthroughbifocalpreferenceoptimization",
+   "first_public": "2024-12",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2501.04038",
+   "key": "t:listeningandseeingagaingenerativeerrorcorrectionforaudiovisualspeechrecognition",
+   "first_public": "2025-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2502.01547",
+   "key": "t:mwhisperflamingoformultilingualaudiovisualnoiserobustspeechrecognition",
+   "first_public": "2025-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2502.01709",
+   "key": "t:adapterbasedmultiagentavsrextensionforpretrainedasrmodels",
+   "first_public": "2025-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2502.05766",
+   "key": "t:audiovisualrepresentationlearningviaknowledgedistillationfromspeechfoundationmod",
+   "first_public": "2025-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "key": "t:mohavemixtureofhierarchicalaudiovisualexpertsforrobustspeechrecognition",
+   "first_public": "2025-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2502.12002",
+   "key": "t:naturall2sendtoendhighqualitymultispeakerliptospeechsynthesiswithdifferentialdig",
+   "first_public": "2025-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2503.06273",
+   "key": "t:zeroavsrzeroshotaudiovisualspeechrecognitionwithllmsbylearninglanguageagnosticsp",
+   "first_public": "2025-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2503.06362",
+   "key": "t:adaptiveaudiovisualspeechrecognitionviamatryoshkabasedmultimodalllms",
+   "first_public": "2025-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2503.21408",
+   "key": "t:vallrvisualasrlanguagemodelforlipreading",
+   "first_public": "2025-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2504.07229",
+   "key": "t:visualawarespeechrecognitionfornoisyscenarios",
+   "first_public": "2025-04",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2504.15066",
+   "key": "t:chineselipsachineseaudiovisualspeechrecognitiondatasetwithlipreadingandpresentat",
+   "first_public": "2025-04",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2504.18539",
+   "key": "t:multitaskcorruptedpredictionforlearningrobustaudiovisualspeechrepresentation",
+   "first_public": "2025-04",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2505.03186",
+   "key": "t:cogenavversatileaudiovisualrepresentationlearningviacontrastivegenerativesynchro",
+   "first_public": "2025-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2505.13971",
+   "key": "t:themultimodalinformationbasedspeechprocessingmisp2025challengeaudiovisualdiariza",
+   "first_public": "2025-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2505.14336",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "first_public": "2025-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2505.22024",
+   "key": "t:resoundspeechreconstructionfromsilentvideosviaacousticsemanticdecomposedmodeling",
+   "first_public": "2025-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2506.02010",
+   "key": "t:cnvsrc2024thesecondchinesecontinuousvisualspeechrecognitionchallenge",
+   "first_public": "2025-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2506.02178",
+   "key": "t:cocktailpartyaudiovisualspeechrecognition",
+   "first_public": "2025-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2506.04635",
+   "key": "t:vicocktailautomatedmultimodaldatacollectionforvietnameseaudiovisualspeechrecogni",
+   "first_public": "2025-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2507.21448",
+   "key": "t:realtimeaudiovisualspeechenhancementusingpretrainedvisualrepresentations",
+   "first_public": "2025-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2508.07608",
+   "key": "t:adavsrasymmetricdualstreamenhancementforrobustaudiovisualspeechrecognition",
+   "first_public": "2025-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2508.18734",
+   "key": "t:improvingnoiserobustaudiovisualspeechrecognitionviaroutergatedcrossmodalfeaturef",
+   "first_public": "2025-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2508.20476",
+   "key": "t:towardsinclusivecommunicationaunifiedframeworkforgeneratingspokenlanguagefromsig",
+   "first_public": "2025-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2509-16023-visemes",
+   "key": "t:interpretingtheroleofvisemesinaudiovisualspeechrecognition",
+   "first_public": "2025-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2509.22425",
+   "key": "t:fromcoarsetofinerecursiveaudiovisualsemanticenhancementforspeechseparation",
+   "first_public": "2025-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2509.23833",
+   "key": "t:aishell6whisperachinesemandarinaudiovisualwhisperspeechdatasetwithspeechrecognit",
+   "first_public": "2025-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2510-04136-mome",
+   "key": "t:momemixtureofmatryoshkaexpertsforaudiovisualspeechrecognition",
+   "first_public": "2025-10",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2510-13281-twoheads",
+   "key": "t:twoheadsarebetterthanoneaudiovisualspeecherrorcorrectionwithdualhypotheses",
+   "first_public": "2025-10",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "arxiv-2510-22603-atsink",
+   "key": "t:mitigatingattentionsinksandmassiveactivationsinaudiovisualspeechrecognitionwithl",
+   "first_public": "2025-10",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2510.10069",
+   "key": "p:arxiv-2510.10069",
+   "first_public": "2025-10",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2510.10069-synclipmae",
+   "key": "t:synclipmaecontrastivemaskedpretrainingforaudiovisualtalkingfacerepresentations",
+   "first_public": "2025-10",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2510.22961",
+   "key": "t:adaptingspeechfoundationmodelsforunifiedmultimodalspeechrecognitionwithlargelang",
+   "first_public": "2025-10",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2511-07253-omniavsr",
+   "key": "t:omniavsrtowardsunifiedmultimodalspeechrecognitionwithlargelanguagemodels",
+   "first_public": "2025-11",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2512.14083",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "first_public": "2025-12",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2601.12436",
+   "key": "t:purificationbeforefusiontowardmaskfreespeechenhancementforrobustaudiovisualspeec",
+   "first_public": "2026-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2601.18393",
+   "key": "t:ocrenhancedmultimodalasrcanreadwhilelistening",
+   "first_public": "2026-01",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2602-08293-bneckfuse",
+   "key": "t:crossmodalbottleneckfusionfornoiserobustaudiovisualspeechrecognition",
+   "first_public": "2026-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2602.11477",
+   "key": "t:sldl2shierarchicalsubspacelatentdiffusionforhighfidelityliptospeechsynthesis",
+   "first_public": "2026-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "key": "t:payattentiontoctcfastandrobustpseudolabellingforunifiedspeechrecognition",
+   "first_public": "2026-02",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2603-01415-mcorec",
+   "key": "t:theustcnercslipsystemsforthechime9mcorecchallenge",
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2603-03811-sparseavsr",
+   "key": "t:robustllmbasedavsrwithsparsemodalityalignmentandvisualunitguidedrefinement",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "arxiv-2603-07263-cavsr",
+   "key": "t:seeingthecontextrichvisualcontextawarespeechrecognitionviamultimodalreasoning",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2603-12046-drshapav",
+   "key": "t:drshapavdecodingrelativemodalitycontributionsviashapleyattributioninaudiovisuals",
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2603-22915-vcavsr",
+   "key": "t:whenavsrmeetsvideoconferencingdatasetdegradationandthehiddenmechanismbehindperfo",
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2603.03811",
+   "key": "t:robustllmbasedaudiovisualspeechrecognitionwithsparsemodalityalignmentandvisualun",
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2603.08249",
+   "key": "t:bootstrappingaudiovisualspeechrecognitioninzeroavresourcescenarios",
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2603.21664",
+   "key": "t:humanomnispeakeridentifyingwhosaidwhatandwhen",
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "arxiv-2604-00982-visg",
+   "key": "t:visgavhubertvisemeguidedavhubert",
+   "first_public": "2026-04",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2604-27866-lrsvoxmm",
+   "key": "t:lrsvoxmmabenchmarkforinthewildaudiovisualspeechrecognition",
+   "first_public": "2026-04",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2605-01673-dpcnet",
+   "key": "t:delayedcommitmentforrepresentationreadinessinstagewiseaudiovisuallearning",
+   "first_public": "2026-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2605.01673-dpcnet",
+   "key": "t:delayedperceptualcommitmentrepresentationreadinessinstagewiseaudiovisuallearning",
+   "first_public": "2026-05",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2606-05763-m2savsr",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "first_public": "2026-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2606-07259-genvsr",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "first_public": "2026-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2606-07435-lipgap",
+   "key": "t:thelipreadinggapdovsrmodelsperceivevisualspeechlikehumanlipreaders",
+   "first_public": "2026-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2606-29632-vibavsr",
+   "key": "t:vibavsrvariationalinformationbottleneckfornoiserobustllmbasedaudiovisualspeechre",
+   "first_public": "2026-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2606.00751",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "first_public": "2026-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2606.05763-m2savsr",
+   "key": "t:modalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspeechreco",
+   "first_public": "2026-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2606.31225",
+   "key": "t:afirstexplorationofneuromorphicotcfmformultispeakervsr",
+   "first_public": "2026-06",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2607-06892-ubgnet",
+   "key": "t:ubgnetanuncertaintyawarebayesiangatingnetworkforrobustaudiovisualspeechrecogniti",
+   "first_public": "2026-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2607-08112-vsro200",
+   "key": "t:vsro200aromanianvisualspeechrecognitiondatasetforstudyingsupervisionandmultimoda",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2607-09001-otalign",
+   "key": "t:optimaltransportbasedsemanticalignmentforllmbasedaudiovisualspeechrecognition",
+   "first_public": "2026-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2607-29112-doublehelix",
+   "key": "t:doublehelixstructuredcrossmodalfusionforaudiovisualspeechrecognitionwithllms",
+   "first_public": "2026-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2608-26213-agrs",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "first_public": "2026-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2608.08510",
+   "key": "t:fromspeechtointeractionanalyzingmultimodalsystemsincocktailpartyscenarios",
+   "first_public": "2026-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2608.10836",
+   "key": "t:whisperawarellmselfsuperviseduncertaintylearningforrobustwhisperedspeechrecognit",
+   "first_public": "2026-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2609-10394-candorlr",
+   "key": "t:candorlradyadicconversationaldatasetforaudiovisualspeechrecognition",
+   "first_public": "2026-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2609-24391-navir",
+   "key": "t:navirneuromorphicaudiovisualspeechrecognitionforrobusthumanrobotinteractiononedg",
+   "first_public": "2026-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2609.10366-avsrbench",
+   "key": "t:avsrbenchamulticonditionavsrbenchmark",
+   "first_public": "2026-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2609.10394",
+   "key": "p:arxiv-2609.10394",
+   "first_public": "2026-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2609.20839",
+   "key": "t:curriculumbasednoiseadaptationforphonemetotextreconstructioninvisualspeechrecogn",
+   "first_public": "2026-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2609.28988",
+   "key": "t:personalizedkoreanlipreadingasvisualspeechrecognitiontransfercensusandadaptation",
+   "first_public": "2026-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2609.29443",
+   "key": "t:poseadaptivedynamicfilmmodulationforvisualspeechrecognition",
+   "first_public": "2026-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2609.31961",
+   "key": "t:improvingaudiovisualspeechrecognitionthroughsyntheticvisualdataaugmentation",
+   "first_public": "2026-09",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "arxiv-2610.00825-atr",
+   "key": "t:alignthenreasonamultimodallipsyncjudgefordubbing",
+   "first_public": "2026-10",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "avsp-mccotter01_luminance",
+   "key": "t:investigatingtheroleofluminanceboundariesinvisualandaudiovisualspeechrecognition",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "perception study"
+  },
+  {
+   "pid": "cvf-burchi23-avec",
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "cvf-xu20-msr",
+   "key": "t:discriminativemultimodalityspeechrecognition",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "cvf-zhang24-es3",
+   "key": "t:es3evolvingselfsupervisedlearningofrobustaudiovisualspeechrepresentations",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.1007-s10844-016-0438-z",
+   "key": "t:anaudiovisualcorpusformultimodalautomaticspeechrecognition",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "design": "feature concatenation (early integration) into one recognizer"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2017.01.005",
+   "key": "t:acascadegraystereovisualfeatureextractionmethodforvisualandaudiovisualspeechreco",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "design": "feature concatenation (early integration) into one recognizer"
+  },
+  {
+   "pid": "doi-10.1037-pag0000094",
+   "key": "t:lipreadingandaudiovisualspeechrecognitionacrosstheadultlifespanimplicationsforau",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "doi-10.1038-s41597-026-06819-x",
+   "key": "t:multitpcamultimodaldatasetforthreepartyconversationswithspeechmotionandgaze",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-78557-2",
+   "key": "t:speechrecognitionusinganenglishmultimodalcorpuswithintegratedimageanddepthinform",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.1055-s-0042-1744170",
+   "key": "t:bluetoothcouplinginhearingaidseffectonaudiovisualspeechrecognitionandqualityrati",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "doi-10.1097-ono.0000000000000082",
+   "key": "t:audiovisualspeechrecognitioninadultcochlearimplantcandidatesrelationswithcogniti",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "doi-10.1101-2025.08.20.671347",
+   "key": "t:adeepneuralnetworkmodelofaudiovisualspeechrecognitionreportsthemcgurkeffect",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3062752",
+   "key": "t:multimodalcorpusdesignforaudiovisualspeechrecognitioninvehiclecabin",
+   "first_public": "2021-02",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "design": "corpus design without recognizer"
+  },
+  {
+   "pid": "doi-10.1109-tasl.2008.2011515",
+   "key": "t:adaptivemultimodalfusionbyuncertaintycompensationwithapplicationtoaudiovisualspe",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "doi-10.1109-tcyb.2013.2250954",
+   "key": "t:robustaudiovisualspeechrecognitionundernoisyaudiovideoconditions",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "doi-10.1109-tsp.2009.2026513",
+   "key": "t:informationtheoreticfeatureextractionforaudiovisualspeechrecognition",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "doi-10.1155-2011-294010",
+   "key": "t:onthesoftfusionofprobabilitymassfunctionsformultimodalspeechprocessing",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "doi-10.1177-23312165231186040",
+   "key": "t:theeffectofsoundlocalizationonauditoryonlyandaudiovisualspeechrecognitioninasimu",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.17576-jkukm-2024-36-1-14",
+   "key": "t:deeplearningbasedaudiovisualspeechrecognitionforbosniandigits",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.20944-preprints202505.0540.v1",
+   "key": "t:multiavsrrobustspeechrecognitionviasupervisedmultitaskaudiovisuallearning",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-173380-v1",
+   "key": "t:integrationofaudiovideospeechrecognitionusinglstmandfeedforwardconvolutionalneur",
+   "first_public": "2021",
+   "bin": "date unresolved",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-8670830-v1",
+   "key": "t:robustaudiovisualspeechrecognitionusingnoiseresilientattentionanddynamicfeaturef",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.21437-dc.2026-9",
+   "key": "t:towardsadaptiveandgeneralisableaudiovisualspeechrecognition",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.21437-icslp.2000-468",
+   "key": "t:streamweightoptimizationofspeechandlipimagesequenceforaudiovisualspeechrecogniti",
+   "first_public": "2000-10",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2026-2081",
+   "key": "t:adaptiveavsrintegratingspeakerandenvironmentalembeddingsforrobustaudiovisualspee",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2026-266",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-gcxwp",
+   "key": "t:theroleofmultisensorytemporalcovariationinaudiovisualspeechrecognitioninnoise",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "perception study"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2021.683804",
+   "key": "t:multisensoryintegrationattentiontradeoffincochlearimplanteddeafindividuals",
+   "first_public": "2021",
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "doi-10.3390-info14100575",
+   "key": "t:generativeadversarialnetworksgansforaudiovisualspeechrecognitioninartificialinte",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.3390-math11122665",
+   "key": "t:areviewofrecentadvancesondeeplearningmethodsforaudiovisualspeechrecognition",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.3390-s22155501",
+   "key": "t:reliabilitybasedlargevocabularyaudiovisualspeechrecognition",
+   "first_public": "2022-08",
+   "bin": "later",
+   "decision": "include",
+   "design": "reliability-guided fusion"
+  },
+  {
+   "pid": "doi-10.3390-s22207738",
+   "key": "t:noiserobustmultimodalaudiovisualspeechrecognitionsystemforspeechbasedinteraction",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.3390-s23041834",
+   "key": "t:multimodalsensorinputarchitecturewithdeeplearningforaudiovisualspeechrecognition",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.3390-s23041971",
+   "key": "t:futurespeechinterfaceswithsensorsandmachineintelligence",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "doi-10.3390-s23042053",
+   "key": "t:improvingspeechrecognitionperformanceinnoisyenvironmentsbyenhancinglipreadingacc",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.3390-s23042071",
+   "key": "t:improvementofacousticmodelsfusedwithlipvisualinformationforlowresourcespeech",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.3390-s23042284",
+   "key": "t:audiovisualspeechandgesturerecognitionbysensorsofmobiledevices",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "doi-10.3758-s13423-014-0774-3",
+   "key": "t:theselfadvantageinvisualspeechprocessingenhancesaudiovisualspeechrecognitioninno",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "perception study"
+  },
+  {
+   "pid": "doi-10.5281-zenodo.38970",
+   "key": "t:audiovisualspeechrecognitionwithahybridsvmhmmsystem",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "include",
+   "design": "feature concatenation (early integration) into one recognizer"
+  },
+  {
+   "pid": "doi-10.5281-zenodo.42298",
+   "key": "t:multiposeaudiovisualspeechrecognition",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "doi-10.5281-zenodo.43183",
+   "key": "t:audiovisualspeechrecognitionincorporatingfacialdepthinformationcapturedbythekine",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "include",
+   "design": "feature concatenation (early integration) into one recognizer"
+  },
+  {
+   "pid": "doi-10.5772-6364",
+   "key": "t:adaptivedecisionfusionforaudiovisualspeechrecognition",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "doi-10.63317-26hq9jzng47p",
+   "key": "t:avcaraspanishmultichannelmultimodalcorpusforinvehicleautomaticaudiovisualspeechr",
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "corpus without recognizer"
+  },
+  {
+   "pid": "doi-10.7888-juoeh.26.215",
+   "key": "t:intermodaltimingcuesforaudiovisualspeechrecognition",
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "perception study"
+  },
+  {
+   "pid": "hal-4801000-avsrgap",
+   "key": "t:multimodalintegrationinaudiovisualspeechrecognitionhowfararewefromhumanlevelrobu",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "ib22-lleer",
+   "key": "t:spanishlipreadinginrealisticscenariosthelleerproject",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "ib24-liprtve-ext",
+   "key": "t:extendingliprtvetowardsalargescaleaudiovisualdatasetforcontinuousspanishinthewil",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "ib24-simt-avsr",
+   "key": "t:towardsparameterefficientnonautoregressivespanishaudiovisualspeechrecognition",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "ijigsp-2026-kanavnet",
+   "key": "t:kanavnetacnnbilstmctcbasedaudiovisualspeechrecognitionsystemforkannadatoassistth",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "in24-disfluency-av",
+   "key": "t:missingnessresilientvideoenhancedmultimodaldisfluencydetection",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "in24-lipger",
+   "key": "t:lipgervisuallyconditionedgenerativeerrorcorrectionforrobustautomaticspeechrecogn",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "iros-11246474-lipreadhri",
+   "key": "t:canrealtimelipreadingimprovespeechrecognitionasystematicexplorationusinghumanrob",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-abdelaziz13-twinhmm",
+   "key": "t:usingtwinhmmbasedaudiovisualspeechenhancementasafrontendforrobustaudiovisualspee",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-abdelaziz14-streamw",
+   "key": "t:dynamicstreamweightestimationincoupledhmmbasedaudiovisualspeechrecognitionusingm",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "isca-abdelaziz17-turboav",
+   "key": "t:turbodecodersforaudiovisualcontinuousspeechrecognition",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-abdelaziz17b-ntcdtimit",
+   "key": "t:ntcdtimitanewdatabaseandbaselinefornoiserobustaudiovisualspeechrecognition",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-andreobrecht97_avsp",
+   "key": "t:audiovisualspeechrecognitionandsegmentalmasterslavehmm",
+   "first_public": "1997",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "key": "t:speakertargetedaudiovisualmodelsforspeechrecognitionincocktailpartyenvironments",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "isca-chen22o-misp",
+   "key": "t:audiovisualspeechrecognitioninmisp2021challengedatasetreleaseanddeepanalysis",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-chetty08-avfusion",
+   "key": "t:audiovisualmultilevelfusionforspeechandspeakerrecognition",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-chochlakis24-missingmod",
+   "key": "t:tacklingmissingmodalitiesinaudiovisualrepresentationlearningusingmaskedautoencod",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-cisar04_interspeech",
+   "key": "t:3dliptrackingforaudiovisualspeechrecognitioninrealapplications",
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "lip tracking front-end, no audio-visual recognition result"
+  },
+  {
+   "pid": "isca-cisar07-combvis",
+   "key": "t:developmentandtestingofnewcombinedvisualspeechparameterization",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-daubias01_eurospeech",
+   "key": "t:evaluationofanautomaticallyobtainedshapeandappearancemodelforautomaticaudiovisua",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-dean07-fhmm",
+   "key": "t:fusedhmmadaptationofmultistreamhmmsforaudiovisualspeechrecognition",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-dean07-mshmm",
+   "key": "t:weightingandnormalisationofsynchronoushmmsforaudiovisualspeechrecognition",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-dupont98_icslp",
+   "key": "t:usingthemultistreamapproachforcontinuousaudiovisualspeechrecognitionexperimentso",
+   "first_public": "1998",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-gabbay18_interspeech",
+   "key": "p:isca-gabbay18_interspeech",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "enhancement"
+  },
+  {
+   "pid": "isca-gabeur22-avatar",
+   "key": "t:avatarunconstrainedaudiovisualspeechrecognition",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-gan07-af",
+   "key": "t:anaudiovisualspeechrecognitionframeworkbasedonarticulatoryfeatures",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-gergen16-streamw",
+   "key": "t:dynamicstreamweightingforturbodecodingbasedaudiovisualasr",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-gurbuz01_eurospeech",
+   "key": "t:lipreadingfromparametriclipcontoursforaudiovisualspeechrecognition",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-gurbuz05_interspeech",
+   "key": "t:realtimeouterlipcontourtrackingforhciapplications",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "lip tracking, no recognizer"
+  },
+  {
+   "pid": "isca-heckmann00_icslp",
+   "key": "t:labelingaudiovisualspeechcorporaandtraininganannhmmaudiovisualspeechrecognitions",
+   "first_public": "2000",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-heckmann01-annhmm",
+   "key": "t:ahybridannhmmaudiovisualspeechrecognitionsystem",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "isca-heckmann01_eurospeech",
+   "key": "t:comparingaudioandaposterioriprobabilitybasedstreamconfidencemeasuresforaudiovisu",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "isca-heckmann02_icslp",
+   "key": "t:dctbasedvideofeaturesforaudiovisualspeechrecognition",
+   "first_public": "2002",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "isca-heracleous10_avsp",
+   "key": "t:investigatingtheroleofthelombardreflexinvisualandaudiovisualspeechrecognition",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "design": "feature concatenation (early integration) into one recognizer"
+  },
+  {
+   "pid": "isca-hori21-onlinecaption",
+   "key": "t:optimizinglatencyforonlinevideocaptioningusingaudiovisualtransformers",
+   "first_public": "2021-08",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "isca-huang05e_interspeech",
+   "key": "p:isca-huang05e_interspeech",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-huang09b-cdt",
+   "key": "t:combineddiscriminativetrainingformultistreamhmmbasedaudiovisualspeechrecognition",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-huang09b_interspeech",
+   "key": "p:isca-huang09b_interspeech",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "version of isca-huang09b-cdt, merged"
+  },
+  {
+   "pid": "isca-ishikawa25-avmae",
+   "key": "t:languageguidedcontrastiveaudiovisualmaskedautoencoderwithautomaticallygenerateda",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-ivanko22-davis",
+   "key": "t:davisdriversaudiovisualspeechrecognition",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-kalantari15-xdb",
+   "key": "t:crossdatabasetrainingofaudiovisualhiddenmarkovmodelsforphonerecognition",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-kalantari15b-std",
+   "key": "t:incorporatingvisualinformationforspokentermdetection",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "isca-karpov10",
+   "key": "p:isca-karpov10",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "isca-karpov10-viswopt",
+   "key": "t:visemedependentweightoptimizationforchmmbasedaudiovisualspeechrecognition",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-karpov14-assistliving",
+   "key": "t:audiovisualsignalprocessinginamultimodalassistedlivingenvironment",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-kawashima10_timstruct",
+   "key": "t:speechestimationinnonstationarynoiseenvironmentsusingtimingstructuresbetweenmout",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "isca-kim24g-avcap",
+   "key": "t:avcapleveragingaudiovisualfeaturesastexttokensforcaptioning",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "isca-kolossa09_avsp",
+   "key": "p:isca-kolossa09_avsp",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-kolossa10-manychmm",
+   "key": "t:efficientmanycorechmmspeechrecognitionforaudiovisualandmultistreamdata",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-kolossa12_avenh",
+   "key": "t:inventorybasedaudiovisualspeechenhancement",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "enhancement"
+  },
+  {
+   "pid": "isca-lalonde19_interspeech",
+   "key": "t:effectsofnaturalvariabilityincrossmodaltemporalcorrelationsonaudiovisualspeechre",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "perception study"
+  },
+  {
+   "pid": "isca-li23k-avencoder",
+   "key": "t:anefcientandnoiserobustaudiovisualencoderforaudiovisualspeechrecognition",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-li23k_interspeech",
+   "key": "t:anefficientandnoiserobustaudiovisualencoderforaudiovisualspeechrecognition",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-li24i-interleavedav",
+   "key": "t:interleavedaudioaudiovisualtransferlearningforavasrinlowresourcedlanguages",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-li25q-hybridav",
+   "key": "t:efficientnoiserobusthybridaudiovisualencoderwithjointdistillationandpruningforau",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-liu19j-bayesianav",
+   "key": "t:exploitingvisualfeaturesusingbayesiangatedneuralnetworksfordisorderedspeechrecog",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "isca-liu19j_interspeech",
+   "key": "p:isca-liu19j_interspeech",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "version of isca-liu19j-bayesianav, merged"
+  },
+  {
+   "pid": "isca-liu20d_interspeech",
+   "key": "t:exploitingcrossdomainvisualfeaturegenerationfordisorderedspeechrecognition",
+   "first_public": "2020",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "feature concatenation (early integration) into one recognizer"
+  },
+  {
+   "pid": "isca-liu20r-lipgraph",
+   "key": "t:lipgraphassistedaudiovisualspeechrecognitionusingbidirectionalsynchronousfusion",
+   "first_public": "2020",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "isca-ljolje11-visvoicemail",
+   "key": "t:visualvoicemailtotextontheiphoneipad",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-lucey01_eurospeech",
+   "key": "t:aninvestigationofhmmclassifiercombinationstrategiesforimprovedaudiovisualspeechr",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-lucey02_icslp",
+   "key": "t:alinkbetweencepstralshrinkingandtheweightedproductruleinaudiovisualspeechrecogni",
+   "first_public": "2002",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-lucey05_avsp",
+   "key": "t:problemsassociatedwithcurrentareabasedvisualspeechfeatureextractiontechniques",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "visual-only recognition"
+  },
+  {
+   "pid": "isca-lucey07-multipose",
+   "key": "t:aunifiedapproachtomultiposeaudiovisualasr",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-luo25b-mispavsr",
+   "key": "t:pseudolabelsbasedneuralspeechenhancementfortheavsrtaskinthemispmeetingchallenge",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-ma19b-lombard",
+   "key": "t:investigatingthelombardeffectinuenceonendtoendaudiovisualspeechrecognition",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "version of arxiv-1906.02112, merged"
+  },
+  {
+   "pid": "isca-ma19b_interspeech",
+   "key": "p:isca-ma19b_interspeech",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "version of arxiv-1906.02112, merged"
+  },
+  {
+   "pid": "isca-mahajan14b-elderlyav",
+   "key": "t:doeselderlyspeechrecognitioninnoisebenefitfromspectralandvisualcues",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "perception study"
+  },
+  {
+   "pid": "isca-makishima25b-unifiedav",
+   "key": "t:unifiedaudiovisualmodelingforrecognizingwhichfacespokewhenandwhatinmultitalkerov",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-makishima26b_interspeech",
+   "key": "t:unifiedaudiovisualmodelingtorecognizewhichfacespokewhenandwhatinscenarioswithona",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-marcheret04_interspeech",
+   "key": "t:efficientlikelihoodcomputationinmultistreamhmmbasedaudiovisualspeechrecognition",
+   "first_public": "2004",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-matthews96_icslp",
+   "key": "t:audiovisualspeechrecognitionusingmultiscalenonlinearimagedecomposition",
+   "first_public": "1996",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-miao16-opendomain",
+   "key": "t:opendomainaudiovisualspeechrecognitionadeeplearningapproach",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-mitsumori25-crosslingual",
+   "key": "t:crosslingualdataselectionusingcliplevelacousticsimilarityforenhancinglowresource",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-miyajima00_icslp",
+   "key": "t:audiovisualspeechrecognitionusingmcebasedhmmsandmodeldependentstreamweights",
+   "first_public": "2000",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-narwekar17_prav",
+   "key": "t:pravaphoneticallyrichaudiovisualcorpus",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "corpus without recognizer"
+  },
+  {
+   "pid": "isca-navarathna11-dsb",
+   "key": "t:canaudiovisualspeechrecognitionoutperformacousticallyenhancedspeechrecognitionin",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-ninomiya15-dbnf",
+   "key": "t:integrationofdeepbottleneckfeaturesforaudiovisualspeechrecognition",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-njuaalab-chime9",
+   "key": "t:thenjuaalabsystemsforthechime9mcorecchallenge",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-ozgur08_avsp",
+   "key": "t:lipsegmentationusingadaptivecolorspacetraining",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "lip segmentation, no recognizer"
+  },
+  {
+   "pid": "isca-potamianos00c_icslp",
+   "key": "t:streamconfidenceestimationforaudiovisualspeechrecognition",
+   "first_public": "2000",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "isca-potamianos01_eurospeech",
+   "key": "t:largevocabularyaudiovisualspeechrecognitionbymachinesandhumans",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "include",
+   "design": "feature concatenation (early integration) into one recognizer"
+  },
+  {
+   "pid": "isca-potamianos03_eurospeech",
+   "key": "t:audiovisualspeechrecognitioninchallengingenvironments",
+   "first_public": "2003",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-rose21-overlapav",
+   "key": "t:endtoendaudiovisualspeechrecognitionforoverlappingspeech",
+   "first_public": "2021-08",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-rose22-activespeaker",
+   "key": "t:endtoendmultitalkeraudiovisualasrusinganactivespeakerattentionmodule",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-sari18-avicar",
+   "key": "t:speakeradaptiveaudiovisualfusionfortheopenvocabularysectionofavicar",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-seymour05_postfusion",
+   "key": "t:anewposteriorbasedaudiovisualintegrationmethodforrobustspeechrecognition",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-seymour07-mwsp",
+   "key": "t:audiovisualintegrationforrobustspeechrecognitionusingmaximumweightedstreamposter",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "isca-sterpu20_interspeech",
+   "key": "p:isca-sterpu20_interspeech",
+   "first_public": "2020",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "design": "version of arxiv-2005.09297, merged"
+  },
+  {
+   "pid": "isca-su18b-crossdomain",
+   "key": "t:semisupervisedcrossdomainvisualfeaturelearningforaudiovisualbroadcastspeechtrans",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-su18b_interspeech",
+   "key": "p:isca-su18b_interspeech",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "version of isca-su18b-crossdomain, merged"
+  },
+  {
+   "pid": "isca-sustech-chime9",
+   "key": "t:thesustechailabsystemdescriptionforchime9mcorecchallenge",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-takashima16-bimodalbnf",
+   "key": "t:audiovisualspeechrecognitionusingbimodaltrainedbottleneckfeaturesforapersonwiths",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "design": "neural fusion of stream encodings inside one network (concatenation, recurrent, attention or gated layers)"
+  },
+  {
+   "pid": "isca-tamura10c_interspeech",
+   "key": "t:arobustaudiovisualspeechrecognitionusingaudiovisualvoiceactivitydetection",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-terissi18_frescorpus",
+   "key": "t:afrenchspanishmultimodalspeechcommunicationcorpusincorporatingacousticdatafacial",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "corpus without recognizer"
+  },
+  {
+   "pid": "isca-vanegas98_icslp",
+   "key": "t:hmmbasedvisualspeechrecognitionusingintensityandlocationnormalization",
+   "first_public": "1998",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "visual-only recognition"
+  },
+  {
+   "pid": "isca-vogt97_avsp",
+   "key": "t:interpretedmultistatelipmodelsforaudiovisualspeechrecognition",
+   "first_public": "1997",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-walsh05_avsp",
+   "key": "t:anagentbasedframeworkforauditoryvisualspeechinvestigation",
+   "first_public": "2005",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "isca-wand20-fusionarch",
+   "key": "t:fusionarchitecturesforwordbasedaudiovisualspeechrecognition",
+   "first_public": "2020",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "trained network over the outputs of separately trained single-modality classifiers (utterance or word level, no reliability input)"
+  },
+  {
+   "pid": "isca-wang25w-avintegration",
+   "key": "t:theroleofaudiovisualintegrationinthetimecourseofphoneticencodinginselfsupervised",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "isca-wiggers02_icslp",
+   "key": "t:mediumvocabularycontinuousaudiovisualspeechrecognition",
+   "first_public": "2002",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-wu07d-2dpca",
+   "key": "t:anextension2dpcabasedvisualfeatureextractionmethodforaudiovisualspeechrecognitio",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "isca-wu07d_interspeech",
+   "key": "p:isca-wu07d_interspeech",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "version of isca-wu07d-2dpca, merged"
+  },
+  {
+   "pid": "isca-wu21e-cocktail",
+   "key": "t:audiovisualmultitalkerspeechrecognitioninacocktailparty",
+   "first_public": "2021-08",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-xie12-avfusion",
+   "key": "t:speechpatterndiscoveryusingaudiovisualfusionandcanonicalcorrelationanalysis",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "unsupervised pattern discovery, no recognizer"
+  },
+  {
+   "pid": "isca-yang23w-e2eavsr",
+   "key": "t:animprovedendtoendaudiovisualspeechrecognitionmodel",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-yang25e-visadaptive",
+   "key": "t:visuallyadaptiveguidedrobustspeechrecognitionwithparameterefficientadaptation",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-yang26o-vpc",
+   "key": "t:speechrecognitionontvserieswithvideoguidedpostasrcorrection",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-yin24-aflnet",
+   "key": "t:aflnetintegratingaudiofacialandlipmodalitieswithatwostepcrossattentionforrobusts",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-yoshida10-twolayer",
+   "key": "t:twolayeredaudiovisualintegrationinvoiceactivitydetectionandautomaticspeechrecogn",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fusion design not determined (feature-extraction or system study)"
+  },
+  {
+   "pid": "isca-zhou21_interspeech",
+   "key": "p:isca-zhou21_interspeech",
+   "first_public": "2021-08",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "isca-zhou22g-avwake",
+   "key": "t:audiovisualwakewordspottinginmisp2021challengedatasetreleaseanddeepanalysis",
+   "first_public": "2022",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "mdpi-fi13070182",
+   "key": "t:multianglelipreadingwithangleclassificationbasedfeatureextractionanditsapplicati",
+   "first_public": "2021-07",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "mdpi-info17-756-kazakh-avsr",
+   "key": "t:developingakazakhaudiovisualmultimodalspeechrecognitionmodelbasedonhierarchicala",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "mdpi-math11071733",
+   "key": "t:researchonrobustaudiovisualspeechrecognitionalgorithms",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "njsap-02-03-04-attention-av-fusion",
+   "key": "t:attentionguidedaudiovisualfusionmodelfornoiserobustspeechrecognition",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "no reliability-guided decision fusion"
+  },
+  {
+   "pid": "oa-W2257285929",
+   "key": "t:amultimodalsensorfusionarchitectureforaudiovisualspeechrecognition",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "oa-W3099202502",
+   "key": "t:audiovisualspeechrecognitionjsalt2000summerworkshopfinalreport",
+   "first_public": "2000",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "openaccess_avsp_barker99",
+   "key": "t:estimationofspeechacousticsfromvisualspeechfeaturesacomparisonoflinearandnonline",
+   "first_public": "1999",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "openaccess_avsp_berthommier01",
+   "key": "t:audiovisualrecognitionofspectrallyreducedspeech",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "perception model"
+  },
+  {
+   "pid": "openaccess_avsp_talle99",
+   "key": "t:audiovisualsensorfusionwithneuralarchitectures",
+   "first_public": "1999",
+   "bin": "prior",
+   "decision": "include",
+   "design": "trained network over the outputs of separately trained single-modality classifiers (utterance or word level, no reliability input)"
+  },
+  {
+   "pid": "pmc-11456454-reservoir",
+   "key": "t:dynamicalpredictivecodingwithreservoircomputingperformsnoiserobustmultisensorysp",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "pmc-11825487-viscue-ha",
+   "key": "t:relationshipsbetweenhearingstatuscognitiveabilitiesandrelianceonvisualandcontext",
+   "first_public": "2024",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "pmc-4910521-lifespan",
+   "key": "t:lipreadingandaudiovisualspeechrecognitionacrosstheadultlifespan",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "pmc-9967234-mobileav",
+   "key": "t:audiovisualspeechandgesturerecognitionbysensorsofmobiledevic",
+   "first_public": "2023",
+   "bin": "later",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "pmc-pmc8683777",
+   "key": "t:earlyevokedbrainactivityunderliesauditoryandaudiovisualspeechrecognitiondeficits",
+   "first_public": "2021",
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "pmc2700967_avstats",
+   "key": "t:thenaturalstatisticsofaudiovisualspeech",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "pmc7575283",
+   "key": "t:audiovisualspeechrecognitionwithacochlearimplantandincreasedperceptualandcogniti",
+   "first_public": "2020",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "design": "not a recognizer or no recognition result"
+  },
+  {
+   "pid": "nowiki-meutzner2017-icassp",
+   "key": "cited:nowiki-meutzner2017-icassp",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "nowiki-gurban2008-icmi",
+   "key": "cited:nowiki-gurban2008-icmi",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "nowiki-abdelaziz2015-taslp",
+   "key": "cited:nowiki-abdelaziz2015-taslp",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "nowiki-heckmann2002-eurasip",
+   "key": "cited:nowiki-heckmann2002-eurasip",
+   "first_public": "2002",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "nowiki-luettin2001-icassp",
+   "key": "cited:nowiki-luettin2001-icassp",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "nowiki-nefian2002-eurasip",
+   "key": "cited:nowiki-nefian2002-eurasip",
+   "first_public": "2002",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "nowiki-receveur2016-taslp",
+   "key": "cited:nowiki-receveur2016-taslp",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "design": "stream-weighted decision fusion with fixed or tuned weights (multi-stream, coupled or product HMMs, weighted posteriors)"
+  },
+  {
+   "pid": "nowiki-estellers2011-taslp",
+   "key": "cited:nowiki-estellers2011-taslp",
+   "title": "Estellers, Gurban and Thiran, On dynamic stream weighting for audio-visual speech recognition, IEEE TASLP 20(4), 2011",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "include",
+   "design": "time-varying stream weights from reliability measures, log-linear combination of stream posteriors"
+  },
+  {
+   "pid": "nowiki-zeiler2016-icassp",
+   "key": "cited:nowiki-zeiler2016-icassp",
+   "title": "Zeiler, Nickel, Ma, Brown and Kolossa, Robust audiovisual speech recognition using noise-adaptive linear discriminant analysis, ICASSP 2016",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "design": "feature concatenation (early integration) into one recognizer, with a noise-adaptive feature transform"
+  }
  ]
 }

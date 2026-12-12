@@ -152,7 +152,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Audio-Visual Speech Recognition is Worth 32x32x8 Voxels](../audio-visual-speech-recognition-is-worth-32x32x8-voxels/) (2021). Tubelet-transformer lip-reading front end with no prior match (decoding, Appendix), but standard: 5.3x baseline parameters, no spread; video-only gain on two test sets, AV gain absent.
 - [End-to-end audio-visual speech recognition for overlapping speech](../end-to-end-audio-visual-speech-recognition-for-overlapping-speech/) (2021). First end-to-end audio-visual model to transcribe both overlapping talkers jointly: 17.2% vs 20.7% WER without video. Out-of-sync filler frames can mark who is talking; no control isolates lips.
 - [End-to-End Audio-Visual Speech Recognition with Conformers](../end-to-end-audio-visual-speech-recognition-with-conformers/) (2021). Conformer back-end on raw inputs and Transformer LM are standard: raw-input AVSR predates it, and the Conformer gain is one unrepeated step confounded with a decoder swap.
-- [Investigating Speech Reconstruction for Laryngectomees for Silent Speech Interfaces](../investigating-speech-reconstruction-for-laryngectomees-for-silent-speech-interfaces/) (2021). Among prior work, first listener test of speech synthesized from laryngectomees' articulation: more natural than their own voices, but intelligibility rose for one patient only, by 0.08.
+- [Fusing Information Streams in End-to-End Audio-Visual Speech Recognition](../fusing-information-streams-in-end-to-end-audio-visual-speech-recognition/) (2021). New best clean LRS2 result in 2021 (2.4% word error rate against 5.93%), mostly from a strong audio model; its fusion is new, but its reliability inputs may simply add speech features.
 
 ---
 
