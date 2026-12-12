@@ -1,0 +1,12 @@
+# Triage of the independent evaluation (2026-12-12)
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accepted | JSALT 2000 report (oa-W3099202502) Ch. 1: global, viseme- and phone-dependent weights estimated by minimum error training on a held-out set; Sec. 5.5.4: 13 viseme-class weights, SI held-out for tuning, SI test for testing; Table 5.5: 13.35 to 13.22 to 12.95% WER; Sec. 5.3: silence better modeled by audio. | Audit relabelled (per-unit 3 of 62 after finding 7); Verdict, M03 Usual approach and verdict paragraph name JSALT as best comparable prior; "departure is the unit" dropped; Fig. 5 sentence credits the silence result to JSALT; new claims-outrun item on the Sec. 1 "fill the gap" claim; slots M03; standing.basis. |
+| 2 | accepted | Miyajima 2000 Abstract and Sec. 4.6: 47-81% is system (b-2), GPD HMMs plus model-dependent weights, against (a-1), ML HMMs with global weights; isolated words. | Verdict first sentence now anchored on JSALT; standing.basis states the 47-81% as the combined gain on isolated French digits; notes p1 condition. |
+| 3 | accepted | Secs. 3.1-3.3 name only training and test splits; test-set selection is an inference. | short, Verdict last sentence, M03 State of the art ("oracle kind" removed), M03 selection-effect sentence made conditional, slots M03 note. |
+| 4 | accepted | Yu et al. 2022 Sec. 3: hybrid experiments on LRS2; 43% for the end-to-end system. | M03 State of the art; notes s1, s4, s5. |
+| 5 | accepted | Target Sec. 2.1 takes the CHMM from its ref. 1 and the conversion from ref. 8; Liu et al. 2002 is not in its reference list. | Liu reference removed; Verdict sentence on M06 rewritten without it; slots M06 note cites refs. 1 and 8 of the target. |
+| 6 | accepted | Potamianos and Neti 2000 is a phone classification task with confidence-binned weights, not per-unit. | Removed from the behind rule and from the references; rule now met by JSALT 2000, Jourlin 1997 and Miyajima 2000, best = JSALT. |
+| 7 | accepted | Target Sec. 1 says only that refs. 6-7 found weights depend on "speakers, utterances and AV models"; Papandreou 2009 Sec. II-A names Rogozan and Deleglise 1998 with refs. 31-32 without saying which uses unit weights. | Glotin 2001 and Patel 2007 moved to unclassified; Rogozan and Deleglise 1998 added as unclassified; counts now 71 prior, 62 classified, 3 per-unit, 59 whole-stream, 9 unclassified. |
+| 8 | accepted | Sec. 3.3: a WER-minimizing sweep of the audio weight; "oracle" in Yu et al. means alignment-derived weights. | Claims-outrun bullet reworded. |
