@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced broadcast speech (LRS2, Arman-AV)"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "No training-time task for a user.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Viseme sequences replace characters when fine-tuning AV-HuBERT on LRS2"
+  ],
+  "field": "No viseme targets, among 320 prior",
+  "n": 320,
+  "matched": 298,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "ahead",
+  "note": "Viseme targets are old [@sterpu2018dnns; @peymanfard2022external]; fine-tuning a self-supervised encoder on them is new; 0.80 points over the untuned encoder, no repeated runs.",
+  "sota": "[@peymanfard2023visemes] 70.19% WER, Arman-AV lip reading (lowest reported)"
+ },
+ "M03": {
+  "choice": [
+   "Encoder frozen after English fine-tuning; Persian heads trained on Arman-AV"
+  ],
+  "field": "English-pretrained encoder transferred to another language",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Frozen English AV-HuBERT for Persian follows [@peymanfard2023armanav] and [@peymanfard2022plrw].",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced in-the-wild speech, offline"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Broadcast and web video.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Lip video; audio in the audio-visual runs"
+  ],
+  "field": "Camera plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Mouth crops as in AV-HuBERT.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "AV-HuBERT Base encoder; LSTM attention decoder"
+  ],
+  "field": "Pre-trained transformer encoder",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Heads from [@peymanfard2023armanav].",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "Greedy and beam search; no language model stated"
+  ],
+  "field": "Beam search, often with a language model",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Table I decoding not stated.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Visemes per Sec. IV-D; CER and WER reported"
+  ],
+  "field": "Characters or sub-words",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Output unit and conversion to text not stated.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Arman-AV and Persian word-level test sets; LRS2 viseme labels from a semi-automatic phoneme transcription"
+  ],
+  "field": "Corpus transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Phoneme-to-viseme map and label procedure not named.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "No repeated runs; no untuned-encoder row in Tables I and III"
+  ],
+  "field": "Error rates, no repeated runs",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Untuned encoder of [@peymanfard2023armanav] scores 44.98% against 44.18% (viseme) and 46.63% (character).",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "Not stated"
+  ],
+  "field": "Not stated",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "No compute or size figures.",
+  "sota": "–"
+ }
+}
