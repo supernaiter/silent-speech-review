@@ -1,0 +1,39 @@
+{
+ "target": "doi-10.1609-aaai.v35i16.17693",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Audible read speech of the TaL80 speakers",
+  "M02": "Parallel mel spectrograms of the same takes",
+  "M04": "Audible articulation at test; silent takes only in a side test",
+  "M05": "Ultrasound tongue plus lip video, as in the TaL corpus",
+  "M07": "No lexicon or language model in the generator",
+  "M08": "Mel spectrogram to Parallel WaveGAN waveform",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Speaker's own audible recording as reference",
+  "M12": "MCD, STOI, ASR CER/WER, MUSHRA",
+  "M13": "Laboratory ultrasound and camera"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "audio-only-decoder-pretraining",
+   "inclusion_rule": "Neural systems that generate speech from a measured articulatory or visual signal, classified by whether the speech generator is trained only on the paired corpus, pre-trained on that corpus own speech, or transferred from a model trained on an external speech corpus; recognition-then-TTS cascades, an external vocoder alone, talking heads and audio-input enhancement are boundary cases counted separately or excluded.",
+   "pattern": "published topic pattern plus a whole-collection keyword search for TTS or Tacotron pre-training and transfer",
+   "design_field": "supervision_kind|adaptation",
+   "metric": "ASR WER of the synthesized speech"
+  },
+  {
+   "slot": "M06",
+   "topic": "ultrasound-to-speech-network-architecture",
+   "inclusion_rule": "Ultrasound-to-acoustic mapping studies (with or without lip video) first public before 2020-08, classified by whether acoustic frames are predicted frame-wise, by statistical mapping or recognition, or autoregressively by a sequence decoder; cross-signal sequence decoders named as priors.",
+   "pattern": "published topic table",
+   "design_field": "mapping architecture",
+   "metric": "ASR WER on TaL80"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "short": "First multi-speaker tongue-and-lip voice reconstruction on TaL80 (36.5% WER vs 53.5% baseline); the text-to-speech decoder transfer is new, but its gain also needs scheduled sampling.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "open-vocabulary voice reconstruction from ultrasound and lip video, 75 TaL80 speakers, 24 shared test sentences each, ESPnet ASR WER",
+  "paper": "36.5% WER (Table 1)",
+  "prior_best": null,
+  "today": null,
+  "basis": "No earlier result on TaL80; the [concurrent] corpus baseline of the same group scores 53.5% [@ribeiro2021tal]; the [later] Zheng et al. report 17.309% vocalized WER against 26.890% for a TaLNet re-run under another recognizer and test set [@zheng2023pseudo], so no later value is matched."
+ },
+ "position": "TaLNet [@zhang2021talnet] gave the first multi-speaker result for open-vocabulary voice reconstruction from ultrasound and lip video on the 75 TaL80 speakers: 36.5% ASR WER (Table 1) against 53.5% for the [concurrent] corpus baseline from the same group on the same split and recognizer [@ribeiro2021tal], a 17.0-point or 32% relative drop; no later paper reports that split and recognizer, and under its own protocol the [later] work of Zheng et al. lowers a speaker-independent TaLNet re-run from 26.890% to 17.309% vocalized WER [@zheng2023pseudo]. The gain comes from the training recipe (M03): transferring a decoder trained on 460 hours of LibriTTS, which is ahead, because none of the 35 earlier neural articulatory- or video-to-speech systems trains its speech generator on an external speech corpus (Appendix). The Tacotron 2 style decoder (M06) is standard: Lip2Wav [@prajwal2020lip2wav] used it for lip video earlier, and without transfer it does not beat a BLSTM (55.9% against 53.6% WER, Table 1). The main overreach: transfer helps only with scheduled sampling; without it, transfer gives 54.3% (Table 3). The silent-speech result (77.3% WER, Table 4) does not support the word \"promising\"."
+}
