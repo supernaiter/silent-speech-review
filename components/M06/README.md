@@ -269,7 +269,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`avletters-cuave-learned-visual-features.csv`](avletters-cuave-learned-visual-features.csv) (7345 slot-filled, 91 pattern match, usual design in 11, 6 read in full)
 - Inclusion rule: Speech recognizers (visual-only or audio-visual) that report recognition results on AVLetters, AVLetters2 or CUAVE, merged by real title, plus every speech decoder the target cites that has a record in the collection; candidates are the records whose title or component text names AVLetters or CUAVE and every record whose main text names them. Boundary: speaker identification, voice activity detection, mouth tracking, annotation tools, surveys, theses and works that name the corpora only in related work or references are excluded. Prior = first public before 2010-12, [concurrent] 2010-12 to 2011-12, [later] after (target first public 2011-06, ICML 2011).
-- Used in: [Multimodal Deep Learning](../../reviews/multimodal-deep-learning/)
+- Used in: [Lip Reading with Hahn Convolutional Neural Networks](../../reviews/lip-reading-with-hahn-convolutional-neural-networks/), [Multimodal Deep Learning](../../reviews/multimodal-deep-learning/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
