@@ -1,0 +1,13 @@
+# Triage of the independent evaluation
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | Newman et al. 2010, Sec. 3.2: EMA recognizer trained on one MOCHA speaker, tested on the other, 29% against 45% speaker-dependent; Sec. 2 normalizes EMA x and y between speakers, with no unnormalized comparison | Verdict first sentence and `standing` now anchor on Newman 2010; "only earlier" and "none of the 5" removed; flesh-point list is 6 with 1 unseen-speaker test; Newman listed as excluded from the M03 count (no unnormalized comparison) |
+| 2 | accept in part | Li and Wang 2012 abstract (Procrustes speaker normalization, no recognizer); Wang et al. 2011 Sec. 2 (Procrustes distance removes location, scale, rotation; 91.7% vowel classification, speaker-dependent). AAM pose alignment is pose correction, not speaker normalization against an unnormalized system, so it stays outside the population. The JSLHR 2013 numbers have no source text in the collection and are not used | "By design" dropped; M03 ahead now rests on first demonstration only; Li and Wang 2012 and Wang et al. 2011 named in Verdict, M03 and Appendix; audit reasons for both same-group works corrected to "speaker-dependent Procrustes-distance classifier" |
+| 3 | accept | Lan et al. 2010: per-speaker z-score against global z-score, 12-fold held-out-speaker testing. The rerun recall sample with z-score terms (418 matches, 30 sampled) also found Seko et al. 2013 (supervised MAP adaptation in lipreading) | Population now 8: labelled adaptation 6 of 8, label-free 3 of 8, location 1 of 8, rotation and scale 0 of 8; slots n=8, matched=6; known-item recall 0.12 |
+| 4 | accept | Wrench and Richmond 2000, Sec. 1: tongue and jaw coils, German V1CV2 items | Zlokarnik now only an older data point in the Appendix, worded "tongue and jaw coils on German VCV items" |
+| 5 | accept | Kim et al. 2017 TASLP, Sec. IV: rotation most effective, scaling not appropriate, Procrustes alone slightly worse for WER (Table V) | Cited [later] in Verdict, M03 State of the art and Usual approach |
+| 6 | accept | Different metrics | Now stated as relative reductions: 9% PER against 87% phrase error, marked as own arithmetic |
+| 7 | accept | Kim 2017 TASLP Sec. III-A: "of an utterance of each speaker" | Per-utterance reading cited to Kim 2017; question now asks for confirmation |
+| 8 | accept | §2.2.1 against §2.2.2 scale definitions | New bullet "Scale factor" plus question |
+| 9 | accept | Length and wording | Body 6,703 characters; "pattern match, all years" now "keyword matches, all years"; `short` says "no earlier match on this task" |
