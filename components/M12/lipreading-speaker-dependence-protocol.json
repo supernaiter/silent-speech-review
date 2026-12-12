@@ -14663,6 +14663,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "a-diffusion-network-approach-to-visual-speech-recognition",
   "comparing-phonemes-and-visemes-with-dnn-based-lipreading",
   "deep-complementary-bottleneck-features-for-visual-speech-recognition",
   "exploring-roi-size-in-deep-learning-based-lipreading",
@@ -18698,6 +18699,143 @@
    "loc": "Sec. 3; Sec. 4",
    "quote": "The fMLLR is also applied to the features of the test speaker.",
    "work": "Almajai et al., ICASSP 2016, doi:10.1109/ICASSP.2016.7472172"
+  }
+ ],
+ "inclusion_rule_a-diffusion-network-approach-to-visual-speech-recognition": "Same 25 prior decoders as the M06 entry of this review; the 7 that evaluate on Tulips1 are labelled by evaluation partition (speaker-independent leave-one-speaker-out, other, not stated) and by whether they report an interval, standard deviation or significance test for their accuracy. Dated against 1999-08.",
+ "studies_a-diffusion-network-approach-to-visual-speech-recognition": [
+  {
+   "pids": [
+    "isca-luettin96_icslp"
+   ],
+   "year": 1996,
+   "partition": "speaker-independent, leave-one-speaker-out over 12 speakers",
+   "interval_or_test_reported": false,
+   "baseline": null
+  },
+  {
+   "pids": [
+    "isca-vanegas98_icslp"
+   ],
+   "year": 1998,
+   "partition": "speaker-independent, leave-one-speaker-out over 12 speakers",
+   "interval_or_test_reported": false,
+   "baseline": "quoted numbers from other papers"
+  },
+  {
+   "pids": [
+    "cited:gray1997dynamic"
+   ],
+   "year": 1997,
+   "partition": "not stated in the available record",
+   "interval_or_test_reported": null,
+   "baseline": null
+  },
+  {
+   "pids": [
+    "cited:luettin1997thesis"
+   ],
+   "year": 1997,
+   "partition": "speaker-independent, leave-one-speaker-out over 12 speakers",
+   "interval_or_test_reported": null,
+   "baseline": null
+  },
+  {
+   "pids": [
+    "cited:luettin1996statistical"
+   ],
+   "year": 1996,
+   "partition": "speaker-independent, leave-one-speaker-out over 12 speakers",
+   "interval_or_test_reported": null,
+   "baseline": null
+  },
+  {
+   "pids": [
+    "cited:movellan1995visual"
+   ],
+   "year": 1995,
+   "partition": "speaker-independent, leave-one-speaker-out over 12 speakers",
+   "interval_or_test_reported": null,
+   "baseline": null
+  },
+  {
+   "pids": [
+    "cited:movellan1996gabor"
+   ],
+   "year": 1996,
+   "partition": "not stated in the available record",
+   "interval_or_test_reported": null,
+   "baseline": null
+  }
+ ],
+ "usual_approach_a-diffusion-network-approach-to-visual-speech-recognition": {
+  "design": "speaker-independent leave-one-speaker-out over the 12 Tulips1 speakers, one accuracy per system, no interval or test",
+  "n": 5,
+  "tier": "confirmed (design labels per study, unique studies)",
+  "population_unique": 7,
+  "pids": [
+   "isca-luettin96_icslp",
+   "isca-vanegas98_icslp"
+  ],
+  "note": "5 of the 7 prior Tulips1 decoders use the 12-fold leave-one-speaker-out protocol (2 read, 2 Luettin works per the target statement, Movellan 1995 per its listing with the same experiment in oa-W2257285929 Table 5.7); 2 not stated; neither of the 2 read reports an interval or test."
+ },
+ "state_of_the_art_a-diffusion-network-approach-to-visual-speech-recognition": {
+  "pid": "isca-vanegas98_icslp",
+  "year": 1998,
+  "metric": "Tulips1 four-digit word accuracy, visual only, speaker-independent leave-one-speaker-out over 12 speakers (96 test utterances), 5-state word HMMs on intensity- and location-normalised 5x5 pixel blocks; best of a block-size and training-iteration grid scored on the same folds",
+  "value": 94.8,
+  "unit": "% correct",
+  "timing": "prior",
+  "confirmed_in_text": true,
+  "later_matched": [
+   {
+    "pid": "oa-W2257285929",
+    "year": 2007,
+    "value": 92.7,
+    "unit": "% WRR",
+    "metric": "Tulips1 leave-one-speaker-out, 96 tests, optical-flow features with HMM, 95% interval 87.5-95.83%"
+   },
+   {
+    "pid": "w1502046690-nitech",
+    "year": 2000,
+    "value": 94.8,
+    "note": "journal version of the same normalised-training result"
+   }
+  ],
+  "concurrent": [
+   {
+    "pid": "isca-baldwin99_avsp",
+    "value": 92.71,
+    "metric": "Tulips1, leave-one-speaker-out, Fril fuzzy rules"
+   }
+  ],
+  "note": "Later Tulips1 studies with an 80:10:10 random split (arxiv-2304.05440) or viseme targets (oa-W650851844) are not matched."
+ },
+ "read_fulltext_a-diffusion-network-approach-to-visual-speech-recognition": [
+  {
+   "pid": "isca-luettin96_icslp",
+   "role": "prior",
+   "loc": "Sec. 7, Table 1",
+   "quote": "The combination of both feature sets has lead to the best overall recognition accuracy of 90.6 %."
+  },
+  {
+   "pid": "isca-vanegas98_icslp",
+   "role": "sota",
+   "loc": "Sec. 5",
+   "quote": "a recognition rate of 94.8% and an error rate reduction of 76% were achieved"
+  },
+  {
+   "pid": "oa-W2257285929",
+   "role": "sota",
+   "loc": "Table 5.7",
+   "quote": "Our Method 92.7% [87.5%, 95.83%]",
+   "timing": "later",
+   "read": "at the matching passage"
+  },
+  {
+   "pid": "isca-vanegas98_icslp",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "one of 12 subjects was used for testing and the remaining 11 subjects were used for training"
   }
  ]
 }
