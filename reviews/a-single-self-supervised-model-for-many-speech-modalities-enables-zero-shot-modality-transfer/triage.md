@@ -1,0 +1,13 @@
+# Triage of the independent evaluation (2026-12-12)
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 (major) | applied | The arXiv first-public dates are 5 Jan 2022 for arxiv-2201.02184 and arxiv-2201.01763, and 14 Jul 2022 for the target: more than six months apart. Within the 2022-01 and 2023-01 bins, only arxiv-2201.10439 (25 Jan 2022) and arxiv-2301.01456 stay [concurrent]. | Window restated by day (prior before 2022-01-14). Population is now 261 prior and 26 [concurrent]; the usual design is 257 of 261, and designs (b) and (c) stay at 0. Updated: Verdict, Appendix, slots M03 (n 261, matched 257), audit slug keys, extra.json, linkedin.txt. Reference labels for [2] and [3] are corrected to prior, because the reference builder works at month level. |
+| 2 (major) | applied | Target App. B.4 / Table 15: "WER mean and standard deviation over five runs" for the two audio-visual fine-tuned models (29.57 +- 0.29 and 27.30 +- 0.12 on video). | "No run spread" removed from the text, slots M12, en limitations and notes (t21 replaced; t25-t27 added). The TED-LIUM3 gain now rests on the five-run means. The M12 next-step bullet is limited to the audio-fine-tuned zero-shot rows. |
+| 3 (major) | applied | AV-HuBERT with self-training is 26.9% (arxiv-2201.02184 Table 1), and 27.2 - 26.9 = 0.3. RAVEn gives 27.8 / 24.4 (arxiv-2212.06246 Table 2); VATLM gives 28.4 / 26.2 (arxiv-2211.11275 Table I). | Verdict sentence 1, standing (basis and today), short, the State of the art line ([concurrent] RAVEn and VATLM) and linkedin.txt. The standing field stays "level with the best"; the basis records level on audio-visual and audio input and 0.3 points behind on video. |
+| 4 (minor) | applied in part | The full claim is in Sec. 1. Makino et al. and Sari et al. are cited in both Sec. 1 and Sec. 2, so "Sec. 2" was not wrong, only incomplete. | Claim quoted in full; the location now reads "Sec. 1 and 2"; the text says WLAS undercuts only the bare "single model" wording. linkedin.txt softened. |
+| 5 (minor) | applied | AV-HuBERT Sec. 3: "dropout is applied to mask the full features of one modality; we refer to it as modality dropout", during pre-training. | M03 section credits pre-training dropout to AV-HuBERT. The ahead verdict rests on designs (b) and (c). Notes entry p16 added. |
+| 6 (minor) | applied | Table 15: video 29.57 to 27.30; noisy audio 20.25 to 15.43. | The overlap bullet uses the five-run gains, marked as own arithmetic. |
+| 7 (minor) | applied | Body was 7,049 characters before triage. | Body is 6,830 characters after the edits. |
+
+Counts: 7 findings; 6 applied, 1 applied in part, 0 rejected.
