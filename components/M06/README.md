@@ -9601,7 +9601,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`visual-dct-coefficient-selection.csv`](visual-dct-coefficient-selection.csv) (7345 slot-filled, 975 pattern match, usual design in 4, 6 read in full)
 - Inclusion rule: Visual-only or audio-visual speech recognizers of the population above, first public before 2002-03, each labelled from its own method section by visual feature family (appearance from mouth-region pixels, including DCT; or shape and contour parameters only) and, for DCT front ends, by the rule that selects or reduces the coefficients (highest energy over training data, highest variance, variance relative to the mean, PCA or LDA over all coefficients). Boundary: features only cited in related work do not count; a study with both shape and appearance features counts as appearance; DCT followed by LDA counts under its first selection rule; perception, synthesis, tracking-only and corpus papers excluded; versions merged.
-- Used in: [DCT-based video features for audio-visual speech recognition](../../reviews/dct-based-video-features-for-audio-visual-speech-recognition/)
+- Used in: [DCT-based video features for audio-visual speech recognition](../../reviews/dct-based-video-features-for-audio-visual-speech-recognition/), [Exploiting lower face symmetry in appearance-based automatic speechreading](../../reviews/exploiting-lower-face-symmetry-in-appearance-based-automatic-speechreading/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
