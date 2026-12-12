@@ -4208,6 +4208,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
 | Decoding covert speech for intuitive control of brain-computer | 2019 |  |
 
+## paired-modality-input-annealed-out-during-decoder-training
+
+- Table: [`paired-modality-input-annealed-out-during-decoder-training.csv`](paired-modality-input-annealed-out-during-decoder-training.csv) (1526 slot-filled, 32 pattern match, usual design in 2, 4 read in full)
+- Inclusion rule: Population: fMRI decoders that generate free text (captions or sentences) describing viewed natural images or videos; prior = first public before 2021-01, [concurrent] 2021-01 to 2022-01, [later] after 2022-01 (target first public 2021-07). Design compared: how a paired stimulus (image or audio) available only in training enters the training of the brain decoder: (a) brain map fitted separately to a fixed pretrained feature space, then a fixed caption generator, including a hard swap of the image encoder for the brain map; (b) random per-example mixing of modalities into one decoder; (c) the paired-stimulus features fed into the same decoder alongside the brain features with a weight annealed to zero during training. Boundary: decoders of heard, read or imagined language, retrieval or identification without generated text, imagery-only decoders, EEG, MEG and intracranial decoders, reviews, surveys and neuroscience analyses are excluded; versions of one study are merged; fMRI caption generators outside the collection found through the earliest caption work and its citing literature are added. Cross-signal check for design (c): two main-text keyword searches over every paper in the collection (any signal), each hit decided at the matching passage.
+- Used in: [A dual-channel language decoding from brain activity with progressive transfer training](../../reviews/a-dual-channel-language-decoding-from-brain-activity-with-progressive-transfer-training/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| MIND FORMER : S EMANTIC ALIGNMENT OF MULTI - SUBJECT F MRI FOR BRAIN DECODING | 2024 |  |
+| BrainChat: Decoding Semantic Information from fMRI using Vision-language Pretrained Models | 2024 |  |
+| Brain2Text Decoding Model Reveals the Neural Mechanisms of Visual Semantic Processing | 2025 |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| EmoMind: Decoding Affective Captions from Human Brain fMRI | 2026 |  |
+| BrainJanus: A Unified Model for Understanding and Generation across Brain, Vision, and Language | 2026 |  |
+| A dual-channel language decoding from brain activity with progressive transfer training | 2021 |  |
+| From Sight to Insight: A Multi-task Approach with the Visual Language Decoding Model | 2024 |  |
+| Mind Captioning: Evolving descriptive text of mental content from human brain activity | 2025 |  |
+| Generating Natural Language Descriptions for Semantic Representations of Human Brain Activity | 2016 |  |
+| Generation of Viewed Image Captions From Human Brain Activity Via Unsupervised Text Latent Space | 2020 |  |
+| A neural decoding algorithm that generates language from visual activity evoked by natural images | 2021 |  |
+
 ## per-talker-confusion-visemes
 
 - Table: [`per-talker-confusion-visemes.csv`](per-talker-confusion-visemes.csv) (3268 slot-filled, 139 pattern match, usual design in 0, 6 read in full)

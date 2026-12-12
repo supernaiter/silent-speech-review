@@ -1307,6 +1307,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "a-dual-channel-language-decoding-from-brain-activity-with-progressive-transfer-training",
   "brainchat-decoding-semantic-information-from-fmri-using-vision-language-pretrained-models",
   "decoding-the-multimodal-mind-generalizable-brain-to-text-translation-via-multimodal-alignment-and-adaptive-routing"
  ],
@@ -1520,6 +1521,92 @@
  "known_item_recall_brainchat-decoding-semantic-information-from-fmri-using-vision-language-pretrained-models": {
   "seeds": [
    "arxiv-2406.07584"
+  ],
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "missed": []
+ },
+ "inclusion_rule_a-dual-channel-language-decoding-from-brain-activity-with-progressive-transfer-training": "fMRI decoders whose output is free text describing viewed natural images or videos, scored against reference descriptions; prior = first public before 2021-01, [concurrent] 2021-01 to 2022-01, [later] after 2022-01 (target first public 2021-07). Design compared: the space the brain features are trained against (one fixed pretrained feature space; image and text targets together; a jointly trained image channel with no external pretraining). Boundary as in the topic rule: language-stimulus decoders, retrieval without generated text, image reconstruction, EEG, MEG and intracranial decoders, reviews and datasets excluded; versions merged; fMRI caption generators outside the collection added.",
+ "window_a-dual-channel-language-decoding-from-brain-activity-with-progressive-transfer-training": "prior before 2021-01; [concurrent] 2021-01 to 2022-01; [later] after 2022-01 (target first public 2021-07)",
+ "screen_a-dual-channel-language-decoding-from-brain-activity-with-progressive-transfer-training": [
+  {
+   "pid": "matsuo2016-acl",
+   "first_public": "2016-08",
+   "decision": "include",
+   "design": "one fixed pretrained feature space (VGGNet image features), image-caption model trained on 168,000 image-caption pairs",
+   "note": "outside the collection; ACL 2016 SRW, DOI 10.18653/v1/P16-3004; merged with arXiv:1802.02210; read at the design passage"
+  },
+  {
+   "pid": "takada2020-icip",
+   "first_public": "2020-10",
+   "decision": "include",
+   "design": "one fixed pretrained feature space (text latent space), then a caption generator",
+   "note": "outside the collection; ICIP 2020, DOI 10.1109/ICIP40778.2020.9191262; read at the abstract"
+  },
+  {
+   "pid": "doi-10.1002-hbm.25603",
+   "first_public": "2021-07",
+   "decision": "target",
+   "design": "jointly trained image channel (CNN on 32 x 32 images, no external pretraining described) blended into one language decoder, cosine alignment of the two encoders",
+   "note": "merged with pmc-8449118-dualchanlang"
+  },
+  {
+   "pid": "huang2021-neunet",
+   "first_public": "2021-08",
+   "decision": "concurrent",
+   "design": "not classified ([concurrent])",
+   "note": "same group, Neural Networks 2021, DOI 10.1016/j.neunet.2021.08.006"
+  }
+ ],
+ "prior_time_tally_a-dual-channel-language-decoding-from-brain-activity-with-progressive-transfer-training": {
+  "prior_unique": 2,
+  "designs": {
+   "one fixed pretrained feature space, then a caption generator": 2,
+   "image and text targets together": 0,
+   "jointly trained image channel without external pretraining": 0
+  },
+  "pids": [
+   "matsuo2016-acl",
+   "takada2020-icip"
+  ],
+  "note": "no fMRI caption decoder inside the collection is first public before 2021-01; the 14 prior studies of the topic table are all first public after the target"
+ },
+ "usual_approach_a-dual-channel-language-decoding-from-brain-activity-with-progressive-transfer-training": {
+  "design": "fMRI mapped to one fixed pretrained feature space (image or text), then a caption generator",
+  "n": 2,
+  "tier": "confirmed",
+  "population_unique": 2,
+  "pids": [
+   "matsuo2016-acl",
+   "takada2020-icip"
+  ]
+ },
+ "state_of_the_art_a-dual-channel-language-decoding-from-brain-activity-with-progressive-transfer-training": {
+  "pid": "arxiv-2606.30319",
+  "year": 2026,
+  "timing": "later",
+  "metric": "NSD brain captioning against COCO captions, test subjects 1, 2, 5 and 7; BLEU-4 (CIDEr 62.37)",
+  "value": 22.45,
+  "unit": "BLEU-4"
+ },
+ "read_fulltext_a-dual-channel-language-decoding-from-brain-activity-with-progressive-transfer-training": [
+  {
+   "pid": "doi-10.1002-hbm.25603",
+   "role": "target",
+   "loc": "Sec. 2.3; Sec. 2.3.1",
+   "quote": "To reduce the parameters of the CNN model, the natural image is downsampled to 32 × 32 × 3."
+  },
+  {
+   "pid": "arxiv-2606.30319",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "BrainJanus 63.20 44.10 31.25 22.45 20.21 46.91 62.37 13.10 42.12 94.8%"
+  }
+ ],
+ "known_item_recall_a-dual-channel-language-decoding-from-brain-activity-with-progressive-transfer-training": {
+  "seeds": [
+   "doi-10.1002-hbm.25603"
   ],
   "seeds_in_wiki": 1,
   "found": 1,
