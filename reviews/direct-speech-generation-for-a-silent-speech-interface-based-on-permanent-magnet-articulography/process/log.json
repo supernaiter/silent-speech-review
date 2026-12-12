@@ -1,0 +1,65 @@
+{
+ "slug": "direct-speech-generation-for-a-silent-speech-interface-based-on-permanent-magnet-articulography",
+ "stage": "final",
+ "steps": [
+  {
+   "step": "reading",
+   "by": "reader (language model)",
+   "output": "notes.json",
+   "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
+   "finished": "2026-12-12T02:35:04+00:00"
+  },
+  {
+   "step": "plan",
+   "by": "writer (language model)",
+   "output": "plan.json",
+   "what": "which of the 13 components the paper changes, and the topics to compare on",
+   "finished": null
+  },
+  {
+   "step": "field counts",
+   "by": "script",
+   "output": "topic tables under components/",
+   "what": "ledger search per topic: population, usual approach, candidate state of the art",
+   "finished": "2026-12-12T02:35:32+00:00"
+  },
+  {
+   "step": "draft",
+   "by": "writer (language model)",
+   "output": "draft.md, claims-draft.md",
+   "what": "review written from the notes and counts only; every claim mapped to a note or a count",
+   "finished": "2026-12-12T02:30:41+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-12T02:34:20+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-12T02:36:15+00:00"
+  }
+ ],
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 47 found, 0 missing, 12 unchecked (unstated, figure-only or no source)",
+  "topic counts M03-articulatory-speech-model-speaker-session-adaptation": "ok",
+  "topic counts M06-articulography-to-speech-synthesis": "ok",
+  "topic counts M08-articulatory-f0-prediction": "ok"
+ },
+ "inputs": {
+  "notes_sha256": "de2e8fc447ba2f5c7b6bde0e309f5728783c1101be8eede5111969bc61650cbd",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "method_sha256": "702806e32013d35a176e73807b42c4689d46a4dca1b860732dce3bfb23411183",
+  "method": "pipeline/SKILL.md"
+ },
+ "body_chars": {
+  "draft": 17868,
+  "final": 17889
+ }
+}
