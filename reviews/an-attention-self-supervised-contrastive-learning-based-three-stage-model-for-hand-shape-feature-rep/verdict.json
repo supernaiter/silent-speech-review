@@ -1,0 +1,12 @@
+{
+ "short": "No shared measure: 20.37% French phoneme error vs 38.5% for the best earlier system, but on an unstated split; label-free hand-encoder pretraining helps single frames, barely whole sentences.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "French one-cuer cued speech corpus (238 sentences recorded twice), continuous phoneme recognition without lexicon or language model, phoneme error counting insertions",
+  "paper": "20.37% phoneme error (random 80/20 split, repetition handling not stated) [@wang2021threestage]",
+  "prior_best": "38.5% phoneme error (61.5% accuracy with insertions, ten sentence-disjoint splits) [@liu2018tandem]",
+  "today": "24.8% phoneme error on the 238 distinct sentences, 4:1 split, another protocol [@liu2024ecocued]; the 20.37% was not rerun",
+  "basis": "The prior systems keep repeated sentences on one side of the split while the paper does not say so, and shuffling repetitions adds more than 8 points on this corpus; the paper's own noisy-label baseline with the same decoder already reaches 23.27%."
+ },
+ "position": "On the one-cuer French corpus the paper [@wang2021threestage] reports 20.37% phoneme error against 38.5% for the best earlier system, which kept each sentence's two recordings on one side of the split [@liu2018tandem]; the paper does not say where its repetitions go, so there is no shared measure, and the best later French figure, 24.8% [@liu2024ecocued], is on another protocol. The changed component is the hand-shape encoder's training: contrastive pretraining on unlabelled hand crops before fine-tuning on manually labelled frames is absent from all 6 earlier cued speech systems (Appendix), and with labels matched it adds 2.07 to 8.63 points of single-image accuracy (Table 2) <!--calc-->. It is ahead by design, but on French it nearly vanishes at sentence level: 0.93 points of hand-shape correctness and 2.9 points of phoneme error over a noisy-label encoder with the same decoder (Tables 3-4) <!--calc-->. That noisy-label row already reaches 23.27%, so about 15 of the 18 points of nominal lead over the HMM system come from the CTC-trained recurrent-attention decoder and the unstated split <!--calc-->. The claim that \"all modules\" matter rests on French differences of 0.04 and 0.11 points, inside the test-set uncertainty <!--calc-->."
+}

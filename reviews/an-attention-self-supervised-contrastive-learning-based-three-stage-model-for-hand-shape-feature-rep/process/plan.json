@@ -1,0 +1,32 @@
+{
+ "target": "arxiv-2106.14016",
+ "first_public": "2021-06",
+ "changed": {
+  "M03": "hand-shape encoder trained by contrastive self-supervision on unlabelled hand crops, fine-tuned on manually annotated frames (10% of the training set), then a BiLSTM plus self-attention sequence module trained with CTC"
+ },
+ "incidental": {
+  "M12": "random 80/20 split of a corpus of repeated sentences; repetition handling and spread over five partitions not stated; the ablation differences on French are smaller than the test uncertainty"
+ },
+ "unchanged": {
+  "M01": "French LM and British CA corpora from Liu et al.; four new British cuers shared with the concurrent same-group distillation paper",
+  "M02": "phoneme sequence labels; hand-shape frame labels from audio segmentation (Liu et al. 2018) plus a manually re-annotated subset",
+  "M04": "recorded cuers producing sentences",
+  "M05": "RGB video",
+  "M06": "lip ROI (dlib), hand ROI (YOLOv5), hand position coordinates, concatenated (Liu et al. 2018 three-stream layout)",
+  "M07": "no lexicon or language model",
+  "M08": "phoneme sequence",
+  "M09": "none",
+  "M10": "none",
+  "M11": "corpus transcriptions; forced alignment with manual post-check for the new British cuers",
+  "M13": "not reported"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "cued-speech-auxiliary-alignment-losses",
+   "reuse": "components/M03/cued-speech-auxiliary-alignment-losses.json (append slug-suffixed keys only)",
+   "inclusion_rule": "Automatic cued speech recognition systems first public before 2020-12, classified by how the hand-shape stream is obtained and trained: no hand-shape stream; finger-marker coordinates; CNN supervised on audio-derived hand-shape labels; self-supervised pretraining then manual labels. Boundary: ImageNet initialisation trained end to end from sentence labels is a separate class; general self-supervised image methods outside cued speech are outside the population.",
+   "metric": "phoneme error rate including insertions on the French LM corpus; single-image and continuous hand-shape accuracy"
+  }
+ ]
+}
