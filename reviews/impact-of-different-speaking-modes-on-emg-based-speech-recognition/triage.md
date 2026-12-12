@@ -1,0 +1,14 @@
+# Triage: Impact of Different Speaking Modes on EMG-based Speech Recognition
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | Sec. 4.1: Cross-Modal Labeling force-aligns the silent utterance with audible-EMG models; only Mapped Labels transfers timing from the paired utterance. The audit called the target "transfer" but called the same procedure in Janke et al. 2010 "no transfer". | The component is renamed "silent sub-word labels bootstrapped from the audible mode", with both variants described separately. The verdict now holds for both: 0 of 9 earlier studies use either. Janke et al. 2010 is recorded as the same design as Cross-Modal Labeling. Changed in the Verdict, the M02 section, slots, the M02 audit decisions and tally, and the Appendix. |
+| 2 | accept in part | Tran et al. 2008, Sec. 3: NAM whisper is aligned to the paired speech using transcriptions, and voicing labels come from the speech. It is an acoustic signal. | The M02 section names it as the closest earlier transfer in another signal and justifies the boundary in one sentence: whisper is acoustic and aligns to speech; silent EMG has no acoustic trace. "Ahead by design" is kept for silent articulation. Also added to the audit (read, role prior), the Appendix and refs. |
+| 3 | accept | Jorgensen et al. 2003 was already in the M03 audit as a prior silent-only EMG recognizer. Manabe and Zhang 2004, Kumar et al. 2004 and Betts and Jorgensen 2006 are known isolated-word or vowel silent-EMG recognizers outside the collection. | The population grows from 5 to 9 studies, all isolated words or vowels with their own labels. Updated in the Verdict, M02, the table ("9 of 9"), the Appendix, the audit and extra.json. The standing is unchanged. |
+| 4 | accept | Sec. 5: "first results on training and testing continuous-speech EMG-based recognizers for silent speech". | The Verdict's first sentence credits the claim to the authors (Sec. 5), then gives the 9-of-9 confirmation. |
+| 5 | accept | Wand et al. 2014, Table 4, total row: 48.29%. | The M03 state of the art now reads "best same-design value 47.13% (2011)" and adds 48.29% (2014). Wand 2014 is added to refs. |
+| 6 | accept | 30.10% comes from 190 training sentences; 16.79% from an 11-session speaker; "above 80%" from 40-sentence pilot sessions; 47.13% is a mean. | The Verdict pairs the practised speakers' values and the means, with training-set sizes. Updated in the standing as well. |
+| 7 | accept | Sec. 4.1 says "the majority of speakers", without naming the method or limiting it to the pilot speakers. | Reworded to "most speakers stay above 80%" in the Verdict and the standing. |
+| 8 | accept in part | Lee et al. 2023 uses DTW alignment for EEG. It is listed as read in the M02 topic table, so it has to be cited. | Now cited in the M02 State of the art as a cross-signal later use of DTW transfer, not only in the Appendix. |
+
+Counts: 6 accepted, 2 accepted in part, 0 rejected.
