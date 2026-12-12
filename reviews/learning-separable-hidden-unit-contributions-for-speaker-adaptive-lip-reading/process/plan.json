@@ -1,0 +1,72 @@
+{
+ "target": [
+  "arxiv-2310.05058",
+  "bmvc23-separable-vsr"
+ ],
+ "first_public": "2023-10",
+ "window": "prior before 2023-04; [concurrent] 2023-04 to 2024-04; [later] after 2024-04",
+ "population": "one filtered lip-reading decoder population: 384 prior, 59 [concurrent], 244 [later], 57 date unresolved",
+ "slots": {
+  "M01": {
+   "class": "unchanged",
+   "lineage": "GRID read sentences, LRW broadcast words; new Mandarin news set"
+  },
+  "M02": {
+   "class": "unchanged",
+   "lineage": "text labels; speaker-identity labels added for triplet losses"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "visual-speech-speaker-adaptation",
+     "reuse": "components/M03/visual-speech-speaker-adaptation.json",
+     "inclusion_rule": "The one filtered lip-reading decoder population dated against 2023-10, classified by the speaker-adaptation design its text names, including hidden-unit scaling or feature modulation from a speaker representation; mention counts, versions once, target excluded; speaker-vector and modulation matches classified by design.",
+     "pattern": "full-text design regexes over the population",
+     "design_field": "full-text pattern counts",
+     "metric": "LRW-ID word accuracy and GRID WER at 0, 1, 3, 5 minutes of adaptation"
+    }
+   ]
+  },
+  "M04": {
+   "class": "unchanged",
+   "lineage": "offline clips"
+  },
+  "M05": {
+   "class": "unchanged",
+   "lineage": "mouth crops"
+  },
+  "M06": {
+   "class": "unchanged",
+   "lineage": "the group's ResNet-18 + BiGRU lip reader"
+  },
+  "M07": {
+   "class": "unchanged",
+   "lineage": "GRID decoding not stated"
+  },
+  "M08": {
+   "class": "unchanged",
+   "lineage": "words, sentences, characters"
+  },
+  "M09": {
+   "class": "unchanged",
+   "lineage": "offline"
+  },
+  "M10": {
+   "class": "unchanged",
+   "lineage": "offline"
+  },
+  "M11": {
+   "class": "unchanged",
+   "lineage": "LRW-ID labels from user-dependent padding"
+  },
+  "M12": {
+   "class": "incidental",
+   "note": "loss and module ablations decided by 0.01-0.18 points with no repeated runs; table cell only, discussed under claims"
+  },
+  "M13": {
+   "class": "incidental",
+   "note": "full fine-tuning per speaker against parameter-efficient priors; discussed in the M03 section"
+  }
+ }
+}

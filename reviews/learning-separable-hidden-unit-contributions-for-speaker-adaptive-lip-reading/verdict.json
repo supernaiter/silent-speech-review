@@ -1,0 +1,12 @@
+{
+ "short": "Best LRW-ID speaker adaptation when posted (90.45% vs 89.99%), tied on GRID, since passed; the gain is about half a point and adapts a full model copy per speaker.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Labelled speaker adaptation of a lip reader with 5 minutes per unseen speaker: LRW-ID 20 speakers (word accuracy) and GRID speakers 1, 2, 20, 22 (WER)",
+  "paper": "90.45% (LRW-ID), 3.59% WER (GRID)",
+  "prior_best": "89.99% on LRW-ID by prompt tuning [@kim2023prompt]; 3.60% WER on GRID by full fine-tuning in the same paper (prompt tuning 3.80%)",
+  "today": "91.17% and 2.73% WER by [concurrent] He et al. [@he2024speaker], five draws; full fine-tuning of their model 91.13% and 2.51%",
+  "basis": "Same speakers, splits and adaptation minutes in all compared papers; the LRW-ID lead is 0.46 points with no repeated runs and the GRID lead over prior full fine-tuning is 0.01 points."
+ },
+ "position": "When posted in October 2023 the paper [@luo2023separable] held the best LRW-ID result for 5-minute speaker adaptation, 90.45% against 89.99% for prompt tuning [@kim2023prompt], and tied the best GRID result, 3.59% WER against 3.60% for full fine-tuning in that same paper; [concurrent] He et al. [@he2024speaker] now report 91.17% and 2.73% on the same speakers and minutes. Speaker adaptation (M03) is ahead by design: none of the 384 earlier lip-reading decoders scales visual hidden units with weights predicted from the clip's own speaker features (Appendix); the closest use additive visual i-vectors [@kandala2019speaker] or per-speaker padding or prompts on a frozen model [@kim2022udp], [@kim2023prompt]. The gain is real but small, 0.40 to 0.69 points over the paper's own fine-tuned baseline on LRW-ID (Table 4), and it comes with a full model copy per speaker, while the prompt baseline it beats keeps the model frozen. The abstract's \"consistently outperforms existing methods\" fails on GRID without labelled adaptation data (Table 5), and the ablations are decided by 0.01 to 0.18 points with no repeated runs."
+}
