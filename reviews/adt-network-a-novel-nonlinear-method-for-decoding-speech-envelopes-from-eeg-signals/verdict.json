@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best earlier envelope decoder (r 0.168 vs 0.159 retrained HappyQuokka; tie on unseen listeners); the anticausal mask helps, but the released code does not enforce it.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "subject-independent speech-envelope regression from 64-channel listening EEG, SparrKULee held-out segments of training subjects (per-recording 80/10/10 split), mean of per-subject Pearson r; unseen DTU listeners as a second test",
+  "paper": "0.168 Pearson r on SparrKULee, 0.167 on DTU [@liu2024adt]",
+  "prior_best": "HappyQuokka [@piao2023]: 0.159 when retrained in the paper's pipeline without its subject-identity input (0.152 on DTU, difference not significant); 0.1895 on the official within-subject challenge test, another split",
+  "today": "0.170 Pearson r on held-out stories of SparrKULee training subjects, HappyQuokka retrained 0.162 [@thakkar2026decaf], a tie",
+  "basis": "Same corpus, subject-independent models, mean of per-subject r and a retrained HappyQuokka on each side; the 0.009 lead comes from one network per model and is smaller than the 0.023 gap between two labs' retrainings of VLAAI, and it is not significant on DTU."
+ },
+ "position": "At publication (October 2024) ADT's mean Pearson r of 0.168 on held-out speech of SparrKULee training subjects was level with the best earlier system, HappyQuokka, which scored 0.159 when the authors retrained it in their pipeline [@liu2024adt] and 0.1895 on the official within-subject challenge test, a different split [@piao2023]; today the best value under ADT's condition is 0.170 [@thakkar2026decaf], a tie. The changed component, the decoder (M06), is standard: restricting reconstruction to EEG at and after each stimulus sample is the convention of linear backward decoders, which ADT moves into transformer attention; the gain it measures is real against its own unmasked and causal variants (0.168 vs 0.161 and 0.146), but the released model does not enforce the restriction it describes. The lead over HappyQuokka (0.009 on SparrKULee, not significant on unseen DTU listeners) comes from one trained network per model and a HappyQuokka stripped of its subject-identity input. The frequency-band conclusions rest on zeroing kernels in a trained network, which measures fragility, not band importance."
+}
