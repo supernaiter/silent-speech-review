@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **896 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-12.
+Reviews of **897 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-12.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (32) · [Surface EMG](#surface-emg) (60) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (346) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (8) · [Lip & face video](#lip--face-video) (377) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (33) · [Other sensors](#other-sensors) (31)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (32) · [Surface EMG](#surface-emg) (60) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (346) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (8) · [Lip & face video](#lip--face-video) (378) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (33) · [Other sensors](#other-sensors) (31)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 874; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 875; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms](reviews/a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio/) (2026). 3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.
@@ -834,6 +834,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2019 | [Understanding Pictograph with Facial Features: End-to-End Sentence-Level Lip Reading of Chinese](reviews/understanding-pictograph-with-facial-features-end-to-end-sentence-level-lip-reading-of-chinese/) |  |  | Not stated | Not stated | Not stated |  |
 | 2019 | [Video-Driven Speech Reconstruction using Generative Adversarial Networks](reviews/video-driven-speech-reconstruction-using-generative-adversarial-networks/) | Speech synthesis from silent video | GRID corpus | Both | Not stated | Offline | Seen GRID speakers: ASR WER 26.6%, STOI 0.518 (Lip2AudSpec 32.5%, 0.446), PESQ 1.71 below Lip2AudSpec 1.82; without the perceptual loss WER 83.3%. Unseen speakers: WER 40.5%, STOI 0.445, PESQ 1.24. |
 | 2018 | [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](reviews/audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) | Sentence-level audio-visual speech recognition (LRS2) | Open; LRS2 test vocabulary 1,698 words | Thousands of BBC speakers; speaker overlap across splits not stated | Not stated | Voiced speech | 7.0% LRS2 audio-visual WER (early fusion) against 8.3% audio-only and 63.5% visual-only |
+| 2018 | [Audio-visual speech-processing system for Polish applicable to human-computer interaction](reviews/audio-visual-speech-processing-system-for-polish-applicable-to-human-computer-interaction/) |  |  | Not stated | Not stated | Not stated |  |
 | 2018 | [Building Large-vocabulary Speaker-independent Lipreading Systems](reviews/building-large-vocabulary-speaker-independent-lipreading-systems/) |  |  | Not stated | Not stated | Not stated |  |
 | 2018 | [Can DNNs Learn to Lipread Full Sentences?](reviews/can-dnns-learn-to-lipread-full-sentences/) | Sentence-level visual-only lip reading, 12-class viseme accuracy | About 6000 words (TCD-TIMIT) | Speaker dependent, 59 volunteers | Not stated | Offline | 66.27% viseme accuracy vs 46.61% earlier best; zero-input decoder 45.87% |
 | 2018 | [Deep Audio-Visual Speech Recognition](reviews/deep-audio-visual-speech-recognition/) | Sentence-level lip reading and audio-visual speech recognition | Open vocabulary; 1,693-word LRS2-BBC test vocabulary | Not stated | Not applicable | Offline | 48.3% WER video-only (LRS2-BBC, +LM); 8.2% audio-visual clean; 23.6% audio-visual in 0 dB babble |
