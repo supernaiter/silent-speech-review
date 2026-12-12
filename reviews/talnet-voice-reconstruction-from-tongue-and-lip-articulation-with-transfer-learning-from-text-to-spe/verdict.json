@@ -1,0 +1,12 @@
+{
+ "short": "First multi-speaker tongue-and-lip voice reconstruction on TaL80 (36.5% WER vs 53.5% baseline); the text-to-speech decoder transfer is new, but its gain also needs scheduled sampling.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "open-vocabulary voice reconstruction from ultrasound and lip video, 75 TaL80 speakers, 24 shared test sentences each, ESPnet ASR WER",
+  "paper": "36.5% WER (Table 1)",
+  "prior_best": null,
+  "today": null,
+  "basis": "No earlier result on TaL80; the [concurrent] corpus baseline of the same group scores 53.5% [@ribeiro2021tal]; the [later] Zheng et al. report 17.309% vocalized WER against 26.890% for a TaLNet re-run under another recognizer and test set [@zheng2023pseudo], so no later value is matched."
+ },
+ "position": "TaLNet [@zhang2021talnet] gave the first result beyond the [concurrent] corpus baseline for multi-speaker voice reconstruction from ultrasound and lip video on the 75 TaL80 speakers: 36.5% ASR WER (Table 1) against 53.5% for that baseline from the same group on the same split and recognizer [@ribeiro2021tal], a 17.0-point or 32% relative drop; no later paper reports that split and recognizer, and under its own protocol the [later] work of Zheng et al. lowers a TaLNet re-run without per-speaker fine-tuning from 26.890% to 17.309% vocalized WER (one test utterance per speaker, commercial recognizer) [@zheng2023pseudo]. The gain comes from the training recipe (M03): transferring a decoder trained on 460 hours of LibriTTS, which is ahead, because none of the 35 earlier neural articulatory- or video-to-speech systems transfers an acoustic decoder trained on an external speech corpus (Appendix); an external vocoder appears earlier only in brain-to-speech work [@angrick2019ecog]. The Tacotron 2 style decoder (M06) is standard: Lip2Wav [@prajwal2020lip2wav] and LipSound [@qu2019lipsound] used such decoders for lip video earlier. The main overreach: the 19.4-point gain needs both transfer and scheduled sampling, since removing either brings WER back to baseline level (55.9% and 54.3%, Tables 1 and 3), and the model with neither is not reported. The silent-speech result (77.3% WER, Table 4) does not support the word \"promising\"."
+}
