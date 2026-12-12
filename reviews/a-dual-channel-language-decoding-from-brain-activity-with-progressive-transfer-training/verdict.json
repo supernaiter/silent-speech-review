@@ -1,0 +1,12 @@
+{
+ "short": "No shared benchmark: a mean word-vector similarity of about 0.62 on unreleased data cannot be ranked. Its gradual image-to-brain training schedule helps slightly but extends known designs.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Sentence decoding from fMRI of viewed ImageNet images (five subjects, 250 test images, data not released with the paper), scored by Word2vec cosine similarity against annotator sentences",
+  "paper": "Mean WCS about 0.62 from whole visual cortex over five subjects (Fig. 10) [@huang2021dualchannel]",
+  "prior_best": null,
+  "today": null,
+  "basis": "No numeric result on a shared measure: DC-LDM reports means only for WCS on data not released with the paper; the earlier fMRI caption generators [@matsuo2016generating] [@takada2020generation] used other data and metrics; the best captioner found today reaches BLEU-4 22.45 against COCO captions on NSD [@wu2026brainjanus], a different benchmark."
+ },
+ "position": "DC-LDM's headline, a five-subject mean Word2vec cosine similarity (WCS) of about 0.62 between decoded and annotator sentences (Fig. 10), set against a training-text reference shown only as histograms (Fig. 5) [@huang2021dualchannel], has no numeric counterpart on a shared measure: the two earlier fMRI caption generators used other data and metrics [@matsuo2016generating] [@takada2020generation], the data were not released with the paper (Data availability), and the best fMRI captioner found today reaches BLEU-4 22.45 against COCO captions on NSD (Table 2) [@wu2026brainjanus]. The changed training schedule feeds training-only image features into the same language decoder and anneals their weight from 0.5 to 0; it is standard, a scheduled version of Matsuo et al.'s hard swap from image to brain encoder [@matsuo2016generating] and of the mixed-modality and scheduled-sampling training already used in lip reading [@chung2017lip]. It beats holding the image weight at 0 in all five subjects, about 0.62 against 0.58, significant by the authors' paired t test but with no repeated runs (Fig. 8; Sec. 3.4). The decoder's image bridge is standard, but unlike both earlier systems it uses no outside image-caption knowledge: its image CNN sees 32 × 32 copies of the 2,500 training pictures (Sec. 2.3.1). The claim that earlier visual decoding produced only category tags (Sec. 1) omits sentence generation from fMRI in 2016 [@matsuo2016generating]."
+}
