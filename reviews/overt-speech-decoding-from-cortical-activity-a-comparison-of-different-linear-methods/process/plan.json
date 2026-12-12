@@ -1,0 +1,39 @@
+{
+ "target": "doi-10.3389-fnhum.2023.1124065",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Overt reading and repetition of French sentences from the BY2014 corpus, one epilepsy-monitoring participant",
+  "M02": "Participant's own audio (Mel cepstrum, F0); articulatory targets borrowed from a reference speaker's EMA",
+  "M03": "Per-participant training; articulatory-to-acoustic DNN pretrained on BY2014 and fine-tuned",
+  "M04": "Overt speech, offline",
+  "M05": "72-electrode clinical ECoG grid, 0-200 Hz features",
+  "M07": "No lexicon or language model",
+  "M08": "Mel cepstrum and F0 to an MLSA vocoder",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Recorded audio; articulatory reference from DTW alignment to another speaker",
+  "M13": "Clinical ECoG, offline, real-time compatibility asserted"
+ },
+ "population": "Human decoders reconstructing continuous speech acoustics from intracranial recordings during speech production, first public before 2022-12 (target 2023-06); keyword pool of the intracranial-synthesis decoder table plus target-cited decoders; versions merged.",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "intracranial-synthesis-decoder-architecture",
+   "inclusion_rule": "Prior population classified by the regression model run (deep network; linear incl. Kalman and LDA on quantized bins; unit selection), and for linear decoders whether PLS is run.",
+   "pattern": "topic table pool, appended",
+   "design_field": "per-study label from method passages",
+   "metric": "per-sentence or per-trial Pearson correlation of decoded spectral features"
+  },
+  {
+   "slot": "M06",
+   "topic": "articulatory-intermediate",
+   "inclusion_rule": "Pathways that decode an explicit articulatory representation from a non-acoustic signal and then convert it to acoustics or symbols, at the target's date; articulatory reference source and first-stage decoder family recorded.",
+   "pattern": "topic table pool, appended",
+   "design_field": "per-study label from method passages",
+   "metric": "direct vs articulatory-route difference on the same participants"
+  }
+ ]
+}

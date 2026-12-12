@@ -1,0 +1,12 @@
+{
+ "short": "Linear ECoG decoders reach 0.46 correlation on sentences, below earlier deep-network results (0.69) and today's 0.817; PLS adds nothing, and the scores include silence.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "continuous spectral-feature reconstruction from intracranial recordings during overt speech, scored by Pearson correlation between decoded and true spectral features",
+  "paper": "median per-sentence correlation 0.46 for the 25 Mel-cepstral coefficients (ridge and PLS), one ECoG participant, 641 sentences, 10-fold cross-validation (§3.1)",
+  "prior_best": "r up to 0.69 on log-mel spectrograms, deep network, six ECoG participants, single words [@angrick2019speech]",
+  "today": "spectrogram PCC 0.817, subject-specific transformer, 43 ECoG participants, words [@chen2024subject]",
+  "basis": "No earlier or later study reports Mel-cepstral correlation on the same task, so the comparison uses the nearest spectral-correlation results, which differ in representation, unit (words vs sentences) and averaging."
+ },
+ "position": "The paper's [@legodais2023overt] linear decoders reach a median per-sentence Mel-cepstrum correlation of 0.46 from one participant's ECoG, below the best earlier intracranial spectral reconstruction (r up to 0.69, log-mel, deep network [@angrick2019speech]) and today's 0.817 over 43 participants [@chen2024subject] [later]; both use other spectral representations, so the gaps are indicative. The decoder (M06), its one changed component, is standard: 7 of 17 earlier intracranial speech synthesizers were already linear (Appendix), and the PLS variant it adds gives the same 0.46 as ridge regression. The articulatory route follows its one intracranial prior [@anumanchipalli2019speech] with a linear first stage and another speaker's trajectories, so its loss to direct decoding (0.40 against 0.46) says nothing about articulatory intermediates as such, as the authors concede (§4). The abstract's \"never\" for linear decoding of articulatory movements from intracranial activity overlooks a study the paper cites [@conant2018human]. Scores include 500 ms of silence at each sentence end against a shuffled-sample chance (§2.1.2.3, §2.6.4.2), so \"well above chance\" does not show spectral detail beyond speech versus silence, the part an earlier linear baseline captured [@verwoert2022dataset]."
+}
