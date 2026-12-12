@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Mined YouTube and TED video"
+     ],
+     "field": "Recorded speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Recipe of Makino 2019."
+    },
+    "M02": {
+     "choice": [
+      "100k h captions agreeing with ASR"
+     ],
+     "field": "Transcribed video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Mining from Makino 2019 and Shillingford 2018."
+    },
+    "M03": {
+     "choice": [
+      "YouTube pre-training, LRS3 fine-tuning"
+     ],
+     "field": "Fine-tune on target corpus",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Recipe of Serdyuk 2022."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech"
+     ],
+     "field": "Overt speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark speech."
+    },
+    "M05": {
+     "choice": [
+      "128x128 mouth crop, downsampled to 64x64"
+     ],
+     "field": "Mouth crop",
+     "matched": null,
+     "verdict": "standard",
+     "note": "MediaPipe face detector."
+    },
+    "M06": {
+     "choice": [
+      "Linear projection; 16-layer 1024-d Conformer"
+     ],
+     "field": "Spatiotemporal convolution front end",
+     "n": 14,
+     "matched": 12,
+     "verdict": "ahead",
+     "note": "Ahead by design; gain is throughput, ViT reaches 13.2% with longer training."
+    },
+    "M07": {
+     "choice": [
+      "No external LM"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Comparators differ in LM use."
+    },
+    "M08": {
+     "choice": [
+      "Characters (RNN-T)"
+     ],
+     "field": "Characters or subwords",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Decoder of Makino 2019."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 test; internal MEET360"
+     ],
+     "field": "LRS3 test",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Training set and MEET360 not public."
+    },
+    "M12": {
+     "choice": [
+      "One WER per system, no spread"
+     ],
+     "field": "One WER, no spread",
+     "n": 14,
+     "matched": 11,
+     "verdict": "standard",
+     "note": "0.4-point gap to long-trained ViT within two-run noise."
+    },
+    "M13": {
+     "choice": [
+      "TPU latency, memory, train speed"
+     ],
+     "field": "–",
+     "matched": null,
+     "verdict": "standard",
+     "note": "TPU profiling only."
+    }
+   }
+  }
+ ]
+}
