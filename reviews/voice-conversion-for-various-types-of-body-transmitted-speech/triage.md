@@ -1,0 +1,10 @@
+# Triage: Voice Conversion for Various Types of Body Transmitted Speech
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accepted | Vu et al. 2007 Sec. 1 and its references name Tamiya and Shimamura 2004 (doi 10.21437/Interspeech.2004-378, inverse filtering) and two 2006 studies by Vu et al. (J. Signal Processing 10(6); ICCE 2006, doi 10.1109/CCE.2006.350802); Shimamura and Tamiya 2005 (doi 10.1109/MWSCAS.2005.1594483) is a reconstruction filter. A further search found Shimamura et al. 2006 (doi 10.1109/ISSPIT.2006.270876, neural network) and Vu et al. 2008 (doi 10.1109/CCE.2008.4578960, blind LP model, June 2008). Prior population restated as 9: 6 learned mappings, 3 reconstruction filters. Verdict M06 unchanged (standard). | Verdict, M06 usual approach, claims bullet, Appendix M06, slots M06, audits (usual_approach, prior_time_tally), refs, extra.json setting, verdict.json basis |
+| 2 | accepted | Earlier same-group converters of murmur, whisper and artificial-source speech (Toda and Shikano 2005; Nakagiri et al. 2006; Nakamura et al. 2006-2008, four papers) and Tran et al. 2008 are in the collection; none takes soft voiced input. M04 denominator is now 16. Verdict unchanged (ahead). | Verdict, M04 usual approach and verdict, Appendix M04, slots M04, M04 audit |
+| 3 | accepted in part | The M06 population already classifies all 10 later voiced converters through 2026, none with soft input; the sentence is now bounded to that population rather than a new all-years keyword search. | M04 state of the art, Appendix M04, M04 audit later_soft_input |
+| 4 | accepted | Sec. 4.1 applies the global linear F0 transform only in soft-to-normal conversion. | Verdict sentence on the 3.15 against 2.15 contrast |
+| 5 | accepted | Values are read from the Fig. 2 bars; derived gains now rounded and marked "about", with the source stated once. | M06 and M04 evidence paragraphs, verdict.json standing.paper |
+| 6 | accepted | Duplicate collection link for the same Medabalimi paper. | refs.json (one pid kept) |

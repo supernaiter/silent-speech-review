@@ -1,0 +1,1743 @@
+{
+ "topic": "body-conducted-voiced-speech-conversion",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(bone|throat|body|tissue|skin)[- ]?(conduct|transmit|microphone|mic\\b)|NAM microphone|laryngophone",
+ "scope": "ledger",
+ "fulltext_pattern": "((bone|body|tissue|skin)[- ](conducted|transmitted) (normal |voiced )?speech|throat[- ]microphone (speech|signal|recording)s?).{0,120}(enhanc|restor|convers|mapping|reconstruct|equaliz)",
+ "inclusion_rule": "Systems that convert or enhance voiced (phonated) speech picked up by a body-conducted sensor (bone, throat, tissue or NAM microphone, in-ear or forehead sensor) into air-conducted-like speech audio, using the conducted channel alone at use time; merged by real title; every enhancement work the target cites decided. Candidates: records whose component text names a bone, throat, body, tissue or skin-conducted sensor, a NAM microphone or a laryngophone, plus records whose main text names body-conducted or throat-microphone speech within 120 characters of enhancement, restoration, conversion, mapping, reconstruction or equalization (whole collection). Boundary: recognizers, speaker recognition, systems that also use an air microphone at use time, unvoiced input (murmur, whisper), artificial-source input (electrolarynx), conversion in the reverse direction, sensor development, analyses, corpora, reviews and same-group overviews that restate earlier results are excluded; years checked for records without one. Classified by how the spectral mapping is obtained (fixed or reference-derived filter, or a mapping learned from paired body and air recordings) and where the excitation or F0 comes from (kept from the body-conducted input, or predicted).",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 108,
+  "string_match_unique": 95,
+  "fulltext_only_folders": 2
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.architecture={'architecture': 'd-dccrn'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.10324"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='parameter_count_million': 438.25}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.10324"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture=passive mechanical/acoustic design (no algorithmic processing described)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "asa2006-nakajima-urethane-nam-mic"
+    ]
+   },
+   {
+    "design": "representation_kind=neural_features",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-embc.2014.6945189"
+    ]
+   },
+   {
+    "design": "representation_kind=cepstral",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-anand09_interspeech"
+    ]
+   },
+   {
+    "design": "representation_kind=mfcc",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-buera08_interspeech"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture=lvcsr hub4 baseline + unsupervised mllr adaptation; 6153-word vocab",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-graciarena04_interspeech"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture=julius 20k japanese dictation; initial models si/gi 3000-state ptm hmms",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-heracleous04_interspeech"
+    ]
+   },
+   {
+    "design": "representation_kind=25-dim acoustic feature vectors (12 mfcc + 12 delta-mfcc + delta-power)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-heracleous05_interspeech"
+    ]
+   },
+   {
+    "design": "representation_kind=25-dim (12 mfcc + 12 dmfcc + de)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-heracleous05b_interspeech"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "MOS|opinion|PESQ|LSD|distortion",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "MOS listeners",
+   "value": 10,
+   "unit": "person",
+   "raw": "ten",
+   "pid": "doi-10.1109-icassp.2009.4960405",
+   "year": 2009,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "melCepstralDistortion",
+   "value": 7.37,
+   "unit": "dB",
+   "raw": "7.37",
+   "pid": "isca-nakagiri06_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "melCepstralDistortion",
+   "value": 6.7,
+   "unit": "dB",
+   "raw": "6.7",
+   "pid": "isca-nakamura06b_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "cepstral distortion monophone decoded (from 6.76)",
+   "value": 6.66,
+   "unit": "db",
+   "raw": "6.66 dB",
+   "pid": "w-2246823171",
+   "year": 2010,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "opinion-test listeners",
+   "value": 6,
+   "unit": "person",
+   "raw": "six",
+   "pid": "doi-10.21437-interspeech.2015-583",
+   "year": 2015,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LSD PDHM-G",
+   "value": 3.92,
+   "unit": "dB",
+   "raw": "3.92",
+   "pid": "arxiv-1804.05937",
+   "year": 2013,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Fig.8 plotted-axis label 20 dB for pesq enhanced (visually estimated; §5.2 prose lists a different signed noise-level set)",
+   "value": 3.5,
+   "unit": "instrument_output",
+   "raw": "Fig.8 plotted-axis label 20 dB for pesq enhanced (visually estimated; §5.2 prose lists a different signed noise-level set)",
+   "pid": "arxiv-2603.10324",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "pesqUpperBound",
+   "value": 2.72,
+   "unit": null,
+   "raw": "upper bound: best target mapping with true AM parameters reaches 2.72 PESQ (M2) — headroom for excitation correction",
+   "pid": "isca-turan13_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "SE-conformer PESQ",
+   "value": 1.971,
+   "unit": null,
+   "raw": "1.971",
+   "pid": "arxiv-2502.11478",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "rho PESQ vs quality",
+   "value": 0.81,
+   "unit": null,
+   "raw": ".81",
+   "pid": "arxiv-2506.04495",
+   "year": 2025,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "isca-ramamurty08_interspeech",
+  "doi-10.5281-zenodo.8338270"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "apsipa2010-deguchi-acoustic-compensation",
+   "key": "t:acousticcompensationmethodforacceptingdifferentrecordingdevicesinbodyconductedvo",
+   "title": "Acoustic Compensation Method for Accepting Different Recording Devices in Body-Conducted Voice Conversion",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ipa2010/deguchi-acoustic-compensation | title=Acoustic Compensation Method for Accepting Different Recording Devices in Body-Conducted Voice Conversion | authors=Daisuke Deguchi, Hironori Doi, Tomoki Toda, Hiroshi Saruwatari, Kiyohiro Shikano | venue=A",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2010-12",
+   "reason": "tissue-conducted normal speech conversion with recording-device compensation; same group"
+  },
+  {
+   "pid": "arxiv-1804.05937",
+   "key": "t:enhancementofthroatmicrophonerecordingsusinggaussianmixturemodelprobabilisticest",
+   "title": "Enhancement of Throat Microphone Recordings Using Gaussian Mixture Model Probabilistic Estimator",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-1804.05937 | doi=10.48550/arxiv.1804.05937 | title=Enhancement of Throat Microphone Recordings Using Gaussian Mixture Model Probabilistic Estimator | venue=MSc thesis, Koç University (arXiv eess.AS) | ta",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2013-07",
+   "reason": "throat-microphone normal speech; mixture-model spectral mapping (thesis)"
+  },
+  {
+   "pid": "arxiv-2408.12500",
+   "key": "t:whispermaskanoisesuppressivemasktypemicrophoneforwhisperspeech",
+   "title": "WhisperMask: A Noise Suppressive Mask-Type Microphone for Whisper Speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "depicts USB'} | system_name=unidirectional pin microphone (PinMic) | system_name=AirPods Pro2 microphone | system_name=throat microphone (ThroatMic) | system_boundary=Three diaphragm sizes are reported: 20×4 mm, 20×2 mm, and 10×2 mm. The SNR method later i",
+   "decision": "exclude",
+   "reason": "sensor or microphone development without conversion"
+  },
+  {
+   "pid": "arxiv-2501.01636",
+   "key": "t:whisphonewhisperinginputearbuds",
+   "title": "Whisphone: Whispering Input Earbuds",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cience Jam) | task_family=sentence_recognition | extra.Task.target=always-wearable whisper speech-input device: capture bone-conducted whisper via mic at earplug tip inside occluded ear canal + ANC → speech recognition in up to 80dB(A) noise | producti",
+   "decision": "exclude",
+   "reason": "sensor or microphone development without conversion"
+  },
+  {
+   "pid": "arxiv-2502.11478",
+   "key": "t:throatandacousticpairedspeechdatasetfordeeplearningbasedspeechenhancement",
+   "title": "Throat and acoustic paired speech dataset for deep learning-based speech enhancement",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "3 (Sci Data submission format) | task_family=intermediate_signal_processing | extra.Task.target=provide standard paired throat-microphone/acoustic corpus with optimal temporal alignment for training throat microphone speech enhancement (TMSE) models; throat",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2025-02",
+   "reason": "throat-microphone normal speech; deep enhancement baselines on a paired corpus"
+  },
+  {
+   "pid": "arxiv-2506.04495",
+   "key": "t:frenchlisteningtestsfortheassessmentofintelligibilityqualityandidentityofbodycon",
+   "title": "French Listening Tests for the Assessment of Intelligibility, Quality, and Identity of Body-Conducted Speech Enhancement",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "aper_id=arxiv-2506.04495 | title=French Listening Tests for the Assessment of Intelligibility, Quality, and Identity of Body-Conducted Speech Enhancement | authors=Joubaud T, Hauret J, Zimpfer V, Bavu E (ISL Saint-Louis / Cnam LMSSC) | venue=arXiv:2506",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2025-06",
+   "reason": "forehead, in-ear and throat sensors, normal speech; deep bandwidth extension scored by listeners"
+  },
+  {
+   "pid": "arxiv-2508.02974",
+   "key": "t:realtimespeechenhancementinnoiseforthroatmicrophoneusingneuralaudiocodecasfounda",
+   "title": "Real-time speech enhancement in noise for throat microphone using neural audio codec as foundation model",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2508.02974 | title=Real-time speech enhancement in noise for throat microphone using neural audio codec as foundation model | venue=arXiv:2508.02974 (Hauret/Joubaud/Bavu; CNAM LMSSC + ISL Saint-Loui",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2025-08",
+   "reason": "throat-microphone normal speech; neural codec enhancement"
+  },
+  {
+   "pid": "arxiv-2603.10324",
+   "key": "t:nasovoceanosemountedlowaudibilityspeechinterfaceforalwaysavailablespeechinteract",
+   "title": "NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cation; an implemented adaptive switching user interface is not evaluated. | technical_limits=Philtrum/skin-contact and throat-microphone placements are illustrated as alternative use cases; their comparative evaluation is not reported. | ProcessingStep.arc",
+   "decision": "exclude",
+   "reason": "uses an air microphone beside the conducted sensor at use time"
+  },
+  {
+   "pid": "asa2006-kojima-nam-speaker-verification",
+   "key": "t:studyonnonaudiblemurmurspeakerverificationusingmultiplesessiondata",
+   "title": "Study on nonaudible murmur speaker verification using multiple session data",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "siveness=skin_contact | Acquisition.signal_quality=NAM too low for ordinary microphones but tolerant to exterior noise (body-conducted) | Representation.feature_dimensions={'segment': 'multi-frame short-term feature vectors', 'length_ms': 145} | Proces",
+   "decision": "exclude",
+   "reason": "speaker recognition or verification"
+  },
+  {
+   "pid": "asa2006-nakajima-urethane-nam-mic",
+   "key": "t:methodsoffittinganonaudiblemurmurmicrophonefordailyuseanddevelopmentofurethaneel",
+   "title": "Methods of fitting a nonaudible murmur microphone for daily use and development of urethane elastomer duplex structure type nonaudible murmur microphone",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "niaturization increases air-conducted leakage via back and skin-rim gap | Representation.feature_dimensions={'signal': 'body-conducted vibration (NAM)'} | ProcessingStep.architecture=passive mechanical/acoustic design (no algorithmic processing describ",
+   "decision": "exclude",
+   "reason": "sensor or microphone development without conversion"
+  },
+  {
+   "pid": "asru2003-heracleous-iterative-mllr-nam",
+   "key": "t:accuratehiddenmarkovmodelsfornonaudiblemurmurnamrecognitionbasedoniterativesuper",
+   "title": "Accurate Hidden Markov Models for Non-Audible Murmur (NAM) Recognition Based on Iterative Supervised Adaptation",
+   "year": 2003,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "3-state 16-mix, or PTM 3000-state) to a specific NAM speaker with small adaptation data | system_boundary=stethoscopic NAM microphone on head -> MFCC-25 features -> iterative-MLLR-adapted HMMs -> Julius 20k-word Japanese dictation -> recognized text | S",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "key": "t:silentspeechinterfaces",
+   "title": "Silent speech interfaces",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t_classification | system_name=ultrasound silent vocoder (Ouisper) | decoder_route=direct_signal_to_audio | system_name=NAM microphone SSI (Nakajima et al.) | decoder_route=enhancement_to_audio | system_name=glottal EM/vibration sensors (ASE program) | s",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1093-ietisy-e89-d.1.1",
+   "key": "t:nonaudiblemurmurnamrecognition",
+   "title": "Non-Audible Murmur (NAM) Recognition",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "modalities=contact_microphone | observed_quantities=tissue_vibration, air_acoustics | sensor_hardware=stethoscopic-type NAM microphone (condenser mic in stethoscope housing) on skin, 16 kHz/16-bit | Acquisition.signal_bandwidth={'sampling_rate_hz': 16000",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3026579",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "CoG, implanted microelectrode arrays (brain); sEMG, intramuscular EMG (muscle); EMA, PMA, ultrasound, video/lipreading, NAM microphone (articulator/glottal effects) | ProductionCondition.activity_origin=attempted_speech | production_labels=silent_articul",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1109-embc.2014.6945189",
+   "key": "p:doi-10.1109-embc.2014.6945189",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "F0 during both | technical_limits=preliminary findings on a cohort subset; variable response patterns across subjects; bone conduction differs between speaking and playback | qualitative_observation=posteromedial HG contacts phase-lock to 100Hz clicks",
+   "decision": "exclude",
+   "reason": "cortical recording study, no conducted sensor"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2003.1200069",
+   "key": "t:nonaudiblemurmurrecognitioninputinterfaceusingstethoscopicmicrophoneattachedtoth",
+   "title": "Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin",
+   "year": 2003,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_state=source_checked | Study.study_design=system_proposal | Study.research_objective=build and evaluate a stethoscopic NAM microphone input interface for silent speech recognition, usable in ordinary noisy domestic environments | Study.unit_of_analysis=",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2009.4960405",
+   "key": "t:voiceconversionforvarioustypesofbodytransmittedspeech",
+   "title": "Voice conversion for various types of body transmitted speech",
+   "year": 2009,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "aper_id=doi-10.1109-icassp.2009.4960405 | doi=10.1109/icassp.2009.4960405 | title=Voice conversion for various types of body transmitted speech | venue=IEEE ICASSP 2009, Taipei (NAIST repository OA manuscript) | task_family=speech_reconstruction | extra",
+   "decision": "include",
+   "timing": "target",
+   "first_public": "2009-04",
+   "reason": "target: tissue-conducted normal and soft voiced speech; joint-density mixture mapping of spectrum and aperiodicity; F0 kept from the input (linearly transformed for soft-to-normal)"
+  },
+  {
+   "pid": "doi-10.1109-iccme.2012.6275604",
+   "key": "p:doi-10.1109-iccme.2012.6275604",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "_microphone | modalities=contact_microphone, microphone | dataset_description=parallel training set ~50 utterance pairs body-conducted vs target natural speech, same speaker; time-aligned frame features | Dataset.collection_protocol=speaker-dependent p",
+   "decision": "exclude",
+   "reason": "same-group overview restating earlier conversion results"
+  },
+  {
+   "pid": "doi-10.1109-iscslp.2012.6423522",
+   "key": "p:doi-10.1109-iscslp.2012.6423522",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ionProtocol.null_and_chance_baselines=baseline (no HLDA/MPE) per mic; close-talk mic as reference | system_boundary=NAM body-conduction behind ear -> whispered-speech word hypotheses | device_form_factor=headset, other | extra.Limitation.limitation=sin",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "doi-10.1109-isspit.2012.6621308",
+   "key": "t:blindspeechextractionfornonaudiblemurmurwithspeakersmovementnoise",
+   "title": "Blind speech extraction for non-audible murmur with speaker's movement noise",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "(NAIST repository OA manuscript) | task_family=speech_reconstruction | extra.Task.target=enhance target NAM from stereo body-conducted signals contaminated by nonstationary speaker-movement noise; compare ICA estimators, postfilters, mic types | extra.",
+   "decision": "exclude",
+   "reason": "unvoiced input (murmur or whisper)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2015.2499040",
+   "key": "t:sourceandfilterestimationforthroatmicrophonespeechenhancement",
+   "title": "Source and Filter Estimation for Throat-Microphone Speech Enhancement",
+   "year": 2016,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1109-taslp.2015.2499040 | doi=10.1109/taslp.2015.2499040 | title=Source and Filter Estimation for Throat-Microphone Speech Enhancement | venue=IEEE/ACM Trans. Audio Speech Language Processing 24(2) — Bilkent repository manuscript | tas",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2015-11",
+   "reason": "throat-microphone normal speech; source and filter estimation"
+  },
+  {
+   "pid": "doi-10.1121-1.3384185",
+   "key": "t:voiceconversionforenhancingvarioustypesofbodyconductedspeechdetectedwithnonaudib",
+   "title": "Voice conversion for enhancing various types of body-conducted speech detected with non-audible murmur microphone",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1121-1.3384185 | doi=10.1121/1.3384185 | title=Voice conversion for enhancing various types of body-conducted speech detected with non-audible murmur microphone | venue=J. Acoust. Soc. Am. 127(3) Pt.2 — 159th ASA Meeting/NOISE-",
+   "decision": "exclude",
+   "reason": "same-group overview restating earlier conversion results"
+  },
+  {
+   "pid": "doi-10.1121-10.0020988",
+   "key": "t:effectsofmicrophonemountinglocationandgenderonaccuracyinspeechrecognitionusingat",
+   "title": "Effects of microphone mounting location and gender on accuracy in speech recognition using a throat microphone",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "10.1121/10.0020988 | title=Effects of microphone mounting location and gender on accuracy in speech recognition using a throat microphone | authors=(2023, JASA Express Letters) | venue=JASA Express Letters 3(9):095203 | task_family=sentence_recognition | ex",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "doi-10.1145-1107548.1107577",
+   "key": "t:atissueconductiveacousticsensorappliedinspeechrecognitionforprivacy",
+   "title": "A tissue-conductive acoustic sensor applied in speech recognition for privacy",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1145-1107548.1107577 | doi=10.1145/1107548.1107577 | title=A tissue-conductive acoustic sensor applied in speech recognition for privacy | venue=Joint sOc-EUSAI 2005, Grenoble (NAIST repository O",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "doi-10.1145-3652920.3652925",
+   "key": "p:doi-10.1145-3652920.3652925",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e | extra.Limitation.limitation=walking/movement artifacts and wind/blowing not evaluated | extra.Limitation.limitation=throat mic results excluded due to improper fitting for some participants (64% recog) | extra.Limitation.limitation=mask shift if",
+   "decision": "exclude",
+   "reason": "sensor or microphone development without conversion"
+  },
+  {
+   "pid": "doi-10.1155-2007-94068",
+   "key": "t:unvoicedspeechrecognitionusingtissueconductiveacousticsensor",
+   "title": "Unvoiced speech recognition using tissue-conductive acoustic sensor",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1155-2007-94068 | doi=10.1155/2007/94068 | title=Unvoiced speech recognition using tissue-conductive acoustic sensor | venue=EURASIP Journal on Advances in Signal Processing (Hindawi) | task_family=sentence_recognitio",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "doi-10.1250-ast.30.139",
+   "key": "t:frequencycharacteristicsofseveralnonaudiblemurmurnammicrophones",
+   "title": "Frequency characteristics of several non-audible murmur (NAM) microphones",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sign=controlled_experiment | Study.research_objective=measure and compare frequency responses and sensitivities of five NAM microphone types (previously uncharacterized) | Study.unit_of_analysis=microphone frequency response | task_family=intermediate_si",
+   "decision": "exclude",
+   "reason": "sensor or microphone development without conversion"
+  },
+  {
+   "pid": "doi-10.14419-ijet.v7i2.32.15723",
+   "key": "t:conversionofbodyconductedunvoicedspeechmurmurtonormalspeechusinghiddenmarkovmode",
+   "title": "Conversion of body conducted unvoiced speech (murmur) to normal speech using hidden Markov model (HMM)",
+   "year": 2018,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.14419-ijet.v7i2.32.15723 | doi=10.14419/ijet.v7i2.32.15723 | title=Conversion of body conducted unvoiced speech (murmur) to normal speech using hidden Markov model (HMM) | venue=International Journal of Engineerin",
+   "decision": "exclude",
+   "reason": "unvoiced input (murmur or whisper)"
+  },
+  {
+   "pid": "doi-10.1587-elex.6.77",
+   "key": "t:exploitingvisualinformationfornamrecognition",
+   "title": "Exploiting visual information for NAM recognition",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "formation to compensate lip-radiation loss in NAM phoneme recognition | modalities=contact_microphone | sensor_hardware=NAM microphone behind talker ear (body tissue transmission); acoustic sampled 16000 Hz | modalities=optical_camera | body_sites=face,",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "doi-10.1587-transinf.e93.d.1909",
+   "key": "t:evaluationofextremelysmallsoundsourcesignalsusedinspeakingaidsystemwithstatistic",
+   "title": "Evaluation of extremely small sound source signals used in speaking-aid system with statistical voice conversion",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "peaking-aid for laryngectomees: user articulates with inaudible extremely-small external sound source on neck → NAM-mic body-conducted artificial speech → GMM statistical voice conversion to whispered speech; evaluate which sound-source spectra/powers",
+   "decision": "exclude",
+   "reason": "artificial-source (electrolarynx or small sound source) input"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2005-215",
+   "key": "t:remodelingofthesensorfornonaudiblemurmurnam",
+   "title": "Remodeling of the sensor for non-audible murmur (NAM)",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| task_family=intermediate_signal_processing | extra.Task.target=soft-silicone NAM sensor redesign for higher-bandwidth body-conducted capture; evaluate on LVCR word accuracy + human aural comprehension (NAM & BTOS) | production_labels=NAM, whisper, or",
+   "decision": "exclude",
+   "reason": "sensor or microphone development without conversion"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2009-224",
+   "key": "t:technologiesforprocessingbodyconductedspeechdetectedwithnonaudiblemurmurmicropho",
+   "title": "Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone",
+   "year": 2009,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.21437-interspeech.2009-224 | doi=10.21437/interspeech.2009-224 | title=Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone | authors=Toda T, Nakamura K, Nagai T, Kaino T, Nakajima Y, Shikan",
+   "decision": "exclude",
+   "reason": "same-group overview restating earlier conversion results"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2015-583",
+   "key": "t:nonaudiblemurmurenhancementbasedonstatisticalconversionusingairandbodyconductive",
+   "title": "Non-audible murmur enhancement based on statistical conversion using air- and body-conductive microphones in noisy environments",
+   "year": 2015,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "doi=10.21437/interspeech.2015-583 | title=Non-audible murmur enhancement based on statistical conversion using air- and body-conductive microphones in noisy environments | venue=Interspeech 2015, Dresden (ISCA) | task_family=speech_reconstruction | ext",
+   "decision": "exclude",
+   "reason": "uses an air microphone beside the conducted sensor at use time"
+  },
+  {
+   "pid": "doi-10.4218-etrij.07.0506.0040",
+   "key": "t:developmentofanoptimizedfeatureextractionalgorithmforthroatsignalanalysis",
+   "title": "Development of an Optimized Feature Extraction Algorithm for Throat Signal Analysis",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "doi=10.4218/etrij.07.0506.0040 | Study.research_objective=Develop a speaker-independent isolated-word ASR using only a throat microphone (noise-free mic), matching band-limited throat signal to an optimized ZCPA feature extractor | Cohort.demographics={'se",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "doi-10.4236-cs.2016.710247",
+   "key": "t:enhancingtheefficiencyofvoicecontrolledwheelchairsusingnamforrecognizingpartials",
+   "title": "Enhancing the efficiency of voice controlled wheelchairs using NAM for recognizing partial speech in Tamil",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ngine (TSRE) recognizing partial words → Arduino-driven motor control | modalities=contact_microphone | sensor_hardware=NAM microphone (body-conductive) for partial-word capture from semi-mute speakers | Dataset.collection_protocol=TSRE database of Tamil",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "doi-10.5281-zenodo.8338270",
+   "key": "t:vocalhumrealtimewhispertospeechenhancementforpatientswithvocalfrailty",
+   "title": "VocalHUM: real-time whisper-to-speech enhancement for patients with vocal frailty",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "unvoiced input (murmur or whisper)"
+  },
+  {
+   "pid": "doi-10.7488-ds-2994",
+   "key": "t:cstrnamtimitplusversion08",
+   "title": "CSTR NAM TIMIT Plus (Version 0.8)",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "oice-command recognition | production_labels=NAM, whisper | modalities=contact_microphone, microphone | sensor_hardware=NAM microphone (urethane-elastomer body-contact, behind ear) + DPA 4035 omni headset condenser — simultaneous parallel recording; Pro",
+   "decision": "exclude",
+   "reason": "analysis, hearing-aid or corpus study without conversion"
+  },
+  {
+   "pid": "eurasip2007-heracleous-tissue-conductive",
+   "key": "t:unvoicedspeechrecognitionusingtissueconductiveacousticsensor",
+   "title": "Unvoiced Speech Recognition Using Tissue-Conductive Acoustic Sensor",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=eurasip2007/heracleous-tissue-conductive | title=Unvoiced Speech Recognition Using Tissue-Conductive Acoustic Sensor | authors=Panikos Heracleous, Tomomi Kai",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "icassp2011-babani-transformed-nam-sat",
+   "key": "t:acousticmodeltrainingfornonaudiblemurmurrecognitionusingtransformednormalspeechd",
+   "title": "Acoustic Model Training for Non-Audible Murmur Recognition Using Transformed Normal Speech Data",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "quality=amplified NAM fairly intelligible but unnatural; high-frequency components over ~3-4 kHz severely attenuated by body conduction (no lip radiation, low-pass soft tissue) | Representation.feature_dimensions={'mfcc': 12, 'delta_mfcc': 12, 'delta_e",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "ieice-e89d-nakajima-nam-2006",
+   "key": "t:nonaudiblemurmurnamrecognition",
+   "title": "Non-Audible Murmur (NAM) Recognition",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "research_objective=define and recognize Non-Audible Murmur (articulated respiratory sound without vocal-fold vibration, body-transmitted) as a new private speech-recognition input interface; develop stethoscopic skin-contact mic, optimal adhesion site,",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "ieice2004-nakajima-nam-recognition",
+   "key": "t:nonaudiblemurmurrecognition",
+   "title": "Non-Audible Murmur Recognition",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ents; word accuracy/correct/deletion/insertion scored via mkhyp.pl/align.pl/score.pl | system_boundary=stethoscope-type skin mic at optimal site -> NAM signal -> adapted monophone HMMs + Julius -> recognized text | SystemConfiguration.system_lifecy",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "ieice2006-nakajima-soft-silicone-nam-mic",
+   "key": "t:developmentofsoftsiliconeconductiontypenammicrophonesforcommunicationusingnonaud",
+   "title": "Development of Soft Silicone Conduction Type NAM Microphones for Communication Using Non-audible Murmur as an Interface",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=ieice2006/nakajima-soft-silicone-nam-mic | title=Development of Soft Silicone Conduction Type NAM Microphones for Communication Using Non-audible Murmur as an Interface | authors=Yoshitaka Nakajima, Kiyohiro Shikano | venue=IEIC",
+   "decision": "exclude",
+   "reason": "sensor or microphone development without conversion"
+  },
+  {
+   "pid": "ieice2007-nakamura-laryngectomee-vc",
+   "key": "t:aspeechcommunicationaidsystemfortotallaryngectomeesusingvoiceconversionofbodytra",
+   "title": "A Speech Communication Aid System for Total Laryngectomees Using Voice Conversion of Body-Transmitted Artificial Speech",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "/nakamura-laryngectomee-vc | title=A Speech Communication Aid System for Total Laryngectomees Using Voice Conversion of Body-Transmitted Artificial Speech | authors=Keigo Nakamura, Tomoki Toda, Hiroshi Saruwatari, Kiyohiro Shikano | venue=IEICE J90-D(3)",
+   "decision": "exclude",
+   "reason": "artificial-source (electrolarynx or small sound source) input"
+  },
+  {
+   "pid": "isca-anand09_interspeech",
+   "key": "p:isca-anand09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=system_proposal | Study.research_objective=improve perceptual quality of throat-microphone speech and code it at ~1.5 kbps via MLFFNN spectral mapping to CSM features | task_family=intermediate_signal_processin",
+   "decision": "include",
+   "timing": "concurrent",
+   "first_public": "2009-09",
+   "reason": "throat-microphone normal speech; feed-forward network mapping of cepstra to close-speaking speech for coding"
+  },
+  {
+   "pid": "isca-buera08_interspeech",
+   "key": "p:isca-buera08_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=robust ASR via joint standard+throat mic feature normalization (MEMLINT) | task_family=isolated_word_recognition | intended_use_cases=noisy_environment, device_",
+   "decision": "exclude",
+   "reason": "recognizer fusing air and throat microphones"
+  },
+  {
+   "pid": "isca-cai10",
+   "key": "p:isca-cai10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "g-energy enhancement + WSJ keyword spotter | modalities=contact_microphone, microphone | sensor_hardware=VoiceTouch Co. throat microphone (best of 3 candidates vs Stryker Lite, XTM880D4) + close-talk microphone, MOTU UltraLite-mk3 dual-channel synchronous r",
+   "decision": "exclude",
+   "first_public": "2010-09",
+   "reason": "version of isca-cai10_interspeech (merged by title)"
+  },
+  {
+   "pid": "isca-cai10_interspeech",
+   "key": "t:ananalyticmodelingapproachtoenhancingthroatmicrophonespeechcommandsforkeywordspo",
+   "title": "An Analytic Modeling Approach to Enhancing Throat Microphone Speech Commands for Keyword Spotting",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca:cai10_interspeech | title=An Analytic Modeling Approach to Enhancing Throat Microphone Speech Commands for Keyword Spotting | authors=Jun Cai, Stefano Marini, Pierre Malarme, Francis Grenez, Jean Schoentgen",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2010-09",
+   "reason": "throat-microphone speech; analytic mapping of mel-band energies for keyword spotting"
+  },
+  {
+   "pid": "isca-graciarena04-interspeech",
+   "key": "p:isca-graciarena04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "kers; 8 HMMWV speakers | task_family=sentence_recognition | modalities=contact_microphone, microphone | sensor_hardware=throat mic (skin vibration transducer) + Gentex M175/VRC Bose CVC noise-canceling helmet mic | intrusiveness=skin_contact | observ",
+   "decision": "exclude",
+   "reason": "recognizer fusing air and throat microphones"
+  },
+  {
+   "pid": "isca-graciarena04_interspeech",
+   "key": "t:combinationofstandardandthroatmicrophonesforrobustspeechrecognitioninhighlynoisy",
+   "title": "Combination of Standard and Throat Microphones for Robust Speech Recognition in Highly Noisy Environments",
+   "year": 2004,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca:graciarena04_interspeech | title=Combination of Standard and Throat Microphones for Robust Speech Recognition in Highly Noisy Environments | authors=Martin Graciarena, Horacio Franco, Greg Myers, Cr",
+   "decision": "exclude",
+   "reason": "recognizer fusing air and throat microphones"
+  },
+  {
+   "pid": "isca-heracleous04-interspeech",
+   "key": "p:isca-heracleous04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "test models with same data each iteration until convergence | intrusiveness=skin_contact | sensor_hardware=Stethoscopic NAM microphone (Nakajima et al. 2003) behind ear | observed_quantities=tissue_vibration | representation_kind=16kHz, 25ms/10ms frames,",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "isca-heracleous04_interspeech",
+   "key": "t:nonaudiblemurmurnamspeechrecognitionusingastethoscopicnammicrophone",
+   "title": "NON-AUDIBLE MURMUR (NAM) SPEECH RECOGNITION USING A STETHOSCOPIC NAM MICROPHONE",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca:heracleous04_interspeech | title=NON-AUDIBLE MURMUR (NAM) SPEECH RECOGNITION USING A STETHOSCOPIC NAM MICROPHONE | authors=Panikos Heracleous, Yoshitaka Nakajima, Akinobu Lee, Hiroshi Saruwatari, Kiyohiro Shikano | venue=ICSLP/Inter",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "isca-heracleous05_interspeech",
+   "key": "p:isca-heracleous05_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sk_family=sentence_recognition | intended_use_cases=private_communication, device_control | sensor_hardware=stethoscope NAM microphone and silicon NAM microphone (Nakajima et al., NAIST), behind-ear tissue conduction | intrusiveness=skin_contact | observ",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "isca-heracleous05b_interspeech",
+   "key": "p:isca-heracleous05b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ask_family=sentence_recognition | intended_use_cases=private_communication, noisy_environment | sensor_hardware=silicon NAM microphone attached behind talker's ear; 16kHz sampling, 25ms/10ms frames, pre-emphasis | intrusiveness=skin_contact | observed_qu",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "isca-heracleous10",
+   "key": "p:isca-heracleous10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "fusion of NAM-HMM and visual-HMM classifiers (HTK3.4) | modalities=contact_microphone, optical_camera | sensor_hardware=NAM microphone attached behind the ear; 112 colored beads on face filmed in face+profile views at 50Hz (16kHz audio) | intrusiveness=s",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "isca-heracleous10_interspeech",
+   "key": "t:nonaudiblemurmurrecognitionbasedonfusionofaudioandvisualstreams",
+   "title": "Non-Audible Murmur Recognition Based on Fusion of Audio and Visual Streams",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_population=healthy_volunteers | modalities=contact_microphone | observed_quantities=tissue_vibration | sensor_hardware=NAM microphone (soft tissue, body-transmitted speech) 16kHz; NAM lacks >3.5-4kHz | intrusiveness=skin_contact | modalities=optical_cam",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "isca-jou04-interspeech",
+   "key": "p:isca-jou04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "amily=sentence_recognition | intended_use_cases=private_communication | modalities=contact_microphone | sensor_hardware=throat microphone (contact mic) vs Sennheiser HMD 410 close-talking mic | intrusiveness=skin_contact | observed_quantities=tissue_vibrati",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "isca-jou04_interspeech",
+   "key": "t:adaptationforsoftwhisperrecognitionusingathroatmicrophone",
+   "title": "Adaptation for Soft Whisper Recognition Using a Throat Microphone",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca:jou04_interspeech | title=Adaptation for Soft Whisper Recognition Using a Throat Microphone | authors=Szu-Chen Jou, Tanja Schultz, Alex Waibel | venue=ICSLP/Interspeech 2004 | review_state=source_checked | Study",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "isca-kagomiya11_interspeech",
+   "key": "t:evaluationofboneconductedultrasonichearingaidregardingtransmissionofspeakerdiscr",
+   "title": "Evaluation of Bone-conducted Ultrasonic Hearing-aid Regarding Transmission of Speaker Discrimination Information",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/kagomiya11-interspeech | title=Evaluation of Bone-conducted Ultrasonic Hearing-aid Regarding Transmission of Speaker Discrimination Information | authors=Takayuki Kagomiya, Seij",
+   "decision": "exclude",
+   "reason": "analysis, hearing-aid or corpus study without conversion"
+  },
+  {
+   "pid": "isca-kagomiya13_interspeech",
+   "key": "t:evaluationofaboneconductedultrasonichearingaidinvocalemotiontransmission",
+   "title": "Evaluation of a Bone-Conducted Ultrasonic Hearing Aid in Vocal Emotion Transmission",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/kagomiya13-interspeech | title=Evaluation of a Bone-Conducted Ultrasonic Hearing Aid in Vocal Emotion Transmission | authors=Takayuki Kagomiya, Seiji Nakagawa | venue=Proc. Inters",
+   "decision": "exclude",
+   "reason": "analysis, hearing-aid or corpus study without conversion"
+  },
+  {
+   "pid": "isca-mathew18_interspeech",
+   "key": "t:voiceanalysisusingacousticandthroatmicrophonesforspeechtherapy",
+   "title": "Voice Analysis Using Acoustic and Throat Microphones for Speech Therapy",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Voice Analysis Using Acoustic and Throat Microphones for Speech Therapy | task_family=intermediate_signal_processing | Study.study_design=observational | tested_population",
+   "decision": "exclude",
+   "reason": "analysis, hearing-aid or corpus study without conversion"
+  },
+  {
+   "pid": "isca-medabalimi10",
+   "key": "p:isca-medabalimi10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ndent MLFFNN TM->CSM source+system mapping (GCI-anchored) | modalities=contact_microphone, microphone | sensor_hardware=throat microphone (TM) and close-speaking microphone (CSM), recorded simultaneously per speaker | intrusiveness=skin_contact | observed_q",
+   "decision": "exclude",
+   "first_public": "2010-09",
+   "reason": "version of isca-medabalimi10_interspeech (merged by title)"
+  },
+  {
+   "pid": "isca-medabalimi10_interspeech",
+   "key": "t:speakerdependentmappingofsourceandsystemfeaturesforenhancementofthroatmicrophone",
+   "title": "Speaker-Dependent Mapping of Source and System Features for Enhancement of Throat Microphone Speech",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "per_id=isca:medabalimi10_interspeech | title=Speaker-Dependent Mapping of Source and System Features for Enhancement of Throat Microphone Speech | authors=Anand Joseph M., Sri Harish Reddy M., B. Yegnanarayana | venue=Interspeech 2010 | review_state=source_",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2010-09",
+   "reason": "throat-microphone normal speech; network mapping of system and source features"
+  },
+  {
+   "pid": "isca-mertens10_interspeech",
+   "key": "t:reliabletrackingbasedonspeechsamplesalienceofvocalcyclelengthperturbations",
+   "title": "Reliable tracking based on speech sample salience of vocal cycle length perturbations",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=microphone, other | intrusiveness=skin_contact | Acquisition.sensor_geometry=acoustic microphone + co-recorded contact/throat microphone (corpus 1: 8 normophonic, plus signal derivative and integral); corpus 2 (72 ALS): acoustic only at Hopital Europeen Ge",
+   "decision": "exclude",
+   "reason": "analysis, hearing-aid or corpus study without conversion"
+  },
+  {
+   "pid": "isca-nakagiri06_interspeech",
+   "key": "p:isca-nakagiri06_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "rs | task_family=speech_reconstruction | intended_use_cases=private_communication, speech_restoration | sensor_hardware=NAM microphone recording articulated respiratory sound through head soft tissue | intrusiveness=skin_contact | observed_quantities=tis",
+   "decision": "exclude",
+   "reason": "unvoiced input (murmur or whisper)"
+  },
+  {
+   "pid": "isca-nakajima05_interspeech",
+   "key": "t:remodelingofthesensorfornonaudiblemurmurnam",
+   "title": "Remodeling of the Sensor for Non-Audible Murmur (NAM)",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "gain saturates on OCWSS | Representation.feature_dimensions={'signals': 'NAM (flesh-conducted breathy whisper) + BTOS (body-transmitted ordinary speech); stethoscope formants visible only <2kHz; soft-silicone yields visibly wider bandwidth', 'features'",
+   "decision": "exclude",
+   "reason": "sensor or microphone development without conversion"
+  },
+  {
+   "pid": "isca-nakamura06b_interspeech",
+   "key": "p:isca-nakamura06b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ntence_recognition | intended_use_cases=assistive_text_entry, speech_restoration, other | sensor_hardware=soft-silicone NAM microphone behind earlobe + wave-transducer sound-source unit, 48kHz->16kHz | intrusiveness=skin_contact | observed_quantities=tis",
+   "decision": "exclude",
+   "reason": "artificial-source (electrolarynx or small sound source) input"
+  },
+  {
+   "pid": "isca-nakamura07_interspeech",
+   "key": "t:impactofvarioussmallsoundsourcesignalsonvoiceconversionaccuracyinspeechcommunica",
+   "title": "Impact of Various Small Sound Source Signals on Voice Conversion Accuracy in Speech Communication Aid for Laryngectomees",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_geometry=external vibration unit emitting extremely small source signals (F0=100Hz) against the neck; NAM mic captures body-transmitted artificial speech; headphone auditory feedback to speaker; no lip radiation -> missing high frequencies, partially r",
+   "decision": "exclude",
+   "reason": "artificial-source (electrolarynx or small sound source) input"
+  },
+  {
+   "pid": "isca-nakamura08b_interspeech",
+   "key": "t:evaluationofspeakingaidsystemwithvoiceconversionforlaryngectomeestowarditsuseinp",
+   "title": "Evaluation of Speaking-Aid System with Voice Conversion for Laryngectomees Toward Its Use in Practical Environments",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "fixed by tape under lower jaw (same position as electrolarynx; pulse train / sierra waves, all F0=100Hz, power varied); body-transmitted artificial speech captured by NAM mic; explicit auditory feedback = NAM signal fed directly to closed-type earphone;",
+   "decision": "exclude",
+   "reason": "artificial-source (electrolarynx or small sound source) input"
+  },
+  {
+   "pid": "isca-nakamura10_interspeech",
+   "key": "t:theuseofairpressuresensorinelectrolaryngealspeechenhancementbasedonstatisticalvo",
+   "title": "The Use of Air-Pressure Sensor in Electrolaryngeal Speech Enhancement Based on Statistical Voice Conversion",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ensor_geometry=electrolarynx on lower jaw + air-pressure sensor reading breathing air from tracheostoma to drive EL F0; NAM microphone variant for EL(small); EL(small) uses 100 Hz pulse train | Representation.feature_dimensions=source: PCA-compressed spe",
+   "decision": "exclude",
+   "reason": "artificial-source (electrolarynx or small sound source) input"
+  },
+  {
+   "pid": "isca-otani10",
+   "key": "p:isca-otani10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=Soft-silicone NAM microphone (condenser, neck-mounted behind ear below mastoid, neckband) | modalities=contact_microphone | sensor_hardware=soft-sil",
+   "decision": "exclude",
+   "reason": "analysis, hearing-aid or corpus study without conversion"
+  },
+  {
+   "pid": "isca-otani10-bodycond",
+   "key": "t:physicsofbodyconductedsilentspeechproductionpropagationandrepresentationofnonaud",
+   "title": "Physics of Body-Conducted Silent Speech - Production, Propagation and Representation of Non-Audible Speech",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Physics of Body-Conducted Silent Speech - Production, Propagation and Representation of Non-Audible Speech | authors=Otani, Fechner, Fingscheid",
+   "decision": "exclude",
+   "reason": "analysis, hearing-aid or corpus study without conversion"
+  },
+  {
+   "pid": "isca-otani10_interspeech",
+   "key": "t:physicsofbodyconductedsilentspeechproductionpropagationandrepresentationofnonaud",
+   "title": "Physics of Body-Conducted Silent Speech: Production, Propagation and Representation of Non-Audible Murmur",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca:otani10_interspeech | title=Physics of Body-Conducted Silent Speech: Production, Propagation and Representation of Non-Audible Murmur | authors=Makoto Otani, Tatsuya Hirah",
+   "decision": "exclude",
+   "reason": "analysis, hearing-aid or corpus study without conversion"
+  },
+  {
+   "pid": "isca-pucher21_interspeech",
+   "key": "p:isca-pucher21_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "pe_limits=accelerometer measures externally-recordable bone signal only - cannot capture actual inner-ear multi-pathway bone conduction or other sensory impressions | Cohort.demographics=8 non-professional RSAG speakers, 3F/5M ages 20-55, written conse",
+   "decision": "exclude",
+   "reason": "converts air-conducted speech into bone-conducted speech (reverse direction)"
+  },
+  {
+   "pid": "isca-ramamurty08_interspeech",
+   "key": "p:isca-ramamurty08_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2008-09",
+   "reason": "throat-microphone normal speech; learned paired codebook mapping of spectra to close-speaking spectra; pitch and energy kept from the input"
+  },
+  {
+   "pid": "isca-sahidullah16b_interspeech",
+   "key": "t:robustspeakerrecognitionwithcombineduseofacousticandthroatmicrophonespeech",
+   "title": "Robust Speaker Recognition with Combined Use of Acoustic and Throat Microphone Speech",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Robust Speaker Recognition with Combined Use of Acoustic and Throat Microphone Speech | Study.study_design=system_proposal | tested_population=healthy_volunteers | modalities=microphone, contact_mic",
+   "decision": "exclude",
+   "reason": "speaker recognition or verification"
+  },
+  {
+   "pid": "isca-suzuki19_interspeech",
+   "key": "t:knowledgedistillationforthroatmicrophonespeechrecognition",
+   "title": "Knowledge Distillation for Throat Microphone Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Knowledge Distillation for Throat Microphone Speech Recognition | task_family=sentence_recognition | Study.study_design=controlled_experiment | tested_population=he",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "isca-tajiri15-namenha",
+   "key": "t:nonaudiblemurmurenhancementbasedonstatisticalconversionusingairandbodyconductive",
+   "title": "Non-Audible Murmur Enhancement based on Statistical Conversion using Air- and Body-Conductive Microphones",
+   "year": 2015,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Non-Audible Murmur Enhancement based on Statistical Conversion using Air- and Body-Conductive Microphones | authors=Tajiri, Tanaka, Komiya, Morikawa | venue=Interspeech 2015 | Study.research_objective=non-audib",
+   "decision": "exclude",
+   "reason": "uses an air microphone beside the conducted sensor at use time"
+  },
+  {
+   "pid": "isca-tajiri15_interspeech",
+   "key": "t:nonaudiblemurmurenhancementbasedonstatisticalconversionusingairandbodyconductive",
+   "title": "Non-Audible Murmur Enhancement based on Statistical Conversion using Air- and Body-Conductive Microphones in Noisy Environments",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Non-Audible Murmur Enhancement based on Statistical Conversion using Air- and Body-Conductive Microphones in Noisy Environments | system_name=2-channel NAM enhancement: synchronized NAM mic (body-conductive, be",
+   "decision": "exclude",
+   "reason": "uses an air microphone beside the conducted sensor at use time"
+  },
+  {
+   "pid": "isca-tat07_interspeech",
+   "key": "t:methodoflpbasedblindrestorationforimprovingintelligibilityofboneconductedspeech",
+   "title": "Method of LP-based blind restoration for improving intelligibility of bone-conducted speech",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/tat07-interspeech | title=Method of LP-based blind restoration for improving intelligibility of bone-conducted speech | authors=Thang Tat Vu, Germine Seide, Masashi Unoki, Masato Akagi | venue=Interspeech 2007, pp.966-969 | revi",
+   "decision": "include",
+   "timing": "prior",
+   "first_public": "2007-08",
+   "reason": "bone-conducted normal speech; learned frame-wise envelope mapping (recurrent network on line spectral frequencies) trained on paired air and bone recordings; excitation kept from the input LP residue"
+  },
+  {
+   "pid": "isca-toda05_interspeech",
+   "key": "p:isca-toda05_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| tested_population=healthy_volunteers | intended_use_cases=private_communication, speech_restoration | sensor_hardware=NAM microphone attached at soft-tissue site (behind ear); speech recorded in parallel | intrusiveness=skin_contact | observed_quantiti",
+   "decision": "exclude",
+   "reason": "unvoiced input (murmur or whisper)"
+  },
+  {
+   "pid": "isca-toda09_interspeech",
+   "key": "t:technologiesforprocessingbodyconductedspeechdetectedwithnonaudiblemurmurmicropho",
+   "title": "Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone",
+   "year": 2009,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/toda09-interspeech | title=Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone | authors=Tomoki Toda, Keigo Nakamura, Takayuki Nagai, Tomomi Kain",
+   "decision": "exclude",
+   "reason": "same-group overview restating earlier conversion results"
+  },
+  {
+   "pid": "isca-tran08_interspeech",
+   "key": "t:improvementtoanamcapturedwhispertospeechsystem",
+   "title": "Improvement to a NAM captured whisper-to-speech system",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t_microphone, optical_camera | intrusiveness=skin_contact | Acquisition.sensor_geometry=NAM stethoscopic mic below ear (body-transmitted, low-pass to ~4kHz, noise-insensitive); face cloning: 142 colored beads 3D-tracked at 50Hz, audio 16kHz | Representa",
+   "decision": "exclude",
+   "reason": "unvoiced input (murmur or whisper)"
+  },
+  {
+   "pid": "isca-turan13_interspeech",
+   "key": "t:anewstatisticalexcitationmappingforenhancementofthroatmicrophonerecordings",
+   "title": "A New Statistical Excitation Mapping for Enhancement of Throat Microphone Recordings",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=A New Statistical Excitation Mapping for Enhancement of Throat Microphone Recordings | intended_use_cases=noisy_environment, other | task_family=speech_reconstruction | Study.study_design=contr",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2013-08",
+   "reason": "throat-microphone normal speech; statistical excitation and envelope mapping"
+  },
+  {
+   "pid": "isca-whispery05",
+   "key": "t:whisperyspeechrecognitionusingadaptedarticulatoryfeatures",
+   "title": "Whispery Speech Recognition using Adapted Articulatory Features",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "5287 | Study.research_objective=adapt articulatory-feature detectors (trained on clean Broadcast News) to soft whispery throat-microphone speech via MLLR/FSA/re-training, combined with senone HMM in stream decoder | Study.study_design=controlled_experiment",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "isca-yegnanarayana04-interspeech",
+   "key": "p:isca-yegnanarayana04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=healthy_volunteers | population_description=40 laboratory volunteers | modalities=contact_microphone | sensor_hardware=throat mic transducer + close-speaking microphone | intrusiveness=skin_contact | observed_quantities=tissue_vibration, air_acousti",
+   "decision": "exclude",
+   "reason": "speaker recognition or verification"
+  },
+  {
+   "pid": "isca-yegnanarayana04_interspeech",
+   "key": "t:throatmicrophonesignalforspeakerrecognition",
+   "title": "Throat Microphone Signal for Speaker Recognition",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca:yegnanarayana04_interspeech | title=Throat Microphone Signal for Speaker Recognition | authors=A. Shahina, B. Yegnanarayana | venue=ICSLP/Interspeech 2004 | review_state=sou",
+   "decision": "exclude",
+   "reason": "speaker recognition or verification"
+  },
+  {
+   "pid": "isca-zhang07d_interspeech",
+   "key": "t:analysisandclassificationofspeechmodewhisperedthroughshouted",
+   "title": "Analysis and Classification of Speech Mode: Whispered through Shouted",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ts per mode for classifier; round-robin averaging; 5x5 confusion matrices | system_boundary=multi-channel capture incl. throat mic -> MFCC/GMM-UBM -> speaker-ID and vocal-mode classification supporting pre-processing compensation | SystemConfiguratio",
+   "decision": "exclude",
+   "reason": "analysis, hearing-aid or corpus study without conversion"
+  },
+  {
+   "pid": "isca-zielinski22_interspeech",
+   "key": "t:humanizingbionicvoiceinteractivedemonstrationofaestheticdesignandcontrolfactorsi",
+   "title": "Humanizing bionic voice: interactive demonstration of aesthetic design and control factors influencing the devices assembly and waveshape engineering",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "odalities=vibration_sensor, other | intrusiveness=skin_contact | sensor_hardware=electrolarynx/bionic-voice prototypes: bone-conduction speaker and low-cost vibration motors (3D-printed controller + vibrating effector); classic hammer+coil+coupler disk",
+   "decision": "exclude",
+   "reason": "artificial-source (electrolarynx or small sound source) input"
+  },
+  {
+   "pid": "isspit2012-itoi-blind-speech-extraction-nam",
+   "key": "t:blindspeechextractionfornonaudiblemurmurspeechwithspeakersmovementnoise",
+   "title": "Blind Speech Extraction for Non-Audible Murmur Speech with Speaker's Movement Noise",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ophone | intrusiveness=skin_contact | Acquisition.sensor_geometry=six channels total: 2ch NAM mic (neck below ear), 2ch throat mic (neck near vocal cords), 2ch adhesive NAM mic (clavicle) recorded simultaneously | Acquisition.temporal_resolution={'va",
+   "decision": "exclude",
+   "reason": "unvoiced input (murmur or whisper)"
+  },
+  {
+   "pid": "jasj2007-nakajima-urethane-nam-mic",
+   "key": "t:attachmentmethodsfordailyuseofnammicrophonesdevelopmentofaurethaneelastomernammi",
+   "title": "Attachment methods for daily use of NAM microphones: development of a urethane-elastomer NAM microphone",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=jasj2007/nakajima-urethane-nam-mic | title=Attachment methods for daily use of NAM microphones: development of a urethane-elastomer NAM microphone | authors=Yoshitaka Nakajima, Kiyohiro Shikano | venue=JASJ Tech.",
+   "decision": "exclude",
+   "reason": "sensor or microphone development without conversion"
+  },
+  {
+   "pid": "naist-4544",
+   "key": "t:audiblenormalspeechandinaudiblemurmurrecognitionusingnammicrophone",
+   "title": "Audible (normal) speech and inaudible murmur recognition using NAM microphone",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Audible (normal) speech and inaudible murmur recognition using NAM microphone | authors=Panikos Heracleous, Yoshitaka Nakajima, Akinobu Lee, Hiroshi Saruwatari, Kiyohiro Shikano | venue=EUSIPCO 200",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "naist-4824",
+   "key": "t:atissueconductiveacousticsensorappliedinspeechrecognitionforprivacy",
+   "title": "A tissue-conductive acoustic sensor applied in speech recognition for privacy",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A tissue-conductive acoustic sensor applied in speech recognition for privacy | authors=Panikos Heracleous, Yoshitaka Nakajima, Hiroshi",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "naist-4825",
+   "key": "t:tissueconductiveunvoicedspeechrecognitionincleanandnoisyenvironments",
+   "title": "Tissue-conductive unvoiced speech recognition in clean and noisy environments",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Tissue-conductive unvoiced speech recognition in clean and noisy environments | authors=Panikos Heracleous, Yoshitaka Nakajima, Kiyohi",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "naist-babani-nam-sat",
+   "key": "t:improvingperformanceofnonaudiblemurmurrecognitionusingtransformednormalspeechdat",
+   "title": "Improving Performance of Non-Audible Murmur Recognition Using Transformed Normal Speech Data",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ulation=healthy_volunteers | modalities=contact_microphone | observed_quantities=tissue_vibration | sensor_hardware=NAM body-conduction microphone at neck below ear; ~2 formants up to 2kHz only | intrusiveness=skin_contact | ProcessingStep.architecture",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "naist-msc2007-kojima-nam-verification",
+   "key": "t:speakerverificationusingnonaudiblemurmur",
+   "title": "Speaker Verification using Non-Audible Murmur",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "alities=contact_microphone | intrusiveness=skin_contact | Acquisition.sensor_geometry=Kyushu-Mitsumi small body-contact NAM microphone + dedicated amplifier, skin-attached | Acquisition.signal_quality=NAM inaudible to others; strong against external nois",
+   "decision": "exclude",
+   "reason": "speaker recognition or verification"
+  },
+  {
+   "pid": "naist-msc2009-nagai-nam-sat",
+   "key": "t:accuracyimprovementofacousticmodelsfornonaudiblemurmurrecognition",
+   "title": "Accuracy Improvement of Acoustic Models for Non-Audible Murmur Recognition",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "modalities=contact_microphone | body_sites=neck, ear, other | intrusiveness=skin_contact | Acquisition.sensor_geometry=NAM microphone (body-conduction sensor sampling NAM at body surface); wireless flesh-conduction microphone evaluated in appendix | Rep",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "naist-phd2005-nakajima-nam-interface",
+   "key": "t:naminterfacecommunicationdevelopmentandevaluationoffleshconductionvoicesensorsas",
+   "title": "NAM Interface Communication: Development and evaluation of flesh conduction voice sensors as the basis",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eview_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=define NAM (non-voiced body-conducted murmur) and propose NAM interface communication; develop/evaluate flesh-conduction voice sensors (stethoscopic adhesi",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "naist-specom2005-nam",
+   "key": "t:tissueconductiveunvoicedspeechrecognitionincleanandnoisyenvironments",
+   "title": "Tissue-conductive unvoiced speech recognition in clean and noisy environments",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=naist:SPECOM_2005_353 | title=Tissue-conductive unvoiced speech recognition in clean and noisy environments | authors=Panikos Heracleous, Yoshitaka Nakajima, Kiyohi",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "naist-tsuruda-2015-nam-noise",
+   "key": "p:naist-tsuruda-2015-nam-noise",
+   "title": "非可聴つぶやき強調音声の雑音環境下における明瞭性改善",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "population=healthy_volunteers | modalities=contact_microphone | intrusiveness=skin_contact | Acquisition.signal_quality=body-conducted NAM via soft-silicone NAM mic: robust to ambient noise but no F0 component (noise source only) | intrusiveness=extern",
+   "decision": "exclude",
+   "reason": "unvoiced input (murmur or whisper)"
+  },
+  {
+   "pid": "naist-tsuruta-nam-intel",
+   "key": "t:improvingintelligibilityofenhancednonaudiblemurmurspeechinnoisyenvironments",
+   "title": "Improving Intelligibility of Enhanced Non-Audible Murmur Speech in Noisy Environments",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_population=healthy_volunteers | modalities=contact_microphone | observed_quantities=tissue_vibration | sensor_hardware=NAM microphone (body-conduction through muscle); NAM lacks >4kHz | intrusiveness=skin_contact | ProcessingStep.architecture=statistica",
+   "decision": "exclude",
+   "reason": "unvoiced input (murmur or whisper)"
+  },
+  {
+   "pid": "oa-W2270281106",
+   "key": "t:improvingperformanceofnonaudiblemurmurrecognitionusingtransformednormalspeechdat",
+   "title": "Improving Performance of Non-Audible Murmur Recognition Using Transformed Normal Speech Data",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ort.demographics=NAM corpus: 42 training speakers, 41 test speakers; normal speech: 298 speakers (SP) | sensor_hardware=NAM microphone sensing body-conducted murmur through the skin of the neck; NAM spectrum confined to ~2 formants up to 2 kHz | Session.",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "oa-W2281035153",
+   "key": "t:tissueconductiveunvoicedspeechrecognitionincleanandnoisyenvironments",
+   "title": "Tissue-conductive unvoiced speech recognition in clean and noisy environments",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=oa-W2281035153 | title=Tissue-conductive unvoiced speech recognition in clean and noisy environments | authors=Panikos Heracleous; Yoshitaka Nakajima; Kiyohi",
+   "decision": "exclude",
+   "reason": "recognizer with text output, no speech output"
+  },
+  {
+   "pid": "oa-W7208151103",
+   "key": "t:improvingintelligibilityofnonaudiblemurmurenhancementinnoisyenvironments",
+   "title": "Improving intelligibility of Nonaudible Murmur Enhancement in Noisy Environments / 非可聴つぶやき強調音声の雑音環境下における明瞭性改善",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Neubig) | venue=NAIST Master Thesis NAIST-IS-MT1351071 | task_family=speech_reconstruction | extra.Task.target=enhance body-conducted NAM speech toward natural-sounding voiced speech and improve its intelligibility for listeners in noisy environments",
+   "decision": "exclude",
+   "reason": "unvoiced input (murmur or whisper)"
+  },
+  {
+   "pid": "oa-W7208329458",
+   "key": "t:dsprealtimestatisticalvoiceconversionimplementationondsp",
+   "title": "リアルタイム統計的声質変換のDSP上への実装 (Real-time statistical voice conversion implementation on DSP)",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "cs=NAM-to-Whisper: 2 male + 1 female speakers; EL-to-Speech: 1 male EL input + 1 female normal target | sensor_hardware=NAM microphone; DSP board for real-time conversion | Session.session_timing=NAM-to-Whisper: 70 sentences per speaker (ATR); EL-to-Spee",
+   "decision": "exclude",
+   "reason": "artificial-source (electrolarynx or small sound source) input"
+  },
+  {
+   "pid": "pmc-11143305-recurrenceplot",
+   "key": "t:recurrenceplotembeddingsasshortsegmentnonlinearfeaturesformultimodalspeakerident",
+   "title": "Recurrence plot embeddings as short segment nonlinear features for multimodal speaker identification using air, bone and throat microphones",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ecurrence plot embeddings as short segment nonlinear features for multimodal speaker identification using air, bone and throat microphones | authors=Nawas KK, Shahina A, Balachandar K | venue=Scientific reports | Study.research_objective=recurrence plot emb",
+   "decision": "exclude",
+   "reason": "speaker recognition or verification"
+  },
+  {
+   "pid": "pmc-12944054-bonecond",
+   "key": "t:enhancingboneconductionsensorsignalsviaselfsupervisedacousticpriorsandkeyvalueme",
+   "title": "Enhancing Bone Conduction Sensor Signals via Self-Supervised Acoustic Priors and Key-Value Memory.",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Enhancing Bone Conduction Sensor Signals via Self-Supervised Acoustic Priors and Key-Value Memory. | authors=Zheng C, He H, Fan X, Li L, Zhao",
+   "decision": "include",
+   "timing": "later",
+   "first_public": "2026-01",
+   "reason": "bone-conduction sensor normal speech; self-supervised priors"
+  },
+  {
+   "pid": "pmc-13280397-taps",
+   "key": "t:throatandacousticpairedspeechdatasetfordeeplearningbasedspeechenhancement",
+   "title": "Throat and acoustic paired speech dataset for deep learning-based speech enhancement",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "e=Scientific Data | review_state=source_checked | Study.study_design=dataset_resource | Study.research_objective=paired throat-mic/acoustic-mic utterance corpus (TAPS) + optimized temporal alignment + TMSE baselines for throat-microphone speech enhan",
+   "decision": "exclude",
+   "first_public": "2025-02",
+   "reason": "version of arxiv-2502.11478 (merged by title)"
+  },
+  {
+   "pid": "sottovoce",
+   "key": "t:sottovoceanultrasoundimagingbasedsilentspeechinteractionusingdeepneuralnetworks",
+   "title": "SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "fecycle=proposed_only | extra.Configuration.configuration_scope=Attachable ultrasonic probe under the jaw combined with bone-conduction or open-air earphone; not implemented. | output_types=audio, device_action | extra.Output.output_kind=Synthesized sp",
+   "decision": "exclude",
+   "reason": "ultrasound imaging input"
+  },
+  {
+   "pid": "w-2246823171",
+   "key": "t:silentcommunicationwhisperedspeechtoclearspeechconversion",
+   "title": "Silent Communication: whispered speech-to-clear speech conversion",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s with audiovisual input | production_labels=whisper, NAM | modalities=contact_microphone, microphone | sensor_hardware=NAM microphone + headset microphone, 44kHz/16bit; whispered production mimics prior voiced production for prosody match | modalities=o",
+   "decision": "exclude",
+   "reason": "unvoiced input (murmur or whisper)"
+  },
+  {
+   "pid": "w-2256880750",
+   "key": "t:acousticcompensationmethodforacceptingdifferentrecordingdevicesinbodyconductedvo",
+   "title": "Acoustic compensation method for accepting different recording devices in body-conducted voice conversion",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=w-2256880750 | title=Acoustic compensation method for accepting different recording devices in body-conducted voice conversion | venue=Proc. 2nd APSIPA Annual Summit and Conference, pp.502-505 (Singapore) | task_family=speech_r",
+   "decision": "exclude",
+   "first_public": "2010-12",
+   "reason": "version of apsipa2010-deguchi-acoustic-compensation (merged by title)"
+  }
+ ],
+ "usual_approach": {
+  "design": "mapping learned from paired body-conducted and air recordings (6 of 9); reconstruction or inverse filters from air-conducted reference (3 of 9); the 2 read priors keep the input source",
+  "n": 6,
+  "of": 9,
+  "tier": "confirmed",
+  "population_unique": 9,
+  "pids": [
+   "isca-tat07_interspeech",
+   "isca-ramamurty08_interspeech"
+  ],
+  "note": "7 of the 9 prior restorers are outside the collection; see prior_time_tally.outside_collection; tier: 2 read in the collection plus 7 labelled from accounts or titles"
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1109-icassp.2009.4960405",
+   "role": "target",
+   "loc": "Secs. 4.1, 5; Fig. 2",
+   "quote": "The extracted日values are directly used for synlhesizing the converted speech"
+  },
+  {
+   "pid": "isca-tat07_interspeech",
+   "role": "prior",
+   "loc": "Secs. 1, 4",
+   "quote": "predicting LSF parameters on a frame-by-frame basis via a recurrent neural network"
+  },
+  {
+   "pid": "isca-ramamurty08_interspeech",
+   "role": "prior",
+   "loc": "Abstract; Sec. 4",
+   "quote": "the pitch contour and the energy contour derived from the TM signal"
+  },
+  {
+   "pid": "arxiv-2506.04495",
+   "role": "sota",
+   "loc": "Sec. 3.2",
+   "quote": "EBEN processing improves quality for body-conduction sensors by roughly 20 % on average"
+  },
+  {
+   "pid": "isca-medabalimi10_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "These techniques are limited by the methods used to generate the excitation signal",
+   "note": "[later]; read for the later design shift"
+  },
+  {
+   "pid": "isca-turan13_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we propose a new phone-dependent GMM-based spectral tilt mapping scheme to enhance throat excitation signal",
+   "note": "[later]; read for the later design shift"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 5,
+  "found": 5,
+  "recall": 1.0,
+  "missed": []
+ },
+ "window": "prior = first public before 2008-10; [concurrent] = 2008-10 to 2009-10; [later] after 2009-10 (target first public 2009-04, ICASSP 2009)",
+ "prior_time_tally": {
+  "window": "prior = first public before 2008-10; [concurrent] = 2008-10 to 2009-10; [later] after 2009-10 (target first public 2009-04, ICASSP 2009)",
+  "population_prior_unique": 2,
+  "prior": {
+   "Vu07": {
+    "pids": [
+     "isca-tat07_interspeech"
+    ],
+    "first_public": "2007-08",
+    "design": "bone-conducted normal speech; recurrent network maps line spectral frequencies frame by frame; LP residue of the input kept as excitation"
+   },
+   "RamaMurty08": {
+    "pids": [
+     "isca-ramamurty08_interspeech"
+    ],
+    "first_public": "2008-09",
+    "design": "throat-microphone normal speech; paired codebook maps spectra; pitch and energy contours from the input"
+   }
+  },
+  "outside_collection": {
+   "Tamiya04": {
+    "doi": "10.21437/Interspeech.2004-378",
+    "first_public": "2004-10",
+    "design": "reconstruction (inverse) filter derived from air-conducted reference",
+    "source": "account in isca-tat07_interspeech Sec. 1"
+   },
+   "Shimamura05": {
+    "doi": "10.1109/MWSCAS.2005.1594483",
+    "first_public": "2005",
+    "design": "reconstruction filter",
+    "source": "title"
+   },
+   "Vu06jsp": {
+    "doi": null,
+    "locator": "J. Signal Processing 10(6), 407-417, 2006",
+    "first_public": "2006-11",
+    "design": "MTF-based and LP-based restoration needing air-conducted information",
+    "source": "account in isca-tat07_interspeech Sec. 1"
+   },
+   "Shimamura06": {
+    "doi": "10.1109/ISSPIT.2006.270876",
+    "first_public": "2006-08",
+    "design": "neural-network restoration",
+    "source": "title"
+   },
+   "Vu06icce": {
+    "doi": "10.1109/CCE.2006.350802",
+    "first_public": "2006-10",
+    "design": "LP model with air-conducted LP coefficients predicted by machine learning",
+    "source": "account in isca-tat07_interspeech Sec. 1"
+   },
+   "Shahina07": {
+    "doi": "10.1155/2007/87219",
+    "first_public": "2007-07",
+    "design": "neural-network mapping of throat to close-speaking spectra",
+    "source": "account in isca-ramamurty08_interspeech ref. [4]"
+   },
+   "Vu08icce": {
+    "doi": "10.1109/CCE.2008.4578960",
+    "first_public": "2008-06",
+    "design": "blind LP-based restoration",
+    "source": "title"
+   }
+  },
+  "concurrent": [
+   "isca-anand09_interspeech"
+  ],
+  "later_unique": 10,
+  "later_same_group": [
+   "apsipa2010-deguchi-acoustic-compensation"
+  ],
+  "population_prior_unique_all": 9
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2506.04495",
+  "year": 2025,
+  "timing": "later",
+  "metric": "average listener quality gain of a deep bandwidth-extension model over raw body-conducted normal speech, MUSHRA 0-100, Vibravox French, forehead, in-ear and throat sensors, 21 listeners",
+  "value": 20,
+  "unit": "% MUSHRA quality gain",
+  "note": "different corpus, language, scale and sensors from the target; not a matched comparison",
+  "table_cell": "–"
+ },
+ "novelty_check": {
+  "search": "recall sample of main-text-only keyword records decided",
+  "records_keyword_match": 31,
+  "result": "no record first public before 2008-10 beyond the two read priors converts body-conducted voiced speech without an air microphone"
+ },
+ "recall_sample_decisions": {
+  "isca-ramamurty08_interspeech": "included: prior throat-microphone spectral mapping",
+  "doi-10.5281-zenodo.8338270": "excluded: whispered input"
+ },
+ "included_unique": 14,
+ "used_by": [
+  "voice-conversion-for-various-types-of-body-transmitted-speech"
+ ]
+}

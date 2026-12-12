@@ -3945,6 +3945,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Mutual information eigenlips for audio-visual speech recognition | 2006 |  |
 | Relevant Feature Selection for Audio-Visual Speech Recognition | 2007 |  |
 
+## body-conducted-voiced-speech-conversion
+
+- Table: [`body-conducted-voiced-speech-conversion.csv`](body-conducted-voiced-speech-conversion.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Systems that convert or enhance voiced (phonated) speech picked up by a body-conducted sensor (bone, throat, tissue or NAM microphone, in-ear or forehead sensor) into air-conducted-like speech audio, using the conducted channel alone at use time; merged by real title; every enhancement work the target cites decided. Candidates: records whose component text names a bone, throat, body, tissue or skin-conducted sensor, a NAM microphone or a laryngophone, plus records whose main text names body-conducted or throat-microphone speech within 120 characters of enhancement, restoration, conversion, mapping, reconstruction or equalization (whole collection). Boundary: recognizers, speaker recognition, systems that also use an air microphone at use time, unvoiced input (murmur, whisper), artificial-source input (electrolarynx), conversion in the reverse direction, sensor development, analyses, corpora, reviews and same-group overviews that restate earlier results are excluded; years checked for records without one. Classified by how the spectral mapping is obtained (fixed or reference-derived filter, or a mapping learned from paired body and air recordings) and where the excitation or F0 comes from (kept from the body-conducted input, or predicted).
+- Used in: [Voice Conversion for Various Types of Body Transmitted Speech](../../reviews/voice-conversion-for-various-types-of-body-transmitted-speech/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Acoustic Compensation Method for Accepting Different Recording Devices in Body-Conducted Voice Conversion | 2010 |  |
+| Enhancement of Throat Microphone Recordings Using Gaussian Mixture Model Probabilistic Estimator | 2013 |  |
+| Throat and acoustic paired speech dataset for deep learning-based speech enhancement | 2025 |  |
+| French Listening Tests for the Assessment of Intelligibility, Quality, and Identity of Body-Conducted Speech Enhancement | 2025 |  |
+| Real-time speech enhancement in noise for throat microphone using neural audio codec as foundation model | 2025 |  |
+| Voice conversion for various types of body transmitted speech | 2009 |  |
+| Source and Filter Estimation for Throat-Microphone Speech Enhancement | 2016 |  |
+| isca-anand09_interspeech |  |  |
+| An Analytic Modeling Approach to Enhancing Throat Microphone Speech Commands for Keyword Spotting | 2010 |  |
+| Speaker-Dependent Mapping of Source and System Features for Enhancement of Throat Microphone Speech | 2010 |  |
+| isca-ramamurty08_interspeech |  |  |
+| Method of LP-based blind restoration for improving intelligibility of bone-conducted speech | 2007 |  |
+| A New Statistical Excitation Mapping for Enhancement of Throat Microphone Recordings |  |  |
+| Enhancing Bone Conduction Sensor Signals via Self-Supervised Acoustic Priors and Key-Value Memory. | 2026 |  |
+
 ## brain-region-grouped-multi-view-encoder
 
 - Table: [`brain-region-grouped-multi-view-encoder.csv`](brain-region-grouped-multi-view-encoder.csv) (7345 slot-filled, 688 pattern match, usual design in 32, 2 read in full)

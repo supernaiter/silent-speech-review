@@ -54,6 +54,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Whisphone: whispering input earbuds |  |  |
 | NasoVoce: a nose-mounted low-audibility speech interface |  |  |
 
+## body-conducted-voiced-input-speaking-style
+
+- Table: [`body-conducted-voiced-input-speaking-style.csv`](body-conducted-voiced-input-speaking-style.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Systems that convert or enhance voiced (phonated) speech picked up by a body-conducted sensor (bone, throat, tissue or NAM microphone, in-ear or forehead sensor) into air-conducted-like speech audio, using the conducted channel alone at use time; merged by real title; every enhancement work the target cites decided. Candidates: records whose component text names a bone, throat, body, tissue or skin-conducted sensor, a NAM microphone or a laryngophone, plus records whose main text names body-conducted or throat-microphone speech within 120 characters of enhancement, restoration, conversion, mapping, reconstruction or equalization (whole collection). Boundary: recognizers, speaker recognition, systems that also use an air microphone at use time, unvoiced input (murmur, whisper), artificial-source input (electrolarynx), conversion in the reverse direction, sensor development, analyses, corpora, reviews and same-group overviews that restate earlier results are excluded; years checked for records without one. Classified by the speaking style of the voiced input: normal (conversational-level) speech, or soft (low-volume) voiced speech. Any-signal check: a main-text keyword search over records first public up to 2010 for soft, small, quiet or low-volume speech near conversion, enhancement, mapping, restoration or synthesis terms. Prior count widened to every earlier body-conducted converter regardless of input voicing (murmur, whisper and artificial-source converters added as same-group and other priors).
+- Used in: [Voice Conversion for Various Types of Body Transmitted Speech](../../reviews/voice-conversion-for-various-types-of-body-transmitted-speech/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Acoustic Compensation Method for Accepting Different Recording Devices in Body-Conducted Voice Conversion | 2010 |  |
+| Enhancement of Throat Microphone Recordings Using Gaussian Mixture Model Probabilistic Estimator | 2013 |  |
+| Throat and acoustic paired speech dataset for deep learning-based speech enhancement | 2025 |  |
+| French Listening Tests for the Assessment of Intelligibility, Quality, and Identity of Body-Conducted Speech Enhancement | 2025 |  |
+| Real-time speech enhancement in noise for throat microphone using neural audio codec as foundation model | 2025 |  |
+| Voice conversion for various types of body transmitted speech | 2009 |  |
+| Source and Filter Estimation for Throat-Microphone Speech Enhancement | 2016 |  |
+| isca-anand09_interspeech |  |  |
+| An Analytic Modeling Approach to Enhancing Throat Microphone Speech Commands for Keyword Spotting | 2010 |  |
+| Speaker-Dependent Mapping of Source and System Features for Enhancement of Throat Microphone Speech | 2010 |  |
+| isca-ramamurty08_interspeech |  |  |
+| Method of LP-based blind restoration for improving intelligibility of bone-conducted speech | 2007 |  |
+| A New Statistical Excitation Mapping for Enhancement of Throat Microphone Recordings |  |  |
+| Enhancing Bone Conduction Sensor Signals via Self-Supervised Acoustic Priors and Key-Value Memory. | 2026 |  |
+
 ## covert-speech-and-motor-imagery-combined-class-set
 
 - Table: [`covert-speech-and-motor-imagery-combined-class-set.csv`](covert-speech-and-motor-imagery-combined-class-set.csv) (0 confirmed, 0 candidates read, 0 unread)
