@@ -30,6 +30,7 @@
   "audio-visual-multi-channel-recognition-of-overlapped-speech",
   "audio-visual-multi-talker-speech-recognition-in-a-cocktail-party",
   "end-to-end-audio-visual-speech-recognition-for-overlapping-speech",
+  "end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module",
   "speaker-targeted-audio-visual-models-for-speech-recognition-in-cocktail-party-environments",
   "unified-audio-visual-modeling-for-recognizing-which-face-spoke-when-and-what-in-multi-talker-overlap"
  ],
@@ -2648,5 +2649,230 @@
    "arxiv-2204.01977"
   ],
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": "Audio-visual speech recognizers whose test input contains two or more simultaneous talkers and that transcribe at least one of them as a named talker, with visual input from the talkers (lips, face position or identity), merged by real title, plus every decoder the target cites; dated against the target first public 2022-04. Classified by how the faces enter recognition: one pass per talker conditioned on that talker's face or location, or one model trained on the mixture with a label sequence per talker. Boundary: separation or enhancement scored only with an external recognizer, separation without transcription, recognition in non-speech noise, multi-person video with one talker at a time, audio-only multi-talker recognizers and datasets are excluded.",
+ "dated_population_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "cutoffs": "target first public 2022-04 (arXiv 2204.00652 v1, 2022-04-01; Interspeech 2022, 18-22 September 2022); prior 2021-09 or earlier, [concurrent] 2021-10 to 2022-10, [later] after",
+  "included_prior": 10,
+  "prior": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp",
+   "isca-chao16-spktarget",
+   "arxiv-1904.08248",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571",
+   "t:yu2021avmcjournal",
+   "isca-rose21-overlapav",
+   "isca-wu21e-cocktail"
+  ],
+  "included_concurrent": 1,
+  "concurrent": [
+   "arxiv-2204.01977"
+  ],
+  "included_later": 10,
+  "later": [
+   "arxiv-2303.06341",
+   "isca-li24v-multichannelav",
+   "arxiv-2505.13971",
+   "arxiv-2506.02178",
+   "isca-makishima25b-unifiedav",
+   "arxiv-2603.21664",
+   "arxiv-2603-01415-mcorec",
+   "isca-njuaalab-chime9",
+   "isca-sustech-chime9",
+   "isca-makishima26b_interspeech"
+  ],
+  "included_date_unresolved": 0,
+  "note": "every candidate keeps its earlier include or exclude decision; re-dated for this target. The 10 prior studies are the 8 per-talker recognizers decided for the 2021 paper of the same group plus that paper and Wu et al. 2021, both first public 2021-08. Yu et al. 2020-11 (journal version of the multi-channel system) has no record in the collection and is counted from its arXiv abstract."
+ },
+ "target_reference_decisions_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": [
+  [
+   "[1] Cetin and Shriberg 2006",
+   "exclude",
+   "overlap analysis, no recognizer"
+  ],
+  [
+   "[2] Tripathi 2020",
+   "exclude",
+   "audio-only multi-talker recognizer"
+  ],
+  [
+   "[3]-[5] Afouras 2018, Petridis 2018, Makino 2019",
+   "exclude",
+   "single-talker audio-visual recognizers"
+  ],
+  [
+   "[6] Yu 2017, [7] Weng 2015",
+   "exclude",
+   "audio-only separation or multi-talker recognition"
+  ],
+  [
+   "[8] Rose 2021",
+   "include",
+   "prior"
+  ],
+  [
+   "[9]-[11] Kanda 2021, Chang 2020, Lu 2021",
+   "exclude",
+   "audio-only multi-talker recognizers"
+  ],
+  [
+   "[12] Wu 2021",
+   "include",
+   "prior"
+  ],
+  [
+   "[13] Hershey 2016, [14] Chen 2020",
+   "exclude",
+   "audio-only separation and dataset"
+  ],
+  [
+   "[15] Ephrat 2018",
+   "exclude",
+   "audio-visual separation without transcription"
+  ],
+  [
+   "[16] Yu 2020 LRS2",
+   "include",
+   "prior"
+  ],
+  [
+   "[17] Chao 2016",
+   "include",
+   "prior"
+  ],
+  [
+   "[18] Liao 2013",
+   "exclude",
+   "audio-only recognizer training data"
+  ],
+  [
+   "[19] Zhang 2020, [20] Tran 2018",
+   "exclude",
+   "architecture references"
+  ],
+  [
+   "[21] LibriSpeech",
+   "exclude",
+   "dataset"
+  ],
+  [
+   "[22] Shillingford 2018",
+   "exclude",
+   "single-talker visual speech recognition"
+  ],
+  [
+   "[23]-[25] Raj 2021, Sklyar 2021, von Neumann 2021",
+   "exclude",
+   "audio-only multi-talker recognition or separation"
+  ],
+  [
+   "[26]-[27]",
+   "exclude",
+   "policy documents"
+  ],
+  [
+   "[28] Roth 2019 AVA-ActiveSpeaker",
+   "exclude",
+   "active speaker detection dataset, no recognizer"
+  ]
+ ],
+ "design_counts_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "prior_population": 10,
+  "per_talker_recognition_conditioned_on_one_face_or_location": 8,
+  "joint_model_over_the_mixture_with_a_label_sequence_per_talker": 2,
+  "note": "per-study labels from the matching passages: Shao 2006, Barker 2007, Chao 2016, Pasa 2019, Yu 2020 (LRS2), Yu 2020 (multi-channel) and its journal version recognize one target talker from its lips; Nakadai 2003 separates by direction and attributes by face localization and identity; joint models: Rose 2021 (mask model, faces given per channel or attention-weighted per frame) and Wu 2021 (joint encoder over the mixture and both lip streams). The target joins the two: the 2021 mask model with one decoding pass per mouth track."
+ },
+ "usual_approach_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "design": "per-talker recognition: one pass per talker conditioned on that talker's lips or face location",
+  "n": 8,
+  "tier": "pattern match",
+  "population_unique": 10,
+  "pids": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp",
+   "isca-chao16-spktarget",
+   "arxiv-1904.08248",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571",
+   "t:yu2021avmcjournal"
+  ],
+  "note": "joint model over the mixture with a label sequence per talker: 2 of 10 (Rose 2021, Wu 2021)"
+ },
+ "state_of_the_art_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "pid": "isca-rose22-activespeaker",
+  "year": 2022,
+  "metric": "WER on the two-talker simulated YouTube overlap test set (3601 utterances); no later result on this test set. Later face-attributed recognition is scored on other data: 27.9% VWER, two-utterance LRS3 mixtures, all speakers on screen (Makishima et al. 2026)",
+  "value": 14.1,
+  "unit": "% WER",
+  "timing": "target; no later result on the same test set",
+  "later_other_data": {
+   "pid": "isca-makishima26b_interspeech",
+   "year": 2026,
+   "value": 27.9,
+   "unit": "% VWER"
+  }
+ },
+ "read_fulltext_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": [
+  {
+   "pid": "isca-rose21-overlapav",
+   "role": "prior",
+   "loc": "Sec. 2.2; Table 2",
+   "quote": "the mouth-track that is associated with a given speaker is known"
+  },
+  {
+   "pid": "isca-wu21e-cocktail",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "we could reasonably assume that the separation model would out- put the results with a permutation prejudged by the visual in- puts."
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The visual features are raw pixel values of the mouth ROI images of the target speaker whose speech the system is expected to recognize"
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "The system uses the visual information to bias the separation network to directly estimate the TF mask of the target speaker"
+  },
+  {
+   "pid": "isca-makishima26b_interspeech",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Proposed method 25.4 27.9 3.6"
+  }
+ ],
+ "known_item_recall_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "seeds": "overlapped-speech audio-visual recognizers cited by the target with a record in the collection (Rose 2021, Wu 2021, Yu 2020 LRS2, Chao 2016)",
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": []
+ },
+ "tally_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "population_prior": 10,
+  "per_talker_prior": 8,
+  "joint_prior": 2,
+  "concurrent": 1,
+  "later": 10,
+  "read_prior": [
+   "isca-rose21-overlapav",
+   "isca-wu21e-cocktail",
+   "isca-chao16-spktarget",
+   "arxiv-2001.01656"
+  ],
+  "read_sota": [
+   "isca-makishima26b_interspeech"
+  ],
+  "known_item_recall": 1.0
+ },
+ "target_references_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "count": 28,
+  "decided": 28
  }
 }

@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced YouTube video, two utterances mixed with 1-5 s overlap"
+     ],
+     "field": "Voiced audio-visual corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Simulated overlap of single-talker recordings."
+    },
+    "M02": {
+     "choice": [
+      "A transcript per talker"
+     ],
+     "field": "Paired transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Standard supervision."
+    },
+    "M03": {
+     "choice": [
+      "20k hours, half mixtures, half single-talker with a silent second face"
+     ],
+     "field": "Supervised training on simulated mixtures",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Sec. 2.2 cites a two-pass training procedure that Sec. 2.1 does not describe."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech, two talkers, offline"
+     ],
+     "field": "Overt speech, offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Two talkers only."
+    },
+    "M05": {
+     "choice": [
+      "Single-channel audio; one mouth track per face"
+     ],
+     "field": "Per-talker lip video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Face tracking done offline."
+    },
+    "M06": {
+     "choice": [
+      "Mask-based transducer decoded once per mouth track, audio attends over that track's frames"
+     ],
+     "field": "One pass per talker conditioned on its face",
+     "n": 10,
+     "matched": 8,
+     "verdict": "standard",
+     "note": "Recombines the group's 2021 mask model with per-face passes; 0.4-point gain over the rerun attention-weighted model, direct-input variant not rerun."
+    },
+    "M07": {
+     "choice": [
+      "Transducer prediction network; no external LM stated"
+     ],
+     "field": "Recognizer's own decoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No language model stated."
+    },
+    "M08": {
+     "choice": [
+      "One transcript per mouth track; frame activity from attention weights"
+     ],
+     "field": "One transcript per queried face",
+     "n": 10,
+     "matched": 8,
+     "verdict": "standard",
+     "note": "Activity read-out extends Braga and Siohan 2021 from one transcribed talker to two; attribution not scored."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Pairwise YouTube mixtures; silent stretches filled with unsynchronized frames"
+     ],
+     "field": "Simulated mixtures of single-talker recordings",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Filler frames define the silent faces used for activity scoring."
+    },
+    "M12": {
+     "choice": [
+      "WER, one run each; two-talker scoring rule not stated"
+     ],
+     "field": "WER with a stated scoring rule",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Permutation or face-attributed matching not stated."
+    },
+    "M13": {
+     "choice": [
+      "No cost figures"
+     ],
+     "field": "Cost figures where deployment is implied",
+     "matched": null,
+     "verdict": "missing",
+     "note": "None given."
+    }
+   }
+  }
+ ]
+}
