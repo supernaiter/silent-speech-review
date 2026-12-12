@@ -1,0 +1,12 @@
+{
+ "short": "Best LRW lip-reading result of late 2017 (88.08%), but only with word boundaries given at test; without them the gain over the prior best is 1.36 points. First to enrol unseen words from examples.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRW 500-word word recognition, visual only, test set, top-1 error; with target-word boundaries given as input, and without them (matched condition)",
+  "paper": "11.92% top-1 error with boundaries (N6, 88.08% accuracy); 15.67% without (N5)",
+  "prior_best": "17.03% top-1 error without boundaries, ResNet-LSTM [@stafylakis2017combining]",
+  "today": "95.0% top-1 with and 93.2% without boundaries, mean of three runs, audio-token targets in training [@ahn2024syncvsr]",
+  "basis": "Same benchmark, split and metric; no earlier LRW system used boundaries, so the matched gain is 15.67% against 17.03%."
+ },
+ "position": "At first public (October 2017) the headline 11.92% top-1 error on LRW [@stafylakis2018embeddings] (88.08% accuracy) was a new best, but only with test-time word boundaries that no earlier LRW system used; without them the gain over the best prior, ResNet-LSTM at 17.03% [@stafylakis2017combining], is 1.36 points (15.67%), and today SyncVSR reaches 95.0% with and 93.2% without boundaries [@ahn2024syncvsr]. Two components are ahead: the boundary indicator (M07), absent from all 3 earlier LRW decoders (Appendix), which carries 3.75 of the claimed 5.11 points, and low-shot enrolment (M03), the first lip-video test of words outside the training vocabulary identified from a few examples (Appendix). The back end (M06) is standard: its no-boundary gain mixes five simultaneous changes, ablated only on 350 words. The main overreach is the abstract's \"beyond state-of-the-art\" 11.92%, which sets oracle boundaries against systems given none. The low-shot result holds as feasibility, but PLDA meets no simpler scoring baseline, the held-out words are unspecified, and the network that saw them stays 5.4 to 9.5 points better (Table 4)."
+}
