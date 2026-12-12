@@ -1524,6 +1524,7 @@
   "learning-separable-hidden-unit-contributions-for-speaker-adaptive-lip-reading",
   "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech",
   "prompt-tuning-of-deep-neural-networks-for-speaker-adaptive-visual-speech-recognition",
+  "speaker-adapted-end-to-end-visual-speech-recognition-for-continuous-spanish",
   "speaker-adaptive-lip-reading-with-user-dependent-padding",
   "the-challenge-of-multispeaker-lip-reading"
  ],
@@ -3369,5 +3370,677 @@
    "unit": "%",
    "timing": "concurrent"
   }
+ },
+ "dated_pattern_counts_speaker-adapted-end-to-end-visual-speech-recognition-for-continuous-spanish": {
+  "cutoffs": "first public relative to the target (2022-11, IberSPEECH 2022, 14 November 2022): prior before 2022-05, [concurrent] 2022-05 to 2023-05, [later] after 2023-05; month from the arXiv id or a checked date, else year (2022 or 2023 without a month: date unresolved)",
+  "population": "one filtered lip-reading decoder population: camera input and lip reading, VSR or AVSR named in the study record or the title, plus 22 earlier decoders whose records lack these terms; versions merged by study key and by normalised real title (untitled records never merged by title; the two records of the Applied Sciences extension merged); non-decoders removed by a checked list (perception, neuroimaging, education, speaker identification or verification, synthesis and talking heads, tracking, VAD, corpora, enhancement, separation, toolboxes, surveys) and by a recognizer-term filter; both records of the target excluded; 327 prior, 46 [concurrent], 339 [later], 45 date unresolved",
+  "design_regex": {
+   "feature_normalisation": "(feature|speaker|cepstral) mean (normali[sz]|subtract)|mean[- ]normali[sz]ation|mean[- ]removed|speaker normali[sz]ation|z[- ]?score",
+   "mllr_or_map": "MLLR|maximum likelihood linear regression|MAP adaptation|maximum a posteriori adaptation|MAP\\+MLLR",
+   "speaker_adaptation_named": "speaker[- ]adapt|adapt\\w* (the )?(HMMs?|models?|recogni[sz]ers?|networks?|systems?) to (a|the|each|new|unseen|target|specific)",
+   "fine_tuning_on_target_speaker": "fine[- ]?tun\\w*[^.]{0,80}(target|unseen|new|test|specific|each|individual) (speaker|user|subject)|(target|unseen|new|test|specific|each|individual) (speaker|user|subject)s?[^.]{0,80}fine[- ]?tun|speaker[- ]specific (fine[- ]?tun|model|system)",
+   "speaker_embedding_or_adaptor": "user[- ]dependent padding|speaker (embedding|code|identity vector)|i-?vectors?\\b|hidden unit contributions?|LHUC",
+   "adversarial_speaker_removal": "domain[- ]adversarial|adversarial[^.]{0,40}speaker|speaker[^.]{0,40}adversarial",
+   "learned_padding_or_prompt": "(learn\\w*|trainable|optimi[sz]\\w*) (input )?padding|padding[^.]{0,40}(learnable|trainable|optimi[sz]ed)|visual prompt|prompt[- ]tuning|user[- ]dependent padding",
+   "adapter_or_lora": "\\badapters?\\b[^.]{0,60}(speaker|transformer|layer|parameter)|\\bLoRA\\b|low[- ]rank adaptation",
+   "unlabelled_target_adaptation": "pseudo[- ]?label\\w*[^.]{0,80}(speaker|test|target)|self[- ]training[^.]{0,80}(speaker|target)|untranscribed[^.]{0,60}(target|speaker)|unsupervised (speaker|domain) adaptation",
+   "speaker_adaptive_training": "speaker[- ]adaptive training|\\bSAT\\b[^.]{0,40}(fMLLR|MLLR|speaker)|fMLLR"
+  },
+  "false_hits_removed": {},
+  "counts": {
+   "prior": {
+    "population": 327,
+    "feature_normalisation": 49,
+    "mllr_or_map": 22,
+    "speaker_adaptation_named": 40,
+    "fine_tuning_on_target_speaker": 2,
+    "speaker_embedding_or_adaptor": 5,
+    "adversarial_speaker_removal": 10,
+    "learned_padding_or_prompt": 0,
+    "adapter_or_lora": 0,
+    "unlabelled_target_adaptation": 2,
+    "speaker_adaptive_training": 28
+   },
+   "concurrent": {
+    "population": 46,
+    "feature_normalisation": 2,
+    "mllr_or_map": 1,
+    "speaker_adaptation_named": 6,
+    "fine_tuning_on_target_speaker": 3,
+    "speaker_embedding_or_adaptor": 9,
+    "adversarial_speaker_removal": 3,
+    "learned_padding_or_prompt": 4,
+    "adapter_or_lora": 2,
+    "unlabelled_target_adaptation": 2,
+    "speaker_adaptive_training": 3
+   },
+   "later": {
+    "population": 339,
+    "feature_normalisation": 12,
+    "mllr_or_map": 2,
+    "speaker_adaptation_named": 28,
+    "fine_tuning_on_target_speaker": 6,
+    "speaker_embedding_or_adaptor": 39,
+    "adversarial_speaker_removal": 6,
+    "learned_padding_or_prompt": 25,
+    "adapter_or_lora": 51,
+    "unlabelled_target_adaptation": 12,
+    "speaker_adaptive_training": 8
+   },
+   "unresolved": {
+    "population": 45,
+    "feature_normalisation": 2,
+    "mllr_or_map": 0,
+    "speaker_adaptation_named": 4,
+    "fine_tuning_on_target_speaker": 2,
+    "speaker_embedding_or_adaptor": 0,
+    "adversarial_speaker_removal": 2,
+    "learned_padding_or_prompt": 0,
+    "adapter_or_lora": 0,
+    "unlabelled_target_adaptation": 0,
+    "speaker_adaptive_training": 1
+   }
+  },
+  "prior_pids": {
+   "feature_normalisation": [
+    "arxiv-1805.05682",
+    "arxiv-2311.12468",
+    "doi-10.1016-j.specom.2017.01.005",
+    "doi-10.1109-access.2020.3040906",
+    "doi-10.1109-tasl.2008.2011515",
+    "doi-10.1109-taslp-2017-2716178",
+    "doi-10.1109-tsp.2009.2026513",
+    "doi-10.21203-rs.3.rs-177220-v1",
+    "doi-10.3390-s21237890",
+    "doi-10.5281-zenodo.42298",
+    "doi-10.5772-6364",
+    "doi-10.7494-csci.2018.19.1.2398",
+    "iccv15-sui_dboltzmann",
+    "isca-chaloupka08_avsp",
+    "isca-cornu15_avsp",
+    "isca-cox08_avsp",
+    "isca-dean07-fhmm",
+    "isca-dean07-mshmm",
+    "isca-howell13_avsp",
+    "isca-huang03_avsp",
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-kalantari13_avsp",
+    "isca-kalantari15-xdb",
+    "isca-kalantari15b-std",
+    "isca-karpov10",
+    "isca-lan10_avsp",
+    "isca-lucey02_icslp",
+    "isca-lucey05_avsp",
+    "isca-lucey07-multipose",
+    "isca-lucey07-pose",
+    "isca-lucey08-poseinv",
+    "isca-lucey08_avsp",
+    "isca-marcheret04-interspeech",
+    "isca-navarathna11-dsb",
+    "isca-newman10_avsp",
+    "isca-potamianos00c_icslp",
+    "isca-potamianos01-impaired",
+    "isca-potamianos01_eurospeech",
+    "isca-potamianos03_avsp",
+    "isca-potamianos03_eurospeech",
+    "isca-sari18-avicar",
+    "isca-thangthai18-largevocab",
+    "isca-vanegas98_icslp",
+    "isca-yoshinaga03_avsp",
+    "oa-W2257285929",
+    "oa-W3099202502",
+    "w2076462394-ngiamavsr",
+    "w2812118123-iasiss"
+   ],
+   "mllr_or_map": [
+    "arxiv-1805.02924",
+    "arxiv-1805.02948",
+    "arxiv-1811.01194",
+    "arxiv-2201.05845",
+    "isca-abdelaziz17-turboav",
+    "isca-abdelaziz17b-ntcdtimit",
+    "isca-cox08_avsp",
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-huang09b-cdt",
+    "isca-kandala19-vivectors",
+    "isca-lucey05_avsp",
+    "isca-potamianos01-impaired",
+    "isca-sari18-avicar",
+    "isca-seko13_avsp",
+    "isca-tao14-digitlip",
+    "isca-thangthai17-dnnsdt",
+    "isca-thangthai18-largevocab",
+    "isca-vanegas98_icslp",
+    "isca-yoshinaga03_avsp",
+    "oa-W3099202502",
+    "w2812118123-iasiss"
+   ],
+   "speaker_adaptation_named": [
+    "arxiv-1611.01599",
+    "arxiv-1703.04105",
+    "arxiv-1708.01565",
+    "arxiv-1805.02924",
+    "arxiv-1805.02948",
+    "arxiv-1807.05162",
+    "arxiv-1811.01194",
+    "arxiv-1903.09616",
+    "arxiv-1905.02540",
+    "arxiv-2109.04894",
+    "arxiv-2201.05845",
+    "avsp-nakadai03-humanoidavsr",
+    "doi-10.1016-j.imavis.2016.03.003",
+    "doi-10.1109-tasl.2008.2011515",
+    "doi-10.3390-s21237890",
+    "isca-abdelaziz17b-ntcdtimit",
+    "isca-chao16-spktarget",
+    "isca-chen21k-hpc",
+    "isca-cox08_avsp",
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-huang09b-cdt",
+    "isca-kandala19-vivectors",
+    "isca-koumparoulis19-mobilipnet",
+    "isca-liu19j-bayesianav",
+    "isca-liu20d_interspeech",
+    "isca-lucey05_avsp",
+    "isca-miao16-opendomain",
+    "isca-noda14-cnnlip",
+    "isca-potamianos01-impaired",
+    "isca-potamianos03_avsp",
+    "isca-potamianos03_eurospeech",
+    "isca-sari18-avicar",
+    "isca-seko13_avsp",
+    "isca-tao14-digitlip",
+    "isca-thangthai15b_avsp",
+    "isca-thangthai17-dnnsdt",
+    "isca-thangthai18-largevocab",
+    "isca-vanegas98_icslp",
+    "w2812118123-iasiss"
+   ],
+   "fine_tuning_on_target_speaker": [
+    "arxiv-1805.11688",
+    "arxiv-2111.01740"
+   ],
+   "speaker_embedding_or_adaptor": [
+    "arxiv-2201.05845",
+    "isca-chao16-spktarget",
+    "isca-kandala19-vivectors",
+    "isca-liu20d_interspeech",
+    "isca-miao16-opendomain"
+   ],
+   "adversarial_speaker_removal": [
+    "arxiv-1708.01565",
+    "arxiv-1710.11201",
+    "arxiv-1804.11127",
+    "arxiv-1807-08469-zeroshotkws",
+    "arxiv-1807.05162",
+    "arxiv-2003.06439",
+    "arxiv-2112.04748",
+    "arxiv-2201.05845",
+    "arxiv-2202.13084",
+    "isca-wand20-fusionarch"
+   ],
+   "learned_padding_or_prompt": [],
+   "adapter_or_lora": [],
+   "unlabelled_target_adaptation": [
+    "arxiv-1708.01565",
+    "arxiv-2201.05845"
+   ],
+   "speaker_adaptive_training": [
+    "arxiv-1703.04105",
+    "arxiv-1708.01565",
+    "arxiv-1805.02924",
+    "arxiv-1805.02948",
+    "arxiv-1807.05162",
+    "arxiv-1811.01194",
+    "arxiv-1903.09616",
+    "arxiv-1905.02540",
+    "arxiv-2109.04894",
+    "arxiv-2201.05845",
+    "doi-10.1016-j.imavis.2016.03.003",
+    "doi-10.3390-s21237890",
+    "isca-abdelaziz17-turboav",
+    "isca-abdelaziz17b-ntcdtimit",
+    "isca-chao16-spktarget",
+    "isca-chen21k-hpc",
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-huang09b-cdt",
+    "isca-liu20d_interspeech",
+    "isca-miao16-opendomain",
+    "isca-sari18-avicar",
+    "isca-thangthai15b_avsp",
+    "isca-thangthai17-dnnsdt",
+    "isca-thangthai18-largevocab",
+    "isca-vanegas98_icslp",
+    "w1502046690-nitech",
+    "w2812118123-iasiss"
+   ]
+  },
+  "concurrent_pids": {
+   "feature_normalisation": [
+    "arxiv-2208.04498",
+    "arxiv-2311.12457"
+   ],
+   "mllr_or_map": [
+    "arxiv-2311.12457"
+   ],
+   "speaker_adaptation_named": [
+    "arxiv-2208.04498",
+    "arxiv-2302.08102",
+    "arxiv-2303.08536",
+    "arxiv-2303.14307",
+    "arxiv-2311.12457",
+    "doi-10.3390-app13116521"
+   ],
+   "fine_tuning_on_target_speaker": [
+    "arxiv-2302.05907",
+    "arxiv-2302.08102",
+    "doi-10.3390-app13116521"
+   ],
+   "speaker_embedding_or_adaptor": [
+    "arxiv-2205.14295",
+    "arxiv-2208.04498",
+    "arxiv-2209.01768",
+    "arxiv-2302.08102",
+    "arxiv-2303.06341",
+    "arxiv-2303.07005",
+    "arxiv-2303.08536",
+    "arxiv-2305.04542",
+    "doi-10.3390-app13116521"
+   ],
+   "adversarial_speaker_removal": [
+    "arxiv-2208.04498",
+    "arxiv-2303.09455",
+    "arxiv-2305.14203"
+   ],
+   "learned_padding_or_prompt": [
+    "arxiv-2208.04498",
+    "arxiv-2302.08102",
+    "arxiv-2303.08536",
+    "arxiv-2305.04542"
+   ],
+   "adapter_or_lora": [
+    "arxiv-2302.08102",
+    "doi-10.3390-app13116521"
+   ],
+   "unlabelled_target_adaptation": [
+    "arxiv-2208.04498",
+    "arxiv-2305.03582"
+   ],
+   "speaker_adaptive_training": [
+    "arxiv-2208.04498",
+    "arxiv-2311.12457",
+    "doi-10.3390-app13116521"
+   ]
+  },
+  "unresolved_pids": {
+   "feature_normalisation": [
+    "doi-10.1007-s10548-022-00904-1",
+    "doi-10.1044-2021_aja-21-00034"
+   ],
+   "mllr_or_map": [],
+   "speaker_adaptation_named": [
+    "doi-10.3390-s22155501",
+    "doi-10.3390-s23041971",
+    "doi-10.3390-s23042071",
+    "mdpi-math11071733"
+   ],
+   "fine_tuning_on_target_speaker": [
+    "doi-10.1371-journal.pcbi.1010273",
+    "doi-10.3390-s23041971"
+   ],
+   "speaker_embedding_or_adaptor": [],
+   "adversarial_speaker_removal": [
+    "doi-10.3390-s22155501",
+    "doi-10.3390-s23042071"
+   ],
+   "learned_padding_or_prompt": [],
+   "adapter_or_lora": [],
+   "unlabelled_target_adaptation": [],
+   "speaker_adaptive_training": [
+    "doi-10.3390-s22155501"
+   ]
+  },
+  "note": "keyword matches in the main text with reference lists removed; related-work mentions included (upper bounds); design labels for the 53 prior matches are under design_labels_speaker-adapted-end-to-end-visual-speech-recognition-for-continuous-spanish"
+ },
+ "inclusion_rule_speaker-adapted-end-to-end-visual-speech-recognition-for-continuous-spanish": "The one filtered lip-reading decoder population (visual or audio-visual recognizers with a camera input), dated against 2022-11 (prior before 2022-05), screened for any named speaker-adaptation technique (MLLR or MAP, speaker adaptation, fine-tuning to a speaker, speaker vectors or adaptors, adversarial speaker removal, unlabelled target adaptation, speaker-adaptive training); every screened study labelled by the design it applies itself: labelled per-speaker adaptation of the recognizer; feature-space normalisation or speaker-adaptive training; speaker vectors or adaptors; adversarial speaker removal; no adaptation design of its own. Boundary: acoustic-only adaptation inside an audio-visual system counts as speaker vectors or normalisation, not as visual adaptation; designs named only in related or future work count as none; versions count once; both records of the target excluded.",
+ "design_labels_speaker-adapted-end-to-end-visual-speech-recognition-for-continuous-spanish": {
+  "population": "327 prior lip-reading decoders; 53 name a speaker-adaptation technique in the main text, each labelled at the matching passage",
+  "labels": {
+   "arxiv-1611.01599": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-1703.04105": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-1708.01565": {
+    "design": "adversarial speaker removal from untranscribed target data"
+   },
+   "arxiv-1710.11201": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-1804.11127": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-1805.02924": {
+    "design": "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)"
+   },
+   "arxiv-1805.02948": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-1805.11688": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-1807-08469-zeroshotkws": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-1807.05162": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-1811.01194": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-1903.09616": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-1905.02540": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-2003.06439": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-2109.04894": {
+    "design": "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)"
+   },
+   "arxiv-2111.01740": {
+    "design": "labelled per-speaker adaptation of the recognizer",
+    "detail": "LRW-pretrained word-level lip readers trained further on one speaker (ALS patient) with one-shot and synthetic examples"
+   },
+   "arxiv-2112.04748": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "arxiv-2201.05845": {
+    "design": "speaker vectors or adaptors (i-vectors, identity codes, LHUC)"
+   },
+   "arxiv-2202.13084": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "avsp-nakadai03-humanoidavsr": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "doi-10.1016-j.imavis.2016.03.003": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "doi-10.1109-tasl.2008.2011515": {
+    "design": "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)"
+   },
+   "doi-10.3390-s21237890": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "isca-abdelaziz17-turboav": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "isca-abdelaziz17b-ntcdtimit": {
+    "design": "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)"
+   },
+   "isca-chao16-spktarget": {
+    "design": "speaker vectors or adaptors (i-vectors, identity codes, LHUC)"
+   },
+   "isca-chen21k-hpc": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "isca-cox08_avsp": {
+    "design": "labelled per-speaker adaptation of the recognizer",
+    "detail": "MLLR adaptation of visual HMMs to unseen speakers"
+   },
+   "isca-huang05d_interspeech": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "isca-huang05e_interspeech": {
+    "design": "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)"
+   },
+   "isca-huang09b-cdt": {
+    "design": "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)"
+   },
+   "isca-kandala19-vivectors": {
+    "design": "speaker vectors or adaptors (i-vectors, identity codes, LHUC)"
+   },
+   "isca-koumparoulis19-mobilipnet": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "isca-liu19j-bayesianav": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "isca-liu20d_interspeech": {
+    "design": "speaker vectors or adaptors (i-vectors, identity codes, LHUC)"
+   },
+   "isca-lucey05_avsp": {
+    "design": "labelled per-speaker adaptation of the recognizer",
+    "detail": "per-speaker MLLR of visual HMMs trained with the test speakers seen"
+   },
+   "isca-miao16-opendomain": {
+    "design": "speaker vectors or adaptors (i-vectors, identity codes, LHUC)"
+   },
+   "isca-noda14-cnnlip": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "isca-potamianos01-impaired": {
+    "design": "labelled per-speaker adaptation of the recognizer",
+    "detail": "speaker-independent visual and audio-visual HMMs adapted to one speech-impaired subject by MAP then MLLR"
+   },
+   "isca-potamianos03_avsp": {
+    "design": "labelled per-speaker adaptation of the recognizer",
+    "detail": "per-speaker MLLR of visual-only HMMs (studio, large-vocabulary continuous speech and digits)"
+   },
+   "isca-potamianos03_eurospeech": {
+    "design": "labelled per-speaker adaptation of the recognizer",
+    "detail": "multi-speaker visual HMMs adapted per subject on that subject's training data by MAP then MLLR (office and car recordings, connected digits)"
+   },
+   "isca-sari18-avicar": {
+    "design": "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)"
+   },
+   "isca-seko13_avsp": {
+    "design": "labelled per-speaker adaptation of the recognizer",
+    "detail": "MAP adaptation of a lip-reading model to a target speaker"
+   },
+   "isca-tao14-digitlip": {
+    "design": "labelled per-speaker adaptation of the recognizer",
+    "detail": "MLLR and MAP adaptation of visual digit HMMs to speakers"
+   },
+   "isca-thangthai15b_avsp": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "isca-thangthai17-dnnsdt": {
+    "design": "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)"
+   },
+   "isca-thangthai18-largevocab": {
+    "design": "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)"
+   },
+   "isca-vanegas98_icslp": {
+    "design": "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)"
+   },
+   "isca-wand20-fusionarch": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "isca-yoshinaga03_avsp": {
+    "design": "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)"
+   },
+   "oa-W3099202502": {
+    "design": "labelled per-speaker adaptation of the recognizer",
+    "detail": "MLLR adaptation of visual-only HMMs (JSALT 2000 report)"
+   },
+   "w1502046690-nitech": {
+    "design": "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)"
+   },
+   "w2812118123-iasiss": {
+    "design": "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)"
+   }
+  },
+  "counts": {
+   "no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus)": 26,
+   "adversarial speaker removal from untranscribed target data": 1,
+   "feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means)": 12,
+   "labelled per-speaker adaptation of the recognizer": 9,
+   "speaker vectors or adaptors (i-vectors, identity codes, LHUC)": 5
+  },
+  "multi_speaker_then_per_speaker": [
+   "isca-potamianos03_eurospeech",
+   "isca-lucey05_avsp"
+  ],
+  "pretrained_neural_lip_reader_fine_tuned_to_one_speaker": [
+   "arxiv-2111.01740"
+  ]
+ },
+ "usual_approach_speaker-adapted-end-to-end-visual-speech-recognition-for-continuous-spanish": {
+  "design": "no speaker adaptation (300 of 327 prior lip readers: 274 name no technique in the main text, 26 name one without applying it); 27 apply a design: normalisation or speaker-adaptive training 12, per-speaker adaptation with transcribed data 9, speaker vectors 5, adversarial 1",
+  "n": 300,
+  "tier": "confirmed",
+  "population_unique": 327,
+  "pids": [
+   "arxiv-1611.01599",
+   "arxiv-1703.04105",
+   "arxiv-2202.13084",
+   "isca-chen21k-hpc",
+   "arxiv-1903.09616"
+  ],
+  "note": "Design labels of the 53 prior lip-reading decoders that name a speaker-adaptation technique, dated against 2022-11: no adaptation design of its own (citation, related or future work, or fine-tuning on a corpus) 26; adversarial speaker removal from untranscribed target data 1; feature-space normalisation or speaker-adaptive training (fMLLR, SAT, speaker-dependent feature means) 12; labelled per-speaker adaptation of the recognizer 9; speaker vectors or adaptors (i-vectors, identity codes, LHUC) 5. Labelled per-speaker adaptation (9): Potamianos 2001, 2003 (two papers), Lucey 2005, Cox 2008, Seko 2013, Tao 2014, JSALT 2000, Sen 2021; of these, Potamianos and Neti 2003 and Lucey 2005 adapt a model trained on all speakers to each seen speaker, the structure of the target's two-step strategy, and Sen 2021 is the one that fine-tunes a pretrained neural lip reader to one speaker (word level). [Concurrent] 46: the authors' own LIP-RTVE baseline (speaker-adaptive training, 2022-06), user-dependent padding (2022-08), prompt tuning (2023-02) and the authors' Applied Sciences extension (2023-05, fine-tuning and adapters on the same 20 speakers). The 45 date-unresolved records hold no earlier adaptation design: their adaptation keyword matches are 2022-2023 acoustic or perception studies."
+ },
+ "state_of_the_art_speaker-adapted-end-to-end-visual-speech-recognition-for-continuous-spanish": {
+  "pid": "mdpi-app13116521_sa",
+  "year": 2023,
+  "metric": "LIP-RTVE speaker-dependent partition, mean WER over the test subsets of the 20 most talkative speakers, per-speaker adaptation on each speaker's training data; the target's own 24.9% remains the lowest on this protocol",
+  "value": 32.9,
+  "unit": "% WER",
+  "timing": "concurrent",
+  "confirmed_in_text": true,
+  "also": "34.5% on the full speaker-dependent test set with one unadapted model (32.3% without augmentation), arxiv-2502.00464, 2025, [later]"
+ },
+ "read_fulltext_speaker-adapted-end-to-end-visual-speech-recognition-for-continuous-spanish": [
+  {
+   "pid": "isca-potamianos03_eurospeech",
+   "role": "prior",
+   "loc": "Sec. 4.1; Fig. 4",
+   "quote": "a speaker-adapted one (SA), where, for each subject, MS-trained HMMs are adapted (on the particular subject training data) by maximum-a-posteriori adaptation"
+  },
+  {
+   "pid": "isca-potamianos03_avsp",
+   "role": "prior",
+   "loc": "Sec. 5.3",
+   "quote": "The results improve after per-speaker adaptation by maximum likelihood linear regression to 82.5% and 16.8%, respectively."
+  },
+  {
+   "pid": "arxiv-2111.01740",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "initialize our models with the weights of LRwP or LTCN, both of them pretrained on LRW."
+  },
+  {
+   "pid": "isca-kandala19_interspeech",
+   "role": "prior",
+   "loc": "Title; Abstract",
+   "quote": "Speaker Adaptation for Lip-reading Using Visual Identity Vectors"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "Ours LRW+LRS2+LRS3+AVSpeech CM es+MTes 1 546 44.6±0.6 43.9"
+  },
+  {
+   "pid": "lrec22-liprtve",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "TEST 95.6±0.2 90.1±0.7 87.5±0.8 81.4±1.2",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "mdpi-app13116521_sa",
+   "role": "sota",
+   "loc": "Sec. 7.1; Table 3",
+   "quote": "Best Adapter 32.9± 1.3 13.6 0.611",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2502.00464",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "Entire Model Architecture 24.8±3.4 - 34.5 ±1.2 - 59.5 ±1.2 -",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "a speaker-adaptive lip reading method, namely user-dependent padding.",
+   "timing": "concurrent"
+  }
+ ],
+ "cited_by_target_speaker-adapted-end-to-end-visual-speech-recognition-for-continuous-spanish": {
+  "include_prior": {
+   "[16] Kandala et al. 2019": "isca-kandala19_interspeech (speaker vectors)",
+   "[4] Ma et al. 2022": "arxiv-2202.13084 (no adaptation design)",
+   "[11] Assael et al. 2016": "arxiv-1611.01599 (no adaptation design)",
+   "[10] Thangthai and Harvey 2017": "isca-thangthai17-dnnsdt (speaker-adaptive training)",
+   "[6] Prajwal et al. 2021": "in the population, no adaptation design",
+   "[3] Afouras et al. 2018": "in the population, no adaptation design",
+   "[9] Cox et al. 2008": "isca-cox08_avsp (labelled per-speaker adaptation)",
+   "[21] Gimeno-Gomez and Martinez-Hinarejos 2021": "arxiv-2311.12468 (no adaptation design)",
+   "[28] Fernandez-Lopez and Sukno 2022": "Spanish lip reader, no speaker adaptation",
+   "[41] Afouras et al. 2020": "distillation, no adaptation design"
+  },
+  "include_without_record": {
+   "[17] Fernandez-Lopez et al. 2020, CoGANs for unsupervised visual speech adaptation to new speakers (ICASSP 2020)": "adversarial unsupervised adaptation of the visual front end of an audio-visual recognizer; counted with adversarial or unlabelled adaptation, not labelled per-speaker adaptation"
+  },
+  "concurrent": {
+   "[22] LIP-RTVE, LREC 2022-06": "lrec22-liprtve"
+  },
+  "exclude": {
+   "[12]-[15] Ochiai 2018, Delcroix 2018, Weninger 2019, Li 2018": "acoustic speech recognition adaptation, no camera input",
+   "[1], [2], [5], [7], [8], [18], [19], [20], [23]-[27], [29]-[40], [42]": "perception, surveys, corpora, toolkits, architecture or optimisation references, face detection and recognition; not lip-reading decoders"
+  }
+ },
+ "known_item_recall_speaker-adapted-end-to-end-visual-speech-recognition-for-continuous-spanish": {
+  "seeds": [
+   "isca-potamianos03_eurospeech",
+   "isca-lucey05_avsp",
+   "isca-kandala19_interspeech",
+   "arxiv-2111.01740",
+   "isca-potamianos01-impaired",
+   "arxiv-1708.01565",
+   "isca-seko13_avsp"
+  ],
+  "found": 7,
+  "recall": 1.0,
+  "missed": [],
+  "population": "the 327 prior studies of the one filtered lip-reading decoder population"
+ },
+ "tally_speaker-adapted-end-to-end-visual-speech-recognition-for-continuous-spanish": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 76,
+  "dated_against": "2022-11",
+  "usual_approach": {
+   "design": "no speaker adaptation (300 of 327 prior lip readers: 274 name no technique in the main text, 26 name one without applying it); 27 apply a design: normalisation or speaker-adaptive training 12, per-speaker adaptation with transcribed data 9, speaker vectors 5, adversarial 1",
+   "n": 300,
+   "tier": "confirmed",
+   "population_unique": 327
+  },
+  "state_of_the_art": {
+   "pid": "mdpi-app13116521_sa",
+   "year": 2023,
+   "value": 32.9,
+   "unit": "% WER",
+   "timing": "concurrent"
+  },
+  "read_prior": [
+   "arxiv-2111.01740",
+   "arxiv-2202.13084",
+   "isca-kandala19_interspeech",
+   "isca-potamianos03_avsp",
+   "isca-potamianos03_eurospeech",
+   "lrec22-liprtve"
+  ]
  }
 }
