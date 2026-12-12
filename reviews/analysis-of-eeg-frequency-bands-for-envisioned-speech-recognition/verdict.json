@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best earlier per-window accuracy on the Kumar EEG recordings (87.3/85.9/87.5%), but its band and lobe rankings come from a random split of windows that shares recordings.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "10-class accuracy per category (characters / digits / objects), Kumar et al. envisioned-speech EEG recordings, 23 participants, 14 channels, per-window accuracy on a random split of overlapping 250 ms windows",
+  "paper": "87.3% / 85.9% / 87.5% [@tripathi2022analysis]",
+  "prior_best": "per window 87.1% / 82.8% / 86.6% (CNN-LSTM); with majority vote 90.1% / 85.1% / 89.4%; both as copied in the target's Table IV [@kumar2021deep]",
+  "today": "99.40% / 99.17% / 99.29% on a random 90:10 split of the same windows, five seeds [@elwasify2026eeg]",
+  "basis": "Against the per-window CNN-LSTM the target is 0.2, 3.1 and 0.9 points ahead, but its own unfiltered input already gives most of that, and the copied numbers' protocol is not stated; against the majority-vote scorer it is below on characters and objects and 0.8 points above on digits."
+ },
+ "position": "At publication the paper's per-window 87.3%, 85.9% and 87.5% (ten characters, digits and objects) [@tripathi2022analysis] were level with the best earlier results on the same recordings [@kumar2018envisioned]: 0.2, 3.1 and 0.9 points above the per-window CNN-LSTM of Kumar and Scheme (87.1%, 82.8%, 86.6%) [@kumar2021deep], but below that paper's majority-vote scores on characters and objects (90.1%, 89.4%), all as the paper's Table IV copies them<!--calc-->; today a random split of the same windows gives 99.40%, 99.17% and 99.29% [@elwasify2026eeg] [later]. The changed component is the input (M06), a 4-15 Hz band stop chosen from per-band runs; per-band accuracy comparisons for imagined speech already existed [@chengaiyan2020identification; @jahangiri2018relative; @wang2018decoding], so it is standard; its effect (+0.11, -0.08, +0.52 points) is mostly inside a five-seed spread<!--calc-->. Evaluation (M12) is behind and undoes the paper's two named conclusions: band and lobe rankings come from windows of one 10 s recording per class per participant split at random, while 7 of 18 earlier imagined-speech decoders kept whole trials or participants out of training (Appendix)."
+}

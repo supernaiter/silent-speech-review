@@ -1,0 +1,51 @@
+{
+ "target": "arxiv-2203.15250-eegbands",
+ "first_public": "2022-03",
+ "window": "prior before 2021-09-29; [concurrent] 2021-09-29 to 2022-09-29; [later] after 2022-09-29",
+ "setting": "Scalp-EEG decoders of imagined, covert, inner or envisioned speech items, first public before 2021-09-29; the Kumar-recording decoders are a subset of this population.",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Public Kumar et al. recordings, 23 participants.",
+  "M02": "Class labels only.",
+  "M03": "One model per task pooled over participants.",
+  "M04": "Imagining a viewed item for 10 s with eyes closed, offline.",
+  "M05": "14-channel Emotiv EPOC+; lobe subsets only in the analysis.",
+  "M07": "None.",
+  "M08": "One of ten labels per window.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Cue-defined labels.",
+  "M13": "Offline, consumer headset."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-per-band-accuracy-comparison",
+   "reuse": null,
+   "inclusion_rule": "Scalp-EEG decoders of imagined, covert, inner or envisioned speech items first public before 2021-09-29, versions merged by title; design compared: accuracy or class separability reported per EEG band against one broadband input or a fixed filter-bank feature set. Boundary: band features used only as classifier input without a per-band comparison count as no comparison; reviews, simulations, intracranial recordings, analyses without a decoder and non-speech mental tasks excluded.",
+   "metric": "accuracy (%)",
+   "better": "higher"
+  },
+  {
+   "slot": "M06",
+   "topic": "kumar-envisioned-speech-eeg-decoder",
+   "reuse": "components/M06/kumar-envisioned-speech-eeg-decoder.json",
+   "inclusion_rule": "Decoders on the Kumar et al. recordings first public before 2021-09-29; design compared: decoder family and band-split input; metric 10-class accuracy per category.",
+   "metric": "accuracy (%)",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "kumar-envisioned-speech-eeg-test-partition",
+   "reuse": "components/M12/kumar-envisioned-speech-eeg-test-partition.json",
+   "inclusion_rule": "Same population of Kumar-recording decoders; design compared: unit separating test from training (windows of the same recording, whole recordings, participants).",
+   "metric": "accuracy (%)",
+   "better": "higher"
+  }
+ ]
+}
