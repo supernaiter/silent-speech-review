@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced broadcast speech (LRS2, Arman-AV)"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "na",
+     "note": "No training-time task for a user."
+    },
+    "M02": {
+     "choice": [
+      "Viseme sequences replace characters when fine-tuning AV-HuBERT on LRS2"
+     ],
+     "field": "No viseme targets, among 320 prior",
+     "n": 320,
+     "matched": 298,
+     "verdict": "ahead",
+     "note": "Viseme targets are old [@sterpu2018dnns; @peymanfard2022external]; fine-tuning a self-supervised encoder on them is new; 0.80 points over the untuned encoder, no repeated runs."
+    },
+    "M03": {
+     "choice": [
+      "Encoder frozen after English fine-tuning; Persian heads trained on Arman-AV"
+     ],
+     "field": "English-pretrained encoder transferred to another language",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Frozen English AV-HuBERT for Persian follows [@peymanfard2023armanav] and [@peymanfard2022plrw]."
+    },
+    "M04": {
+     "choice": [
+      "Voiced in-the-wild speech, offline"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Broadcast and web video."
+    },
+    "M05": {
+     "choice": [
+      "Lip video; audio in the audio-visual runs"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Mouth crops as in AV-HuBERT."
+    },
+    "M06": {
+     "choice": [
+      "AV-HuBERT Base encoder; LSTM attention decoder"
+     ],
+     "field": "Pre-trained transformer encoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Heads from [@peymanfard2023armanav]."
+    },
+    "M07": {
+     "choice": [
+      "Greedy and beam search; no language model stated"
+     ],
+     "field": "Beam search, often with a language model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Table I decoding not stated."
+    },
+    "M08": {
+     "choice": [
+      "Visemes per Sec. IV-D; CER and WER reported"
+     ],
+     "field": "Characters or sub-words",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Output unit and conversion to text not stated."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Arman-AV and Persian word-level test sets; LRS2 viseme labels from a semi-automatic phoneme transcription"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Phoneme-to-viseme map and label procedure not named."
+    },
+    "M12": {
+     "choice": [
+      "No repeated runs; no untuned-encoder row in Tables I and III"
+     ],
+     "field": "Error rates, no repeated runs",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Untuned encoder of [@peymanfard2023armanav] scores 44.98% against 44.18% (viseme) and 46.63% (character)."
+    },
+    "M13": {
+     "choice": [
+      "Not stated"
+     ],
+     "field": "Not stated",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No compute or size figures."
+    }
+   }
+  }
+ ]
+}
