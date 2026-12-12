@@ -14,6 +14,51 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Recognizers that decode text from non-acoustic speech signals (articulatory imaging, EMA, EMG, lip video, neural recordings) and apply speaker, session or speaking-mode adaptation of features or model (fMLLR/SAT, Procrustes normalization, unsupervised or test-time adaptation) and report an unadapted comparison. Boundary: acoustic-only ASR, synthesis without recognition, articulatory phonetics without a recognizer, reviews, and supervised retraining on the full target data are excluded; versions counted once.
 - Used in: [Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition](../../reviews/across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition/), [Silent versus modal multi-speaker speech recognition from ultrasound and video](../../reviews/silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/), [Speaker-independent Classification of Phonetic Segments from Raw Ultrasound in Child Speech](../../reviews/speaker-independent-classification-of-phonetic-segments-from-raw-ultrasound-in-child-speech/), [Speaker-Independent Silent Speech Recognition From Flesh-Point Articulatory Movements Using an LSTM Neural Network](../../reviews/speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm/)
 
+## articulatory-signal-training-augmentation
+
+- Table: [`articulatory-signal-training-augmentation.csv`](articulatory-signal-training-augmentation.csv) (1526 slot-filled, 197 pattern match, usual design in 3, 7 read in full)
+- Inclusion rule: Speech decoders (recognition, classification or synthesis) whose input is an articulatory or muscle signal (EMA, permanent-magnet articulography, surface or intramuscular EMG, ultrasound tongue imaging, radar, active acoustic sensing, strain, vibration or contact sensors) and that perturb their real training recordings to enlarge or regularize the training set (time masking, dimension or channel masking, additive noise, amplitude or duration scaling, time shift or warp). Boundary: lip-video-only and neural recordings belong to their own topic tables; augmenting only the audio or text target, an intermediate acoustic representation, or test inputs is excluded; synthetic signals from speech or text, augmentation named only as future work, non-decoders and reviews are excluded; records without source text are listed and excluded from the count; versions of one study count once. Timing by first-public month against the target (2022-09): prior before 2022-03, [concurrent] 2022-03 to 2023-03, [later] after.
+- Used in: [Data Augmentation for End-to-end Silent Speech Recognition for Laryngectomees](../../reviews/data-augmentation-for-end-to-end-silent-speech-recognition-for-laryngectomees/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| End-to-end Silent Speech Recognition with Acoustic Sensing |  |  |
+| Manipulation of oral cancer speech using neural articulatory synthesis | 2022 |  |
+| Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency |  |  |
+| Robust Dual-Modal Speech Keyword Spotting for XR Headsets | 2024 |  |
+| Wireless Silent Speech Interface Using Multi-Channel Textile EMG Sensors Integrated into Headphones |  |  |
+| SilentWear: an Ultra-Low Power Wearable System for EMG-based Silent Speech Recognition | 2026 |  |
+| Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading | 2026 |  |
+| Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading |  |  |
+| Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition |  |  |
+| doi-10.1038-s41528-024-00315-1 |  |  |
+| doi-10.1109-tim.2025.3583386 |  |  |
+| M2SILENT: Enabling Multi-user Silent Speech Interactions via Multi-directional Speakers in Shared Spaces |  |  |
+| doi-10.18653-v1-2025.acl-short.56 |  |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model | 2025 |  |
+| doi-10.3390-vibration5040041 | 2022 |  |
+| Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise | 2026 |  |
+| SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition |  |  |
+| Data Augmentation for End-to-end Silent Speech Recognition for Laryngectomees | 2022 |  |
+| Data Augmentation for End-to-End Silent Speech Recognition for Laryngectomees |  |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Corpus | 2017 |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary | 2017 |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary | 2017 |  |
+| End-to-End Deep Learning Speech Recognition Model for Silent Speech Challenge | 2020 |  |
+| End-to-End Deep Learning Speech Recognition Model for Silent Speech Challenge |  |  |
+| Towards Improving NAM-to-Speech Synthesis Intelligibility using Self-Supervised Speech Models | 2024 |  |
+| NAM-to-Speech Conversion with Multitask-Enhanced Autoregressive Models | 2025 |  |
+| NAM-to-Speech Conversion with Multitask-Enhanced Autoregressive Models |  |  |
+| Towards Robust Ultrasound-based Silent Speech Recognition: Learning Physics-Aware and Context-Rich Representations | 2026 |  |
+| SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces | 2026 |  |
+| SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition | 2022 |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model | 2025 |  |
+| Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise | 2026 |  |
+| Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noisy Environments | 2026 |  |
+| Prediction of Voice Fundamental Frequency and Intensity from Surface Electromyographic Signals of the Face and Neck | 2022 |  |
+
 ## articulatory-speech-model-speaker-session-adaptation
 
 - Table: [`articulatory-speech-model-speaker-session-adaptation.csv`](articulatory-speech-model-speaker-session-adaptation.csv) (1526 slot-filled, 93 pattern match, usual design in 17, 5 read in full)
