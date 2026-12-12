@@ -1390,6 +1390,24 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and transformers | 2023 |  |
 | Investigating the dynamics of hand and lips in French Cued Speech using attention mechanisms and CTC-based decoding | 2023 |  |
 
+## cued-speech-federated-training
+
+- Table: [`cued-speech-federated-training.csv`](cued-speech-federated-training.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Recognisers classified by where training happens: one model trained on data pooled at one site; or federated training, one client per data owner with only model parameters or gradients exchanged. Population: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables, characters or words) first public before 2023-02; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2023-08 is concurrent, later ones are later. Across the whole collection, every work whose main text matches federated or decentralised is also decided: included only if it trains a speech, lip or neural decoder across clients without pooling the data.
+- Used in: [Cuing Without Sharing: A Federated Cued Speech Recognition Framework via Mutual Knowledge Distillation](../../reviews/cuing-without-sharing-a-federated-cued-speech-recognition-framework-via-mutual-knowledge-distillatio/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Re-synchronization using the Hand Preceding Model for Multi-modal Fusion in Automatic Continuous Cued Speech Recognition |  |  |
+| Cross-Modal Knowledge Distillation Method for Automatic Cued Speech Recognition | 2021 |  |
+| An Attention Self-supervised Contrastive Learning based Three-stage Model for Hand Shape Feature Representation in Cued Speech |  |  |
+| Multistream neural architectures for cued-speech recognition using a pre-trained visual feature extractor and constrained CTC decoding |  |  |
+| Cross-Modal Mutual Learning for Cued Speech Recognition | 2022 |  |
+| A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | 2007 |  |
+| Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context | 2008 |  |
+| Cued Speech Recognition for Augmentative Communication in Normal-hearing and Hearing-impaired Subjects | 2009 |  |
+| Visual Recognition of Continuous Cued Speech Using a Tandem CNN-HMM Approach | 2018 |  |
+
 ## curriculum-ordering-in-lip-reading
 
 - Table: [`curriculum-ordering-in-lip-reading.csv`](curriculum-ordering-in-lip-reading.csv) (1526 slot-filled, 31 pattern match, usual design in 9, 5 read in full)

@@ -546,7 +546,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`cued-speech-mandarin-split-protocol.csv`](cued-speech-mandarin-split-protocol.csv) (6960 slot-filled, 44 pattern match, usual design in 3, 4 read in full)
 - Inclusion rule: Earlier systems evaluated on the Mandarin four-cuer corpus (1,000 sentences, 4,000 videos), classified by whether the split keeps sentences disjoint between training and test and whether a held-out-cuer test is reported. Population: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables or words) first public before 2025-02; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2025-08 is concurrent.
-- Used in: [A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition](../../reviews/a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition/)
+- Used in: [A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition](../../reviews/a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition/), [Cuing Without Sharing: A Federated Cued Speech Recognition Framework via Mutual Knowledge Distillation](../../reviews/cuing-without-sharing-a-federated-cued-speech-recognition-framework-via-mutual-knowledge-distillatio/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
