@@ -1,0 +1,587 @@
+{
+ "target": {
+  "pid": "isca-matthews96_icslp",
+  "all_pids": [
+   "isca-matthews96_icslp"
+  ],
+  "title": "Audiovisual speech recognition using multiscale nonlinear image decomposition",
+  "authors": [
+   "Matthews, Iain",
+   "Bangham, J. Andrew",
+   "Cox, Stephen"
+  ],
+  "venue": "4th International Conference on Spoken Language Processing (ICSLP 96), Philadelphia, PA, USA, October 3-6, 1996",
+  "first_public": "1996-10",
+  "version": "published proceedings paper, ISCA archive PDF",
+  "doi": "10.21437/ICSLP.1996-10",
+  "read": {
+   "text": true,
+   "pdf": "Table 1 from the text; Fig. 3 values not used (text statements only)",
+   "code": null
+  },
+  "cited_decoders": {
+   "M06": [
+    "[1] Adjoudani and Benoit 1995",
+    "[6] Bregler, Omohundro and Konig 1994",
+    "[8] Brooke, Tomlinson and Moore 1994",
+    "[10] Kaucic, Dalton and Blake 1996",
+    "[11] Luettin, Thacker and Beet ICASSP 1996",
+    "[12] Mase and Pentland 1991",
+    "[13] Petajan et al. 1988",
+    "[14] Robert-Ribes et al. 1995",
+    "[15] Silsbee and Bovik 1993",
+    "[16] Silsbee and Su 1995",
+    "[17] Tomlinson, Russell and Brooke 1996"
+   ]
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Visual-only accuracy with the 30 averaged scale-histogram coefficients: 50.00%",
+   "value": 50.0,
+   "unit": "% recognition accuracy",
+   "condition": "26 isolated letters, 4 talkers, repetitions 1-2 train, repetition 3 test (4 test tokens per letter), 10-state left-to-right HMM, one diagonal Gaussian per state",
+   "quote": "Original 30 values\n50.00%",
+   "loc": "Table 1"
+  },
+  {
+   "id": "t2",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Visual-only accuracy with the top 10 PCA coefficients of the scale histogram: 43.27%",
+   "value": 43.27,
+   "unit": "% recognition accuracy",
+   "condition": "same split and HMM as t1",
+   "quote": "Top 10 PCA values\n43.27%",
+   "loc": "Table 1"
+  },
+  {
+   "id": "t3",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Split: first two repetitions of each talker train (8 examples per letter), third repetition tests (4 examples per letter)",
+   "value": 4,
+   "unit": "test examples per letter",
+   "condition": "4 talkers, 26 letters",
+   "quote": "All recognition experiments were performed using the first two utterances from each of the four talkers as a training-set (8 training examples per utterance) and the third utterance from each talker as a test-set (4 test examples per utterance).",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t4",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "Database: four talkers, letters A-Z three times each, 312 utterances",
+   "value": 312,
+   "unit": "utterances",
+   "condition": "two male, two female native British English undergraduates; TV studio lighting",
+   "quote": "",
+   "loc": "Sec. 4",
+   "quote_sha1": "efb6b5d1468cfc5490d4a34431ef8b6bbec627ae"
+  },
+  {
+   "id": "t5",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "PCA fitted on the entire data set, test repetition included",
+   "quote": "To further reduce the size of the visual features principle components analysis (PCA) was applied to the entire data set.",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t6",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Mouth window placed manually: 80x60 pixels centred on the mouth of the middle frame",
+   "value": 80,
+   "unit": "x 60 pixel window",
+   "quote": "This was done simply by positioning a window of 80×60 pixels centrally on the mouth image of the middle frame of each image sequence.",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t7",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Feature design: scale histogram counts granules per scale, amplitude and position discarded",
+   "quote": "We must discard the amplitude attribute of the granules as this largely codes the intensity of the image and we require the visual feature to be independent of intensity variation.",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "t8",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Scale histogram dimensionality equals the maximum sieve scale, 60 pixels",
+   "value": 60,
+   "unit": "scale-histogram bins",
+   "quote": "",
+   "loc": "Sec. 3",
+   "quote_sha1": "52d07472240217e1da730a2f033f57f6308ab1b6"
+  },
+  {
+   "id": "t9",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Fusion: audio 26 MFCC-based coefficients at 20 ms concatenated with interpolated visual vectors",
+   "value": 26,
+   "unit": "audio coefficients",
+   "condition": "12 MFCC + energy + deltas",
+   "quote": "",
+   "loc": "Sec. 6",
+   "quote_sha1": "2205f72dbd8529e1b419ac58d13e8f5cfcaee810"
+  },
+  {
+   "id": "t10",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Clean audio: audio-visual about 10% above audio-only and about 40% above visual-only",
+   "value": 10,
+   "unit": "% (about, over audio-only)",
+   "condition": "no added noise; best of the tested audio/visual weights",
+   "quote": "Figure 3 shows that when no extra audio noise is added, the audiovisual recognition performance is improved by about 10% over audio-only and about 40% over visual-only.",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "t11",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors: audio-visual below both single modalities from 20 dB to 10 dB SNR",
+   "value": 20,
+   "unit": "dB SNR (upper end of the range)",
+   "condition": "white Gaussian noise added to test audio only",
+   "quote": "However, for SNR’s of 20dB–10dB, audiovisual performance is inferior to performance from both audio-only and visual-only.",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "t12",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors: at 6 dB and below, audio-visual only marginally above audio-only and well below visual-only",
+   "value": 6,
+   "unit": "dB SNR",
+   "quote": "At very low SNR, (6dB and below), audiovisual performance is marginally superior to audio-only performance but remains well below the performance obtainable from visual-only.",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "t13",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors attribute the audio-visual fall-off to the missing silence model in the concatenated models",
+   "quote": "The fall off in performance of the audiovisual models when compared with audio-only may be attributed to the fact that when the audio and visual vectors are concatenated, sections of silence before and after the utterance cannot be modelled by a separate silence model (as they are in the audio-only model).",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "t14",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Several audio/visual weightings tested on the test data; Fig. 3 plots weights 0.9 to 0.1",
+   "quote": "Models were also tested with different weightings applied to the audio and visual parts of the feature vector.",
+   "loc": "Sec. 6; Fig. 3"
+  },
+  {
+   "id": "t15",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Conclusion: improvement of up to 10% over audio-only at high and low SNR",
+   "value": 10,
+   "unit": "% (maximum, over audio-only)",
+   "quote": "Using combined audio and visual features, recognition performance was improved by a maximum of 10% at high and low SNR’s over an audio-only recogniser.",
+   "loc": "Sec. 7"
+  },
+  {
+   "id": "t16",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors: future work on combination so that fused is never worse than either modality",
+   "quote": "Future work will focus on finding more effective ways of combining the audio and visual information with the aim of ensuring that the combined performance is always at least as good as the performance using either modality [1, 14, 16, 17]",
+   "loc": "Sec. 7"
+  },
+  {
+   "id": "t17",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors accept the PCA-10 drop as adequate for an initial investigation",
+   "quote": "",
+   "loc": "Sec. 5",
+   "quote_sha1": "43e0074e0ef6df0ebb8de406a03c2517667026f8"
+  },
+  {
+   "id": "t18",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Rationale: contour tracking discards other visual cues",
+   "quote": "the use of e.g. active shape models [11] or deformable templates [9, 10] to track the lip contours removes the possibility of learning any other visual cues that may be significant.",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "t19",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Pixel-based dimensionality reduction attributed to refs [6, 7, 15]",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "cf3a66de87fe0043b6ed7ae817f520e4edd20651"
+  },
+  {
+   "id": "t20",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Audio-only benchmark uses a silence model",
+   "quote": "However, because the database had been segmented on the visual data, a silence model was used to model the noise before and after the utterance.",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "t21",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "Video 376x288 at 25 Hz, 8-bit grey; audio 16 bit at 22.05 kHz",
+   "value": 25,
+   "unit": "Hz video frame rate",
+   "quote": "",
+   "loc": "Sec. 4",
+   "quote_sha1": "7a971e07f9c58ca262a87f85f98c6094dd5d301d"
+  },
+  {
+   "id": "t22",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Hand segmentation on video; audio hand-labelled SILENCE-LETTER-SILENCE",
+   "quote": "Each utterance movie was hand-segmented using the video channel so that each image sequence began and ended with the mouth in the neutral position.",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t23",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Test noise: white Gaussian noise added to equalise SNR; training clean",
+   "quote": "",
+   "loc": "Sec. 6",
+   "quote_sha1": "89604b0ec031555e115e86b3c27f17ac84fd7680"
+  },
+  {
+   "id": "t24",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "The paper gives no per-condition values for Fig. 3, no statement whether \"10%\" is absolute or relative, no repeated runs or confidence intervals, and no rule for choosing the audio/visual weight on held-out data",
+   "quote": "",
+   "loc": "Sec. 6, Sec. 7, Fig. 3"
+  },
+  {
+   "id": "t25",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M06",
+   "text": "No pixel baseline (raw grey levels or PCA of mouth pixels) is run on the same data, so the sieve feature is never compared with the usual pixel input",
+   "quote": "",
+   "loc": "Sec. 5, Table 1"
+  },
+  {
+   "id": "t26",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Visual HMM: 10-state left-to-right, single diagonal Gaussian per state",
+   "value": 10,
+   "unit": "HMM states",
+   "quote": "",
+   "loc": "Sec. 5",
+   "quote_sha1": "000838b98b25d36adb533d88159154217f6f5efa"
+  },
+  {
+   "id": "t27",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Visual-only headline restated in the conclusions: 50% on isolated letters",
+   "value": 50,
+   "unit": "% accuracy",
+   "quote": "",
+   "loc": "Sec. 7",
+   "quote_sha1": "74c4d0dae5dc846987f827f5bdc134b3d0065355"
+  },
+  {
+   "id": "p1",
+   "paper": "isca-duchnowski94_icslp",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Prior pixel-based letter lipreader: visual-alone 45-55% on continuous spelling, one speaker",
+   "value": 55,
+   "unit": "% word (letter) accuracy",
+   "condition": "one male speaker, continuous letter sequences, MS-TDNN",
+   "quote": "On a continuous spelling task, visual-alone recognition of 45-55%, when com-\nbined with acoustic data, lowers audio-alone error rates by\n30-40%.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p2",
+   "paper": "isca-duchnowski94_icslp",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Prior fits PCA and LDA on the training set only",
+   "quote": "The covariance and scatter matrices\nrequired by PCA and LDA were computed using only the\ntraining set.",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "p3",
+   "paper": "isca-duchnowski94_icslp",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Prior input: 384-dimensional normalized grey-level pixel vectors, with PCA, LDA and DFT alternatives",
+   "value": 384,
+   "unit": "pixel values (24x16)",
+   "quote": "We show results for several alternatives to direct\ngray level image as the visual evidence. These are: Principal\nComponents, Linear Discriminants, and DFT coefficients.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p4",
+   "paper": "isca-duchnowski94_icslp",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Prior split: one speaker, 170 training, 15 cross-validation and 15 test sequences",
+   "value": 170,
+   "unit": "training sequences",
+   "quote": "",
+   "loc": "Sec. 3",
+   "quote_sha1": "5ba87db8edf126b497e4722977137ceb9a7402dc"
+  },
+  {
+   "id": "p5",
+   "paper": "isca-watanabe90_icslp",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Prior geometric vowel lipreader (three lip-geometry parameters); train and test sets of twenty",
+   "quote": "The first twenty sets were considered the training sets, and the second were the testing sets.",
+   "loc": "Sec. II"
+  },
+  {
+   "id": "c1",
+   "paper": "isca-luettin96_icslp",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "[concurrent] shape from tracked lip contours plus intensity from the mouth area",
+   "quote": "We describe a speechreading system that uses both, shape\ninformation from the lip contours and intensity information from\nthe mouth area.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "l1",
+   "paper": "isca-matthews98_avsp",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "[later] same group on AVLetters: best sieve result 44.6%, best AAM 41.9%, best ASM 26.9%",
+   "value": 44.6,
+   "unit": "% correct",
+   "condition": "AVLetters, 10 talkers, 26 letters, repetitions 1-2 train, 3 test; MSA 20 coefficients, 7 states, 3 modes; AAM 37 best 41.9; ASM ID best 26.9",
+   "quote": "The best MSA result from [12] is shown for compari-\nson. The maximum accuracy is very close to that ob-\ntained using AAM’s.",
+   "loc": "Table 2; Sec. 4.1"
+  },
+  {
+   "id": "l2",
+   "paper": "isca-matthews98_avsp",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "[later] same group switches to a closing sieve and a magnitude (summed absolute amplitude) histogram",
+   "value": 20,
+   "unit": "PCA coefficients",
+   "quote": "We ﬁnd that best results are obtained using a closing\nsieve, one that processes only negative extrema in the\nsignal, and using the top twenty coefﬁcients of a PCA\nanalysis of the resulting magnitude scale histogram.",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "l3",
+   "paper": "isca-matthews98_avsp",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "[later] AVLetters split: first two utterances train, third test, ten talkers",
+   "value": 10,
+   "unit": "talkers",
+   "quote": "ﬁrst two utterances from each of the ten talkers as a\ntraining set (20 training examples per utterance) and\nthe third utterance from each talker as a test set (10\ntest examples per utterance).",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "s1",
+   "paper": "arxiv-1904.01954",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M06",
+   "text": "[later] AVLetters video-only best: 66.3% mean of ten runs (s.d. 2.0, max 69.2), end-to-end raw plus difference images",
+   "value": 66.3,
+   "unit": "% classification accuracy",
+   "condition": "AVLetters, 26 letters, 10 talkers, first 2 utterances train, last tests, no audio, mean of 10 runs",
+   "quote": "66.3 (2.0) 69.2",
+   "loc": "Table 3"
+  },
+  {
+   "id": "s2",
+   "paper": "arxiv-1904.01954",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "[later] standard AVLetters protocol: first two utterances train, last tests",
+   "value": 2,
+   "unit": "training utterances per letter and talker",
+   "quote": "where the ﬁrst 2 utterances of each subjects are used fo r training and\nthe last one for testing.",
+   "loc": "Table 3 caption"
+  },
+  {
+   "id": "t28",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Stated aim: a feature relatively intensity and position invariant and entirely derived from the image",
+   "quote": "in an attempt to define a feature that is relatively intensity and position invariant and yet entirely derived from the image itself.",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t29",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M13",
+   "text": "Automatic face finding by area sieve only mentioned for other experiments",
+   "quote": "In other experiments this stage has been automated by using an area sieve to find the face.",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t30",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Conclusion: the scale histogram can be used successfully in audio-visual recognition",
+   "quote": "These results indicate that the scale histogram visual speech feature vector can be successfully used in an audiovisual speech recognition system.",
+   "loc": "Sec. 7"
+  },
+  {
+   "id": "t31",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Scale parameter claimed relatively insensitive to intensity and translation",
+   "quote": "The scale parameter is relatively insensitive to intensity variations (until quantisation effects become large) and translation.",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "p6",
+   "paper": "doi-10.1109-icassp.1993.319179",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Prior letter lipreader input: histogram-normalized grey values or 2D Fourier magnitudes of the mouth",
+   "quote": "Histogram normalized grey-value coding, or 2 dimensional Fourier transformation.",
+   "loc": "Sec. 2, Table 1"
+  },
+  {
+   "id": "t32",
+   "paper": "isca-matthews96_icslp",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Fig. 3 legend: sound weights 0.9, 0.7, 0.5, 0.3, 0.1 against vision",
+   "value": 0.9,
+   "unit": "sound weight (largest plotted)",
+   "quote": "Sound\n0.9\n0.7\n0.5\n0.3\n0.1\nVision",
+   "loc": "Fig. 3"
+  },
+  {
+   "id": "l4",
+   "paper": "isca-cox97_avsp",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "[later] same group: the ten-talker letters database is described in the target (ref. [8])",
+   "value": 10,
+   "unit": "talkers",
+   "quote": "been described in detail elsewhere [8]. Briefly, it consisted\nof recordings of ten subjects speaking three repetitions of the\nletters of the alphabet.",
+   "loc": "Sec. 2"
+  },
+  {
+   "id": "l5",
+   "paper": "isca-matthews98_avsp",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "[later] the MSA row is the best result from the group's other paper, compared over HMM states and modes",
+   "quote": "The best MSA result from [12] is shown for compari-\nson.",
+   "loc": "Table 2"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Is the 10% audio-visual gain over audio-only an absolute or relative figure, and at which weight?",
+   "answer": "The text gives \"about 10%\" (Sec. 6) and \"a maximum of 10%\" (Sec. 7) without saying absolute or relative; the weight is not named in the text; Fig. 3 plots weights 0.9 to 0.1.",
+   "entry_ids": [
+    "t10",
+    "t15",
+    "t24"
+   ]
+  },
+  {
+   "q": "Was the PCA fitted on training data only?",
+   "answer": "No: Sec. 5 says PCA was applied to the entire data set.",
+   "entry_ids": [
+    "t5"
+   ]
+  }
+ ],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}
