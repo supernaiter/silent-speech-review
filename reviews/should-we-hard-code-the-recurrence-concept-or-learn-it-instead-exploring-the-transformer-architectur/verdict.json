@@ -1,0 +1,12 @@
+{
+ "short": "Its 12.08% LRS2 character error was over three times the best of its day (3.6%); the Transformer gain over the LSTM comes with a model nearly three times larger and no size-matched test.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRS2 test, clean audio, audio-visual character error rate",
+  "paper": "12.08% CER, AV Transformer with action-unit loss, no pre-training, decoding not described [@sterpu2020transformer]",
+  "prior_best": "3.6% CER, audio-visual early fusion with an LRW-pretrained visual front end and an external language model [@petridis2018hybrid]",
+  "today": "1.3% WER clean LRS2 audio-visual, no external language model, 656 h labelled and 2,649 h unlabelled [@haliassos2026usr2] (another metric)",
+  "basis": "The only matched comparison is the group's own LSTM AV Align (15.57% CER), while published LRS2 systems with visual pre-training were already far lower."
+ },
+ "position": "At publication the best system here reached 12.08% CER on clean LRS2 [@sterpu2020transformer], more than three times the 3.6% CER reported 19 months earlier with a word-pretrained visual front end and an external language model [@petridis2018hybrid], with audio-only baselines of 13.65% and 4.4%<!--calc-->; today a clean LRS2 audio-visual system reaches 1.3% WER [@haliassos2026usr2] [later]; the paper improves only on its own group's LSTM (15.57%). The one changed component, the sequence model and fusion (M06), is standard: a Transformer audio-visual recogniser had already been trained on LRS2 [@afouras2018deep], which the paper cites but never compares against, and the Align stack is the authors' AV Align [@sterpu2018avalign] with residual fusion. The Align stack adds nothing by itself: without the action-unit loss the audio-visual Transformer is level with the audio one (13.06% against 13.65% clean, 43.28% against 43.71% at -5 dB), so every audio-visual gain belongs to the loss taken from the [concurrent] companion paper [@sterpu2020teach]. The title question stays open: the Transformer is 25-36 MB against 9.3 MB for the LSTM, as the authors concede (§3.3), with no size-matched run and no timing. The relative gains of 7.5% and 26.6% quoted over the audio Transformer are in fact computed against the audio-visual Transformer; against the audio model they are 11.5% and 27.4%<!--calc-->."
+}

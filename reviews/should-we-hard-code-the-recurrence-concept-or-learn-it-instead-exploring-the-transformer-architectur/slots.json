@@ -1,0 +1,159 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced broadcast speech video"
+  ],
+  "field": "Voiced video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "LRS2, as in AVSR benchmark practice.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Action-unit regression loss from the companion paper"
+  ],
+  "field": "Transcripts only",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Taken from the [concurrent] same-group paper [@sterpu2020teach]; it carries every audio-visual gain here.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Four-stage cafeteria-noise curriculum, no pre-training"
+  ],
+  "field": "Supervised, noise-augmented",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Recipe of the group's LSTM studies; no visual pre-training, unlike [@petridis2018hybrid] and [@afouras2018deep].",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Noisy speech with lip video"
+  ],
+  "field": "Overt speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Cafeteria noise at 10, 0 and -5 dB.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Log-mel audio; 36x36 RGB lip crops"
+  ],
+  "field": "Mic plus camera",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Low-resolution crops from OpenFace.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Transformer encoders and decoder; one-block cross-modal Align stack"
+  ],
+  "field": "Recurrent sequence model; fusion by feature concatenation",
+  "n": 86,
+  "matched": 17,
+  "matched_tier": "pattern match (mention count, unique studies)",
+  "verdict": "standard",
+  "note": "Transformer AVSR on LRS2 existed in TM-seq2seq; the Align stack ports the authors' AV Align; no gain without the action-unit loss; the gain over the LSTM is confounded by a larger model.",
+  "sota": "[@haliassos2026usr2] (2026): 1.3% clean LRS2 AV WER, no external LM",
+  "usual": "Recurrent sequence model (prior AVSR, 86)"
+ },
+ "M07": {
+  "choice": [
+   "Decoding not described"
+  ],
+  "field": "Mixed: some LRS2 systems add an external LM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Beam width and language model are not stated, though the closest comparators differ on them.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Graphemes"
+  ],
+  "field": "Characters or subwords",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Character output.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS2 test set"
+  ],
+  "field": "Benchmark splits",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Number of test sentences after face-detection failures not stated.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One value per cell; no run spread"
+  ],
+  "field": "Stated SNRs, no run variability",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Relative gains in the text use the wrong reference row; clean-speech differences are within the spread the companion paper found over five runs.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "Model files of 25-36 MB against 9.3 MB for the LSTM; no timing"
+  ],
+  "field": "Rarely reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Speed claims rest on no measurement.",
+  "sota": "–"
+ }
+}

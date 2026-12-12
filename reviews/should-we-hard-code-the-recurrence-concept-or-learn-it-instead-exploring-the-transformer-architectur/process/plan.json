@@ -1,0 +1,59 @@
+{
+ "target": "arxiv-2005.09297",
+ "all_pids": [
+  "arxiv-2005.09297",
+  "isca-sterpu20-transformer",
+  "isca-sterpu20_interspeech"
+ ],
+ "first_public": "2020-05",
+ "first_public_note": "arXiv:2005.09297 v1 (19 May 2020); Interspeech 2020 (25-29 Oct 2020), pp. 3506-3509, doi 10.21437/Interspeech.2020-2480. Window: prior before 2019-11, [concurrent] 2019-11 to 2020-11, [later] after 2020-11.",
+ "population": "One filtered decoder population for all topics (shared lip-reading, VSR and AVSR decoder population, re-dated against 2020-05): 605 unique studies (prior 194, [concurrent] 28, [later] 381, date unresolved 2); AVSR subset 256 (prior 86, [concurrent] 9, [later] 161).",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Voiced broadcast speech video (LRS2).",
+  "M02": "Action-unit regression loss from the companion TASLP paper (same group, [concurrent]).",
+  "M03": "Four-stage cafeteria-noise curriculum, no pre-training (group lineage).",
+  "M04": "Overt speech with lip video, cafeteria noise at 10, 0, -5 dB.",
+  "M05": "Log-mel audio (30 bins) and 36x36 RGB lip crops.",
+  "M07": "Decoding not described.",
+  "M08": "Graphemes.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "LRS2 test set; size after face-detection failures not stated.",
+  "M12": "One value per cell, no run spread.",
+  "M13": "Model file sizes only; no timing."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "sentence-lipreading-encoder-architecture",
+   "reuse": "components/M06/sentence-lipreading-encoder-architecture.json (origin/main, appended with slug-suffixed keys)",
+   "inclusion_rule": "AVSR subset of the shared population (86 prior, 9 [concurrent]) classified by main-text keyword matches for recurrent, Transformer, Conformer and temporal-convolution sequence models; prior Transformer match read; audio-only ASR out of scope; versions once; target excluded.",
+   "metric": "LRS2 clean audio-visual CER / WER"
+  },
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json (origin/main, appended with slug-suffixed keys)",
+   "inclusion_rule": "Same AVSR subset classified for feature concatenation, cross-modal attention and cross-modal attention with a Transformer; every prior cross-modal match read; a citation or a re-implemented AV Align baseline is not a new design.",
+   "metric": "LRS2 clean audio-visual CER / WER"
+  }
+ ],
+ "cited_work_decisions": {
+  "ref2 Chung 2017 WLAS (arxiv-1611.05358)": "included, prior",
+  "ref3 Sterpu 2018 AV Align": "outside the collection; cited directly as the deciding same-group prior",
+  "ref4 Sterpu 2020 TASLP (arxiv-2004.08250)": "included, [concurrent]",
+  "ref6 Tsai 2019 MulT": "excluded (emotion and sentiment, not speech recognition); cited as cross-modal Transformer precedent",
+  "ref7 Huang 2020": "excluded (emotion recognition)",
+  "ref8 Paraskevopoulos 2020": "excluded (not in the collection; speech recognition with video features, not lip video)",
+  "ref11-13 Zeyer 2019, Karita 2019, Dong 2018": "excluded (audio-only ASR)",
+  "ref15 Petridis 2018 (arxiv-1810.00108)": "included, prior",
+  "ref16 Afouras 2018 (arxiv-1809.02108)": "included, prior",
+  "ref17 Yu 2020 (arxiv-2001.01656)": "included, [concurrent]",
+  "refs 1, 5, 9, 10, 14, 18-20": "excluded (survey, dataset, LSTM, Transformer, toolkit, face toolkit, ResNet, essay)"
+ },
+ "population_files": "/home/user/lw-aux/should-we-hard-code-the-recurrence-concept-or-learn-it-instead-exploring-the-transformer-architectur/tools/pop_all.json, /home/user/lw-aux/should-we-hard-code-the-recurrence-concept-or-learn-it-instead-exploring-the-transformer-architectur/tools/m06_win.json"
+}
