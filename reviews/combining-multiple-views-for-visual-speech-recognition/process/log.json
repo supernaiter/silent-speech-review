@@ -1,6 +1,6 @@
 {
  "slug": "combining-multiple-views-for-visual-speech-recognition",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,27 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-12T03:24:42+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-12T03:30:38+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "7 findings, 7 accepted, 0 in part, 0 rejected.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-12T03:32:52+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 67 found, 0 missing, 3 unchecked (unstated, figure-only or no source)",
+  "topic counts M05-multi-view-camera-input": "ok"
+ },
  "inputs": {
   "notes_sha256": "629da30777a7312bf860ad8b65b69419ba36a228e7ffbb2e195a7b6ff5447c0a",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +58,6 @@
  },
  "body_chars": {
   "draft": 20817,
-  "final": null
+  "final": 21414
  }
 }
