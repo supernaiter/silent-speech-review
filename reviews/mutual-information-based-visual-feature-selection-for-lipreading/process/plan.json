@@ -1,0 +1,26 @@
+{
+ "target": "isca-scanlon04-interspeech",
+ "first_public": "2004-10",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M02": "HMM-state labels from audio forced alignment, as in the IBM front end",
+  "M05": "IBM studio frontal camera",
+  "M06 (rest)": "IBM visual front end: face detection, 64x64 ROI, 2D DCT, intra- and inter-frame LDA/MLLT, phone HMMs (target ref. 5)",
+  "M11": "IBM studio connected-digit corpus, multi-speaker split",
+  "M12": "visual-only WER on one split with a 1.6-point significance threshold"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "visual-dct-coefficient-selection",
+   "inclusion_rule": "Visual-only or audio-visual speech recognizers of the same filtered lip-reading decoder population as this topic table, re-dated against the target (2004-10): prior before 2004-04, [concurrent] 2004-04 to 2005-04, [later] after 2005-04; plus every decoder the target cites (its ref. 7, an LDA front end, added with the design the target describes). Each prior is labelled from its own method section by visual feature family (appearance from mouth-region pixels, including DCT; or shape and contour parameters only) and, for DCT front ends, by the rule that selects or reduces the coefficients and whether that rule uses class labels (mutual information, Fisher ratio or other discriminant ranking of individual coefficients) or not (highest energy, variance, low-frequency mask, PCA). Boundary: a discriminant projection (LDA) applied after an unsupervised selection counts under the selection rule; mutual information used for audio-video synchrony or stream weighting does not count; features only cited in related work do not count; versions merged by title; perception, synthesis, tracking-only and corpus papers excluded; target excluded.",
+   "pattern": "topic-table population (optical-camera input and a lip-reading, VSR or AVSR term)",
+   "design_field": "dct_selection; selection_uses_class_labels",
+   "metric": "visual-only WER on the IBM studio digit test set (623 utterances)",
+   "reuse": "components/M06/visual-dct-coefficient-selection.json (append-only, slug-suffixed keys)"
+  }
+ ]
+}
