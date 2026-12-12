@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Supervised speech-to-unit translation on LRS3-T"
+  ],
+  "field": "Supervised parallel training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "Same as audio-only unit translation.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Target speech units (multilingual HuBERT)"
+  ],
+  "field": "Self-supervised target units",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "Targets are synthetic speech.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "AV-HuBERT start; transfer from a supervised audio-only translation model"
+  ],
+  "field": "No audio-only model reused (123 of 126 earlier)",
+  "n": 126,
+  "matched": 123,
+  "matched_tier": "pattern match (passage-level labels; lower bound)",
+  "verdict": "standard",
+  "note": "Earlier transfer by distillation [@afouras2020asr] and initialization [@pan2022leveraging].",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Overt speech (LRS3 TED talks)"
+  ],
+  "field": "Overt speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "No silent input.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Lip crops and filterbanks"
+  ],
+  "field": "Mouth crop plus audio",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "AV-HuBERT front end [@shi2022avhubert].",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "AV-HuBERT encoder, unit decoder, unit vocoder"
+  ],
+  "field": "Unit translation with a unit vocoder",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "Adaptor stride 2 (Sec. 3.4) or 3 (Table 6).",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "Beam 10, no language model"
+  ],
+  "field": "No language model",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Spanish or French speech from audio-visual, audio or video input"
+  ],
+  "field": "Transcription only (464 of 464 earlier)",
+  "n": 464,
+  "matched": 464,
+  "matched_tier": "pattern match (keyword matches decided at the passage)",
+  "verdict": "ahead",
+  "note": "First translation from lip input (Appendix).",
+  "sota": "50.9 / 41.4 ASR-BLEU, LRS3-T [@choi2024av2av]"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Machine-translated references; ASR transcripts"
+  ],
+  "field": "Synthetic targets",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "Conceded by the authors (Sec. 6).",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "ASR-BLEU, MOS, five SNR levels, no repeated runs"
+  ],
+  "field": "ASR-BLEU, one reference",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "0.1 BLEU lead at 10 dB babble (En-Es).",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "827 M parameters, offline"
+  ],
+  "field": "Offline GPU study",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled (no design count)",
+  "verdict": "standard",
+  "note": "No latency figures.",
+  "sota": "–"
+ }
+}

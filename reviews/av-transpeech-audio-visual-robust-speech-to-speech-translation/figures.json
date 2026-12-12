@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Supervised speech-to-unit translation on LRS3-T"
+     ],
+     "field": "Supervised parallel training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same as audio-only unit translation."
+    },
+    "M02": {
+     "choice": [
+      "Target speech units (multilingual HuBERT)"
+     ],
+     "field": "Self-supervised target units",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Targets are synthetic speech."
+    },
+    "M03": {
+     "choice": [
+      "AV-HuBERT start; transfer from a supervised audio-only translation model"
+     ],
+     "field": "No audio-only model reused (123 of 126 earlier)",
+     "n": 126,
+     "matched": 123,
+     "verdict": "standard",
+     "note": "Earlier transfer by distillation [@afouras2020asr] and initialization [@pan2022leveraging]."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech (LRS3 TED talks)"
+     ],
+     "field": "Overt speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No silent input."
+    },
+    "M05": {
+     "choice": [
+      "Lip crops and filterbanks"
+     ],
+     "field": "Mouth crop plus audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "AV-HuBERT front end [@shi2022avhubert]."
+    },
+    "M06": {
+     "choice": [
+      "AV-HuBERT encoder, unit decoder, unit vocoder"
+     ],
+     "field": "Unit translation with a unit vocoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Adaptor stride 2 (Sec. 3.4) or 3 (Table 6)."
+    },
+    "M07": {
+     "choice": [
+      "Beam 10, no language model"
+     ],
+     "field": "No language model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M08": {
+     "choice": [
+      "Spanish or French speech from audio-visual, audio or video input"
+     ],
+     "field": "Transcription only (464 of 464 earlier)",
+     "n": 464,
+     "matched": 464,
+     "verdict": "ahead",
+     "note": "First translation from lip input (Appendix)."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Machine-translated references; ASR transcripts"
+     ],
+     "field": "Synthetic targets",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Conceded by the authors (Sec. 6)."
+    },
+    "M12": {
+     "choice": [
+      "ASR-BLEU, MOS, five SNR levels, no repeated runs"
+     ],
+     "field": "ASR-BLEU, one reference",
+     "matched": null,
+     "verdict": "standard",
+     "note": "0.1 BLEU lead at 10 dB babble (En-Es)."
+    },
+    "M13": {
+     "choice": [
+      "827 M parameters, offline"
+     ],
+     "field": "Offline GPU study",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No latency figures."
+    }
+   }
+  }
+ ]
+}

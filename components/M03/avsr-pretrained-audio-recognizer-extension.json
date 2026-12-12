@@ -6440,6 +6440,20 @@
    "loc": "Sec. 1",
    "quote": "a pre-trained ASR model is leveraged to produce automatically-generated",
    "by": "self-supervised-adaptive-av-fusion-module-for-pre-trained-asr-models"
+  },
+  {
+   "pid": "arxiv-1911.12747",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "We achieve this by distilling from an Automatic Speech Recognition (ASR) model that has been trained on a large-scale audio-only corpus.",
+   "added_by": "av-transpeech-audio-visual-robust-speech-to-speech-translation"
+  },
+  {
+   "pid": "arxiv-2203.07996",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "we use Baevski et al. (2020) pretrained on the large LibriLight (Kahn et al., 2020) dataset as our audio front-end",
+   "added_by": "av-transpeech-audio-visual-robust-speech-to-speech-translation"
   }
  ],
  "known_item_recall": {
@@ -6559,6 +6573,7 @@
  "unclassified": 0,
  "used_by": [
   "adapter-based-multi-agent-avsr-extension-for-pre-trained-asr-models",
+  "av-transpeech-audio-visual-robust-speech-to-speech-translation",
   "avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr",
   "labeling-audio-visual-speech-corpora-and-training-an-ann-hmm-audio-visual-speech-recognition-system",
   "noise-robust-multimodal-audio-visual-speech-recognition-system-for-speech-based-interaction-appl",
@@ -11097,5 +11112,64 @@
    "doi-10.3390-s22082938"
   ],
   "note": "added by citation"
+ },
+ "inclusion_rule_av-transpeech-audio-visual-robust-speech-to-speech-translation": "The topic table's 349 keyword-matched audio-visual speech recognition studies (versions merged by record key), dated against the target's first public month (2023-05): prior before 2022-11 (126), [concurrent] 2022-11 to 2023-11 (24), date unresolved 51, [later] 148; first-public month from the arXiv id, else the year. Design taken from the table's passage-level labels: does the system reuse a model trained on audio alone (self-supervised or task-trained), and is it trained further with the visual stream. Boundary as in the table (transcription or data filtering only, related-work mentions and audio-visual self-supervised training from scratch excluded). Same lip-reading and audio-visual recognition setting as the output topic; the target-cited lip-reading prior that distils an ASR teacher (Afouras et al. 2020) is added from the audio-to-video transfer topic table.",
+ "window_av-transpeech-audio-visual-robust-speech-to-speech-translation": {
+  "first_public": "2023-05",
+  "prior": "before 2022-11",
+  "concurrent": "2022-11 to 2023-11",
+  "later": "after 2023-11"
+ },
+ "dated_counts_av-transpeech-audio-visual-robust-speech-to-speech-translation": {
+  "population_unique": 349,
+  "bins": {
+   "prior": 126,
+   "concurrent": 24,
+   "date_unresolved": 51,
+   "later": 148
+  },
+  "prior": {
+   "reuse_audio_only_model": 3,
+   "trained_further_with_video": 2,
+   "frozen_without_trained_visual_modules": 1,
+   "pids": [
+    "arxiv-2203.07996 (wav2vec 2.0 front-end trained further)",
+    "arxiv-2209.01768 (trained further)",
+    "isca-sari18-avicar (frozen audio recognizer, lattice rescoring)"
+   ],
+   "excluded_keyword_matches": 6
+  },
+  "target_cited_lip_reading_prior": "arxiv-1911.12747 (distillation from an ASR teacher trained on audio alone; one of 5 distillation designs among 11 prior audio-to-video transfer designs in the audio-knowledge-transfer-to-video topic table, dated 2023-03)"
+ },
+ "usual_approach_av-transpeech-audio-visual-robust-speech-to-speech-translation": {
+  "design": "no model trained on audio alone is reused",
+  "n": 123,
+  "tier": "pattern match (passage-level labels of keyword matches; lower bound)",
+  "population_unique": 126,
+  "pids": [
+   "arxiv-2203.07996",
+   "arxiv-2209.01768",
+   "isca-sari18-avicar"
+  ]
+ },
+ "state_of_the_art_av-transpeech-audio-visual-robust-speech-to-speech-translation": {
+  "pid": "arxiv-2312.02512",
+  "year": 2024,
+  "metric": "LRS3-T ASR-BLEU with no LRS3-T fine-tuning after about 12k h of audio-only translation pre-training (En-Es 25.3, En-Fr 27.1), above the target's 10 h transfer rows (21.5, 24.4)",
+  "value": 25.3,
+  "unit": "ASR-BLEU (En-Es)",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "known_item_recall_av-transpeech-audio-visual-robust-speech-to-speech-translation": {
+  "seeds": [
+   "arxiv-2203.07996",
+   "arxiv-1911.12747"
+  ],
+  "found": 2,
+  "seeds_in_collection": 2,
+  "recall": 1.0,
+  "missed": [],
+  "note": "Pan et al. 2022 found in this population; Afouras et al. 2020 found in the audio-to-video transfer topic table"
  }
 }

@@ -1,0 +1,12 @@
+{
+ "short": "First direct speech-to-speech translation from lip and audio-visual input (45.2 / 33.6 BLEU), since passed by AV2AV (50.9 / 41.4); low-resource gains rest on extra audio data and pre-training.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "direct speech-to-speech translation from audio-visual input, LRS3-T En-Es and En-Fr test pairs, 200 h audio-visual training on an AV-HuBERT encoder, ASR-BLEU against the machine-translated references",
+  "paper": "45.2 (En-Es) and 33.6 (En-Fr) ASR-BLEU [@huang2023avtranspeech]",
+  "prior_best": null,
+  "today": "50.9 (En-Es) and 41.4 (En-Fr) AV2AV [@choi2024av2av] (CVPR 2024, arXiv 2023-12), fine-tuned on the same 200 h with a 7,011 h multilingual audio-visual encoder and about 12k h of audio-only translation pre-training",
+  "basis": "No earlier lip-reading or audio-visual recognition study outputs a translation (Appendix); the later AV2AV reports on the same LRS3-T pairs with this paper's numbers copied from its tables."
+ },
+ "position": "AV-TranSpeech was, as the authors claim (Sec. 1) and the literature search confirms (Appendix), the first system to translate lip or audio-visual speech directly into foreign-language speech, reaching 45.2 (En-Es) and 33.6 (En-Fr) ASR-BLEU on its own LRS3-T benchmark with 200 h of audio-visual training on an AV-HuBERT encoder [@huang2023avtranspeech]; today AV2AV [later] reports 50.9 and 41.4 after fine-tuning on the same 200 h, with a 7,011 h multilingual audio-visual encoder and about 12k h of audio-only translation pre-training [@choi2024av2av]. The output component is ahead as a first demonstration: none of 464 earlier lip-reading and audio-visual recognition studies outputs a translation (Appendix), and the closest earlier system working from lip or face video translated the audio alone and used the video only to render the output face [@morishima2001multimodal]. The low-resource transfer from an audio-only translation model is standard, after distillation [@afouras2020asr] and initialization [@pan2022leveraging] from audio models, and its gain is not label-matched: it adds wav2vec 2.0 and unit mBART pre-training plus CVSS-C pairs that run only into English [@jia2022cvss], the reverse of LRS3-T. The robustness claim holds at low SNR (23.9 against 0.1 BLEU at −10 dB babble, En-Es, Table 3) but not at 10 dB babble, where the lead is 0.1 BLEU<!--calc-->."
+}
