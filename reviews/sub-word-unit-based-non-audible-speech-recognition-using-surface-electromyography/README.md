@@ -132,12 +132,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
+- [Automatic Speech Recognition Experiments with Articulatory Data](../automatic-speech-recognition-experiments-with-articulatory-data/) (2006). First articulatory-only recognizer level with acoustics on a MOCHA speaker (29.9% vs 30.0% phone error; the earlier system trailed by 10-12 points); its claimed lead needs the microphone's energy.
 - [Towards Continuous Speech Recognition Using Surface Electromyography](../towards-continuous-speech-recognition-using-surface-electromyography/) (2006). Continuous phone HMMs and a trigram LM are new to sEMG but standard; one speaker, one session (evaluation, behind); 86.8% to 32.0% WER mixes features with a test-tuned delay.
 - [Session Independent Non-Audible Speech Recognition Using Surface Electromyography](../session-independent-non-audible-speech-recognition-using-surface-electromyography/) (2005). Held-out-session sEMG testing with session pooling and adaptation is ahead for its time; the audible vs non-audible test is new but confounded with recording block.
 - [Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface](../phone-recognition-from-ultrasound-and-optical-video-sequences-for-a-silent-speech-interface/) (2008). Best ultrasound phone recognizer of 2008, at 60% with a frontal lip camera; its robustness claim rests on a comparison with a 2007 system on other data and a word list.
 - [Adaptation for Soft Whisper Recognition Using a Throat Microphone](../adaptation-for-soft-whisper-recognition-using-a-throat-microphone/) (2004). Paired-channel training data and stacked adaptation are standard; the evaluation is behind: quiet room only, about 420 test words, recipe chosen on test.
 - [A Wireless Brain-Machine Interface for Real-Time Speech Synthesis](../a-wireless-brain-machine-interface-for-real-time-speech-synthesis/) (2009). Closed-loop formant decoding and F1/F2 output are standard: gesture-driven formant synthesis came first; one user learns vowels; hit rate lacks a chance level; no speech measured.
-- [Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography](../towards-speaker-adaptive-speech-recognition-based-on-surface-electromyography/) (2009). First EMG recognizer of continuous speech on speakers left out of training: about 83% WER, 66% adapted, worse than per-speaker models (57%). Its first context-dependent EMG model claim fails.
 
 ---
 
