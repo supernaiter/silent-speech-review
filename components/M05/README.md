@@ -302,7 +302,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`depth-sensing-speech-recognition.csv`](depth-sensing-speech-recognition.csv) (7329 slot-filled, 43 pattern match, usual design in 8, 7 read in full)
 - Inclusion rule: Systems classified by how depth enters the recogniser: depth fused with colour, grey-level or audio streams (a depth-only stream result may also be reported) versus depth as the sole system input; task level and speaking mode recorded per study. Population: automatic recognisers of speech content (phonemes or visemes, isolated words, digit strings, phrases or sentences) whose input includes per-frame depth or 3D facial surface data, from an active depth sensor (time-of-flight, structured light, Kinect, RealSense, TrueDepth) or from stereo reconstruction; first public before 2023-11 is prior, 2023-11 to 2024-11 is concurrent (target first public 2024-05), later than that is later. Excluded: corpora whose recognisers do not take depth, depth cameras used only for landmark or skeleton tracking, speaker or emotion recognition, clinical kinematics, synthesis and animation, perception and neural studies, surveys. Versions count once.
-- Used in: [Watch Your Mouth: Silent Speech Recognition with Depth Sensing](../../reviews/watch-your-mouth-silent-speech-recognition-with-depth-sensing/)
+- Used in: [Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect](../../reviews/audio-visual-speech-recognition-incorporating-facial-depth-information-captured-by-the-kinect/), [Watch Your Mouth: Silent Speech Recognition with Depth Sensing](../../reviews/watch-your-mouth-silent-speech-recognition-with-depth-sensing/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
