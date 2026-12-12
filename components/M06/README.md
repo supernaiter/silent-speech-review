@@ -7396,6 +7396,121 @@ Topics searched for this component across the whole field, and the confirmed pap
 | A Motion Based Approach for Audio-Visual Automatic Speech Recognition | 2011 |  |
 | Visual Speech Recognition using Histogram of Oriented Displacements | 2015 |  |
 
+## lip-reading-head-pose-normalization
+
+- Table: [`lip-reading-head-pose-normalization.csv`](lip-reading-head-pose-normalization.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Camera-input speech-content recognisers (lip reading, audio-visual speech recognition, visual keyword spotting) that report a recognition result, from one filtered population: title-merged records whose record names a camera modality together with a head-pose term (frontalization, head pose, pose-invariant, non-frontal, profile view, view-invariant, multi-pose, 3DMM, morphable model), plus records from a whole-collection keyword search of the main text (frontalization, pose-invariant, pose normalization, view-invariant, non-frontal view or face, 3DMM, morphable model), plus every decoder the target cites, plus one recogniser cited by a read prior and absent from the collection. Each prior study is labelled by how it handles head pose before recognition: landmark alignment or affine registration to a reference face without a 3D warp; 3D-face-model frontalization of the image at test time; learned (GAN) frontalization; landmark-based frontalization of mouth crops; feature-space mapping to the frontal view; 3D-model pose augmentation in training only; per-view or multi-view models or inputs; head-mounted camera; no registration. Boundary: separation, enhancement, synthesis, speaker identity, emotion, action-unit, perception and non-camera studies are excluded; versions of one study count once; first public before 2021-02-25 is prior, 2021-02-25 to 2022-02-25 [concurrent], later after.
+- Used in: [Robust Face Frontalization For Visual Speech Recognition](../../reviews/robust-face-frontalization-for-visual-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Visual Words for Automatic Lip-Reading (PhD thesis, 204pp) |  |  |
+| End-to-End Multi-View Lipreading (Petridis & Pantic BMVC 2017) |  |  |
+| arxiv-1709.04343 |  |  |
+| Decoding visemes: improving machine lipreading (PhD thesis, Bear 2017) |  |  |
+| Combining Multiple Views for Visual Speech Recognition |  |  |
+| Deep Lip Reading: a comparison of models and an online application |  |  |
+| Audio-Visual Speech Recognition With A Hybrid CTC/Attention Architecture |  |  |
+| LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild | 2018 |  |
+| Towards Pose-invariant Lip-Reading |  |  |
+| Lipreading using Temporal Convolutional Networks | 2020 |  |
+| Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition |  |  |
+| Should we hard-code the recurrence concept or learn it instead? Exploring the Transformer architecture for Audio-Visual Speech Recognition |  |  |
+| Towards Practical Lipreading with Distilled and Efficient Models | 2020 |  |
+| Seeing wake words: Audio-Visual Keyword Spotting | 2020 |  |
+| Lip-reading with Densely Connected Temporal Convolutional Networks | 2020 |  |
+| Recent Progress in the CUHK Dysarthric Speech Recognition System |  |  |
+| Visual Speech Recognition for Multiple Languages in the Wild |  |  |
+| Expression-preserving face frontalization improves visually assisted speech processing |  |  |
+| Enhancing CTC-Based Visual Speech Recognition |  |  |
+| Integrating Persian Lip Reading in Surena-V Humanoid Robot for Human-Robot Interaction |  |  |
+| GLip: A Global-Local Integrated Progressive Framework for Robust Visual Speech Recognition | 2025 |  |
+| GLip: A Global-Local Integrated Progressive Framework for Robust Visual Speech Recognition |  |  |
+| LRW-Persian: Lip-reading in the Wild Dataset for Persian Language |  |  |
+| LRW-Persian: Lip-reading in the Wild Dataset for Persian Language | 2025 |  |
+| Bootstrapping Audiovisual Speech Recognition in Zero-AV-Resource Scenarios | 2026 |  |
+| LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition | 2026 |  |
+| NeuroLip: An Event-driven Spatiotemporal Learning Framework for Cross-Scene Lip-Motion-based Visual Speaker Recognition | 2026 |  |
+| LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition |  |  |
+| LRS-VoxMM: A benchmark for in-the-wild audio-visual speech recognition | 2026 |  |
+| Head-Pose-Aware Visual Speech Recognition with FiLM Modulation | 2026 |  |
+| Head-Pose-Aware Visual Speech Recognition with FiLM Modulation | 2026 |  |
+| M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition | 2026 |  |
+| Head-Pose-Aware Visual Speech Recognition with FiLM Modulation | 2026 |  |
+| M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition |  |  |
+| Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition | 2026 |  |
+| Assessing True Generalisability of Audio-Visual Speech Recognisers | 2026 |  |
+| Personalized Korean Lipreading as VSR: Transfer, Census and Adaptation on OLKAVS | 2026 |  |
+| Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKAVS | 2026 |  |
+| Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKAVS | 2026 |  |
+| Pose Adaptive Dynamic FiLM Modulation for Visual Speech Recognition | 2026 |  |
+| AVSRBench: A Multi-Condition AVSR Benchmark | 2026 |  |
+| Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition | 2026 |  |
+| Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKAVS | 2026 |  |
+| Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKA VS | 2026 |  |
+| Pose Adaptive Dynamic FiLM Modulation for Visual Speech Recognition | 2026 |  |
+| Pose Adaptive Dynamic FiLM Modulation for Visual Speech Recognition | 2026 |  |
+| Deep view2view mapping for view-invariant lipreading (IEEE SLT 2018), cited by a read prior | 2018 |  |
+| View Independent Computer Lip-Reading (ICME 2012), absent from the collection | 2012 |  |
+| A New Visual Speech Recognition Approach for RGB-D Cameras (ICIAR 2014), absent from the collection | 2014 |  |
+| An adaptive approach for lip-reading using image and depth data (Multimedia Tools and Applications 2016), absent from the collection | 2015 |  |
+| NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Learning for Robust Visual Speech Recognition | 2026 |  |
+| Lip-reading with Densely Connected Temporal Convolutional Networks | 2021 |  |
+| Sub-word Level Lip Reading With Visual Attention | 2022 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| Towards Pose-Invariant Lip-Reading | 2020 |  |
+| An Investigation Into Features For Multi-View Lipreading | 2010 |  |
+| Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture | 2018 |  |
+| Exploiting visual information for NAM recognition | 2009 |  |
+| Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition |  |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| Visual Speech Recognition using VGG16 Convolutional Neural Network | 2021 |  |
+| SlowFast-TCN: A Deep Learning Approach for Visual Speech Recognition | 2024 |  |
+| MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling | 2025 |  |
+| Lip Reading by Alternating between Spatiotemporal and Spatial Convolutions | 2021 |  |
+| End-to-End Sentence-Level Multi-View Lipreading Architecture with Spatial Attention Module Integrated Multiple CNNs and Cascaded Local Self-Attention-CTC | 2022 |  |
+| Multipose Audio-Visual Speech Recognition | 2012 |  |
+| Korean Lip-Reading: Data Construction and Sentence-Level Lip-Reading | 2024 |  |
+| MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling | 2025 |  |
+| MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling | 2025 |  |
+| SlowFast-TCN: A Deep Learning Approach for Visual Speech Recognition | 2024 |  |
+| Robust Face Frontalization For Visual Speech Recognition | 2021 |  |
+| Another Point of View on Visual Speech Recognition | 2023 |  |
+| Speaker-Targeted Audio-Visual Models for Speech Recognition in Cocktail-Party Environments | 2016 |  |
+| Speaker-Targeted Audio-Visual Models for Speech Recognition in Cocktail-Party Environments |  |  |
+| Audio-Visual Speech Recognition in MISP2021 Challenge: Dataset Release and Deep Analysis |  |  |
+| isca-cox08_avsp |  |  |
+| A comparative study of 2D and 3D lip tracking methods for AV ASR | 2008 |  |
+| 3D lip tracking and co-inertia analysis for improved robustness of audio-video automatic speech recognition | 2005 |  |
+| isca-heracleous10 |  |  |
+| Non-Audible Murmur Recognition Based on Fusion of Audio and Visual Streams | 2010 |  |
+| isca-huang03_avsp |  |  |
+| isca-huang05d_interspeech |  |  |
+| Visual front-end wars: Viola-Jones vs Fourier Lucas-Kanade | 2013 |  |
+| Assessing True Generalisability of Audio-Visual Speech Recognisers | 2026 |  |
+| A Unified Approach to Multi-Pose Audio-Visual ASR | 2007 |  |
+| An Extended Pose-Invariant Lipreading System | 2007 |  |
+| An Extended Pose-Invariant Lipreading System | 2007 |  |
+| An Extended Pose-Invariant Lipreading System | 2007 |  |
+| isca-lucey07_avsp |  |  |
+| A Unified Approach to Multi-Pose Audio-Visual ASR | 2007 |  |
+| Continuous Pose-Invariant Lipreading | 2008 |  |
+| Patch-based analysis of visual speech from multiple views | 2008 |  |
+| isca-lucey08_interspeech |  |  |
+| Continuous pose-invariant lipreading | 2008 |  |
+| isca-ma19b_interspeech |  |  |
+| LiRA: Learning Visual Speech Representations from Audio through Self-supervision | 2021 |  |
+| End-to-End Audiovisual Fusion with LSTMs | 2017 |  |
+| Another Point of View on Visual Speech Recognition | 2023 |  |
+| Another Point of View on Visual Speech Recognition |  |  |
+| isca-shillingford19_interspeech |  |  |
+| isca-sterpu20_interspeech |  |  |
+| Multi-Angle Lipreading with Angle Classification-Based Feature Extraction and Its Application to Audio-Visual Speech Recognition | 2021 |  |
+| MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling | 2025 |  |
+| Lip Reading by Alternating between Spatiotemporal and Spatial Convolutions | 2021 |  |
+| End-to-End Sentence-Level Multi-View Lipreading Architecture with Spatial Attention | 2022 |  |
+| Lip Reading in the Wild | 2016 |  |
+
 ## lip-reading-recogniser-confusion-model-decoding
 
 - Table: [`lip-reading-recogniser-confusion-model-decoding.csv`](lip-reading-recogniser-confusion-model-decoding.csv) (7345 slot-filled, 62 pattern match, usual design in 1, 4 read in full)
