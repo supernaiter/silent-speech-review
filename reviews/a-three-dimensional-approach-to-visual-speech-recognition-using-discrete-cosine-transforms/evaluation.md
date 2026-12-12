@@ -1,0 +1,44 @@
+Evaluator: a language model separate from the writer
+
+# Evaluation: a-three-dimensional-approach-to-visual-speech-recognition-using-discrete-cosine-transforms
+
+Target: arxiv-1609.01932 (Heidenreich and Spratling, arXiv v1 2016-09). The wiki source text is the target article (title, abstract and VidTimit tables match). check_review.py: 0 FAIL, 1 WARN (9 papers read besides the target, budget 8), body 6,747 characters.
+
+Checked and correct: 39.4% / 37.2% viseme and 20.1% / 19.0% phoneme accuracy (Tables 6, 8); "can only be estimated from graphs" and the 37.5% assumed value with p = 0.0078 (Sec. 5.3); p = 0.0571 and p = 0.0072 (Secs. 5.2, 5.3); "under the same test conditions" (Sec. 6, item 2); 74.2% run time for the 3D-DCT (Table 4) and the run-time concession in Sec. 6; 25 frames given as 250 ms (Sec. 4.4) against 25 fps (Sec. 4.1); the eight test IDs all beginning with "f" (Sec. 4.1); Cappelletta and Harte's "Training and test speakers did not overlap", 297/113 split "balanced in gender" and "No language model was used" (ICPRAM 2012, Secs. 4.1-4.2); Picard et al. 2010 (length-invariant 3D TV-DCT plus duration, SVM, force-aligned segments); Lan 2010 one 12-speaker corpus; the Cappelletta DOI (Crossref: title, ICPRAM 2012, pp. 322-329) and the Potamianos 2001 DOI (resolves to potamianos01_eurospeech). Standing at publication: "level with the best" is a fair reading, and the text says plainly that the 37-38% comes from a figure ("the 37-38% the paper reads off a figure", Table 8; the paper itself says "can only be estimated from graphs", Sec. 5.3). I found no stronger matched earlier VidTimit viseme-accuracy result in the wiki. The paper's misdescription of Cappelletta's split is correct and well documented. linkedin.txt links to https://nao-ki-mura.com/r/linkedin/reviews/a-three-dimensional-approach-to-visual-speech-recognition-using-discrete-cosine-transforms as required.
+
+## Findings
+
+1. **Major. The "today" anchor is not like-for-like: the 31.10% phoneme accuracy comes with a lexicon and a word bigram language model, and the same later paper has an LM-free viseme result that the review leaves out.**
+   Text at fault: Verdict, "its 20.1% phoneme accuracy sits well below the [later] 31.10% on TCD-TIMIT, another TIMIT-sentence corpus with unseen talkers"; M06 State of the art, "a frame-level eigenlip DNN-HMM (2017) reaches 31.10% phoneme accuracy on TCD-TIMIT with 17 unseen talkers [[3]] ... the gap of about 11 points"; M12 State of the art, "DCT at 27.37% and eigenlips at 29.59% phoneme accuracy"; verdict.json `standing.today`; linkedin.txt, second paragraph.
+   Evidence: Thangthai et al. Sec. 2.4: "Our lipreading decoder comprises the visual speech DNN-HMM model, the TCD-TIMIT pronunciation dictionary and the word bi-gram language model ... Only the lowest word error rates after LM re-scoring are used." Their phoneme system reports word accuracy above phoneme accuracy (Sec. 5.2), so its phoneme strings come from word-level decoding. By contrast Sec. 5.1 says "the viseme recognizer requires no dictionary or language model", and Table 3 gives 44.61% speaker-independent viseme accuracy (CD-GMM + SAT, Eigenlips; 42.48% with DCT), on 17 unseen talkers. Sec. 4.1 also gives the corpus's own baseline, 34.77% speaker-independent viseme accuracy for a DCT mono-viseme HMM (TCD-TIMIT release, 2015, prior). The target uses no language model (equal priors and transition probabilities of 1, Sec. 3.3). The published review of Cappelletta and Harte already uses 44.61% as its state-of-the-art line.
+   Fix: anchor the headline (a viseme result) on the later LM-free viseme figure. For example: "no later VidTimit result exists; on TCD-TIMIT, another TIMIT-sentence corpus with 17 unseen talkers and no language model, a [later] eigenlip HMM reaches 44.61% viseme accuracy with Neti's 12 visemes [3], about 5 points above 39.4% with Jeffers' map<!--calc-->, across corpus and viseme map." If the phoneme figure stays, state its condition: "31.10% with a lexicon and word bigram language model". In M12, give the LM-free same-split feature comparison (DCT 42.48% against eigenlips 44.61% viseme accuracy). Update verdict.json `standing.today`, the M06 audit `state_of_the_art` note and the LinkedIn text to match.
+
+2. **Minor. Concurrent spatiotemporal continuous lip-readers are not named, and the M06 state of the art misses where 3D features went.**
+   Text at fault: M06, "**State of the art:** Later systems learn temporal features; ..." and "The claim to be first with 3D features in continuous recognition (Abstract) holds over the 138 earlier decoders".
+   Evidence: the M06 audit excludes LipNet (arXiv 1611.01599, spatiotemporal convolutions over whole GRID sentences, no unit boundaries) and Lip Reading Sentences in the Wild (arXiv 1611.05358) as [concurrent], and the recall sample flags a [concurrent] Thangthai 2016 Interspeech study with segment-level features over five-phoneme windows. None is named in the body. LipNet answers the same problem, 3D features without known boundaries, by a different route, within two months of the target.
+   Fix: add one sentence. "The priority claim holds against earlier work; [concurrent] LipNet [n] applied spatiotemporal convolutions to whole sentences with no segment search, and 3D convolutional front-ends, not segment-wise transforms, became the later default." Add the reference with the [concurrent] label.
+
+3. **Minor. The M06 reason for "standard" does not match the rule, and the Verdict sentence reads as self-contradictory.**
+   Text at fault: Verdict, "is standard: none of the 138 earlier lip-reading decoders does this"; M06, "but an unmeasured combination of borrowed parts is not ahead."
+   Evidence: the review itself shows the design to be a first demonstration (0 of 138). Under review-format rule 7 and the lessons, the reason for withholding `ahead` is that the novel component is shown once (one corpus, one split of 8 test persons, no repeated runs) and that no run isolates 3D from 2D. A new combination of borrowed parts can still be first. I agree with `standard`, but the stated basis should be the one the rules use.
+   Fix: in the Verdict, "is new but standard: none of the 138 earlier lip-reading decoders does this, yet it is shown once, on one split, and never against 2D inside its own pipeline (Secs. 4-5)". In M06, "Verdict: standard; a first design shown once, with its 3D contribution unmeasured, does not earn ahead."
+
+4. **Minor. The M12 usual-approach count gives no unclassified number, so "usual" rests on three examples.**
+   Text at fault: M12, "(3 of the 138 checked, Appendix)"; table cell "Feature types compared in one recognizer on one split (3)"; Appendix, "Keyword matches for a feature comparison: 33 of 138 (upper bound ...); checked same-split comparisons: 3".
+   Evidence: the M12 audit says only "the three studies named are checked". So 30 of the 33 keyword matches are unclassified, and the count of earlier studies that, like the target, set their numbers beside other papers' results is never given. The behind rule (at least 3 comparable earlier works, best one read and named) is met, but a lone 3 of 138 does not show that this design was the usual one.
+   Fix: classify the 33 matches (same-split comparison / comparison against other papers' numbers / related-work mention), or state "3 confirmed, 30 unclassified" in the M12 section, the Appendix and slots.json, and word the usual approach as "the design of every earlier feature comparison checked (3)".
+
+5. **Minor. The all-female test set is left as an implied inference with a calculation tag.**
+   Text at fault: "the test speakers still differ, as the paper's eight test IDs all carry the corpus's female prefix<!--calc-->".
+   Evidence: this is an inference from the naming convention, not arithmetic. What matters is the contrast with Cappelletta's gender-balanced test group, and the sentence does not draw it.
+   Fix: "the eight test IDs all carry the corpus's female prefix, which suggests an all-female test set against Cappelletta and Harte's gender-balanced one". Drop the calc tag.
+
+6. **Minor. Reference 3 carries the [later] label twice.**
+   Text at fault: "[later]; TCD-TIMIT speaker-independent phoneme and viseme accuracy. [later] [review]".
+   Fix: remove the second "[later]".
+
+7. **Minor. The read budget is exceeded.**
+   Evidence: check_review.py WARN, "9 papers read in full besides the target (budget 8)". The topic tables are the review's own, not reused, so the WARN exception does not apply.
+   Fix: drop one read entry that no verdict rests on (for example Scanlon 2003 or André-Obrecht 1997, which only fill the pre-segmented and audio-segment counts), or fold it into the design count without a full-read claim.
+
+Count: 7 findings (1 major, 6 minor).

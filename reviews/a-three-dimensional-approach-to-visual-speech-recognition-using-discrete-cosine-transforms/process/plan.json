@@ -1,0 +1,43 @@
+{
+ "target": "arxiv-1609.01932",
+ "first_public": "2016-09",
+ "window": "prior before 2016-03; [concurrent] 2016-03 to 2017-03; [later] after 2017-03",
+ "setting": "lip-reading decoders with mouth-video input (one population for all slots)",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "VidTimit read sentences",
+  "M02": "audio forced alignment",
+  "M03": "per-unit SVMs tuned on held-out training samples",
+  "M04": "voiced speech",
+  "M05": "frontal mouth video, 25 frames/s",
+  "M07": "no language model",
+  "M08": "phonemes or Jeffers visemes with paired units",
+  "M09": "offline",
+  "M10": "none",
+  "M11": "VidTimit, 8 test persons",
+  "M13": "run time reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "continuous-lipreading-segment-spatiotemporal-features",
+   "inclusion_rule": "Lip-reading decoders of the one filtered population first public before 2016-03, labelled by how temporal context enters the visual features: spatiotemporal transform over hypothesised segments inside continuous decoding (the target design), spatiotemporal descriptors on pre-segmented units, segment-level features on segments fixed by the audio, or frame-level features stacked over neighbouring frames; boundary: related-work mentions do not count; versions count once.",
+   "pattern": "population.py (optical-camera input and a lip-reading term, non-decoders removed)",
+   "design_field": "visual temporal feature design",
+   "metric": "continuous phoneme or viseme accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "lipreading-feature-comparison-protocol",
+   "inclusion_rule": "Same population; a decoder has the design when its own experiment compares two or more visual feature types inside one recognizer on one training and test split; boundary: comparisons with numbers from other papers do not count.",
+   "pattern": "same population",
+   "design_field": "feature comparison protocol",
+   "metric": "accuracy on one split"
+  }
+ ]
+}

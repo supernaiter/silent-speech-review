@@ -4256,6 +4256,163 @@ Topics searched for this component across the whole field, and the confirmed pap
 | TWLip: Exploring Through-Wall Word-Level Lip Reading Based on Coherent SISO Radar |  |  |
 | TWLip-Seq: A Novel Through-Wall Lip-Reading Approach via Sequence-to-Sequence Models and 4-D Radar |  |  |
 
+## continuous-lipreading-segment-spatiotemporal-features
+
+- Table: [`continuous-lipreading-segment-spatiotemporal-features.csv`](continuous-lipreading-segment-spatiotemporal-features.csv) (7345 slot-filled, 975 pattern match, usual design in 7, 0 read in full)
+- Inclusion rule: Lip-reading decoders of the one filtered population first public before 2016-03, each labelled by how temporal context enters its visual features: a spatiotemporal transform over hypothesised segments inside continuous decoding (the target's design); spatiotemporal or segment-level features on pre-segmented units; segment-level features on segments fixed by the audio; frame-level features stacked over neighbouring frames. Labels come from checking every main-text keyword match for spatiotemporal or segment-feature terms (26 of 138) and every frame-stacking match; studies with no match are labelled as having no spatiotemporal transform over hypothesised segments. Boundary: related-work mentions do not count; versions count once; decoders the target cites that are outside the collection are listed separately and labelled from the target's own description.
+- Used in: [A three-dimensional approach to Visual Speech Recognition using Discrete Cosine Transforms](../../reviews/a-three-dimensional-approach-to-visual-speech-recognition-using-discrete-cosine-transforms/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Lip Localization and Viseme Classification for Visual Speech Recognition (ALiFE) |  |  |
+| Recognition of Isolated Words using Zernike and MFCC features for Audio Visual Speech Recognition |  |  |
+| Visual Passwords Using Automatic Lip Reading (IJSBAR 2014) |  |  |
+| Visual Words for Automatic Lip-Reading (PhD thesis, 204pp) |  |  |
+| Definition of Visual Speech Element and Research on a Method of Extracting Feature Vector for Korean Lip-Reading |  |  |
+| Deep Multimodal Learning for Audio-Visual Speech Recognition |  |  |
+| Video-Based Action Recognition Using Rate-Invariant Analysis of Covariance Trajectories |  |  |
+| Manifold-Kernels Comparison in MKPLS for Visual Speech Recognition |  |  |
+| Lipreading with Long Short-Term Memory (ICASSP 2016) |  |  |
+| Resolution limits on visual speech recognition (Bear ISVC 2015) |  |  |
+| Some observations on computer lip-reading: moving from the dream to the reality (Bear SPIE) |  |  |
+| Which phoneme-to-viseme maps best improve visual-only computer lip-reading? (Bear 2014) |  |  |
+| Speaker-independent machine lip-reading with speaker-dependent viseme classifiers (FAAVSP 2015) |  |  |
+| Finding phonemes: improving machine lip-reading (FAAVSP) |  |  |
+| A Diffusion Network Approach to Visual Speech Recognition | 1999 |  |
+| A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| An Investigation Into Features For Multi-View Lipreading | 2010 |  |
+| Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition | 2009 |  |
+| Robust Audio-Visual Speech Recognition Under Noisy Audio-Video Conditions | 2014 |  |
+| Information Theoretic Feature Extraction for Audio-Visual Speech Recognition | 2009 |  |
+| On the Soft Fusion of Probability Mass Functions for Multimodal Speech Processing | 2011 |  |
+| Stream weight optimization of speech and lip image sequence for audio-visual speech recognition |  |  |
+| Phoneme-to-Viseme Mapping for Visual Speech Recognition | 2012 |  |
+| Audio-Visual Speech Recognition with a Hybrid SVM-HMM System | 2008 |  |
+| Multipose Audio-Visual Speech Recognition | 2012 |  |
+| Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect | 2012 |  |
+| Automatic Visual Speech Recognition | 2012 |  |
+| Adaptive Decision Fusion for Audio-Visual Speech Recognition | 2008 |  |
+| Listening With Your Eyes: Towards a Practical Visual Speech Recognition System Using Deep Boltzmann Machines | 2015 |  |
+| Using Twin-HMM-Based Audio-Visual Speech Enhancement as a Front-End for Robust Audio-Visual Speech Recognition | 2013 |  |
+| Dynamic Stream Weight Estimation in Coupled-HMM-based Audio-visual Speech Recognition using Multimodal Trajectory Models | 2014 |  |
+| A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | 2007 |  |
+| Audio visual speech recognition and segmental master slave HMM |  |  |
+| Viseme Comparison Based on Phonetic Cues for Varying Speech Accents |  |  |
+| isca-chaloupka04-interspeech |  |  |
+| A multiple deformable template approach for visual speech recognition |  |  |
+| Audio-Visual Multilevel Fusion for Speech and Speaker Recognition | 2008 |  |
+| Development and Testing of New Combined Visual Speech Parameterization | 2007 |  |
+| isca-cox08_avsp |  |  |
+| Evaluation of an Automatically Obtained Shape and Appearance Model For Automatic Audio Visual Speech Recognition |  |  |
+| Lip-reading based on a fully automatic statistical model |  |  |
+| Fused HMM-Adaptation of Multi-Stream HMMs for Audio-Visual Speech Recognition | 2007 |  |
+| Weighting and Normalisation of Synchronous HMMs for Audio-Visual Speech Recognition | 2007 |  |
+| See me, hear me: integrating automatic speech recognition and lip-reading |  |  |
+| Using the multi-stream approach for continuous audio-visual speech recognition: experiments on the M2VTS database | 1998 |  |
+| An Audio-Visual Speech Recognition Framework based on Articulatory Features | 2007 |  |
+| Towards robust lipreading |  |  |
+| Lip-Reading from Parametric Lip Contours for Audio-Visual Speech Recognition |  |  |
+| Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system |  |  |
+| A hybrid ANN/HMM audio-visual speech recognition system | 2001 |  |
+| Comparing Audio- and A-Posteriori-Probability-Based Stream Confidence Measures for Audio-Visual Speech Recognition |  |  |
+| DCT-based video features for audio-visual speech recognition |  |  |
+| Investigating the role of the Lombard reflex in visual and audiovisual speech recognition | 2010 |  |
+| isca-hilder09_avsp |  |  |
+| isca-howell13_avsp |  |  |
+| isca-huang05e_interspeech |  |  |
+| Combined Discriminative Training for Multi-Stream HMM-based Audio-Visual Speech Recognition | 2009 |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| isca-hueber08_interspeech |  |  |
+| isca-hueber08b_interspeech |  |  |
+| Visual front-end wars: Viola-Jones vs Fourier Lucas-Kanade | 2013 |  |
+| Cross database training of audio-visual hidden Markov models for phone recognition | 2015 |  |
+| Incorporating visual information for spoken term detection | 2015 |  |
+| isca-karpov10 |  |  |
+| Audio-Visual Signal Processing in a Multimodal Assisted Living Environment | 2014 |  |
+| Efficient Manycore CHMM Speech Recognition for Audiovisual and Multistream Data | 2010 |  |
+| An Efficient Lipreading Method Using the Symmetry of Lip |  |  |
+| An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition |  |  |
+| A link between cepstral shrinking and the weighted product rule in audio-visual speech recognition |  |  |
+| Problems associated with current area-based visual speech feature extraction techniques | 2005 |  |
+| Improved speech reading through a free-parts representation | 2005 |  |
+| A Unified Approach to Multi-Pose Audio-Visual ASR | 2007 |  |
+| An Extended Pose-Invariant Lipreading System | 2007 |  |
+| Continuous Pose-Invariant Lipreading | 2008 |  |
+| Patch-based analysis of visual speech from multiple views | 2008 |  |
+| Efficient Likelihood Computation in Multi-Stream HMM based Audio-Visual Speech Recognition | 2004 |  |
+| Speech recognition using motion based lipreading | 2004 |  |
+| Audiovisual speech recognition using multiscale nonlinear image decomposition |  |  |
+| isca-matthews98_avsp |  |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | 1997 |  |
+| Audio-visual speech recognition using MCE-based HMMs and model-dependent stream weights |  |  |
+| Can Audio-Visual Speech Recognition outperform Acoustically Enhanced Speech Recognition in Automotive Environments? | 2011 |  |
+| isca-newman10_avsp |  |  |
+| Integration of Deep Bottleneck Features for Audio-Visual Speech Recognition | 2015 |  |
+| Lipreading using Convolutional Neural Network | 2014 |  |
+| isca-pachoud09_avsp |  |  |
+| Detection of specific mispronunciations using audiovisual features | 2010 |  |
+| Stream confidence estimation for audio-visual speech recognition |  |  |
+| Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans |  |  |
+| Audio-Visual Speech Recognition in Challenging Environments |  |  |
+| isca-saitoh10_avsp |  |  |
+| Development of communication support system using lip reading | 2011 |  |
+| Mutual information based visual feature selection for lipreading | 2004 |  |
+| A New Posterior Based Audio-Visual Integration Method for Robust Speech Recognition | 2005 |  |
+| Audio-visual Integration for Robust Speech Recognition Using Maximum Weighted Stream Posteriors | 2007 |  |
+| A Robust Audio-visual Speech Recognition Using Audio-visual Voice Activity Detection | 2010 |  |
+| Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech | 2014 |  |
+| INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION | 1997 |  |
+| Lip-reading of Japanese Vowels Using Neural Networks |  |  |
+| Medium vocabulary continuous audio-visual speech recognition |  |  |
+| Using Aerial and Geometric Features in Automatic Lip-reading |  |  |
+| An Extension 2DPCA based Visual Feature Extraction Method for Audio-Visual Speech Recognition | 2007 |  |
+| Consonant confusion structure based on machine classification of visual features in continuous speech | 2005 |  |
+| Two-Layered Audio-Visual Integration in Voice Activity Detection and Automatic Speech Recognition | 2010 |  |
+| Automatic Lipreading in the Dutch Language | 2003 |  |
+| A Multimodal Sensor Fusion Architecture for Audio-Visual Speech Recognition | 2007 |  |
+| Audio-visual speech recognition (JSALT 2000 summer workshop final report) | 2000 |  |
+| Visual Speech Recognition using Histogram of Oriented Displacements | 2015 |  |
+| AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES | 1999 |  |
+| Multistream Articulatory Feature-Based Models for Visual Speech Recognition | 2009 |  |
+| Dictionary-Based Lip Reading Classification | 2006 |  |
+| Lip Location Normalized Training for Visual Speech Recognition | 2000 |  |
+| Multimodal Deep Learning | 2011 |  |
+| Audio-visual speech recognition using deep learning |  |  |
+| Automatic Computer Lip-Reading using Fuzzy Set Theory |  |  |
+| Audio-Visual Speech Fragment Decoding |  |  |
+| Voicing classification of visual speech using convolutional neural networks |  |  |
+| Is color information really useful for lip-reading? (or what is lost when color is not used) |  |  |
+| Effects of Image Distortions on Audio-Visual Speech Recognition |  |  |
+| Correcting Korean Vowel Speech Recognition Errors with Limited Lip Features |  |  |
+| Improving Audio-Visual Speech Recognition with an Infrared Headset |  |  |
+| Discriminatively Trained Features Using fMPE for Multi-Stream Audio-Visual Speech Recognition |  |  |
+| Improving Visual Features for Lip-reading |  |  |
+| Speechreading using shape and intensity information |  |  |
+| Scattering vs. Discrete Cosine Transform Features in Visual Speech Processing |  |  |
+| Feature Based Representation for Audio-Visual Speech Recognition |  |  |
+| Automatic speechreading of impaired speech |  |  |
+| Exploiting lower face symmetry in appearance-based automatic speechreading |  |  |
+| Efficient Face Model for Lip Reading |  |  |
+| Visual Feature Analysis for Automatic Speechreading |  |  |
+| Improvement of Lipreading Performance Using Discriminative Feature and Speaker Adaptation |  |  |
+| Audio-Visual Speech Recognition in the Presence of a Competing Speaker |  |  |
+| A System for Automatic Lip Reading |  |  |
+| A System for Audio-Visual Speech Recognition |  |  |
+| Evaluation of Real-time Audio-Visual Speech Recognition |  |  |
+| Audio-visual interaction in sparse representation features for noise robust audio-visual speech recognition |  |  |
+| Improving Lip-reading Performance for Robust Audiovisual Speech Recognition using DNNs |  |  |
+| Audio-Visual Speech Recognition System for a Robot |  |  |
+| Lipreading with local spatiotemporal descriptors |  |  |
+| A lip reading method based on 3-D DCT and 3-D HMM |  |  |
+| Learning sequential patterns for lipreading |  |  |
+| A segment-based audio-visual speech recognizer: data collection, development, and initial experiments |  |  |
+| Disproving visemes as the basic visual unit of speech (PhD thesis) |  |  |
+| Comparison of low- and high-level visual features for audio-visual continuous automatic speech recognition |  |  |
+| Comparing visual features for lipreading |  |  |
+| Visual speech recognition using motion features and hidden markov models |  |  |
+| Multi-pose lipreading and audio-visual speech recognition |  |  |
+| Articulatory feature-based methods for acoustic and audio-visual speech recognition (JHU workshop) |  |  |
+
 ## covariance-tangent-space-features-imagined-speech-eeg
 
 - Table: [`covariance-tangent-space-features-imagined-speech-eeg.csv`](covariance-tangent-space-features-imagined-speech-eeg.csv) (7345 slot-filled, 167 pattern match, usual design in 6, 3 read in full)
