@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "None; read sentences"
+     ],
+     "field": "Speech corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No user training action."
+    },
+    "M02": {
+     "choice": [
+      "Paired MFCC or formant targets"
+     ],
+     "field": "Paired clean audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio features of the same recordings are the regression targets."
+    },
+    "M03": {
+     "choice": [
+      "One speaker; GMM fitted by EM on 200 sentences"
+     ],
+     "field": "Per-speaker fitting",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Speaker-dependent; no seeds or repeated fits reported."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; video only at prediction"
+     ],
+     "field": "Voiced articulation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "The speaker produced audible speech."
+    },
+    "M05": {
+     "choice": [
+      "Face video, 25 fps upsampled to 100"
+     ],
+     "field": "Lip geometry or facial markers",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Frontal video without markers; one speaker."
+    },
+    "M06": {
+     "choice": [
+      "Lower-face AAM, 2-D DCT or cross-DCT (14-D); GMM MAP"
+     ],
+     "field": "Linear estimate (confirmed 8 of 14)",
+     "n": 14,
+     "matched": 8,
+     "verdict": "standard",
+     "note": "Gaussian-mixture regression already used from lip and tongue coils [@toda2004mapping]; here from video, about 0.4 points better than its one-component case (Fig. 4), one speaker."
+    },
+    "M07": {
+     "choice": [
+      "None (frame-wise estimate)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "No lexicon or language model in a feature estimator."
+    },
+    "M08": {
+     "choice": [
+      "Formants predicted; MFCCs correlated"
+     ],
+     "field": "LSP or cepstra (confirmed 8 of 14)",
+     "n": 14,
+     "matched": 8,
+     "verdict": "standard",
+     "note": "Broad-over-fine ranking matches Berthommier (2003)."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline analysis."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline analysis."
+    },
+    "M11": {
+     "choice": [
+      "One male speaker, 200/77 sentence split"
+     ],
+     "field": "Within-speaker splits",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Formant references from LP analysis with Kalman tracking (Sec. 3.2)."
+    },
+    "M12": {
+     "choice": [
+      "Training-set R; mean formant error from a plot"
+     ],
+     "field": "Correlation or estimation error",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Correlation on the training set; mean formant error from a plot; no per-formant error or reference predictor (Sec. 5)."
+    },
+    "M13": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Laboratory recording",
+     "matched": null,
+     "verdict": "na",
+     "note": "No device."
+    }
+   }
+  }
+ ]
+}

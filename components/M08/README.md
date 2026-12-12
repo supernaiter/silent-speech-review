@@ -953,6 +953,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading, VSR or AVSR decoders of the one filtered population (ledger names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; non-decoders removed by a checked list and a recognizer-term filter; versions merged by ledger key and real title), classified by the recognition unit their full text names: viseme units (viseme models, classes or recognizers), phoneme units, continuous-speech setting, data-driven viseme derivation (clustering or confusions), and a comparison of two or more viseme sets or unit inventories as recognition units. Boundary: a study counts under every design its text names, related-work mentions included (pattern match, upper bound); perception-only viseme studies and talking-head synthesis are outside the population; versions count once; dated against 2012-02; the same group's EUSIPCO 2011 paper, absent from the ledger, is added by citation tracking from the target's reference list.
 - Used in: [Comparing Phonemes and Visemes with DNN-based Lipreading](../../reviews/comparing-phonemes-and-visemes-with-dnn-based-lipreading/), [Lip Reading Sentences Using Deep Learning With Only Visual Cues](../../reviews/lip-reading-sentences-using-deep-learning-with-only-visual-cues/), [Phoneme-to-Viseme Mapping for Visual Speech Recognition](../../reviews/phoneme-to-viseme-mapping-for-visual-speech-recognition/), [Phoneme-to-viseme mappings: the good, the bad, and the ugly](../../reviews/phoneme-to-viseme-mappings-the-good-the-bad-and-the-ugly/), [Which Phoneme-to-Viseme Maps Best Improve Visual-Only Computer Lip-Reading?](../../reviews/which-phoneme-to-viseme-maps-best-improve-visual-only-computer-lip-reading/)
 
+## visually-estimated-audio-representation
+
+- Table: [`visually-estimated-audio-representation.csv`](visually-estimated-audio-representation.csv) (3268 slot-filled, 36 pattern match, usual design in 8, 3 read in full)
+- Inclusion rule: The same 14 prior studies (first public before 2006-03; visible face or mouth measurements fitted to acoustic speech features), labelled by the acoustic features they estimate or correlate and by whether they compare acoustic representations for how well the face predicts them. Boundary as in the M06 topic.
+- Used in: [Analysis of Correlation between Audio and Visual Speech Features for Clean Audio Feature Prediction in Noise](../../reviews/analysis-of-correlation-between-audio-and-visual-speech-features-for-clean-audio-feature-prediction/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Statistical Analysis of the Relationship between Audio and Video Speech Parameters for Australian English | 2003 |  |
+| doi-10.1155-s1110865702206046 | 2002 |  |
+| isca-foucher98_avsp | 1998 |  |
+| Analysis of audio-video correlation in vowels in Australian English | 2001 |  |
+| isca-potamianos03_avsp | 2003 |  |
+| Estimation of speech acoustics from visual speech features: A comparison of linear and non-linear models | 1999 |  |
+| Audio-visual speech enhancement with AVCDCN (audio-visual codebook dependent cepstral normalization) | 2002 |  |
+| Audio-visual speech sources separation | 2002 |  |
+| isca-sodoyer03_avsp | 2003 |  |
+| Audiovisual Speech Enhancement Based on the Association between Speech Envelope and Video Features | 2003 |  |
+| Articulatory synthesis using corpus-based estimation of line spectrum pairs | 2005 |  |
+
 ## vsr-output-token-unit
 
 - Table: [`vsr-output-token-unit.csv`](vsr-output-token-unit.csv) (3268 slot-filled, 633 pattern match, usual design in 120, 5 read in full)
