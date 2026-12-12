@@ -1,0 +1,39 @@
+{
+ "target": "arxiv-2307.02471",
+ "slug": "deep-speech-synthesis-from-mri-based-articulatory-representations",
+ "first_public": "2023-07",
+ "window": {
+  "prior_before": "2023-01",
+  "concurrent": "2023-01 to 2024-01"
+ },
+ "slots": {
+  "changed": [
+   "M06",
+   "M02"
+  ],
+  "incidental": [],
+  "inherited": {
+   "M05": "USC 75-speaker rtMRI corpus, one speaker",
+   "M08": "speech waveform",
+   "M12": "per-speaker random utterance split, MCD and ASR CER as in the group's EMA work"
+  }
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "rtmri-to-speech-input-representation",
+   "inclusion_rule": "Systems that produce speech audio or vocoder-ready acoustic features from recorded vocal-tract MRI, classified by the input representation fed to synthesis (image frames, tracked contour coordinates, tagged-MRI motion fields) and the synthesis path. Boundary: MRI recognition, inversion, segmentation, analysis, acquisition, synthesizers not driven by recorded MRI, X-ray and non-MRI decoders are excluded.",
+   "pattern": "rtMRI population pattern of the published M12 topic table, plus a full-text pattern for air-tissue boundary or vocal-tract contour near synthesis terms",
+   "design_field": "input representation and synthesis path",
+   "metric": "ASR WER/CER and MCD of synthesized speech"
+  },
+  {
+   "slot": "M12",
+   "topic": "rtmri-decoding-test-split",
+   "inclusion_rule": "Same population as the M06 topic, classified by the speaker relation between training and test.",
+   "pattern": "topic table pattern (published)",
+   "design_field": "speaker relation of training and test",
+   "metric": "WER of synthesized speech"
+  }
+ ]
+}
