@@ -1,0 +1,1816 @@
+{
+ "topic": "visual-to-acoustic-feature-estimation",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(predict|estimat|regress|correlat|infer)\\w*[^.|]{0,80}(acoustic|audio|spectr|formant|mfcc|cepstr|lsp|line spectral|envelope)[^.|]{0,40}(from|using|and)[^.|]{0,40}(visual|video|face|facial|lip|mouth)|audio[- ]?visual (correlation|association|coherence|relationship)|visually[- ]derived|relationship between (audio|acoustic)|face movements",
+ "scope": "ledger",
+ "fulltext_pattern": "(estimat|predict)\\w*\\W+(?:\\w+\\W+){0,6}?(acoustic|audio|spectr|formant|cepstr|LSP|envelope)\\w*\\W+(?:\\w+\\W+){0,6}?from\\W+(?:\\w+\\W+){0,3}?(visual|video|face|facial|lip|mouth)",
+ "inclusion_rule": "Studies first public before 2006-03 that fit a model from measurements of the speaker's visible face or mouth (video, lip geometry or facial markers, with or without tongue tracking) to acoustic speech features, or measure their association with a fitted linear model, for estimation, enhancement, separation or coding; one estimator class and one visual-input class each from the method section. Boundary: audio-to-face direction, acoustic-to-articulatory inversion, recognition-only, perception, authentication and descriptive comparisons without a fitted model are excluded; versions merged by real title.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 41,
+  "string_match_unique": 36,
+  "fulltext_only_folders": 71
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 12,
+    "tier": "slot-filled",
+    "pids": [
+     "acl-2024emnlp858-audiovsr",
+     "bmvc23-separable-vsr",
+     "arxiv-2211.10999",
+     "arxiv-1904.05259",
+     "doi-10.1109-taslp.2018.2835719"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 11,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-12764848-dyslexav",
+     "acl-2024emnlp858-audiovsr",
+     "pmc-6520291-iplvisual",
+     "isca-mattheyses11_interspeech",
+     "isca-toutios11b_interspeech"
+    ]
+   },
+   {
+    "design": "model_family=other",
+    "n": 9,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1038-s41539-025-00382-7",
+     "bmvc23-separable-vsr",
+     "pmc-6520291-iplvisual",
+     "doi-10.1109-taslp.2018.2835719",
+     "isca-khan13_interspeech"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=postprocess",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-taslp.2018.2835719",
+     "isca-milner07_avsp",
+     "arxiv-1809.04966",
+     "arxiv-2112.04748"
+    ]
+   },
+   {
+    "design": "model_family=hmm",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-taslp.2018.2835719",
+     "isca-khan13_interspeech",
+     "isca-musti10_interspeech",
+     "isca-almajai09_interspeech"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "acl-2024emnlp858-audiovsr",
+     "doi-10.1371-journal.pcbi.1000436",
+     "arxiv-2606.05763"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=generate",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "acl-2024emnlp858-audiovsr",
+     "arxiv-2211.10999",
+     "doi-10.21437-interspeech.2006-619"
+    ]
+   },
+   {
+    "design": "model_family=linear_model",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-mattheyses11_interspeech",
+     "isca-almajai06_interspeech",
+     "openaccess_avsp_barker99"
+    ]
+   },
+   {
+    "design": "model_family=transformer",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607.29112",
+     "isca-ma21c_interspeech"
+    ]
+   },
+   {
+    "design": "model_family=rule_based",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-taslp.2018.2835719",
+     "isca-mattheyses11_interspeech"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": null,
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [
+  "isca-cornu15-v2speech",
+  "doi-10.1109-taslp.2021.3066303",
+  "arxiv-2307.01233",
+  "doi-10.1155-s1110865702206046",
+  "arxiv-2106.09171",
+  "doi-10.26092-elib.5498",
+  "arxiv-2104.13332",
+  "biorxiv-2026-738583-avtiming",
+  "arxiv-2306.01432",
+  "isca-cornu15_interspeech",
+  "pmc-13405265-avtiming",
+  "doi-10.1109-msp.2013.2296173",
+  "arxiv-2503.05223",
+  "doi-10.21437-interspeech.2012-225",
+  "isca-ahn24-syncvsr",
+  "isca-almajai07_avsp",
+  "arxiv-2107.12003",
+  "arxiv-2106.04552",
+  "isca-shandiz21_interspeech",
+  "isca-almajai07-avcorr",
+  "isca-michelsanti20-vid2voc",
+  "arxiv-2305.19603",
+  "pmc-11801124-liptrack",
+  "doi-10.1523-eneuro.0368-24.2024",
+  "doi-10.1109-taslp.2017.2716178",
+  "isca-qu19-lipsound",
+  "arxiv-2306.15464-v2apretrain",
+  "arxiv-2205.02058",
+  "isca-khan13-vissep",
+  "osf-gcxwp-avc"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "acl-2024emnlp858-audiovsr",
+   "key": "t:audiovsrenhancingvideospeechrecognitionwithaudiodata",
+   "title": "AudioVSR: Enhancing Video Speech Recognition with Audio Data",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nfer respective video | ProcessingStep.architecture=SSL encoder pre-trained with HuBERT-style feature clustering + mask prediction over audio and video streams; Transformer backbone | ProcessingStep.architecture=random modality dropout masking audio/video features during",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-1808.00046",
+   "key": "t:lipreadingdrivendeeplearningapproachforspeechenhancement",
+   "title": "Lip-Reading Driven Deep Learning Approach for Speech Enhancement",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-1809.04966",
+   "key": "t:realtimelightweightchaoticencryptionfor5giotenabledlipreadingdrivensecurehearing",
+   "title": "Real-Time Lightweight Chaotic Encryption for 5G IoT Enabled Lip-Reading Driven Secure Hearing-Aid",
+   "year": 2018,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ression maps temporal lip frames -> clean audio features; MSE saturates at 18 frames | technical_essence=EVWF: enhanced visually-derived Wiener filter uses lip-estimated clean spectrum as prior | technical_essence=lightweight chaotic encryption of enhanced",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-1904.05259",
+   "key": "t:autoencoderbasedarticulatorytoacousticmappingforultrasoundsilentspeechinterfaces",
+   "title": "Autoencoder-Based Articulatory-to-Acoustic Mapping for Ultrasound Silent Speech Interfaces",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "259 (MTA-SZTE AI + ELTE Lendulet Lingual Articulation, Hungary) | task_family=speech_reconstruction | extra.Task.target=estimate vocoder spectral parameters (24-order MGC->LSP + gain = 25 params) from midsagittal ultrasound tongue video using autoencoder bottleneck features stacked over neighbouring frames, for silent speech synthesis | production_labels",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2008.09586",
+   "key": "p:arxiv-2008.09586",
+   "title": null,
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2104.13332",
+   "key": "t:endtoendvideotospeechsynthesisusinggenerativeadversarialnetworks",
+   "title": "End-to-End Video-To-Speech Synthesis using Generative Adversarial Networks",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2106.04552",
+   "key": "t:neuralspeakerembeddingsforultrasoundbasedsilentspeechinterfaces",
+   "title": "Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2106.09171",
+   "key": "t:liralearningvisualspeechrepresentationsfromaudiothroughselfsupervision",
+   "title": "LiRA: Learning Visual Speech Representations from Audio through Self-supervision",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2107.12003",
+   "key": "t:facetronamultispeakerfacetospeechmodelbasedoncrossmodallatentrepresentations",
+   "title": "Facetron: A Multi-speaker Face-to-Speech Model based on Cross-modal Latent Representations",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "key": "t:lipsound2selfsupervisedpretrainingforliptospeechreconstructionandlipreading",
+   "title": "LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "for Lip-to-Speech Reconstruction and Lip Reading | Study.research_objective=LipSound2: self-supervised PT on VoxCeleb2 predicts mel-spectrogram from face video; ft on GRID/TCD-TIMIT/CMLR + Jasper AM + WaveGlow; video->wav->text lip-reading. | task_family=speech_reconstruction |",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2204.01726",
+   "key": "t:liptospeechsynthesiswithvisualcontextattentionalgan",
+   "title": "Lip to Speech Synthesis with Visual Context Attentional GAN",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2205.02058",
+   "key": "t:svtsscalablevideotospeechsynthesis",
+   "title": "SVTS: Scalable Video-to-Speech Synthesis",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2211.10999",
+   "key": "t:lavocelowsnraudiovisualspeechenhancementusingneuralvocoders",
+   "title": "LA-VocE: Low-SNR Audio-Visual Speech Enhancement Using Neural Vocoders",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "sk_family=intermediate_signal_processing | extra.Task.target=low-SNR AV speech enhancement via speech synthesis: stage1 predicts clean mel-spectrogram from noisy audio + mouth video (transformer, L1), stage2 neural vocoder (HiFi-GAN V1) renders waveform — replaces spectral masking, targets very noisy",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2212.06246",
+   "key": "t:jointlylearningvisualandauditoryspeechrepresentationsfromrawdata",
+   "title": "Jointly Learning Visual and Auditory Speech Representations from Raw Data",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2305.19603",
+   "key": "t:intelligibleliptospeechsynthesiswithspeechunits",
+   "title": "Intelligible Lip-to-Speech Synthesis with Speech Units",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2306.01432",
+   "key": "t:audiovisualspeechenhancementwithscorebasedgenerativemodels",
+   "title": "Audio-Visual Speech Enhancement with Score-Based Generative Models",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "key": "t:largescaleunsupervisedaudiopretrainingforvideotospeechsynthesis",
+   "title": "Large-scale unsupervised audio pre-training for video-to-speech synthesis",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2307.01233",
+   "key": "t:robustl2sspeakerspecificliptospeechsynthesisexploitingselfsupervisedrepresentati",
+   "title": "RobustL2S: Speaker-Specific Lip-to-Speech Synthesis exploiting Self-Supervised Representations",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2410-16438-alignvsr",
+   "key": "t:alignvsraudiovisualcrossmodalalignmentforvisualspeechrecognition",
+   "title": "ALIGNVSR: Audio-Visual Cross-Modal Alignment for Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2410.16438",
+   "key": "t:alignvsraudiovisualcrossmodalalignmentforvisualspeechrecognition",
+   "title": "AlignVSR: Audio-Visual Cross-Modal Alignment for Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2503.05223",
+   "key": "t:divisedirectvisualinputspeechsynthesispreservingspeakercharacteristicsandintelli",
+   "title": "DiVISe: Direct Visual-Input Speech Synthesis Preserving Speaker Characteristics And Intelligibility",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2509.22425",
+   "key": "t:fromcoarsetofinerecursiveaudiovisualsemanticenhancementforspeechseparation",
+   "title": "From Coarse to Fine: Recursive Audio-Visual Semantic Enhancement for Speech Separation",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2606.05763",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "to a time-varying gate controlling visual cross-attention in the Whisper decoder. | technical_essence=Whisper-based autoregressive decoder integrates audio cross-attention and gated visual cross-attention; visual cross-attention precedes self-attention in each decoder block; outputs transcript tokens. | dataset_id=AISHELL8-RealSce",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2607.09001",
+   "key": "t:optimaltransportbasedsemanticalignmentforllmbasedaudiovisualspeechrecognition",
+   "title": "Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "large', 'decoder': 'LLaMA3.2-3B', 'alignment': 'OT before feature fusion'} | extra.Configuration.configuration_scope=At inference, only audio and visual signals are inputs; target-text embeddings are training-time alignment references. | question=Can OT-based semantic ali",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "arxiv-2607.29112",
+   "key": "t:doublehelixstructuredcrossmodalfusionforaudiovisualspeechrecognitionwithllms",
+   "title": "DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "'sigmoid_scale_s': 5.0, 'conv_channels': 'D→D/4→D/8', 'kernels': [5, 3]} | ProcessingStep.architecture=HelixReplication predicts break regions, synthesizes repaired audio features using visual features as templates, smooths the residual, and blends repaired/original features using the QualitySensor repair weigh",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "avsp-goecke03-avparams",
+   "key": "t:statisticalanalysisoftherelationshipbetweenaudioandvideospeechparametersforaustr",
+   "title": "Statistical Analysis of the Relationship between Audio and Video Speech Parameters for Australian English",
+   "year": 2003,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Statistical Analysis of the Relationship between Audio and Video Speech Parameters for Australian English | authors=Goecke, et-al | Study.research_objective=audio-video speec",
+   "decision": "include",
+   "design": "linear (canonical correlation); lip geometry; formants; several speakers",
+   "chronology": "prior"
+  },
+  {
+   "pid": "biorxiv-2026-738583-avtiming",
+   "key": "t:articulatorytimingandformsupportdistinctneuralbenefitsduringaudiovisualspeech",
+   "title": "Articulatory timing and form support distinct neural benefits during audiovisual speech",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "bmvc23-separable-vsr",
+   "key": "t:learningseparablehiddenunitcontributionsforspeakeradaptivelipreading",
+   "title": "Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| elicitation=instructed_content | extra.Production.scope_note=Visual-only lip reading: spoken content decoded from lip/face movements alone; no audio at inference. Evaluation on LRW-ID (words), GRID and CAS-VSR-S68 (sentences). | modalities=optical_came",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.1038-s41539-025-00382-7",
+   "key": "t:impairedaudiovisualassociationsindyslexiaevidencebeyondlinguisticprocessing",
+   "title": "Impaired audio-visual associations in dyslexia: evidence beyond linguistic processing",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s41539-025-00382-7 | title=Impaired audio-visual associations in dyslexia: evidence beyond linguistic processing | authors=Angela Pasqualotto, Aaron Cochrane, Paola Venuti, et al.,",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.1109-msp.2013.2296173",
+   "key": "t:audiovisualspeechsourceseparationanoverviewofkeymethodologies",
+   "title": "Audiovisual Speech Source Separation: An overview of key methodologies",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2716178",
+   "key": "p:doi-10.1109-taslp-2017-2716178",
+   "title": null,
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2716178",
+   "key": "t:generatingintelligibleaudiospeechfromvisualspeech",
+   "title": "Generating Intelligible Audio Speech from Visual Speech",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2018.2835719",
+   "key": "t:usingvisualspeechinformationinmaskingmethodsforaudiospeakerseparation",
+   "title": "Using Visual Speech Information in Masking Methods for Audio Speaker Separation",
+   "year": 2018,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "vectors -> log filterbank audio estimates; MSE lower than GMM on all 4 speakers | technical_essence=visual-only masks: visually-derived binary mask (VBM) and ratio mask + perceptual gain transforms H1-H4 -> RM1-RM4; direct DNN mask variant weaker | model_",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2021.3066303",
+   "key": "t:anoverviewofdeeplearningbasedaudiovisualspeechenhancementandseparation",
+   "title": "An Overview of Deep-Learning-Based Audio-Visual Speech Enhancement and Separation",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.1155-s1110865702206046",
+   "key": "p:doi-10.1155-s1110865702206046",
+   "title": null,
+   "year": 2002,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "linear (multilinear regression); facial markers with tongue tracking; several speakers",
+   "chronology": "prior"
+  },
+  {
+   "pid": "doi-10.1371-journal.pcbi.1000436",
+   "key": "t:thenaturalstatisticsofaudiovisualspeech",
+   "title": "The Natural Statistics of Audiovisual Speech",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cterize natural statistical coupling between auditory envelope and visual mouth signals in running audiovisual speech — correlation/coherence structure, spectral power law, and the time lead of mouth movements over voice onset | production_labels=ordinary_voiced_speech | Cohort.demographics=GRID corpus: 20 subjects (1",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.14232-phd.11818",
+   "key": "p:doi-10.14232-phd.11818",
+   "title": null,
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0368-24.2024",
+   "key": "t:neuralspeechtrackingcontributionoflipmovementspredictsbehavioraldeteriorationwhe",
+   "title": "Neural Speech Tracking Contribution of Lip Movements Predicts Behavioral Deterioration When the Speaker's Mouth Is Occluded",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2006-619",
+   "key": "t:analysisofcorrelationbetweenaudioandvisualspeechfeaturesforcleanaudiofeaturepred",
+   "title": "Analysis of Correlation between Audio and Visual Speech Features for Clean Audio Feature Prediction in Noise",
+   "year": 2006,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Analysis of Correlation between Audio and Visual Speech Features for Clean Audio Feature Prediction in Noise | authors=Ibrahim Almajai; Ben Milner; Jonathan Darch | ven",
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2012-225",
+   "key": "t:continuousarticulatorytoacousticmappingusingphonebasedtrajectoryhmmforasilentspe",
+   "title": "Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2015-139",
+   "key": "t:reconstructingintelligibleaudiospeechfromvisualspeechfeatures",
+   "title": "Reconstructing intelligible audio speech from visual speech features",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2021-1466",
+   "key": "t:neuralspeakerembeddingsforultrasoundbasedsilentspeechinterfaces",
+   "title": "Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "key": "t:personalizingmyoelectricsilentspeechinterfacesviacrossspeakertrainingandvoicetim",
+   "title": "Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-gcxwp",
+   "key": "t:theroleofmultisensorytemporalcovariationinaudiovisualspeechrecognitioninnoise",
+   "title": "The Role of Multisensory Temporal Covariation in Audiovisual Speech Recognition in Noise",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.14.738583",
+   "key": "t:articulatorytimingandformsupportdistinctneuralbenefitsduringaudiovisualspeech",
+   "title": "Articulatory timing and form support distinct neural benefits during audiovisual speech",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "iber24-pma2speech",
+   "key": "t:directspeechsynthesisfromnonaudiblespeechbiosignalsacomparativestudy",
+   "title": "Direct Speech Synthesis from Non-audible Speech Biosignals: A Comparative Study",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed | Study.study_design=system_proposal | Study.research_objective=Compare five approaches to direct speech synthesis — predicting audible speech (waveform segments or WORLD-vocoder acoustic parameters) from PMA-tracked lip and tongue motion — as an SSI for restoring voice in speech-impaired individuals | Study.unit_of_analysis=Mel-cepstral",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "iccv15-sui_dboltzmann",
+   "key": "t:listeningwithyoureyestowardsapracticalvisualspeechrecognitionsystemusingdeepbolt",
+   "title": "Listening With Your Eyes: Towards a Practical Visual Speech Recognition System Using Deep Boltzmann Machines",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "'mouth ROI frames -> LBP-TOP visual features', 'multimodal DBM trained on visual+MFCC audio', 'test-time Gibbs sampling infers audio from visual', 'LDA reduces DBM feature dim -> HMM word recognition']} | EvaluationProtocol.experimental_design=speaker-independent",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "in24-syncvsr",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-ahn24-syncvsr",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-ahn24_interspeech",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-almajai06_interspeech",
+   "key": "t:analysisofcorrelationbetweenaudioandvisualspeechfeaturesforcleanaudiofeaturepred",
+   "title": "Analysis of Correlation between Audio and Visual Speech Features for Clean Audio Feature Prediction in Noise",
+   "year": 2006,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi:10.21437/Interspeech.2006-619 | title=Analysis of Correlation between Audio and Visual Speech Features for Clean Audio Feature Prediction in Noise | authors=Ibrahim Almajai, Ben Milner, Jonathan Darch | ven",
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "isca-almajai07-avcorr",
+   "key": "t:maximisingaudiovisualspeechcorrelation",
+   "title": "Maximising audio-visual speech correlation",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-almajai07_avsp",
+   "key": "t:maximisingaudiovisualspeechcorrelation",
+   "title": "Maximising Audio-Visual Speech Correlation",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-almajai09-visenhance",
+   "key": "t:enhancingaudiospeechusingvisualspeechfeatures",
+   "title": "Enhancing Audio Speech using Visual Speech Features",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-almajai09_avsp",
+   "key": "p:isca-almajai09_avsp",
+   "title": null,
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-almajai09_interspeech",
+   "key": "t:enhancingaudiospeechusingvisualspeechfeatures",
+   "title": "Enhancing Audio Speech using Visual Speech Features",
+   "year": 2009,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ines NNC and spectral subtraction; forced-alignment ablation (VWF vs VW) | system_boundary=noisy audio + mouth video -> visually-derived Wiener power-spectrum filter -> enhanced audio waveform (noisy phase preserved) | SystemConfiguration.system_lifecycle=",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-almajai09_viswiener",
+   "key": "t:enhancingaudiospeechusingvisualspeechfeatures",
+   "title": "Enhancing Audio Speech using Visual Speech Features",
+   "year": 2009,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "l features | Study.unit_of_analysis=single UK male speaker, 277 utterances (200/77 split, 38,728 vectors, 36 phonemes); visually-derived Wiener filter + AV-VAD noise model; car noise 20/10/5dB; 30-listener MOS | task_encoding=natural_utterance | task_famil",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-berthommier04_interspeech",
+   "key": "p:isca-berthommier04_interspeech",
+   "title": null,
+   "year": 2004,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "audio-to-lip inversion (reverse direction)"
+  },
+  {
+   "pid": "isca-choi23-liptospeech",
+   "key": "t:intelligibleliptospeechsynthesiswithspeechunits",
+   "title": "Intelligible Lip-to-Speech Synthesis with Speech Units",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-choi23_interspeech",
+   "key": "t:intelligibleliptospeechsynthesiswithspeechunits",
+   "title": "Intelligible Lip-to-Speech Synthesis with Speech Units",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-cornu15-v2speech",
+   "key": "t:reconstructingintelligibleaudiospeechfromvisualspeechfeatures",
+   "title": "Reconstructing intelligible audio speech from visual speech features",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-cornu15_interspeech",
+   "key": "t:reconstructingintelligibleaudiospeechfromvisualspeechfeatures",
+   "title": "Reconstructing intelligible audio speech from visual speech features",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-foucher98_avsp",
+   "key": "p:isca-foucher98_avsp",
+   "title": null,
+   "year": 1998,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "codebook; lip geometry",
+   "chronology": "prior"
+  },
+  {
+   "pid": "isca-goecke01-avcorr",
+   "key": "t:analysisofaudiovideocorrelationinvowelsinaustralianenglish",
+   "title": "Analysis of audio-video correlation in vowels in Australian English",
+   "year": 2001,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "| ProcessingStep.architecture=Each feature curve is PCA-decomposed to find its informative samples; a linear canonical correlation analysis then pairs acoustic and visual PCs, exposing which curve data points carry the cross-modal signal; a plain linear correlation checks redundancy inside",
+   "decision": "include",
+   "design": "linear (canonical correlation); lip geometry; formants; several speakers",
+   "chronology": "prior"
+  },
+  {
+   "pid": "isca-gogate18_avmask",
+   "key": "t:dnndrivenspeakerindependentaudiovisualmaskestimationforspeechseparation",
+   "title": "DNN Driven Speaker Independent Audio-Visual Mask Estimation for Speech Separation",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tput.output_kind=estimated IBM yielding separated speech; evaluated by mask accuracy + PESQ | Claim.claim_scope=AV mask estimation significantly outperforms audio-only and visual-only across SNRs in both dependent and independent settings | Claim.claim_scope=visual features carry noise-immune info",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-hueber12-trajhmm",
+   "key": "t:continuousarticulatorytoacousticmappingusingphonebasedtrajectoryhmmforasilentspe",
+   "title": "Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-ishi12_interspeech",
+   "key": "t:evaluationofaformantbasedspeechdrivenlipmotiongeneration",
+   "title": "Evaluation of a formant-based speech-driven lip motion generation",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "crophone, optical_camera | intrusiveness=external_noncontact | Acquisition.sensor_geometry=operator voice audio only at inference — formant extraction drives a physical android face and an animated face; no camera/markers needed at run time | representation_kind=2D vowel formant space (F1,F2) normalized to speaker center",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-kawashima10_timstruct",
+   "key": "t:speechestimationinnonstationarynoiseenvironmentsusingtimingstructuresbetweenmout",
+   "title": "Speech Estimation in Non-Stationary Noise Environments Using Timing Structures between Mouth Movements and Sound Signals",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-khan13-vissep",
+   "key": "t:speakerseparationusingvisualspeechfeaturesandsinglechannelaudio",
+   "title": "Speaker Separation Using Visual Speech Features and Single-channel Audio",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-khan13_avsp",
+   "key": "t:speakerseparationusingvisuallyderivedbinarymasks",
+   "title": "Speaker separation using visually-derived binary masks",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Speaker separation using visually-derived binary masks | authors=F. Khan; B. Milner | venue=Proc. AVSP 2013, Annecy, France | Study.research_objective=single-mic",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-khan13_interspeech",
+   "key": "t:speakerseparationusingvisualspeechfeaturesandsinglechannelaudio",
+   "title": "Speaker Separation Using Visual Speech Features and Single-channel Audio",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "bjective=extract a target speaker from a single-channel two-speaker mixture using only mouth-region visual features — a visually-derived Wiener filter on mel-filterbank estimates, sharpened by perceptual gain transforms to raise quality and intelligibility",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-khan15-avsep",
+   "key": "t:usingaudioandvisualinformationforsinglechannelspeakerseparation",
+   "title": "Using audio and visual information for single channel speaker separation",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-kim01b-avcorrelation",
+   "key": "t:visiblespeechcuesandauditorydetectionofspokensentencesaneffectofdegreeofcorrelat",
+   "title": "Visible speech cues and auditory detection of spoken sentences: an effect of degree of correlation between acoustic and visual properties",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sca-kim01b-avcorrelation | title=Visible speech cues and auditory detection of spoken sentences: an effect of degree of correlation between acoustic and visual properties | authors=Jeesun Kim, Chris Davis | venue=Proc. AVSP 2001 | review_state=source_checked | Study.study_design",
+   "decision": "exclude",
+   "reason": "perception"
+  },
+  {
+   "pid": "isca-kuratate99_eurospeech",
+   "key": "t:audiovisualsynthesisoftalkingfacesfromspeechproductioncorrelates",
+   "title": "Audio-visual synthesis of talking faces from speech production correlates",
+   "year": 1999,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "EMG input, not the visible face"
+  },
+  {
+   "pid": "isca-liu10c_bimodal",
+   "key": "t:bimodalcoherencebasedscaleambiguitycancellationfortargetspeechextractionandenhan",
+   "title": "Bimodal Coherence based Scale Ambiguity Cancellation for Target Speech Extraction and Enhancement",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=cancel ICA scale ambiguity per frequency bin using audio-visual coherence for target-speech extraction | Study.unit_of_analysis=ICA time-frequency separation + GMM-learned AV coherence; lip fea",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-ma21c-lira",
+   "key": "t:liralearningvisualspeechrepresentationsfromaudiothroughselfsupervision",
+   "title": "LiRA: Learning Visual Speech Representations from Audio Through Self-Supervision",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-ma21c_interspeech",
+   "key": "t:liralearningvisualspeechrepresentationsfromaudiothroughselfsupervision",
+   "title": "LiRA: Learning Visual Speech Representations from Audio through Self-supervision",
+   "year": 2021,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "peech 2021, Brno | doi=10.21437/Interspeech.2021-1360 | Study.research_objective=Learn visual speech representations by predicting acoustic (PASE+) features from unlabelled video; transfer to word/sentence lip-reading | Study.study_design=controlled_experiment | task_family=isolated_word_recogniti",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-mattheyses11_interspeech",
+   "key": "t:automaticvisemeclusteringforaudiovisualspeechsynthesis",
+   "title": "Automatic Viseme Clustering for Audiovisual Speech Synthesis",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rolled_experiment | Study.research_objective=explore the trade-off between candidate availability (viseme grouping) and audiovisual coherence (phoneme-level units) in data-driven visual-only speech synthesis; propose automatic speaker-specific viseme clustering",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-michelsanti20-vid2voc",
+   "key": "t:vocoderbasedspeechsynthesisfromsilentvideos",
+   "title": "Vocoder-Based Speech Synthesis from Silent Videos",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-michelsanti20_interspeech",
+   "key": "t:vocoderbasedspeechsynthesisfromsilentvideos",
+   "title": "Vocoder-Based Speech Synthesis from Silent Videos",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-milner07-viswien",
+   "key": "t:noisyaudiospeechenhancementusingwienerfiltersderivedfromvisualspeech",
+   "title": "Noisy audio speech enhancement using Wiener filters derived from visual speech",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "l subtraction and conventional audio Wiener; E% over 38,728 vectors × M=23 channels | EvaluationRun.execution_artifacts=Visually-derived Wiener filter significantly outperforms the audio Wiener filter at low SNRs and matches/approaches it as SNR improves;",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-milner07-vwiener",
+   "key": "t:noisyaudiospeechenhancementusingwienerfiltersderivedfromvisualspeech",
+   "title": "Noisy audio speech enhancement using Wiener filters derived from visual speech",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "he hard-to-get CLEAN speech statistics from synchronous lip/mouth video (noisy stats come from input audio), exploiting audio-visual correlation driven by shared articulators | Study.unit_of_analysis=One AV frame pair zt=[xt(filterbank),vt(visual)] -> GMM/phoneme-",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-milner07_avsp",
+   "key": "t:noisyaudiospeechenhancementusingwienerfiltersderivedfromvisualspeech",
+   "title": "Noisy audio speech enhancement using Wiener filters derived from visual speech",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "l.experimental_design={'spatial': 'mouth ROI 100x100 + audio', 'temporal': '100fps frame-synchronous AV'} | system_name=visually-derived Wiener filter (UEA) | SystemConfiguration.component_versions={'features': '2-D DCT visual + mel-filterbank', 'estimator",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-musti10_interspeech",
+   "key": "t:hmmbasedautomaticvisualspeechsegmentationusingfacialdata",
+   "title": "HMM-based Automatic Visual Speech Segmentation Using Facial Data",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "coarticulation — for segmenting and labeling visual speech | Study.unit_of_analysis=recognition-error rate per label: a predicted visual segment counts correct on any overlap with the ASR acoustic segment; mean/variance of start (Ds) and end (De) acoustic-visual differences per phoneme | task_encoding=natural_utterance | task_family=speech_reconstruction | target_population=gener",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-otani23_interspeech",
+   "key": "t:speechsynthesisfromarticulatorymovementsrecordedbyrealtimemri",
+   "title": "Speech Synthesis from Articulatory Movements Recorded by Real-time MRI",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-otani26_interspeech",
+   "key": "t:speakerindependentspeechsynthesisfromrealtimemriarticulatorydata",
+   "title": "Speaker-Independent Speech Synthesis from Real-time MRI Articulatory Data",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-patterson01-noisefusion",
+   "key": "t:noisebasedaudiovisualfusionforrobustspeechrecognition",
+   "title": "Noise-based audio-visual fusion for robust speech recognition",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ception | EvaluationProtocol.experimental_design=Word accuracy vs λ at each SNR per noise type; optimal λ extracted and regressed on linear SNR; accuracy of audio-only, video-only and fused streams compared (video ~87% constant; AV beats video whenever audio ≥20%) | EvaluationRun.execution_artifacts=Recognition averaged over noises",
+   "decision": "exclude",
+   "reason": "recognition"
+  },
+  {
+   "pid": "isca-potamianos03_avsp",
+   "key": "p:isca-potamianos03_avsp",
+   "title": null,
+   "year": 2003,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "regression and Gaussian mixture with noisy audio; image appearance; several speakers",
+   "chronology": "prior"
+  },
+  {
+   "pid": "isca-qu19-lipsound",
+   "key": "t:lipsoundneuralmelspectrogramreconstructionforlipreading",
+   "title": "LipSound: Neural Mel-spectrogram Reconstruction for Lip Reading",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-qu19_interspeech",
+   "key": "t:lipsoundneuralmelspectrogramreconstructionforlipreading",
+   "title": "LipSound: Neural Mel-spectrogram Reconstruction for Lip Reading",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-shandiz21-usspeaker",
+   "key": "t:neuralspeakerembeddingsforultrasoundbasedsilentspeechinterfaces",
+   "title": "Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-shandiz21_interspeech",
+   "key": "t:neuralspeakerembeddingsforultrasoundbasedsilentspeechinterfaces",
+   "title": "Neural Speaker Embeddings for Ultrasound-Based Silent Speech Interfaces",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-toutios11b_interspeech",
+   "key": "t:predictingtonguepositionsfromacousticsandfacialfeatures",
+   "title": "Predicting Tongue Positions from Acoustics and Facial Features",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/toutios11b-interspeech | title=Predicting Tongue Positions from Acoustics and Facial Features | authors=Asterios Toutios, Slim Ouni | venue=Interspeech 2011 | review_state=source_checked | Study.study_des",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-vatikiotis07-lombard",
+   "key": "t:audiovisuallombardspeechreconcilingproductionandperception",
+   "title": "Audiovisual Lombard speech: Reconciling production and perception",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-vatikiotisbateson07_avsp",
+   "key": "t:audiovisuallombardspeechreconcilingproductionandperception",
+   "title": "Audiovisual Lombard speech: Reconciling production and perception",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-vougioukas19_ganv2s",
+   "key": "t:videodrivenspeechreconstructionusinggenerativeadversarialnetworks",
+   "title": "Video-Driven Speech Reconstruction Using Generative Adversarial Networks",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-wu08_avsp",
+   "key": "t:statisticalcorrelationanalysisbetweenlipcontourparametersandformantparametersfor",
+   "title": "Statistical correlation analysis between lip contour parameters and formant parameters for Mandarin monophthongs",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "oa-W1604149676",
+   "key": "t:theneuralsubstratesofmultisensoryspeechperception",
+   "title": "The Neural Substrates of Multisensory Speech Perception",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "oa-W1607796654",
+   "key": "t:automaticlipreadinginthedutchlanguage",
+   "title": "Automatic Lipreading in the Dutch Language",
+   "year": 2003,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "recognition"
+  },
+  {
+   "pid": "oa-W2913918387",
+   "key": "t:towardsagreaterunderstandingoftheneurophysiologyofnaturalaudiovisualspeechproces",
+   "title": "Towards a Greater Understanding of the Neurophysiology of Natural Audiovisual Speech Processing: a System Identification Approach to EEG",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "oa-W762097417",
+   "key": "t:explorationoflipshapemeasuresandtheirassociationwithtonguecontactpatterns",
+   "title": "Exploration of Lip Shape Measures and their Association with Tongue Contact Patterns",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ham Young University MS thesis, Dept of Audiology and Speech-Language Pathology | Study.research_objective=test whether visually-derived lip shape measures carry the same phoneme-identifying, speaker-independent information as electropalatographic tongue c",
+   "decision": "exclude",
+   "reason": "lip shape against tongue contact, no acoustic features"
+  },
+  {
+   "pid": "openaccess_avsp_barker99",
+   "key": "t:estimationofspeechacousticsfromvisualspeechfeaturesacomparisonoflinearandnonline",
+   "title": "Estimation of speech acoustics from visual speech features: A comparison of linear and non-linear models",
+   "year": 1999,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca_archive:barker99_avsp | title=Estimation of speech acoustics from visual speech features: A comparison of linear and non-linear models | authors=J. P. Barker, F. Berthommier | venue=ISCA AVSP",
+   "decision": "include",
+   "design": "linear and neural network; lip and jaw geometry; one speaker",
+   "chronology": "prior"
+  },
+  {
+   "pid": "osf-gcxwp-avc",
+   "key": "t:theroleofmultisensorytemporalcovariationinaudiovisualspeechrecognitioninnoise",
+   "title": "The Role of Multisensory Temporal Covariation in Audiovisual Speech Recognition in Noise",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "pmc-11801124-liptrack",
+   "key": "t:neuralspeechtrackingcontributionoflipmovementspredictsbehavioraldeteriorationwhe",
+   "title": "Neural Speech Tracking Contribution of Lip Movements Predicts Behavioral Deterioration When the Speaker's Mouth Is Occluded",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "pmc-12764848-dyslexav",
+   "key": "t:impairedaudiovisualassociationsindyslexiaevidencebeyondlinguisticprocessing",
+   "title": "Impaired audio-visual associations in dyslexia: evidence beyond linguistic processing.",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Impaired audio-visual associations in dyslexia: evidence beyond linguistic processing. | authors=Pasqualotto A, Cochrane A, Venuti P, Bavelier D, Altarel",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "pmc-13405265-avtiming",
+   "key": "t:articulatorytimingandformsupportdistinctneuralbenefitsduringaudiovisualspeech",
+   "title": "Articulatory timing and form support distinct neural benefits during audiovisual speech",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "pmc-13620440-charisma",
+   "key": "t:deliveryandattitudemodulatesharedneuralprocessingofspeechthroughdistinctfrequenc",
+   "title": "Delivery and Attitude Modulate Shared Neural Processing of Speech Through Distinct Frequency Channels",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ech raises inter-subject correlation most strongly in the beta band concentrated in right perisylvian cortex, surviving regression of acoustic and visual features | claim=a newly formed attitude toward the speaker raises correlation in alpha and theta, and audience synchro",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "pmc-13629153-avdualtask",
+   "key": "t:thedualtaskcostsofaudiovisualbenefiteffectsofnoiseandnativespeakerstatus",
+   "title": "The Dual-Task Costs of Audiovisual Benefit: Effects of Noise and “Native” Speaker Status",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "SNR) | Claim.claim_scope=visual speech cues reduce dual-task cognitive cost (listening effort) mainly in adverse SNRs; face movements supply complementary phonetic info | extra.Limitation.limitation=prior AV work mostly native English speakers; online P",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "pmc-4117430-noprelead",
+   "key": "t:nothereisno150msleadofvisualspeechonauditoryspeechbutarangeofaudiovisualasynchro",
+   "title": "No, there is no 150 ms lead of visual speech on auditory speech, but a range of audiovisual asynchronies varying from small audio lead to large audio lag",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "and comodulatory gestures (audio-video events ~in synchrony inside chained sequences) | ProcessingStep.architecture=Toy predictive-coding model (Kalman-filter-style predictor) guessing the acoustics of the closing gesture from early visual trajectory, then switching to audio-only prediction — demonstrates visual prediction works without any fixed visual lea",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "pmc-4797951-navnorm",
+   "key": "t:normativedataonaudiovisualspeechintegrationusingsentencerecognitionandcapacityme",
+   "title": "Normative Data on Audiovisual Speech Integration Using Sentence Recognition and Capacity Measures",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "pmc-6520291-iplvisual",
+   "key": "t:inferiorparietallobuleandearlyvisualareassupportelicitationofindividualspecifica",
+   "title": "Inferior parietal lobule and early visual areas support elicitation of individual-specific audiovisual associations",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Inferior parietal lobule and early visual areas support elicitation of individual-specific audiovisual associations | authors=Saalasti, Alho, Bar | venue=Brain and Behavior | Study.research_objective=whether the inferior parietal lobu",
+   "decision": "exclude",
+   "reason": "later (first public after 2007-03)"
+  },
+  {
+   "pid": "isca-deligne02_icslp",
+   "key": "t:audiovisualspeechenhancementwithavcdcnaudiovisualcodebookdependentcepstralnormal",
+   "title": "Audio-visual speech enhancement with AVCDCN (audio-visual codebook dependent cepstral normalization)",
+   "year": 2002,
+   "via": [
+    "collection search by title and period"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "Gaussian mixture with noisy audio; image appearance; several speakers",
+   "chronology": "prior"
+  },
+  {
+   "pid": "isca-sodoyer02_icslp",
+   "key": "t:audiovisualspeechsourcesseparation",
+   "title": "Audio-visual speech sources separation",
+   "year": 2002,
+   "via": [
+    "collection search by title and period"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "joint audio-visual density for separation; lip geometry; one speaker",
+   "chronology": "prior"
+  },
+  {
+   "pid": "isca-sodoyer03_avsp",
+   "key": "p:isca-sodoyer03_avsp",
+   "title": null,
+   "year": 2003,
+   "via": [
+    "collection search by title and period"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "joint audio-visual density for separation; lip geometry",
+   "chronology": "prior"
+  },
+  {
+   "pid": "isca-berthommier03_eurospeech",
+   "key": "t:audiovisualspeechenhancementbasedontheassociationbetweenspeechenvelopeandvideofe",
+   "title": "Audiovisual Speech Enhancement Based on the Association between Speech Envelope and Video Features",
+   "year": 2003,
+   "via": [
+    "target citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "linear; image appearance (DCT); audio representations compared; one speaker",
+   "chronology": "prior"
+  },
+  {
+   "pid": "isca-engwall05_interspeech",
+   "key": "t:articulatorysynthesisusingcorpusbasedestimationoflinespectrumpairs",
+   "title": "Articulatory synthesis using corpus-based estimation of line spectrum pairs",
+   "year": 2005,
+   "via": [
+    "collection search by title and period"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "design": "linear and neural network; facial markers with tongue tracking",
+   "chronology": "prior"
+  },
+  {
+   "pid": "isca-mori98b_icslp",
+   "key": "t:relationshipbetweenlipshapesandacousticalcharacteristicsduringspeech",
+   "title": "Relationship between lip shapes and acoustical characteristics during speech",
+   "year": 1998,
+   "via": [
+    "collection search by title and period"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "descriptive comparison without a fitted model"
+  },
+  {
+   "pid": "isca-goecke05_avsp",
+   "key": "t:3dliptrackingandcoinertiaanalysisforimprovedrobustnessofaudiovideoautomaticspeec",
+   "title": "3D lip tracking and co-inertia analysis for improved robustness of audio-video automatic speech recognition",
+   "year": 2005,
+   "via": [
+    "collection search by title and period"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "recognition"
+  },
+  {
+   "pid": "isca-berthommier01-srs",
+   "key": "t:audiovisualrecognitionofspectrallyreducedspeech",
+   "title": "Audio-visual recognition of spectrally reduced speech",
+   "year": 2001,
+   "via": [
+    "collection search by title and period"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "recognition"
+  },
+  {
+   "pid": "openaccess_avsp_berthommier01",
+   "key": "t:audiovisualrecognitionofspectrallyreducedspeech",
+   "title": "Audio-visual recognition of spectrally reduced speech",
+   "year": 2001,
+   "via": [
+    "collection search by title and period"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "recognition (same study as isca-berthommier01-srs)"
+  },
+  {
+   "pid": "isca-niyogi99_avsp",
+   "key": "p:isca-niyogi99_avsp",
+   "title": null,
+   "year": 1999,
+   "via": [
+    "collection search by title and period"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "recognition"
+  },
+  {
+   "pid": "isca-chetty05_liveness",
+   "key": "t:livenessdetectionusingcrossmodalcorrelationsinfacevoicepersonauthentication",
+   "title": "Liveness detection using cross-modal correlations in face-voice person authentication",
+   "year": 2005,
+   "via": [
+    "collection search by title and period"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "authentication"
+  },
+  {
+   "pid": "isca-toda04_interspeech",
+   "key": "t:acoustictoarticulatoryinversionmappingwithgaussianmixturemodel",
+   "title": "Acoustic-to-articulatory inversion mapping with Gaussian mixture model",
+   "year": 2004,
+   "via": [
+    "collection search by title and period"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "acoustic-to-articulatory inversion"
+  }
+ ],
+ "usual_approach": {
+  "design": "linear estimate (multiple regression or canonical correlation) from face or mouth measurements",
+  "n": 8,
+  "tier": "confirmed",
+  "population_unique": 14,
+  "pids": [
+   "openaccess_avsp_barker99",
+   "isca-berthommier03_eurospeech",
+   "doi-10.1155-s1110865702206046",
+   "isca-goecke01-avcorr",
+   "avsp-goecke03-avparams",
+   "isca-engwall05_interspeech",
+   "isca-potamianos03_avsp"
+  ]
+ },
+ "read_fulltext": [
+  {
+   "pid": "openaccess_avsp_barker99",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Face LSP 0.55 0.58 0.55"
+  },
+  {
+   "pid": "openaccess_avsp_barker99",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "formance of the two models is remarkably similar for static"
+  },
+  {
+   "pid": "isca-berthommier03_eurospeech",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "The video parameters are extracted using the DCT of the initial 64*78 images stored in the database"
+  },
+  {
+   "pid": "isca-deligne02_icslp",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "is a mixture of Gaussians with priors, means and"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2716178",
+   "role": "sota",
+   "loc": "Sec. VI, Table VIII",
+   "quote": "Highest overall intelligibility is achieved with the classification approach combined with feature-level temporal information (CLA F) which attains a word accuracy of 84.5%."
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2006-619",
+   "role": "target",
+   "loc": "Sec. 4.2, Fig. 4",
+   "quote": "As the number of clusters in the GMM is increased up to K=16 the accuracy of formant prediction increases"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 2,
+  "found": 1,
+  "recall": 0.5,
+  "missed": [
+   "isca-berthommier03_eurospeech"
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "doi-10.1109-taslp.2017.2716178",
+  "year": 2017,
+  "metric": "listener word accuracy, GRID, speaker-dependent; regression with feature-level temporal context 77.3% in the same test; not comparable with formant error",
+  "value": 84.5,
+  "unit": "% word accuracy",
+  "timing": "later"
+ },
+ "design_counts": {
+  "population_prior": 14,
+  "linear_present": 8,
+  "linear_only": 5,
+  "linear_and_neural_network": 2,
+  "regression_beside_mixture": 1,
+  "vector_quantization_codebook": 1,
+  "gaussian_mixture_with_noisy_audio": 2,
+  "joint_density_for_separation": 2,
+  "mixture_regression_from_video_alone": 0,
+  "visual_lip_jaw_geometry": 7,
+  "visual_markers_with_tongue": 4,
+  "visual_image_appearance": 3,
+  "visual_representations_compared": 1,
+  "appearance_features_compared": 0,
+  "speakers_one": 3,
+  "speakers_several": 7,
+  "speakers_not_classified": 4,
+  "gaussian_mixture_regression_from_lip_and_tongue_coils": 1,
+  "estimator_not_classified": 1,
+  "studies_outside_collection_classified_from_descriptions": [
+   "Yehia et al. 1998 (linear, facial markers, 2 speakers)",
+   "Girin et al. 2001 (lip geometry, estimator not classified)",
+   "Toda et al. 2004, SSW5 (Gaussian-mixture regression from lip and tongue coils, 2 speakers)"
+  ]
+ },
+ "dating": {
+  "dated_against": "2006-09",
+  "window": "prior before 2006-03; concurrent 2006-03 to 2007-03; later after 2007-03",
+  "population_prior": 14,
+  "population_concurrent": 0
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 36,
+  "fulltext_only_folders": 71,
+  "usual_approach": {
+   "design": "linear estimate (multiple regression or canonical correlation) from face or mouth measurements",
+   "n": 8,
+   "tier": "confirmed",
+   "population_unique": 14
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1109-taslp.2017.2716178",
+   "year": 2017,
+   "metric": "listener word accuracy, GRID, speaker-dependent; regression with feature-level temporal context 77.3% in the same test; not comparable with formant error",
+   "value": 84.5,
+   "unit": "% word accuracy",
+   "timing": "later"
+  },
+  "read": 5,
+  "read_prior": [
+   "isca-berthommier03_eurospeech",
+   "isca-deligne02_icslp",
+   "openaccess_avsp_barker99"
+  ],
+  "unread": 0,
+  "confirmed_unique": 11,
+  "known_item_recall": 0.5
+ },
+ "used_by": [
+  "analysis-of-correlation-between-audio-and-visual-speech-features-for-clean-audio-feature-prediction"
+ ]
+}
