@@ -6360,6 +6360,24 @@
    "loc": "Abstract",
    "quote": "we strengthen the video features by learning three temporal dynamics in video data: context order, playback direction, and the speed of video frames.",
    "by": "cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-1807.07860",
+   "role": "prior",
+   "loc": "Sec. 3.1; Table 3",
+   "quote": "The audio and face encoders are then trained to prevent the"
+  },
+  {
+   "pid": "arxiv-2202.07428",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "where the loss could be implemented by audio-visual synchroniza- tion [8], correspondence [11] or contrastive loss [13], etc."
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "+ CMA + MoHA VE (ours) 7.3 2.8 3.3 4.2"
   }
  ],
  "known_item_recall": {
@@ -6551,6 +6569,7 @@
  "used_by": [
   "cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition",
   "how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition",
+  "mir-gan-refining-frame-level-modality-invariant-representations-with-adversarial-network-for-audio-v",
   "visg-av-hubert-viseme-guided-av-hubert"
  ],
  "tally": {
@@ -7056,6 +7075,269 @@
    "unit": "% N-WER"
   },
   "read": 9,
+  "known_item_recall": 1.0
+ },
+ "inclusion_rule_mir-gan-refining-frame-level-modality-invariant-representations-with-adversarial-network-for-audio-v": "AVSR decoders of the shared population (276 unique studies) labelled for (a) a training-only adversarial objective against a modality discriminator (a classifier that tells audio from visual frames, trained with an adversarial, confusion or gradient-reversal loss; searched also as domain classifier and domain adversarial) and (b) a training-only contrastive or mutual-information term between audio, visual or fused frame-level representations in decoder training, recorded separately when the term is used only in self-supervised pre-training; labels assigned at every main-text match of contrastive, InfoNCE or mutual-information wording near audio, visual, lip, cross-modal or modality wording, read at the matching passage. Boundary: any adversarial wording is read at the matching passage; GAN losses on generated audio or images, GAN data augmentation, maximum-mutual-information sequence training, mutual-information feature selection, contrastive divergence and related-work mentions are other senses; the whole collection (all signal types) is searched with the discriminator wording for counterexamples; versions once; target excluded.",
+ "dated_population_mir-gan-refining-frame-level-modality-invariant-representations-with-adversarial-network-for-audio-v": {
+  "population_unique": 276,
+  "bins": {
+   "later": 113,
+   "concurrent": 24,
+   "prior": 128,
+   "unresolved": 11
+  },
+  "rule": "AVSR decoders named in the title or study summary (the shared AVSR population of the fusion, noise-protocol and auxiliary-supervision topic tables: surveys, datasets without decoders, perception studies, enhancement or separation without recognition, synthesis and keyword spotting removed, versions merged), re-dated against the target; target excluded: the AVSR classifier of Ngiam et al. 2011 (w2076462394-ngiamavsr) and the audio-visual word recognizer inside the talking-face model of Zhou et al. 2019 (arxiv-1807.07860) added: 276 unique studies (128 prior, 24 [concurrent], 113 [later], 11 date unresolved)."
+ },
+ "dated_pattern_counts_mir-gan-refining-frame-level-modality-invariant-representations-with-adversarial-network-for-audio-v": {
+  "cutoffs": "first public relative to the target (2023-06, arXiv:2306.10567 v1, 18 Jun 2023): prior before 2022-12, [concurrent] 2022-12 to 2023-12, [later] after 2023-12; month from the arXiv id or the venue, else year (2022 or 2023 without a month: date unresolved)",
+  "design_regex": {
+   "mod_disc": "modality (discriminator|classifier)|discriminat\\w* (between|the) (the )?(two )?modalit|gradient reversal|adversarial[^.]{0,120}modalit|modalit[^.]{0,120}adversarial|domain[- ]adversarial|domain classi",
+   "adv_any": "adversarial|gradient reversal|domain[- ]adversarial",
+   "frame_contrast": "contrastive[^.]{0,100}(audio|visual|lip|cross-modal|modalit)|(audio|visual|lip|cross-modal|modalit)[^.]{0,100}contrastive|InfoNCE|mutual information"
+  },
+  "counts": {
+   "later": {
+    "mod_disc": 5,
+    "adv_any": 13,
+    "frame_contrast": 22
+   },
+   "concurrent": {
+    "mod_disc": 1,
+    "adv_any": 2,
+    "frame_contrast": 6
+   },
+   "prior": {
+    "mod_disc": 2,
+    "adv_any": 5,
+    "frame_contrast": 16
+   },
+   "unresolved": {
+    "mod_disc": 1,
+    "adv_any": 4,
+    "frame_contrast": 1
+   }
+  }
+ },
+ "decisions_mir-gan-refining-frame-level-modality-invariant-representations-with-adversarial-network-for-audio-v": {
+  "arxiv-1807.07860": {
+   "decision": "include",
+   "reason": "prior; two-class audio-versus-face classifier with encoders trained adversarially against it, plus a contrastive loss between audio and face word embeddings, in recognition training; LRW audio-visual word accuracy 90.8% to 93.7% with the adversarial term (read)"
+  },
+  "arxiv-1804.11127": {
+   "decision": "exclude",
+   "reason": "prior; reference entry for speaker-adversarial lipreading"
+  },
+  "arxiv-2005.08571": {
+   "decision": "exclude",
+   "reason": "prior; reference entry for adversarially disentangled talking-face generation"
+  },
+  "isca-liu20d_interspeech": {
+   "decision": "exclude",
+   "reason": "prior; mention of domain-adversarial networks as an option for data mismatch"
+  },
+  "isca-wand20-fusionarch": {
+   "decision": "exclude",
+   "reason": "prior; reference entry for speaker-adversarial lipreading"
+  },
+  "arxiv-2312.10088": {
+   "decision": "exclude",
+   "reason": "[concurrent]; mention of adversarial robustness"
+  },
+  "doi-10.3390-info14100575": {
+   "decision": "exclude",
+   "reason": "date unresolved; survey of GANs for audio-visual recognition"
+  },
+  "doi-10.3390-s22155501": {
+   "decision": "exclude",
+   "reason": "date unresolved; reference entry"
+  },
+  "doi-10.3390-s23041834": {
+   "decision": "exclude",
+   "reason": "date unresolved; GAN data augmentation"
+  },
+  "doi-10.3390-s23042071": {
+   "decision": "exclude",
+   "reason": "date unresolved; GAN speech enhancement and adversarial multitask mention"
+  },
+  "arxiv-2202.07428": {
+   "decision": "include_pretraining",
+   "reason": "prior; contrastive loss between audio and visual embeddings in self-supervised pre-training of a fused representation, not in decoder training (read)"
+  },
+  "arxiv-1810.03414": {
+   "decision": "exclude",
+   "reason": "prior; mention of mutual-information minimisation methods in multimodal fusion"
+  },
+  "isca-dean07-fhmm": {
+   "decision": "exclude",
+   "reason": "prior; mention of fused HMMs that maximise mutual information between modalities"
+  },
+  "arxiv-2203.07996": {
+   "decision": "exclude",
+   "reason": "prior; unimodal contrastive pre-training of front ends"
+  },
+  "arxiv-2207.07036": {
+   "decision": "exclude",
+   "reason": "prior; related-work mention of cross-modal contrastive approaches"
+  },
+  "arxiv-2211.11275": {
+   "decision": "exclude",
+   "reason": "prior; related-work mention of multimodal contrastive learning"
+  },
+  "arxiv-2007.14223": {
+   "decision": "exclude",
+   "reason": "prior; maximum mutual information sequence criterion"
+  },
+  "doi-10.1016-j.specom.2017.01.005": {
+   "decision": "exclude",
+   "reason": "prior; mutual-information feature selection"
+  },
+  "doi-10.1109-tasl.2008.2011515": {
+   "decision": "exclude",
+   "reason": "prior; maximum mutual information training criterion"
+  },
+  "doi-10.1109-tsp.2009.2026513": {
+   "decision": "exclude",
+   "reason": "prior; conditional mutual information feature selection"
+  },
+  "isca-gergen16-streamw": {
+   "decision": "exclude",
+   "reason": "prior; boosted mutual information training criterion"
+  },
+  "isca-huang09b-cdt": {
+   "decision": "exclude",
+   "reason": "prior; maximum mutual information objective mention"
+  },
+  "isca-thangthai15b_avsp": {
+   "decision": "exclude",
+   "reason": "prior; maximum mutual information training of acoustic models"
+  },
+  "oa-W2257285929": {
+   "decision": "exclude",
+   "reason": "prior; infomax principle of a fusion network"
+  },
+  "oa-W3099202502": {
+   "decision": "exclude",
+   "reason": "prior; maximum mutual information training mention"
+  },
+  "arxiv-2305.09212": {
+   "decision": "include",
+   "reason": "[concurrent], same group; frame-level audio-visual contrastive alignment in decoder training"
+  },
+  "acl-2023-848-univpm": {
+   "decision": "include",
+   "reason": "[concurrent], same group; contrastive and adversarial mutual-information terms between viseme and phoneme banks in decoder training; no modality discriminator"
+  }
+ },
+ "fulltext_step_mir-gan-refining-frame-level-modality-invariant-representations-with-adversarial-network-for-audio-v": {
+  "scanned": "every source text in the collection, all signal types",
+  "terms": "(1) modality discriminator or classifier, modality-adversarial, adversarial wording within 80 characters of modality-invariant; (2) domain-adversarial, domain classifier, gradient reversal, discriminator or adversarial wording within 150 characters of modality, audio-and-visual or audio-and-face wording, reference lists cut",
+  "matches": {
+   "terms_1": {
+    "prior": 1,
+    "target": 1,
+    "later": 8,
+    "unique_total": 10
+   },
+   "terms_2": {
+    "prior": 2,
+    "target": 1,
+    "later": 2,
+    "unique_total": 5
+   }
+  },
+  "classified": "Terms 1: prior 1, a 2011 thesis on per-modality classifiers combined by stream reliability (oa-W629242906), another sense; [later] 8 (6 unique studies). Terms 2: prior arxiv-1807.07860 (two-class audio-versus-face classifier trained adversarially, with a contrastive loss, evaluated on LRW audio-visual word recognition; read) and arxiv-1912.08639 (adversarial attacks, another sense); [later] arxiv-2511.10935, rsquare-8670830-avsrnoise. 1 prior speech decoder with a modality-adversarial classifier, at word-embedding level."
+ },
+ "usual_approach_mir-gan-refining-frame-level-modality-invariant-representations-with-adversarial-network-for-audio-v": {
+  "design": "no adversarial modality objective and no audio-visual contrastive or mutual-information term in decoder training",
+  "n": 127,
+  "tier": "pattern match (unique studies, matches read at the matching passage)",
+  "population_unique": 128,
+  "pids": [
+   "arxiv-1809.02108",
+   "arxiv-2102.06657",
+   "arxiv-2201.01763"
+  ],
+  "note": "128 prior AVSR decoders: modality-discriminator or domain-classifier wording 2 matches, 1 design (arxiv-1807.07860: adversarial audio-versus-face classifier and contrastive loss in word-level recognition training) and 1 reference entry; any adversarial wording 5 matches, the same design and 4 reference entries or mentions; contrastive or mutual-information wording 16 keyword matches read at the matching passage, 1 decoder-training use (arxiv-1807.07860, word-level), 1 frame-level audio-visual contrastive loss in self-supervised pre-training (arxiv-2202.07428), 14 other senses or mentions. [Concurrent] 24: 6 keyword matches, 2 decoder-training uses by the same group (arxiv-2305.09212 one month earlier, acl-2023-848-univpm the same month); modality-discriminator wording 1 match (acl-2023-848-univpm, an adversarial mutual-information estimator between viseme and phoneme banks). Whole collection, all signal types, with domain-classifier and domain-adversarial wording near audio, visual or modality wording: 5 studies, 2 prior (arxiv-1807.07860 with the design; arxiv-1912.08639 on adversarial attacks, another sense), the target, 2 [later]; speaker-adversarial lipreading (arxiv-1708.01565, read) removes the speaker, not the modality."
+ },
+ "state_of_the_art_mir-gan-refining-frame-level-modality-invariant-representations-with-adversarial-network-for-audio-v": {
+  "pid": "arxiv-2502.10447",
+  "year": 2025,
+  "timing": "later",
+  "value": 4.2,
+  "unit": "% N-WER",
+  "metric": "LRS3 N-WER over babble, speech, music and natural noise at -10 to 10 dB, AV-HuBERT Large pre-trained on noise-augmented LRS3 + VoxCeleb2, 433 h labelled; cross-modal attention with video temporal targets plus audio and visual expert groups (MoHAVE alone 4.5; the same table lists this target at 5.6 over an AV-HuBERT encoder measured at 5.7)",
+  "confirmed_in_text": true
+ },
+ "read_fulltext_mir-gan-refining-frame-level-modality-invariant-representations-with-adversarial-network-for-audio-v": [
+  {
+   "pid": "arxiv-1807.07860",
+   "role": "prior",
+   "loc": "Sec. 3.1; Table 3",
+   "quote": "The audio and face encoders are then trained to prevent the"
+  },
+  {
+   "pid": "arxiv-2202.07428",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "where the loss could be implemented by audio-visual synchroniza- tion [8], correspondence [11] or contrastive loss [13], etc."
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "+ CMA + MoHA VE (ours) 7.3 2.8 3.3 4.2"
+  }
+ ],
+ "known_item_recall_mir-gan-refining-frame-level-modality-invariant-representations-with-adversarial-network-for-audio-v": {
+  "seeds": [
+   "arxiv-1809.02108",
+   "cvf-xu20-aemsr",
+   "arxiv-1911.04890",
+   "arxiv-2102.06657",
+   "arxiv-2203.07996",
+   "arxiv-2201.01763",
+   "arxiv-2207.07036",
+   "arxiv-1810.00108",
+   "arxiv-2001.01656",
+   "arxiv-2212.05301",
+   "arxiv-2305.09212"
+  ],
+  "found": 11,
+  "recall": 1.0,
+  "missed": [],
+  "note": "AVSR decoders cited by the target that have a page in the collection: 11 of 11"
+ },
+ "tally_mir-gan-refining-frame-level-modality-invariant-representations-with-adversarial-network-for-audio-v": {
+  "population_prior": 128,
+  "usual_approach": {
+   "design": "no adversarial modality objective and no audio-visual contrastive or mutual-information term in decoder training",
+   "n": 127,
+   "tier": "pattern match (unique studies, matches read at the matching passage)",
+   "population_unique": 128,
+   "pids": [
+    "arxiv-1809.02108",
+    "arxiv-2102.06657",
+    "arxiv-2201.01763"
+   ],
+   "note": "128 prior AVSR decoders: modality-discriminator or domain-classifier wording 2 matches, 1 design (arxiv-1807.07860: adversarial audio-versus-face classifier and contrastive loss in word-level recognition training) and 1 reference entry; any adversarial wording 5 matches, the same design and 4 reference entries or mentions; contrastive or mutual-information wording 16 keyword matches read at the matching passage, 1 decoder-training use (arxiv-1807.07860, word-level), 1 frame-level audio-visual contrastive loss in self-supervised pre-training (arxiv-2202.07428), 14 other senses or mentions. [Concurrent] 24: 6 keyword matches, 2 decoder-training uses by the same group (arxiv-2305.09212 one month earlier, acl-2023-848-univpm the same month); modality-discriminator wording 1 match (acl-2023-848-univpm, an adversarial mutual-information estimator between viseme and phoneme banks). Whole collection, all signal types, with domain-classifier and domain-adversarial wording near audio, visual or modality wording: 5 studies, 2 prior (arxiv-1807.07860 with the design; arxiv-1912.08639 on adversarial attacks, another sense), the target, 2 [later]; speaker-adversarial lipreading (arxiv-1708.01565, read) removes the speaker, not the modality."
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2502.10447",
+   "year": 2025,
+   "timing": "later",
+   "value": 4.2,
+   "unit": "% N-WER",
+   "metric": "LRS3 N-WER over babble, speech, music and natural noise at -10 to 10 dB, AV-HuBERT Large pre-trained on noise-augmented LRS3 + VoxCeleb2, 433 h labelled; cross-modal attention with video temporal targets plus audio and visual expert groups (MoHAVE alone 4.5; the same table lists this target at 5.6 over an AV-HuBERT encoder measured at 5.7)",
+   "confirmed_in_text": true
+  },
+  "read": [
+   "arxiv-1807.07860",
+   "arxiv-2202.07428",
+   "arxiv-1708.01565",
+   "w2076462394-ngiamavsr",
+   "arxiv-2104.05418",
+   "arxiv-2502.10447"
+  ],
   "known_item_recall": 1.0
  }
 }
