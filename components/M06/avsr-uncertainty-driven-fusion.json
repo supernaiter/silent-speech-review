@@ -5223,6 +5223,30 @@
    "role": "prior",
    "loc": "Sec. 4",
    "quote": "To obtain the model uncertainty information, a number of model-based measures are extracted, i.e., entropy, dispersion"
+  },
+  {
+   "pid": "arxiv-1704.03152",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "different gating units that modulate the ﬂow of information"
+  },
+  {
+   "pid": "arxiv-1811.05250",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "automatically learn the fused representat ion from both modalities based on their importance"
+  },
+  {
+   "pid": "isca-potamianos00c_icslp",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Three stream conﬁdence measures are investigated, namely the stream entropy"
+  },
+  {
+   "pid": "isca-liu20d_interspeech",
+   "role": "sota",
+   "loc": "Table 3; Sec. 5.1",
+   "quote": "Xdomain-AV AVSR in this paper 22.1"
   }
  ],
  "known_item_recall": {
@@ -5348,6 +5372,1556 @@
   "unit": "% WER"
  },
  "used_by": [
+  "exploiting-visual-features-using-bayesian-gated-neural-networks-for-disordered-speech-recognition",
   "ubg-net-an-uncertainty-aware-bayesian-gating-network-for-robust-audio-visual-speech-recognition"
+ ],
+ "inclusion_rule_exploiting-visual-features-using-bayesian-gated-neural-networks-for-disordered-speech-recognition": "AVSR decoders among the 349 AVSR keyword studies of this topic table (merged by real title), dated against 2019-09: prior before 2019-03, [concurrent] 2019-03 to 2020-03. Removed: perception studies, corpora without a recogniser, enhancement-only, synthesis, visual-to-acoustic estimation, lip tracking or segmentation only, spoken-term detection. Added: the 9 AVSR decoders the target cites that are not in the collection, assigned to a design by the target's own description. Classified by fusion design: (a) Bayesian posterior over fusion or gating weights; (b) learned gate with point-estimated parameters; (c) fusion driven by estimated feature or observation uncertainty; otherwise deterministic fusion. Boundary: dynamic Bayesian network or Bayesian-fusion wording is not a weight posterior; stream exponents tuned by search are deterministic fusion.",
+ "dated_population_exploiting-visual-features-using-bayesian-gated-neural-networks-for-disordered-speech-recognition": {
+  "population_prior_in_collection": 85,
+  "excluded_prior": 20,
+  "cited_not_in_collection": 9,
+  "population_prior": 94,
+  "concurrent": 4,
+  "concurrent_note": "isca-ma19b-lombard and arxiv-1906.02112 are one study",
+  "concurrent_pids": [
+   "arxiv-1906.02112",
+   "arxiv-1911.04890",
+   "arxiv-1912.08639",
+   "arxiv-2001.01656",
+   "isca-ma19b-lombard"
+  ],
+  "counts_prior": {
+   "bayesian_weight_posterior": 0,
+   "learned_gate_or_attention_point_estimate": 3,
+   "reliability_or_uncertainty_driven_fusion": 14,
+   "deterministic_fusion": 77
+  },
+  "keyword_matches_prior": {
+   "bayesian_wording": 10,
+   "bayesian_wording_pids": [
+    "doi-10.1007-s10844-016-0438-z",
+    "doi-10.1109-tasl.2008.2011515",
+    "doi-10.1109-tcyb.2013.2250954",
+    "isca-chao16-spktarget",
+    "isca-gan07-af",
+    "isca-karpov10",
+    "isca-karpov14-assistliving",
+    "isca-miao16-opendomain",
+    "isca-yoshida10-twolayer",
+    "oa-W2257285929"
+   ],
+   "bayesian_wording_designs": 0,
+   "gating_wording": 1,
+   "gating_designs": 1,
+   "uncertainty_wording": 3,
+   "uncertainty_designs": 2,
+   "weight_posterior_or_sampling_wording": 0
+  },
+  "whole_collection_check": "Bayesian gating or fusion wording before 2020 across all signals: 9 records, of which 2 are the target and 7 are perception models, Bayes-rule fusion of classifier outputs or Bayesian learning without a gate; none places a posterior over fusion or gate weights. Outside the collection, Subedar et al. 2018 (arXiv:1811.10811, activity recognition, not speech) fuse audio and video with variational Bayesian networks; the absence claim is bounded to speech recognition.",
+  "concurrent_designs": {
+   "bayesian_weight_posterior": 0,
+   "gated_fusion_point_estimate": 1,
+   "gated_fusion_pids": [
+    "arxiv-2001.01656"
+   ]
+  },
+  "reliability_wording_prior": {
+   "matches": 44,
+   "designs": 14,
+   "note": "all 44 main-text matches for stream weights, reliability, confidence or dispersion decided one by one"
+  }
+ },
+ "cited_decisions_exploiting-visual-features-using-bayesian-gated-neural-networks-for-disordered-speech-recognition": {
+  "Dupont and Luettin 2000 [10]": {
+   "decision": "include",
+   "reason": "prior, cited by the target, not in the collection; deterministic multi-stream HMM fusion"
+  },
+  "Gravier et al. 2002 [11]": {
+   "decision": "include",
+   "reason": "prior, cited by the target, not in the collection; deterministic product-HMM fusion"
+  },
+  "Nefian et al. 2002 coupled HMM [12]": {
+   "decision": "include",
+   "reason": "prior, cited by the target, not in the collection; deterministic coupled-HMM fusion"
+  },
+  "Huang and Kingsbury 2013 [13]": {
+   "decision": "include",
+   "reason": "prior, cited by the target, not in the collection; deterministic deep-belief-network fusion"
+  },
+  "Su et al. 2017 [14]": {
+   "decision": "include",
+   "reason": "prior, cited by the target, not in the collection; deterministic deep fusion (same group)"
+  },
+  "Sterpu et al. 2018 [16]": {
+   "decision": "include",
+   "reason": "prior, cited by the target, not in the collection; deterministic attention-based fusion"
+  },
+  "Nefian et al. 2002 dynamic Bayesian networks [21]": {
+   "decision": "include",
+   "reason": "prior, cited by the target, not in the collection; graphical-model fusion, no weight posterior"
+  },
+  "Noda et al. 2015 [23]": {
+   "decision": "include",
+   "reason": "prior, cited by the target, not in the collection; deterministic multi-stream HMM over deep features"
+  },
+  "Tao and Busso 2018 [20]": {
+   "decision": "include",
+   "reason": "prior, cited by the target, not in the collection; gated fusion with point-estimated gate parameters, per the target (Sec. 1)"
+  }
+ },
+ "decisions_exploiting-visual-features-using-bayesian-gated-neural-networks-for-disordered-speech-recognition": {
+  "arxiv-1407.1165": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "arxiv-1501.05396": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "arxiv-1611.02879": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "arxiv-1611.05358": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "arxiv-1611.06986": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "arxiv-1701.04224": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "arxiv-1704.03152": {
+   "decision": "include",
+   "reason": "prior; learned gating units with point-estimated parameters, no posterior over gate weights; read at the matching passage"
+  },
+  "arxiv-1802.06424": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "arxiv-1803.04840": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "arxiv-1804.11127": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "arxiv-1807.07860": {
+   "decision": "exclude",
+   "reason": "prior; talking-face synthesis"
+  },
+  "arxiv-1809.00496": {
+   "decision": "exclude",
+   "reason": "prior; visual-only corpus"
+  },
+  "arxiv-1809.02108": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "arxiv-1810.00108": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "arxiv-1810.03414": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "arxiv-1810.06990": {
+   "decision": "exclude",
+   "reason": "prior; visual-only corpus"
+  },
+  "arxiv-1811.05250": {
+   "decision": "include",
+   "reason": "prior; learned modality attention weights with point-estimated parameters, no posterior; read at the matching passage"
+  },
+  "arxiv-1812.09336": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "avsp-mccotter01_luminance": {
+   "decision": "exclude",
+   "reason": "prior; perception study"
+  },
+  "doi-10.1007-s10844-016-0438-z": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input (Bayesian keyword is a dynamic or static Bayesian network, not a weight posterior)"
+  },
+  "doi-10.1016-j.specom.2017.01.005": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "doi-10.1037-pag0000094": {
+   "decision": "exclude",
+   "reason": "prior; perception study"
+  },
+  "doi-10.1109-tasl.2008.2011515": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: feature measurement uncertainty drives adaptive fusion; read"
+  },
+  "doi-10.1109-tcyb.2013.2250954": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: dynamic stream weighting from the recogniser posteriors at test"
+  },
+  "doi-10.1109-tsp.2009.2026513": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "doi-10.1155-2011-294010": {
+   "decision": "include",
+   "reason": "prior; stream weights or combination fixed after optimisation on training or development data, not adapted from an estimated reliability at test"
+  },
+  "doi-10.21437-icslp.2000-468": {
+   "decision": "include",
+   "reason": "prior; stream weights or combination fixed after optimisation on training or development data, not adapted from an estimated reliability at test"
+  },
+  "doi-10.3758-s13423-014-0774-3": {
+   "decision": "exclude",
+   "reason": "prior; perception study"
+  },
+  "doi-10.5281-zenodo.38970": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "doi-10.5281-zenodo.42298": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "doi-10.5281-zenodo.43183": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "doi-10.5772-6364": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: adaptive decision fusion weighted by measured modality reliabilities"
+  },
+  "doi-10.63317-26hq9jzng47p": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "doi-10.7888-juoeh.26.215": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-abdelaziz13-twinhmm": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion; observation uncertainty named only as a future back-end"
+  },
+  "isca-abdelaziz14-streamw": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: multilayer perceptron maps reliability measures to dynamic stream weights (point-estimated)"
+  },
+  "isca-abdelaziz17-turboav": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-abdelaziz17b-ntcdtimit": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-andreobrecht97_avsp": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-chao16-spktarget": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input (Bayesian keyword is a dynamic or static Bayesian network, not a weight posterior)"
+  },
+  "isca-chetty08-avfusion": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-cisar04_interspeech": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-cisar07-combvis": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-daubias01_eurospeech": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-dean07-fhmm": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-dean07-mshmm": {
+   "decision": "include",
+   "reason": "prior; stream weights or combination fixed after optimisation on training or development data, not adapted from an estimated reliability at test"
+  },
+  "isca-dupont98_icslp": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-gabbay18_interspeech": {
+   "decision": "exclude",
+   "reason": "prior; speech enhancement only"
+  },
+  "isca-gan07-af": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input (Bayesian keyword is a dynamic or static Bayesian network, not a weight posterior)"
+  },
+  "isca-gergen16-streamw": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: dynamic stream weights from estimated signal reliability over time"
+  },
+  "isca-gurbuz01_eurospeech": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-gurbuz05_interspeech": {
+   "decision": "exclude",
+   "reason": "prior; lip tracking only"
+  },
+  "isca-heckmann00_icslp": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-heckmann01-annhmm": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: fusion weights set automatically from the estimated audio noise level"
+  },
+  "isca-heckmann01_eurospeech": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: stream weights from audio- and posterior-based reliability measures"
+  },
+  "isca-heckmann02_icslp": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: separate-identification system with a stream-reliability block driving fusion"
+  },
+  "isca-heracleous10_avsp": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-huang05e_interspeech": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-huang09b-cdt": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-kalantari15-xdb": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-kalantari15b-std": {
+   "decision": "exclude",
+   "reason": "prior; spoken term detection, not recognition"
+  },
+  "isca-karpov10": {
+   "decision": "include",
+   "reason": "prior; stream weights or combination fixed after optimisation on training or development data, not adapted from an estimated reliability at test"
+  },
+  "isca-karpov14-assistliving": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input (Bayesian keyword is a dynamic or static Bayesian network, not a weight posterior)"
+  },
+  "isca-kawashima10_timstruct": {
+   "decision": "exclude",
+   "reason": "prior; speech estimation, no recogniser"
+  },
+  "isca-kolossa09_avsp": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: missing or unreliable feature likelihoods in coupled HMMs"
+  },
+  "isca-kolossa10-manychmm": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: robust likelihood kernel for time-varying feature reliability"
+  },
+  "isca-kolossa12_avenh": {
+   "decision": "exclude",
+   "reason": "prior; speech enhancement only"
+  },
+  "isca-ljolje11-visvoicemail": {
+   "decision": "exclude",
+   "reason": "prior; no visual speech input"
+  },
+  "isca-lucey01_eurospeech": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-lucey02_icslp": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-lucey05_avsp": {
+   "decision": "exclude",
+   "reason": "prior; visual feature analysis"
+  },
+  "isca-lucey07-multipose": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-mahajan14b-elderlyav": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-marcheret04_interspeech": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-matthews96_icslp": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-miao16-opendomain": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input (Bayesian keyword is a dynamic or static Bayesian network, not a weight posterior)"
+  },
+  "isca-miyajima00_icslp": {
+   "decision": "include",
+   "reason": "prior; stream weights or combination fixed after optimisation on training or development data, not adapted from an estimated reliability at test"
+  },
+  "isca-narwekar17_prav": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-navarathna11-dsb": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-ninomiya15-dbnf": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-ozgur08_avsp": {
+   "decision": "exclude",
+   "reason": "prior; lip segmentation only"
+  },
+  "isca-potamianos00c_icslp": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: stream exponents estimated from stream confidence measures (entropy, n-best likelihood ratio, dispersion); read at the matching passage"
+  },
+  "isca-potamianos01_eurospeech": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-potamianos03_eurospeech": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-sari18-avicar": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-seymour05_postfusion": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: posterior-based integration robust to an unreliable stream"
+  },
+  "isca-seymour07-mwsp": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: stream weights chosen per frame by maximum stream posterior"
+  },
+  "isca-su18b-crossdomain": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-takashima16-bimodalbnf": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-tamura10c_interspeech": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-terissi18_frescorpus": {
+   "decision": "exclude",
+   "reason": "prior; corpus description"
+  },
+  "isca-vanegas98_icslp": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-vogt97_avsp": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-walsh05_avsp": {
+   "decision": "exclude",
+   "reason": "prior; software framework"
+  },
+  "isca-wiggers02_icslp": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-wu07d-2dpca": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "isca-xie12-avfusion": {
+   "decision": "exclude",
+   "reason": "prior; unsupervised pattern discovery, no recogniser"
+  },
+  "isca-yoshida10-twolayer": {
+   "decision": "include",
+   "reason": "prior; stream weights or combination fixed after optimisation on training or development data, not adapted from an estimated reliability at test"
+  },
+  "oa-W2257285929": {
+   "decision": "include",
+   "reason": "prior; reliability- or uncertainty-driven fusion: reliability-driven sensor fusion with dispersion-based statistical reliability measures"
+  },
+  "oa-W3099202502": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "openaccess_avsp_barker99": {
+   "decision": "exclude",
+   "reason": "prior; visual-to-acoustic estimation"
+  },
+  "openaccess_avsp_berthommier01": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "openaccess_avsp_talle99": {
+   "decision": "include",
+   "reason": "prior; deterministic fusion with no learned gate and no uncertainty input"
+  },
+  "pmc-4910521-lifespan": {
+   "decision": "exclude",
+   "reason": "prior; perception study"
+  },
+  "pmc2700967_avstats": {
+   "decision": "exclude",
+   "reason": "prior; speech statistics, no recogniser"
+  },
+  "aaai-29926-vishallu": {
+   "decision": "later",
+   "reason": "year missing; AAAI 2024 or later by its identifier; excluded from the prior count"
+  },
+  "arxiv-1906.02112": {
+   "decision": "concurrent",
+   "reason": "[concurrent] (2019-03 to 2020-03); excluded from the prior count"
+  },
+  "arxiv-1911.04890": {
+   "decision": "concurrent",
+   "reason": "[concurrent] (2019-03 to 2020-03); excluded from the prior count"
+  },
+  "arxiv-1912.08639": {
+   "decision": "concurrent",
+   "reason": "[concurrent] (2019-03 to 2020-03); excluded from the prior count"
+  },
+  "arxiv-2001.01656": {
+   "decision": "concurrent",
+   "reason": "[concurrent] 2020-01, same group; visual-driven and audio-visual-driven gated fusion with point-estimated gates, no weight posterior"
+  },
+  "cvf-xu20-msr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.31234-osf.io-gcxwp": {
+   "decision": "exclude",
+   "reason": "2019 perception study, no recogniser"
+  },
+  "isca-lalonde19_interspeech": {
+   "decision": "exclude",
+   "reason": "2019 perception study, no recogniser"
+  },
+  "isca-liu19j-bayesianav": {
+   "decision": "exclude",
+   "reason": "target"
+  },
+  "isca-liu20d_interspeech": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count; same group, uses the earlier Bayesian gating only as background"
+  },
+  "isca-liu20r-lipgraph": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-ma19b-lombard": {
+   "decision": "concurrent",
+   "reason": "[concurrent] (2019-03 to 2020-03); excluded from the prior count; same study as arxiv-1906.02112"
+  },
+  "isca-wand20-fusionarch": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "pmc7575283": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "aaai-29882-lips-occlusion-avsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "acl-2023-848-univpm": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "acl-2024-acl-long-489-m3av": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "acl-2024-emnlp-main-821-vhasr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "acl-2024emnlp858-audiovsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "acl-2025-mms-llama": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "acl-2025acl753-misp": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "apsipa-2025-p302-clinavsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2004.08250": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2005.08571": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2005.09297": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2007.14223": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2012.07467": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2102.06657": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2104.09482": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2109.04894": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2109.09536": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2201.01763": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2201.03804": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2201.05845": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2201.10439": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2202.07428": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2203.07996": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2207.02663": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2207.06020": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2209.01768": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2210.13326": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2211.02133": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2211.11275": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2212.02782": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2212.05301": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2212.11377": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2301.06375": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2301.10180": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2302.06419": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2302.10915": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2303.00628": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2303.06341": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2303.08536": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2305.09212": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2305.11095": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2306.02263": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2306.06410": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2306.10567": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2307.10157": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2307.14491": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2308.08488": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2309.17395": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2310.14946": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2311.14063": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2312.08850": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2312.10088": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2312.13873": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2401.03424": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2401.03468": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2401.06390": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2401.09759": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2401.09802": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2401.17604": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2402.05457": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2403.04245": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2403.14402": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2404.12888": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2405.12983": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2406.00038": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2406.10082": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2406.10313": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2406.17614": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2407.01034": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2407.03563": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2407.06606": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2408.00624": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2408.16564": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2409.00481": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2409.12319": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2409.12370": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2410-16438-alignvsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2411.02256": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2412.17129": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2412.19005": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2501.04038": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2502.01547": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2502.01709": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2502.05766": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2502.10447": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2502.12002": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2503.06273": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2503.06362": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2503.21408": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2504.07229": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2504.15066": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2504.18539": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2505.03186": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2505.13971": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2505.14336": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2505.22024": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2506.02010": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2506.02178": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2506.04635": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2507.21448": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2508.07608": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2508.18734": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2508.20476": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2509-16023-visemes": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2509.22425": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2509.23833": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2510-04136-mome": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2510-13281-twoheads": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2510-22603-atsink": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2510.10069": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2510.10069-synclipmae": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2510.22961": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2511-07253-omniavsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2512.14083": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2601.12436": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2601.18393": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2602-08293-bneckfuse": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2602.11477": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2602.19316": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2603-01415-mcorec": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2603-03811-sparseavsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2603-07263-cavsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2603-12046-drshapav": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2603-22915-vcavsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2603.03811": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2603.08249": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2603.21664": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2604-00982-visg": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2604-27866-lrsvoxmm": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2605-01673-dpcnet": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2605.01673-dpcnet": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2606-05763-m2savsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2606-07259-genvsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2606-07435-lipgap": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2606-29632-vibavsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2606.00751": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2606.05763-m2savsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2606.31225": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2607-06892-ubgnet": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2607-08112-vsro200": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2607-09001-otalign": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2607-29112-doublehelix": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2608-26213-agrs": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2608.08510": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2608.10836": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2609-10394-candorlr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2609-24391-navir": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2609.10366-avsrbench": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2609.10394": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2609.20839": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2609.28988": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2609.29443": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2609.31961": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "arxiv-2610.00825-atr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "cvf-burchi23-avec": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "cvf-zhang24-es3": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.1038-s41597-026-06819-x": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.1038-s41598-024-78557-2": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.1055-s-0042-1744170": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.1097-ono.0000000000000082": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.1101-2025.08.20.671347": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.1109-access.2021.3062752": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.1177-23312165231186040": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.17576-jkukm-2024-36-1-14": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.20944-preprints202505.0540.v1": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.21203-rs.3.rs-173380-v1": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.21203-rs.3.rs-8670830-v1": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.21437-dc.2026-9": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.21437-interspeech.2026-2081": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.21437-interspeech.2026-266": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.3389-fnins.2021.683804": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.3390-info14100575": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.3390-math11122665": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.3390-s22155501": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.3390-s22207738": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.3390-s23041834": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.3390-s23041971": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.3390-s23042053": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.3390-s23042071": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "doi-10.3390-s23042284": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "hal-4801000-avsrgap": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "ib22-lleer": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "ib24-liprtve-ext": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "ib24-simt-avsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "ijigsp-2026-kanavnet": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "in24-disfluency-av": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "in24-lipger": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "iros-11246474-lipreadhri": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-chen22o-misp": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-chochlakis24-missingmod": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-gabeur22-avatar": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-hori21-onlinecaption": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-ishikawa25-avmae": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-ivanko22-davis": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-kim24g-avcap": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-li23k-avencoder": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-li23k_interspeech": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-li24i-interleavedav": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-li25q-hybridav": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-luo25b-mispavsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-makishima25b-unifiedav": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-makishima26b_interspeech": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-mitsumori25-crosslingual": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-njuaalab-chime9": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-rose21-overlapav": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-rose22-activespeaker": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-sustech-chime9": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-wang25w-avintegration": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-wu21e-cocktail": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-yang23w-e2eavsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-yang25e-visadaptive": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-yang26o-vpc": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-yin24-aflnet": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-zhou21_interspeech": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "isca-zhou22g-avwake": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "mdpi-fi13070182": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "mdpi-info17-756-kazakh-avsr": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "mdpi-math11071733": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "njsap-02-03-04-attention-av-fusion": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "pmc-11456454-reservoir": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "pmc-11825487-viscue-ha": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "pmc-9967234-mobileav": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  },
+  "pmc-pmc8683777": {
+   "decision": "later",
+   "reason": "first public after 2020-03; excluded from the prior count"
+  }
+ },
+ "usual_approach_exploiting-visual-features-using-bayesian-gated-neural-networks-for-disordered-speech-recognition": {
+  "design": "deterministic fusion with fixed or no stream weights (feature concatenation, HMM stream exponents tuned offline)",
+  "n": 77,
+  "tier": "pattern match",
+  "population_unique": 94,
+  "pids": [
+   "isca-miao16-opendomain",
+   "isca-ninomiya15-dbnf",
+   "arxiv-1809.02108"
+  ],
+  "note": "Prior 94 AVSR decoders (85 in the collection, 9 cited by the target only): Bayesian weight posterior 0 (10 Bayesian main-text keyword matches, all graphical-model or Bayes-rule wording); learned gate or modality attention with point estimates 3 (arxiv-1704.03152, arxiv-1811.05250; Tao and Busso 2018 cited, not obtainable, described from the target Sec. 1); reliability- or uncertainty-driven weights 14 (decided among 44 reliability or stream-weight keyword matches); 77 = 94 minus 17."
+ },
+ "state_of_the_art_exploiting-visual-features-using-bayesian-gated-neural-networks-for-disordered-speech-recognition": {
+  "pid": "isca-liu20d_interspeech",
+  "year": 2020,
+  "timing": "later",
+  "confirmed_in_text": true,
+  "metric": "average WER, same 8 UASpeech speakers, block 2; trained on B1+B3 of all 29 speakers plus about 99.5 h of augmented audio, visual features generated from LRS2, LHUC-SAT (Table 3, Sec. 5.1); at publication the target 25.7 against 30.2 for a DNN of Yu et al. 2018 trained on all 29 speakers, averaged over the 8 speakers by the target authors (footnote 1)",
+  "value": 22.1,
+  "unit": "% WER"
+ },
+ "known_item_recall_exploiting-visual-features-using-bayesian-gated-neural-networks-for-disordered-speech-recognition": {
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": [],
+  "seeds": [
+   "arxiv-1802.06424",
+   "isca-ninomiya15-dbnf",
+   "isca-miao16-opendomain",
+   "arxiv-1809.02108"
+  ]
+ },
+ "recall_sample_exploiting-visual-features-using-bayesian-gated-neural-networks-for-disordered-speech-recognition": [
+  {
+   "pid": "doi-10.1007-s10844-016-0438-z",
+   "match": "(Nguyen and Milgram 2009) and viseme recognition utilizing Hidden Markov Models (HMM) (Bear and Harvey 2016) or Dynamic Bayesian Networks (Jadczyk and Zi´ołko 2015). The most recent works employ Deep Neural Networks (DNN) (Almajai et al. 2016), Mroueh et a",
+   "decision": "graphical-model or Bayes-rule wording, no weight posterior"
+  },
+  {
+   "pid": "doi-10.1109-tasl.2008.2011515",
+   "match": "re the state-asynchronous Multistream-HMMs [18], Product-HMMs [19], [20], Asyn- chronous-HMMs [47], and various dynamic Bayesian network alternatives which have been investigated in the context of audiovisual speech recognition in [21]. Our adaptive fusion",
+   "decision": "graphical-model or Bayes-rule wording, no weight posterior"
+  },
+  {
+   "pid": "doi-10.1109-tcyb.2013.2250954",
+   "match": "2], [13], discriminative model combination [2], artiﬁcial neural networks (ANNs) [14], ANN/HMM hybrids [15], or dynamic Bayesian networks (DBNs) [16]. In an MSHMM, each observation is modeled as a single- stream HMM that emits two likelihoods for each stat",
+   "decision": "graphical-model or Bayes-rule wording, no weight posterior"
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "match": "MM, were used to fuse auditory and visual information, in which the HMM parameters were able to be trained with dynamic Bayesian networks. In [14], the authors proposed a DNN-based approach to learning multimodal features and a shared repre- sentation betw",
+   "decision": "graphical-model or Bayes-rule wording, no weight posterior"
+  },
+  {
+   "pid": "isca-gan07-af",
+   "match": "ures from the speech signal has used Artiﬁcial Neural Networks, Hidden Markov Models, linear dynamic models and dynamic Bayesian networks. In our experiments we have concentrated on the use of Hidden Markov Models. In contrast to [4] we do not attempt to d",
+   "decision": "graphical-model or Bayes-rule wording, no weight posterior"
+  },
+  {
+   "pid": "isca-karpov10",
+   "match": "stochastic chains proposed by  the Russian mathematician of St. Petersburg University  A.A. Markov in 1900s, or Dynamic Bayesian Networks have  been developed: Multi-Stream HMM (MSHMM), Factorial  HMM, Coupled HMM (CHMM), etc. Currently, the best  results ",
+   "decision": "graphical-model or Bayes-rule wording, no weight posterior"
+  },
+  {
+   "pid": "isca-karpov14-assistliving",
+   "match": "ecent ASR systems exploit mathematical techniques such as Hidden Markov Models (HMM), Artificial Neural Networks (ANN), Bayesian Networks methods, etc. [14]. Although natural speech is the most informative audio signal, other auditory events may also conve",
+   "decision": "graphical-model or Bayes-rule wording, no weight posterior"
+  },
+  {
+   "pid": "isca-miao16-opendomain",
+   "match": "l, for example the phoneme or even the word level [21, 13]. Another useful tool to deal with this asynchrony is dynamic Bayesian networks (DBNs) which allow for different levels of information fusion and have shown effectiveness in audio-visual ASR [22, 23",
+   "decision": "graphical-model or Bayes-rule wording, no weight posterior"
+  },
+  {
+   "pid": "isca-yoshida10-twolayer",
+   "match": " Integration for ASR 3.1. Audio-Visual Integration for VAD To solve the issue in AV-VAD, we introduce AV-VAD based on a Bayesian network [7], because it provides a framework that in- tegrates multiple features with some ambiguities by maximizing the likeli",
+   "decision": "graphical-model or Bayes-rule wording, no weight posterior"
+  },
+  {
+   "pid": "oa-W2257285929",
+   "match": ". . . . . . . 12 2.3 Recognition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14 2.3.1 Dynamic Bayesian Networks (DBN) . . . . . . . . . . . . . . . . . . 14 2.3.2 Neural Networks (NN) . . . . . . . . . . . . . . . . . . . . . . . ",
+   "decision": "graphical-model or Bayes-rule wording, no weight posterior"
+  }
  ]
 }
