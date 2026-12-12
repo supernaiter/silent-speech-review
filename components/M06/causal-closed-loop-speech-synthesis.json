@@ -1445,6 +1445,36 @@
    "loc": "Results, Fig. 2l",
    "quote": "The transcription median phoneme error rate (PER) was 34.00% and median word error rate (WER) was 43.75%.",
    "by": "towards-closed-loop-speech-synthesis-from-stereotactic-eeg-a-unit-selection-approach"
+  },
+  {
+   "pid": "doi-10.3115-v1-w14-1906",
+   "role": "prior",
+   "loc": "Abstract; Table 1",
+   "quote": "96.67% to 100% of the mouthed phrases were correctly recognized and corresponding synthesized sounds were played after a short delay"
+  },
+  {
+   "pid": "isca-moriguchi13_interspeech",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "we implement real-time enhancement systems based on VC, such as NAM-to-Whisper and EL-to-Speech, on a digital signal processor (DSP)"
+  },
+  {
+   "pid": "isca-hueber12-trajhmm",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "Future work will focus on the real-time implementation of the continuous HMM-based mapping technique"
+  },
+  {
+   "pid": "isca-bocquelet15-dnnsynth",
+   "role": "target",
+   "loc": "Sec. 1",
+   "quote": "such ‘real-time’ conversion of full sentences from silent articulation to audible speech has so far not been described in the literature"
+  },
+  {
+   "pid": "issp2011-denby-portable-ssi",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "After a processing time of a few seconds, the system then plays back the .wav file corresponding to the vocalized utterance"
   }
  ],
  "known_item_recall": {
@@ -1499,6 +1529,7 @@
   "an-instantaneous-voice-synthesis-neuroprosthesis",
   "brain2speech-net-intelligible-real-time-brain-to-speech-synthesis-without-text-decoding",
   "online-speech-synthesis-using-a-chronically-implanted-brain-computer-interface-in-an-individual-with",
+  "real-time-control-of-a-dnn-based-articulatory-synthesizer-for-silent-speech-conversion-a-pilot-study",
   "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces",
   "real-time-synthesis-of-imagined-speech-processes-from-minimally-invasive-recordings-of-neural-activi",
   "towards-closed-loop-speech-synthesis-from-stereotactic-eeg-a-unit-selection-approach"
@@ -2195,5 +2226,129 @@
   "doi-10.1088-1741-2552-abbfef": "include: prior (Wilson 2020), added from the population",
   "doi-10.1109-embc46164.2021.9629711": "concurrent: Angrick 2021 EMBC shaft CNN, sEEG, same group (2021-11)",
   "arxiv-2111.01457": "concurrent: Kohler 2021, sEEG encoder-decoder, same group (2021-11)"
+ },
+ "tally_at_target_time_real-time-control-of-a-dnn-based-articulatory-synthesizer-for-silent-speech-conversion-a-pilot-study": {
+  "cutoff": "prior = first public before 2015-03; [concurrent] 2015-03 to 2016-03 (target first public 2015-09, Interspeech 2015)",
+  "setting": "One population for all slots: systems that produce speech audio from a measured non-acoustic signal (neural, EMG, articulography, ultrasound, video, hand gesture), by direct synthesis or by recognition followed by playback; candidates are the keyword-matched studies of the causal-synthesis topic table, the point-tracking articulography-to-speech studies, every decoder the target cites, and closed loops found by a keyword search of the whole collection; versions merged by title. Reviews, inversion, talking heads, recognisers without audio output and conversion from acoustic input (whisper, NAM, electrolarynx) are excluded. Prior = first public before 2015-03 (target first public 2015-09); [concurrent] 2015-03 to 2016-03; later work is excluded from the counts.",
+  "prior_population_unique": 16,
+  "prior_design_counts": {
+   "direct_offline": 10,
+   "direct_closed_loop": 3,
+   "recognition_then_playback_closed_loop": 2,
+   "recognition_then_synthesis_offline": 1
+  },
+  "prior_closed_loop": {
+   "n": 5,
+   "of": 16,
+   "pids": [
+    "doi-10.1371-journal.pone.0008218 (intracortical, vowels)",
+    "isca-fels08_avsp (hand gestures)",
+    "isca-berry14_interspeech (EMA, two vowels)",
+    "doi-10.3115-v1-w14-1906 (EMA, mouthed phrases classified, playback after 1.4 to 3.1 s)",
+    "issp2011-denby-portable-ssi (ultrasound and video, isolated digits classified, playback after a few seconds)"
+   ]
+  },
+  "prior_direct_closed_loop_from_silent_articulation": {
+   "n": 0,
+   "of": 16
+  },
+  "concurrent_population_unique": 5,
+  "concurrent_closed_loop": 0,
+  "tier": "design labels assigned per study (title, abstract and the passages read)",
+  "deciding_priors_read": [
+   "isca-berry14_interspeech",
+   "pmc-2784218-wirelesssynth",
+   "isca-fels08_avsp",
+   "doi-10.3115-v1-w14-1906",
+   "isca-hueber12-trajhmm",
+   "isca-moriguchi13_interspeech",
+   "isca-bocquelet14_interspeech",
+   "issp2011-denby-portable-ssi"
+  ],
+  "boundary": "Conversion from acoustic input is outside the population; real-time frame-wise conversion of non-audible murmur (isca-moriguchi13_interspeech) is the nearest such case."
+ },
+ "decisions_real-time-control-of-a-dnn-based-articulatory-synthesizer-for-silent-speech-conversion-a-pilot-study": {
+  "isca-brooke98_avsp": "exclude: audio-visual talking-head synthesis",
+  "isca-wu06d_avavatar": "exclude: visual speech animation",
+  "isca-martins07_interspeech": "exclude: MRI production study",
+  "isca-theobald07_avsp": "exclude: talking head driven by acoustic speech",
+  "isca-wang08l_interspeech": "exclude: text-to-audio-visual synthesis",
+  "isca-edge08_avsp": "exclude: lip-movement parameterisation",
+  "doi-10.1371-journal.pone.0008218": "include, prior: direct synthesis, closed loop (intracortical, formant vowels); also pmc-2784218-wireless, pmc-2784218-wirelesssynth, isca-brumberg09_bcisynth and pmc-3637898-guenther (same participant and system)",
+  "isca-fels08_avsp": "include, prior: direct synthesis, closed loop (hand gestures to formant synthesizer)",
+  "isca-potard09_interspeech": "exclude: acoustic-to-articulatory inversion",
+  "doi-10.1016-j.specom.2010.01.001": "exclude: review",
+  "doi-10.1586-erd.10.34": "exclude: review",
+  "isca-cai10": "exclude: throat-microphone keyword spotting (acoustic input)",
+  "isca-toutios11_interspeech": "exclude: talking head",
+  "pmc-3096823-phoneme-intracortical": "exclude: phoneme classification, no audio output",
+  "isca-hofe11_interspeech": "include, prior: direct, offline (magnetic sensors to synthesis parameters); also isca-hofe11-mvoca",
+  "doi-10.21437-interspeech.2013-176": "exclude: vocal-tract animation, no audio output; also isca-preu13_interspeech",
+  "isca-hezard13_interspeech": "exclude: acoustic source-filter analysis",
+  "isca-huckvale13b_interspeech": "exclude: imitation model driven by acoustic input",
+  "isca-toutios13_interspeech": "include, prior: direct, offline (EMA-driven articulatory synthesis)",
+  "isca-bocquelet14_interspeech": "include, prior: direct, offline (same group; also doi-10.21437-interspeech.2014-449)",
+  "isca-berry14_interspeech": "include, prior: direct synthesis, closed loop (EMA, vowels /e/ and /o/)",
+  "isca-rong14_interspeech": "exclude: articulatory analysis in ALS",
+  "isca-xu14b_interspeech": "exclude: tongue visualisation",
+  "isca-kaburagi98_icslp": "include, prior: direct, offline (point-tracking articulography)",
+  "isca-engwall05_interspeech": "include, prior: direct, offline (point-tracking articulography)",
+  "isca-steiner09_interspeech": "include, prior: direct, offline (EMA resynthesis)",
+  "isca-felps10_interspeech": "include, prior: direct, offline (point-tracking articulography)",
+  "isca-toutios12_interspeech": "include, prior: direct, offline (point-tracking articulography)",
+  "isca-tobing14_interspeech": "exclude: speech modification from acoustic input through estimated articulation",
+  "isca-hueber12-trajhmm": "include, prior: direct, offline (ultrasound and video, trajectory HMM; also doi-10.21437-interspeech.2012-225)",
+  "doi-10.1016-j.specom.2009.11.004": "include, prior: recognition followed by synthesis, offline (ultrasound and video; target reference [2])",
+  "doi-10.3115-v1-w14-1906": "include, prior: recognition followed by playback, closed loop (EMA, mouthed phrases, closed vocabulary of sixty phrases)",
+  "Janke et al. 2012, ICASSP (target reference [11])": "include, prior: direct, offline (EMG-to-speech); not in the collection",
+  "isca-moriguchi13_interspeech": "exclude: real-time conversion from acoustic input (non-audible murmur); boundary case named in the review",
+  "isca-tobing15_interspeech": "exclude: speech modification from acoustic input",
+  "isca-aryal15_interspeech": "include, [concurrent]: direct, offline",
+  "doi-10.1016-j.csl.2015.02.003": "include, [concurrent]: direct, offline (online 2015-03)",
+  "doi-10.1016-j.csl.2015.09.008": "include, [concurrent]: direct, offline (ultrasound and video; target reference [10], in press)",
+  "doi-10.5220-0005754100960105": "include, [concurrent]: direct, offline (magnetic sensors, 2016-02)",
+  "doi-10.1016-j.csl.2016.02.002": "include, [concurrent]: direct, offline (magnetic sensors, online 2016-03)",
+  "isca-brumberg15_interspeech": "exclude: neural readiness-potential detection, no audio output",
+  "isca-ding15_avsp": "exclude: lip animation",
+  "isca-bocquelet15-dnnsynth": "target (also isca-bocquelet15_interspeech)",
+  "doi-10.1371-journal.pcbi.1005119": "exclude: [later] (2016-11)",
+  "isca-toutios16_interspeech": "exclude: [later] (2016-09)",
+  "pmc-5187421-restoration": "exclude: [later]; perception study",
+  "target references [1], [3]-[9], [12], [14]-[20]": "exclude: review, recognition without audio output, production study, or tool (Denby 2010 review; Schultz and Wand 2010; Fagan 2008; Nakajima 2003 and 2006; Hueber 2009; Wand and Schultz 2011; Gilbert 2010; Wand and Schultz 2014; Hueber 2010 ISSP; Janke 2010; and non-decoder references)",
+  "issp2011-denby-portable-ssi": "include, prior: recognition followed by playback, closed loop (ultrasound and video, isolated digits, silent or aloud; same group as the target)"
+ },
+ "recall_sample_real-time-control-of-a-dnn-based-articulatory-synthesizer-for-silent-speech-conversion-a-pilot-study": {
+  "query": "main-text keywords (real-time | closed-loop | auditory or audio feedback) AND (silent speech or articulation | mouthed | non-audible murmur | articulograph | ultrasound | EMG) AND (speech synthesis | synthesized speech | audible speech | vocoder | voice conversion | played back), reference lists removed, every paper with text dated up to 2015",
+  "matched": 85,
+  "result": "checked by title and abstract; closed loops producing speech audio from a non-acoustic signal: the Guenther 2009 system (several reports) and Berry 2014; real-time conversion from acoustic input (non-audible murmur, electrolarynx, body-conducted speech): isca-moriguchi13_interspeech, isca-nakamura08b_interspeech, doi-10.1109-icassp.2009.4960405, oa-W7208329458; real-time implementation stated as future work: isca-hueber12-trajhmm; online digit recognition with playback from silent or voiced input: issp2011-denby-portable-ssi; the rest recognition, production, visualisation or review. A title search over all dates added doi-10.3115-v1-w14-1906 (undated in the index)."
+ },
+ "state_of_the_art_real-time-control-of-a-dnn-based-articulatory-synthesizer-for-silent-speech-conversion-a-pilot-study": {
+  "pid": "doi-10.1371-journal.pcbi.1005119",
+  "year": 2016,
+  "metric": "closed-loop listener forced-choice identification under silent articulation, EMA, four speakers: 86% for 7 vowels, 49% for 7 voiced consonants (chance 14%)",
+  "value": "86% / 49%",
+  "timing": "later",
+  "other_later": {
+   "doi-10.1016-j.rlfa.2018.07.004": "real-time magnetic-sensor app, delay below 50 ms; about 75% words correct on open transcription, scored on data recorded while reading aloud",
+   "pmc-12369848-voice-synth-np": "closed-loop intracortical synthesis, median open-transcription WER 43.75%"
+  }
+ },
+ "known_item_recall_real-time-control-of-a-dnn-based-articulatory-synthesizer-for-silent-speech-conversion-a-pilot-study": {
+  "seeds": [
+   "doi-10.1371-journal.pone.0008218",
+   "isca-berry14_interspeech",
+   "doi-10.3115-v1-w14-1906",
+   "isca-fels08_avsp",
+   "issp2011-denby-portable-ssi"
+  ],
+  "seeds_in_collection": 5,
+  "found_by_table_keywords": 2,
+  "recall_table_keywords": 0.4,
+  "found_after_whole_collection_search": 5,
+  "missed_by_table_keywords": [
+   "doi-10.3115-v1-w14-1906",
+   "isca-fels08_avsp",
+   "issp2011-denby-portable-ssi"
+  ]
  }
 }
