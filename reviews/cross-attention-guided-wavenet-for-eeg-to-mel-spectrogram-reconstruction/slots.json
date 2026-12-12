@@ -13,14 +13,14 @@
  },
  "M02": {
   "choice": [
-   "10-band mel plus training-only envelope, 80-band mel and magnitude; L1, Pearson and KL loss"
+   "10-band mel plus training-only envelope, 80-band mel and magnitude targets"
   ],
   "field": "Stimulus acoustic feature as target; correlation loss",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Coarse-to-fine targets add 0.002 on the selection set (Sec. 4.2).",
+  "note": "Taken from the multi-target method the paper cites; adds 0.002 in one run (Sec. 4.2).",
   "sota": "–"
  },
  "M03": {
@@ -32,7 +32,7 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Mixup adds 0.0039, one run (Sec. 4.2).",
+  "note": "Mixup as in the method the paper cites; adds 0.0039 in one run (Sec. 4.2).",
   "sota": "–"
  },
  "M04": {
@@ -68,7 +68,7 @@
   "matched": 5,
   "matched_tier": "confirmed (unique studies)",
   "verdict": "standard",
-  "note": "WaveNet alone gives 0.0580 of 0.0651 on validation; cross-attention and cascade add 0.0071.",
+  "note": "Design used by 0 of 9 prior; added stages give 0.0071 of the 0.0097 lead over DPRNN; cross-attention never ablated alone.",
   "sota": "ConvConcatNet [@xu2024convconcatnet] 0.0420, same test (concurrent)"
  },
  "M07": {
@@ -133,14 +133,14 @@
  },
  "M12": {
   "choice": [
-   "Hidden test for the headline; all comparisons on the selection set"
+   "Hidden test for the headline; comparisons on validation listeners"
   ],
-  "field": "A result on subjects absent from training; of 9 prior",
+  "field": "Unseen-subject result; of 9 prior, 3 unclassified",
   "n": 9,
-  "matched": 3,
+  "matched": 2,
   "matched_tier": "confirmed (unique studies)",
   "verdict": "standard",
-  "note": "Model chosen on participants 27-42, which also carry Tables 1 and 2; no seeds.",
+  "note": "Gains of 0.002-0.0071 from one run each against a 0.0153 listener spread; no seeds or paired test.",
   "sota": "ConvConcatNet [@xu2024convconcatnet] 0.0420, same test (concurrent)"
  },
  "M13": {

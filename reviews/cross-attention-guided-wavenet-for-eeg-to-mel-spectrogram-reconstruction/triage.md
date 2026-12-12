@@ -1,0 +1,16 @@
+# Triage: cross-attention-guided-wavenet-for-eeg-to-mel-spectrogram-reconstruction
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accepted | Under the step-4 rules, concurrent work cannot decide a design verdict. The Appendix records the design in 0 of 9 prior decoders. "Ahead" by design fails the cited-prior gate: the topic table's earlier read of ConvConcatNet has no citable collection page, and a work is not cited only to satisfy a gate. So M06 stays standard, on the ground that the design is shown once (one run, on validation listeners) and the cross-attention is never ablated alone. The concurrent score was removed from the reasoning. | Verdict sentence 2; M06 evidence paragraph; slots M06 note; audit `verdict_<slug>` rule |
+| 2 | accepted | Table 1: DPRNN 0.0554 is the strongest baseline. Lead 0.0097; Ablation-1 0.0580 gives 0.0026; added stages give 0.0071. The baselines' and Ablation-1's loss, epochs and Mixup are unstated (Sec. 3.3, 4.2). | Verdict sentence 3; M06 evidence; slots M06 note |
+| 3 | accepted (reverted) | The paper takes the coarse-to-fine multi-target idea from its ref. 12 (Sec. 2.4) and mixup from ref. 13 (Sec. 3.1). No per-study labels exist for these designs in the population, so M02 and M03 are reclassified as unchanged, borrowed general methods. They keep their measured gains, with no section. | Verdict sentence 4; extra.json changed/unchanged; plan.json; slots notes |
+| 4 | accepted | Leaderboard: 0.04127 vs 0.04200. | verdict.json short ("came within 0.0007") |
+| 5 | accepted | Against prior work only, the result is 0.0413 vs 0.0214. ConvConcatNet moved from `prior_best` into `basis` and labelled as part of the same round. | verdict.json standing; extra.json standing |
+| 6 | accepted | Participants 27-42 are held out from training but used for checkpoint choice (Sec. 3.2). The objection now rests on one run per arm against the 0.0153 listener spread and the missing paired test. The 37% drop is described as mixing unseen stories with selection. | Verdict sentence 5; M12 evidence paragraph; slots M12 note |
+| 7 | accepted | Ablation-2 removes two of the three decoding blocks, and with them their cross-attention (Sec. 4.2). No variant removes the cross-attention alone. | M06 evidence; Verdict sentence 2; new M06 item in "What the field needs next" |
+| 8 | accepted | SHINE arXiv:2602.23960v2: Table 2 gives SparrKULee mean-mel 0.0483 and AWaveNet 0.0446 over seeds 0-2; Sec. 4.4 describes AWaveNet as an internal control, not an official implementation; Sec. 4.2 holds out both subjects and stimuli. Added as [later] context, not as a replication. | Verdict sentence 1; M06 and M12 State of the art; standing.today; refs; notes s1-s3; audit read entries |
+| 9 | accepted | Process wording removed. | extra.json verification_status |
+| 10 | accepted | The adapted WaveNet paper has no accessible text. Its test condition is now unclassified, so M12 reads 2 of 9 with 3 unclassified. Its backbone is taken from its title and the target's Sec. 2.2, as stated in the Appendix. | M12 Usual approach; Appendix; audit M12 tallies; slots M12 |
+
+Counts: 10 accepted (one of them, #3, by reverting M02 and M03 to unchanged), 0 accepted in part, 0 rejected.

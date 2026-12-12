@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Listening to Flemish stories"
+     ],
+     "field": "Listening to continuous speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Challenge training data only."
+    },
+    "M02": {
+     "choice": [
+      "10-band mel plus training-only envelope, 80-band mel and magnitude targets"
+     ],
+     "field": "Stimulus acoustic feature as target; correlation loss",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Taken from the multi-target method the paper cites; adds 0.002 in one run (Sec. 4.2)."
+    },
+    "M03": {
+     "choice": [
+      "One model for all listeners; Mixup across participants"
+     ],
+     "field": "One model without identity input",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Mixup as in the method the paper cites; adds 0.0039 in one run (Sec. 4.2)."
+    },
+    "M04": {
+     "choice": [
+      "Listening"
+     ],
+     "field": "Listening",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in the challenge setup."
+    },
+    "M05": {
+     "choice": [
+      "64-channel BioSemi scalp EEG"
+     ],
+     "field": "Research-grade scalp EEG",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in the dataset."
+    },
+    "M06": {
+     "choice": [
+      "WaveNet stages with cross-attention to the previous stage output"
+     ],
+     "field": "Convolutional network; of 9 prior",
+     "n": 9,
+     "matched": 5,
+     "verdict": "standard",
+     "note": "Design used by 0 of 9 prior; added stages give 0.0071 of the 0.0097 lead over DPRNN; cross-attention never ablated alone."
+    },
+    "M07": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Acoustic regression, no language model."
+    },
+    "M08": {
+     "choice": [
+      "10-band mel spectrogram (no vocoder)"
+     ],
+     "field": "Envelope; mel output in none of 9 prior",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Output fixed by the challenge."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline decoding."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline decoding."
+    },
+    "M11": {
+     "choice": [
+      "Stimulus mel from the challenge script"
+     ],
+     "field": "Stimulus audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in the challenge setup."
+    },
+    "M12": {
+     "choice": [
+      "Hidden test for the headline; comparisons on validation listeners"
+     ],
+     "field": "Unseen-subject result; of 9 prior, 3 unclassified",
+     "n": 9,
+     "matched": 2,
+     "verdict": "standard",
+     "note": "Gains of 0.002-0.0071 from one run each against a 0.0153 listener spread; no seeds or paired test."
+    },
+    "M13": {
+     "choice": [
+      "Offline; no runtime"
+     ],
+     "field": "Offline, no runtime",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No runtime or parameter count reported."
+    }
+   }
+  }
+ ]
+}
