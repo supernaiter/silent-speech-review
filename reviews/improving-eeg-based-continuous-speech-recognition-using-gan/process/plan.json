@@ -1,0 +1,35 @@
+{
+ "target": "arxiv-2006.01260-eeggan",
+ "first_public": "2020-05",
+ "date_basis": "arXiv:2006.01260v1, 29 May 2020 (stamp on the paper's first page); no later version or venue found",
+ "window": "prior before 2019-11; [concurrent] 2019-11 to 2020-11; [later] after 2020-11",
+ "setting": "neural decoders of sentences, phrases or unit sequences; standing on the two overt-speech EEG data sets of Krishna et al. (arXiv:1911.11610) under their random 80/20 split",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Data sets A and B of arXiv:1911.11610: first 30 USC-TIMIT sentences read aloud.",
+  "M02": "Sentence text labels; the GAN uses two-sentence labels; no acoustic or articulatory target.",
+  "M03": "Recognizer trained per data set on recordings pooled over subjects.",
+  "M04": "Overt reading aloud.",
+  "M05": "32-electrode wet cap, 31 channels, five statistics per channel, KPCA to 30 dimensions.",
+  "M07": "External language model as in arXiv:1911.11610; corpus and weight not given.",
+  "M08": "Characters decoded to words.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Prompt text.",
+  "M12": "Random 80/20 split per data set; baseline values equal to arXiv:1911.11610; GAN-training split not stated.",
+  "M13": "Offline analysis."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "neural-sentence-recognizer-learned-input-features",
+   "inclusion_rule": "Decoders that map neural recordings (scalp EEG, MEG, ECoG, intracortical) to a sequence of linguistic units or to the identity of a sentence or phrase, plus every such decoder the target cites; design compared: fixed features with all layers driven by the recognition target, an encoder shaped by a training-only speech target, or features from a separately trained network with another objective (adversarial, variational, regression, image pre-training); prior before 2019-11.",
+   "pattern": "neural-recording term together with sentence recognition, CTC, WER or brain-to-text in the recorded study description",
+   "design_field": "recognizer input representation",
+   "metric": "WER on data sets A and B of arXiv:1911.11610"
+  }
+ ]
+}

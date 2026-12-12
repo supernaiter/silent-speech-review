@@ -1,0 +1,12 @@
+{
+ "short": "Level with the authors' earlier EEG recognizer (85.01% vs 85.33% WER at full vocabulary); only the adversarial objective is new, and an unrerun baseline and possible test leakage leave its gain open.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "Continuous recognition of overtly read sentences from scalp EEG, data sets A and B of Krishna et al. 2019 (30 distinct USC-TIMIT sentences), random 80/20 split by recording, CTC with external language model, WER at full vocabulary",
+  "paper": "85.01% (data set A, 126 test sentences) and 84.35% (data set B, 180 test sentences) [@krishna2020gan]",
+  "prior_best": "85.33% (data set A, frozen-layer variant) and 84.9% (data set B, pre-trained encoder) under the same split [@krishna2019improving]",
+  "today": "84.22% on data set B at 180 test sentences with VAE features [@krishna2020vae] [concurrent]; no later result on these data sets",
+  "basis": "Same data sets, split method, recognizer and language model as the prior paper; margins of 0.32 and 0.55 points at full vocabulary beside losses of up to 3.34 points on smaller test sets, with no repeated runs reported and a baseline equal to the prior paper's values."
+ },
+ "position": "At full vocabulary (30 distinct sentences) the GAN-derived EEG features give 85.01% WER on data set A and 84.35% on data set B [@krishna2020gan], level with the best prior values under the same random split, 85.33% and 84.9% from the same group's encoders built on separately trained networks [@krishna2019improving]; over all 12 test sets they are lower than its pre-trained encoder on 5 and higher on 7, and no later work reports on these data. The changed component, recognizer input taken from the generator of a GAN trained on two sentences, is standard: that earlier paper already fed its recognizer from separately trained networks, and only the adversarial objective is new (Appendix). The claim that these features improve recognition does not hold as shown: the baseline column equals the earlier paper's value for value, so it was evidently not rerun, the GAN saw every recording of its two sentences with no stated exclusion of the test split (Sec. 4), and the full-vocabulary margins of 0.32 and 0.55 points come with no repeated runs reported. \"No additional sensor information\" is the field's default: 10 of the 12 earlier decoders use no training-only speech target (Appendix). No run in the paper (Sec. 2-7) separates the adversarial objective from plain two-sentence pre-training or from the two extra feature dimensions."
+}

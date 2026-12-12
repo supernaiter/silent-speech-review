@@ -9180,6 +9180,43 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Invariance between subjects of brain wave representations of language | 1999 |  |
 | Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
 
+## neural-sentence-recognizer-learned-input-features
+
+- Table: [`neural-sentence-recognizer-learned-input-features.csv`](neural-sentence-recognizer-learned-input-features.csv) (7345 slot-filled, 429 pattern match, usual design in 10, 6 read in full)
+- Inclusion rule: Decoders that map neural recordings (scalp EEG, MEG, ECoG, intracortical) to a sequence of linguistic units (phones, characters, words) or to the identity of a spoken, heard or imagined sentence or phrase, plus every such decoder the target cites; candidates are the keyword matches of the topic pattern, the target's reference list and Makin et al. 2020. Design compared: how the input representation of the recognizer is formed: (a) fixed signal-processing features with all trainable layers driven only by the recognition target; (b) an encoder shaped by a training-only speech target (acoustic or articulatory regression, as pre-training or auxiliary loss); (c) features taken from a separately trained network with another objective (adversarial, variational, regression or image pre-training). Boundary: speech synthesis judged only by listeners, isolated-unit classification, attention or envelope decoding, analyses, reviews, corpora and tools excluded; versions once; prior = first public before 2019-11-29, [concurrent] 2019-11-29 to 2020-11-29 (day-level, from the arXiv v1 dates).
+- Used in: [Improving EEG based continuous speech recognition using GAN](../../reviews/improving-eeg-based-continuous-speech-recognition-using-gan/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Simulation Experiment of BCI Based on Imagined Speech EEG Decoding |  |  |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| Improving EEG based Continuous Speech Recognition | 2019 |  |
+| Continuous Speech Recognition using EEG and Video |  |  |
+| EEG based Continuous Speech Recognition using Transformers | 2020 |  |
+| Continuous Silent Speech Recognition using EEG |  |  |
+| Improving EEG based continuous speech recognition using GAN | 2020 |  |
+| Understanding effect of speech perception in EEG based speech recognition systems | 2020 |  |
+| Constrained Variational Autoencoder for improving EEG based Speech Recognition Systems | 2020 |  |
+| Determining the Optimal Number of MEG Trials: A Machine Learning and Speech Decoding Perspective | 2018 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Real-time classification of auditory sentences using evoked cortical activity in humans | 2018 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2020 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals | 2020 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Magnetoencephalography Signals | 2020 |  |
+| Towards a Speaker Independent Speech-BCI Using Speaker Adaptation |  |  |
+| Continuous Speech Recognition from ECoG |  |  |
+| Brain-to-text: decoding spoken phrases from phone representations in the brain | 2015 |  |
+| Brain-to-text: decoding spoken phrases from phone representations in the brain | 2015 |  |
+| Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations | 2016 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Determining the Optimal Number of MEG Trials: A Machine Learning and | 2019 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals | 2020 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| Machine translation of cortical activity to text with an encoder-decoder framework | 2020 |  |
+| Advancing speech recognition with no speech or with noisy speech (EUSIPCO 2019) | 2019 |  |
+
 ## neural-signal-state-space-model-decoder
 
 - Table: [`neural-signal-state-space-model-decoder.csv`](neural-signal-state-space-model-decoder.csv) (7345 slot-filled, 90 pattern match, usual design in 2, 4 read in full)
