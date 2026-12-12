@@ -1,0 +1,12 @@
+{
+ "short": "Its 20.4% LRS2 word error rate would beat the then-best 37.9%, but its viseme-to-word converter was trained on a five-fold split of a pool that probably included most test sentences.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "LRS2 visual-only sentence lip reading, word error rate",
+  "paper": "20.4% WER (79.6% word accuracy): viseme classifier of the 2020 system (about 4% viseme error) plus the fold-one GRU converter, trained on 80% of 47,082 LRS2 sentences [@fenghour2021conversion]",
+  "prior_best": "37.9% WER on the official 1,243-sentence test set, LRW pre-training and a transformer LM [@ma2021conformers]",
+  "today": "12.6% WER on the official test set, end to end, no external LM [@haliassos2026usr2]",
+  "basis": "By our arithmetic the converter's folds total 37,666 + 9,416 = 47,082 sentences, exactly the LRS2 training plus test sentences, so the 20.4% is probably not on the held-out test protocol of the earlier results; taken at face value it would be 17.5 points below the prior best, below the [concurrent] 22.6% [@prajwal2021subword], and 7.8 points above today's best."
+ },
+ "position": "Taken at face value, the headline 20.4% LRS2 WER (79.6% word accuracy) [@fenghour2021conversion] would have beaten the best prior visual-only result, 37.9% on the official 1,243-sentence test set [@ma2021conformers], by 17.5 points and would trail today's 12.6% [@haliassos2026usr2] by 7.8 points<!--calc-->, but it is not a shared measure: by our arithmetic the converter's folds total 37,666 + 9,416 = 47,082 sentences, exactly the 45,839 LRS2 training plus 1,243 test sentences, so most test sentences were probably in its training data<!--calc-->. The changed component, a learned viseme-to-word encoder-decoder (M06), is standard: the group's 2019 LSTM [@fenghour2019decoder] and a text-trained viseme-to-character model [@peymanfard2021external] precede it. Its clean-input gain, 9.9% against 19.1% WER for the group's GPT perplexity search on the same folds (Table 4), sets a converter trained on 37,666 in-domain sentences against a search that sees no LRS2 text. Evaluation (M12) is behind: the \"improvement of 15.0%\" (Abstract) is the margin over the authors' own earlier system [@fenghour2020lipreading], on a split unlike the held-out test split of the best earlier LRS2 work (Appendix)."
+}
