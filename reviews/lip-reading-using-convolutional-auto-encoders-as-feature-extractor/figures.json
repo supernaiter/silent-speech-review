@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "LRW subsets of 9 and 27 words, MIRACL-VC1 ten words, GRID words from 5 speakers"
+     ],
+     "field": "Public word corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Subsets chosen by the authors (Sec. 3.1)."
+    },
+    "M02": {
+     "choice": [
+      "Word class labels"
+     ],
+     "field": "Utterance class labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No auxiliary targets."
+    },
+    "M03": {
+     "choice": [
+      "Autoencoder trained on mouth crops with mean squared error, then LSTM on fixed features"
+     ],
+     "field": "Two-stage training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Pre-training uses only the labelled corpora."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech, video only at classification"
+     ],
+     "field": "Video of voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No silent articulation."
+    },
+    "M05": {
+     "choice": [
+      "Greyscale mouth crops from a Haar cascade"
+     ],
+     "field": "Mouth-region video crops",
+     "matched": null,
+     "verdict": "standard",
+     "note": "72 x 42 or 72 x 28 pixels (Table 1)."
+    },
+    "M06": {
+     "choice": [
+      "Frozen convolutional-autoencoder encoder (100 features per frame) feeding an LSTM (512 units)"
+     ],
+     "field": "Frame encoder trained with the utterance labels, earlier deep isolated-unit recognizers whose method is described",
+     "n": 14,
+     "matched": 9,
+     "verdict": "standard",
+     "note": "Closest prior: autoencoder features into an LSTM [@petridis2016deep]."
+    },
+    "M07": {
+     "choice": [
+      "Pre-segmented word clips, padded to 29 or 25 frames"
+     ],
+     "field": "Segmented isolated utterances",
+     "matched": null,
+     "verdict": "standard",
+     "note": "GRID words cut from sentences."
+    },
+    "M08": {
+     "choice": [
+      "Word class (9, 27 or 10 classes)"
+     ],
+     "field": "Word class",
+     "matched": null,
+     "verdict": "standard",
+     "note": "SoftMax output."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline classification",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline classification",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Corpus labels"
+     ],
+     "field": "Corpus labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As distributed."
+    },
+    "M12": {
+     "choice": [
+      "Own splits; benchmark values from another split; baseline CNN trained on lips versus non-lips; one run each"
+     ],
+     "field": "Fixed benchmark split or published protocol, earlier deep isolated-unit recognizers",
+     "n": 15,
+     "matched": 10,
+     "verdict": "behind",
+     "note": "Undoes the claim of beating CNN + LSTM."
+    },
+    "M13": {
+     "choice": [
+      "No compute, latency or parameter figure"
+     ],
+     "field": "Not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "None given."
+    }
+   }
+  }
+ ]
+}
