@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best 818-hour LRS3 result (1.62% vs 1.8% WER, inside the test-set interval); its audio-dominant multi-layer fusion repeats an uncited 2023 design.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "clean LRS3 (and LRS2) audio-visual WER, 818 public training hours (LRW, LRS2, LRS3), no pretrained speech models, external language model",
+  "paper": "1.62% LRS3, 1.95% LRS2 (arXiv v1 and v5, Table I) [@wang2025dcim]",
+  "prior_best": "1.8% LRS3, 2.3% LRS2, AVEC [@burchi2023avec]",
+  "today": "0.56% clean LRS3 with pretrained Whisper Large-V2 and 433 labelled hours [@yang2025visually]",
+  "basis": "Same test sets, training hours and language-model use; the 0.18-0.20-point LRS3 gap is below the ±0.4-point 95% bootstrap interval reported for a 2.1% LRS3 audio-visual WER at 818 hours [@gimeno2024tailored]."
+ },
+ "position": "On clean LRS3 audio-visual recognition with 818 public training hours, the paper's 1.62% WER (1.95% on LRS2) [@wang2025dcim] is level with the best earlier result at that scale, AVEC's 1.8% (2.3%) [@burchi2023avec]: the 0.18-0.20-point gap<!--calc--> is half the ±0.4-point 95% interval reported for a 2.1% LRS3 audio-visual WER [@gimeno2024tailored], and with a pretrained Whisper model the figure is now 0.56% [@yang2025visually]. The changed fusion design is standard: 5 of 174 earlier AVSR decoders already exchanged information at several encoder depths (Appendix), and the closest, CMFE [@dai2023improving], had the audio-dominant layout with a shortened visual branch and fusion inside the audio Conformer, yet is not cited. The one new element, a bottleneck adapter in place of cross-attention, shows no separable effect in the paper's own matched swap (1.70% against 1.74% on LRS3, Table I). The three-stage training is standard (CMFE; MLCA-AVSR [@wang2024mlca]). The efficiency claim rests on parameter count alone (53M against 61M), and the pre-training route runs 150 epochs against 80 for direct training<!--calc-->, the opposite of the stated saving."
+}

@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "LRS2 and LRS3 voiced speech; LRW for visual front-end pre-training (818 h)"
+  ],
+  "field": "LRS2/LRS3 lineage",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Text labels; Inter-CTC on adapter outputs of even DCIM layers"
+  ],
+  "field": "Final-output loss; Inter-CTC as in AVEC and MLCA-AVSR",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "ASR and VSR pre-training, then audio-visual fine-tuning (20 epochs); no seeds"
+  ],
+  "field": "Fused model initialised from trained unimodal recognisers, as in CMFE and MLCA-AVSR",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Gain 0.06 points on LRS3 (Table I)",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Overt speech; clean and white-noise audio at -5 to 20 dB"
+  ],
+  "field": "Overt speech, offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "96x96 grayscale mouth crop; Mel-spectrogram audio"
+  ],
+  "field": "Mouth crop and filterbank audio",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Five-layer visual Conformer exchanging with the audio branch through bottleneck adapters at self-attention and convolution positions; 53M parameters"
+  ],
+  "field": "One fusion stage, prior n=174 (169)",
+  "n": 174,
+  "matched": 169,
+  "matched_tier": "pattern match",
+  "verdict": "standard",
+  "note": "Layout and insertion points as in CMFE; adapter operator new, no gain beyond the test-set interval",
+  "sota": "[@yang2025visually] (2025): LRS3 AV 0.56%, Whisper-based; at 818 h without pretrained speech models [@burchi2023avec]: 1.8%"
+ },
+ "M07": {
+  "choice": [
+   "GPT-small LM trained on LibriSpeech, fine-tuned on LRS2/LRS3"
+  ],
+  "field": "External LM as in AVEC",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Text, 256-token vocabulary"
+  ],
+  "field": "Text output",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS2/LRS3 test transcripts"
+  ],
+  "field": "Corpus references",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One WER per row, no seeds or intervals; white noise vs own audio-only model"
+  ],
+  "field": "One WER per system",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Leads below the ±0.4-point interval reported for LRS3",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "Parameter counts only (22M, 29M, 53M)"
+  ],
+  "field": "Parameters or FLOPs",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No FLOPs, latency or training time",
+  "sota": "–"
+ }
+}
