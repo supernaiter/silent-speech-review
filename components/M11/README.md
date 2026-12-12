@@ -182,6 +182,30 @@ Topics searched for this component across the whole field, and the confirmed pap
 | A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages | 2024 |  |
 | Imagined Speech detection with EEG and Deep Learning Models | 2026 |  |
 
+## imagined-speech-eeg-segment-labelling
+
+- Table: [`imagined-speech-eeg-segment-labelling.csv`](imagined-speech-eeg-segment-labelling.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders that classify imagined or covert vowels (two or more vowel classes) from scalp EEG, first public before 2022-11 (target first public 2023-05), as in the M06 and M12 entries of this review; versions merged by real title. Design compared: how the classified segment is located within the imagery period, by the cue protocol with a fixed rule (whole period, fixed windows or segments) or by inspection of the recorded signal (hand-labelled chunks). Boundary: labels of overt or perceived speech taken from audio, and artifact rejection by visual inspection, are not segment labelling.
+- Used in: [Linguistic representation of vowels in speech imagery EEG](../../reviews/linguistic-representation-of-vowels-in-speech-imagery-eeg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Hierarchical Deep Feature Learning For Decoding Imagined Speech From EEG |  |  |
+| Revisiting the Application of Feature Selection Methods to Speech Imagery BCI Datasets | 2020 |  |
+| Interpreting Imagined Speech Waves with Machine Learning techniques |  |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+| Rethinking the Methods and Algorithms for Inner Speech Decoding and Making Them Reproducible |  |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| Linguistic representation of vowels in speech imagery EEG | 2023 |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents | 2016 |  |
+| Rethinking the Methods and Algorithms for Inner Speech Decoding and Making It Reproducible | 2022 |  |
+| Evaluation of Hyperparameter Optimization in Machine and Deep Learning Methods for Decoding Imagined Speech EEG | 2020 |  |
+| Recognition of EEG Signals from Imagined Vowels Using Deep Learning Methods |  |  |
+| Linguistic representation of vowels in speech imagery EEG | 2023 |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cor | 2016 |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+
 ## in-the-wild-sentence-benchmark
 
 - Table: [`in-the-wild-sentence-benchmark.csv`](in-the-wild-sentence-benchmark.csv) (5 confirmed, 49 candidates read, 293 unread)
