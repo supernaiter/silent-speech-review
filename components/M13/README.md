@@ -388,6 +388,24 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading decoders of the shared population classified by what their full text reports about inference cost: FLOPs or multiply-adds, parameter counts, latency or run time, and a timing measured on a named device (phone, embedded board, CPU). Boundary: pattern counts include mentions; the prior and concurrent device-timing hits were read and only measurements of a lip-reading model count.
 - Used in: [Deformation Flow Based Two-Stream Network for Lip Reading](../../reviews/deformation-flow-based-two-stream-network-for-lip-reading/), [Lightweight Operations for Visual Speech Recognition](../../reviews/lightweight-operations-for-visual-speech-recognition/), [Resource aware design of a deep convolutional-recurrent neural network for speech recognition through audio-visual sensor fusion](../../reviews/resource-aware-design-of-a-deep-convolutional-recurrent-neural-network-for-speech-recognition-throug/), [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/)
 
+## live-audio-visual-speech-recognition-system
+
+- Table: [`live-audio-visual-speech-recognition-system.csv`](live-audio-visual-speech-recognition-system.csv) (6075 slot-filled, 86 pattern match, usual design in 3, 9 read in full)
+- Inclusion rule: Speech recognition systems (acoustic, audio-visual or visual-only) that take a camera stream, alone or with a microphone, into the recognition chain (features, fusion or gating) and whose paper addresses live or real-time operation of any part of that chain; prior = first public before 2010-03; versions of one paper merged; works the target cites included even when outside the collection. Excluded: trackers or speech activity detectors with no recogniser, perception studies, assistive listening devices, synthesis and translation systems, offline recognisers whose paper does not address live operation. Design compared: which part of the chain runs live (whole chain producing recognition output live; live visual front end with recognition run afterwards on recordings; computational cost reduced toward real time with offline evaluation).
+- Used in: [Evaluation of real-time audio-visual speech recognition](../../reviews/evaluation-of-real-time-audio-visual-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Real-time lip tracking and bimodal continuous speech recognition (Chan, Zhang and Huang, IEEE MMSP 1998) | 1998 |  |
+| A real-time prototype for small-vocabulary audio-visual ASR (Connell et al., ICME 2003, doi:10.1109/ICME.2003.1221655) | 2003 |  |
+| A vision-based microphone switch for speech intent detection (Iyengar and Neti, 2001, doi:10.1109/RATFG.2001.938917) | 2001 |  |
+| 3D lip tracking and co-inertia analysis for improved robustness of audio-video automatic speech recognition | 2005 |  |
+| A hybrid ANN/HMM audio-visual speech recognition system | 2001 |  |
+| An Efficient Lipreading Method Using the Symmetry of Lip |  |  |
+| Preventing an external acoustic noise from being misrecognized as a speech recognition object by confirming the lip movement image signal | 2007 |  |
+| Efficient Likelihood Computation in Multi-Stream HMM based Audio-Visual Speech Recognition | 2004 |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | 1997 |  |
+
 ## long-term-home-use
 
 - Table: [`long-term-home-use.csv`](long-term-home-use.csv) (6075 slot-filled, 39 pattern match, usual design in 21, 3 read in full)
