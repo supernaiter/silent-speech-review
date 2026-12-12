@@ -1,0 +1,51 @@
+{
+ "target": "isca-heckmann00_icslp",
+ "first_public": "2000-10",
+ "window": "prior before 2000-04; [concurrent] 2000-04 to 2001-04; [later] after 2001-04",
+ "setting": "audio-visual speech recognizers (audio plus mouth video in, words or speech units out); one population for all slots",
+ "changed": [
+  "M02",
+  "M03"
+ ],
+ "incidental": [
+  "M06"
+ ],
+ "inherited": {
+  "M01": "voiced number strings of one speaker",
+  "M04": "voiced speech",
+  "M05": "microphone plus chroma-key lip parameters",
+  "M07": "30-number dictionary",
+  "M08": "word sequence",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "new AVNB95 corpus",
+  "M12": "WER over SNR with white noise",
+  "M13": "cost not reported"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "avsr-training-segmentation-source",
+   "inclusion_rule": "Audio-visual recognizers dated against 2000-10, labelled for how training segmentation was obtained (automatically from audio, hand segmentation, not stated); target-cited recognizers added.",
+   "pattern": "population of the frame-scorer topic table",
+   "design_field": "training segmentation source",
+   "metric": "WER"
+  },
+  {
+   "slot": "M03",
+   "topic": "avsr-pretrained-audio-recognizer-extension",
+   "inclusion_rule": "The same population, labelled for whether the audio model starts from a model trained on other or larger audio-only data.",
+   "pattern": "topic table, append-only",
+   "design_field": "audio model initialisation",
+   "metric": "WER under added noise"
+  },
+  {
+   "slot": "M06",
+   "topic": "avsr-frame-classifier-hybrid",
+   "inclusion_rule": "The same population, labelled for the frame or state scorer (neural network or generative).",
+   "pattern": "topic table, append-only",
+   "design_field": "frame scorer",
+   "metric": "WER"
+  }
+ ]
+}

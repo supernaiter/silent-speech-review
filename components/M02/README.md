@@ -616,6 +616,42 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Relationships Between Hearing Status, Cognitive Abilities, and Reliance on Visual and Contextual Cues | 2024 |  |
 | Audio-visual speech and gesture recognition by sensors of mobile devices | 2023 |  |
 
+## avsr-training-segmentation-source
+
+- Table: [`avsr-training-segmentation-source.csv`](avsr-training-segmentation-source.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Recognizers that take both audio and mouth video and output words or speech units (perception, synthesis, enhancement, separation, lip-tracking-only and corpus-only studies, and visual-only or audio-only recognizers excluded; versions merged by title; every recognizer the target cites added, and the earlier recognizers listed in the same group's 2001 paper kept with no source text; target excluded), dated against 2000-10 (prior before 2000-04, [concurrent] 2000-04 to 2001-04), each labelled for how the frame, state or segment boundaries used in training were obtained: automatically from an audio-only recognizer or acoustic segmentation, hand segmentation, or not stated. Boundary: hand-placed lip landmarks for a tracker are not training segmentation.
+- Used in: [Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system](../../reviews/labeling-audio-visual-speech-corpora-and-training-an-ann-hmm-audio-visual-speech-recognition-system/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| On the Integration of Auditory and Visual Parameters in an HMM-based ASR | 1996 |  |
+| Stream weight optimization of speech and lip image sequence for audio-visual speech recognition | 2000 |  |
+| Audio visual speech recognition and segmental master slave HMM | 1997 |  |
+| isca-cox97_avsp | 1997 |  |
+| See me, hear me: integrating automatic speech recognition and lip-reading | 1994 |  |
+| Using the multi-stream approach for continuous audio-visual speech recognition: experiments on the M2VTS database | 1998 |  |
+| isca-jourlin97_avsp | 1997 |  |
+| isca-krone97_avsp | 1997 |  |
+| Audiovisual speech recognition using multiscale nonlinear image decomposition | 1996 |  |
+| isca-matthews98_avsp | 1998 |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | 1997 |  |
+| Audio-visual speech recognition using MCE-based HMMs and model-dependent stream weights | 2000 |  |
+| Stream confidence estimation for audio-visual speech recognition | 2000 |  |
+| isca-potamianos97_avsp | 1997 |  |
+| isca-rogozan97_avsp | 1997 |  |
+| INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION | 1997 |  |
+| Channel Separability in the Audio-Visual Integration of Speech: A Bayesian Approach | 1996 |  |
+| Robust Sensor Fusion: Analysis and Application to Audio Visual Speech Recognition | 1998 |  |
+| Audio-visual speech recognition (JSALT 2000 summer workshop final report) | 2000 |  |
+| AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES | 1999 |  |
+| A neural network lipreading system for improved speech recognition | 1992 |  |
+| Bimodal sensor integration on the example of speech-reading | 1993 |  |
+| Adaptive bimodal sensor fusion for automatic speechreading | 1996 |  |
+| Computer lipreading for improved accuracy in automatic speech recognition | 1996 |  |
+| Adaptive fusion of acoustic and visual sources for automatic speech recognition | 1998 |  |
+| Comparing models for audiovisual fusion in a noisy-vowel recognition task | 1999 |  |
+| Audio-visual speech modeling for continuous speech recognition | 2000 |  |
+
 ## avsr-video-temporal-pretext-targets
 
 - Table: [`avsr-video-temporal-pretext-targets.csv`](avsr-video-temporal-pretext-targets.csv) (0 confirmed, 0 candidates read, 0 unread)
