@@ -189,6 +189,32 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Is Neural Activity Detected by ERP-Based Brain-Computer Interfaces Task Specific? | 2016 |  |
 | Robust detection of event-related potentials in a user-voluntary short-term imagery task | 2019 |  |
 
+## fnirs-speech-item-class-set
+
+- Table: [`fnirs-speech-item-class-set.csv`](fnirs-speech-item-class-set.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Setting (one definition for M04 and M12): decoders that classify speech-production items or speaking conditions (overt, silent, covert or imagined words, syllables, phonemes, sentences, or covertly answered yes/no) from fNIRS, alone or with EEG. Target first public 2018-09 (Sensors, published 2018-09-07); prior = first public before 2018-03; [concurrent] 2018-03 to 2019-03; [later] after 2019-03. Versions of one study count once (a thesis that reproduces journal studies counts with them). Boundary: perception or listening decoders, haemodynamic mapping without a decoder, motor imagery, mental arithmetic or workload BCIs, MEG, ECoG or EEG-only decoders, reviews and datasets without a speech decoder are excluded; fNIRS speech decoders the target or a read paper cites are included even without source text in the collection. Design compared: number and kind of speech classes (speaking condition vs rest, binary yes/no answers, three or more speech items).
+- Used in: [Classification of Overt and Covert Speech for Near-Infrared Spectroscopy-Based Brain Computer Interface](../../reviews/classification-of-overt-and-covert-speech-for-near-infrared-spectroscopy-based-brain-computer-interf/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Online classification of imagined speech using functional near-infrared spectroscopy signals |  |  |
+| MindGPT: Advancing Human-AI Interaction with Non-Invasive fNIRS-Based Imagined Speech Decoding |  |  |
+| MindSpeech: Continuous Imagined Speech Decoding using High-Density fNIRS and Prompt Tuning for Advanced Human-AI Interaction |  |  |
+| Simultaneous EEG and fNIRS recordings for semantic decoding of imagined animals and tools | 2025 |  |
+| doi-10.1109-tbme.2021.3132861 |  |  |
+| Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech | 2026 |  |
+| Classification of Overt and Covert Speech for Near-Infrared Spectroscopy-Based Brain Computer Interface | 2018 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Simultaneous EEG and fNIRS recordings for semantic decoding of imagined animals and tools | 2025 |  |
+| Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech | 2026 |  |
+| Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech | 2026 |  |
+| Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
+| Two (seconds): decreasing encoding time for two-choice functional near-infrared spectroscopy brain-computer interface communication | 2023 |  |
+| Speaking mode recognition from functional Near Infrared Spectroscopy | 2012 |  |
+| A Communication Means for Totally Locked-in ALS Patients Based on Changes in Cerebral Blood Volume Measured with Near-Infrared Light | 2007 |  |
+| Brain communication in a completely locked-in patient using bedside near-infrared spectroscopy | 2014 |  |
+| Toward more intuitive brain-computer interfacing: classification of binary covert intentions using functional near-infrared spectroscopy | 2016 |  |
+
 ## imagined-speech-eeg-sessions-and-paired-overt-condition
 
 - Table: [`imagined-speech-eeg-sessions-and-paired-overt-condition.csv`](imagined-speech-eeg-sessions-and-paired-overt-condition.csv) (5595 slot-filled, 167 pattern match, usual design in 100, 5 read in full)
