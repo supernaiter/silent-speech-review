@@ -1,0 +1,35 @@
+{
+ "slug": "combining-multiple-views-for-visual-speech-recognition",
+ "target": "arxiv-1710.07168",
+ "first_public": "2017-08",
+ "window": "prior before 2017-02; [concurrent] 2017-02 to 2018-02; [later] after 2018-02",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "from_lineage": {
+  "M01": "OuluVS2 corpus",
+  "M02": "authors' earlier PCA network and LSTM system",
+  "M03": "authors' earlier system",
+  "M04": "OuluVS2 corpus",
+  "M07": "HTK word HMMs of the earlier system",
+  "M08": "HTK scoring",
+  "M11": "corpus transcripts",
+  "M13": "not reported"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "multi-view-camera-input",
+   "reuse": "components/M05/multi-view-camera-input.json (append slug-suffixed keys)",
+   "inclusion_rule": "Machine lip-reading recognisers that report a recognition result and whose main text names more than one camera view, non-frontal poses, multiple cameras or OuluVS2, plus every decoder the target cites, labelled by the number of simultaneous views fused at test and the fusion level; versions merged by real title.",
+   "pattern": "multi-?view (lip|speech|visual|video|...)|multiple (camera )?views|multiple cameras|camera views|two|three|five views|frontal and profile|multi-?pose|ouluvs ?2|view angles|multi-?camera|combinations of views",
+   "design_field": "number of simultaneous views fused; fusion level",
+   "metric": "sentence correctness or phrase accuracy on OuluVS2 ten phrases, 12 test speakers"
+  }
+ ],
+ "m06_basis": "Fusion-level labels from the same population (M05 audit); audio-visual decision-fusion precedent oa-W3099202502."
+}
