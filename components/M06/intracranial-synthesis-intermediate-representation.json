@@ -2565,6 +2565,41 @@
    "role": "prior",
    "loc": "Results",
    "quote": "based on a non-parametric permutation test"
+  },
+  {
+   "pid": "arxiv-2310.04644",
+   "role": "target",
+   "loc": "Sec. 2.1; Sec. 3.2.2; Table 2",
+   "quote": "we froze all the parameters of the pre-trained speech autoencoder and trained the LSTM alignment module",
+   "by": "neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction"
+  },
+  {
+   "pid": "doi-10.1109-embc48229.2022.9871301",
+   "role": "prior",
+   "loc": "Abstract; Sec. III.B",
+   "quote": "Then, using an intracranial brain dataset we trained a decoder network to predict latent vectors, which were given as input to the GAN generator.",
+   "by": "neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "trained with a contrastive objective to predict the representations of the audio waveform learnt by wav2vec 2.0",
+   "by": "neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction"
+  },
+  {
+   "pid": "arxiv-2212.11377",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "connected by discrete units derived from a self-supervised speech model",
+   "by": "neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction"
+  },
+  {
+   "pid": "doi-10.7554-elife.109400",
+   "role": "sota",
+   "loc": "Results",
+   "quote": "PER drops by 58% (12.0±2.5% vs 28.1±2.2%",
+   "by": "neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction"
   }
  ],
  "known_item_recall": {
@@ -2848,7 +2883,8 @@
  },
  "used_by": [
   "a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis",
-  "decoding-and-synthesizing-tonal-language-speech-from-brain-activity"
+  "decoding-and-synthesizing-tonal-language-speech-from-brain-activity",
+  "neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction"
  ],
  "inclusion_rule_decoding-and-synthesizing-tonal-language-speech-from-brain-activity": "Same population as the M12 null-reference topic: Intracranial synthesis decoders (ECoG, sEEG, intracortical) during produced speech, first public before 2022-12-09 (target published 2023-06-09 minus 6 months), merged from the screened populations of the published M06 and M12 synthesis tables; versions merged (ab0c59 = 478644; pmc-8460739 = s42003-021-02578-0; s41597-022-01542-9 = 2022.04.05.487183). 14 unique studies (Berezutskaya et al., bioRxiv 10.1101/2022.08.02.502503, first public 2022-08, counted as prior). Design compared: the intermediate between neural features and sound; decoded discrete linguistic labels (class labels fed to a synthesizer) is a design of its own. Boundary: text decoders read out by TTS and classify-then-play systems are outside.",
  "prior_time_tally_decoding-and-synthesizing-tonal-language-speech-from-brain-activity": {
@@ -2964,5 +3000,255 @@
   "value": 0.817,
   "unit": "PCC",
   "metric": "published table value: subject-specific spectrogram PCC, English, 43 participants; no tone measure, not like-for-like with the target"
+ },
+ "inclusion_rule_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": "Human decoders that turn intracranial recordings (ECoG, sEEG, depth or intracortical electrodes) into audible speech or a speech spectrogram, in any speech condition (heard, overt, mimed, attempted or imagined), first public before 2023-04-07 (target arXiv v1 2023-10-07 minus 6 months); drawn from the 180-study intracranial-synthesis keyword population of the M06 intermediate-representation topic plus the intracranial audio decoders of the M06 acoustic-and-linguistic-pathway topic and the decoders the target cites; versions merged by title; one design label per study at its method passage. Excluded: word or phoneme classifiers with no audio output (Petrosyan et al. 2022), text decoders voiced by text-to-speech, reviews, datasets without a decoder, primate and noninvasive studies (noninvasive and non-neural signals are checked separately as any-signal precedents). Cited works not in the collection (Wang et al., ISBI 2020; Komeiji et al., ICASSP 2022) have no source text and are left unclassified. Design compared: the intermediate between neural features and sound: spectrogram regression; formant or vocoder parameters; articulatory intermediate; unit selection; differentiable synthesizer parameters; latent vector of a pretrained speech generator; continuous features of a self-supervised speech model.",
+ "window_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": "prior before 2023-04-07; [concurrent] 2023-04-07 to 2024-04-07; [later] after 2024-04-07 (target arXiv v1 posted 2023-10-07)",
+ "population_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": [
+  {
+   "key": "guenther2009",
+   "pid": "doi-10.1371-journal.pone.0008218",
+   "first_public": "2009-12",
+   "condition": "attempted",
+   "timing": "prior",
+   "design": "formant or vocoder parameters"
+  },
+  {
+   "key": "pasley2012",
+   "pid": "pmc-3269422-pasley",
+   "first_public": "2012-01",
+   "condition": "heard",
+   "timing": "prior",
+   "design": "spectrogram regression"
+  },
+  {
+   "key": "martin2014",
+   "pid": "doi-10.3389-fneng.2014.00014",
+   "first_public": "2014-05",
+   "condition": "overt and covert",
+   "timing": "prior",
+   "design": "spectrogram regression"
+  },
+  {
+   "key": "yang2015",
+   "pid": "isca-yang15c_interspeech",
+   "first_public": "2015-09",
+   "condition": "heard",
+   "timing": "prior",
+   "design": "spectrogram regression"
+  },
+  {
+   "key": "martin2017",
+   "pid": "doi-10.5075-epfl-thesis-7740",
+   "first_public": "2017",
+   "condition": "overt and imagined",
+   "timing": "prior",
+   "design": "spectrogram regression"
+  },
+  {
+   "key": "akbari2019",
+   "pid": "doi-10.1038-s41598-018-37359-z",
+   "first_public": "2018-06",
+   "condition": "heard",
+   "timing": "prior",
+   "design": "formant or vocoder parameters"
+  },
+  {
+   "key": "angrick2019",
+   "pid": "doi-10.1088-1741-2552-ab0c59",
+   "first_public": "2018-11",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "spectrogram regression"
+  },
+  {
+   "key": "anumanchipalli2019",
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "first_public": "2018-11",
+   "condition": "overt and mimed",
+   "timing": "prior",
+   "design": "articulatory intermediate"
+  },
+  {
+   "key": "bocquelet2019",
+   "pid": "pmc-6383050-formant",
+   "first_public": "2019-02",
+   "condition": "heard vowels",
+   "timing": "prior",
+   "design": "formant or vocoder parameters"
+  },
+  {
+   "key": "herff2019",
+   "pid": "doi-10.3389-fnins.2019.01267",
+   "first_public": "2019-11",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "unit selection"
+  },
+  {
+   "key": "angrick2020",
+   "pid": "isca-angrick20_interspeech",
+   "first_public": "2020-10",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "spectrogram regression"
+  },
+  {
+   "key": "wilson2020",
+   "pid": "doi-10.1088-1741-2552-abbfef",
+   "first_public": "2020-11",
+   "condition": "attempted",
+   "timing": "prior",
+   "design": "unit selection"
+  },
+  {
+   "key": "angrick2021",
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "first_public": "2020-12",
+   "condition": "overt and imagined",
+   "timing": "prior",
+   "design": "spectrogram regression"
+  },
+  {
+   "key": "kohler2021",
+   "pid": "arxiv-2111.01457",
+   "first_public": "2021-11",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "spectrogram regression"
+  },
+  {
+   "key": "shaft2021",
+   "pid": "doi-10.1109-embc46164.2021.9629711",
+   "first_public": "2021-11",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "spectrogram regression"
+  },
+  {
+   "key": "wang2021",
+   "pid": "pmc-10589651-ffwd",
+   "first_public": "2021-12",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "differentiable synthesizer parameters from a pretrained speech encoder"
+  },
+  {
+   "key": "verwoert2022",
+   "pid": "doi-10.1101-2022.04.05.487183",
+   "first_public": "2022-04",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "spectrogram regression"
+  },
+  {
+   "key": "herff2022",
+   "pid": "doi-10.1109-icassp43922.2022.9747300",
+   "first_public": "2022-05",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "unit selection"
+  },
+  {
+   "key": "berezutskaya2022",
+   "pid": "doi-10.1109-embc48229.2022.9871301",
+   "first_public": "2022-07",
+   "condition": "heard sounds and speech",
+   "timing": "prior",
+   "design": "latent vector of a speech GAN"
+  },
+  {
+   "key": "berezutskaya2023",
+   "pid": "doi-10.1088-1741-2552-ace8be",
+   "first_public": "2022-08",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "spectrogram regression"
+  }
+ ],
+ "design_counts_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": {
+  "population_unique": 20,
+  "tier": "confirmed",
+  "counts": {
+   "formant or vocoder parameters": 3,
+   "spectrogram regression": 11,
+   "articulatory intermediate": 1,
+   "unit selection": 3,
+   "differentiable synthesizer parameters from a pretrained speech encoder": 1,
+   "latent vector of a speech GAN": 1
+  }
+ },
+ "usual_approach_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": {
+  "design": "spectrogram regression",
+  "n": 11,
+  "tier": "confirmed",
+  "population_unique": 20,
+  "pids": [
+   "pmc-3269422-pasley",
+   "doi-10.3389-fneng.2014.00014",
+   "isca-yang15c_interspeech",
+   "doi-10.5075-epfl-thesis-7740",
+   "doi-10.1088-1741-2552-ab0c59",
+   "isca-angrick20_interspeech"
+  ],
+  "other_designs": {
+   "formant or vocoder parameters": 3,
+   "articulatory intermediate": 1,
+   "unit selection": 3,
+   "differentiable synthesizer parameters from a pretrained speech encoder": 1,
+   "latent vector of a speech GAN": 1
+  },
+  "self_supervised_speech_features": 0,
+  "basis": "one label per prior study at its method passage"
+ },
+ "state_of_the_art_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": {
+  "pid": "doi-10.7554-elife.109400",
+  "year": 2026,
+  "timing": "later",
+  "metric": "phoneme error rate of speech reconstructed from the same nine participants' 20-min ECoG recordings of heard TIMIT sentences, same random 70/20/10 split, the later paper's recognizer; its acoustic pathway (wav2vec 2.0 features voiced by HiFi-GAN through a neural adaptor, the target's design) scores 28.1% under the same scorer, and the target reported 28.6% under its own recognizer",
+  "value": 12.0,
+  "unit": "% PER",
+  "confirmed_in_text": true
+ },
+ "deciding_priors_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": {
+  "pids": [
+   "doi-10.1109-embc48229.2022.9871301",
+   "pmc-10589651-ffwd",
+   "arxiv-2208.12266-natmi",
+   "arxiv-2212.11377",
+   "doi-10.1088-1741-2552-ab0c59",
+   "doi-10.1038-s41586-019-1119-1",
+   "pmc-2784218-wirelesssynth",
+   "doi-10.1088-1741-2552-ace8be"
+  ],
+  "note": "Closest intracranial designs: Berezutskaya et al. (EMBC 2022-07) decode the latent vector of a GAN trained on public speech; Wang et al. (bioRxiv 2021-12) decode parameters of a differentiable synthesizer set by a speech encoder pretrained without neural data. Any-signal precedents: Defossez et al. (2022-08) map MEG/EEG onto wav2vec 2.0 representations with a contrastive loss for segment identification, with no audio output; ReVISE (2022-12) voices video through discrete units of a self-supervised speech model. [concurrent]: Metzger et al. (2023-08) predict discrete HuBERT units from ECoG; BrainTalker (2023-12) maps ECoG onto wav2vec 2.0 representations; Chen et al. (2023-09) extend the Wang et al. design."
+ },
+ "absence_check_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": {
+  "claim": "none of the 20 prior intracranial speech-audio decoders uses continuous features of a self-supervised speech model as the intermediate",
+  "prior_population": 20,
+  "with_design": 0,
+  "basis": "design labels above; whole-collection keyword check over main texts (reference lists removed) for wav2vec, HuBERT, WavLM, data2vec or self-supervised speech representation together with a synthesis term and a neural-signal term: 189 unique documents, every one first public before 2023-04-07 read at the matching passage",
+  "recall_sample_decisions": {
+   "arxiv-2208.12266-natmi": "prior (2022-08), MEG/EEG mapped onto wav2vec 2.0 representations for segment identification, no audio output",
+   "arxiv-2301.07173": "prior (2023-01), EEG imagined speech to mel spectrogram with a pretrained HiFi-GAN vocoder; HuBERT only inside an ASR loss",
+   "doi-10.1609-aaai.v37i5.25745": "version of arxiv-2301.07173",
+   "arxiv-2209.06337": "articulatory (EMA) input, not neural; wav2vec 2.0 only for ASR scoring",
+   "doi-10.31258-jamt.2.2.74-84": "EEG word recognition; the term occurs only in an author name",
+   "doi-10.13140-rg.2.2.34426.03527": "not a decoder; the term occurs only in an author name",
+   "doi-10.7554-elife.12577": "not a decoder; the term occurs only in an author name",
+   "oa-W4392476668": "not a decoder; the term occurs only in an author name",
+   "doi-10.3389-fnhum.2022.867281": "review"
+  },
+  "any_signal_precedent": "arxiv-2212.11377 (video, discrete self-supervised units, 2022-12)"
+ },
+ "known_item_recall_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": {
+  "seeds": "intracranial speech-audio decoders cited by the target and present in the collection (Pasley 2012, Akbari 2019)",
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "pids": [
+   "pmc-3269422-pasley",
+   "doi-10.1038-s41598-018-37359-z"
+  ],
+  "missed": []
  }
 }

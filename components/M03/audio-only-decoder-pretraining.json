@@ -1147,6 +1147,34 @@
    "loc": "Sec. 2.5",
    "quote": "We used a separate dataset for training our Wavenet model.",
    "added_by": "talnet-voice-reconstruction-from-tongue-and-lip-articulation-with-transfer-learning-from-text-to-spe"
+  },
+  {
+   "pid": "arxiv-2310.04644",
+   "role": "target",
+   "loc": "Sec. 2.1; Sec. 3.2.2; Table 2",
+   "quote": "we froze all the parameters of the pre-trained speech autoencoder and trained the LSTM alignment module",
+   "by": "neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction"
+  },
+  {
+   "pid": "doi-10.1109-embc48229.2022.9871301",
+   "role": "prior",
+   "loc": "Sec. III.B",
+   "quote": "retrained it on an audio dataset that combined a spoken Dutch corpus IFA [18] (ca. 5.5 hours)",
+   "by": "neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction"
+  },
+  {
+   "pid": "pmc-10589651-ffwd",
+   "role": "prior",
+   "loc": "Methods, Speech encoder",
+   "quote": "The speech encoder ( Fig. 6 B ) is pretrained using an independent unsupervised approach before the ECoG decoder training.",
+   "by": "neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction"
+  },
+  {
+   "pid": "arxiv-2111.01457",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "The second uses the pre-trained WaveGlow vocoder",
+   "by": "neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction"
   }
  ],
  "known_item_recall": {
@@ -1168,6 +1196,7 @@
  "deciding_priors_note": "Target first public 2023-06. Deciding priors read: TaLNet (AAAI 2021) transfers a Tacotron 2 decoder trained on 460 h of LibriTTS into a tongue-and-lip-to-speech model; LipSound2 (arXiv 2021-12) pre-trains on about 2400 h of paired audio-visual VoxCeleb2. The audio-only decoder hits other than the target are 2023 or later.",
  "used_by": [
   "large-scale-unsupervised-audio-pre-training-for-video-to-speech-synthesis",
+  "neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction",
   "talnet-voice-reconstruction-from-tongue-and-lip-articulation-with-transfer-learning-from-text-to-spe",
   "vcvts-multi-speaker-video-to-speech-synthesis-via-cross-modal-knowledge-transfer-from-voice-conversion"
  ],
@@ -1875,5 +1904,234 @@
   "concurrent_unique": 6,
   "concurrent_same_design": 1,
   "known_item_recall": 0.67
+ },
+ "inclusion_rule_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": "Human decoders that turn intracranial recordings (ECoG, sEEG, depth or intracortical electrodes) into audible speech or a speech spectrogram, in any speech condition (heard, overt, mimed, attempted or imagined), first public before 2023-04-07 (target arXiv v1 2023-10-07 minus 6 months); drawn from the 180-study intracranial-synthesis keyword population of the M06 intermediate-representation topic plus the intracranial audio decoders of the M06 acoustic-and-linguistic-pathway topic and the decoders the target cites; versions merged by title; one design label per study at its method passage. Excluded: word or phoneme classifiers with no audio output (Petrosyan et al. 2022), text decoders voiced by text-to-speech, reviews, datasets without a decoder, primate and noninvasive studies (noninvasive and non-neural signals are checked separately as any-signal precedents). Cited works not in the collection (Wang et al., ISBI 2020; Komeiji et al., ICASSP 2022) have no source text and are left unclassified. Design compared: how the speech-generating part is trained: no trained generator; acoustic stage trained on paired data only; separately trained neural vocoder on other speech with the neural mapping trained to a spectrogram; speech autoencoder or generator trained without neural data with the neural decoder trained into its latent or parameters.",
+ "window_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": "prior before 2023-04-07; [concurrent] 2023-04-07 to 2024-04-07; [later] after 2024-04-07 (target arXiv v1 posted 2023-10-07)",
+ "population_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": [
+  {
+   "key": "guenther2009",
+   "pid": "doi-10.1371-journal.pone.0008218",
+   "first_public": "2009-12",
+   "condition": "attempted",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "pasley2012",
+   "pid": "pmc-3269422-pasley",
+   "first_public": "2012-01",
+   "condition": "heard",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "martin2014",
+   "pid": "doi-10.3389-fneng.2014.00014",
+   "first_public": "2014-05",
+   "condition": "overt and covert",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "yang2015",
+   "pid": "isca-yang15c_interspeech",
+   "first_public": "2015-09",
+   "condition": "heard",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "martin2017",
+   "pid": "doi-10.5075-epfl-thesis-7740",
+   "first_public": "2017",
+   "condition": "overt and imagined",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "akbari2019",
+   "pid": "doi-10.1038-s41598-018-37359-z",
+   "first_public": "2018-06",
+   "condition": "heard",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "angrick2019",
+   "pid": "doi-10.1088-1741-2552-ab0c59",
+   "first_public": "2018-11",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "separately trained neural vocoder on other speech; neural mapping to spectrogram trained on paired data"
+  },
+  {
+   "key": "anumanchipalli2019",
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "first_public": "2018-11",
+   "condition": "overt and mimed",
+   "timing": "prior",
+   "design": "acoustic stage trained on the participants' paired data only"
+  },
+  {
+   "key": "bocquelet2019",
+   "pid": "pmc-6383050-formant",
+   "first_public": "2019-02",
+   "condition": "heard vowels",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "herff2019",
+   "pid": "doi-10.3389-fnins.2019.01267",
+   "first_public": "2019-11",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "angrick2020",
+   "pid": "isca-angrick20_interspeech",
+   "first_public": "2020-10",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "wilson2020",
+   "pid": "doi-10.1088-1741-2552-abbfef",
+   "first_public": "2020-11",
+   "condition": "attempted",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "angrick2021",
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "first_public": "2020-12",
+   "condition": "overt and imagined",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "kohler2021",
+   "pid": "arxiv-2111.01457",
+   "first_public": "2021-11",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "separately trained neural vocoder on other speech; neural mapping to spectrogram trained on paired data"
+  },
+  {
+   "key": "shaft2021",
+   "pid": "doi-10.1109-embc46164.2021.9629711",
+   "first_public": "2021-11",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "wang2021",
+   "pid": "pmc-10589651-ffwd",
+   "first_public": "2021-12",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "speech autoencoder or generator trained without neural data, neural decoder trained into its latent or parameters"
+  },
+  {
+   "key": "verwoert2022",
+   "pid": "doi-10.1101-2022.04.05.487183",
+   "first_public": "2022-04",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "herff2022",
+   "pid": "doi-10.1109-icassp43922.2022.9747300",
+   "first_public": "2022-05",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)"
+  },
+  {
+   "key": "berezutskaya2022",
+   "pid": "doi-10.1109-embc48229.2022.9871301",
+   "first_public": "2022-07",
+   "condition": "heard sounds and speech",
+   "timing": "prior",
+   "design": "speech autoencoder or generator trained without neural data, neural decoder trained into its latent or parameters"
+  },
+  {
+   "key": "berezutskaya2023",
+   "pid": "doi-10.1088-1741-2552-ace8be",
+   "first_public": "2022-08",
+   "condition": "overt",
+   "timing": "prior",
+   "design": "separately trained neural vocoder on other speech; neural mapping to spectrogram trained on paired data"
+  }
+ ],
+ "design_counts_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": {
+  "population_unique": 20,
+  "tier": "confirmed",
+  "counts": {
+   "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)": 14,
+   "separately trained neural vocoder on other speech; neural mapping to spectrogram trained on paired data": 3,
+   "acoustic stage trained on the participants' paired data only": 1,
+   "speech autoencoder or generator trained without neural data, neural decoder trained into its latent or parameters": 2
+  }
+ },
+ "usual_approach_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": {
+  "design": "no trained generator (rule-based or parametric synthesis, spectrogram inversion, unit concatenation)",
+  "n": 14,
+  "tier": "confirmed",
+  "population_unique": 20,
+  "pids": [
+   "doi-10.1371-journal.pone.0008218",
+   "pmc-3269422-pasley",
+   "doi-10.3389-fneng.2014.00014",
+   "isca-yang15c_interspeech",
+   "doi-10.5075-epfl-thesis-7740",
+   "doi-10.1038-s41598-018-37359-z"
+  ],
+  "other_designs": {
+   "separately trained neural vocoder on other speech; neural mapping to spectrogram trained on paired data": 3,
+   "acoustic stage trained on the participants' paired data only": 1,
+   "speech autoencoder or generator trained without neural data, neural decoder trained into its latent or parameters": 2
+  },
+  "basis": "one label per prior study at its method passage"
+ },
+ "state_of_the_art_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": {
+  "pid": "doi-10.7554-elife.109400",
+  "year": 2026,
+  "timing": "later",
+  "metric": "phoneme error rate of speech reconstructed from the same nine participants' 20-min ECoG recordings of heard TIMIT sentences, same random 70/20/10 split, the later paper's recognizer; its acoustic pathway (wav2vec 2.0 features voiced by HiFi-GAN through a neural adaptor, the target's design) scores 28.1% under the same scorer, and the target reported 28.6% under its own recognizer",
+  "value": 12.0,
+  "unit": "% PER",
+  "confirmed_in_text": true
+ },
+ "deciding_priors_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": {
+  "pids": [
+   "doi-10.1109-embc48229.2022.9871301",
+   "pmc-10589651-ffwd",
+   "doi-10.1088-1741-2552-ab0c59",
+   "arxiv-2111.01457",
+   "doi-10.1088-1741-2552-ace8be",
+   "doi-10.1609-aaai.v35i16.17693"
+  ],
+  "note": "Same design in the prior population: Berezutskaya et al. (EMBC 2022-07) train a GAN on about 5.5 h of public Dutch speech plus 3 h of sounds and train an intracranial decoder to predict its latent vectors; Wang et al. (bioRxiv 2021-12) pretrain a speech encoder without neural data and train the ECoG decoder to its parameters. External-corpus vocoders: Angrick et al. 2019 (WaveNet), Kohler et al. 2021 (WaveGlow), Berezutskaya et al. 2023 (Parallel WaveGAN). Any signal: TaLNet (2021) transfers a decoder trained on LibriTTS into tongue-and-lip-to-speech. What is new here is the scale of the audio-only stage (960 h) and the frozen self-supervised encoder."
+ },
+ "known_item_recall_neural2speech-a-transfer-learning-framework-for-neural-driven-speech-reconstruction": {
+  "seeds": "prior intracranial decoders with a pretrained generator or separately trained vocoder (Wang 2021, Berezutskaya 2022, Angrick 2019, Kohler 2021, Berezutskaya 2023)",
+  "seeds_in_wiki": 5,
+  "found": 0,
+  "recall": 0.0,
+  "pids": [],
+  "missed": [
+   "pmc-10589651-ffwd",
+   "doi-10.1109-embc48229.2022.9871301",
+   "doi-10.1088-1741-2552-ab0c59",
+   "arxiv-2111.01457",
+   "doi-10.1088-1741-2552-ace8be"
+  ],
+  "note": "the topic keyword pattern targets non-acoustic synthesis wording and misses all five; the population above was therefore built from the intracranial-synthesis keyword population"
  }
 }
