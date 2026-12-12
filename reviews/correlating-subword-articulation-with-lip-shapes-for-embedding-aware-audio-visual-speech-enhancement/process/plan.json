@@ -1,0 +1,40 @@
+{
+ "target": "arxiv-2009.09561",
+ "aliases": [
+  "doi:10.1016/j.neunet.2021.06.003"
+ ],
+ "first_public": "2020-09",
+ "window": "prior before 2020-03; [concurrent] 2020-03 to 2021-03; [later] after 2021-03",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Read TIMIT sentences (TCD-TIMIT volunteers), voiced, simulated additive noise",
+  "M03": "Frozen pre-trained lip front end, as in word-level lip-reading front ends (Afouras et al. 2018)",
+  "M04": "Voiced speech, offline",
+  "M05": "Single microphone and frontal camera, lip crop",
+  "M07": "None",
+  "M08": "Ratio mask on noisy magnitude",
+  "M09": "None (offline)",
+  "M10": "None (offline)",
+  "M11": "Clean close-talk recordings",
+  "M12": "PESQ and STOI, two unseen speakers, three unseen noises",
+  "M13": "Not stated"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "avse-visual-embedding-training-target",
+   "metric": "PESQ / STOI (no shared test)",
+   "inclusion_rule": "AV enhancement, separation and target-speaker extraction systems (audio plus lip or face video in, speech out), labelled by what trains the visual representation: hand-crafted features, enhancement loss only, face recognition, word-level lip reading, frame-level phones, articulatory or viseme classes. Boundary: landmarks used only to crop the mouth do not count; an optional pre-trained front end counts."
+  },
+  {
+   "slot": "M06",
+   "topic": "avse-audio-visual-fusion-stage",
+   "metric": "PESQ / STOI (no shared test)",
+   "inclusion_rule": "Same population, labelled by where audio and video are combined: statistical model or visual mapping, speech-unit recogniser driving enhancement, inside the enhancement network, visually conditioned generative model."
+  }
+ ]
+}
