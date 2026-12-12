@@ -632,6 +632,30 @@
    "quote": "accuracy with 83.2% accuracy compared to 62.6% achieved by comparable methods for the patient",
    "by": "deep-word-embeddings-for-visual-speech-recognition",
    "timing": "later"
+  },
+  {
+   "pid": "arxiv-1710.11201",
+   "role": "prior",
+   "loc": "Sec. 3.2; Table 4",
+   "quote": "ID-W350 (%) 43.8 32.5 23.7 19.2 17.3",
+   "by": "personalized-one-shot-lipreading-for-an-als-patient",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1901.10139",
+   "role": "prior",
+   "loc": "Sec. 4; Sec. 5.1",
+   "quote": "(TTS) software4 is used for generating the audio",
+   "by": "personalized-one-shot-lipreading-for-an-als-patient",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2302-05907-liplearner",
+   "role": "sota",
+   "loc": "Sec. 1",
+   "quote": "LipLearner could recognize 30 commands (20 of which were user-dependent) with a one-shot accuracy of 81.7%",
+   "by": "personalized-one-shot-lipreading-for-an-als-patient",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -680,7 +704,8 @@
   "decoding-imagined-speech-based-on-deep-metric-learning-for-intuitive-bci-communication",
   "deep-word-embeddings-for-visual-speech-recognition",
   "liplearner-customizable-silent-speech-interactions-on-mobile-devices",
-  "metric-based-few-shot-learning-framework-for-user-defined-vocabulary-registration-in-electromyograph"
+  "metric-based-few-shot-learning-framework-for-user-defined-vocabulary-registration-in-electromyograph",
+  "personalized-one-shot-lipreading-for-an-als-patient"
  ],
  "usual_approach_decoding-imagined-speech-based-on-deep-metric-learning-for-intuitive-bci-communication": {
   "design": "fixed class set trained per subject; no class added to a trained decoder",
@@ -1952,5 +1977,135 @@
   "recall": 1.0,
   "missed": []
  },
- "verdict_deep-word-embeddings-for-visual-speech-recognition": "ahead"
+ "verdict_deep-word-embeddings-for-visual-speech-recognition": "ahead",
+ "inclusion_rule_personalized-one-shot-lipreading-for-an-als-patient": "Published rule re-dated against 2021-11: word or command decoders from any non-acoustic signal that enrol words absent from network training (from a few real examples, from generated examples, or without examples through sub-word units), or apply few-shot or metric matching to word classes; the topic table population plus a main-text search of the lip-reading population for one-shot, few-shot, low-shot, zero-shot, unseen words or classes, personalised lip models and user-defined vocabularies. Design compared: how a word with at most a few real examples enters the decoder. Boundary: keyword spotting from text queries, speaker adaptation on already-trained words, synthesis voice conditioning, reviews and perception studies are excluded; versions count once.",
+ "dated_population_personalized-one-shot-lipreading-for-an-als-patient": {
+  "cutoffs": "target first public 2021-11 (arXiv v1, 2 Nov 2021; BMVC 2021): prior before 2021-05, [concurrent] 2021-05 to 2022-05, [later] after 2022-05; month from the arXiv id, else year (2021 and 2022 without a month: date unresolved)",
+  "studies": [
+   {
+    "pids": [
+     "isca-walliczek06_interspeech"
+    ],
+    "first_public": "2006-09",
+    "signal": "surface EMG",
+    "design": "C: words absent from training handled without examples (sub-word units)",
+    "bin": "prior",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-1710.11201"
+    ],
+    "first_public": "2017-10",
+    "signal": "lip video (voiced, LRW)",
+    "design": "A: new words held out of network training, enrolled by matching 1 to 16 examples in a frozen embedding (PLDA)",
+    "bin": "prior",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-1901.10139"
+    ],
+    "first_public": "2019-01",
+    "signal": "lip video (voiced, OuluVS2)",
+    "design": "G: new words enrolled from generated clips only (TTS audio driving a GAN), no real example",
+    "bin": "prior",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-2008.12487"
+    ],
+    "first_public": "2020-08",
+    "signal": "scalp EEG",
+    "design": "E: few-shot or metric matching on trained word classes",
+    "bin": "prior",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "doi-10.1109-tnsre.2021.3096874"
+    ],
+    "first_public": "2021-07",
+    "signal": "scalp EEG",
+    "design": "E",
+    "bin": "concurrent",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "doi-10.1038-s41528-021-00119-7"
+    ],
+    "first_public": "2021",
+    "signal": "surface EMG",
+    "design": "E",
+    "bin": "date_unresolved",
+    "decision": "include"
+   },
+   {
+    "pids": [
+     "arxiv-1807-08469-zeroshotkws"
+    ],
+    "first_public": "2018-07",
+    "signal": "lip video",
+    "bin": "prior",
+    "decision": "exclude",
+    "reason": "keyword spotting from text queries"
+   }
+  ],
+  "lip_population_search": {
+   "pattern": "one-shot, few-shot, low-shot, zero-shot, unseen words/classes/utterances/vocabulary, personalised lip models or vocabularies, user-defined; main text of the 460 prior, [concurrent] and date-unresolved lip-reading decoders",
+   "matched_unique": 12,
+   "qualifying": [
+    "arxiv-1710.11201",
+    "arxiv-1901.10139"
+   ],
+   "others": "excluded: text-query keyword spotting, memory networks or captioning naming few-shot in related work, unseen words in a language model, sequences called shots, dysarthric recognition of unseen words without enrolment"
+  },
+  "design_counts_prior": {
+   "A": 1,
+   "C": 1,
+   "E": 1,
+   "G": 1,
+   "D: network fine-tuned on one real example per new word": 0,
+   "D plus G: fine-tuned on one real example plus generated clips of the user": 0
+  },
+  "tier": "confirmed design counts (per-study decisions, unique studies)"
+ },
+ "usual_approach_personalized-one-shot-lipreading-for-an-als-patient": {
+  "design": "no prior design dominates: 4 prior studies, one each of embedding matching, generated clips only, sub-word units and metric matching on trained classes",
+  "n": 1,
+  "tier": "confirmed",
+  "population_unique": 4,
+  "pids": [
+   "arxiv-1710.11201",
+   "arxiv-1901.10139",
+   "isca-walliczek06_interspeech",
+   "arxiv-2008.12487"
+  ],
+  "note": "2 of the 4 are lip readers (Stafylakis and Tzimiropoulos 2017, Kumar et al. 2019); none fine-tunes the network on one real example per new word"
+ },
+ "state_of_the_art_personalized-one-shot-lipreading-for-an-als-patient": {
+  "pid": "arxiv-2302-05907-liplearner",
+  "year": 2023,
+  "metric": "closest later lip-video result: one-shot enrolment of 30 silent commands (20 user-defined), frozen encoder and per-user linear classifier, healthy users; different vocabulary, users and protocol from the target, so no shared number",
+  "value": 81.7,
+  "unit": "% accuracy",
+  "timing": "later",
+  "confirmed_in_text": true,
+  "closest_prior": {
+   "pid": "arxiv-1710.11201",
+   "value": "43.8% top-1 error with one example per word, 150 unseen LRW words, voiced broadcast speech"
+  }
+ },
+ "known_item_recall_personalized-one-shot-lipreading-for-an-als-patient": {
+  "seeds": [
+   "arxiv-1710.11201",
+   "arxiv-1901.10139"
+  ],
+  "found": 2,
+  "recall": 1.0,
+  "note": "seeds: the two earlier lip readers that enrol unseen words; both found by the lip population search"
+ },
+ "used_by_personalized-one-shot-lipreading-for-an-als-patient": true
 }
