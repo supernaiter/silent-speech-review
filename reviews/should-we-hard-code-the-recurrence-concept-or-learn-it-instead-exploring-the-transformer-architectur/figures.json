@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced broadcast speech video"
+     ],
+     "field": "Voiced video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRS2, as in AVSR benchmark practice."
+    },
+    "M02": {
+     "choice": [
+      "Action-unit regression loss from the companion paper"
+     ],
+     "field": "Transcripts only",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Taken from the [concurrent] same-group paper [@sterpu2020teach]; it carries every audio-visual gain here."
+    },
+    "M03": {
+     "choice": [
+      "Four-stage cafeteria-noise curriculum, no pre-training"
+     ],
+     "field": "Supervised, noise-augmented",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Recipe of the group's LSTM studies; no visual pre-training, unlike [@petridis2018hybrid] and [@afouras2018deep]."
+    },
+    "M04": {
+     "choice": [
+      "Noisy speech with lip video"
+     ],
+     "field": "Overt speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Cafeteria noise at 10, 0 and -5 dB."
+    },
+    "M05": {
+     "choice": [
+      "Log-mel audio; 36x36 RGB lip crops"
+     ],
+     "field": "Mic plus camera",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Low-resolution crops from OpenFace."
+    },
+    "M06": {
+     "choice": [
+      "Transformer encoders and decoder; one-block cross-modal Align stack"
+     ],
+     "field": "Recurrent sequence model; fusion by feature concatenation",
+     "n": 86,
+     "matched": 17,
+     "verdict": "standard",
+     "note": "Transformer AVSR on LRS2 existed in TM-seq2seq; the Align stack ports the authors' AV Align; no gain without the action-unit loss; the gain over the LSTM is confounded by a larger model."
+    },
+    "M07": {
+     "choice": [
+      "Decoding not described"
+     ],
+     "field": "Mixed: some LRS2 systems add an external LM",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Beam width and language model are not stated, though the closest comparators differ on them."
+    },
+    "M08": {
+     "choice": [
+      "Graphemes"
+     ],
+     "field": "Characters or subwords",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Character output."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRS2 test set"
+     ],
+     "field": "Benchmark splits",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Number of test sentences after face-detection failures not stated."
+    },
+    "M12": {
+     "choice": [
+      "One value per cell; no run spread"
+     ],
+     "field": "Stated SNRs, no run variability",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Relative gains in the text use the wrong reference row; clean-speech differences are within the spread the companion paper found over five runs."
+    },
+    "M13": {
+     "choice": [
+      "Audio Transformer 25 MB, AV 36 MB, audio LSTM 9.3 MB; no timing"
+     ],
+     "field": "Rarely reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Speed claims rest on no measurement."
+    }
+   }
+  }
+ ]
+}
