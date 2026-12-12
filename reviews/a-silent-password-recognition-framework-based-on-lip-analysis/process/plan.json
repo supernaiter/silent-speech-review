@@ -1,0 +1,33 @@
+{
+ "target": "doi-10.1109-access.2020.2982359",
+ "first_public": "2020-03",
+ "window": "prior before 2019-09; [concurrent] 2019-09 to 2020-09; [later] after 2020-09",
+ "changed": {
+  "M06": "SURF, HoG and Haar descriptors of the mouth region, one HMM per descriptor, majority vote over the three digit decisions",
+  "M04": "digits mouthed without voice as a password, checked after face recognition"
+ },
+ "incidental": {
+  "M12": "security claims (spoofing, shoulder-surfing, impersonation) with no impostor or attack trial; split between training and test speakers not stated"
+ },
+ "lineage": {
+  "M05": "single laptop camera, frontal face, 30 fps",
+  "M08": "one of ten Arabic digits per segment, concatenated into a password",
+  "M13": "password digits combined by XOR into a hash code"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "lip-reading-decision-fusion-of-visual-streams",
+   "inclusion_rule": "Camera lip-reading, visual speech recognition or audio-visual speech recognition decoders first public before 2019-09 whose main text matches a voting, ensemble or decision-fusion term; each labelled from the matching passage: decision fusion across separately trained recognisers of different visual representations of the same speaker (visual-only), decision fusion of audio and video recognisers, other voting (class-pair voting, frame-label voting, pixel voting), or mention only. Boundary: perception, synthesis, enhancement, facial-expression and voice-activity studies excluded; versions merged by title.",
+   "design_field": "decision fusion target (visual streams / audio vs video / other)",
+   "metric": "digit or word accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "lip-motion-authentication-impostor-test",
+   "inclusion_rule": "Systems that authenticate a person from lip or mouth motion (camera, ultrasonic or acoustic sensing; silent or voiced), first public before 2019-09, from the collection and from the decoders the target cites; each labelled by whether it reports an impostor or attack trial (false acceptance, equal error rate, or verification accuracy over impostors) or only recognition of the password content. Boundary: audio-visual voice biometrics where the voice carries the identity decision, murmur or articulograph speaker verification, mouth-motion stability analyses without an accept/reject decision, and datasets without a decoder are excluded.",
+   "design_field": "impostor or attack trial reported",
+   "metric": "false acceptance / equal error rate / accuracy"
+  }
+ ]
+}
