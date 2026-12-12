@@ -205,7 +205,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`imagined-subword-eeg-class-set-and-pair-selection.csv`](imagined-subword-eeg-class-set-and-pair-selection.csv) (5595 slot-filled, 75 pattern match, usual design in 25, 3 read in full)
 - Inclusion rule: Decoders that classify imagined, covert or inner speech at the sub-word level (phonemes, vowels, consonants, syllables or phonological categories) from scalp EEG, first public before 2025-04 (prior); 2025-04 to 2026-04 is [concurrent], later is [later]; versions of one study count once; reviews, neural analyses without such a decoder, intracranial recordings, word- or sentence-level class sets and datasets without a sub-word decoder are excluded; decoders the target cites are included. Design compared: whether the class set is fixed for all participants or chosen per participant, whether pairs of classes are ranked per participant, and whether the headline accuracy is a per-participant maximum over class pairs.
-- Used in: [EEG-based Neural Representation and Decoding of Imagined Phonemes](../../reviews/eeg-based-neural-representation-and-decoding-of-imagined-phonemes/)
+- Used in: [EEG-based Neural Representation and Decoding of Imagined Phonemes](../../reviews/eeg-based-neural-representation-and-decoding-of-imagined-phonemes/), [Evaluation of an English language phoneme-based imagined speech brain computer interface with low-cost electroencephalography](../../reviews/evaluation-of-an-english-language-phoneme-based-imagined-speech-brain-computer-interface-with-low-co/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
