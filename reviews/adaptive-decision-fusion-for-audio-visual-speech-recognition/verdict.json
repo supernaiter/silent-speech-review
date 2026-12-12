@@ -1,0 +1,12 @@
+{
+ "short": "No shared benchmark: 39-60% fewer errors than audio-only on Korean word sets; its learned audio-video weighting was already common, and no rival weighting rule is tested.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Noise-robust audio-visual isolated-word recognition on two Korean sets (11 digits, 16 city names; 56 speakers, speaker-independent jackknife; four NOISEX-92 noises), average relative error reduction against audio-only",
+  "paper": "39.4% (DIGIT) and 60.4% (CITY) average relative error reduction against audio-only [@lee2008adaptive]",
+  "prior_best": null,
+  "today": null,
+  "basis": "No earlier recognizer reports on these sets; the weight estimator is taken from the authors' concurrent journal paper [@lee2008robust]; later reliability-driven fusion reports 51% average relative WER reduction over audio-only on LRS2 and LRS3 [@yu2022reliability], a different corpus and task with no shared number."
+ },
+ "position": "No earlier result shares the headline measure: the 39.4% (DIGIT) and 60.4% (CITY) average relative error reductions over audio-only on two Korean isolated-word sets [@lee2008adaptive] have no earlier counterpart, the weight estimator is taken from the authors' [concurrent] journal paper [@lee2008robust], and today a reliability-fed fusion network reports 51% over audio-only on LRS2 and LRS3 [@yu2022reliability], a different task with no shared number. The one changed component, a learned map from two reliability values to the stream weight (M03), is standard: 22 of the 39 earlier recognizers that state a weight rule set the weight automatically or by training, and four already fit such a mapping on data from several noise conditions [@potamianos2000confidence; @heckmann2003distortions; @shao2006competing; @makkook2007multimodal] (Appendix). What the chapter adds is interval targets for the regressor (Eq. 9) and a held-out-noise test: the network sees white noise only (Sec. 3.3). The strongest overreach is the claim that the network produces appropriate weights: audio-visual results are compared with single streams only (Figs. 12-13), so the gain measures fusion, not the estimator against a fixed or SNR-mapped weight. The preference for decision over feature fusion is not tested, as the authors' own \"still arguable\" (Sec. 2.3) concedes."
+}
