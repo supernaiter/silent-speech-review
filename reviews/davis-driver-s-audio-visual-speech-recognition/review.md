@@ -1,0 +1,72 @@
+# DAVIS: Driver's Audio-Visual Speech Recognition
+
+Denis Ivanko, Dmitry Ryumin, Alexey Kashevnik, Alexandr Axyonov, Andrey Kitenko, Igor Lashkov, Alexey Karpov. Proc. Interspeech 2022, pp. 1141-1142, 2022. [ISCA archive](https://www.isca-archive.org/interspeech_2022/ivanko22_interspeech.html)
+
+## Verdict
+
+DAVIS [[1]](#ref-1) reports no accuracy, error rate or test split, so on its task, 62 driver commands in a moving car, it has no standing at publication or today: the group's [concurrent] corpus paper gives 64.09% for lip reading and 87.26% for audio on these commands with an 80/20 split [[2]](#ref-2), the closest prior in-car audio-visual command system reaches 7.19% character error with in-car noise added to Cantonese commands [[3]](#ref-3), and the best [later] RUSAVIC lip reader reaches 83.46% on three unseen speakers [[4]](#ref-4). The one changed component, fusion weighted by driving context, is standard: reliability-guided stream weighting appears in 10 of 135 earlier audio-visual recognisers from 2000 to 2021 (Appendix) [[5]](#ref-5), [[6]](#ref-6), and the new inputs, vehicle speed and music, come with no mapping or result. The abstract's "rather high performance" and its video-only feasibility claim rest on no number in this paper.
+
+## Against the field, component by component
+
+### M06 Processing and decoding: context-weighted decision fusion
+
+**Usual approach:** 120 of 135 earlier audio-visual recognisers fuse with no use-time reliability estimate; 10 of 135 weight streams by reliability, from stream confidence measures [[5]](#ref-5) to a fusion network driven by SNR, face-detector confidence and other reliability measures [[6]](#ref-6) (Appendix). DAVIS weights utterance-level hypotheses of a separate lip reader and recogniser, toward audio when "the angle of the face in relation to the camera is large or the video is dark / overexposed" and toward video as noise rises (Sec. 2), and adds vehicle speed and presence of music to the inputs.
+
+**State of the art:** no audio-visual fusion result on RUSAVIC exists in the comparison set; the best figure on the task is lip reading alone (2023), 83.46% for three speakers held out of training at a real-time factor of 0.183 [[4]](#ref-4) [later]. With in-car noise added after recording, audio plus video cut character error from 12.75% to 7.19% on CI-AVSR's held-out speakers [[3]](#ref-3), the fusion-versus-single-modality comparison DAVIS omits.
+
+The rationale is the prior one: Yu et al. state that "in good lighting conditions, the visual information may be more useful, while audio information is most beneficial in frames with a sufficiently high SNR" [[6]](#ref-6). Their weights change per frame and are learnt; DAVIS's change per utterance, come from the group's earlier algorithm (ref. 12), and are not stated to be fitted or hand-set. Vehicle speed and music presence are not among the inputs of the two read priors, and the group's corpus already stores vehicle speed, noise level and driver state with every recording [[7]](#ref-7), so the test was available but is not reported. Verdict: standard; a new input with no measured effect is not a difference the evidence can carry.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | RUSAVIC: 20 drivers speaking scripted commands in real driving | Recordings made for the study; in-car corpora also simulate noise [[3]](#ref-3) | – | standard |
+| M02 Training-only supervision | Separate audio and video models, each trained on command labels | Command labels per modality | – | standard |
+| M03 Training and adaptation | Not stated | Training split and selection data stated | – | not reported |
+| M04 Use-time action | Driver speaks a command; Vosk voice detection cuts the utterance | Voice-activity or push-to-talk segmentation | – | standard |
+| M05 Sensors | Camera at 30 fps, 1280x720, plus 16 kHz microphone | One camera and one microphone | – | standard |
+| M06 Processing and decoding | 3DResNet-18 + BiLSTM lip reader, separate ASR, utterance-level weighting by driving context | No use-time reliability estimate in the fusion, of 135 earlier recognisers (120) | RUSAVIC lip reading, 3 unseen speakers: 83.46% [[4]](#ref-4) | standard |
+| M07 Lexicon and LM | Closed set of 62 commands | Closed command set for in-car tasks [[3]](#ref-3) | – | standard |
+| M08 Output | One of 62 commands, shown as text | Command label | – | standard |
+| M09 Confirmation | Recognised phrase shown on screen; no confirmation described | Display of the result | – | standard |
+| M10 Correction | Not described | Rejection or undo for misrecognised commands | – | not reported |
+| M11 Reference construction | Scripted command text | Prompted text as reference | – | standard |
+| M12 Evaluation | No accuracy, split or condition reported | Accuracy or error rate on held-out speakers [[3]](#ref-3), [[4]](#ref-4) | RUSAVIC lip reading, 3 unseen speakers: 83.46% [[4]](#ref-4) | not reported |
+| M13 Device and cost | In-car app with GUI; hardware and latency not stated | Hardware and latency stated | – | not reported |
+
+## Where the claims outrun the evidence
+
+- "The obtained results demonstrate rather high performance" (Abstract) cites no result: the paper has no table, accuracy or test condition, Sec. 1 says only that DAVIS "has been experimented and evaluated in some real-world scenarios", and Sec. 3 reduces this to testing "for its functionalities and user interface".
+- The video-only feasibility claim (Abstract) borrows its support from the concurrent corpus paper, whose authors call their 64.09% a result with "still a lot of place for improvement" and name adding audio as the next step [[2]](#ref-2); that paper's split is 80/20 and not stated as speaker-disjoint, unlike the later 83.46% [[4]](#ref-4).
+- The app records 30 fps at 1280×720 (Sec. 2), while the corpus the models are trained on was recorded at 60 fps and 1920×1080 [[2]](#ref-2); the paper does not say how the mismatch is handled.
+- Citations do not support the method (Sec. 2 and References): 3DResNet-18 is credited to a memory-based video-to-speech paper (ref. 9), BiLSTM to MobileNetV3 (ref. 10), and the recogniser is "similar to" a driver-behaviour monitoring paper (ref. 11).
+- Sec. 1 promises open access to code, data and models; Sec. 3 offers them "by request".
+
+## What the field needs next
+
+- M06: audio-only, video-only, fixed-weight and context-weighted fusion on RUSAVIC's held-out drivers, with and without vehicle speed and music as inputs.
+- M12: a speaker-disjoint RUSAVIC protocol used by every system on this task, with accuracy reported per driving condition (parked, moving, windows open).
+- M13: latency and real-time factor of the full in-car pipeline, voice detection included, against the 0.183 already reported for lip reading alone [[4]](#ref-4).
+
+## Questions for the authors
+
+- What accuracy does DAVIS reach in audio, video and audio-visual mode, on which drivers and under which driving conditions?
+- How are vehicle speed, head angle, SNR and music presence turned into stream weights, and were the weights fitted on data separate from the test drivers?
+- How are 30 fps app recordings matched to models trained on 60 fps corpus video?
+- What happens when a command is misrecognised: is there confirmation or rejection before it is executed?
+
+## Appendix: literature search
+
+**M06, topic avsr-time-resolved-modality-reliability.** Inclusion rule: the topic table's audio-visual recogniser population with its include decisions, versions merged by title, dated against 2022-09 (prior before 2022-03, [concurrent] to 2023-03); two prior corpus papers without a recogniser excluded (the RUSAVIC corpus design [[7]](#ref-7) and AV@CAR), the target excluded; each prior study keeps the table's label: use-time reliability estimate guides fusion, reliability named only in related work or as fixed weights, or none named; context-driven weights (noise level, lighting, head angle, vehicle speed) count as reliability-guided. Counts (tier: pattern match, unique studies): 349 keyword matches in the topic table, 7,345 slot-filled; dated population 135 prior, 29 [concurrent], 157 [later]. Prior designs: no reliability estimate 120, reliability-guided weighting 10, reliability only in related work or fixed weights 5; [concurrent]: reliability-guided 2 of 29. The topic table labels the target as naming no reliability estimate, since its wording ("weighting algorithm", "rely more on") falls outside the table's keywords; this review labels it reliability-guided. Known-item recall: 1.0 (5 of 5: the two reliability-weighting priors read, CI-AVSR, and two audio-visual recognisers the target cites). Read at the matching passage: [[5]](#ref-5), [[6]](#ref-6), [[2]](#ref-2), [[3]](#ref-3), [[7]](#ref-7), [[4]](#ref-4). Cited by the target outside the comparison set: Ivanko et al. 2018 (J. Multimodal User Interfaces 12(4)), the weighting algorithm DAVIS uses, same group, prior.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Ivanko, D., Ryumin, D., Kashevnik, A., Axyonov, A., Kitenko, A., Lashkov, I., et al. “DAVIS: Driver's Audio-Visual Speech Recognition.” *Proc. Interspeech 2022*, 2022, 1141-1142. <https://www.isca-archive.org/interspeech_2022/ivanko22_interspeech.html> Target. [wiki: isca-ivanko22-davis](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-ivanko22-davis/article.md) [wiki: isca-ivanko22_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-ivanko22_interspeech/article.md)
+2. <a id="ref-2"></a>Ivanko, D., Axyonov, A., Ryumin, D., Kashevnik, A., Karpov, A. “Multi-Speaker Audio-Visual Corpus RUSAVIC: Russian Audio-Visual Speech in Cars.” *Proceedings of the 13th Language Resources and Evaluation Conference (LREC 2022)*, 2022, 1555-1559. doi:[10.63317/46wjh8y2d29k](https://doi.org/10.63317/46wjh8y2d29k). Concurrent, same group; 64.09% lip reading and 87.26% audio on the 62 RUSAVIC commands, 80/20 split. [concurrent] [wiki: lrec22-rusavic](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/lrec22-rusavic/article.md) [wiki: doi-10.63317-46wjh8y2d29k](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.63317-46wjh8y2d29k/article.md)
+3. <a id="ref-3"></a>Dai, W., Cahyawijaya, S., Yu, T., Barezi, E. J., Xu, P., Yiu, C. T. S., et al. “CI-AVSR: A Cantonese Audio-Visual Speech Dataset for In-car Command Recognition.” *Proceedings of the 13th Language Resources and Evaluation Conference (LREC 2022)*, 2022, 6786-6793. doi:[10.63317/23hae8o2v53q](https://doi.org/10.63317/23hae8o2v53q). arXiv:[2201.03804](https://arxiv.org/abs/2201.03804). Prior; 200 in-car commands, 30 speakers, speaker-disjoint test; audio-visual CER 7.19% with added in-car noise. [wiki: lrec22-ciavsr](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/lrec22-ciavsr/article.md) [wiki: arxiv-2201.03804](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2201.03804/article.md)
+4. <a id="ref-4"></a>Axyonov, A. A., Ryumina, E. V., Ryumin, D. A., Ivanko, D. V., Karpov, A. A. “Neural network-based method for visual recognition of driver's voice commands using attention mechanism.” *Scientific and Technical Journal of Information Technologies, Mechanics and Optics*, 2023, 23(4), 767-775. doi:[10.17586/2226-1494-2023-23-4-767-775](https://doi.org/10.17586/2226-1494-2023-23-4-767-775). Later, same group; 83.46% RUSAVIC lip reading on three held-out speakers. [later] [wiki: w4386214025-ifmo](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/w4386214025-ifmo/article.md)
+5. <a id="ref-5"></a>Potamianos, G., Neti, C. “Stream confidence estimation for audio-visual speech recognition.” *Proc. 6th International Conference on Spoken Language Processing (ICSLP 2000)*, 2000, 3, 746-749. doi:[10.21437/ICSLP.2000-643](https://doi.org/10.21437/ICSLP.2000-643). Prior; stream confidence measures set adaptive stream weights. [wiki: isca-potamianos00c_icslp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-potamianos00c_icslp/article.md)
+6. <a id="ref-6"></a>Yu, W., Zeiler, S., Kolossa, D. “Large-vocabulary Audio-visual Speech Recognition in Noisy Environments.” *2021 IEEE 23rd International Workshop on Multimedia Signal Processing (MMSP)*, 2021, 1-6. doi:[10.1109/MMSP53017.2021.9733452](https://doi.org/10.1109/MMSP53017.2021.9733452). arXiv:[2109.04894](https://arxiv.org/abs/2109.04894). Prior; fusion network guided by model- and signal-based reliability measures incl. SNR and face-detector confidence. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/large-vocabulary-audio-visual-speech-recognition-in-noisy-environments) [wiki: arxiv-2109.04894](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2109.04894/article.md)
+7. <a id="ref-7"></a>Kashevnik, A., Lashkov, I., Axyonov, A., Ivanko, D., Ryumin, D., Kolchin, A., et al. “Multimodal Corpus Design for Audio-Visual Speech Recognition in Vehicle Cabin.” *IEEE Access*, 2021, 9, 34986-35003. doi:[10.1109/ACCESS.2021.3062752](https://doi.org/10.1109/ACCESS.2021.3062752). Prior, same group; RUSAVIC design; stores vehicle speed, noise level and driver state per recording. [wiki: ieee-9364986-rusavic](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/ieee-9364986-rusavic/article.md) [wiki: doi-10.1109-access.2021.3062752](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-access.2021.3062752/article.md)
