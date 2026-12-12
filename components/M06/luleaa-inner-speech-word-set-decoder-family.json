@@ -1025,7 +1025,8 @@
  },
  "used_by": [
   "deep-learning-for-inner-speech-recognition-a-pilot-comparative-study-of-eegnet-and-a-spectro-tempora",
-  "eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea"
+  "eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea",
+  "performance-of-data-driven-inner-speech-decoding-with-same-task-eeg-fmri-data-fusion-and-bimodal-mod"
  ],
  "screen_eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea": {
   "window": "prior = first public before 2025-05-07; [concurrent] 2025-05-07 to 2026-05-07; [later] after 2026-05-07 (target first public 2025-11-07, version 1; the review reads version 3 of 2026-10-05)",
@@ -1079,5 +1080,102 @@
  "target_reference_list_check_eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea": {
   "note": "The target's Table 5 cites Simistira Liwicki et al. through Wilson et al. (22.19%), Qin et al. (28.5% and 30.2%) and Milyani and Attar (82.4%, leave-one-subject-out, concurrent) on these recordings; all three priors of the population are cited.",
   "same_group_priors": 1
+ },
+ "screen_performance-of-data-driven-inner-speech-decoding-with-same-task-eeg-fmri-data-fusion-and-bimodal-mod": {
+  "window": "prior = first public before 2022-12-19; [concurrent] 2022-12-19 to 2023-12-19; [later] after 2023-12-19 (target first public 2023-06-19, arXiv v1)",
+  "population": "Word-level decoders evaluated on the Lulea eight-word social/numerical inner-speech recordings (OpenNeuro ds004196; ds006033), any modality and class subset; versions merged; dataset descriptors without a decoding result, reviews and analyses without a decoder excluded (same population as the topic table).",
+  "candidates_records": 52,
+  "candidates_unique": 29,
+  "included_prior": {
+   "Simistira Liwicki et al. 2022-05 (bioRxiv v1; journal version 2023 counted once)": [
+    "biorxiv-2022.05.24.492109",
+    "doi-10.1038-s41597-023-02286-w",
+    "pmc-10264396-bimodal",
+    "pmc-10264396-bimodal-innerspeech"
+   ]
+  },
+  "included_concurrent": {
+   "target": [
+    "arxiv-2306.10854"
+   ]
+  },
+  "included_later": {
+   "Qin et al. 2024-08": [
+    "applsci-14177720-crossperc",
+    "doi-10.3390-app14177720"
+   ],
+   "Milyani and Attar 2025-10": [
+    "doi-10.3389-fnhum.2025.1668935",
+    "fhn-41209398-eegnet",
+    "pmc-12589180-egx",
+    "pmc-12589180-innersp"
+   ],
+   "Abdalla et al. 2025-11": [
+    "openresafrica-16257-innerspeech",
+    "doi-10.12688-openresafrica.16257.1",
+    "doi-10.12688-openresafrica.16257.3",
+    "doi-10.12688-openresafrica-16257.3",
+    "openresafrica-16257-3",
+    "ora-16257-phaseinner",
+    "ora-8-26-dualbranch"
+   ],
+   "Tates 2026 thesis": [
+    "essex-43322-tates-thesis"
+   ]
+  },
+  "excluded_note": "Every other candidate of the topic table keeps its include/exclude decision (reviews, descriptors without decoding, analyses without a decoder, decoders on other recordings); unclassified 0.",
+  "unclassified": 0
+ },
+ "prior_time_tally_performance-of-data-driven-inner-speech-decoding-with-same-task-eeg-fmri-data-fusion-and-bimodal-mod": {
+  "window": "prior = first public before 2022-12-19; [concurrent] 2022-12-19 to 2023-12-19; [later] after 2023-12-19 (target first public 2023-06-19, arXiv v1)",
+  "population_prior_unique": 1,
+  "classified": 1,
+  "design_counts": [
+   {
+    "design": "decision-level fusion: per-modality probability vectors concatenated into a second classifier (random forest)",
+    "n": 1,
+    "of": 1
+   },
+   {
+    "design": "feature-level (early) fusion of EEG and fMRI features",
+    "n": 0,
+    "of": 1
+   },
+   {
+    "design": "shallow classifier per modality (random forest for EEG, k-nearest neighbour for fMRI)",
+    "n": 1,
+    "of": 1
+   },
+   {
+    "design": "eight-word accuracy reported for EEG, fMRI and fused models",
+    "n": 1,
+    "of": 1
+   }
+  ],
+  "target": "random forest (EEG) and linear SVM on ANOVA-selected fMRI beta maps; decision-level fusion into a linear SVM; feature-level fusion with re-pairing augmentation; EEGNet and a 3D CNN as unimodal deep baselines"
+ },
+ "state_of_the_art_performance-of-data-driven-inner-speech-decoding-with-same-task-eeg-fmri-data-fusion-and-bimodal-mod": {
+  "pid": "biorxiv-2022.05.24.492109",
+  "year": 2022,
+  "timing": "prior",
+  "metric": "eight-word inner-speech accuracy, EEG and fMRI fused at decision level, within each participant, 5-fold, 4 participants, chance 12.5%",
+  "value": 30.29,
+  "unit": "%",
+  "later_other_class_set": "Qin et al. 2024 (later): 47.2% social and 36.5% numeric for four words per category, chance 25%, attention fusion"
+ },
+ "target_reference_list_check_performance-of-data-driven-inner-speech-decoding-with-same-task-eeg-fmri-data-fusion-and-bimodal-mod": {
+  "note": "The target cites the one earlier decoder on these recordings (its ref. 21, same group, and ref. 23, the dataset descriptor of the same work). The other decoders it cites (van den Berg et al. 2021, Kiroy et al. 2022, Clayton et al. 2020, Sereshkeh et al. 2017, Cooney et al. 2018) use other EEG recordings without fMRI and are excluded from this population.",
+  "same_group_priors": 1
+ },
+ "cross_signal_priors_performance-of-data-driven-inner-speech-decoding-with-same-task-eeg-fmri-data-fusion-and-bimodal-mod": {
+  "note": "Counts stay on the Lulea recordings because only they share task, words and participants with the target; across signals, fusion of subnetwork features of simultaneous EEG and fNIRS for imagined speech predates the target and is named in the review.",
+  "read": [
+   {
+    "pid": "doi-10.1109-tbme.2021.3132861",
+    "role": "prior",
+    "loc": "Abstract",
+    "quote": "Features from each subnet are fused before further feature extraction and classiﬁcation."
+   }
+  ]
  }
 }
