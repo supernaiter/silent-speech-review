@@ -1,0 +1,44 @@
+{
+ "target": "arxiv-2011.02195",
+ "first_public": "2020-10",
+ "date_basis": "Workshop on Speech, Music and Mind (SMM 2020), proceedings dated 2020-10-23, doi 10.21437/SMM.2020-5; arXiv:2011.02195v1 2020-11-04 (only version)",
+ "window": "prior before 2020-04; [concurrent] 2020-04 to 2021-04; [later] after 2021-04",
+ "setting": "neural (EEG, MEG, intracranial) decoders of imagined, covert or inner speech in studies that also record an overt or articulated condition; standing on the KARA ONE corpus with held-out subjects",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "KARA ONE protocol: cued prompt, articulatory stimulus state, imagined state, spoken state per trial.",
+  "M02": "Prompt and phonological class labels with in-trial non-activity labels; the spoken or articulated EEG view used only in training is treated under M03.",
+  "M04": "Cued imagined syllables and words, offline; imagined EEG only at test.",
+  "M05": "64-channel Neuroscan cap, 10 channels from earlier KARA ONE work.",
+  "M06": "Windowed hand-crafted features, CorrNet projection, GMM-HMM-aligned DNN (Kaldi), plurality vote over 10 channels plus their average.",
+  "M07": "None.",
+  "M08": "Five binary phonological labels; 11-prompt label.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Cued prompt identity.",
+  "M13": "Offline analysis."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "overt-to-imagined-neural-transfer",
+   "inclusion_rule": "Neural decoders of imagined, covert or inner speech in studies that also record an overt or articulated condition, plus every such decoder the target cites; design compared: none, overt-trained model applied to imagined trials, other phase or modality given at test, overt or articulated recordings used in training only with imagined-only test; reviews, perception-only, speech-mode classification and speaker identification excluded; versions once; prior before 2020-04.",
+   "pattern": "published topic table (keyword matches for overt / spoken / articulated with imagined / covert / inner speech), appended",
+   "design_field": "supervision_kind",
+   "metric": "imagined-speech accuracy with versus without the overt condition"
+  },
+  {
+   "slot": "M12",
+   "topic": "kara-one-imagined-speech-cross-subject-test",
+   "inclusion_rule": "KARA ONE imagined-speech decoders first public before 2020-04 plus the KARA ONE decoders the target cites; design compared: held-out-subject accuracy, 11-prompt held-out-subject accuracy, and chance, majority-class or class-balanced reporting for the binary tasks.",
+   "pattern": "published topic table (KARA ONE / Zhao and Rudzicz keyword matches), appended",
+   "design_field": "evaluation split",
+   "metric": "accuracy on held-out subjects"
+  }
+ ]
+}
