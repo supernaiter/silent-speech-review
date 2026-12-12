@@ -1,0 +1,47 @@
+{
+ "target": "issp2011-denby-portable-ssi",
+ "first_public": "2011-06",
+ "window": "prior before 2010-12; [concurrent] 2010-12 to 2011-12; [later] after 2011-12",
+ "changed": [
+  "M05",
+  "M13"
+ ],
+ "incidental": [
+  "M04"
+ ],
+ "unchanged": {
+  "M01": "vocalized digit templates (online); 300 silent dialing instructions for training (offline)",
+  "M02": "prompt text only",
+  "M03": "speaker-dependent, one speaker",
+  "M06": "EigenTongues/EigenLips with triphone HMMs offline; 30 DCT coefficients with DTW online",
+  "M07": "dialing task grammar over 47 words; 10-digit template set",
+  "M08": "word labels; playback of stored vocalized digit",
+  "M09": "none",
+  "M10": "none",
+  "M11": "random 100-instruction test set; data posted online",
+  "M12": "word accuracy on one test set, one speaker"
+ },
+ "topics": [
+  {
+   "slot": "M13",
+   "topic": "articulatory-signal-recognizer-runtime",
+   "reuse": "components/M13/articulatory-signal-recognizer-runtime.json",
+   "inclusion_rule": "Same population and boundary as the published table (non-acoustic recognizers from articulatory and neural signals measured on the speaker), re-dated against 2011-06 (prior before 2010-12), classified by whether the main text reports recognizer speed or an online test; lip-video-only and EMG online systems outside the collection noted as boundary cases from read priors.",
+   "metric": "online accuracy and latency"
+  },
+  {
+   "slot": "M05",
+   "topic": "ultrasound-probe-head-stabilization",
+   "reuse": "components/M05/ultrasound-probe-head-stabilization.json",
+   "inclusion_rule": "Ultrasound tongue-imaging speech decoders classified by how probe and head are held, re-dated against 2011-06.",
+   "metric": "silent recognition score by holding method"
+  },
+  {
+   "slot": "M04",
+   "topic": "overt-to-silent-transfer",
+   "reuse": "components/M04/overt-to-silent-transfer.json",
+   "inclusion_rule": "Decoders trained only on overt speech applied to silent speech without retraining, any signal, re-dated against 2011-06.",
+   "metric": "silent accuracy with overt-trained models"
+  }
+ ]
+}
