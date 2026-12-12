@@ -1,0 +1,39 @@
+{
+ "target": "doi-10.1038-s41598-024-55248-6",
+ "first_public": "2024-02",
+ "time_window": "prior before 2023-08, [concurrent] 2023-08 to 2024-08, [later] after 2024-08",
+ "changed": [
+  "M06",
+  "M01"
+ ],
+ "incidental": [],
+ "other_slots": {
+  "M02": "L1, GAN and contrastive sync losses from VCA-GAN",
+  "M03": "From scratch, tuned on GRID",
+  "M04": "Overt speech, audio muted",
+  "M05": "Face video",
+  "M07": "None",
+  "M08": "PostNet and Griffin-Lim",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "CN-CVS reference text unstated",
+  "M12": "STOI, ESTOI, PESQ, WER, MOS",
+  "M13": "One RTX 3090"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "video-to-speech-synthesis",
+   "reuse": "components/M06/video-to-speech-synthesis.json (appended under slug-suffixed keys)",
+   "inclusion_rule": "The video-to-speech population (speech synthesized from lip or face video alone at test), labelled from each study's main text (reference list removed) by how utterance-level visual context is modelled in its own synthesizer: self-attention over the clip (transformer or conformer layers, including AV-HuBERT encoders), recurrent layers, or convolution and attention-free decoders; separately, whether a transformer replaces the convolutional visual front-end. Boundary: related-work or future-work mentions do not count; enhancement or separation with audio at test, talking-head generation and text-to-speech pipelines excluded; versions counted once.",
+   "metric": "GRID four-speaker WER, one recognizer"
+  },
+  {
+   "slot": "M01",
+   "topic": "mandarin-video-to-speech-training-corpus",
+   "reuse": null,
+   "inclusion_rule": "Video-to-speech systems of the same filtered population (speech synthesized from lip or face video alone at test), labelled from the main text (reference list removed) by whether the synthesizer is trained and tested on Mandarin video (CMLR, CN-CVS or other Mandarin corpora) or only on English or other non-Mandarin corpora. Boundary: Mandarin lip reading without speech synthesis (for example LRW-1000 word recognition) and mentions of Chinese speakers or authors do not count; versions counted once; the CN-CVS corpus paper is a dataset paper outside the collection and its synthesizer is unclassified.",
+   "metric": "CN-CVS CER or WER"
+  }
+ ]
+}
