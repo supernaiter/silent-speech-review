@@ -2969,7 +2969,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`ultrasound-tongue-speaker-split.csv`](ultrasound-tongue-speaker-split.csv) (6960 slot-filled, 148 pattern match, usual design in 48, 4 read in full)
 - Inclusion rule: Include studies whose ledger lists ultrasound imaging as an input modality and classify by full-text pattern (reference list removed where the script detects it) whether evaluation holds out speakers (speaker-independent, unseen or held-out speakers, leave-one-speaker-out, cross-speaker) or trains and tests within the same speakers (speaker-dependent, single-speaker). Boundary: mentions in related work and reviews count as pattern matches (upper bound); a study counts under every split it reports; versions count once by key.
-- Used in: [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../../reviews/convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/)
+- Used in: [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../../reviews/convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/), [Speaker-independent Classification of Phonetic Segments from Raw Ultrasound in Child Speech](../../reviews/speaker-independent-classification-of-phonetic-segments-from-raw-ultrasound-in-child-speech/)
 
 ## ultrasound-tongue-tracker-cross-corpus-test
 
