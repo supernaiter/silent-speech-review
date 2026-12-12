@@ -3587,6 +3587,140 @@ Topics searched for this component across the whole field, and the confirmed pap
 | A generalizable speech neuroprosthesis |  |  |
 | zhang2026masbit |  |  |
 
+## multi-sensor-articulatory-pretraining-for-speech-synthesis
+
+- Table: [`multi-sensor-articulatory-pretraining-for-speech-synthesis.csv`](multi-sensor-articulatory-pretraining-for-speech-synthesis.csv) (1526 slot-filled, 187 pattern match, usual design in 58, 5 read in full)
+- Inclusion rule: Systems that synthesize speech audio or acoustic synthesis parameters from measured articulatory signals (EMA, PMA, tongue ultrasound with or without lip video, surface EMG, vocal-tract MRI), classified by the articulatory sensor data their model is trained on: one sensor type per model; several sensors recorded simultaneously from the same speakers and fused; or sensor datasets recorded separately (different speakers or sessions, no paired samples) pooled to train one model. Boundary: recognizers and classifiers, acoustic-to-articulatory inversion, text-to-speech, animation, speech modification with acoustic input, neural and video-only decoders, corpora and reviews are excluded; versions merged by title; every decoder the target cites is decided. Prior = first public before 2024-06 (target first public 2024-12); [concurrent] 2024-06 to 2025-06; [later] after 2025-06.
+- Used in: [Deep Speech Synthesis from Multimodal Articulatory Representations](../../reviews/deep-speech-synthesis-from-multimodal-articulatory-representations/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Autoencoder-Based Articulatory-to-Acoustic Mapping for Ultrasound Silent Speech Interfaces | 2019 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder |  |  |
+| Speaker dependent articulatory-to-acoustic mapping using real-time MRI of the vocal tract |  |  |
+| Ultrasound-based Articulatory-to-Acoustic Mapping with WaveGlow Speech Synthesis |  |  |
+| Digital Voicing of Silent Speech |  |  |
+| Multi-view Temporal Alignment for Non-parallel Articulatory-to-Acoustic Speech Synthesis | 2020 |  |
+| EMA2S: An End-to-End Multimodal Articulatory-to-Speech System |  |  |
+| 3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces |  |  |
+| Reconstructing Speech from Real-Time Articulatory MRI Using Neural Vocoders |  |  |
+| An Improved Model for Voicing Silent Speech |  |  |
+| Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input |  |  |
+| Adaptation of Tacotron2-based Text-To-Speech for Articulatory-to-Acoustic Mapping using Ultrasound Tongue Imaging |  |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language |  |  |
+| Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks |  |  |
+| Deep Speech Synthesis from Articulatory Representations |  |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks |  |  |
+| Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation and Domain Adversarial Training |  |  |
+| Deep Speech Synthesis from MRI-Based Articulatory Representations |  |  |
+| Style Modeling for Multi-Speaker Articulation-to-Speech |  |  |
+| Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion |  |  |
+| Towards EMG-to-Speech with a Necklace Form Factor | 2024 |  |
+| Fast, High-Quality and Parameter-Efficient Articulatory Synthesis using Differentiable DSP |  |  |
+| Deep Speech Synthesis from Multimodal Articulatory Representations | 2024 |  |
+| Conformer-based Ultrasound-to-Speech Conversion | 2025 |  |
+| Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling | 2025 |  |
+| emg2speech: synthesizing speech from electromyography using self-supervised speech models | 2026 |  |
+| Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only | 2025 |  |
+| EMG-to-Speech with Fewer Channels |  |  |
+| Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading | 2026 |  |
+| Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading |  |  |
+| MYOCODEC: A Streaming Neural Codec for Electromyography | 2026 |  |
+| F0 Estimation for DNN-Based Ultrasound Silent Speech Interfaces | 2018 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Data driven articulatory synthesis with deep neural networks | 2016 |  |
+| Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM | 2016 |  |
+| A silent speech system based on permanent magnet articulography and direct synthesis |  |  |
+| A Real-Time Silent Speech System for Voice Restoration after Total Laryngectomy | 2018 |  |
+| EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals | 2017 |  |
+| doi-10.1109-taslp-2017-2757263 | 2017 |  |
+| End-to-End Mandarin Speech Reconstruction Based on Ultrasound Tongue Images Using Deep Learning | 2025 |  |
+| Restoring speech following total removal of the larynx by a learned transformation from sensor data to acoustics | 2017 |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+| Applying DNN Adaptation to Reduce the Session Dependency of Ultrasound-Based Silent Speech Interfaces | 2020 |  |
+| Digital Voicing of Silent Speech |  |  |
+| An Improved Model for Voicing Silent Speech |  |  |
+| Permanent Magnetic Articulograph (PMA) vs Electromagnetic Articulograph (EMA) in Articulation-to-Speech Synthesis for Silent Speech Interface |  |  |
+| Silent Speech: Restoring the Power of Speech to People whose Larynx has been Removed | 2018 |  |
+| Direct Speech Synthesis from Non-audible Speech Biosignals: A Comparative Study | 2024 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| Robust Articulatory Speech Synthesis using Deep Neural Networks for BCI Applications | 2014 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder |  |  |
+| Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish | 2026 |  |
+| doi-10.21437-ssw-2023-36 | 2023 |  |
+| Exploring Language Dependency in Ultrasound-to-Speech Synthesis | 2025 |  |
+| Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control | 2026 |  |
+| doi-10.3390-app12031167 | 2022 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language |  |  |
+| doi-10.3390-s22166056 | 2022 |  |
+| Optimizing the Ultrasound Tongue Image Representation for Residual Network-Based Articulatory-to-Acoustic Mapping | 2022 |  |
+| doi-10.3390-vibration5040041 | 2022 |  |
+| Towards EMG-to-Speech with a Necklace Form Factor | 2024 |  |
+| Direct Speech Generation for a Silent Speech Interface based on Permanent Magnet Articulography | 2016 |  |
+| Direct Speech Synthesis from Non-audible Speech Biosignals: A Comparative Study | 2024 |  |
+| Ouisper: Corpus Based Synthesis Driven by Articulatory Data | 2007 |  |
+| Articulatory-based conversion of foreign accents with deep neural networks | 2015 |  |
+| Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish | 2026 |  |
+| Robust articulatory speech synthesis using deep neural networks for BCI applications | 2014 |  |
+| Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a pilot study |  |  |
+| isca-cao21_interspeech |  |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface |  |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder | 2019 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder |  |  |
+| isca-csapo20_interspeech |  |  |
+| Ultrasound-based Articulatory-to-Acoustic Mapping with WaveGlow Speech Synthesis | 2020 |  |
+| isca-csapo20b_interspeech |  |  |
+| Codebook Clustering for Unit Selection based EMG-to-Speech Conversion |  |  |
+| Investigating Objective Intelligibility in Real-Time EMG-to-Speech Conversion |  |  |
+| Articulatory synthesis using corpus-based estimation of line spectrum pairs | 2005 |  |
+| Relying on critical articulators to estimate vocal tract spectra in an articulatory-acoustic database | 2010 |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary |  |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary | 2017 |  |
+| TAP-ETS: Time Aligned Phoneme Guiding for EMG-to-Speech Synthesis | 2026 |  |
+| Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA | 2011 |  |
+| Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA |  |  |
+| isca-hueber08_interspeech |  |  |
+| Towards a Segmental Vocoder Driven by Ultrasound and Optical Images of the Tongue and Lips | 2008 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface |  |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| Conformer-based Ultrasound-to-Speech Conversion | 2025 |  |
+| Conformer-based Ultrasound-to-Speech Conversion | 2025 |  |
+| On the Role of the Tongue Region in Ultrasound-to-Acoustic Mapping | 2026 |  |
+| An Articulatory-Based Singing Voice Synthesis Using Tongue and Lips Imaging |  |  |
+| Determination of the vocal tract spectrum from the articulatory movements based on the search of an articulatory-acoustic database | 1998 |  |
+| GETS: Guiding EMG-to-Speech Synthesis via Silent Speech Recognition | 2026 |  |
+| Enhancing EMG-to-Speech via Silent-Voiced Representation Alignment | 2026 |  |
+| Articulatory-to-Acoustic Conversion with Cascaded Prediction of Spectral and Excitation Features Using Neural Networks |  |  |
+| Speech Synthesis from Articulatory Movements Recorded by Real-time MRI | 2023 |  |
+| Speaker-Independent Speech Synthesis from Real-time MRI Articulatory Data | 2026 |  |
+| DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets |  |  |
+| Neural Speaker Embeddings for Ultrasound-Based Silent Speech Interfaces |  |  |
+| Tongue2Speech: Real-Time Speech Synthesis from Tongue Ultrasound Videos via Spatiotemporal Transformers | 2026 |  |
+| Towards unsupervised articulatory resynthesis of German utterances using EMA data | 2009 |  |
+| isca-taguchi18_interspeech |  |  |
+| isca-toth09_interspeech |  |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces |  |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks |  |  |
+| Articulatory Synthesis of French Connected Speech from EMA Data | 2013 |  |
+| Deep Speech Synthesis from MRI-Based Articulatory Representations | 2023 |  |
+| Towards EMG-to-Speech with a Necklace Form Factor |  |  |
+| Conversion from Facial Myoelectric Signals to Speech: A Unit Selection Approach |  |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2025 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language | 2022 |  |
+| Optimizing the Ultrasound Tongue Image Representation for Residual Network-Based Articulatory-to-Acoustic Mapping | 2022 |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+
 ## multi-style-input-pooled-conversion-training
 
 - Table: [`multi-style-input-pooled-conversion-training.csv`](multi-style-input-pooled-conversion-training.csv) (0 confirmed, 0 candidates read, 0 unread)
