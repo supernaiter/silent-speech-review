@@ -61,15 +61,15 @@
  },
  "M06": {
   "choice": [
-   "CTC to toneless pinyin, attention GRU to Hanzi, joint fine-tuning"
+   "Pinyin-supervised CTC and translator pre-training, then joint visual-to-Hanzi training with CTC removed"
   ],
-  "field": "Whole-phrase HMMs over ten phrases; 1 prior Chinese lip-reading decoder",
-  "n": 1,
-  "matched": 1,
+  "field": "Closed-set word or phrase HMMs; 2 prior Chinese lip-reading decoders",
+  "n": 2,
+  "matched": 2,
   "matched_tier": "confirmed (unique studies)",
   "verdict": "ahead",
-  "note": "First open-vocabulary Chinese sentence lip reading; cascade gain not isolated.",
-  "sota": "[@sun2025vallrpin] (2025): CMLR CER 7.89% (toneless pinyin, LLM refinement)"
+  "note": "First open-vocabulary Chinese sentence lip reading; pinyin stage's own gain not isolated.",
+  "sota": "[@ma2022visual] (2022): CMLR CER 9.1% CMLR only, 8.1% with extra pre-training"
  },
  "M07": {
   "choice": [
