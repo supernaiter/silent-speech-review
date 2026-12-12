@@ -1,0 +1,38 @@
+{
+ "target": "arxiv-2308.08488",
+ "aliases": [],
+ "first_public": "2023-07",
+ "window": "prior before 2023-01; [concurrent] 2023-01 to 2024-01; [later] after 2024-01",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Voiced conversational Mandarin in home TV rooms (MISP2021)",
+  "M03": "Two-stage training: audio-only and video-only pre-training, then joint fine-tuning (decoupled training as in word-level front-end pre-training lineage, Petridis et al. 2018)",
+  "M04": "Voiced far-field speech, offline",
+  "M05": "Far-field 6-channel audio with WPE and GSS; far/middle-field lip video in training, far-field at test",
+  "M07": "Transformer LM from training transcripts; ROVER over four systems",
+  "M08": "Mandarin characters",
+  "M09": "None (offline)",
+  "M10": "None (offline)",
+  "M11": "MISP2021 original and updated evaluation sets, oracle segmentation",
+  "M12": "CER, one run per configuration",
+  "M13": "Not stated"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "avsr-visual-stream-auxiliary-supervision",
+   "metric": "MISP2021 far-field AVSR CER",
+   "inclusion_rule": "AVSR decoders (audio plus lip or face video, text output), re-dated against 2023-07; each labelled by whether frame-level phone, HMM-state or subword targets from forced alignment train the visual stream, and whether such a network initialises an end-to-end AVSR front end. Boundary: self-supervised cluster targets, word- or sentence-level lip-reading pre-training and data segmentation by forced alignment do not count."
+  },
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "metric": "MISP2021 far-field AVSR CER",
+   "inclusion_rule": "Same population; each labelled by cross-attention fusion: inside the encoder layers, between encoder outputs, or none; related-work mentions do not count."
+  }
+ ]
+}

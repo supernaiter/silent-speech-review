@@ -1,0 +1,20 @@
+# Triage of the independent evaluation: arxiv-2308.08488
+
+Summary: 9 findings. 8 accepted, 1 accepted in part, 0 rejected.
+
+| # | Severity | Decision | Reason | Where fixed |
+|---|---|---|---|---|
+| 1 | Major | Accept | The NIO system report (MISP2021 Track 2) states that the final model averages the top-10 checkpoints on the development set, and that this result reaches 25.07%. It is one model, not a combination. Matched single against single, the paper trails by 1.14 points (26.21 vs 25.07); only the four-system ROVER leads, by 0.49. | Verdict (first sentence); claims bullet on ROVER (four systems against one); NIO question removed; verdict.json and the per-review verdict copy short, position, standing (at_publication "below the best", single-system task, prior_best cites xu2022channel and xu2022niotr); extra.json standing and open_items; refs.json xu2022niotr; notes n1; slots M12 note; row key_result and limitations |
+| 2 | Major | Accept | Chen et al. 2021 (arXiv:2009.09561, the target's ref. 33) pre-trains the same conv3d+ResNet-18 extractor on frame-level CI phone labels (Sec. 2.3) and keeps it frozen in the enhancement network (Fig. 3 caption). Together with the 2022 hybrid MISP2021 state targets, the end-to-end initialisation is one further step on the group's recipe. It is shown once and gains 0.56 points in one run, so it is standard. Hearing Lips (frame-level distillation) is added as a precedent outside the population. Afouras et al. 2020 was not added because it is not needed for the verdict. | Verdict; M02 section (new paragraph, closes "Standard."); Appendix M02; slots M02 verdict standard; extra.json verdicts and verdict_basis; M02 audit (same_group_priors, read_fulltext, outside_population_priors, usual_approach note); refs chen2021embedding, zhao2020hearing; notes p10, p10b, p10c, p11 |
+| 3 | Major | Accept in part | Confirmed at the abstract: Lee et al. 2020 (doi:10.3390/app10207263, target ref. 34) uses both video-query and audio-query attention, and Wei et al. 2020 (arXiv:2008.02686) describes one-way or two-way in-encoder interactions. "All let audio query video" is removed, and the CMFE-specific element is narrowed to the pooled multi-layer visual memory fed to the late audio layers (Eq. 3). Not done: adding them to the 139-study population. They are outside the collection, so they carry no collection identifiers and the population counts cannot include them. They are reported as prior designs outside the collection instead, and the count stays 139. The standard verdict holds. | M06 Usual approach and specific-element sentence; Verdict; Appendix M06; slots M06 note; extra.json prior_outside_collection; M06 audit usual_approach note; refs lee2020dual, wei2020attentive; notes l1, w1 |
+| 4 | Minor | Accept | Query Vision modifies only the layers of the speaker-differentiating encoder, for two-talker speech ([7] Sec. 3.1). | M06 Usual approach; Appendix M06; M06 audit candidate reason |
+| 5 | Minor | Accept | M2S-AVSR reaches 21.95% with one model on the same set (Table IV). | M06 State of the art (21.95%, with 22.13% kept as the best result without extra data); slots M06 sota; M06 audit state_of_the_art and read_fulltext |
+| 6 | Minor | Accept | 26.21% is in Sec. III-B2. | Verdict location now "Sec. III-B2, III-B3" |
+| 7 | Minor | Accept | Recognition CER is not alignment error, and the hybrid system used WPE and BeamformIt while the target's end-to-end models used GSS. | Claims bullet reworded as an inference that names the front-end difference; notes p1f |
+| 8 | Minor | Accept | The note sentence is a process note, and finding 1 makes it wrong. | extra.json verification status and open_items rewritten with the single-model fact and its source |
+| 9 | Minor | Accept | The headline now separates combination from single model. | verdict.json and the per-review verdict copy short |
+
+Gates after the fixes:
+- check_review: 0 FAIL, read-budget WARN only.
+- verify_quotes: 0 missing. The unchecked entries are the NIO report and the Lee and Wei abstracts, which have no source text in the collection.
+- audit_tally: OK for M02 and M06.
