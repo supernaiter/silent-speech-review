@@ -143,12 +143,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
+- [EEG decoding of spoken words in bilingual listeners: from words to language invariant semantic-conceptual representations](../eeg-decoding-of-spoken-words-in-bilingual-listeners/) (2015). First EEG decoding of heard words across languages: 0.511 vs chance 0.5 in one window, a design taken from fMRI; a later EEG study with read words found no transfer.
 - [Speech Reconstruction from Human Auditory Cortex with Deep Neural Networks](../speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks/) (2015). First deep-network decoder of heard speech from intracranial recordings: correlation 0.69 vs 0.58 linear on the same data; now superseded by listener-scored decoders. No per-patient result.
 - [A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech](../a-communication-paradigm-using-subvocalized-speech-translating-brain-signals-into-speech/) (2016). Subvocal action and SVM decoder are standard; evaluation is behind: no chance level or per-subject result, and 80–92% is one-vs-rest accuracy (implied 5-class 0.44).
 - [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/) (2016). Decoding standard: fMRI-prior EEG source currents, new against 11 prior speech decoders, beat raw sensors in 10 people, with no filtered baseline; own fMRI alone adds nothing over others'.
 - [Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS](../fully-implanted-brain-computer-interface-in-a-locked-in-patient-with-als/) (2016). Skin-closed ECoG implant used at home without investigators: standard, one user, skin-closed telemetry predates it; main-text 89% spelling accuracy pools inactive steps, no chance level.
 - [Neural speech recognition: continuous phoneme decoding using spatiotemporal representations of human cortical activity](../neural-speech-recognition-continuous-phoneme-decoding-using-spatiotemporal-representations-of-human/) (2016). ASR decoding and phoneme LM on heard-speech ECoG: standard, with ECoG precedents of 2015. Electrodes chosen on the test set; LM effect not isolated from smoothing.
-- [Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces](../real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces/) (2016). Closed-loop EMA synthesis and linear speaker calibration extend the authors' uncited one-speaker 2015 pilot to four speakers; closed-loop output is scored only by forced choice.
 
 ---
 
