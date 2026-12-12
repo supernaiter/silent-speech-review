@@ -1,0 +1,34 @@
+{
+ "target": "isca-marcheret04-interspeech",
+ "first_public": "2004-10",
+ "window": "prior before 2004-04; [concurrent] 2004-04 to 2005-04; [later] after 2005-04",
+ "setting": "audio-visual speech recognizers (acoustic speech plus lip or face video combined for recognition); one population for all slots",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "voiced connected digits, IBM studio-DIGIT corpus of the group",
+  "M02": "word transcripts",
+  "M03": "context-dependent HMMs trained on clean data; co-occurrence maps counted on the training set",
+  "M04": "voiced speech, offline; babble added to test audio",
+  "M05": "microphone plus full-face video, 64x64 mouth region",
+  "M07": "connected-digit vocabulary",
+  "M08": "digit strings",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "corpus transcripts",
+  "M12": "WER at three SNRs on 623 utterances, one run each",
+  "M13": "Gaussians evaluated per frame; no timing"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "av-recognizer-visual-stream-likelihood-cost",
+   "inclusion_rule": "Audio-visual speech recognizers first public before 2005-05, labelled for how the decoder handles the cost of scoring the visual stream: cross-stream selection of Gaussians or states, audio-generated lattices constraining the search for cost, cost noted without reduction, or none.",
+   "pattern": "full-text scan of dated audio-visual studies plus ledger keyword pattern for audio-visual recognition and multi-stream HMMs",
+   "design_field": "decoder treatment of visual-stream likelihood cost",
+   "metric": "visual Gaussians evaluated per frame at matched WER; WER on the same test set"
+  }
+ ]
+}
