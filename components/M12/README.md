@@ -1014,6 +1014,41 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddin | 2026 |  |
 | Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddin | 2026 |  |
 
+## heard-speech-eeg-decoder-absolute-score-reported
+
+- Table: [`heard-speech-eeg-decoder-absolute-score-reported.csv`](heard-speech-eeg-decoder-absolute-score-reported.csv) (6960 slot-filled, 316 pattern match, usual design in 3, 6 read in full)
+- Inclusion rule: Closed-set decoders that identify heard speech (phonemes, syllables, vowels, consonants, words, sentences or segments, including match-mismatch of heard segments) from scalp EEG or MEG, with trained classifiers or templates, first public before 2025-03-02. Boundary: imagined, produced, read or typed speech, intracranial or animal recordings, envelope or spectrogram reconstruction scored by correlation, text generation, attention decoding, neurophysiology or ERP studies without a decoder, datasets without a decoder and reviews are excluded; versions of one study count once; works the target cites are screened by the same rule. Prior = first public before 2024-03-02 (22 unique studies); [concurrent] 2024-03-02 to 2025-03-02. One population for M05 and M12. Design label: the study states an absolute decoding score (accuracy or AUC) for its decoder.
+- Used in: [Transcranial Magnetic Stimulation Facilitates Neural Speech Decoding](../../reviews/transcranial-magnetic-stimulation-facilitates-neural-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Decoding speech perception from non-invasive brain recordings | 2023 |  |
+| Discrimination of speech stimuli based on neuronal response phase patterns depends on acoustics but not comprehension | 2010 |  |
+| Extracting Different Levels of Speech Information from EEG Using an LSTM-Based Model | 2021 |  |
+| Relating the Fundamental Frequency of Speech with EEG Using a Dilated Convolutional Network |  |  |
+| Enhancing the EEG Speech Match Mismatch Tasks With Word Boundaries | 2023 |  |
+| Phase patterns of neuronal responses reliably discriminate speech in human auditory cortex | 2007 |  |
+| Auditory cortex tracks both auditory and visual stimulus dynamics using low-frequency neuronal phase modulation | 2010 |  |
+| EEG phase patterns reflect the selectivity of neural firing | 2013 |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Brain wave recognition of words | 1997 |  |
+| Decoding Speech Perception by Native and Non-Native Speakers Using | 2013 |  |
+| EEG decoding of spoken words in bilingual listeners | 2015 |  |
+| Vowel decoding from single-trial speech-evoked electrophysiological responses: A feature-based machine learning approach | 2017 |  |
+| Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks | 2021 |  |
+| Subject-independent classification of Japanese spoken sentences by multiple frequency bands phase pattern of EEG response during speech perception | 2017 |  |
+| EEG-based classification of natural sounds reveals specialized responses to speech and music | 2020 |  |
+| A comparison of oscillatory characteristics in covert speech and speech perception tasks | 2020 |  |
+| Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks | 2021 |  |
+| Neural correlates of categorical perception of speech | 2021 |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Speech recognition from MEG data using covariance filters | 2023 |  |
+| Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset |  |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Data-driven machine learning models for decoding speech categorization from evoked brain responses | 2020 |  |
+| Exploratory methods for high-performance EEG speech decoding | 2021 |  |
+
 ## heard-speech-unit-eeg-selection-and-test-data
 
 - Table: [`heard-speech-unit-eeg-selection-and-test-data.csv`](heard-speech-unit-eeg-selection-and-test-data.csv) (6960 slot-filled, 316 pattern match, usual design in 3, 7 read in full)
