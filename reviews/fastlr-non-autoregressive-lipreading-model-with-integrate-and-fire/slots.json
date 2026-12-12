@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced speech video: LRS2 and GRID"
+  ],
+  "field": "Voiced speech video corpus",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Back end trained on LRS2 pretrain and main sets only; the LRS2 front end was pretrained on MV-LRS (Sec. 4.2).",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Text transcripts only"
+  ],
+  "field": "Text only",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "The auxiliary autoregressive decoder and CTC head are trained on the same transcripts.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Joint CTC and autoregressive auxiliary training, then a non-autoregressive stage"
+  ],
+  "field": "Hybrid CTC/attention training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Repeats the hybrid CTC/attention recipe [@petridis2018hybrid]; without the auxiliary task the I&F model does not converge (Table 6).",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Offline, voiced speech video"
+  ],
+  "field": "Offline recognition",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Mouth crops; frozen MV-LRS-pretrained front end (LRS2)"
+  ],
+  "field": "Mouth video, pretrained CNN front end",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Front end released by Afouras et al., pretrained on non-public MV-LRS.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Integrate-and-fire length prediction, parallel decoder"
+  ],
+  "field": "Autoregressive attention or transducer decoder; CTC output layer in 6 of 13",
+  "n": 13,
+  "matched": 8,
+  "matched_tier": "confirmed",
+  "verdict": "standard",
+  "note": "New to lip reading (no earlier lip reader predicts length without CTC, Appendix) but transferred from translation and audio ASR; 73.2% WER without rescoring trails the earlier parallel CTC decoders (64.8%, 65.0%), whose back ends also saw MV-LRS; the CTC head on FastLR's own encoder is not reported.",
+  "sota": "[@yeo2026diffusion] [later] 16.8% LRS2 WER, 7B diffusion-LLM decoder on USR 2.0 Huge encoder, 223 h LRS2 fine-tuning (2026)"
+ },
+ "M07": {
+  "choice": [
+   "Nine length variants rescored by the TM-seq2seq decoder"
+  ],
+  "field": "External language model in beam search",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Lowers WER from 73.2% to 67.2% and the speedup from 11.94x to 5.81x (Table 5); no comparison with language-model fusion of a CTC path.",
+  "sota": "[@yeo2026diffusion] [later] length-candidate reranking, 16.8% (2026)"
+ },
+ "M08": {
+  "choice": [
+   "1k BPE subwords (LRS2); characters (GRID)"
+  ],
+  "field": "Character output",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Authors call BPE rare in lip reading (Sec. 3.5); BPE alone moves WER from 93.1% to 75.7% in the ablation chain (Table 6).",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "–",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "–",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Dataset transcripts"
+  ],
+  "field": "Corpus transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One WER per system; own autoregressive baseline at 61.7%"
+  ],
+  "field": "One error rate per system",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "The 5.5-point gap is to the authors' reproduction, weaker than the published model by their own account (footnote 5).",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "GPU latency, batch size 1, front end excluded"
+  ],
+  "field": "Parameter counts or batch timing",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "No latency for a CTC decoder, the relevant parallel comparator; earlier CTC timing in [@afouras2018deeplip].",
+  "sota": "–"
+ }
+}

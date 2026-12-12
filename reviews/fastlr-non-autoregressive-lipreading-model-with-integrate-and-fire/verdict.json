@@ -1,0 +1,12 @@
+{
+ "short": "Lip reader predicting transcript length, then all tokens in one pass: 67.2% WER on LRS2, behind the best model (48.3%) and earlier parallel CTC decoders (64.8%); never tested against its own CTC head.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRS2 visual-only sentence lip reading, test set WER",
+  "paper": "67.2% with rescoring by an autoregressive teacher, 73.2% without; back end trained on LRS2 only, front end pretrained on MV-LRS [@liu2020fastlr]",
+  "prior_best": "48.3% TM-seq2seq with external language model, MV-LRS sentence pretraining [@afouras2018deepavsr]; best earlier parallel decoder 64.8% (FC-15 CTC, greedy) [@afouras2018deeplip]",
+  "today": "[later] 12.6% USR 2.0, 656 h labelled + 2,649 h unlabelled [@haliassos2026usr2]; best non-autoregressive 16.8% [@yeo2026diffusion]",
+  "basis": "The earlier models used MV-LRS sentences that FastLR's back end did not, so the matched comparison is the authors' own autoregressive reproduction at 61.7%, 5.5 points better; no comparison exists with a CTC decoder on the same encoder."
+ },
+ "position": "On the LRS2 visual-only test set, FastLR's 67.2% WER (73.2% without rescoring) [@liu2020fastlr] was below the best earlier result, 48.3% for TM-seq2seq with a language model [@afouras2018deepavsr], and below the earlier parallel CTC decoders, 64.8% greedy [@afouras2018deeplip] and 65.0% without a language model [@afouras2018deepavsr]; today the best is the [later] 12.6% of USR 2.0 [@haliassos2026usr2], and the best non-autoregressive lip reader reaches 16.8% [@yeo2026diffusion] [later]. The decoder (M06) is new to lip reading, since none of the 13 earlier sentence-level lip readers in the Appendix predicts the output length and fills every position without CTC, but standard by result: it is borrowed from audio ASR, trails the earlier parallel CTC decoders, and is never compared with the CTC head on its own encoder (Section 4.5). The autoregressive-teacher rescoring (M07) is standard N-best rescoring that buys 6 points of WER by halving the speedup (Table 5). The claim of no data beyond GRID and LRS2 (Section 4.6) does not hold for LRS2, whose front end was pretrained on MV-LRS (Section 4.2)."
+}
