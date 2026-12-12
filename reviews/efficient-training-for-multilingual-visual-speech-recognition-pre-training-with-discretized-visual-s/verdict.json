@@ -1,0 +1,12 @@
+{
+ "short": "New best mTEDx lip-reading WER in four languages with one model (42.7% vs 56.3% Spanish); gains come mostly from more labels and a multilingual encoder; the time saving is unproven.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "mTEDx visual-only WER, Spanish, Italian, French and Portuguese test sets (LRS3 English as secondary)",
+  "paper": "42.7 / 49.7 / 55.2 / 50.6% WER, one model, no external language model (Table 7); LRS3 24.4%",
+  "prior_best": "56.3 / 57.4 / 66.2 / 61.5% WER, best of ten runs with an external language model, one model per language [@ma2022multiple]; LRS3 19.1% with an external language model, best public-data result [@ma2023autoavsr]",
+  "today": "no lower later visual-only mTEDx result; [concurrent] per-language models on the same automatic labels: 45.7 / 51.8 / 58.3 / 47.9% [@yeo2024whisperlabels]",
+  "basis": "Same mTEDx tests and metric; the comparison is conservative on run selection and language model (Ma et al. best-to-mean gap at most 0.8 points, against leads of 7.7 to 13.6 points) but not on data: the paper trains on 384 instead of 87 Spanish hours, most of them automatic labels, and against the concurrent per-language models with the same labels it leads in three of four languages."
+ },
+ "position": "On the mTEDx visual-only tests the paper's [@kim2024efficient] one model set new best word error rates (WER) against earlier work, 42.7% Spanish, 49.7% Italian, 55.2% French and 50.6% Portuguese against Ma et al.'s best-of-ten 56.3%, 57.4%, 66.2% and 61.5% [@ma2022multiple], and no later visual-only mTEDx result is lower (Appendix); on LRS3 English its 24.4% trailed the best public-data result, Auto-AVSR's 19.1% with an external language model [@ma2023autoavsr]. The training regime (M03) is ahead by design: none of the 16 earlier multilingual lip-reading studies served several languages at sentence level with one video-only model (Appendix). The unit input (M06) is standard: discretized self-supervised tokens already fed speech recognizers for the same efficiency reason [@chang2023discretized], and on matched labels the units move WER by 0.5 to 2.4 points on four languages and not at all on English (Table 5). The [concurrent] per-language models of Yeo et al. [@yeo2024whisperlabels], on the same labels, differ from the paper's no-unit ablation by -0.6, +0.3, -2.1 and +3.2 points (Es, It, Fr, Pt; Tables 5 and 7)<!--calc-->, which points to labelled hours and the multilingual encoder as the main source of the lead. The weakest claim is efficiency (Sec. 4.2, Table 3)."
+}
