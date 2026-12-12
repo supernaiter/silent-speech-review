@@ -1,0 +1,12 @@
+{
+ "short": "New best lip-reading WER on LRS3 at release (12.8% vs 17.0%), still the lowest in 2026; the gain comes from training throughput and 100k private hours, not better visual features.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 test-set visual-only WER, no external language model",
+  "paper": "12.8%",
+  "prior_best": "17.0% [@serdyuk2022vitfront]",
+  "today": "12.8% [@chang2023conformers] (lowest in [@yeo2026dllmvsr]); public data 17.6% [@haliassos2026usr2]",
+  "basis": "Same task, test set and decoder family; the prior best used 90k instead of 100k hours of YouTube data."
+ },
+ "position": "At first public (2023-02) the 12.8% visual-only WER of this paper [@chang2023conformers] on the LRS3 test set without an external language model was a new best against the 17.0% of the same group's ViT front end [@serdyuk2022vitfront], and a 2026 comparison table still lists it as the lowest LRS3 lip-reading WER [@yeo2026dllmvsr]; the best public-data system today stands at 17.6% [@haliassos2026usr2]. The one changed component, the visual front end and the parameter budget behind it (M06), is ahead on result, but the gain belongs to training throughput, not to better visual features: the authors' own ViT Conformer trained for 18 days reaches 13.2% (§5.1). The 12.8% versus 17.0% comparison also adds 10k private hours and nearly doubles the encoder (Tables 1-2). Evaluation (M12) follows the field's one-run habit, and that matters here because the remaining 0.4-point gap to the long-trained ViT is the paper's only matched WER comparison. The audio-visual 0.9% \"state of the art\" ties the group's [concurrent] VGG Conformer [@chang2022robustness], and the diarization gains rest on 11 internal hours with no interval."
+}
