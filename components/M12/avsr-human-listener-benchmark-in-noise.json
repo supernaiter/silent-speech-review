@@ -1,0 +1,392 @@
+{
+ "topic": "avsr-human-listener-benchmark-in-noise",
+ "slot": "M12",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(human|listener|perceiver|participant)[^|]{0,100}(audio[- ]?visual|audiovisual|\\bAV\\b)[^|]{0,100}(machine|automatic|ASR|AVSR|recogni[sz]er|HMM)|(machine|automatic|ASR|AVSR|recogni[sz]er|HMM)[^|]{0,100}(audio[- ]?visual|audiovisual|\\bAV\\b)[^|]{0,100}(human|listener|perceiver)",
+ "scope": "ledger",
+ "fulltext_pattern": "(human|normal[- ]hearing|untrained)\\s+(listeners|subjects|participants|perceivers|observers)[^.]{0,160}(audio[- ]?visual|audiovisual|bimodal)[^.]{0,200}(recogni[sz]er|ASR|automatic|machine|HMM|system)",
+ "inclusion_rule": "Include speech recognizers that take lip or face video (alone or with audio) and whose own experiment measures human listeners or viewers on the same test material and scores both with the same measure. Boundary: human figures quoted from other papers, perception studies with no recognizer, and machine and human results on different stimuli are excluded; studies whose \"human\" is a noise type are excluded; versions count once; the target is excluded. Video-only lip-reading comparisons are also tabulated in the topic table M12/human-lipreader-baseline, which treats this target as a boundary case.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8381,
+  "slot_filled_unique": 6960,
+  "string_match_folders": 7,
+  "string_match_unique": 5,
+  "fulltext_only_folders": 1
+ },
+ "ledger_tally": {
+  "design_slot": "M12",
+  "design_slot_fill": 0.932,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "metric_value=0.9",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "hal-4801000-avsrgap",
+     "arxiv-2203.07996"
+    ]
+   },
+   {
+    "design": "metric_value=2.3",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2203.07996",
+     "arxiv-2412.17129"
+    ]
+   },
+   {
+    "design": "metric_value=6.0",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2203.07996",
+     "arxiv-2412.17129"
+    ]
+   },
+   {
+    "design": "metric_value=224",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2203.07996",
+     "arxiv-2412.17129"
+    ]
+   },
+   {
+    "design": "metric_value=25",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2203.07996",
+     "arxiv-2412.17129"
+    ]
+   },
+   {
+    "design": "metric_value=28",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-ma09_avconsonant",
+     "arxiv-2203.07996"
+    ]
+   },
+   {
+    "design": "metric_value=5",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "hal-4801000-avsrgap",
+     "arxiv-2203.07996"
+    ]
+   },
+   {
+    "design": "metric_value=3.7",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2203.07996",
+     "arxiv-2412.17129"
+    ]
+   },
+   {
+    "design": "metric_value=5.9",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2203.07996",
+     "arxiv-2412.17129"
+    ]
+   },
+   {
+    "design": "evaluation_mode=offline",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "hal-4801000-avsrgap",
+     "isca-potamianos01_eurospeech"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "effective SNR|SNR gain",
+  "better": "higher"
+ },
+ "sota_candidates": [],
+ "recall_sample": [
+  "pmc-12843577-avsinrev"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2203.07996",
+   "key": "t:leveragingunimodalselfsupervisedlearningformultimodalaudiovisualspeechrecognitio",
+   "title": "Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "on | Study.research_objective=plug pretrained unimodal front-ends (MoCo v2 visual + wav2vec2.0 audio) into TM-CTC-style AVSR; WER on LRS2 AO/VO/AV, ablations, babble+human noise, low-resource 28h. | task_family=sentence_recognition | extra.Task.scope=WER LRS2 {AO,VO,AV} x {clean,0/5dB babbl",
+   "decision": "exclude",
+   "reason": "The \"human\" condition is a noise type (babble and human noise); no human listeners."
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "key": "t:uncoveringthevisualcontributioninaudiovisualspeechrecognition",
+   "title": "Uncovering the Visual Contribution in Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "(p<0.01/p<0.001)', 'test': 'LRS2 test 0.5h; pink noise; occlusion segments'} | Claim.claim_scope=Best-WER system (Auto-AVSR) has lowest SNR gain; worst-WER (AVEC) highest gain + significant VO/AV MaFI corr at low SNR; AVSR temporal visual reliance mismatches human (early-cue) advantage; recommend reporting effective SNR gains. | Study.unit_of_analysis=All model results are evaluati",
+   "decision": "exclude",
+   "reason": "[later] (2024-12). Measures effective SNR gains of three AVSR systems on LRS2 and LRS3 and compares them with the human figure of the target; no listeners tested."
+  },
+  {
+   "pid": "hal-4801000-avsrgap",
+   "key": "t:multimodalintegrationinaudiovisualspeechrecognitionhowfararewefromhumanlevelrobu",
+   "title": "Multimodal Integration in Audio-Visual Speech Recognition: How Far Are We From Human-Level Robustness?",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "WER 2018-2024 AV 7.2->0.9%, V-only 55.1->19.1% | Reference.reference_kind=verbatim_transcript | claim=preliminary: SOTA AVSR (AV-HuBERT) falls short of human multimodal-integration robustness, particularly under visual noise | technical_limits=workshop preliminary results; onl",
+   "decision": "include",
+   "reason": "[later] (2024). Five online participants and AV-HuBERT judge the same /ba/-/da/ audio-visual stimuli (syllable level)."
+  },
+  {
+   "pid": "isca-ma09_avcon",
+   "key": "t:humanaudiovisualconsonantrecognitionanalyzedwiththreebimodalintegrationmodels",
+   "title": "Human Audio-Visual Consonant Recognition Analyzed with Three Bimodal Integration Models",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "speech 2009 | review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=measure human AV consonant recognition across SNRs and compare against FLMP, POSTL and HMM/MSHMM integration predictions | Study.unit_of_analysis=10 normal-hearing subjects; /a/-C-/a/ nonsense VCV words (17 consonant",
+   "decision": "include",
+   "reason": "[later] (2009-09). Ten normal-hearing listeners and HMM / multi-stream HMM recognizers on the same /a/-C-/a/ nonsense-word recordings across SNRs (consonant level)."
+  },
+  {
+   "pid": "isca-ma09_avconsonant",
+   "key": "t:humanaudiovisualconsonantrecognitionanalyzedwiththreebimodalintegrationmodels",
+   "title": "Human Audio-Visual Consonant Recognition Analyzed with Three Bimodal Integration Models",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "h SNR; observed % correct vs model-predicted; MAP-estimated confusion probabilities | EvaluationRun.execution_artifacts=human A 72..49%, V 28%, AV 77..66% across 0..-9dB; FLMP predicts 89..78 (overestimate), POSTL 74..59 (underestimate), MSHMM 90..82 | extra.Output.output_kind=consonant confusion matrices + per-SNR recognition scores for humans and models | Cla",
+   "decision": "exclude",
+   "reason": "Another version of isca-ma09_avcon."
+  },
+  {
+   "pid": "isca-ma09_interspeech",
+   "key": "t:humanaudiovisualconsonantrecognitionanalyzedwiththreebimodalintegrationmodels",
+   "title": "Human Audio-Visual Consonant Recognition Analyzed with Three Bimodal Integration Models",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "gn=controlled_experiment | Study.research_objective=evaluate computational models of bimodal speech integration against human AV consonant recognition in noise — FLMP and POSTL confusion-matrix models plus signal-feature HMM/MSHMM recognizers as ideal integrators, measuring how efficiently humans fuse audio and visual cues | Study.unit_of_analysis=",
+   "decision": "exclude",
+   "reason": "Another version of isca-ma09_avcon."
+  },
+  {
+   "pid": "isca-potamianos01_eurospeech",
+   "key": "t:largevocabularyaudiovisualspeechrecognitionbymachinesandhumans",
+   "title": "Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eps, A-then-AV block design | claim=both machines and humans gain ~6dB effective SNR from vision at 10dB reference, but machines gain more at low SNR (46% rel @-1.6dB) and humans more at high/medium SNR; below ~4dB automatic AV recognition beats audio-only human perception | technical_limits=human study small: 14+10 listeners, single-speaker sequences, obscure proper names, 30% n",
+   "decision": "exclude",
+   "reason": "Target."
+  },
+  {
+   "pid": "pmc-12843577-avsinrev",
+   "key": "t:audiovisualspeechinnoisetestsforevaluatingspeechreceptionthresholdsascopingrevie",
+   "title": "Audio-visual speech-in-noise tests for evaluating speech reception thresholds: A scoping review.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "Review of audio-visual speech-in-noise tests for people; no recognizer."
+  }
+ ],
+ "usual_approach": {
+  "design": "no human listeners measured on the recognizer's own test material",
+  "n": 25,
+  "tier": "pattern match",
+  "population_unique": 26,
+  "pids": [
+   "oa-W3099202502",
+   "isca-dupont98_icslp",
+   "isca-luettin96_icslp"
+  ],
+  "note": "25 of 26 prior recognizers measure no human panel on their own material; the one that does (Movellan 1995) tests silent video of four digits; 0 of 26 test listeners with audio in noise on the recognizer's material"
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-potamianos01_eurospeech",
+   "role": "target",
+   "loc": "Secs. 1-6; Figs. 1-2",
+   "quote": "direct comparisons between machine and human audio-visual LVCSR have never before been performed",
+   "by": "large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans"
+  },
+  {
+   "pid": "oa-W3099202502",
+   "role": "prior",
+   "loc": "Abstract; Table 5.6",
+   "quote": "ac hiev e h uman lev els of p erformance",
+   "by": "large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans",
+   "note": "goal statement only; no listener test"
+  },
+  {
+   "pid": "isca-czap00_icslp",
+   "role": "prior",
+   "loc": "Secs. 2.2-2.3",
+   "quote": "subjects were 78 university students without prior phonetic",
+   "by": "large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans"
+  },
+  {
+   "pid": "isca-luettin96_icslp",
+   "role": "prior",
+   "loc": "Sec. 7",
+   "quote": "equivalent to the performance achieved by humans with no lipreading knowledge which were asked to lipread on the same database",
+   "by": "large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans"
+  },
+  {
+   "pid": "isca-potamianos03_avsp",
+   "role": "sota",
+   "loc": "Sec. 5.4; Fig. 8",
+   "quote": "The resulting system achieves approximately an 8 dB effective SNR gain over audio-only ASR at 10 dB.",
+   "by": "large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans",
+   "note": "[later]"
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "role": "sota",
+   "loc": "Sec. IV-A",
+   "quote": "none reached this level of effective SNR gain when compared at 10 dB",
+   "by": "large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans",
+   "note": "[later]"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 2,
+  "found": 1,
+  "recall": 0.5,
+  "missed": [
+   "isca-czap00_icslp"
+  ]
+ },
+ "recall_sample_check": {
+  "read": 1,
+  "same_design": 0,
+  "note": "the one keyword match outside the record keywords is a review of human speech-in-noise tests"
+ },
+ "population": {
+  "definition": "one filtered decoder population: lip-reading, visual-only and audio-visual speech recognizers whose study record names camera input with lip reading, VSR or AVSR, or whose title names a lip-reading or audio-visual speech term, plus four audio-visual recognizers of 1997 and one of 2000 whose records lack those terms (isca-krone97_avsp, isca-jourlin97_avsp, isca-rogozan97_avsp, isca-potamianos97_avsp, isca-czap00_icslp); perception, synthesis, tracking and coding studies removed by a checked list and a recognizer-term filter; isca-niyogi99_avsp removed (no recognition result); versions merged by record key and real title; target excluded; Movellan 1995 added from outside the collection through the citation in isca-luettin96_icslp",
+  "window": "dated against 2001-09 (Eurospeech 2001, Aalborg, 3-7 September 2001): prior = first public before 2001-03; [concurrent] = 2001-03 to 2002-03; [later] = after 2002-03",
+  "prior_n": 26,
+  "prior_in_collection": 25,
+  "prior_outside_collection": [
+   "movellan1995visual (NIPS 7, 1995)"
+  ],
+  "prior_audio_visual": 16,
+  "prior_visual_only": 10,
+  "concurrent_n": 8,
+  "unresolved_n": 0
+ },
+ "design_counts_prior": {
+  "denominator": 26,
+  "humans_measured_on_the_recognizers_own_test_material": 1,
+  "of_which_with_audio_and_noise": 0,
+  "human_figure_quoted_from_another_paper_on_the_same_database": 3,
+  "human_audio_visual_panel_in_noise_on_other_stimuli": 1,
+  "background_statement_about_human_perception_only": 5,
+  "no_human_panel_and_no_keyword_match": 16,
+  "note": "labels from main-text keyword matches (human, listeners, subjects, perceivers, viewers, participants near perception, transcription, identification or lip-reading words), each read at the matching passage; reference lists removed",
+  "audio_visual_recognizers_with_listener_test_on_own_material": "0 of 16"
+ },
+ "design_pids": {
+  "humans_measured_on_the_recognizers_own_test_material": [
+   "movellan1995visual (visual-only, four digits, no noise)"
+  ],
+  "human_figure_quoted_from_another_paper_on_the_same_database": [
+   "isca-luettin96_icslp",
+   "isca-baldwin99_avsp",
+   "avsp99-movellan99_avsp"
+  ],
+  "human_audio_visual_panel_in_noise_on_other_stimuli": [
+   "isca-czap00_icslp (78 listeners judge VCV and CVC words with noisy audio and lip, mouth, face or ellipse displays; the machine is a visual-only vowel recognizer on one speaker)"
+  ],
+  "background_statement_about_human_perception_only": [
+   "isca-andreobrecht97_avsp",
+   "isca-duchnowski94_icslp",
+   "isca-gao00c_icslp",
+   "isca-heckmann00_icslp",
+   "isca-potamianos00c_icslp"
+  ],
+  "no_human_panel_and_no_keyword_match": [
+   "doi-10.21437-icslp.2000-468",
+   "isca-chandramohan96_icslp",
+   "isca-dupont98_icslp",
+   "isca-matthews96_icslp",
+   "isca-matthews98_avsp",
+   "isca-meier97_avsp",
+   "isca-miyajima00_icslp",
+   "isca-vogt97_avsp",
+   "isca-watanabe90_icslp",
+   "oa-W3099202502",
+   "openaccess_avsp_talle99",
+   "w1502046690-nitech",
+   "isca-krone97_avsp",
+   "isca-jourlin97_avsp",
+   "isca-rogozan97_avsp",
+   "isca-potamianos97_avsp"
+  ],
+  "concurrent_with_human_panel": [],
+  "concurrent_background_statement_only": [
+   "isca-gurbuz01_eurospeech",
+   "isca-heckmann01_avsp"
+  ],
+  "later_same_design": [
+   "isca-ma09_avcon (consonants)",
+   "hal-4801000-avsrgap (syllables)"
+  ],
+  "outside_the_collection_cited_by_the_target": [
+   "Teissier et al. 1999 (target ref. 2), fusion models on a noisy-vowel recognition task",
+   "Robert-Ribes et al. 1996 (target ref. 11), placed by the target below word level",
+   "Lippmann 1997 (target ref. 12), audio-only machines and humans",
+   "Summerfield 1979 (target ref. 15), human audio-visual perception at one SNR without a recognizer"
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "isca-potamianos03_avsp",
+  "year": 2003,
+  "timing": "later",
+  "confirmed_in_text": true,
+  "metric": "machine effective SNR gain at the 10 dB audio-only reference on the same IBM ViaVoice large-vocabulary task, babble noise, matched training (hybrid fusion); no later study re-measures listeners on this material, and on LRS2 / LRS3 three current systems are measured on LRS2 / LRS3 without listeners, the best-WER system with the smallest gain (arxiv-2412.17129)",
+  "value": 8,
+  "unit": "dB effective SNR gain"
+ },
+ "used_by": [
+  "large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans"
+ ],
+ "read_fulltext_outside_collection": [
+  {
+   "pid": "movellan1995visual",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "To compare these results with human performance, 9 subjects were tested on the same sample.",
+   "by": "large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans",
+   "note": "outside the collection; NIPS 7 proceedings PDF"
+  }
+ ]
+}

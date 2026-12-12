@@ -1,0 +1,42 @@
+{
+ "target": "isca-potamianos01_eurospeech",
+ "first_public": "2001-09",
+ "slots": {
+  "changed": {
+   "M06": "full audio-visual decoding of large-vocabulary speech with HiLDA features, across noise levels and training conditions",
+   "M12": "human listener benchmark (audio-only and audio-visual) on the recognizer's own corpus across SNRs; effective SNR gain"
+  },
+  "incidental": {},
+  "inherited": {
+   "M01": "IBM ViaVoice corpus of the 2000 workshop",
+   "M02": "training procedure of the group's earlier system",
+   "M03": "noise-matched training as in the workshop",
+   "M04": "offline read speech",
+   "M05": "frontal face video and microphone",
+   "M07": "workshop decoder lexicon",
+   "M08": "word output",
+   "M11": "script references",
+   "M09": "not applicable",
+   "M10": "not applicable",
+   "M13": "not applicable"
+  }
+ },
+ "topics": [
+  {
+   "slot": "M12",
+   "topic": "avsr-human-listener-benchmark-in-noise",
+   "inclusion_rule": "Recognizers taking lip or face video whose own experiment measures human listeners or viewers on the same test material with the same measure; quoted human figures, perception studies without a recognizer, and different stimuli excluded; versions once; target excluded.",
+   "pattern": "human/listener near audio-visual near machine/ASR in the study record",
+   "design_field": "design labels from main-text keyword matches over the dated decoder population",
+   "metric": "effective SNR gain (dB) at a 10 dB audio-only reference",
+   "new_topic_reason": "the video-only topic table M12/human-lipreader-baseline excludes audio-visual listening as a boundary case"
+  },
+  {
+   "slot": "M06",
+   "topic": "av-recognizer-stream-integration-and-asynchrony",
+   "inclusion_rule": "Audio-visual recognizers with a recognition result, labelled by task and stream combination (topic table rule), extended to recognizers first public before 2001-03.",
+   "reuse": "components/M06/av-recognizer-stream-integration-and-asynchrony.json (append-only, slug-suffixed keys)",
+   "metric": "WER on the IBM ViaVoice speaker-independent test set in babble noise"
+  }
+ ]
+}
