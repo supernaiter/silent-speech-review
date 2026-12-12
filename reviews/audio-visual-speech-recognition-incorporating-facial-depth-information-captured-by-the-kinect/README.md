@@ -138,11 +138,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Lip & face video
 
 - [Phoneme-to-Viseme Mapping for Visual Speech Recognition](../phoneme-to-viseme-mapping-for-visual-speech-recognition/) (2012). Five viseme maps as HMM units: standard; one corpus, one split, no spread, repeating the authors' 2011 four-map ranking. Jeffers leads on class count, as the authors note.
+- [Articulatory Synthesis of French Connected Speech from EMA Data](../articulatory-synthesis-of-french-connected-speech-from-ema-data/) (2013). No shared measure at publication: listeners rated its physics-based resynthesis of 10 French sentences 2.58 of 5 for intelligibility, with no baseline and timing taken from transcripts and audio.
 - [Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech](../lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech/) (2014). Whisper-test lipreading, MLLR+MAP adaptation and lip features are standard; speaker-independent whisper cost is 1.47 points, speaker gap 27.85.
 - [Lipreading using Convolutional Neural Network](../lipreading-using-convolutional-neural-network/) (2014). New 2-D CNN front end (0 of 110 prior decoders) but an unrepeated gain (decoding standard); test-word frames trained the CNN, inflating its PCA comparison (evaluation behind).
 - [Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph](../preliminary-test-of-a-real-time-interactive-silent-speech-interface-based-on-electromagnetic-articul/) (2014). Level with the best live result: 96.67-100% on 60 trained silent phrases vs 95-100% from ultrasound in 2011; first with an articulograph, but no trial count and speaker-confounded feature claims.
 - [Resolution limits on visual speech recognition](../resolution-limits-on-visual-speech-recognition/) (2014). Resolution sweep is standard: block sizes compared before, resilience replicated, but tracking stays at full resolution and Table 4 barely backs the 4-pixel threshold for T2.
-- [Robust Audio-Visual Speech Recognition Under Noisy Audio-Video Conditions](../robust-audio-visual-speech-recognition-under-noisy-audio-video-conditions/) (2014). No shared benchmark: only this group used its XM2VTS isolated-digit test. The stream weighting repeats the authors' 2007 method, and its 'significant' edge over another dynamic method is untested.
 
 ---
 
