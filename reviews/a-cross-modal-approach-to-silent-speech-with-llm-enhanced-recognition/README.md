@@ -147,12 +147,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Surface EMG
 
+- [Deep Speech Synthesis from Multimodal Articulatory Representations](../deep-speech-synthesis-from-multimodal-articulatory-representations/) (2024). Best result at publication for speech from one speaker's vocal-tract MRI (33.4% WER vs 69.5%), but half the gain comes from the new pipeline, not the multi-sensor pre-training it highlights.
 - [Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion](../diff-ets-learning-a-diffusion-probabilistic-model-for-electromyography-to-speech-conversion/) (2024). Below the best on intelligibility (32.1% vs 25.74% WER, silent EMG benchmark), but the first EMG synthesizer to raise rated naturalness with diffusion (MOS 3.70 vs 3.19), at an intelligibility cost.
 - [Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data](../scaling-law-in-neural-data-non-invasive-speech-decoding-with-175-hours-of-eeg-data/) (2024). Scaling curve from one participant without seeds (training, behind); EOG/EMG fed to the EEG encoder as a contamination test (evaluation, standard); headline top-10 from the unaugmented model.
 - [A Parallel Ultra-Low Power Silent Speech Interface based on a Wearable, Fully-dry EMG Neckband](../a-parallel-ultra-low-power-silent-speech-interface-based-on-a-wearable-fully-dry-emg-neckband/) (2025). Below earlier silent EMG results (68% on 8 commands, one volunteer); the first worn EMG band dry throughout with reported results, but accuracy fell to 54% after re-donning.
 - [A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations](../a-silent-speech-decoding-system-from-eeg-and-emg-with-heterogenous-electrode-configurations/) (2025). Pooled EEG/EMG pretraining lifts 64-word accuracy, but each test subject's training sessions, the patient's included, are in pretraining; the coordinate kernel is neither new nor best.
 - [A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors](../a-wearable-silent-text-input-system-using-emg-and-piezoelectric-sensors/) (2025). 95.6% on eight silently mouthed letters had no matched precedent; the fusion-over-PZT and model gains are one to three test trials, and the wearer count is not stated.
-- [Articulatory Feature Prediction from Surface EMG during Speech Production](../articulatory-feature-prediction-from-surface-emg-during-speech-production/) (2025). Articulatory route works on vocalized EMG but trails the mel baseline on WER; it exists for ECoG since 2019, and the electrode subset is never tested against equal-size alternatives.
 
 ---
 
