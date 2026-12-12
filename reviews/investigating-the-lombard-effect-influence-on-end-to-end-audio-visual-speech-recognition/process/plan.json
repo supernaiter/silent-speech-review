@@ -1,0 +1,43 @@
+{
+ "target": "isca-ma19b-lombard",
+ "aliases": [
+  "arxiv-1906.02112",
+  "isca-ma19b_interspeech"
+ ],
+ "first_public": "2019-06",
+ "window": "prior before 2018-12; [concurrent] 2018-12 to 2019-12; [later] after 2019-12",
+ "changed": [
+  "M04",
+  "M01"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M03": "End-to-end training from scratch per stream, then fusion and joint fine-tuning; lineage: Petridis et al. 2018 end-to-end audio-visual recognizer.",
+  "M06": "ResNet-18 visual front end, 1-D convolutional audio front end, BGRU fusion with CTC; lineage: Petridis et al. 2018, CTC added.",
+  "M02": "Character transcripts only.",
+  "M05": "Microphone and frontal or profile camera from the Lombard GRID corpus.",
+  "M07": "Character CTC output, no language model stated.",
+  "M08": "Character sequence of six-word GRID sentences.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Corpus transcripts.",
+  "M12": "WER, one run per condition, figures for audio and audio-visual results.",
+  "M13": "No runtime reported."
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "lombard-speech-in-visual-speech-recognition",
+   "reuse": "components/M04/lombard-speech-in-visual-speech-recognition.json",
+   "metric": "video-only and audio-visual WER on Lombard vs plain test speech for plain-trained models, held-out speakers",
+   "inclusion_rule": "Automatic lip-reading or audio-visual speech recognizers (camera input, a recognizer scored on speech) among the candidates of this topic table, merged by title and dated against 2019-06 (prior before 2018-12; [concurrent] 2018-12 to 2019-12; empty years resolved from arXiv ids or first pages). Design of interest: a recognizer tested on visual speech produced while the talker hears noise (Lombard speech), separated from speech recorded in quiet, and whether test speakers are held out. Boundary: human lip-reading, perception, neural, corpus-only, synthesis, enhancement, detection and survey studies are excluded; in-car recordings count as noise-produced speech but not as an isolated Lombard test; Lombard studies outside the collection that the target or later Lombard studies cite are named, not counted."
+  },
+  {
+   "slot": "M01",
+   "topic": "lombard-speech-in-recognizer-training-data",
+   "reuse": "components/M01/lombard-speech-in-recognizer-training-data.json",
+   "metric": "WER on Lombard test speech with Lombard-only, plain-only and mixed training sets",
+   "inclusion_rule": "The same prior lip-reading and audio-visual recognizers as the M04 topic of this review (dated against 2019-06), classified by whether the training set contains speech produced while the talker hears noise, and whether Lombard and plain speech are mixed in set proportions. Boundary: noise added to recorded audio is not Lombard training; audio-only and enhancement studies are outside the population and are named when they decide a point."
+  }
+ ]
+}

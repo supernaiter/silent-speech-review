@@ -422,7 +422,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`lombard-speech-in-visual-speech-recognition.csv`](lombard-speech-in-visual-speech-recognition.csv) (5595 slot-filled, 1075 pattern match, usual design in 41, 2 read in full)
 - Inclusion rule: Automatic lip-reading or audio-visual speech recognizers (camera input, a recognizer scored on speech) among the 1,075 unique studies whose record names lip reading, visual or audio-visual speech recognition, dated against 2010-09 (prior before 2010-03; [concurrent] 2010-03 to 2011-03). Design of interest: the recognizer is tested on visual speech produced while the talker hears noise (Lombard speech), separated from speech recorded in quiet. Boundary: perception, articulation-measurement, synthesis, tracking-only and corpus-only studies are excluded; speech recorded in real noise (in-car corpora) counts as noise-produced speech but not as an isolated Lombard test; versions count once; works the target or later Lombard studies cite that the collection lacks are named, not counted.
-- Used in: [Investigating the role of the Lombard reflex in visual and audiovisual speech recognition](../../reviews/investigating-the-role-of-the-lombard-reflex-in-visual-and-audiovisual-speech-recognition/)
+- Used in: [Investigating the Lombard Effect Influence on End-to-End Audio-Visual Speech Recognition](../../reviews/investigating-the-lombard-effect-influence-on-end-to-end-audio-visual-speech-recognition/), [Investigating the role of the Lombard reflex in visual and audiovisual speech recognition](../../reviews/investigating-the-role-of-the-lombard-reflex-in-visual-and-audiovisual-speech-recognition/)
 
 ## mandarin-intracranial-non-overt-speech-production
 
