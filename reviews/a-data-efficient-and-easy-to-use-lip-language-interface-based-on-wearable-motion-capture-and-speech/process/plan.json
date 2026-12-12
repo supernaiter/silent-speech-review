@@ -1,0 +1,44 @@
+{
+ "target": "doi-10.1126-sciadv.ado9576",
+ "first_public": "2024-06",
+ "changed": {
+  "M03": "sentence training data assembled from word recordings (segmentation fitted by Bayesian optimisation, concatenation, smoothing, Monte Carlo augmentation)",
+  "M05": "three IMUs with head-referenced attitude angles"
+ },
+ "incidental": {
+  "M06": "whole-sentence classification over 93 fixed sentences",
+  "M04": "all scored trials voiced"
+ },
+ "inherited": {
+  "M01": "prompted repetitions",
+  "M02": "class labels",
+  "M07": "closed class set",
+  "M08": "class label",
+  "M11": "prompted labels",
+  "M12": "accuracy, mean and SD across participants",
+  "M13": "wearable headband prototype"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "word-concatenation-sentence-training-data",
+   "reuse": "components/M03/word-concatenation-sentence-training-data.json",
+   "inclusion_rule": "Sentence or phrase recognition from silently articulated speech measured by body-worn or contact non-video sensors, classified by how sentence-level training data are obtained: recorded sentences, recorded sentences enlarged by masking, warping or noise, or sentences assembled from word recordings. Boundary: synthesis-only, reviews, datasets without decoders and neuroscience studies excluded; versions merged by title.",
+   "metric": "sentence accuracy"
+  },
+  {
+   "slot": "M06",
+   "topic": "wearable-silent-sentence-decoding",
+   "reuse": "components/M06/wearable-silent-sentence-decoding.json",
+   "inclusion_rule": "Same population; classified by whether the decoder outputs word sequences (HMM, CTC, attention) or one of a fixed set of whole-sentence classes; also used for M04 (speaking condition scored).",
+   "metric": "WER or phrase accuracy"
+  },
+  {
+   "slot": "M05",
+   "topic": "wearable-inertial-silent-speech-sensing",
+   "reuse": "components/M05/wearable-inertial-silent-speech-sensing.json",
+   "inclusion_rule": "Silent-speech decoders using wearable accelerometers, gyroscopes or IMUs on the face, jaw, tongue or neck, classified by the inertial quantity used and whether head motion is referenced out.",
+   "metric": "word accuracy"
+  }
+ ]
+}
