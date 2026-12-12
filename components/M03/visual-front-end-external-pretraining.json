@@ -16936,6 +16936,62 @@
    "quote": "64.4%±2.4%",
    "by": "lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation",
    "timing": "prior"
+  },
+  {
+   "pid": "isca-stafylakis17-resnetlstm",
+   "role": "prior",
+   "loc": "Sec. 3.3",
+   "quote": "we use the following three steps approach",
+   "by": "on-the-importance-of-video-action-recognition-for-visual-lipreading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1701.04224",
+   "role": "prior",
+   "loc": "Sec. 4 (video pre-processing)",
+   "quote": "After the region is resized to 224× 224 pixels, pre-trained VGG-16",
+   "by": "on-the-importance-of-video-action-recognition-for-visual-lipreading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "role": "prior",
+   "loc": "Table III",
+   "quote": "D3D 78.0%",
+   "by": "on-the-importance-of-video-action-recognition-for-visual-lipreading",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "role": "prior",
+   "loc": "Sec. V-B",
+   "quote": "All the networks are pretrained on LRW.",
+   "by": "on-the-importance-of-video-action-recognition-for-visual-lipreading",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-1905.02540",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "(f) Two-Round 81.73 81.52",
+   "by": "on-the-importance-of-video-action-recognition-for-visual-lipreading",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SyncVSR Transformer 157 93.2 ± 0.1 95.0 ± 0.0 58.2 ± 0.0",
+   "by": "on-the-importance-of-video-action-recognition-for-visual-lipreading",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Sec. 5",
+   "quote": "tokens from vq-wav2vec [49]",
+   "by": "on-the-importance-of-video-action-recognition-for-visual-lipreading",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -17105,7 +17161,8 @@
  },
  "used_by": [
   "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading",
-  "lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation"
+  "lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation",
+  "on-the-importance-of-video-action-recognition-for-visual-lipreading"
  ],
  "tally": {
   "slot_filled_unique": 1526,
@@ -17986,6 +18043,121 @@
   "read": [
    "arxiv-1701.04224",
    "w2076462394-ngiamavsr"
+  ]
+ },
+ "inclusion_rule_on-the-importance-of-video-action-recognition-for-visual-lipreading": "Same shared population, dated against this target: decoders classified by whether their main text names Kinetics (or other video-action) pre-training, or ImageNet initialisation, of the visual front end; hits classified on reading as used or mentioned. Boundary: pre-training on the target corpus or another lip-reading corpus does not count; audio pre-training does not count.",
+ "dated_pattern_counts_on-the-importance-of-video-action-recognition-for-visual-lipreading": {
+  "cutoffs": "first public relative to the target (2019-03, arXiv:1903.09616v1): prior before 2018-09, [concurrent] 2018-09 to 2019-09, [later] after 2019-09; month from the arXiv id or the venue, else year; one shared population of lip-reading, VSR and AVSR decoders (titles naming surveys, datasets, perception, neuroimaging, enhancement or separation without recognition, synthesis, talking heads, forgery, synchronisation or keyword spotting removed; perception, education and non-decoder rows removed on reading; versions merged); target excluded; keyword counts over the main text with reference lists removed are mention counts (upper bounds) unless marked as classified on reading",
+  "shared_population": {
+   "later": 412,
+   "prior": 163,
+   "concurrent": 35
+  },
+  "design_regex": {
+   "kinetics": "kinetics(?![- ]?(publishers|human))",
+   "imagenet_init": "(pre-?train|initiali[sz])\\w*[^.]{0,60}imagenet|imagenet[^.]{0,40}(pre-?train|initiali[sz])"
+  },
+  "counts": {
+   "later": {
+    "kinetics": 6,
+    "imagenet_init": 14
+   },
+   "prior": {},
+   "concurrent": {
+    "imagenet_init": 3,
+    "kinetics": 2
+   }
+  },
+  "pids": {
+   "prior": {},
+   "concurrent": {
+    "imagenet_init": [
+     "arxiv-1810.10597",
+     "arxiv-1905.02540",
+     "doi-10.3390-app9081599"
+    ],
+    "kinetics": [
+     "arxiv-1904.04817",
+     "arxiv-1905.02540"
+    ]
+   }
+  }
+ },
+ "design_counts_on-the-importance-of-video-action-recognition-for-visual-lipreading": {
+  "prior_population": 163,
+  "kinetics_or_video_pretraining": 0,
+  "imagenet_initialised_front_end_on_reading": 1,
+  "imagenet_pids": [
+   "arxiv-1701.04224"
+  ],
+  "imagenet_keyword_prior": 0,
+  "no_external_visual_pretraining": 162,
+  "lrw_prior_population": 8,
+  "lrw_prior_with_external_visual_pretraining": 0,
+  "concurrent": {
+   "kinetics_used": [
+    "arxiv-1905.02540"
+   ],
+   "kinetics_mention_only": [
+    "arxiv-1904.04817"
+   ],
+   "imagenet_used": [
+    "arxiv-1810.10597",
+    "arxiv-1905.02540",
+    "doi-10.3390-app9081599"
+   ],
+   "deep_3d_from_scratch_on_lrw": [
+    "arxiv-1810.06990"
+   ]
+  }
+ },
+ "usual_approach_on-the-importance-of-video-action-recognition-for-visual-lipreading": {
+  "design": "visual front end trained on the target corpus only, no external image or video pre-training",
+  "n": 162,
+  "tier": "pattern match",
+  "population_unique": 163,
+  "pids": [
+   "isca-stafylakis17-resnetlstm",
+   "arxiv-1802.06424",
+   "w2594690981-lrw",
+   "arxiv-1611.05358"
+  ],
+  "note": "Prior decoders (before 2018-09): 163 unique; Kinetics named in 0; ImageNet-initialised front end 1 on reading (arxiv-1701.04224, not matched by the keyword); LRW subset 0 of 8. [concurrent] 35: Kinetics used in 1 (same first author, arxiv-1905.02540), mentioned in 1; a fully 3D DenseNet trained from scratch on LRW reaches 78.0% (arxiv-1810.06990)."
+ },
+ "state_of_the_art_on-the-importance-of-video-action-recognition-for-visual-lipreading": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "metric": "LRW top-1 accuracy, visual only at test, no word-boundary input, trained on LRW video only (157 h) with quantized audio-token targets from vq-wav2vec, frames only, no external image or video pre-training of the front end, mean of three seeds",
+  "value": 93.2,
+  "unit": "%",
+  "timing": "later"
+ },
+ "tally_on-the-importance-of-video-action-recognition-for-visual-lipreading": {
+  "population_unique": 163,
+  "usual_approach": {
+   "design": "visual front end trained on the target corpus only, no external image or video pre-training",
+   "n": 162,
+   "tier": "pattern match",
+   "population_unique": 163,
+   "pids": [
+    "isca-stafylakis17-resnetlstm",
+    "arxiv-1802.06424",
+    "w2594690981-lrw",
+    "arxiv-1611.05358"
+   ],
+   "note": "Prior decoders (before 2018-09): 163 unique; Kinetics named in 0; ImageNet-initialised front end 1 on reading (arxiv-1701.04224, not matched by the keyword); LRW subset 0 of 8. [concurrent] 35: Kinetics used in 1 (same first author, arxiv-1905.02540), mentioned in 1; a fully 3D DenseNet trained from scratch on LRW reaches 78.0% (arxiv-1810.06990)."
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2406.12233",
+   "year": 2024,
+   "metric": "LRW top-1 accuracy, visual only at test, no word-boundary input, trained on LRW video only (157 h) with quantized audio-token targets from vq-wav2vec, frames only, no external image or video pre-training of the front end, mean of three seeds",
+   "value": 93.2,
+   "unit": "%",
+   "timing": "later"
+  },
+  "read_prior": [
+   "arxiv-1701.04224",
+   "isca-stafylakis17-resnetlstm"
   ]
  }
 }
