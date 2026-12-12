@@ -1,0 +1,39 @@
+{
+ "target": "rs-31374711-coverteegltj",
+ "skip_check": "Empirical decoding study: random-forest classifier of covert words, motor imagery and idle from scalp EEG; a component paper.",
+ "changed": {
+  "M04": "One decoder over three covert words, two arm motor-imagery classes and idle (six classes), beside four-class speech and three-class movement scenarios."
+ },
+ "incidental": {
+  "M12": "Each action recorded in blocks of 4-8 repetitions, idle in separate 30 s periods, and epochs split by random 10-fold CV; this undoes the above-chance and comparability conclusions."
+ },
+ "inherited": {
+  "M01": "covert then overt repetition of the same action",
+  "M02": "class labels",
+  "M03": "per-subject classifier",
+  "M05": "25 wet EEG channels; EMG for onsets",
+  "M06": "band power and slow means with random forest (Torres-Garcia et al. 2012 lineage)",
+  "M08": "class label",
+  "M11": "covert onset copied from the overt onset six seconds later",
+  "M13": "offline"
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "covert-speech-and-motor-imagery-combined-class-set",
+   "new": true,
+   "inclusion_rule": "Decoders of imagined or covert speech units from scalp EEG, prior before 2018-12; design: speech and motor imagery classes scored by one decoder. Boundary: intracranial, fNIRS-only, reviews, analyses, MI-only systems excluded.",
+   "pattern": "EEG and imagined/covert/inner/unspoken speech units in the record",
+   "design_field": "production labels",
+   "metric": "accuracy (%)"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-class-order-and-test-split",
+   "reuse": "components/M12/imagined-speech-class-order-and-test-split.json",
+   "inclusion_rule": "Same population as the M04 topic; design: class order (interleaved vs one class per block) and test unit; appended under slug-suffixed keys.",
+   "pattern": "published pattern",
+   "metric": "accuracy (%)"
+  }
+ ]
+}
