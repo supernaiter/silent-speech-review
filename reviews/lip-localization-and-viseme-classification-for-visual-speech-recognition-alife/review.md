@@ -4,17 +4,17 @@ Salah Werda, Walid Mahdi, Abdelmajid Ben Hamadou. International Journal of Compu
 
 ## Verdict
 
-The headline has no shared measure, then or now: 72.73% visual-only recognition of three French syllables on 33 test tokens from a 42-speaker corpus [[1]](#ref-1) cannot be ranked against the nearest earlier vowel lip-reader, 91% and 76% on five Japanese vowels for two speakers tested speaker-dependently [[2]](#ref-2), and no later work uses this corpus; a [concurrent] French system scored 80.3% on 15 syllable viseme classes for one speaker with painted lips [[3]](#ref-3). The one changed component, two lip distances plus a centre-weighted dark-area measure from snake-localised, block-tracked lip points, is standard: 26 of 53 earlier classified lip-reading decoders used geometric lip measurements, and a dark mouth-cavity measure had been added to geometric features, and tested by removal, in 2001 [[4]](#ref-4) (Appendix). The paper's main explanatory claim, that the dark-area feature gives /bou/ its higher rate (Sec. 5.2), rests on no run without that feature, and /bou/ leads /ba/ by two test tokens of 11<!--calc-->. With 33 test tokens the 95% interval on the headline runs from about 56% to 85%<!--calc-->, and the lip tracker, the other stated contribution, is shown only in example frames (Sec. 5.1, Fig. 22), so its accuracy is unmeasured.
+The headline has no shared measure, then or now: 72.73% visual-only recognition of three French syllables on 33 test tokens from a 42-speaker corpus [[1]](#ref-1) cannot be ranked against the nearest earlier vowel lip-reader, 94% and 80% on five Japanese vowels for two speakers tested speaker-dependently [[2]](#ref-2), and no later work uses this corpus; a [concurrent] French system scored 80.3% on 15 viseme classes of CV syllables cut from sentences, one speaker with painted lips [[3]](#ref-3). The one changed component, two lip distances plus a centre-weighted dark-area measure from snake-localised, block-tracked lip points, is standard: 26 of 53 earlier classified lip-reading decoders used geometric lip measurements, and teeth and dark-cavity area measures had been added to geometric features, and tested together by removal, in 2001 [[4]](#ref-4) (Appendix). The claim that the dark area gives /bou/ its higher rate (Sec. 5.2) rests on no run without it, and /bou/ leads /ba/ by two test tokens of 11<!--calc-->. With 33 test tokens the 95% interval on the headline runs from about 56% to 85%<!--calc-->, and the lip tracker, the other stated contribution, is compared with a cross-correlation tracker only in example frames (Sec. 5.1, Fig. 22), with no error measure.
 
 ## Against the field, component by component
 
 ### M06 Processing: geometric and dark-area lip features
 
-**Usual approach:** Among 53 classified lip-reading decoders published before 2006-10, 26 used geometric lip measurements or shape parameters, 19 of them with no appearance features at all, and 27 used appearance only (pixels, DCT, PCA); only 5 added an explicit measure of what is inside the mouth (dark cavity, teeth or tongue) (Appendix). Typical examples feed lip width, height and lip-to-jaw distance to a neural network for vowels [[2]](#ref-2), or contour descriptors with oral-cavity width and height to HMMs [[5]](#ref-5). ALiFE joins that small inner-mouth group: lip-corner distance and lip opening plus dark pixels inside the polygon of tracked points, weighted by distance from its centre (Sec. 4.1).
+**Usual approach:** Before 2006-10 the field was split about evenly: of 53 classified lip-reading decoders, 26 used geometric lip measurements or shape parameters (19 with no appearance features) and 27 used appearance only (pixels, DCT, PCA); only 5 added an explicit measure of what is inside the mouth (dark cavity, teeth or tongue) (Appendix). Examples: lip width, height and jaw distance into a network for vowels [[2]](#ref-2); contours with oral-cavity width and height into HMMs [[5]](#ref-5). ALiFE joins that small inner-mouth group: lip-corner distance and lip opening plus dark pixels inside the polygon of tracked points, weighted by distance from its centre (Sec. 4.1).
 
 **State of the art:** No earlier or later decoder reports on this three-syllable French task (Appendix). The closest test of the same idea is from 2001: on one Dutch speaker's connected digits, adding teeth and dark-cavity area measures to geometric features raised correct digits from 80.0% to 91.1% [[4]](#ref-4). The [concurrent] French work reached 80.3% on 15 CV viseme classes from lip width, aperture and area, and also tests its added parameters by removal [[3]](#ref-3).
 
-The dark area has a direct precedent: Wojdel and Rothkrantz measure "the amount of the mouth cavity that is not obscured by the tongue" with a darkness filter (Sec. 3 of [[4]](#ref-4)). The centre weighting (Eq. 9) is new in detail, but weighted and unweighted counts are not compared (Sec. 5). Snake localisation on the first frame and block tracking with eight-direction voting (Sec. 3) are the authors' own, presented a year earlier [[6]](#ref-6), and are checked only by example frames (Fig. 22). The back end, per-syllable templates averaged over training speakers (Sec. 4.2.2), keeps the template matching of the oldest system the paper cites (Sec. 2.2). Verdict: standard; the paper also omits the test its closest prior ran, recognition with and without the added measure.
+The dark area has a direct precedent: Wojdel and Rothkrantz measure "the amount of the mouth cavity that is not obscured by the tongue" with a darkness filter, alongside a teeth measure of the kind the authors themselves propose to add (Sec. 3 of [[4]](#ref-4); Sec. 6). The centre weighting (Eq. 9) is new in detail but not compared with plain counts (Sec. 5). Localisation, tracking and classifier come from the group's 2005-2006 papers, the classifier from [[6]](#ref-6) (Sec. 4.2.2); tracking is checked only in example frames (Fig. 22). The back end keeps the template matching of the oldest system the paper cites (Sec. 2.2), with template distances scored by small per-feature, per-syllable networks (Eqs. 11-15). Verdict: standard; the paper also omits the test its closest prior ran, recognition with and without the added measure.
 
 ## The 13 components
 
@@ -39,20 +39,20 @@ The dark area has a direct precedent: Wojdel and Rothkrantz measure "the amount 
 - The abstract reports "72.73% of French Vowels", but the test covers three syllables, /ba/, /bi/ and /bou/ (Sec. 4.2.1); the authors themselves plan to extend the corpus to all French visemes (Sec. 6).
 - The /bou/ result is credited to "the addition of the dark area feature" (Sec. 5.2), yet no recognition run without that feature is reported (Sec. 5). On the test set /bou/ is right 9 times of 11 against 8 for /bi/ (Tab. 3), a one-token difference.
 - The "confusion rate (23.33%) between the visemes /ba/ and /bi/" (Sec. 5.2) is the training-stage rate, 7 of 30 (Tab. 2); on the test set it is 4 of 11<!--calc-->.
-- Training and test accuracy are nearly equal, 73.33% and 72.73% (Tab. 4): the averaged templates do not separate even the training data, so the limit is the features or templates, not generalisation<!--calc-->.
-- Templates come from 30 speakers (Fig. 19) and each class has 11 test tokens (Tab. 3), 41 of 42 speakers<!--calc-->; whether test speakers were excluded from the templates is not stated (Sec. 5.2).
-- Sec. 4.1 says the features rest on "the four points already presented in section 4", while Sec. 3.1 detects two lip corners, the lower lip and three Cupid's-bow points.
+- Training and test accuracy are nearly equal, 73.33% and 72.73% (Tab. 4), which suggests the features or templates, not generalisation, set the limit; this holds only if test speakers are unseen<!--calc-->.
+- Templates come from 30 speakers (Fig. 19) and each class has 11 test tokens (Tab. 3); if each speaker gave one token per syllable, that is 41 of 42 speakers<!--calc-->. Whether test speakers were excluded from the templates is not stated (Sec. 5.2).
+- Sec. 4.1 speaks of "the four points already presented in section 4"; Sec. 3.1 detects six (two corners, the lower lip, three Cupid's-bow points).
 
 ## What the field needs next
 
 - M06: rerun the classifier with and without the dark-area feature, and with unweighted dark-pixel counts, on the same split, as [[4]](#ref-4) did for its cavity measures.
 - M06: report lip-point tracking error against hand-marked points.
 - M12: a speaker-disjoint split, per-speaker accuracy and enough test tokens that one token no longer decides a ranking.
-- M08: the full French vowel set the authors name as their goal (Sec. 6).
+- M08: the full French viseme set the authors name as their goal (Sec. 6).
 
 ## Questions for the authors
 
-- Were the 33 test tokens spoken by people whose recordings also built the templates? Why do 30 template speakers and 11 test tokens per class leave one of 42 speakers unused?
+- Did the 33 test tokens come from template speakers? How many tokens per syllable did each speaker give?
 - What are the weights C_i (Eq. 13) and the constant in Eq. 11, and on which data were they set?
 - Was the threshold coefficient of 0.3 (Eq. 7) tuned on recordings later used for testing?
 
