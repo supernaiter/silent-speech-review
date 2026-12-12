@@ -8717,6 +8717,23 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
 | Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
 
+## single-view-multi-angle-lipreading-view-handling
+
+- Table: [`single-view-multi-angle-lipreading-view-handling.csv`](single-view-multi-angle-lipreading-view-handling.csv) (7345 slot-filled, 52 pattern match, usual design in 4, 6 read in full)
+- Inclusion rule: Lip-reading or audio-visual recognisers that report 10-phrase classification accuracy on OuluVS2 under the 40/12-speaker protocol at one or more non-frontal camera angles, with one camera view at test; each labelled by how training handles the angle: one model per angle trained on that angle only; one model trained on all angles (cross-view training or multitask with the angle as a target); an angle classifier followed by mapping to the frontal view; an angle classifier selecting angle-specific models. Boundary: frontal-only results, multi-view input at test, OuluVS2 digits or sentences, word error rate protocols and speech reconstruction are excluded; versions of one paper count once; dated against 2021-03 (ICCSPA version of the target): prior before 2020-09, [concurrent] 2020-09 to 2021-09, [later] after.
+- Used in: [Multi-Angle Lipreading with Angle Classification-Based Feature Extraction and Its Application to Audio-Visual Speech Recognition](../../reviews/multi-angle-lipreading-with-angle-classification-based-feature-extraction-and-its-application-to-aud/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| End-to-End Multi-View Lipreading (Petridis & Pantic BMVC 2017) |  |  |
+| arxiv-1709.04343 |  |  |
+| Visual Speech Recognition Using PCA Networks and LSTMs in a Tandem GMM-HMM System |  |  |
+| Combining Multiple Views for Visual Speech Recognition |  |  |
+| End-to-End Sentence-Level Multi-View Lipreading Architecture with Spatial Attention Module Integrated Multiple CNNs and Cascaded Local Self-Attention-CTC | 2022 |  |
+| End-to-End Audiovisual Fusion with LSTMs | 2017 |  |
+| Combining Multiple Views for Visual Speech Recognition | 2017 |  |
+| End-to-End Sentence-Level Multi-View Lipreading Architecture with Spatial Attention | 2022 |  |
+
 ## speaker-recognition-from-articulation
 
 - Table: [`speaker-recognition-from-articulation.csv`](speaker-recognition-from-articulation.csv) (7345 slot-filled, 58 pattern match, usual design in 34, 5 read in full)
