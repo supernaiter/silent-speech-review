@@ -1,6 +1,6 @@
 {
  "slug": "a-novel-silent-speech-recognition-approach-based-on-parallel-inception-convolutional-neural-network",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,29 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-12T01:16:06+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-12T01:19:41+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-12T01:22:28+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 44 found, 0 missing, 5 unchecked (unstated, figure-only or no source)",
+  "topic counts M03-emg-cross-speaker-training-and-calibration": "ok",
+  "topic counts M06-emg-command-classifier-family": "ok",
+  "topic counts M12-emg-command-evaluation-reporting": "ok"
+ },
  "inputs": {
   "notes_sha256": "bf41435a596743df1e836b2984c8e163b1254001953e449dce427e095d0a9981",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +60,6 @@
  },
  "body_chars": {
   "draft": 16628,
-  "final": null
+  "final": 17139
  }
 }

@@ -785,7 +785,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`emg-command-evaluation-reporting.csv`](emg-command-evaluation-reporting.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Surface-EMG closed-set classifiers of isolated words, phrases, syllables, letters or commands, first public before 2025-11; the design compared is how test samples are separated from training samples (trials from the training recordings by random split or cross-validation, held-out session, electrode shift or held-out users). Boundary: same population as the M05 topic; a study whose separation is not stated in the source is not resolved.
-- Used in: [EMG Based Silent Speech Recognition](../../reviews/emg-based-silent-speech-recognition/), [Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities](../../reviews/silent-speech-decoding-using-spectrogram-features-based-on-neuromuscular-activities/)
+- Used in: [A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient](../../reviews/a-novel-silent-speech-recognition-approach-based-on-parallel-inception-convolutional-neural-network/), [EMG Based Silent Speech Recognition](../../reviews/emg-based-silent-speech-recognition/), [Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities](../../reviews/silent-speech-decoding-using-spectrogram-features-based-on-neuromuscular-activities/)
 
 ## emg-decoder-speaker-and-session-count
 
