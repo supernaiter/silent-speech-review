@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced GRID sentences, read aloud"
+     ],
+     "field": "Voiced audio-visual recordings",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M02": {
+     "choice": [
+      "Frame labels from audio: word alignments and a pitch tracker thresholded at 0.5"
+     ],
+     "field": "Labels derived from paired audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M03": {
+     "choice": [
+      "Trained per speaker, or on 8 speakers for a held-out one"
+     ],
+     "field": "Trained per corpus",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No adaptation to the held-out speaker."
+    },
+    "M04": {
+     "choice": [
+      "Normal voiced speech, frontal camera"
+     ],
+     "field": "Voiced read speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M05": {
+     "choice": [
+      "GRID frontal video up-sampled to 100 Hz, 64x64 greyscale mouth crop"
+     ],
+     "field": "Frontal camera on the mouth region",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M06": {
+     "choice": [
+      "CNN on raw mouth pixels, one or three stacked frames"
+     ],
+     "field": "Of 31 prior: engineered visual features with a statistical, threshold, kernel or ensemble classifier",
+     "n": 31,
+     "matched": 28,
+     "verdict": "standard",
+     "note": "First convolutional detector for this task (Appendix); 1.2-point gain on one speaker, reversed on held-out speakers."
+    },
+    "M07": {
+     "choice": [
+      "None"
+     ],
+     "field": "None for frame classification",
+     "matched": null,
+     "verdict": "na",
+     "note": "Frame classification."
+    },
+    "M08": {
+     "choice": [
+      "Per-frame non-speech, unvoiced or voiced; speech/non-speech by merging"
+     ],
+     "field": "Frame speech/non-speech decisions",
+     "matched": null,
+     "verdict": "standard",
+     "note": "First three-class visual voicing output; shown on one speaker, not used downstream."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Voicing reference from an audio pitch tracker, median filtered; no manual check"
+     ],
+     "field": "Alignment-derived reference labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unvoiced includes speech frames with voicing probability below 0.5."
+    },
+    "M12": {
+     "choice": [
+      "Frame accuracy; speaker 6 with an 80/20 split; 9 speakers held out one at a time"
+     ],
+     "field": "Frame accuracy against reference labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No repeated runs or validation split; weak GMM baseline."
+    },
+    "M13": {
+     "choice": [
+      "Offline; about 5 h GPU training per model"
+     ],
+     "field": "Mostly offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    }
+   }
+  }
+ ]
+}
