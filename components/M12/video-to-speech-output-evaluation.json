@@ -2807,6 +2807,27 @@
    "loc": "Table 1",
    "quote": "Tgt. audio 5.6% 5.20 6.33 4.38±0.02",
    "added_by": "v2sflow-video-to-speech-generation-with-speech-decomposition-and-rectified-flow"
+  },
+  {
+   "pid": "arxiv-2209.00642",
+   "role": "prior",
+   "loc": "Sec. 4.2.3; Table 3",
+   "quote": "The standard metrics PESQ and STOI enforce one-to-one mapping, and thus are not ideal for evaluating our method.",
+   "by": "towards-accurate-lip-to-speech-synthesis-in-the-wild"
+  },
+  {
+   "pid": "arxiv-2212.11377",
+   "role": "prior",
+   "loc": "Table 1; Sec. 4",
+   "quote": "ReVISE (Ours) 33.9% 5.03 6.44 4.13±0.02",
+   "by": "towards-accurate-lip-to-speech-synthesis-in-the-wild"
+  },
+  {
+   "pid": "arxiv-2302.08841",
+   "role": "prior",
+   "loc": "Tables 2-3",
+   "quote": "Proposed Method 0.526 0.341 1.36 60.54",
+   "by": "towards-accurate-lip-to-speech-synthesis-in-the-wild"
   }
  ],
  "known_item_recall": {
@@ -2847,6 +2868,7 @@
   "robustl2s-speaker-specific-lip-to-speech-synthesis-exploiting-self-supervised-representations",
   "sld-l2s-hierarchical-subspace-latent-diffusion-for-high-fidelity-lip-to-speech-synthesis",
   "svts-scalable-video-to-speech-synthesis",
+  "towards-accurate-lip-to-speech-synthesis-in-the-wild",
   "v2sflow-video-to-speech-generation-with-speech-decomposition-and-rectified-flow",
   "vcvts-multi-speaker-video-to-speech-synthesis-via-cross-modal-knowledge-transfer-from-voice-conversion",
   "vid2speech-speech-reconstruction-from-silent-video",
@@ -7025,5 +7047,58 @@
   "found": 6,
   "recall": 1.0,
   "missed": []
+ },
+ "dated_population_towards-accurate-lip-to-speech-synthesis-in-the-wild": {
+  "cutoffs": "relative to the target (2023-10), as for M07",
+  "population": "same 163 merged studies: 109 prior",
+  "prior_lrs_sentence_v2s": {
+   "n": 4,
+   "pids": [
+    "arxiv-2205.02058",
+    "arxiv-2209.00642",
+    "arxiv-2212.11377",
+    "arxiv-2302.08841"
+   ],
+   "rule": "prior studies whose main text names LRS2 or LRS3 and that synthesize speech from silent video on those test sets (enhancement and separation excluded: arxiv-1804.04121, arxiv-1907.04975, arxiv-2103.01463; mentions only: arxiv-2005.08209, arxiv-2206.02050, doi-10.1145-3411764.3445565)"
+  },
+  "recognizer_content_measure": {
+   "n": 3,
+   "of": 4,
+   "pids": [
+    "arxiv-2209.00642 (FDSD/KDSD)",
+    "arxiv-2212.11377 (WER)",
+    "arxiv-2302.08841 (WER)"
+   ],
+   "without": [
+    "arxiv-2205.02058 (no LRS3 WER)"
+   ],
+   "basis": "word error (ReVISE, Multi-task L2S); FDSD and KDSD are distances in the feature space of the DeepSpeech recognizer (Hegde et al. 2022)"
+  }
+ },
+ "usual_approach_towards-accurate-lip-to-speech-synthesis-in-the-wild": {
+  "design": "recognizer-based content measure of the synthesized speech (ASR WER or DeepSpeech distances) on LRS2/LRS3",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 4
+ },
+ "state_of_the_art_towards-accurate-lip-to-speech-synthesis-in-the-wild": {
+  "pid": "arxiv-2602.11477",
+  "year": 2026,
+  "metric": "LRS3 WER with AUTO-AVSR applied to every system in one table, plus SpeechBERTScore; LipVoicer lowest. Earliest prior LRS3 word error: ReVISE 33.9% (arxiv-2212.11377)",
+  "value": 20.62,
+  "unit": "%",
+  "timing": "later"
+ },
+ "known_item_recall_towards-accurate-lip-to-speech-synthesis-in-the-wild": {
+  "seeds": [
+   "arxiv-2205.02058",
+   "arxiv-2212.11377",
+   "arxiv-2302.08841",
+   "arxiv-2209.00642"
+  ],
+  "found": 4,
+  "recall": 1.0,
+  "missed": [],
+  "rule": "topic table candidate list, rerun for this review"
  }
 }

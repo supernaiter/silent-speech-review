@@ -1,0 +1,45 @@
+{
+ "target": "arxiv-2403.01087",
+ "changed": [
+  "M07",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRW, LRS2, LRS3, TCD-TIMIT overt speech video",
+  "M02": "Mel targets from paired audio, L1 loss",
+  "M03": "VTP lip reader reused frozen; runs and seeds not stated",
+  "M04": "Overt speech, audio removed; one ALS patient mouthing",
+  "M05": "Face video plus a one-second audio clip for voice",
+  "M08": "16 kHz waveform via BigVGAN",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Corpus transcripts and official splits",
+  "M13": "Offline, one 2080 Ti for training"
+ },
+ "topics": [
+  {
+   "slot": "M07",
+   "topic": "lip-reader-text-guidance-for-video-to-speech",
+   "reuse": "components/M07/lip-reader-text-guidance-for-video-to-speech.json",
+   "inclusion_rule": "Topic table rule unchanged; dated against 2023-10; recognized phones count as recognized text.",
+   "metric": "LRS3 STOI/ESTOI, later LRS3 WER"
+  },
+  {
+   "slot": "M06",
+   "topic": "text-and-video-to-speech-decoder",
+   "reuse": "components/M06/text-and-video-to-speech-decoder.json",
+   "inclusion_rule": "Topic table rule unchanged; dated against 2023-10; prior dubbing systems added by name.",
+   "metric": "LRS3 WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "video-to-speech-output-evaluation",
+   "reuse": "components/M12/video-to-speech-output-evaluation.json",
+   "inclusion_rule": "Topic table rule unchanged; dated against 2023-10; prior LRS2/LRS3 silent-video systems classified by recognizer-based content measures.",
+   "metric": "presence of a recognizer content measure"
+  }
+ ]
+}
