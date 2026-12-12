@@ -1,0 +1,67 @@
+Evaluator: a language model separate from the writer
+
+# Evaluation: MapGuide (arxiv-2403.17516)
+
+Sources checked: target arXiv v2 text (wiki source/text.txt, Tables 1, 3, 4, Secs. 3-6, Appendix A-B); Antonello et al. arXiv 2405.14055 v1 (Sec. 2.4, Table 1); Tang et al. 2023 (PMC version Table 1 and Methods; bioRxiv Fig. 1d caption); Brain2Word (arXiv 2009.04765, "Bridging fMRI to Language Generation"); PredFT (acl2026-pred-fmri, Table 1); BrainLLM (arXiv 2311.09889, later version, appendix table); the M06 audit population; Crossref for all DOIs; the arXiv API for all arXiv ids and v1 dates. Gate check_review.py: 0 FAIL, 0 WARN, body 6,911 characters.
+
+## Findings
+
+1. **major. The standing "new best" is not defensible as written, and it switches metrics between "at publication" and "today".**
+   Text at fault (Verdict, sentence 1; verdict.json `standing.at_publication` = "new best"; `short` "New best on the shared heard-story fMRI benchmark in 2024"; linkedin.txt "When it appeared it was the new best on this benchmark"): "When it appeared (arXiv, 2024-03), MapGuide [1] was the new best at decoding heard stories from fMRI: BLEU-1 story z-scores of 11.14, 10.31 and 11.27 ... against 4.77, 6.87 and 7.61 for the Tang et al. decoder run in Table 1 [2]; today the best on this scale is ... BERTScore z-scores of 21.4, 21.4 and 26.1 against MapGuide's 13.81, 12.36 and 16.57".
+   Evidence: (a) The prior comparator is the authors' own run of Tang et al. MapGuide does not say how it was produced (the review itself says this in "claims outrun", bullet 2). Tang et al.'s published per-subject numbers are raw scores (Table 1: BLEU-1 0.2331/0.2426/0.2470, BERTScore 0.8077/0.8104/0.8116, null 0.1908/0.7899), and their story z-scores appear only as a figure (Fig. 1d). MapGuide reports z-scores only, so it shares no measure with Tang's published results. (b) The Tang group's own run of the same decoder (Antonello et al. Table 1, GPT-1 single run with Tang et al.'s code, same z-against-LM-null scale) scores BERTScore z 14.6/14.6/18.7. That is above MapGuide's 13.81/12.36/16.57 in every subject. The extra data (about 20 h against about 15 h) cannot plausibly explain the gap over MapGuide's Tang row (9.53/7.79/15.21), because Tang et al. report that performance plateaus after about 7 sessions (Extended Data caption). (c) The verdict states the standing at publication in BLEU-1 z, where MapGuide's lead is largest (+134/50/48%), and the standing today in BERTScore z, the only metric Antonello reports. On BERTScore z the lead over the Tang row is +45/59/9% <!--calc-->, and in S3 it is 1.36 SD. Antonello is correctly labelled [concurrent]: arXiv v1 is dated 2024-05-22, against MapGuide v1 on 2024-03-26.
+   Fix: State both standings on one metric (BERTScore story z) and do not call the result "new best". Suggested first sentence: "When it appeared (arXiv, 2024-03), MapGuide [1] led the only earlier decoder of these recordings as the authors re-ran it (BERTScore z 13.81/12.36/16.57 against 9.53/7.79/15.21; BLEU-1 z 11.14/10.31/11.27 against 4.77/6.87/7.61), but it shares no measure with Tang et al.'s published scores, and the Tang group's own [concurrent] run of that decoder reaches 14.6/14.6/18.7 [3]. Today it is below that group's ensembles (21.4/21.4/26.1 [3]) and below PredFT in an independent re-run on the same recordings [13]." Set `standing.at_publication` to "contested" or "no shared measure". Rewrite `short` and linkedin.txt to match.
+
+2. **major. The review misses an independent later re-run of MapGuide with raw scores, and one sentence it contradicts is false.**
+   Text at fault: "Only z-scores are reported (Sec. 4.3); the raw scores of Tang et al. [2] and BrainLLM [11] on this story have no MapGuide counterpart." The linkedin.txt line "MapGuide reports only z-scores, so it cannot be ranked against the raw scores other decoders of this story report" has the same problem.
+   Evidence: PredFT [13] (ACL 2026 version, Table 1, "within-subject fMRI-to-text decoding in LeBel's dataset", 20-s windows) re-runs Tang et al., BrainLLM and MapGuide. It gives these BLEU-1 values for S1/S2/S3: MapGuide 27.11/26.40/26.41; Tang 22.25/23.05/23.08; BrainLLM 24.18/23.69/24.90; PredFT 34.95/32.46/33.22. BERTScore: MapGuide 82.66/82.78/82.84, Tang 80.84/81.33/81.50, BrainLLM 83.26/83.40/83.82. This is third-party, matched-condition evidence. It confirms MapGuide's lead over the prior decoder on word overlap, puts it below concurrent BrainLLM on BERTScore, and puts it well below PredFT [later results]. The review cites [13] but uses it only as a design example. The note c2 that the later work benchmarks "not MapGuide" applies to the 2025 multimodal paper [14], not to [13].
+   Fix: Replace the bullet with: "The paper reports only z-scores (Sec. 4.3). The only raw MapGuide scores come from PredFT's later re-run under a 20-s segment protocol [13]: BLEU-1 27.11/26.40/26.41 against 22.25/23.05/23.08 for Tang et al., and BERTScore below BrainLLM [11] in all three subjects." Use this re-run as the matched-result support for the M06 `ahead` in place of the hyperparameter-spread argument (finding 5). Add PredFT to the M06 "State of the art" line as the best raw-score result on these recordings.
+
+3. **major. "0 of 7 ... candidates scored against a brain-predicted embedding" is wrong as labelled. The novelty is the candidate source, not the scorer.**
+   Text at fault: Appendix M06, "candidates scored against a brain-predicted embedding 0"; extra.json `prior_design_count` "language-model candidates scored against a brain-predicted embedding: 0 of 7"; M06 opening, "2 condition a pretrained language model on brain features [9], [10]".
+   Evidence: Pereira et al. 2018 [6] and Sun et al. 2019/2021 [7], [8] regress fMRI to sentence embeddings and rank candidate sentences by similarity to the predicted embedding. That is scoring candidates against a brain-predicted embedding, over a fixed set. Brain2Word [9] does not condition GPT-2 on brain features as an input. It re-scores GPT-2's candidate next tokens by "the cosine distance in the GloVE space between each word in the GPT-2 vocabulary and the anchor points" decoded from fMRI. That is language-model candidates scored by similarity to brain-derived embeddings, at the token level with classified anchors. Tang et al. 2023 is correctly labelled as encoding-model likelihood scoring (Fig. 1b caption), not embedding prediction. UniCoRN [10] (fMRI encoder feeding BART) and BrainLLM [11] (brain prompt, [concurrent], v1 2023-11-16) are correctly labelled as conditioning. Défossez [15] is correctly excluded as MEG/EEG with a cross-modal CLIP loss. The verdict sentence "scored beam candidates against a brain-predicted text embedding" is correct only because of the word "beam".
+   Fix: Relabel Brain2Word as "language-model tokens re-scored by similarity to fMRI-decoded word embeddings". In the Appendix and extra.json, state the counted design as "language-model beam continuations scored against a regressed contextual embedding: 0 of 7 (8, see finding 4)". In M06, say that 3 of the 7 (Pereira; Sun 2019, 2021) already score fixed candidates against a predicted embedding and that Brain2Word steers token choice the same way. MapGuide's step is to apply that scorer to Tang et al.'s beam continuations. `ahead` can stand as a first demonstration of that combination. Say so instead of "by design".
+
+4. **major. A cited same-group prior decoder is dropped from the M06 population.**
+   Text at fault: Appendix M06, "Prior population 7 ... Same-group priors: Sun et al. 2019 and 2021"; Verdict "none of 7 earlier fMRI decoders"; the audit line "Zou et al. 2021 ... no text obtained; not counted".
+   Evidence: The target cites Zou, Wang, Zhang and Zong 2021, "Towards Brain-to-Text Generation: Neural Decoding with Pre-trained Encoder-Decoder Models" (NeurIPS 2021 AI for Science Workshop; Sec. 2.1, "prompt-based and direct decoding approaches"). It shares authors Wang and Zong with MapGuide, and it is an fMRI decoder with multi-word output (pretrained encoder-decoder generation). The lessons require known studies to be counted even without source text, and same-group earlier papers to be counted as priors. Zou et al. 2022 (cloze, word-level) is correctly excluded.
+   Fix: Add Zou et al. 2021 as a prior, same group, design "pretrained language model conditioned on brain features" (from its title and abstract). Counts become 8: retrieval 4, conditioned 3, encoding likelihood 1, embedding-scored beam 0. Update the Verdict, the M06 opening, the table cell, the Appendix, extra.json and linkedin.txt. Add it to the same-group priors.
+
+5. **minor. The matched-result basis for M06 `ahead` rests on hyperparameter spread, not run spread.**
+   Text at fault: "Ahead, by design and by matched result: no repeated runs are reported, but the BLEU-1 leads of 3.4 to 6.4 null standard deviations exceed the 2.2 spread across the paper's own S1 settings (Table 4)".
+   Evidence: The 2.2 range (8.92-11.14) comes from different contrastive settings in S1 only. It is not run-to-run variance, and the comparator is the self-run baseline from finding 1.
+   Fix: Base the matched result on the three-subject lead plus PredFT's independent re-run [13] (finding 2). Word the spread comparison as an inference, or drop it.
+
+6. **minor. "Most" overstates the count.**
+   Text at fault: "Most [concurrent] and [later] decoders here condition the language model on brain features instead [11]-[14]".
+   Evidence: In the audit population, 5 of the 10 concurrent and later decoders condition the language model (2311.09889, 2312.10987, 2405.07840, PredFT, 2505.10356). The other 5 use retrieval (2) or language-model candidates scored by a brain model (3, including Antonello).
+   Fix: "Half (5 of 10) of the [concurrent] and [later] decoders condition the language model on brain features instead".
+
+7. **minor. M03: an absence claim about later work has no count in the Appendix, and the cross-signal precedent is a different design.**
+   Text at fault: "no later decoder of these recordings ablates such a term (Appendix)"; "Contrastive objectives existed in MEG and EEG [15]".
+   Evidence: The M03 Appendix paragraph gives only the prior population (10). It has no concurrent or later count. Défossez et al. use a cross-modal brain-to-speech CLIP loss, not a self-supervised term between brain data and a masked copy. The `standard` verdict and the same-group lineage (Sun et al. 2023, arXiv 2305.17214 v1 2023-05-26, "Double-contrastive Mask Auto-encoder", a prior) are correct and well supported. The Table 4 reading is also right: 4 of 5 contrastive settings are below 10.61, and 10.62 is level.
+   Fix: Add the concurrent and later count for the training-objective topic to the Appendix, or drop "no later decoder ...". Write "cross-modal contrastive objectives existed in MEG and EEG [15]".
+
+8. **minor. A conclusion is generalised from S1 to all subjects.**
+   Text at fault: "The lead over Tang et al. survives this, as the unselected no-contrast mapper also leads (Table 4)".
+   Evidence: Table 4 is S1 only (Sec. 5.2.2).
+   Fix: "... also leads in S1, the only subject shown (Table 4)".
+
+9. **minor. The authors' claim is not quoted in full.**
+   Text at fault: The authors claim "the importance of using contrastive learning" (Sec. 5.2.1).
+   Evidence: The full sentence is "These results demonstrate the importance of using contrastive learning to produce denoise representations." It refers to Stage A cosine, not text output, and that matters for the review's point.
+   Fix: Quote the full sentence and note that it rests on the Stage A cosine values (Table 3).
+
+10. **minor. extra.json verification_status contains process notes.**
+   Text at fault: "has no obtainable text"; "the NAACL 2024 version was not compared number by number with arXiv v2"; "identity of the test story ... is inferred".
+   Evidence: The lessons forbid process notes in JSON fields.
+   Fix: Remove these entries, or restate them as facts about the papers (for example, "MapGuide does not name the test story").
+
+## Checks that passed
+
+- Every number checked in the Verdict, M06, M03, the table and "claims outrun" matches the target: Table 1 rows, the S3 WER z of 13.02 against 13.01, the WER positive rate of 90.94 against 94.14, and Table 3/4 values. The calculations are correct: +134/50/48% BLEU-1, METEOR S3 +6%, 23-87% Antonello over the Tang row, 7.6-9.5 SD gap, +0.53 BLEU-1 and +2.70 METEOR. The paper's own 77% formula prints a sum where it means an average; the review uses 77% correctly as an average.
+- Antonello et al. are [concurrent] (2024-05-22 against 2024-03-26), BrainLLM is [concurrent] (2023-11-16), PredFT and BP-GPT are [concurrent] by v1, the 2025 multimodal paper is [later], and Sun et al. 2023 is a prior. All labels are right.
+- All 12 DOIs match their titles, venues and years in Crossref. The ACL 2026 DOI resolves to the ACL Anthology. All arXiv ids match their titles.
+- The body has no pipeline vocabulary or banned phrases, `short` has no slot codes, M12 is raised only where it undoes the named contrastive conclusion, and state-of-the-art cells are "–" except M06.
+- linkedin.txt links to https://nao-ki-mura.com/r/linkedin/reviews/mapguide-a-simple-yet-effective-method-to-reconstruct-continuous-language-from-brain-activities (slug correct). Its content mirrors the review, so it inherits findings 1, 2 and 4 and must be updated with them.
+
+Count: 10 findings (4 major, 6 minor).

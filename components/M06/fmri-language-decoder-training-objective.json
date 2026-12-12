@@ -956,6 +956,7 @@
  ],
  "used_by": [
   "brain2word-decoding-brain-activity-for-language-generation",
+  "mapguide-a-simple-yet-effective-method-to-reconstruct-continuous-language-from-brain-activities",
   "open-vocabulary-auditory-neural-decoding-using-fmri-prompted-llm",
   "optimizing-fmri-data-acquisition-for-decoding-natural-speech-with-limited-participants"
  ],
@@ -2099,5 +2100,151 @@
   "metric": "gain from the contrastive term, special-token stop rule, METEOR, subjects UTS01-03 (Table 3); no other fMRI decoder of the LeBel story reports this ablation",
   "value": 0.0139,
   "unit": "METEOR"
- }
+ },
+ "inclusion_rule_mapguide-a-simple-yet-effective-method-to-reconstruct-continuous-language-from-brain-activities": "Same rule as the topic table, applied at the target's first public date (prior before 2023-09), with the fMRI decoders the target cites added (Pereira et al. 2018, Sun et al. 2019, Sun et al. 2021, UniCoRN 2023). Design compared: a self-supervised contrastive term between fMRI and a randomly masked copy of the same fMRI sample added to the decoder's training objective, versus none. Same-group fMRI image decoders checked for the design lineage (excluded by the stimulus rule); MEG and EEG contrastive decoders checked as cross-signal precedent.",
+ "prior_time_tally_mapguide-a-simple-yet-effective-method-to-reconstruct-continuous-language-from-brain-activities": {
+  "window": "prior = first public before 2023-09; [concurrent] 2023-09 to 2024-09; [later] after 2024-09",
+  "population_prior": [
+   {
+    "pid": "arxiv-2009.04765",
+    "first_public": "2020-09",
+    "design": "regression to word embeddings with a classification head"
+   },
+   {
+    "pid": "doi-10.1101-2021.05.23.445249",
+    "first_public": "2021-05",
+    "design": "classification"
+   },
+   {
+    "pid": "biorxiv-2022.05.24.492109",
+    "first_public": "2022-05",
+    "design": "classification"
+   },
+   {
+    "pid": "arxiv-2306.10854",
+    "first_public": "2023-06",
+    "design": "classification"
+   },
+   {
+    "pid": "doi-10.1038-s41593-023-01304-9",
+    "first_public": "2022-09",
+    "design": "encoding-model likelihood over language-model candidates"
+   },
+   {
+    "pid": "doi-10.1038-s41467-018-03068-4",
+    "first_public": "2018-03",
+    "design": "regression to sentence embeddings",
+    "note": "cited by the target, outside the collection"
+   },
+   {
+    "pid": "doi-10.1609-aaai.v33i01.33017047",
+    "first_public": "2019-07",
+    "design": "regression to sentence embeddings",
+    "note": "cited by the target, outside the collection"
+   },
+   {
+    "pid": "doi-10.1109-tnnls.2020.3027595",
+    "first_public": "2021-02",
+    "design": "regression to sentence embeddings",
+    "note": "cited by the target, outside the collection"
+   },
+   {
+    "pid": "arxiv-2307.05355",
+    "first_public": "2023-07",
+    "design": "language-model generation loss",
+    "note": "UniCoRN; cited by the target, outside the collection"
+   },
+   {
+    "pid": "pmc-11393141-7tfmri",
+    "first_public": "2023 (month unresolved)",
+    "design": "classification",
+    "timing": "date unresolved"
+   }
+  ],
+  "population_prior_unique": 10,
+  "date_unresolved": 1,
+  "design_counts": [
+   {
+    "design": "classification",
+    "n": 4,
+    "of": 10
+   },
+   {
+    "design": "regression to embeddings",
+    "n": 4,
+    "of": 10
+   },
+   {
+    "design": "encoding-model likelihood",
+    "n": 1,
+    "of": 10
+   },
+   {
+    "design": "generation loss",
+    "n": 1,
+    "of": 10
+   },
+   {
+    "design": "self-supervised fMRI-to-masked-fMRI contrastive term",
+    "n": 0,
+    "of": 10
+   }
+  ],
+  "tier": "confirmed (unique studies, labels assigned per study)",
+  "same_group_lineage": [
+   {
+    "pid": "arxiv-2305.17214",
+    "first_public": "2023-05",
+    "design": "fMRI image decoding; double-contrastive masked auto-encoder pre-training for denoised fMRI representations; cited by the target (Limitation); excluded by the stimulus rule"
+   },
+   {
+    "pid": "arxiv-2310.00318",
+    "first_public": "2023-09",
+    "design": "fMRI image decoding with self-supervised contrastive learning; [concurrent]; cited by the target"
+   }
+  ],
+  "cross_signal_prior": [
+   {
+    "pid": "arxiv-2208.12266-natmi",
+    "first_public": "2022-08",
+    "design": "MEG and EEG cross-modal contrastive alignment to speech-model features (not a self-supervised brain-to-masked-brain term); cited by the target"
+   }
+  ]
+ },
+ "usual_approach_mapguide-a-simple-yet-effective-method-to-reconstruct-continuous-language-from-brain-activities": {
+  "design": "no self-supervised masked-fMRI contrastive term",
+  "n": 10,
+  "tier": "confirmed",
+  "population_unique": 10,
+  "pids": [
+   "arxiv-2009.04765",
+   "doi-10.1038-s41593-023-01304-9",
+   "arxiv-2307.05355",
+   "doi-10.1101-2021.05.23.445249"
+  ],
+  "note": "classification 4 of 10, regression to embeddings 4 of 10; contrastive masked fMRI pre-training appears first in the same group's image decoder (arXiv 2305.17214, 2023-05)"
+ },
+ "state_of_the_art_mapguide-a-simple-yet-effective-method-to-reconstruct-continuous-language-from-brain-activities": {
+  "pid": "arxiv-2403.17516",
+  "year": 2024,
+  "timing": "target",
+  "metric": "gain from the contrastive term at the chosen setting, story z-score, subject S1 (Table 4)",
+  "value": "+0.53 BLEU-1, +2.70 METEOR",
+  "unit": "SD above null"
+ },
+ "read_fulltext_mapguide-a-simple-yet-effective-method-to-reconstruct-continuous-language-from-brain-activities": [
+  {
+   "pid": "arxiv-2305.17214",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The first phase pre-trains an fMRI feature learner with a proposed Double-contrastive Mask Auto-encoder to learn denoised representations.",
+   "note": "same group; image stimuli"
+  },
+  {
+   "pid": "arxiv-2403.17516",
+   "role": "target",
+   "loc": "Table 4",
+   "quote": "2Non-Linear No NaN NaN 10.61 8.86 93.96 87.03"
+  }
+ ]
 }

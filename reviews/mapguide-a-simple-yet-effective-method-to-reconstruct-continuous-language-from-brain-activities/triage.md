@@ -1,0 +1,14 @@
+# Triage of the evaluation, MapGuide (arxiv-2403.17516)
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accepted | Tang et al. give per-subject raw scores (Table 1) and z-scores only in Fig. 1d; MapGuide's Tang row is its own run; Antonello et al. Table 1 gives Tang et al.'s decoder BERTScore z 14.6/14.6/18.7 (more training data). The plateau argument was not used, because it was not checked in the source. | Verdict sentence 1 rewritten on BERTScore z for both standings; verdict.json standing.at_publication = "no shared measure"; short; linkedin.txt |
+| 2 | accepted | PredFT Table 1 (LeBel within-subject, 20 s segments) re-runs MapGuide: BLEU-1 27.11/26.40/26.41, Tang 22.25/23.05/23.08, BrainLLM BERTScore 83.26/83.40/83.82 against MapGuide 82.66/82.78/82.84, PredFT 34.95/32.46/33.22. Labelled [concurrent] by first public date (2024-05); the LeBel results are in the 2026 version. | Verdict sentence 2; M06 State of the art; M06 evidence; claims bullet on raw scores; slots M06 sota; audit state_of_the_art; notes r1-r13 |
+| 3 | accepted | Pereira 2018 and Sun 2019/2021 rank fixed sentences by similarity to a regressed embedding (target Sec. 2.1 and the audit labels); Brain2Word re-scores GPT-2 tokens by GloVe cosine to decoded anchor words. | M06 Usual approach; Appendix design counts; audit population and design labels; extra.json; M06 ahead now rests on a new combination plus a matched gain |
+| 4 | accepted | Zou, Wang, Zhang and Zong 2021 (NeurIPS 2021 AI for Science workshop, OpenReview 13IJlk221xG, 2021-09) is cited by the target. Its abstract describes a pretrained encoder-decoder generating text from a brain image and a prefix. | Population 8; Verdict; M06; Appendix; refs (zou2021towards); audit; notes z1; linkedin.txt |
+| 5 | accepted | The 2.2 range in Table 4 comes from settings, not repeated runs. | The spread argument was dropped; the matched result now rests on the paper's three-subject lead plus PredFT's independent re-run |
+| 6 | accepted | Concurrent and later population: conditioned 5 (2311.09889, 2312.10987, 2405.07840, PredFT, 2505.10356), brain-model scoring 3, retrieval 2. | M06 text "Half (5 of 10)"; Appendix; audit |
+| 7 | accepted | The Appendix has no concurrent or later count for this topic; Defossez et al. use a cross-modal loss. | The absence sentence was replaced by "–"; "Cross-modal contrastive objectives"; Appendix wording |
+| 8 | accepted | Table 4 covers S1 only (Sec. 5.2.2). | Claims bullet "survives in S1, the only subject shown" |
+| 9 | accepted | Full sentence at Sec. 5.2.1, based on the Stage A cosine values (Table 3). | M03 evidence quotes the full sentence and ties it to Table 3 |
+| 10 | accepted | The verification_status entries were process wording. | extra.json open items restated as facts about the papers |
