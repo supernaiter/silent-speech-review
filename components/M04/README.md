@@ -150,6 +150,45 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Mind-pinyin speller | 2025 |  |
 | Towards Scalable Handwriting Communication via EEG Decoding and Latent Embedding Integration | 2024 |  |
 
+## erp-selection-covert-speech-task
+
+- Table: [`erp-selection-covert-speech-task.csv`](erp-selection-covert-speech-task.csv) (5595 slot-filled, 88 pattern match, usual design in 6, 4 read in full)
+- Inclusion rule: Primary studies of event-related-potential selection BCIs (EEG or MEG; visual, auditory or audiovisual oddball, spellers and environment or smart-home control) in which the user selects one of several presented items and a classifier detects the response to the attended item, plus every ERP selection system the target cites, whether or not its source text is in the collection. Design compared: the covert task the user performs at each target event: attend to or count the target (the standard instruction) against covert speech of a word or of the item's name at each target event. Boundary: reviews, surveys, focus groups and keynote abstracts excluded; passive oddball, mismatch-negativity and other perception studies excluded; SSVEP and motor-imagery selection excluded; imagined-speech decoders without an oddball stimulus excluded; versions of one study merged by title. Chronology from the target's first public date 2020-02: prior before 2019-08, [concurrent] 2019-08 to 2020-08, [later] after 2020-08.
+- Used in: [A BCI based Smart Home System Combined with Event-related Potentials and Speech Imagery Task](../../reviews/a-bci-based-smart-home-system-combined-with-event-related-potentials-and-speech-imagery-task/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Visual ERP-based brain–computer interface use with severe physical, speech and eye movement impairments: case studies | 2026 |  |
+| Comparing P300 flashing paradigms in online typing with language models | 2025 |  |
+| Toward zero-calibration MEG brain-computer interfaces based on event-related fields | 2025 |  |
+| Visual ERP-based brain-computer interface use with severe physical, speech | 2025 |  |
+| Visual ERP-based brain–computer interface use with severe physical, speech and eye movement impairments: case studies | 2025 |  |
+| Visual ERP-based brain–computer interface use with severe physical, speech and eye movement impairments: case studies | 2025 |  |
+| A novel 3D region-based speller paradigm for BCI systems | 2026 |  |
+| Near-optimal P300 speller performance using large language models: A multi-model analysis with performance bounds | 2026 |  |
+| The WIN-speller: a new intuitive auditory brain-computer interface spelling application | 2015 |  |
+| Operation of a P300-based brain-computer interface in patients with Duchenne muscular dystrophy | 2018 |  |
+| Operation of a P300-based brain-computer interface by patients with spinocerebellar ataxia | 2018 |  |
+| EEG Waveform Analysis of P300 ERP with Applications to Brain Computer Interfaces. | 2018 |  |
+| How Does the Degree of Valence Influence Affective Auditory P300-Based BCIs? | 2019 |  |
+| Decoding P300 Variability Using Convolutional Neural Networks | 2019 |  |
+| A Novel Audiovisual P300-Speller Paradigm Based on Cross-Modal Spatial and Semantic Congruence | 2019 |  |
+| A Single-Trial P300 Detector Based on Symbolized EEG and Autoencoded-(1D)CNN to Improve ITR Performance in BCIs | 2021 |  |
+| ChatBCI, a P300 speller BCI with context-driven word prediction leveraging large language models, from concept to evaluation | 2026 |  |
+| An intelligent EEG-based ensemble framework for communication assistance in Locked-In Syndrome patients | 2026 |  |
+| An Efficient ERP-Based Brain-Computer Interface Using Random Set Presentation and Face Familiarity | 2014 |  |
+| Brain-computer interfaces for goal orientated control of a virtual smart home environment | 2009 |  |
+| Light on! Real world evaluation of a P300-based brain-computer interface (BCI) for environment control in a smart home | 2012 |  |
+| A BCI-Based Environmental Control System for Patients With Severe Spinal Cord Injuries | 2017 |  |
+| Spelling With a Small Mobile Brain-Computer Interface in a Moving Wheelchair | 2017 |  |
+| Motion-Based Rapid Serial Visual Presentation for Gaze-Independent Brain-Computer Interfaces | 2017 |  |
+| A High Performance Spelling System based on EEG-EOG Signals With Visual Feedback | 2018 |  |
+| EEG dataset and OpenBMI toolbox for three BCI paradigms: an investigation into BCI illiteracy | 2019 |  |
+| A high-security EEG-based login system with RSVP stimuli and dry electrodes | 2016 |  |
+| High performance P300 speller for brain-computer interface | 2004 |  |
+| Is Neural Activity Detected by ERP-Based Brain-Computer Interfaces Task Specific? | 2016 |  |
+| Robust detection of event-related potentials in a user-voluntary short-term imagery task | 2019 |  |
+
 ## imagined-speech-eeg-sessions-and-paired-overt-condition
 
 - Table: [`imagined-speech-eeg-sessions-and-paired-overt-condition.csv`](imagined-speech-eeg-sessions-and-paired-overt-condition.csv) (5595 slot-filled, 167 pattern match, usual design in 100, 5 read in full)
