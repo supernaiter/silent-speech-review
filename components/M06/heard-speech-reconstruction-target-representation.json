@@ -1277,6 +1277,7 @@
   "reconstructing-speech-from-human-auditory-cortex",
   "reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings",
   "speech-reconstruction-from-human-auditory-cortex-with-deep-neural-networks",
+  "towards-decoding-brain-activity-during-passive-listening-of-speech",
   "towards-reconstructing-intelligible-speech-from-the-human-auditory-cortex"
  ],
  "tally": {
@@ -3939,5 +3940,1731 @@
   "found": 2,
   "recall": 1.0,
   "missed": []
- }
+ },
+ "inclusion_rule_towards-decoding-brain-activity-during-passive-listening-of-speech": "Human studies that reconstruct an acoustic representation of heard speech or sound (spectrogram, modulation, acoustic features, vocoder parameters, or a pretrained latent decoded to audio) from neural recordings of any modality (ECoG, sEEG, intracortical, MEG, EEG, fMRI). Boundary: production, attempted, mimed or imagined speech, envelope-only tracking and attention decoding, classification without an acoustic reconstruction, encoding-only studies, reviews, datasets and non-human recordings are excluded; versions of one study are merged by title; every work the target cites is decided. Designs compared per study: stimulus (audiovisual film versus audio-only presentation), neural input of intracranial decoders (a separate high-gamma or high-frequency envelope versus a single broadband envelope), decoder family (linear versus network), and the reconstruction measure (similarity, identification or intelligibility of the reconstruction versus loss only). Window: prior = first public before 2023-08-26; [concurrent] 2023-08-26 to 2024-08-26; [later] after 2024-08-26 (target first public as arXiv 2402.16996 v1, 2024-02-26). Decoder family counted once per study by its headline decoder.",
+ "target_time_population_towards-decoding-brain-activity-during-passive-listening-of-speech": {
+  "basis": "the candidate set of the topic key reconstructing-voice-identity-from-noninvasive-auditory-cortex-recordings (keyword matches of two topic tables plus fMRI and speaker-identity searches, versions merged by title), re-windowed to this target, plus every work the target cites",
+  "candidate_keys": 279,
+  "prior_unique": 12,
+  "prior_with_source_text": 11,
+  "prior_intracranial": 8,
+  "prior": {
+   "pasley2012": {
+    "pids": [
+     "pmc-3269422-pasley",
+     "pmc-3269422-speechrecon",
+     "doi-10.1371-journal.pbio.1001251"
+    ],
+    "first_public": "2012-01",
+    "sensor": "ECoG",
+    "stimulus": "audio-only words and sentences",
+    "neural_feature": "high gamma 70-150 Hz",
+    "decoder": "linear",
+    "reconstruction_measure": "correlation (r), leave-one-out"
+   },
+   "mesgarani2012": {
+    "pids": [
+     "doi-10.1038-nature11020"
+    ],
+    "first_public": "2012-04",
+    "sensor": "ECoG",
+    "stimulus": "audio-only TIMIT and two-talker sentences",
+    "neural_feature": "high gamma 75-150 Hz",
+    "decoder": "linear",
+    "reconstruction_measure": "correlation (r) over 24 sentences"
+   },
+   "faisal2015": {
+    "pids": [
+     "arxiv-1507.05869"
+    ],
+    "first_public": "2015-06",
+    "sensor": "MEG",
+    "stimulus": "audio-only environmental sounds",
+    "neural_feature": "not intracranial",
+    "decoder": "linear (kernel convolution)",
+    "reconstruction_measure": "identification accuracy"
+   },
+   "yang2015": {
+    "pids": [
+     "isca-yang15c_interspeech"
+    ],
+    "first_public": "2015-09",
+    "sensor": "ECoG",
+    "stimulus": "audio-only continuous sentences",
+    "neural_feature": "high gamma 70-150 Hz",
+    "decoder": "network (DNN)",
+    "reconstruction_measure": "correlation (r) on test data"
+   },
+   "leonard2016": {
+    "pids": [
+     "pmc-5187421-restoration"
+    ],
+    "first_public": "2016-12",
+    "sensor": "ECoG",
+    "stimulus": "audio-only words with masked phonemes",
+    "neural_feature": "high gamma 70-150 Hz",
+    "decoder": "linear",
+    "reconstruction_measure": "2D correlation"
+   },
+   "martin2017": {
+    "pids": [
+     "doi-10.5075-epfl-thesis-7740"
+    ],
+    "first_public": "2017",
+    "sensor": "ECoG",
+    "stimulus": "audio-only speech",
+    "neural_feature": "high gamma",
+    "decoder": "linear",
+    "reconstruction_measure": "correlation"
+   },
+   "santoro2017": {
+    "pids": [
+     "cited:santoro2017reconstructing"
+    ],
+    "first_public": "2017-04",
+    "sensor": "fMRI",
+    "stimulus": "unclassified (no source text)",
+    "neural_feature": "not intracranial",
+    "decoder": "unclassified",
+    "reconstruction_measure": "unclassified"
+   },
+   "akbari2019": {
+    "pids": [
+     "doi-10.1038-s41598-018-37359-z",
+     "pmc-6351601-audrecon",
+     "pmc-6351601-intelligible"
+    ],
+    "first_public": "2018-06",
+    "sensor": "ECoG",
+    "stimulus": "audio-only continuous stories (training), digits (test)",
+    "neural_feature": "high gamma 70-150 Hz plus low frequencies",
+    "decoder": "network (DNN)",
+    "reconstruction_measure": "ESTOI and listener digit recognition (75%)"
+   },
+   "clayton2020": {
+    "pids": [
+     "isca-clayton20_interspeech"
+    ],
+    "first_public": "2020-10",
+    "sensor": "EEG",
+    "stimulus": "audio-only phone stimuli",
+    "neural_feature": "not intracranial",
+    "decoder": "network (dense network with denoising autoencoder)",
+    "reconstruction_measure": "log spectral distortion only"
+   },
+   "berezutskaya2022": {
+    "pids": [
+     "doi-10.1109-embc48229.2022.9871301"
+    ],
+    "first_public": "2022-07",
+    "sensor": "ECoG and sEEG",
+    "stimulus": "audiovisual feature film (Minoes)",
+    "neural_feature": "high frequency 65-200 Hz",
+    "decoder": "network (ResNet-18)",
+    "reconstruction_measure": "mel correlation r = 0.64, VAD and pitch match, 1000-shuffle surrogates, test data"
+   },
+   "bellier2023": {
+    "pids": [
+     "pmc-10427021-brain2music"
+    ],
+    "first_public": "2022-01",
+    "note": "bioRxiv 10.1101/2022.01.27.478085; PLoS Biology 2023-08-15",
+    "sensor": "ECoG and depth electrodes",
+    "stimulus": "audio-only song (Pink Floyd)",
+    "neural_feature": "high-frequency activity 70-150 Hz",
+    "decoder": "network (MLP; linear also compared)",
+    "reconstruction_measure": "correlation on held-out 15-s excerpts"
+   },
+   "park2023": {
+    "pids": [
+     "pmc-12313072-natsound",
+     "pmc-12313072-natsoundrecon"
+    ],
+    "first_public": "2023-06",
+    "sensor": "fMRI",
+    "stimulus": "audio-only natural sounds",
+    "neural_feature": "not intracranial",
+    "decoder": "linear (ridge) to DNN features, generator",
+    "reconstruction_measure": "pairwise identification, objective and by listeners"
+   }
+  },
+  "concurrent": {
+   "arxiv-2402.16996": "the target",
+   "voiceid2024": "pmc-12782554-voiceid, 2024-02, fMRI, pretrained latent",
+   "lee2024": "arxiv-2406.08644 / isca-lee24c_interspeech, 2024-06, EEG"
+  },
+  "later_unique": 9,
+  "later_note": "li2024eeg2mel (2024-09), li2024ecog (2024-12), arxiv-2501.04844, ssm2mel, dmf2mel, dualpath (eLife 2026; preprint 2025-09), mindvoice, kapoor2026, mizuno2026: none on film listening"
+ },
+ "design_counts_towards-decoding-brain-activity-during-passive-listening-of-speech": {
+  "cutoff": "prior (first public before 2023-08-26)",
+  "population": 12,
+  "classified": 11,
+  "unclassified": 1,
+  "stimulus": {
+   "audiovisual_film": {
+    "n": 1,
+    "of": 11,
+    "pids": [
+     "doi-10.1109-embc48229.2022.9871301"
+    ]
+   },
+   "audio_only": {
+    "n": 10,
+    "of": 11
+   }
+  },
+  "intracranial_neural_input": {
+   "separate_high_gamma_or_high_frequency_envelope": {
+    "n": 8,
+    "of": 8
+   },
+   "single_broadband_envelope_without_high_gamma": {
+    "n": 0,
+    "of": 8
+   }
+  },
+  "decoder_family": {
+   "linear": {
+    "n": 6,
+    "of": 11
+   },
+   "network": {
+    "n": 5,
+    "of": 11,
+    "pids": [
+     "pmc-10427021-brain2music",
+     "isca-yang15c_interspeech",
+     "doi-10.1038-s41598-018-37359-z",
+     "isca-clayton20_interspeech",
+     "doi-10.1109-embc48229.2022.9871301"
+    ]
+   }
+  },
+  "reconstruction_measure": {
+   "similarity_identification_or_intelligibility": {
+    "n": 10,
+    "of": 11
+   },
+   "distance_or_loss_only": {
+    "n": 1,
+    "of": 11,
+    "pids": [
+     "isca-clayton20_interspeech"
+    ]
+   }
+  },
+  "tier": "confirmed (unique studies, labelled study by study)"
+ },
+ "target_designs_towards-decoding-brain-activity-during-passive-listening-of-speech": {
+  "stimulus": "audiovisual film (6.5 min, Pippi on the Run, dubbed), about 180 s of speech used",
+  "intracranial_neural_input": "single Hilbert envelope of 1-120 Hz band-passed iEEG (public FC-DNN notebook: 1-70 Hz)",
+  "decoder_family": "network (one-hidden-layer FC-DNN; three-layer 2D-CNN)",
+  "reconstruction_measure": "minimum validation MSE over epochs only; 2D-CNN validation split is the held-out 20%"
+ },
+ "usual_approach_at_target_time_towards-decoding-brain-activity-during-passive-listening-of-speech": {
+  "design": "audio-only stimulus; separate high-gamma envelope as intracranial input; linear decoder; similarity or intelligibility measure of the reconstruction",
+  "n": 10,
+  "population": 11,
+  "tier": "confirmed",
+  "note": "stimulus audio-only 10 of 11; high-gamma input 8 of 8 intracranial; linear 6 of 11, network 5; similarity, identification or intelligibility measure 10 of 11"
+ },
+ "state_of_the_art_towards-decoding-brain-activity-during-passive-listening-of-speech": {
+  "pid": "pmc-12962650-dualpath",
+  "year": 2026,
+  "timing": "later",
+  "metric": "heard TIMIT sentences, ECoG, 9 participants, about 20 min each, 70/20/10 split: mel-spectrogram R squared (also called correlation) and Whisper WER of speech re-synthesized through a pretrained speech-synthesis pathway; no later film-listening reconstruction",
+  "value": "R2 = 0.824; WER 18.9%",
+  "unit": "R squared; % WER",
+  "closest_prior_other_condition": {
+   "pid": "doi-10.1109-embc48229.2022.9871301",
+   "year": 2022,
+   "metric": "log-mel correlation on 150 test fragments, film listening, 9 subjects pooled",
+   "value": "r = 0.64 +- 0.07",
+   "note": "different film, subjects pooled, metric the target does not report; the direct decoder produced unintelligible noise"
+  }
+ },
+ "read_fulltext_towards-decoding-brain-activity-during-passive-listening-of-speech": [
+  {
+   "pid": "arxiv-2402.16996",
+   "role": "target",
+   "loc": "Tables 1-2; Secs. 3-5",
+   "quote": "Training was conducted 10 times for each model."
+  },
+  {
+   "pid": "doi-10.1109-embc48229.2022.9871301",
+   "role": "prior",
+   "loc": "Secs. III.A, III.C, IV.B",
+   "quote": "while they watched a full-length Dutch feature film (Minoes, 2001)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-018-37359-z",
+   "role": "prior",
+   "loc": "Abstract; Methods",
+   "quote": "resulted in 75% intelligibility scores on a closed-set, digit recognition task"
+  },
+  {
+   "pid": "pmc-3269422-pasley",
+   "role": "prior",
+   "loc": "Results; Fig. 2",
+   "quote": "Single trial high gamma band power (70–150 Hz, gray curves)"
+  },
+  {
+   "pid": "doi-10.1038-nature11020",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "We focused our analysis on high gamma (75–150 Hz) local field potentials"
+  },
+  {
+   "pid": "pmc-10427021-brain2music",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "We used the HFA (70 to 150 Hz) as an estimate of local neural activity"
+  },
+  {
+   "pid": "pmc-12962650-dualpath",
+   "role": "sota",
+   "loc": "Abstract; Discussion; Fig. 1",
+   "quote": "acoustic fidelity validation (high mel-spectrogram correlation: 0.824±0.029"
+  }
+ ],
+ "recall_check_towards-decoding-brain-activity-during-passive-listening-of-speech": {
+  "terms": "Pippi, ds003688, iEEG-fMRI dataset, movie, film, naturalistic; main text of every collection paper and of every included study",
+  "hits": "17 collection papers name the dataset or its film; none is a prior acoustic reconstruction from it. Among the included studies only Berezutskaya 2022 uses a film.",
+  "added_after_evaluation": "Bellier et al. 2023 (heard song, ECoG, 70-150 Hz, MLP) was missing from the candidate set and is added as a prior.",
+  "result": "1 prior film-listening reconstruction (Berezutskaya 2022, a different film from the same hospital)"
+ },
+ "known_item_recall_towards-decoding-brain-activity-during-passive-listening-of-speech": {
+  "seeds": [
+   "pmc-3269422-pasley",
+   "doi-10.1038-s41598-018-37359-z"
+  ],
+  "seed_basis": "acoustic reconstructions of heard speech that the target cites",
+  "found": 2,
+  "recall": 1.0
+ },
+ "decisions_towards-decoding-brain-activity-during-passive-listening-of-speech": [
+  {
+   "pid": "arxiv-1507.05869",
+   "decision": "include",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2111.01457",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "decision": "exclude",
+   "reason": "heard speech, segment identification by contrastive matching, no acoustic reconstruction (cited by the target)"
+  },
+  {
+   "pid": "arxiv-2301-07173-neurotalk",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2301.07173",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2312.05814",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2312.13600",
+   "decision": "exclude",
+   "reason": "overt verbal responses decoded (production)"
+  },
+  {
+   "pid": "arxiv-2402.16996",
+   "decision": "target",
+   "reason": "the target"
+  },
+  {
+   "pid": "arxiv-2405.11459",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2406.01512",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2406.08644",
+   "decision": "include",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2407.07595",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2501-10402-ssm2mel",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2501.08124",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "arxiv-2501.08693-sdnnet",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "arxiv-2501.10402",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2507-07526-dmf2mel",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2507.07526",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2508.03166",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2508.18127",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2512-22146-eeg2voice",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2512-22146-eegvoice",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2512.22146",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2512.22146-e2voice",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2602-22597-vmi",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2602.01247",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2602.01247-mib2s",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2602.13447-msmsaad",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "arxiv-2602.19395",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "arxiv-2602.22597",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2602.22597-vmi",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2603.26394-catcn",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2604.05751",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2605-31173-mindvoice",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2605.31173-mindvoice",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2607.05165",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2608.01623",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "arxiv-2608.16360",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2608.20198-asicaad",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "arxiv-2608.26998",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2609-04455-b2snet",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2609-31992-mechinterp",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2609-36736-speechbcirev",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2609.04455",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2609.04455-brain2speech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2609.15490-msgmm",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2609.31992",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "arxiv-2610.00397",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "arxiv-2610.00397-neurotoken-aad",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "arxiv-2610.04180-movaad",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "arxiv-2610.09539-soundbubble",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "biorxiv-2024.09.10.610824",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "doi-10.1016-j.crneur.2021.100015",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "doi-10.1016-j.cub.2018.03.044",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1016-j.jneumeth.2023.110036",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2023.120391",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1016-j.nicl.2024.103695",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06443-4",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1038-s41586-025-09127-3",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1038-s41597-022-01542-9",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-04741-2",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1038-s41598-018-37359-z",
+   "decision": "include",
+   "timing": "prior",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.1038-s41598-019-47795-0",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-27332-2",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-60277-2",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1038-s42003-019-0707-9",
+   "decision": "exclude",
+   "reason": "non-human primate recordings"
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1038-s42256-024-00824-8",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ab0c59",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace73f",
+   "decision": "exclude",
+   "reason": "review or perspective"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace8be",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae1ea2",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1093-braincomms-fcag261",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1101-2022.04.05.487183",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "doi-10.1101-2022.06.07.495084",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1101-2023.09.16.558028",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1101-2024.03.11.584533",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.14.607690",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.21.608927",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1101-2024.12.16.628596",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "doi-10.1101-2025.07.14.664754",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1101-395483",
+   "decision": "exclude",
+   "reason": "silent lip-reading, envelope features"
+  },
+  {
+   "pid": "doi-10.1101-478644",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1109-embc46164.2021.9629711",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1109-embc48229.2022.9871301",
+   "decision": "include",
+   "timing": "prior"
+  },
+  {
+   "pid": "doi-10.1109-embc58623.2025.11253269",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1109-icassp43922.2022.9747300",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1111-ejn.70083",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.aav6134",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.adh0478",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1162-IMAG.a.146",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.146",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1177-23312165241282872",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.1001251",
+   "decision": "include",
+   "timing": "prior",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3000840",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3002534",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0289288",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1523-JNEUROSCI.1234-24.2024",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0041-26.2026",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0069-26.2026",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0272-25.2026",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.1101-19.2019",
+   "decision": "exclude",
+   "reason": "silent lip-reading, unheard speech features"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.1396-16.2016",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.2048-23.2024",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v37i5.25745",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.25560-81092",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "doi-10.25777-he41-jj63",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-a6qfw",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.3389-fneng.2014.00014",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1124065",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1283206",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2025.1661010",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2016.00349",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2016.00429",
+   "decision": "exclude",
+   "reason": "review or perspective"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2018.00422",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2019.01267",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2022.869426",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2025.1565848",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.3390-biology15131028",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "doi-10.36244-icj.2024.1.6",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.5075-epfl-thesis-7740",
+   "decision": "include",
+   "timing": "prior"
+  },
+  {
+   "pid": "doi-10.64898-2026.03.02.709171",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.64898-2026.06.30.735633",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.08.737343",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.14.738583",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "gatech-matthews-201212-phd",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "ijcai-2026-402-hffnid",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "isca-alradhi25_interspeech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "isca-angrick20_interspeech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "isca-brumberg15_interspeech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "isca-buragohain26_interspeech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "isca-clayton20_interspeech",
+   "decision": "include",
+   "timing": "prior"
+  },
+  {
+   "pid": "isca-csapo23_interspeech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "cited_by_target": true
+  },
+  {
+   "pid": "isca-ivucic25_interspeech",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "isca-kwon24_interspeech",
+   "decision": "exclude",
+   "reason": "MEG during speech production"
+  },
+  {
+   "pid": "isca-lee24c_interspeech",
+   "decision": "include",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "isca-li23l_interspeech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "isca-li24ga-eeg2mel",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "isca-li24ga_interspeech",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "isca-macintyre23_interspeech",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "isca-maghsoudi26_interspeech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "isca-puffay22_interspeech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "isca-qiu23_interspeech",
+   "decision": "exclude",
+   "reason": "attention decoding with speaker features, no acoustic reconstruction"
+  },
+  {
+   "pid": "isca-sadakata13_interspeech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "isca-shams25_interspeech",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "isca-yan24b_interspeech",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "isca-yang15c_interspeech",
+   "decision": "include",
+   "timing": "prior"
+  },
+  {
+   "pid": "isca-zhang20t_interspeech",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "isca-zhou20_interspeech",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "jne-17-abb25e-acoustic",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "natneuro-02456-motordyn",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "oa-W2913918387",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-10256166-tonal-synth",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-10326283-lineardecode",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-10510111-berezutskaya",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-10980022-satrans-decode",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-11053081-als-ecog-synth",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-11106343-ecogtransformer",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-11328033-mask-tracking",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "pmc-11351572-iad-dtw",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-11471778-crossfreq-language",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-11489951-adt-envelope",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "pmc-11502806-aef-segmentation",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-11680662-phonwordform",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-11773629-swintw",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12043648-eeg-utterance-synth",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12043648-eegsynth",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12043648-ets",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12096043-theta-avmem",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12226714-podcastecog",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "pmc-12369848-voice-synth-np",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12369848-voicesynth",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12434379-waveformmetric",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12434379-wavevalev",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12480242-mimedecog",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12644565-eareeg-aad",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12695901-meg-scans",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "pmc-12962650-dualpath",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "pmc-12965882-nmidecode",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-13317629-fullstack",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-13329805-megworddec",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-13397126-aphasia-tracking",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "pmc-13406005-neurosteer",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "pmc-13446743-endog-rhythm",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "pmc-13507231-load-tracking",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "pmc-13522956-hgbursts",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "pmc-13560466-hier-noise",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-13633114-iiegaad",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "pmc-13641333-risetime",
+   "decision": "exclude",
+   "reason": "review or perspective"
+  },
+  {
+   "pid": "pmc-3096823-phoneme-intracortical",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-3269422-pasley",
+   "decision": "include",
+   "timing": "prior",
+   "cited_by_target": true
+  },
+  {
+   "pid": "pmc-3269422-speechrecon",
+   "decision": "include",
+   "timing": "prior",
+   "cited_by_target": true
+  },
+  {
+   "pid": "pmc-4034498-overtcovert",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-4786411-motorauditory",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-4961688-ceegrid",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "pmc-5187421-restoration",
+   "decision": "include",
+   "timing": "prior"
+  },
+  {
+   "pid": "pmc-5462535-avspeech",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "pmc-5624994-eeghier",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "pmc-5878153-entrainment",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "pmc-6021529-innerspeechreview",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-6351601-audrecon",
+   "decision": "include",
+   "timing": "prior",
+   "cited_by_target": true
+  },
+  {
+   "pid": "pmc-6351601-intelligible",
+   "decision": "include",
+   "timing": "prior",
+   "cited_by_target": true
+  },
+  {
+   "pid": "pmc-6882773-b2speech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-6882773-braintospeech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-8460739-realtimesynth",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-9714519-speechsynth",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study",
+   "cited_by_target": true
+  },
+  {
+   "pid": "pmc13329805-wordenv",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc13374923-switchstreams",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc13456956-melodyecog",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc13491566-rhythm",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "scirep-13646-eegcontrast",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "tel-5219015-ecogthesis",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "uef-20261375-listenss",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "uef-kapoor26_thesis",
+   "decision": "include",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2306.00489",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2506.06675",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "arxiv-2606.01264",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "doi-10.1002-hbm.25415",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2025.116241",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2025.2111403",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "doi-10.1016-j.dcn.2026.101816",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2020.117282",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1016-j.pneurobio.2025.102823",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1016-j.rlfa.2018.07.004",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1038-s42003-024-06913-z",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aaab6f",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adf2de",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1097-aud.0000000000001709",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2716178",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.1348",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pbio.3003924",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0313854",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0320519",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "doi-10.1523-ENEURO.0055-25.2025",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "iber24-pma2speech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "isca-berthommier01-srs",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "isca-gaudrain09_interspeech",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "isca-toth18_interspeech",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "oa-W2551678814",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "openaccess_avsp_berthommier01",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-11226700-imagineddetect",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12337102-sharedpercept",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-13060832-seegtrack",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "pmc-13155409-llm-att",
+   "decision": "exclude",
+   "reason": "envelope tracking or attention decoding, no acoustic reconstruction"
+  },
+  {
+   "pid": "pmc-13504003-aad-persp",
+   "decision": "exclude",
+   "reason": "review or perspective"
+  },
+  {
+   "pid": "pmc-13633114-aadrt",
+   "decision": "exclude",
+   "reason": "heard-speech study without an evaluated acoustic reconstruction (encoding, classification or text decoding)"
+  },
+  {
+   "pid": "pmc-13635214-ecogmand",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "pmc-13635214-ecogtonal",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "pmc-13635214-ecogtone",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "pmc-13635214-tonalecog",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "pmc-4034498-spectemp",
+   "decision": "exclude",
+   "reason": "production, attempted, mimed or imagined speech, or a non-neural or non-human study"
+  },
+  {
+   "pid": "pmc-12313072-natsound",
+   "decision": "include",
+   "timing": "prior"
+  },
+  {
+   "pid": "pmc-12313072-natsoundrecon",
+   "decision": "include",
+   "timing": "prior"
+  },
+  {
+   "pid": "doi-10.1038-nature11020",
+   "decision": "include",
+   "timing": "prior"
+  },
+  {
+   "pid": "pmc-12782554-voiceid",
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "heard speech, fMRI, pretrained latent; first public 2024-02"
+  },
+  {
+   "pid": "isca-geng25b_interspeech",
+   "decision": "exclude",
+   "reason": "production sEEG voice conversion (later)"
+  },
+  {
+   "pid": "pmc-10427021-brain2music",
+   "decision": "include",
+   "timing": "prior",
+   "note": "added after evaluation"
+  },
+  {
+   "pid": "pmc-4464168-brain2text",
+   "decision": "exclude",
+   "reason": "produced speech to text (Herff et al. 2015; cited by the target)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "pmc-3708957-native",
+   "decision": "exclude",
+   "reason": "heard speech, EEG classification without acoustic reconstruction (Brandmeyer et al. 2013; cited by the target)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "arxiv-1904.05259",
+   "decision": "exclude",
+   "reason": "same group; ultrasound articulatory-to-acoustic mapping, no neural recording (cited by the target)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "arxiv-2104.14467",
+   "decision": "exclude",
+   "reason": "same group; lip-to-speech, no neural recording (cited by the target)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "pmc-5655781-cnneeg",
+   "decision": "exclude",
+   "reason": "EEG motor decoding, not speech (Schirrmeister et al. 2017; cited by the target)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "pmc-8938409-ieegfmri",
+   "decision": "exclude",
+   "reason": "dataset paper, no decoder (Berezutskaya et al. 2022, Scientific Data; cited by the target)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2022.867281",
+   "decision": "exclude",
+   "reason": "review (Lopez-Bernal et al. 2022; cited by the target)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.1007-s13311-022-01190-2",
+   "decision": "exclude",
+   "reason": "review (Luo et al.; cited by the target)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "cited:mesgarani2014phonetic",
+   "decision": "exclude",
+   "reason": "encoding study without a decoder (Mesgarani et al. 2014, Science; cited by the target; no source text in the collection)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "cited:bashivan2016learning",
+   "decision": "exclude",
+   "reason": "EEG workload classification, not speech (Bashivan et al. 2016, ICLR; cited by the target; no source text in the collection)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "cited:pei2011spoken",
+   "decision": "exclude",
+   "reason": "comprehension study without a decoder (cited by the target as Pei et al. 2011; no source text in the collection)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "cited:lotte2018review",
+   "decision": "exclude",
+   "reason": "review (Lotte et al. 2018; cited by the target; no source text in the collection)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "cited:brumberg2011bci",
+   "decision": "exclude",
+   "reason": "review (Brumberg et al. 2011; cited by the target; no source text in the collection)",
+   "cited_by_target": true
+  },
+  {
+   "pid": "cited:shen2016natural",
+   "decision": "exclude",
+   "reason": "encoding study of semantic maps, cited by the target as Shen et al. 2016; no decoder; no source text in the collection",
+   "cited_by_target": true
+  },
+  {
+   "pid": "cited:oord2016wavenet",
+   "decision": "exclude",
+   "reason": "text-to-speech vocoder, no neural recording (cited by the target)",
+   "cited_by_target": true
+  }
+ ],
+ "deciding_priors_note_towards-decoding-brain-activity-during-passive-listening-of-speech": "Read: Bellier 2023 (heard song, 70-150 Hz input, MLP and linear decoders, correlation on held-out excerpts), Berezutskaya 2022 (film listening, 65-200 Hz input, ResNet to log-mel, r = 0.64 on test fragments with shuffled surrogates; not cited by the target), Akbari 2019 (high gamma plus low frequency, DNN, 75% listener digit recognition), Pasley 2012 (high gamma, linear, mean r = 0.28, leave-one-out), Mesgarani and Chang 2012 (high gamma, linear, r = 0.60). Later: dual-path 2026 (mel r = 0.824, WER 18.9% on TIMIT). Same group: three cited earlier works on articulatory or EEG production signals and a [concurrent] sEEG production synthesis, all outside the heard-speech population."
 }
