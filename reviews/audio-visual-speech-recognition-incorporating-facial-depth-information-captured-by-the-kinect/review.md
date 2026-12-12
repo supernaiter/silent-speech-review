@@ -1,0 +1,84 @@
+# Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect
+
+Georgios Galatas, Gerasimos Potamianos, Fillia Makedon. EUSIPCO 2012, Bucharest, pp. 2714-2717. [doi:10.5281/zenodo.43183](https://doi.org/10.5281/zenodo.43183)
+
+## Verdict
+
+The results have no shared yardstick, as no other work reports on the authors' corpus: on 11-word English connected digits, depth alone reaches 20.72% word accuracy and adding it to video moves accuracy from 43.60% to 44.39% [[1]](#ref-1), while the nearest later optical-plus-depth digit result, 40.73%, is speaker-independent with per-speaker tuned weights [[2]](#ref-2). The sensor is ahead: none of the 3 earlier depth-input recognisers took depth from an active sensor, all used stereo (Appendix). The depth representation is standard: it applies the video pipeline to depth images, as an earlier stereo system had [[3]](#ref-3). The claim to be the first audio-video-depth recogniser (§1) does not hold: audio, intensity and stereo-depth lip features were fused for digit recognition four years earlier [[3]](#ref-3). That depth improves on audio-visual recognition rests on a gain under one point on one random split and is not established.
+
+## Against the field, component by component
+
+### M05 Sensors: an active depth sensor beside the colour camera
+
+**Usual approach:** all 3 earlier recognisers that took depth or 3D lip data reconstructed it from a calibrated stereo pair and fused it with audio [[4]](#ref-4), [[5]](#ref-5), [[3]](#ref-3) (Appendix). The paper takes depth from a structured-light Kinect, locating the mouth through the colour-video tracker (§3.1).
+
+**State of the art:** fused depth is still a minor addition: in 2023, adding Azure Kinect depth to audio and RGB moved Mandarin sentence character error from 8.96% to 8.78% [[6]](#ref-6), 2% relative<!--calc-->; in 2024, depth alone read silent sentences at 8.06% WER within user [[7]](#ref-7). Neither matches this task.
+
+None of the 3 earlier depth-input recognisers used an active sensor (Appendix); stereo 3D lip tracking had lost to the best 2D tracker on average, 30.00% against 18.33% WER [[5]](#ref-5). The group's corpus paper recorded Kinect depth but recognised from colour video only [[8]](#ref-8). Later work adopted active sensors [[9]](#ref-9), [[2]](#ref-2), [[10]](#ref-10), [[6]](#ref-6), [[7]](#ref-7) beside stereo [[11]](#ref-11), and found depth the weakest input alone, 70.6% error, worst of four silent-speech modalities [[9]](#ref-9). Verdict: ahead by design, across 14 speakers; the size of the benefit is a separate matter (below).
+
+### M06 Representation: the video pipeline applied to depth images
+
+**Usual approach:** all 3 earlier systems used hand-crafted depth or 3D lip features with a statistical recogniser (Appendix), one applying its intensity-image features to depth images [[3]](#ref-3). The paper does the same with its DCT and two-stage LDA (§3.2).
+
+**State of the art:** learned representations followed: in 2017, deep bottleneck features on Kinect v2 optical and depth images raised digit lipreading from 24.42% to 40.73% [[2]](#ref-2); in 2024, point-set models read sentences from depth alone [[7]](#ref-7). Not matched to this task.
+
+Depth alone reaches 20.72% against 43.60% for video (Table 1), less than half<!--calc-->. The authors themselves expect the benefit to grow "by improving feature extraction in the depth data stream" (§5). Verdict: standard.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Voiced English connected digits, 11 words, 14 speakers | Voiced speech of a small audio-visual corpus | – | standard |
+| M02 Training-only supervision | Digit-string transcripts for triphone HMMs | Word or phone transcripts | – | standard |
+| M03 Training and adaptation | HTK training on clean audio, multi-speaker | HMMs trained on clean data | – | standard |
+| M04 Use-time action | Voiced, offline; babble noise on test audio | Voiced speech, offline; audio noise only | – | standard |
+| M05 Sensors | Structured-light Kinect depth beside Kinect colour video and a microphone | Depth reconstructed from a stereo pair, fused with audio, 3 of 3 prior (3) | – | ahead |
+| M06 Processing and decoding | DCT and two-stage LDA on depth mouth images, as for video; three-stream HMM | Hand-crafted depth features with a statistical recogniser, 3 of 3 prior (3) | – | standard |
+| M07 Lexicon and LM | Free digit grammar, no language model | Closed small vocabulary | – | standard |
+| M08 Output | Digit word sequence | Word sequence | – | standard |
+| M09 Confirmation | None (offline) | – | – | not applicable |
+| M10 Correction | None (offline) | – | – | not applicable |
+| M11 Reference construction | Corpus prompts of the authors' corpus | Corpus transcripts | – | standard |
+| M12 Evaluation | One random 2/3-1/3 split, seen speakers; no significance test | Held-out data at stated SNRs | – | not reported |
+| M13 Device and cost | Not stated | – | – | not applicable |
+
+## Where the claims outrun the evidence
+
+- **"First such effort" (§1).** The paper cites AVOZES only as a corpus, but recognisers on it had already fused audio with stereo 3D lip data [[4]](#ref-4) and with intensity and depth lip-motion features for digits, 75-95% per digit against 69-88% for audio alone [[3]](#ref-3). What is new is the active sensor, not the three-stream fusion.
+- **"Depth information does improve accuracy" (§4) and "improved ASR performance over ... traditional audio-visual systems" (§5).** Video plus depth gains 0.79 points over video alone (44.39% against 43.60%, Table 1), 1.8% relative<!--calc-->. With roughly 1,400 test digits, one standard error is about 1.3 points<!--calc-->, so the gain is inside the noise of one random split with seen speakers (§4); in Fig. 3 the three-stream system sits about 1 point above audio-visual fusion at -5 and -10 dB. Stream exponents and per-stream LDA sizes have no stated selection data (§3.2-3.3).
+- **"Improves significantly" (§4).** No test is run; the 3.1-point lead of the two-stream over the single-stream HMM exceeds two standard errors<!--calc-->, but mostly because feature fusion falls below video alone (41.29% against 43.60%), and three-stream feature fusion lies about 10 points below audio alone at 10 dB (Fig. 3).
+- **Speaker count.** The corpus has 15 English speakers (§2); 14 are used (§4) without a reason.
+
+## What the field needs next
+
+- M12: re-run the depth contrast with speaker-held-out folds and a significance test over test digits, with stream exponents fitted on held-out data.
+- M05: test depth under illumination change and head rotation, with its own mouth registration.
+- M06: represent depth as lip-surface geometry, not as an image transformed like video.
+
+## Questions for the authors
+
+- How were the stream exponents and the depth LDA sizes (d = 15, j = 6) chosen, and on which data?
+- How many test digits are there, and what is the depth gain per speaker?
+- Why is one of the 15 English speakers left out?
+
+## Appendix: literature search
+
+- Dating: target first public 2012-08 (EUSIPCO 2012, Bucharest); prior before 2012-02, [concurrent] 2012-02 to 2013-02, [later] after 2013-02.
+- M05, depth-sensing-speech-recognition (topic table extended). Inclusion rule: automatic recognisers of speech content whose input includes per-frame depth or 3D facial surface data, from an active depth sensor or from stereo reconstruction; corpora whose recognisers do not take depth, tracking-only uses, speaker or emotion recognition, synthesis, neural studies and surveys excluded; versions count once; classified by how depth is obtained and which streams it is fused with. Counts: 7,329 unique studies slot filled for M05; 43 unique studies pattern match; every candidate of the topic table re-decided against this target. Population: 3 prior, none [concurrent] in the collection, 9 [later]. Design labels, 3 prior: depth from stereo reconstruction 3 of 3; from an active sensor 0 of 3; fused with audio 3 of 3; audio, intensity and depth fused together 1 of 3 [[3]](#ref-3). Target references 3-6 decided: AVOZES, WAPUSK20 and AV@CAR are stereo or multi-camera corpora (the last two not in the collection, excluded from the count); the same-group corpus paper [[8]](#ref-8) recognises from colour video only. Outside the collection, excluded from the count: the same group's [concurrent] PETRA 2012 paper (doi:10.1145/2413097.2413100). Known-item recall 1.0 (4 seeds). Read: [[4]](#ref-4), [[5]](#ref-5), [[3]](#ref-3), [[8]](#ref-8), [[2]](#ref-2), [[6]](#ref-6), [[7]](#ref-7).
+- M06, depth-speech-representation (topic table extended). Inclusion rule: the same population, classified by depth representation (3D lip-contour parameters, features computed on depth images, learned features, point-set networks). Counts: 7,345 unique studies slot filled for M06; 43 unique studies pattern match. Design labels, 3 prior: hand-crafted features with a statistical recogniser 3 of 3 (3D lip-contour parameters 2, video features applied to depth images 1); learned depth features 0. Known-item recall 1.0. Read: as for M05, plus [[9]](#ref-9), [[11]](#ref-11), [[10]](#ref-10).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Galatas, G., Potamianos, G., Makedon, F. “Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect.” *20th European Signal Processing Conference (EUSIPCO 2012)*, 2012, 2714-2717. doi:[10.5281/zenodo.43183](https://doi.org/10.5281/zenodo.43183). Target; EUSIPCO 2012, Bucharest. [wiki: doi-10.5281-zenodo.43183](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.5281-zenodo.43183/article.md)
+2. <a id="ref-2"></a>Tamura, S., Miyazaki, K., Hayamizu, S. “Lipreading using deep bottleneck features for optical and depth images.” *Auditory-Visual Speech Processing (AVSP 2017)*, 2017. <https://www.isca-archive.org/avsp_2017/tamura17_avsp.html> Later. [later] [wiki: isca-tamura17_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-tamura17_avsp/article.md)
+3. <a id="ref-3"></a>Chetty, G., Wagner, M. “Audio-Visual Multilevel Fusion for Speech and Speaker Recognition.” *Interspeech 2008*, 2008, 379-382. doi:[10.21437/Interspeech.2008-153](https://doi.org/10.21437/Interspeech.2008-153). Prior; AVOZES stereo depth. [wiki: isca-chetty08_avfusion](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-chetty08_avfusion/article.md)
+4. <a id="ref-4"></a>Goecke, R. “3D Lip Tracking and Co-inertia Analysis for Improved Robustness of Audio-Video Automatic Speech Recognition.” *Auditory-Visual Speech Processing (AVSP 2005)*, 2005, 109-114. <https://www.isca-archive.org/avsp_2005/goecke05_avsp.html> Prior. [wiki: isca-goecke05_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-goecke05_avsp/article.md)
+5. <a id="ref-5"></a>Göcke, R., Asthana, A. “A Comparative Study of 2D and 3D Lip Tracking Methods for AV ASR.” *Auditory-Visual Speech Processing (AVSP 2008)*, 2008, 235-240. <https://www.isca-archive.org/avsp_2008/gocke08_avsp.html> Prior. [wiki: isca-gocke08_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-gocke08_avsp/article.md)
+6. <a id="ref-6"></a>Wang, J., Huo, Y., Liu, L., Xu, T., Li, Q., Li, S. “MAVD: The First Open Large-Scale Mandarin Audio-Visual Dataset with Depth Information.” *Interspeech 2023*, 2023, 2113-2117. doi:[10.21437/Interspeech.2023-823](https://doi.org/10.21437/Interspeech.2023-823). arXiv:[2306.02263](https://arxiv.org/abs/2306.02263). Later. [later] [wiki: isca-wang23o_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-wang23o_interspeech/article.md) [wiki: arxiv-2306.02263](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2306.02263/article.md) [wiki: isca-wang23o-mavd](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-wang23o-mavd/article.md)
+7. <a id="ref-7"></a>Wang, X., Su, Z., Rekimoto, J., Zhang, Y. “Watch Your Mouth: Silent Speech Recognition with Depth Sensing.” *Proceedings of the CHI Conference on Human Factors in Computing Systems (CHI 2024)*, 2024, 1-15. doi:[10.1145/3613904.3642092](https://doi.org/10.1145/3613904.3642092). Later. [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/watch-your-mouth-silent-speech-recognition-with-depth-sensing) [wiki: doi-10.1145-3613904.3642092](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1145-3613904.3642092/article.md)
+8. <a id="ref-8"></a>Galatas, G., Potamianos, G., Kosmopoulos, D., McMurrough, C., Makedon, F. “Bilingual Corpus for AVASR using Multiple Sensors and Depth Information.” *Auditory-Visual Speech Processing (AVSP 2011)*, 2011, 103-106. <https://www.isca-archive.org/avsp_2011/galatas11_avsp.html> Prior; same group, corpus. [wiki: isca-galatas11_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-galatas11_avsp/article.md)
+9. <a id="ref-9"></a>Freitas, J., Ferreira, A., Figueiredo, M., Teixeira, A., Dias, M. S. “Enhancing Multimodal Silent Speech Interfaces with Feature Selection.” *Interspeech 2014*, 2014. doi:[10.21437/Interspeech.2014-297](https://doi.org/10.21437/Interspeech.2014-297). Later. [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/enhancing-multimodal-silent-speech-interfaces-with-feature-selection) [wiki: isca-freitas14-featselect](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-freitas14-featselect/article.md)
+10. <a id="ref-10"></a>Hsieh, H., Zheng, W., Chen, K., Lai, Y. “Consonant Classification in Mandarin Based on the Depth Image Feature: A Pilot Study.” *Interspeech 2019*, 2019, 2300-2304. doi:[10.21437/Interspeech.2019-1893](https://doi.org/10.21437/Interspeech.2019-1893). Later. [later] [wiki: isca-hsieh19_depthcons](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-hsieh19_depthcons/article.md)
+11. <a id="ref-11"></a>Sui, C., Togneri, R., Bennamoun, M. “A Cascade Gray-Stereo Visual Feature Extraction Method for Visual and Audio-Visual Speech Recognition.” *Speech Communication*, 2017, 90, 26-38. doi:[10.1016/j.specom.2017.01.005](https://doi.org/10.1016/j.specom.2017.01.005). Later. [later] [wiki: doi-10.1016-j.specom.2017.01.005](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1016-j.specom.2017.01.005/article.md)
