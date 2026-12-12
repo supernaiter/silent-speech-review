@@ -1,0 +1,12 @@
+{
+ "short": "Behind AV-HuBERT under babble at publication (16.3% vs 12.8% word error, 0 dB); the claimed 8.3% average gain is a mean of relative changes, and mean error favours AV-HuBERT.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRS3 AVSR WER with babble noise at 0 dB SNR, comparison models fine-tuned on 30 h of LRS3 labels",
+  "paper": "16.3% (fusion module with fine-tuned Whisper small.en, Table 1, under the paper's pause-excluded SNR)",
+  "prior_best": "12.8% AV-HuBERT Large 30 h on the same mixtures (Table 1); 7.3% for AV-HuBERT Large 30 h with noise-augmented pre-training under its own SNR definition [@shi2022robust]",
+  "today": "3.7% with MUSAN babble (AVGER [@liu2025avger], [later]); 4.7% for this module with fully fine-tuned Whisper small retrained on VoxCeleb2 and 430 h LRS3 [@simic2025adapter] ([later])",
+  "basis": "The matched comparison is the AV-HuBERT Large row of Table 1 on the paper's own mixtures; the published AV-HuBERT and later values use AV-HuBERT's SNR definition, which the authors note differs."
+ },
+ "position": "At publication the best system of this paper [@simic2024avfusion] reached 16.3% WER on LRS3 with babble at 0 dB, behind AV-HuBERT Large with 30 h of labels on the same mixtures (12.8%, Table 1; 7.3% under its own SNR definition [@shi2022robust]); today the best LRS3 result with MUSAN babble at 0 dB is 3.7% (AVGER [@liu2025avger], [later]), and the authors' own module retrained on 430 h reaches 4.7% [@simic2025adapter] ([later]). The changed components are standard: a 13M audio-visual front-end that rewrites Whisper's log-mel input (M06), trained with Whisper frozen on its own clean-audio outputs instead of transcripts (M03, M02); visually guided enhancement before recognition [@xu2020aemsr], visual modules for a frozen recogniser [@seo2023avformer], a mel generator trained through a frozen recogniser [@kim2023lip2speech] and a front-end trained to reproduce a fixed recogniser's clean-speech outputs [@bagchi2018mimic] all came earlier. The headline \"average improvement of 8.3 %\" averages per-cell relative changes; over the same 30 noisy cells mean WER is 21.0% against 20.3% for AV-HuBERT, and 20.7% against 17.7% for the larger pair. The comparison is not label-matched and lacks an audio-only control."
+}
