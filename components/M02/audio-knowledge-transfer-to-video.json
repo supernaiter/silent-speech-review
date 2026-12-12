@@ -1157,6 +1157,7 @@
  },
  "used_by": [
   "akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model",
+  "alignvsr-audio-visual-cross-modal-alignment-for-visual-speech-recognition",
   "av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ",
   "distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading",
   "glip-a-global-local-integrated-progressive-framework-for-robust-visual-speech-recognition",
@@ -4065,5 +4066,605 @@
    "arxiv-2203.07996",
    "arxiv-2303.14307"
   ]
- }
+ },
+ "inclusion_rule_alignvsr-audio-visual-cross-modal-alignment-for-visual-speech-recognition": "Published rule (lip-reading and video-to-speech studies that take only lip or face video at test and use paired audio or a speech model in training) dated against 2024-10, with the boundary of the SyncVSR entry: targets computed from the paired audio by a quantizer, encoder or recognizer; mel-spectrogram or waveform reconstruction alone excluded. Designs classified one per study: distillation, continuous feature or latent prediction, discrete audio-unit prediction, audio memory recall; within memory recall, whether each frame's addressing over the memory is supervised by the time-aligned audio.",
+ "decisions_alignvsr-audio-visual-cross-modal-alignment-for-visual-speech-recognition": {
+  "window": "target first public 2024-10 (arXiv 2410.16438v1, 2024-10-21); prior = first public before 2024-04; [concurrent] = 2024-04 to 2025-04; [later] = after 2025-04; month from the arXiv id or the venue date",
+  "base": "per-study decisions of the SyncVSR entry (54 keyword-matched unique studies, all classified; 10 added), re-dated; LiteVSR (2023-12) and JEP-KD (2024-03) move from [concurrent] to prior; the 2023-12 to 2025-03 audio-unit scan of the GLip entry adds no recognizer before 2024-04",
+  "per_study": {
+   "t:hearinglipsinnoiseuniversalvisemephonememappingandtransferforrobustaudiovisualsp": {
+    "pids": [
+     "acl-2023-848-univpm",
+     "arxiv-2306.10563"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "audio-visual recognizer needing audio at test"
+   },
+   "t:deepaudiovisualspeechrecognition": {
+    "pids": [
+     "arxiv-1809.02108",
+     "doi-10.1109-tpami.2018.2889052"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "audio-visual recognizer, no transfer to a video-only model"
+   },
+   "t:modalityattentionforendtoendaudiovisualspeechrecognition": {
+    "pids": [
+     "arxiv-1811.05250"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "audio-visual recognizer, no transfer"
+   },
+   "t:hearinglipsimprovinglipreadingbydistillingspeechrecognizers": {
+    "pids": [
+     "arxiv-1911.11502",
+     "doi-10.1609-aaai.v34i04.6174"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "distillation from an audio or ASR model"
+   },
+   "t:asrisallyouneedcrossmodaldistillationforlipreading": {
+    "pids": [
+     "arxiv-1911.12747"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "distillation from an audio or ASR model"
+   },
+   "t:learningindividualspeakingstylesforaccurateliptospeechsynthesis": {
+    "pids": [
+     "arxiv-2005.08209"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "mel-spectrogram reconstruction target (lip-to-speech), no target from an audio or speech model"
+   },
+   "t:towardspracticallipreadingwithdistilledandefficientmodels": {
+    "pids": [
+     "arxiv-2007.06504"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "self-distillation from a video teacher"
+   },
+   "t:fastlrnonautoregressivelipreadingmodelwithintegrateandfire": {
+    "pids": [
+     "arxiv-2008.02516"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "non-autoregressive distillation without an audio teacher"
+   },
+   "t:spatiotemporalattentionmechanismandknowledgedistillationforlipreading": {
+    "pids": [
+     "arxiv-2108.03543"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "distillation from an audio or ASR model"
+   },
+   "t:simullrsimultaneouslipreadingtransducerwithattentionguidedadaptivememory": {
+    "pids": [
+     "arxiv-2108.13630"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "distillation named only in related work"
+   },
+   "t:lipsound2selfsupervisedpretrainingforliptospeechreconstructionandlipreading": {
+    "pids": [
+     "arxiv-2112.04748"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "mel-spectrogram reconstruction target (lip-to-speech pre-training), no target from an audio or speech model"
+   },
+   "t:vcvtsmultispeakervideotospeechsynthesisviacrossmodalknowledgetransferfromvoiceco": {
+    "pids": [
+     "arxiv-2202.09081-vcvts"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "discrete audio-unit prediction, every frame, cross-entropy (video-to-speech)"
+   },
+   "t:multimodalityassociativebridgingthroughmemoryspeechsoundrecollectedfromfacevideo": {
+    "pids": [
+     "arxiv-2204.01265",
+     "cvf-kim21-mabm"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "audio memory recall"
+   },
+   "t:distinguishinghomophenesusingmultiheadvisualaudiomemoryforlipreading": {
+    "pids": [
+     "arxiv-2204.01725"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "audio memory recall"
+   },
+   "t:liplisteningmixingsensestounderstandlipsusingcrossmodalityknowledgedistillationf": {
+    "pids": [
+     "arxiv-2207.05692"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "distillation from an audio or ASR model"
+   },
+   "t:selfsupervisedaudiovisualspeechrepresentationslearningbymultimodalselfdistillati": {
+    "pids": [
+     "arxiv-2212.02782"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "continuous audio-feature or latent prediction"
+   },
+   "t:avdata2vecselfsupervisedlearningofaudiovisualspeechrepresentationswithcontextual": {
+    "pids": [
+     "arxiv-2302.06419"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "continuous audio-feature or latent prediction (masked, self-supervised pre-training)"
+   },
+   "t:multitemporallipaudiomemoryforvisualspeechrecognition": {
+    "pids": [
+     "arxiv-2305.04542"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "audio memory recall"
+   },
+   "t:mirganrefiningframelevelmodalityinvariantrepresentationswithadversarialnetworkfo": {
+    "pids": [
+     "arxiv-2306.10567"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "audio-visual recognizer needing audio at test"
+   },
+   "t:sparsevsrlightweightandnoiserobustvisualspeechrecognition": {
+    "pids": [
+     "arxiv-2307.04552"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "pruning of a video recognizer, no audio transfer"
+   },
+   "t:akvsraudioknowledgeempoweredvisualspeechrecognitionbycompressingaudioknowledgeof": {
+    "pids": [
+     "arxiv-2308.07593"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "audio memory recall (quantized HuBERT features)"
+   },
+   "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand": {
+    "pids": [
+     "arxiv-2308.09311",
+     "cvf-kim23-lowresource-lipread",
+     "doi-10.1109-iccv51070.2023.01409"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "discrete audio-unit prediction, masked frames only"
+   },
+   "t:avcplcontinuouspseudolabelingforaudiovisualspeechrecognition": {
+    "pids": [
+     "arxiv-2309.17395"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "text pseudo-labels from an audio-visual model (asr-transcribed topic)"
+   },
+   "t:litevsrefficientvisualspeechrecognitionbylearningfromspeechrepresentationsofunla": {
+    "pids": [
+     "arxiv-2312.09727"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "regression to speech representations"
+   },
+   "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual": {
+    "pids": [
+     "arxiv-2403.04245",
+     "cvf-dai24-modalbias",
+     "cvf-dai24-modalitybias"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "audio-visual robustness study"
+   },
+   "t:jepkdjointembeddingpredictivearchitecturebasedknowledgedistillationforvisualspee": {
+    "pids": [
+     "arxiv-2403.18843"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "distillation from an ASR encoder"
+   },
+   "t:learn2talk3dtalkingfacelearnsfrom2dtalkingface": {
+    "pids": [
+     "arxiv-2404.12888"
+    ],
+    "decision": "exclude",
+    "timing": "concurrent",
+    "design": "talking-face generation"
+   },
+   "t:multilingualaudiovisualspeechrecognitionwithhybridctcrnntfastconformer": {
+    "pids": [
+     "arxiv-2405.12983"
+    ],
+    "decision": "exclude",
+    "timing": "concurrent",
+    "design": "audio-visual recognizer needing audio at test"
+   },
+   "t:enhancingctcbasedvisualspeechrecognition": {
+    "pids": [
+     "arxiv-2409.07210"
+    ],
+    "decision": "include",
+    "timing": "concurrent",
+    "design": "distillation from a frozen audio backbone"
+   },
+   "t:unifiedspeechrecognitionasinglemodelforauditoryvisualandaudiovisualinputs": {
+    "pids": [
+     "arxiv-2411.02256"
+    ],
+    "decision": "include",
+    "timing": "concurrent",
+    "design": "self-supervised and pseudo-label training of one model"
+   },
+   "t:lipgenvisemeguidedlipvideogenerationforenhancingvisualspeechrecognition": {
+    "pids": [
+     "arxiv-2501.04204"
+    ],
+    "decision": "exclude",
+    "timing": "later",
+    "design": "video generation for augmentation"
+   },
+   "t:targetspeakerlipreadingbyaudiovisualselfdistillationpretrainingandspeakeradaptat": {
+    "pids": [
+     "arxiv-2502.05758",
+     "doi-10.1016-j.eswa.2025.126741"
+    ],
+    "decision": "include",
+    "timing": "later",
+    "design": "audio-visual self-distillation pre-training"
+   },
+   "t:audiovisualrepresentationlearningviaknowledgedistillationfromspeechfoundationmod": {
+    "pids": [
+     "arxiv-2502.05766"
+    ],
+    "decision": "include",
+    "timing": "later",
+    "design": "distillation from speech foundation models"
+   },
+   "p:arxiv-2507.06060": {
+    "pids": [
+     "arxiv-2507.06060"
+    ],
+    "decision": "exclude",
+    "timing": "later",
+    "design": "no title or text for classification"
+   },
+   "t:adaptingspeechfoundationmodelsforunifiedmultimodalspeechrecognitionwithlargelang": {
+    "pids": [
+     "arxiv-2510.22961"
+    ],
+    "decision": "exclude",
+    "timing": "later",
+    "design": "audio-visual recognizer with a language model"
+   },
+   "t:ocrenhancedmultimodalasrcanreadwhilelistening": {
+    "pids": [
+     "arxiv-2601.18393"
+    ],
+    "decision": "exclude",
+    "timing": "later",
+    "design": "OCR-assisted ASR"
+   },
+   "t:payattentiontoctcfastandrobustpseudolabellingforunifiedspeechrecognition": {
+    "pids": [
+     "arxiv-2602.19316"
+    ],
+    "decision": "include",
+    "timing": "later",
+    "design": "pseudo-label training of one model"
+   },
+   "t:headposeawarevisualspeechrecognitionwithfilmmodulation": {
+    "pids": [
+     "arxiv-2606.00751"
+    ],
+    "decision": "exclude",
+    "timing": "later",
+    "design": "head-pose conditioning"
+   },
+   "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers": {
+    "pids": [
+     "arxiv-2606.07259"
+    ],
+    "decision": "exclude",
+    "timing": "later",
+    "design": "generalisation study"
+   },
+   "t:crossmodalmaskingforrobustsilentspeechsynthesisusingsemgandlipreading": {
+    "pids": [
+     "arxiv-2606.09667"
+    ],
+    "decision": "exclude",
+    "timing": "later",
+    "design": "sEMG and lip synthesis"
+   },
+   "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading": {
+    "pids": [
+     "arxiv-2607-08236-tvta",
+     "arxiv-2607.08236",
+     "arxiv-2607.08236-tvta"
+    ],
+    "decision": "exclude",
+    "timing": "later",
+    "design": "event-camera lip reading"
+   },
+   "t:doublehelixstructuredcrossmodalfusionforaudiovisualspeechrecognitionwithllms": {
+    "pids": [
+     "arxiv-2607.29112"
+    ],
+    "decision": "exclude",
+    "timing": "later",
+    "design": "audio-visual recognizer with a language model"
+   },
+   "t:learningfromthemasterdistillingcrossmodaladvancedknowledgeforlipreading": {
+    "pids": [
+     "cvf-ren21-master-kd",
+     "cvpr21-ren"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "distillation from an audio or ASR model"
+   },
+   "t:es3evolvingselfsupervisedlearningofrobustaudiovisualspeechrepresentations": {
+    "pids": [
+     "cvf-zhang24-es3"
+    ],
+    "decision": "include",
+    "timing": "concurrent",
+    "design": "self-supervised audio-visual pre-training"
+   },
+   "t:lipreadingofsentencewithcombinedmodeloflongshorttermmemorynetworkandtemporalconv": {
+    "pids": [
+     "doi-10.21203-rs.3.rs-2932736-v1"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "video-only sentence model without audio supervision"
+   },
+   "t:intelligibleliptospeechsynthesiswithspeechunits": {
+    "pids": [
+     "isca-choi23_interspeech"
+    ],
+    "decision": "include",
+    "timing": "prior",
+    "design": "discrete audio-unit prediction, every frame, cross-entropy, auxiliary to mel (video-to-speech)"
+   },
+   "t:strategiesandresultsforevaluationofthenaturalnessofthelippsfacialanimationsystem": {
+    "pids": [
+     "isca-eger09_avsp"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "facial animation evaluation"
+   },
+   "t:anefficientandnoiserobustaudiovisualencoderforaudiovisualspeechrecognition": {
+    "pids": [
+     "isca-li23k_interspeech"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "audio-visual encoder needing audio at test"
+   },
+   "t:efficientnoiserobusthybridaudiovisualencoderwithjointdistillationandpruningforau": {
+    "pids": [
+     "isca-li25q-hybridav",
+     "isca-li25q_interspeech"
+    ],
+    "decision": "exclude",
+    "timing": "later",
+    "design": "audio-visual encoder needing audio at test"
+   },
+   "t:isiteasiertolipreadonesownspeechgesturesthanthoseofsomebodyelseitseemsnot": {
+    "pids": [
+     "isca-schwartz01-selflipread"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "perception study"
+   },
+   "p:isca-shillingford19_interspeech": {
+    "pids": [
+     "isca-shillingford19_interspeech"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "transcript-supervised lip reading without audio transfer"
+   },
+   "p:isca-zhou21_interspeech": {
+    "pids": [
+     "isca-zhou21_interspeech"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "no transfer of audio into a video-only model"
+   },
+   "t:audiovisualsensorfusionwithneuralarchitectures": {
+    "pids": [
+     "openaccess_avsp_talle99"
+    ],
+    "decision": "exclude",
+    "timing": "prior",
+    "design": "audio-visual fusion"
+   },
+   "t:enhancingboneconductionsensorsignalsviaselfsupervisedacousticpriorsandkeyvalueme": {
+    "pids": [
+     "pmc-12944054-bonecond"
+    ],
+    "decision": "exclude",
+    "timing": "later",
+    "design": "bone-conduction enhancement"
+   }
+  }
+ },
+ "counts_alignvsr-audio-visual-cross-modal-alignment-for-visual-speech-recognition": {
+  "window": "target first public 2024-10 (arXiv 2410.16438v1, 2024-10-21); prior = first public before 2024-04; [concurrent] = 2024-04 to 2025-04; [later] = after 2025-04; month from the arXiv id or the venue date",
+  "unclassified": 0,
+  "prior_unique": 26,
+  "prior_design_counts": {
+   "distillation from an audio or ASR model": {
+    "n": 6,
+    "pids": [
+     "arxiv-1911.11502",
+     "arxiv-1911.12747",
+     "arxiv-2108.03543",
+     "arxiv-2207.05692",
+     "cvf-ren21-master-kd",
+     "arxiv-2403.18843"
+    ]
+   },
+   "continuous audio-feature or latent prediction": {
+    "n": 7,
+    "pids": [
+     "arxiv-2212.02782",
+     "arxiv-2302.06419",
+     "arxiv-2202.13084",
+     "isca-ma21c-lira",
+     "arxiv-2212.06246",
+     "arxiv-2308.06112",
+     "arxiv-2312.09727"
+    ]
+   },
+   "discrete audio-unit prediction": {
+    "n": 9,
+    "pids": [
+     "arxiv-2202.09081-vcvts",
+     "arxiv-2308.09311",
+     "isca-choi23_interspeech",
+     "arxiv-2201.02184",
+     "arxiv-2207.07036",
+     "arxiv-2211.11275",
+     "arxiv-2205.14295",
+     "arxiv-2307.01233",
+     "arxiv-2212.11377"
+    ]
+   },
+   "audio memory recall": {
+    "n": 4,
+    "pids": [
+     "arxiv-2204.01265",
+     "arxiv-2204.01725",
+     "arxiv-2305.04542",
+     "arxiv-2308.07593"
+    ]
+   }
+  },
+  "same_design_as_target": {
+   "design": "each video frame's attention (addressing) over an audio memory supervised by the time-aligned paired audio",
+   "n": 1,
+   "pids": [
+    "arxiv-2204.01265"
+   ],
+   "note": "Kim et al. (ICCV 2021) match the visual addressing vector at each temporal step to the audio addressing vector with a KL bridging loss (Sec. 3.4, Eq. 5), word-level lip reading; the target uses one-hot K-means unit targets instead of the audio addressing. MVM, MTLAM and AKVSR train addressing with the task loss plus reconstruction or contrastive losses, with no per-frame addressing target. Per-frame cross-entropy on discrete audio units: 3 prior, all video-to-speech (VCVTS, Choi et al., ReVISE)."
+  },
+  "concurrent_included": [
+   "arxiv-2406.12233",
+   "arxiv-2409.07210",
+   "arxiv-2411.02256",
+   "cvf-zhang24-es3"
+  ],
+  "tier": "pattern match (unique studies), screened by title and source passages, one design each",
+  "keyword_matched_unique": 54,
+  "keyword_matched_classified": 54
+ },
+ "usual_approach_alignvsr-audio-visual-cross-modal-alignment-for-visual-speech-recognition": {
+  "design": "discrete audio-unit prediction among audio-to-video transfer designs",
+  "n": 9,
+  "tier": "pattern match",
+  "population_unique": 26,
+  "pids": [
+   "arxiv-2202.09081-vcvts",
+   "isca-choi23_interspeech",
+   "arxiv-2212.11377",
+   "arxiv-2308.09311"
+  ],
+  "note": "26 prior studies: distillation 6, continuous feature or latent prediction 7, discrete audio-unit prediction 9, audio memory recall 4; frame-level supervised memory addressing 1 (arxiv-2204.01265)"
+ },
+ "state_of_the_art_alignvsr-audio-visual-cross-modal-alignment-for-visual-speech-recognition": {
+  "pid": "arxiv-2509-16031-glip",
+  "year": 2025,
+  "metric": "LRS2 visual-only WER with LRS2 data only (vq-wav2vec unit stage, one run); with more data USR 2.0 12.6 (656 h labelled + 2,649 h unlabelled, no LM, arxiv-2602.19316)",
+  "value": 28.1,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "read_fulltext_alignvsr-audio-visual-cross-modal-alignment-for-visual-speech-recognition": [
+  {
+   "pid": "arxiv-2204.01265",
+   "role": "prior",
+   "loc": "Sec. 3.4, Eq. 5",
+   "quote": "is guided to match to the target addressing vector"
+  },
+  {
+   "pid": "arxiv-2308.07593",
+   "role": "prior",
+   "loc": "Sec. III-C; Table IX",
+   "quote": "The ABM is trained to identify the most relevant audio knowledge stored in the compact audio memory."
+  },
+  {
+   "pid": "arxiv-2204.01725",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "the key memory Mv is trained to attend and extract proper audio features saved in the value memory with lip reading loss"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "prior",
+   "loc": "Table 3",
+   "quote": "SyncVSR (Ours) 223/438 ✓ 28.9 31.2",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2509-16031-glip",
+   "role": "sota",
+   "loc": "Sec. 4.3",
+   "quote": "GLip achieves the best performance on both datasets with a WER of 28.1% on LRS2",
+   "timing": "later"
+  }
+ ],
+ "known_item_recall_alignvsr-audio-visual-cross-modal-alignment-for-visual-speech-recognition": {
+  "seeds": [
+   "arxiv-2202.13084",
+   "arxiv-2308.06112",
+   "arxiv-2312.09727",
+   "arxiv-2308.07593"
+  ],
+  "note": "audio-transfer priors the target cites",
+  "keyword_population": {
+   "found": 2,
+   "recall": 0.5,
+   "missed": [
+    "arxiv-2202.13084",
+    "arxiv-2308.06112"
+   ]
+  },
+  "classified_population": {
+   "found": 4,
+   "recall": 1.0
+  }
+ },
+ "used_by_alignvsr-audio-visual-cross-modal-alignment-for-visual-speech-recognition": true
 }
