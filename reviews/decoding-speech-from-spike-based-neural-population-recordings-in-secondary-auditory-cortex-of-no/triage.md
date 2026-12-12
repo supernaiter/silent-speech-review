@@ -1,0 +1,19 @@
+# Triage: Decoding speech from spike-based neural population recordings in secondary auditory cortex of non-human primates
+
+Tally: 10 accepted, 1 accepted in part, 0 rejected.
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accepted | Mesgarani et al. 2009 (J Neurophysiol 102:3329, doi 10.1152/jn.91128.2008) reconstructs TIMIT speech spectrograms linearly from ferret primary auditory cortex single units (abstract and methods terms, notes o2, o3), and Pasley et al. 2012 cite it (note p4). It falls inside the population and before 2018-10-20. | Added as a sixth prior study in all three audits. M05 is now 5 of 6 field potentials and 1 of 6 spiking (ferret), and the standing is narrowed to "first in a primate and in nonprimary cortex". The M05 verdict stays ahead as a primate first demonstration. M06 is now linear 4 of 6 and M12 absent from training 4 of 6, with not established 2 of 6. Applied to the Verdict, M05/M06/M12 text and slots, standing.prior_best and basis, short, linkedin.txt and refs.json. |
+| 2 | accepted | Pasley reports mean r 0.28 over 47 out-of-sample words and sentences on a spectrogram-correlation measure (notes p1, p6). The target reports mel-band correlation on words seen in training (t4). The measures are related, not identical. | Removed "scored the same way"; the Verdict and standing.prior_best now say "on a related spectrogram measure … conditions not matched". |
+| 3 | accepted in part | The bioRxiv preprint 10.1101/614248 could not be retrieved (publisher 403), and the Europe PMC record holds no full text, so its numbers cannot be checked. | The Appendix and extra.json open_items now state that the target's values come from the version of record; the first-public date is kept for dating. |
+| 4 | accepted | The sentence about a decoder that only identifies words is a design inference, not arithmetic. | The calc marker was removed and the sentence is labelled as an untested reviewer inference (M12). |
+| 5 | accepted | Li et al. 2024 Methods give a 70/20/10 split of recordings (note s3), not unseen sentences. | "unseen sentences" was replaced with "a held-out 10% of TIMIT recordings" in the Verdict, standing.today and the M05/M06/M12 state-of-the-art lines and slots. |
+| 6 | accepted | The 2024 ECoG ESTOI and word-recognition values are not a spiking or matched-condition result. | The M05 slot SOTA is now "–"; the M06 and M12 SOTA cells and lines name the signal and the split. The comparative "harder test" clause was removed. |
+| 7 | accepted | The rule excluded attention decoders while the [concurrent] Han et al. 2019 (Sci Adv 5:eaav6134) reconstructs spectrograms inside attention decoding, and it was not referenced. | The rule now excludes only "attention decoders that do not reconstruct a spectrogram"; han2019 was added to refs and the Appendix as the one [concurrent] study. |
+| 8 | accepted | Crossref: 10.21437/Interspeech.2015-478 is a different paper; Yang et al. 2015 is 10.21437/Interspeech.2015-294. | refs.json DOI corrected; bib and refs rebuilt. |
+| 9 | accepted | Table 2 labels 0.90 as "Mean validation correlation (all 20 words)" (t38); Results attribute it to the 17 training words (t18). | The M12 sentence now cites both: "Table 2: all 20 words; Results: the 17 training words". |
+| 10 | accepted | Methods name a CerePlex W wireless recording device (t39) for recording sessions; the arrays are chronic, and the headstage is wireless, not the implant. | M13 choice is now "Chronic 96-channel arrays, wireless headstage". |
+| 11 | accepted | extra.json open_items carried workflow details. | open_items reduced to the version-of-record and Mesgarani 2009 source limits. |
+
+Gates after triage: check_review 0 FAIL, 1 WARN (read budget, reused topic tables); verify_quotes 55 found, 0 missing; audit_tally exit 0 for all three audits. Body 6,991 characters. claims.md rebuilt and every row mapped to notes entries or audit keys; compact.md rebuilt.
