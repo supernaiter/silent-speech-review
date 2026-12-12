@@ -1,0 +1,12 @@
+{
+ "short": "Below the best GRID result when published (2.71% vs 1.3% WER) and today (1.011%); its new idea, joint lip reading and generation on unpaired data, cuts 10%-data WER from 24.8% to 6.25%.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "GRID sentence lip reading, overlapped-speaker protocol (255 random test sentences per speaker; each study its own random draw), visual only, WER",
+  "paper": "2.71% WER, 1.16% CER, with all paired data plus about 40,000 grammar-generated unpaired sentences [@chen2020duallip]",
+  "prior_best": "1.3% WER with word-level output over GRID's 51 words and a beam of 200 [@margam2019lipreading]; best character-level prior 2.9% [@xu2018lcanet]",
+  "today": "1.011% WER [@jeon2022multicnn], the lowest later figure with stated metric and split; 0.79 in a column labelled CER [@li2025siflip] and 0.99% WER with no split named [@xue2026linprovsr]",
+  "basis": "Same corpus, protocol and metric, separate random test draws. The target compares only with LCANet's 2.9% [@xu2018lcanet]; Margam et al. (arXiv 2019-06) precede it by 15 months, and their character-level model gives 3.2%, so the target was lowest among character-level decoders. In the 10%-paired setting the target has no earlier counterpart."
+ },
+ "position": "DualLip's headline of 2.71% WER (1.16% CER) on GRID's overlapped-speaker protocol [@chen2020duallip] was below the best earlier result under that protocol when it appeared, 1.3% WER from a lip reader with word-level output over GRID's 51 words [@margam2019lipreading] (best character-level prior: 2.9% [@xu2018lcanet]), and is further behind the 1.011% reached since [@jeon2022multicnn] [later]; its result with 10% of GRID paired, 24.8% to 6.25% WER, had no earlier counterpart. The changed component is training data (M03): a lip generator and a lip reader trained jointly on unpaired text and unlabelled lip video, ahead by design, since none of 193 earlier lip-reading and audio-visual decoders does this (Appendix). The strongest overreach is the state-of-the-art claim: it omits the 1.3% result, and it rests on about 40,000 sentences generated from a grammar that has only 64,000, with no statement that test transcripts were excluded. The 6.25% figure also uses per-character durations that, by Sec. 3.3 and 5.1.3, come from forced alignment of the original recordings, so the \"unpaired\" text carries timing from its own video; without durations the figure is 11.9%."
+}
