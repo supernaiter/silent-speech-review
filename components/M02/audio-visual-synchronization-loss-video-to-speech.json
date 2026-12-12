@@ -2164,6 +2164,48 @@
    "loc": "Table 2",
    "quote": "SLTS 0.703 0.525 1.932 27.327 0.761 0.592 1.933 25.404 2.92†",
    "by": "lip-to-speech-synthesis-with-visual-context-attentional-gan"
+  },
+  {
+   "pid": "arxiv-2204.01726",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3.2",
+   "quote": "synchronization learning is introduced as a form of contrastive learning",
+   "by": "on-the-audio-visual-synchronization-for-lip-to-speech-synthesis"
+  },
+  {
+   "pid": "arxiv-2206.02050",
+   "role": "prior",
+   "loc": "Abstract; Sec. IV-A",
+   "quote": "frame pair for same timestamp is termed as positive pair",
+   "by": "on-the-audio-visual-synchronization-for-lip-to-speech-synthesis"
+  },
+  {
+   "pid": "arxiv-2010.02960",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 3.2",
+   "quote": "We align the EMG features of the instance pairs with dynamic time warping",
+   "by": "on-the-audio-visual-synchronization-for-lip-to-speech-synthesis"
+  },
+  {
+   "pid": "arxiv-2106.01933",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "we can calculate the pairwise distance loss directly without any dynamic time warping",
+   "by": "on-the-audio-visual-synchronization-for-lip-to-speech-synthesis"
+  },
+  {
+   "pid": "arxiv-2307.01233",
+   "role": "sota",
+   "loc": "Table IV",
+   "quote": "RobustL2S 0.583 0.397",
+   "by": "on-the-audio-visual-synchronization-for-lip-to-speech-synthesis"
+  },
+  {
+   "pid": "arxiv-2303.00502",
+   "role": "target",
+   "loc": "Sec. 2.2; Table 2",
+   "quote": "Compared to existing lip-sync models, DSM does not assume the training data to be synchronized.",
+   "by": "on-the-audio-visual-synchronization-for-lip-to-speech-synthesis"
   }
  ],
  "state_of_the_art": {
@@ -2175,7 +2217,8 @@
   "timing": "later"
  },
  "used_by": [
-  "lip-to-speech-synthesis-with-visual-context-attentional-gan"
+  "lip-to-speech-synthesis-with-visual-context-attentional-gan",
+  "on-the-audio-visual-synchronization-for-lip-to-speech-synthesis"
  ],
  "added_pattern_counts": [
   {
@@ -3276,5 +3319,1096 @@
   "unread": 187,
   "confirmed_unique": 0,
   "known_item_recall": null
+ },
+ "inclusion_rule_on-the-audio-visual-synchronization-for-lip-to-speech-synthesis": "Video-to-speech synthesizers (speech generated from lip or face video alone at test), compared by how training treats the timing between each video and its paired audio: (i) no synchronization objective, the recorded pair is used as aligned; (ii) a synchronization loss or metric-learning objective that takes the recorded pair as in sync (same-timestamp positives); (iii) estimating and correcting the offset of the training pair inside the training loss. Boundary: offset measured only for evaluation (SyncNet offset or confidence) does not count; lip-sync detectors and speech-to-lip generation are outside the population; versions once. Boundary reason: the target changes how a video-to-speech synthesizer is trained; the closest design outside the population, alignment of silent EMG with vocalized audio targets by dynamic time warping refined with a partially trained model (Gaddy and Klein 2020), maps two separate recordings and is named in the text as the nearest precedent. Its successor (Gaddy and Klein 2021) runs DTW between prediction and target inside the loss for silent EMG but computes the loss on co-recorded vocalized pairs without any alignment, so no earlier decoder of any signal corrects the timing of co-recorded training pairs; that is the boundary of the ahead verdict, while DTW inside the loss is itself an earlier design.",
+ "population_on-the-audio-visual-synchronization-for-lip-to-speech-synthesis": "One video-to-speech population for both topics: the 188 candidates of the video-to-speech topic tables, each with an include or exclude decision (population_decisions_on-the-audio-visual-synchronization-for-lip-to-speech-synthesis); 79 candidates included and merged by real title into 54 systems; regrouped at the target's first public date (arXiv v1, 2023-03): 23 prior (first public before 2022-09), 11 [concurrent] (2022-09 to 2023-09), 19 [later], the target; 109 candidates excluded (42 face or lip motion generation, 25 audio input at test, 17 other sensors, 12 other tasks, 6 recognition only, 6 datasets, reviews or perception studies, 1 audio-visual coding). Four further prior systems have no source text in the collection and stay unclassified: three cited by the target (Hong et al. 2021, Yadav et al. 2021, Saleem et al. 2022) and VisageSynTalk 2022; 27 prior systems, 23 classified.",
+ "population_decisions_on-the-audio-visual-synchronization-for-lip-to-speech-synthesis": {
+  "arxiv-1701.00495": {
+   "decision": "include",
+   "canonical": "arxiv-1701.00495",
+   "group": "prior",
+   "first_public": "2017-01",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-1708.01204": {
+   "decision": "include",
+   "canonical": "arxiv-1708.01204",
+   "group": "prior",
+   "first_public": "2017-08",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-1710.09798": {
+   "decision": "include",
+   "canonical": "arxiv-1710.09798",
+   "group": "prior",
+   "first_public": "2017-10",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-1711.08789": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-1804.04121": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-1807.00619": {
+   "decision": "include",
+   "canonical": "arxiv-1807.00619",
+   "group": "prior",
+   "first_public": "2018-07",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-1808.00046": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-1808.09825": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-1809.04966": {
+   "decision": "exclude",
+   "reason": "other task (translation, dubbing, text-to-speech, identity conversion, coding, cued speech)"
+  },
+  "arxiv-1907.01367": {
+   "decision": "include",
+   "canonical": "arxiv-1907.01367",
+   "group": "prior",
+   "first_public": "2019-01",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-1907.04975": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-1909.11919": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-2005.08209": {
+   "decision": "include",
+   "canonical": "arxiv-2005.08209",
+   "group": "prior",
+   "first_public": "2020-05",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2008.07191": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-2101.05975": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-2103.01463": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-2104.13332": {
+   "decision": "include",
+   "canonical": "arxiv-2104.13332",
+   "group": "prior",
+   "first_public": "2021-04",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2104.14467": {
+   "decision": "include",
+   "canonical": "arxiv-2104.14467",
+   "group": "prior",
+   "first_public": "2021-04",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2105.09652-spkdisent": {
+   "decision": "include",
+   "canonical": "arxiv-2105.09652-spkdisent",
+   "group": "prior",
+   "first_public": "2021-05",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2107.12003": {
+   "decision": "include",
+   "canonical": "arxiv-2107.12003",
+   "group": "prior",
+   "first_public": "2021-07",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2112.04748": {
+   "decision": "include",
+   "canonical": "arxiv-2112.04748",
+   "group": "prior",
+   "first_public": "2021-12",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2202.09081-vcvts": {
+   "decision": "include",
+   "canonical": "arxiv-2202.09081-vcvts",
+   "group": "prior",
+   "first_public": "2022-02",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2203.17263": {
+   "decision": "exclude",
+   "reason": "other task (translation, dubbing, text-to-speech, identity conversion, coding, cued speech)"
+  },
+  "arxiv-2204.01265": {
+   "decision": "include",
+   "canonical": "cvf-kim21-mabm",
+   "group": "prior",
+   "first_public": "2021-10",
+   "reason": "version of cvf-kim21-mabm"
+  },
+  "arxiv-2204.01726": {
+   "decision": "include",
+   "canonical": "arxiv-2204.01726",
+   "group": "prior",
+   "first_public": "2021-12",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2205.02058": {
+   "decision": "include",
+   "canonical": "arxiv-2205.02058",
+   "group": "prior",
+   "first_public": "2022-05",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2206.02050": {
+   "decision": "include",
+   "canonical": "arxiv-2206.02050",
+   "group": "prior",
+   "first_public": "2022-06",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2207.03800": {
+   "decision": "include",
+   "canonical": "arxiv-2207.03800",
+   "group": "prior",
+   "first_public": "2022-07",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2209.00642": {
+   "decision": "include",
+   "canonical": "arxiv-2209.00642",
+   "group": "concurrent",
+   "first_public": "2022-09",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2211.10999": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-2212.11377": {
+   "decision": "include",
+   "canonical": "arxiv-2212.11377",
+   "group": "concurrent",
+   "first_public": "2022-12",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2302.08841": {
+   "decision": "include",
+   "canonical": "arxiv-2302.08841",
+   "group": "concurrent",
+   "first_public": "2023-02",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2303.00502": {
+   "decision": "include",
+   "canonical": "arxiv-2303.00502",
+   "group": "target",
+   "first_public": "2023-03",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2304.05574": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "arxiv-2305.14359": {
+   "decision": "include",
+   "canonical": "arxiv-2305.14359",
+   "group": "concurrent",
+   "first_public": "2023-05",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2305.15403": {
+   "decision": "exclude",
+   "reason": "other task (translation, dubbing, text-to-speech, identity conversion, coding, cued speech)"
+  },
+  "arxiv-2305.19603": {
+   "decision": "include",
+   "canonical": "arxiv-2305.19603",
+   "group": "concurrent",
+   "first_public": "2023-05",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2306.00489": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-2306.01432": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-2306.03258": {
+   "decision": "include",
+   "canonical": "arxiv-2306.03258",
+   "group": "concurrent",
+   "first_public": "2023-06",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2306.06652": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "arxiv-2306.15464-v2apretrain": {
+   "decision": "include",
+   "canonical": "arxiv-2306.15464-v2apretrain",
+   "group": "concurrent",
+   "first_public": "2023-06",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2307.01233": {
+   "decision": "include",
+   "canonical": "arxiv-2307.01233",
+   "group": "concurrent",
+   "first_public": "2023-07",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2307.07748": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-2307.16584-av2acascade": {
+   "decision": "include",
+   "canonical": "arxiv-2307.16584-av2acascade",
+   "group": "concurrent",
+   "first_public": "2023-07",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2308.07787-diffv2s": {
+   "decision": "include",
+   "canonical": "arxiv-2308.07787-diffv2s",
+   "group": "concurrent",
+   "first_public": "2023-08",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2308.15256": {
+   "decision": "include",
+   "canonical": "arxiv-2308.15256",
+   "group": "concurrent",
+   "first_public": "2023-08",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2309.08030": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-2403.01087": {
+   "decision": "include",
+   "canonical": "arxiv-2403.01087",
+   "group": "later",
+   "first_public": "2023-10",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2403.16078": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-2411.19486": {
+   "decision": "include",
+   "canonical": "arxiv-2411.19486",
+   "group": "later",
+   "first_public": "2024-11",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2412.18839": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "arxiv-2502.03128": {
+   "decision": "exclude",
+   "reason": "other task (translation, dubbing, text-to-speech, identity conversion, coding, cued speech)"
+  },
+  "arxiv-2502.12002": {
+   "decision": "include",
+   "canonical": "arxiv-2502.12002",
+   "group": "later",
+   "first_public": "2025-02",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2503.05223": {
+   "decision": "include",
+   "canonical": "arxiv-2503.05223",
+   "group": "later",
+   "first_public": "2025-03",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2503.14928": {
+   "decision": "include",
+   "canonical": "arxiv-2503.14928",
+   "group": "later",
+   "first_public": "2025-03",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2503.16956": {
+   "decision": "include",
+   "canonical": "arxiv-2503.16956",
+   "group": "later",
+   "first_public": "2025-03",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2505.11391": {
+   "decision": "include",
+   "canonical": "arxiv-2505.11391",
+   "group": "later",
+   "first_public": "2025-05",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2505.22024": {
+   "decision": "include",
+   "canonical": "arxiv-2505.22024-resound",
+   "group": "later",
+   "first_public": "2025-05",
+   "reason": "version of arxiv-2505.22024-resound"
+  },
+  "arxiv-2505.22024-resound": {
+   "decision": "include",
+   "canonical": "arxiv-2505.22024-resound",
+   "group": "later",
+   "first_public": "2025-05",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2506.04134": {
+   "decision": "exclude",
+   "reason": "recognition or lip-reading application, no speech output"
+  },
+  "arxiv-2507.00498-muteswap": {
+   "decision": "exclude",
+   "reason": "other task (translation, dubbing, text-to-speech, identity conversion, coding, cued speech)"
+  },
+  "arxiv-2507.21448": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-2508.13576": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "arxiv-2509.04507-dualstg": {
+   "decision": "exclude",
+   "reason": "other task (translation, dubbing, text-to-speech, identity conversion, coding, cued speech)"
+  },
+  "arxiv-2509.25670": {
+   "decision": "include",
+   "canonical": "arxiv-2509.25670-ltal2s",
+   "group": "later",
+   "first_public": "2025-09",
+   "reason": "version of arxiv-2509.25670-ltal2s"
+  },
+  "arxiv-2509.25670-ltal2s": {
+   "decision": "include",
+   "canonical": "arxiv-2509.25670-ltal2s",
+   "group": "later",
+   "first_public": "2025-09",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2511.22229": {
+   "decision": "exclude",
+   "reason": "other task (translation, dubbing, text-to-speech, identity conversion, coding, cued speech)"
+  },
+  "arxiv-2601.14777": {
+   "decision": "exclude",
+   "reason": "other task (translation, dubbing, text-to-speech, identity conversion, coding, cued speech)"
+  },
+  "arxiv-2602.01908": {
+   "decision": "include",
+   "canonical": "arxiv-2602.01908-lipsody",
+   "group": "later",
+   "first_public": "2026-02",
+   "reason": "version of arxiv-2602.01908-lipsody"
+  },
+  "arxiv-2602.01908-lipsody": {
+   "decision": "include",
+   "canonical": "arxiv-2602.01908-lipsody",
+   "group": "later",
+   "first_public": "2026-02",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2602.11477": {
+   "decision": "include",
+   "canonical": "arxiv-2602.11477-sldl2s",
+   "group": "later",
+   "first_public": "2026-02",
+   "reason": "version of arxiv-2602.11477-sldl2s"
+  },
+  "arxiv-2602.11477-sldl2s": {
+   "decision": "include",
+   "canonical": "arxiv-2602.11477-sldl2s",
+   "group": "later",
+   "first_public": "2026-02",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2603.14267": {
+   "decision": "exclude",
+   "reason": "other task (translation, dubbing, text-to-speech, identity conversion, coding, cued speech)"
+  },
+  "arxiv-2604.15923": {
+   "decision": "include",
+   "canonical": "arxiv-2604.15923",
+   "group": "later",
+   "first_public": "2026-04",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2606-09667-xmask": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "arxiv-2610.01012": {
+   "decision": "include",
+   "canonical": "arxiv-2610.01012-wys",
+   "group": "later",
+   "first_public": "2026-10",
+   "reason": "version of arxiv-2610.01012-wys"
+  },
+  "arxiv-2610.01012-wys": {
+   "decision": "include",
+   "canonical": "arxiv-2610.01012-wys",
+   "group": "later",
+   "first_public": "2026-10",
+   "reason": "video-to-speech system"
+  },
+  "arxiv-2610.02752": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "cvf-kim21-mabm": {
+   "decision": "include",
+   "canonical": "cvf-kim21-mabm",
+   "group": "prior",
+   "first_public": "2021-10",
+   "reason": "video-to-speech system"
+  },
+  "cvf-kim25-facesvoices": {
+   "decision": "include",
+   "canonical": "arxiv-2503.16956",
+   "group": "later",
+   "first_public": "2025-03",
+   "reason": "version of arxiv-2503.16956"
+  },
+  "cvf-niu23-slts": {
+   "decision": "include",
+   "canonical": "arxiv-2303.00502",
+   "group": "target",
+   "first_public": "2023-03",
+   "reason": "version of arxiv-2303.00502"
+  },
+  "cvf-niu23-slts-avsync": {
+   "decision": "include",
+   "canonical": "arxiv-2303.00502",
+   "group": "target",
+   "first_public": "2023-03",
+   "reason": "version of arxiv-2303.00502"
+  },
+  "cvf-prajwal20-lip2wav": {
+   "decision": "include",
+   "canonical": "arxiv-2005.08209",
+   "group": "prior",
+   "first_public": "2020-05",
+   "reason": "version of arxiv-2005.08209"
+  },
+  "cvf23-choi_diffv2s": {
+   "decision": "include",
+   "canonical": "arxiv-2308.07787-diffv2s",
+   "group": "concurrent",
+   "first_public": "2023-08",
+   "reason": "version of arxiv-2308.07787-diffv2s"
+  },
+  "doi-10.1016-j.csl.2015.09.008": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "doi-10.1016-j.iccn.2026.104579": {
+   "decision": "exclude",
+   "reason": "recognition or lip-reading application, no speech output"
+  },
+  "doi-10.1016-j.specom.2009.11.005": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "doi-10.1038-s41598-020-72375-y": {
+   "decision": "exclude",
+   "reason": "dataset, review or perception study"
+  },
+  "doi-10.1038-s41598-024-55248-6": {
+   "decision": "include",
+   "canonical": "doi-10.1038-s41598-024-55248-6",
+   "group": "later",
+   "first_public": "2024-02",
+   "reason": "video-to-speech system"
+  },
+  "doi-10.1038-s44460-025-00010-2": {
+   "decision": "exclude",
+   "reason": "dataset, review or perception study"
+  },
+  "doi-10.1109-taslp-2017-2716178": {
+   "decision": "include",
+   "canonical": "doi-10.1109-taslp.2017.2716178",
+   "group": "prior",
+   "first_public": "2017-06",
+   "reason": "version of doi-10.1109-taslp.2017.2716178"
+  },
+  "doi-10.1109-taslp.2017.2716178": {
+   "decision": "include",
+   "canonical": "doi-10.1109-taslp.2017.2716178",
+   "group": "prior",
+   "first_public": "2017-06",
+   "reason": "video-to-speech system"
+  },
+  "doi-10.1109-tnnls.2022.3191677": {
+   "decision": "include",
+   "canonical": "arxiv-2112.04748",
+   "group": "prior",
+   "first_public": "2021-12",
+   "reason": "version of arxiv-2112.04748"
+  },
+  "doi-10.1145-3411764.3445565": {
+   "decision": "exclude",
+   "reason": "recognition or lip-reading application, no speech output"
+  },
+  "doi-10.1609-aaai.v35i16.17693": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "doi-10.21437-interspeech.2011-239": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "doi-10.21437-interspeech.2011-316": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "doi-10.21437-interspeech.2012-225": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "doi-10.21437-interspeech.2015-139": {
+   "decision": "include",
+   "canonical": "isca-cornu15-v2speech",
+   "group": "prior",
+   "first_public": "2015-09",
+   "reason": "version of isca-cornu15-v2speech"
+  },
+  "doi-10.3390-s21041399": {
+   "decision": "exclude",
+   "reason": "recognition or lip-reading application, no speech output"
+  },
+  "doi-10.3390-s26134175": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "doi-10.3758-s13423-021-02009-5": {
+   "decision": "exclude",
+   "reason": "dataset, review or perception study"
+  },
+  "icassp2007-hueber-eigentongue-ssi": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "icphs2007-hueber-ouisper": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "irjmets-88433-silent2sound": {
+   "decision": "include",
+   "canonical": "irjmets-88433-silent2sound",
+   "group": "later",
+   "first_public": "2026",
+   "reason": "video-to-speech system"
+  },
+  "isca-almajai06_interspeech": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "isca-arb01-hmmviseme": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-barbulescu15_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-beeson23-articssr": {
+   "decision": "exclude",
+   "reason": "recognition or lip-reading application, no speech output"
+  },
+  "isca-berger07_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-biasutto19_labialgru": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-choi23-liptospeech": {
+   "decision": "include",
+   "canonical": "arxiv-2305.19603",
+   "group": "concurrent",
+   "first_public": "2023-05",
+   "reason": "version of arxiv-2305.19603"
+  },
+  "isca-choi23_interspeech": {
+   "decision": "include",
+   "canonical": "arxiv-2305.19603",
+   "group": "concurrent",
+   "first_public": "2023-05",
+   "reason": "version of arxiv-2305.19603"
+  },
+  "isca-cornu15-v2speech": {
+   "decision": "include",
+   "canonical": "isca-cornu15-v2speech",
+   "group": "prior",
+   "first_public": "2015-09",
+   "reason": "video-to-speech system"
+  },
+  "isca-cornu15_interspeech": {
+   "decision": "include",
+   "canonical": "isca-cornu15-v2speech",
+   "group": "prior",
+   "first_public": "2015-09",
+   "reason": "version of isca-cornu15-v2speech"
+  },
+  "isca-csapo17_interspeech": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "isca-csapo17_ussynth": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "isca-ding15_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-edge08_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-elisei05_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-engwall09_interspeech": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "isca-fagel04_massy": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-foucher98_avsp": {
+   "decision": "exclude",
+   "reason": "audio-visual coding with audio at test"
+  },
+  "isca-gagne98_avsp": {
+   "decision": "exclude",
+   "reason": "dataset, review or perception study"
+  },
+  "isca-ghosh26b-lipadapt": {
+   "decision": "include",
+   "canonical": "isca-ghosh26b-lipadapt",
+   "group": "later",
+   "first_public": "2026-08",
+   "reason": "video-to-speech system"
+  },
+  "isca-ghosh26b_interspeech": {
+   "decision": "include",
+   "canonical": "isca-ghosh26b-lipadapt",
+   "group": "later",
+   "first_public": "2026-08",
+   "reason": "version of isca-ghosh26b-lipadapt"
+  },
+  "isca-hofer07_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-hofer08_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-hofer10_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-hollenstein13_avsp": {
+   "decision": "exclude",
+   "reason": "other task (translation, dubbing, text-to-speech, identity conversion, coding, cued speech)"
+  },
+  "isca-hueber08_segvocoder": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "isca-inan19": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "isca-kawashima10_timstruct": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "isca-kim01_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-krnoul06_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-krnoul07_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-krnoul09b_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-kroos01-facecoder": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-leone11_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-liang25d-lightl2s": {
+   "decision": "include",
+   "canonical": "isca-liang25d-lightl2s",
+   "group": "later",
+   "first_public": "2025-08",
+   "reason": "video-to-speech system"
+  },
+  "isca-liang25d_interspeech": {
+   "decision": "include",
+   "canonical": "isca-liang25d-lightl2s",
+   "group": "later",
+   "first_public": "2025-08",
+   "reason": "version of isca-liang25d-lightl2s"
+  },
+  "isca-liu09_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-mattheyses10_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-michelsanti20-vid2voc": {
+   "decision": "include",
+   "canonical": "isca-michelsanti20-vid2voc",
+   "group": "prior",
+   "first_public": "2020-04",
+   "reason": "video-to-speech system"
+  },
+  "isca-michelsanti20_interspeech": {
+   "decision": "include",
+   "canonical": "isca-michelsanti20-vid2voc",
+   "group": "prior",
+   "first_public": "2020-04",
+   "reason": "version of isca-michelsanti20-vid2voc"
+  },
+  "isca-milner07-viswien": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "isca-ming13_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-montesinos23_interspeech": {
+   "decision": "exclude",
+   "reason": "audio is an input at test (enhancement, separation or inpainting)"
+  },
+  "isca-morishima01-mmodal": {
+   "decision": "exclude",
+   "reason": "other task (translation, dubbing, text-to-speech, identity conversion, coding, cued speech)"
+  },
+  "isca-musti10_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-musti11_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-musti13_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-odisio04_resynthesised": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-parocosta13_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-pham25-resound": {
+   "decision": "include",
+   "canonical": "arxiv-2505.22024-resound",
+   "group": "later",
+   "first_public": "2025-05",
+   "reason": "version of arxiv-2505.22024-resound"
+  },
+  "isca-pham25_interspeech": {
+   "decision": "include",
+   "canonical": "arxiv-2505.22024-resound",
+   "group": "later",
+   "first_public": "2025-05",
+   "reason": "version of arxiv-2505.22024-resound"
+  },
+  "isca-qu19-lipsound": {
+   "decision": "include",
+   "canonical": "isca-qu19-lipsound",
+   "group": "prior",
+   "first_public": "2019-09",
+   "reason": "video-to-speech system"
+  },
+  "isca-rademan15_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-richmond09b_interspeech": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "isca-robert07_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-sako00_icslp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-schabus12_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-schabus15_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-shaw13_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-siciliano03_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-tamura18_avvc": {
+   "decision": "exclude",
+   "reason": "other task (translation, dubbing, text-to-speech, identity conversion, coding, cued speech)"
+  },
+  "isca-tamura99_eurospeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-theobald08_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-theobald08b_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-theobald08c_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-thomas07-voctext": {
+   "decision": "exclude",
+   "reason": "dataset, review or perception study"
+  },
+  "isca-toutios10_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-toutios10_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-uttam19-hushhush": {
+   "decision": "include",
+   "canonical": "isca-uttam19-hushhush",
+   "group": "prior",
+   "first_public": "2019-09",
+   "reason": "video-to-speech system"
+  },
+  "isca-uttam19_interspeech": {
+   "decision": "include",
+   "canonical": "isca-uttam19-hushhush",
+   "group": "prior",
+   "first_public": "2019-09",
+   "reason": "version of isca-uttam19-hushhush"
+  },
+  "isca-vougioukas19_ganv2s": {
+   "decision": "include",
+   "canonical": "isca-vougioukas19_ganv2s",
+   "group": "prior",
+   "first_public": "2019-06",
+   "reason": "video-to-speech system"
+  },
+  "isca-wang09_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-wang10d_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-wu06d_interspeech": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "isca-wu11_avsp": {
+   "decision": "exclude",
+   "reason": "generates face or lip motion, not speech from video"
+  },
+  "osf-ncdtp_v1": {
+   "decision": "include",
+   "canonical": "osf-ncdtp_v1",
+   "group": "later",
+   "first_public": "2024",
+   "reason": "video-to-speech system"
+  },
+  "pmc-10894270-fagan-lts": {
+   "decision": "include",
+   "canonical": "doi-10.1038-s41598-024-55248-6",
+   "group": "later",
+   "first_public": "2024-02",
+   "reason": "version of doi-10.1038-s41598-024-55248-6"
+  },
+  "pmc-10894270-liptospeech": {
+   "decision": "include",
+   "canonical": "doi-10.1038-s41598-024-55248-6",
+   "group": "later",
+   "first_public": "2024-02",
+   "reason": "version of doi-10.1038-s41598-024-55248-6"
+  },
+  "pmc-11220857-lumina": {
+   "decision": "exclude",
+   "reason": "dataset, review or perception study"
+  },
+  "pmc-12860178-sravi-tl": {
+   "decision": "exclude",
+   "reason": "recognition or lip-reading application, no speech output"
+  },
+  "w-2246823171": {
+   "decision": "exclude",
+   "reason": "other sensor (ultrasound, articulography, NAM, EMG, electrolarynx)"
+  },
+  "w7217544707-ijisae": {
+   "decision": "include",
+   "canonical": "w7217544707-ijisae",
+   "group": "later",
+   "first_public": "2024",
+   "reason": "video-to-speech system"
+  }
+ },
+ "population_unclassified_on-the-audio-visual-synchronization-for-lip-to-speech-synthesis": [
+  {
+   "label": "Hong et al. 2021, visual voice memory (IEEE/ACM TASLP 29, doi:10.1109/TASLP.2021.3126925; target ref. 10)",
+   "group": "prior",
+   "classified": false
+  },
+  {
+   "label": "Yadav et al. 2021, variational autoencoder (ICASSP 2021; target ref. 29)",
+   "group": "prior",
+   "classified": false
+  },
+  {
+   "label": "Saleem et al. 2022, E2E-V2SResNet (Image and Vision Computing 119; target ref. 24)",
+   "group": "prior",
+   "classified": false
+  },
+  {
+   "label": "VisageSynTalk 2022 (arXiv 2206.07458), listed in the video-to-speech population of the text-supervision topic table",
+   "group": "prior",
+   "classified": false
+  }
+ ],
+ "usual_approach_at_target_time_on-the-audio-visual-synchronization-for-lip-to-speech-synthesis": {
+  "design": "no synchronization objective; the recorded audio is used as an aligned target",
+  "n": 21,
+  "tier": "pattern match",
+  "tier_detail": "keyword matches on the main text (reference list removed) for synchronization, offset, asynchrony and misalignment terms, every hit checked; unique studies, versions merged by title",
+  "population_unique": 23,
+  "pids": [
+   "arxiv-2005.08209",
+   "arxiv-2104.13332",
+   "isca-michelsanti20-vid2voc",
+   "isca-vougioukas19_ganv2s",
+   "arxiv-2205.02058"
+  ],
+  "note": "23 classified prior systems: no synchronization objective 21; synchronization objective that takes recorded pairs as in sync 2 (VCA-GAN arxiv-2204.01726, contrastive; Varshney et al. arxiv-2206.02050, deep metric learning); offset of the training pair estimated or corrected 0. Offset or asynchrony keyword matches among priors: 4 (Lip2Wav, VCA-GAN, Varshney et al., Vougioukas et al.), all checked: two motivate a sync loss, one names out-of-sync TTS output, one reports the SyncNet offset as an evaluation measure. [concurrent] 0 of 11 correct the training offset; [later] 0 of 19 (keyword matches checked). 4 prior systems without source text unclassified."
+ },
+ "state_of_the_art_on-the-audio-visual-synchronization-for-lip-to-speech-synthesis": {
+  "pid": "arxiv-2307.01233",
+  "year": 2023,
+  "timing": "concurrent",
+  "metric": "STOI on the Lip2Wav chemistry speaker, official split, recorded references, no offset correction (Hong et al. 0.566 in the same table); the target reaches 0.757 only on references re-timed by its own offset module",
+  "value": 0.583,
+  "unit": "STOI"
+ },
+ "deciding_priors_note_on-the-audio-visual-synchronization-for-lip-to-speech-synthesis": "Deciding priors read: VCA-GAN (arxiv-2204.01726) and Varshney et al. (arxiv-2206.02050) add synchronization objectives that treat same-timestamp recorded pairs as positives, so neither corrects a dataset offset; Mira et al. (arxiv-2104.13332) and Lip2Wav (arxiv-2005.08209) use the recorded pair as the target; Gaddy and Klein (arxiv-2010.02960) align separate silent and vocalized EMG recordings by DTW refined with a partially trained model; Gaddy and Klein 2021 (arxiv-2106.01933) align prediction to target by DTW inside the loss for silent EMG and use co-recorded vocalized pairs without alignment.",
+ "known_item_recall_on-the-audio-visual-synchronization-for-lip-to-speech-synthesis": {
+  "seeds": "video-to-speech systems cited by the target and present in the collection",
+  "seeds_in_wiki": 10,
+  "found": 10,
+  "recall": 1.0,
+  "missed": [],
+  "seed_pids": [
+   "arxiv-1710.09798",
+   "arxiv-1708.01204",
+   "cvf-kim21-mabm",
+   "arxiv-2204.01726",
+   "isca-michelsanti20-vid2voc",
+   "arxiv-2205.02058",
+   "arxiv-2104.13332",
+   "arxiv-2005.08209",
+   "isca-vougioukas19_ganv2s",
+   "arxiv-2207.03800"
+  ]
+ },
+ "tally_on-the-audio-visual-synchronization-for-lip-to-speech-synthesis": {
+  "slot_filled_unique": 31,
+  "string_match_unique": 165,
+  "prior_classified": 23,
+  "prior_unclassified": 4,
+  "concurrent": 11,
+  "later": 19,
+  "usual_approach": {
+   "design": "no synchronization objective",
+   "n": 21,
+   "tier": "pattern match",
+   "population_unique": 23
+  },
+  "sync_objective_recorded_pairs": 2,
+  "training_offset_correction": 0,
+  "state_of_the_art": {
+   "pid": "arxiv-2307.01233",
+   "year": 2023,
+   "timing": "concurrent",
+   "metric": "STOI on the Lip2Wav chemistry speaker, official split, recorded references, no offset correction (Hong et al. 0.566 in the same table); the target reaches 0.757 only on references re-timed by its own offset module",
+   "value": 0.583,
+   "unit": "STOI"
+  },
+  "read_prior": [
+   "arxiv-2204.01726",
+   "arxiv-2206.02050",
+   "arxiv-2104.13332",
+   "arxiv-2005.08209",
+   "arxiv-2010.02960",
+   "arxiv-2106.01933"
+  ],
+  "known_item_recall": 1.0
  }
 }

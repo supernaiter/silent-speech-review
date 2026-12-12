@@ -1,0 +1,12 @@
+{
+ "short": "New best three-speaker TCD-TIMIT intelligibility (STOI 0.606 vs 0.584) with an offset correction no earlier video-to-speech system had; its GRID lead exists only after self-re-timing.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "speech synthesized from silent lip video, TCD-TIMIT three lip speakers, speaker-dependent random 90/5/5 split, STOI",
+  "paper": "0.606 STOI on recorded references (Table 2); 0.661 on references re-timed by its own offset module (Table 6) [@niu2023slts]",
+  "prior_best": "0.584 STOI, VCA-GAN, recorded references [@kim2021vcagan]",
+  "today": "0.61 STOI on recorded references, Hegde et al. [@hegde2023towards] ([later]), level with the 0.606; 0.661 on self-re-timed references remains the highest reported",
+  "basis": "On recorded references SLTS leads VCA-GAN by 0.022, and its re-timed 0.661 adds a 0.055 gain from its own offset module; on GRID-4S it scores 0.703 on recorded references against 0.738 for Kim et al. [@kim2021mabm], so the 0.757 there leads only after re-timing (gain 0.054)."
+ },
+ "position": "At publication SLTS [@niu2023slts] set the best three-speaker TCD-TIMIT STOI, 0.606 on recorded references (Table 2) against 0.584 for VCA-GAN [@kim2021vcagan] (0.661 on self-re-timed references, Table 6); today Hegde et al. [later] match it at 0.61 [@hegde2023towards]. On GRID-4S no lead is shown: 0.757 holds only after a re-timing worth 0.054 to SLTS itself, and on recorded references it scores 0.703 against 0.738 [@kim2021mabm] (different random splits). The changed component, training-only supervision (M02), is ahead by design for video-to-speech: 0 of 23 earlier systems correct the offset of their training pairs, those with synchronization objectives take recorded pairs as in sync [@kim2021vcagan] [@varshney2022speaker], and EMG decoders align predictions only across separate recordings (Appendix) [@gaddy2021improved]. Against the label-matched SLTS without it, k-WER falls 41% on GRID-4S and w-WER 24% to 25% on TCD-TIMIT-LS and chemistry, yet most of the lead over VCA-GAN is the backbone's: chemistry aligned STOI is 0.659, 0.736 without it and 0.760 with it (Table 2). The evaluation (M12) is standard: aligned scoring is the DTW practice of EMG-to-speech, whose source warns against mixing aligned and unaligned scores [@janke2016emg], as Tables 5 to 7 do."
+}
