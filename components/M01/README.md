@@ -2,6 +2,23 @@
 
 Topics searched for this component across the whole field, and the confirmed papers. Each table lists every candidate found in the ledgers and full texts, read and marked include or exclude.
 
+## cued-speech-recognition-material
+
+- Table: [`cued-speech-recognition-material.csv`](cued-speech-recognition-material.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Systems classified by training and test material and decoded unit: isolated vowels or CV syllables classified at known instants; isolated words; continuous phoneme decoding of isolated words or short phrases; continuous phoneme decoding of connected sentences. Boundary: sentences used only to extract tokens at known instants count as isolated tokens. Population: automatic cued speech recognisers (hand cues, lips or both, from video to phonemes, syllables or words) first public before 2018-03; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2018-09 is concurrent; the target's reference list is checked for recognisers.
+- Used in: [Visual recognition of continuous Cued Speech using a tandem CNN-HMM approach](../../reviews/visual-recognition-of-continuous-cued-speech-using-a-tandem-cnn-hmm-approach/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| isca-aboutabit06_interspeech |  |  |
+| A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | 2007 |  |
+| A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | 2007 |  |
+| A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case | 2007 |  |
+| Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context | 2008 |  |
+| Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context | 2008 |  |
+| Cued Speech Recognition for Augmentative Communication in Normal-hearing and Hearing-impaired Subjects | 2009 |  |
+| isca-heracleous09_interspeech |  |  |
+
 ## indian-language-lip-reading-corpora
 
 - Table: [`indian-language-lip-reading-corpora.csv`](indian-language-lip-reading-corpora.csv) (0 confirmed, 0 candidates read, 0 unread)

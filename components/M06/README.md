@@ -4294,7 +4294,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`cued-speech-visual-input-region.csv`](cued-speech-visual-input-region.csv) (7345 slot-filled, 44 pattern match, usual design in 15, 6 read in full)
 - Inclusion rule: Systems classified by the visual region their streams read: lip contours or marker parameters; lip and/or hand ROI crops; landmark coordinates of hand and lips or face; the whole upper-body frame without hand or mouth segmentation. Population: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables or words) first public before 2025-02; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2025-08 is concurrent.
-- Used in: [A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition](../../reviews/a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition/)
+- Used in: [A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition](../../reviews/a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition/), [Visual recognition of continuous Cued Speech using a tandem CNN-HMM approach](../../reviews/visual-recognition-of-continuous-cued-speech-using-a-tandem-cnn-hmm-approach/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
