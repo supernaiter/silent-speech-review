@@ -1,0 +1,12 @@
+{
+ "short": "Claims the best OuluVS2 ten-phrase result, but its 97.55% is a character-level score set against earlier phrase accuracies (best 93.6% frontal); every new block had a lip-reading precedent.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "OuluVS2 ten phrases, single camera views at 0, 30, 45 and 60 degrees, video only, the 12 standard test speakers",
+  "paper": "97.55% four-view mean, 98.31% frontal, values the paper also calls character accuracy rate [@jeon2022multiview]",
+  "prior_best": "93.6% frontal phrase classification accuracy, s.d. 1.0 over ten runs [@petridis2020endtoend]; ten-run means 87.3, 88.8 and 86.4% at 30, 45 and 60 degrees [@petridis2017multiview]; 92.60% four-view mean and 95.00% frontal in the target's own Table 3",
+  "today": null,
+  "basis": "The target's values are character-level (Sec. 4.4, Fig. 11) and every earlier per-view result on this split is a phrase classification accuracy, so the claimed 4.95-point lead has no shared measure; no later study reports per-view phrase accuracy on the same 12 test speakers."
+ },
+ "position": "At publication the headline, a 97.55% four-view mean and 98.31% frontal on the ten OuluVS2 phrases (Table 2) [@jeon2022multiview], was on the paper's own evidence a character accuracy rate (its Sec. 4.4 gains equal Table 2 differences, and Fig. 11 names the measure), so it shared no measure with the best earlier phrase classification accuracies it claims to beat by 4.95 points, 93.6% frontal over ten runs [@petridis2020endtoend] and 92.60% mean in its own Table 3; no later study reports per-view phrase accuracy on the same 12 test speakers (Appendix). Both decoder changes are standard: the encoder adds a spatial-attention branch to the authors' [concurrent] GRID encoder [@jeon2022multicnn] after spatial attention had entered lip-reading front ends [@xiao2018fpa], and the transcription layer repeats LCANet's cascaded attention before CTC [@xu2018lcanet] with a local window. The real departure on OuluVS2 is character output: 12 of 13 earlier ten-phrase studies classify phrases, and the one that decoded with CTC came two years earlier [@sahrawat2020notic] (Appendix). Evaluation is behind and undoes the state-of-the-art conclusion, which rests on character-level against phrase-level values and on t-tests over the last 10 epochs of one training (Fig. 10)."
+}
