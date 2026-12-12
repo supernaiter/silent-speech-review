@@ -522,7 +522,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`heard-speech-eeg-decoding-with-brain-stimulation.csv`](heard-speech-eeg-decoding-with-brain-stimulation.csv) (7329 slot-filled, 316 pattern match, usual design in 14, 5 read in full)
 - Inclusion rule: Closed-set decoders that identify heard speech (phonemes, syllables, vowels, consonants, words, sentences or segments) from scalp EEG or MEG, with trained classifiers or templates, first public before 2022-05-16. Boundary: imagined, produced, read or typed speech, intracranial or animal recordings, envelope or spectrogram reconstruction scored by correlation, text generation, attention decoding, neurophysiology or ERP studies without a decoder, datasets without a decoder and reviews are excluded; versions of one study count once; works the target cites are screened by the same rule, including those with no source text in the collection. Prior = first public before 2021-05-16 (14 unique studies); [concurrent] 2021-05-16 to 2022-05-16. One population for M05, M06 and M12.
-- Used in: [Exploratory methods for high-performance EEG speech decoding](../../reviews/exploratory-methods-for-high-performance-eeg-speech-decoding/)
+- Used in: [Exploratory methods for high-performance EEG speech decoding](../../reviews/exploratory-methods-for-high-performance-eeg-speech-decoding/), [Transcranial Magnetic Stimulation Facilitates Neural Speech Decoding](../../reviews/transcranial-magnetic-stimulation-facilitates-neural-speech-decoding/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -547,6 +547,18 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset |  |  |
 | Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
 | Data-driven machine learning models for decoding speech categorization from evoked brain responses | 2020 |  |
+| Exploratory methods for high-performance EEG speech decoding | 2021 |  |
+| Decoding speech perception from non-invasive brain recordings | 2023 |  |
+| Extracting Different Levels of Speech Information from EEG Using an LSTM-Based Model | 2021 |  |
+| Relating the Fundamental Frequency of Speech with EEG Using a Dilated Convolutional Network |  |  |
+| Enhancing the EEG Speech Match Mismatch Tasks With Word Boundaries | 2023 |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks | 2021 |  |
+| Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks | 2021 |  |
+| Neural correlates of categorical perception of speech | 2021 |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Speech recognition from MEG data using covariance filters | 2023 |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
 | Exploratory methods for high-performance EEG speech decoding | 2021 |  |
 
 ## heard-speech-reconstruction-recording-type
