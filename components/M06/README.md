@@ -27,6 +27,39 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Visual-only or audio-visual speech recognizers of one filtered lip-reading decoder population (optical-camera input and a lip-reading, VSR or AVSR term in the study record, or such a term in the title), versions merged by real title, non-decoders removed; every prior decoder labelled from its main text by its own visual features (appearance features from mouth-region pixels: raw or subsampled pixels, PCA, DCT, LDA, sieves, appearance models; or shape and contour parameters only), by per-utterance mean removal of appearance features or of image intensity, and by any test or training procedure for mouth-region position errors. Boundary: features only cited in related work do not count; a study with both shape and appearance features counts as appearance; perception, synthesis, tracking-only and corpus papers are excluded; dated against 2005-07.
 - Used in: [Problems associated with current area-based visual speech feature extraction techniques](../../reviews/problems-associated-with-current-area-based-visual-speech-feature-extraction-techniques/)
 
+## articulated-speech-noninvasive-decoder-family
+
+- Table: [`articulated-speech-noninvasive-decoder-family.csv`](articulated-speech-noninvasive-decoder-family.csv) (6960 slot-filled, 407 pattern match, usual design in 11, 3 read in full)
+- Inclusion rule: Decoders of speech content or speech activity from scalp EEG or MEG recorded while the participant articulates, first public before 2024-05 (the M12 population of this review), classified by decoder family: classical decoder only (linear, kernel, Bayesian or regression models); deep network only (any trained neural network, shallow networks included); classical and neural decoders compared on the same data; classical and neural decoders on different sub-tasks. Boundary: a baseline named only in related work does not count; studies with no source text in the collection are unclassified.
+- Used in: [Phone Pair Classification During Speech Production Using MEG Recordings](../../reviews/phone-pair-classification-during-speech-production-using-meg-recordings/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| arxiv-1912.07730 |  |  |
+| arxiv-2010.05497 |  |  |
+| arxiv-2011.02195 |  |  |
+| arxiv-2107.07064 |  |  |
+| arxiv-2112.09239 |  |  |
+| arxiv-2212.02047 |  |  |
+| arxiv-2301.07173 |  |  |
+| arxiv-2306.05374 |  |  |
+| doi-10.1101-2022.09.30.510259-vocalmeg |  |  |
+| doi-10.1109-access.2020.3028831 |  |  |
+| doi-10.1109-tbme.2021.3132861 |  |  |
+| doi-10.3389-fnins.2020.00290 |  |  |
+| doi-10.3390-s20082248 |  |  |
+| isca-brumberg15-readiness |  |  |
+| isca-dash19_interspeech |  |  |
+| isca-dash20_interspeech |  |  |
+| isca-li23l-eegemgssi |  |  |
+| pmc-10628367-semcat |  |  |
+| pmc-6876632-megtrials |  |  |
+| pmc-9302460-timecourse |  |  |
+| pmc-11027130-betakinem |  |  |
+| doi-10.1109-globalsip.2018.8646401 |  |  |
+| doi-10.1109-embc.2019.8857874 |  |  |
+| doi-10.1109-access.2020.3016756 |  |  |
+
 ## articulator-video-spatiotemporal-front-end
 
 - Table: [`articulator-video-spatiotemporal-front-end.csv`](articulator-video-spatiotemporal-front-end.csv) (7345 slot-filled, 1342 pattern match, usual design in 380, 5 read in full)
