@@ -810,7 +810,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`in-training-pseudo-label-targets.csv`](in-training-pseudo-label-targets.csv) (31 slot-filled, 1048 pattern match, usual design in 2, 4 read in full)
 - Inclusion rule: VSR/AVSR studies that make text pseudo-labels for unlabelled video during training with a teacher that tracks the student, labelled by how the targets are built: CTC targets only; CTC and autoregressive attention targets supervised separately; attention targets produced by feeding the teacher CTC output to the decoder. Boundary: feature-regression teachers (self-supervised targets, not text) and citations without the design are excluded; one offline labelling round by a frozen audio model is a different design (counted under the asr-transcribed-unlabelled-video-training topic).
-- Used in: [Pay Attention to CTC: Fast and Robust Pseudo-Labelling for Unified Speech Recognition](../../reviews/pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition/)
+- Used in: [AV-CPL: Continuous Pseudo-Labeling for Audio-Visual Speech Recognition](../../reviews/av-cpl-continuous-pseudo-labeling-for-audio-visual-speech-recognition/), [Pay Attention to CTC: Fast and Robust Pseudo-Labelling for Unified Speech Recognition](../../reviews/pay-attention-to-ctc-fast-and-robust-pseudo-labelling-for-unified-speech-recognition/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
