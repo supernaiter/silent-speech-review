@@ -1,7 +1,7 @@
 {
  "M01": {
   "choice": [
-   "LRS2 (BBC); CNVSRC.Single, one Mandarin speaker"
+   "LRS2; CNVSRC.Single (one speaker)"
   ],
   "field": "Voiced-speech corpora",
   "n": null,
@@ -13,14 +13,14 @@
  },
  "M02": {
   "choice": [
-   "200 HuBERT units as an attention bank; per-frame cross-entropy of the attention against aligned units"
+   "200 HuBERT units as attention bank; per-frame cross-entropy on aligned units"
   ],
-  "field": "Discrete audio-unit prediction among 26 transfer designs",
+  "field": "Discrete audio-unit prediction among 26 designs",
   "n": 26,
   "matched": 9,
   "matched_tier": "pattern",
   "verdict": "standard",
-  "note": "Per-frame supervision of memory addressing from the paired audio was shown in 2021 [@kim2021mab]; global stage follows AKVSR [@yeo2024akvsr].",
+  "note": "Per-frame supervision of memory addressing from the paired audio was shown in 2021 [@kim2021mab]; the loss is isolated only on a 69 h subset.",
   "sota": "[@wang2025glip] LRS2-only 28.1% WER (2025)"
  },
  "M03": {
@@ -61,7 +61,7 @@
  },
  "M06": {
   "choice": [
-   "ResNet-18 + Conformer with cross-attention to the unit bank; CTC/attention"
+   "ResNet-18 + Conformer, cross-attention to units; CTC/attention"
   ],
   "field": "CNN front end + Conformer, CTC/attention",
   "n": null,
@@ -73,7 +73,7 @@
  },
  "M07": {
   "choice": [
-   "External language model and beam not stated"
+   "External LM not stated"
   ],
   "field": "External LM in sentence decoding",
   "n": null,
@@ -141,7 +141,7 @@
   "matched_tier": "pattern",
   "verdict": "not_reported",
   "note": "A 0.5-point lead over SyncVSR is within its stated spread.",
-  "sota": "[@wang2025glip] LRS2-only 28.1% WER (2025)"
+  "sota": "[@ma2022visual] ten runs, ±0.5 (2022)"
  },
  "M13": {
   "choice": [
