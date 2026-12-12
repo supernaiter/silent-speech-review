@@ -1,0 +1,12 @@
+{
+ "short": "No shared measure: 72% five-word EEG accuracy scores none of the earlier trial sets; channels, band and classifier were chosen outside the folds, and the 82.6% competition test score is omitted.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Five-class imagined words and phrases, 2020 International BCI Competition Track 3 (15 subjects, 64-channel EEG)",
+  "paper": "72% mean 10-fold cross-validation (Sec. 3.3; 71.80% in Table 5); selection made outside the folds on trials not named; subject scope of folds not stated [@shah2024ensemble]",
+  "prior_best": "82.6% best competition entry on the released test trials [@jeong2022international]; 59.47% on the released validation trials [@lee2020speech]; 48.10% per-subject 5-fold [@lee2021decoding]",
+  "today": "82.6% on the released test trials [@jeong2022international]",
+  "basis": "Each earlier Track 3 figure scores a different trial set and the paper scores none of them, so its 72% shares no measure with earlier work; the only figure on the competition's own test trials, 82.6%, was published before the paper and is still the best there."
+ },
+ "position": "At first public in April 2024, the 72% ten-fold accuracy on the five imagined words and phrases of the 2020 BCI Competition Track 3 [@shah2024ensemble] had no shared measure with earlier work: the two figures the paper compares against score other trial sets, 59.47% on the released validation trials [@lee2020speech] and 48.10% with per-subject 5-fold cross-validation [@lee2021decoding], and the only figure on the competition's own test trials, 82.6% for the best entry [@jeong2022international], is still the best there and is not scored by the paper. Both changed components are standard: the backward wrapper keeping 19 of 64 channels follows earlier accuracy-scored channel searches [@torresgarcia2016implementing] [@rahimipour2020revisiting], and the gamma-band nearest-neighbour decoder is a shallow pipeline the paper calls common (Sec. 4). The 19 channels match all 64 under cross-validation (71.80% vs 71.50%, Table 5), so the wrapper buys a smaller montage, not accuracy. The claimed 18% lead (Abstract) compares results on different trial sets and is unsupported. Evaluation is not reported where it matters: the choices are made once, outside the 10 folds, on trials the paper does not identify, and the fold scope is not stated; gamma is not separated from muscle activity."
+}
