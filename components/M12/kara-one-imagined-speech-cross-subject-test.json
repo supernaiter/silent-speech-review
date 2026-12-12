@@ -1344,6 +1344,34 @@
    "loc": "Sec. 3.2",
    "quote": "Specifically, all EEG trials of a subject are pooled and then randomly divided into five folds.",
    "used_by": "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition"
+  },
+  {
+   "pid": "pmc-11140152-dda-imagined-speech",
+   "role": "sota",
+   "loc": "Sec. 3; Table 2",
+   "quote": "Once again, the SI approach underperforms and does not achieve significant above-chance performance levels according to one-sample t-tests with Bonferroni correction ( alpha = 0.0125).",
+   "used_by": "correlation-based-multi-phasal-models-for-improved-imagined-speech-eeg-recognition"
+  },
+  {
+   "pid": "arxiv-1904.04358",
+   "role": "prior",
+   "loc": "Sec. 3.3",
+   "quote": "CNN, on the other hand, is heavily biased towards the class label which sees more training data corresponding to it.",
+   "used_by": "correlation-based-multi-phasal-models-for-improved-imagined-speech-eeg-recognition"
+  },
+  {
+   "pid": "arxiv-1904.05746",
+   "role": "prior",
+   "loc": "Sec. 3.3; Table 4",
+   "quote": "Ours 75.55 73.45 85.23 81.99 73.30",
+   "used_by": "correlation-based-multi-phasal-models-for-improved-imagined-speech-eeg-recognition"
+  },
+  {
+   "pid": "arxiv-1904.05746",
+   "role": "prior",
+   "loc": "Sec. 3.5; Fig. 4",
+   "quote": "we essentially train the network on the data of 13 subjects and test on the 14th subject",
+   "used_by": "correlation-based-multi-phasal-models-for-improved-imagined-speech-eeg-recognition"
   }
  ],
  "known_item_recall": {
@@ -1625,6 +1653,7 @@
  },
  "used_by": [
   "cnn-architectures-and-feature-extraction-methods-for-eeg-imaginary-speech-recognition",
+  "correlation-based-multi-phasal-models-for-improved-imagined-speech-eeg-recognition",
   "multidiffnet-a-multi-objective-diffusion-framework-for-generalizable-brain-decoding"
  ],
  "tally": {
@@ -2260,5 +2289,173 @@
   ],
   "not_classified": 5,
   "note": "no later 11-prompt result on whole held-out trials above 57.15% in the screen"
+ },
+ "inclusion_rule_correlation-based-multi-phasal-models-for-improved-imagined-speech-eeg-recognition": "Decoders that classify imagined speech from the KARA ONE EEG corpus, first public before 2020-04 ([concurrent] 2020-04 to 2021-04; target first public 2020-10), plus the KARA ONE decoders the target cites without source text in the collection. Design compared: whether accuracy is reported on subjects absent from training, whether that covers all 11 prompts, and whether a chance level, majority-class rate or class-balanced measure accompanies the binary phonological results. Boundary: reviews, dataset papers, studies that only cite KARA ONE and overt-only analyses are excluded; versions merged by title.",
+ "at_target_time_correlation-based-multi-phasal-models-for-improved-imagined-speech-eeg-recognition": {
+  "target_first_public": "2020-10",
+  "window": "prior before 2020-04; [concurrent] 2020-04 to 2021-04; [later] after 2021-04",
+  "population_prior_unique": 6,
+  "classified": 5,
+  "unclassified": 1,
+  "design_counts": [
+   {
+    "design": "accuracy on subjects absent from training (leave-one-subject-out)",
+    "n": 2,
+    "of": 6,
+    "groups": [
+     "ZR15",
+     "SA19"
+    ]
+   },
+   {
+    "design": "11-prompt result on a held-out subject (one-subject confusion matrix, not averaged)",
+    "n": 1,
+    "of": 6,
+    "groups": [
+     "SA19"
+    ]
+   },
+   {
+    "design": "11-prompt accuracy averaged over all held-out subjects",
+    "n": 0,
+    "of": 6
+   },
+   {
+    "design": "mixed-subject or within-subject split only",
+    "n": 3,
+    "of": 6,
+    "groups": [
+     "SQ16",
+     "PA20b",
+     "BA20"
+    ]
+   },
+   {
+    "design": "class-balanced measure (kappa), mixed-subject split only",
+    "n": 1,
+    "of": 6,
+    "groups": [
+     "SA19"
+    ]
+   },
+   {
+    "design": "split not stated",
+    "n": 1,
+    "of": 6,
+    "groups": [
+     "CO18"
+    ]
+   }
+  ],
+  "decisions": [
+   {
+    "pid": "nosrc-zhao-rudzicz-2015-icassp",
+    "group": "ZR15",
+    "first_public": "2015-04",
+    "decision": "include",
+    "timing": "prior",
+    "design": "leave-one-subject-out (14-fold), as described by Saha et al. 2019",
+    "basis": "no source text in the collection"
+   },
+   {
+    "pid": "nosrc-arxiv-1612.05369",
+    "group": "SQ16",
+    "first_public": "2016-12",
+    "decision": "include",
+    "timing": "prior",
+    "design": "samples drawn from all 14 participants, model cross-trained on all pairs; 11 phonemes 41.5%",
+    "basis": "read from arXiv:1612.05369v1, Sec. IV"
+   },
+   {
+    "pid": "nosrc-cooney-2018",
+    "group": "CO18",
+    "first_public": "2018",
+    "decision": "include",
+    "timing": "prior",
+    "design": "split not stated",
+    "basis": "no source text in the collection; KARA ONE decoder listed in the topic table screens"
+   },
+   {
+    "pid": "arxiv-1904.04358",
+    "group": "SA19",
+    "decision": "merge",
+    "same_study_as": "arxiv-1904.05746",
+    "reason": "same leave-one-subject-out experiment and values"
+   },
+   {
+    "pid": "arxiv-1904.05746",
+    "group": "SA19",
+    "first_public": "2019-04",
+    "decision": "include",
+    "timing": "prior",
+    "design": "leave-one-subject-out for binary tasks; 11-token confusion matrix for one held-out subject (Fig. 4, phonological features, 73 of 132 correct); 11-token accuracy and kappa on an 80/10/10 mixed-subject split",
+    "basis": "Sec. 3.2-3.5, Tables 3-5, Fig. 4"
+   },
+   {
+    "pid": "arxiv-2003.10433",
+    "group": "PA20b",
+    "first_public": "2020-03",
+    "decision": "include",
+    "timing": "prior",
+    "design": "within-subject five-fold, 11 prompts",
+    "basis": "topic table read"
+   },
+   {
+    "pid": "arxiv-2003.09374",
+    "decision": "exclude",
+    "reason": "decodes the ASU corpus"
+   },
+   {
+    "pid": "arxiv-2008.07660",
+    "group": "FS20",
+    "decision": "include",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "arxiv-2010.03360",
+    "group": "IW20",
+    "decision": "include",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "isca-clayton20_interspeech",
+    "group": "CL20",
+    "decision": "include",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "nosrc-bakhshali-2020-bspc",
+    "group": "BA20",
+    "first_public": "2020-02",
+    "decision": "include",
+    "timing": "prior",
+    "design": "80/20 within-subject split, 8 subjects (as tabulated by Carvalho et al. 2024, Table 2)",
+    "basis": "online 2020-02-27; no source text in the collection; target ref. [37]"
+   },
+   {
+    "pid": "arxiv-2011.02195",
+    "group": "SH20",
+    "decision": "target"
+   }
+  ],
+  "note": "6 prior KARA ONE studies (Saha et al. ICASSP and Interspeech 2019 merged as one experiment; Bakhshali et al. 2020 prior): leave-one-subject-out 2 (ZR15, SA19); 11-prompt held-out result only as a one-subject confusion matrix in SA19 (about 55%); kappa only on a mixed-subject split (SA19); no chance level or majority-class rate for a held-out-subject binary result."
+ },
+ "usual_approach_correlation-based-multi-phasal-models-for-improved-imagined-speech-eeg-recognition": {
+  "design": "accuracy on subjects absent from training for the binary phonological tasks (leave-one-subject-out), accuracy only",
+  "n": 2,
+  "tier": "confirmed",
+  "population_unique": 6,
+  "unclassified": 1,
+  "pids": [
+   "arxiv-1904.05746"
+  ]
+ },
+ "state_of_the_art_correlation-based-multi-phasal-models-for-improved-imagined-speech-eeg-recognition": {
+  "pid": "pmc-11140152-dda-imagined-speech",
+  "year": 2024,
+  "timing": "later",
+  "metric": "KARA ONE binary phonological tasks, subject-independent leave-one-out: accuracy 65-91% at AUC 0.47-0.56, not significantly above chance; no later held-out-subject 11-prompt result without labelled test-subject data above the target's 35.82% in the topic table screens",
+  "value": 91,
+  "unit": "% accuracy (+/- uw, AUC 0.52)"
  }
 }
