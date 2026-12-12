@@ -6190,6 +6190,45 @@
    "loc": "Sec. 4.1; Table 2",
    "quote": "mix the sampled noise at 0dB SNR with a probability of 0.25,",
    "by": "learning-video-temporal-dynamics-with-cross-modal-attention-for-robust-audio-visual-speech-recogniti"
+  },
+  {
+   "pid": "arxiv-2312.08850",
+   "role": "target",
+   "loc": "Sec. 2.4",
+   "quote": "after each visual encoder layer, which takes the visual hidden representations as the query vector and the audio encoder output as the key and value vectors",
+   "by": "hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni"
+  },
+  {
+   "pid": "isca-wu21e-cocktail",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "Query Vision uses the audio modality to fetch relevant visual information related to the target talker",
+   "by": "hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2308.08488",
+   "role": "prior",
+   "loc": "Sec. I",
+   "quote": "in which multiple cross-modal fusions occur at different layers",
+   "by": "hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2401.03424",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "promotes representation learning of each modality by fusing them at different levels of audio/visual encoders",
+   "by": "hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "role": "sota",
+   "loc": "Sec. 7",
+   "quote": "we secure a ROVER cpCER score of 28.06% and obtain the best system score with a cpCER of 28.55%",
+   "by": "hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni",
+   "timing": "concurrent"
   }
  ],
  "known_item_recall": {
@@ -6368,6 +6407,7 @@
   "deep-multimodal-learning-for-audio-visual-speech-recognition",
   "doublehelix-structured-cross-modal-fusion-for-audio-visual-speech-recognition-with-llms",
   "dynamic-stream-weighting-for-turbo-decoding-based-audiovisual-asr",
+  "hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni",
   "how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition",
   "improving-audio-visual-speech-recognition-by-lip-subword-correlation-based-visual-pre-training-and-c",
   "improving-noise-robust-audio-visual-speech-recognition-via-router-gated-cross-modal-feature-fusion",
@@ -33329,5 +33369,80 @@
    "arxiv-2406.10082",
    "isca-potamianos00c_icslp"
   ]
+ },
+ "inclusion_rule_hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni": "AVSR decoders of the shared VSR/AVSR population (title or record names audio-visual or audio-visual multi-talker speech recognition, or AVSR; perception, neuroimaging, enhancement, separation, synthesis, keyword-spotting and survey titles removed; 264 unique, target excluded), classified by the fusion design the main text names: feature concatenation, cross-attention, and fusion inside the encoder layers (cross-attention or fusion at each, intermediate or multiple encoder layers, cross-layer or multi-level fusion). Boundary: concatenation and cross-attention are mention counts (upper bounds); an in-encoder hit counts as a design only after reading the matching passage; target-cited fusion works in the collection are read even when the keyword run misses them.",
+ "dated_pattern_counts_hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni": {
+  "cutoffs": "first public relative to the target (2023-12, arXiv:2312.08850v1, 14 Dec 2023): prior before 2023-06, [concurrent] 2023-06 to 2024-06, [later] after 2024-06; month from the arXiv id, else the year in the conference id or record (2023 or 2024 without a month: date unresolved); versions merged by record key and by real title; target excluded",
+  "population_unique": 264,
+  "bins": {
+   "prior": 125,
+   "concurrent": 24,
+   "unresolved": 21,
+   "later": 94
+  },
+  "with_text": {
+   "prior": 91,
+   "concurrent": 24,
+   "unresolved": 6,
+   "later": 79
+  },
+  "counts": {
+   "prior": {
+    "concatenation": 62,
+    "cross_attention": 9,
+    "in_encoder_layer_fusion_matches": 1,
+    "in_encoder_designs": 1,
+    "in_encoder_design_pids": [
+     "isca-wu21e-cocktail"
+    ],
+    "note": "the 1 keyword match (isca-chetty08-avfusion) is a speech-then-speaker cascade, not in-encoder fusion; Query Vision (isca-wu21e-cocktail, target ref [18]) puts cross-attention in every layer of the speaker-differentiating encoder with audio as query and was found from the target's citations; the count is a lower bound"
+   },
+   "concurrent": {
+    "in_encoder_layer_fusion_matches": 3,
+    "in_encoder_designs": 2,
+    "in_encoder_design_pids": [
+     "arxiv-2308.08488",
+     "arxiv-2401.03424"
+    ],
+    "note": "arXiv:2402.05457 fuses acoustic features into an LLM for ASR, not audio-visual"
+   }
+  },
+  "design_regex": "same in-encoder regex as the topic table's MLCA-AVSR key"
+ },
+ "usual_approach_hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni": {
+  "design": "fusion after the encoders (concatenation named in 62 of 91 prior AVSR texts, overlapping mention count); cross-attention inside encoder layers in at least 1 prior design (lower bound; found from target citations); in-layer fusion by summation in the target's reference 19 (XMU, not in the collection)",
+  "n": 62,
+  "tier": "pattern match",
+  "population_unique": 91,
+  "pids": [
+   "arxiv-2102.06657",
+   "arxiv-2303.06341",
+   "isca-wu21e-cocktail"
+  ]
+ },
+ "state_of_the_art_hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni": {
+  "pid": "arxiv-2403.04245",
+  "year": 2024,
+  "timing": "concurrent",
+  "confirmed_in_text": true,
+  "metric": "MISP2022 session-level AVSR cpCER, best single system, own diarization, 1,000 h, cross-attention fusion layers after the CMFE recipe; 28.06% with ROVER",
+  "value": 28.55,
+  "unit": "% cpCER"
+ },
+ "known_item_recall_hourglass-avsr-down-up-sampling-based-computational-efficiency-model-for-audio-visual-speech-recogni": {
+  "seeds": [
+   "isca-wu21e_interspeech",
+   "arxiv-2303.06341",
+   "arxiv-2102.06657",
+   "isca-chen22o_interspeech"
+  ],
+  "matched": [
+   "isca-wu21e_interspeech",
+   "arxiv-2303.06341",
+   "arxiv-2102.06657",
+   "isca-chen22o_interspeech"
+  ],
+  "recall": 1.0,
+  "note": "target-cited AVSR works in the collection found in the population; the in-encoder keyword run misses Query Vision, read directly"
  }
 }

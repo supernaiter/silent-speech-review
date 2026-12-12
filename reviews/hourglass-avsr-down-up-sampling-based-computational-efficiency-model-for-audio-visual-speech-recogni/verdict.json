@@ -1,0 +1,12 @@
+{
+ "short": "Single system at 32.0% cpCER on MISP2022, behind fused rank-2/3 entries and rank 1 (29.6%). Its frame-rate trick halves compute but follows an uncited 2020 lip-reading principle.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "MISP2022 session-level Mandarin AVSR, far-field, diarized evaluation set (eval22sd), cpCER",
+  "paper": "32.0% cpCER, single full-rate 177.1-GFlops model, 318 h, enhanced 1-channel audio",
+  "prior_best": "29.6% cpCER, NIO rank 1 [@xu2023nio] (multi-channel audio, LRW-1000 pretraining, 3,498 h in the target Table 3 and 3,300 h in [@dai2024modalbias] Table 4); fused rank-2 and rank-3 entries 31.21% [@guo2023npuaslp] and 31.88%",
+  "today": "28.55% cpCER single system, 28.06% with ROVER, 1,000 h [@dai2024modalbias] [concurrent]; MLCA-AVSR 30.57% single [@wang2024mlca] [concurrent]",
+  "basis": "Same set, metric and diarized segmentation; the paper beats the rank-2 and rank-3 single systems (33.7%, 33.9%) but not their fused submissions or the rank-1 entry, and its efficient 4x model has no eval22sd result."
+ },
+ "position": "On the diarized MISP2022 evaluation set the single Hourglass-AVSR system [@yu2024hourglass] scores 32.0% cpCER: better than the single systems behind challenge ranks 2 and 3 (33.7% and 33.9%, Table 3), but behind their fused submissions (31.21% [@guo2023npuaslp]; 31.88%, as tabulated by [@wang2024mlca]) and the rank-1 entry at 29.6% [@xu2023nio], which used multi-channel audio, LRW-1000 pretraining and 3,498 h against 318 h; the best result today is 28.55% for a single system [@dai2024modalbias] [concurrent]. The changed component is the visual branch (M06): running it at a quarter of the frame rate and restoring the rate cuts the model from 177.1 to 81.1 GFlops for 0.4 to 0.9 cpCER points, but the principle, running the expensive visual network at a decimated rate and restoring it with a cheap path that sees the skipped frames, was published for lip reading in 2020 [@koumparoulis2020mre], uncited, so the component is standard. Cross-layer attention fusion is also standard, as in-encoder cross-attention predates it [@wu2021cocktail], yet it carries the largest measured effect (1.5 points on each set, Table 1). The main overreach: the comparison with challenge systems (Table 3) uses the full-rate 177.1-GFlops model and sets it against single systems where the ranked entries were fused."
+}

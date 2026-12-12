@@ -1,0 +1,48 @@
+{
+ "target": "arxiv-2312.08850",
+ "first_public": "2023-12",
+ "window": {
+  "prior": "before 2023-06",
+  "concurrent": "2023-06 to 2024-06",
+  "later": "after 2024-06"
+ },
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M02",
+  "M13"
+ ],
+ "unchanged": {
+  "M01": "MISP2021/2022 recordings: Mandarin conversations in 34 home TV rooms.",
+  "M03": "AVSR initialised from the trained ASR model; 318 h official audio; no augmentation or simulation.",
+  "M04": "Voiced far- and middle-field conversation, offline.",
+  "M05": "WPE+GSS enhanced single-channel audio; 112x112 RGB lip tracks.",
+  "M07": "Attention decoder with CTC; no external language model or ROVER stated.",
+  "M08": "Mandarin characters.",
+  "M09": "Offline benchmark.",
+  "M10": "Offline benchmark.",
+  "M11": "MISP transcripts; oracle segments and diarized sd sets.",
+  "M12": "cpCER per test set, one run each."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "llm-avsr-token-rate-elasticity",
+   "reuse": "components/M06/llm-avsr-token-rate-elasticity.json",
+   "inclusion_rule": "Same VSR/AVSR population; classified by whether the recogniser lowers the visual frame rate inside the network to save computation and restores it (down-up), lowers it without restoring it, or only matches stream rates; main-text keyword matches read at the matching passage for prior, concurrent and date-unresolved records.",
+   "pattern": "down/sub/up-sampling, decimation, lower or reduced frame rate, frame skipping near a video/visual/lip/frame term",
+   "metric": "MISP2022 Eval_sd cpCER; GFlops per second of input",
+   "better": "lower"
+  },
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "AVSR subset of the same population; classified by concatenation, cross-attention and fusion inside encoder layers; in-encoder hits count as designs after reading; target-cited fusion works read.",
+   "pattern": "concatenat | cross-attention | in-encoder fusion wording",
+   "metric": "MISP2022 Eval_sd cpCER",
+   "better": "lower"
+  }
+ ]
+}
