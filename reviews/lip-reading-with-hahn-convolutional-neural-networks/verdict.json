@@ -1,0 +1,12 @@
+{
+ "short": "Below the best on its main benchmark: 58% on LRW against 88% before it; its AVLetters and OuluVS2 wins rest on model orders picked on the test set and margins of one clip or under one point.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRW 500-word top-1, visual only, word boundaries used at test (AVLetters repetition split and OuluVS2 frontal digits with 12 test speakers as secondary)",
+  "paper": "58.02% on LRW (Table 6); 59.23% AVLetters; 93.72% OuluVS2 digits [@mesbah2019lip]",
+  "prior_best": "88.08% with word boundaries [@stafylakis2018dwe] (83.0% without [@stafylakis2017resnet]); AVLetters 65.13% [@bakry2016mkpls]; OuluVS2 digits 92.8% [@chung2016outoftime]",
+  "today": "95.0% with word boundaries, 93.2% without, mean of three seeds [@ahn2024syncvsr]",
+  "basis": "Target Tables 2-6 and Sec. 4.3; DWE Table 3, MKPLS Table 4, Out of Time Table 4 and SyncVSR Table 1 give the comparison values on matched splits."
+ },
+ "position": "On LRW, HCNN's 58.02% top-1 [@mesbah2019lip] was 30 points below the best earlier result that also used word boundaries at test, 88.08% [@stafylakis2018dwe], and is 37 points below today's [later] 95.0% [@ahn2024syncvsr]; on AVLetters its 59.23% was below the 65.13% of MKPLS on the same repetition split [@bakry2016mkpls], and its 93.72% on OuluVS2 digits passed SyncNet's 92.8% [@chung2016outoftime] only after the moment order was picked on the test set. The changed component, fixed Hahn moments of a concatenated frame image feeding a three-layer CNN, is behind: all 5 earlier LRW decoders score higher (Appendix). Its ablation compares the Hahn layer only with the same small network fed a full-resolution image, so it shows that this network needs a small input, not that Hahn polynomials matter. Evaluation is behind: the moment order is selected on test data, and both \"outperforms\" conclusions rest on margins of one test clip or under one point. The efficiency and laryngectomy claims have no supporting measurement."
+}
