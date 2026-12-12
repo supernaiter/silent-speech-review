@@ -1836,6 +1836,38 @@
    "loc": "Table III; Table V",
    "quote": "LipFormer 9.64 1.45",
    "by": "landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization"
+  },
+  {
+   "pid": "isca-qu19-lipsound",
+   "role": "prior",
+   "loc": "Sec. 4.1; Sec. 5.2; Table 2",
+   "quote": "Both training and test sets contain samples of all speakers, leading to speaker-dependent results.",
+   "by": "two-stage-visual-speech-recognition-for-intensive-care-patients",
+   "timing": "prior"
+  },
+  {
+   "pid": "pmc-8747278-multicnn",
+   "role": "sota",
+   "loc": "Results; Table 2",
+   "quote": "2.853% CER and 5.059% WER for the unseen-speaker category and 1.004% CER and 1.011% WER for the overlapped-speaker category",
+   "by": "two-stage-visual-speech-recognition-for-intensive-care-patients",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "role": "prior",
+   "loc": "Sec. IV; Table VI",
+   "quote": "LipSound2 1.9 7.3 41.37 46.29",
+   "by": "two-stage-visual-speech-recognition-for-intensive-care-patients",
+   "timing": "prior"
+  },
+  {
+   "pid": "aaai-38133-linprovsr",
+   "role": "sota",
+   "loc": "Table 2; Table 3; Comparison Experiments",
+   "quote": "it reaches a 0.99% WER, a 1.49% reduction from CALLip",
+   "by": "two-stage-visual-speech-recognition-for-intensive-care-patients",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -1909,6 +1941,7 @@
   "lipnet-end-to-end-sentence-level-lipreading",
   "lipreading-architecture-based-on-multiple-convolutional-neural-networks",
   "pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading",
+  "two-stage-visual-speech-recognition-for-intensive-care-patients",
   "vision-based-silent-speech-recognition-using-hybrid-3d-cnn-and-bi-lstm-architecture"
  ],
  "counts_lcanet-end-to-end-lipreading-with-cascaded-attention-ctc": {
@@ -6009,5 +6042,439 @@
    "pid": "arxiv-2302.08102",
    "reason": "adaptation on labelled test-speaker data"
   }
- ]
+ ],
+ "inclusion_rule_two-stage-visual-speech-recognition-for-intensive-care-patients": "GRID text-output decoders taking lip or face video, with the per-study split labels of the topic's 2023-02 dating kept (GRID decoders with source text first public 2016-01 onward, earlier unseen-speaker results listed in read papers' tables, LipSound2 added), and LipSound (2019-09; GRID text through a recognizer applied to mel spectrograms generated from video) added because the target uses the same route; first public relative to the target (2023-01, Scientific Reports online 2023-01-17; no preprint): prior before 2022-07, [concurrent] 2022-07 to 2023-07, [later] after 2023-07; no labelled study falls in 2022-07. Condition compared: an unseen-speaker (held-out speaker) GRID result. Lip readers cited by the target without a GRID result are excluded. Audio-visual separation systems, word-level classification on GRID subsets and decoders whose text states no split are excluded.",
+ "decisions_two-stage-visual-speech-recognition-for-intensive-care-patients": [
+  {
+   "pid": "arxiv-1611.01599",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "speakers 1, 2, 20, 22 held out (3,971 videos), 28,775 training videos",
+   "date": "2016-11",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1708.01565",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": false,
+   "basis": "speakers 10-19 held out; word classification with few training speakers",
+   "date": "2017-08",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1810.06178",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "speakers 1, 2, 20, 22 held out",
+   "date": "2018-10",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-kandala19_interspeech",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "speakers 1, 2, 20, 22 held out, 29 training speakers",
+   "date": "2019-09",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.3390-e22121367",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": false,
+   "basis": "nine unseen speakers",
+   "date": "2020-12",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "speakers 1, 2, 20, 22 held out",
+   "date": "2022-08",
+   "period": "concurrent",
+   "decision": "exclude",
+   "reason": "concurrent relative to 2023-01"
+  },
+  {
+   "pid": "arxiv-2302.08102",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "speakers 1, 2, 20, 22 held out",
+   "date": "2023-02",
+   "period": "concurrent",
+   "decision": "exclude",
+   "reason": "concurrent relative to 2023-01"
+  },
+  {
+   "pid": "arxiv-2310.05058",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "the four speakers of the original GRID test set",
+   "date": "2023-10",
+   "period": "later",
+   "decision": "exclude",
+   "reason": "later relative to 2023-01"
+  },
+  {
+   "pid": "arxiv-2403.16071",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "speakers 1, 2, 20, 22 held out",
+   "date": "2024-03",
+   "period": "later",
+   "decision": "exclude",
+   "reason": "later relative to 2023-01"
+  },
+  {
+   "pid": "pmc-8747278-multicnn",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "speakers 1, 2, 20, 22 held out (3,971 videos)",
+   "date": "2021-12",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1906.12170",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "speakers 1, 2, 20, 22 held out",
+   "date": "2019-06",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1601.08188",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "speaker-dependent; speaker-independent evaluation left to future work",
+   "date": "2016-01",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-gergen16_interspeech",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "speaker-dependent 90% training split",
+   "date": "2016-09",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1611.02879",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "random 90/10 split",
+   "date": "2016-11",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "255 random test utterances per speaker",
+   "date": "2016-11",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1803.04988",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "255 sentences per speaker",
+   "date": "2018-03",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "five-speaker word-level subset, random split",
+   "date": "2018-05",
+   "period": "prior",
+   "decision": "exclude",
+   "reason": "word-level classification on a five-speaker subset, not a GRID sentence decoder"
+  },
+  {
+   "pid": "cvf-zhang19-stfcsl",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "255 utterances per speaker",
+   "date": "2019",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2003.03206",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "255 random sentences per speaker",
+   "date": "2020-03",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2008.02516",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "255 random sentences per speaker",
+   "date": "2020-08",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2009.05784",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "255 sentences per speaker, speaker-dependent",
+   "date": "2020-09",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.1145-3411764.3445565",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "LipNet's overlapped-speaker setting",
+   "date": "2021-05",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "arxiv-2108.13630",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "255 random sentences",
+   "date": "2021-08",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-26155-5",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "random 10% validation and 10% test",
+   "date": "2022-12",
+   "decision": "target",
+   "period": "target"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-3852300-v1",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "no GRID unseen-speaker test",
+   "date": "2024",
+   "period": "later",
+   "decision": "exclude",
+   "reason": "later relative to 2023-01"
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "audio-visual two-talker mixture, no unseen-speaker lip-reading test",
+   "date": "2016-09",
+   "period": "prior",
+   "decision": "exclude",
+   "reason": "audio-visual two-talker mixture separation, not a GRID sentence lip reader"
+  },
+  {
+   "pid": "doi-10.3390-electronics12051151",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "random 80/20 split",
+   "date": "2023-02",
+   "period": "concurrent",
+   "decision": "exclude",
+   "reason": "concurrent relative to 2023-01"
+  },
+  {
+   "pid": "doi-10.54105-ijdm.a1632.04010524",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "random 70/30 split",
+   "date": "2024",
+   "period": "later",
+   "decision": "exclude",
+   "reason": "later relative to 2023-01"
+  },
+  {
+   "pid": "arxiv-2003.03983",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": false,
+   "basis": "no split stated in the text, but its decoding table compares 11.2% against LipNet's unseen-speaker 13.6% and 11.4%; Jeon et al. list it under unseen speakers",
+   "date": "2020-03",
+   "period": "prior",
+   "decision": "exclude",
+   "reason": "no split stated in its text; speaker condition unresolved"
+  },
+  {
+   "pid": "doi-10.5194-isprs-archives-xliv-2-w1-2021-85-2021",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "no split stated",
+   "date": "2021",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-2932736-v1",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "no split stated",
+   "date": "2023",
+   "period": "date unresolved",
+   "decision": "exclude",
+   "reason": "date unresolved relative to 2023-01"
+  },
+  {
+   "pid": "cited-jeon2022-ref40-lrneunet",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "LRNeuNet (2019), 9.5% unseen WER in Jeon et al. Table 2",
+   "date": "2019",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "cited-jeon2022-ref44-lipsid",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "LipNet + LipsID (2020), 9.9% unseen WER in Jeon et al. Table 2",
+   "date": "2020",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "doi-10.3390-app11156975",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "3D-ResNet50-TCN-CTC (2021), 6.2% unseen WER in Jeon et al. Table 2",
+   "date": "2021-07",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "cited-li2025siflip-ref44-lcsnet",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": true,
+   "basis": "LCSNet (2023), 11.6 unseen in SIFLip Table 1",
+   "date": "2023-01",
+   "period": "concurrent",
+   "decision": "exclude",
+   "reason": "concurrent relative to 2023-01"
+  },
+  {
+   "pid": "osf-ncdtp_v1",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "1000 videos of one speaker split into training and test sets",
+   "date": "2024",
+   "period": "later",
+   "decision": "exclude",
+   "reason": "later relative to 2023-01"
+  },
+  {
+   "pid": "cseij-15110-hybatten",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "no test partition or speaker condition stated",
+   "date": "2025-02",
+   "period": "later",
+   "decision": "exclude",
+   "reason": "later relative to 2023-01"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": false,
+   "basis": "speaker-independent GRID setup follows Vougioukas et al. 2019 (Sec. V-A2); 7.3% speaker-independent WER (6.4% with a language model) through generated speech, after external pre-training",
+   "date": "2021-12",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "cited-lipsound2-ref89-tvsrnet",
+   "design": "unseen-speaker test on four or more held-out speakers",
+   "lipnet_speakers": null,
+   "basis": "TVSR-Net (Yang et al., ICIP 2020), 9.1% speaker-independent WER as listed in LipSound2 Table VI; split not stated there; not in the collection",
+   "date": "2020",
+   "period": "prior",
+   "decision": "include"
+  },
+  {
+   "pid": "isca-qu19-lipsound",
+   "versions": [
+    "isca-qu19-lipsound",
+    "isca-qu19_interspeech"
+   ],
+   "date": "2019-09",
+   "period": "prior",
+   "decision": "include",
+   "design": "no unseen-speaker test",
+   "lipnet_speakers": false,
+   "basis": "255 random sentences per speaker; speaker-dependent results (Sec. 4.1); GRID text through a recognizer applied to mel spectrograms generated from video"
+  },
+  {
+   "pid": "arxiv-1806.06053",
+   "decision": "exclude",
+   "reason": "cited by the target (ref. 13); LRS2 and LRS3, no GRID result"
+  },
+  {
+   "pid": "arxiv-1911.12747",
+   "decision": "exclude",
+   "reason": "cited by the target (ref. 18); LRS2 and LRS3, no GRID result"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v34i04.6174",
+   "decision": "exclude",
+   "reason": "cited by the target (ref. 19); CMLR and LRS2, no GRID result"
+  },
+  {
+   "pid": "cvf-chung17-lipreadwild",
+   "decision": "exclude",
+   "reason": "cited by the target (ref. 24); version of arxiv-1611.05358, merged with it"
+  }
+ ],
+ "usual_approach_two-stage-visual-speech-recognition-for-intensive-care-patients": {
+  "design": "no unseen-speaker test (overlapped-speaker, random or unstated split)",
+  "n": 13,
+  "tier": "confirmed",
+  "population_unique": 25,
+  "pids": [
+   "arxiv-1611.05358",
+   "arxiv-1803.04988",
+   "isca-qu19-lipsound",
+   "cvf-zhang19-stfcsl"
+  ],
+  "note": "25 prior GRID sentence decoders: held-out-speaker result 12 (8 on LipNet's held-out speakers 1, 2, 20 and 22), no held-out-speaker test 13."
+ },
+ "state_of_the_art_two-stage-visual-speech-recognition-for-intensive-care-patients": {
+  "pid": "pmc-8747278-multicnn",
+  "year": 2021,
+  "metric": "GRID visual-only WER with speakers seen in training: 1.011% on LipNet's overlapped split (unseen 5.059%); same route with external pre-training: LipSound2 1.9% without LM, 1.5% with LM (arxiv-2112.04748, 2021-12); [later] LinProVSR 0.99% WER, 24,750 training and 8,250 test sentences, speaker condition not named (aaai-38133-linprovsr); [later] SIFLip 0.79 seen, 6.23 unseen in columns labelled CER (arxiv-2506.07572)",
+  "value": 1.011,
+  "unit": "% WER (overlapped speakers)",
+  "timing": "prior",
+  "confirmed_in_text": true
+ },
+ "known_item_recall_two-stage-visual-speech-recognition-for-intensive-care-patients": {
+  "seeds": "GRID decoders cited by the target that are in the collection (refs. 17, 22, 23)",
+  "seeds_in_collection": 3,
+  "found": 3,
+  "recall": 1.0,
+  "pids": [
+   "isca-qu19-lipsound",
+   "arxiv-1611.01599",
+   "arxiv-1803.04988"
+  ]
+ }
 }

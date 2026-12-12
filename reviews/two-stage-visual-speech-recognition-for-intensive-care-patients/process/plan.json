@@ -1,0 +1,40 @@
+{
+ "slug": "two-stage-visual-speech-recognition-for-intensive-care-patients",
+ "pid": "doi-10.1038-s41598-022-26155-5",
+ "first_public": "2023-01",
+ "window": "prior before 2022-07; [concurrent] 2022-07 to 2023-07; [later] after 2023-07",
+ "scope_note": "Sentence-level visual-only lip reading on GRID and on a new ICU-phrase corpus (VSRICU), through audio features predicted from video.",
+ "changed": {
+  "M06": "video to predicted MFCC sequence, then a CTC recognizer trained on ground-truth MFCCs and fine-tuned on the predicted ones",
+  "M01": "VSRICU corpus: 238 ICU sentences read aloud by six healthy speakers in an ICU room, two webcams"
+ },
+ "incidental": {
+  "M12": "random video split on both datasets; no held-out speaker or sentence although the system is meant for patients",
+  "M07": "unigram spell model built from the whole corpus, test sentences included"
+ },
+ "lineage": {
+  "M02": "ground-truth audio features as training-only target (LipSound route)",
+  "M03": "supervised training with frame augmentation",
+  "M04": "voiced read speech",
+  "M05": "two near-frontal webcams, dlib mouth crop",
+  "M08": "characters",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "scripted sentence text",
+  "M13": "offline evaluation, no device"
+ },
+ "topics": [
+  {
+   "slot": "M12",
+   "topic": "grid-sentence-lipreading-protocol",
+   "reuse": "components/M12/grid-sentence-lipreading-protocol.json (slug-suffixed keys)",
+   "inclusion_rule": "GRID text-output decoders taking lip or face video, first public before 2022-07, per-study split labels kept from the topic's 2023-02 dating, LipSound added; labelled by whether a held-out-speaker result is reported.",
+   "pattern": "published",
+   "design_field": "per-study label",
+   "metric": "GRID WER by split"
+  }
+ ],
+ "no_topic": {
+  "M06": "deciding priors read: LipSound, LipSound2 (same route); no topic tally"
+ }
+}
