@@ -1031,6 +1031,13 @@
    "role": "prior",
    "loc": "Sec. B; Table VI",
    "quote": "which employs a 3D convolutional neural network enhanced through EfficientNetB0 to improve feature representation"
+  },
+  {
+   "pid": "arxiv-1611.02879",
+   "role": "prior",
+   "loc": "Sec. 6.1; Sec. 7",
+   "quote": "We described a feature processing step for visual features using deep bottleneck layer",
+   "by": "lipreading-with-3d-2d-cnn-blstm-hmm-and-word-ctc-models"
   }
  ],
  "state_of_the_art": {
@@ -1058,6 +1065,7 @@
  },
  "used_by": [
   "lip-reading-model-convert-silent-video-to-text",
+  "lipreading-with-3d-2d-cnn-blstm-hmm-and-word-ctc-models",
   "vision-based-silent-speech-recognition-using-hybrid-3d-cnn-and-bi-lstm-architecture"
  ],
  "tally": {
@@ -1090,5 +1098,123 @@
   "unread": 0,
   "confirmed_unique": 34,
   "known_item_recall": 1.0
- }
+ },
+ "inclusion_rule_lipreading-with-3d-2d-cnn-blstm-hmm-and-word-ctc-models": "For this review the same GRID text-decoder population, dated against 2019-06: the 10 decoders first public before 2018-12 are prior and are labelled by the recognition network their method passage defines (LipNet family; attention sequence-to-sequence; bottleneck features into a recurrent CTC model; HMM-based; isolated-word classifiers). Boundary as in the table.",
+ "decisions_lipreading-with-3d-2d-cnn-blstm-hmm-and-word-ctc-models": [
+  {
+   "pid": "arxiv-1611.01599",
+   "first_public": "2016-11",
+   "period": "prior",
+   "decision": "include",
+   "design": "LipNet family (3D conv, BiGRU, CTC)"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "first_public": "2016-11",
+   "period": "prior",
+   "decision": "include",
+   "design": "attention sequence-to-sequence"
+  },
+  {
+   "pid": "arxiv-1611.02879",
+   "first_public": "2016-11",
+   "period": "prior",
+   "decision": "include",
+   "design": "bottleneck features into BLSTM trained with CTC"
+  },
+  {
+   "pid": "arxiv-1601.08188",
+   "first_public": "2016-01",
+   "period": "prior",
+   "decision": "include",
+   "design": "isolated-word LSTM classifier"
+  },
+  {
+   "pid": "isca-gergen16_interspeech",
+   "first_public": "2016-09",
+   "period": "prior",
+   "decision": "include",
+   "design": "coupled HMM"
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "first_public": "2016-09",
+   "period": "prior",
+   "decision": "include",
+   "design": "DNN-HMM hybrid (audio-visual)"
+  },
+  {
+   "pid": "arxiv-1708.01565",
+   "first_public": "2017-08",
+   "period": "prior",
+   "decision": "include",
+   "design": "isolated-word LSTM classifier"
+  },
+  {
+   "pid": "arxiv-1803.04988",
+   "first_public": "2018-03",
+   "period": "prior",
+   "decision": "include",
+   "design": "LipNet family (3D conv, highway, BiGRU, CTC with attention)"
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "first_public": "2018-05",
+   "period": "prior",
+   "decision": "include",
+   "design": "isolated-word CNN autoencoder with LSTM"
+  },
+  {
+   "pid": "arxiv-1810.06178",
+   "first_public": "2018-10",
+   "period": "prior",
+   "decision": "include",
+   "design": "LipNet family with pyramid attention"
+  },
+  {
+   "pid": "isca-kandala19_interspeech",
+   "period": "concurrent",
+   "note": "2019-09; uses word-label CTC on this paper's network",
+   "decision": "exclude",
+   "design": null
+  },
+  {
+   "pid": "cvf-zhang19-stfcsl",
+   "period": "concurrent",
+   "note": "2019-10",
+   "decision": "exclude",
+   "design": null
+  }
+ ],
+ "usual_approach_lipreading-with-3d-2d-cnn-blstm-hmm-and-word-ctc-models": {
+  "design": "3D-convolution front-end, bidirectional recurrent back-end, CTC (LipNet family)",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 11,
+  "pids": [
+   "arxiv-1611.01599",
+   "arxiv-1803.04988",
+   "arxiv-1810.06178"
+  ],
+  "note": "3 of 11 prior GRID text decoders; 3 isolated-word classifiers, 2 HMM-based, 1 attention decoder, 1 bottleneck-feature BLSTM with CTC (the same group, 2016). Population includes the group's 2017 DNN-HMM from the target's reference list (outside the collection)."
+ },
+ "state_of_the_art_lipreading-with-3d-2d-cnn-blstm-hmm-and-word-ctc-models": {
+  "pid": "pmc-8747278-multicnn",
+  "year": 2022,
+  "metric": "GRID unseen-speaker WER, LipNet's held-out speakers, visual only, character CTC (overlapped 1.011%)",
+  "value": 5.059,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "cited_outside_collection_lipreading-with-3d-2d-cnn-blstm-hmm-and-word-ctc-models": [
+  {
+   "title": "Multi-task learning of deep neural networks for audio visual automatic speech recognition",
+   "arxiv": "1701.02477",
+   "first_public": "2017-01",
+   "period": "prior",
+   "source": "target's reference [1], same group; not in the collection",
+   "design": "DNN-HMM hybrid on DCT features"
+  }
+ ]
 }
