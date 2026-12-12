@@ -756,6 +756,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same 35-study population and window as the M07 topic. One label per study for the use-time task whose brain activity is decoded into text. Boundary: imagined speech (imagining telling a story) is language production, not visual recall; a cross-task test of a language-trained decoder on silent-film viewing counts as viewing silent video; visual imagery decoded only into object categories is outside the population (no multi-word output).
 - Used in: [Mind captioning: Evolving descriptive text of mental content from human brain activity](../../reviews/mind-captioning-evolving-descriptive-text-of-mental-content-from-human-brain-activity/)
 
+## silent-articulation-feedback-aids
+
+- Table: [`silent-articulation-feedback-aids.csv`](silent-articulation-feedback-aids.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Include speech recognizers from non-acoustic articulatory signals (surface EMG, ultrasound, video, articulography, magnetic or other articulator sensors) that record silently articulated (mouthed, non-audible, subvocal) speech and report a recognition measure on it; classify each by the sensory condition imposed on the speaker while articulating silently: (A) no added feedback, (B) added visual feedback of the own articulators (mirror or video), (C) added auditory guide such as playback of the speaker's own earlier audio, (D) masking noise or Lombard condition, (E) feedback from the recognizer or a synthesizer in a closed loop. Boundary: imagined or inner speech and neural recordings, acoustic whisper or murmur recognizers, synthesis without a recognition measure, mode classifiers, reviews and pure articulation analyses are excluded; versions merged by title; every decoder the target cites is decided.
+- Used in: [Impact of Different Feedback Mechanisms in EMG-based Speech Recognition](../../reviews/impact-of-different-feedback-mechanisms-in-emg-based-speech-recognition/)
+
 ## speech-or-motor-spelling-action
 
 - Table: [`speech-or-motor-spelling-action.csv`](speech-or-motor-spelling-action.csv) (5595 slot-filled, 0 pattern match, usual design in 8, 7 read in full)
