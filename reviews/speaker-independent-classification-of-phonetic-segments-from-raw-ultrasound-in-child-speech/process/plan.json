@@ -1,0 +1,39 @@
+{
+ "target": "arxiv-1907.01413",
+ "changed": [
+  "M03",
+  "M12"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "UXTD recordings of typically developing children (UltraSuite, same group 2018).",
+  "M02": "Phone labels from forced alignment of the audio, as in the UltraSuite alignment work.",
+  "M04": "Voiced articulated speech of words and non-words.",
+  "M05": "Ultrasonix SonixRP with AAA, midsagittal B-mode raw scan lines (UXTD).",
+  "M06": "Feed-forward and small CNN classifiers over raw, PCA (eigentongue) or 2D-DCT inputs, the ultrasound feature lineage of Hueber et al. and Ji et al.",
+  "M07": "No lexicon or language model; frame classification.",
+  "M08": "Four place-of-articulation classes per mid-phone frame.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Automatic forced alignment supplies the reference phone boundaries.",
+  "M13": "Not stated."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "articulatory-recognizer-speaker-adaptation",
+   "reused": "components/M03/articulatory-recognizer-speaker-adaptation.json",
+   "inclusion_rule": "Decoders that output text or classes from non-acoustic speech signals measured on the speaker (flesh-point magnetic sensing, EMG, ultrasound, lip video, neural recordings) and report a speaker- or session-adapted, normalized or conditioned system against an unadapted one, first public before 2018-11. Boundary: tongue-contour or articulatory-model estimators that adapt to a new speaker are excluded (no text or class output); systems needing audio at test, reviews and phonetics are excluded; versions merged by title.",
+   "design_field": "adaptation design (labelled adaptation, unsupervised adaptation, label-free normalization, appended speaker vector)",
+   "metric": "held-out-speaker accuracy with and without the speaker-handling step"
+  },
+  {
+   "slot": "M12",
+   "topic": "ultrasound-tongue-speaker-split",
+   "reused": "components/M12/ultrasound-tongue-speaker-split.json",
+   "inclusion_rule": "Ultrasound tongue-imaging decoders and estimators (recognition, classification, synthesis, articulatory-model or contour estimation) with an evaluated output, first public before 2018-11, labelled by whether the test speaker is absent from training, present only through adaptation data, or present in training. Boundary: corpora, phonetics, perception, visualization, hardware, clinical reports and reviews excluded; versions merged by title; works the target cites that are not in the collection are named but not counted.",
+   "design_field": "speaker split",
+   "metric": "accuracy on speakers unseen in training"
+  }
+ ]
+}
