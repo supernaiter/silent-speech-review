@@ -392,6 +392,7 @@
   "decoding-covert-speech-for-intuitive-control-of-brain-computer-interfaces-based-on-single-trial-eeg-",
   "eeg-based-multiword-imagined-speech-classification-for-persian-words",
   "hybrid-eeg-fnirs-phoneme-classification-based-on-imagined-and-perceived-speech",
+  "linguistic-representation-of-vowels-in-speech-imagery-eeg",
   "recognition-of-eeg-signals-from-imagined-vowels-using-deep-learning-methods"
  ],
  "inclusion_rule_recognition-of-eeg-signals-from-imagined-vowels-using-deep-learning-methods": "Same population as the M06 topic of this review (imagined or covert vowel decoders from scalp EEG, prior before 2021-03). Design compared: whether vowel classes were interleaved during recording or recorded one class per block, and the unit that separates test from training data (cross-validation over recorded trials, or overlapping sub-trial segments split at random). Boundary: datasets used by several studies count once as recording designs.",
@@ -1624,5 +1625,566 @@
   "concurrent": 2,
   "later": 2,
   "excluded": 4
+ },
+ "inclusion_rule_linguistic-representation-of-vowels-in-speech-imagery-eeg": "Decoders that classify imagined or covert vowels (two or more vowel classes) from scalp EEG, first public before 2022-11 (target first public 2023-05); works the target cites plus the collection by title and vowel-task search; versions merged by real title. Boundary: intracranial, MEG, animal and perception-only recordings, reviews, synthetic data and studies without vowel classes excluded; 2022-11 to 2023-11 is [concurrent]; cited decoders without source text stay in the population as unclassified. Design compared: the unit that separates test from training data (per-subject trial folds, pooled subjects, held-out subject) and whether test data enter any label-using step (segment placement, feature or frame selection, hyperparameters).",
+ "decisions_linguistic-representation-of-vowels-in-speech-imagery-eeg": [
+  {
+   "pid": "doi-10.1155-2016-2618265",
+   "title": "Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram",
+   "first_public": "2016-12",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "five imagined vowels, scalp EEG, cited by the target",
+   "merged_versions": [
+    "pmc-5206788-vowelelm",
+    "pmc-5206788-kumar"
+   ],
+   "design": {
+    "M06": "segment statistics, ELM, per-subject pairwise",
+    "M11": "3 s imagery period cut into 30 fixed segments",
+    "M12": "per-subject 10 x 10-fold cross-validation; test segments only from test trials"
+   }
+  },
+  {
+   "pid": "doi-10.3389-fnins.2016.00175",
+   "title": "Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents",
+   "first_public": "2016-05",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "two covert vowels plus no-imagery, scalp EEG, cited by the target",
+   "merged_versions": [
+    "pmc-4853397-covertvowel"
+   ],
+   "design": {
+    "M06": "cortical-current features, sparse logistic regression",
+    "M11": "cue-timed imagery period",
+    "M12": "per-subject nested cross-validation"
+   }
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aa8235",
+   "title": "Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features",
+   "first_public": "2017-12",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "three imagined vowels among other classes",
+   "design": {
+    "M06": "Riemannian features, relevance vector machine",
+    "M11": "cue-timed imagery period",
+    "M12": "per-subject 10-fold cross-validation"
+   }
+  },
+  {
+   "pid": "arxiv-1904.04352",
+   "title": "Hierarchical Deep Feature Learning For Decoding Imagined Speech From EEG",
+   "first_public": "2019-04",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "three imagined vowels of the Nguyen et al. recordings",
+   "design": {
+    "M06": "deep hierarchical network",
+    "M11": "cue-timed imagery period",
+    "M12": "per-subject"
+   }
+  },
+  {
+   "pid": "arxiv-1911.04255",
+   "title": "Decoding Imagined Speech and Computer Control using Brain Waves",
+   "first_public": "2019-11",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "three imagined vowels of the Nguyen et al. recordings",
+   "design": {
+    "M06": "one multi-class model",
+    "M11": "cue-timed imagery period",
+    "M12": "per-subject"
+   }
+  },
+  {
+   "pid": "doi-10.1007-s11571-019-09558-5",
+   "title": "Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals",
+   "first_public": "2019-10",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "vowels in imagined CVC words, scalp EEG",
+   "merged_versions": [
+    "pmc-6974026-vowelcvc"
+   ],
+   "design": {
+    "M06": "connectivity features, DBN or RNN",
+    "M11": "cue-timed imagery period",
+    "M12": "leave-one-out cross-validation"
+   }
+  },
+  {
+   "pid": "doi-10.3390-s20164629",
+   "title": "Evaluation of Hyperparameter Optimization in Machine and Deep Learning Methods for Decoding Imagined Speech EEG",
+   "first_public": "2020-08",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "five UNL-CONICET vowels, cited by the target",
+   "merged_versions": [
+    "pmc-7472624-hpopt",
+    "pmc-7472624-hyperopt"
+   ],
+   "design": {
+    "M06": "CNNs and shallow classifiers on whole trials",
+    "M11": "4 s cue-timed imagery period",
+    "M12": "per-subject nested 4-fold cross-validation"
+   }
+  },
+  {
+   "pid": "arxiv-2010.03360",
+   "title": "Interpreting Imagined Speech Waves with Machine Learning techniques",
+   "first_public": "2020-10",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "three Nguyen et al. vowels and the UNL-CONICET classes",
+   "design": {
+    "M06": "one multi-class model",
+    "M11": "cue-timed imagery period",
+    "M12": "per-subject"
+   }
+  },
+  {
+   "pid": "doi-10.3390-s21196503",
+   "title": "Recognition of EEG Signals from Imagined Vowels Using Deep Learning Methods",
+   "first_public": "2021-09",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "five imagined vowels, two datasets, held-out-subject test reported",
+   "merged_versions": [
+    "pmc-8512781-vowels"
+   ],
+   "design": {
+    "M06": "pairwise CNNs with voting on MEMD/FFT images",
+    "M11": "imagery period cut into 64-sample windows",
+    "M12": "held-out-subject test (train on the other subjects) besides a random within-subject split"
+   }
+  },
+  {
+   "pid": "doi-10.3390-neurosci3020017",
+   "title": "Rethinking the Methods and Algorithms for Inner Speech Decoding and Making Them Reproducible",
+   "first_public": "2022-03",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "five UNL-CONICET vowels",
+   "merged_versions": [
+    "doi-10.1101-2022.03.22.485286",
+    "pmc-11523721-ispeechcnn",
+    "pmc-11523721-rethink"
+   ],
+   "design": {
+    "M06": "CNN on whole trials",
+    "M11": "cue-timed imagery period",
+    "M12": "per-subject and all-subject pooled trial splits"
+   }
+  },
+  {
+   "pid": "arxiv-2008.07660",
+   "title": "Revisiting the Application of Feature Selection Methods to Speech Imagery BCI Datasets",
+   "first_public": "2020-08",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "two imagined-vowel classes of the Brainliner SpeechImagery recordings among other datasets",
+   "design": {
+    "M06": "channel ranking and shallow classifiers on whole trials",
+    "M11": "cue-timed trials",
+    "M12": "random 70/30 trial split"
+   }
+  },
+  {
+   "pid": "ext-kamalakkannan2014-imagined-speech-classification-eeg",
+   "title": "Imagined Speech Classification using EEG",
+   "first_public": "2014",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": false,
+   "reason": "five imagined vowels; no source text, unclassified"
+  },
+  {
+   "pid": "doi-10.1016-j.asoc.2013.10.023",
+   "title": "Classification of silent speech using support vector machine and relevance vector machine",
+   "first_public": "2014-07",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": false,
+   "reason": "five imagined Japanese vowels, cited by the target; no source text, unclassified"
+  },
+  {
+   "pid": "doi-10.5302-j.icros.2015.14.0073",
+   "title": "Vowel Classification of Imagined Speech in an Electroencephalogram using the Deep Belief Network",
+   "first_public": "2015-01",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": false,
+   "reason": "five imagined vowels; no source text, unclassified"
+  },
+  {
+   "pid": "ext-rojas2016-spanish-vowels-imagined-speech-svm",
+   "title": "Recognition of Spanish vowels through imagined speech by using spectral analysis and SVM",
+   "first_public": "2016",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": false,
+   "reason": "imagined Spanish vowels, cited by the target; no source text, unclassified"
+  },
+  {
+   "pid": "doi-10.1117-12.2255697",
+   "title": "Open access database of EEG signals recorded during imagined speech",
+   "first_public": "2017-01",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": false,
+   "reason": "UNL-CONICET vowels with baselines; no source text, unclassified"
+  },
+  {
+   "pid": "doi-10.1109-smc.2019.8914246",
+   "title": "Optimizing Layers Improves CNN Generalization and Transfer Learning for Imagined Speech Decoding from EEG",
+   "first_public": "2019-10",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": false,
+   "reason": "five UNL-CONICET vowels; no source text, unclassified"
+  },
+  {
+   "pid": "doi-10.3390-computers9020046",
+   "title": "Classification of Vowels from Imagined Speech with Convolutional Neural Networks",
+   "first_public": "2020-06",
+   "decision": "include",
+   "timing": "prior",
+   "source_text": false,
+   "reason": "five UNL-CONICET vowels; no source text, unclassified"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1186594",
+   "title": "Multiclass classification of imagined speech EEG using noise-assisted multivariate empirical mode decomposition",
+   "first_public": "2023",
+   "decision": "exclude",
+   "timing": "concurrent",
+   "source_text": true,
+   "reason": "[concurrent]; not prior",
+   "merged_versions": [
+    "pmc-10461632-namemd"
+   ]
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2024.1398065",
+   "title": "Decoding imagined speech with delay differential analysis",
+   "first_public": "2024-05",
+   "decision": "exclude",
+   "timing": "later",
+   "source_text": true,
+   "reason": "[later]; five UNL-CONICET vowels, subject-independent results at chance"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-4008991-v1",
+   "title": "Analysis of Machine Learning Models Using Proposed EEG Vowel Dataset",
+   "first_public": "2024",
+   "decision": "exclude",
+   "timing": "later",
+   "source_text": true,
+   "reason": "[later]"
+  },
+  {
+   "pid": "ucl-smc25-1960-phonemes",
+   "title": "EEG-based Neural Representation and Decoding of Imagined Phonemes",
+   "first_public": "2025",
+   "decision": "exclude",
+   "timing": "later",
+   "source_text": true,
+   "reason": "[later]"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+   "title": "The limits of imagined-speech decoding from EEG: A cross-dataset comparison and critical evaluation",
+   "first_public": "2026-05",
+   "decision": "exclude",
+   "timing": "later",
+   "source_text": true,
+   "reason": "[later]"
+  },
+  {
+   "pid": "arxiv-1904.04358",
+   "title": "Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts",
+   "first_public": "2019-04",
+   "decision": "exclude",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "classes are binary phonological categories, not vowels"
+  },
+  {
+   "pid": "arxiv-2210.06472",
+   "title": "Inner speech recognition through electroencephalographic signals",
+   "first_public": "2022-10",
+   "decision": "exclude",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "no vowel classes"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3116196",
+   "title": "Decoding Imagined Speech From EEG Using Transfer Learning",
+   "first_public": "2021-09",
+   "decision": "exclude",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "no vowel classes"
+  },
+  {
+   "pid": "arxiv-2008.12487",
+   "title": "Classification of Imagined Speech Using Siamese Neural Network",
+   "first_public": "2020-08",
+   "decision": "exclude",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "six words only"
+  },
+  {
+   "pid": "doi-10.3389-frsip.2022.760643",
+   "title": "Imagined Speech Classification Using Six Phonetically Distributed Words",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "words only"
+  },
+  {
+   "pid": "arxiv-1705.07771",
+   "title": "Simulation Experiment of BCI Based on Imagined Speech EEG Decoding",
+   "first_public": "2017-05",
+   "decision": "exclude",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "synthesised sentence EEG; no vowel decoder on recorded trials"
+  },
+  {
+   "pid": "doi-10.31258-jamt.2.2.74-84",
+   "title": "Electroencephalogram (EEG) Based Imagined Speech Decoding and Recognition",
+   "first_public": "2019",
+   "decision": "exclude",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "no vowel classes in the main text"
+  },
+  {
+   "pid": "ext-zhao2021-chinese-initials-speech-imagery-eeg",
+   "title": "Analysis and classification of speech imagery EEG based on Chinese initials",
+   "first_public": "2021",
+   "decision": "exclude",
+   "timing": "prior",
+   "source_text": false,
+   "reason": "cited by the target; classes are consonant initials"
+  },
+  {
+   "pid": "doi-10.1073-pnas.1217500109",
+   "title": "Using phase to recognize English phonemes and their distinctive features in the brain",
+   "first_public": "2012",
+   "decision": "exclude",
+   "timing": "prior",
+   "source_text": false,
+   "reason": "cited by the target; perceived phonemes"
+  },
+  {
+   "pid": "pmc-3945950-covertvowel",
+   "title": "Neural decoding of single vowels during covert articulation using electrocorticography",
+   "first_public": "2014",
+   "decision": "exclude",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "intracranial recording"
+  },
+  {
+   "pid": "pmc-3772685-vowelcons",
+   "title": "Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans",
+   "first_public": "2013",
+   "decision": "exclude",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "intracranial recording"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2022.867281",
+   "title": "A State-of-the-Art Review of EEG-Based Imagined Speech Decoding",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "prior",
+   "source_text": true,
+   "reason": "review, cited by the target"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1163578",
+   "title": "Linguistic representation of vowels in speech imagery EEG",
+   "first_public": "2023-05",
+   "decision": "include",
+   "timing": "target",
+   "source_text": true,
+   "reason": "target",
+   "merged_versions": [
+    "pmc-10237317-vowelimagery",
+    "pmc-10237317-vowelimg"
+   ]
+  }
+ ],
+ "at_target_time_linguistic-representation-of-vowels-in-speech-imagery-eeg": {
+  "target_first_public": "2023-05",
+  "window": "prior before 2022-11; [concurrent] 2022-11 to 2023-11; [later] after 2023-11",
+  "population_prior": 18,
+  "with_source_text": 11,
+  "unclassified_no_source_text": 7
+ },
+ "prior_design_counts_linguistic-representation-of-vowels-in-speech-imagery-eeg": {
+  "M12": [
+   {
+    "design": "trial-level folds or splits within the recorded participants",
+    "n": 9,
+    "of": 11
+   },
+   {
+    "design": "all subjects pooled in one trial split",
+    "n": 1,
+    "of": 11,
+    "names": [
+     "Simistira Liwicki 2022"
+    ]
+   },
+   {
+    "design": "held-out-subject test",
+    "n": 1,
+    "of": 11,
+    "names": [
+     "Sarmiento 2021"
+    ]
+   },
+   {
+    "design": "test data stated to be kept out of label-using steps (test segments from test trials only, or nested cross-validation)",
+    "n": 3,
+    "of": 11,
+    "names": [
+     "Min 2016",
+     "Yoshimura 2016",
+     "Cooney 2020"
+    ]
+   },
+   {
+    "design": "label-informed segment placement or selection on test data (the target design)",
+    "n": 0,
+    "of": 11
+   },
+   {
+    "design": "unclassified (no source text)",
+    "n": 7
+   }
+  ],
+  "counting_rule": "each study counted once, by its strictest split"
+ },
+ "usual_approach_linguistic-representation-of-vowels-in-speech-imagery-eeg": {
+  "design": "trial-level folds or splits within the recorded participants",
+  "n": 9,
+  "tier": "confirmed",
+  "population_unique": 11,
+  "pids": [
+   "doi-10.1155-2016-2618265",
+   "doi-10.3389-fnins.2016.00175",
+   "doi-10.3390-s20164629",
+   "doi-10.1088-1741-2552-aa8235",
+   "doi-10.1007-s11571-019-09558-5"
+  ]
+ },
+ "state_of_the_art_linguistic-representation-of-vowels-in-speech-imagery-eeg": {
+  "pid": "doi-10.3390-s21196503",
+  "year": 2021,
+  "timing": "prior",
+  "metric": "five imagined vowels, test participant held out of training (BD2, 50 participants, 14 channels), chance 20%",
+  "value": 62.76,
+  "unit": "% accuracy"
+ },
+ "today_linguistic-representation-of-vowels-in-speech-imagery-eeg": {
+  "pid": "doi-10.3389-fnhum.2024.1398065",
+  "year": 2024,
+  "timing": "later",
+  "metric": "five imagined UNL-CONICET vowels, leave-one-participant-out, not different from chance",
+  "value": 20,
+  "unit": "% chance level"
+ },
+ "read_fulltext_linguistic-representation-of-vowels-in-speech-imagery-eeg": [
+  {
+   "pid": "doi-10.3390-s21196503",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "the testing set is deﬁned as the data from subject 1"
+  },
+  {
+   "pid": "doi-10.1155-2016-2618265",
+   "role": "prior",
+   "loc": "Sec. 2.3.1",
+   "quote": "The training and testing of the classifier model are conducted using the segments extracted only from training data and testing data, respectively."
+  },
+  {
+   "pid": "doi-10.3390-s20164629",
+   "role": "prior",
+   "loc": "Sec. 2.4",
+   "quote": "In this study, 4-fold nCV has been implemented, resulting in each outer fold consisting of 75% training and 25% testing data."
+  },
+  {
+   "pid": "pmc-4853397-covertvowel",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "Classification accuracies for EEG cortical current signals were evaluated in a nested cross-validation manner to observe the influence of the hyper-parameters."
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2024.1398065",
+   "role": "sota",
+   "loc": "Methods; Results",
+   "quote": "grouping together data from all participants and cross-validating with the LOO approach"
+  }
+ ],
+ "known_item_recall_linguistic-representation-of-vowels-in-speech-imagery-eeg": {
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "basis": "same seeds as the M06 entry"
+ },
+ "verdict_linguistic-representation-of-vowels-in-speech-imagery-eeg": {
+  "M12": "behind",
+  "rule": "3 of 11 prior decoders with source text state that test data stay out of label-using steps (Min 2016, Yoshimura 2016, Cooney 2020, all read); best comparable held-out-subject work Sarmiento 2021 (read)"
+ },
+ "tally_linguistic-representation-of-vowels-in-speech-imagery-eeg": {
+  "slot_filled_unique": 6960,
+  "population_prior": 18,
+  "with_source_text": 11,
+  "usual_approach": {
+   "design": "trial-level folds or splits within the recorded participants",
+   "n": 9,
+   "tier": "confirmed",
+   "population_unique": 11,
+   "pids": [
+    "doi-10.1155-2016-2618265",
+    "doi-10.3389-fnins.2016.00175",
+    "doi-10.3390-s20164629",
+    "doi-10.1088-1741-2552-aa8235",
+    "doi-10.1007-s11571-019-09558-5"
+   ]
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.3390-s21196503",
+   "year": 2021,
+   "timing": "prior",
+   "metric": "five imagined vowels, test participant held out of training (BD2, 50 participants, 14 channels), chance 20%",
+   "value": 62.76,
+   "unit": "% accuracy"
+  },
+  "read": 5
  }
 }

@@ -4,33 +4,33 @@ Tsuneo Nitta, Junsei Horikawa, Yurie Iribe, Ryo Taguchi, Kouichi Katsurada, Shuj
 
 ## Verdict
 
-The headline 72.6% on five imagined Japanese vowels with each of five participants held out (chance 20%, Table 2) [[1]](#ref-1) lies above the best earlier held-out-participant five-vowel result, 62.76% over 50 participants [[2]](#ref-2), but shares no measure with it, since the scored 56–72 ms chunks were placed manually (§2.4) and filtered by a vowel-specific search over all samples (§2.5); the [later] pooled cross-participant five-vowel test is at chance [[3]](#ref-3). The main change, reference construction (M11), locates vowel segments by eye where all 11 earlier vowel decoders with available methods cut the cued period by a fixed rule (Appendix); it is behind, because the labels come from the signal they are meant to explain, unblinded. The decoder (M06) is standard: no run separates its line spectra, search or CNN from the hand-selected input. Evaluation (M12) is behind: the held-out participant's data enter the labelling and the eigen-space search, so the subject-independent result (§3.2) is not established.
+The headline 72.6% on five imagined Japanese vowels with each of five participants held out (Table 2; chance 20%, majority class 22.8%<!--calc-->) [[1]](#ref-1) lies above the best earlier held-out-participant five-vowel result, 62.76% over 50 participants [[2]](#ref-2), but shares no measure with it: the scored chunks were placed manually (§2.4) and filtered by a vowel-specific search (§2.5); a [later] leave-one-participant-out five-vowel test is at chance [[3]](#ref-3), so 62.76% remains the best held-out-participant result. Reference construction (M11) locates vowel segments by eye where all 11 earlier vowel decoders with available methods cut the cued period by a fixed rule (Appendix); it is behind, because the labels come from the signal they are meant to explain, with no blinding to the cue reported. The decoder (M06) is standard: no ablation is run. Evaluation (M12) is behind: the held-out participant's chunks are labelled in the same pass, and the eigen-space search runs on "all samples" (§2.5) with no per-fold rerun reported, so the subject-independent result (§3.2) is not established.
 
 ## Against the field, component by component
 
 ### M11 Reference construction: hand-labelled syllable chunks
 
-**Usual approach:** All 11 earlier imagined-vowel decoders from scalp EEG with available methods cut the cued imagery period by a fixed rule (Appendix): whole 4 s trials [[4]](#ref-4), 30 fixed segments per 3 s trial [[5]](#ref-5), 64-sample windows overlapping by 85% [[2]](#ref-2). The paper instead marks 7–9-frame consonant-vowel chunks in pooled line spectra (§2.4), labelled by two of the authors (Author contributions).
+**Usual approach:** All 11 earlier imagined-vowel EEG decoders with available methods cut the cued period by a fixed rule (Appendix): whole 4 s trials [[4]](#ref-4), 30 fixed segments per 3 s trial [[5]](#ref-5), 64-sample windows overlapping by 85% [[2]](#ref-2). The paper marks 7–9-frame chunks in pooled line spectra, labelled by two authors (§2.4; Author contributions).
 
 **State of the art:** On cue-timed windows, the best held-out-participant five-vowel result is 62.76% (2021) [[2]](#ref-2).
 
-The motive is fair: imagined speech has "no reference time signal" (§2.4). But each trial was cued, and the labeller picks, among the "many pseudo-short syllables" the authors themselves see in each interval (§2.4), the chunks that look like the cued one. With no blinding, second labeller or discard count reported, the class enters the input before any classifier runs. Verdict: behind; all 11 priors fix the segment by protocol, three read, yardstick the best comparable work [[2]](#ref-2).
+Imagined speech has "no reference time signal" (§2.4), but each trial was cued, and nothing in §2.4 says the labellers were blind to the cued syllable, so among the "many pseudo-short syllables" the authors see in each interval (§2.4) they could pick chunks that resemble it. With no blinding, second labeller or discard count reported, the class may enter the input; the segment is in any case set by inspecting the EEG, not by the protocol. Verdict: behind; all 11 earlier vowel decoders with available methods fix the segment by protocol, among them [[2]](#ref-2), [[4]](#ref-4) and [[5]](#ref-5).
 
 ### M06 Decoder: line spectra, eigen-space search and CNN
 
 **Usual approach:** The 11 earlier vowel decoders compute features over the cued period or fixed windows, with classifiers from an extreme learning machine [[5]](#ref-5) to CNNs [[4]](#ref-4), [[2]](#ref-2); none uses linear-prediction line spectra (0 of 11, Appendix).
 
-**State of the art:** 36.8% within participants on whole trials (2024, [later]) [[3]](#ref-3); 62.76% across held-out participants (2021) [[2]](#ref-2).
+**State of the art:** On fixed windows of the cued period, 85.66% within participants (random window split, 50 participants) and 62.76% across held-out participants (2021) [[2]](#ref-2).
 
-The only comparison is CNN (72.6%) against subspace classifier (62.8%) on identical selected inputs (Table 2). No ablation in Table 2 or §3.2 isolates the line spectra, the band or the eigen-space search from the hand selection. The formant-like peaks P1 and P2 (§3.1) come from chunks chosen for similarity to per-vowel eigenvectors (§2.5), so the search builds in part of the separation. Verdict: standard; the input is new among vowel decoders, its contribution is not shown.
+The only comparison is CNN (72.6%) against subspace classifier (62.8%) on identical selected inputs (Table 2). No ablation (Table 2, §3.2) isolates the line spectra, band or search from the hand selection. Peaks P1 and P2 (§3.1) come from chunks chosen for similarity to per-vowel eigenvectors (§2.5), so the search builds in part of the separation. Verdict: standard; the input is new among vowel decoders, its contribution is not shown.
 
 ### M12 Evaluation: held-out participant with shared labelling and search
 
-**Usual approach:** Of 11 earlier vowel decoders, 9 test on trial folds within participants, 1 holds participants out [[2]](#ref-2), and 3 keep test data out of every fitted step [[5]](#ref-5), [[4]](#ref-4), [[6]](#ref-6) (Appendix).
+**Usual approach:** Of 11 earlier vowel decoders, 9 test on trial folds within participants, 1 pools all participants, 1 holds participants out [[2]](#ref-2), and 3 keep test data out of every fitted step [[5]](#ref-5), [[4]](#ref-4), [[6]](#ref-6) (Appendix).
 
-**State of the art:** Held-out-participant accuracy on five imagined vowels is 62.76% (50 participants) and 50.08% (15 participants), training only on the other participants (2021, §4.3) [[2]](#ref-2).
+**State of the art:** Held-out participant, five imagined vowels: 62.76% (50 participants) and 50.08% (15) (2021, §4.3) [[2]](#ref-2).
 
-The jack-knife (§3.2) holds one participant out of the CNN only: the test participant's chunks come from the same hand labelling, and the eigen-vector sets are recomposed "from all samples" with the maximum-similarity spectrum selected per vowel (§2.5). Neither is said to be redone per fold. This undoes the named conclusion, subject-independent recognition at 72.6% (§3.2, §4): its margin over the subspace classifier and over the prior 62.76% can come from label-informed selection. The counts also fail: 285 per participant, yet "1425 × 4 = 5700 samples for training" (§3.2), five times the 1140 four participants provide<!--calc-->. Verdict: behind; met by the 3 read priors above, yardstick the best comparable work [[2]](#ref-2).
+The jack-knife (§3.2) holds one participant out of the CNN: its chunks come from the same hand labelling, and the eigen-vector sets are recomposed "from all samples" with the maximum-similarity spectrum selected per vowel (§2.5); no per-fold rerun is reported. If the search did include the test participant, the named conclusion, subject-independent recognition at 72.6% (§3.2, §4), is not established, and its margin over the subspace classifier and the prior 62.76% could come from label-informed selection. The counts also fail: 285 per participant, yet "1425 × 4 = 5700 samples for training" (§3.2), five times the 1140 four participants provide, and "1425 samples for testing" against the 285 of one participant<!--calc-->. Verdict: behind; the 3 priors above keep test data out of every fitted step.
 
 ## The 13 components
 
@@ -41,40 +41,39 @@ The jack-knife (§3.2) holds one participant out of the CNN only: the test parti
 | M03 Training and adaptation | One model trained on four participants, none on the test participant | Per-participant models | – | standard |
 | M04 Use-time action | 57 CV syllables, five repetitions; 285 vowel samples per participant | Cued imagined vowels | – | standard |
 | M05 Sensors | 21-channel EEG at 512 Hz, 80–180 Hz band | Scalp EEG | – | standard |
-| M06 Processing and decoding | Line spectra, PCA and subspace search, CNN | Features over cue-timed period or fixed windows, of 11 prior (11) | Held-out participant 62.76% [[2]](#ref-2) | standard |
+| M06 Processing and decoding | Line spectra, PCA and subspace search, CNN | Features over cue-timed period or fixed windows, of 11 prior (11) | Fixed cued-period windows: 85.66% within, 62.76% held-out participant [[2]](#ref-2) | standard |
 | M07 Lexicon and LM | None (closed set) | No lexicon | – | standard |
 | M08 Output | One of five vowel labels | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Chunks of 56–72 ms placed manually in pooled spectra | Cue-timed period cut by a fixed rule, of 11 prior (11) | Held-out participant on cue-timed windows 62.76% [[2]](#ref-2) | behind |
-| M12 Evaluation | Leave-one-participant-out after labelling and search on all | Trial folds within recorded participants, of 11 prior (9) | Held-out participant 62.76% [[2]](#ref-2) | behind |
+| M12 Evaluation | Leave-one-participant-out after labelling and search on all | Trial folds within recorded participants, of 11 prior (9) | Held-out participant on fixed cued-period windows 62.76% [[2]](#ref-2) | behind |
 | M13 Device and cost | Offline laboratory analysis | Offline | – | standard |
 
 ## Where the claims outrun the evidence
 
-- No shuffled-label or random-chunk control shows that the P1-P2 vowel ordering (Fig. 10) survives without the selection of §2.4-2.5.
-- Scalp EEG at 80–180 Hz (§2.2) overlaps with muscle activity, and no EMG reference or mouthed control is described (§2.1, §2.2).
-- "No differences in speech imagery between male and females" (§4) rests on one woman (§2.1); the paper also gives 5 men and 1 woman (§1) against 4 and 1 (§2.1).
+- No shuffled-label control shows the P1-P2 vowel ordering (Fig. 10) survives without the selection of §2.4-2.5.
+- Scalp EEG at 80–180 Hz (§2.2) overlaps with muscle activity; no EMG reference is described (§2.1, §2.2).
+- "No differences ... between male and females" (§4) rests on one woman; §1 says 5 men and 1 woman, §2.1 says 4 and 1.
 
 ## What the field needs next
 
 - M11: labelling blind to the cue, with inter-labeller agreement, against a cue-timed window baseline on the same recordings.
-- M12: labelling and eigen-space search redone inside each fold without the held-out participant, with shuffled-label controls.
-- M05: EMG channels before 80–180 Hz scalp power is credited to imagery.
+- M12: labelling and search redone per fold without the held-out participant, plus shuffled-label controls.
 
 ## Questions for the authors
 
 - Did the labellers know the cued syllable, and how many chunks were discarded?
-- Were the eigen-vector sets rebuilt per fold without the test participant, and how is a test sample's frame chosen without its label?
-- Which CNN settings and seeds were used, and is the training set 1140 or 5700 samples<!--calc-->?
+- Was the eigen-space search rerun per fold without the test participant?
+- Which CNN settings and seeds were used, and are the training and test sets 1140 and 285 samples, or 5700 and 1425 as stated<!--calc-->?
 
 ## Appendix: literature search
 
-Population for all three topics: decoders that classify imagined or covert vowels (two or more vowel classes) from scalp EEG, first public before 2022-11 (target first public 2023-05), from the works the target cites and the collection by title and vowel-task search; versions merged by real title; intracranial, MEG, animal and perception-only recordings, reviews, synthetic data and studies without vowel classes excluded; 2022-11 to 2023-11 is [concurrent]. 18 prior unique studies: 11 with available methods (Min 2016 [[5]](#ref-5), Yoshimura 2016 [[6]](#ref-6), Nguyen 2018, Saha 2019, arXiv 1911.04255, Chengaiyan 2020, Cooney 2020 [[4]](#ref-4), Singh and Gumaste 2020, Rahimipour Anaraki 2020, Sarmiento 2021 [[2]](#ref-2), Simistira Liwicki 2022) and 7 without source text, unclassified (Kamalakkannan 2014, Matsumoto and Hori 2014, Lee and Sim 2015, Rojas and Ramos 2016, Pressel Coretto 2017, Cooney 2019, Tamm 2020). Cited by the target and excluded: Zhao 2021 (consonant initials), Wang 2012 (perceived phonemes), intracranial and review papers. [concurrent]: 1 (a 2023 multivariate-decomposition decoder). [later]: Carvalho 2024 [[3]](#ref-3) and 3 others. Known-item recall 1.0 (4 of 4 cited or same-task vowel decoders with source text).
+Population for all three topics: decoders that classify imagined or covert vowels (two or more vowel classes) from scalp EEG, first public before 2022-11 (target first public 2023-05), from the works the target cites and the collection by title and vowel-task search; versions merged by real title; intracranial, MEG, animal and perception-only recordings, reviews, synthetic data and studies without vowel classes excluded; 2022-11 to 2023-11 is [concurrent]. 18 prior unique studies: 11 with available methods (Min 2016 [[5]](#ref-5), Yoshimura 2016 [[6]](#ref-6), Nguyen 2018, Saha 2019, Singh and Gumaste 2019, Chengaiyan 2020, Cooney 2020 [[4]](#ref-4), Singh and Gumaste 2020, Rahimipour Anaraki 2020, Sarmiento 2021 [[2]](#ref-2), Simistira Liwicki 2022) and 7 without source text, unclassified (Kamalakkannan 2014, Matsumoto and Hori 2014, Lee and Sim 2015, Rojas and Ramos 2016, Pressel Coretto 2017, Cooney 2019, Tamm 2020). Cited by the target and excluded: Zhao 2021 (consonant initials), Wang 2012 (perceived phonemes), intracranial and review papers. [concurrent]: 1 (a 2023 multivariate-decomposition decoder). [later]: Carvalho 2024 [[3]](#ref-3) and 3 others. Known-item recall 1.0 (4 of 4 cited or same-task vowel decoders with source text).
 
 M06, unl-conicet-imagined-speech-classification. Inclusion rule: the population above; design compared, the classifier input unit (whole cue-timed trials or fixed windows, against hand-selected sub-trial chunks) and the feature family. Collection counts for the topic: 7,345 studies with the slot filled (slot-filled, unique studies). Design counts (of 11): features from the cue-timed period or fixed windows 11; hand-selected chunks 0; linear-prediction line spectra 0. Read: [[2]](#ref-2), [[4]](#ref-4), [[5]](#ref-5), [[3]](#ref-3). Known-item recall 1.0.
 
-M12, imagined-speech-class-order-and-test-split. Inclusion rule: the population above; design compared, the unit separating test from training data and whether test data enter a label-using step. Collection counts: 6,960 studies with the slot filled (slot-filled, unique studies). Design counts (of 11): trial folds or splits within the recorded participants 9; all participants pooled 1; held-out participant 1; test data stated to stay out of fitted steps 3; label-informed placement or selection on test data 0. Read: [[2]](#ref-2), [[5]](#ref-5), [[4]](#ref-4), [[6]](#ref-6), [[3]](#ref-3).
+M12, imagined-speech-class-order-and-test-split. Inclusion rule: the population above; design compared, the unit separating test from training data and whether test data enter a label-using step. Collection counts: 6,960 studies with the slot filled (slot-filled, unique studies). Design counts (of 11): trial folds or splits within the recorded participants 9; all participants pooled 1; held-out participant 1; test data stated to stay out of fitted steps 3; label-informed placement or selection on test data 0; each study counted once, by its strictest split. Read: [[2]](#ref-2), [[5]](#ref-5), [[4]](#ref-4), [[6]](#ref-6), [[3]](#ref-3).
 
 M11, imagined-speech-eeg-segment-labelling. Inclusion rule: the population above; design compared, how the classified segment is located within the imagery period, by the cue protocol with a fixed rule or by inspecting the recorded EEG; audio-derived labels of overt or perceived speech and visual artifact rejection are not segment labelling. Collection counts: 234 studies with the slot filled (slot-filled, unique studies); 104 unique studies by keyword match on imagined or covert speech with vowels or syllables, plus 41 records by labelling terms in the main text; every one of the 179 records decided, 0 unclassified. Design counts (of 11): segment fixed by the cue protocol and cut by a fixed rule 11; segments located by inspecting the EEG 0. Labelling-term check over all main texts that mention imagined, covert, inner or unspoken speech and EEG: 50 hits, 3 with the design, all versions of the target; the rest label audio or overt speech, annotate behaviour or text, or select artifact components by eye. Read: [[2]](#ref-2), [[5]](#ref-5), [[4]](#ref-4). Known-item recall 1.0.
 
