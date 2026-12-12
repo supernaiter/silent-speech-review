@@ -1,0 +1,12 @@
+{
+ "short": "First audio-visual recognizer to pick visual Gaussians from another stream: 45 instead of 853 per frame at equal WER. Works only when that stream already holds the video features; speed never timed.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "Connected-digit audio-visual recognition on IBM studio-DIGIT (50 subjects, 623 test utterances, babble noise at 19.5, 11.5 and 8.5 dB); visual Gaussians evaluated per frame at matched WER",
+  "paper": "45 vs 853 visual Gaussians per frame on average over three noise levels (56 vs 853 at 8.5 dB; 94.7% fewer on average); WER at 8.5 dB 12.06% vs 12.12% with independent scoring [@marcheret2004efficient]",
+  "prior_best": null,
+  "today": "No later result on the same measure; nearest later cost result: GPU coupled-HMM decoding with speed-up factors up to 32, every Gaussian scored [@kolossa2010manycore]",
+  "basis": "None of 35 earlier audio-visual recognizers selects the Gaussians of one stream from another, and no later study reports Gaussians evaluated per frame, so there is no earlier or later value on this measure."
+ },
+ "position": "At publication this was the first audio-visual recognizer to choose the visual Gaussians it scores from another stream's scores, cutting visual evaluations from 853 to 45 per frame on average (56 at 8.5 dB) while WER at 8.5 dB stayed at 12.06% against 12.12% with independent scoring [@marcheret2004efficient]; none of the 35 earlier audio-visual recognizers did this (Appendix), and the nearest later cost result, a GPU speed-up factor of up to 32 with every Gaussian scored, uses another measure [@kolossa2010manycore]. The one changed component, cross-stream Gaussian selection in the decoder, is ahead by design: the closest earlier cost measure, in the same lineage, let audio-generated lattices limit what the audio-visual models scored [@neti2000jsalt], and the target moves that audio-led restriction from hypotheses to individual Gaussians. The result holds only where the master stream contains the visual features: the working master is the fused AVf stream, while with the audio-only master WER at 8.5 dB rises from 14.10% to 16.03%, as the authors report (§5.2). The abstract's \"speed gains at decoding\" are not timed (Tables 1–2). It shows two-stream accuracy for about 8% more Gaussian evaluations than the single fused stream<!--calc-->."
+}
