@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "LRS2 and LRS3 voiced speech; LRW for visual front-end pre-training (818 h)"
+     ],
+     "field": "LRS2/LRS3 lineage",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M02": {
+     "choice": [
+      "Text labels; Inter-CTC on adapter outputs of even DCIM layers"
+     ],
+     "field": "Final-output loss; Inter-CTC as in AVEC and MLCA-AVSR",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M03": {
+     "choice": [
+      "ASR and VSR pre-training, then audio-visual fine-tuning (20 epochs); no seeds"
+     ],
+     "field": "LRS lineage: LRW front-end only; MISP lineage: both branches from trained recognisers",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Gain 0.06 points on LRS3 (Table I)"
+    },
+    "M04": {
+     "choice": [
+      "Overt speech; clean and white-noise audio at -5 to 20 dB"
+     ],
+     "field": "Overt speech, offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M05": {
+     "choice": [
+      "96x96 grayscale mouth crop; Mel-spectrogram audio"
+     ],
+     "field": "Mouth crop and filterbank audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M06": {
+     "choice": [
+      "Five-layer visual Conformer exchanging with the audio branch through bottleneck adapters at self-attention and convolution positions; 53M parameters"
+     ],
+     "field": "One fusion stage",
+     "n": 174,
+     "matched": 168,
+     "verdict": "standard",
+     "note": "Layout as in CMFE; adapter operator new, its only swap changes operator and depth together"
+    },
+    "M07": {
+     "choice": [
+      "GPT-small LM trained on LibriSpeech, fine-tuned on LRS2/LRS3"
+     ],
+     "field": "External LM as in AVEC",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M08": {
+     "choice": [
+      "Text, 256-token vocabulary"
+     ],
+     "field": "Text output",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": ""
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": ""
+    },
+    "M11": {
+     "choice": [
+      "LRS2/LRS3 test transcripts"
+     ],
+     "field": "Corpus references",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M12": {
+     "choice": [
+      "One WER per row, no seeds or intervals; white noise vs own audio-only model"
+     ],
+     "field": "One WER per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Leads of 0.2-0.36 points with no repeated runs or paired test"
+    },
+    "M13": {
+     "choice": [
+      "Parameter counts only (22M, 29M, 53M)"
+     ],
+     "field": "Parameters or FLOPs",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No FLOPs, latency or training time"
+    }
+   }
+  }
+ ]
+}

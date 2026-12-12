@@ -27,7 +27,7 @@
   "choice": [
    "ASR and VSR pre-training, then audio-visual fine-tuning (20 epochs); no seeds"
   ],
-  "field": "Fused model initialised from trained unimodal recognisers, as in CMFE and MLCA-AVSR",
+  "field": "LRS lineage: LRW front-end only; MISP lineage: both branches from trained recognisers",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
@@ -63,12 +63,12 @@
   "choice": [
    "Five-layer visual Conformer exchanging with the audio branch through bottleneck adapters at self-attention and convolution positions; 53M parameters"
   ],
-  "field": "One fusion stage, prior n=174 (169)",
+  "field": "One fusion stage",
   "n": 174,
-  "matched": 169,
+  "matched": 168,
   "matched_tier": "pattern match",
   "verdict": "standard",
-  "note": "Layout and insertion points as in CMFE; adapter operator new, no gain beyond the test-set interval",
+  "note": "Layout as in CMFE; adapter operator new, its only swap changes operator and depth together",
   "sota": "[@yang2025visually] (2025): LRS3 AV 0.56%, Whisper-based; at 818 h without pretrained speech models [@burchi2023avec]: 1.8%"
  },
  "M07": {
@@ -140,7 +140,7 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Leads below the ±0.4-point interval reported for LRS3",
+  "note": "Leads of 0.2-0.36 points with no repeated runs or paired test",
   "sota": "–"
  },
  "M13": {

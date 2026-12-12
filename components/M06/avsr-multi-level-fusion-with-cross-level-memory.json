@@ -8254,6 +8254,197 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "dcim-avsr-efficient-audio-visual-speech-recognition-via-dual-conformer-interaction-module",
   "developing-a-kazakh-audio-visual-multimodal-speech-recognition-model-based-on-hierarchical-and-cross"
- ]
+ ],
+ "inclusion_rule_dcim-avsr-efficient-audio-visual-speech-recognition-via-dual-conformer-interaction-module": "The same AVSR decoder population (audio plus lip or face video, recognising text; surveys, datasets without a decoder, perception studies, enhancement or separation without recognition, synthesis and keyword spotting removed; versions merged by real title; target excluded), with two AVSR decoders the target cites added (LP Conformer, RAVEn) and Hourglass-AVSR relabelled on reading, dated against 2024-08 (arXiv:2409.00481 v1, 31 Aug 2024): prior before 2024-02, [concurrent] 2024-02 to 2025-02, [later] after 2025-02; year-only 2024 or 2025 date unresolved. Each study labelled multi-level cross-modal fusion when audio and visual streams exchange information at two or more encoder depths (cross-attention, bottleneck tokens, summation or adapters), otherwise one fusion stage. Separately, adapter-based exchange (a bottleneck projection of one stream added into the other inside the encoder layers) is searched in the main text of every study in the collection. Boundary: decision or score fusion, a single fusion point after the encoders, adapters used only for domain or noise adaptation of one modality, and related-work mentions do not count.",
+ "dated_design_labels_dcim-avsr-efficient-audio-visual-speech-recognition-via-dual-conformer-interaction-module": {
+  "population_unique": 275,
+  "bins": {
+   "date_unresolved": 12,
+   "concurrent": 23,
+   "prior": 174,
+   "later": 66
+  },
+  "multi_level_cross_modal_fusion": {
+   "prior": 6,
+   "prior_pids": [
+    "arxiv-1810.03414",
+    "arxiv-2206.07684",
+    "arxiv-2305.09212",
+    "arxiv-2308.08488",
+    "arxiv-2312.08850",
+    "arxiv-2401.03424"
+   ],
+   "concurrent": 1,
+   "concurrent_pids": [
+    "arxiv-2406.10082"
+   ],
+   "later": 2,
+   "later_pids": [
+    "arxiv-2508.18734",
+    "isca-yang25e_interspeech"
+   ],
+   "outside_collection_prior": "XMU MISP 2022 system (Li et al., ICASSP 2023), cited by Hourglass-AVSR as summing the hidden representations of each audio and visual encoder layer"
+  },
+  "shortened_visual_branch_with_fusion_inside_audio_conformer": {
+   "prior": 1,
+   "pids": [
+    "arxiv-2308.08488"
+   ],
+   "note": "CMFE reduces the depth of the visual branch and inserts cross-attention between the self-attention and convolution blocks of the audio Conformer"
+  },
+  "unimodal_pretraining_then_audio_visual_fine_tuning": {
+   "prior_read": [
+    "arxiv-2308.08488",
+    "arxiv-2401.03424"
+   ]
+  },
+  "adapter_based_cross_modal_exchange": {
+   "prior": 0,
+   "concurrent": 0,
+   "note": "main-text keyword matches in the AVSR population: prior 1 (arxiv-2206.07684, bottleneck tokens, not adapters), [concurrent] 2 (arxiv-2402.05457 residual adapter for audio-to-language transfer; arxiv-2502.01709 noise-specific adapter sets), [later] 4 (arxiv-2512.14083, arxiv-2601.12436, arxiv-2602-08293-bneckfuse, arxiv-2606.05763 reference-list match only); none of the prior or [concurrent] matches exchanges audio and visual features through adapters"
+  },
+  "added_decisions": {
+   "arxiv-2302.10915": {
+    "first_public": "2023-02",
+    "label": "single_fusion_stage",
+    "note": "LP Conformer: visual features concatenated with acoustic features before one shared encoder",
+    "decision": "include"
+   },
+   "arxiv-2212.06246": {
+    "first_public": "2022-12",
+    "label": "single_fusion_stage",
+    "note": "RAVEn: audio-visual fine-tuning concatenates the outputs of the two encoders",
+    "decision": "include"
+   }
+  },
+  "relabelled": {
+   "arxiv-2305.09212": {
+    "label": "multi_level_cross_modal_fusion",
+    "note": "GILA: audio and visual features cross-attend inside each of three stacked global-interaction layers (Sec. 3.2)"
+   },
+   "arxiv-2312.08850": {
+    "label": "multi_level_cross_modal_fusion",
+    "note": "Hourglass-AVSR: visual-audio cross-attention after each visual encoder layer (Sec. 2.4); cites an earlier MISP 2022 system that sums the hidden representations of each audio and visual encoder layer (its ref. 19, not in the collection)"
+   },
+   "arxiv-2206.07684": {
+    "label": "multi_level_cross_modal_fusion",
+    "note": "AVATAR: bottleneck-token fusion between audio and RGB streams from encoder layer 8 to 12 (Sec. 2); full-frame video rather than a mouth crop"
+   }
+  }
+ },
+ "fulltext_step_dcim-avsr-efficient-audio-visual-speech-recognition-via-dual-conformer-interaction-module": {
+  "scope": "every source text in the collection with a text layer, all signal types, reference lists cut",
+  "scanned_unique": 5944,
+  "regex": "(cross[- ]?modal|bi[- ]?directional|dual|fusion|audio[- ]?visual|multi[- ]?modal|modality)[- ]adapters?|adapters? (between|across|for) (the )?(two |audio and visual |both )?modalit|adapter[- ]based (cross[- ]modal |audio[- ]visual |multimodal )?fusion|bottleneck (fusion|tokens)|fusion bottleneck|attention bottleneck",
+  "matches": 17,
+  "matches_in_avsr_population": 8,
+  "matches_in_avsr_population_excluding_target": 7
+ },
+ "usual_approach_dcim-avsr-efficient-audio-visual-speech-recognition-via-dual-conformer-interaction-module": {
+  "design": "one fusion stage (front-end features before a shared encoder, or encoder outputs before the decoder)",
+  "n": 168,
+  "tier": "pattern match",
+  "population_unique": 174,
+  "pids": [
+   "arxiv-2102.06657",
+   "arxiv-2201.02184",
+   "arxiv-2301.01456"
+  ],
+  "note": "174 prior AVSR decoders, labels checked at keyword passages and relabelled where reading showed more (a lower bound for multi-level fusion): multi-level cross-modal fusion in 6 (arxiv-1810.03414, arxiv-2206.07684, arxiv-2305.09212, arxiv-2308.08488, arxiv-2312.08850, arxiv-2401.03424); a shortened visual branch fused inside the audio Conformer in 1 (arxiv-2308.08488); adapter-based exchange in 0."
+ },
+ "state_of_the_art_dcim-avsr-efficient-audio-visual-speech-recognition-via-dual-conformer-interaction-module": {
+  "pid": "isca-yang25e-visadaptive",
+  "year": 2025,
+  "timing": "later",
+  "confirmed_in_text": true,
+  "metric": "clean LRS3 audio-visual WER, any training data: AVWhisper-LoRA, Whisper Large-V2 and AV-HuBERT encoders, 433 h labelled; at 818 public hours without pre-trained speech models the best prior is AVEC at 1.8 (arxiv-2301.01456)",
+  "value": 0.56,
+  "unit": "% WER"
+ },
+ "read_fulltext_dcim-avsr-efficient-audio-visual-speech-recognition-via-dual-conformer-interaction-module": [
+  {
+   "pid": "arxiv-2409.00481",
+   "role": "target",
+   "loc": "Sec. II-A",
+   "quote": "with one stage for visual and three stages for audio"
+  },
+  {
+   "pid": "arxiv-2308.08488",
+   "role": "prior",
+   "loc": "Sec. II-C",
+   "quote": "inner insertion means inserting the cross-attention between the self-attention block and the convolution block of the conformer block"
+  },
+  {
+   "pid": "arxiv-2401.03424",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "integrates it into multiple intermediate layers of the modality encoders"
+  },
+  {
+   "pid": "arxiv-2312.08850",
+   "role": "prior",
+   "loc": "Sec. 2.4",
+   "quote": "attention after each visual encoder layer, which takes the visual hid"
+  },
+  {
+   "pid": "arxiv-2305.09212",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "features of i-th GI model layer"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "Ours 818 1.5"
+  },
+  {
+   "pid": "arxiv-2206.07684",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "bottleneck tokens to model the cross-modal interactions"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "role": "prior",
+   "loc": "Table 5",
+   "quote": "+ Neural LM CTC LRW, LRS2&3 818 2.4 / 2.0 29.8 / 37.5 2.3 / 1.8"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "role": "prior",
+   "loc": "Table I",
+   "quote": "Ours (Tailored) A V 59.3M 818 LRW 3.0±0.4 2.1±0.4"
+  },
+  {
+   "pid": "isca-yang25e-visadaptive",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "AVWhisper-LoRA Large V2 24.10 14.54 6.47 2.47 1.25 9.77 0.56 9.01"
+  }
+ ],
+ "known_item_recall_dcim-avsr-efficient-audio-visual-speech-recognition-via-dual-conformer-interaction-module": {
+  "seeds": [
+   "arxiv-2303.06341",
+   "arxiv-2102.06657",
+   "arxiv-2405.12983",
+   "arxiv-2201.02184",
+   "arxiv-2201.01763",
+   "arxiv-2301.01456",
+   "arxiv-2303.14307",
+   "arxiv-2401.03424",
+   "arxiv-2302.10915",
+   "arxiv-2212.06246",
+   "arxiv-2312.08850"
+  ],
+  "found": 9,
+  "recall": 0.818,
+  "missed": [
+   "arxiv-2302.10915",
+   "arxiv-2212.06246"
+  ],
+  "note": "AVSR decoders the target cites (refs. 11-15, 17-19, 25, 29, 31); the two missed were added to the population by decision"
+ }
 }
