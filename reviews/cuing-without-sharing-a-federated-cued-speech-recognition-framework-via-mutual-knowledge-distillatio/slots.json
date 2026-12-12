@@ -13,7 +13,7 @@
  },
  "M02": {
   "choice": [
-   "Sentence-level labels; server text model on training transcripts"
+   "Sentence labels; server text model on training transcripts"
   ],
   "field": "Sentence-level labels",
   "n": null,
@@ -25,14 +25,14 @@
  },
  "M03": {
   "choice": [
-   "Federated training, one client per cuer, two-way distillation with a server text model"
+   "Federated, one client per cuer, two-way distillation with a text model"
   ],
   "field": "Pooled training at one site",
-  "n": 9,
-  "matched": 9,
+  "n": 12,
+  "matched": 12,
   "matched_tier": "confirmed (unique studies, filtered, prior)",
   "verdict": "ahead",
-  "note": "No earlier cued speech recogniser trains across clients; gains of 0.6 to 3.0 points over federated baselines, one run each.",
+  "note": "New for cued and visual speech (federated audio recognition dates from 2020); 0.6 to 3.0 points over federated baselines, no repeated runs.",
   "sota": "–"
  },
  "M04": {
@@ -61,14 +61,14 @@
  },
  "M06": {
   "choice": [
-   "Codebook cross-attention fusion (earlier same-group model)"
+   "Earlier same-group model plus hand coordinates"
   ],
   "field": "Earlier same-group model",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Visual model taken from the earlier same-group recogniser.",
+  "note": "Adds hand coordinates through a two-layer MLP; the earlier model takes hand images only.",
   "sota": "–"
  },
  "M07": {
@@ -133,7 +133,7 @@
  },
  "M12": {
   "choice": [
-   "Sentence-disjoint 80/20 per cuer; leave-one-cuer-out; centralized rows equal to another paper's published values"
+   "Sentence-disjoint 80/20 per cuer; held-out cuer; copied centralized rows"
   ],
   "field": "4:1 sentence split, overlap not stated",
   "n": 1,
@@ -141,7 +141,7 @@
   "matched_tier": "confirmed (unique studies, filtered, prior)",
   "verdict": "standard",
   "note": "Held-out-cuer test first on this set; no centralized run on the same split, no repeated runs.",
-  "sota": "28.63% PER, held-out cuer [@papadimitriou2025multistream]"
+  "sota": "28.63% PER, held-out cuer, same set [@papadimitriou2025multistream]"
  },
  "M13": {
   "choice": [
