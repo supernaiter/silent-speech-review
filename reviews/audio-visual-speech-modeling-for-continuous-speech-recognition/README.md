@@ -129,12 +129,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
+- [Audio-visual speech recognition using MCE-based HMMs and model-dependent stream weights](../audio-visual-speech-recognition-using-mce-based-hmms-and-model-dependent-stream-weights/) (2000). No external match for the audio-visual result (47-81% fewer errors than the authors' baseline); visual-only error 18.2% beats a concurrent 25.5%. Both training changes had uncited 1997 precedents.
 - [Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system](../labeling-audio-visual-speech-corpora-and-training-an-ann-hmm-audio-visual-speech-recognition-system/) (2000). First results on a new one-speaker number corpus (4.0% audio, 35.1% video-only error); the automatic labelling was not new and is judged only by downstream error rates.
 - [Stream weight optimization of speech and lip image sequence for audio-visual speech recognition](../stream-weight-optimization-of-speech-and-lip-image-sequence-for-audio-visual-speech-recognition/) (2000). One speaker's Japanese words: 55 to 56 points over audio-only in heavy noise, all from the video stream; no gain in clean speech, and the weight estimator is never compared with other methods.
 - [A hybrid ANN/HMM audio-visual speech recognition system](../a-hybrid-ann-hmm-audio-visual-speech-recognition-system/) (2001). Babble-noise results on a one-speaker number corpus (21.4% error at -6 dB against 22.1% video-only); the automatic audio-video weight is fitted and tested on the same noises.
 - [Comparing audio- and a-posteriori-probability-based stream confidence measures for audio-visual speech recognition](../comparing-audio-and-a-posteriori-probability-based-stream-confidence-measures-for-audio-visual-speec/) (2001). Entropy, voicing and dispersion weights land 4.45%, 4.81% and 5.91% above a hand-set optimum; no paired test establishes the order, and all values are fitted and scored on the same noises.
 - [Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans](../large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans/) (2001). Best result of its time on IBM's large-vocabulary audio-visual corpus (25.6% vs 35.21% WER in babble), but its machine-vs-human comparison uses different speakers, utterances and training conditions.
-- [Using Aerial and Geometric Features in Automatic Lip-reading](../using-aerial-and-geometric-features-in-automatic-lip-reading/) (2001). No shared measure: 40.0% word error on 90 digits from one Dutch speaker, between earlier 35.1% and 43.9%. Teeth and cavity cues echo earlier work; one split leaves the gain unsized.
 
 ---
 

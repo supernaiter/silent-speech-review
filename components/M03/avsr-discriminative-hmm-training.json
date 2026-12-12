@@ -1,0 +1,530 @@
+{
+ "topic": "avsr-discriminative-hmm-training",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "audio[- ]?visual speech recogni|audiovisual speech recogni|\\bavsr\\b|bimodal speech recogni|speechread|lip[- ]?read",
+ "scope": "ledger",
+ "fulltext_pattern": "minimum classification error|probabilistic descent|maximum mutual information|corrective training|\\bMMIE?\\b training|discriminative training|discriminatively trained",
+ "inclusion_rule": "The same dated population as the stream-weight topic for this review (24 audio-visual recognizers first public before 2000-04; [concurrent] 2000-04 to 2001-04), each labelled for how the audio and visual classifiers are trained: HMMs with a discriminative criterion (MCE/GPD, MMI, corrective training), HMMs with no discriminative criterion described (maximum-likelihood or Viterbi re-estimation), or neural-network classifiers (trained by back-propagation); unclassified when no description is available. Boundary: discriminative training of the stream weights alone does not count as discriminative HMM training; neural classifiers are counted separately, not as discriminatively trained HMMs. Visual-only lip-readers (for example the group's 1998 Tulips1 system, isca-vanegas98_icslp, maximum-likelihood HMMs) are outside the boundary.",
+ "counts": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 60,
+  "string_match_folders": 77,
+  "note": "slot-filled: studies with the training slot filled (all signals); pattern match: main-text keyword matches for discriminative-training terms over the whole collection, all signals"
+ },
+ "usual_approach": {
+  "design": "HMM parameters trained with no discriminative criterion (maximum likelihood or Viterbi re-estimation)",
+  "n": 7,
+  "tier": "confirmed",
+  "population_unique": 8,
+  "pids": [
+   "isca-andreobrecht97_avsp",
+   "isca-cox97_avsp",
+   "isca-dupont98_icslp",
+   "isca-jourlin97_avsp",
+   "isca-matthews96_icslp",
+   "isca-matthews98_avsp",
+   "isca-rogozan97_avsp"
+  ],
+  "note": "24 prior recognizers, 16 classified: neural network 8; HMM-based 8, of which 7 describe no discriminative criterion and 1 (isca-potamianos97_avsp) trains its HMMs by GPD; 8 unclassified"
+ },
+ "design_counts": {
+  "hmm_parameter_training": {
+   "unclassified": 8,
+   "HMM, no discriminative training": 7,
+   "neural network": 8,
+   "HMM, GPD discriminative training": 1
+  },
+  "base_prior": 24,
+  "classified": 16,
+  "hmm_based_classified": 8
+ },
+ "state_of_the_art": {
+  "pid": "isca-thangthai17_interspeech",
+  "year": 2017,
+  "timing": "later",
+  "confirmed_in_text": true,
+  "metric": "TCD-TIMIT speaker-independent visual-only continuous lipreading, hybrid DNN-HMM: sMBR sequence-discriminative training over a cross-entropy baseline of 43.61%; word accuracy. Different task and corpus; an example of the design today, not a comparable level.",
+  "value": 51.29,
+  "unit": "% word accuracy"
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-potamianos97_avsp",
+   "role": "prior",
+   "loc": "Sec. 6",
+   "quote": "In addition, GPD trained models perform"
+  },
+  {
+   "pid": "isca-potamianos97_avsp",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "All HMM models can be further improved by using discriminative training"
+  },
+  {
+   "pid": "isca-thangthai17_interspeech",
+   "role": "sota",
+   "loc": "Sec. 6.3",
+   "quote": "the highest word accuracy is 51.29% at the eighth-iteration of sMBR (7.68% higher than CE)."
+  },
+  {
+   "pid": "isca-potamianos97_avsp",
+   "role": "prior",
+   "loc": "Fig. 5 caption",
+   "quote": "are Viterbi trained on matching noisy conditions."
+  }
+ ],
+ "fulltext_step": {
+  "pattern": "minimum classification error|probabilistic descent|maximum mutual information|corrective training|MMI training|discriminative training|discriminatively trained",
+  "scope": "main text of every study in the collection (reference lists removed; both text layers of scanned papers)",
+  "matches_folders": 77,
+  "matches_unique": 60,
+  "matches_before_2000_04": [
+   "isca-potamianos97_avsp",
+   "doi-10.15760-etd.1475"
+  ],
+  "recall_sample": [
+   {
+    "pid": "isca-potamianos97_avsp",
+    "decision": "include",
+    "design": "HMM, GPD discriminative training"
+   },
+   {
+    "pid": "doi-10.15760-etd.1475",
+    "decision": "exclude",
+    "reason": "human speechreading training study, not a recognizer"
+   }
+  ],
+  "note": "every match first public before 2000-04 inspected; matches in [concurrent] work: isca-potamianos00c_icslp (confidence measures from a GPD-style misclassification function), oa-W3099202502, doi-10.21437-icslp.2000-468"
+ },
+ "population": {
+  "dated_against": "2000-10",
+  "prior": 24,
+  "classified": 16,
+  "unclassified": 8,
+  "concurrent_included": 5
+ },
+ "candidates": [
+  {
+   "pid": "adjoudani1996integration",
+   "key": "t:ontheintegrationofauditoryandvisualparametersinanhmmbasedasr",
+   "title": "On the Integration of Auditory and Visual Parameters in an HMM-based ASR",
+   "year": 1996,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": null
+   },
+   "reason": "unclassified: no description of the classifier training available"
+  },
+  {
+   "pid": "isca-andreobrecht97_avsp",
+   "key": "t:audiovisualspeechrecognitionandsegmentalmasterslavehmm",
+   "title": "Audio visual speech recognition and segmental master slave HMM",
+   "year": 1997,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "HMM, no discriminative training"
+   },
+   "reason": "classifier described in the source text"
+  },
+  {
+   "pid": "isca-berthommier01-srs",
+   "key": "t:iscaberthommier01srs",
+   "title": null,
+   "year": 2001,
+   "decision": "include",
+   "timing": "later",
+   "reason": "[later]; ANN posteriors weighted by a reliability estimate"
+  },
+  {
+   "pid": "isca-cox97_avsp",
+   "key": "t:iscacox97avsp",
+   "title": null,
+   "year": 1997,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "HMM, no discriminative training"
+   },
+   "reason": "classifier described in the source text"
+  },
+  {
+   "pid": "isca-duchnowski94_icslp",
+   "key": "t:seemehearmeintegratingautomaticspeechrecognitionandlipreading",
+   "title": "See me, hear me: integrating automatic speech recognition and lip-reading",
+   "year": 1994,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "neural network"
+   },
+   "reason": "classifier described in the source text"
+  },
+  {
+   "pid": "isca-dupont98_icslp",
+   "key": "t:usingthemultistreamapproachforcontinuousaudiovisualspeechrecognitionexperimentso",
+   "title": "Using the multi-stream approach for continuous audio-visual speech recognition: experiments on the M2VTS database",
+   "year": 1998,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "HMM, no discriminative training"
+   },
+   "reason": "classifier described in the source text"
+  },
+  {
+   "pid": "isca-gurbuz01_eurospeech",
+   "key": "t:lipreadingfromparametriclipcontoursforaudiovisualspeechrecognition",
+   "title": "Lip-Reading from Parametric Lip Contours for Audio-Visual Speech Recognition",
+   "year": 2001,
+   "decision": "include",
+   "timing": "later",
+   "reason": "[later]; weight selected per noise type and SNR"
+  },
+  {
+   "pid": "isca-heckmann00_icslp",
+   "key": "t:labelingaudiovisualspeechcorporaandtraininganannhmmaudiovisualspeechrecognitions",
+   "title": "Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system",
+   "year": 2000,
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "[concurrent]; ICSLP 2000, October 2000; hybrid ANN/HMM on the same corpus; weight adjusted manually for the noise level, SNR assumed known (Sec. 2)"
+  },
+  {
+   "pid": "isca-heckmann01-annhmm",
+   "key": "t:ahybridannhmmaudiovisualspeechrecognitionsystem",
+   "title": "A hybrid ANN/HMM audio-visual speech recognition system",
+   "year": 2001,
+   "decision": "include",
+   "timing": "later",
+   "reason": "[later] (AVSP 2001, September 2001); entropy-mapped weight per test set"
+  },
+  {
+   "pid": "isca-heckmann01_eurospeech",
+   "key": "t:comparingaudioandaposterioriprobabilitybasedstreamconfidencemeasuresforaudiovisu",
+   "title": "Comparing Audio- and A-Posteriori-Probability-Based Stream Confidence Measures for Audio-Visual Speech Recognition",
+   "year": 2001,
+   "decision": "include",
+   "timing": "later",
+   "reason": "[later]; same system and corpus; entropy, dispersion and voicing criteria compared"
+  },
+  {
+   "pid": "isca-jourlin97_avsp",
+   "key": "t:iscajourlin97avsp",
+   "title": null,
+   "year": 1997,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "HMM, no discriminative training"
+   },
+   "reason": "HMM means and variances by maximum likelihood; only the weights are trained discriminatively (Sec. 2.1)"
+  },
+  {
+   "pid": "isca-krone97_avsp",
+   "key": "t:iscakrone97avsp",
+   "title": null,
+   "year": 1997,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "neural network"
+   },
+   "reason": "classifier described in the source text"
+  },
+  {
+   "pid": "isca-lucey01_eurospeech",
+   "key": "t:aninvestigationofhmmclassifiercombinationstrategiesforimprovedaudiovisualspeechr",
+   "title": "An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition",
+   "year": 2001,
+   "decision": "include",
+   "timing": "later",
+   "reason": "[later]; combination-rule comparison"
+  },
+  {
+   "pid": "isca-matthews96_icslp",
+   "key": "t:audiovisualspeechrecognitionusingmultiscalenonlinearimagedecomposition",
+   "title": "Audiovisual speech recognition using multiscale nonlinear image decomposition",
+   "year": 1996,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "HMM, no discriminative training"
+   },
+   "reason": "classifier described in the source text"
+  },
+  {
+   "pid": "isca-matthews98_avsp",
+   "key": "p:isca-matthews98_avsp",
+   "title": null,
+   "year": 1998,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "HMM, no discriminative training"
+   },
+   "reason": "classifier described in the source text"
+  },
+  {
+   "pid": "isca-meier97_avsp",
+   "key": "t:preprocessingofvisualspeechunderrealworldconditions",
+   "title": "PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS",
+   "year": 1997,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "neural network"
+   },
+   "reason": "classifier described in the source text"
+  },
+  {
+   "pid": "isca-patterson01_avsp",
+   "key": "t:iscapatterson01avsp",
+   "title": null,
+   "year": 2001,
+   "decision": "include",
+   "timing": "later",
+   "reason": "[later]; late integration of HMM scores"
+  },
+  {
+   "pid": "isca-potamianos00c_icslp",
+   "key": "t:streamconfidenceestimationforaudiovisualspeechrecognition",
+   "title": "Stream confidence estimation for audio-visual speech recognition",
+   "year": 2000,
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "[concurrent]; ICSLP 2000, October 2000; stream exponents from local confidences, estimated on held-out data"
+  },
+  {
+   "pid": "isca-potamianos01_avsp",
+   "key": "t:automaticspeechreadingofimpairedspeech",
+   "title": "AUTOMATIC SPEECHREADING OF IMPAIRED SPEECH",
+   "year": 2001,
+   "decision": "include",
+   "timing": "later",
+   "reason": "[later]; feature fusion"
+  },
+  {
+   "pid": "isca-potamianos01_eurospeech",
+   "key": "t:largevocabularyaudiovisualspeechrecognitionbymachinesandhumans",
+   "title": "Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans",
+   "year": 2001,
+   "decision": "include",
+   "timing": "later",
+   "reason": "[later]; feature fusion"
+  },
+  {
+   "pid": "isca-potamianos97_avsp",
+   "key": "t:iscapotamianos97avsp",
+   "title": null,
+   "year": 1997,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "HMM, GPD discriminative training"
+   },
+   "reason": "GPD-trained audio-only and visual-only word HMMs beat Viterbi-trained ones (Table 3, Sec. 6); single speaker, connected digits"
+  },
+  {
+   "pid": "isca-rogozan97_avsp",
+   "key": "t:iscarogozan97avsp",
+   "title": null,
+   "year": 1997,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "HMM, no discriminative training"
+   },
+   "reason": "classifier described in the source text"
+  },
+  {
+   "pid": "isca-vogt97_avsp",
+   "key": "t:interpretedmultistatelipmodelsforaudiovisualspeechrecognition",
+   "title": "INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION",
+   "year": 1997,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "neural network"
+   },
+   "reason": "classifier described in the source text"
+  },
+  {
+   "pid": "movellan1996channel",
+   "key": "t:channelseparabilityintheaudiovisualintegrationofspeechabayesianapproach",
+   "title": "Channel Separability in the Audio-Visual Integration of Speech: A Bayesian Approach",
+   "year": 1996,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": null
+   },
+   "reason": "unclassified: no description of the classifier training available"
+  },
+  {
+   "pid": "movellan1998robust",
+   "key": "t:robustsensorfusionanalysisandapplicationtoaudiovisualspeechrecognition",
+   "title": "Robust Sensor Fusion: Analysis and Application to Audio Visual Speech Recognition",
+   "year": 1998,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": null
+   },
+   "reason": "unclassified: no description of the classifier training available"
+  },
+  {
+   "pid": "oa-W3099202502",
+   "key": "t:audiovisualspeechrecognitionjsalt2000summerworkshopfinalreport",
+   "title": "Audio-visual speech recognition (JSALT 2000 summer workshop final report)",
+   "year": 2000,
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "[concurrent]; report of the summer 2000 workshop; workshop report; stream exponent estimation"
+  },
+  {
+   "pid": "openaccess_avsp_talle99",
+   "key": "t:audiovisualsensorfusionwithneuralarchitectures",
+   "title": "AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES",
+   "year": 1999,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "neural network"
+   },
+   "reason": "classifier described in the source text"
+  },
+  {
+   "pid": "nowiki-stork1992-nnlipreading",
+   "key": "cited:nowiki-stork1992-nnlipreading",
+   "title": "A neural network lipreading system for improved speech recognition",
+   "year": 1992,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "neural network"
+   },
+   "reason": "neural network per the citing description in the stream-weight topic table"
+  },
+  {
+   "pid": "nowiki-bregler1993-bimodal",
+   "key": "cited:nowiki-bregler1993-bimodal",
+   "title": "Bimodal sensor integration on the example of speech-reading",
+   "year": 1993,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "neural network"
+   },
+   "reason": "TDNN per the citing description in the stream-weight topic table"
+  },
+  {
+   "pid": "nowiki-meier1996-adaptive",
+   "key": "cited:nowiki-meier1996-adaptive",
+   "title": "Adaptive bimodal sensor fusion for automatic speechreading",
+   "year": 1996,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": "neural network"
+   },
+   "reason": "TDNN per the citing description in the stream-weight topic table"
+  },
+  {
+   "pid": "nowiki-silsbee1996-lipreading",
+   "key": "cited:nowiki-silsbee1996-lipreading",
+   "title": "Computer lipreading for improved accuracy in automatic speech recognition",
+   "year": 1996,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": null
+   },
+   "reason": "unclassified: no description of the classifier training available"
+  },
+  {
+   "pid": "nowiki-rogozan1998-adaptive",
+   "key": "cited:nowiki-rogozan1998-adaptive",
+   "title": "Adaptive fusion of acoustic and visual sources for automatic speech recognition",
+   "year": 1998,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": null
+   },
+   "reason": "unclassified: no description of the classifier training available"
+  },
+  {
+   "pid": "nowiki-teissier1999-fusion",
+   "key": "cited:nowiki-teissier1999-fusion",
+   "title": "Comparing models for audiovisual fusion in a noisy-vowel recognition task",
+   "year": 1999,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": null
+   },
+   "reason": "unclassified: no description of the classifier training available"
+  },
+  {
+   "pid": "nowiki-dupont2000-avmodeling",
+   "key": "cited:nowiki-dupont2000-avmodeling",
+   "title": "Audio-visual speech modeling for continuous speech recognition",
+   "year": 2000,
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "[concurrent]; IEEE Trans. Multimedia 2(3), September 2000; Audio-visual speech modeling for continuous speech recognition (Dupont, Luettin, IEEE Trans. Multimedia 2000); cited by the 2001 hybrid ANN/HMM study; GMM/HMM per that study"
+  },
+  {
+   "pid": "nowiki-heckmann2001-optimal",
+   "key": "cited:nowiki-heckmann2001-optimal",
+   "title": "Optimal weighting of posteriors for audio-visual speech recognition",
+   "year": 2001,
+   "decision": "include",
+   "timing": "later",
+   "reason": "[later]; Optimal weighting of posteriors for audio-visual speech recognition (Heckmann, Berthommier, Kroschel, ICASSP 2001, May 2001, doi:10.1109/ICASSP.2001.940792); cited by the 2001 hybrid ANN/HMM study; same single-speaker corpus; introduces geometric weighting; publisher abstract only"
+  },
+  {
+   "pid": "nowiki-nakamura1997-improved",
+   "key": "t:improvedbimodalspeechrecognitionusingtiedmixturehmmsand5000wordaudiovisualsynchronousdatabase",
+   "title": "Improved bimodal speech recognition using tied-mixture HMMs and 5000 word audio-visual synchronous database (Nakamura, Nagai, Shikano, Eurospeech 1997, doi:10.21437/Eurospeech.1997-464)",
+   "year": 1997,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": null
+   },
+   "reason": "unclassified: no description of the classifier training available"
+  },
+  {
+   "pid": "nowiki-potamianos1998-discriminative",
+   "key": "t:discriminativetrainingofhmmstreamexponentsforaudiovisualspeechrecognition",
+   "title": "Discriminative training of HMM stream exponents for audio-visual speech recognition (Potamianos, Graf, ICASSP 1998, doi:10.1109/ICASSP.1998.679695)",
+   "year": 1998,
+   "decision": "include",
+   "timing": "prior",
+   "design": {
+    "hmm_parameter_training": null
+   },
+   "reason": "GPD applied to the stream exponents (target Sec. 1); training of the HMM parameters themselves not described in the target"
+  },
+  {
+   "pid": "doi-10.21437-icslp.2000-468",
+   "key": "t:streamweightoptimizationofspeechandlipimagesequenceforaudiovisualspeechrecognition",
+   "title": "Stream weight optimization of speech and lip image sequence for audio-visual speech recognition",
+   "year": 2000,
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "[concurrent]; ICSLP 2000, October 2000; one weight pair per noise condition from 15 adaptation words (Sec. 4.4)"
+  }
+ ],
+ "used_by": [
+  "audio-visual-speech-recognition-using-mce-based-hmms-and-model-dependent-stream-weights"
+ ],
+ "concurrent_same_group": {
+  "title": "Audio-visual speech recognition using minimum classification error training (Miyajima, Tokuda, Kitamura, NNSP 2000, December 2000)",
+  "status": "outside the collection; same framework; not counted"
+ }
+}

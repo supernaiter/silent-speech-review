@@ -591,6 +591,53 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: AVSR decoders named in the title or study record (systems that output a transcript from audio and video; surveys, datasets without a decoder, perception, voice-activity, visual-only, separation-only and synthesis studies removed; versions merged by title), every audio-visual recogniser the target cites added (AV-HuBERT, u-HuBERT, RAVEn, AVFormer added on that basis), target excluded; dated by first public month against 2024-10 (OpenReview submission of the ICLR 2025 paper; arXiv:2504.18539 followed in 2025-04): prior before 2024-04, [concurrent] 2024-04 to 2025-04. Each study labelled for (a) corruption of the video input in training (occlusion patches, blur, pixel or Gaussian noise, pixelation), separately for supervised training and self-supervised pre-training; (b) self-supervised pre-training whose student sees a corrupted input while its targets come from the clean input; (c) unimodal targets of the other modality (cross-modal targets) in self-supervised pre-training. Boundary: frame masking (zeroing, learned mask embeddings, noise or substituted segments in place of masked frames), crop, flip, modality dropout and corruption at test only do not count; related-work mentions do not count.
 - Used in: [Multi-Task Corrupted Prediction for Learning Robust Audio-Visual Speech Representation](../../reviews/multi-task-corrupted-prediction-for-learning-robust-audio-visual-speech-representation/)
 
+## avsr-discriminative-hmm-training
+
+- Table: [`avsr-discriminative-hmm-training.csv`](avsr-discriminative-hmm-training.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: The same dated population as the stream-weight topic for this review (24 audio-visual recognizers first public before 2000-04; [concurrent] 2000-04 to 2001-04), each labelled for how the audio and visual classifiers are trained: HMMs with a discriminative criterion (MCE/GPD, MMI, corrective training), HMMs with no discriminative criterion described (maximum-likelihood or Viterbi re-estimation), or neural-network classifiers (trained by back-propagation); unclassified when no description is available. Boundary: discriminative training of the stream weights alone does not count as discriminative HMM training; neural classifiers are counted separately, not as discriminatively trained HMMs. Visual-only lip-readers (for example the group's 1998 Tulips1 system, isca-vanegas98_icslp, maximum-likelihood HMMs) are outside the boundary.
+- Used in: [Audio-visual speech recognition using MCE-based HMMs and model-dependent stream weights](../../reviews/audio-visual-speech-recognition-using-mce-based-hmms-and-model-dependent-stream-weights/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| On the Integration of Auditory and Visual Parameters in an HMM-based ASR | 1996 |  |
+| Audio visual speech recognition and segmental master slave HMM | 1997 |  |
+| isca-berthommier01-srs | 2001 |  |
+| isca-cox97_avsp | 1997 |  |
+| See me, hear me: integrating automatic speech recognition and lip-reading | 1994 |  |
+| Using the multi-stream approach for continuous audio-visual speech recognition: experiments on the M2VTS database | 1998 |  |
+| Lip-Reading from Parametric Lip Contours for Audio-Visual Speech Recognition | 2001 |  |
+| Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system | 2000 |  |
+| A hybrid ANN/HMM audio-visual speech recognition system | 2001 |  |
+| Comparing Audio- and A-Posteriori-Probability-Based Stream Confidence Measures for Audio-Visual Speech Recognition | 2001 |  |
+| isca-jourlin97_avsp | 1997 |  |
+| isca-krone97_avsp | 1997 |  |
+| An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition | 2001 |  |
+| Audiovisual speech recognition using multiscale nonlinear image decomposition | 1996 |  |
+| isca-matthews98_avsp | 1998 |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | 1997 |  |
+| isca-patterson01_avsp | 2001 |  |
+| Stream confidence estimation for audio-visual speech recognition | 2000 |  |
+| AUTOMATIC SPEECHREADING OF IMPAIRED SPEECH | 2001 |  |
+| Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans | 2001 |  |
+| isca-potamianos97_avsp | 1997 |  |
+| isca-rogozan97_avsp | 1997 |  |
+| INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION | 1997 |  |
+| Channel Separability in the Audio-Visual Integration of Speech: A Bayesian Approach | 1996 |  |
+| Robust Sensor Fusion: Analysis and Application to Audio Visual Speech Recognition | 1998 |  |
+| Audio-visual speech recognition (JSALT 2000 summer workshop final report) | 2000 |  |
+| AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES | 1999 |  |
+| A neural network lipreading system for improved speech recognition | 1992 |  |
+| Bimodal sensor integration on the example of speech-reading | 1993 |  |
+| Adaptive bimodal sensor fusion for automatic speechreading | 1996 |  |
+| Computer lipreading for improved accuracy in automatic speech recognition | 1996 |  |
+| Adaptive fusion of acoustic and visual sources for automatic speech recognition | 1998 |  |
+| Comparing models for audiovisual fusion in a noisy-vowel recognition task | 1999 |  |
+| Audio-visual speech modeling for continuous speech recognition | 2000 |  |
+| Optimal weighting of posteriors for audio-visual speech recognition | 2001 |  |
+| Improved bimodal speech recognition using tied-mixture HMMs and 5000 word audio-visual synchronous database (Nakamura, Nagai, Shikano, Eurospeech 1997, doi:10.21437/Eurospeech.1997-464) | 1997 |  |
+| Discriminative training of HMM stream exponents for audio-visual speech recognition (Potamianos, Graf, ICASSP 1998, doi:10.1109/ICASSP.1998.679695) | 1998 |  |
+| Stream weight optimization of speech and lip image sequence for audio-visual speech recognition | 2000 |  |
+
 ## avsr-pretrained-audio-recognizer-extension
 
 - Table: [`avsr-pretrained-audio-recognizer-extension.csv`](avsr-pretrained-audio-recognizer-extension.csv) (0 confirmed, 0 candidates read, 0 unread)
@@ -1064,7 +1111,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`avsr-stream-weight-setting.csv`](avsr-stream-weight-setting.csv) (7345 slot-filled, 1011 pattern match, usual design in 15, 7 read in full)
 - Inclusion rule: Same population as the M06 topic, each labelled for how the audio and video stream weights are set: automatically or by training (reliability measure, SNR mapping, discriminative training), manually or by grid per condition, or none (feature concatenation or fixed weights); not stated when the text does not say.
-- Used in: [A hybrid ANN/HMM audio-visual speech recognition system](../../reviews/a-hybrid-ann-hmm-audio-visual-speech-recognition-system/), [Adaptive Decision Fusion for Audio-Visual Speech Recognition](../../reviews/adaptive-decision-fusion-for-audio-visual-speech-recognition/), [Audio-Visual Speech Recognition with a Hybrid SVM-HMM System](../../reviews/audio-visual-speech-recognition-with-a-hybrid-svm-hmm-system/), [Comparing audio- and a-posteriori-probability-based stream confidence measures for audio-visual speech recognition](../../reviews/comparing-audio-and-a-posteriori-probability-based-stream-confidence-measures-for-audio-visual-speec/), [Medium vocabulary continuous audio-visual speech recognition](../../reviews/medium-vocabulary-continuous-audio-visual-speech-recognition/), [Stream weight optimization of speech and lip image sequence for audio-visual speech recognition](../../reviews/stream-weight-optimization-of-speech-and-lip-image-sequence-for-audio-visual-speech-recognition/), [Viseme-Dependent Weight Optimization for CHMM-Based Audio-Visual Speech Recognition](../../reviews/viseme-dependent-weight-optimization-for-chmm-based-audio-visual-speech-recognition/), [Word-dependent acoustic-labial weights in HMM-based speech recognition](../../reviews/word-dependent-acoustic-labial-weights-in-hmm-based-speech-recognition/)
+- Used in: [A hybrid ANN/HMM audio-visual speech recognition system](../../reviews/a-hybrid-ann-hmm-audio-visual-speech-recognition-system/), [Adaptive Decision Fusion for Audio-Visual Speech Recognition](../../reviews/adaptive-decision-fusion-for-audio-visual-speech-recognition/), [Audio-visual speech recognition using MCE-based HMMs and model-dependent stream weights](../../reviews/audio-visual-speech-recognition-using-mce-based-hmms-and-model-dependent-stream-weights/), [Audio-Visual Speech Recognition with a Hybrid SVM-HMM System](../../reviews/audio-visual-speech-recognition-with-a-hybrid-svm-hmm-system/), [Comparing audio- and a-posteriori-probability-based stream confidence measures for audio-visual speech recognition](../../reviews/comparing-audio-and-a-posteriori-probability-based-stream-confidence-measures-for-audio-visual-speec/), [Medium vocabulary continuous audio-visual speech recognition](../../reviews/medium-vocabulary-continuous-audio-visual-speech-recognition/), [Stream weight optimization of speech and lip image sequence for audio-visual speech recognition](../../reviews/stream-weight-optimization-of-speech-and-lip-image-sequence-for-audio-visual-speech-recognition/), [Viseme-Dependent Weight Optimization for CHMM-Based Audio-Visual Speech Recognition](../../reviews/viseme-dependent-weight-optimization-for-chmm-based-audio-visual-speech-recognition/), [Word-dependent acoustic-labial weights in HMM-based speech recognition](../../reviews/word-dependent-acoustic-labial-weights-in-hmm-based-speech-recognition/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
