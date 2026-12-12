@@ -1,0 +1,12 @@
+{
+ "short": "New best mTEDx lip-reading WER in four languages with one model (42.7% vs 56.3% Spanish); gains come mostly from more labels and a multilingual encoder; the time saving is unproven.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "mTEDx visual-only WER, Spanish, Italian, French and Portuguese test sets (LRS3 English as secondary)",
+  "paper": "42.7 / 49.7 / 55.2 / 50.6% WER, one model, no external language model (Table 7); LRS3 24.4%",
+  "prior_best": "56.3 / 57.4 / 66.2 / 61.5% WER, best of ten runs with an external language model, one model per language [@ma2022multiple]; LRS3 19.1% [@ma2023autoavsr]",
+  "today": "no lower later visual-only mTEDx result in the population; [concurrent] per-language models on the same automatic labels: 45.7 / 51.8 / 58.3 / 47.9% [@yeo2024whisperlabels]",
+  "basis": "Same mTEDx tests and metric; the paper trains on 384 instead of 87 Spanish hours, most of them automatic labels, so the lead over prior work is largely a data lead; against the concurrent per-language models with the same labels it leads in three of four languages."
+ },
+ "position": "On the mTEDx visual-only tests the paper's [@kim2024efficient] one model set new best word error rates (WER) against earlier work, 42.7% Spanish, 49.7% Italian, 55.2% French and 50.6% Portuguese against Ma et al.'s best-of-ten 56.3%, 57.4%, 66.2% and 61.5% [@ma2022multiple], and no later visual-only mTEDx result in the population is lower (Appendix); on LRS3 English its 24.4% stayed below Auto-AVSR's 19.1% [@ma2023autoavsr]. The training regime (M03) is ahead by design: none of the 16 earlier multilingual lip-reading studies served several languages at sentence level with one video-only model (Appendix). The unit input (M06) is standard: on matched labels it moves WER by 0.5 to 2.4 points on four languages and not at all on English (Table 5). Most of the lead over earlier work comes from more labelled hours and the multilingual encoder: the [concurrent] per-language models of Yeo et al. [@yeo2024whisperlabels], on the same automatic labels, sit within 0.6 points of the paper's no-unit ablation in Spanish and Italian (Tables 5 and 7)<!--calc-->. The weakest claim is efficiency: end to end, training is a fifth faster or slower than the baseline depending on the fine-tuning length (Sec. 4.2, Table 3)."
+}

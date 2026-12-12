@@ -1,0 +1,38 @@
+{
+ "target": "arxiv-2401.09802",
+ "aliases": [],
+ "first_public": "2024-01",
+ "window": "prior before 2023-07-18; [concurrent] 2023-07-18 to 2024-07-18; [later] after 2024-07-18",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Voiced speech in TED and YouTube video",
+  "M02": "Human transcripts plus automatic labels of Auto-AVSR (English) and Yeo et al. (Es, It, Fr, Pt); audio units during curriculum pre-training",
+  "M04": "Voiced speech, video-only input at test",
+  "M05": "Grayscale 88x88 lip crops at 25 fps",
+  "M07": "Beam search, width chosen from 20-35, no external language model",
+  "M08": "Text from 1,000 shared SentencePiece subwords; language embedding given",
+  "M09": "None (offline)",
+  "M10": "None (offline)",
+  "M11": "LRS3 test (English), mTEDx tests (Es, It, Fr, Pt)",
+  "M12": "WER per language, one run each",
+  "M13": "Training time on RTX 3090 GPUs"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "single-shared-model-multilingual-lip-reading",
+   "metric": "mTEDx and LRS3 visual-only WER per language",
+   "inclusion_rule": "Lip-reading, VSR and AVSR decoders with text output whose own experiments train or test on two or more languages, dated against 2024-01; each labelled by how the languages are served (one shared visual-only model, one shared audio-visual model, a model per language, English output only)."
+  },
+  {
+   "slot": "M06",
+   "topic": "discrete-visual-speech-unit-input-recognition",
+   "metric": "WER with and without unit pre-training on the same labels (Table 5)",
+   "inclusion_rule": "Lip-reading, VSR and AVSR studies dated against 2024-01; a study has the design when its own recognizer or translator takes discretized visual or audio-visual units as input; units used only as training or synthesis targets do not count."
+  }
+ ]
+}
