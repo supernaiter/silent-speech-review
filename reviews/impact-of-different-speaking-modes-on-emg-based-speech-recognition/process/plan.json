@@ -1,0 +1,42 @@
+{
+ "target": "isca-wand09_interspeech",
+ "pids": [
+  "isca-wand09_interspeech"
+ ],
+ "changed": [
+  "M02",
+  "M03"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Prompted reading of parallel BASE (10) and SPEC (40) sentences per session in audible and silent modes (EMG-PIT pilot); one extra 500-sentence session of an experienced speaker.",
+  "M04": "Silently mouthed speech.",
+  "M05": "Facial surface EMG, 8-channel Varioport system, 600 Hz, electrode layout of Maier-Hein et al. 2005.",
+  "M06": "TD15 time-domain features, bundled phonetic-feature multi-stream HMMs (Jou et al. 2006; Schultz and Wand); EMG-to-audio synthesis route of Toth et al. 2009 as a fourth option.",
+  "M07": "Trigram Broadcast News LM, vocabulary restricted to the 108 test words.",
+  "M08": "Word sequence.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Prompt text.",
+  "M12": "Session-dependent 40/10 split, per-session WER chart.",
+  "M13": "Wired laboratory recording."
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "silent-target-transfer",
+   "inclusion_rule": "Topic table rule (studies training on silently articulated signals with acoustic or label targets transferred from a separate vocalized recording of the same utterance by time alignment), widened for the target-time comparison to every earlier EMG recognizer trained on silent articulation, classified by label source: own labels of the silent utterance (whole-word or flat start) or transfer from a paired vocalized recording.",
+   "pattern": "published topic table pattern; whole-collection keyword scan for alignment/label terms near audible and silent terms, records dated up to 2010",
+   "design_field": "supervision_kind",
+   "metric": "silent-EMG word error rate"
+  },
+  {
+   "slot": "M03",
+   "topic": "emg-speaking-mode-compensation",
+   "inclusion_rule": "EMG speech recognizers that record silent speech together with audible or whispered speech from the same speakers and report a recognition measure on silent EMG, classified (A) mode-specific training, (B) models, alignments or pooled data from audible EMG, (C) signal-level mapping.",
+   "pattern": "published topic table pattern",
+   "design_field": "supervision_kind / adaptation",
+   "metric": "silent-EMG word error rate, session-dependent"
+  }
+ ]
+}
