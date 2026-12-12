@@ -2741,6 +2741,7 @@
   "fastlts-non-autoregressive-end-to-end-unconstrained-lip-to-speech-synthesis",
   "generating-intelligible-audio-speech-from-visual-speech",
   "improved-speech-reconstruction-from-silent-video",
+  "integrated-visual-transformer-and-flash-attention-for-lip-to-speech-generation-gan",
   "intelligible-lip-to-speech-synthesis-with-speech-units",
   "large-scale-unsupervised-audio-pre-training-for-video-to-speech-synthesis",
   "learning-individual-speaking-styles-for-accurate-lip-to-speech-synthesis",
@@ -5908,5 +5909,181 @@
   "value": 20.62,
   "unit": "% WER",
   "timing": "prior"
- }
+ },
+ "inclusion_rule_integrated-visual-transformer-and-flash-attention-for-lip-to-speech-generation-gan": "The video-to-speech population (speech synthesized from lip or face video alone at test), labelled from each study's main text (reference list removed) by how utterance-level visual context is modelled in its own synthesizer: self-attention over the clip (transformer or conformer layers, including AV-HuBERT encoders), recurrent layers, or convolution and attention-free decoders; separately, whether a transformer replaces the convolutional visual front-end. Boundary: related-work or future-work mentions do not count; enhancement or separation with audio at test, talking-head generation and text-to-speech pipelines excluded; versions counted once.",
+ "population_integrated-visual-transformer-and-flash-attention-for-lip-to-speech-generation-gan": "One filtered video-to-speech population: the 188 candidate entries with include or exclude decisions in components/M02/text-supervision-in-video-to-speech-training (79 entries included, merged by title into 54 systems), dated against the target (first public 2024-02, Scientific Reports, no earlier preprint): 33 prior systems (first public before 2023-08), the target, 5 [concurrent] (2023-08 to 2024-08; two dated only to 2024 kept as [concurrent]) and 15 [later]. The target cites seven video-to-speech systems (its refs. 2, 11-16); six are in the population and Yadav et al. 2021 (arXiv 2011.07340) is outside the collection, counted as prior and unclassified. The target's other references (dataset, recognition, image-model, attention and deepfake papers) are excluded as other tasks.",
+ "population_pids_integrated-visual-transformer-and-flash-attention-for-lip-to-speech-generation-gan": {
+  "prior": [
+   "isca-cornu15-v2speech",
+   "arxiv-1701.00495",
+   "doi-10.1109-taslp.2017.2716178",
+   "arxiv-1708.01204",
+   "arxiv-1710.09798",
+   "arxiv-1807.00619",
+   "arxiv-1907.01367",
+   "isca-vougioukas19_ganv2s",
+   "isca-qu19-lipsound",
+   "isca-uttam19-hushhush",
+   "isca-michelsanti20-vid2voc",
+   "arxiv-2005.08209",
+   "arxiv-2104.13332",
+   "arxiv-2104.14467",
+   "arxiv-2105.09652-spkdisent",
+   "arxiv-2107.12003",
+   "cvf-kim21-mabm",
+   "arxiv-2112.04748",
+   "arxiv-2204.01726",
+   "arxiv-2202.09081-vcvts",
+   "arxiv-2205.02058",
+   "arxiv-2206.02050",
+   "arxiv-2207.03800",
+   "arxiv-2209.00642",
+   "arxiv-2212.11377",
+   "arxiv-2302.08841",
+   "arxiv-2303.00502",
+   "arxiv-2305.14359",
+   "arxiv-2305.19603",
+   "arxiv-2306.03258",
+   "arxiv-2306.15464-v2apretrain",
+   "arxiv-2307.01233",
+   "arxiv-2307.16584-av2acascade"
+  ],
+  "concurrent": [
+   "arxiv-2308.07787-diffv2s",
+   "arxiv-2308.15256",
+   "arxiv-2403.01087",
+   "osf-ncdtp_v1",
+   "w7217544707-ijisae"
+  ],
+  "later": [
+   "arxiv-2411.19486",
+   "arxiv-2502.12002",
+   "arxiv-2503.05223",
+   "arxiv-2503.14928",
+   "arxiv-2503.16956",
+   "arxiv-2505.11391",
+   "arxiv-2505.22024-resound",
+   "isca-liang25d-lightl2s",
+   "arxiv-2509.25670-ltal2s",
+   "irjmets-88433-silent2sound",
+   "arxiv-2602.01908-lipsody",
+   "arxiv-2602.11477-sldl2s",
+   "arxiv-2604.15923",
+   "isca-ghosh26b-lipadapt",
+   "arxiv-2610.01012-wys"
+  ]
+ },
+ "dated_design_counts_integrated-visual-transformer-and-flash-attention-for-lip-to-speech-generation-gan": {
+  "prior": {
+   "population": 35,
+   "classified": 33,
+   "unclassified_outside_collection": 2,
+   "self_attention_over_clip": 13,
+   "self_attention_pids": [
+    "arxiv-2202.09081-vcvts",
+    "arxiv-2205.02058",
+    "arxiv-2206.02050",
+    "arxiv-2207.03800",
+    "arxiv-2212.11377",
+    "arxiv-2302.08841",
+    "arxiv-2303.00502",
+    "arxiv-2305.14359",
+    "arxiv-2305.19603",
+    "arxiv-2306.03258",
+    "arxiv-2306.15464-v2apretrain",
+    "arxiv-2307.01233",
+    "arxiv-2307.16584-av2acascade"
+   ],
+   "other": 20,
+   "transformer_visual_front_end": 1,
+   "transformer_visual_front_end_pids": [
+    "arxiv-2207.03800"
+   ],
+   "first_public_2022_onward": 14,
+   "self_attention_2022_onward": 13,
+   "generator_attention_into_global_visual_sequence": 1,
+   "generator_attention_pids": [
+    "arxiv-2204.01726"
+   ]
+  },
+  "tier": "labelled per study after a keyword screen (transformer, conformer, self-attention, AV-HuBERT, GRU, LSTM, recurrent) of the main text; unique studies, versions merged by title"
+ },
+ "usual_approach_at_target_time_integrated-visual-transformer-and-flash-attention-for-lip-to-speech-generation-gan": {
+  "design": "self-attention (transformer or conformer) over the clip",
+  "n": 13,
+  "tier": "confirmed",
+  "population_unique": 33,
+  "pids": [
+   "arxiv-2202.09081-vcvts",
+   "arxiv-2205.02058",
+   "arxiv-2206.02050",
+   "arxiv-2207.03800",
+   "arxiv-2212.11377"
+  ],
+  "note": "13 of 33 prior systems; 13 of the 14 prior systems first public from 2022-01 to 2023-07; the exception from 2022 on is Hegde et al. (2022-09). VCA-GAN (2021-12), the target's base, uses a two-layer bi-GRU."
+ },
+ "state_of_the_art_integrated-visual-transformer-and-flash-attention-for-lip-to-speech-generation-gan": {
+  "pid": "arxiv-2306.15464-v2apretrain",
+  "year": 2023,
+  "metric": "ASR WER, GRID four seen speakers (1, 2, 4, 29), GRID-trained recognizer for the 4.07% and 5.62% rows (Lip2Wav row is Google API); best row is the end-to-end WGAN of Mira et al. (journal version, 2022), as tabulated by Kefalas et al.; VCA-GAN 5.62% there, 5.83% under its own recognizer",
+  "value": 4.07,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "read_fulltext_integrated-visual-transformer-and-flash-attention-for-lip-to-speech-generation-gan": [
+  {
+   "pid": "arxiv-2207.03800",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "Besides, different from the widely used 3D-CNN visual frontend for lip movement encoding, we for the first time propose a transformer-based visual frontend for this task."
+  },
+  {
+   "pid": "arxiv-2205.02058",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "a conformer [13], which receives the features from the visual encoder and aims to model the temporal correlations between"
+  },
+  {
+   "pid": "arxiv-2204.01726",
+   "role": "prior",
+   "loc": "Sec. 4.2",
+   "quote": "The global visual encoder is designed with 2 layer bi-GRU and one linear layer."
+  },
+  {
+   "pid": "arxiv-2204.01726",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "VCA-GAN 0.724 0.609 2.008 12.25 %"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "role": "sota",
+   "loc": "Table IV",
+   "quote": "End-to-end WGAN (2022) [20] 1.76 0.662 0.468 4.07"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-55248-6",
+   "role": "target",
+   "loc": "Attention mechanisms",
+   "quote": "the global visual coder G v generates the global visual feature C v ∈ R T × D by considering the relationships among the whole local visual features V f through the Swin Transformer network"
+  }
+ ],
+ "known_item_recall_integrated-visual-transformer-and-flash-attention-for-lip-to-speech-generation-gan": {
+  "seeds": [
+   "arxiv-1701.00495",
+   "arxiv-1710.09798",
+   "isca-vougioukas19_ganv2s",
+   "arxiv-2005.08209",
+   "arxiv-2011.07340",
+   "isca-michelsanti20-vid2voc",
+   "arxiv-2204.01726"
+  ],
+  "found": 6,
+  "recall": 0.86,
+  "missed": [
+   "arxiv-2011.07340"
+  ],
+  "note": "video-to-speech systems cited by the target (refs. 2, 11-16); Yadav et al. is outside the collection"
+ },
+ "verdict_integrated-visual-transformer-and-flash-attention-for-lip-to-speech-generation-gan": "standard"
 }
