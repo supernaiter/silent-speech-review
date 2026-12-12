@@ -1,0 +1,43 @@
+{
+ "target": "arxiv-2312.13600",
+ "first_public": "2023-10",
+ "window": "prior before 2023-04-15; [concurrent] 2023-04-15 to 2024-04-15; [later] after 2024-04-15",
+ "setting": "neural speech decoders; intracranial speech-synthesis decoders as the core population for M02 and M03",
+ "changed": [
+  "M03",
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "one epilepsy-monitoring participant, overt words",
+  "M04": "overt speech",
+  "M05": "ECoG strip",
+  "M06": "mel-spectrogram regression (13 bins)",
+  "M07": "none",
+  "M08": "pretrained HiFi-GAN",
+  "M09": "offline",
+  "M10": "none",
+  "M11": "recorded speech as reference",
+  "M13": "clinical ECoG"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "speech-pretrained-network-on-neural-input",
+   "inclusion_rule": "Speech decoders from neural recordings first public before 2023-04-15, labelled by whether the neural signal itself passes through a network pretrained on speech audio (the target design), through a network pretrained on images, or only through networks trained on the neural data (pretrained vocoders, ASR scorers and speech encoders applied to the audio do not count). Population: the 12 intracranial speech-synthesis decoders of the decoder population, plus every earlier neural speech decoder whose main text names a speech self-supervised model; boundary: encoding (brain-prediction) studies, reviews, and keyword matches that are author names or reference entries are excluded; versions merged.",
+   "pattern": "main text (reference list removed) naming wav2vec, HuBERT, WavLM, data2vec or XLSR, and at least 3 mentions of EEG, MEG, ECoG, sEEG, intracranial or intracortical recording",
+   "design_field": "pretraining domain of networks that process the neural signal",
+   "metric": "mel-spectrogram correlation, MCD, RMSE"
+  },
+  {
+   "slot": "M02",
+   "topic": "speech-latent-target",
+   "inclusion_rule": "Same rule as the topic table; setting for this review: intracranial speech-synthesis decoders first public before 2023-04-15 (one population with the M03 topic speech-pretrained-network-on-neural-input), labelled by training target: regression of acoustic, vocoder, formant or articulatory-then-acoustic targets from paired audio, unit selection, or a pretrained speech-encoder representation as target; the non-invasive decoder that uses wav2vec 2.0 representations of heard speech as target is counted apart (perception).",
+   "pattern": "topic table (append-only)",
+   "design_field": "training target",
+   "metric": "mel-spectrogram correlation, MCD, RMSE"
+  }
+ ]
+}

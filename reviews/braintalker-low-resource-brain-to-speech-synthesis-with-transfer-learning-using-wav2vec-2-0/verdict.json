@@ -1,0 +1,12 @@
+{
+ "short": "No shared benchmark: 0.90 correlation on 13 mel bins from one patient, not comparable to earlier 0.69; the first speech-pretrained network fed with ECoG, but its benefit is within the error bars.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "ECoG-to-speech synthesis of overt words, one participant, mel-spectrogram correlation on held-out trials",
+  "paper": "0.90 correlation on 13 mel bins, 12 Korean words, about 1 minute of training data [@kim2023braintalker]",
+  "prior_best": "r = 0.69 on 40 log-mel bins, six participants with 8.5-12.7 minutes each, other words [@angrick2019speech]",
+  "today": null,
+  "basis": "Earlier and later ECoG synthesis results use other recordings and mel resolutions, and the paper's own Table II shows resolution alone moving the correlation by 0.18-0.20; on its own recording it beats a re-implemented concurrent transformer decoder (0.86) [@shigemi2023synthesizing], and no later work reports on this recording."
+ },
+ "position": "No earlier result shares BrainTalker's measure: its correlation of 0.90 [@kim2023braintalker] is on 13 mel bins for 12 Korean words from one participant with about one minute of training data, while the best earlier ECoG figure it cites, r = 0.69 [@angrick2019speech], used 40 log-mel bins and 8.5 to 12.7 minutes per participant; on its own recording it beats a re-implemented [concurrent] transformer decoder [@shigemi2023synthesizing] (0.86; naturalness MOS 1.84 against 2.31), and no later work reports on this recording. The transfer itself (M03) is ahead: none of the 9 classifiable earlier neural speech decoders passes the neural signal through a speech-pretrained network (Appendix). The latent feature loss (M02) is standard: a pretrained speech encoder already supplied ECoG training targets [@wang2023distributed], and removing the loss moves the correlation from 0.90 to 0.88, inside the 95% intervals [@kim2023braintalker]. The strongest overreach is the contrast with earlier correlations of 0.69 and 0.75: in the paper's own results, 80 instead of 13 mel bins lowers the correlation by 0.18 to 0.20, four to five times its lead over the baseline<!--calc-->. \"Intelligible\" speech (Sec. IV) rests on no intelligibility test, only naturalness MOS of 2.31 against 3.04 for vocoded ground truth [@kim2023braintalker]."
+}
