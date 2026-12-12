@@ -325,6 +325,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Improving the Performance of Automatic Lip-Reading Using Image Conversion Techniques | 2024 |  |
 | Speech recognition using an English multimodal corpus with integrated image and depth information | 2024 |  |
 
+## disordered-speech-recognition-input-streams
+
+- Table: [`disordered-speech-recognition-input-streams.csv`](disordered-speech-recognition-input-streams.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Recognisers of audible disordered speech (dysarthria, articulation disorder, speech of people with severe hearing loss), first public before 2019-03, merged by real title; target excluded. Removed: intelligibility or severity assessment, kinematic or acoustic analysis, voice conversion, forced alignment, corpora without a recogniser, cued-speech recognition, neuroimaging and stimulation studies, silent-speech or neural interfaces. Added: the 9 disordered-speech recognisers the target cites that are not in the collection, assigned to a design by the target text and reference titles. Classified by input streams: audio only; audio plus video; audio plus another sensor; video-based systems also by model (HMM or deep network).
+- Used in: [Exploiting Visual Features Using Bayesian Gated Neural Networks for Disordered Speech Recognition](../../reviews/exploiting-visual-features-using-bayesian-gated-neural-networks-for-disordered-speech-recognition/)
+
 ## du-in-seeg-word-channel-selection
 
 - Table: [`du-in-seeg-word-channel-selection.csv`](du-in-seeg-word-channel-selection.csv) (7329 slot-filled, 6 pattern match, usual design in 2, 3 read in full)
