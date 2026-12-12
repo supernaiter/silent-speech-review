@@ -1,0 +1,39 @@
+{
+ "target": "doi-10.1109-embc48229.2022.9871301",
+ "first_public": "2022-07",
+ "window": "prior before 2022-01-11; concurrent 2022-01-11 to 2023-01-11; later after 2023-01-11 (target presented at EMBC 2022, Glasgow, 11-15 July 2022)",
+ "changed": [
+  "M04",
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Passive viewing of a full-length feature film; training and test share the task",
+  "M02": "Log-mel of the film soundtrack; GAN-based decoders add a discriminator-feature loss; generator pretrained on about 8.5 h of external audio",
+  "M03": "Electrodes of 9 patients concatenated into one decoder; one 80% training split with early stopping, validation and test from the rest; no cross-validation",
+  "M05": "Clinical ECoG (7) and sEEG (2), 687 electrodes",
+  "M07": "None",
+  "M08": "0.9-s log-mel spectrograms; audio through a pretrained Parallel WaveGAN",
+  "M09": "None",
+  "M10": "None",
+  "M11": "Time-aligned film soundtrack",
+  "M12": "Log-mel correlation, VAD match and pitch match on 150 test fragments against 1000 shuffles; Wilcoxon tests; authors' listening",
+  "M13": "Offline; one GPU"
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "heard-speech-reconstruction-stimulus-presentation",
+   "inclusion_rule": "Human studies that reconstruct an acoustic representation of heard speech or sound (spectrogram, modulation, acoustic features, vocoder parameters, or a pretrained latent decoded to audio) from neural recordings of any modality, classified by how the sound was presented at recording time: audio-only presentation (words, sentences, stories, phones, songs, sounds) versus a film or other audiovisual programme with its soundtrack. Boundary: production, attempted, mimed or imagined speech, envelope-only tracking and attention decoding, classification or identification without an acoustic reconstruction, semantic or text decoding, encoding-only studies, reviews, datasets and non-human recordings are excluded; versions merged by title; every work the target cites is decided. Window: prior before 2022-01-11; [concurrent] to 2023-01-11; [later] after.",
+   "pattern": "the population of the M06 topic table heard-speech-reconstruction-target-representation re-windowed to this target, every work the target cites, and a keyword search of the main text of the whole collection for film or movie within 200 characters of reconstruction, decoding or synthesis of sound, audio, speech or spectrograms",
+   "metric": "stimulus presentation; log-mel correlation (higher)"
+  },
+  {
+   "slot": "M06",
+   "topic": "heard-speech-reconstruction-target-representation",
+   "inclusion_rule": "Same population; designs compared per study: what the decoder outputs from neural activity, a spectrogram, modulation or acoustic-feature target versus the latent code of a generative speech model pretrained on separate audio and decoded to sound by that model; and the decoder family (linear versus network).",
+   "pattern": "topic table reused; slug-suffixed keys appended",
+   "metric": "target representation; log-mel correlation, intelligibility (higher)"
+  }
+ ]
+}

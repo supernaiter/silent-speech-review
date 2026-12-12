@@ -215,6 +215,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Brain communication in a completely locked-in patient using bedside near-infrared spectroscopy | 2014 |  |
 | Toward more intuitive brain-computer interfacing: classification of binary covert intentions using functional near-infrared spectroscopy | 2016 |  |
 
+## heard-speech-reconstruction-stimulus-presentation
+
+- Table: [`heard-speech-reconstruction-stimulus-presentation.csv`](heard-speech-reconstruction-stimulus-presentation.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Human studies that reconstruct an acoustic representation of heard speech or sound (spectrogram, modulation, acoustic features, vocoder parameters, or a pretrained latent decoded to audio) from neural recordings of any modality, classified by how the sound was presented at recording time: audio-only presentation (words, sentences, stories, phones, songs, sounds) versus a film or other audiovisual programme with its soundtrack. Boundary: production, attempted, mimed or imagined speech, envelope-only tracking and attention decoding, classification or identification without an acoustic reconstruction, semantic or text decoding, encoding-only studies, reviews, datasets and non-human recordings are excluded; versions merged by title; every work the target cites is decided. Window: prior before 2022-01-11; [concurrent] to 2023-01-11; [later] after.
+- Used in: [Towards Naturalistic Speech Decoding from Intracranial Brain Data](../../reviews/towards-naturalistic-speech-decoding-from-intracranial-brain-data/)
+
 ## imagined-speech-eeg-sessions-and-paired-overt-condition
 
 - Table: [`imagined-speech-eeg-sessions-and-paired-overt-condition.csv`](imagined-speech-eeg-sessions-and-paired-overt-condition.csv) (5595 slot-filled, 167 pattern match, usual design in 100, 5 read in full)
