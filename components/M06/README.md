@@ -9339,7 +9339,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`visual-to-acoustic-feature-estimation.csv`](visual-to-acoustic-feature-estimation.csv) (7345 slot-filled, 36 pattern match, usual design in 8, 5 read in full)
 - Inclusion rule: Studies first public before 2006-03 that fit a model from measurements of the speaker's visible face or mouth (video, lip geometry or facial markers, with or without tongue tracking) to acoustic speech features, or measure their association with a fitted linear model, for estimation, enhancement, separation or coding; one estimator class and one visual-input class each from the method section. Boundary: audio-to-face direction, acoustic-to-articulatory inversion, recognition-only, perception, authentication and descriptive comparisons without a fitted model are excluded; versions merged by real title.
-- Used in: [Analysis of Correlation between Audio and Visual Speech Features for Clean Audio Feature Prediction in Noise](../../reviews/analysis-of-correlation-between-audio-and-visual-speech-features-for-clean-audio-feature-prediction/)
+- Used in: [Analysis of Correlation between Audio and Visual Speech Features for Clean Audio Feature Prediction in Noise](../../reviews/analysis-of-correlation-between-audio-and-visual-speech-features-for-clean-audio-feature-prediction/), [Estimation of speech acoustics from visual speech features: A comparison of linear and non-linear models](../../reviews/estimation-of-speech-acoustics-from-visual-speech-features-a-comparison-of-linear-and-non-linear-mod/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
