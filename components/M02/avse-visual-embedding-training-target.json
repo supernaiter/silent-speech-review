@@ -1,0 +1,857 @@
+{
+ "topic": "avse-visual-embedding-training-target",
+ "slot": "M02",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "speech enhancement|speech separation|speaker extraction|source separation|denois (with camera modality)",
+ "scope": "index title, output and processing record; abstracts of camera papers",
+ "inclusion_rule": "Population: AV speech enhancement, separation and target-speaker extraction systems (audio plus lip or face video in, speech out) first public before 2021-04: index rows whose title, output or processing record names speech enhancement, separation, extraction or denoising with a camera, plus abstracts of camera papers with two or more such terms; versions merged by title. Dated against the target (arXiv:2009.09561 v1, 2020-09): prior before 2020-03, [concurrent] 2020-03 to 2021-03. 37 prior, 14 [concurrent], 29 excluded (perception, recognition with text output, surveys, localisation, detection). Cited by the target but outside the collection: Girin et al. 1995 and 2001, Fisher et al. 2001, Goecke et al. 2002, Hershey and Casey 2002, Gabbay et al. 2018 (Seeing through noise), Ideli et al. 2019 (prior, word-level front end per the target), Wang et al. 2020 and Iuzzolino and Koishida 2020 ([concurrent]). Each prior study labelled by what trains its visual representation: hand-crafted features with no learned speech-unit target; a front end learned only through the enhancement loss; a pre-trained face-recognition embedding; a front end pre-trained on word-level lip reading; one pre-trained on frame-level phone targets; one pre-trained on articulatory or viseme classes. Boundary: landmarks used only to crop the mouth do not count; an optional pre-trained front end counts as pre-trained.",
+ "counts": {
+  "scanned_unique": 7388,
+  "string_match_unique": 80,
+  "population_unique": 37,
+  "concurrent": 14,
+  "excluded": 29,
+  "slot_filled_unique": 0,
+  "slot_filled_note": "prior population studies with this slot recorded"
+ },
+ "usual_approach": {
+  "design": "no speech-unit target on the visual stream (hand-crafted features, or a front end learned only through the enhancement loss)",
+  "n": 30,
+  "tier": "pattern match",
+  "population_unique": 37,
+  "pids": [
+   "arxiv-1709.00944",
+   "arxiv-1711.08789",
+   "arxiv-1811.06234",
+   "isca-khan15-avsep"
+  ],
+  "note": "37 prior AV enhancement or separation systems: hand-crafted 21, learned through the enhancement loss only 9, face-recognition embedding 2, word-level lip-reading front end 4, frame-level phone front end 1 (Wu et al. 2019, which also tested context-dependent phones), articulatory or viseme classes 0. Among the 22 deep-learning systems from 2017 on: pixels through the enhancement loss 9, word-level 4, face recognition 2, phone 1, hand-crafted 6.",
+  "tier_note": "keyword matches; every candidate classified at the passage"
+ },
+ "design_counts": {
+  "hand-crafted": 21,
+  "end-to-end": 9,
+  "face-recognition": 2,
+  "word-level": 4,
+  "phone-level": 1
+ },
+ "fulltext_step": {
+  "scanned_unique": 7388,
+  "terms": "place or manner of articulation, articulatory features or attributes, speech attributes within 150 characters of classifier, detector, target, label, recognition or training wording, with lip, visual, video, mouth or viseme wording nearby; every source text in the collection, all signal types, reference lists cut",
+  "matches_unique_studies": 48,
+  "classified": "No AV enhancement or separation system before the target trains its visual front end on articulatory classes. The visual-classifier precedent is in lip reading: Saenko et al. 2009 train lip-image classifiers for lip opening, lip rounding and labiodental closure (rs-19574628-saenko, read); Gan et al. 2007 build AV recognition on articulatory features (isca-gan07_avsp). Viseme-target training of AVSR encoders appears from 2023 ([later]). The remaining matches are perception and neuroscience studies, reference entries or descriptive mentions."
+ },
+ "candidates": [
+  {
+   "pid": "isca-deligne02_icslp",
+   "versions": [],
+   "title": "Audio-visual speech enhancement with AVCDCN",
+   "first_public": "2002",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-deligne02_icslp"
+  },
+  {
+   "pid": "isca-sodoyer02_icslp",
+   "versions": [],
+   "title": "Audio-visual speech sources separation: exploiting audio-visual coherence",
+   "first_public": "2002",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-sodoyer02_icslp"
+  },
+  {
+   "pid": "isca-sodoyer03_avsp",
+   "versions": [],
+   "title": "Further experiments on audio-visual speech source separation",
+   "first_public": "2003",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-sodoyer03_avsp"
+  },
+  {
+   "pid": "isca-berthommier03_eurospeech",
+   "versions": [],
+   "title": "Audiovisual speech enhancement based on the association between speech envelope and video features",
+   "first_public": "2003",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-berthommier03_eurospeech"
+  },
+  {
+   "pid": "isca-rivet07_avsp",
+   "versions": [],
+   "title": "Audiovisual speech source separation: a regularization method based on visual voice activity detection",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-rivet07_avsp"
+  },
+  {
+   "pid": "isca-milner07-viswien",
+   "versions": [
+    "isca-milner07-vwiener",
+    "isca-milner07_avsp"
+   ],
+   "title": "Noisy audio speech enhancement using Wiener filters derived from visual speech",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-milner07-viswien"
+  },
+  {
+   "pid": "isca-almajai09_avsp",
+   "versions": [],
+   "title": "Effective visually-derived Wiener filtering for audio-visual speech processing",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-almajai09_avsp"
+  },
+  {
+   "pid": "isca-almajai09-visenhance",
+   "versions": [
+    "isca-almajai09_interspeech",
+    "isca-almajai09_viswiener"
+   ],
+   "title": "Enhancing audio speech using visual speech features",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-almajai09-visenhance"
+  },
+  {
+   "pid": "isca-liu10c_bimodal",
+   "versions": [],
+   "title": "Bimodal coherence based scale ambiguity cancellation for target speech extraction and enhancement",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-liu10c_bimodal"
+  },
+  {
+   "pid": "isca-kolossa12-avenhance",
+   "versions": [
+    "isca-kolossa12_avenh"
+   ],
+   "title": "Inventory-based audio-visual speech enhancement",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-kolossa12-avenhance"
+  },
+  {
+   "pid": "isca-abdelaziz13-twinhmm",
+   "versions": [
+    "isca-abdelaziz13_interspeech"
+   ],
+   "title": "Using twin-HMM-based audio-visual speech enhancement as a front-end for robust AVSR",
+   "first_public": "2013-08",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-abdelaziz13-twinhmm"
+  },
+  {
+   "pid": "isca-khan13-vissep",
+   "versions": [
+    "isca-khan13_interspeech"
+   ],
+   "title": "Speaker separation using visual speech features and single-channel audio",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-khan13-vissep"
+  },
+  {
+   "pid": "isca-khan13_avsp",
+   "versions": [],
+   "title": "Speaker separation using visually-derived binary masks",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-khan13_avsp"
+  },
+  {
+   "pid": "isca-khan15-avsep",
+   "versions": [],
+   "title": "Using audio and visual information for single channel speaker separation",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-khan15-avsep"
+  },
+  {
+   "pid": "isca-zeiler16-turbotwin",
+   "versions": [
+    "isca-zeiler16_interspeech"
+   ],
+   "title": "Introducing the turbo-twin-HMM for audio-visual speech enhancement",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "isca-zeiler16-turbotwin"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2018.2835719",
+   "versions": [],
+   "title": "Using visual speech information in masking methods for audio speaker separation",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "doi-10.1109-taslp.2018.2835719"
+  },
+  {
+   "pid": "arxiv-1703.10893",
+   "versions": [
+    "arxiv-1709.00944"
+   ],
+   "title": "Audio-visual speech enhancement using multimodal deep convolutional neural networks",
+   "first_public": "2017-03",
+   "bin": "prior",
+   "decision": "include",
+   "design": "visual front end learned from lip or face pixels through the enhancement loss only",
+   "key": "arxiv-1703.10893"
+  },
+  {
+   "pid": "arxiv-1711.08789",
+   "versions": [
+    "isca-gabbay18-visualenhance",
+    "isca-gabbay18_vispeech",
+    "isca-gabbay18_interspeech"
+   ],
+   "title": "Visual speech enhancement",
+   "first_public": "2017-11",
+   "bin": "prior",
+   "decision": "include",
+   "design": "visual front end learned from lip or face pixels through the enhancement loss only",
+   "key": "arxiv-1711.08789"
+  },
+  {
+   "pid": "arxiv-1804.03619",
+   "versions": [],
+   "title": "Looking to listen at the cocktail party",
+   "first_public": "2018-04",
+   "bin": "prior",
+   "decision": "include",
+   "design": "pre-trained face-recognition embedding",
+   "key": "arxiv-1804.03619"
+  },
+  {
+   "pid": "arxiv-1804.04121",
+   "versions": [
+    "isca-afouras18-conversation"
+   ],
+   "title": "The conversation: deep audio-visual speech enhancement",
+   "first_public": "2018-04",
+   "bin": "prior",
+   "decision": "include",
+   "design": "front end pre-trained on word-level lip reading (LRW-style)",
+   "key": "arxiv-1804.04121"
+  },
+  {
+   "pid": "isca-gogate18-avmask",
+   "versions": [
+    "isca-gogate18_avmask"
+   ],
+   "title": "DNN driven speaker independent audio-visual mask estimation for speech separation",
+   "first_public": "2018-09",
+   "bin": "prior",
+   "decision": "include",
+   "design": "visual front end learned from lip or face pixels through the enhancement loss only",
+   "key": "isca-gogate18-avmask"
+  },
+  {
+   "pid": "arxiv-1808.00046",
+   "versions": [],
+   "title": "Lip-reading driven deep learning approach for speech enhancement",
+   "first_public": "2018-08",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "arxiv-1808.00046"
+  },
+  {
+   "pid": "arxiv-1808.09825",
+   "versions": [],
+   "title": "Contextual audio-visual switching for speech enhancement in real-world environments",
+   "first_public": "2018-08",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "arxiv-1808.09825"
+  },
+  {
+   "pid": "arxiv-1811.02480",
+   "versions": [],
+   "title": "Face landmark-based speaker-independent audio-visual speech enhancement in multi-talker environments",
+   "first_public": "2018-11",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "arxiv-1811.02480"
+  },
+  {
+   "pid": "arxiv-1811.06234",
+   "versions": [],
+   "title": "On training targets and objective functions for deep-learning-based AVSE",
+   "first_public": "2018-11",
+   "bin": "prior",
+   "decision": "include",
+   "design": "visual front end learned from lip or face pixels through the enhancement loss only",
+   "key": "arxiv-1811.06234"
+  },
+  {
+   "pid": "arxiv-1811.06250",
+   "versions": [],
+   "title": "Effects of Lombard reflex on deep-learning-based AVSE",
+   "first_public": "2018-11",
+   "bin": "prior",
+   "decision": "include",
+   "design": "visual front end learned from lip or face pixels through the enhancement loss only",
+   "key": "arxiv-1811.06250"
+  },
+  {
+   "pid": "arxiv-1904.03760",
+   "versions": [],
+   "title": "Time domain audio visual speech separation",
+   "first_public": "2019-04",
+   "bin": "prior",
+   "decision": "include",
+   "design": "front end pre-trained on frame-level phone targets",
+   "key": "arxiv-1904.03760"
+  },
+  {
+   "pid": "arxiv-1904.08248",
+   "versions": [],
+   "title": "An analysis of speech enhancement and recognition losses in limited resources multi-talker single channel AV ASR",
+   "first_public": "2019-04",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "arxiv-1904.08248"
+  },
+  {
+   "pid": "arxiv-1905.12605",
+   "versions": [],
+   "title": "Deep-learning-based AVSE in presence of Lombard effect",
+   "first_public": "2019-05",
+   "bin": "prior",
+   "decision": "include",
+   "design": "visual front end learned from lip or face pixels through the enhancement loss only",
+   "key": "arxiv-1905.12605"
+  },
+  {
+   "pid": "arxiv-1907.04975",
+   "versions": [
+    "isca-afouras19-concealed",
+    "isca-afouras19_lipsconcealed"
+   ],
+   "title": "My lips are concealed: audio-visual speech enhancement through obstructions",
+   "first_public": "2019-07",
+   "bin": "prior",
+   "decision": "include",
+   "design": "front end pre-trained on word-level lip reading (LRW-style)",
+   "key": "arxiv-1907.04975"
+  },
+  {
+   "pid": "arxiv-1908.02590",
+   "versions": [],
+   "title": "Audio-visual speech enhancement using conditional variational auto-encoders",
+   "first_public": "2019-08",
+   "bin": "prior",
+   "decision": "include",
+   "design": "front end pre-trained on word-level lip reading (LRW-style)",
+   "key": "arxiv-1908.02590"
+  },
+  {
+   "pid": "arxiv-1909.07352",
+   "versions": [],
+   "title": "Audio-visual speech separation and dereverberation with a two-stage multimodal network",
+   "first_public": "2019-09",
+   "bin": "prior",
+   "decision": "include",
+   "design": "visual front end learned from lip or face pixels through the enhancement loss only",
+   "key": "arxiv-1909.07352"
+  },
+  {
+   "pid": "isca-ochiai19-speakerbeam",
+   "versions": [],
+   "title": "Multimodal SpeakerBeam: single channel target speech extraction with audio-visual speaker clues",
+   "first_public": "2019-09",
+   "bin": "prior",
+   "decision": "include",
+   "design": "pre-trained face-recognition embedding",
+   "key": "isca-ochiai19-speakerbeam"
+  },
+  {
+   "pid": "isca-inan19-avsepeval",
+   "versions": [
+    "isca-inan19"
+   ],
+   "title": "Evaluating audiovisual source separation in the context of video conferencing",
+   "first_public": "2019-09",
+   "bin": "prior",
+   "decision": "include",
+   "design": "front end pre-trained on word-level lip reading (LRW-style)",
+   "key": "isca-inan19-avsepeval"
+  },
+  {
+   "pid": "arxiv-1911.03930",
+   "versions": [],
+   "title": "Robust unsupervised AVSE using a mixture of variational autoencoders",
+   "first_public": "2019-11",
+   "bin": "prior",
+   "decision": "include",
+   "design": "visual front end learned from lip or face pixels through the enhancement loss only",
+   "key": "arxiv-1911.03930"
+  },
+  {
+   "pid": "arxiv-1912.02671",
+   "versions": [],
+   "title": "Audio-visual target speaker enhancement on multi-talker environment using event-driven cameras",
+   "first_public": "2019-12",
+   "bin": "prior",
+   "decision": "include",
+   "design": "hand-crafted visual features (lip geometry, DCT, AAM, landmarks or events); no learned speech-unit target",
+   "key": "arxiv-1912.02671"
+  },
+  {
+   "pid": "arxiv-1912.10647",
+   "versions": [],
+   "title": "Mixture of inference networks for VAE-based audio-visual speech enhancement",
+   "first_public": "2019-12",
+   "bin": "prior",
+   "decision": "include",
+   "design": "visual front end learned from lip or face pixels through the enhancement loss only",
+   "key": "arxiv-1912.10647"
+  },
+  {
+   "pid": "arxiv-2005.07074",
+   "versions": [
+    "isca-chung20c-facefilter"
+   ],
+   "title": "FaceFilter: audio-visual speech separation using still images",
+   "first_public": "2020-05",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "arxiv-2005.07074"
+  },
+  {
+   "pid": "arxiv-2005.11769",
+   "versions": [],
+   "title": "Lite audio-visual speech enhancement",
+   "first_public": "2020-05",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "arxiv-2005.11769"
+  },
+  {
+   "pid": "arxiv-2007.10629",
+   "versions": [],
+   "title": "CSLNSpeech: speech separation with Chinese sign language",
+   "first_public": "2020-07",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "arxiv-2007.10629"
+  },
+  {
+   "pid": "arxiv-2008.07191",
+   "versions": [],
+   "title": "Deep variational generative models for audio-visual speech separation",
+   "first_public": "2020-08",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "arxiv-2008.07191"
+  },
+  {
+   "pid": "arxiv-2008.13222",
+   "versions": [],
+   "title": "Improved lite audio-visual speech enhancement",
+   "first_public": "2020-08",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "arxiv-2008.13222"
+  },
+  {
+   "pid": "isca-li20q-cocktail",
+   "versions": [],
+   "title": "Listen, watch and understand at the cocktail party: audio-visual-contextual speech separation",
+   "first_public": "2020-10",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "isca-li20q-cocktail"
+  },
+  {
+   "pid": "isca-gogate20-vision",
+   "versions": [],
+   "title": "Visual speech in real noisy environments (VISION)",
+   "first_public": "2020-10",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "isca-gogate20-vision"
+  },
+  {
+   "pid": "arxiv-2011.04359",
+   "versions": [],
+   "title": "An empirical study of visual features for DNN based AVSE in multi-talker environments",
+   "first_public": "2020-11",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "arxiv-2011.04359"
+  },
+  {
+   "pid": "arxiv-2011.14334",
+   "versions": [],
+   "title": "Audio-visual speech separation with adversarially disentangled visual representation",
+   "first_public": "2020-11",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "arxiv-2011.14334"
+  },
+  {
+   "pid": "arxiv-2101.03149",
+   "versions": [],
+   "title": "VisualVoice: audio-visual speech separation with cross-modal consistency",
+   "first_public": "2021-01",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "arxiv-2101.03149"
+  },
+  {
+   "pid": "arxiv-2101.05975",
+   "versions": [],
+   "title": "Multi-layer feature fusion convolutional network for AVSE",
+   "first_public": "2021-01",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "arxiv-2101.05975"
+  },
+  {
+   "pid": "arxiv-2101.06268",
+   "versions": [],
+   "title": "Soft-threshold attention based AVSE network",
+   "first_public": "2021-01",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "arxiv-2101.06268"
+  },
+  {
+   "pid": "arxiv-2102.04144",
+   "versions": [],
+   "title": "Switching variational auto-encoders for noise-agnostic AVSE",
+   "first_public": "2021-02",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "arxiv-2102.04144"
+  },
+  {
+   "pid": "arxiv-2103.01463",
+   "versions": [],
+   "title": "Audio-visual speech separation using cross-modal correspondence loss",
+   "first_public": "2021-03",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not used for the prior count",
+   "key": "arxiv-2103.01463"
+  },
+  {
+   "pid": "isca-schwartz02_icslp",
+   "decision": "exclude",
+   "reason": "perception study",
+   "key": "isca-schwartz02_icslp"
+  },
+  {
+   "pid": "isca-zhang04i_avcarloc",
+   "decision": "exclude",
+   "reason": "speaker localisation, no enhancement",
+   "key": "isca-zhang04i_avcarloc"
+  },
+  {
+   "pid": "isca-aboutabit07_interspeech",
+   "decision": "exclude",
+   "reason": "cued-speech recognition",
+   "key": "isca-aboutabit07_interspeech"
+  },
+  {
+   "pid": "isca-lee07b_lipvad",
+   "decision": "exclude",
+   "reason": "voice activity detection",
+   "key": "isca-lee07b_lipvad"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.3675-12.2013",
+   "decision": "exclude",
+   "reason": "neuroscience study",
+   "key": "doi-10.1523-jneurosci.3675-12.2013"
+  },
+  {
+   "pid": "doi-10.1109-msp.2013.2296173",
+   "decision": "exclude",
+   "reason": "survey",
+   "key": "doi-10.1109-msp.2013.2296173"
+  },
+  {
+   "pid": "isca-drioli15_interspeech",
+   "decision": "exclude",
+   "reason": "videokymography, not speech enhancement",
+   "key": "isca-drioli15_interspeech"
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "decision": "exclude",
+   "reason": "recognition, text output",
+   "key": "isca-chao16-spktarget"
+  },
+  {
+   "pid": "isca-chao16_interspeech",
+   "decision": "exclude",
+   "reason": "recognition, text output",
+   "key": "isca-chao16_interspeech"
+  },
+  {
+   "pid": "doi-10.1038-s41598-017-04201-x",
+   "decision": "exclude",
+   "reason": "perception study",
+   "key": "doi-10.1038-s41598-017-04201-x"
+  },
+  {
+   "pid": "arxiv-1909.11919",
+   "decision": "exclude",
+   "reason": "cochlear-implant simulation listening study",
+   "key": "arxiv-1909.11919"
+  },
+  {
+   "pid": "arxiv-1912.07730",
+   "decision": "exclude",
+   "reason": "EEG and video recognition",
+   "key": "arxiv-1912.07730"
+  },
+  {
+   "pid": "pmc-7308176-cocktail",
+   "decision": "exclude",
+   "reason": "perception study",
+   "key": "pmc-7308176-cocktail"
+  },
+  {
+   "pid": "pmc7308176",
+   "decision": "exclude",
+   "reason": "perception study",
+   "key": "pmc7308176"
+  },
+  {
+   "pid": "arxiv-2008.09586",
+   "decision": "exclude",
+   "reason": "survey",
+   "key": "arxiv-2008.09586"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2021.3066303",
+   "decision": "exclude",
+   "reason": "survey",
+   "key": "doi-10.1109-taslp.2021.3066303"
+  },
+  {
+   "pid": "isca-kumar09_interspeech",
+   "decision": "exclude",
+   "reason": "synchrony detection",
+   "key": "isca-kumar09_interspeech"
+  },
+  {
+   "pid": "isca-marcheret15_avsp",
+   "decision": "exclude",
+   "reason": "visual features for recognition",
+   "key": "isca-marcheret15_avsp"
+  },
+  {
+   "pid": "isca-navarathna11-dsb",
+   "decision": "exclude",
+   "reason": "recognition, text output",
+   "key": "isca-navarathna11-dsb"
+  },
+  {
+   "pid": "isca-sharma19b-vepd",
+   "decision": "exclude",
+   "reason": "end-point detection",
+   "key": "isca-sharma19b-vepd"
+  },
+  {
+   "pid": "arxiv-1809.04966",
+   "decision": "exclude",
+   "reason": "encryption for hearing aids",
+   "key": "arxiv-1809.04966"
+  },
+  {
+   "pid": "isca-yu20f-avmc",
+   "decision": "exclude",
+   "reason": "recognition of overlapped speech, text output",
+   "key": "isca-yu20f-avmc"
+  },
+  {
+   "pid": "arxiv-2005.08571",
+   "decision": "exclude",
+   "reason": "recognition of overlapped speech, text output",
+   "key": "arxiv-2005.08571"
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "decision": "exclude",
+   "reason": "recognition, text output",
+   "key": "arxiv-2001.01656"
+  },
+  {
+   "pid": "isca-jaumardhakoun16_interspeech",
+   "decision": "exclude",
+   "reason": "singing synthesis",
+   "key": "isca-jaumardhakoun16_interspeech"
+  },
+  {
+   "pid": "arxiv-2010.04556",
+   "decision": "exclude",
+   "reason": "speech inpainting of gaps, not noise removal",
+   "key": "arxiv-2010.04556"
+  },
+  {
+   "pid": "pmc-5429982-mistuned",
+   "decision": "exclude",
+   "reason": "infant perception study",
+   "key": "pmc-5429982-mistuned"
+  },
+  {
+   "pid": "isca-vatikiotisbateson94_icslp",
+   "decision": "exclude",
+   "reason": "perception study",
+   "key": "isca-vatikiotisbateson94_icslp"
+  },
+  {
+   "pid": "arxiv-2009.09561",
+   "decision": "exclude",
+   "reason": "target",
+   "key": "arxiv-2009.09561"
+  }
+ ],
+ "read_fulltext": [
+  {
+   "pid": "arxiv-1904.03760",
+   "role": "prior",
+   "loc": "Sec. 3.2-3.3, Tables 3-4",
+   "quote": "Replacing word-level targets with CI-phones leads to better results, particularly on difficult tasks, i.e., three-speaker test set as shown in Table 3."
+  },
+  {
+   "pid": "arxiv-1804.04121",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "we initialize the visual stream with a network pre-trained on a word-level"
+  },
+  {
+   "pid": "arxiv-1804.03619",
+   "role": "prior",
+   "loc": "Fig. 3 caption",
+   "quote": "The visual streams extract face embeddings for each thumbnail using a pretrained face recognition model"
+  },
+  {
+   "pid": "isca-inan19-avsepeval",
+   "role": "prior",
+   "loc": "Sec. 1, 2.3, 3.4",
+   "quote": "We provide evidence that the face recognition embeddings can be advantageously replaced by lip reading embeddings, leading to more accurate results, with less training of the network."
+  },
+  {
+   "pid": "rs-19574628-saenko",
+   "role": "prior",
+   "loc": "Sec. 5.1",
+   "quote": "Specifically, we use features associated with the lips, since they are always visible in the image."
+  },
+  {
+   "pid": "arxiv-2210.17456",
+   "role": "sota",
+   "loc": "Abstract; Sec. 4.2, Table 1",
+   "quote": "we leveraged the pre-trained A V-HuBERT model followed by an SE module for A VSE and A VSS."
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-2210.17456",
+  "year": 2022,
+  "timing": "later",
+  "confirmed_in_text": true,
+  "metric": "AVSE PESQ, Mandarin TMSV speakers (first 200 utterances per speaker train, last 120 test), five noise types at -1 to -10 dB, partially fine-tuned AV-HuBERT Base embeddings with a BLSTM enhancer; no shared test with the target",
+  "value": 1.4,
+  "unit": "PESQ"
+ },
+ "known_item_recall": {
+  "seeds": [
+   "arxiv-1711.08789",
+   "arxiv-1709.00944",
+   "arxiv-1804.04121",
+   "arxiv-1804.03619",
+   "arxiv-1904.03760",
+   "isca-abdelaziz13-twinhmm",
+   "isca-deligne02_icslp"
+  ],
+  "found": 7,
+  "recall": 1.0,
+  "missed": [],
+  "note": "AV enhancement and separation systems cited by the target that the collection holds (refs 19, 22, 24, 25, 26, 27, 30); all in the population"
+ },
+ "used_by": [
+  "correlating-subword-articulation-with-lip-shapes-for-embedding-aware-audio-visual-speech-enhancement"
+ ],
+ "tally": {
+  "slot_filled_unique": 0,
+  "string_match_unique": 80,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "no speech-unit target on the visual stream (hand-crafted features, or a front end learned only through the enhancement loss)",
+   "n": 30,
+   "tier": "pattern match",
+   "population_unique": 37
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2210.17456",
+   "year": 2022,
+   "timing": "later",
+   "confirmed_in_text": true,
+   "metric": "AVSE PESQ, Mandarin TMSV speakers (first 200 utterances per speaker train, last 120 test), five noise types at -1 to -10 dB, partially fine-tuned AV-HuBERT Base embeddings with a BLSTM enhancer; no shared test with the target",
+   "value": 1.4,
+   "unit": "PESQ"
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-1804.03619",
+   "arxiv-1804.04121",
+   "arxiv-1904.03760",
+   "isca-inan19-avsepeval",
+   "rs-19574628-saenko"
+  ],
+  "unread": 0,
+  "confirmed_unique": 51,
+  "known_item_recall": 1.0
+ }
+}
