@@ -357,6 +357,25 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that reconstruct speech acoustics from intracranial recordings made during produced, attempted or imagined speech (the published intracranial-synthesis population pattern of M08/intracranial-synthesis-waveform-generation), classified by who was recorded and with what implant: acute clinical monitoring (epilepsy) or intraoperative recordings in people with intact speech, versus a chronic research implant in a person with impaired speech (ALS, brainstem stroke, locked-in, anarthria, dysarthria). Boundary: full-text pattern counts with the reference list removed, so related-work mentions count (upper bounds); a study counts under every design it names; heard-speech reconstruction and text-only decoders are outside; versions once.
 - Used in: [Online speech synthesis using a chronically implanted brain–computer interface in an individual with ALS](../../reviews/online-speech-synthesis-using-a-chronically-implanted-brain-computer-interface-in-an-individual-with/)
 
+## intraoral-sensing-unit-for-speech-decoding
+
+- Table: [`intraoral-sensing-unit-for-speech-decoding.csv`](intraoral-sensing-unit-for-speech-decoding.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Speech decoders (any signal) that recognise or synthesise speech from sensors mounted on an appliance inside the mouth (pseudopalate, retainer or palatal plate); classified by whether the sensing electronics, power and radio are sealed in the mouth or the plate is read by equipment outside it. Boundary: phonetic studies with palatography but no decoder, acoustic-to-articulatory inversion, feedback displays and animation, corpora, reviews and non-speech intraoral interfaces (tongue-computer interfaces) are excluded; versions merged by title. Prior = first public before 2015-08 (target first public 2016-02, BIOSTEC 2016, Rome, February); [concurrent] 2015-08 to 2016-08; [later] after 2016-08.
+- Used in: [Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing](../../reviews/preliminary-evaluation-of-a-silent-speech-interface-based-on-intra-oral-magnetic-sensing/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Towards an Intraoral-based Silent Speech Restoration System for Post-Laryngectomy Voice Replacement | 2017 |  |
+| doi-10.1145-3491102.3502015 | 2022 |  |
+| Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing | 2016 |  |
+| Advances in combined electro-optical palatography | 2012 |  |
+| Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interface | 2025 |  |
+| Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces | 2025 |  |
+| Silent-Speech Command Word Recognition using Electro-Optical Stomatography | 2016 |  |
+| Silent-Speech Command Word Recognition using Electro-Optical Stomatography | 2016 |  |
+| Automatic Speech Recognition Experiments with Articulatory Data | 2006 |  |
+| Continuous Speech Recognition Using Articulatory Data | 2000 |  |
+
 ## lipreading-compute-cost-reporting
 
 - Table: [`lipreading-compute-cost-reporting.csv`](lipreading-compute-cost-reporting.csv) (6075 slot-filled, 238 pattern match, usual design in 3, 5 read in full)
