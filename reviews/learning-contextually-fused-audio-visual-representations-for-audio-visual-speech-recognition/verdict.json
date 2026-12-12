@@ -1,0 +1,12 @@
+{
+ "short": "Best LRW lip-reading accuracy when posted in 2022 (88.9% against 88.5%) via masked audio-visual pre-training; now 93.2%. Concurrent AV-HuBERT is far stronger, and noise robustness is never tested.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRW word-level lip reading, top-1 accuracy, visual only at test, no word-boundary input",
+  "paper": "88.9% (LRW labels plus 408 h of unlabelled LRS3)",
+  "prior_best": "88.5% ensemble trained on LRW only [@ma2021towards]; best self-supervised 88.1% [@ma2021lira]",
+  "today": "93.2% on LRW video only, mean of three seeds [@ahn2024syncvsr]",
+  "basis": "Table 3 of the paper against Table 1 of [@ma2021towards] and [@ma2021lira]; every listed LRW result at or above 88.9% without word boundaries is from 2022 or later."
+ },
+ "position": "When it appeared in February 2022, the paper's [@zhang2022fused] 88.9% top-1 accuracy on LRW (no word boundaries, LRW labels plus 408 h of unlabelled LRS3) was the best reported, 0.4 points above the earlier best, an 88.5% ensemble trained on LRW alone [@ma2021towards], and 0.8 above the best self-supervised result, LiRA's 88.1% [@ma2021lira]; today SyncVSR reaches 93.2% on LRW video alone, mean of three runs [@ahn2024syncvsr]. The one changed component is the pre-training objective (M03), masked prediction over a fused audio-visual sequence scored contrastively against both modalities; none of the 4 earlier self-supervised lip-reading encoders (Appendix) masks and predicts from context, so the objective is ahead, by design and by a matched result against LiRA. It was not alone: AV-HuBERT [@shi2022avhubert] [concurrent] appeared a month earlier and, with LRS3 pre-training and 30 h of labels, is listed at 51.8% / 4.9% / 4.7% WER for lip reading / ASR / AVSR [@haliassos2026usr2], against 67.8% / 10.9% / 9.1% here, with different decoders. The LRW claim holds narrowly, but Table 3 omits the 88.5% ensemble. Audio-visual fusion is motivated by noise, yet every test uses clean audio."
+}
