@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-1705.07771",
+ "first_public": "2017-05",
+ "date_basis": "arXiv:1705.07771v1, 2017-05-22, the only version; no journal version",
+ "window": "prior before 2016-11-22; [concurrent] 2016-11-22 to 2017-11-22; [later] after 2017-11-22",
+ "setting": "electrophysiological speech decoders (M06); imagined or covert-speech subset for the test-partition topic (M12)",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Imagined /a/, /u/ and rest trials of a public vowel-imagery EEG dataset.",
+  "M02": "Label sequences only; no audio.",
+  "M03": "Trained from scratch on synthetic sequences, 128 new per iteration.",
+  "M04": "Offline replay of cued vowel imagery.",
+  "M05": "8 CSP-projected channels per class; montage not described.",
+  "M07": "None.",
+  "M08": "Variable-length label sequence over the vowel/rest alphabet.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Randomly generated label sequences used to build the data.",
+  "M13": "Offline simulation."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "intracranial-continuous-speech-sequence-decoder",
+   "inclusion_rule": "Electrophysiological speech decoders first public before 2016-11-22; design compared: route from neural data to output (trial classification, acoustic regression, HMM/Viterbi over audio-aligned frames, alignment-free CTC on a recurrent network).",
+   "design_field": "decoder_route",
+   "metric": "error rate of sequence output"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-neural-test-partition-and-artifact-controls",
+   "inclusion_rule": "Electrophysiological imagined or covert-speech decoders first public before 2016-11-22; design compared: test trials kept apart from training trials vs recycled.",
+   "design_field": "test partition",
+   "metric": "held-out error or accuracy"
+  }
+ ]
+}

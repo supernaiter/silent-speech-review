@@ -1,0 +1,12 @@
+{
+ "short": "No comparable result then or now: a 0.009 edit distance on synthetic sequences. Test sequences reuse training trials, so it does not show that imagined sentences can be decoded from EEG.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "alignment-free decoding of label sequences from imagined-speech EEG; the paper's test uses synthetic concatenations of vowel and rest trials",
+  "paper": "character-level edit distance 0.009 after 200 iterations on synthetic test sequences (Table II) [@wang2017simulation]",
+  "prior_best": null,
+  "today": "no result on the same measure; the first real-EEG test of a CTC sentence decoder reports 83.34% WER on 30 unique silently read sentences [@krishna2020continuous] [later]",
+  "basis": "The synthetic benchmark exists only in this paper, so no earlier or later study reports on the same data, measure or split."
+ },
+ "position": "The headline, a character-level edit distance of 0.009 on synthetic sequences (Table II) [@wang2017simulation], had no comparable earlier result in 2017 and has none today, because the test exists only in this paper; a later CTC decoder on real silent-reading EEG reached 83.34% word error on 30 distinct sentences [@krishna2020continuous]. The paper changes the decoder (M06), a CNN and LSTM trained with connectionist temporal classification (CTC), where 20 of 29 earlier electrophysiological speech decoders classify segmented trials and 2 search over audio-labelled frames [@herff2015brain; @moses2016neural] (Appendix). It is standard, not ahead: the design comes from speech recognition and lipreading (§II-C) [@assael2016lipnet], and the experiment does not show it working on unseen brain signals. The evaluation (M12) is behind: test sequences recycle the 30 trials per class that generate every training sequence (§III), while all 10 earlier imagined-speech decoders with a stated split keep test trials apart [@deng2010eeg; @martin2016word] (Appendix). The conclusion that sentence-level semantic information can be decoded from EEG (§V) does not follow."
+}
