@@ -1,0 +1,82 @@
+# Robust Audiovisual Speech Recognition Models with Mixture-of-Experts
+
+Yihan Wu, Yifan Peng, Yichen Lu, Xuankai Chang, Ruihua Song, Shinji Watanabe. IEEE Spoken Language Technology Workshop (SLT), 2024. [doi:10.1109/SLT61566.2024.10832196](https://doi.org/10.1109/SLT61566.2024.10832196) [arXiv:2409.12370](https://arxiv.org/abs/2409.12370)
+
+## Verdict
+
+At publication EVA [[1]](#ref-1) set the best Ego4D result without Ego4D training, 57.2% WER against 64.75% for AVFormer [[2]](#ref-2), but not the claimed state of the art on all three benchmarks: its 9.5% on How2 trails AVATAR's 9.11% [[3]](#ref-3), and its 14.8% on VisSpeech trails AVATAR's own 11.28% and the 7.60% of a visually prompted Whisper [[4]](#ref-4), both cited but not tabulated; today the authors' [concurrent] BPO-AVASR leads all three (9.2%, 14.5%, 56.5%) [[5]](#ref-5). The new component, routed expert layers over CLIP and speech tokens in a pretrained recogniser (M06), is ahead by design, since none of 194 earlier audio-visual recognisers uses expert layers (Appendix), and with the visual tokens it carries the Ego4D lead. The experts' own share is small and not capacity-matched: removing them costs 0.3, 0.5 and 2.7 points, one run each, against a model with fewer feed-forward weights (Table 2)<!--calc-->. The VisSpeech gain over AVFormer is the backbone's: OWSM tuned on How2 without video scores 16.6%, as AVFormer does (Table 2), and the "~400x" less audio-visual data is near 22x against the 5% of HowTo100M AVFormer used<!--calc-->.
+
+## Against the field, component by component
+
+### M06 Processing: routed expert layers over audio-visual tokens
+
+**Usual approach:** All 194 earlier audio-visual recognisers in the population are dense (Appendix). Full-frame systems fused both streams in one encoder (AVATAR [[3]](#ref-3)), fed CLIP tokens through adapters into a frozen recogniser (AVFormer [[2]](#ref-2)) or prompted Whisper with frame text [[4]](#ref-4). EVA copies the second feed-forward block of each encoder layer into 8 experts, 4 active per token, and fine-tunes everything (Sec. 3.3, 4).
+
+**State of the art:** On the same test sets, the authors' [concurrent] BPO-AVASR medium (2024), 56.5% on Ego4D and 14.5% on VisSpeech, described without experts [[5]](#ref-5). On LRS3 the [concurrent] MoHAVE (2025) found plain experts in an AV-HuBERT Large decoder no better than dense (5.7% noisy WER each) and encoder placement, as in EVA, behind decoder placement [[6]](#ref-6).
+
+Ahead by design: none of the 194 earlier recognisers routes tokens to experts, and the one earlier mention (2007) uses none (Appendix); the deciding priors AVATAR, AVFormer and prompted Whisper are dense. Adding video lowers Ego4D WER from 70.6% to 57.2%, and removing the experts takes back 2.7 points (Table 2). The no-expert model, whose size the paper omits, runs a quarter of the feed-forward computation per expert layer<!--calc-->. Against AVFormer's run spread (0.17 points on VisSpeech, 1.05 on Ego4D) [[2]](#ref-2), the 0.5 and 2.7-point drops are two to three spreads from one run each<!--calc-->. Their later OWSM-visual small, described without experts, scores 15.8% and 59.9% [[5]](#ref-5), against 15.8% and 59.4% for EVA-small.
+
+### M03 Training: full fine-tuning of a 180k-hour recogniser
+
+**Usual approach:** End-to-end fine-tuning of a pretrained recogniser is the default of this line (AVATAR); AVFormer is the exception, freezing BEST-RQ and training 4M parameters on 5% of HowTo100M [[2]](#ref-2). EVA fine-tunes OWSM v3.1, pretrained on 180k labelled hours (Sec. 3), on 300 hours of How2.
+
+**State of the art:** The same backbone with preference optimisation, [concurrent] BPO-AVASR (2024) [[5]](#ref-5); on VisSpeech, prompted Whisper (2023) at 7.60% [[4]](#ref-4).
+
+Standard. The backbone carries much of the headline: without video it scores 16.6% on VisSpeech and 10.3% on How2, against AVFormer's 16.6% and fine-tuned 10.22% [[2]](#ref-2) (Table 2). It saw 180k labelled hours against BEST-RQ's 960 [[2]](#ref-2), which the "~400x" framing omits. Excluding Whisper over possible test-set contamination (Sec. 1) is a fair caution, but leaves the best VisSpeech result untested, not beaten.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Voiced speech in instructional and egocentric video | Voiced speech corpora | – | standard |
+| M02 Training-only supervision | User-uploaded How2 transcripts | Transcripts | – | standard |
+| M03 Training and adaptation | OWSM v3.1 (180k h) fully fine-tuned on 300 h How2 | Full fine-tuning of a pretrained recogniser | BPO-AVASR (2024): same backbone, 9.2 / 14.5 / 56.5% WER [[5]](#ref-5) | standard |
+| M04 Use-time action | Voiced speech | Voiced speech | – | standard |
+| M05 Sensors | Microphone; 4 full-frame CLIP-Large frames per clip | Lip crops or full frames | – | standard |
+| M06 Processing and decoding | 8 routed FFN experts (top-4) over concatenated visual and speech tokens in the encoder | Dense recogniser, no expert layers (194) | BPO-AVASR (2024): 56.5% Ego4D, 14.5% VisSpeech without target-set training [[5]](#ref-5) | ahead |
+| M07 Lexicon and LM | Not stated | Beam search, optional LM | – | not reported |
+| M08 Output | English text | Text | – | standard |
+| M09 Confirmation | None | Confirmation | – | not applicable |
+| M10 Correction | None | Correction | – | not applicable |
+| M11 Reference construction | How2, VisSpeech and Ego4D references | Benchmark transcripts | – | standard |
+| M12 Evaluation | One run per system; baselines mixed across protocols | One run per system | – | not reported |
+| M13 Device and cost | 4 V100 or 4 A100 GPUs for training | Offline model | – | standard |
+
+## Where the claims outrun the evidence
+
+- Table 1 mixes protocols within rows. The AVFormer row joins 10.2% on How2 after How2 fine-tuning (AVFormer Table 4) with 16.6% and 64.8% from a zero-shot model (AVFormer Table 3) [[2]](#ref-2). The AVATAR (HowTo100M) row joins AVATAR's How2 figure with AVFormer's re-run without How2 fine-tuning (35.66%, 92.03%), while AVATAR reports 11.28% on VisSpeech [[3]](#ref-3). The three-benchmark claim (Sec. 6) rests on it.
+- HowTo100M has 131k hours (Table 1 caption); AVFormer used about 6,550 of them<!--calc-->.
+- Ego4D clips are cut from 51 videos by an unstated rule (Sec. 4), AVFormer's at ground-truth boundaries [[2]](#ref-2).
+- Table 2's audio-only row, labelled medium, gives the 16.6% and 70.6% that the authors' next paper lists for OWSM-ft small [[5]](#ref-5); one label is wrong.
+- The paper calls itself fully reproducible (Sec. 1); the [concurrent] MoHAVE authors report code and checkpoints unreleased [[6]](#ref-6).
+
+## What the field needs next
+
+- M06: a dense control matched in parameters and compute, with several seeds.
+- M03: frozen adapters on OWSM against full fine-tuning, and Whisper with a test-overlap check instead of exclusion.
+- M11: a released Ego4D clip list with ground-truth boundaries.
+
+## Questions for the authors
+
+- How many parameters and FLOPs do EVA-medium and its no-expert ablation have?
+- How were the Ego4D videos cut into clips?
+- What is the run-to-run spread of Tables 1 and 2?
+- Why is AVATAR's VisSpeech result given as 35.7% rather than its reported 11.28%?
+- Does OWSM v3.1 training data overlap How2, HowTo100M or VisSpeech?
+- Which decoding settings (beam, CTC weight, language model) are used?
+
+## Appendix: literature search
+
+- M06, avsr-mixture-of-experts-capacity (topic table, appended). Inclusion rule: the table's rule (audio-visual speech recognisers whose study record names audio-visual speech recognition; non-decoders and duplicate records excluded; each labelled by whether the recogniser contains routed expert layers; mentions do not count), plus AVFormer, which the target cites. Counts: 319 unique studies slot-filled for M06; 349 unique studies pattern match. Dated against 2024-09 at month level, versions merged by title, target excluded: prior (before 2024-03) 194, [concurrent] (2024-03 to 2025-03) 29, [later] 75, date unresolved 23. Prior designs: routed expert layers 0 of 194; mixture-of-experts keyword matches in the main text 1 (2007, a mention, no expert layer). Usual design: dense recogniser without expert layers, 194 of 194 prior. Expert-layer designs after the target: MoHAVE [[6]](#ref-6) ([concurrent]), Llama-SMoP [[7]](#ref-7) ([later]). Read: [[3]](#ref-3), [[2]](#ref-2), [[4]](#ref-4) (prior); [[5]](#ref-5) (state of the art); [[6]](#ref-6) ([concurrent]). Cited by the target without source text in the collection: LLD, VAT, MultiRes and a visual error-correction system (refs. 14, 16, 27, 28); the expert models it cites (refs. 17-21) are outside speech recognition. Known-item recall 1.0 (3 of 3). Recall check outside the population (first public before 2024-03, main text): 15 studies with mixture-of-experts or expert wording, none a speech recogniser with expert layers (9 grant or affiliation names, 3 related-work mentions, a margin-of-error abbreviation, a talking-head expression synthesiser and a spinal-stimulation controller).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Wu, Y., Peng, Y., Lu, Y., Chang, X., Song, R., Watanabe, S. “Robust Audiovisual Speech Recognition Models with Mixture-of-Experts.” *IEEE Spoken Language Technology Workshop (SLT)*, 2024, 43–48. doi:[10.1109/SLT61566.2024.10832196](https://doi.org/10.1109/SLT61566.2024.10832196). arXiv:[2409.12370](https://arxiv.org/abs/2409.12370). Target. First public as arXiv:2409.12370v1 (19 Sep 2024). [wiki: arxiv-2409.12370](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2409.12370/article.md)
+2. <a id="ref-2"></a>Seo, P. H., Nagrani, A., Schmid, C. “AVFormer: Injecting Vision into Frozen Speech Models for Zero-Shot AV-ASR.” *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 2023, 22922–22931. doi:[10.1109/CVPR52729.2023.02195](https://doi.org/10.1109/CVPR52729.2023.02195). arXiv:[2303.16501](https://arxiv.org/abs/2303.16501). Prior; deciding prior for M06 and M03 (visual tokens and adapters in a frozen recogniser); best prior zero-shot Ego4D result. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/avformer-injecting-vision-into-frozen-speech-models-for-zero-shot-av-asr) [wiki: cvf-seo23-avformer](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/cvf-seo23-avformer/article.md)
+3. <a id="ref-3"></a>Gabeur, V., Seo, P. H., Nagrani, A., Sun, C., Alahari, K., Schmid, C. “AVATAR: Unconstrained Audiovisual Speech Recognition.” *Interspeech*, 2022, 2818–2822. doi:[10.21437/Interspeech.2022-776](https://doi.org/10.21437/Interspeech.2022-776). arXiv:[2206.07684](https://arxiv.org/abs/2206.07684). Prior; deciding prior for M06 (early fusion in a jointly trained encoder); best prior How2 result. [wiki: arxiv-2206.07684](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2206.07684/article.md) [wiki: isca-gabeur22-avatar](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-gabeur22-avatar/article.md) [wiki: isca-gabeur22_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-gabeur22_interspeech/article.md)
+4. <a id="ref-4"></a>Peng, P., Yan, B., Watanabe, S., Harwath, D. “Prompting the Hidden Talent of Web-Scale Speech Models for Zero-Shot Task Generalization.” *Interspeech*, 2023, 396–400. doi:[10.21437/Interspeech.2023-2032](https://doi.org/10.21437/Interspeech.2023-2032). arXiv:[2305.11095](https://arxiv.org/abs/2305.11095). Prior; shares an author with the target; best prior VisSpeech result (visual prompts into Whisper). [wiki: arxiv-2305.11095](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2305.11095/article.md)
+5. <a id="ref-5"></a>Wu, Y., Lu, Y., Peng, Y., Wang, X., Song, R., Watanabe, S. “Enhancing Audiovisual Speech Recognition through Bifocal Preference Optimization.” *Proceedings of the AAAI Conference on Artificial Intelligence*, 2025, 39(24), 25516–25524. doi:[10.1609/aaai.v39i24.34741](https://doi.org/10.1609/aaai.v39i24.34741). arXiv:[2412.19005](https://arxiv.org/abs/2412.19005). Concurrent; same first author; best result on How2, VisSpeech and Ego4D. [concurrent] [wiki: arxiv-2412.19005](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2412.19005/article.md)
+6. <a id="ref-6"></a>Kim, S., Jang, K., Bae, S., Cho, S., Yun, S. “MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition.” *Proceedings of the 42nd International Conference on Machine Learning (ICML), PMLR 267*, 2025. arXiv:[2502.10447](https://arxiv.org/abs/2502.10447). Concurrent; sparse experts in an AV-HuBERT decoder; compares with EVA's encoder placement. [concurrent] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/mohave-mixture-of-hierarchical-audio-visual-experts-for-robust-speech-recognition) [wiki: arxiv-2502.10447](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2502.10447/article.md)
+7. <a id="ref-7"></a>Cappellazzo, U., Kim, M., Petridis, S., Falavigna, D., Brutti, A. “Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach.” *Interspeech*, 2025. doi:[10.21437/interspeech.2025-111](https://doi.org/10.21437/interspeech.2025-111). arXiv:[2505.14336](https://arxiv.org/abs/2505.14336). Later; sparsely gated expert projectors before an LLM. [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/scaling-and-enhancing-llm-based-avsr-a-sparse-mixture-of-projectors-approach) [wiki: arxiv-2505.14336](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2505.14336/article.md) [wiki: isca-cappellazzo25-smop](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-cappellazzo25-smop/article.md) [wiki: isca-cappellazzo25_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-cappellazzo25_interspeech/article.md)

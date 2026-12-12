@@ -1,0 +1,12 @@
+{
+ "short": "Best Ego4D result without Ego4D training at publication (57.2% vs 64.75% WER), but below earlier How2 and VisSpeech results; its expert layers are new, their measured gain small.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Ego4D audio-visual diarization validation WER without Ego4D training (models trained on instructional video); also How2 and VisSpeech WER",
+  "paper": "57.2% Ego4D, 14.8% VisSpeech, 9.5% How2 (EVA-medium, Table 1)",
+  "prior_best": "64.75% Ego4D, AVFormer zero-shot [@seo2023avformer]; VisSpeech 11.28% AVATAR [@gabeur2022avatar] and 7.60% prompted Whisper [@peng2023prompting]; How2 9.11% AVATAR [@gabeur2022avatar]",
+  "today": "[concurrent] BPO-AVASR medium 56.5% Ego4D, 14.5% VisSpeech, 9.2% How2 [@wu2025bpo]; prompted Whisper still lowest on VisSpeech",
+  "basis": "The Ego4D lead of 7.55 points is about seven times AVFormer's run spread and comes from adding video (70.6% audio-only), while on How2 and VisSpeech earlier results the paper cites are lower than its own."
+ },
+ "position": "At publication EVA [@wu2024eva] set the best Ego4D result without Ego4D training, 57.2% WER against 64.75% for AVFormer [@seo2023avformer], but not the claimed state of the art on all three benchmarks: its 9.5% on How2 trails AVATAR's 9.11% [@gabeur2022avatar], and its 14.8% on VisSpeech trails AVATAR's own 11.28% and the 7.60% of a visually prompted Whisper [@peng2023prompting], both cited but not tabulated; today the authors' [concurrent] BPO-AVASR leads all three (9.2%, 14.5%, 56.5%) [@wu2025bpo]. The new component, routed expert layers over CLIP and speech tokens in a pretrained recogniser (M06), is ahead by design, since none of 194 earlier audio-visual recognisers uses expert layers (Appendix), and with the visual tokens it carries the Ego4D lead. The experts' own share is small and not capacity-matched: removing them costs 0.3, 0.5 and 2.7 points, one run each, against a model with fewer feed-forward weights (Table 2)<!--calc-->. The VisSpeech gain over AVFormer is the backbone's: OWSM tuned on How2 without video scores 16.6%, as AVFormer does (Table 2), and the \"~400x\" less audio-visual data is near 22x against the 5% of HowTo100M AVFormer used<!--calc-->."
+}
