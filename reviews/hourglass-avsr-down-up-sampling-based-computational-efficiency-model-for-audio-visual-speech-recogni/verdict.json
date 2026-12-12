@@ -1,0 +1,12 @@
+{
+ "short": "Below the best on MISP2022 at publication (32.0% vs 29.6% cpCER). Its frame-rate trick halves compute but repeats an uncited 2020 lip-reading design, and the efficient model is never benchmarked.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "MISP2022 session-level Mandarin AVSR, far-field, diarized evaluation set (eval22sd), cpCER, single system",
+  "paper": "32.0% cpCER (full-rate 177.1-GFlops model, 318 h)",
+  "prior_best": "29.6% cpCER, NIO rank 1 with 3,498 h [@xu2023nio] (as tabulated in the target Table 3)",
+  "today": "28.55% cpCER single system, 28.06% with ROVER, 1,000 h [@dai2024modalbias] [concurrent]",
+  "basis": "Same set, metric and segmentation; the paper leads only the one listed entry trained on the same 318 h (MISP2021, 26.1% against 39.3%), and its efficient 4x model has no eval22sd result."
+ },
+ "position": "On the diarized MISP2022 evaluation set Hourglass-AVSR [@yu2024hourglass] scores 32.0% cpCER, 2.4 points behind the best earlier entry at 29.6% [@xu2023nio] (3,498 h of training audio against 318 h, Table 3), and the best result today is 28.55% for a single system [@dai2024modalbias] [concurrent]; it leads only the one listed entry trained on the same 318 h (26.1% against 39.3% on MISP2021). The changed component is the visual branch (M06): running it at a quarter of the frame rate and restoring the rate cuts the model from 177.1 to 81.1 GFlops for 0.4 to 0.9 cpCER points, but decimating the expensive visual network and correcting its upsampled output with a cheap full-rate path was published for lip reading in 2020 [@koumparoulis2020mre], uncited, so the design is standard. Cross-layer attention fusion is also standard, as in-encoder cross-attention predates it [@wu2021cocktail], yet it carries the largest measured effect (1.5 points on each set, Table 1). The main overreach: the comparison with challenge systems (Table 3) uses the full-rate 177.1-GFlops model, so the efficient configuration is never placed against other work."
+}
