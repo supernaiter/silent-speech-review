@@ -1,0 +1,12 @@
+{
+ "short": "First articulatory-only recognizer on par with acoustics on a MOCHA speaker (29.9% vs 30.0% phone error; earlier best about 45%); its claimed lead over MFCCs needs the microphone's energy track.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "continuous phone recognition from measured articulation without spectral acoustic features, MOCHA fsew0, speaker-dependent, five-way split, triphone HMM",
+  "paper": "29.9% PER from EMA, EPG and laryngograph energy (28.4% with microphone energy added) against 30.0% for MFCCs [@uraga2006automatic]",
+  "prior_best": "55% phone accuracy (about 45% error) from PCA-reduced EMA, EPG and laryngograph on the same speaker [@wrench2000continuous]",
+  "today": "35.20% PER from five EMA coils alone and 19.7% with MFCCs added, DNN-HMM, same speaker [@wang2015determining] [later]",
+  "basis": "Same corpus, speaker, sensors and five-way split; the earlier system's phone bigram saw all 460 sentences, which favours it; the later values use EMA only or full MFCCs, so neither is a like-for-like replacement of the paper's articulatory-only figure."
+ },
+ "position": "On MOCHA speaker fsew0, the paper's recognizer without spectral acoustic input (EMA, palate contact and laryngograph energy) reached 29.9% phone error [@uraga2006automatic], against about 45% error (55% accuracy) for the best earlier articulatory-only system on the same speaker and five-way split [@wrench2000continuous]; later work on the same speaker reports 35.20% from five EMA coils alone and 19.7% once MFCCs are added [@wang2015determining] [later]. The gain sits in the articulatory front-end, ahead by result: sensors and HMM recognizer match the earlier MOCHA system, but the streams are filtered and summarised instead of compressed by PCA. The headline that articulation outperforms acoustics does not hold as stated: without the microphone's energy track the best articulatory system is level with MFCCs, 29.9% against 30.0% (Table 3), and every system that beats the baseline carries that track (Sec. 4.2). With one speaker, five folds and no spread or test, a 1.6-point lead does not support \"significantly better\" (Abstract). What the paper does establish is that measured articulation alone is no longer far behind acoustics on this speaker once it is not squeezed through PCA."
+}
