@@ -1,0 +1,12 @@
+{
+ "short": "Set a new best on the original MISP2021 audio-visual test (24.58% vs 25.07% CER), now 18.82%; the lead needs four combined recognisers, and the best single model trails the winner at 26.21%.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "MISP2021-AVSR original evaluation set, far-field audio and video, oracle segmentation, Mandarin CER",
+  "paper": "24.58% (ROVER over four of the authors' systems, one audio-only); best single audio-visual model 26.21%",
+  "prior_best": "25.07% NIO, MISP2021 winner, 3,300 h, as tabulated by the target (Table 3) [@xu2022channel]",
+  "today": "18.82% with ROVER and 21.95% single model, M2S-AVSR [@su2026m2savsr]; the same group reached 21.53% (22.13% single) [@dai2024modality]",
+  "basis": "Same evaluation set and metric in the three tables; the 0.49-point lead at publication comes from system combination, since the best single model (26.21%) trails the winner's figure, whose single-or-combined status the paper does not state."
+ },
+ "position": "On the original MISP2021 evaluation set (far-field audio and video, Mandarin character error rate), the paper [@dai2023lipsubword] reached 24.58%, 0.49 points (2.0% relative) below the challenge winner's 25.07% [@xu2022channel] as tabulated in its Table 3; the best value on that set is now 18.82% with system combination and 21.95% for one model [@su2026m2savsr] [later]<!--calc-->. That lead is a ROVER over four of the authors' recognisers, one audio-only; the best single audio-visual model scores 26.21%, 1.14 points behind the winner's figure (Sec. III-B3)<!--calc-->. The visual pre-training (M02) is ahead by design, as none of 139 earlier audio-visual recognisers initialises an end-to-end front end from audio-aligned frame-level states (Appendix), though the labels repeat the group's hybrid recipe [@chen2022misp] and beat label-matched lip-reading pre-training by 0.56 points in one run<!--calc-->. The fusion encoder (M06) is standard: audio-led cross-attention inside every speech-encoder layer predates it [@wu2021cocktail]. The claim of a new state of the art \"without using extra training data and complex front-ends and back-ends\" fails on its last clause, because the reported number needs four complete recognisers."
+}
