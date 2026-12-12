@@ -1,0 +1,540 @@
+{
+ "target": {
+  "pid": "isca-rose22-activespeaker",
+  "pids": [
+   "isca-rose22-activespeaker",
+   "isca-rose22_interspeech"
+  ],
+  "title": "End-to-End Multi-Talker Audio-Visual ASR Using an Active Speaker Attention Module",
+  "authors": [
+   "Rose, Richard",
+   "Siohan, Olivier"
+  ],
+  "venue": "Interspeech 2022, pp. 2828-2832",
+  "first_public": "2022-04",
+  "version": "Interspeech 2022 proceedings version (ISCA archive); arXiv 2204.00652 v1 (2022-04-01) carries the same tables and values",
+  "read": {
+   "text": true,
+   "pdf": "Tables 1-3 from the proceedings text; Figs. 2-3 described in Secs. 2.3 and 4",
+   "code": null
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "VCAM uses the video to assign decoded text to one of several visible faces",
+   "quote": "",
+   "loc": "Abstract",
+   "quote_sha1": "5647986a76e73daab1d918c943bd85a844fa44bf"
+  },
+  {
+   "id": "t2",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "Authors say most multi-talker approaches cannot assign label strings to the correct speakers and VCAM resolves this",
+   "quote": "",
+   "loc": "Abstract",
+   "quote_sha1": "84759cfaf98a4a9629682538f5fa166231c1d27c"
+  },
+  {
+   "id": "t3",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "One decoding pass per available mouth track",
+   "quote": "A separate decoding pass is made for each available mouth track.",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t4",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Attention over all video frames of one mouth track at a time, queried by each audio frame",
+   "quote": "attention weighting is performed over all video frames separately for each mouth-track",
+   "loc": "Sec. 2.2"
+  },
+  {
+   "id": "t5",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Late integration of audio and visual encodings instead of input concatenation",
+   "quote": "",
+   "loc": "Sec. 2.2",
+   "quote_sha1": "fabe856763c8f1040b8a179e892cd21f30724bdb"
+  },
+  {
+   "id": "t6",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Table 1 WER: single-channel A/V 12.2 (single-talker test), 37.3 (overlap); multi-talker audio 17.8; multi-talker A/V 14.5; VCAM 14.1 (overlap), all transformer-transducer encoders",
+   "quote": "SingleChan A/V Single 12.2 SingleChan A/V Overlap 37.3 MultiTalker Audio Overlap 17.8 MultiTalker A/V Overlap 14.5 MultiTalker VCAM A/V Overlap 14.1",
+   "loc": "Table 1",
+   "value": "12.2; 37.3; 17.8; 14.5; 14.1",
+   "unit": "% WER",
+   "condition": "two-talker simulated YouTube overlap test set (3601 utterances) or single-talker test set; transformer-transducer encoders; one run each"
+  },
+  {
+   "id": "t7",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "VCAM gives a 3% relative WER reduction over the earlier A/V multi-talker model",
+   "quote": "The VCAM model provides a 3% reduction in WER relative to the previous A/V M-T model.",
+   "loc": "Sec. 4",
+   "value": "3",
+   "unit": "% relative"
+  },
+  {
+   "id": "t8",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Table 2: LSTM vs transformer-transducer encoders, audio 21.4 vs 17.8, A/V 17.4 vs 14.5",
+   "quote": "MultiTalker Audio LSTM Overlap 21.4 MultiTalker Audio T-T Overlap 17.8 MultiTalker A/V LSTM Overlap 17.4 MultiTalker A/V T-T Overlap 14.5",
+   "loc": "Table 2",
+   "value": "21.4; 17.8; 17.4; 14.5",
+   "unit": "% WER",
+   "condition": "same overlap test set"
+  },
+  {
+   "id": "t9",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Transformer-transducer encoders reduce WER by about 16 percent relative to LSTM",
+   "quote": "the T-T implementation reduced WERs with respect to the LSTM implemen- tation by approximately 16 percent",
+   "loc": "Sec. 4",
+   "value": "16",
+   "unit": "% relative"
+  },
+  {
+   "id": "t10",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "number",
+   "slot": "M08",
+   "text": "Active speaker detection from attention: 95.8% mAP on the overlap test set, 27.7% of frames overlapped",
+   "quote": "A mAP score of 95.8% was obtained on this set where 27.7% of the frames correspond to overlapping speech.",
+   "loc": "Sec. 4",
+   "value": "95.8; 27.7",
+   "unit": "% mAP; % of frames",
+   "condition": "two-talker overlap test set; detection threshold on the maximum attention weight per visual frame"
+  },
+  {
+   "id": "t11",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M08",
+   "text": "Authors concede the detection task is far more constrained than other active speaker detection tasks",
+   "quote": "Of course, this task is far more constrained than other ASD tasks [28].",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t12",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Detection rule: a visual frame is active when its maximum attention weight exceeds a threshold",
+   "quote": "active speech is detected for a given visual frame when the maximum attention weight for that frame",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t13",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Table 3 single-talker WER: single-channel 12.2, VCAM TwoFace 13.0, VCAM OneFace 13.4",
+   "quote": "",
+   "loc": "Table 3",
+   "value": "12.2; 13.0; 13.4",
+   "unit": "% WER",
+   "condition": "single-talker test utterances; TwoFace adds a silent second face, OneFace a blank second track",
+   "quote_sha1": "c25cb437fa2a5a7dab01d5c15b0f5cb980135ef9"
+  },
+  {
+   "id": "t14",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors attribute the larger OneFace degradation partly to the absence of OneFace utterances in training",
+   "quote": "",
+   "loc": "Sec. 4",
+   "quote_sha1": "a3f61c153b0904e2b45afa9b881256f3a7184900"
+  },
+  {
+   "id": "t15",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "VCAM WER rises 6.1% relative (TwoFace) over the single-channel A/V model",
+   "quote": "",
+   "loc": "Sec. 4",
+   "value": "6.1",
+   "unit": "% relative",
+   "quote_sha1": "adcabf911fbcf335f6ff74390f1cf6530002383b"
+  },
+  {
+   "id": "t16",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Silent stretches of each face are filled with repeated frames of that speaker, not synchronized with the audio",
+   "quote": "This provides video that is from the same speaker, but that is not synchronized with the audio.",
+   "loc": "Sec. 3.1"
+  },
+  {
+   "id": "t17",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Each test set holds 3601 utterances",
+   "quote": "The test sets all contain 3601 utterances",
+   "loc": "Sec. 3.1",
+   "value": "3601",
+   "unit": "utterances"
+  },
+  {
+   "id": "t18",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Training corpus of 20k hours, half overlapped and half TwoFace single-talker",
+   "quote": "",
+   "loc": "Sec. 3.1",
+   "value": "20",
+   "unit": "k hours",
+   "quote_sha1": "d237702204334bbeebd4309a86a7f97508dc748c"
+  },
+  {
+   "id": "t19",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Overlap intervals drawn uniformly between 1 and 5 seconds",
+   "quote": "",
+   "loc": "Sec. 3.1",
+   "value": "1; 5",
+   "unit": "s",
+   "quote_sha1": "09e896eca2dc0437d3f08ffac4d9128a0b249d66"
+  },
+  {
+   "id": "t20",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "The scoring rule for the two-talker WER (minimum permutation or face-attributed reference) is not stated; Secs. 3-4 and Tables 1-2 checked",
+   "quote": "",
+   "loc": "Secs. 3-4"
+  },
+  {
+   "id": "t21",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M08",
+   "text": "No rate of transcripts assigned to the wrong face is reported; Sec. 4 and Tables 1-3 checked",
+   "quote": "",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t22",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No repeated training runs, seeds or spread for any WER; Sec. 4 checked",
+   "quote": "",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t23",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M08",
+   "text": "No other active speaker detector is scored on the same test frames; Sec. 4 checked",
+   "quote": "",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t24",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "Conclusion claims potential for end-to-end diarization of overlapped speech",
+   "quote": "end-to-end speaker diarization for overlapping speech along with multi-talker speech-to-text",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t25",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Sec. 2.2 refers to a two pass training procedure in Sec. 2.1, which describes none",
+   "quote": "This model is part of the larger end-to-end framework and two pass training procedure described in Section 2.1.",
+   "loc": "Sec. 2.2"
+  },
+  {
+   "id": "t26",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M11",
+   "text": "Authors know of no public audio-visual overlapped speech corpus",
+   "quote": "",
+   "loc": "Sec. 3",
+   "quote_sha1": "8cc3570de9634fe567e667842924e0c52a606452"
+  },
+  {
+   "id": "t27",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M11",
+   "text": "Future work on meetings recorded with a 360-degree camera and array microphone",
+   "quote": "Current work is directed towards evaluating VCAM performance on an A/V dataset collected from meetings",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t28",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Abstract claims improvement over previously reported audio-only and audio-visual multi-talker systems",
+   "quote": "performance with respect to previously reported audio-only and audio-visual multi-talker ASR systems",
+   "loc": "Abstract"
+  },
+  {
+   "id": "t29",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "Authors read the attention module as acting as a speaker detector",
+   "quote": "",
+   "loc": "Sec. 2.3",
+   "quote_sha1": "bae93254fcf43feeeb1c6dba04e81d7e4d2a4403"
+  },
+  {
+   "id": "t30",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Target cites Wu et al. 2021 as audio-visual multi-talker recognition on LRS2 two-talker mixtures",
+   "quote": "",
+   "loc": "Sec. 3",
+   "quote_sha1": "25079be030cefc29bbdf6e244736c8654a18ef77"
+  },
+  {
+   "id": "t31",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "The earlier A/V model's attention weights the M faces frame by frame",
+   "quote": "",
+   "loc": "Sec. 2.1",
+   "quote_sha1": "5cc361b94152d6c74ffcfc133982adcb1a1f91cb"
+  },
+  {
+   "id": "p1",
+   "paper": "isca-rose21-overlapav",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Rose et al. 2021 Table 2: direct per-channel face input (DI) 16.2 vs attention-weighted (AW) 17.2 prWER with mask; 13.8 single-talker",
+   "quote": "SingleChan RNNT Single 13.8 MultiTalker-DI 2Chan-RNNT Overlap 16.4 MultiTalker-AW 2Chan-RNNT Overlap 17.8 MultiTalker-DI 2Chan-RNNT+Mask Overlap 16.2 MultiTalker-AW 2Chan-RNNT+Mask Overlap 17.2",
+   "loc": "Table 2",
+   "value": "16.2; 17.2",
+   "unit": "% prWER",
+   "condition": "2021 YouTube two-talker test set, 3135 utterances, LSTM encoders"
+  },
+  {
+   "id": "p2",
+   "paper": "isca-rose21-overlapav",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "In Rose et al. 2021 the direct-input variant assumes the mouth track of each speaker is known during decoding",
+   "quote": "",
+   "loc": "Sec. 2.2",
+   "quote_sha1": "14734ddb2a8997cb28b59d70006a3ed9428c113a"
+  },
+  {
+   "id": "p3",
+   "paper": "isca-rose21-overlapav",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Rose et al. 2021 score by minimum permuted reference (prWER)",
+   "quote": "In this work the minimum permuted reference (prWER), was used",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "p4",
+   "paper": "isca-rose21-overlapav",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Rose et al. 2021 test set holds 3135 utterances",
+   "quote": "The test set contains 3135 ut- terances",
+   "loc": "Sec. 3",
+   "value": "3135",
+   "unit": "utterances"
+  },
+  {
+   "id": "p5",
+   "paper": "isca-wu21e-cocktail",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Wu et al. 2021 fix the output order of the two transcripts by the visual inputs",
+   "quote": "we could reasonably assume that the separation model would out- put the results with a permutation prejudged by the visual in- puts.",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "p6",
+   "paper": "arxiv-2205.05684",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "Braga and Siohan 2021 evaluate the recognizer's face attention as frame-level active speaker selection",
+   "quote": "we take a closer look at the attention layer and evaluate its accuracy on an active speaker selection task on the frame level",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "p7",
+   "paper": "arxiv-2205.05684",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M08",
+   "text": "Braga and Siohan 2021 Table 1: frame-level top-1 face selection from the recognizer attention 0.88 with 2 face tracks in the overlap condition (another utterance added at the start and end), 0.95 for a dedicated selection model",
+   "quote": "Overlap 2 4 8 0.95 0.91 0.87 0.88 0.79 0.70",
+   "loc": "Table 1",
+   "value": "0.88; 0.95",
+   "unit": "top-1 accuracy",
+   "condition": "YTDEV18, one transcribed talker, 2 face tracks, interfering utterance added at the same level"
+  },
+  {
+   "id": "p8",
+   "paper": "arxiv-2205.05684",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Overlap condition of Braga and Siohan 2021",
+   "quote": "we evaluate the effect of overlapping speech by randomly adding another utterance from the same dataset at the same level to the beginning and end of each utterance",
+   "loc": "Sec. 3.1"
+  },
+  {
+   "id": "p9",
+   "paper": "isca-chao16-spktarget",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Chao et al. 2016 feed the mouth pixels of the target speaker",
+   "quote": "The visual features are raw pixel values of the mouth ROI images of the target speaker whose speech the system is expected to recognize",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "p10",
+   "paper": "arxiv-2001.01656",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Yu et al. 2020 bias separation with the target speaker's lips",
+   "quote": "The system uses the visual information to bias the separation network to directly estimate the TF mask of the target speaker",
+   "loc": "Sec. 2"
+  },
+  {
+   "id": "s1",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M08",
+   "text": "Makishima et al. 2026: 27.9% VWER, two utterances, all speakers on screen, simulated LRS3 mixtures",
+   "quote": "Proposed method 25.4 27.9 3.6",
+   "loc": "Table 1",
+   "value": "27.9",
+   "unit": "% VWER",
+   "condition": "simulated LRS3 mixtures, face-tagged serialized output; different data and metric from the target"
+  },
+  {
+   "id": "p11",
+   "paper": "isca-rose21-overlapav",
+   "role": "prior",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Rose et al. 2021 call the direct-input result an ideal case that assumes error-free active speaker detection",
+   "quote": "It is assumed in this result that this module is error free.",
+   "loc": "Sec. 4.2"
+  },
+  {
+   "id": "p12",
+   "paper": "arxiv-2205.05684",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "Braga and Siohan credit their 2020 multi-person paper with finding that the attention learns the audio-to-speaking-face association",
+   "quote": "One interesting finding of this proposal was that the attention appears to indirectly learn the association between the audio and the speaking face",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t32",
+   "paper": "isca-rose22-activespeaker",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Data and models are restricted to the project's researchers",
+   "quote": "small group of researchers working on this project",
+   "loc": "Sec. 3.2"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Does any section state how the two-talker WER is scored (permutation or face-attributed)?",
+   "answer": "No; Secs. 3-4 and Tables 1-2 give WER without a scoring rule.",
+   "entry_ids": [
+    "t20"
+   ]
+  },
+  {
+   "q": "Is the 2021 direct-input variant rerun with transformer encoders?",
+   "answer": "No; Tables 1-2 hold only the audio-only, attention-weighted A/V and VCAM multi-talker models.",
+   "entry_ids": [
+    "t6",
+    "t8"
+   ]
+  }
+ ],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}

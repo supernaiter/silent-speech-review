@@ -1,0 +1,38 @@
+{
+ "target": "isca-rose22-activespeaker",
+ "first_public": "2022-04",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "voiced YouTube speech, simulated two-talker overlap",
+  "M02": "a transcript per talker",
+  "M03": "end-to-end training on simulated mixtures with summed per-channel transducer losses",
+  "M04": "overt speech, two talkers, offline",
+  "M05": "single-channel audio, one 128x128 mouth track per face",
+  "M07": "transducer prediction network",
+  "M09": "none",
+  "M10": "none",
+  "M11": "human-transcribed YouTube utterances mixed with 1-5 s overlap, filler frames for silent stretches",
+  "M12": "WER, scoring rule unstated, one run each",
+  "M13": "no cost figures"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "multi-talker-av-recognition-fusion-of-all-faces",
+   "reuse": "components/M06/multi-talker-av-recognition-fusion-of-all-faces.json (append-only, slug-suffixed keys)",
+   "inclusion_rule": "Audio-visual recognizers with two or more simultaneous talkers that transcribe at least one as a named talker, merged by real title, plus every decoder the target cites; dated against 2022-04; classified by per-talker recognition conditioned on one face against one model over the mixture with a label sequence per talker",
+   "metric": "WER on two-talker overlapped speech"
+  },
+  {
+   "slot": "M08",
+   "topic": "multi-talker-av-recognition-face-attributed-output",
+   "reuse": "components/M08/multi-talker-av-recognition-face-attributed-output.json (append-only, slug-suffixed keys)",
+   "inclusion_rule": "Same population; classified by how transcripts are tied to talkers and whether the recognizer reports frame-level activity per face; active speaker detection without transcription named separately when it decides a verdict",
+   "metric": "face attribution, activity mAP"
+  }
+ ]
+}

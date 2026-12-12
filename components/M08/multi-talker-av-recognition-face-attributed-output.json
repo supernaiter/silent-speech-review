@@ -27,6 +27,7 @@
   "missed": []
  },
  "used_by": [
+  "end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module",
   "unified-audio-visual-modeling-for-recognizing-which-face-spoke-when-and-what-in-multi-talker-overlap",
   "unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o"
  ],
@@ -1949,5 +1950,259 @@
  "decisions_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": {
   "isca-makishima25b-unifiedav": "include, prior (the method the target extends)",
   "isca-makishima26b_interspeech": "target"
+ },
+ "inclusion_rule_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": "Same population as the M06 topic for this target (audio-visual recognizers with two or more simultaneous talkers that transcribe at least one as a named talker, merged by real title, plus every decoder the target cites; dated against 2022-04), classified by how each output transcript is tied to a talker (queried face or location, output order fixed by the face streams, or minimum-permutation scoring without a face) and by whether the recognizer also reports frame-level activity per face. Boundary: active speaker detection or diarization without transcription and multi-person video with one talker at a time are excluded from the population and named separately when they decide a verdict.",
+ "dated_population_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "cutoffs": "target first public 2022-04 (arXiv 2204.00652 v1, 2022-04-01; Interspeech 2022, 18-22 September 2022); prior 2021-09 or earlier, [concurrent] 2021-10 to 2022-10, [later] after",
+  "included_prior": 10,
+  "prior": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp",
+   "isca-chao16-spktarget",
+   "arxiv-1904.08248",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571",
+   "t:yu2021avmcjournal",
+   "isca-rose21-overlapav",
+   "isca-wu21e-cocktail"
+  ],
+  "included_concurrent": 1,
+  "concurrent": [
+   "arxiv-2204.01977"
+  ],
+  "included_later": 10,
+  "later": [
+   "arxiv-2303.06341",
+   "isca-li24v-multichannelav",
+   "arxiv-2505.13971",
+   "arxiv-2506.02178",
+   "isca-makishima25b-unifiedav",
+   "arxiv-2603.21664",
+   "arxiv-2603-01415-mcorec",
+   "isca-njuaalab-chime9",
+   "isca-sustech-chime9",
+   "isca-makishima26b_interspeech"
+  ],
+  "included_date_unresolved": 0,
+  "note": "every candidate keeps its earlier include or exclude decision; re-dated for this target. The 10 prior studies are the 8 per-talker recognizers decided for the 2021 paper of the same group plus that paper and Wu et al. 2021, both first public 2021-08. Yu et al. 2020-11 (journal version of the multi-channel system) has no record in the collection and is counted from its arXiv abstract."
+ },
+ "target_reference_decisions_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": [
+  [
+   "[1] Cetin and Shriberg 2006",
+   "exclude",
+   "overlap analysis, no recognizer"
+  ],
+  [
+   "[2] Tripathi 2020",
+   "exclude",
+   "audio-only multi-talker recognizer"
+  ],
+  [
+   "[3]-[5] Afouras 2018, Petridis 2018, Makino 2019",
+   "exclude",
+   "single-talker audio-visual recognizers"
+  ],
+  [
+   "[6] Yu 2017, [7] Weng 2015",
+   "exclude",
+   "audio-only separation or multi-talker recognition"
+  ],
+  [
+   "[8] Rose 2021",
+   "include",
+   "prior"
+  ],
+  [
+   "[9]-[11] Kanda 2021, Chang 2020, Lu 2021",
+   "exclude",
+   "audio-only multi-talker recognizers"
+  ],
+  [
+   "[12] Wu 2021",
+   "include",
+   "prior"
+  ],
+  [
+   "[13] Hershey 2016, [14] Chen 2020",
+   "exclude",
+   "audio-only separation and dataset"
+  ],
+  [
+   "[15] Ephrat 2018",
+   "exclude",
+   "audio-visual separation without transcription"
+  ],
+  [
+   "[16] Yu 2020 LRS2",
+   "include",
+   "prior"
+  ],
+  [
+   "[17] Chao 2016",
+   "include",
+   "prior"
+  ],
+  [
+   "[18] Liao 2013",
+   "exclude",
+   "audio-only recognizer training data"
+  ],
+  [
+   "[19] Zhang 2020, [20] Tran 2018",
+   "exclude",
+   "architecture references"
+  ],
+  [
+   "[21] LibriSpeech",
+   "exclude",
+   "dataset"
+  ],
+  [
+   "[22] Shillingford 2018",
+   "exclude",
+   "single-talker visual speech recognition"
+  ],
+  [
+   "[23]-[25] Raj 2021, Sklyar 2021, von Neumann 2021",
+   "exclude",
+   "audio-only multi-talker recognition or separation"
+  ],
+  [
+   "[26]-[27]",
+   "exclude",
+   "policy documents"
+  ],
+  [
+   "[28] Roth 2019 AVA-ActiveSpeaker",
+   "exclude",
+   "active speaker detection dataset, no recognizer"
+  ]
+ ],
+ "design_counts_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "prior_population": 10,
+  "one_transcript_per_queried_face_or_location": 8,
+  "output_order_fixed_by_lip_streams": 1,
+  "permutation_scored_without_face": 1,
+  "frame_level_per_face_activity_from_the_recognizer": 0,
+  "outside_population": "Braga and Siohan 2021 (ICASSP 2021; arXiv 2205.05684): one transcribed talker among 2, 4 or 8 face tracks; frame-level top-1 face selection from the recognizer's attention, 0.88 with 2 tracks when another utterance is added at the start and end (Table 1)",
+  "note": "per-study labels from the matching passages; Rose 2021 scores the better reference assignment and its direct-input variant assumes the mouth track of each speaker is known; Wu 2021 fixes the output order by the visual inputs.",
+  "outside_population_earlier": "Braga, Makino, Siohan and Liao 2020 (ICASSP 2020, doi 10.1109/ICASSP40776.2020.9053974): attention over several face tracks, one talker at a time, found to learn the speaking face; no record in the collection, counted from Braga and Siohan 2021 Sec. 1"
+ },
+ "usual_approach_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "design": "one transcript per queried target face or location",
+  "n": 8,
+  "tier": "pattern match",
+  "population_unique": 10,
+  "pids": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp",
+   "isca-chao16-spktarget",
+   "arxiv-1904.08248",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571",
+   "t:yu2021avmcjournal"
+  ],
+  "note": "frame-level per-face activity read from the recognizer: 0 of 10; outside the population, Braga and Siohan 2021 for one transcribed talker"
+ },
+ "state_of_the_art_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "pid": "isca-rose22-activespeaker",
+  "year": 2022,
+  "metric": "WER on the two-talker simulated YouTube overlap test set (3601 utterances); no later result on this test set. Later face-attributed recognition is scored on other data: 27.9% VWER, two-utterance LRS3 mixtures, all speakers on screen (Makishima et al. 2026)",
+  "value": 14.1,
+  "unit": "% WER",
+  "timing": "target; no later result on the same test set",
+  "later_other_data": {
+   "pid": "isca-makishima26b_interspeech",
+   "year": 2026,
+   "value": 27.9,
+   "unit": "% VWER"
+  }
+ },
+ "read_fulltext_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": [
+  {
+   "pid": "isca-rose21-overlapav",
+   "role": "prior",
+   "loc": "Sec. 2.2; Table 2",
+   "quote": "the mouth-track that is associated with a given speaker is known"
+  },
+  {
+   "pid": "isca-wu21e-cocktail",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "we could reasonably assume that the separation model would out- put the results with a permutation prejudged by the visual in- puts."
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The visual features are raw pixel values of the mouth ROI images of the target speaker whose speech the system is expected to recognize"
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "The system uses the visual information to bias the separation network to directly estimate the TF mask of the target speaker"
+  },
+  {
+   "pid": "isca-makishima26b_interspeech",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Proposed method 25.4 27.9 3.6"
+  },
+  {
+   "pid": "arxiv-2205.05684",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 3.1; Table 1",
+   "quote": "we take a closer look at the attention layer and evaluate its accuracy on an active speaker selection task on the frame level"
+  }
+ ],
+ "known_item_recall_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "seeds": "overlapped-speech audio-visual recognizers cited by the target with a record in the collection (Rose 2021, Wu 2021, Yu 2020 LRS2, Chao 2016)",
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": []
+ },
+ "fulltext_step_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "pattern": "active speaker|speaker detection|speaking face|face track selection|speaker selection, together with overlap|multi-talker|multi-speaker|simultaneous|competing and word error|WER|transcri, main text (reference lists removed), whole collection",
+  "result": "261 records with all three term groups; 165 dated up to 2022 or undated, decided at title and matching passage: recognizers among them are Rose 2021 (prior, in the population), Makino 2019 and Afouras 2018 (single-talker; speaking-face selection used for data curation), Shillingford 2018 (single-talker visual recognition) and Serdyuk 2022 (multi-person video with one talker, attention to choose the active speaker following Braga and Siohan 2021; [concurrent]); the rest are separation or enhancement, synchronization, diarization, datasets, perception or neural studies. None scores frame-level activity of two transcribed talkers.",
+  "recall_sample": [
+   "isca-rose21-overlapav",
+   "doi-10.1109-asru46091.2019.9004036",
+   "arxiv-1809.02108",
+   "isca-serdyuk22_interspeech",
+   "isca-shillingford19-largescale",
+   "isca-haider18b_visprosody",
+   "pmc-6929047-avdiarization",
+   "isca-rigal21-facemotion",
+   "isca-afouras18-conversation",
+   "isca-kim21b-sslavvad"
+  ],
+  "records_with_hits": 261,
+  "records_up_to_2022_or_undated": 165
+ },
+ "tally_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "population_prior": 10,
+  "queried_face_prior": 8,
+  "frame_activity_prior": 0,
+  "concurrent": 1,
+  "later": 10,
+  "read_prior": [
+   "isca-rose21-overlapav",
+   "isca-wu21e-cocktail",
+   "isca-chao16-spktarget",
+   "arxiv-2001.01656",
+   "arxiv-2205.05684"
+  ],
+  "read_sota": [
+   "isca-makishima26b_interspeech"
+  ],
+  "known_item_recall": 1.0
+ },
+ "target_references_end-to-end-multi-talker-audio-visual-asr-using-an-active-speaker-attention-module": {
+  "count": 28,
+  "decided": 28
  }
 }
