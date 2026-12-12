@@ -1,0 +1,12 @@
+{
+ "short": "Lowest voicing error of its time for whisper-to-speech conversion (6.8% vs 9.2%, one speaker), via a separate voicing classifier; the test split is unstated and the F0 gain is mostly on training data.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "frame voiced/unvoiced decision for converting NAM-captured whisper (unvoiced input) to modal speech; one French male speaker, 200 training utterance pairs; total voicing error",
+  "paper": "6.8% total voicing error (Table 1; training or test split not stated)",
+  "prior_best": "9.2% for the joint-GMM method of [@toda2005nam] re-run on the same corpus (Table 1); 11.1% in that method's own report on one Japanese speaker's murmur with 50 training pairs [@toda2005nam]",
+  "today": "No later voicing error on a matched condition; the nearest later figure is voicing accuracy above 91% for unseen speakers on central phoneme frames [@ardaillon2022voicing], not comparable",
+  "basis": "Of 6 prior converters of unvoiced or silent speech one predicts voicing, and the target beats it re-run on the same data and its own published figure on another speaker."
+ },
+ "position": "At publication this was the lowest frame voicing error reported for turning unvoiced speech into voiced speech: 6.8% against 9.2% for the one earlier F0-predicting method (Appendix) re-run on the same French speaker (Table 1) [@tran2008predicting], and 11.1% in that method's own Japanese report [@toda2005nam]; no later study reports this measure on a matched condition, the nearest being above 91% voicing accuracy for unseen speakers on central phoneme frames [@ardaillon2022voicing] [later]. The one changed component, a separate voicing classifier with an F0 model trained on voiced frames only (M06), is ahead by design: of 6 earlier converters of unvoiced or silent speech, 0 predict voicing apart from F0 (Appendix). Table 1 does not say whether voicing was scored on the training utterances, which also trained the network, or on the 70 test utterances, and the authors themselves call the gain slight (Sec. 4.1). The F0 gain is mostly a training-set gain: at 64 mixtures the correlation with natural F0 rises from 0.682 to 0.834 on training data but from 0.444 to 0.499 on test data (Table 2). Both listening tests are preferences between two systems that change voicing and F0 together, so neither says which half helped."
+}
