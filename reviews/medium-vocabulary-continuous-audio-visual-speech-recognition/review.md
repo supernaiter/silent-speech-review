@@ -1,0 +1,86 @@
+# Medium vocabulary continuous audio-visual speech recognition
+
+Pascal Wiggers, Jacek C. Wojdeł, Leon J. M. Rothkrantz. Proc. ICSLP 2002, Denver, 2002. [doi:10.21437/ICSLP.2002-433](https://doi.org/10.21437/ICSLP.2002-433)
+
+## Verdict
+
+No other recognition result exists on this five-speaker Dutch corpus [[1]](#ref-1), then or now (the second author's [later] 2003 thesis repeats the same tables [[2]](#ref-2)), so there is no shared measure; where IBM's earlier 10,400-word recognizer cut WER from 12.4% to 11.3% with vision at 19.5 dB SNR [[3]](#ref-3), the best audio-visual system here loses clean word accuracy, 82.09% against 83.82% for audio alone (Tables 1 and 4). The changed decoder, phoneme units for audio and viseme-tied units for the lips (M06), is standard: viseme units beside phoneme audio units appear in 3 of 27 earlier recognizers whose units are known, and continuous recognition at 1,000 words or more in 3 of 30 (Appendix); only the combination is new. The weight setting (M03) is behind: weights are set manually per known noise level, as the authors concede (§7), while 15 of the 24 earlier recognizers that state a rule set them automatically or by training [[4]](#ref-4) (Appendix). Under noise the gain is real and small: 12 points of word recognition at 5 dB (§6), an average effective noise reduction of 1.4 dB below 8 dB in the later thesis [[2]](#ref-2), against about 6 dB for IBM's fusion on its own corpus [[3]](#ref-3).
+
+## Against the field, component by component
+
+### M06 Decoder: phoneme audio stream, viseme-tied lip stream
+
+**Usual approach:** before 2002-03, 27 of 30 audio-visual recognizers with a known task stay below 1,000-word continuous recognition, and 24 of 27 with known units model the lips in the audio units or as whole words (Appendix). Viseme units beside phoneme audio units go back to "62 phoneme or 42 viseme states" for continuous spelling [[5]](#ref-5), [[6]](#ref-6) and a master-slave HMM [[7]](#ref-7); large-vocabulary systems keep phone units [[8]](#ref-8). Tying the lip stream by 18 viseme classes (Table 3) in a 1,050-word task is a combination that none of the 27 earlier recognizers with known units has (Appendix).
+
+**State of the art:** at publication (2001), IBM's speaker-independent 10,400-word system went from 12.4% to 11.3% WER with HiLDA fusion, while plain concatenation degraded to 13.3% [[3]](#ref-3). No later result exists on this corpus (Appendix).
+
+Training is matched (§5.1), and with equal weights the phoneme multi-stream system reproduces feature fusion exactly (Tables 1 and 2). At the best weights tying adds 2.68 accuracy points over phoneme units, but the gap between words recognized and accuracy grows from 0.42 points for audio alone to 3.83 points<!--calc-->: the lip stream adds insertions. The thesis reports that a stand-alone lip reader on this corpus stayed at "pure chance" (§7.3.1) [[2]](#ref-2), which the paper does not mention (§3).
+
+Verdict: standard. Both halves exist earlier, and the combination does not beat audio alone in clean accuracy.
+
+### M03 Training and stream weights: audio-bootstrapped models, hand-set weights
+
+**Usual approach:** 15 of the 24 earlier recognizers that state a rule set weights automatically or by training, 5 manually per condition, 4 use none (Appendix). Extending the trained audio Gaussians with visual dimensions (§5.1) suits about 500 training utterances; the weights do not: they "were set in an ad hoc manner depending on outside knowledge of the noise levels" (§7), and the consonant-viseme weights follow a schedule that peaks at 0.8 dB (§6).
+
+**State of the art:** at publication (2001), automatic fusion for continuous numbers whose weight follows the entropy of the audio posteriors "averaged over the whole test set", with no known SNR [[4]](#ref-4); earlier, weights computed during recognition from estimated stream reliability [[5]](#ref-5).
+
+The headline "Improvements up to 16%" (§7) comes from this oracle schedule; the thesis adds that "the noise level must be known beforehand" [[2]](#ref-2).
+
+Verdict: behind, against the best comparable work [[4]](#ref-4) and 15 earlier recognizers that meet the condition (Appendix).
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Polyphone telephone speech for audio; about 500 audio-visual utterances, five Dutch speakers | Voiced speech | – | standard |
+| M02 Training-only supervision | Word transcripts | Transcripts | – | standard |
+| M03 Training and adaptation | Audio models extended with visual dimensions; weights set manually per known noise level | Automatic or trained weights, among 24 earlier stating a rule (15) | Entropy-driven automatic fusion [[4]](#ref-4) | behind |
+| M04 Use-time action | Read Dutch; white noise added to test audio | Voiced speech with added noise | – | standard |
+| M05 Sensors | PC microphone; 25 Hz lip geometry and intensity features | Microphone plus mouth video | – | standard |
+| M06 Processing and decoding | Multi-stream HMM, phoneme audio units, viseme-tied lip stream | Below 1,000-word continuous recognition, among 30 earlier with known task (27) | – | standard |
+| M07 Lexicon and LM | 1,050-word bigram trained on the corpus | Bigram or task grammar | – | standard |
+| M08 Output | Word strings | Word strings | – | standard |
+| M09 Confirmation | None (offline) | None | – | not applicable |
+| M10 Correction | None (offline) | None | – | not applicable |
+| M11 Reference construction | Prompt transcripts | Corpus transcripts | – | standard |
+| M12 Evaluation | One 40-utterance test set, same speakers; weights compared on it | One held-out test set | – | standard |
+| M13 Device and cost | Offline | Offline | – | not applicable |
+
+## Where the claims outrun the evidence
+
+- **Clean-speech gain.** §5.3 says the viseme system improves on audio alone "even when both streams have equal weights"; its accuracy is 80.28% against 83.82% (Tables 1 and 4). Only words recognized rise, 84.24% to 85.92%.
+- **Weights chosen on the test set.** Weighting schemes were run "on the test set" (§5.2), so the best rows of Tables 2 and 4 are selected on the 40 test utterances.
+- **Task scale.** §1 frames earlier work as isolated words or digits; its own ref. 1 [[8]](#ref-8) and [[3]](#ref-3) ran 10,400-word continuous recognition earlier, uncompared.
+
+## What the field needs next
+
+- M03: weights estimated from the signal on this task, against the oracle schedule of Fig. 1.
+- M06: viseme-tied against phoneme-unit lip streams at 1,000 words or more, scored in accuracy.
+- M12: a development set for weights and a test set with its word count and speaker split.
+
+## Questions for the authors
+
+- How many words do the 40 test utterances contain, and is it 40 in total or per speaker?
+- Do test sentences occur in the training transcriptions or in the bigram's text?
+- Were the noisy-condition systems trained on clean audio only?
+- What accuracy does the viseme-tied lip stream reach on its own?
+
+## Appendix: literature search
+
+Population: audio-visual speech recognizers (acoustic and lip or face video combined, with a recognition result) dated against 2002-09 (ICSLP 2002, Denver, 16-20 September): prior = first public before 2002-03, 38 recognizers, 27 in the collection; [concurrent] (2002-03 to 2003-03) 4 listed, not counted: Liu et al. ICSLP 2002 (coupled HMM), Heckmann et al. ICSLP 2002, Lucey et al. ICSLP 2002, Bengio NIPS 2002; [later] same experiment: [[2]](#ref-2). Candidate decisions: the 1,488 decisions of the M03 topic table, re-dated from 2001-09 to 2002-09; added Heckmann et al. 2001 [[4]](#ref-4), Dupont and Luettin 2000 (now in the collection) and the target's ref. 2 (Verma et al. 1999, late integration on continuous speech, no source text, unclassified); excluded Daubias and Deléglise 2001 (lip location, no recognition result) and the same group's visual-only digit lip reader (Wojdeł and Rothkrantz 2001) and corpus paper (ICSLP 2002). Main texts naming the corpus or the paper: 9 besides the target; none reports a later recognition result on the corpus.
+
+- **M06 av-recognizer-stream-integration-and-asynchrony** (topic table, appended). Inclusion rule: the population above, labelled from each main text by task scale (continuous word recognition with a vocabulary of 1,000 words or more vs smaller tasks) and by the units of the visual stream (viseme units beside phoneme or sub-word audio units vs the audio units or whole words); studies with no source text labelled only from a citing paper's description, else unclassified. Collection counts: slot-filled 7,345, keyword matches 368 unique studies. Design counts of 38: large-vocabulary continuous 3 [[8]](#ref-8), [[3]](#ref-3) and IBM's AVSP 2001 impaired-speech study; smaller task 27; unclassified 8. Visual units: viseme beside phoneme or sub-word audio 3 [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7); other 24; unclassified 11. Both designs together: 0 of the 27 with known units. Tier: confirmed (design labels per study). Read: [[3]](#ref-3) (best earlier value 11.3% WER, different corpus), [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7), [[8]](#ref-8); [later]: [[2]](#ref-2). Known-item recall in this review 0.93 (25 of 27 population members in the collection found by keyword matches); 0.73 in the topic table.
+- **M03 avsr-stream-weight-setting** (topic table, appended). Inclusion rule: the same 38 recognizers, labelled for how stream weights are set: automatically or by training (reliability or confidence measure, SNR mapping, discriminative training), manually per condition, none or fixed, not stated; unclassified when no description of the rule is available. Collection counts: slot-filled 7,345, keyword matches 1,011 unique studies. Design counts of 38: automatically or by training 15, manually per condition 5, none or fixed 4, not stated 6, unclassified 8; 15 of the 24 that state a rule. Tier: confirmed (design labels per study). Read: [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6). Known-item recall in this review 0.96 (26 of 27); 1.0 in the topic table.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Wiggers, P., Wojdeł, J. C., Rothkrantz, L. J. M. “Medium vocabulary continuous audio-visual speech recognition.” *Proc. 7th International Conference on Spoken Language Processing (ICSLP 2002), Denver*, 2002. doi:[10.21437/ICSLP.2002-433](https://doi.org/10.21437/ICSLP.2002-433). Target. [wiki: isca-wiggers02_icslp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-wiggers02_icslp/article.md)
+2. <a id="ref-2"></a>Wojdeł, J. C. “Automatic Lipreading in the Dutch Language.” *PhD thesis, Technische Universiteit Delft*, 2003. <https://openalex.org/W1607796654> Later; second author's thesis, Sec. 7.3 reports the same experiment and tables. [later] [wiki: oa-W1607796654](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/oa-W1607796654/article.md)
+3. <a id="ref-3"></a>Potamianos, G., Neti, C., Iyengar, G., Helmuth, E. “Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans.” *7th European Conference on Speech Communication and Technology (Eurospeech 2001), Aalborg*, 2001, 1027-1030. doi:[10.21437/Eurospeech.2001-294](https://doi.org/10.21437/Eurospeech.2001-294). Prior; IBM ViaVoice, 10,400-word vocabulary, HiLDA and concatenative feature fusion. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans) [wiki: isca-potamianos01_eurospeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-potamianos01_eurospeech/article.md)
+4. <a id="ref-4"></a>Heckmann, M., Berthommier, F., Kroschel, K. “A hybrid ANN/HMM audio-visual speech recognition system.” *International Conference on Auditory-Visual Speech Processing (AVSP 2001), Aalborg*, 2001, 189-194. <https://www.isca-archive.org/avsp_2001/heckmann01_avsp.html> Prior; continuous numbers, automatic fusion from the entropy of the audio posteriors. [wiki: isca-heckmann01-annhmm](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heckmann01-annhmm/article.md) [wiki: isca-heckmann01_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heckmann01_avsp/article.md)
+5. <a id="ref-5"></a>Duchnowski, P., Meier, U., Waibel, A. “See me, hear me: integrating automatic speech recognition and lip-reading.” *3rd International Conference on Spoken Language Processing (ICSLP 94), Yokohama*, 1994. doi:[10.21437/ICSLP.1994-139](https://doi.org/10.21437/ICSLP.1994-139). Prior; continuous spelling, phoneme units for audio and viseme units for video, weights from estimated reliability. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/see-me-hear-me-integrating-automatic-speech-recognition-and-lip-reading) [wiki: isca-duchnowski94_icslp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-duchnowski94_icslp/article.md)
+6. <a id="ref-6"></a>Meier, U., Stiefelhagen, R., Yang, J. “Preprocessing of Visual Speech under Real World Conditions.” *Proc. ESCA Workshop on Audio-Visual Speech Processing (AVSP 1997), Rhodes*, 1997. <https://www.isca-archive.org/avsp_1997/meier97_avsp.html> Prior; phoneme and viseme activations, SNR-mapped weight bias. [wiki: isca-meier97_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-meier97_avsp/article.md)
+7. <a id="ref-7"></a>André-Obrecht, R., Jacob, B., Parlangeau, N. “Audio visual speech recognition and segmental master slave HMM.” *ESCA Workshop on Audio-Visual Speech Processing (AVSP 1997), Rhodes*, 1997. <https://www.isca-archive.org/avsp_1997/andreobrecht97_avsp.html> Prior; viseme units for the lips beside acoustic pseudo-diphones. [wiki: isca-andreobrecht97_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-andreobrecht97_avsp/article.md)
+8. <a id="ref-8"></a>Neti, C., Potamianos, G., Luettin, J., Matthews, I., Glotin, H., Vergyri, D., et al. “Audio-Visual Speech Recognition (Final Workshop 2000 Report).” *IDIAP Research Report RR-00-35 (JHU CLSP summer workshop 2000)*, 2000. <https://publications.idiap.ch/attachments/reports/2000/rr00-35.pdf> Prior; cited by the target as ref. 1; large-vocabulary audio-visual recognition, viseme-based context questions for visual models. [wiki: oa-W3099202502](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/oa-W3099202502/article.md)
