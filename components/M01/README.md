@@ -58,6 +58,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The same 41 prior lip-reading or audio-visual recognizers as the M04 topic, dated against 2010-09, classified by whether the training set contains speech produced while the talker hears noise (Lombard or multi-style training). Boundary: noise added to recorded audio is not Lombard training; audio-only and body-conducted recognizers are outside the population but the same group's earlier Lombard training for a body-conducted microphone (eurasip2007-heracleous-tissue-conductive) is named as a same-group prior; versions count once.
 - Used in: [Investigating the Lombard Effect Influence on End-to-End Audio-Visual Speech Recognition](../../reviews/investigating-the-lombard-effect-influence-on-end-to-end-audio-visual-speech-recognition/), [Investigating the role of the Lombard reflex in visual and audiovisual speech recognition](../../reviews/investigating-the-role-of-the-lombard-reflex-in-visual-and-audiovisual-speech-recognition/)
 
+## mandarin-video-to-speech-training-corpus
+
+- Table: [`mandarin-video-to-speech-training-corpus.csv`](mandarin-video-to-speech-training-corpus.csv) (3882 slot-filled, 165 pattern match, usual design in 32, 3 read in full)
+- Inclusion rule: Video-to-speech systems of the same filtered population (speech synthesized from lip or face video alone at test), labelled from the main text (reference list removed) by whether the synthesizer is trained and tested on Mandarin video (CMLR, CN-CVS or other Mandarin corpora) or only on English or other non-Mandarin corpora. Boundary: Mandarin lip reading without speech synthesis (for example LRW-1000 word recognition) and mentions of Chinese speakers or authors do not count; versions counted once; the CN-CVS corpus paper is a dataset paper outside the collection and its synthesizer is unclassified.
+- Used in: [Integrated visual transformer and flash attention for lip-to-speech generation GAN](../../reviews/integrated-visual-transformer-and-flash-attention-for-lip-to-speech-generation-gan/)
+
 ## silent-reading-decoding-per-reader-data-volume
 
 - Table: [`silent-reading-decoding-per-reader-data-volume.csv`](silent-reading-decoding-per-reader-data-volume.csv) (3882 slot-filled, 22 pattern match, usual design in 16, 7 read in full)

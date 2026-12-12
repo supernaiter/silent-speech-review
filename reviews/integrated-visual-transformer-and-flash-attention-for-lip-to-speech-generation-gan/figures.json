@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "CN-CVS single speaker (Mandarin); GRID"
+     ],
+     "field": "English or other non-Mandarin corpora only",
+     "n": 33,
+     "matched": 32,
+     "verdict": "standard",
+     "note": "Mandarin synthesis prior: LipSound2 on CMLR (2021)."
+    },
+    "M02": {
+     "choice": [
+      "L1 mel loss, GAN loss, contrastive sync loss"
+     ],
+     "field": "Acoustic targets from paired audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Losses taken from VCA-GAN."
+    },
+    "M03": {
+     "choice": [
+      "Trained from scratch; tuned on GRID"
+     ],
+     "field": "Single training schedule",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Tuning split unstated (Table 1)."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech, audio muted"
+     ],
+     "field": "Overt speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio removed at test."
+    },
+    "M05": {
+     "choice": [
+      "Face video, lip region"
+     ],
+     "field": "Lip or face crop",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Crop size unstated."
+    },
+    "M06": {
+     "choice": [
+      "Swin global encoder; flash attention in VCA-GAN generator"
+     ],
+     "field": "Self-attention over the clip",
+     "n": 33,
+     "matched": 13,
+     "verdict": "standard",
+     "note": "Recurrent context swapped for Swin self-attention; FastLTS (2022) had a transformer front-end."
+    },
+    "M07": {
+     "choice": [
+      "No lexicon or LM"
+     ],
+     "field": "No lexicon or LM",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Speech synthesized directly; no text stage."
+    },
+    "M08": {
+     "choice": [
+      "PostNet to linear spectrogram, Griffin-Lim"
+     ],
+     "field": "Neural vocoder or spectrogram inversion",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Taken from VCA-GAN; Griffin-Lim is cited to a ResNet paper (ref. 17)."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "CN-CVS reference text unstated"
+     ],
+     "field": "Corpus transcripts as reference",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Original CN-CVS has no transcripts."
+    },
+    "M12": {
+     "choice": [
+      "STOI, ESTOI, PESQ, WER, MOS; copied baselines"
+     ],
+     "field": "Listener test plus objective scores",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Speaker, split, recognizer and listener count unstated."
+    },
+    "M13": {
+     "choice": [
+      "One RTX 3090; 18.24 ms inference"
+     ],
+     "field": "Laboratory GPU",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Input length behind the timing unstated."
+    }
+   }
+  }
+ ]
+}
