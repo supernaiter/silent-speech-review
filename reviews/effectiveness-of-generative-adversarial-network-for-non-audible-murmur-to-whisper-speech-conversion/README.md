@@ -144,12 +144,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Acoustic, whisper & wearable motion sensors
 
+- [Simulation Experiment of BCI Based on Imagined Speech EEG Decoding](../simulation-experiment-of-bci-based-on-imagined-speech-eeg-decoding/) (2017). No comparable result then or now: a 0.009 edit distance on synthetic sequences. Test sequences reuse training trials, so it does not show that imagined sentences can be decoded from EEG.
 - [End-to-End Silent Speech Recognition with Acoustic Sensing](../end-to-end-silent-speech-recognition-with-acoustic-sensing/) (2021). Standard on sensing and decoding: phone-sonar phase features and an attention decoder work on 54 mouthed sentences of 29 words; the cross-user claim rests on tuning data that include the test users.
 - [EarCommand: "Hearing" Your Silent Speech Commands In Ear](../earcommand-hearing-your-silent-speech-commands-in-ear/) (2022). Earphone SSI senses ear-canal deformation with inaudible in-ear echoes to recognize silently mouthed commands; abstract reports 10.02% WER on 32 word commands and 12.33% on 25 sentence commands.
 - [Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor](../machine-learning-methods-for-automatic-silent-speech-recognition-using-a-wearable-graphene-strain-ga/) (2022). Below the field at publication: 55% on 15 words from one throat strain gauge and one person, where EMG had reached 95.13% on 65 words. Voiced or mouthed is never stated.
 - [Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces](../ultrathin-crystalline-silicon-based-strain-gauges-with-deep-learning-algorithms-for-silent-speech-in/) (2022). Eight silicon strain channels and a 3D CNN are standard; two pooled speakers and no seeds put the test behind; a held-out set reaches 56% before adaptation.
 - [EchoSpeech: Continuous Silent Speech Recognition on Minimally-obtrusive Eyewear Powered by Acoustic Sensing](../echospeech-continuous-silent-speech-recognition-on-minimally-obtrusive-eyewear-powered-by-acoustic/) (2023). Glasses-mounted inaudible FMCW sonar recognizes silent speech from facial skin echoes: 4.5% WER on 31 commands and 6.1% on connected digits in 12 users, with walking/noise tests and a 73.3 mW demo.
-- [HPSpeech: Silent Speech Interface for Commodity Headphones](../hpspeech-silent-speech-interface-for-commodity-headphones/) (2023). First silent-command interface using an over-ear headphone's own speakers: about 90% on 8 music commands per user, but with exaggerated mouthing, added microphones and noise cancellation off.
 
 ---
 

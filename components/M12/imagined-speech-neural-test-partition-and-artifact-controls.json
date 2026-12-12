@@ -5151,6 +5151,7 @@
   "decoding-imagined-speech-from-eeg-using-transfer-learning",
   "decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents",
   "neural-speech-decoding-for-amyotrophic-lateral-sclerosis",
+  "simulation-experiment-of-bci-based-on-imagined-speech-eeg-decoding",
   "speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning"
  ],
  "at_target_time_speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning": {
@@ -5806,5 +5807,106 @@
   "pattern_counts": [],
   "metric_pattern": "(?i)accuracy",
   "better": "higher"
- }
+ },
+ "inclusion_rule_simulation-experiment-of-bci-based-on-imagined-speech-eeg-decoding": "Same population as the topic table (electrophysiological decoders of imagined, covert or inner speech), restricted to studies first public before 2016-11-22: the 7 priors listed for the 2016-05 target (Suppes 1997, Deng 2010, Torres-Garcia 2012, Leuthardt 2011, Pei 2011, Martin 2014, Ikeda 2014) plus Martin 2016, Yoshimura 2016 and Mohanchandra 2016, and DaSalla 2009 (target ref. [8], the source of the target's data, without source text in the collection). Narrower than the M06 setting because the target imitates imagined-speech trials; overt and perceived-speech decoders are left out. Design compared: whether the trials that form test inputs are kept apart from the trials used for training (k-fold, leave-one-out, fixed partition, odd/even split or online test) or the same trials are recycled. Boundary: versions once; synthetic-data studies excluded.",
+ "at_target_time_simulation-experiment-of-bci-based-on-imagined-speech-eeg-decoding": {
+  "window": "target first public 2017-05 (arXiv:1705.07771v1, 2017-05-22, the only version); prior before 2016-11-22; [concurrent] 2016-11-22 to 2017-11-22; [later] after 2017-11-22",
+  "prior_unique": 11,
+  "classified_unique": 10,
+  "prior_pids": [
+   "pmc-25146-brainwave",
+   "doi-10.1088-1741-2560-7-4-046006",
+   "doi-10.5220-0003769603700373",
+   "doi-10.1088-1741-2560-8-3-036004",
+   "pmc-3772685-vowelcons",
+   "doi-10.3389-fneng.2014.00014",
+   "pmc-3945950-covertvowel",
+   "doi-10.1038-srep25803",
+   "pmc-4853397-covertvowel",
+   "doi-10.1007-s41133-016-0001-z"
+  ],
+  "unclassified": [
+   "DaSalla 2009 (no source text in the collection)"
+  ],
+  "design_counts_prior": {
+   "test_trials_kept_apart_from_training_trials": 10,
+   "same_trials_recycled_for_test": 0
+  },
+  "labels": {
+   "pmc-25146-brainwave": "odd/even trial split for prototypes and test samples",
+   "doi-10.1088-1741-2560-7-4-046006": "trials partitioned into training and testing sets",
+   "doi-10.5220-0003769603700373": "10-fold cross-validation",
+   "doi-10.1088-1741-2560-8-3-036004": "online control on new trials",
+   "pmc-3772685-vowelcons": "ten-fold cross-validation",
+   "doi-10.3389-fneng.2014.00014": "independent 10% test set",
+   "pmc-3945950-covertvowel": "15-fold cross-validation",
+   "doi-10.1038-srep25803": "leave-one-out cross-validation",
+   "pmc-4853397-covertvowel": "nested cross-validation",
+   "doi-10.1007-s41133-016-0001-z": "fivefold procedure"
+  },
+  "tier": "confirmed (one label per study at the passage that states the split)",
+  "known_item_recall": {
+   "seeds": [
+    "doi-10.1088-1741-2560-7-4-046006",
+    "doi-10.1038-srep25803"
+   ],
+   "found": 2,
+   "recall": 1.0,
+   "basis": "the imagined-speech decoders the target cites (refs. [9], [10]) that have source text"
+  }
+ },
+ "usual_approach_simulation-experiment-of-bci-based-on-imagined-speech-eeg-decoding": {
+  "design": "test trials kept apart from training trials (k-fold, leave-one-out or fixed partition)",
+  "n": 10,
+  "tier": "confirmed",
+  "population_unique": 11,
+  "classified": 10,
+  "pids": [
+   "doi-10.1088-1741-2560-7-4-046006",
+   "pmc-3772685-vowelcons",
+   "pmc-3945950-covertvowel",
+   "doi-10.1038-srep25803",
+   "pmc-25146-brainwave"
+  ]
+ },
+ "state_of_the_art_simulation-experiment-of-bci-based-on-imagined-speech-eeg-decoding": {
+  "pid": "arxiv-2002.03851",
+  "year": 2020,
+  "timing": "later",
+  "metric": "sentence decoding from real silent-reading EEG with a random 80/20 split of recordings and a held-out-subject test (trained on three subjects, tested on the fourth), 30 unique sentences",
+  "value": 92.55,
+  "unit": "% WER (held-out subject)"
+ },
+ "read_fulltext_simulation-experiment-of-bci-based-on-imagined-speech-eeg-decoding": [
+  {
+   "pid": "doi-10.1088-1741-2560-7-4-046006",
+   "role": "prior",
+   "loc": "Table 1 caption",
+   "quote": "The available trials are partitioned into training and testing sets and the classiﬁcation performance is the percentage of correctly classiﬁed testing trials."
+  },
+  {
+   "pid": "pmc-3772685-vowelcons",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "For each vowel, the classifier was constructed and evaluated using ten-fold cross-validation."
+  },
+  {
+   "pid": "pmc-3945950-covertvowel",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "This procedure was repeated 15 times, using all of the trials of all of the subgroups as testing trials once (15-fold cross-validation)."
+  },
+  {
+   "pid": "doi-10.1038-srep25803",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "Due to the limited number of trials, the classification performance was evaluated using a leave-one-out cross validation, where the test set was composed of one sample per class for each fold."
+  },
+  {
+   "pid": "arxiv-2002.03851",
+   "role": "sota",
+   "loc": "Sec. 6",
+   "quote": "observed a higher test time WER of 92.55 % for test set consisting of 30 unique sentences."
+  }
+ ]
 }
