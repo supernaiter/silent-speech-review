@@ -149,7 +149,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/) (2019). Deep 3D and flow each had priors, only their pairing was new; Kinetics pre-training is new and carries the gain, unrepeated; the margin over the published 83.0% is 1.07.
 - [Lip Reading Using Convolutional Neural Networks with and without Pre-Trained Models](../lip-reading-using-convolutional-neural-networks-with-and-without-data-augmentation/) (2019). 54.62% on AVLetters letters, about ten points below the best earlier same-split result without audio (65.13%); its model ranking is a test-set pick, its augmentation gain unsized.
 - [Lipper: Synthesizing Thy Speech using Multi-View Lipreading](../lipper-synthesizing-thy-speech-using-multi-view-lipreading/) (2019). Multi-view input and LPC/LSP regression are standard; the view gain shrinks to +2-6% on two held-out speakers. Evaluation lacks STOI/ESTOI, ASR WER and transcription.
-- [Modality Attention for End-to-End Audio-visual Speech Recognition](../modality-attention-for-end-to-end-audio-visual-speech-recognition/) (2019). Softmax modality attention is standard: learned stream weights and decoder-step modality attention came earlier, and the 0.05-0.53 point gain over WLAS has no spread.
+- [LipReading with 3D-2D-CNN BLSTM-HMM and word-CTC models](../lipreading-with-3d-2d-cnn-blstm-hmm-and-word-ctc-models/) (2019). Best GRID lip-reading result of mid-2019 (1.3% and 8.6% word error), earned by using whole words as CTC labels, which only works for GRID's closed 51-word vocabulary.
 
 ---
 

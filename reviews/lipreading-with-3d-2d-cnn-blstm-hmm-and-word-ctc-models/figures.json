@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Read GRID sentences; own Indian English corpus (81 speakers)"
+     ],
+     "field": "Read benchmark sentences",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M02": {
+     "choice": [
+      "Transcripts as character or word targets; HMM state alignments for the hybrid"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M03": {
+     "choice": [
+      "Supervised, word-to-sentence curriculum"
+     ],
+     "field": "Supervised training on the benchmark",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Curriculum taken from Chung et al."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech video"
+     ],
+     "field": "Voiced speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M05": {
+     "choice": [
+      "Lip crop, 100 x 50 RGB"
+     ],
+     "field": "Mouth-region crop video",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M06": {
+     "choice": [
+      "3D-2D-CNN, 48-d bottleneck, two BLSTMs; bottleneck BLSTM-HMM with frame duplication"
+     ],
+     "field": "3D-convolution front-end, bidirectional recurrent back-end, CTC (LipNet family)",
+     "n": 11,
+     "matched": 3,
+     "verdict": "standard",
+     "note": "Bottleneck features into a BLSTM were the same group's 2016 design; with characters the network trails LipNet on unseen speakers."
+    },
+    "M07": {
+     "choice": [
+      "CTC beam search, no language model; hybrid grammar not described"
+     ],
+     "field": "Beam search, often with a language model",
+     "matched": null,
+     "verdict": "missing",
+     "note": "The grammar in the hybrid's decoding graph is not described."
+    },
+    "M08": {
+     "choice": [
+      "Word labels (51 GRID words) in the CTC loss"
+     ],
+     "field": "Characters",
+     "n": 11,
+     "matched": 5,
+     "verdict": "ahead",
+     "note": "Same network: 3.2% to 1.3% (seen) and 15.2% to 8.6% (unseen) when characters are replaced by words."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": ""
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": ""
+    },
+    "M11": {
+     "choice": [
+      "Corpus transcripts as reference"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M12": {
+     "choice": [
+      "LipNet's GRID splits; no repeated runs"
+     ],
+     "field": "LipNet's GRID splits",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Table 4 does not name its split."
+    },
+    "M13": {
+     "choice": [
+      "Fewer parameters than LipNet claimed, no count"
+     ],
+     "field": "Parameter count sometimes reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No parameter count is given for the 'fewer parameters' claim."
+    }
+   }
+  }
+ ]
+}
