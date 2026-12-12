@@ -1014,6 +1014,37 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddin | 2026 |  |
 | Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddin | 2026 |  |
 
+## heard-speech-unit-eeg-selection-and-test-data
+
+- Table: [`heard-speech-unit-eeg-selection-and-test-data.csv`](heard-speech-unit-eeg-selection-and-test-data.csv) (6960 slot-filled, 316 pattern match, usual design in 3, 7 read in full)
+- Inclusion rule: Closed-set decoders that identify heard speech (phonemes, syllables, vowels, consonants, words, sentences or segments) from scalp EEG or MEG, with trained classifiers or templates, first public before 2022-05-16. Boundary: imagined, produced, read or typed speech, intracranial or animal recordings, envelope or spectrogram reconstruction scored by correlation, text generation, attention decoding, neurophysiology or ERP studies without a decoder, datasets without a decoder and reviews are excluded; versions of one study count once; works the target cites are screened by the same rule, including those with no source text in the collection. Prior = first public before 2021-05-16 (14 unique studies); [concurrent] 2021-05-16 to 2022-05-16. One population for M05, M06 and M12.
+- Used in: [Exploratory methods for high-performance EEG speech decoding](../../reviews/exploratory-methods-for-high-performance-eeg-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Discrimination of speech stimuli based on neuronal response phase patterns depends on acoustics but not comprehension | 2010 |  |
+| Extracting Different Levels of Speech Information from EEG Using an LSTM-Based Model | 2021 |  |
+| Phase patterns of neuronal responses reliably discriminate speech in human auditory cortex | 2007 |  |
+| Auditory cortex tracks both auditory and visual stimulus dynamics using low-frequency neuronal phase modulation | 2010 |  |
+| EEG phase patterns reflect the selectivity of neural firing | 2013 |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Brain wave recognition of words | 1997 |  |
+| Decoding Speech Perception by Native and Non-Native Speakers Using | 2013 |  |
+| EEG decoding of spoken words in bilingual listeners | 2015 |  |
+| Vowel decoding from single-trial speech-evoked electrophysiological responses: A feature-based machine learning approach | 2017 |  |
+| Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks | 2021 |  |
+| Subject-independent classification of Japanese spoken sentences by multiple frequency bands phase pattern of EEG response during speech perception | 2017 |  |
+| EEG-based classification of natural sounds reveals specialized responses to speech and music | 2020 |  |
+| A comparison of oscillatory characteristics in covert speech and speech perception tasks | 2020 |  |
+| Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks | 2021 |  |
+| Neural correlates of categorical perception of speech | 2021 |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset |  |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Data-driven machine learning models for decoding speech categorization from evoked brain responses | 2020 |  |
+| Exploratory methods for high-performance EEG speech decoding | 2021 |  |
+
 ## human-lipreader-baseline
 
 - Table: [`human-lipreader-baseline.csv`](human-lipreader-baseline.csv) (6960 slot-filled, 64 pattern match, usual design in 40, 116 read in full)
