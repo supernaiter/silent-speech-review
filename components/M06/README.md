@@ -7362,6 +7362,40 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Visual or audio-visual speech recognition studies (lip reading, VSR, AVSR; word or sentence level) whose ledger names lip reading, VSR, AVSR or an LRS/LRW benchmark. The design compared is whether facial or lip landmarks (coordinates, distances, contours, shape-model parameters) enter the recognizer as a feature stream next to or instead of pixels, and how that stream is encoded (graph convolution over landmarks versus other encoders). Boundary: landmarks used only to detect, align or crop the mouth do not count; a study counts under every design its full text names (upper bound, related-work mentions included); reviews count as pattern matches only; versions of one study count once.
 - Used in: [Landmark-Guided Cross-Speaker Lip Reading with Mutual Information Regularization](../../reviews/landmark-guided-cross-speaker-lip-reading-with-mutual-information-regularization/), [Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource](../../reviews/landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource/), [Lip Graph Assisted Audio-Visual Speech Recognition Using Bidirectional Synchronous Fusion](../../reviews/lip-graph-assisted-audio-visual-speech-recognition-using-bidirectional-synchronous-fusion/), [Lip Localization and Viseme Classification for Visual Speech Recognition](../../reviews/lip-localization-and-viseme-classification-for-visual-speech-recognition-alife/), [LIPCOORDNET: A Dual-Stream Deep Learning Architecture for Visual Speech Recognition Using Facial Landmarks](../../reviews/lipcoordnet-a-dual-stream-deep-learning-architecture-for-visual-speech-recognition-using-facial-landmarks/), [LipFormer: Learning to Lipread Unseen Speakers Based on Visual-Landmark Transformers](../../reviews/lipformer-learning-to-lipread-unseen-speakers-based-on-visual-landmark-transformers/), [Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech](../../reviews/lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech/), [MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling](../../reviews/mvib-lip-multi-view-information-bottleneck-for-visual-speech-recognition-via-time-series-modeling/), [NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Learning for Robust Visual Speech Recognition](../../reviews/nestlipgnn-a-hierarchical-graph-neural-network-framework-with-nested-multi-granularity-learning-for/), [Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconstruction](../../reviews/phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction/)
 
+## lip-reading-decision-fusion-of-visual-streams
+
+- Table: [`lip-reading-decision-fusion-of-visual-streams.csv`](lip-reading-decision-fusion-of-visual-streams.csv) (7345 slot-filled, 1545 pattern match, usual design in 11, 3 read in full)
+- Inclusion rule: Camera lip-reading, visual speech recognition or audio-visual speech recognition decoders first public before 2019-09 (prior to the target, first public 2020-03; [concurrent] 2019-09 to 2020-09) whose main text matches a voting, ensemble or decision-fusion term; each labelled from the matching passage: decision fusion across separately trained recognisers of different visual representations (visual-only), decision fusion of audio and video recognisers, other voting (class-pair, frame-label or pixel voting), or term named without fusing the study's own recognisers. Boundary: perception, synthesis, enhancement, facial-expression and voice-activity studies excluded; versions merged by title.
+- Used in: [A Silent Password Recognition Framework Based on Lip Analysis](../../reviews/a-silent-password-recognition-framework-based-on-lip-analysis/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Lip Localization and Viseme Classification for Visual Speech Recognition (ALiFE) |  |  |
+| Visual Words for Automatic Lip-Reading (PhD thesis, 204pp) |  |  |
+| Lip Reading Sentences in the Wild | 2017 |  |
+| End-To-End Visual Speech Recognition With LSTMs (ICASSP 2017) |  |  |
+| Visual Speech Recognition Using PCA Networks and LSTMs in a Tandem GMM-HMM System |  |  |
+| arxiv-1904.08248 |  |  |
+| Improvement of Three Simultaneous Speech Recognition By Using AV Integration and Scattering Theory for Humanoid | 2003 |  |
+| Development of Novel Lip-Reading Recognition Algorithm | 2017 |  |
+| Deep Complementary Bottleneck Features for Visual Speech Recognition | 2016 |  |
+| Visual-Only Recognition of Normal, Whispered and Silent Speech | 2018 |  |
+| On the Soft Fusion of Probability Mass Functions for Multimodal Speech Processing | 2011 |  |
+| Audio-visual speech-processing system for Polish applicable to human-computer interaction | 2018 |  |
+| Turbo Decoders for Audio-visual Continuous Speech Recognition | 2017 |  |
+| NTCD-TIMIT: A New Database and Baseline for Noise-Robust Audio-Visual Speech Recognition |  |  |
+| Voicing classification of visual speech using convolutional neural networks | 2015 |  |
+| isca-gan07_avsp |  |  |
+| An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition |  |  |
+| A link between cepstral shrinking and the weighted product rule in audio-visual speech recognition |  |  |
+| Problems associated with current area-based visual speech feature extraction techniques | 2005 |  |
+| Patch-based analysis of visual speech from multiple views | 2008 |  |
+| Two-Layered Audio-Visual Integration in Voice Activity Detection and Automatic Speech Recognition | 2010 |  |
+| Combining Multiple Views for Visual Speech Recognition | 2017 |  |
+| A Multimodal Sensor Fusion Architecture for Audio-Visual Speech Recognition | 2007 |  |
+| A Motion Based Approach for Audio-Visual Automatic Speech Recognition | 2011 |  |
+| Visual Speech Recognition using Histogram of Oriented Displacements | 2015 |  |
+
 ## lip-reading-recogniser-confusion-model-decoding
 
 - Table: [`lip-reading-recogniser-confusion-model-decoding.csv`](lip-reading-recogniser-confusion-model-decoding.csv) (7345 slot-filled, 62 pattern match, usual design in 1, 4 read in full)
