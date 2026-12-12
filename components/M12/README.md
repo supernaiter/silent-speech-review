@@ -1721,7 +1721,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`luleaa-inner-speech-word-set-class-set-and-chance.csv`](luleaa-inner-speech-word-set-class-set-and-chance.csv) (6960 slot-filled, 16 pattern match, usual design in 3, 5 read in full)
 - Inclusion rule: Word-level decoders evaluated on the Lulea eight-word social/numerical inner-speech recordings (OpenNeuro ds004196, separately recorded EEG and fMRI; ds006033, simultaneous EEG-fMRI), any modality and class subset; versions merged; dataset descriptors without a decoding result, reviews and analyses without a decoder excluded. Design compared: class set scored (eight words; four words of one category; two categories; word pairs; words plus non-word events) and whether chance is stated. prior = first public before 2025-04; [concurrent] 2025-04 to 2026-04 (target first public 2025-10, version of record); [later] after 2026-04.
-- Used in: [Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer on bimodal EEG-fMRI data](../../reviews/deep-learning-for-inner-speech-recognition-a-pilot-comparative-study-of-eegnet-and-a-spectro-tempora/)
+- Used in: [Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer on bimodal EEG-fMRI data](../../reviews/deep-learning-for-inner-speech-recognition-a-pilot-comparative-study-of-eegnet-and-a-spectro-tempora/), [Performance of data-driven inner speech decoding with same-task EEG-fMRI data fusion and bimodal models](../../reviews/performance-of-data-driven-inner-speech-decoding-with-same-task-eeg-fmri-data-fusion-and-bimodal-mod/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
