@@ -1,0 +1,12 @@
+{
+ "short": "Below the best earlier result on the Kumar EEG recordings (87.3/85.9/87.5% vs 90.1/85.1/89.4%); its band and lobe rankings rest on a random split of windows that shares recordings.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "10-class accuracy per category (characters / digits / objects), Kumar et al. envisioned-speech EEG recordings, 23 participants, 14 channels, random split of overlapping 250 ms windows",
+  "paper": "87.3% / 85.9% / 87.5% [@tripathi2022analysis]",
+  "prior_best": "90.1% / 85.1% / 89.4%, CNN-LSTM with majority vote, as listed in the target's Table IV [@kumar2021deep]",
+  "today": "99.40% / 99.17% / 99.29% under the same random window split [@elwasify2026eeg]",
+  "basis": "Same recordings, classes and window length; the earlier values are copied from Kumar and Scheme by the target, whose protocol the target does not state; the target is 0.8 points above on digits and 2.8 and 1.9 points below on characters and objects."
+ },
+ "position": "At publication the paper's 87.3%, 85.9% and 87.5% (ten characters, digits and objects, random split of overlapping windows) [@tripathi2022analysis] were below the best earlier result on the same recordings [@kumar2018envisioned], 90.1%, 85.1% and 89.4% for the CNN-LSTM with majority vote of Kumar and Scheme [@kumar2021deep] as the paper's Table IV lists it; today the best figures under the same split are 99.40%, 99.17% and 99.29% [@elwasify2026eeg] [later]. The changed component is the input (M06), a 4-15 Hz band stop chosen from per-band runs and fed to the CNN-LSTM of Kumar and Scheme; per-band accuracy comparisons for imagined speech already existed [@chengaiyan2020identification; @jahangiri2018relative; @wang2018decoding], so it is standard. The band stop changes accuracy by +0.11, -0.08 and +0.52 points against the unfiltered input<!--calc-->, within the noise of one seed. The evaluation (M12) undoes the paper's two named conclusions: band and lobe rankings are measured on windows of one 10 s recording per class per participant, split at random, so they rank how well each input identifies a recording. Under participant-wise folds a [later] study finds alpha the most useful single band [@trier2026decoding], a band this paper discards."
+}
