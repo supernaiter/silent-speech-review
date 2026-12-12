@@ -823,7 +823,8 @@
   "timing": "concurrent"
  },
  "used_by": [
-  "a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding"
+  "a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding",
+  "brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models"
  ],
  "tally": {
   "slot_filled_unique": 119,
@@ -849,5 +850,87 @@
   "unread": 0,
   "confirmed_unique": 5,
   "known_item_recall": 0.86
+ },
+ "inclusion_rule_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": "Published population (sentence decoders scored on the Brain-to-Text '24 or '25 holdouts, versions merged) dated against 2024-11. Design compared: the use-time language stage after the phoneme decoder, and for an LLM that merges candidates, what it reads (candidate transcriptions only, or transcriptions plus decoded phoneme sequences) and how it is adapted (fine-tuned or in-context). Cross-signal check: LLM merging of several decoder outputs in any non-acoustic text decoder before 2024-05, taken from the topic table of LLM transcript correction.",
+ "window_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": "target first public 2024-11 (arXiv v1, 16 Nov 2024): prior before 2024-05, [concurrent] 2024-05 to 2025-05, [later] after 2025-05",
+ "population_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": [
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "first_public": "2023-01",
+   "timing": "prior",
+   "design": "5-gram then OPT rescoring; no LLM merge"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "first_public": "2024-03",
+   "timing": "prior",
+   "design": "5-gram, then fine-tuned GPT-3.5 merging top-1 transcriptions of 10 decoders; transcriptions only"
+  },
+  {
+   "pid": "arxiv-2406.11568",
+   "first_public": "2024-06",
+   "timing": "concurrent",
+   "design": "LLM as end-to-end text decoder"
+  },
+  {
+   "pid": "arxiv-2412.17227",
+   "first_public": "2024-12",
+   "timing": "concurrent",
+   "design": "benchmark report; 2nd place Llama-2 selection of two candidates; 3rd LISA; 1st the target"
+  }
+ ],
+ "usual_approach_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": {
+  "design": "n-gram language model at use time, followed by LLM rescoring or merging",
+  "n": 2,
+  "tier": "confirmed",
+  "population_unique": 2,
+  "pids": [
+   "doi-10.1038-s41586-023-06377-x",
+   "arxiv-2403.05583"
+  ],
+  "note": "LLM merge of several decoders: 1 of 2 (Benster et al.); decoded phonemes given to the merging LLM: 0 of 2. Any non-acoustic signal before 2024-05: Benster et al. is the only LLM merge of several decoders in the LLM transcript-correction topic table."
+ },
+ "state_of_the_art_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": {
+  "pid": "arxiv-2603.14002",
+  "year": 2026,
+  "timing": "later",
+  "metric": "WER, B2T '24 holdout, noncausal Transformer, LLM merge of 10 seed candidates, mean of 10 seeds",
+  "value": 5.01,
+  "unit": "%"
+ },
+ "read_fulltext_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": [
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "prior",
+   "loc": "Sec. 4.5",
+   "quote": "Below are multiple candidate transcriptions, listed from most likely to least likely"
+  },
+  {
+   "pid": "arxiv-2412.17227",
+   "role": "prior",
+   "loc": "Sec. 4.2",
+   "quote": "the final output after model ensembling achieved a WER of 8.26%"
+  },
+  {
+   "pid": "arxiv-2603.14002",
+   "role": "sota",
+   "loc": "Sec. 4.3",
+   "quote": "WER across seeds with the noncausal Transformer was5.01%"
+  }
+ ],
+ "known_item_recall_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": {
+  "seeds": "Brain-to-Text '24 decoders cited by the target",
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "pids": [
+   "doi-10.1038-s41586-023-06377-x",
+   "arxiv-2403.05583"
+  ]
+ },
+ "tally_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": {
+  "population_unique_prior": 2,
+  "usual": "n-gram then LLM rescoring or merging, 2 of 2 (confirmed)",
+  "phoneme_input_to_merging_llm_prior": 0
  }
 }

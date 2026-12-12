@@ -991,7 +991,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`brain-to-text-benchmark-language-model.csv`](brain-to-text-benchmark-language-model.csv) (119 slot-filled, 14 pattern match, usual design in 4, 2 read in full)
 - Inclusion rule: Sentence decoders from intracortical recordings scored on the Brain-to-Text '24 or '25 hidden-label holdouts, or the benchmark baseline scored there, first public before 2025-05 (prior to the target's ±6-month window); reviews, competition descriptions, non-invasive, synthesis-only and analysis papers are excluded; versions of one study count once. Boundary: cross-subject and cross-species foundation models for motor decoding (NDT, POYO, cited in Sec. 2 of the target) and the concurrent POSSM decode no sentences on this benchmark, so the topic compares designs on the same task and test set. Design compared: the use-time language model (n-gram, LLM rescoring of n-gram hypotheses, LLM merging of a seed ensemble, or none).
-- Used in: [A cross-species neural foundation model for end-to-end speech decoding](../../reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/)
+- Used in: [A cross-species neural foundation model for end-to-end speech decoding](../../reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/), [Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models](../../reviews/brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

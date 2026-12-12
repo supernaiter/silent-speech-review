@@ -3237,6 +3237,148 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models",
   "decoding-the-decoder-contextual-sequence-to-sequence-modeling-for-intracortical-speech-decoding"
- ]
+ ],
+ "inclusion_rule_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": "Published population (decoders of the T12 attempted-speech recordings, Brain-to-Text '24 data, versions merged) dated against 2024-11. Design compared: the unit of the framewise CTC output layer: single phonemes or characters versus context-dependent units (diphones, triphones or grouped context classes) that are mapped back to phonemes. Boundary: an n-gram or biphone language model over phonemes is a language prior, not a context-dependent output unit. Absence check over neural text decoders of any recording type (ECoG, intracortical, sEEG, EEG, MEG): main-text keyword search for diphone, triphone, biphone, senone, context-dependent phone/unit/model and phone transition.",
+ "window_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": "target first public 2024-11 (arXiv v1, 16 Nov 2024): prior before 2024-05, [concurrent] 2024-05 to 2025-05, [later] after 2025-05",
+ "population_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": [
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "first_public": "2023-01",
+   "timing": "prior",
+   "design": "framewise monophone CTC (GRU)"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "first_public": "2024-03",
+   "timing": "prior",
+   "design": "framewise monophone CTC (10 LSTMs of the baseline code)"
+  },
+  {
+   "pid": "arxiv-2406.11568",
+   "first_public": "2024-06",
+   "timing": "concurrent",
+   "design": "monophone encoder, autoregressive LLM text decoder"
+  },
+  {
+   "pid": "arxiv-2412.17227",
+   "first_public": "2024-12",
+   "timing": "concurrent",
+   "design": "benchmark report; entries on the monophone GRU-CTC baseline, plus the target's diphone entry"
+  },
+  {
+   "pid": "arxiv-2501.09459",
+   "first_public": "2025-01",
+   "timing": "concurrent",
+   "design": "character CTC"
+  },
+  {
+   "pid": "arxiv-2506.05320",
+   "first_public": "2025-06",
+   "timing": "later",
+   "design": "monophone CTC"
+  },
+  {
+   "pid": "arxiv-2507.02800",
+   "first_public": "2025-07",
+   "timing": "later",
+   "design": "monophone CTC; reports a diphone model value supplied by the target's authors"
+  },
+  {
+   "pid": "arxiv-2511.21740",
+   "first_public": "2025-11",
+   "timing": "later",
+   "design": "monophone CTC, pretrained Transformer"
+  }
+ ],
+ "decisions_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": {
+  "note": "Every candidate keeps its published include or exclude decision; the 28 included records (versions of 14 studies) are re-dated above, and the remaining included studies first public after 2025-05 are [later]. The target is excluded from its own count."
+ },
+ "usual_approach_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": {
+  "design": "framewise single-phoneme CTC outputs",
+  "n": 2,
+  "tier": "confirmed",
+  "population_unique": 2,
+  "pids": [
+   "doi-10.1038-s41586-023-06377-x",
+   "arxiv-2403.05583"
+  ],
+  "note": "2 of 2 prior T12 decoders; context-dependent output units 0 of 2"
+ },
+ "absence_check_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": {
+  "claim": "no neural text decoder before 2024-05 uses context-dependent (diphone or triphone) output units",
+  "keyword_records_neural": 35,
+  "decoders_among_them_prior": 6,
+  "with_design": 0,
+  "decisions": {
+   "pmc-4464168-brain2text15 / doi-10.3389-fnins.2015.00217": "ECoG phone recognizer; one context-independent model per phone, context modelling rejected for lack of data (read at Sec. 4.1)",
+   "arxiv-1912.05869": "ECoG phone recognizer; context-independent monophones with a biphone language model",
+   "pmc-6667454-qa / pmc-6667454-qadecode": "ECoG question-answer decoder; phone transition probabilities in an HMM, context-independent phones",
+   "doi-10.5075-epfl-thesis-7740": "ECoG thesis; triphones discussed and set aside for overfitting",
+   "pmc-10560395-makin / doi-10.1038-s41593-020-0608-8": "ECoG word-sequence decoder; biphones mentioned only in discussion",
+   "pmc-4338752-segfeat": "triphone acoustic model used to label audio, not a neural output unit",
+   "other 26 records": "reviews, perception or neuroscience analyses, or first public after 2024-05 (including the target, the benchmark report, Feghhi et al. 2025)"
+  },
+  "cross_signal_note": "Context-dependent units are common in acoustic ASR and in HMM-era EMG, ultrasound and lip-reading recognizers; the target itself cites Schultz and Wand (2010) for EMG coarticulation modelling.",
+  "decoder_records_prior": 9,
+  "boundary": "Brain recordings only: context-dependent units exist earlier in EMG recognition (Schultz and Wand 2010, cited by the target), so the verdict is a first demonstration on brain recordings, not a new design across signals."
+ },
+ "state_of_the_art_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": {
+  "pid": "arxiv-2511.21740",
+  "year": 2025,
+  "timing": "later",
+  "metric": "PER, T12 validation partition, pretrained Transformer, phoneme CTC, no language model",
+  "value": 14.39,
+  "unit": "%"
+ },
+ "read_fulltext_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": [
+  {
+   "pid": "arxiv-2411.10657",
+   "role": "target",
+   "loc": "Table 6",
+   "quote": "DCoND 38.88 ± 0.17 16.08 ± 0.23 15.44± 0.46"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2015.00217",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "it requires substantially more training data than available in our ECoG setting"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "We fine-tuned LISA on an ensemble of 10× LSTM, running beam search using a 5-gram language model"
+  },
+  {
+   "pid": "arxiv-2412.17227",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "achieving an 8.00% word error rate."
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.12.002",
+   "role": "prior",
+   "loc": "Sec. 3.4",
+   "quote": "We refer to this system as “Context-Dependent (CD) Bundled PF system.”"
+  }
+ ],
+ "known_item_recall_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": {
+  "seeds": "T12 decoders cited by the target",
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "pids": [
+   "doi-10.1038-s41586-023-06377-x",
+   "arxiv-2403.05583"
+  ]
+ },
+ "tally_brain-to-text-decoding-with-context-aware-neural-representations-and-large-language-models": {
+  "population_unique_prior": 2,
+  "usual": "framewise single-phoneme CTC outputs, 2 of 2 (confirmed)",
+  "context_dependent_units_prior": 0,
+  "neural_keyword_records": 35,
+  "neural_prior_decoders_checked": 6
+ }
 }
