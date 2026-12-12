@@ -782,6 +782,7 @@
  },
  "used_by": [
   "articulatory-feature-prediction-from-surface-emg-during-speech-production",
+  "overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods",
   "speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning",
   "speech-synthesis-from-neural-decoding-of-spoken-sentences"
  ],
@@ -1066,5 +1067,101 @@
   "value": 35.82,
   "unit": "% accuracy",
   "timing": "later"
- }
+ },
+ "inclusion_rule_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": "Same rule as this table (a decoding pathway that first decodes an explicit articulatory representation from a non-acoustic signal and then converts it to acoustics or symbols), read at the target's date: prior = first public before 2022-12, [concurrent] 2022-12 to 2023-12. Also recorded: whether the articulatory reference is measured, inferred from the participant's audio by an inversion model, or borrowed from another speaker by time alignment, and the decoder family of the first stage.",
+ "decisions_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": {
+  "arxiv-1611.06986": "exclude: audio-visual recognition; \"intermediate\" refers to CTC peak timing, no articulatory representation in the pathway",
+  "arxiv-2305.03582": "exclude: Audio-visual variational autoencoder. Jaw and lips are an interpretation of latent factors, not a pathway that decodes an explicit articulatory representation",
+  "arxiv-2306.05374": "exclude: Only predicts ultrasound tongue images from EEG, with no next stage from articulation to speech (cites the target paper as motivation)",
+  "arxiv-2505.13814": "include: later (2025), surface EMG to articulatory features to waveform",
+  "arxiv-2512.04618": "exclude: matched only a sentence citing the target as related work; no articulatory intermediate in its own pathway",
+  "arxiv-2603-12279-icbci": "exclude: Review of intracranial BCIs. Only lists articulatory intermediate representations as a category of methods",
+  "arxiv-2603.12279": "exclude: Another version of the same review",
+  "arxiv-2609-36736-bcreview": "exclude: Review of speech BCIs. Only cites the target paper as reference 81",
+  "arxiv-2609-36736-speechbcirev": "exclude: Another version of the same review",
+  "arxiv-2609.36736": "exclude: Another version of the same review",
+  "doi-10.1016-j.celrep.2026.117162": "exclude: Word and sentence decoding from intracortical arrays. An analysis showing that 6v activity clusters by articulatory movement; does not decode articulation as an",
+  "doi-10.1038-s41467-023-42555-1": "exclude: Phoneme decoding from µECoG. Only states as future work that using articulatory features as an intermediate could improve results further",
+  "doi-10.1038-s41586-019-1119-1": "include: prior (bioRxiv 2018-11), ECoG to audio-inferred articulatory trajectories (bLSTM) to acoustics",
+  "doi-10.1088-1741-2552-abbfef": "exclude: English decoding from intracortical arrays. Articulatory intermediate representations are only listed as related work (the target paper)",
+  "doi-10.1088-1741-2552.ae4cca": "exclude: Later (2026). Reconstructs articulatory features across speakers from public EMA, but builds no next stage to acoustics or speech (boundary case with no next st",
+  "doi-10.1101-2025.08.12.668516": "exclude: Preprint of doi-10.1016-j.celrep.2026.117162. Same reason",
+  "doi-10.1101-2025.10.08.680888": "exclude: Preprint of doi-10.1088-1741-2552.ae4cca. Same reason",
+  "doi-10.1109-msp.2024.3484629": "exclude: Review of generative AI and BCI. Only describes the target paper's two-stage design",
+  "doi-10.21203-rs.3.rs-9916752.v1": "exclude: MEG decoding of phoneme sentences. Articulatory intermediate representations are only mentioned as related work",
+  "doi-10.3389-fnhum.2023.1124065": "target",
+  "doi-10.3390-s23125575": "exclude: Review of speech and handwriting BCIs. Only describes the target paper's two-stage design",
+  "isca-bukmaier14_interspeech": "exclude: Phonetic comparison of EMA and acoustics. Has no decoding pathway",
+  "isca-csapo17_ussynth": "exclude: Input is ultrasound tongue images (articulatory measurement itself); no articulatory representation is decoded as an intermediate",
+  "isca-csapo23-eegus": "exclude: Another version of the same study as arxiv-2306.05374. EEG to tongue images only, with no next stage",
+  "isca-csapo23_interspeech": "exclude: Another version of the same study as arxiv-2306.05374. EEG to tongue images only, with no next stage",
+  "isca-lee26b-rtmrieeg": "exclude: Paper on a dataset of simultaneous rtMRI, EEG and EMG recordings; builds no decoding pathway",
+  "isca-richmond13_interspeech": "exclude: Input is acoustic (acoustics→articulatory inversion→synthesis); not decoding from a non-acoustic signal",
+  "isca-saha19_interspeech": "include: prior (2019-04), imagined-speech scalp EEG to phonological categories, then to words",
+  "isca-sudhakar14_interspeech": "exclude: Input is acoustic (acoustics→articulatory estimation→phoneme recognition)",
+  "isca-yan23_interspeech": "exclude: Integration of Japanese EMA corpora. Describes a neural→articulatory→speech concept as background, but itself deals with the correspondence between acoustics an",
+  "pmc-10303480-speechhand": "exclude: Another version of the same review",
+  "pmc-10326283-lineardecode": "target (version of doi-10.3389-fnhum.2023.1124065)",
+  "pmc-10326283-overtdec": "target (version of doi-10.3389-fnhum.2023.1124065)",
+  "pmc-10628285-uecog": "exclude: Another version of doi-10.1038-s41467-023-42555-1. Same reason",
+  "pmc-11581396-whisper-eeg-context": "exclude: Comparison of EEG during listening with speech recognition models. Articulatory features appear only in explaining theories of language processing",
+  "pmc-12333864-b2content": "exclude: Another version of the same review",
+  "pmc-12333864-bci20": "exclude: Another version of the same review",
+  "pmc-12363778-anarthria-ibci": "exclude: Another version of the same study. Articulation is an object of analysis, not an intermediate in the decoding pathway",
+  "pmc-13335209-anarthria": "exclude: Another version of the same study",
+  "pmc-13335209-celrep": "exclude: Another version of the same study",
+  "pmc-13335209-ibcilong": "exclude: Another version of the same study",
+  "pmc-13335209-intended-bci": "exclude: Another version of the same study",
+  "pmc-8293867-dorsal": "exclude: Another version of doi-10.1088-1741-2552-abbfef",
+  "pmc-9714519-speechsynth": "exclude: Separate folder of the target paper (same author manuscript XML, SHA-256 match). Counted as one item as a version duplicate",
+  "arxiv-2412.13387": "exclude: [concurrent] (2024-12). EMG-to-speech through a self-supervised speech-unit intermediate; audio-estimated EMA is a parallel pre-training modality, not an interm"
+ },
+ "design_counts_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": {
+  "prior_population_unique": 2,
+  "prior_neural": 2,
+  "prior_intracranial": 1,
+  "prior_intracranial_pids": [
+   "doi-10.1038-s41586-019-1119-1"
+  ],
+  "prior_reference_from_participant_audio_inversion": 1,
+  "prior_reference_from_other_speaker_alignment": 0,
+  "prior_linear_first_stage": 0,
+  "concurrent": 0,
+  "intracranial_synthesis_population_prior": 17,
+  "note": "articulatory intermediate in 1 of 17 prior intracranial speech synthesizers (decoder-architecture population)"
+ },
+ "usual_approach_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": {
+  "design": "no articulatory intermediate; the one prior intracranial instance infers articulation from the participant's audio and decodes it with a bLSTM",
+  "n": 1,
+  "of": 17,
+  "tier": "confirmed (unique studies, text-verified) within the decoder-architecture population"
+ },
+ "state_of_the_art_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": {
+  "pid": "doi-10.1038-s41586-019-1119-1",
+  "year": 2019,
+  "metric": "direct decoder MCD 0.54 dB worse than the articulatory route, same participants (ECoG, bLSTM)",
+  "value": 0.54,
+  "unit": "dB MCD",
+  "timing": "prior"
+ },
+ "read_fulltext_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": [
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "We found a clear advantage in explicitly modeling articulatory kinematics as an intermediate step over decoding acoustics directly from the ECoG signals."
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "Because articulatory tracking of continuous speech was not feasible in our clinical setting, we used a statistical approach to estimate vocal tract kinematic trajectories (movements of the lips, tongue, and jaw) and other physiological features (e.g. manner of articulation) from audio recordings."
+  },
+  {
+   "pid": "pmc-5864145-vsmcvowel",
+   "role": "prior",
+   "loc": "Methods: Decoding of kinematic parameters from vSMC HG",
+   "quote": "we built L 1 -regularized linear models to relate vSMC HG to articulator kinematics within 100 ms time windows that tiled the trial"
+  }
+ ]
 }

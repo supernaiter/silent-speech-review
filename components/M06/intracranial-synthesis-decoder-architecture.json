@@ -2870,6 +2870,7 @@
  "used_by": [
   "generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co",
   "neural-decoding-of-overt-speech-from-ecog-using-vision-transformers-and-contrastive-representation-l",
+  "overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods",
   "speech-synthesis-from-ecog-using-densely-connected-3d-convolutional-neural-networks",
   "speech-synthesis-from-intracranial-stereotactic-electroencephalography-using-a-neural-vocoder",
   "towards-closed-loop-speech-synthesis-from-stereotactic-eeg-a-unit-selection-approach"
@@ -3978,5 +3979,604 @@
   "recall": 1.0,
   "missed": []
  },
- "chronology_note_speech-synthesis-from-intracranial-stereotactic-electroencephalography-using-a-neural-vocoder": "Angrick 2024 moved from concurrent to prior (medRxiv posted 2023-07-01)."
+ "chronology_note_speech-synthesis-from-intracranial-stereotactic-electroencephalography-using-a-neural-vocoder": "Angrick 2024 moved from concurrent to prior (medRxiv posted 2023-07-01).",
+ "inclusion_rule_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": "Human decoders that reconstruct continuous speech acoustics (spectrogram, cepstral, vocoder or formant parameters, or waveform) from intracranial recordings (ECoG, sEEG, intracortical arrays) during overt, attempted, mimed or imagined speech production, drawn from the keyword pool of this table plus the decoders the target cites; versions merged; heard-speech reconstruction, text or phoneme decoders, classifiers, encoding studies, reviews and non-intracranial signals excluded. Classified by the regression model the study runs (deep network; linear, including Kalman filter and LDA on quantized spectral bins; unit selection) and, for linear decoders, whether partial least squares or a comparison of several linear variants is run. Prior = first public before 2022-12; [concurrent] 2022-12 to 2023-12 (target first public 2023-06).",
+ "target_time_population_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": {
+  "definition": "Human decoders that reconstruct continuous speech acoustics (spectrogram, cepstral, vocoder or formant parameters, or waveform) from intracranial recordings (ECoG, sEEG, intracortical arrays) during overt, attempted, mimed or imagined speech production, drawn from the keyword pool of this table plus the decoders the target cites; versions merged; heard-speech reconstruction, text or phoneme decoders, classifiers, encoding studies, reviews and non-intracranial signals excluded. Classified by the regression model the study runs (deep network; linear, including Kalman filter and LDA on quantized spectral bins; unit selection) and, for linear decoders, whether partial least squares or a comparison of several linear variants is run. Prior = first public before 2022-12; [concurrent] 2022-12 to 2023-12 (target first public 2023-06).",
+  "cutoff": "prior = first public before 2022-12",
+  "prior_population_unique": 17,
+  "concurrent_unique": 5,
+  "tier": "keyword pool screened; designs labelled per study from method passages",
+  "studies": [
+   {
+    "pid": "doi-10.1371-journal.pone.0008218",
+    "all_pids": [
+     "doi-10.1371-journal.pone.0008218",
+     "pmc-2784218-wireless",
+     "pmc-2784218-wirelesssynth"
+    ],
+    "first_public": "2009-12",
+    "name": "Guenther 2009",
+    "signal": "intracortical",
+    "M06": "linear (Kalman filter)",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.3389-fneng.2014.00014",
+    "all_pids": [
+     "doi-10.3389-fneng.2014.00014"
+    ],
+    "first_public": "2014-05",
+    "name": "Martin 2014",
+    "signal": "ECoG",
+    "M06": "linear regression (one gradient-descent linear model)",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.25777-he41-jj63",
+    "all_pids": [
+     "doi-10.25777-he41-jj63"
+    ],
+    "first_public": "2015",
+    "name": "Chakrabarti 2015 (dissertation)",
+    "signal": "ECoG",
+    "M06": "linear regression (also a shallow ANN)",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1109-embc.2016.7591004",
+    "all_pids": [
+     "doi-10.1109-embc.2016.7591004"
+    ],
+    "first_public": "2016-08",
+    "name": "Herff 2016 (EMBC; no source text in the collection; design from citing papers)",
+    "signal": "ECoG",
+    "M06": "linear model",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ab0c59",
+    "all_pids": [
+     "doi-10.1088-1741-2552-ab0c59",
+     "doi-10.1101-478644",
+     "pmc-6822609-3dcnn"
+    ],
+    "first_public": "2018-11",
+    "name": "Angrick 2019 JNE (bioRxiv 2018-11)",
+    "signal": "ECoG",
+    "M06": "deep network (3D DenseNet)",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1038-s41586-019-1119-1",
+    "all_pids": [
+     "doi-10.1038-s41586-019-1119-1",
+     "pmc-9714519-speechsynth"
+    ],
+    "first_public": "2018-11",
+    "name": "Anumanchipalli 2019",
+    "signal": "ECoG",
+    "M06": "deep network (bLSTM)",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1016-j.neucom.2018.10.080",
+    "all_pids": [
+     "doi-10.1016-j.neucom.2018.10.080"
+    ],
+    "first_public": "2019-01",
+    "name": "Angrick 2019 Neurocomputing (no source text in the collection)",
+    "signal": "ECoG",
+    "M06": "deep network (CNN)",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.3389-fnins.2019.01267",
+    "all_pids": [
+     "doi-10.3389-fnins.2019.01267",
+     "pmc-6882773-b2speech",
+     "pmc-6882773-braintospeech"
+    ],
+    "first_public": "2019-11",
+    "name": "Herff 2019",
+    "signal": "ECoG",
+    "M06": "unit selection",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "isca-angrick20_interspeech",
+    "all_pids": [
+     "isca-angrick20_interspeech"
+    ],
+    "first_public": "2020-10",
+    "name": "Angrick 2020 Interspeech",
+    "signal": "ECoG",
+    "M06": "linear (LDA on quantized spectral bins)",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-abbfef",
+    "all_pids": [
+     "doi-10.1088-1741-2552-abbfef"
+    ],
+    "first_public": "2020-11",
+    "name": "Wilson 2020",
+    "signal": "intracortical",
+    "M06": "unit selection",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "pmc-8460739-realtimesynth",
+    "all_pids": [
+     "pmc-8460739-realtimesynth"
+    ],
+    "first_public": "2020-12",
+    "name": "Angrick 2021 Communications Biology (bioRxiv 2020-12)",
+    "signal": "sEEG",
+    "M06": "linear (LDA on quantized spectral bins)",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "arxiv-2111.01457",
+    "all_pids": [
+     "arxiv-2111.01457"
+    ],
+    "first_public": "2021-11",
+    "name": "Kohler 2021/2022",
+    "signal": "sEEG",
+    "M06": "deep network (recurrent encoder-decoder)",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1109-embc46164.2021.9629711",
+    "all_pids": [
+     "doi-10.1109-embc46164.2021.9629711"
+    ],
+    "first_public": "2021-11",
+    "name": "Angrick 2021 EMBC",
+    "signal": "sEEG",
+    "M06": "deep network (multi-input CNN)",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1038-s41597-022-01542-9",
+    "all_pids": [
+     "doi-10.1038-s41597-022-01542-9",
+     "doi-10.1101-2022.04.05.487183"
+    ],
+    "first_public": "2022-04",
+    "name": "Verwoert 2022 (dataset paper, bioRxiv 2022-04)",
+    "signal": "sEEG",
+    "M06": "linear regression",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1109-icassp43922.2022.9747300",
+    "all_pids": [
+     "doi-10.1109-icassp43922.2022.9747300"
+    ],
+    "first_public": "2022-05",
+    "name": "sEEG unit selection 2022",
+    "signal": "sEEG",
+    "M06": "unit selection",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1109-embc48229.2022.9871301",
+    "all_pids": [
+     "doi-10.1109-embc48229.2022.9871301"
+    ],
+    "first_public": "2022-07",
+    "name": "Berezutskaya 2022 EMBC",
+    "signal": "ECoG",
+    "M06": "deep network (GAN)",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ace8be",
+    "all_pids": [
+     "doi-10.1088-1741-2552-ace8be",
+     "pmc-10510111-berezutskaya"
+    ],
+    "first_public": "2022-08",
+    "name": "Berezutskaya 2023 JNE (bioRxiv 2022-08)",
+    "signal": "ECoG",
+    "M06": "deep network (DenseNet, seq2seq)",
+    "chronology": "prior",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1126-sciadv.adh0478",
+    "all_pids": [
+     "doi-10.1126-sciadv.adh0478",
+     "pmc-10256166-tonal-synth"
+    ],
+    "first_public": "2023-06",
+    "name": "Liu 2023",
+    "signal": "ECoG",
+    "M06": "deep network (CNN-LSTM)",
+    "chronology": "concurrent",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1038-s41586-023-06443-4",
+    "all_pids": [
+     "doi-10.1038-s41586-023-06443-4",
+     "pmc-10826467-avatarnp"
+    ],
+    "first_public": "2023-08",
+    "name": "Metzger 2023",
+    "signal": "ECoG",
+    "M06": "deep network (recurrent)",
+    "chronology": "concurrent",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1038-s41598-024-60277-2",
+    "all_pids": [
+     "doi-10.1038-s41598-024-60277-2",
+     "pmc-11053081-als-ecog-synth",
+     "pmc-11053081-onlinesyn"
+    ],
+    "first_public": "2023-07",
+    "name": "Angrick 2024 Scientific Reports (medRxiv 10.1101/2023.06.30.23291352, 2023-07-01)",
+    "signal": "ECoG",
+    "M06": "deep network (recurrent)",
+    "chronology": "concurrent",
+    "pls": false
+   },
+   {
+    "pid": "doi-10.1038-s42256-024-00824-8",
+    "all_pids": [
+     "doi-10.1038-s42256-024-00824-8",
+     "doi-10.1101-2023.09.16.558028",
+     "pmc-12965882-nmidecode"
+    ],
+    "first_public": "2023-09",
+    "name": "Chen 2024 Nature Machine Intelligence (bioRxiv 2023-09)",
+    "signal": "ECoG",
+    "M06": "deep network (3D ResNet, LSTM, Swin)",
+    "chronology": "concurrent",
+    "pls": false
+   },
+   {
+    "pid": "arxiv-2312.13600",
+    "all_pids": [
+     "arxiv-2312.13600"
+    ],
+    "first_public": "2023-12",
+    "name": "BrainTalker 2023",
+    "signal": "ECoG",
+    "M06": "deep network",
+    "chronology": "concurrent",
+    "pls": false
+   }
+  ]
+ },
+ "decisions_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": {
+  "arxiv-1908.05743-eegasr": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-1909.11919": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2111.01457": "prior | first public 2021-11 | Kohler 2021/2022",
+  "arxiv-2204.01725": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2207.06020": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2303.01758": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2305.14359": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2306.00489": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2310.04644": "exclude: heard-speech reconstruction (listening task)",
+  "arxiv-2311.05179": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2312.05814": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2312.09727": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2312.13600": "concurrent | first public 2023-12 | BrainTalker 2023",
+  "arxiv-2402.16996": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2405.08021": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2407.07595": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2409.00481": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2411.18888-areegwords": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2412.18839": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2506.04134": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2508.03166": "later | first public 2025-08 | MiSTR (2025-08)",
+  "arxiv-2508.18127": "exclude: position paper, no decoder",
+  "arxiv-2509.04507": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2509.04507-dualstg": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2509.25670-ltal2s": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2510.23969": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2510.27247": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2511.04691": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2512.04618": "later | first public 2025-12 | ECoG overt-speech decoding with vision transformers (2025-12)",
+  "arxiv-2512.16518": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2601.12436": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2602-01247-mechint": "later | first public 2026 | brain-to-speech interpretability (2026)",
+  "arxiv-2602.01247": "later | first public 2026 | brain-to-speech interpretability (2026)",
+  "arxiv-2602.01247-mib2s": "later | first public 2026 | brain-to-speech interpretability (2026)",
+  "arxiv-2602.06460": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2602.22597": "later | first public 2026 | vocalized/mimed/imagined sEEG representations (2026)",
+  "arxiv-2602.22597-vmi": "later | first public 2026 | vocalized/mimed/imagined sEEG representations (2026)",
+  "arxiv-2603.11877": "exclude: review, later",
+  "arxiv-2604.05751": "later | first public 2026-04 | same first two authors, Springer chapter (2026-04)",
+  "arxiv-2606-09667-xmask": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2606.31225": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "arxiv-2609-04455-b2snet": "later | first public 2026 | Brain2Speech-Net (2026)",
+  "arxiv-2609-31992-mechinterp": "later | first public 2026 | brain-to-speech interpretability (2026)",
+  "arxiv-2609-36736-speechbcirev": "exclude: review, later",
+  "arxiv-2609.04455": "later | first public 2026 | Brain2Speech-Net (2026)",
+  "arxiv-2609.04455-brain2speech": "later | first public 2026 | Brain2Speech-Net (2026)",
+  "arxiv-2609.31992": "later | first public 2026 | brain-to-speech interpretability (2026)",
+  "arxiv-2609.36736": "exclude: review, later",
+  "cvf-kim21-mabm": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1007-s13311-022-01190-2": "exclude: review",
+  "doi-10.1016-j.csl.2016.02.002": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1016-j.heares.2018.11.009": "exclude: perception study, no decoder",
+  "doi-10.1016-j.iccn.2026.104579": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1016-j.jphysparis.2017.07.002": "exclude: review",
+  "doi-10.1016-j.rlfa.2018.07.004": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1016-j.specom.2009.08.002": "exclude: review",
+  "doi-10.1016-j.specom.2010.01.001": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1038-s41586-019-1119-1": "prior | first public 2018-11 | Anumanchipalli 2019",
+  "doi-10.1038-s41586-023-06443-4": "concurrent | first public 2023-08 | Metzger 2023",
+  "doi-10.1038-s41586-025-09127-3": "later | first public 2024-08 | Wairagkar 2025 (bioRxiv 2024-08) | version of pmc-12369848-voice-synth-np",
+  "doi-10.1038-s41593-026-02456-0": "later | first public 2026 | imagined/overt speech motor dynamics (2026)",
+  "doi-10.1038-s41597-022-01542-9": "prior | first public 2022-04 | Verwoert 2022 (dataset paper with linear baseline)",
+  "doi-10.1038-s41597-025-04741-2": "exclude: sEEG dataset (2025) without a speech-acoustic synthesis decoder",
+  "doi-10.1038-s41597-026-07619-z": "exclude: perception dataset, later",
+  "doi-10.1038-s41598-018-37359-z": "exclude: heard-speech reconstruction",
+  "doi-10.1038-s41598-024-60277-2": "concurrent | first public 2023-07 | Angrick 2024 online synthesis ALS",
+  "doi-10.1038-s42003-019-0707-9": "exclude: non-human primate heard-speech decoding",
+  "doi-10.1038-s42003-025-08511-z": "exclude: review",
+  "doi-10.1038-s42256-024-00824-8": "concurrent | first public 2023-09 | Chen 2024 (bioRxiv 2023-09)",
+  "doi-10.1038-s44460-025-00010-2": "exclude: review, later",
+  "doi-10.1088-1741-2552-aae466": "exclude: perspective, no decoder",
+  "doi-10.1088-1741-2552-ab0c59": "prior | first public 2018-11 | Angrick 2019 (JNE; bioRxiv 2018-11)",
+  "doi-10.1088-1741-2552-abbfef": "prior | first public 2020-11 | Wilson 2020",
+  "doi-10.1088-1741-2552-ace8be": "prior | first public 2022-08 | Berezutskaya 2023 (JNE; bioRxiv 2022-08)",
+  "doi-10.1088-1741-2552-ae1ea2": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1093-jmp-jhac011": "exclude: ethics paper",
+  "doi-10.1101-2022.04.05.487183": "prior | first public 2022-04 | Verwoert 2022 (dataset paper with linear baseline) | version of doi-10.1038-s41597-022-01542-9",
+  "doi-10.1101-2023.09.16.558028": "concurrent | first public 2023-09 | Chen 2024 (bioRxiv 2023-09) | version of doi-10.1038-s42256-024-00824-8",
+  "doi-10.1101-2024.08.21.608927": "later | first public 2024-08 | Komeiji 2024 imagined ECoG transformer",
+  "doi-10.1101-2024.12.16.628596": "exclude: heard-speech reconstruction (listening task)",
+  "doi-10.1101-2025.05.27.656311": "exclude: concurrent articulatory-dynamics study, no acoustic synthesis decoder",
+  "doi-10.1101-478644": "prior | first public 2018-11 | Angrick 2019 (JNE; bioRxiv 2018-11) | version of doi-10.1088-1741-2552-ab0c59",
+  "doi-10.1109-access.2020.3026579": "exclude: review",
+  "doi-10.1109-access.2021.3062752": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1109-access.2025.3612004": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1109-embc46164.2021.9629711": "prior | first public 2021-11 | Electrode-shaft multi-input CNN 2021",
+  "doi-10.1109-embc48229.2022.9871301": "prior | first public 2022-07 | Berezutskaya 2022 (EMBC)",
+  "doi-10.1109-icassp43922.2022.9747300": "prior | first public 2022-05 | sEEG unit selection 2022",
+  "doi-10.1109-taslp.2017.2716178": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1109-taslp.2017.2752365": "exclude: review",
+  "doi-10.1111-ejn.14912": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1121-1.4978364": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1126-sciadv.abc6348": "exclude: perception study, no decoder",
+  "doi-10.1126-sciadv.adh0478": "concurrent | first public 2023-06 | Liu 2023 tonal synthesis",
+  "doi-10.1145-3290605.3300376": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1145-3544548.3580706": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.1186-s12911-026-03552-8": "exclude: review, later",
+  "doi-10.1227-neu.0000000000003360_251": "later | first public 2024-08 | Wairagkar 2025 (bioRxiv 2024-08) | version of pmc-12369848-voice-synth-np",
+  "doi-10.1371-journal.pbio.1001251": "exclude: heard-speech reconstruction",
+  "doi-10.1371-journal.pone.0008218": "prior | first public 2009-12 | Guenther 2009",
+  "doi-10.21437-interspeech.2014-449": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.3389-fnhum.2023.1124065": "target",
+  "doi-10.3389-fnhum.2023.1334742": "exclude: perception study, no decoder",
+  "doi-10.3389-fnins.2019.01267": "prior | first public 2019-11 | Herff 2019",
+  "doi-10.3390-s23125575": "exclude: review",
+  "doi-10.36244-icj.2024.1.6": "later | first public 2024-03 | Arthur and Csapo 2024 sEEG neural-vocoder synthesis",
+  "doi-10.3758-s13423-021-02009-5": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.5220-0005754100960105": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "doi-10.64898-2026.03.02.709171": "exclude: perception study, later",
+  "doi-10.7554-elife.109400": "exclude: heard-speech reconstruction, later",
+  "ib24-neural2speech": "exclude: non-invasive MEG/EEG project summary",
+  "iber24-pma2speech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "icphs2007-hueber-ouisper": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-agelfors98_icslp": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-akinrintoyo25_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-alradhi25-mistr": "later | first public 2025-08 | MiSTR (2025-08)",
+  "isca-alradhi25_interspeech": "later | first public 2025-08 | MiSTR (2025-08)",
+  "isca-arb01-hmmviseme": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-blanco98_icslp": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-bocquelet14_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-bocquelet15_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-cai11_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-dahmani19_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-davis07_avsp": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-dines09b_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-fagel09_avsp": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-fang12_eog": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-frye16_interspeech": "exclude: perception study, no decoder",
+  "isca-gaudrain09_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-ghosh26b-lipadapt": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-gudnason09_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-hofe11_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-hueber07_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-hueber08_segvocoder": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-hueber08b_phonerec": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-hueber11_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-hueber12_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-kolossa12_avenh": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-lee26r_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-liang25d-lightl2s": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-lorenzotrueba12_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-madany08_avsp": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-mattheyses11_avsp": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-morishima01-mmodal": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-nitta10_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-nitta11_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-qu19_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-rastogi25_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-siciliano03_avsp": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-thomas07-voctext": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-toth09_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-toth18-multitask": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-toth18_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-toth18_mtlussi": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-toussaint26_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-uttam19_interspeech": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-wu11_avsp": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "isca-yang15c_interspeech": "exclude: heard-speech reconstruction",
+  "isca-yang98e_icslp": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "mdpi-fi13070182": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "natneuro-02456-motordyn": "later | first public 2026 | imagined/overt speech motor dynamics (2026)",
+  "nemar-241-cerebvoice": "exclude: dataset, later",
+  "osf-ncdtp_v1": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "pmc-10256166-tonal-synth": "concurrent | first public 2023-06 | Liu 2023 tonal synthesis | version of doi-10.1126-sciadv.adh0478",
+  "pmc-10326283-lineardecode": "target (version of doi-10.3389-fnhum.2023.1124065)",
+  "pmc-10510111-berezutskaya": "prior | first public 2022-08 | Berezutskaya 2023 (JNE; bioRxiv 2022-08) | version of doi-10.1088-1741-2552-ace8be",
+  "pmc-10826467-avatarnp": "concurrent | first public 2023-08 | Metzger 2023 | version of doi-10.1038-s41586-023-06443-4",
+  "pmc-10835303-fravtest": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "pmc-10894270-fagan-lts": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "pmc-10980022-satrans-decode": "later | first public 2024-03 | Chen 2024 SwinTW (subject-agnostic transformer)",
+  "pmc-11053081-als-ecog-synth": "concurrent | first public 2023-07 | Angrick 2024 online synthesis ALS | version of doi-10.1038-s41598-024-60277-2",
+  "pmc-11053081-onlinesyn": "concurrent | first public 2023-07 | Angrick 2024 online synthesis ALS | version of doi-10.1038-s41598-024-60277-2",
+  "pmc-11106343-ecogtransformer": "later | first public 2024-05 | Komeiji 2024 covert ECoG transformer",
+  "pmc-11220857-lumina": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "pmc-11424044-ailistener": "exclude: evaluation-method study on existing synthesized output, no new decoder",
+  "pmc-11561076-icn-review": "exclude: review",
+  "pmc-12043648-synthutt": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "pmc-12333864-bci20": "exclude: review",
+  "pmc-12337102-sharedpercept": "exclude: concurrent sensorimotor activation study, no synthesis decoder",
+  "pmc-12369848-voice-synth-np": "later | first public 2024-08 | Wairagkar 2025 (bioRxiv 2024-08)",
+  "pmc-12412612-hsrm": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "pmc-12460843-linguistic-neural-decoding": "exclude: review",
+  "pmc-12816716-intelligent-throat": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "pmc-12860178-sravi-tl": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "pmc-12962650-dualpath": "exclude: heard-speech reconstruction, later",
+  "pmc-12965882-nmidecode": "concurrent | first public 2023-09 | Chen 2024 (bioRxiv 2023-09) | version of doi-10.1038-s42256-024-00824-8",
+  "pmc-12987850-anarthria-devices": "exclude: review, later",
+  "pmc-13060832-seegtrack": "exclude: perception study, later",
+  "pmc-13270037-vpcg-loudness": "later | first public 2026 | speech-mode encoding (2026)",
+  "pmc-13320234-priorexpo": "exclude: perception study, no decoder",
+  "pmc-13383455-aibrain2speech": "exclude: review, later",
+  "pmc-13383455-b2s": "exclude: review, later",
+  "pmc-13383455-b2srev": "exclude: review, later",
+  "pmc-13537912-semg_laryngectomy": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "pmc-13635214-ecogmand": "exclude: perception dataset, later",
+  "pmc-13635214-ecogtonal": "exclude: perception dataset, later",
+  "pmc-13635214-ecogtone": "exclude: perception dataset, later",
+  "pmc-13635214-tonalecog": "exclude: perception dataset, later",
+  "pmc-2784218-wireless": "prior | first public 2009-12 | Guenther 2009 | version of doi-10.1371-journal.pone.0008218",
+  "pmc-2784218-wirelesssynth": "prior | first public 2009-12 | Guenther 2009 | version of doi-10.1371-journal.pone.0008218",
+  "pmc-3269422-pasley": "exclude: heard-speech reconstruction",
+  "pmc-3269422-speechrecon": "exclude: heard-speech reconstruction",
+  "pmc-3637898-guenther": "exclude: overview of the Guenther 2009 system (version of an included study)",
+  "pmc-4424044-cogmotor": "exclude: review",
+  "pmc-5187421-restoration": "exclude: perception study, no decoder",
+  "pmc-5906041-kennedy": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "pmc-6351601-intelligible": "exclude: heard-speech reconstruction",
+  "pmc-6822609-3dcnn": "prior | first public 2018-11 | Angrick 2019 (JNE; bioRxiv 2018-11) | version of doi-10.1088-1741-2552-ab0c59",
+  "pmc-6882773-b2speech": "prior | first public 2019-11 | Herff 2019 | version of doi-10.3389-fnins.2019.01267",
+  "pmc-6882773-braintospeech": "prior | first public 2019-11 | Herff 2019 | version of doi-10.3389-fnins.2019.01267",
+  "pmc-8460739-realtimesynth": "prior | first public 2020-12 | Angrick 2021",
+  "pmc-9130409-bcispeechrev": "exclude: review",
+  "pmc-9714519-speechsynth": "prior | first public 2018-11 | Anumanchipalli 2019 | version of doi-10.1038-s41586-019-1119-1",
+  "pmc-9844948-vsricu": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "pmc-9959127-wav2lip-avsr": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "pmc-9967234-mobileavsr": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "sottovoce": "exclude: not an intracranial recording (lip/face video, ultrasound, articulography, EMG, scalp EEG/MEG, acoustic or other sensor)",
+  "tel-5219015-ecogthesis": "later | first public 2025-08 | ECoG overt-speech reconstruction thesis (2025-08)"
+ },
+ "cited_by_target_decisions_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": {
+  "doi-10.3389-fneng.2014.00014": "include: prior (2014-05), Martin 2014, linear spectrogram decoding of overt speech; outside the keyword pool",
+  "doi-10.1109-embc.2016.7591004": "include: prior (2016-08), Herff 2016, linear spectrogram decoding from ECoG; no source text in the collection",
+  "doi-10.1371-journal.pone.0008218": "include: prior (2009-12), Guenther 2009, Kalman-filter formant decoding",
+  "doi-10.1038-s41586-019-1119-1": "include: prior (2018-11), Anumanchipalli 2019",
+  "pmc-8460739-realtimesynth": "include: prior (2020-12), Angrick 2021",
+  "pmc-3269422-pasley": "exclude: heard-speech reconstruction (Pasley 2012)",
+  "pmc-6351601-intelligible": "exclude: heard-speech reconstruction (Akbari 2019)",
+  "pmc-5864145-vsmcvowel": "exclude: decodes measured articulator kinematics during vowels with L1-regularized linear models but has no acoustic stage (Conant 2018); deciding prior for the target's articulatory claim",
+  "pmc-5992088-articulkin": "exclude: encoding study (Chartier 2018)",
+  "Bouchard 2013 (Nature 495)": "exclude: encoding study",
+  "pmc-4464168-brain2text": "exclude: text decoding (Herff 2015)",
+  "Makin 2020 (Nat Neurosci 23)": "exclude: text decoding",
+  "doi-10.1056-nejmoa2027540": "exclude: word classification (Moses 2021)",
+  "Moses 2019 (Nat Commun 10)": "exclude: sentence classification",
+  "Metzger 2022 (Nat Commun 13)": "exclude: letter classification",
+  "pmc-4097188-mugler": "exclude: phoneme classification (Mugler 2014)",
+  "Tankus 2012, Ibayashi 2018, Kellis 2010": "exclude: vowel or word classification",
+  "Bocquelet 2014, 2016b, 2016c": "exclude: articulatory-to-acoustic synthesis from EMA, no neural input (same group)",
+  "Le Godais 2022 thesis (tel-03852448)": "thesis of the first author covering this work; the article is the version reviewed"
+ },
+ "design_counts_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": {
+  "population": 17,
+  "linear": 7,
+  "deep_network": 7,
+  "unit_selection": 3,
+  "linear_regression_on_continuous_targets": 4,
+  "linear_kalman": 1,
+  "linear_lda_on_quantized_bins": 2,
+  "pls": 0,
+  "pls_basis": "partial least squares named in none of the 15 prior studies with text; Herff 2016 and Angrick 2019 (Neurocomputing) labelled from citing papers",
+  "concurrent": 5,
+  "concurrent_deep_network": 5
+ },
+ "usual_approach_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": {
+  "design": "linear regression family and deep network regression, tied",
+  "n": 7,
+  "of": 17,
+  "tier": "pattern match (keyword pool), designs labelled per study",
+  "note": "linear 7, deep network 7, unit selection 3 of 17 prior; PLS 0; [concurrent] deep network 5 of 5"
+ },
+ "state_of_the_art_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": {
+  "pid": "doi-10.1101-2024.03.11.584533",
+  "year": 2024,
+  "metric": "spectrogram PCC, subject-specific, 8x8 ECoG only, 43 participants, words (SwinTW); not the target's Mel-cepstral sentence metric",
+  "value": 0.817,
+  "unit": "PCC",
+  "timing": "later"
+ },
+ "read_fulltext_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": [
+  {
+   "pid": "doi-10.3389-fneng.2014.00014",
+   "role": "prior",
+   "loc": "Decoding model and reconstruction procedure",
+   "quote": "The decoding model was a linear mapping between neural activity and the speech representation"
+  },
+  {
+   "pid": "doi-10.1038-s41597-022-01542-9",
+   "role": "prior",
+   "loc": "Technical Validation",
+   "quote": "While the linear regression approach captures speech and silent intervals very accurately, the finer spectral dynamics within speech are lost."
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ab0c59",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "In a study with six participants, we achieved correlations up to r = 0.69 between the reconstructed and original logMel spectrograms"
+  },
+  {
+   "pid": "doi-10.1101-2024.03.11.584533",
+   "role": "sota",
+   "loc": "Main Results",
+   "quote": "The subject-specific models using only low-density 8x8 ECoG data achieved high decoding Pearson Correlation Coefficient with ground truth spectrogram (PCC=0.817), over N=43 participants"
+  }
+ ],
+ "known_item_recall_overt-speech-decoding-from-cortical-activity-a-comparison-of-different-linear-methods": {
+  "seeds": [
+   "doi-10.1371-journal.pone.0008218",
+   "doi-10.3389-fneng.2014.00014",
+   "doi-10.1038-s41586-019-1119-1",
+   "pmc-8460739-realtimesynth"
+  ],
+  "seed_basis": "intracranial speech-acoustic decoders cited by the target that are in the collection",
+  "seeds_in_collection": 4,
+  "found": 3,
+  "recall": 0.75,
+  "missed": [
+   "doi-10.3389-fneng.2014.00014"
+  ]
+ }
 }
