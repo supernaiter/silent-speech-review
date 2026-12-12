@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best earlier LRW lip-reading result in 2020 (84.4% vs 84.33%), not the new best it claims; its memory-augmented Transformer back end is new, but its gain is never isolated.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "LRW 500-word word recognition, visual only, test set, top-1 accuracy, no word-boundary input, no extra labelled speech data",
+  "paper": "84.4%, one run",
+  "prior_best": "84.33% (15.67% top-1 error) [@stafylakis2018embeddings]; 85.2% with LRS2 pretraining [@courtney2019convlstm]",
+  "today": "93.2% without boundaries, mean of three seeds, audio-token targets in training [@ahn2024syncvsr]",
+  "basis": "Same benchmark, split, metric and no-boundary condition; the 0.07-point difference to the 2017 result is below the 0.1-point seed spread SyncVSR reports, and the paper's Table 1 lists neither earlier result."
+ },
+ "position": "At first public (2020-05) SpotFast's 84.4% top-1 accuracy on LRW without word boundaries [@wiriyathammabhum2020spotfast] was level with the best earlier matched result, 84.33% from Stafylakis and Tzimiropoulos [@stafylakis2018embeddings], and below the 85.2% that Courtney and Sreenivas reached after LRS2 pretraining [@courtney2019convlstm]; today SyncVSR reaches 93.2% under the same test condition [@ahn2024syncvsr], 8.8 points higher. The paper changes one component, the decoder (M06), and it is ahead by design: of the 16 earlier LRW decoders with source text, 0 hold a memory layer and 0 restrict a front-end pathway to a fixed temporal window (Appendix); the closest priors run two pathways over every frame [@weng2019twostream] [@wang2019multigrained]. The worth of that design is not shown: the abstract's 3.7-point gain for the memory-augmented lateral Transformers sets a front end trained for 10 epochs against the full system after 35 more, and no run removes the memory or the lateral links (Sec. 3.4, Table 2). The claimed new state of the art holds only against a Table 1 that omits both stronger earlier results, and its 0.3-point lead over two-stream I3D equals the spread among its own window sizes (80.4 to 80.7%, Table 2). Kinetics pretraining (M03) follows two-stream I3D [@weng2019twostream] and the centre window adds no boundary input at test (M07); both are standard."
+}

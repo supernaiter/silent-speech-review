@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "BBC TV speech (LRW)"
+  ],
+  "field": "Benchmark broadcast speech",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "From LRW.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Word labels, label-smoothed cross-entropy"
+  ],
+  "field": "Word-class labels",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "As in earlier LRW work.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Kinetics-400 SlowFast initialisation; three training phases"
+  ],
+  "field": "Training on LRW alone; Kinetics pretraining in earlier two-stream I3D work",
+  "n": 16,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Same recipe as two-stream I3D [@weng2019twostream].",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Pre-cut LRW word clips"
+  ],
+  "field": "Pre-cut word clips",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "From LRW.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "RGB mouth crops, 112 x 112"
+  ],
+  "field": "Mouth crops",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "RGB to match the pretrained model.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Two-pathway SlowFast front end (centre window + all frames); Transformers with product-key memory and lateral links"
+  ],
+  "field": "Recurrent back end, single-pathway front end, no memory layer (of 16 earlier LRW decoders)",
+  "n": 16,
+  "matched": 12,
+  "matched_tier": "confirmed",
+  "verdict": "ahead",
+  "note": "New design; its gain is not isolated.",
+  "sota": "93.2% without boundaries, audio-token targets [@ahn2024syncvsr]"
+ },
+ "M07": {
+  "choice": [
+   "No boundary input; fixed centre window sized from training-set word durations"
+  ],
+  "field": "No word-boundary input at test",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Uses LRW clip centring only.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "500-word class"
+  ],
+  "field": "Closed-set word class",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "LRW task.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRW labels"
+  ],
+  "field": "Corpus labels",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "From LRW.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Top-1 accuracy, one run per configuration"
+  ],
+  "field": "Top-1 accuracy on the LRW test set",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "No spread for a 0.3-point lead.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "4 GPUs for training; no size or speed figures"
+  ],
+  "field": "Not addressed",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark study.",
+  "sota": "–"
+ }
+}
