@@ -1,0 +1,43 @@
+{
+ "target": "isca-heckmann01-annhmm",
+ "first_public": "2001-09",
+ "window": "prior before 2001-03; [concurrent] 2001-03 to 2002-03; [later] after 2002-03",
+ "setting": "audio-visual speech recognizers (audio plus mouth video in, words or speech units out); one population for all slots",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M06"
+ ],
+ "inherited": {
+  "M01": "voiced number strings of one speaker",
+  "M02": "automatic forced-alignment labels from the group's 2000 paper",
+  "M04": "voiced speech",
+  "M05": "microphone plus chroma-key lip parameters",
+  "M07": "30-number dictionary",
+  "M08": "word sequence",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "AVNB95 corpus from the 2000 paper",
+  "M12": "WER over SNR",
+  "M13": "cost not reported"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "avsr-stream-weight-setting",
+   "inclusion_rule": "Audio-visual recognizers dated against 2001-09, labelled for how stream weights are set (automatic or trained, manually per condition, none or fixed, not stated); target-cited recognizers added.",
+   "pattern": "topic table, append-only",
+   "design_field": "stream weight rule",
+   "metric": "WER under added noise"
+  },
+  {
+   "slot": "M06",
+   "topic": "avsr-frame-classifier-hybrid",
+   "inclusion_rule": "The same population, labelled for the frame or state scorer (neural network or generative).",
+   "pattern": "topic table, append-only",
+   "design_field": "frame scorer",
+   "metric": "WER"
+  }
+ ]
+}

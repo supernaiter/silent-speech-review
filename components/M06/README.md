@@ -471,7 +471,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`avsr-frame-classifier-hybrid.csv`](avsr-frame-classifier-hybrid.csv) (7345 slot-filled, 1011 pattern match, usual design in 29, 4 read in full)
 - Inclusion rule: Recognizers that take both audio and mouth video and output words or speech units (perception, synthesis, enhancement, separation, lip-tracking-only and database-only studies, and visual-only or audio-only recognizers excluded; versions merged by title; recognizers the target cites added; target excluded), dated against 2005-09, each labelled for the frame or state scorer: SVM, neural network (TDNN, MLP, hybrid ANN/HMM) or generative HMM/Gaussian mixture. Boundary: SVMs used only for face or lip detection do not count.
-- Used in: [Audio-Visual Speech Recognition with a Hybrid SVM-HMM System](../../reviews/audio-visual-speech-recognition-with-a-hybrid-svm-hmm-system/)
+- Used in: [A hybrid ANN/HMM audio-visual speech recognition system](../../reviews/a-hybrid-ann-hmm-audio-visual-speech-recognition-system/), [Audio-Visual Speech Recognition with a Hybrid SVM-HMM System](../../reviews/audio-visual-speech-recognition-with-a-hybrid-svm-hmm-system/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
