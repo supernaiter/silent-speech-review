@@ -1,0 +1,868 @@
+{
+ "topic": "fmri-viewed-image-question-answering",
+ "slot": "M08",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "\\bNSD\\b|natural scenes dataset|brain[ -]caption|fmri[^|]{0,80}caption|caption[^|]{0,80}fmri|fmri-to-text|fmri.{0,40}(image|visual).{0,60}(text|sentence|language) (decod|generat)",
+ "scope": "ledger",
+ "fulltext_pattern": "(fMRI|BOLD|brain activit|brain signal|neural activit)[^.]{0,200}(question[- ]answering|\\bVQA\\b|answers? (to )?(the |a )?question)|(question[- ]answering|\\bVQA\\b)[^.]{0,200}(fMRI|brain activit|brain signal)",
+ "inclusion_rule": "fMRI decoders of activity evoked by viewed natural images whose output is language (generated or retrieved captions, descriptions, or answers to questions about the image), first public before 2023-12-10 (target first public 2024-06-10; [concurrent] 2023-12-10 to 2024-12-10); design compared: whether the decoder takes a question about the viewed image and returns an answer scored against reference answers. Boundary: image reconstruction and category or feature decoding without language output, language-stimulus decoders, EEG, MEG and intracranial decoders, yes/no communication by mental tasks, reviews and datasets excluded; versions merged; every decoder the target cites screened by the same rule.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 3760,
+  "slot_filled_unique": 3268,
+  "string_match_folders": 17,
+  "string_match_unique": 15,
+  "fulltext_only_folders": 4
+ },
+ "ledger_tally": {
+  "design_slot": "M08",
+  "design_slot_fill": 0.418,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "output_types=text",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2606.20696",
+     "doi-10.1101-2024.04.23.590673-mindcaption",
+     "doi-10.1101-2024.02.16.580578-vldm"
+    ]
+   },
+   {
+    "design": "output_types=semantic_representation",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1101-2024.04.23.590673-mindcaption",
+     "doi-10.1101-2024.02.16.580578-vldm"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=reconstructed language text (bleu-1 up to 34.95%)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "acl2026-pred-fmri"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=stimulus-identity/semantic retrieval from fmri",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2403.11771"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=semantic image + natural-language caption",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2405.17720"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=natural-language caption / qa answer",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2406.07584"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=generated sentence describing the semantic content of the viewed image",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2503.22697"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=generated text caption / decoded sentence",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2505.10356"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=512x512 reconstructed images of imagined stimuli + blip caption semantic match",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.15374-lfa"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=text",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.16739"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "accura|vqa",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "video identification accuracy % among 100 candidates (chance 1%, 6-subject avg)",
+   "value": 50,
+   "unit": "percent",
+   "raw": "",
+   "pid": "doi-10.1101-2024.04.23.590673-mindcaption",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "0.417",
+   "value": 0.417,
+   "unit": "accuracy",
+   "raw": "fQA accuracy CoCa-Large",
+   "pid": "arxiv-2406.07584",
+   "year": 2024,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-9310058-muecogarray",
+  "pmc-10813368-lockedin2",
+  "pmc-7007364-longtermstab",
+  "pmc-12730862-esmlang"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "acl2026-pred-fmri",
+   "key": "t:languagereconstructionwithbrainpredictivecodingfromfmridata",
+   "title": "Language Reconstruction with Brain Predictive Coding from fMRI Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "selines within- & cross-subject | task_encoding=natural_utterance | task_family=sentence_recognition | extra.Task.scope=fMRI-to-text language reconstruction of heard speech | target_population=general_population | intended_use_cases=research_of_inner_s",
+   "decision": "exclude",
+   "reason": "language stimuli (heard speech), outside the boundary",
+   "design": null,
+   "first_public": "2026"
+  },
+  {
+   "pid": "arxiv-2403.11771",
+   "key": "t:modalityagnosticfmridecodingofvisionandlanguage",
+   "title": "Modality-Agnostic fMRI Decoding of Vision and Language",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eld-out stimuli, per-ROI | task_encoding=natural_utterance | task_family=semantic_or_intent_decoding | extra.Task.scope=fMRI semantic decoding of viewed images AND text captions; new dataset | target_population=general_population | tested_population=healthy_volunteers | Cohort.demographics=6 rig",
+   "decision": "concurrent",
+   "reason": "identification of vision and language stimuli, no generated text; first public 2024-03",
+   "design": null,
+   "first_public": "2024-03"
+  },
+  {
+   "pid": "arxiv-2405.17720",
+   "key": "t:mindformersemanticalignmentofmultisubjectfmriforbraindecoding",
+   "title": "MIND FORMER : S EMANTIC ALIGNMENT OF MULTI - SUBJECT F MRI FOR BRAIN DECODING",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Sentence caption metrics | task_encoding=natural_utterance | task_family=semantic_or_intent_decoding | extra.Task.scope=fMRI→image semantic reconstruction + fMRI→text captioning | target_population=general_population | tested_population=healthy_volunteers | Cohort.demographics=8 NSD adults vie",
+   "decision": "concurrent",
+   "reason": "MindFormer: captions from an IP-adapter embedding; first public 2024-05",
+   "design": "caption only",
+   "first_public": "2024-05"
+  },
+  {
+   "pid": "arxiv-2406.07584",
+   "key": "t:brainchatdecodingsemanticinformationfromfmriusingvisionlanguagepretrainedmodels",
+   "title": "BrainChat: Decoding Semantic Information from fMRI using Vision-language Pretrained Models",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "4 | review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=generate semantic captions/answers from fMRI via CoCa+Masked Brain Modeling alignment | Study.unit_of_analysis=METEOR/ROUGE/CLIP caption metrics + fQA accuracy vs M",
+   "decision": "target",
+   "reason": "target",
+   "design": "captions and answers to questions",
+   "first_public": "2024-06"
+  },
+  {
+   "pid": "arxiv-2503.22697",
+   "key": "t:brain2textdecodingmodelrevealstheneuralmechanismsofvisualsemanticprocessing",
+   "title": "Brain2Text Decoding Model Reveals the Neural Mechanisms of Visual Semantic Processing",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "; not encoding-only | target_population=general_population | tested_population=healthy_volunteers | Cohort.demographics=NSD subj01/02/05/07, 7T fMRI 30-40 sessions | intended_use_cases=research_of_inner_speech, other | Acquisition.sensor_geome",
+   "decision": "later",
+   "reason": "Brain2Text: captions; first public 2025-03",
+   "design": "caption only",
+   "first_public": "2025-03"
+  },
+  {
+   "pid": "arxiv-2505.10356",
+   "key": "t:decodingthemultimodalmindgeneralizablebraintotexttranslationviamultimodalalignme",
+   "title": "Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lignment and Adaptive Routing | venue=arXiv 2025; v3 | Study.research_objective=Multimodal-alignment + adaptive-routing brain captioning framework: visual/textual/auditory embeddings routed to LLM; SOTA on 5 benchmarks (fMRI NSD/Pereira/Huth + MEG + EEG",
+   "decision": "later",
+   "reason": "captions from routed multimodal embeddings; first public 2025-05",
+   "design": "caption only",
+   "first_public": "2025-05"
+  },
+  {
+   "pid": "arxiv-2604.15374-lfa",
+   "key": "t:aligningtheimaginedlatentfunctionalalignmentinvisualimagerydecodingfromfmridata",
+   "title": "Aligning the Imagined: Latent Functional Alignment in Visual Imagery Decoding from fMRI Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d to map imagery-evoked fMRI to the model semantic conditioning space, with neural retrieval-based augmentation (K=1000 NSD trials/subject) to offset scarce matched imagery-perception data | Study.unit_of_analysis=NSD-Imagery fMRI trial: image",
+   "decision": "exclude",
+   "reason": "visual imagery decoding, outside the viewed-image boundary",
+   "design": null,
+   "first_public": "2026"
+  },
+  {
+   "pid": "arxiv-2605.16739",
+   "key": "t:emominddecodingaffectivecaptionsfromhumanbrainfmri",
+   "title": "EmoMind: Decoding Affective Captions from Human Brain fMRI",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2605.16739 | title=EmoMind: Decoding Affective Captions from Human Brain fMRI | authors=Bilal A. Mohammed, Lin Gu, Ruogu Fang | venue=arXiv 2605.16739 | review_state=source_checked | Study.study_de",
+   "decision": "later",
+   "reason": "EmoMind: affective captions; first public 2026-05",
+   "design": "caption only",
+   "first_public": "2026-05"
+  },
+  {
+   "pid": "arxiv-2606.20696",
+   "key": "t:mindaligndecodinginnerspeechfromfmrisignalsviamultimodalembeddingalignmentunderl",
+   "title": "MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding Alignment under Limited Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "hors=Muxuan Liu, Ichiro Kobayashi, Satoshi Nishida | source_url=https://arxiv.org/pdf/2606.20696v1 | abstract=Two-stage fMRI-to-text pipeline aligns fMRI-derived representations to image/text semantic embeddings, then uses a frozen multimodal language",
+   "decision": "exclude",
+   "reason": "inner speech decoding, outside the viewed-image boundary",
+   "design": null,
+   "first_public": "2026"
+  },
+  {
+   "pid": "arxiv-2606.30319",
+   "key": "t:brainjanusaunifiedmodelforunderstandingandgenerationacrossbrainvisionandlanguage",
+   "title": "BrainJanus: A Unified Model for Understanding and Generation across Brain, Vision, and Language",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "all-in-one AR for any-to-any generation (img/txt -> brain encoding; brain -> img/txt decoding) | Study.unit_of_analysis=NSD fMRI: brain-to-caption BLEU/METEOR/ROUGE/CIDEr/SPICE/BERT/CLIP on COCO+Qwen GT; brain encoding Inception/CLIP/BERT vs v",
+   "decision": "later",
+   "reason": "BrainJanus: captions and generation; first public 2026-06",
+   "design": "caption only",
+   "first_public": "2026-06"
+  },
+  {
+   "pid": "cmcl-2026-akama-brain2text",
+   "key": "t:braintotextdecodingwithbrainatlasesandbrainfoundationmodels",
+   "title": "Brain-to-Text Decoding with Brain Atlases and Brain Foundation Models",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "brain-encoding strategies (expert atlas mapping to 424 regions vs data-driven PCA vs hybrid brain foundation model) for fMRI-to-text decoding of read/heard stories into full sentences | Study.study_design=system_proposal | task_family=sentence_recognit",
+   "decision": "later",
+   "reason": "brain-to-text with atlases and foundation models; 2026",
+   "design": "caption only",
+   "first_public": "2026"
+  },
+  {
+   "pid": "doi-10.1101-2024.02.16.580578-vldm",
+   "key": "t:fromsighttoinsightamultitaskapproachwiththevisuallanguagedecodingmodel",
+   "title": "From Sight to Insight: A Multi-task Approach with the Visual Language Decoding Model",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=fMRI BOLD voxel responses in 10 visual ROIs (V1-V3, OFA, EBA, FFA, OPA, VWFA, LVC, HVC) normalized to 1024 dims each; NSD dataset, 4 subjects | ProcessingStep.hyperparameters=Visual-Encoder per ROI + BERT Multitask-Encoder + MLP Category/Lab",
+   "decision": "concurrent",
+   "reason": "VLDM: caption decoding; first public 2024-02",
+   "design": "caption only",
+   "first_public": "2024-02"
+  },
+  {
+   "pid": "doi-10.1101-2024.04.23.590673-mindcaption",
+   "key": "t:mindcaptioningevolvingdescriptivetextofmentalcontentfromhumanbrainactivity",
+   "title": "Mind Captioning: Evolving descriptive text of mental content from human brain activity",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "deos': 2196} | Dataset.content_inventory=2,196 short videos (0.15-90.1 s, mean 6.61 s) with ~20 AMT-collected reference captions each; fMRI during viewing and 5-repetition recall | information_availability=evaluation_only | evaluator_chain=Decoded semantic fe",
+   "decision": "concurrent",
+   "reason": "Mind captioning: descriptions by iterative text optimisation; first public 2024-04",
+   "design": "caption only",
+   "first_public": "2024-04"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.adw1464",
+   "key": "t:mindcaptioningevolvingdescriptivetextofmentalcontentfromhumanbrainactivity",
+   "title": "Mind captioning: Evolving descriptive text of mental content from human brain activity",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tterance | observed_quantities=neural_activity, blood_flow | intrusiveness=external_noncontact | technical_essence=Mind captioning: linear decoders map whole-brain fMRI during video viewing onto deep-language-model semantic feature space, then candidate descriptions iteratively evolve (w",
+   "decision": "merged",
+   "reason": "journal version of doi-10.1101-2024.04.23.590673-mindcaption",
+   "design": null,
+   "first_public": "2024-04"
+  },
+  {
+   "pid": "doi-10.17430-jhs.2022.12.2.2",
+   "key": "t:audiovisualspeechperceptionindioticanddichoticlisteningconditions",
+   "title": "Audiovisual Speech Perception in Diotic and Dichotic Listening Conditions",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "native Norwegian, hearing better than 20dB HL 0.25-8kHz both ears, Snellen 20/25+, no neuro/speech/attention disorders; NSD-registered consent | modalities=optical_camera, microphone | sensor_hardware=stimulus capture: Sony PDW-F800 XDCAM HD42",
+   "decision": "exclude",
+   "reason": "behavioural audiovisual perception study, no decoder",
+   "design": null,
+   "first_public": "2022"
+  },
+  {
+   "pid": "pmc-10813368-lockedin2",
+   "key": "t:updateonhowtoapproachapatientwithlockedinsyndromeandtheircommunication",
+   "title": "Update on How to Approach a Patient with Locked-In Syndrome and Their Communication",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review of communication in locked-in syndrome; yes/no answers by mental tasks, not image decoding",
+   "design": null,
+   "first_public": "2024"
+  },
+  {
+   "pid": "pmc-12588295-mindcap",
+   "key": "t:mindcaptioningevolvingdescriptivetextofmentalcontentfromhumanbrainactivity",
+   "title": "Mind captioning: evolving descriptive text of mental content from human brain activity",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ngStep.architecture={'stages': ['crowdsource text captions for training videos (v2t)', 'extract LM semantic features of captions (t2f)', 'train L2-regularized linear regression fMRI→features (b2f)', 'iteratively evolve candidate text via word replacement+interpolation using an MLM (f2t)', 'evaluate b",
+   "decision": "merged",
+   "reason": "PMC copy of doi-10.1126-sciadv.adw1464",
+   "design": null,
+   "first_public": "2024-04"
+  },
+  {
+   "pid": "pmc-12730862-esmlang",
+   "key": "t:electricalcorticalstimulationforlanguagemappinginepilepsysurgeryasystematicrevie",
+   "title": "Electrical Cortical Stimulation for Language Mapping in Epilepsy Surgery: A Systematic Review",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "cortical stimulation language mapping review, no decoder",
+   "design": null,
+   "first_public": "2025"
+  },
+  {
+   "pid": "pmc-13090028-semreps",
+   "key": "t:modalityagnosticdecodingofvisionandlanguagefromfmri",
+   "title": "Modality-agnostic decoding of vision and language from fMRI",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "I | authors=Nikolaus M; Mozafari M; Berry I; Asher N; Reddy L; VanRullen R | Study.research_objective=modality-agnostic fMRI decoders predicting stimulus identity across vision, language captions and mental imagery using modality-invariant representations; new SemReps-8K dataset | Study.study_design=controlled_ex",
+   "decision": "merged",
+   "reason": "published version of arxiv-2403.11771",
+   "design": null,
+   "first_public": "2024-03"
+  },
+  {
+   "pid": "pmc-7007364-longtermstab",
+   "key": "t:longtermstabilityofcorticalpopulationdynamicsunderlyingconsistentbehavior",
+   "title": "Long-term stability of cortical population dynamics underlying consistent behavior",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "motor cortex population dynamics, no language output",
+   "design": null,
+   "first_public": "2020"
+  },
+  {
+   "pid": "pmc-9310058-muecogarray",
+   "key": "t:highdensityactivelymultiplexedecogarrayonreinforcedsiliconesubstrate",
+   "title": "High-Density, Actively Multiplexed μECoG Array on Reinforced Silicone Substrate",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "electrode array methods paper, no decoder",
+   "design": null,
+   "first_public": "2022"
+  },
+  {
+   "pid": "takada2020-icip",
+   "key": "takada2020-icip",
+   "title": "Generation of Viewed Image Captions From Human Brain Activity Via Unsupervised Text Latent Space",
+   "year": 2020,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, cited by the target [7], outside the collection; fMRI regressed to a text latent space, LSTM captions (GOD data)",
+   "design": "caption only",
+   "first_public": "2020-10"
+  },
+  {
+   "pid": "huang2021-neuralnetworks",
+   "key": "huang2021-neuralnetworks",
+   "title": "A neural decoding algorithm that generates language from visual activity evoked by natural images",
+   "year": 2021,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, cited by the target [6], outside the collection; CNN image encoder, bidirectional GRU fMRI encoder, GRU language decoder",
+   "design": "caption only",
+   "first_public": "2021-12"
+  },
+  {
+   "pid": "doi-10.1002-hbm.25603",
+   "key": "doi-10.1002-hbm.25603",
+   "title": "A dual-channel language decoding from brain activity with progressive transfer training",
+   "year": 2021,
+   "via": [
+    "earlier topic tables"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, in the collection (pmc-8449118-dualchanlang is the PMC copy); brain and training-only image channels into one language decoder; read at the abstract: phrases or short sentences, no question input",
+   "design": "caption only",
+   "first_public": "2021-07"
+  },
+  {
+   "pid": "zhang2022-cmpb",
+   "key": "zhang2022-cmpb",
+   "title": "A CNN-transformer hybrid approach for decoding visual neural activity into text",
+   "year": 2022,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, cited by the target [8], outside the collection; 1D CNN features into a transformer encoder-decoder",
+   "design": "caption only",
+   "first_public": "2022-02"
+  },
+  {
+   "pid": "arxiv-2209.11737-doerig",
+   "key": "arxiv-2209.11737-doerig",
+   "title": "Semantic scene descriptions as an objective of human vision",
+   "year": 2022,
+   "via": [
+    "earlier topic tables"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, outside the collection; nearest-neighbour caption retrieval from a caption embedding",
+   "design": "retrieved caption",
+   "first_public": "2022-09"
+  },
+  {
+   "pid": "sdrecon-takagi2023",
+   "key": "sdrecon-takagi2023",
+   "title": "High-resolution image reconstruction with latent diffusion models from human brain activity",
+   "year": 2022,
+   "via": [
+    "earlier topic tables"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, outside the collection; image latent and caption-text embedding targets, captions via an image captioner",
+   "design": "caption only",
+   "first_public": "2022-11"
+  },
+  {
+   "pid": "braincap-ferrante2023",
+   "key": "braincap-ferrante2023",
+   "title": "Brain captioning: Decoding human brain activity into images and text",
+   "year": 2023,
+   "via": [
+    "earlier topic tables"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, outside the collection; linear map to a captioner input space",
+   "design": "caption only",
+   "first_public": "2023-05"
+  },
+  {
+   "pid": "arxiv-2306.10082-dreamcatcher",
+   "key": "arxiv-2306.10082-dreamcatcher",
+   "title": "DreamCatcher: Revealing the Language of the Brain with fMRI using GPT Embedding",
+   "year": 2023,
+   "via": [
+    "earlier topic tables"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, outside the collection; inverted GPT caption embedding",
+   "design": "caption only",
+   "first_public": "2023-06"
+  },
+  {
+   "pid": "unibrain-mai2023",
+   "key": "unibrain-mai2023",
+   "title": "UniBrain: Unify Image Reconstruction and Captioning All in One Diffusion Model from Human Brain Activity",
+   "year": 2023,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, cited by the target [5], outside the collection; image and text conditions, captions; read at the abstract: image reconstruction and captioning, no question input",
+   "design": "caption only",
+   "first_public": "2023-08"
+  },
+  {
+   "pid": "arxiv-2309.15729",
+   "key": "arxiv-2309.15729",
+   "title": "MindGPT: Interpreting What You See with Non-invasive Brain Recordings",
+   "year": 2023,
+   "via": [
+    "earlier topic tables"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, outside the collection; neural encoder with cross-attention into a language model, descriptions",
+   "design": "caption only",
+   "first_public": "2023-09"
+  },
+  {
+   "pid": "arxiv-2312.03700",
+   "key": "arxiv-2312.03700",
+   "title": "OneLLM: One Framework to Align All Modalities with Language",
+   "year": 2023,
+   "via": [
+    "earlier topic tables"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (2023-12-06), read: fMRI trained with a fixed description prompt and scored on captioning only; demos ask what scene the fMRI records",
+   "design": "caption only",
+   "first_public": "2023-12"
+  },
+  {
+   "pid": "arxiv-2403.11207",
+   "key": "arxiv-2403.11207",
+   "title": "MindEye2: Shared-Subject Models Enable fMRI-To-Image With 1 Hour of Data",
+   "year": 2024,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "concurrent",
+   "reason": "cited by the target [18]; captions from CLIP image space",
+   "design": "caption only",
+   "first_public": "2024-03"
+  },
+  {
+   "pid": "arxiv-2404.07202",
+   "key": "arxiv-2404.07202",
+   "title": "UMBRAE: Unified Multimodal Brain Decoding",
+   "year": 2024,
+   "via": [
+    "earlier topic tables"
+   ],
+   "snippet": "",
+   "decision": "concurrent",
+   "reason": "captioning and grounding through a multimodal LLM",
+   "design": "caption only",
+   "first_public": "2024-04"
+  },
+  {
+   "pid": "arxiv-2502.15786",
+   "key": "arxiv-2502.15786",
+   "title": "MindLLM: A Subject-Agnostic and Versatile Model for fMRI-to-Text Decoding",
+   "year": 2025,
+   "via": [
+    "earlier topic tables"
+   ],
+   "snippet": "",
+   "decision": "later",
+   "reason": "read: brain instruction tuning with VQA-style question answering from fMRI, scored on subject 1",
+   "design": "captions and answers to questions",
+   "first_public": "2025-02"
+  },
+  {
+   "pid": "gaziv2020-selfsup",
+   "key": "gaziv2020-selfsup",
+   "title": "Self-Supervised Natural Image Reconstruction and Rich Semantic Classification from Brain Activity",
+   "year": 2020,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "cited by the target [1]; image reconstruction and category classification, no language output",
+   "design": null,
+   "first_public": "2020-09"
+  },
+  {
+   "pid": "mindeye-scotti2023",
+   "key": "mindeye-scotti2023",
+   "title": "Reconstructing the Mind's Eye: fMRI-to-Image with Contrastive Learning and Diffusion Priors",
+   "year": 2023,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "cited by the target [2]; image retrieval and reconstruction, no language output",
+   "design": null,
+   "first_public": "2023-05"
+  },
+  {
+   "pid": "horikawa2017-generic",
+   "key": "horikawa2017-generic",
+   "title": "Generic decoding of seen and imagined objects using hierarchical visual features",
+   "year": 2017,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "cited by the target [20]; feature decoding and category identification, no language output",
+   "design": null,
+   "first_public": "2017-05"
+  },
+  {
+   "pid": "chaudhary2022-spelling",
+   "key": "chaudhary2022-spelling",
+   "title": "Spelling interface using intracortical signals in a completely locked-in patient enabled via auditory neurofeedback training",
+   "year": 2022,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "cited by the target [4]; intracortical spelling, outside the fMRI viewed-image boundary",
+   "design": null,
+   "first_public": "2022-03"
+  },
+  {
+   "pid": "mindvis-chen2023",
+   "key": "mindvis-chen2023",
+   "title": "Seeing Beyond the Brain: Conditional Diffusion Model With Sparse Masked Modeling for Vision Decoding",
+   "year": 2022,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "cited by the target [16]; image reconstruction, no language output",
+   "design": null,
+   "first_public": "2022-11"
+  },
+  {
+   "pid": "doi-10.1109-icip40778.2020.9191015",
+   "key": "doi-10.1109-icip40778.2020.9191015",
+   "title": "Estimation Of Visual Contents Based On Question Answering From Human Brain Activity",
+   "year": 2020,
+   "via": [
+    "same-group search"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, same group as the target's reference [7], outside the collection; read at the abstract: free-form VQA from fMRI of viewed images",
+   "design": "answers to questions",
+   "first_public": "2020-10"
+  },
+  {
+   "pid": "doi-10.1109-gcce50665.2020.9291860",
+   "key": "doi-10.1109-gcce50665.2020.9291860",
+   "title": "Question Answering for Estimation of Seen Image Contents from Multi-subject fMRI Responses",
+   "year": 2020,
+   "via": [
+    "same-group search"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, outside the collection; read at the abstract: answers to questions about seen images from multi-subject fMRI",
+   "design": "answers to questions",
+   "first_public": "2020-10"
+  },
+  {
+   "pid": "doi-10.1109-icassp49357.2023.10096890",
+   "key": "doi-10.1109-icassp49357.2023.10096890",
+   "title": "Estimation of Visual Contents from Human Brain Signals via VQA Based on Brain-Specific Attention",
+   "year": 2023,
+   "via": [
+    "same-group search"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior, outside the collection; read at the abstract: VQA model with brain-specific attention, scored estimation of category, pattern, number and colour",
+   "design": "answers to questions",
+   "first_public": "2023-06"
+  }
+ ],
+ "usual_approach": {
+  "design": "caption or description of the viewed image, no question input",
+  "n": 10,
+  "tier": "confirmed",
+  "population_unique": 14,
+  "tier_detail": "each of the 14 prior decoders labelled by its output; DC-LDM read at the abstract and objective; OneLLM at the evaluation and prompt passages; the three VQA decoders of the Hokkaido group at their abstracts; others labelled from the target's Sec. II and earlier topic tables",
+  "pids": [
+   "takada2020-icip",
+   "huang2021-neuralnetworks",
+   "doi-10.1002-hbm.25603",
+   "zhang2022-cmpb",
+   "sdrecon-takagi2023",
+   "braincap-ferrante2023",
+   "arxiv-2306.10082-dreamcatcher",
+   "unibrain-mai2023",
+   "arxiv-2309.15729",
+   "arxiv-2312.03700"
+  ],
+  "note": "answers to questions about the viewed image: 3 of 14 prior (Takada et al. ICIP 2020 and GCCE 2020; Shichida et al. ICASSP 2023)"
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1002-hbm.25603",
+   "role": "prior",
+   "loc": "Abstract; Sec. 2.4",
+   "quote": "to decode the neural activities evoked by images into language (phrases or short sentences)"
+  },
+  {
+   "pid": "arxiv-2312.03700",
+   "role": "prior",
+   "loc": "Sec. 4.2; Sec. 3.2; App. D; Fig. 6",
+   "quote": "we solely report our results on IMU/fMRI captioning"
+  },
+  {
+   "pid": "arxiv-2502.15786",
+   "role": "sota",
+   "loc": "Table 2; Sec. 4.3",
+   "quote": "VQA-v2 Accuracy ↑ 33.68% 51.23% 40.02% 43.25% 46.04% 44.13% 47.91% 48.58% 52.14%"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "missed": []
+ },
+ "prior_population": {
+  "window": "prior before 2023-12-10; [concurrent] 2023-12-10 to 2024-12-10; [later] after 2024-12-10 (target first public 2024-06-10)",
+  "prior_unique": 14,
+  "prior_in_collection": 1,
+  "prior_outside_collection": 13,
+  "decisions": {
+   "include": 14,
+   "exclude": 13,
+   "concurrent": 6,
+   "later": 6,
+   "merged": 3,
+   "target": 1
+  },
+  "designs": {
+   "caption only": 10,
+   "retrieved caption": 1,
+   "answers to questions": 3
+  },
+  "pids": [
+   "takada2020-icip",
+   "huang2021-neuralnetworks",
+   "doi-10.1002-hbm.25603",
+   "zhang2022-cmpb",
+   "arxiv-2209.11737-doerig",
+   "sdrecon-takagi2023",
+   "braincap-ferrante2023",
+   "arxiv-2306.10082-dreamcatcher",
+   "unibrain-mai2023",
+   "arxiv-2309.15729",
+   "arxiv-2312.03700",
+   "doi-10.1109-icip40778.2020.9191015",
+   "doi-10.1109-gcce50665.2020.9291860",
+   "doi-10.1109-icassp49357.2023.10096890"
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2502.15786",
+  "year": 2025,
+  "timing": "later",
+  "metric": "VQA-v2 accuracy from fMRI, NSD subject 1, MindLLM's test split of its instruction dataset, VQA accuracy (BrainChat baseline 40.02%); Brain-IT-VQA (2026) reports on its own NSD-VQA benchmark, not VQA-v2",
+  "value": 52.14,
+  "unit": "% VQA accuracy"
+ },
+ "recall_sample_decisions": {
+  "terms": "question answering or VQA within a sentence of fMRI, BOLD, brain activity, brain signal or neural activity (main text, whole collection)",
+  "hits_unique": 5,
+  "sampled": 4,
+  "same_design": 0,
+  "note": "The four hits other than the target are a locked-in communication review, a cortical stimulation review, a motor-cortex dynamics study and an electrode methods paper; none answers questions about viewed images from fMRI."
+ },
+ "read_passages_outside_collection": [
+  {
+   "pid": "arxiv-2308.07428",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we unify image reconstruction and captioning from visual-evoked functional magnetic resonance imaging (fMRI)"
+  },
+  {
+   "pid": "doi-10.1109-icip40778.2020.9191015",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The proposed method can realize answering arbitrary visual questions about images from brain activity measured by functional Magnetic Resonance Imaging (fMRI) while viewing the same images."
+  },
+  {
+   "pid": "doi-10.1109-gcce50665.2020.9291860",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The proposed method enables generation accurate answers via the VQA model when given fMRI data and questions about the seen images."
+  },
+  {
+   "pid": "doi-10.1109-icassp49357.2023.10096890",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Experimental results show that the proposed method can significantly improve the performance of the visual content estimation."
+  }
+ ],
+ "used_by": [
+  "brainchat-decoding-semantic-information-from-fmri-using-vision-language-pretrained-models"
+ ]
+}
