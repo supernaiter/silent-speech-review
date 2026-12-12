@@ -1,0 +1,43 @@
+{
+ "target": "arxiv-2303.00502",
+ "first_public": "2023-03",
+ "changed": [
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Overt speech video with paired audio (GRID-4S, TCD-TIMIT lip speakers, Lip2Wav)",
+  "M03": "Per-corpus training with one-hot speaker input; best validation a-STOI checkpoint",
+  "M04": "Overt speech, audio muted",
+  "M05": "S3FD face crop, ResNet18 frame encoder",
+  "M06": "Conformer decoder and jointly trained UnivNet vocoder",
+  "M07": "Speaker identity at test",
+  "M08": "16 kHz waveform",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Recorded references, random 90/5/5 splits; re-timed references in Tables 5-7",
+  "M13": "RTX 2080 Ti"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "audio-visual-synchronization-loss-video-to-speech",
+   "reuse": "components/M02/audio-visual-synchronization-loss-video-to-speech.json",
+   "inclusion_rule": "Video-to-speech synthesizers at the target date (prior before 2022-09), compared by how training treats video-audio timing: none, an objective on recorded pairs, or offset estimation and correction in the loss.",
+   "pattern": "video-to-speech population of the topic tables",
+   "design_field": "keyword matches for sync, offset, asynchrony, misalignment, each checked",
+   "metric": "k-WER, w-WER, time-aligned STOI"
+  },
+  {
+   "slot": "M12",
+   "topic": "video-to-speech-output-evaluation",
+   "reuse": "components/M12/video-to-speech-output-evaluation.json",
+   "inclusion_rule": "Same population, compared by whether intrusive metrics are computed after time-aligning the output to the reference.",
+   "pattern": "video-to-speech population of the topic tables",
+   "design_field": "keyword matches for DTW, time alignment, cross-correlation near metrics, each checked",
+   "metric": "STOI, ESTOI, PESQ on GRID-4S, TCD-TIMIT-LS, Lip2Wav"
+  }
+ ]
+}

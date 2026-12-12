@@ -1,0 +1,12 @@
+{
+ "short": "New best three-speaker TCD-TIMIT intelligibility (STOI 0.661 vs 0.584) with an offset correction no earlier system had; its GRID lead rests on scoring only its own output after alignment.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "speech synthesized from silent lip video, TCD-TIMIT three lip speakers, speaker-dependent random 90/5/5 split, STOI",
+  "paper": "0.661 STOI on test references re-timed by the model's own offset module (Table 6) [@niu2023slts]",
+  "prior_best": "0.584 STOI, VCA-GAN, recorded references [@kim2021vcagan]",
+  "today": "0.661 remains the highest reported; best on recorded references 0.596, RobustL2S [@sahipjohn2023robustl2s] ([concurrent])",
+  "basis": "The 0.077 lead exceeds the 0.016 STOI that time alignment alone adds to VCA-GAN on this corpus (Table 2); on GRID-4S the 0.019 lead over Kim et al. (0.757 vs 0.738 [@kim2021mabm]) is below the 0.044 that alignment adds, so there SLTS is level with the best."
+ },
+ "position": "At publication SLTS [@niu2023slts] set the best three-speaker TCD-TIMIT STOI, 0.661 against 0.584 for VCA-GAN [@kim2021vcagan], and no later system has passed it (Appendix); its GRID-4S 0.757 against 0.738 [@kim2021mabm] is only level, because SLTS alone is scored on references re-timed by its own offset module. The changed component, training-only supervision (M02), is ahead by design: 0 of 23 earlier video-to-speech systems estimate and undo the offset of their training pairs, and the two with synchronization objectives take recorded pairs as in sync (Appendix) [@kim2021vcagan] [@varshney2022speaker]. Against the label-matched SLTS without it, word error falls 24% to 41% on all three corpora, yet most of the lead over VCA-GAN is the backbone's: on Lip2Wav chemistry time-aligned STOI is 0.659, 0.736 without the mechanism and 0.760 with it (Table 2). The evaluation (M12) is standard: aligning output to reference before scoring is the DTW practice of EMG-to-speech [@janke2016emg], and Tables 5 to 7 give it to SLTS alone, which undoes the GRID-4S STOI claim but not the TCD-TIMIT and chemistry ones."
+}
