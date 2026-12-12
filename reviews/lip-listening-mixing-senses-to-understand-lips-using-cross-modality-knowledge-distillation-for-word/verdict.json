@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best LRW result at publication (88.64% vs 88.4%), now 6.4 points behind; the claim to be the first word-level lip reader trained with audio is contradicted by earlier LRW work.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "LRW word recognition, top-1, one model, word-boundary input, LRW training video only",
+  "paper": "88.64%",
+  "prior_best": "88.4% [@feng2020pains]",
+  "today": "95.0 ± 0.0% [@ahn2024syncvsr]",
+  "basis": "Same benchmark, metric, input and training video; the 0.24-point one-run lead over Feng et al.'s published figure is smaller than the 0.58 points by which the authors' re-run of Feng et al. with a different batch size, learning rate and GPU count fell short of it; [concurrent] Ma et al. reached 92.8% under the same condition; SyncVSR additionally uses audio tokens from a pretrained vq-wav2vec quantizer."
+ },
+ "position": "The paper's 88.64% LRW top-1 (one model, word-boundary input, LRW video only) was level with the best prior result at publication: 0.24 points above Feng et al.'s 88.4% (Feng et al. 2020) from one run, while the authors' own re-run of Feng et al.'s model fell 0.58 points short of that figure; SyncVSR now reaches 95.0% on LRW video with audio tokens from a pretrained vq-wav2vec quantizer (SyncVSR 2024), 6.4 points higher. The same 88.64% was already disclosed in the group's August 2021 preprint, which credits the distillation to this paper, then under review (Elashmawy et al. 2021). Distilling an audio teacher into a word-level lip reader (M02) is standard: Ren et al. had distilled an audio-visual master into an LRW lip reader (Ren et al. 2021), MABM had used LRW audio in training (Kim et al. 2021), and LiRA (Ma et al. 2021) and Perfect Match (Chung et al. 2019) had pre-trained on paired audio before LRW, so the claim to be the first word-based model to use audio (Sec. 1, Sec. 6) does not hold (Appendix). The fixed Gaussian alignment (M06) is standard, tested only against a narrower Gaussian and never against the learned alignment it replaces (Zhao et al. 2020), and \"a new benchmark\" set \"by a noticeable margin\" is not supported."
+}
