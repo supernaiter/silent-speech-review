@@ -135,11 +135,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [Speech Recognition Using EMG; Mime Speech Recognition](../speech-recognition-using-emg-mime-speech-recognition/) (2003). Highest five-vowel EMG accuracy of its day (above 95% on silent Japanese vowels) but not on a shared measure with the 1985 system, and matched later; noise and full-recognition claims are untested.
+- [Word-dependent acoustic-labial weights in HMM-based speech recognition](../word-dependent-acoustic-labial-weights-in-hmm-based-speech-recognition/) (1997). No shared benchmark: per-letter weights add one point or none over equal weights (79%, 93%), below earlier fusion gains; the author calls it not significant.
 - [Adaptation for Soft Whisper Recognition Using a Throat Microphone](../adaptation-for-soft-whisper-recognition-using-a-throat-microphone/) (2004). Paired-channel training data and stacked adaptation are standard; the evaluation is behind: quiet room only, about 420 test words, recipe chosen on test.
 - [Session Independent Non-Audible Speech Recognition Using Surface Electromyography](../session-independent-non-audible-speech-recognition-using-surface-electromyography/) (2005). Held-out-session sEMG testing with session pooling and adaptation is ahead for its time; the audible vs non-audible test is new but confounded with recording block.
 - [Automatic Speech Recognition Experiments with Articulatory Data](../automatic-speech-recognition-experiments-with-articulatory-data/) (2006). First articulatory-only recognizer level with acoustics on a MOCHA speaker (29.9% vs 30.0% phone error; the earlier system trailed by 10-12 points); its claimed lead needs the microphone's energy.
 - [Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography](../sub-word-unit-based-non-audible-speech-recognition-using-surface-electromyography/) (2006). First recognizer of silently mouthed words absent from training: 62.4% on 16 unseen words, two speakers. Its ranking of phones over syllables rests on a 0.5-point gap.
-- [Towards Continuous Speech Recognition Using Surface Electromyography](../towards-continuous-speech-recognition-using-surface-electromyography/) (2006). Continuous phone HMMs and a trigram LM are new to sEMG but standard; one speaker, one session (evaluation, behind); 86.8% to 32.0% WER mixes features with a test-tuned delay.
 
 ---
 
