@@ -282,6 +282,59 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Audio-visual speech recognizers (acoustic and lip or face video combined for recognition, with an error-rate or accuracy result), first public before 2000-03, each labelled from its main text by task (isolated words or letters vs connected or continuous strings), by how the streams are combined (one classifier on concatenated features; separate audio and visual models combined in step during decoding; separate models allowed to drift out of step within a word or sub-word unit), by whether the out-of-step structure is learned from data (pruned composite states or asynchrony duration models), and by whether the stream weight follows an estimate of the noise at test time. Boundary: perception and psychophysics studies, visual-only lip readers, synthesis, coding, tracking, speaker identification and frameworks with no recognition result are excluded; versions are merged by real title; works first public 2000-03 to 2001-03 are [concurrent] and later ones [later], listed but not counted; the target is excluded.
 - Used in: [Audio-Visual Continuous Speech Recognition Using a Coupled Hidden Markov Model](../../reviews/audio-visual-continuous-speech-recognition-using-a-coupled-hidden-markov-model/), [Audio-Visual Speech Modeling for Continuous Speech Recognition](../../reviews/audio-visual-speech-modeling-for-continuous-speech-recognition/), [Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans](../../reviews/large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans/), [Medium vocabulary continuous audio-visual speech recognition](../../reviews/medium-vocabulary-continuous-audio-visual-speech-recognition/)
 
+## av-recognizer-visual-stream-likelihood-cost
+
+- Table: [`av-recognizer-visual-stream-likelihood-cost.csv`](av-recognizer-visual-stream-likelihood-cost.csv) (7345 slot-filled, 363 pattern match, usual design in 32, 7 read in full)
+- Inclusion rule: Audio-visual speech recognizers (acoustic speech plus lip or face video combined for recognition, with an error-rate or accuracy result), first public before 2005-05, each labelled from its main text for how the decoder handles the cost of scoring the visual stream: (a) the Gaussians or states evaluated in one stream are chosen from another stream's scores; (b) audio-generated lattices or N-best lists constrain the audio-visual search for cost reasons; (c) decoder cost noted with no reduction method shown; (d) none. Prior before 2004-04; [concurrent] 2004-04 to 2005-04; [later] after 2005-04. Boundary: perception, synthesis, coding, enhancement, separation, speaker identification, localization, corpus-only and visual-only studies are excluded; N-best late integration chosen as a fusion design rather than for cost is (d); real-time front-end tracking is not decoder cost; versions merged by real title; the target is excluded.
+- Used in: [Efficient Likelihood Computation in Multi-Stream HMM based Audio-Visual Speech Recognition](../../reviews/efficient-likelihood-computation-in-multi-stream-hmm-based-audio-visual-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Stream weight optimization of speech and lip image sequence for audio-visual speech recognition | 2000 |  |
+| Audio visual speech recognition and segmental master slave HMM | 1997 |  |
+| Using the multi-stream approach for continuous audio-visual speech recognition: experiments on the M2VTS database | 1998 |  |
+| Lip-Reading from Parametric Lip Contours for Audio-Visual Speech Recognition | 2001 |  |
+| Labeling audio-visual speech corpora and training an ANN/HMM audio-visual speech recognition system | 2000 |  |
+| A hybrid ANN/HMM audio-visual speech recognition system | 2001 |  |
+| Comparing Audio- and A-Posteriori-Probability-Based Stream Confidence Measures for Audio-Visual Speech Recognition | 2001 |  |
+| DCT-based video features for audio-visual speech recognition | 2002 |  |
+| An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition | 2001 |  |
+| A link between cepstral shrinking and the weighted product rule in audio-visual speech recognition | 2002 |  |
+| Audiovisual speech recognition using multiscale nonlinear image decomposition | 1996 |  |
+| Audio-visual speech recognition using MCE-based HMMs and model-dependent stream weights | 2000 |  |
+| Stream confidence estimation for audio-visual speech recognition | 2000 |  |
+| Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans | 2001 |  |
+| Audio-Visual Speech Recognition in Challenging Environments | 2003 |  |
+| INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION | 1997 |  |
+| Medium vocabulary continuous audio-visual speech recognition | 2002 |  |
+| Audio-visual speech recognition (JSALT 2000 summer workshop final report) | 2000 |  |
+| Audio-visual recognition of spectrally reduced speech | 2001 |  |
+| AUDIO-VISUAL SENSORFUSION WITH NEURAL ARCHITECTURES | 1999 |  |
+| See me, hear me: integrating automatic speech recognition and lip-reading | 1994 |  |
+| Combining noise compensation with visual information in speech recognition | 1997 |  |
+| Word-dependent acoustic-labial weights in HMM-based speech recognition | 1997 |  |
+| Lipreading Using Shape, Shading and Scale | 1998 |  |
+| Audio-visual recognition of spectrally reduced speech | 2001 |  |
+| A Hybrid ANN/HMM Audio-Visual Speech Recognition System | 2001 |  |
+| Noise-based audio-visual fusion for robust speech recognition | 2001 |  |
+| Noise-Based Audio-Visual Fusion for Robust Speech Recognition | 2001 |  |
+| Automatic speechreading of impaired speech | 2001 |  |
+| Automatic Speechreading of Impaired Speech | 2001 |  |
+| Audio-visual continuous speech recognition using a coupled hidden Markov model | 2002 |  |
+| Improvement of Three Simultaneous Speech Recognition By Using AV Integration and Scattering Theory f | 2003 |  |
+| Effects of Image Distortions on Audio-Visual Speech Recognition | 2003 |  |
+| Improving Audio-Visual Speech Recognition with an Infrared Headset | 2003 |  |
+| Joint Audio-Visual Speech Processing for Recognition and Enhancement | 2003 |  |
+| Visual Feature Analysis for Automatic Speechreading | 2003 |  |
+| Audio-Visual Speech Recognition Using Lip Movement Extracted from Side-Face Images | 2003 |  |
+| Automatic Lipreading in the Dutch Language | 2003 |  |
+| Automatic Lips Reading for Audio-Visual Speech Processing and Recognition | 2004 |  |
+| Automatic lips reading for audio-visual speech processing and recognition | 2004 |  |
+| Correcting Korean Vowel Speech Recognition Errors with Limited Lip Features | 2004 |  |
+| AudioVisual Speech Recognition Using Motion Based Lipreading | 2004 |  |
+| Speech recognition using motion based lipreading | 2004 |  |
+| Audio-Visual Speech Modeling for Continuous Speech Recognition | 2000 |  |
+
 ## avletters-cuave-learned-visual-features
 
 - Table: [`avletters-cuave-learned-visual-features.csv`](avletters-cuave-learned-visual-features.csv) (7345 slot-filled, 91 pattern match, usual design in 11, 6 read in full)
