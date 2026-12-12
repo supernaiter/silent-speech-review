@@ -1,0 +1,12 @@
+{
+ "short": "Best DVS-Lip event lip reading result when it appeared (75.08% vs 72.10%), now passed (79.85%); fusing a voxel-graph view with event frames is new, but checkpoints were chosen on test data.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "isolated-word lip reading from event-camera streams, DVS-Lip official speaker-disjoint test split (100 words), overall word accuracy",
+  "paper": "75.08% (arXiv v1 and AAAI version)",
+  "prior_best": "72.10% MSTP [@tan2022mstp] (CVPR 2022)",
+  "today": "79.85% EventLip [@zhang2025eventlip] (ACM MM 2025, abstract)",
+  "basis": "MSTP was the only earlier DVS-Lip result above 70%; a concurrent single-view network reached 75.1% two months later, and later systems up to EventLip's 79.85% have passed it."
+ },
+ "position": "In April 2024 MTGA's 75.08% DVS-Lip word accuracy [@zhang2024mtga] was the best on the benchmark, 2.98 points above the best earlier result, MSTP at 72.10% [@tan2022mstp]; two months later a single-view ResNet-18 and Bi-GRU trained with stronger augmentation matched it at 75.1% [@dampfhoffer2024sgru], and today EventLip's 79.85% [@zhang2025eventlip] is 4.77 points ahead. Its one changed component, the event representation and fusion (M06), is ahead by design: none of the 4 earlier event-camera lip readers with source text fuses a non-frame view of the events with event frames (Appendix). The claim to be the first event lip reader that combines multiple views (Sec. 1) is broader than that, because MSTP already fused two frame-rate branches [@tan2022mstp] and Kanamaru et al. fused an event camera with a frame camera [@kanamaru2023event] (Appendix). The main weakness is evaluation: the first version chose the checkpoint by test accuracy (v1 Sec. 4.2), and between versions the frame-only branch fell from 73.38% to 71.71% while the full model stayed at 75.08%, so the gain credited to the voxel graph moved from 1.70 to 3.37 points (v1 Table 2; Table 3). The design is new; that it, rather than training, beats MSTP is not shown."
+}
