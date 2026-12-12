@@ -240,6 +240,17 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Toward a speaker-independent visual articulatory feedback system | 2011 |  |
 | Adaptation of a Gaussian Mixture Regressor to a New Input Distribution: Extending the C-GMR Framework | 2017 |  |
 
+## avsr-human-listener-benchmark-in-noise
+
+- Table: [`avsr-human-listener-benchmark-in-noise.csv`](avsr-human-listener-benchmark-in-noise.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Include speech recognizers that take lip or face video (alone or with audio) and whose own experiment measures human listeners or viewers on the same test material and scores both with the same measure. Boundary: human figures quoted from other papers, perception studies with no recognizer, and machine and human results on different stimuli are excluded; studies whose "human" is a noise type are excluded; versions count once; the target is excluded. Video-only lip-reading comparisons are also tabulated in the topic table M12/human-lipreader-baseline, which treats this target as a boundary case.
+- Used in: [Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans](../../reviews/large-vocabulary-audio-visual-speech-recognition-by-machines-and-humans/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Multimodal Integration in Audio-Visual Speech Recognition: How Far Are We From Human-Level Robustness? | 2024 |  |
+| Human Audio-Visual Consonant Recognition Analyzed with Three Bimodal Integration Models | 2009 |  |
+
 ## avsr-noise-and-run-variability-protocol
 
 - Table: [`avsr-noise-and-run-variability-protocol.csv`](avsr-noise-and-run-variability-protocol.csv) (6960 slot-filled, 349 pattern match, usual design in 183, 3 read in full)
