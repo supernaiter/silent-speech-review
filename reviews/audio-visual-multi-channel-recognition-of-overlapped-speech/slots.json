@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced LRS2 speech, two-talker mixtures simulated or replayed by loudspeakers"
+  ],
+  "field": "Voiced audio-visual corpora",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Overlap built from single-talker recordings.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Reverberant single-talker target signal for the Si-SNR loss; LipNet pre-trained on lip reading"
+  ],
+  "field": "Clean or reverberant target signals",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Training-only reference signals.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Separate training of front end and recognizer, then joint fine-tuning with CTC or CTC plus Si-SNR"
+  ],
+  "field": "Joint optimization of front end and recognizer",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Joint optimization with lips on one channel came earlier [@pasa2019analysis].",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Overt speech, two talkers, target talker's lips and ground-truth direction, offline"
+  ],
+  "field": "Overt speech plus video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Direction given, not estimated.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "15-microphone linear array (2 channels for filter-and-sum); lip region video"
+  ],
+  "field": "Microphone plus camera",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Arrays are usual for audio-only overlapped recognition.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Lip-steered neural array front ends (TF mask, filter-and-sum, MVDR) jointly fine-tuned with a lip-fed CTC recognizer"
+  ],
+  "field": "One microphone channel with lip-steered front end or lip-fed recognizer, 9 of 12 prior",
+  "n": 12,
+  "matched": 9,
+  "matched_tier": "confirmed",
+  "verdict": "ahead",
+  "note": "Lip-steered array separation came earlier with an external recognizer [@tan2019twostage]; a lip-fed recognizer behind an array front end, trained jointly, is new.",
+  "sota": "[@yu2021integration] (2021, [concurrent]): 16.1% / 15.0% WER, same tests, 14.2k training utterances, approximated direction on replay"
+ },
+ "M07": {
+  "choice": [
+   "4-gram LM on 2.33M words of LRS2 text"
+  ],
+  "field": "External n-gram LM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Mono-phone CTC posteriors decoded to words"
+  ],
+  "field": "Phone or character units",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Own simulation (12.5k / 4.6k / 1.2k utterances) and 1.2k replayed utterances"
+  ],
+  "field": "Simulated mixtures",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Replayed video is the original footage.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "WER on simulated and replayed tests, no repeated runs"
+  ],
+  "field": "WER on simulated mixtures",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Multi-task ranking rests on 0.0 to 1.1 point differences.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "No size, compute or latency"
+  ],
+  "field": "Not reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_reported",
+  "note": "–",
+  "sota": "–"
+ }
+}

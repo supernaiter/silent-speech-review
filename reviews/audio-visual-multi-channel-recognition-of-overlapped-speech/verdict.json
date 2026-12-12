@@ -1,0 +1,12 @@
+{
+ "short": "First to train a lip-steered microphone-array front end jointly with a lip-fed recognizer: 16.85% vs 39.07% WER on replayed two-talker speech; video in the recognizer alone gives most of that gain.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "Word error rate for the target talker of two-talker LRS2 overlapped speech on a 15-microphone array, simulated (1.2k utterances) and replayed in a meeting room (1.2k utterances), with target lips and ground-truth direction",
+  "paper": "18.57% simulated and 16.85% replayed with lip-steered mask-based MVDR, against 25.38% and 39.07% for the same array without video; 16.1% simulated with filter-and-sum and multi-task fine-tuning [@yu2020multichannel]",
+  "prior_best": null,
+  "today": "16.1% simulated and 15.0% replayed, LF-MMI back end with multi-task fine-tuning, the group's journal extension [@yu2021integration] [concurrent]; no later system reports on these tests",
+  "basis": "The test sets are introduced here, so no earlier result exists on them; lip-steered array separation scored by an external recognizer came earlier from the same group (Tan et al. 2019) on other data, and the only other results on these tests come from the same group's journal extension."
+ },
+ "position": "At publication this was a first of its kind with no earlier result on its two-talker LRS2 array tests: the lip-steered MVDR system reaches 18.57% WER simulated and 16.85% replayed against 25.38% and 39.07% for the same array without video [@yu2020multichannel], and today the best on these test sets is 16.1% and 15.0% from the group's [concurrent] journal extension [@yu2021integration]. Lip-steered array separation itself is not new: the same group's Tan et al. separated two- and three-talker mixtures on a nine-microphone array with the talkers' lips and scored the output with an external recognizer [@tan2019twostage]. The changed component is ahead by design on what Tan et al. lack: a recognizer fed with lips behind the lip-steered array front end, fine-tuned jointly with it, which none of the 12 earlier audio-visual recognizers of simultaneous talkers has (Appendix). Joint fine-tuning alone is standard, shown with lips on one channel [@pasa2019analysis]. The missing control decides how much of the gain belongs to the front end: video in the recognizer alone, behind fixed delay-and-sum, already takes replayed WER from 44.34% to 24.46%, and Table 2 has no neural audio-only front end before the audio-visual recognizer."
+}

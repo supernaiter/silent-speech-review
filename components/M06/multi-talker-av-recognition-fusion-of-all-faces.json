@@ -27,6 +27,7 @@
   "missed": []
  },
  "used_by": [
+  "audio-visual-multi-channel-recognition-of-overlapped-speech",
   "audio-visual-multi-talker-speech-recognition-in-a-cocktail-party",
   "end-to-end-audio-visual-speech-recognition-for-overlapping-speech",
   "speaker-targeted-audio-visual-models-for-speech-recognition-in-cocktail-party-environments",
@@ -2380,6 +2381,271 @@
    "arxiv-2502.10447",
    "arxiv-2201.01763",
    "isca-nguyen25b-cocktail"
+  ],
+  "known_item_recall": 1.0
+ },
+ "inclusion_rule_audio-visual-multi-channel-recognition-of-overlapped-speech": "Audio-visual systems whose test input contains two or more simultaneous talkers and whose output for at least one named talker is scored by a recognizer, their own or an external one, using lips, face position or identity, merged by real title, plus every decoder the target cites; dated against the target's first public date 2020-05 (arXiv v1, 18 May 2020): prior before 2019-11, [concurrent] 2019-11 to 2020-11, [later] after. Classified by microphone count (one channel against two or more), by what the visual stream steers (a separation or enhancement front end, the recognizer only, or a spatial filter by location), by whether lips reach a recognizer behind an array front end, and by joint training of front end and recognizer. Boundary: separation scored only by signal measures or without a recognition error rate (for example Ephrat et al. 2018, Li and Qian 2020), recognition in babble or non-speech noise, audio-only systems, surveys and datasets are excluded. This boundary differs from the base rule of the topic table, which excludes enhancement scored with an external recognizer.",
+ "dated_population_audio-visual-multi-channel-recognition-of-overlapped-speech": {
+  "cutoffs": "target first public 2020-05 (arXiv v1 2020-05-18; Interspeech 2020, October 2020); prior before 2019-11-18, [concurrent] to 2020-11-18, [later] after",
+  "prior": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-shao06_interspeech",
+   "t:maganti2007meetings",
+   "isca-barker07_avsp",
+   "isca-khan13-vissep",
+   "isca-khan13_avsp",
+   "isca-khan15-avsep",
+   "isca-chao16-spktarget",
+   "isca-afouras18-conversation",
+   "arxiv-1904.08248",
+   "isca-afouras19-concealed",
+   "arxiv-1909.07352"
+  ],
+  "concurrent": [
+   "arxiv-2001.01656",
+   "t:gu2020multimodal",
+   "t:yu2021avmcjournal"
+  ],
+  "later": [
+   "isca-rose21-overlapav",
+   "isca-wu21e-cocktail",
+   "arxiv-2204.01977",
+   "isca-rose22-activespeaker",
+   "arxiv-2303.06341",
+   "isca-li24v-multichannelav",
+   "arxiv-2505.13971",
+   "arxiv-2506.02178",
+   "isca-makishima25b-unifiedav",
+   "arxiv-2603.21664",
+   "arxiv-2603-01415-mcorec",
+   "isca-njuaalab-chime9",
+   "isca-sustech-chime9",
+   "isca-makishima26b_interspeech"
+  ],
+  "included_prior": 12,
+  "included_concurrent": 3,
+  "included_later": 14,
+  "decisions_changed_for_this_rule": {
+   "isca-afouras18-conversation": "include, lip-conditioned single-channel enhancement scored by an external recognizer (WER)",
+   "isca-afouras19-concealed": "include, lip- and voice-conditioned single-channel enhancement with interfering voices, scored by an external recognizer (WER)",
+   "arxiv-1909.07352": "include, lip- and direction-steered nine-microphone array separation scored by an external recognizer (relative WER)",
+   "t:maganti2007meetings": "include, location-steered microphone-array beamforming with recognition on overlapping speech; no record in the collection, counted from its abstract",
+   "t:gu2020multimodal": "include, [concurrent], lip- and direction-steered array separation scored by an external recognizer (speaker-attributed WER); no record in the collection, counted from its arXiv version"
+  },
+  "note": "same candidate decisions as the topic table (101 unique studies with keyword matches, every one decided), re-binned for this target, with the decisions above changed under this review's rule; Yu et al. 2020-11 (arXiv 2011.07755) has no record in the collection and is counted from its arXiv version; Pasa et al. first public 2019-04 (arXiv v1); Tan et al. first public 2019-09 (arXiv v1)"
+ },
+ "design_counts_audio-visual-multi-channel-recognition-of-overlapped-speech": {
+  "prior_population": 12,
+  "single_microphone_channel": 9,
+  "two_or_more_microphones": 3,
+  "lips_steer_separation_or_enhancement_front_end": 7,
+  "lips_or_face_features_in_recognizer_only": 3,
+  "location_steers_microphone_array": 2,
+  "lips_steer_multi_channel_separation": 1,
+  "lips_into_recognizer_behind_array_front_end": 0,
+  "front_end_trained_jointly_with_recognizer": 1,
+  "note": "per-study labels from the matching passages: single-channel front ends steered by lips = Khan and Milner 2013 (Interspeech, AVSP), Khan and Milner 2015, Afouras et al. 2018, Afouras et al. 2019, Pasa et al. 2019; lips in the recognizer only = Shao and Barker 2006, Barker and Shao 2007, Chao et al. 2016; arrays steered by location = Nakadai et al. 2003 (two microphones, face and speech localization), Maganti et al. 2007 (audio-visual tracker steering beamforming, from its abstract); array steered by lips = Tan et al. 2019 (nine microphones, external Google recognizer, no joint training with recognition); joint optimization of front end and recognizer = Pasa et al. 2019 (one channel). [Concurrent]: Yu et al. 2020 (LRS2, one channel), Gu et al. 2020 (array with lips and direction, external recognizer), journal extension of the target."
+ },
+ "usual_approach_audio-visual-multi-channel-recognition-of-overlapped-speech": {
+  "design": "one microphone channel, with lips steering a separation or enhancement front end or fed to the recognizer",
+  "n": 9,
+  "tier": "confirmed",
+  "population_unique": 12,
+  "pids": [
+   "isca-shao06_interspeech",
+   "isca-barker07_avsp",
+   "isca-khan13-vissep",
+   "isca-khan13_avsp",
+   "isca-khan15-avsep",
+   "isca-chao16-spktarget",
+   "isca-afouras18-conversation",
+   "arxiv-1904.08248",
+   "isca-afouras19-concealed"
+  ],
+  "note": "arrays: 3 of 12 (Nakadai 2003 and Maganti 2007 steered by location; Tan 2019 steered by lips, external recognizer); lips into a recognizer behind an array front end: 0 of 12; joint front-end and recognizer training: 1 of 12 (Pasa 2019, one channel)"
+ },
+ "state_of_the_art_audio-visual-multi-channel-recognition-of-overlapped-speech": {
+  "pid": "t:yu2021avmcjournal",
+  "year": 2021,
+  "timing": "concurrent",
+  "confirmed_in_text": true,
+  "metric": "WER on the same replayed two-talker LRS2 test set (1.2k utterances), mask-based MVDR with visual input in separation and recognition, LF-MMI back end with multi-task Si-SNR fine-tuning, trained on 14.2k simulated utterances (12.5k in the target), approximated direction on the replayed set; 16.1 on the simulated test set",
+  "value": 15.0,
+  "unit": "% WER",
+  "note": "no later system reports on these test sets; later work of the group moves to noisy reverberant LRS2 mixtures (Li et al. 2022) and LRS3 mixtures (Li et al. 2024)"
+ },
+ "read_fulltext_audio-visual-multi-channel-recognition-of-overlapped-speech": [
+  {
+   "pid": "avsp-nakadai03-humanoidavsr",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3.1",
+   "quote": "This paper presents improvement of recognition of three simultaneous speeches for a humanoid robot with a pair of microphones."
+  },
+  {
+   "pid": "arxiv-1909.07352",
+   "role": "prior",
+   "loc": "Sec. II; Sec. V, Table II",
+   "quote": "our proposed approach produces a 46.17% relative WER improvement compared with the unprocessed mixtures"
+  },
+  {
+   "pid": "arxiv-1904.08248",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the joint optimization of the two tasks shows a remarkable drop of the Phone Error Rate"
+  },
+  {
+   "pid": "isca-afouras18-conversation",
+   "role": "prior",
+   "loc": "Sec. 3.3",
+   "quote": "For this, we use the Google Speech Recognition interface, and report the Word Error Rates (WER) on the clean, mixed and generated audio samples."
+  },
+  {
+   "pid": "isca-afouras19-concealed",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "we use the Google Cloud ASR system"
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The visual features are raw pixel values of the mouth ROI images of the target speaker whose speech the system is expected to recognize"
+  },
+  {
+   "pid": "isca-barker07_avsp",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the visual signal is used in the model-driven stage improving the ability of the decoder to distinguish"
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "The system uses the visual information to bias the separation network to directly estimate the TF mask of the target speaker",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "t:gu2020multimodal",
+   "role": "prior",
+   "loc": "Sec. V-E; Table IV (arXiv v1)",
+   "quote": "we use the Yitu automatic speech recognition (ASR) system to compute the speaker attributed word error rate (WER)",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "t:yu2021avmcjournal",
+   "role": "sota",
+   "loc": "Sec. V-A; Table II, sys 6; Table III, sys 17-18",
+   "quote": "LF-MMI + Si-SNR, MVDR: 16.1 simu, 15.0 replay"
+  },
+  {
+   "pid": "arxiv-2204.01977",
+   "role": "sota",
+   "loc": "Sec. 5.1",
+   "quote": "The simulated dataset is split into three subsets with 91.7k, 2.2k, and 1.2k utterances respectively for training, validation and test."
+  }
+ ],
+ "known_item_recall_audio-visual-multi-channel-recognition-of-overlapped-speech": {
+  "seeds": "audio-visual systems of overlapped speech with two or more microphones known before the search and held in the collection: Nakadai et al. 2003, Tan et al. 2019, the target, Li et al. 2022",
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": [],
+  "note": "the array term set finds Tan et al. 2019; its first classification as separation without a recognizer was corrected"
+ },
+ "fulltext_step_audio-visual-multi-channel-recognition-of-overlapped-speech": {
+  "terms": "main text (reference lists removed) of every record up to 2020 or with no year: microphone array, multi-channel, beamforming, microphone pairs, pair of microphones, MVDR or sensor array (3 or more), together with lip, visual, video, camera or face terms (5 or more), overlapped, simultaneous, competing or interfering speech or multi-talker terms (2 or more) and a recognition-accuracy term (2 or more); or an array term and a visual term in the title; plus titles with separation, enhancement or extraction and an audio-visual term whose main text reports a word error rate, records up to 2020 or with no year",
+  "records": 39,
+  "result": "array terms: two prior studies with arrays (Nakadai et al. 2003, Tan et al. 2019); the rest are the target and its versions, later work, a survey, a corpus (AV@CAR), a robot recognizer in non-speech noise (Yoshida and Nakadai 2010) and neural or perception studies. Word-error-rate terms: Afouras et al. 2018 and 2019 added; Deligne et al. 2002 (noise, not talkers) and later records excluded."
+ },
+ "target_reference_decisions_audio-visual-multi-channel-recognition-of-overlapped-speech": [
+  {
+   "ref": "[1]-[5], [12], [18], [34] beamforming and mask-based beamformers",
+   "pid": "t:yu20f-refs-beamforming",
+   "decision": "exclude",
+   "reason": "audio-only"
+  },
+  {
+   "ref": "[8]-[11], [13]-[17], [19], [20], [37], [38] neural multi-channel or joint separation-recognition",
+   "pid": "t:yu20f-refs-audio-only",
+   "decision": "exclude",
+   "reason": "audio-only recognizers or separation"
+  },
+  {
+   "ref": "[22] Afouras et al. 2018",
+   "decision": "include",
+   "pid": "isca-afouras18-conversation",
+   "reason": "lip-conditioned enhancement scored by an external recognizer"
+  },
+  {
+   "ref": "[23] Wu et al. 2019, time-domain audio-visual separation",
+   "pid": "t:wu2019tdavss",
+   "decision": "exclude",
+   "reason": "separation scored by signal measures"
+  },
+  {
+   "ref": "[24] Afouras et al. 2019",
+   "decision": "include",
+   "pid": "isca-afouras19-concealed",
+   "reason": "lip-conditioned enhancement with interfering voices, scored by an external recognizer"
+  },
+  {
+   "ref": "[25] Chao et al. 2016",
+   "decision": "include",
+   "pid": "isca-chao16-spktarget",
+   "reason": "target-speaker audio-visual recognizer on mixtures"
+  },
+  {
+   "ref": "[26] Yu et al. 2020 (LRS2)",
+   "decision": "include",
+   "pid": "arxiv-2001.01656",
+   "reason": "[concurrent], same group, single-channel"
+  },
+  {
+   "ref": "[27] Garcia/Makino et al. 2019; [28], [29] Liu et al.",
+   "pid": "t:yu20f-refs-single-talker",
+   "decision": "exclude",
+   "reason": "single-talker or disordered-speech audio-visual recognition"
+  },
+  {
+   "ref": "[30] Gu et al. 2020",
+   "decision": "include",
+   "pid": "t:gu2020multimodal",
+   "reason": "[concurrent], lip- and direction-steered array separation scored by an external recognizer"
+  },
+  {
+   "ref": "[31] Tan et al. 2019 (arXiv 2019-09; IEEE JSTSP 2020)",
+   "decision": "include",
+   "pid": "arxiv-1909.07352",
+   "reason": "lip- and direction-steered nine-microphone array separation scored by an external recognizer"
+  },
+  {
+   "ref": "[21], [32], [33], [35], [36], [39], [40]",
+   "pid": "t:yu20f-refs-other",
+   "decision": "exclude",
+   "reason": "talking-face generation, masks, CHiME-3 system, beamformer, lip reading, dataset, Conv-TasNet"
+  }
+ ],
+ "tally_audio-visual-multi-channel-recognition-of-overlapped-speech": {
+  "population_prior": 12,
+  "single_channel_prior": 9,
+  "multi_microphone_prior": 3,
+  "lips_steer_multi_channel_separation_prior": 1,
+  "lips_into_recognizer_behind_array_prior": 0,
+  "joint_front_end_training_prior": 1,
+  "concurrent": 3,
+  "later": 14,
+  "read": [
+   "avsp-nakadai03-humanoidavsr",
+   "arxiv-1909.07352",
+   "arxiv-1904.08248",
+   "isca-afouras18-conversation",
+   "isca-afouras19-concealed",
+   "isca-chao16-spktarget",
+   "isca-barker07_avsp",
+   "arxiv-2001.01656",
+   "t:gu2020multimodal",
+   "t:yu2021avmcjournal",
+   "arxiv-2204.01977"
   ],
   "known_item_recall": 1.0
  }
