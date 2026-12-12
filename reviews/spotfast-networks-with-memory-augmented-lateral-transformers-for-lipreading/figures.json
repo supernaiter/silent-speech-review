@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "BBC TV speech (LRW)"
+     ],
+     "field": "Benchmark broadcast speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "From LRW."
+    },
+    "M02": {
+     "choice": [
+      "Word labels, label-smoothed cross-entropy"
+     ],
+     "field": "Word-class labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in earlier LRW work."
+    },
+    "M03": {
+     "choice": [
+      "Kinetics-400 SlowFast initialisation; three training phases"
+     ],
+     "field": "Training on LRW alone; Kinetics pretraining in earlier two-stream I3D work",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same recipe as two-stream I3D [@weng2019twostream]."
+    },
+    "M04": {
+     "choice": [
+      "Pre-cut LRW word clips"
+     ],
+     "field": "Pre-cut word clips",
+     "matched": null,
+     "verdict": "standard",
+     "note": "From LRW."
+    },
+    "M05": {
+     "choice": [
+      "RGB mouth crops, 112 x 112"
+     ],
+     "field": "Mouth crops",
+     "matched": null,
+     "verdict": "standard",
+     "note": "RGB to match the pretrained model."
+    },
+    "M06": {
+     "choice": [
+      "Two-pathway SlowFast front end (centre window + all frames); Transformers with product-key memory and lateral links"
+     ],
+     "field": "Recurrent back end, no memory layer (of 16 earlier LRW decoders)",
+     "n": 16,
+     "matched": 12,
+     "verdict": "ahead",
+     "note": "New design (arXiv v1); its gain is not isolated."
+    },
+    "M07": {
+     "choice": [
+      "No boundary input; fixed centre window sized from training-set word durations"
+     ],
+     "field": "No word-boundary input at test",
+     "matched": null,
+     "verdict": "standard",
+     "note": "arXiv v1 uses LRW clip centring only."
+    },
+    "M08": {
+     "choice": [
+      "500-word class"
+     ],
+     "field": "Closed-set word class",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRW task."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRW labels"
+     ],
+     "field": "Corpus labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "From LRW."
+    },
+    "M12": {
+     "choice": [
+      "Top-1 accuracy, one run per configuration"
+     ],
+     "field": "Top-1 accuracy on the LRW test set",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No spread for a 0.3-point lead."
+    },
+    "M13": {
+     "choice": [
+      "4 GPUs for training; no size or speed figures"
+     ],
+     "field": "Not addressed",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark study."
+    }
+   }
+  }
+ ]
+}
