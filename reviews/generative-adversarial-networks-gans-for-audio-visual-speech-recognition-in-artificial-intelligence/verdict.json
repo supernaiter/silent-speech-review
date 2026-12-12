@@ -1,0 +1,12 @@
+{
+ "short": "Below the best on LRS2 and LRS3 at publication (6.8% and 8.0% WER against 3.7% and 2.3%); face restoration of lip frames is new, but its LRS2 gain is no larger than its own baseline's drift.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRS2 and LRS3 test sets, clean audio-visual speech recognition, WER with beam search and an external language model, public LRW/LRS-type training data",
+  "paper": "6.8% (LRS2), 8.0% (LRS3)",
+  "prior_best": "3.7% (LRS2) and 2.3% (LRS3) [@ma2021conformers]; 1.5% and 0.9% with added automatically labelled data [@ma2023autoavsr]",
+  "today": "1.4% (LRS2) [@rouditchenko2024whisperflamingo]; 0.68% (LRS3) [@cheng2026doublehelix]",
+  "basis": "Both earlier results use public LRW and LRS training data comparable to the paper's MV-LRS, LRS2 and LRS3; today's best use Whisper initialisation or 1,759 h of LRS3 and VoxCeleb2."
+ },
+ "position": "At publication the best system here, TM-CTC on GFP-GAN restored mouth crops, reached 6.8% WER on LRS2 and 8.0% on LRS3 (clean audio-visual, beam search with a language model) [@he2023gans], behind the best earlier results on public LRW and LRS data, 3.7% and 2.3% [@ma2021conformers] (1.5% and 0.9% with added automatically labelled data [@ma2023autoavsr]); the best today are 1.4% on LRS2 [later] [@rouditchenko2024whisperflamingo] and 0.68% on LRS3 [later] [@cheng2026doublehelix]. The one changed component is a generative step on the video before the recogniser (M06): face restoration of the mouth crops is ahead by design, since none of 429 earlier recognisers restores its input frames (Appendix), while the Wav2Lip variant repeats the authors' own uncited February 2023 study [@he2023multimodal]. The accuracy gain credited to face restoration is not established: on LRS2 it is 0.2 to 0.9 WER points, no larger than the change in the same group's TM-CTC baseline between its two 2023 papers, and on LRS3 it is measured against a baseline weaker than the TM-CTC result of the recogniser's own source [@afouras2018deep]. The energy-efficiency claim rests on training hours and on a storage figure that contradicts itself (§4.5). The recogniser, curriculum, noise mixing and language-model decoding follow TM-CTC [@afouras2018deep] and its public reproduction [@smeetrs2020deepavsr]."
+}
