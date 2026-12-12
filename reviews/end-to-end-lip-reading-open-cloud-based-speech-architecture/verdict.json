@@ -1,0 +1,12 @@
+{
+ "short": "No shared benchmark: 90-95% word accuracy on its own 20-command kiosk test vs 75-94% for the cloud recogniser alone; its audio baseline is not limited to the 20 words, so the lip gain is not isolated.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Recognition of 20 isolated voiced commands at a kiosk by speakers outside the training data, audio mixed with eight DEMAND noise types; word accuracy",
+  "paper": "89.76-95.01% audio-visual against 74.53-93.68% for the Microsoft cloud recogniser alone (Sec. 5.6) [@jeon2022endtoend]",
+  "prior_best": null,
+  "today": null,
+  "basis": "The test set is private and no earlier or later study reports it; the nearest published word-level fusion results use other corpora and audio baselines trained on their own classes [@isobe2021multiangle]."
+ },
+ "position": "On its own kiosk test of 20 spoken commands mixed with eight DEMAND noises, the system [@jeon2022endtoend] reached 89.76-95.01% word accuracy against 74.53-93.68% for the Microsoft cloud recogniser alone; no other study reports this test (Appendix), so there is no shared measure; the nearest result, a 3-point fusion gain at 0 dB on 10 OuluVS2 phrases [@isobe2021multiangle], uses another corpus. The one changed component, feeding the cloud recogniser's five-word hypothesis list into the network as a word2vec vector beside the lip features, is standard: it follows the two-step fusion of Wand and Schmidhuber [@wand2020fusion] with the frozen recogniser swapped for a commercial service and its logits for word embeddings, a swap absent from 131 earlier decoders (Appendix) and never measured. The lip-reading front end is the same group's network published four months earlier [@jeon2021lipreading] [concurrent], presented here as new. The evaluation is behind: the audio-only row is open-vocabulary transcription scored by exact match while the fused network is trained only on the 20 commands, so the gains mix lip information with a vocabulary constraint that earlier word-level studies control [@petridis2018endtoend; @wand2020fusion; @isobe2021multiangle]. The abstract's \"average\" gain of 14.42% is the living-room environment alone, second largest of eight; Sec. 5.6 itself gives the mean as 7.19%, beside an unexplained 11.05%."
+}
