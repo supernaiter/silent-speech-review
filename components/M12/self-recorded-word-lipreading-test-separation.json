@@ -7117,7 +7117,8 @@
  "used_by": [
   "analysis-of-lip-reading-of-assamese-digits-using-deep-learning",
   "dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition",
-  "lip-reading-with-deep-learning-a-comprehensive-analysis-of-model-architectures"
+  "lip-reading-with-deep-learning-a-comprehensive-analysis-of-model-architectures",
+  "using-lip-reading-recognition-to-predict-daily-mandarin-conversation"
  ],
  "inclusion_rule_dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition": "Deep-network classifiers of closed word, phrase or digit sets from camera video recorded by the authors, first public 2016-01 to 2025-03-09 (the target's prior window), labelled from the passage describing the data division: test set kept apart from training and tuning data / training and validation division only, or train/test with no tuning set / not stated. Boundary cases as in the topic table (sentence or character transcription, letters and isolated single sounds, few-shot enrolment on pretrained encoders, non-camera sensors, dataset papers without a classifier excluded). The topic table's nine studies to 2024-10 are kept; its candidates first public 2024-10 to 2025-03-09 were re-decided: one added (Assamese digits, STJ 13(1), January 2025); the others are later than 2025-03-09, non-camera, public benchmarks or not decoders. The target's label: headline on the validation split used for tuning; a separate test on ten speakers kept apart.",
  "usual_approach_dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition": {
@@ -7205,5 +7206,61 @@
   "seeds_in_wiki": 1,
   "found": 1,
   "recall": 1.0
- }
+ },
+ "inclusion_rule_using-lip-reading-recognition-to-predict-daily-mandarin-conversation": "Topic-table population restricted to studies first public before 2021-11 (target first public 2022-05; [concurrent] 2021-11 to 2022-11): 3 studies (Lu and Li 2019; Shashidhar and colleagues, two Research Square preprints of 2021). Jeon and Kim's two Sensors studies (2022-04 and 2022-10) are [concurrent]; later studies are excluded from the count. Labels as in the topic table: test set kept apart from training and tuning data / training and validation only, or train/test with no tuning set / not stated. The target, excluded in the topic table, is included under this key: it classifies 100 whole sentences as closed classes from video its authors recorded, which is a phrase classifier, not a transcriber. Works the target cites use public corpora (GRID, LRW, LRW-1000, OuluVS, AVLetters, CMLR) or are first public before 2016, and are excluded.",
+ "dated_population_using-lip-reading-recognition-to-predict-daily-mandarin-conversation": {
+  "prior": 3,
+  "labels": {
+   "test set kept apart": 0,
+   "train/test only, no tuning set": 1,
+   "not stated": 2
+  },
+  "pids": {
+   "doi-10.3390-app9081599": "train/test only, no tuning set",
+   "doi-10.21203-rs.3.rs-173380-v1": "not stated",
+   "doi-10.21203-rs.3.rs-177220-v1": "not stated"
+  },
+  "concurrent": [
+   "doi-10.3390-s22082938",
+   "doi-10.3390-s22207738"
+  ],
+  "speaker_held_out_prior": "none of the 3 is labelled with a speaker-held-out test",
+  "unclassified": {
+   "Lip-Interact (Sun et al., UIST 2018)": "phone front-camera command classifier; no record or source text in the collection; unclassified"
+  }
+ },
+ "usual_approach_using-lip-reading-recognition-to-predict-daily-mandarin-conversation": {
+  "design": "no test set kept apart from training and tuning data, or division not stated",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 3
+ },
+ "target_label_using-lip-reading-recognition-to-predict-daily-mandarin-conversation": {
+  "label": "test set kept apart (on paper): random 7:2:1 division into training, test and validation sets (Sec. III.C)",
+  "independence": "10,000 samples from 1,000 videos, divided after the augmentation step is described; whether copies of one video or repetitions of one speaker are kept on one side is not stated",
+  "speaker_held_out": "leave-one-subject-out over ten subjects, mean 69.5% (Sec. V.C, Table 8)"
+ },
+ "state_of_the_art_using-lip-reading-recognition-to-predict-daily-mandarin-conversation": {
+  "pid": "acisc-6479124-inlip",
+  "year": 2024,
+  "metric": "word test accuracy on a held-out 10% test set beside a 10% validation set; ten Indonesian words; different task from 100 Mandarin sentences",
+  "value": 95.42,
+  "unit": "% accuracy",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "read_using-lip-reading-recognition-to-predict-daily-mandarin-conversation": [
+  {
+   "pid": "ieee-9777678-dmclr",
+   "role": "target",
+   "loc": "Sec. III.C",
+   "quote": "of 10,000 samples that contain 100 unique sentences and 540 characters. This dataset is randomly proportioned to 7:2:1"
+  },
+  {
+   "pid": "doi-10.3390-app9081599",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "The out-of-order dataset was randomly divided into 80% training dataset and 20% test dataset."
+  }
+ ]
 }

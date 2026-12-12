@@ -2564,7 +2564,8 @@
   "lip-reading-with-densely-connected-temporal-convolutional-networks",
   "lipreading-using-temporal-convolutional-networks",
   "multi-grained-spatio-temporal-modeling-for-lip-reading",
-  "training-strategies-for-improved-lip-reading"
+  "training-strategies-for-improved-lip-reading",
+  "using-lip-reading-recognition-to-predict-daily-mandarin-conversation"
  ],
  "state_of_the_art": {
   "pid": "arxiv-2406.12233",
@@ -5838,5 +5839,76 @@
   "recall": 1.0,
   "missed": []
  },
- "verdict_deep-word-embeddings-for-visual-speech-recognition": "standard"
+ "verdict_deep-word-embeddings-for-visual-speech-recognition": "standard",
+ "inclusion_rule_using-lip-reading-recognition-to-predict-daily-mandarin-conversation": "Same LRW / LRW-1000 word-level decoder subset as the topic table's dated counts for a 2022-04 target (shared population of 610 lip-reading, VSR and AVSR decoders, 100 of them naming LRW or LRW-1000), re-dated against this target's first public month 2022-05: prior before 2021-11, [concurrent] 2021-11 to 2022-11, [later] after. The prior set is the same 42 studies, since no study of the subset is dated 2021-10. Classified by the temporal back end the main text names (keyword mentions, upper bound; a study can name several). Works the target cites on LRW or LRW-1000 are all in the prior set (LRW, LRW-1000, Chung et al. 2017, Stafylakis and Tzimiropoulos 2017, Wang 2019, Martinez et al. 2020, Zhang et al. 2020, Feng et al. 2020), except Li et al. 2021 (CE-TSM, online 2021-09), which has no source text in the collection and is unclassified; LipNet (GRID only) and pre-2016 works are outside the subset. The target itself is excluded from the counts.",
+ "usual_approach_using-lip-reading-recognition-to-predict-daily-mandarin-conversation": {
+  "design": "recurrent or temporal-convolution back end after a ResNet-18 front end (mention counts only, not design counts)",
+  "n": 40,
+  "tier": "pattern match",
+  "population_unique": 42,
+  "note": "42 prior LRW / LRW-1000 decoders: recurrent named in 40, temporal convolution 30, Transformer 12 (keyword mentions, upper bounds). The SE-ResNet-18 front end with a BiGRU back end and mixup is Feng et al. 2020 (arxiv-2011.07557), cited by the target as [43]. Strong 2020-2022 systems in SyncVSR Table 1 use MS-TCN or DC-TCN back ends (MVM, Ma et al., MTLAM). [Concurrent]: Training Strategies (arxiv-2209.01383, ICASSP 2022), LRW 90.4% without word boundaries."
+ },
+ "target_label_using-lip-reading-recognition-to-predict-daily-mandarin-conversation": {
+  "design": "three Bi-GRU layers followed by four 1D convolution layers, a fully connected layer and temporal averaging; 3D convolution with SE-ResNet-18 front end, no pre-training (Abstract; Sec. IV.A-B)",
+  "lrw": "88.6% in Sec. V.B.2, 86.6% in the Abstract",
+  "lrw1000": "57.2%",
+  "word_boundary": "not stated"
+ },
+ "prior_best_using-lip-reading-recognition-to-predict-daily-mandarin-conversation": {
+  "read": {
+   "pid": "arxiv-2011.07557",
+   "value": "88.4 / 55.7",
+   "unit": "% LRW / LRW-1000 accuracy",
+   "condition": "with word boundaries; 85.0 / 48.0 without",
+   "loc": "Abstract; Table 5"
+  },
+  "listed_by_target": {
+   "work": "Li et al. 2021, CE-TSM, doi:10.1007/978-3-030-86608-2_52",
+   "value": "88.6 / 57.8",
+   "unit": "% LRW / LRW-1000 accuracy",
+   "loc": "target Sec. V.B.2",
+   "note": "no source text in the collection; values as the target reports them"
+  }
+ },
+ "state_of_the_art_using-lip-reading-recognition-to-predict-daily-mandarin-conversation": {
+  "pid": "arxiv-2505.04394",
+  "year": 2025,
+  "metric": "LRW-1000 accuracy with word boundaries, video only, Bi-GRU back end; LRW today: SyncVSR (arxiv-2406.12233) 93.2% without / 95.0% with word boundaries, trained with audio-token targets",
+  "value": 59.41,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "read_using-lip-reading-recognition-to-predict-daily-mandarin-conversation": [
+  {
+   "pid": "ieee-9777678-dmclr",
+   "role": "target",
+   "loc": "Sec. V.B.2",
+   "quote": "88.6% (↑0.0%), and 57.2% (↓0.6%) accuracy in comparison"
+  },
+  {
+   "pid": "arxiv-2011.07557",
+   "role": "prior",
+   "loc": "Abstract; Table 5",
+   "quote": "performance from 83.7% to 88.4% and from 38.2% to 55.7%"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SyncVSR Transformer 157 93.2 ± 0.1 95.0 ± 0.0 58.2 ± 0.0"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "role": "sota",
+   "loc": "Table 10",
+   "quote": "SwinLip + Bi-GRU + WB (Ours) 59.41"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Training Strategy [31] DC-TCN 157 90.4 92.1"
+  }
+ ]
 }

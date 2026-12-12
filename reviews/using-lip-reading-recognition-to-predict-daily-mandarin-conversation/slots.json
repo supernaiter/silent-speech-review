@@ -63,13 +63,13 @@
   "choice": [
    "SE-ResNet-18; Bi-GRU then 1D convolutions"
   ],
-  "field": "Recurrent back end",
-  "n": 42,
-  "matched": 40,
+  "field": "Recurrent or temporal-convolution back end after a ResNet-18 front end",
+  "n": null,
+  "matched": null,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
-  "note": "Front end and recurrent back end as Feng et al. 2020; LRW 88.6% equals CE-TSM, LRW-1000 57.2% is 0.6 below it",
-  "sota": "SyncVSR 2024: LRW 93.2%, LRW-1000 58.2% [@ahn2024syncvsr]"
+  "note": "No ablation of the 1D convolutions; same-recipe lead over Feng et al. 0.2 / 1.5 points with word boundaries",
+  "sota": "LRW: SyncVSR 2024, 93.2% (audio-token targets) [@ahn2024syncvsr]; LRW-1000: SwinLip 2025, 59.41% with word boundaries, video only [@park2025swinlip]"
  },
  "M07": {
   "choice": [
@@ -135,8 +135,8 @@
   "choice": [
    "Random 7:2:1 split, seen speakers"
   ],
-  "field": "No separate test set, or none stated",
-  "n": 3,
+  "field": "Test set not kept apart from tuning, or division not stated (3 of 3)",
+  "n": null,
   "matched": 3,
   "matched_tier": "confirmed",
   "verdict": "standard",
