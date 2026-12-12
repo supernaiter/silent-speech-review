@@ -5076,7 +5076,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`fmri-language-decoder-training-objective.csv`](fmri-language-decoder-training-objective.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Decoders of speech or language content (heard, read, imagined or produced words, sentences, phonemes or text) from fMRI, alone or with EEG, first public before 2024-11-27; design compared: the training objective of the decoder (classification into fixed classes; regression to an embedding; encoding-model likelihood over language-model candidates; language-model generation loss; a contrastive brain-to-text term with ranking of candidates). Boundary: visual-stimulus decoders, neuroscience analyses without a content decoder, vocal-tract MRI, reviews and commentaries are excluded; versions of one study count once. Cross-signal precedent: contrastive ranking of perceived speech from MEG and EEG (Defossez et al.).
-- Used in: [Optimizing fMRI Data Acquisition for Decoding Natural Speech with Limited Participants](../../reviews/optimizing-fmri-data-acquisition-for-decoding-natural-speech-with-limited-participants/)
+- Used in: [Brain2Word: Decoding Brain Activity for Language Generation](../../reviews/brain2word-decoding-brain-activity-for-language-generation/), [Optimizing fMRI Data Acquisition for Decoding Natural Speech with Limited Participants](../../reviews/optimizing-fmri-data-acquisition-for-decoding-natural-speech-with-limited-participants/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

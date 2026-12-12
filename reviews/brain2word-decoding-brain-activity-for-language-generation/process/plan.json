@@ -1,0 +1,48 @@
+{
+ "slug": "brain2word-decoding-brain-activity-for-language-generation",
+ "pid": "arxiv-2009.04765",
+ "first_public": "2020-09",
+ "window": "prior before 2020-03; [concurrent] 2020-03 to 2021-03; [later] after 2021-03",
+ "changed": {
+  "M03": "pooled training on the other subjects, none from the test subject; reconstruction pretraining on sentence scans",
+  "M06": "180-way softmax classifier over region-wise dense layers with autoencoder and mean regularizer",
+  "M07": "GPT-2 small steered by the Top-5 decoded words via GloVe similarity"
+ },
+ "incidental": {},
+ "inherited": {
+  "M01": "silent reading of single words (Pereira et al. 2018 experiment 1)",
+  "M02": "word labels",
+  "M04": "perceived words",
+  "M05": "fMRI, 333 atlas regions",
+  "M08": "word class and generated text",
+  "M09": "offline",
+  "M10": "none",
+  "M11": "presented word",
+  "M12": "leave-one-subject-out, Top-1/Top-5, pairwise",
+  "M13": "research fMRI"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "cross-subject-pooled-training",
+   "reuse": "components/M03/cross-subject-pooled-training.json (slug-suffixed keys)",
+   "design_field": "regime",
+   "metric": "Top-1 / rank accuracy for held-out subjects"
+  },
+  {
+   "slot": "M06",
+   "topic": "fmri-language-decoder-training-objective",
+   "reuse": "components/M06/fmri-language-decoder-training-objective.json (slug-suffixed keys)",
+   "design_field": "objective",
+   "metric": "pairwise accuracy; Top-1/Top-5"
+  },
+  {
+   "slot": "M07",
+   "topic": "fmri-language-decoder-use-time-language-model",
+   "reuse": "components/M07/fmri-language-decoder-use-time-language-model.json (slug-suffixed keys)",
+   "design_field": "lm_at_decoding",
+   "metric": "target-word count, perplexity"
+  }
+ ],
+ "inclusion_rule": "fMRI decoders of linguistic content (read or heard words, sentences or passages) whose output is an identified stimulus, a semantic vector or text, first public before 2021-03; encoding-only and neuroscience analyses, non-linguistic stimuli, other signals, simulations, vocal-tract MRI and reviews excluded; versions merged; every decoder the target cites screened."
+}

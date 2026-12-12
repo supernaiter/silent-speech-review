@@ -1,0 +1,12 @@
+{
+ "short": "First 180-word fMRI word classifier for unseen subjects (5.22% Top-1, not reproduced: the authors later report 2.62%) and first fMRI decoder to steer GPT-2; no wrong-anchor control.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "Direct 180-way classification of single-word fMRI scans from subjects unseen in training (Pereira et al. 2018 experiment 1, leave-one-subject-out, 14 test subjects), Top-1 and Top-5",
+  "paper": "5.22% Top-1, 13.59% Top-5 (chance 0.6% and 2.8%)",
+  "prior_best": "no earlier result on this task; closest: cross-participant identification of 60 nouns at rank accuracy .720 [@just2010]",
+  "today": "the only later value under the same condition is the authors' own 2.62% Top-1 and 9.76% Top-5 for unseen subjects [@pascual2022]; the 5.22% has not been reproduced",
+  "basis": "The task was defined by the paper; the nearest earlier cross-participant word identification uses another dataset, vocabulary and metric, and the one later report under the same condition, from the same group, is about half the preprint's Top-1."
+ },
+ "position": "The headline, 5.22% Top-1 and 13.59% Top-5 over 180 words for fMRI subjects whose word scans were never seen in training [@affolter2020], had no matched predecessor in September 2020: the closest earlier cross-participant result is a rank accuracy of .720 over 60 nouns [@just2010]; the only later value under the same condition is the authors' own 2.62% Top-1 and 9.76% Top-5 [@pascual2022], so the 5.22% has not been reproduced. Steering an autoregressive pretrained language model (GPT-2) with decoded words is ahead as a first demonstration for fMRI: the one earlier fMRI text generator outputs topic-model words [@pereira2011], and four others use pretrained encoders only as the space in which stimuli are matched (Appendix). Training on other subjects is standard, and the abstract's \"Unlike existing work\" fails against [@just2010] and [@shinkareva2011]. Direct classification is standard by design, and its gain over a plain MLP is confounded with 4,530 unlabelled sentence scans that only the proposed model receives; whether the test subject's own are among them is not stated."
+}
