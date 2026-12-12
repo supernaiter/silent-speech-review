@@ -1,0 +1,13 @@
+# Triage of the independent evaluation (2026-12-12)
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | Lopez-Bernal et al. 2024 (59.55%, 5-fold per subject and session, per-word templates across a session's trials; Discussion, Sec. 2.3.2) is prior and was missing from the first Verdict sentence; "three earlier studies above" lacked an antecedent. Standing kept at "no shared measure", with the reason stated: the templates span test trials and the target does not state fold-internal selection. | Verdict sentence 1 and 4; verdict.json basis |
+| 2 | accept | Sec. 2.7 and Fig. 7 give stage order only, not fold placement; Sec. 3.1 reports 1.4% RSD across K (notes t28). Wording changed to "not shown to be a held-out estimate" / "not stated inside the folds"; inflation marked as inference; "undoes" changed to "leaves unsupported"; Table 2 argument reworded; `short` changed to "may have been chosen with test trials". | Verdict; M12 heading and section; short |
+| 3 | accept | arXiv v1 has no Sec. 4.1, and neither "real-time" nor "CPU" appears in it; the note was a wrong carry-over. M13 set to not applicable (offline, no deployment claim), note "–". | slots M13; extra verdicts |
+| 4 | accept | 3 of 9 is a minority, so it cannot support "standard". The reason is now the move from learned networks to the shallow line, stacking cited for EEG (Sec. 2.7), and the unrepeated 3.24 points. Gasparini et al. select pooled PSD features by XGBoost importance (Sec. 4.1; 26.2% / 27.9%, Sec. 5.1); added as single-domain, outside the multi-domain count. | Verdict sentence 2; M06 section; Appendix; notes p8, p9 |
+| 5 | accept | Fold placement of selection is a statement the paper needed to make; behind is not met (1 earlier study states nested fitting). M12 set to not reported, with the rule given in the text. | slots M12; M12 verdict line; extra verdicts |
+| 6 | accept | Later 90.23% (5-fold, fold-internal fitting not stated) added to the standing sentence as not comparable. | Verdict sentence 1 |
+| 7 | accept | "unclassified" and "with available text" removed before the Appendix; denominator detail moved to the Appendix. | M12 usual approach; Appendix |
+| 8 | accept | Karakas 2026 is the same task and condition (four words, per subject, 10-fold), so the M06 state-of-the-art cell now gives 54.13%; the nested benchmark stays in M12. | slots M06 sota; M06 state-of-the-art line |
+| 9 | accept in part | The question about the journal version is the reviewer's own open item and was dropped from the questions. The IEEE Access text was not obtained (IEEE Xplore refused automated access), so it stays in verification_status. | Questions; extra.json verification_status |
