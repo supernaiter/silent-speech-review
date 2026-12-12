@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Broadcast sentences (LRS2) and ten OuluVS phrases"
+  ],
+  "field": "Benchmark corpus speech",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "No training: the language model is used as released.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "None; no model is trained"
+  ],
+  "field": "Transcript labels",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "No training step.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Pre-trained GPT used as released, no adaptation to LRS2"
+  ],
+  "field": "Supervised training on the corpus",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "No training step.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Offline; visemes from transcripts, no video"
+  ],
+  "field": "Offline video decoding",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Perfect-input test of the word stage, as in Howell et al. 2016.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "None; no sensor input"
+  ],
+  "field": "Mouth-region video",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "No video processed.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Recursive lexicon segmentation, beam of 50 on sentence perplexity"
+  ],
+  "field": "Joint Viterbi or transducer search over a word network, 13 earlier unit-to-word decoders",
+  "n": 13,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Beam width called arbitrary; no other width reported.",
+  "sota": "9.9% WER, boundaries given [@fenghour2021conversion]"
+ },
+ "M07": {
+  "choice": [
+   "CMU dictionary candidates ranked by pre-trained GPT perplexity; COCA rank for one-word sentences"
+  ],
+  "field": "n-gram word model trained on corpus transcripts, 13 earlier unit-to-word decoders",
+  "n": 13,
+  "matched": 11,
+  "matched_tier": "confirmed",
+  "verdict": "ahead",
+  "note": "No earlier unit-to-word lip-reading decoder used a neural language model; no n-gram baseline run.",
+  "sota": "9.9% WER, attention GRU [@fenghour2021conversion]"
+ },
+ "M08": {
+  "choice": [
+   "13 Lee–Yook visemes plus silence"
+  ],
+  "field": "Viseme classes",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Same unit set as the group's other work.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS2 test, 1,243 sentences; references from transcripts"
+  ],
+  "field": "Official test split",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Out-of-dictionary rate not reported.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One WER per scenario, no baseline converter"
+  ],
+  "field": "One run per system",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "No control converter on the same input.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "Not reported"
+  ],
+  "field": "Not reported",
+  "n": 7388,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_reported",
+  "note": "Run time of the search not given.",
+  "sota": "–"
+ }
+}
