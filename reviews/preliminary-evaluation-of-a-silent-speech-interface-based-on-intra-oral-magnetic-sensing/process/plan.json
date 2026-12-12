@@ -1,0 +1,42 @@
+{
+ "target": "doi-10.5220-0005824501080116",
+ "first_public": "2016-02",
+ "window": "prior before 2015-08; [concurrent] 2015-08 to 2016-08; [later] after 2016-08",
+ "setting": "Speech decoders (recognition or synthesis) whose input at test time comes from sensors on the articulators or inside the mouth; one definition for M05 and M13: the M05 topic is the published population of magnetically sensed articulator decoders, the M13 topic widens it to every signal whose sensors sit on an appliance inside the mouth (electropalatography, optopalatography, electro-optical stomatography, intraoral magnetometers).",
+ "changed": [
+  "M05",
+  "M13"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "overt read digit strings with parallel audio",
+  "M02": "prompt labels corrected from audio",
+  "M03": "speaker-dependent training within one session",
+  "M04": "overt articulation",
+  "M06": "whole-word HMMs on field values plus deltas, the group's earlier recognizer",
+  "M07": "11-digit vocabulary, connected digits",
+  "M08": "digit strings, optionally played by text-to-speech",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "prompt labels, endpoints corrected from audio",
+  "M12": "one speaker, two sessions, four rotated folds within each session"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "magnetometer-speech-sensing",
+   "inclusion_rule": "Published topic rule: speech decoders whose test input is measured with magnetic sensors on or near the face, jaw, tongue or neck (EMA coils, permanent magnets read by magnetometers, marker-free magnetometers); here classified by where the sensing elements sit: magnetometers outside the mouth on a headset or frame, EMA coils glued to the articulators and wired to an external system, or magnetometers inside the mouth.",
+   "pattern": "published table pattern (magnetometer|permanent magnet|PMA|articulograph|EMA|magnetic sensing)",
+   "design_field": "sensor location",
+   "metric": "word accuracy on connected digits, same speaker"
+  },
+  {
+   "slot": "M13",
+   "topic": "intraoral-sensing-unit-for-speech-decoding",
+   "inclusion_rule": "Speech decoders (any signal) that recognise or synthesise speech from sensors mounted on an appliance inside the mouth (pseudopalate, retainer, palatal plate); classified by whether the sensing electronics, power and radio are sealed in the mouth or connected by cable to equipment outside it. Boundary: phonetic studies with palatography but no decoder, acoustic-to-articulatory inversion, feedback displays, corpora, reviews and non-speech intraoral interfaces are excluded.",
+   "pattern": "oral_insert|electropalatograph|optopalatograph|EPG|OPG|pseudopalate|stomatograph|dental retainer|palatal plate|intraoral sensor/device|in-mouth|smart palate",
+   "design_field": "tethered vs self-contained",
+   "metric": "recognition accuracy; operating life on battery"
+  }
+ ]
+}
