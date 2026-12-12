@@ -1,0 +1,37 @@
+{
+ "target": "arxiv-2306.06410",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "LRS2 BBC voiced sentences (224 h).",
+  "M02": "Audio as a pre-training target through AV-HuBERT masked cluster prediction.",
+  "M04": "Voiced speech, offline.",
+  "M05": "Mouth-centred 96x96 video crop and microphone audio.",
+  "M06": "AV-HuBERT Transformer encoder (BASE/LARGE) with a Transformer decoder.",
+  "M07": "No external language model stated.",
+  "M08": "Text transcript.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "LRS2 transcripts.",
+  "M12": "WER on the LRS2 test set, one value per system.",
+  "M13": "Parameter counts; one GPU for decoder tuning."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "audio-only-speech-corpus-in-non-acoustic-recognizer-training",
+   "reuse": "components/M03/audio-only-speech-corpus-in-non-acoustic-recognizer-training.json",
+   "inclusion_rule": "Lip-reading, VSR and AVSR decoders classified by whether the decoder that reads video is trained on labelled video or on transcribed audio alone and applied zero-shot to video.",
+   "metric": "zero-shot visual WER"
+  },
+  {
+   "slot": "M03",
+   "topic": "frozen-encoder-parameter-efficient-training-vsr",
+   "reuse": "components/M03/frozen-encoder-parameter-efficient-training-vsr.json",
+   "inclusion_rule": "Same population, classified by training regime, adding training of small added parameters inside a frozen lip reader.",
+   "metric": "LRS2-COMMON WER and tunable parameters"
+  }
+ ]
+}
