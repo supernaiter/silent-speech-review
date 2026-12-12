@@ -934,6 +934,83 @@
    "loc": "Table 2; Sec. 5",
    "quote": "7.55%, while for silent speech it is 15.45%",
    "by": "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video"
+  },
+  {
+   "pid": "isca-vanegas98_icslp",
+   "role": "prior",
+   "loc": "Sec. 3; Sec. 4.2",
+   "quote": "This implies 76% reduction in error rate compared with the case without intensity and location normalization.",
+   "used_by": "across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition"
+  },
+  {
+   "pid": "isca-potamianos03_eurospeech",
+   "role": "prior",
+   "loc": "Sec. 4; Fig. 4",
+   "quote": "where, for each subject, MS-trained HMMs are adapted (on the particular subject training data) by maximum-a-posteriori adaptation",
+   "used_by": "across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition"
+  },
+  {
+   "pid": "isca-lucey05_avsp",
+   "role": "prior",
+   "loc": "Sec. 4; Table 1",
+   "quote": "The speaker dependent models were developed using per-speaker maximum likelihood linear regression (MLLR)",
+   "used_by": "across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3",
+   "quote": "the normalization vectors for the test session are computed on enrollment data rather than on the test data itself",
+   "used_by": "across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition"
+  },
+  {
+   "pid": "doi-10.5220-0001549601550162",
+   "role": "prior",
+   "loc": "Sec. 3.4; Sec. 4",
+   "quote": "indicates that the speaker-dependent and adaptive systems clearly outperform the speaker-independent system",
+   "used_by": "across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition"
+  },
+  {
+   "pid": "doi-10.5220-0003169702950300",
+   "role": "prior",
+   "loc": "Abstract; Sec. 5",
+   "quote": "achieves an average 21.93% Word Error Rate (WER) on a testing vocabulary of 108 words",
+   "used_by": "across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition"
+  },
+  {
+   "pid": "isca-wrench00_icslp",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "The recognition rate dropped from 85.8 using the acoustic input to 56.7% using the coil positions and their first derivatives.",
+   "used_by": "across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition"
+  },
+  {
+   "pid": "isca-newman10_avsp",
+   "role": "prior",
+   "loc": "Sec. 2; Sec. 3.2",
+   "quote": "Using all sensors provides a mean phone recognition accuracy of only 29% (compared with 45% for speaker-dependent)",
+   "used_by": "across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition"
+  },
+  {
+   "pid": "isca-lan10_avsp",
+   "role": "prior",
+   "loc": "Sec. 4; Sec. 5",
+   "quote": "some improvement in performance after applying a per-speaker z-score normalisation",
+   "used_by": "across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition"
+  },
+  {
+   "pid": "isca-seko13_avsp",
+   "role": "prior",
+   "loc": "Sec. 5.2",
+   "quote": "In the speaker adaptation by MAP, supervised adaptation was employed",
+   "used_by": "across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition"
+  },
+  {
+   "pid": "isca-kim17g_interspeech",
+   "role": "sota",
+   "loc": "Sec. 4.3; Table 2",
+   "quote": "giving PERs of 40.3% on GMM-HMM and 33.9% on DNN-HMM with trigram LMs",
+   "used_by": "across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition"
   }
  ],
  "known_item_recall": {
@@ -952,6 +1029,7 @@
   "confirmed_in_text": true
  },
  "used_by": [
+  "across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition",
   "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video",
   "speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm"
  ],
@@ -1474,5 +1552,856 @@
   "unit": "WER points",
   "timing": "later",
   "confirmed_in_text": true
+ },
+ "filtered_population_across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition": {
+  "cutoff": "prior = first public before 2014-03 (target first public 2014-09, Interspeech 2014); [concurrent] = 2014-03 to 2015-03; [later] = after 2015-03. Versions of one study are merged; same-group papers count as separate studies.",
+  "setting": "Decoders that output text or classes from non-acoustic speech signals measured on the speaker (flesh-point magnetic sensing, EMG, ultrasound, lip video, neural recordings) and report a speaker- or session-normalized or adapted system against an unnormalized one. Systems that need audio at test, body-conducted microphones, synthesis without recognition, articulatory phonetics without a recognizer, reviews, and shape alignment used only inside a feature extractor without an unnormalized comparison are excluded.",
+  "prior_unique": 8,
+  "members": [
+   {
+    "id": "isca-vanegas98_icslp",
+    "first_public": "1998-11",
+    "signal": "lip video",
+    "design": "test-time location normalization of the mouth region plus SAT-like location-normalized training; speaker-independent, leave-one-speaker-out",
+    "source": "read (method and results passages)"
+   },
+   {
+    "id": "isca-potamianos03_eurospeech",
+    "first_public": "2003-09",
+    "signal": "lip video",
+    "design": "MAP then MLLR adaptation on labelled data of each subject",
+    "source": "read (method and results passages)"
+   },
+   {
+    "id": "isca-lucey05_avsp",
+    "first_public": "2005-07",
+    "signal": "lip video",
+    "design": "per-speaker MLLR adaptation",
+    "source": "read (method and results passages)"
+   },
+   {
+    "id": "doi-10.1109-asru.2005.1566521",
+    "first_public": "2005-11",
+    "signal": "EMG",
+    "design": "per-session variance normalization from session data; supervised feature-space adaptation; same speakers across sessions",
+    "source": "read (method and results passages)"
+   },
+   {
+    "id": "doi-10.5220-0001549601550162",
+    "first_public": "2009-01",
+    "signal": "EMG",
+    "design": "speaker adaptive training and MLLR adaptation on one session of the test speaker",
+    "source": "read (method and results passages)"
+   },
+   {
+    "id": "isca-lan10_avsp",
+    "first_public": "2010-09",
+    "signal": "lip video",
+    "design": "per-speaker z-score normalization of visual features (label-free, from the speaker's own data)",
+    "source": "read (method and results passages)"
+   },
+   {
+    "id": "isca-seko13_avsp",
+    "first_public": "2013-08",
+    "signal": "lip video",
+    "design": "supervised MAP adaptation on part of the test speaker data",
+    "source": "read (method and results passages)"
+   },
+   {
+    "id": "doi-10.5220-0003169702950300",
+    "first_public": "2011-01",
+    "signal": "EMG",
+    "design": "MLLR session adaptation",
+    "source": "read (method and results passages)"
+   }
+  ],
+  "counts": {
+   "adaptation or transform estimated on labelled data of the test speaker or session": 6,
+   "label-free normalization": 3,
+   "location (translation) normalization": 1,
+   "rotation and scale normalization of articulator geometry": 0,
+   "across speakers with no data from the test speaker beyond the test item": 1,
+   "unresolved": 0
+  },
+  "count_members": {
+   "labelled-data adaptation": [
+    "isca-seko13_avsp",
+    "isca-potamianos03_eurospeech",
+    "isca-lucey05_avsp",
+    "doi-10.1109-asru.2005.1566521",
+    "doi-10.5220-0001549601550162",
+    "doi-10.5220-0003169702950300"
+   ],
+   "label-free normalization": [
+    "isca-vanegas98_icslp",
+    "doi-10.1109-asru.2005.1566521",
+    "isca-lan10_avsp"
+   ],
+   "across speakers, test item only": [
+    "isca-vanegas98_icslp"
+   ]
+  },
+  "decisions": [
+   {
+    "pid": "arxiv-2011.07557",
+    "decision": "exclude",
+    "reason": "face alignment inside the lip feature extractor, no speaker normalization comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2011.09804",
+    "decision": "exclude",
+    "reason": "corpus paper, no unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2103.00333",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2310.05058",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2507.02800",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2509-26301-neurottt",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2509.24700",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2603.17543",
+    "decision": "exclude",
+    "reason": "inversion, no recognizer",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2603.18299",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2605.23416",
+    "decision": "exclude",
+    "reason": "phonetics, no recognizer",
+    "timing": "later"
+   },
+   {
+    "pid": "cited:fagan2008-pma",
+    "decision": "exclude",
+    "reason": "cited as [12]; magnetic-implant recognizer; not in the collection",
+    "timing": "prior"
+   },
+   {
+    "pid": "cited:felps2010-procrustes-report",
+    "decision": "exclude",
+    "reason": "cited as [20]; Procrustes normalization of articulatory data without a recognizer; not in the collection",
+    "timing": "prior"
+   },
+   {
+    "pid": "cited:heaton2011-emg-electrolarynx",
+    "decision": "exclude",
+    "reason": "cited as [11]; EMG-controlled electrolarynx, no text decoder",
+    "timing": "prior"
+   },
+   {
+    "pid": "cited:jorgensen2010-semg",
+    "decision": "exclude",
+    "reason": "cited as [10]; EMG interface overview; not in the collection",
+    "timing": "prior"
+   },
+   {
+    "pid": "cited:king2007-production-knowledge",
+    "decision": "exclude",
+    "reason": "cited as [37]; review",
+    "timing": "prior"
+   },
+   {
+    "pid": "cited:rudzicz2011-dysarthric",
+    "decision": "exclude",
+    "reason": "cited as [38]; acoustic input at test",
+    "timing": "prior"
+   },
+   {
+    "pid": "cited:wang2009-vowel-recognition",
+    "decision": "exclude",
+    "reason": "cited as [4]; not in the collection; no speaker normalization in its stated design, excluded from the count",
+    "timing": "prior"
+   },
+   {
+    "pid": "cited:wang2010-vowel-recognition-speaker-dependent",
+    "decision": "exclude",
+    "reason": "cited as [30]; speaker-dependent by its title; not in the collection",
+    "timing": "prior"
+   },
+   {
+    "pid": "cited:wang2012-sentence-recognition-icassp",
+    "decision": "exclude",
+    "reason": "cited as [27]; same group, speaker-dependent sentence classification; not in the collection",
+    "timing": "prior"
+   },
+   {
+    "pid": "cited:wang2013-word-recognition-slpat",
+    "decision": "exclude",
+    "reason": "cited as [24]; same group, word recognition; not in the collection",
+    "timing": "prior"
+   },
+   {
+    "pid": "doi-10.1016-j.specom.2009.11.004",
+    "decision": "exclude",
+    "reason": "speaker-dependent ultrasound and lip recognizer, no normalization (cited as [8])",
+    "timing": "prior"
+   },
+   {
+    "pid": "doi-10.1044-1092-4388-2013-12-0030",
+    "decision": "exclude",
+    "reason": "same group, speaker-dependent Procrustes-distance vowel and consonant classification; no speaker normalization against an unnormalized system",
+    "timing": "prior"
+   },
+   {
+    "pid": "doi-10.1109-asru.2005.1566521",
+    "decision": "include",
+    "reason": "prior EMG recognizer with session normalization and adaptation against naive across-session testing",
+    "timing": "prior",
+    "signal": "EMG",
+    "design": "per-session variance normalization from session data; supervised feature-space adaptation; same speakers across sessions",
+    "first_public": "2005-11"
+   },
+   {
+    "pid": "doi-10.1109-slt48900.2021.9383619",
+    "decision": "merged",
+    "reason": "version of arxiv-2011.09804"
+   },
+   {
+    "pid": "doi-10.1109-taslp-2017-2758999",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "doi-10.1109-taslp.2018.2835719",
+    "decision": "exclude",
+    "reason": "audio source separation",
+    "timing": "later"
+   },
+   {
+    "pid": "doi-10.1186-s13636-024-00345-7",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "doi-10.1186-s13636-025-00403-8",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "doi-10.21437-interspeech.2021-23",
+    "decision": "merged",
+    "reason": "version of arxiv-2103.00333"
+   },
+   {
+    "pid": "doi-10.21437-interspeech.2023-1966",
+    "decision": "merged",
+    "reason": "version of isca-beeson23_interspeech"
+   },
+   {
+    "pid": "doi-10.3115-v1-w14-1906",
+    "decision": "exclude",
+    "reason": "same group, speaker-dependent real-time EMA phrase recognition, no normalization (cited as [13])",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "doi-10.3390-s21041399",
+    "decision": "exclude",
+    "reason": "review",
+    "timing": "later"
+   },
+   {
+    "pid": "doi-10.3390-s22166056",
+    "decision": "exclude",
+    "reason": "synthesis, no recognizer",
+    "timing": "later"
+   },
+   {
+    "pid": "doi-10.5220-0001549601550162",
+    "decision": "include",
+    "reason": "prior EMG recognizer, cross-speaker training against MLLR adaptation",
+    "timing": "prior",
+    "signal": "EMG",
+    "design": "speaker adaptive training and MLLR adaptation on one session of the test speaker",
+    "first_public": "2009-01"
+   },
+   {
+    "pid": "doi-10.5220-0003169702950300",
+    "decision": "include",
+    "reason": "prior EMG recognizer, session-independent against MLLR session adaptation",
+    "timing": "prior",
+    "signal": "EMG",
+    "design": "MLLR session adaptation",
+    "first_public": "2011-01"
+   },
+   {
+    "pid": "icassp2011-babani-transformed-nam-sat",
+    "decision": "exclude",
+    "reason": "body-conducted microphone (acoustic)",
+    "timing": "prior"
+   },
+   {
+    "pid": "icphs2011-denby-phrasebook",
+    "decision": "exclude",
+    "reason": "speaker-dependent DTW phrasebook, no normalization (cited as [9])",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-abdelaziz17_turboavsr",
+    "decision": "exclude",
+    "reason": "audio-visual, no adaptation comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-abdelaziz17b_interspeech",
+    "decision": "merged",
+    "reason": "version of isca-abdelaziz17b_ntcd"
+   },
+   {
+    "pid": "isca-abdelaziz17b_ntcd",
+    "decision": "exclude",
+    "reason": "audio-visual corpus, audio at test",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-abraham16_interspeech",
+    "decision": "exclude",
+    "reason": "articulatory features estimated from audio",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-aryal15_interspeech",
+    "decision": "exclude",
+    "reason": "accent conversion, no text output",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-beeson23_interspeech",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-cao21_interspeech",
+    "decision": "exclude",
+    "reason": "synthesis, no recognizer",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-chaloupka06_tvseg",
+    "decision": "exclude",
+    "reason": "speaker adaptation applied to the acoustic recognizer",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-dash19_interspeech",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-deng09-semgdisord",
+    "decision": "exclude",
+    "reason": "speaker-independent model is acoustic; no speaker normalization of the sEMG stream with an unnormalized comparison",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-gocke08_avsp",
+    "decision": "exclude",
+    "reason": "lip tracking for audio-visual recognition; Procrustes alignment only inside model building, audio at test",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-huang05e_interspeech",
+    "decision": "exclude",
+    "reason": "audio-visual recognizer with audio at test",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-huang09b_combineddt",
+    "decision": "exclude",
+    "reason": "audio-visual recognizer with audio at test",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-huang09b_interspeech",
+    "decision": "merged",
+    "reason": "version of isca-huang09b_combineddt"
+   },
+   {
+    "pid": "isca-kim17g_dcca",
+    "decision": "merged",
+    "reason": "version of isca-kim17g_interspeech"
+   },
+   {
+    "pid": "isca-kim17g_interspeech",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-kim17g_ssr",
+    "decision": "merged",
+    "reason": "version of isca-kim17g_interspeech"
+   },
+   {
+    "pid": "isca-lan10_avsp",
+    "decision": "include",
+    "reason": "prior lipreading recognizer, per-speaker z-score normalization against global z-score, held-out-speaker testing",
+    "timing": "prior",
+    "signal": "lip video",
+    "design": "per-speaker z-score normalization of visual features (label-free, from the speaker's own data)",
+    "first_public": "2010-09"
+   },
+   {
+    "pid": "isca-li12c_interspeech",
+    "decision": "exclude",
+    "reason": "articulatory comparison with Procrustes, no recognizer (cited by the target as [21])",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-lucey05_avsp",
+    "decision": "include",
+    "reason": "prior visual-only recognizer, speaker-independent against MLLR-adapted",
+    "timing": "prior",
+    "signal": "lip video",
+    "design": "per-speaker MLLR adaptation",
+    "first_public": "2005-07"
+   },
+   {
+    "pid": "isca-lucey07-pose",
+    "decision": "exclude",
+    "reason": "pose (viewing-angle) normalization, not speaker or session",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-meier97_avsp",
+    "decision": "exclude",
+    "reason": "speaker-independent lipreading results without a normalization comparison",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-newman10_avsp",
+    "decision": "exclude",
+    "reason": "cross-speaker EMA and lipreading recognizer; EMA coordinates and visual features normalized per speaker, but no unnormalized comparison; used as the standing anchor",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-potamianos03_eurospeech",
+    "decision": "include",
+    "reason": "prior visual-only recognizer, speaker-independent against speaker-adapted",
+    "timing": "prior",
+    "signal": "lip video",
+    "design": "MAP then MLLR adaptation on labelled data of each subject",
+    "first_public": "2003-09"
+   },
+   {
+    "pid": "isca-potamianos05-sym",
+    "decision": "exclude",
+    "reason": "region-of-interest symmetry inside the feature extractor, no speaker normalization comparison",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-ribeiro21_interspeech",
+    "decision": "merged",
+    "reason": "version of arxiv-2103.00333"
+   },
+   {
+    "pid": "isca-sari18_avicar",
+    "decision": "exclude",
+    "reason": "audio-visual recognizer with audio at test",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-schabus12_interspeech",
+    "decision": "exclude",
+    "reason": "visual speech synthesis",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-seko13_avsp",
+    "decision": "include",
+    "reason": "prior lipreading recognizer with supervised MAP speaker adaptation against an unadapted model",
+    "timing": "prior",
+    "signal": "lip video",
+    "design": "supervised MAP adaptation on part of the test speaker data",
+    "first_public": "2013-08"
+   },
+   {
+    "pid": "isca-suzuki19_interspeech",
+    "decision": "exclude",
+    "reason": "throat microphone (acoustic)",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-telaar14_interspeech",
+    "decision": "exclude",
+    "reason": "decoder toolkit; no adapted comparison on a non-acoustic signal",
+    "timing": "concurrent"
+   },
+   {
+    "pid": "isca-thangthai17_interspeech",
+    "decision": "merged",
+    "reason": "version of isca-thangthai17_lipdnn"
+   },
+   {
+    "pid": "isca-thangthai17_lipdnn",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-thangthai17_lipread",
+    "decision": "merged",
+    "reason": "version of isca-thangthai17_lipdnn"
+   },
+   {
+    "pid": "isca-thangthai18_interspeech",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-vachhani18_interspeech",
+    "decision": "exclude",
+    "reason": "acoustic dysarthric recognition",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-vanegas98_icslp",
+    "decision": "include",
+    "reason": "prior decoder with location normalization and an unnormalized comparison",
+    "timing": "prior",
+    "signal": "lip video",
+    "design": "test-time location normalization of the mouth region plus SAT-like location-normalized training; speaker-independent, leave-one-speaker-out",
+    "first_public": "1998-11"
+   },
+   {
+    "pid": "isca-wand14_interspeech",
+    "decision": "include",
+    "reason": "unsupervised MLLR session adaptation of EMG recognizers",
+    "timing": "concurrent",
+    "first_public": "2014-09"
+   },
+   {
+    "pid": "isca-wand18_interspeech",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-wang11c_interspeech",
+    "decision": "exclude",
+    "reason": "same group, speaker-dependent Procrustes-distance vowel classifier (location, scale and rotation removed per shape); no speaker normalization against an unnormalized system",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-wang12e_interspeech",
+    "decision": "exclude",
+    "reason": "same group, speaker-dependent EMA word recognition, no normalization (cited by the target as [23])",
+    "timing": "prior"
+   },
+   {
+    "pid": "isca-wang14g-crossspeaker",
+    "decision": "target",
+    "reason": "target"
+   },
+   {
+    "pid": "isca-wang14g_interspeech",
+    "decision": "target",
+    "reason": "target (ISCA archive copy)"
+   },
+   {
+    "pid": "isca-wang15g-spkindep",
+    "decision": "merged",
+    "reason": "version of isca-wang15g_interspeech"
+   },
+   {
+    "pid": "isca-wang15g_interspeech",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-wrench00_icslp",
+    "decision": "exclude",
+    "reason": "EMA recognizer without speaker normalization; reports the earlier speaker-independent EMA word result of Zlokarnik (1995) used for the standing",
+    "timing": "prior"
+   },
+   {
+    "pid": "naist-msc2009-nagai-nam-sat",
+    "decision": "exclude",
+    "reason": "body-conducted microphone (acoustic)",
+    "timing": "prior"
+   },
+   {
+    "pid": "pmc-9147953-reldyn-lipread",
+    "decision": "exclude",
+    "reason": "no speaker normalization comparison",
+    "timing": "later"
+   },
+   {
+    "pid": "pmc-9734147-unsupecog",
+    "decision": "include",
+    "reason": "decoder with speaker, session or test-time adaptation and an unadapted comparison",
+    "timing": "later"
+   }
+  ],
+  "same_group_priors": [],
+  "boundary_note": "Procrustes alignment of landmark shapes is a routine step inside active appearance models for lip features (e.g. isca-gocke08_avsp) and in articulatory phonetics (cited by the target as [20], [21]); neither tests it as speaker normalization against an unnormalized recognizer, so both sit outside the population.",
+  "design_compared": "per-utterance translation to the shape centroid, per-axis scaling to unit size and rotation that sets the lip-centroid line vertical, computed from the test utterance alone, before an RBF-SVM phrase classifier"
+ },
+ "usual_approach_at_target_time_across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition": {
+  "design": "speaker or session adaptation estimated on labelled data of the test speaker or session (MAP/MLLR, speaker adaptive training or supervised feature-space adaptation)",
+  "n": 6,
+  "tier": "confirmed (read), unique prior studies",
+  "population_unique": 8,
+  "pids": [
+   "isca-seko13_avsp",
+   "isca-potamianos03_eurospeech",
+   "isca-lucey05_avsp",
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.5220-0001549601550162",
+   "doi-10.5220-0003169702950300"
+  ],
+  "cutoff": "prior = first public before 2014-03 (target first public 2014-09, Interspeech 2014); [concurrent] = 2014-03 to 2015-03; [later] = after 2015-03. Versions of one study are merged; same-group papers count as separate studies."
+ },
+ "state_of_the_art_across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition": {
+  "pid": "isca-kim17g_interspeech",
+  "year": 2017,
+  "metric": "speaker-independent PER, EMA tongue and lip sensors, 7 healthy speakers, 132 phrases, leave-one-subject-out, DNN-HMM with trigram phoneme LM, Procrustes + deep CCA (acoustic view in training) + fMLLR; phoneme recognition, not the target 12-phrase classification",
+  "value": 33.9,
+  "unit": "% PER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "verdict_across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition": "ahead (first demonstration): across-speaker Procrustes alignment in a recognizer (0 of 8 prior normalized or adapted non-acoustic decoders); the transform itself is prior in articulatory phonetics (Li and Wang 2012) and in the same group's speaker-dependent Procrustes-distance classifier (2011); the first speaker-independent flesh-point recognizer at the speaker-dependent level (95.90% against 94.31%); the gain is not separated from per-utterance standardization because the speaker-dependent condition is not normalized",
+ "recall_sample_across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition": {
+  "pattern": "(speaker|session)[- ]?(normalization|adaptation|adaptive training|independent)|procrustes|location normalization|MLLR|z-score|per-speaker normalization|physiological differences",
+  "scope": "main text of collection papers with a non-acoustic signal and index year up to 2014 or unknown",
+  "hits_unique": 418,
+  "sample": 30,
+  "seed": 1,
+  "items": [
+   {
+    "pid": "pmc-pmc3155585",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "arxiv-1906.06337",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "avsp-nakadai03-humanoidavsr",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "doi-10.18653-v1-w19-1703",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "doi-10.1016-j.neuron.2020.12.026",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "arxiv-2008.09586",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "isca-schabus13_avsp",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "isca-badino17_interspeech",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ae54d0",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "isca-ljolje11-visvoicemail",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "doi-10.1101-478644",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "isca-seko13_avsp",
+    "label": "in scope; added to the population"
+   },
+   {
+    "pid": "doi-10.1016-j.specom.2009.12.002",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "isca-gan07-af",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "isca-wang11c_interspeech",
+    "label": "same-group speaker-dependent Procrustes classifier; excluded, named in the review"
+   },
+   {
+    "pid": "isca-richmond12_interspeech",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "arxiv-2601.20881",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "arxiv-1811.01194",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "arxiv-2112.09060",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "isca-schotz13_interspeech",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "arxiv-2406.17329",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "arxiv-2107.02003",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "arxiv-2402.17482",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "isca-khan13_avsp",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "arxiv-1601.05861",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "isca-huang09b-cdt",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "doi-10.3389-fnhum.2014.00125",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "isca-eveno05_liveness",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "isca-haq08_avsp",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   },
+   {
+    "pid": "arxiv-1909.07352",
+    "label": "out of scope (no speaker or session normalization of a non-acoustic decoder against an unnormalized one before 2014-03)"
+   }
+  ],
+  "in_scope": 1,
+  "in_scope_already_members": 0,
+  "added": [
+   "isca-seko13_avsp"
+  ],
+  "earlier_sample": {
+   "pattern_without_z_score_terms_hits_unique": 325,
+   "sample": 30,
+   "in_scope": 2,
+   "added": [
+    "isca-potamianos03_eurospeech"
+   ]
+  }
+ },
+ "known_item_recall_across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition": {
+  "seeds": [
+   "isca-vanegas98_icslp",
+   "isca-potamianos03_eurospeech",
+   "isca-lucey05_avsp",
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.5220-0001549601550162",
+   "isca-lan10_avsp",
+   "isca-seko13_avsp",
+   "doi-10.5220-0003169702950300"
+  ],
+  "seeds_in_wiki": 8,
+  "found_by_topic_keywords": 1,
+  "recall": 0.12,
+  "missed": [
+   "isca-vanegas98_icslp",
+   "isca-potamianos03_eurospeech",
+   "isca-lucey05_avsp",
+   "doi-10.1109-asru.2005.1566521",
+   "isca-lan10_avsp",
+   "isca-seko13_avsp",
+   "doi-10.5220-0003169702950300"
+  ]
+ },
+ "flesh_point_recognizers_before_target_across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition": {
+  "scope": "recognizers from flesh-point magnetic sensing (EMA or PMA) first public before 2014-03, checked at their method passages for a test on a speaker withheld from training",
+  "n": 6,
+  "unseen_speaker_tests": 1,
+  "members": [
+   {
+    "pid": "isca-newman10_avsp",
+    "test": "cross-speaker train and test on two MOCHA speakers, 29% phone accuracy against 45% speaker-dependent"
+   },
+   {
+    "pid": "isca-wrench00_icslp",
+    "test": "speaker-dependent phone recognition"
+   },
+   {
+    "pid": "isca-uraga06_interspeech",
+    "test": "one speaker"
+   },
+   {
+    "pid": "isca-hofe10_interspeech",
+    "test": "one speaker, no inter-speaker evaluation"
+   },
+   {
+    "pid": "isca-wang12e_interspeech",
+    "test": "speaker-dependent, ten speakers"
+   },
+   {
+    "pid": "isca-hofe13_interspeech",
+    "test": "three speakers, per speaker"
+   }
+  ],
+  "earlier_speaker_independent_result": {
+   "source_pid": "isca-wrench00_icslp",
+   "work": "Zlokarnik 1995 (abstract, not in the collection)",
+   "value": 56.7,
+   "unit": "% word recognition",
+   "condition": "EMA coils on tongue and jaw, positions and derivatives alone, two subjects, German VCV items"
+  }
  }
 }

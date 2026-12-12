@@ -139,12 +139,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
+- [Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition](../across-speaker-articulatory-normalization-for-speaker-independent-silent-speech-recognition/) (2014). Speaker-independent tongue-and-lip tracking reached near speaker-dependent accuracy (95.90% on 12 phrases) with no earlier match on this task, but the speech was audible and the baseline unmatched.
 - [Decoding spectrotemporal features of overt and covert speech from the human cortex](../decoding-spectrotemporal-features-of-overt-and-covert-speech-from-the-human-cortex/) (2014). Overt-trained ECoG decoding of covert reading, spectral outputs and the overt-recording covert reference are standard; DTW-aligned rest reaches r 0.30 vs covert 0.34.
 - [Direct classification of all American English phonemes using signals from functional speech motor cortex](../direct-classification-of-all-american-english-phonemes-using-signals-from-functional-speech-motor-co/) (2014). Phoneme-onset events within words are ahead as a protocol; full-inventory classification predates it (Brumberg 2011); the 36% headline is consonants only, on hand-labelled onsets.
 - [Joint Spatial-Spectral Feature Space Clustering for Speech Activity Detection from ECoG Signals](../joint-spatial-spectral-feature-space-clustering-for-speech-activity-detection-from-ecog-signals/) (2014). First ECoG detector scored against the timing of spoken speech (98.8%, one patient); the figure is a speech-window hit rate with no false-alarm rate, and every setting was picked on the scored folds.
 - [Neural decoding of single vowels during covert articulation using electrocorticography](../neural-decoding-of-single-vowels-during-covert-articulation-using-electrocorticography/) (2014). Covert isolated-vowel decoding, per-electrode SVM maps and uncorrected tests are standard; the one robust Broca beta result contradicts the abstract.
 - [Robust Articulatory Speech Synthesis using Deep Neural Networks for BCI Applications](../robust-articulatory-speech-synthesis-using-deep-neural-networks-for-bci-applications/) (2014). Trailed a GMM baseline on phones and matched it for listeners on clean EMA, but degraded far less under added input noise, a first; one speaker and synthetic noise only.
-- [Brain-to-text: decoding spoken phrases from phone representations in the brain](../brain-to-text-decoding-spoken-phrases-from-phone-representations-in-the-brain/) (2015). Phone-model decoder is the EMG recognizer moved to ECoG: standard. 25% WER uses per-phrase dictionaries holding the spoken words; the time-shift null is sound.
 
 ---
 
