@@ -1852,6 +1852,7 @@
   "known_item_recall": null
  },
  "used_by": [
+  "a-hybrid-neural-network-based-on-the-small-world-network-for-inner-speech-recognition",
   "constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis",
   "eeg-based-inner-speech-decoding-using-phase-locking-and-spatial-features-with-a-dual-branch-deep-lea",
   "ensemble-machine-learning-model-for-inner-speech-recognition-a-subject-specific-investigation",
@@ -2430,5 +2431,95 @@
   "value": 25.2,
   "unit": "%"
  },
- "verdict_basis_inner-speech-classification-based-on-electroencephalography-eeg-signals-and-support-vector-machine-s": "not_reported: no section states the partition unit, ratio, folds, sample unit or time window, and the reported configuration is the best of the compared IMF sets and kernels on the reported scores."
+ "verdict_basis_inner-speech-classification-based-on-electroencephalography-eeg-signals-and-support-vector-machine-s": "not_reported: no section states the partition unit, ratio, folds, sample unit or time window, and the reported configuration is the best of the compared IMF sets and kernels on the reported scores.",
+ "screen_a-hybrid-neural-network-based-on-the-small-world-network-for-inner-speech-recognition": {
+  "window": "prior = first public before 2023-08-23; [concurrent] 2023-08-23 to 2024-08-23; [later] after 2024-08-23 (target first public 2024-02-23, Applied and Computational Engineering 42, online)",
+  "population": "Decoders evaluated on the Thinking Out Loud four-word inner-speech recordings (Nieto et al., OpenNeuro ds003626), any decoder and any condition subset; versions merged by title; dataset descriptors, reviews, analyses without a word classifier and decoders on other recordings excluded. Same population as the decoder-family topic.",
+  "design_compared": "stated unit of the train/test partition and test-set size for the reported scores; source recordings of baselines in comparison tables"
+ },
+ "prior_time_tally_a-hybrid-neural-network-based-on-the-small-world-network-for-inner-speech-recognition": {
+  "window": "prior = first public before 2023-08-23; [concurrent] 2023-08-23 to 2024-08-23; [later] after 2024-08-23 (target first public 2024-02-23, Applied and Computational Engineering 42, online)",
+  "population_prior_unique": 4,
+  "classified": 3,
+  "unclassified": 1,
+  "design_counts": [
+   {
+    "design": "per-subject folds stated (nested cross-validation for networks, four-fold with test sizes for SVM and XGBoost)",
+    "n": 1,
+    "of": 4,
+    "pids": [
+     "arxiv-2210.06472"
+    ]
+   },
+   {
+    "design": "all subjects pooled in one model",
+    "n": 1,
+    "of": 4,
+    "pids": [
+     "(no record) Merola et al. 2023"
+    ]
+   },
+   {
+    "design": "partition unit not stated",
+    "n": 1,
+    "of": 4,
+    "pids": [
+     "doi-10.21203-rs.3.rs-2287259-v1"
+    ]
+   },
+   {
+    "design": "unclassified (no record)",
+    "n": 1,
+    "of": 4,
+    "pids": [
+     "(no record) van den Berg et al. 2021"
+    ]
+   }
+  ],
+  "target": "partition unit, test-set size and repetitions not stated; comparison table mixes recordings"
+ },
+ "read_fulltext_a-hybrid-neural-network-based-on-the-small-world-network-for-inner-speech-recognition": [
+  {
+   "pid": "arxiv-2210.06472",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "from 118 to 142 trials in test set"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "Nieto 2022 25.0 25.0 25.1 23.7 23.3 24.1 25.6 23.0 22.0 24.4 28.1 23.5 26.9 25.2 29.2"
+  },
+  {
+   "pid": "doi-10.31796-ogummf.1871961",
+   "role": "sota",
+   "loc": "Abstract; Methods",
+   "quote": "yielding a group-level mean accuracy of 54.13%"
+  },
+  {
+   "pid": "arxiv-2210.06472",
+   "role": "prior",
+   "loc": "Sec. 4.2",
+   "quote": "each subject individually, using nested cross-validation."
+  }
+ ],
+ "state_of_the_art_a-hybrid-neural-network-based-on-the-small-world-network-for-inner-speech-recognition": {
+  "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+  "year": 2026,
+  "timing": "later",
+  "metric": "four-word multiclass balanced accuracy, subject-specific nested cross-validation, chance 25%, best of one seven-decoder benchmark",
+  "value": 25.2,
+  "unit": "%",
+  "note": "Not a field-wide ceiling: Gasparini et al. 2022 report 36.1% under per-subject nested cross-validation (BiLSTM); Karakas 2026 report 54.13% within subject with feature selection inside the training folds (10-fold, 30 runs)."
+ },
+ "known_item_recall_a-hybrid-neural-network-based-on-the-small-world-network-for-inner-speech-recognition": {
+  "seeds": [
+   "arxiv-2210.06472"
+  ],
+  "found": [
+   "arxiv-2210.06472"
+  ],
+  "recall": 1.0
+ }
 }

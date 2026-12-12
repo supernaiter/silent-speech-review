@@ -1856,6 +1856,7 @@
   "known_item_recall": null
  },
  "used_by": [
+  "a-hybrid-neural-network-based-on-the-small-world-network-for-inner-speech-recognition",
   "comparison-of-lightweight-eeg-pipelines-for-silent-speech-interfaces",
   "constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis",
   "decoding-brain-signals-for-inner-speech-eeg-signal-sub-band-decomposition-and-machine-learning-appro",
@@ -2646,6 +2647,128 @@
   "note": "Under subject-specific nested 5x5 cross-validation seven decoders reach 23.0-25.2% balanced accuracy, chance 25% (Van Dyck and Van Hulle 2026, later). Best prior with a stated trial-level partition: 36.12% (Gasparini et al. 2022, BiLSTM on raw signals, per-subject nested cross-validation, sessions pooled)."
  },
  "known_item_recall_exploring-inter-trial-coherence-for-inner-speech-classification-in-eeg-based-brain-computer-interfac": {
+  "seeds": [
+   "arxiv-2210.06472"
+  ],
+  "found": [
+   "arxiv-2210.06472"
+  ],
+  "recall": 1.0,
+  "note": "same-dataset decoders cited by the target that have a record (van den Berg et al. 2021 has none)"
+ },
+ "screen_a-hybrid-neural-network-based-on-the-small-world-network-for-inner-speech-recognition": {
+  "window": "prior = first public before 2023-08-23; [concurrent] 2023-08-23 to 2024-08-23; [later] after 2024-08-23 (target first public 2024-02-23, Applied and Computational Engineering 42, online)",
+  "population": "Decoders evaluated on the Thinking Out Loud four-word inner-speech recordings (Nieto et al., OpenNeuro ds003626), any decoder and any condition subset; versions merged by title; dataset descriptors, reviews, analyses without a word classifier and decoders on other recordings excluded.",
+  "design_compared": "decoder family (shallow classifier on hand-crafted features; convolutional; recurrent; spiking network) and whether a spiking or brain-coordinate network is used",
+  "included_prior": {
+   "(no record) van den Berg et al. 2021": "2021-09, EEGNet, 29.67% as listed in Gasparini et al. Table 3; cited by the target",
+   "arxiv-2210.06472": "Gasparini et al. 2022-10, LSTM and BiLSTM on raw signals and PSD plus own SVM and XGBoost runs; per-subject four-fold; cited by the target",
+   "doi-10.21203-rs.3.rs-2287259-v1": "Wei et al. 2022-11, SVM on intrinsic mode functions; partition unit not stated; not cited by the target",
+   "(no record) Merola et al. 2023": "2023-06, random forest, SVM and kNN, subjects pooled, as reported by Radwan et al. 2025; not cited by the target"
+  },
+  "included_concurrent": {
+   "doi-10.1088-1741-2552-ad3f50": "Lopez-Bernal et al. 2024-04, inter-trial coherence templates with SVM and kNN"
+  },
+  "included_later": {
+   "arxiv-2412.17824": "Tasin et al. 2024-12",
+   "doi-10.3389-fnhum.2025.1484470": "Radwan et al. 2025-01 (versions pmc-11802819-*)",
+   "doi-10.3390-s25216541": "STCCA 2025-11 (version pmc-12610093-stcca)",
+   "doi-10.12688-openresafrica-16257.3": "Abdalla et al., Thinking Out Loud in version 3 2026-10 (versions merged)",
+   "doi-10.21203-rs.3.rs-9694892-v1": "Van Dyck and Van Hulle 2026-05",
+   "arxiv-2601.21148": "BrainStack 2026-01",
+   "cogneuro-00725-degraph": "pyramid GCN 2026-04",
+   "doi-10.31796-ogummf.1871961": "Karakas 2026-04, EMD-hybrid SVM, 54.13% within subject, in-fold feature selection",
+   "zenodo-imgspeech-baselines": "leakage-controlled baselines 2026-09 (version zenodo-22441724-leakctrl)"
+  },
+  "date_unresolved": {
+   "essex-43322-tates-thesis": "PhD thesis 2026",
+   "sut-warren26_thesis": "Master thesis 2026"
+  },
+  "excluded": "all other candidates of this table keep the decisions recorded in its candidates list (dataset descriptors, reviews, other recordings)",
+  "target_cited_decoders": {
+   "van den Berg et al. 2021 [3]": "included (prior, no record)",
+   "Gasparini et al. 2022 [15]": "included (prior)",
+   "Cooney et al. 2020 [16], doi-10.3390-s20164629": "excluded: six-word Coretto recordings",
+   "Abdulghani et al. 2022 [2]": "excluded: no record; wheelchair-steering classifier, recordings not given by the target",
+   "Wang et al. 2013 [17]": "excluded: own two-word Chinese recordings, no record",
+   "Sereshkeh et al. 2017 [18]": "excluded: own yes/no/rest recordings, no record",
+   "Loiselle et al. 2005 [4]": "excluded: acoustic speech recognition"
+  }
+ },
+ "prior_time_tally_a-hybrid-neural-network-based-on-the-small-world-network-for-inner-speech-recognition": {
+  "window": "prior = first public before 2023-08-23; [concurrent] 2023-08-23 to 2024-08-23; [later] after 2024-08-23 (target first public 2024-02-23, Applied and Computational Engineering 42, online)",
+  "population_prior_unique": 4,
+  "classified": 4,
+  "design_counts": [
+   {
+    "design": "hand-crafted features with a shallow classifier, run by the study itself",
+    "n": 3,
+    "of": 4,
+    "pids": [
+     "arxiv-2210.06472",
+     "doi-10.21203-rs.3.rs-2287259-v1",
+     "(no record) Merola et al. 2023"
+    ]
+   },
+   {
+    "design": "neural network on the signals (convolutional or recurrent)",
+    "n": 2,
+    "of": 4,
+    "pids": [
+     "(no record) van den Berg et al. 2021",
+     "arxiv-2210.06472"
+    ]
+   },
+   {
+    "design": "spiking network or brain-coordinate network",
+    "n": 0,
+    "of": 4
+   }
+  ],
+  "target": "BSA spike encoding, Izhikevich spiking layer with small-world connectivity on the 3D electrode coordinates (unsupervised), CNN on the spike timings"
+ },
+ "read_fulltext_a-hybrid-neural-network-based-on-the-small-world-network-for-inner-speech-recognition": [
+  {
+   "pid": "arxiv-2210.06472",
+   "role": "prior",
+   "loc": "Table 1; Table 3; Sec. 4.1",
+   "quote": "Raw data (all channels) 27.2% 36.1%"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-2287259-v1",
+   "role": "prior",
+   "loc": "Table 6",
+   "quote": "Average 99.24 99.24 99.67 99.66"
+  },
+  {
+   "pid": "pmc-11802819-stochovf",
+   "role": "prior",
+   "loc": "Sec. 1 (related work)",
+   "quote": "They were able to achieve a test accuracy of 27.5%, 33.9%, and 25.8%"
+  },
+  {
+   "pid": "ora-16257-phaseinner",
+   "role": "sota",
+   "loc": "Results (version 3)",
+   "quote": "the proposed model achieved an average subject-dependent accuracy of 90.23"
+  },
+  {
+   "pid": "doi-10.3390-s20164629",
+   "role": "prior",
+   "loc": "Sec. 2.1; Results",
+   "quote": "The highest mean accuracy was recorded by the EEGNet (24.90%, std. 1.27%)."
+  }
+ ],
+ "state_of_the_art_a-hybrid-neural-network-based-on-the-small-world-network-for-inner-speech-recognition": {
+  "pid": "ora-16257-phaseinner",
+  "year": 2026,
+  "timing": "later",
+  "metric": "four-word accuracy on Thinking Out Loud, per participant, 5-fold cross-validation (Abdalla et al., version 3)",
+  "value": 90.23,
+  "unit": "%",
+  "best_prior": "36.1% with a stated partition (Gasparini et al. 2022, BiLSTM on raw signals, per-subject nested cross-validation); Wei et al. 2022 report 99.24% with no partition stated"
+ },
+ "known_item_recall_a-hybrid-neural-network-based-on-the-small-world-network-for-inner-speech-recognition": {
   "seeds": [
    "arxiv-2210.06472"
   ],
