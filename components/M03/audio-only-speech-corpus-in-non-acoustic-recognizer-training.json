@@ -630,6 +630,20 @@
    "quote": "our model achieves a WER of 26.2",
    "by": "a-single-self-supervised-model-for-many-speech-modalities-enables-zero-shot-modality-transfer",
    "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "ﬁne-tuned only on audio can perform well with audio-visual and visual speech input",
+   "by": "av2av-direct-audio-visual-speech-to-audio-visual-speech-translation-with-unified-audio-visual-speech"
+  },
+  {
+   "pid": "arxiv-2305.15403",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "3 Covost A V 21.5 24.4",
+   "by": "av2av-direct-audio-visual-speech-to-audio-visual-speech-translation-with-unified-audio-visual-speech"
   }
  ],
  "dated_counts_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
@@ -683,6 +697,7 @@
  "used_by": [
   "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition",
   "a-single-self-supervised-model-for-many-speech-modalities-enables-zero-shot-modality-transfer",
+  "av2av-direct-audio-visual-speech-to-audio-visual-speech-translation-with-unified-audio-visual-speech",
   "opensr-open-modality-speech-recognition-via-maintaining-multi-modality-alignment",
   "vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni"
  ],
@@ -1170,5 +1185,45 @@
    "cvf-zhang19-stfcsl"
   ],
   "seed_set": "decoders in the target's reference list that are in the collection (LRS3 dataset paper excluded)"
+ },
+ "inclusion_rule_av2av-direct-audio-visual-speech-to-audio-visual-speech-translation-with-unified-audio-visual-speech": "Translation systems with lip or audio-visual input (the speech-to-text systems of components/M08/audio-visual-speech-translation-output and the speech-output systems of this review's M08 search), dated against 2023-12, classified by how the translator that reads video is trained: on paired video translation data, on paired video data plus an audio-only translation corpus (distillation or initialisation), or on audio-only translation data alone and applied to video without paired video translation data. Boundary: audio-visual self-supervised pre-training without translation labels does not count as translation training; zero-shot modality transfer in recognition (u-HuBERT) is the deciding prior from outside the translation population; versions count once.",
+ "window_av2av-direct-audio-visual-speech-to-audio-visual-speech-translation-with-unified-audio-visual-speech": {
+  "first_public": "2023-12",
+  "prior": "before 2023-06",
+  "concurrent": "2023-06 to 2024-06",
+  "later": "after 2024-06"
+ },
+ "dated_counts_av2av-direct-audio-visual-speech-to-audio-visual-speech-translation-with-unified-audio-visual-speech": {
+  "prior_translation_systems": 3,
+  "paired_video_only": 2,
+  "paired_video_plus_audio_only_corpus": 1,
+  "audio_only_translation_data_alone": 0,
+  "pids": {
+   "arxiv-2303.00628": "paired audio-visual translation data",
+   "arxiv-2303.05309": "paired video with audio mixup",
+   "arxiv-2305.15403": "paired audio-visual data plus distillation from a translator trained on audio-only CoVoST"
+  },
+  "concurrent": 0,
+  "recognition_prior_with_zero_shot_transfer": "arxiv-2207.07036 (2022-07)"
+ },
+ "usual_approach_av2av-direct-audio-visual-speech-to-audio-visual-speech-translation-with-unified-audio-visual-speech": {
+  "design": "translator trained on paired video translation data only (2 of 3); paired data plus distillation from an audio-only translator (1 of 3); audio-only translation data alone (0 of 3)",
+  "n": 2,
+  "tier": "pattern match",
+  "population_unique": 3,
+  "pids": [
+   "arxiv-2303.00628",
+   "arxiv-2303.05309",
+   "arxiv-2305.15403"
+  ]
+ },
+ "state_of_the_art_av2av-direct-audio-visual-speech-to-audio-visual-speech-translation-with-unified-audio-visual-speech": {
+  "pid": "arxiv-2305.15403",
+  "year": 2023,
+  "timing": "prior",
+  "metric": "LRS3-T BLEU with 10 h of paired audio-visual data plus CoVoST distillation (En-Es 21.5, En-Fr 24.4); 30 h: 22.2, 28.3",
+  "value": 21.5,
+  "unit": "BLEU (En-Es, 10 h)",
+  "confirmed_in_text": true
  }
 }

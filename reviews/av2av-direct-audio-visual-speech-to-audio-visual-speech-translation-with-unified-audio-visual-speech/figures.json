@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Public multilingual video (7,011 h), audio-only parallel speech (12,000 h)"
+     ],
+     "field": "Public corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged corpora."
+    },
+    "M02": {
+     "choice": [
+      "Multilingual AV-HuBERT retraining"
+     ],
+     "field": "Audio-visual self-supervised pre-training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "English units: 17.63 vs 26.57 Es-En (Table 4)."
+    },
+    "M03": {
+     "choice": [
+      "Translator trained on audio-only units, run on video"
+     ],
+     "field": "Translator trained on paired video translation data only, of 3 earlier lip or audio-visual translators",
+     "n": 3,
+     "matched": 2,
+     "verdict": "standard",
+     "note": "Applies u-HuBERT's zero-shot transfer [@hsu2022uhubert] to translation; LRS3-T lead confounded by about 12,000 h of extra parallel speech."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech, offline"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Camera and microphone"
+     ],
+     "field": "Camera and microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Unit-to-unit transformer over 1,000 audio-visual units"
+     ],
+     "field": "Unit-to-unit or text-mediated translation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same group's unit translator (target ref. 11)."
+    },
+    "M07": {
+     "choice": [
+      "Language tokens; source speaker d-vector and face"
+     ],
+     "field": "Speaker conditioning from a reference clip",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Speaker similarity 0.222 vs 0.266 (Table 6)."
+    },
+    "M08": {
+     "choice": [
+      "Translated speech plus talking face"
+     ],
+     "field": "Four-stage cascade (ASR, MT, TTS, face generation) for face output; text output in 2 of 3 lip or audio-visual translators",
+     "n": 3,
+     "matched": 2,
+     "verdict": "ahead",
+     "note": "First direct audio-visual output; AV-TranSpeech outputs speech only [@huang2023avtranspeech]."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M11": {
+     "choice": [
+      "TTS-synthesised target speech"
+     ],
+     "field": "Synthesised translation references",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Synthetic references."
+    },
+    "M12": {
+     "choice": [
+      "ASR-BLEU, LSE, FID, MOS; one value per cell"
+     ],
+     "field": "BLEU on transcripts of output speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Comparator values copied, not re-scored."
+    },
+    "M13": {
+     "choice": [
+      "732M parameters; 1.36 s per 2.03 s clip"
+     ],
+     "field": "Offline timing and model size",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Offline timing."
+    }
+   }
+  }
+ ]
+}
