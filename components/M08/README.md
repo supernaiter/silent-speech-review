@@ -373,6 +373,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading decoders in the one filtered population; a decoder has the design when its own experiment recognises words from the same visual data with phoneme units and with viseme units and compares them. Boundary: viseme maps compared only among themselves, phoneme-versus-viseme classification without word recognition, viseme against whole-word units, and lexical simulations without a recogniser are recorded as related designs. One filtered lip-reading decoder population (the record names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; non-decoders removed by a checked list and a recognizer-term filter; versions merged by key and real title; target excluded), dated against 2016-04 (Image and Vision Computing, online April 2016): 134 prior with text (before 2015-10), 12 [concurrent] (2015-10 to 2016-10), 718 [later], 1 date unresolved. Lip-reading decoders the target cites that the collection lacks (21, among them Hazen 2006, Goldschen et al. 1994, Luettin and Thacker 1997, Yu 2008, Pei et al. 2013) are listed as prior decoders without text and get no design label; Hilder et al. 2010 is excluded (viseme clustering, no recogniser).
 - Used in: [Visual Units and Confusion Modelling for Automatic Lip-reading](../../reviews/visual-units-and-confusion-modelling-for-automatic-lip-reading/)
 
+## lip-video-speech-translation
+
+- Table: [`lip-video-speech-translation.csv`](lip-video-speech-translation.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders that take lip or face video (alone or with audio) and output text or speech in a language other than the one spoken, first public before 2023-12 (prior to the target, first public 2024-06; [concurrent] 2023-12 to 2024-12), from the collection and from the works the target cites; each labelled by input (visual only / audio-visual), design (cascade of lip reading and machine translation / end-to-end) and whether translations are scored against reference translations. Boundary: monolingual lip reading or AVSR, multilingual recognition without translation, lip-synchronous dubbing and talking-face generation driven by audio or text, sign-language translation, surveys and datasets without a translation model are excluded; versions merged by title.
+- Used in: [Text Extraction and Translation Through Lip Reading using Deep Learning](../../reviews/text-extraction-and-translation-through-lip-reading-using-deep-learning/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Visual Hallucination Elevates Speech Recognition |  |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation |  |  |
+| MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition |  |  |
+| AV-TranSpeech: Audio-Visual Robust Speech-to-Speech Translation | 2023 |  |
+| AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation |  |  |
+| Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing |  |  |
+| XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception |  |  |
+| Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation |  |  |
+| SynesLM: A Unified Approach for Audio-visual Speech Recognition and Translation via Language Model and Synthetic Data |  |  |
+| MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition |  |  |
+| Towards Inclusive Communication: A Unified Framework for Generating Spoken Language from Sign, Lip, and Audio |  |  |
+| MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment | 2026 |  |
+
 ## lipreading-data-driven-visual-class-grouping
 
 - Table: [`lipreading-data-driven-visual-class-grouping.csv`](lipreading-data-driven-visual-class-grouping.csv) (0 confirmed, 0 candidates read, 0 unread)

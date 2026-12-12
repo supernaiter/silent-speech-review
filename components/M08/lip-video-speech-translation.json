@@ -1,0 +1,1620 @@
+{
+ "topic": "lip-video-speech-translation",
+ "slot": "M08",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*optical_camera)(?=.*(translat))",
+ "scope": "ledger",
+ "fulltext_pattern": "(visual speech translation|audio-visual speech translation|audio-visual speech-to-speech translation|visual-to-speech translation|lip translation|lip[- ]?read[^.]{0,80}(machine )?translat)",
+ "inclusion_rule": "Decoders that take lip or face video (alone or with audio) and output text or speech in a language other than the one spoken, first public before 2023-12 (prior to the target, first public 2024-06; [concurrent] 2023-12 to 2024-12), from the collection and from the works the target cites; each labelled by input (visual only / audio-visual), design (cascade of lip reading and machine translation / end-to-end) and whether translations are scored against reference translations. Boundary: monolingual lip reading or AVSR, multilingual recognition without translation, lip-synchronous dubbing and talking-face generation driven by audio or text, sign-language translation, surveys and datasets without a translation model are excluded; versions merged by title.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 3760,
+  "slot_filled_unique": 3268,
+  "string_match_folders": 59,
+  "string_match_unique": 48,
+  "fulltext_only_folders": 44
+ },
+ "ledger_tally": {
+  "design_slot": "M08",
+  "design_slot_fill": 0.418,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "extra.Output.output_kind=transcript (vsr) / target-language text (vst)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "acl-emnlp24-vspll"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=german text with inverse text normalization/capitalization/punctuation restored",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2210.13326"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=transcript wer / translated bleu",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2303.00628"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=translated text bleu / transcript wer",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2303.05309"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=transcript/translation text (wer/mer/cer/bleu)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2305.11095"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=wer% vsr; bleu vst",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2402.15151"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=wer% per lang/mode/env; bleu per pair; training-hours table",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2403.14402"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=wer% (en); bleu (en-x); clean/noisy-0snr",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2406.10082"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=wer% / bleu",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2408.00624"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=whisper asr transcripts used for wer/cer computation",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2412.18839"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "BLEU",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "DFVGM clean BLEU",
+   "value": 72.3,
+   "unit": "BLEU",
+   "raw": "DFVGM clean-audio BLEU 72.3 (74.2 with babble noise-aug)",
+   "pid": "aaai-29926-vishallu",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t1 s-clip mt",
+   "value": 55.6,
+   "unit": "BLEU",
+   "raw": "55.6",
+   "pid": "arxiv-2408.00624",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "AVH AV BLEU EnEs",
+   "value": 45.2,
+   "unit": null,
+   "raw": "45.2",
+   "pid": "arxiv-2305.15403",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "BLEU 41.4",
+   "value": 41.4,
+   "unit": "bleu",
+   "raw": "best ASR-BLEU low-resource LRS3-T (vs AV-Transpeech 33.6)",
+   "pid": "cvf24-choi_av2av",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t3 b4 fr",
+   "value": 34.9,
+   "unit": "bleu",
+   "raw": "34.9",
+   "pid": "arxiv-2303.00628",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t7bleu whisper fr",
+   "value": 34.5,
+   "unit": "score",
+   "raw": "34.5",
+   "pid": "arxiv-2502.10447",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t5 tmod l2",
+   "value": 32.7,
+   "unit": "bleu",
+   "raw": "32.7",
+   "pid": "arxiv-2305.11095",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t4 bitrans es",
+   "value": 29.5,
+   "unit": "BLEU",
+   "raw": "29.5",
+   "pid": "arxiv-2406.10082",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t8 es avh-av clean",
+   "value": 29.1,
+   "unit": "bleu",
+   "raw": "29.1",
+   "pid": "arxiv-2303.05309",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "28.1/26.3/21.8",
+   "value": 28.1,
+   "unit": "bleu",
+   "raw": "MuAViC En-Es BLEU (Fr 26.3, Pt 21.8)",
+   "pid": "doi-10.21437-interspeech.2026-266",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "ijfmr-62938-lip-reading-ai",
+  "arxiv-2003.03983",
+  "arxiv-2601-18177-lipsiri",
+  "oa-W1607796654",
+  "pmc-12749688-signkeynet-miracl",
+  "pmc-7922488-biosigspeech",
+  "arxiv-2303.08670",
+  "arxiv-2409.12319",
+  "cvf-kim23-lowresource-lipread",
+  "oa-W2884698322",
+  "doi-10.3126-joeis.v4i1.81574",
+  "doi-10.1038-s41598-025-26303-7",
+  "pmc-12749688-signkeynet",
+  "doi-10.1109-icassp49660.2025.10889251",
+  "arxiv-2601.20881-malipnet",
+  "doi-10.1109-tcsvt.2023.3282224",
+  "arxiv-2506.16073",
+  "arxiv-2209.09735",
+  "cvf23-kim_lowres",
+  "pmc-12749688-multistream",
+  "w4386214025-ifmo",
+  "arxiv-2601.20881",
+  "doi-10.1109-iccv51070.2023.01409",
+  "aaai-38133-linprovsr",
+  "doi-10.31234-osf.io-d4jtu",
+  "osf-d4jtu-lipreadconsist",
+  "doi-10.1038-s41598-024-81904-y",
+  "osf-d4jtu",
+  "arxiv-2601-20881-malipnet",
+  "doi-10.31234-osf.io-d4jtu_v1"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "aaai-29926-vishallu",
+   "key": "t:visualhallucinationelevatesspeechrecognition",
+   "title": "Visual Hallucination Elevates Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=aaai-29926-vishallu | title=Visual Hallucination Elevates Speech Recognition | authors=Fang Zhang; Yongxin Zhu;",
+   "decision": "include",
+   "reason": "AAAI-24 (2024-02); audio-visual recognition model also scored with BLEU on translation",
+   "period": "concurrent"
+  },
+  {
+   "pid": "aaai-38133-linprovsr",
+   "key": "t:linprovsrlinguisticsknowledgeguidedprogressivedisambiguationnetworkforvisualspee",
+   "title": "LinProVSR: Linguistics-Knowledge Guided Progressive Disambiguation Network for Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "acl-emnlp24-vspll",
+   "key": "t:wherevisualspeechmeetslanguagevspllmframeworkforefficientandcontextawarevisualsp",
+   "title": "Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=acl-emnlp24-vspll | title=Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware",
+   "decision": "exclude",
+   "reason": "version of arxiv-2402.15151 (VSP-LLM)",
+   "period": "concurrent"
+  },
+  {
+   "pid": "arxiv-1201.4080",
+   "key": "t:progressinanimationofanemacontrolledtonguemodelforacousticvisualspeechsynthesis",
+   "title": "Progress in Animation of an EMA-Controlled Tongue Model for Acoustic-Visual Speech Synthesis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Progress in Animation of an EMA-Controlled Tongue Model for Acoustic-Visual Speech Synthesis | language=french, ge",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-1810.10597",
+   "key": "t:thespeakerindependentlipreadingplayoffasurveyoflipreadingmachines",
+   "title": "The speaker-independent lipreading play-off; a survey of lipreading machines",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2003.03983",
+   "key": "t:pseudoconvolutionalpolicygradientforsequencetosequencelipreading",
+   "title": "Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2209.09735",
+   "key": "t:relaxedattentionfortransformermodels",
+   "title": "Relaxed Attention for Transformer Models",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2210.13326",
+   "key": "p:arxiv-2210.13326",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=WMT 2022 (arXiv:2210.13326); Dey, Pal, Chaabani, Koller; Microsoft Munich | task_encoding=natural_utterance | voca",
+   "decision": "exclude",
+   "reason": "sign-language translation",
+   "period": "prior"
+  },
+  {
+   "pid": "arxiv-2302.02141",
+   "key": "t:lipformerlearningtolipreadunseenspeakersbasedonvisuallandmarktransformers",
+   "title": "LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2303.00628",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2303.00628 | title=MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Sp",
+   "decision": "include",
+   "reason": "audio-visual input, end-to-end speech-to-text translation, BLEU against reference translations (Tables 2-3); first public 2023-03",
+   "period": "prior"
+  },
+  {
+   "pid": "arxiv-2303.05309",
+   "key": "t:mixspeechcrossmodalityselflearningwithaudiovisualstreammixupforvisualspeechtrans",
+   "title": "MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2303.05309 | title=MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Spee",
+   "decision": "include",
+   "reason": "lip video alone and audio input, end-to-end visual speech translation with a lip-reading plus transformer translation cascade as baseline, BLEU on AVMuST-TED (Table 2); first public 2023-03",
+   "period": "prior"
+  },
+  {
+   "pid": "arxiv-2303.08670",
+   "key": "t:deepvisualforcedalignmentlearningtoaligntranscriptionwithtalkingfacevideo",
+   "title": "Deep Visual Forced Alignment: Learning to Align Transcription with Talking Face Video",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2305.11095",
+   "key": "t:promptingthehiddentalentofwebscalespeechmodelsforzeroshottaskgeneralization",
+   "title": "Prompting the Hidden Talent of Web-Scale Speech Models for Zero-Shot Task Generalization",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2305.11095 | title=Prompting the Hidden Talent of Web-Scale Speech Models for Zero-Shot Task Generalizati",
+   "decision": "exclude",
+   "reason": "speech translation from audio only; the visual prompt is used for recognition only",
+   "period": "prior"
+  },
+  {
+   "pid": "arxiv-2305.15403",
+   "key": "t:avtranspeechaudiovisualrobustspeechtospeechtranslation",
+   "title": "AV-TranSpeech: Audio-Visual Robust Speech-to-Speech Translation",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2305.15403 | title=AV-TranSpeech: Audio-Visual Robust Speech-to-Speech Translation | authors=Huang R, Liu",
+   "decision": "include",
+   "reason": "lip video alone and audio-visual input, end-to-end speech-to-speech translation, BLEU on LRS3-T (Table 2); first public 2023-05",
+   "period": "prior"
+  },
+  {
+   "pid": "arxiv-2308.09311",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2312.02512",
+   "key": "t:av2avdirectaudiovisualspeechtoaudiovisualspeechtranslationwithunifiedaudiovisual",
+   "title": "AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representati",
+   "decision": "include",
+   "reason": "audio-visual speech to audio-visual speech translation; first public 2023-12",
+   "period": "concurrent"
+  },
+  {
+   "pid": "arxiv-2402.15151",
+   "key": "t:wherevisualspeechmeetslanguagevspllmframeworkforefficientandcontextawarevisualsp",
+   "title": "Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2402.15151 | title=Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware",
+   "decision": "include",
+   "reason": "visual speech translation from video with an LLM; first public 2024-02",
+   "period": "concurrent"
+  },
+  {
+   "pid": "arxiv-2403.14402",
+   "key": "t:xlavsrcrosslingualaudiovisualspeechrepresentationlearningfornoiserobustspeechper",
+   "title": "XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2403.14402 | title=XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Sp",
+   "decision": "include",
+   "reason": "audio-visual speech-to-text translation; first public 2024-03",
+   "period": "concurrent"
+  },
+  {
+   "pid": "arxiv-2403.16071",
+   "key": "t:landmarkguidedcrossspeakerlipreadingwithmutualinformationregularization",
+   "title": "Landmark-Guided Cross-Speaker Lip Reading with Mutual Information Regularization",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2403.18843",
+   "key": "t:jepkdjointembeddingpredictivearchitecturebasedknowledgedistillationforvisualspee",
+   "title": "JEP-KD: Joint-Embedding Predictive Architecture Based Knowledge Distillation for Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2406.10082 | title=Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Rec",
+   "decision": "include",
+   "reason": "audio-visual speech translation En-X on MuAViC; first public 2024-06",
+   "period": "concurrent"
+  },
+  {
+   "pid": "arxiv-2408.00624",
+   "key": "t:syneslmaunifiedapproachforaudiovisualspeechrecognitionandtranslationvialanguagem",
+   "title": "SynesLM: A Unified Approach for Audio-visual Speech Recognition and Translation via Language Model and Synthetic Data",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2408.00624 | title=SynesLM: A Unified Approach for Audio-visual Speech Recognition and Translation via La",
+   "decision": "include",
+   "reason": "audio-visual speech recognition and translation; first public 2024-08",
+   "period": "concurrent"
+  },
+  {
+   "pid": "arxiv-2409.12319",
+   "key": "t:largelanguagemodelsarestrongaudiovisualspeechrecognitionlearners",
+   "title": "Large Language Models are Strong Audio-Visual Speech Recognition Learners",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2412.18839",
+   "key": "t:advancingnamtospeechconversionwithnovelmethodsandthemultinamdataset",
+   "title": "Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2412.18839 | paper_version=arXiv:2412.18839v2 [cs.SD] 23 Jan 2025 | title=Advancing NAM-to-Speech Convers",
+   "decision": "exclude",
+   "reason": "non-audible murmur to speech; no video input",
+   "period": "later"
+  },
+  {
+   "pid": "arxiv-2502.10447",
+   "key": "t:mohavemixtureofhierarchicalaudiovisualexpertsforrobustspeechrecognition",
+   "title": "MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2502.10447 | title=MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition | S",
+   "decision": "include",
+   "reason": "audio-visual speech recognition and translation scored with BLEU; first public 2025-02",
+   "period": "later"
+  },
+  {
+   "pid": "arxiv-2506.16073",
+   "key": "t:td3netatemporaldenselyconnectedmultidilatedconvolutionalnetworkforlipreading",
+   "title": "TD3Net: A temporal densely connected multi-dilated convolutional network for lipreading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2508.20476",
+   "key": "t:towardsinclusivecommunicationaunifiedframeworkforgeneratingspokenlanguagefromsig",
+   "title": "Towards Inclusive Communication: A Unified Framework for Generating Spoken Language from Sign, Lip, and Audio",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2508.20476 | title=Towards Inclusive Communication: A Unified Framework for Generating Spoken Language fr",
+   "decision": "include",
+   "reason": "spoken-language generation from sign, lip and audio input including translation; first public 2025-08",
+   "period": "later"
+  },
+  {
+   "pid": "arxiv-2509.00030",
+   "key": "t:signbindllmmultistagemodalityfusionforsignlanguagetranslation",
+   "title": "SignBind-LLM: Multi-Stage Modality Fusion for Sign Language Translation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2509.00030 | title=SignBind-LLM: Multi-Stage Modality Fusion for Sign Language Translation | Study.resear",
+   "decision": "exclude",
+   "reason": "sign-language translation",
+   "period": "later"
+  },
+  {
+   "pid": "arxiv-2601-18177-lipsiri",
+   "key": "t:lipsiricontactlessopensentencesilentspeechwithwifibackscatter",
+   "title": "Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2601-20881-malipnet",
+   "key": "t:malipnetmultidimensionalattentionnetworksforrobustlipreading",
+   "title": "MA-LipNet: Multi-Dimensional Attention Networks for Robust Lipreading",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2601.18177",
+   "key": "t:lipsiricontactlessopensentencesilentspeechwithwifibackscatter",
+   "title": "Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2601.20881",
+   "key": "t:malipnetmultidimensionalattentionnetworksforrobustlipreading",
+   "title": "MA-LipNet: Multi-Dimensional Attention Networks for Robust Lipreading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2601.20881-malipnet",
+   "key": "t:multidimensionalattentionnetworksforrobustlipreading",
+   "title": "Multi-Dimensional Attention Networks for Robust Lipreading",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2607.29112-doublehelix",
+   "key": "t:doublehelixstructuredcrossmodalfusionforaudiovisualspeechrecognitionwithllms",
+   "title": "DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2609.20839-pect",
+   "key": "t:curriculumbasednoiseadaptationforphonemetotextreconstructioninvisualspeechrecogn",
+   "title": "Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.20839-pect | title=Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Sp",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "arxiv-2610.00825",
+   "key": "p:arxiv-2610.00825",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=ATR — Align Then Reason lip-sync judge (Liu/Jawade/... — UMD + Netflix) | Study.study_design=controlled_expe",
+   "decision": "exclude",
+   "reason": "lip-sync judge for dubbing; no translation model",
+   "period": "later"
+  },
+  {
+   "pid": "cvf-kim23-lowresource-lipread",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "cvf23-cheng_mixspeech",
+   "key": "t:mixspeechcrossmodalityselflearningwithaudiovisualstreammixupforvisualspeechtrans",
+   "title": "MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=cvf23-cheng_mixspeech | title=MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual",
+   "decision": "exclude",
+   "reason": "version of arxiv-2303.05309 (MixSpeech)",
+   "period": "prior"
+  },
+  {
+   "pid": "cvf23-kim_lowres",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "cvf24-choi_av2av",
+   "key": "t:av2avdirectaudiovisualspeechtoaudiovisualspeechtranslationwithunifiedaudiovisual",
+   "title": "A V2A V: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=cvf24-choi_av2av | title=A V2A V: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Au",
+   "decision": "exclude",
+   "reason": "version of arxiv-2312.02512 (AV2AV)",
+   "period": "concurrent"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-81904-y",
+   "key": "t:artificialintelligenceenabledsmartmaskforspeechrecognitionforfuturehearingdevice",
+   "title": "Artificial intelligence enabled smart mask for speech recognition for future hearing devices",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-26303-7",
+   "key": "t:amultistreamattentionbasedneuralnetworkforvisualspeechrecognitionandsignlanguage",
+   "title": "A multistream attention based neural network for visual speech recognition and sign language understanding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-53299-5",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s41598-026-53299-5 | title=Lip reading systems for Urdu alphabets in diverse environments | authors=Ama",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "doi-10.1101-233676",
+   "key": "t:skilledlipreadersreadandlistentolips",
+   "title": "Skilled lipreaders read and listen to lips",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-233676 | doi=10.1101/233676 | title=Skilled lipreaders read and listen to lips | authors=Saalasti S",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "doi-10.1109-icassp49660.2025.10889251",
+   "key": "t:largelanguagemodelsarestrongaudiovisualspeechrecognitionlearners",
+   "title": "Large Language Models are Strong Audio-Visual Speech Recognition Learners",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "doi-10.1109-iccv51070.2023.01409",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "doi-10.1109-tcsvt.2023.3282224",
+   "key": "t:lipformerlearningtolipreadunseenspeakersbasedonvisuallandmarktransformers",
+   "title": "LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "doi-10.1177-00238309241270741",
+   "key": "t:importanceofvisualsupportthroughlipreadingintheidentificationofwordsinspanishlan",
+   "title": "Importance of Visual Support Through Lipreading in the Identification of Words in Spanish Language",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2024.01506156",
+   "key": "t:textextractionandtranslationthroughlipreadingusingdeeplearning",
+   "title": "Text Extraction and Translation Through Lip Reading using Deep Learning",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.14569-ijacsa.2024.01506156 | title=Text Extraction and Translation Through Lip Reading using Deep Learni",
+   "decision": "exclude",
+   "reason": "the target",
+   "period": "target"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2026-266",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.21437-interspeech.2026-266 | title=MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and",
+   "decision": "include",
+   "reason": "audio-visual speech recognition and translation; Interspeech 2026",
+   "period": "later"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-d4jtu",
+   "key": "t:assessingvisualspeechcommunicationabilitiescrosssituationalconsistencyinlipreada",
+   "title": "Assessing Visual Speech Communication Abilities: Cross-situational Consistency in Lipreadability",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "doi-10.31234-osf.io-d4jtu_v1",
+   "key": "t:assessingvisualspeechcommunicationabilitiescrosssituationalconsistencyinlipreada",
+   "title": "Assessing Visual Speech Communication Abilities: Cross-situational Consistency in Lipreadability",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "doi-10.3126-joeis.v4i1.81574",
+   "key": "t:lipreadingusingconvolutionalneuralnetworks",
+   "title": "Lip Reading Using Convolutional Neural Networks",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "doi-10.3390-s21041399",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "ijfmr-62938-lip-reading-ai",
+   "key": "t:aiforsilentspeechrecognitionlipreadingai",
+   "title": "AI for Silent Speech Recognition ( Lip Reading AI )",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "in24-whisperflamingo",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=in24-whisperflamingo | title=Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech",
+   "decision": "exclude",
+   "reason": "version of arxiv-2406.10082 (Whisper-Flamingo)",
+   "period": "concurrent"
+  },
+  {
+   "pid": "isca-a26-mtcavsr",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignme",
+   "decision": "exclude",
+   "reason": "version of doi-10.21437-interspeech.2026-266 (MTC-AVSR)",
+   "period": "later"
+  },
+  {
+   "pid": "isca-aboutabit07_cuedcv",
+   "key": "t:ahmmrecognitionofconsonantvowelsyllablesfromlipcontoursthecuedspeechcase",
+   "title": "A HMM recognition of consonant-vowel syllables from lip contours: the Cued Speech case",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-aboutabit07_cuedcv | title=A HMM recognition of consonant-vowel syllables from lip contours: the Cued Spee",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-aboutabit08_cuedspeech",
+   "key": "t:featureadaptationofhearingimpairedlipshapesthevowelcaseinthecuedspeechcontext",
+   "title": "Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-aboutabit08_cuedspeech | title=Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cu",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-aboutabit08_cuedvowel",
+   "key": "t:featureadaptationofhearingimpairedlipshapesthevowelcaseinthecuedspeechcontext",
+   "title": "Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cued Speech context",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-aboutabit08_cuedvowel | title=Feature adaptation of hearing-impaired lip shapes: the vowel case in the Cue",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-anwar23-muavic",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation | a",
+   "decision": "exclude",
+   "reason": "version of arxiv-2303.00628 (MuAViC)",
+   "period": "prior"
+  },
+  {
+   "pid": "isca-anwar23_interspeech",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-anwar23_interspeech | title=MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and R",
+   "decision": "exclude",
+   "reason": "version of arxiv-2303.00628 (MuAViC)",
+   "period": "prior"
+  },
+  {
+   "pid": "isca-bailly08_avsp",
+   "key": "t:speakingwithsmileordisgustdataandmodels",
+   "title": "Speaking with smile or disgust: data and models",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speaking with smile or disgust: data and models | authors=Gerard Bailly; Antoine Begault; Frederic Elisei; Pierre",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-bailly08b_avsp",
+   "key": "t:retargetingcuedspeechhandgesturesfordifferenttalkingheadsandspeakers",
+   "title": "Retargeting cued speech hand gestures for different talking heads and speakers",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Retargeting cued speech hand gestures for different talking heads and speakers | authors=Gerard Bailly; Yu Fang; F",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-barbosa07-avtbx",
+   "key": "t:amatlabtoolboxforaudiovisualspeechprocessing",
+   "title": "A MATLAB Toolbox for Audiovisual Speech Processing",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-barbosa07-avtbx | title=A MATLAB Toolbox for Audiovisual Speech Processing | authors=Adriano V. Barbosa, H",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-cosi08_avsp",
+   "key": "t:describinginterfaceamatlabtoolforbuildingtalkingheads",
+   "title": "Describing INTERFACE a Matlab tool for building talking heads",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Describing INTERFACE a Matlab tool for building talking heads | authors=Piero Cosi; Graziano Tisato | venue=Proc.",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-gurbuz01_eurospeech",
+   "key": "t:lipreadingfromparametriclipcontoursforaudiovisualspeechrecognition",
+   "title": "Lip-Reading from Parametric Lip Contours for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lip-Reading from Parametric Lip Contours for Audio-Visual Speech Recognition | venue=Eurospeech 2001 | intended_us",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-heckmann03_avsp",
+   "key": "p:isca-heckmann03_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "task_family=sentence_recognition | Cohort.participant_expertise=single native-English female subject (Laurie Rebut); hel",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-kim05_avsp",
+   "key": "t:avisualconcomitantofthelombardreflex",
+   "title": "A visual concomitant of the Lombard reflex",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A visual concomitant of the Lombard reflex | authors=Jeesun Kim, Chris Davis, Guillaume Vignali, Harold Hill | ven",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-krnoul08_avsp",
+   "key": "t:evaluationofsynthesizedsignandvisualspeechbydeaf",
+   "title": "Evaluation of synthesized sign and visual speech by deaf",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Evaluation of synthesized sign and visual speech by deaf | authors=Zdenek Krnoul; Patrik Rostik; Milos Zelezny | v",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-kroos09_interspeech",
+   "key": "p:isca-kroos09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=system_proposal | Study.research_objective=use EMA sensor orientation angles (azimuth/elevation) for",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-kuratate99_eurospeech",
+   "key": "t:audiovisualsynthesisoftalkingfacesfromspeechproductioncorrelates",
+   "title": "Audio-visual synthesis of talking faces from speech production correlates",
+   "year": 1999,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Audio-visual synthesis of talking faces from speech production correlates | authors=Takaaki Kuratate, Kevin G. Mun",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-lopezludena13b_interspeech",
+   "key": "t:developinganinformationsystemfordeaf",
+   "title": "Developing an Information System for Deaf",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/lopezludena13b-interspeech | title=Developing an Information System for Deaf | authors=V. Lopez-Ludena, R.",
+   "decision": "exclude",
+   "reason": "speech to sign-language translation; no lip-video input",
+   "period": "prior"
+  },
+  {
+   "pid": "isca-luettin96b_icslp",
+   "key": "t:speakeridentificationbylipreading",
+   "title": "Speaker identification by lipreading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speaker identification by lipreading | venue=Proc. ICSLP 1996 (Philadelphia) | intended_use_cases=device_control,",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-meier97_avsp",
+   "key": "t:preprocessingofvisualspeechunderrealworldconditions",
+   "title": "PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS",
+   "year": 1997,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | authors=Uwe Meier, Rainer Stiefelhagen, Jie Yang | ve",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-ming13_avsp",
+   "key": "t:gmmmappingofcsvisualfeaturesfromspeechspectralfeatures",
+   "title": "GMM mapping of CS visual features from speech spectral features",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=GMM mapping of CS visual features from speech spectral features | authors=Z. Ming; D. Beautemps; G. Feng | venue=P",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-morishima01-mmodal",
+   "key": "t:multimodaltranslation",
+   "title": "Multimodal translation",
+   "year": 2001,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-morishima01-mmodal | title=Multimodal translation | authors=Shigeo Morishima, Shin Ogata, Satoshi Nakamura",
+   "decision": "exclude",
+   "reason": "speech-to-speech translation with a synthesised talking face; audio input, no lip-video input",
+   "period": "prior"
+  },
+  {
+   "pid": "isca-rouditchenko24-whisperflamingo",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | a",
+   "decision": "exclude",
+   "reason": "version of arxiv-2406.10082 (Whisper-Flamingo)",
+   "period": "concurrent"
+  },
+  {
+   "pid": "isca-rouditchenko24_interspeech",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-rouditchenko24_interspeech | title=Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Vi",
+   "decision": "exclude",
+   "reason": "version of arxiv-2406.10082 (Whisper-Flamingo)",
+   "period": "concurrent"
+  },
+  {
+   "pid": "isca-scanlon03_avsp",
+   "key": "p:isca-scanlon03_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "task_family=isolated_word_recognition | Cohort.participant_expertise=10 speakers (7 male, 3 female) | Dataset.counts_by_",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-schwartz01-selflipread",
+   "key": "t:isiteasiertolipreadonesownspeechgesturesthanthoseofsomebodyelseitseemsnot",
+   "title": "Is it easier to lipread one’s own speech gestures than those of somebody else? it seems not!",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-schwartz01-selflipread | title=Is it easier to lipread one’s own speech gestures than those of somebody el",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-seymour07_mwsp",
+   "key": "t:audiovisualintegrationforrobustspeechrecognitionusingmaximumweightedstreamposter",
+   "title": "Audio-visual Integration for Robust Speech Recognition Using Maximum Weighted Stream Posteriors",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-seymour07_mwsp | title=Audio-visual Integration for Robust Speech Recognition Using Maximum Weighted Strea",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-su18b_interspeech",
+   "key": "p:isca-su18b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Interspeech 2018 | task_family=sentence_recognition | vocabulary_regime=open_vocabulary | scope_limits=AV data onl",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-turkmani07_lipcoart",
+   "key": "t:visualanalysisoflipcoarticulationinvcvutterances",
+   "title": "Visual Analysis of Lip Coarticulation in VCV Utterances",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-turkmani07_lipcoart | title=Visual Analysis of Lip Coarticulation in VCV Utterances | authors=Aseel Turkma",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "isca-zelezny08_avsp",
+   "key": "t:analysisoftechnologiesandresourcesformultimodalinformationkioskfordeafusers",
+   "title": "Analysis of technologies and resources for multimodal information kiosk for deaf users",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Analysis of technologies and resources for multimodal information kiosk for deaf users | authors=Milos Zelezny | v",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "massaro-1993-lttrain",
+   "key": "t:longtermtrainingtransferandretentioninlearningtolipread",
+   "title": "Long-term training, transfer, and retention in learning to lipread",
+   "year": 1993,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "nepjol-81574-cnnlip",
+   "key": "t:lipreadingusingconvolutionalneuralnetworks",
+   "title": "Lip Reading Using Convolutional Neural Networks",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "oa-W1607796654",
+   "key": "t:automaticlipreadinginthedutchlanguage",
+   "title": "Automatic Lipreading in the Dutch Language",
+   "year": 2003,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "oa-W2884698322",
+   "key": "t:aninvestigationofinvoluntaryeyeblinksduringlipreading",
+   "title": "An Investigation of Involuntary Eye Blinks During Lipreading",
+   "year": 1979,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "osf-d4jtu",
+   "key": "t:assessingvisualspeechcommunicationabilitiescrosssituationalconsistencyinlipreada",
+   "title": "Assessing Visual Speech Communication Abilities: Cross-situational Consistency in Lipreadability",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "osf-d4jtu-lipreadconsist",
+   "key": "t:assessingvisualspeechcommunicationabilitiescrosssituationalconsistencyinlipreada",
+   "title": "Assessing Visual Speech Communication Abilities: Cross-situational Consistency in Lipreadability",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "pmc-11614889-rfid-smart-mask",
+   "key": "t:artificialintelligenceenabledsmartmaskforspeechrecognitionforfuturehearingdevice",
+   "title": "Artificial intelligence enabled smart mask for speech recognition for future hearing devices",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "pmc-11614889-smartmask",
+   "key": "t:artificialintelligenceenabledsmartmaskforspeechrecognition",
+   "title": "Artificial intelligence enabled smart mask for speech recognition",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "pmc-12196818-lipfinger",
+   "key": "t:unsupervisedclusteringandensemblelearningforclassifyingliparticulationinfingersp",
+   "title": "Unsupervised Clustering and Ensemble Learning for Classifying Lip Articulation in Fingerspelling",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "pmc-12749688-multistream",
+   "key": "t:amultistreamattentionbasedneuralnetworkforvisualspeechrecognitionandsignlanguage",
+   "title": "A multistream attention based neural network for visual speech recognition and sign language understanding.",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "pmc-12749688-signkeynet",
+   "key": "t:amultistreamattentionbasedneuralnetworkforvisualspeechrecognitionandsignlanguage",
+   "title": "A multistream attention based neural network for visual speech recognition and sign language understanding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "pmc-12749688-signkeynet-miracl",
+   "key": "t:amultistreamattentionbasedneuralnetworkforvisualspeechrecognitionandsignlanguage",
+   "title": "A multistream attention based neural network for visual speech recognition and sign language understanding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "pmc-13096943-aacaccess",
+   "key": "t:alternativewaystoaccessaactechnologies",
+   "title": "Alternative Ways to Access AAC Technologies",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13096943-aacaccess | title=Alternative Ways to Access AAC Technologies | authors=Pancho Ramirez | venue=Aug",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "pmc-13527132-ulra",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments",
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13527132-ulra | title=Lip reading systems for Urdu alphabets in diverse environments | authors=Amanullah Ba",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "pmc-5416665-autism5ht",
+   "key": "t:anautismassociatedserotonintransportervariantdisruptsmultisensoryprocessing",
+   "title": "An autism-associated serotonin transporter variant disrupts multisensory processing",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An autism-associated serotonin transporter variant disrupts multisensory processing | authors=Siemann JK, Muller C",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "pmc-7922488-biosigspeech",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "qmu-balchtomes-2024-ema-coreg",
+   "key": "t:improvingultrasoundposeestimationaccuracybytrainingoncoregisteredemadata",
+   "title": "Improving ultrasound pose estimation accuracy by training on co-registered EMA data",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=qmu:balchtomes-2024-ema-coreg | title=Improving ultrasound pose estimation accuracy by training on co-registere",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  },
+  {
+   "pid": "w4386214025-ifmo",
+   "key": "t:neuralnetworkbasedmethodforvisualrecognitionofdriversvoicecommandsusingattention",
+   "title": "Neural network-based method for visual recognition of driver's voice commands using attention mechanism",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no translation model: lip reading, audio-visual recognition, perception, synthesis, survey or other study that names translation only in passing"
+  }
+ ],
+ "usual_approach": {
+  "design": "translation scored with BLEU against reference translations",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 3,
+  "pids": [
+   "arxiv-2303.00628",
+   "arxiv-2303.05309",
+   "arxiv-2305.15403"
+  ],
+  "note": "3 of 3 prior systems that translate from lip or face video (MuAViC, MixSpeech, AV-TranSpeech) score with BLEU; 2 of 3 also take lip video alone as input; all 3 are end-to-end, and MixSpeech measures a lip-reading plus translation cascade as its baseline. Labels assigned per study from its results tables."
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.14569-ijacsa.2024.01506156",
+   "role": "target",
+   "loc": "Abstract; Sec. V; Sec. VI",
+   "quote": "The extracted text is further processed and translated into the desired language using machine translation techniques"
+  },
+  {
+   "pid": "arxiv-2303.05309",
+   "role": "prior",
+   "loc": "Sec. 4.3; Table 2",
+   "quote": "Cascaded V 12.7 11.3 11.5 13.2"
+  },
+  {
+   "pid": "arxiv-2303.05309",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "MixSpeech(ours) V 18.5 15.1 14.3 17.2"
+  },
+  {
+   "pid": "arxiv-2305.15403",
+   "role": "prior",
+   "loc": "Fig. 1; Sec. 3.5; Table 2",
+   "quote": "A VHubert V 25.0"
+  },
+  {
+   "pid": "arxiv-2303.00628",
+   "role": "prior",
+   "loc": "Tables 2-3",
+   "quote": "Results for English speech recognition and En-X speech"
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "role": "prior",
+   "loc": "Abstract; Table 1",
+   "quote": "LipNet achieves 95.2% accuracy in sentence-level, overlapped speaker split task"
+  },
+  {
+   "pid": "arxiv-2402.15151",
+   "role": "prior",
+   "timing": "concurrent",
+   "loc": "Sec. 4.3.1; Table 2",
+   "quote": "Cascaded (A V-HuBERT + MT) 433 17.6 19.5 17.4 22.4 19.2"
+  }
+ ],
+ "known_item_recall": {
+  "seeds": "MuAViC, MixSpeech, AV-TranSpeech",
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "pids": [
+   "arxiv-2303.00628",
+   "arxiv-2303.05309",
+   "arxiv-2305.15403"
+  ]
+ },
+ "decisions_cited_by_target": {
+  "references 1-25": "exclude: none is a translation system; [3], [5] and [10] are multilingual or audio-visual recognition without translation, [4], [15], [18] and [22] are audio-visual representation learning, [17] forgery detection, [19] language modelling, [25] image aesthetics"
+ },
+ "dated_population": {
+  "window": "prior before 2023-12; [concurrent] 2023-12 to 2024-12; [later] after 2024-12",
+  "candidate_records": 103,
+  "prior_included": 3,
+  "concurrent_included": 6,
+  "later_included": 3,
+  "excluded_records": 91,
+  "labels_prior": {
+   "scored_against_reference_translations": 3,
+   "lip_video_alone_as_input": 2,
+   "end_to_end": 3,
+   "cascade_measured_as_baseline": 1,
+   "no_translation_score": 0
+  }
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2303.05309",
+  "year": 2023,
+  "metric": "BLEU English to Spanish, lip video alone, AVMuST-TED test (15.1 En-Fr, 14.3 En-It, 17.2 En-Pt); cascade 12.7; [concurrent] VSP-LLM 22.7 BLEU En-Es from lip video on MuAViC (different corpus), where a cascade (22.4) led end-to-end AV-HuBERT (21.7)",
+  "value": 18.5,
+  "unit": "BLEU",
+  "timing": "prior",
+  "confirmed_in_text": true
+ },
+ "recall_check": {
+  "method": "main-text keyword scan for visual speech translation terms over the whole collection, plus a sample of 30 main-text matches",
+  "matches": 44,
+  "added": 0,
+  "note": "the 30 sampled matches are lip readers, audio-visual recognisers, surveys and perception studies; none translates"
+ },
+ "used_by": [
+  "text-extraction-and-translation-through-lip-reading-using-deep-learning"
+ ]
+}
