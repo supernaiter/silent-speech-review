@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced LRS2 speech, two-talker mixtures simulated or replayed by loudspeakers"
+     ],
+     "field": "Voiced audio-visual corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Overlap built from single-talker recordings."
+    },
+    "M02": {
+     "choice": [
+      "Reverberant single-talker target signal for the Si-SNR loss; LipNet pre-trained on lip reading"
+     ],
+     "field": "Clean or reverberant target signals",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Training-only reference signals."
+    },
+    "M03": {
+     "choice": [
+      "Separate training of front end and recognizer, then joint fine-tuning with CTC or CTC plus Si-SNR"
+     ],
+     "field": "Joint optimization of front end and recognizer",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Joint optimization with lips on one channel came earlier [@pasa2019analysis]."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech, two talkers, target talker's lips and ground-truth direction, offline"
+     ],
+     "field": "Overt speech plus video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Direction given, not estimated."
+    },
+    "M05": {
+     "choice": [
+      "15-microphone linear array (2 channels for filter-and-sum); lip region video"
+     ],
+     "field": "Microphone plus camera",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Arrays are usual for audio-only overlapped recognition."
+    },
+    "M06": {
+     "choice": [
+      "Lip-steered neural array front ends (TF mask, filter-and-sum, MVDR) jointly fine-tuned with a lip-fed CTC recognizer"
+     ],
+     "field": "One microphone channel with lip-steered front end or lip-fed recognizer, 9 of 12 prior",
+     "n": 12,
+     "matched": 9,
+     "verdict": "ahead",
+     "note": "Lip-steered array separation came earlier with an external recognizer [@tan2019twostage]; a lip-fed recognizer behind an array front end, trained jointly, is new."
+    },
+    "M07": {
+     "choice": [
+      "4-gram LM on 2.33M words of LRS2 text"
+     ],
+     "field": "External n-gram LM",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M08": {
+     "choice": [
+      "Mono-phone CTC posteriors decoded to words"
+     ],
+     "field": "Phone or character units",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Own simulation (12.5k / 4.6k / 1.2k utterances) and 1.2k replayed utterances"
+     ],
+     "field": "Simulated mixtures",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Replayed video is the original footage."
+    },
+    "M12": {
+     "choice": [
+      "WER on simulated and replayed tests, no repeated runs"
+     ],
+     "field": "WER on simulated mixtures",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Multi-task ranking rests on 0.0 to 1.1 point differences."
+    },
+    "M13": {
+     "choice": [
+      "No size, compute or latency"
+     ],
+     "field": "Not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "–"
+    }
+   }
+  }
+ ]
+}
